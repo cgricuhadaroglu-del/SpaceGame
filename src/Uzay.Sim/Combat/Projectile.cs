@@ -1,0 +1,34 @@
+using System.Numerics;
+using Uzay.Sim.Data;
+
+namespace Uzay.Sim.Combat;
+
+public sealed class Projectile
+{
+    public int OwnerId { get; init; }
+    public int Faction { get; init; }
+    public float Damage { get; init; }
+    public DamageType Type { get; init; }
+    /// <summary>Hangi parçadan çıktı (görsel: şekil/iz/renk, karar 308).</summary>
+    public string WeaponId { get; init; } = "";
+
+    public Vector2 Position { get; set; }
+    public Vector2 PrevPosition { get; set; }
+    public Vector2 Velocity { get; set; }
+    /// <summary>Kalan ömür (sn).</summary>
+    public float Life { get; set; }
+
+    public Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PrevPosition, Position, alpha);
+}
+
+public enum CombatEventKind
+{
+    Fired,
+    ShieldHit,
+    Hit,
+    PartDestroyed,
+    ShipDestroyed,
+}
+
+/// <summary>Görüntü/ses katmanı için olay (kıvılcım, patlama, ses). Simülasyonu etkilemez.</summary>
+public readonly record struct CombatEvent(CombatEventKind Kind, Vector2 Position, int ShipId, int PartIndex = -1, DamageType Type = DamageType.Kinetic, string WeaponId = "");

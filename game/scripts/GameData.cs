@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Godot;
+using Uzay.Sim.Combat;
 using Uzay.Sim.Data;
 using Uzay.Sim.Flight;
 
@@ -15,6 +16,7 @@ public sealed class GameData
 
     public GameCatalog Catalog { get; } = new();
     public FlightSettings Flight { get; private set; } = FlightSettings.Default;
+    public CombatSettings Combat { get; private set; } = CombatSettings.Default;
     public List<Blueprint> Blueprints { get; } = new();
 
     public static GameData Load()
@@ -27,6 +29,7 @@ public sealed class GameData
         foreach (var path in JsonFiles($"{Root}/ships"))
             d.Blueprints.Add(GameCatalog.Parse<Blueprint>(Read(path), path));
         d.Flight = GameCatalog.Parse<FlightSettings>(Read($"{Root}/flight.json"), "flight.json");
+        d.Combat = GameCatalog.Parse<CombatSettings>(Read($"{Root}/combat.json"), "combat.json");
         GD.Print($"[Uzay] Veri yüklendi: {d.Catalog.Parts.Count} parça, {d.Catalog.Hulls.Count} gövde, {d.Blueprints.Count} şablon");
         return d;
     }

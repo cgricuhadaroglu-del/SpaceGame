@@ -1,0 +1,230 @@
+using System.Numerics;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+
+namespace Uzay.Sim.Combat;
+
+/// <summary>Silah, kalkan, mermi ve hasar kuralları. Durumsuz; veri Ship/Simulation üzerinde.</summary>
+public static class CombatModel
+{
+    // ------------------------------------------------------------- hedef ve ateş
+
+    public static void UpdateShip(Ship ship, Simulation sim, float dt)
+    {
+        var cs = sim.Combat;
+
+        // Kalkan yenilenmesi
+        if (ship.ShieldMax > 0)
+        {
+            ship.ShieldRegenTimer -= dt;
+            if (ship.ShieldRegenTimer <= 0 && ship.PowerOk)
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * dt);
+        }
+
+        // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
+        Ship? target = null;
+        if (ship.Control.TargetId is int tid)
+            target = sim.FindShip(tid);
+        if (target is null || target.Destroyed)
+            target = FindNearestHostile(ship, sim, ship.MaxWeaponRange * cs.AutoTargetRangeFactor);
+        ship.CurrentTargetId = target?.Id;
+
+        var parts = ship.Design.Parts;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            var def = parts[i].Def;
+            if (!def.IsGun || !ship.IsPartAlive(i)) continue;
+
+            ship.Cooldown[i] = MathF.Max(0, ship.Cooldown[i] - dt);
+            float mountAngle = ship.Angle + Deg(parts[i].Rot);
+            var muzzle = ship.Position + FlightModel.Rotate(ship.Design.PartCenterLocal(i), ship.Angle);
+
+            float? desired = null;
+            if (target is not null)
+                desired = LeadAngle(muzzle, ship.Velocity, target, def.ProjectileSpeed);
+            else if (ship.Control.AimPoint is Vector2 aim)
+                desired = MathF.Atan2(aim.Y - muzzle.Y, aim.X - muzzle.X);
+
+            float fireAngle;
+            bool aligned;
+            if (def.Category == PartCategory.Turret)
+            {
+                // Taret: dünya açısı TurretAngle[i], hedefe döner
+                float cur = ship.TurretAngle[i];
+                if (desired is float d)
+                {
+                    float delta = Angles.Delta(cur, d);
+                    float step = def.TurnRate * dt;
+                    cur = Angles.Normalize(cur + Math.Clamp(delta, -step, step));
+                    ship.TurretAngle[i] = cur;
+                    aligned = MathF.Abs(Angles.Delta(cur, d)) <= Deg(cs.TurretAimToleranceDegrees);
+                }
+                else aligned = true;
+                fireAngle = cur;
+            }
+            else
+            {
+                fireAngle = mountAngle;
+                aligned = true;
+                if (desired is float d)
+                {
+                    float delta = Angles.Delta(mountAngle, d);
+                    if (MathF.Abs(delta) <= Deg(cs.GimbalDegrees)) fireAngle = d;
+                }
+            }
+
+            if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || !ship.PowerOk || def.FireRate <= 0) continue;
+
+            var dir = new Vector2(MathF.Cos(fireAngle), MathF.Sin(fireAngle));
+            var start = muzzle + dir * (MathF.Max(def.Width, def.Height) * 0.5f);
+            sim.AddProjectile(new Projectile
+            {
+                OwnerId = ship.Id,
+                Faction = ship.Faction,
+                Damage = def.Damage,
+                Type = def.DamageType,
+                WeaponId = def.Id,
+                Position = start,
+                PrevPosition = start,
+                Velocity = dir * def.ProjectileSpeed + ship.Velocity,
+                Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
+            });
+            ship.Cooldown[i] = 1f / def.FireRate;
+            sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
+        }
+    }
+
+    public static Ship? FindNearestHostile(Ship ship, Simulation sim, float range)
+    {
+        Ship? best = null;
+        float bestD = range * range;
+        foreach (var other in sim.Ships)
+        {
+            if (other == ship || other.Destroyed || other.Faction == ship.Faction) continue;
+            float d = Vector2.DistanceSquared(other.Position, ship.Position);
+            if (d <= bestD) { bestD = d; best = other; }
+        }
+        return best;
+    }
+
+    /// <summary>Mermi hızıyla hedefi önceden kestirerek nişan açısı.</summary>
+    public static float LeadAngle(Vector2 from, Vector2 shooterVel, Ship target, float speed)
+    {
+        var relVel = target.Velocity - shooterVel;
+        var aimAt = target.Position;
+        for (int k = 0; k < 2; k++)
+        {
+            float t = Vector2.Distance(from, aimAt) / MathF.Max(speed, 1f);
+            aimAt = target.Position + relVel * t;
+        }
+        return MathF.Atan2(aimAt.Y - from.Y, aimAt.X - from.X);
+    }
+
+    // ------------------------------------------------------------- mermiler
+
+    public static void StepProjectiles(Simulation sim, float dt)
+    {
+        var list = sim.ProjectileList;
+        for (int pi = list.Count - 1; pi >= 0; pi--)
+        {
+            var p = list[pi];
+            p.PrevPosition = p.Position;
+            var from = p.Position;
+            var to = from + p.Velocity * dt;
+            p.Position = to;
+            p.Life -= dt;
+
+            if (TryHit(sim, p, from, to))
+            {
+                list.RemoveAt(pi);
+                continue;
+            }
+            if (p.Life <= 0) list.RemoveAt(pi);
+        }
+    }
+
+    private static bool TryHit(Simulation sim, Projectile p, Vector2 from, Vector2 to)
+    {
+        float segLen = Vector2.Distance(from, to);
+        int samples = Math.Max(1, (int)MathF.Ceiling(segLen / 0.4f));
+        foreach (var ship in sim.Ships)
+        {
+            if (ship.Destroyed || ship.Faction == p.Faction) continue;
+            // kaba test: parçanın yarıçapı
+            float r = ship.Design.Radius + segLen;
+            if (Vector2.DistanceSquared(ship.Position, from) > r * r) continue;
+
+            for (int k = 1; k <= samples; k++)
+            {
+                var pt = Vector2.Lerp(from, to, k / (float)samples);
+                var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
+                if (!ship.Design.TryGetCell(local, out _, out _, out int part)) continue; // boş köşe: geçer
+                ApplyHit(sim, ship, pt, part, p.Damage, p.Type, p.WeaponId);
+                p.Position = pt;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------- hasar
+
+    /// <summary>Kalkan → zırh/parça → gövde (karar 348).</summary>
+    public static void ApplyHit(Simulation sim, Ship ship, Vector2 worldPoint, int partIndex, float damage, DamageType type, string weaponId = "")
+    {
+        var cs = sim.Combat;
+        ship.ShieldRegenTimer = cs.ShieldRegenDelay;
+
+        // 1) Kalkan
+        if (ship.Shield > 0)
+        {
+            float mul = cs.Multiplier(type, DamageLayer.Shield);
+            float effective = damage * mul;
+            float absorbed = MathF.Min(ship.Shield, effective);
+            ship.Shield -= absorbed;
+            damage = mul > 0 ? (effective - absorbed) / mul : damage;
+            sim.Emit(new CombatEvent(CombatEventKind.ShieldHit, worldPoint, ship.Id, partIndex, type, weaponId));
+            if (damage <= 0.0001f) return;
+        }
+
+        sim.Emit(new CombatEvent(CombatEventKind.Hit, worldPoint, ship.Id, partIndex, type, weaponId));
+
+        // 2) Parça (zırh plakası ya da başka parça)
+        float hullDamage = 0;
+        if (partIndex >= 0 && ship.IsPartAlive(partIndex))
+        {
+            var def = ship.Design.Parts[partIndex].Def;
+            var layer = def.Category == PartCategory.Armor ? DamageLayer.Armor : DamageLayer.Hull;
+            float mul = cs.Multiplier(type, layer);
+            float dealt = damage * mul;
+            float before = ship.PartHp[partIndex];
+            ship.PartHp[partIndex] = before - dealt;
+            if (ship.PartHp[partIndex] <= 0)
+            {
+                ship.PartHp[partIndex] = 0;
+                float overflow = (dealt - before) / MathF.Max(mul, 0.0001f);
+                hullDamage = overflow * cs.OverflowToHull;
+                ship.OnPartDestroyed(partIndex);
+                sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, worldPoint, ship.Id, partIndex, type, weaponId));
+            }
+        }
+        else
+        {
+            hullDamage = damage; // boş gövde hücresi ya da zaten yok olmuş parça
+        }
+
+        // 3) Gövde
+        if (hullDamage > 0)
+        {
+            ship.HullHp -= hullDamage * cs.Multiplier(type, DamageLayer.Hull);
+            if (ship.HullHp <= 0 && !ship.Destroyed)
+            {
+                ship.HullHp = 0;
+                ship.Destroyed = true;
+                sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id));
+            }
+        }
+    }
+
+    private static float Deg(float d) => d * MathF.PI / 180f;
+}

@@ -1,0 +1,13 @@
+{
+  "shieldVsKinetic": 0.5,
+  "shieldVsEnergy": 1.5,
+  "armorVsKinetic": 1.0,
+  "armorVsEnergy": 0.6,
+  "hullVsKinetic": 1.0,
+  "hullVsEnergy": 1.0,
+  "shieldRegenDelay": 3,
+  "gimbalDegrees": 12,
+  "turretAimToleranceDegrees": 4,
+  "autoTargetRangeFactor": 1.2,
+  "overflowToHull": 1.0
+}

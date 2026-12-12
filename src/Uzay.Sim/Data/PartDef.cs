@@ -1,5 +1,11 @@
 namespace Uzay.Sim.Data;
 
+public enum DamageType
+{
+    Kinetic,
+    Energy,
+}
+
 public enum PartCategory
 {
     Reactor,
@@ -35,5 +41,25 @@ public sealed record PartDef
     /// <summary>Dönüş torku (jiroskop, manevra iticileri).</summary>
     public float Torque { get; init; }
     public float Cargo { get; init; }
+
+    // --- Silah / taret ---
+    /// <summary>Atış başına hasar.</summary>
+    public float Damage { get; init; }
+    /// <summary>Saniyedeki atış.</summary>
+    public float FireRate { get; init; }
+    public float ProjectileSpeed { get; init; }
+    /// <summary>Menzil (birim). Mermi ömrü = menzil / hız.</summary>
+    public float Range { get; init; }
+    public DamageType DamageType { get; init; } = DamageType.Kinetic;
+    /// <summary>Taret dönüş hızı (radyan/sn).</summary>
+    public float TurnRate { get; init; }
+
+    // --- Kalkan üreteci ---
+    public float ShieldCapacity { get; init; }
+    /// <summary>Saniyede yenilenen kalkan (hasar aldıktan sonra kısa bir beklemeden sonra).</summary>
+    public float ShieldRegen { get; init; }
+
+    public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
+
     public string[] Tags { get; init; } = Array.Empty<string>();
 }

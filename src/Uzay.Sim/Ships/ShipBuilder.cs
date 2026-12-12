@@ -155,6 +155,8 @@ public static class ShipBuilder
             PowerDraw = parts.Sum(p => p.Def.PowerDraw),
             Cargo = parts.Sum(p => p.Def.Cargo),
             Hp = hull.Hp + parts.Sum(p => p.Def.Hp),
+            ShieldCapacity = parts.Sum(p => p.Def.ShieldCapacity),
+            ShieldRegen = parts.Sum(p => p.Def.ShieldRegen),
         };
     }
 }

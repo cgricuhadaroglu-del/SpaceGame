@@ -1,6 +1,6 @@
 # Uzay (çalışma adı)
 
-Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim, adım 2 (simülasyon çekirdeği ve uçuş)**. Ayrıntı ve deneme listesi: `docs/adim2-ucus.md`.
+Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim: uçuş (adım 2) bitti, sanat hattı araçları ve savaş çekirdeği hazır**. Deneme listeleri: `docs/adim2-ucus.md`, `docs/savas-cekirdegi.md`.
 
 ## Yapı
 
@@ -17,6 +17,7 @@ art/reference/           Referans / fikir görselleri (oyuna girmez)
 docs/naming.md           Dosya adı ve klasör kuralları
 docs/adim2-ucus.md       Uçuş adımı: tuşlar, his kontrol listesi, ayar rehberi, varsayımlar
 docs/stil-rehberi.md     Gemi/parça çizim kuralları v1 ve dışa aktarma
+docs/savas-cekirdegi.md  Savaş kuralları, değerler, varsayımlar
 tools/                   Sanat dışa aktarma aracı (Uzay.ArtTool) ve sanat-export.bat
 ```
 

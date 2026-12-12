@@ -1,1 +1,1 @@
-{ "id": "laser", "category": "weapon", "width": 2, "height": 1, "mass": 1.5, "hp": 15, "powerDraw": 3, "tags": ["energy"] }
+{"id": "laser", "category": "weapon", "width": 2, "height": 1, "mass": 1.5, "hp": 15, "powerDraw": 3, "tags": ["energy"], "damage": 6, "fireRate": 5, "projectileSpeed": 90, "range": 32, "damageType": "energy"}

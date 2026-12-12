@@ -1,4 +1,6 @@
 using System.Numerics;
+using Uzay.Sim.AI;
+using Uzay.Sim.Data;
 using Uzay.Sim.Ships;
 
 namespace Uzay.Sim.Flight;
@@ -9,22 +11,59 @@ namespace Uzay.Sim.Flight;
 /// </summary>
 public sealed class Ship
 {
-    public Ship(int id, ShipDesign design, FlightSettings settings)
+    private readonly FlightSettings _flight;
+
+    public Ship(int id, ShipDesign design, FlightSettings settings, int faction = 0)
     {
         Id = id;
         Design = design;
+        Faction = faction;
+        _flight = settings;
+        CurrentStats = design.Stats;
         Performance = FlightPerformance.From(design.Stats, settings);
+
+        int n = design.Parts.Count;
+        PartHp = design.Parts.Select(p => p.Def.Hp).ToArray();
+        Cooldown = new float[n];
+        TurretAngle = new float[n];
+        HullMax = HullHp = design.Hull.Hp;
+        ShieldMax = Shield = design.Stats.ShieldCapacity;
+        RefreshWeaponInfo();
     }
 
     public int Id { get; }
     public ShipDesign Design { get; }
-    public FlightPerformance Performance { get; }
+    /// <summary>0 = oyuncu tarafı, 1 = korsan. Farklı taraflar birbirine düşmandır (dilim).</summary>
+    public int Faction { get; }
+    public AiKind Ai { get; set; } = AiKind.None;
+
+    /// <summary>Sağlam parçalarla hesaplanan güncel değerler (parça kopunca değişir).</summary>
+    public ShipStats CurrentStats { get; private set; }
+    public FlightPerformance Performance { get; private set; }
 
     public Vector2 Position { get; set; }
     public Vector2 Velocity { get; set; }
     public float Angle { get; set; }
     public float AngularVelocity { get; set; }
     public ShipControl Control;
+
+    // --- savaş durumu ---
+    public float HullHp { get; set; }
+    public float HullMax { get; }
+    public float Shield { get; set; }
+    public float ShieldMax { get; private set; }
+    public float ShieldRegenTimer { get; set; }
+    public float[] PartHp { get; }
+    public float[] Cooldown { get; }
+    /// <summary>Taretlerin dünya açısı.</summary>
+    public float[] TurretAngle { get; }
+    public int? CurrentTargetId { get; set; }
+    public bool Destroyed { get; set; }
+    public float MaxWeaponRange { get; private set; }
+    public float MainProjectileSpeed { get; private set; } = 40f;
+    public bool PowerOk => CurrentStats.PowerBalance >= 0;
+
+    public bool IsPartAlive(int i) => PartHp[i] > 0;
 
     /// <summary>Bir önceki adımdaki değerler; görüntü katmanı Alpha ile ara değer bulur.</summary>
     public Vector2 PrevPosition { get; internal set; }
@@ -44,5 +83,26 @@ public sealed class Ship
     {
         Position = PrevPosition = position;
         Angle = PrevAngle = Angles.Normalize(angle);
+        for (int i = 0; i < TurretAngle.Length; i++)
+            TurretAngle[i] = Angles.Normalize(Angle + Design.Parts[i].Rot * MathF.PI / 180f);
+    }
+
+    /// <summary>Parça yok olunca itki, tork, enerji ve kalkan yeniden hesaplanır (kapanan sistemler).</summary>
+    internal void OnPartDestroyed(int index)
+    {
+        var alive = Design.Parts.Where((_, i) => IsPartAlive(i)).ToList();
+        var stats = ShipBuilder.ComputeStats(Design.Hull, alive);
+        CurrentStats = stats;
+        Performance = FlightPerformance.From(stats, _flight);
+        ShieldMax = stats.ShieldCapacity;
+        Shield = MathF.Min(Shield, ShieldMax);
+        RefreshWeaponInfo();
+    }
+
+    private void RefreshWeaponInfo()
+    {
+        var guns = Design.Parts.Where((p, i) => p.Def.IsGun && IsPartAlive(i)).Select(p => p.Def).ToList();
+        MaxWeaponRange = guns.Count > 0 ? guns.Max(g => g.Range) : 0f;
+        if (guns.Count > 0) MainProjectileSpeed = guns.Average(g => g.ProjectileSpeed);
     }
 }

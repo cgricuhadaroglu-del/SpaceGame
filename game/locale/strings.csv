@@ -32,3 +32,10 @@ ZOOM_NEAR,Near,Yakın
 ZOOM_MID,Medium,Orta
 ZOOM_FAR,Far,Uzak
 ZOOM_TACTICAL,Tactical,Taktik
+HUD_HELP_COMBAT,"Left mouse: fire | Right mouse: pick target (empty = auto) | P: call a pirate","Sol tık: ateş | Sağ tık: hedef seç (boşa = otomatik) | P: korsan çağır"
+HUD_SHIELD,Shield,Kalkan
+HUD_HULL,Hull,Gövde
+HUD_TARGET,Target,Hedef
+HUD_AUTO,auto,otomatik
+HUD_PARTS_LOST,Parts lost,Kaybedilen parça
+HUD_NO_SHIP,No ship left. Press R to restart.,Gemi kalmadı. Yeniden başlamak için R.

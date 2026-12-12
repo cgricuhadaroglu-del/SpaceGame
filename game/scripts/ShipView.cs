@@ -1,5 +1,6 @@
 using Godot;
 using Uzay.Sim.Data;
+using Uzay.Sim.Combat;
 using Uzay.Sim.Flight;
 using Uzay.Sim.Ships;
 
@@ -90,33 +91,50 @@ public partial class ShipView : Node2D
                     }
         }
 
-        // Parçalar
-        foreach (var p in design.Parts)
+        // Parçalar: yarı canın altında hasarlı sprite (karar 429), yok olunca kararmış ve yarı saydam
+        for (int i = 0; i < design.Parts.Count; i++)
         {
+            var p = design.Parts[i];
+            float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
             var art = ShipArt.Part(p.Def.Id);
             if (art is not null)
             {
-                DrawPartTexture(design, p, art.Lit);
+                Texture2D tex = hpRatio < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
+                if (hpRatio <= 0f) tex = art.Damaged ?? art.Lit;
+                DrawPartTexture(design, p, tex, null, hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : Colors.White);
             }
             else
             {
                 var rect = CellRect(design, p.X, p.Y, p.W, p.H).Grow(-2f);
-                DrawRect(rect, ColorOf(p.Def.Category));
+                var col = ColorOf(p.Def.Category);
+                if (hpRatio <= 0f) col = col.Darkened(0.7f);
+                DrawRect(rect, col);
                 DrawRect(rect, new Color(0.05f, 0.05f, 0.07f), false, 2f);
             }
+        }
+
+        // Taret namluları (dünya açısına göre döner)
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (p.Def.Category != PartCategory.Turret || !Ship.IsPartAlive(i)) continue;
+            var c = CellRect(design, p.X, p.Y, p.W, p.H).GetCenter();
+            var dir = Vector2.FromAngle(Ship.TurretAngle[i] - Rotation);
+            DrawLine(c, c + dir * p.Def.Width * U * 0.55f, new Color(0.15f, 0.13f, 0.12f), 5f);
+            DrawCircle(c, p.Def.Width * U * 0.22f, new Color(0.6f, 0.2f, 0.18f));
         }
 
         if (ShowDebug) DrawDebug();
     }
 
     /// <summary>Parça dokusunu döndürmesiyle birlikte çizer (doku döndürülmemiş haliyle çizilmiştir).</summary>
-    internal void DrawPartTexture(ShipDesign design, PlacedPart p, Texture2D tex, CanvasItem? target = null)
+    internal void DrawPartTexture(ShipDesign design, PlacedPart p, Texture2D tex, CanvasItem? target = null, Color? modulate = null)
     {
         target ??= this;
         var placed = CellRect(design, p.X, p.Y, p.W, p.H);
         var size = new Vector2(p.Def.Width * U, p.Def.Height * U);
         target.DrawSetTransform(placed.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
-        target.DrawTextureRect(tex, new Rect2(-size / 2f, size).Grow(ShipArt.PadPx), false);
+        target.DrawTextureRect(tex, new Rect2(-size / 2f, size).Grow(ShipArt.PadPx), false, modulate);
         target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
@@ -178,9 +196,20 @@ public partial class EmitView : Node2D
         if (hullArt?.Emit is { } he)
             DrawTextureRect(he, ShipView.CellRect(design, 0, 0, design.Hull.Width, design.Hull.Height).Grow(ShipArt.PadPx), false);
 
-        float thrust = Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
-        foreach (var p in design.Parts)
+        // Kalkan balonu: hasar alınca parlar, yavaşça söner
+        if (ship.ShieldMax > 0 && ship.Shield > 0)
         {
+            float recent = Mathf.Clamp(ship.ShieldRegenTimer / 3f, 0f, 1f);
+            float fill = ship.Shield / ship.ShieldMax;
+            float r = design.Radius * Units.PixelsPerUnit + 6f;
+            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.4f, 0.85f, 1f, 0.08f + 0.35f * recent * fill), 3f, true);
+        }
+
+        float thrust = Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (!ship.IsPartAlive(i)) continue;
             if (ShipArt.Part(p.Def.Id)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)

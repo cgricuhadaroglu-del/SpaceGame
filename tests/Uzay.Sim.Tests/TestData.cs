@@ -32,6 +32,9 @@ public static class TestData
     public static IEnumerable<string> BlueprintIds =>
         Directory.GetFiles(Path.Combine(DataDir, "ships"), "*.json").Select(Path.GetFileNameWithoutExtension)!;
 
+    public static Combat.CombatSettings LoadCombat() =>
+        GameCatalog.Parse<Combat.CombatSettings>(File.ReadAllText(Path.Combine(DataDir, "combat.json")), "combat.json");
+
     public static FlightSettings LoadFlight() =>
         GameCatalog.Parse<FlightSettings>(File.ReadAllText(Path.Combine(DataDir, "flight.json")), "flight.json");
 }

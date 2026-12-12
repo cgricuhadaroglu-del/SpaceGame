@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Uzay.Sim.Flight;
 
 /// <summary>
@@ -12,4 +14,11 @@ public struct ShipControl
     public float Strafe;
     /// <summary>Burnun bakması istenen dünya açısı (radyan). null = dönmeyi durdur.</summary>
     public float? TargetAngle;
+
+    /// <summary>Ateş tuşu basılı.</summary>
+    public bool Fire;
+    /// <summary>Hedef yokken taretlerin nişan aldığı dünya noktası (oyuncu için fare).</summary>
+    public Vector2? AimPoint;
+    /// <summary>Elle seçilen hedef (karar 347). null = otomatik en yakın düşman.</summary>
+    public int? TargetId;
 }
