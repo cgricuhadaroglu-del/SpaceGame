@@ -42,7 +42,7 @@ Gemi yok olursa 3 sn sonra en yakın istasyonda temel gemi (Hafif Keşif) verili
 
 1. Başta 400 kredin var. F ile kristal kaz, Dökümhaneye götür: bir dolu ambar kabaca 300-350 kredi.
 2. Karakoldan ucuz yiyecek al, Dökümhanede sat: kâr var mı, sıkıcı mı?
-3. Bir kargo bölmesi al, atölyede tak: ambar 10'dan 18'e çıkmalı.
+3. Bir kargo bölmesi al (200 kredi, Karakolda), atölyede tak: ambar 10'dan 30'a çıkmalı. Keşif gövdesinde yer dar; gerekirse bir parçayı söküp yerine koy.
 4. Korsanla karşılaş: kaçabiliyor musun, yenebiliyor musun?
 5. Gemini kaybet: istasyonda yeniden başlamak adil hissettiriyor mu?
 
