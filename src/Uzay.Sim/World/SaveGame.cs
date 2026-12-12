@@ -69,6 +69,7 @@ public sealed record SaveGame
     public int Day { get; init; }
     public List<RescueBeacon>? Beacons { get; init; }
     public Dictionary<string, float>? ClosedGates { get; init; }
+    public List<string>? Achievements { get; init; }
     public DifficultyData? Difficulty { get; init; }
     public string ScenarioId { get; init; } = "";
     public ShipSave? Player { get; init; }
@@ -144,7 +145,7 @@ public static class SaveSystem
             Credits = sim.Credits,
             Inventory = sim.Inventory.Where(kv => kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value),
             PiratesKilled = sim.PiratesKilled,
-            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
+            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Achievements = sim.Achievements.ToList(), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
             Player = player,
             Stations = g.Systems.SelectMany(x => x.Stations)
                 .Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
@@ -209,6 +210,7 @@ public static class SaveSystem
         sim.OfficersTaken.Clear(); foreach (var k in save.OfficersTaken ?? new()) sim.OfficersTaken.Add(k);
         sim.Day = save.Day;
         sim.Beacons.Clear(); sim.Beacons.AddRange(save.Beacons ?? new());
+        sim.Achievements.Clear(); foreach (var a in save.Achievements ?? new()) sim.Achievements.Add(a);
         sim.ClosedGates.Clear(); foreach (var (k, v) in save.ClosedGates ?? new()) sim.ClosedGates[k] = v;
         sim.Difficulty = save.Difficulty ?? World.Difficulty.Normal;
         sim.ScenarioId = save.ScenarioId ?? "";

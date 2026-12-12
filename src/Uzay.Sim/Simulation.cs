@@ -79,6 +79,10 @@ public sealed class Simulation
     public World.RescueReport? LastRescue { get; set; }
     /// <summary>Süreli kapalı kapılar: kapı kimliği → kalan saniye (World.GateClosure).</summary>
     public Dictionary<string, float> ClosedGates { get; } = new();
+    /// <summary>Açılmış başarımlar (World.Achievements) ve arayüzün göstereceği yeni açılanlar.</summary>
+    public HashSet<string> Achievements { get; } = new();
+    public Queue<string> NewAchievements { get; } = new();
+    public float AchievementTimer { get; set; }
     public Dictionary<string, int> CrewPools { get; } = new();
     /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
     public List<string> FleetLost { get; } = new();
@@ -191,7 +195,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -511,6 +515,7 @@ public sealed class Simulation
         World.Officers.Apply(this);
         World.Rescue.Step(this);
         World.GateClosure.Step(this, dt);
+        World.Achievements.Step(this, dt);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);

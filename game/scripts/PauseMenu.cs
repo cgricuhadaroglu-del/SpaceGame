@@ -28,7 +28,7 @@ public partial class PauseMenu : CanvasLayer
     public static readonly int[] Sizes = { 16, 24, 40 };
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
-    private VBoxContainer _career = null!, _backups = null!;
+    private VBoxContainer _career = null!, _backups = null!, _achievements = null!;
     public event System.Action<string>? LoadSlotRequested;
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
     public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
@@ -67,6 +67,7 @@ public partial class PauseMenu : CanvasLayer
         _main.AddChild(Paper.Button(Tr("MENU_BACKUPS"), OpenBackups));
         _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
         _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
+        _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
         _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
         _status = new Label { HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -217,10 +218,56 @@ public partial class PauseMenu : CanvasLayer
         _career.AddThemeConstantOverride("separation", 4);
         root.AddChild(_career);
 
+        // ---- başarımlar (karar 332)
+        _achievements = new VBoxContainer { Visible = false };
+        _achievements.AddThemeConstantOverride("separation", 6);
+        root.AddChild(_achievements);
+
         // ---- yedekler (karar 394)
         _backups = new VBoxContainer { Visible = false };
         _backups.AddThemeConstantOverride("separation", 6);
         root.AddChild(_backups);
+    }
+
+    /// <summary>Başarım listesi: açılanlar üstte, açılmayanlarda ilerleme; gizliler açılana dek adsız.</summary>
+    public void OpenAchievements()
+    {
+        foreach (var c in _achievements.GetChildren()) c.QueueFree();
+        var sim = SimSource?.Invoke();
+        var all = Uzay.Sim.World.Achievements.All;
+        int got = sim is null ? 0 : all.Count(a => sim.Achievements.Contains(a.Id));
+        _achievements.AddChild(Paper.Title(string.Format(Tr("ACH_TITLE"), got, all.Length), 28));
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 470), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        list.AddThemeConstantOverride("separation", 6);
+        scroll.AddChild(list);
+        foreach (var a in all.OrderBy(a => sim is not null && sim.Achievements.Contains(a.Id) ? 0 : 1))
+        {
+            bool done = sim is not null && sim.Achievements.Contains(a.Id);
+            float prog = sim is null ? 0 : Uzay.Sim.World.Achievements.Progress(sim, a);
+            string key = "ACH_" + a.Id.ToUpperInvariant();
+            bool hide = a.Hidden && !done;
+            var row = new HBoxContainer();
+            var mark = new Label { Text = done ? "★" : "☆", CustomMinimumSize = new Vector2(26, 0) };
+            mark.AddThemeColorOverride("font_color", done ? new Color(0.85f, 0.55f, 0.1f) : new Color(Paper.Ink, 0.4f));
+            mark.AddThemeFontSizeOverride("font_size", 22);
+            row.AddChild(mark);
+            var text = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            text.AddThemeConstantOverride("separation", 0);
+            var n = new Label { Text = hide ? Tr("ACH_HIDDEN") : Tr(key + "_NAME") };
+            n.AddThemeColorOverride("font_color", Paper.Ink);
+            var d = new Label { Text = hide ? "?" : Tr(key + "_DESC"), Modulate = new Color(1, 1, 1, 0.7f), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            d.AddThemeFontSizeOverride("font_size", 13);
+            text.AddChild(n); text.AddChild(d);
+            row.AddChild(text);
+            if (!done && !hide)
+                row.AddChild(new ProgressBar { MinValue = 0, MaxValue = 1, Value = prog, ShowPercentage = false, CustomMinimumSize = new Vector2(90, 10), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter });
+            row.Modulate = done ? Colors.White : new Color(1, 1, 1, 0.75f);
+            list.AddChild(row);
+        }
+        _achievements.AddChild(scroll);
+        _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        Show(_achievements);
     }
 
     /// <summary>Dönen yedekler: en yeni 10 yedek, her biri yüklenebilir.</summary>
@@ -293,6 +340,7 @@ public partial class PauseMenu : CanvasLayer
         _keys.Visible = panel == _keys;
         _newGame.Visible = panel == _newGame;
         _career.Visible = panel == _career;
+        _achievements.Visible = panel == _achievements;
         _backups.Visible = panel == _backups;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }

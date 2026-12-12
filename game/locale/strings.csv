@@ -666,3 +666,57 @@ EVENT_GATE_CLOSURE_TEXT,{2} sealed the gate from {0} for {3:0} minutes. Only cap
 GATE_CLOSED,"[sealed, {0:0.0} min]","[mühürlü, {0:0.0} dk]"
 GATE_CLOSED_PASS,"[sealed, you have a pass]","[mühürlü, geçiş iznin var]"
 TOAST_GATE_CLOSED,This gate is sealed for {0:0.0} more minutes. Reputation {1:0}+ with its owner grants a pass.,Bu kapı {0:0.0} dakika daha mühürlü. Sahibiyle itibarın {1:0} ve üstüyse geçiş izni verilir.
+ACH_FIRST_JUMP_NAME,First Leap,İlk Sıçrayış
+ACH_FIRST_JUMP_DESC,Use a gate for the first time.,Bir kapıyı ilk kez kullan.
+ACH_EXPLORER_NAME,Explorer,Kâşif
+ACH_EXPLORER_DESC,Visit 10 star systems.,10 yıldız sistemi ziyaret et.
+ACH_CARTOGRAPHER_NAME,Cartographer,Haritacı
+ACH_CARTOGRAPHER_DESC,Visit 20 star systems.,20 yıldız sistemi ziyaret et.
+ACH_FIRST_BLOOD_NAME,First Blood,İlk Kan
+ACH_FIRST_BLOOD_DESC,Destroy a pirate ship.,Bir korsan gemisi yok et.
+ACH_PIRATE_HUNTER_NAME,Pirate Hunter,Korsan Avcısı
+ACH_PIRATE_HUNTER_DESC,Destroy 25 pirate ships.,25 korsan gemisi yok et.
+ACH_PIRATE_BANE_NAME,Bane of Pirates,Korsanların Belası
+ACH_PIRATE_BANE_DESC,Destroy 100 pirate ships.,100 korsan gemisi yok et.
+ACH_NEST_BREAKER_NAME,Nest Breaker,Yuva Yıkan
+ACH_NEST_BREAKER_DESC,Destroy a pirate nest.,Bir korsan yuvası yok et.
+ACH_NEST_SWEEPER_NAME,Clean Skies,Temiz Gökler
+ACH_NEST_SWEEPER_DESC,Destroy 5 pirate nests.,5 korsan yuvası yok et.
+ACH_FIRST_TRADE_NAME,Open for Business,Dükkân Açıldı
+ACH_FIRST_TRADE_DESC,"Earn 1,000 ¢ from trade.",Ticaretten 1.000 ¢ kazan.
+ACH_MERCHANT_NAME,Merchant,Tüccar
+ACH_MERCHANT_DESC,"Earn 20,000 ¢ from trade.",Ticaretten 20.000 ¢ kazan.
+ACH_TYCOON_NAME,Tycoon,Para Babası
+ACH_TYCOON_DESC,"Hold 50,000 ¢ at once.",Aynı anda 50.000 ¢ biriktir.
+ACH_PROSPECTOR_NAME,Prospector,Maden Arayıcı
+ACH_PROSPECTOR_DESC,Mine 100 units of ore.,100 birim cevher kaz.
+ACH_DEEP_CORE_NAME,Deep Core,Derin Damar
+ACH_DEEP_CORE_DESC,"Mine 1,000 units of ore.",1.000 birim cevher kaz.
+ACH_CONTRACTOR_NAME,Contractor,Müteahhit
+ACH_CONTRACTOR_DESC,Complete 5 contracts.,5 sözleşme tamamla.
+ACH_RELIABLE_NAME,Reliable,Güvenilir
+ACH_RELIABLE_DESC,Complete 25 contracts.,25 sözleşme tamamla.
+ACH_FLOTILLA_NAME,Flotilla,Filo
+ACH_FLOTILLA_DESC,Command 3 fleet ships at once.,Aynı anda 3 filo gemisi yönet.
+ACH_CAPTOR_NAME,Prize Taker,Ganimetçi
+ACH_CAPTOR_DESC,Capture a disabled ship.,Etkisiz bir gemiyi ele geçir.
+ACH_SURVEYOR_NAME,Surveyor,Tarayıcı
+ACH_SURVEYOR_DESC,Scan 5 systems.,5 sistemi tara.
+ACH_FIRST_CONTACT_NAME,First Contact,İlk Temas
+ACH_FIRST_CONTACT_DESC,Meet the Orun.,Orun'la tanış.
+ACH_GREY_DUST_NAME,Grey Dust,Gri Toz
+ACH_GREY_DUST_DESC,Something followed the shards aboard.,Kırıklarla birlikte gemiye bir şey bindi.
+ACH_SURVIVOR_NAME,Survivor,Hayatta Kalan
+ACH_SURVIVOR_DESC,Lose a ship and live to fly again.,Bir gemi kaybet ve yeniden uç.
+ACH_RESCUER_NAME,No One Left Behind,Kimse Geride Kalmaz
+ACH_RESCUER_DESC,Recover a rescue capsule.,Bir kurtarma kapsülünü geri al.
+ACH_FULL_BRIDGE_NAME,Full Bridge,Tam Kadro Köprü
+ACH_FULL_BRIDGE_DESC,"Have a pilot, a gunner and an engineer.","Pilot, topçu ve mühendisin olsun."
+ACH_TRUSTED_NAME,Trusted Captain,Güvenilen Kaptan
+ACH_TRUSTED_DESC,Reach 60 reputation with any power.,Herhangi bir güçle 60 itibara ulaş.
+ACH_VETERAN_NAME,Veteran,Kıdemli
+ACH_VETERAN_DESC,Fight 20 battles.,20 savaşa gir.
+MENU_ACHIEVEMENTS,Achievements,Başarımlar
+ACH_TITLE,Achievements ({0}/{1}),Başarımlar ({0}/{1})
+ACH_HIDDEN,Hidden achievement,Gizli başarım
+TOAST_ACHIEVEMENT,Achievement unlocked: {0},Başarım açıldı: {0}

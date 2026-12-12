@@ -192,7 +192,8 @@ public partial class Main : Node2D
         {
             Uzay.Sim.World.Career.Add(_sim, "play_time", 5420); Uzay.Sim.World.Career.Add(_sim, "trade_income", 18400);
             Uzay.Sim.World.Career.Add(_sim, "jumps", 23); Uzay.Sim.World.Career.Add(_sim, "battles", 7); Uzay.Sim.World.Career.Add(_sim, "mined", 160);
-            OpenMenu(); _menu.OpenCareer();
+            if (OS.GetCmdlineUserArgs().Contains("--ach")) { Uzay.Sim.World.Achievements.Check(_sim); OpenMenu(); _menu.OpenAchievements(); }
+            else { OpenMenu(); _menu.OpenCareer(); }
         }
         if (OS.GetCmdlineUserArgs().Contains("--recap-demo")) // bulutta görsel kontrol
         {
@@ -616,6 +617,11 @@ public partial class Main : Node2D
                 + (loss.CargoInWreck > 0.05f ? "  " + string.Format(Tr("TOAST_LOSS_CARGO"), loss.CargoInWreck) : "")
                 + (loss.OfficersStranded > 0 ? "  " + string.Format(Tr("TOAST_LOSS_OFFICERS"), loss.OfficersStranded) : ""));
             _sim.LastLoss = null;
+        }
+        if (_sim.NewAchievements.TryDequeue(out var achId))
+        {
+            Toast("★ " + string.Format(Tr("TOAST_ACHIEVEMENT"), Tr("ACH_" + achId.ToUpperInvariant() + "_NAME")));
+            AudioDirector.Ui("ui_confirm");
         }
         if (_sim.LastRescue is { } rsc)
         {
