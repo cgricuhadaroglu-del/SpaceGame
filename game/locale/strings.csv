@@ -32,10 +32,50 @@ ZOOM_NEAR,Near,Yakın
 ZOOM_MID,Medium,Orta
 ZOOM_FAR,Far,Uzak
 ZOOM_TACTICAL,Tactical,Taktik
-HUD_HELP_COMBAT,"Left mouse: fire | Right mouse: pick target (empty = auto) | P: call a pirate","Sol tık: ateş | Sağ tık: hedef seç (boşa = otomatik) | P: korsan çağır"
+HUD_HELP_COMBAT,"Left mouse: fire | Right mouse: pick target (empty = auto) | P: call a pirate | B: workshop (ship editor)","Sol tık: ateş | Sağ tık: hedef seç (boşa = otomatik) | P: korsan çağır | B: atölye (gemi editörü)"
 HUD_SHIELD,Shield,Kalkan
 HUD_HULL,Hull,Gövde
 HUD_TARGET,Target,Hedef
 HUD_AUTO,auto,otomatik
 HUD_PARTS_LOST,Parts lost,Kaybedilen parça
 HUD_NO_SHIP,No ship left. Press R to restart.,Gemi kalmadı. Yeniden başlamak için R.
+EDITOR_NEW_NAME,New ship,Yeni gemi
+EDITOR_PARTS,Parts,Parçalar
+EDITOR_DESIGN,Design,Tasarım
+EDITOR_NAME,Ship name,Gemi adı
+EDITOR_HULL,Hull,Gövde
+EDITOR_LOAD,Load,Yükle
+EDITOR_POWER_USE,Power use,Enerji kullanımı
+EDITOR_NEW,Clear,Temizle
+EDITOR_SAVE,Save,Kaydet
+EDITOR_FLY,Fly (F5),Uç (F5)
+EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
+EDITOR_THRUST,Thrust,İtki
+EDITOR_DPS,Damage/s,Hasar/sn
+EDITOR_RANGE,range,menzil
+EDITOR_HINT,"Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom","Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır"
+EDITOR_HINT_PLACE,"Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop","Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak"
+CAT_ALL,All,Hepsi
+CAT_REACTOR,Reactors,Reaktörler
+CAT_ENGINE,Engines,Motorlar
+CAT_WEAPON,Weapons,Silahlar
+CAT_TURRET,Turrets,Taretler
+CAT_SHIELD,Shields,Kalkanlar
+CAT_ARMOR,Armor,Zırh
+CAT_CARGO,Cargo,Kargo
+CAT_MININGLASER,Mining,Madencilik
+CAT_BRIDGE,Bridges,Köprüler
+HULL_HULL_SCOUT,Scout hull (7×5),Kaşif gövdesi (7×5)
+HULL_HULL_HAULER,Hauler hull (9×7),Yük gövdesi (9×7)
+PART_BRIDGE,Bridge,Köprü
+PART_REACTOR_SMALL,Small reactor,Küçük reaktör
+PART_ENGINE_SMALL,Small engine,Küçük motor
+PART_ENGINE_MEDIUM,Medium engine,Orta motor
+PART_CANNON,Cannon,Top
+PART_LASER,Laser,Lazer
+PART_TURRET,Turret,Taret
+PART_SHIELD_GENERATOR,Shield generator,Kalkan üreteci
+PART_ARMOR_PLATE,Armor plate,Zırh plakası
+PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
+PART_CARGO_BAY,Cargo bay,Kargo bölmesi
+PART_MINING_LASER,Mining laser,Madencilik lazeri

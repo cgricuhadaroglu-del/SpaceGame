@@ -1,0 +1,617 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+using NVec = System.Numerics.Vector2;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Gemi editörü (dikey dilim adım 4): atölye masası, tamamen serbest yerleşim + soket/mıknatıs,
+/// yeşil/kırmızı gösterge, canlı istatistik, JSON şablon kaydı, test uçuşu.
+/// Kurallar Uzay.Sim içinde (ShipBuilder, PlacementSnapper); burası girdi ve çizim.
+/// </summary>
+public partial class EditorScreen : Node2D
+{
+    private const float U = Units.PixelsPerUnit;
+    private static readonly float[] Zooms = { 4.5f, 3.4f, 2.6f, 1.9f };
+
+    private GameData _data = null!;
+    private HullDef _hull = null!;
+    private readonly List<PartPlacement> _parts = new();
+    private string _name = "";
+    private BuildResult _build = null!;
+
+    // yerleştirilmek üzere tutulan parça
+    private PartDef? _ghost;
+    private int _ghostRot;
+    private PartPlacement? _moving;        // taşınan parçanın eski hali (iptalde geri konur)
+    private SnapResult _snap;
+    private BuildIssueCode? _ghostIssue;
+    private int _hover = -1;
+
+    private Camera2D _camera = null!;
+    private ShipView _view = null!;
+    private EditorOverlay _overlay = null!;
+    private int _zoomIndex = 1;
+
+    // arayüz
+    private ItemList _partList = null!;
+    private OptionButton _categoryFilter = null!;
+    private OptionButton _hullPicker = null!;
+    private OptionButton _loadPicker = null!;
+    private LineEdit _nameEdit = null!;
+    private Label _statsLabel = null!;
+    private ProgressBar _massBar = null!;
+    private ProgressBar _powerBar = null!;
+    private RichTextLabel _issues = null!;
+    private Label _hint = null!;
+    private Label _status = null!;
+    private readonly List<PartDef> _listedParts = new();
+
+    private bool _demo;
+    private double _demoTime;
+    private NVec? _demoMouse;
+
+    public override void _Ready()
+    {
+        _data = GameData.Load();
+        _demo = OS.GetCmdlineUserArgs().Contains("--editor-demo");
+
+        var bgLayer = new CanvasLayer { Layer = -1 };
+        AddChild(bgLayer);
+        bgLayer.AddChild(new WorkshopTable());
+
+        _camera = new Camera2D { Zoom = Vector2.One * Zooms[_zoomIndex], Offset = new Vector2(-30, 0) };
+        AddChild(_camera);
+
+        AddChild(new DirectionalLight2D { Rotation = 0.785f, Color = new Color(1f, 0.92f, 0.8f), Energy = 0.55f, Height = 0.35f });
+        AddChild(new CanvasModulate { Color = new Color(0.85f, 0.83f, 0.8f) });
+
+        _view = new ShipView { Name = "Preview" };
+        AddChild(_view);
+        _overlay = new EditorOverlay { Editor = this, ZIndex = 5 };
+        AddChild(_overlay);
+
+        BuildUi();
+
+        var start = Session.EditBlueprint ?? _data.Blueprints.FirstOrDefault();
+        Session.EditBlueprint = null;
+        if (start is not null) LoadBlueprint(start);
+        else NewDesign(_data.Catalog.Hulls.Values.First());
+    }
+
+    // ------------------------------------------------------------------ şablon
+
+    private void NewDesign(HullDef hull)
+    {
+        _hull = hull;
+        _parts.Clear();
+        _name = Tr("EDITOR_NEW_NAME");
+        _nameEdit.Text = _name;
+        SelectHullInPicker();
+        CancelGhost();
+        Rebuild();
+    }
+
+    private void LoadBlueprint(Blueprint bp)
+    {
+        if (!_data.Catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return;
+        _hull = hull;
+        _parts.Clear();
+        _parts.AddRange(bp.Parts);
+        _name = string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey);
+        _nameEdit.Text = _name;
+        SelectHullInPicker();
+        CancelGhost();
+        Rebuild();
+    }
+
+    private Blueprint CurrentBlueprint()
+    {
+        string id = MakeId(_name);
+        return new Blueprint { Id = id, NameKey = _name, Hull = _hull.Id, Parts = _parts.ToList() };
+    }
+
+    private static string MakeId(string name)
+    {
+        var map = new Dictionary<char, char> { ['ç'] = 'c', ['ğ'] = 'g', ['ı'] = 'i', ['ö'] = 'o', ['ş'] = 's', ['ü'] = 'u' };
+        var chars = name.ToLowerInvariant().Select(c => map.TryGetValue(c, out var r) ? r : c)
+            .Select(c => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ? c : '_').ToArray();
+        var id = new string(chars).Trim('_');
+        return string.IsNullOrEmpty(id) ? "ship" : "user_" + id;
+    }
+
+    private void Rebuild()
+    {
+        _build = ShipBuilder.Build(CurrentBlueprint(), _data.Catalog, _data.Build);
+        if (_build.Design is not null)
+        {
+            var ship = new Ship(0, _build.Design, _data.Flight);
+            _view.Bind(ship);
+            // Gövde ekranda sabit kalsın: kütle merkezi kaymasını telafi et
+            _view.Position = Units.ToPixels(_build.Design.Stats.CenterOfMass);
+        }
+        UpdatePanel();
+        _overlay.QueueRedraw();
+    }
+
+    /// <summary>Şablondaki sıra → tasarımdaki parça (geçersizler tasarıma girmez).</summary>
+    internal bool IsPlacementValid(int index) => !_build.Issues.Any(i => i.PartIndex == index);
+
+    // ------------------------------------------------------------------ koordinat
+
+    internal NVec HullHalf => new(_hull.Width / 2f, _hull.Height / 2f);
+    internal Vector2 CellToWorld(NVec c) => Units.ToPixels(c - HullHalf);
+    internal NVec WorldToCell(Vector2 w) => Units.ToWorld(w) + HullHalf;
+    internal NVec MouseCell => _demoMouse ?? WorldToCell(GetGlobalMousePosition());
+
+    internal HullDef Hull => _hull;
+    internal IReadOnlyList<PartPlacement> Placements => _parts;
+    internal PartDef? Ghost => _ghost;
+    internal int GhostRot => _ghostRot;
+    internal SnapResult Snap => _snap;
+    internal BuildIssueCode? GhostIssue => _ghostIssue;
+    internal int Hover => _hover;
+    internal PartDef? Def(string id) => _data.Catalog.Parts.TryGetValue(id, out var d) ? d : null;
+
+    private List<PlacedPart> PlacedForSnap()
+    {
+        var list = new List<PlacedPart>();
+        for (int i = 0; i < _parts.Count; i++)
+        {
+            var d = Def(_parts[i].Part);
+            if (d is null) continue;
+            var (w, h) = PlacedPart.Footprint(d, _parts[i].Rot);
+            list.Add(new PlacedPart(d, _parts[i].X, _parts[i].Y, _parts[i].Rot, w, h));
+        }
+        return list;
+    }
+
+    private int PartAt(NVec cell)
+    {
+        for (int i = _parts.Count - 1; i >= 0; i--)
+        {
+            var d = Def(_parts[i].Part);
+            if (d is null) continue;
+            var (w, h) = PlacedPart.Footprint(d, _parts[i].Rot);
+            if (RectF.FromCenter(new NVec(_parts[i].X, _parts[i].Y), w, h).Contains(cell)) return i;
+        }
+        return -1;
+    }
+
+    // ------------------------------------------------------------------ kare döngüsü
+
+    public override void _Process(double delta)
+    {
+        if (_demo) DemoStep(delta);
+
+        float z = Mathf.Lerp(_camera.Zoom.X, Zooms[_zoomIndex], 1f - Mathf.Exp(-10f * (float)delta));
+        _camera.Zoom = new Vector2(z, z);
+        _view.SetZoom(z);
+
+        var cell = MouseCell;
+        if (_ghost is not null)
+        {
+            bool magnet = !Input.IsKeyPressed(Key.Alt);
+            var placed = PlacedForSnap();
+            _snap = magnet
+                ? PlacementSnapper.Snap(_hull, placed, _ghost, _ghostRot, cell, _data.Build)
+                : new SnapResult(cell, false, null);
+            _ghostIssue = ShipBuilder.CheckPlacement(_hull, placed, _ghost, _snap.Center, _ghostRot, _data.Build);
+            _hint.Text = _ghostIssue is { } code ? Tr(new BuildIssue(code).TextKey) : Tr("EDITOR_HINT_PLACE");
+        }
+        else
+        {
+            _hover = PartAt(cell);
+            _hint.Text = Tr("EDITOR_HINT");
+        }
+        _overlay.QueueRedraw();
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is InputEventMouseButton { Pressed: true } mb)
+        {
+            switch (mb.ButtonIndex)
+            {
+                case MouseButton.WheelUp: _zoomIndex = Mathf.Max(0, _zoomIndex - 1); break;
+                case MouseButton.WheelDown: _zoomIndex = Mathf.Min(Zooms.Length - 1, _zoomIndex + 1); break;
+                case MouseButton.Left: LeftClick(); break;
+                case MouseButton.Right: RightClick(); break;
+            }
+            return;
+        }
+        if (e is InputEventKey { Pressed: true, Echo: false } k)
+        {
+            switch (k.Keycode)
+            {
+                case Key.Q: RotateGhost(-90); break;
+                case Key.E: RotateGhost(90); break;
+                case Key.Escape: CancelGhost(); break;
+                case Key.Delete when _hover >= 0: RemoveAt(_hover); break;
+                case Key.F5: FlyTest(); break;
+            }
+        }
+    }
+
+    private void LeftClick()
+    {
+        if (_ghost is not null)
+        {
+            if (_ghostIssue is not null) return; // kırmızıyken konmaz (karar 456)
+            _parts.Add(new PartPlacement(_ghost.Id, Round(_snap.Center.X), Round(_snap.Center.Y), _ghostRot));
+            if (_moving is not null)
+            {
+                _moving = null;
+                _ghost = null; // taşıma bitti
+            }
+            // listeden seçilen parça elde kalır: art arda koymak için
+            Rebuild();
+            return;
+        }
+        int i = PartAt(MouseCell);
+        if (i >= 0)
+        {
+            // parçayı al ve taşı
+            _moving = _parts[i];
+            _ghost = Def(_moving.Part);
+            _ghostRot = _moving.Rot;
+            _parts.RemoveAt(i);
+            Rebuild();
+        }
+    }
+
+    private static float Round(float v) => Mathf.Round(v * 1000f) / 1000f;
+
+    private void RightClick()
+    {
+        if (_ghost is not null) { CancelGhost(); return; }
+        int i = PartAt(MouseCell);
+        if (i >= 0) RemoveAt(i);
+    }
+
+    private void RemoveAt(int i)
+    {
+        _parts.RemoveAt(i);
+        _hover = -1;
+        Rebuild();
+    }
+
+    private void RotateGhost(int deg)
+    {
+        if (_ghost is null) return;
+        _ghostRot = ((_ghostRot + deg) % 360 + 360) % 360;
+    }
+
+    private void CancelGhost()
+    {
+        if (_moving is not null) _parts.Add(_moving); // taşımayı iptal: yerine koy
+        _moving = null;
+        _ghost = null;
+        _partList?.DeselectAll();
+        if (_build is not null) Rebuild();
+    }
+
+    private void PickPart(PartDef def)
+    {
+        if (_moving is not null) { _parts.Add(_moving); _moving = null; }
+        _ghost = def;
+        _ghostRot = 0;
+        Rebuild();
+    }
+
+    // ------------------------------------------------------------------ kaydet / uç
+
+    private void Save()
+    {
+        var bp = CurrentBlueprint();
+        GameData.SaveUserBlueprint(bp);
+        _status.Text = string.Format(Tr("EDITOR_SAVED"), bp.Id);
+        _data = GameData.Load();
+        FillLoadPicker();
+    }
+
+    private void FlyTest()
+    {
+        var bp = CurrentBlueprint();
+        if (_build.Design is null) return;
+        Session.FlyBlueprint = bp;
+        GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
+    }
+
+    // ------------------------------------------------------------------ arayüz
+
+    private void BuildUi()
+    {
+        var ui = new CanvasLayer { Layer = 5 };
+        AddChild(ui);
+
+        // Sol: parça çekmecesi
+        var left = Panel(ui, new Vector2(16, 16), new Vector2(270, 0), anchorBottom: true);
+        var lbox = new VBoxContainer();
+        left.AddChild(lbox);
+        lbox.AddChild(Title(Tr("EDITOR_PARTS")));
+        _categoryFilter = new OptionButton();
+        _categoryFilter.AddItem(Tr("CAT_ALL"));
+        foreach (var c in System.Enum.GetValues<PartCategory>()) _categoryFilter.AddItem(Tr("CAT_" + c.ToString().ToUpperInvariant()));
+        _categoryFilter.ItemSelected += _ => FillPartList();
+        lbox.AddChild(_categoryFilter);
+        _partList = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 400) };
+        _partList.ItemSelected += idx => PickPart(_listedParts[(int)idx]);
+        lbox.AddChild(_partList);
+        FillPartList();
+
+        // Sağ: şablon + istatistik
+        var right = Panel(ui, new Vector2(-376, 16), new Vector2(360, 0), anchorRight: true, anchorBottom: true);
+        var rbox = new VBoxContainer();
+        right.AddChild(rbox);
+        rbox.AddChild(Title(Tr("EDITOR_DESIGN")));
+        _nameEdit = new LineEdit { PlaceholderText = Tr("EDITOR_NAME") };
+        _nameEdit.TextChanged += t => { _name = t; };
+        rbox.AddChild(_nameEdit);
+
+        var hullRow = new HBoxContainer();
+        hullRow.AddChild(new Label { Text = Tr("EDITOR_HULL") });
+        _hullPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        foreach (var h in _data.Catalog.Hulls.Values) _hullPicker.AddItem(Tr("HULL_" + h.Id.ToUpperInvariant()));
+        _hullPicker.ItemSelected += idx =>
+        {
+            var h = _data.Catalog.Hulls.Values.ElementAt((int)idx);
+            if (h != _hull) { _hull = h; Rebuild(); }
+        };
+        hullRow.AddChild(_hullPicker);
+        rbox.AddChild(hullRow);
+
+        var loadRow = new HBoxContainer();
+        loadRow.AddChild(new Label { Text = Tr("EDITOR_LOAD") });
+        _loadPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _loadPicker.ItemSelected += idx => { if (idx > 0) LoadBlueprint(_data.Blueprints[(int)idx - 1]); };
+        loadRow.AddChild(_loadPicker);
+        rbox.AddChild(loadRow);
+        FillLoadPicker();
+
+        rbox.AddChild(new HSeparator());
+        rbox.AddChild(new Label { Text = Tr("STAT_MASS") });
+        _massBar = Bar(rbox);
+        rbox.AddChild(new Label { Text = Tr("EDITOR_POWER_USE") });
+        _powerBar = Bar(rbox);
+        _statsLabel = new Label();
+        rbox.AddChild(_statsLabel);
+        rbox.AddChild(new HSeparator());
+        _issues = new RichTextLabel { BbcodeEnabled = true, FitContent = true, CustomMinimumSize = new Vector2(0, 90) };
+        rbox.AddChild(_issues);
+
+        var buttons = new HBoxContainer();
+        buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull)));
+        buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save));
+        buttons.AddChild(Button(Tr("EDITOR_FLY"), FlyTest));
+        rbox.AddChild(buttons);
+        _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f) };
+        rbox.AddChild(_status);
+
+        // Alt: ipucu
+        _hint = new Label
+        {
+            AnchorTop = 1, AnchorBottom = 1, AnchorLeft = 0.5f, AnchorRight = 0.5f,
+            OffsetTop = -44, OffsetBottom = -16, OffsetLeft = -420, OffsetRight = 420,
+            HorizontalAlignment = HorizontalAlignment.Center,
+        };
+        _hint.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _hint.AddThemeConstantOverride("outline_size", 6);
+        _hint.AddThemeFontSizeOverride("font_size", 18);
+        ui.AddChild(_hint);
+    }
+
+    private static PanelContainer Panel(CanvasLayer ui, Vector2 pos, Vector2 size, bool anchorRight = false, bool anchorBottom = false)
+    {
+        var p = new PanelContainer();
+        if (anchorRight) { p.AnchorLeft = 1; p.AnchorRight = 1; }
+        if (anchorBottom) p.AnchorBottom = 1;
+        p.OffsetLeft = pos.X;
+        p.OffsetTop = pos.Y;
+        p.OffsetRight = pos.X + size.X;
+        p.OffsetBottom = anchorBottom ? -16 : pos.Y + size.Y;
+        var style = new StyleBoxFlat
+        {
+            BgColor = new Color(0.93f, 0.89f, 0.8f, 0.95f), // kâğıt
+            BorderColor = new Color(0.12f, 0.1f, 0.09f),
+            CornerRadiusTopLeft = 6, CornerRadiusTopRight = 6, CornerRadiusBottomLeft = 6, CornerRadiusBottomRight = 6,
+            ContentMarginLeft = 12, ContentMarginRight = 12, ContentMarginTop = 10, ContentMarginBottom = 10,
+        };
+        style.SetBorderWidthAll(3);
+        p.AddThemeStyleboxOverride("panel", style);
+        var theme = new Theme();
+        theme.SetColor("font_color", "Label", new Color(0.12f, 0.1f, 0.09f));
+        theme.SetColor("default_color", "RichTextLabel", new Color(0.12f, 0.1f, 0.09f));
+        p.Theme = theme;
+        ui.AddChild(p);
+        return p;
+    }
+
+    private static Label Title(string text)
+    {
+        var l = new Label { Text = text };
+        l.AddThemeFontSizeOverride("font_size", 22);
+        return l;
+    }
+
+    private static ProgressBar Bar(Container parent)
+    {
+        var b = new ProgressBar { MinValue = 0, MaxValue = 100, CustomMinimumSize = new Vector2(0, 18), ShowPercentage = false };
+        parent.AddChild(b);
+        return b;
+    }
+
+    private static Button Button(string text, System.Action onPress)
+    {
+        var b = new Button { Text = text, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        b.Pressed += onPress;
+        return b;
+    }
+
+    private void FillPartList()
+    {
+        _partList.Clear();
+        _listedParts.Clear();
+        int sel = _categoryFilter.Selected;
+        foreach (var p in _data.Catalog.Parts.Values.OrderBy(p => p.Category).ThenBy(p => p.Id))
+        {
+            if (sel > 0 && (int)p.Category != sel - 1) continue;
+            _listedParts.Add(p);
+            var icon = ShipArt.Part(p.Id)?.Lit.DiffuseTexture;
+            int idx = _partList.AddItem($"{Tr("PART_" + p.Id.ToUpperInvariant())}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)", icon);
+            _partList.SetItemTooltip(idx, PartTooltip(p));
+        }
+        _partList.FixedIconSize = new Vector2I(48, 32);
+    }
+
+    private string PartTooltip(PartDef p)
+    {
+        var lines = new List<string> { $"{Tr("STAT_MASS")}: {p.Mass:0.#}" };
+        if (p.PowerOutput > 0) lines.Add($"{Tr("STAT_POWER")}: +{p.PowerOutput:0.#}");
+        if (p.PowerDraw > 0) lines.Add($"{Tr("STAT_POWER")}: -{p.PowerDraw:0.#}");
+        if (p.Thrust > 0) lines.Add($"{Tr("EDITOR_THRUST")}: {p.Thrust:0}");
+        if (p.IsGun) lines.Add($"{Tr("EDITOR_DPS")}: {p.Damage * p.FireRate:0.#}  ({Tr("EDITOR_RANGE")} {p.Range:0})");
+        if (p.ShieldCapacity > 0) lines.Add($"{Tr("HUD_SHIELD")}: {p.ShieldCapacity:0}");
+        if (p.Cargo > 0) lines.Add($"{Tr("STAT_CARGO")}: {p.Cargo:0}");
+        lines.Add($"{Tr("STAT_HP")}: {p.Hp:0}");
+        return string.Join("\n", lines);
+    }
+
+    private void FillLoadPicker()
+    {
+        _loadPicker.Clear();
+        _loadPicker.AddItem("—");
+        foreach (var bp in _data.Blueprints)
+            _loadPicker.AddItem(string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey));
+    }
+
+    private void SelectHullInPicker()
+    {
+        int i = _data.Catalog.Hulls.Keys.ToList().IndexOf(_hull.Id);
+        if (i >= 0) _hullPicker.Select(i);
+    }
+
+    private void UpdatePanel()
+    {
+        var d = _build.Design;
+        if (d is null) return;
+        var s = d.Stats;
+        var perf = FlightPerformance.From(s, _data.Flight);
+
+        _massBar.MaxValue = s.MassLimit;
+        _massBar.Value = Mathf.Min(s.Mass, s.MassLimit);
+        _massBar.Modulate = s.Mass > s.MassLimit ? new Color(1, 0.4f, 0.4f) : Colors.White;
+        _powerBar.MaxValue = Mathf.Max(s.PowerOutput, 0.01f);
+        _powerBar.Value = Mathf.Min(s.PowerDraw, s.PowerOutput);
+        _powerBar.Modulate = s.PowerBalance < 0 ? new Color(1, 0.4f, 0.4f) : Colors.White;
+
+        _statsLabel.Text =
+            $"{Tr("STAT_MASS")}: {s.Mass:0.#} / {s.MassLimit:0.#}\n" +
+            $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
+            $"{Tr("STAT_ACCEL")}: {perf.ForwardAccel:0.0}  (±{perf.ManeuverAccel:0.0})\n" +
+            $"{Tr("STAT_TOP_SPEED")}: {perf.TopSpeed:0.0}\n" +
+            $"{Tr("STAT_HALF_TURN")}: {perf.HalfTurnSeconds:0.0} s\n" +
+            $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}   {Tr("EDITOR_DPS")}: {s.Dps:0.#}\n" +
+            $"{Tr("STAT_CARGO")}: {s.Cargo:0}   {Tr("STAT_HP")}: {s.Hp:0}";
+
+        if (_build.IsValid)
+            _issues.Text = $"[color=#2f7a2f]● {Tr("BUILD_VALID")}[/color]";
+        else
+            _issues.Text = string.Join("\n", _build.Issues.Select(i =>
+                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + Tr("PART_" + _parts[i.PartIndex].Part.ToUpperInvariant()) : "")}[/color]"));
+    }
+
+    // ------------------------------------------------------------------ otomatik deneme
+
+    /// <summary>"-- --editor-demo": birkaç parça koyar ve sokete yaklaşan hayalet gösterir (bulutta görsel kontrol).</summary>
+    private void DemoStep(double delta)
+    {
+        _demoTime += delta;
+        if (_demoTime > 0.3 && _demoTime - delta <= 0.3)
+        {
+            LoadBlueprint(_data.Blueprints.First(b => b.Id == "light_scout"));
+            PickPart(Def("armor_plate")!);
+            _demoMouse = new NVec(3.6f, 3.6f);
+        }
+        if (_demoTime > 1.0 && _demoTime - delta <= 1.0) LeftClick();
+        if (_demoTime > 1.3 && _demoTime - delta <= 1.3) { PickPart(Def("cargo_bay")!); _demoMouse = new NVec(6.9f, 2.4f); }
+        if (_demoTime > 2.2 && _demoTime - delta <= 2.2) { _demoMouse = new NVec(3.2f, 0.2f); PickPart(Def("armor_plate_wide")!); RotateGhost(90); }
+    }
+}
+
+/// <summary>Editör üst katmanı: plan kâğıdı ızgarası, hayalet parça, soket parıltısı, sorunlu parçalar.</summary>
+public partial class EditorOverlay : Node2D
+{
+    private const float U = Units.PixelsPerUnit;
+    public EditorScreen Editor = null!;
+
+    public override void _Draw()
+    {
+        var hull = Editor.Hull;
+        if (hull is null) return;
+
+        // Plan kâğıdı ızgarası (karar 426, ikincil) yalnız gövde hücrelerinde
+        var gridCol = new Color(0.6f, 0.85f, 1f, 0.18f);
+        for (int y = 0; y < hull.Height; y++)
+            for (int x = 0; x < hull.Width; x++)
+                if (hull.IsMountCell(x, y))
+                {
+                    var tl = Editor.CellToWorld(new NVec(x, y));
+                    DrawRect(new Rect2(tl, new Vector2(U, U)), gridCol, false, 0.5f);
+                }
+
+        // Sorunlu ve üzerine gelinen parçalar
+        for (int i = 0; i < Editor.Placements.Count; i++)
+        {
+            var pl = Editor.Placements[i];
+            var d = Editor.Def(pl.Part);
+            if (d is null) continue;
+            var rect = WorldRect(d, pl.Rot, new NVec(pl.X, pl.Y));
+            if (!Editor.IsPlacementValid(i))
+            {
+                DrawRect(rect, new Color(1f, 0.2f, 0.2f, 0.35f));
+                DrawRect(rect, new Color(1f, 0.25f, 0.25f), false, 1.2f);
+            }
+            if (i == Editor.Hover && Editor.Ghost is null)
+                DrawRect(rect.Grow(1f), new Color(1f, 0.9f, 0.4f), false, 1f);
+        }
+
+        // Hayalet parça
+        var g = Editor.Ghost;
+        if (g is null) return;
+        var snap = Editor.Snap;
+        bool ok = Editor.GhostIssue is null;
+        var tint = ok ? new Color(0.45f, 1f, 0.45f, 0.75f) : new Color(1f, 0.35f, 0.35f, 0.75f);
+        var grect = WorldRect(g, Editor.GhostRot, snap.Center);
+        var art = ShipArt.Part(g.Id);
+        if (art is not null)
+        {
+            var size = new Vector2(g.Width * U, g.Height * U);
+            DrawSetTransform(grect.GetCenter(), Mathf.DegToRad(Editor.GhostRot), Vector2.One);
+            DrawTextureRect(art.Lit.DiffuseTexture, new Rect2(-size / 2f, size).Grow(ShipArt.PadPx), false, tint);
+            DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
+        }
+        else DrawRect(grect, tint);
+        DrawRect(grect, ok ? new Color(0.3f, 1f, 0.3f) : new Color(1f, 0.25f, 0.25f), false, 1.2f);
+
+        // Soket parıltısı (karar 247)
+        if (snap.Socket is NVec s)
+        {
+            var p = Editor.CellToWorld(s);
+            float pulse = 0.6f + 0.4f * Mathf.Sin(Time.GetTicksMsec() * 0.01f);
+            DrawCircle(p, 4.5f, new Color(1f, 0.85f, 0.3f, 0.35f * pulse));
+            DrawCircle(p, 2f, new Color(1f, 0.95f, 0.6f, pulse));
+        }
+    }
+
+    private Rect2 WorldRect(PartDef d, int rot, NVec center)
+    {
+        var (w, h) = PlacedPart.Footprint(d, rot);
+        var tl = Editor.CellToWorld(center - new NVec(w / 2f, h / 2f));
+        return new Rect2(tl, new Vector2(w * U, h * U));
+    }
+}

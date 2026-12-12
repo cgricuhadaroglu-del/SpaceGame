@@ -78,6 +78,15 @@ public partial class Main : Node2D
             throw;
         }
 
+        // Editörden "Uç" ile gelindiyse o şablonu oyuncuya ver
+        if (Session.FlyBlueprint is { } fly)
+        {
+            _data.Blueprints.RemoveAll(b => b.Id == fly.Id);
+            _data.Blueprints.Insert(0, fly);
+            _designIndex = 0;
+            Session.FlyBlueprint = null;
+        }
+
         foreach (var v in _views.Values) v.QueueFree();
         _views.Clear();
         _designs.Clear();
@@ -245,6 +254,11 @@ public partial class Main : Node2D
                 break;
             case Key.P:
                 SpawnPirate();
+                break;
+            case Key.B:
+                // Atölyeye git: şu anki geminin şablonu açılır
+                Session.EditBlueprint = _player?.Design.Blueprint;
+                GetTree().ChangeSceneToFile("res://scenes/Editor.tscn");
                 break;
             case Key.R:
                 ShipArt.Clear();

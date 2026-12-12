@@ -11,6 +11,6 @@
 - Her oturum çalışan bir derleme ve kısa "ne değişti, neyi dene" notuyla biter.
 - Veri: `game/data/{parts,hulls,ships}/*.json` + `flight.json`; testler bu gerçek dosyaları yükler (`TestData`). Oyunda R tuşu veriyi yeniden okur.
 - Görsel kontrol bulutta mümkün: Godot 4.7.2 mono Linux'u GitHub releases'tan indir, `xvfb` kur, `--rendering-method gl_compatibility --write-movie /tmp/f.png --quit-after N -- --autopilot` ile kare al.
-- KARAR (12.12): parça yerleşimi tamamen serbest + soket. Şu an ızgara (geçici); adım 4'te ondalıklı konum + parça dikdörtgeni çakışma/isabet testine geç (docs/adim2-ucus.md varsayım 1).
+- KARAR (12.12): parça yerleşimi tamamen serbest + soket. UYGULANDI (adım 4): PartPlacement X/Y = parça merkezi (float), ShipBuilder.CheckPlacement (destek/çakışma), PlacementSnapper (mıknatıs), ShipDesign.TryHit. Editör: game/scripts/EditorScreen.cs, scenes/Editor.tscn; `res://scenes/Editor.tscn -- --editor-demo` ile bulutta görüntülenir.
 - Sanat hattı: `art/source/{hulls,parts}/<id>.svg` (32 px/hücre @2x, katmanlar emit/dmg) → `tools/Uzay.ArtTool export` → `game/assets/sprites/`. Yoksa ShipView kutu çizer. Bulutta export'u /tmp kopyasında çalıştır, PNG + .import dosyalarını geri kopyala.
 - Mevcut SVG'ler Claude'un yer tutucu çizimleri (scratch üretici /tmp'deydi, depoda değil); elle düzenlenebilir.

@@ -49,7 +49,7 @@ Dosyayı değiştir, oyunda **R**'ye bas.
 
 ## Varsayımlar (karar gerekirse sonra sorulacak)
 
-1. **Izgara yerleşim (geçici):** Bu adımda parçalar gövde ızgarasına tam hücre olarak oturuyor. **Çağrı 12.12 13:09'da karar verdi: tamamen serbest yerleşim + soket** (karar 20, 247). Adım 4'te (editör) parça konumu ondalıklı olur, gövde desteği ve çakışma hücre yerine parça dikdörtgenleriyle hesaplanır, isabet testi (şu an hücre doluluk haritası) parça dikdörtgenine geçer. Kütle/enerji/tork hesapları zaten yerleşimden bağımsız.
+1. **Izgara yerleşim (artık geçersiz, adım 4'te serbest yerleşime geçildi):** Bu adımda parçalar gövde ızgarasına tam hücre olarak oturuyor. **Çağrı 12.12 13:09'da karar verdi: tamamen serbest yerleşim + soket** (karar 20, 247). Adım 4'te (editör) parça konumu ondalıklı olur, gövde desteği ve çakışma hücre yerine parça dikdörtgenleriyle hesaplanır, isabet testi (şu an hücre doluluk haritası) parça dikdörtgenine geçer. Kütle/enerji/tork hesapları zaten yerleşimden bağımsız.
 2. **Hibrit kontrol yorumu:** W/S itki, A/D yana kayma, burun fareye döner, itki kesilince hız yavaşça söner. Karar 16 "hafif atalet" diyor; ayrıntı yazılı değildi.
 3. Motorlar yalnız geriye bakarak takılır; itki kütle merkezinden geçer (motor yeri dönüşü etkilemez).
 4. Enerji açığı tasarımı geçersiz yapar (sonra: performans düşüşü, karar 349).

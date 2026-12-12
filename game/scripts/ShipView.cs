@@ -20,7 +20,7 @@ public partial class ShipView : Node2D
 
     private static Shader? _outlineShader;
     private ShaderMaterial _material = null!;
-    private EmitView _emit = null!;
+    private EmitView? _emit;
 
     public Ship? Ship { get; private set; }
     public bool IsPlayer { get; set; }
@@ -39,6 +39,7 @@ public partial class ShipView : Node2D
     {
         Ship = ship;
         QueueRedraw();
+        _emit?.QueueRedraw();
     }
 
     /// <summary>Kontur kalınlığını yakınlaştırmaya göre ayarlar (ekranda ~2,5 px kalsın).</summary>
@@ -55,7 +56,7 @@ public partial class ShipView : Node2D
         Position = Units.ToPixels(Ship.InterpolatedPosition(alpha));
         Rotation = Ship.InterpolatedAngle(alpha);
         QueueRedraw();
-        _emit.QueueRedraw(); // motor alevi girdiye göre değişir
+        _emit?.QueueRedraw(); // motor alevi girdiye göre değişir
     }
 
     public override void _Draw()
