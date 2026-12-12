@@ -15,6 +15,13 @@ public sealed record SaveGame
 {
     public int Version { get; init; } = SimInfo.SaveFormatVersion;
     public string SavedAt { get; init; } = "";
+    public int Seed { get; init; }
+    public int GeneratorVersion { get; init; }
+    public int CurrentSystem { get; init; }
+    public List<int> Visited { get; init; } = new();
+    public List<int> Known { get; init; } = new();
+    public int? LastDockSystem { get; init; }
+    public string? LastDockStation { get; init; }
     public float Credits { get; init; }
     public Dictionary<string, int> Inventory { get; init; } = new();
     public int PiratesKilled { get; init; }
@@ -59,28 +66,49 @@ public static class SaveSystem
                 Cargo = p.Cargo.ToDictionary(kv => kv.Key, kv => kv.Value),
             };
         }
+        var g = sim.Galaxy;
         return new SaveGame
         {
             SavedAt = savedAt,
+            Seed = g.Seed,
+            GeneratorVersion = g.GeneratorVersion,
+            CurrentSystem = sim.CurrentSystem.Id,
+            Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
+            Known = g.Systems.Where(x => x.Known).Select(x => x.Id).ToList(),
+            LastDockSystem = sim.LastDock?.System,
+            LastDockStation = sim.LastDock?.Station,
             Credits = sim.Credits,
             Inventory = sim.Inventory.Where(kv => kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value),
             PiratesKilled = sim.PiratesKilled,
             Player = player,
-            Stations = sim.Stations.Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
-            Asteroids = sim.Asteroids.Where(a => a.Amount < a.StartAmount).Select(a => new AsteroidSave(a.Id, a.Amount)).ToList(),
+            Stations = g.Systems.SelectMany(x => x.Stations)
+                .Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
+            Asteroids = g.Systems.SelectMany(x => x.Asteroids)
+                .Where(a => a.Amount < a.StartAmount).Select(a => new AsteroidSave(a.Id, a.Amount)).ToList(),
         };
     }
 
     /// <summary>
-    /// Kaydı, SetupWorld ile kurulmuş bir dünyaya uygular. Gemi şablonu artık kurulamıyorsa
+    /// Kaydı, kayıttaki seed ile kurulmuş bir dünyaya uygular (SetupGalaxy(GalaxyGenerator.Generate(..., save.Seed))). Gemi şablonu artık kurulamıyorsa
     /// (veri değişti) temel gemi en yakın istasyonda verilir; bilinmeyen istasyon/mal/taş yok sayılır.
     /// </summary>
     public static void Restore(Simulation sim, SaveGame save, GameCatalog catalog, BuildSettings? build = null)
     {
         if (save.Version > SimInfo.SaveFormatVersion)
             throw new SaveException($"Kayıt daha yeni bir sürümden ({save.Version} > {SimInfo.SaveFormatVersion}).");
+        if (save.Version < 2)
+            throw new SaveException("Kayıt galaksi öncesi sürümden (dikey dilim); yeni oyun gerekir.");
+        if (save.Seed != sim.Galaxy.Seed || save.GeneratorVersion != sim.Galaxy.GeneratorVersion)
+            throw new SaveException("Kayıt başka bir galaksiye ait (seed ya da üretici sürümü farklı).");
+        if (save.CurrentSystem < 0 || save.CurrentSystem >= sim.Galaxy.Systems.Count)
+            throw new SaveException("Kayıttaki sistem galakside yok.");
 
-        foreach (var s in sim.Ships.ToList()) sim.Remove(s);
+        sim.RestoreSystem(save.CurrentSystem);
+        foreach (var sys in sim.Galaxy.Systems) { sys.Visited = false; sys.Known = false; }
+        foreach (var v in save.Visited.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) sim.Galaxy[v].Visited = true;
+        foreach (var v in save.Known.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) sim.Galaxy[v].Known = true;
+        sim.CurrentSystem.Visited = sim.CurrentSystem.Known = true;
+        sim.LastDock = save.LastDockSystem is int ls && save.LastDockStation is { } lst ? (ls, lst) : null;
         sim.Credits = save.Credits;
         sim.Inventory.Clear();
         foreach (var (id, n) in save.Inventory) if (n > 0) sim.Inventory[id] = n;
@@ -88,12 +116,12 @@ public static class SaveSystem
 
         foreach (var ss in save.Stations)
         {
-            var st = sim.FindStation(ss.Id);
+            var st = sim.FindStationAnywhere(ss.Id)?.Station;
             if (st is null) continue;
             foreach (var (good, stock) in ss.Stock)
                 if (st.Entry(good) is { } m) m.Stock = stock;
         }
-        var rocks = sim.Asteroids.ToDictionary(a => a.Id);
+        var rocks = sim.Galaxy.Systems.SelectMany(x => x.Asteroids).ToDictionary(a => a.Id);
         foreach (var a in save.Asteroids)
             if (rocks.TryGetValue(a.Id, out var rock)) rock.Amount = Math.Clamp(a.Amount, 0, rock.StartAmount);
 

@@ -41,6 +41,10 @@ public sealed record StationDef
 {
     public required string Id { get; init; }
     public string NameKey { get; init; } = "";
+    /// <summary>Ad çevirisindeki {0} yerine gelen sözcük (üretilen istasyonlarda sistem adı).</summary>
+    public string NameArg { get; init; } = "";
+    /// <summary>Arketip kimliği (harita ekonomi katmanı simgesi için); el yapımı istasyonlarda boş.</summary>
+    public string Kind { get; init; } = "";
     public float X { get; init; }
     public float Y { get; init; }
     /// <summary>Yanaşma yarıçapı (birim).</summary>

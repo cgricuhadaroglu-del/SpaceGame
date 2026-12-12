@@ -91,9 +91,11 @@ public static class Economy
     }
 
     /// <summary>İstasyon üretimi/tüketimi (her adım).</summary>
-    public static void StepStations(Simulation sim, float dt)
+    public static void StepStations(Simulation sim, float dt) => StepStations(sim.Stations, dt);
+
+    public static void StepStations(IEnumerable<Station> stations, float dt)
     {
-        foreach (var st in sim.Stations)
+        foreach (var st in stations)
             foreach (var m in st.Market)
             {
                 m.Stock += m.RatePerMinute * dt / 60f;

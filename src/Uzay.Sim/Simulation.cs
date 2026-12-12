@@ -24,20 +24,25 @@ public sealed class Simulation
     {
         Flight = flight ?? FlightSettings.Default;
         Combat = combat ?? CombatSettings.Default;
+        CurrentSystem = Galaxy[0];
     }
 
-    // --- dünya ve oyuncu (adım 6) ---
-    private readonly List<Station> _stations = new();
-    private readonly List<Asteroid> _asteroids = new();
+    // --- dünya ve oyuncu (adım 6, MVP-1 galaksi) ---
     private readonly Dictionary<string, GoodDef> _goods = new();
     private Random _rng = new(1234);
     private float _pirateTimer;
     private float _respawnTimer = -1;
+    private float _summaryTimer;
     private Vector2 _lostAt;
 
     public EconomyDef Economy { get; private set; } = new();
-    public IReadOnlyList<Station> Stations => _stations;
-    public IReadOnlyList<Asteroid> Asteroids => _asteroids;
+    public Galaxy Galaxy { get; private set; } = GalaxyGenerator.SingleSystem(new EconomyDef());
+    /// <summary>Oyuncunun bulunduğu, tam simüle edilen sistem (karar 355).</summary>
+    public StarSystem CurrentSystem { get; private set; } = null!;
+    public IReadOnlyList<Station> Stations => CurrentSystem.Stations;
+    public IReadOnlyList<Asteroid> Asteroids => CurrentSystem.Asteroids;
+    /// <summary>Son kenetlenilen istasyon (sistem, istasyon): gemi kaybında yeniden doğma yeri.</summary>
+    public (int System, string Station)? LastDock { get; set; }
     public float Credits { get; set; }
     /// <summary>Oyuncunun yedek parçaları (satın alınan, gemiden sökülen).</summary>
     public Dictionary<string, int> Inventory { get; } = new();
@@ -55,56 +60,119 @@ public sealed class Simulation
     public GoodDef Good(string id) => _goods.TryGetValue(id, out var g) ? g : new GoodDef { Id = id, BasePrice = 10 };
     public IReadOnlyDictionary<string, GoodDef> Goods => _goods;
 
-    /// <summary>Ekonomi dünyasını kurar: istasyonlar, asteroit alanları, başlangıç kredisi.</summary>
-    public void SetupWorld(EconomyDef eco)
+    /// <summary>Tek sistemlik dünya (dilim, eski testler): economy.json'daki istasyon ve taşlar.</summary>
+    public void SetupWorld(EconomyDef eco) => SetupGalaxy(GalaxyGenerator.SingleSystem(eco), eco);
+
+    /// <summary>Galaksiyi kurar; oyuncu başlangıç sistemindedir.</summary>
+    public void SetupGalaxy(Galaxy galaxy, EconomyDef eco)
     {
         Economy = eco;
-        _rng = new Random(eco.Seed);
+        Galaxy = galaxy;
+        _rng = new Random(galaxy.Seed);
         _goods.Clear();
         foreach (var g in eco.Goods) _goods[g.Id] = g;
-        _stations.Clear();
-        _stations.AddRange(eco.Stations.Select(d => new Station(d)));
-        _asteroids.Clear();
-        int id = 1;
-        foreach (var f in eco.Fields)
-        {
-            float totalW = f.Goods.Sum(g => g.Weight);
-            for (int i = 0; i < f.Count; i++)
-            {
-                float ang = (float)(_rng.NextDouble() * MathF.Tau);
-                float dist = MathF.Sqrt((float)_rng.NextDouble()) * f.Radius;
-                float pick = (float)_rng.NextDouble() * totalW;
-                string good = f.Goods[^1].Good;
-                foreach (var g in f.Goods) { if (pick < g.Weight) { good = g.Good; break; } pick -= g.Weight; }
-                float amount = f.MinAmount + (float)_rng.NextDouble() * (f.MaxAmount - f.MinAmount);
-                _asteroids.Add(new Asteroid
-                {
-                    Id = id++,
-                    Position = new Vector2(f.X + MathF.Cos(ang) * dist, f.Y + MathF.Sin(ang) * dist),
-                    Radius = 1.2f + amount / f.MaxAmount * 2.6f,
-                    Good = good,
-                    Amount = amount,
-                    StartAmount = amount,
-                    Variant = _rng.Next(3),
-                });
-            }
-        }
+        _ships.Clear();
+        _projectiles.Clear();
         Credits = eco.StartCredits;
-        _pirateTimer = eco.PirateInterval * 0.5f;
+        LastDock = null;
+        SetCurrentSystem(galaxy.StartSystem);
     }
 
-    public Station? FindStation(string id) => _stations.FirstOrDefault(s => s.Id == id);
+    /// <summary>Kayıt yüklerken: oyuncuyu doğrudan bir sisteme koyar (gemiler temizlenir).</summary>
+    internal void RestoreSystem(int id)
+    {
+        _ships.Clear();
+        _projectiles.Clear();
+        SetCurrentSystem(id);
+    }
+
+    private void SetCurrentSystem(int id)
+    {
+        CurrentSystem = Galaxy[id];
+        CurrentSystem.Visited = true;
+        CurrentSystem.Known = true;
+        foreach (var n in Galaxy.Neighbors(id)) Galaxy[n].Known = true;
+        _pirateTimer = PirateInterval * 0.5f;
+    }
+
+    private float PirateInterval => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval;
+    private int MaxPirates => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
+
+    // ------------------------------------------------------------------ kapılar (karar 28, 336)
+
+    /// <summary>Gemi bu kapıdan geçebilir mi: halkanın içinde ve yavaş.</summary>
+    public bool CanUseGate(Ship ship, Gate gate) =>
+        gate.System == CurrentSystem.Id &&
+        Vector2.Distance(ship.Position, gate.Position) <= Galaxy.Def.GateRadius &&
+        ship.Velocity.Length() <= Galaxy.Def.GateSpeed;
+
+    /// <summary>Oyuncunun şu an kullanabildiği kapı (yoksa null).</summary>
+    public Gate? PlayerGate() => PlayerShip is { } p ? CurrentSystem.Gates.FirstOrDefault(g => CanUseGate(p, g)) : null;
+
+    /// <summary>Kapıdan karşı sisteme geçer. Oyuncu dönüş kapısının biraz içinde çıkar.</summary>
+    public bool Jump(Gate gate)
+    {
+        if (PlayerShip is not { } p || !CanUseGate(p, gate)) return false;
+        EnterSystem(gate.ToSystem, gate.System);
+        return true;
+    }
+
+    /// <summary>
+    /// Hızlı atlama (karar 336): bir kapıdayken keşfedilmiş sistemler üzerinden hedefe.
+    /// Her atlama HopSeconds oyun zamanı harcar (uzak sistemler o kadar ilerler). Dönen: atlama sayısı, olmazsa -1.
+    /// </summary>
+    public int FastTravel(int target)
+    {
+        if (PlayerShip is null || PlayerGate() is null) return -1;
+        if (target == CurrentSystem.Id || !Galaxy[target].Visited) return -1;
+        var path = Galaxy.Path(CurrentSystem.Id, target, onlyVisited: true);
+        if (path is null) return -1;
+        float seconds = path.Count * Galaxy.Def.HopSeconds;
+        World.Economy.StepStations(Galaxy.Systems.SelectMany(s => s.Stations), seconds);
+        int from = path.Count >= 2 ? path[^2] : CurrentSystem.Id;
+        EnterSystem(target, from);
+        return path.Count;
+    }
+
+    private void EnterSystem(int target, int fromSystem)
+    {
+        var player = PlayerShip;
+        _ships.RemoveAll(s => s != player);
+        _projectiles.Clear();
+        SetCurrentSystem(target);
+        if (player is null) return;
+        var back = CurrentSystem.GateTo(fromSystem);
+        var pos = back is not null
+            ? back.Position - Vector2.Normalize(back.Position) * Galaxy.Def.GateRadius * 2.5f
+            : CurrentSystem.Stations.FirstOrDefault()?.Position ?? Vector2.Zero;
+        float ang = MathF.Atan2(-pos.Y, -pos.X); // içeri bak
+        player.Teleport(pos, ang);
+        player.Velocity = Vector2.Zero;
+        player.AngularVelocity = 0;
+        player.Control = default;
+    }
+
+    /// <summary>İstasyonu tüm galakside arar.</summary>
+    public (StarSystem System, Station Station)? FindStationAnywhere(string id)
+    {
+        foreach (var sys in Galaxy.Systems)
+            foreach (var st in sys.Stations)
+                if (st.Id == id) return (sys, st);
+        return null;
+    }
+
+    public Station? FindStation(string id) => Stations.FirstOrDefault(s => s.Id == id);
 
     /// <summary>Gemi bir istasyonun yanaşma alanında ve yavaşsa o istasyon.</summary>
     public Station? DockedStation(Ship ship)
     {
         if (ship.Velocity.Length() > Economy.DockSpeed) return null;
-        foreach (var st in _stations)
+        foreach (var st in Stations)
             if (Vector2.Distance(st.Position, ship.Position) <= st.Def.Radius) return st;
         return null;
     }
 
-    public Station? NearestStation(Vector2 p) => _stations.OrderBy(s => Vector2.DistanceSquared(s.Position, p)).FirstOrDefault();
+    public Station? NearestStation(Vector2 p) => Stations.OrderBy(s => Vector2.DistanceSquared(s.Position, p)).FirstOrDefault();
 
     /// <summary>Oyuncu gemisini başka bir tasarımla değiştirir (editörden dönüş), konum ve kargo korunur.</summary>
     public Ship ReplacePlayerShip(ShipDesign design)
@@ -169,24 +237,39 @@ public sealed class Simulation
         _respawnTimer -= dt;
         if (_respawnTimer > 0 || BasicDesign is null) return;
         _respawnTimer = -1;
-        var st = NearestStation(_lostAt);
+        // kurtarma kapsülü (karar 328): bu sistemde en yakın istasyon; sistemde istasyon yoksa
+        // son kenetlenilen istasyon, o da yoksa başlangıç sisteminin ilk istasyonu
+        Station? st = NearestStation(_lostAt);
+        int sysId = CurrentSystem.Id;
+        if (st is not null) { }
+        else if (LastDock is { } ld && FindStationInSystem(ld.System, ld.Station) is { } s1) { st = s1; sysId = ld.System; }
+        else if (Galaxy[Galaxy.StartSystem].Stations.FirstOrDefault() is { } s2) { st = s2; sysId = Galaxy.StartSystem; }
+        if (sysId != CurrentSystem.Id)
+        {
+            _ships.Clear();
+            _projectiles.Clear();
+            SetCurrentSystem(sysId);
+        }
         var ship = Spawn(BasicDesign, st?.Position ?? Vector2.Zero, 0, 0);
         PlayerShipId = ship.Id;
     }
 
+    private Station? FindStationInSystem(int system, string id) =>
+        system >= 0 && system < Galaxy.Systems.Count ? Galaxy[system].Stations.FirstOrDefault(s => s.Id == id) : null;
+
     /// <summary>Korsan çıkışı: aralıkla, oyuncudan uzakta, istasyon yakınında değilken.</summary>
     private void StepPirates(float dt)
     {
-        if (!PiratesEnabled || PirateDesign is null || Economy.PirateInterval <= 0) return;
+        if (!PiratesEnabled || PirateDesign is null || PirateInterval <= 0) return;
         var player = PlayerShip;
         if (player is null) return;
         _pirateTimer -= dt;
         if (_pirateTimer > 0) return;
-        _pirateTimer = Economy.PirateInterval;
+        _pirateTimer = PirateInterval;
 
         int pirates = _ships.Count(s => s.Ai == AiKind.Pirate);
-        if (pirates >= Economy.MaxPirates) return;
-        if (_stations.Any(st => Vector2.Distance(st.Position, player.Position) < st.Def.Radius * 4)) return; // istasyon güvenli
+        if (pirates >= MaxPirates) return;
+        if (Stations.Any(st => Vector2.Distance(st.Position, player.Position) < st.Def.Radius * 4)) return; // istasyon güvenli
 
         float ang = (float)(_rng.NextDouble() * MathF.Tau);
         var pos = player.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 60f;
@@ -204,6 +287,14 @@ public sealed class Simulation
         foreach (var s in _ships) Mining.Step(this, s, dt);
         CombatModel.StepProjectiles(this, dt);
         World.Economy.StepStations(this, dt);
+        // uzak sistemler: saniyede bir özet adım (karar 355)
+        _summaryTimer += dt;
+        if (_summaryTimer >= 1f)
+        {
+            World.Economy.StepStations(Galaxy.Systems.Where(x => x != CurrentSystem).SelectMany(x => x.Stations), _summaryTimer);
+            _summaryTimer = 0;
+        }
+        if (PlayerShip is { } pl && DockedStation(pl) is { } dock) LastDock = (CurrentSystem.Id, dock.Id);
 
         foreach (var s in _ships)
         {
