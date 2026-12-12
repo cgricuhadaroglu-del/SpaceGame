@@ -88,7 +88,7 @@ public partial class EditorScreen : Node2D
         var start = Session.EditBlueprint ?? _data.Blueprints.FirstOrDefault();
         Session.EditBlueprint = null;
         if (start is not null) LoadBlueprint(start);
-        else NewDesign(_data.Catalog.Hulls.Values.First());
+        else NewDesign(PlayerHulls.First());
     }
 
     // ------------------------------------------------------------------ kariyer envanteri
@@ -114,6 +114,9 @@ public partial class EditorScreen : Node2D
 
     private int Used(string id) => _parts.Count(p => p.Part == id) + (_moving?.Part == id ? 1 : 0);
     private int Available(string id) => _career ? _stock.GetValueOrDefault(id) - Used(id) : int.MaxValue;
+
+    /// <summary>Atölyede seçilebilen gövdeler (NPC gövdeleri hariç).</summary>
+    private System.Collections.Generic.List<HullDef> PlayerHulls => _data.Catalog.Hulls.Values.Where(h => !h.NpcOnly).ToList();
 
     private float HullCost =>
         !_career || _origHull is null || _origHull.Id == _hull.Id
@@ -431,10 +434,10 @@ public partial class EditorScreen : Node2D
         var hullRow = new HBoxContainer();
         hullRow.AddChild(new Label { Text = Tr("EDITOR_HULL") });
         _hullPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        foreach (var h in _data.Catalog.Hulls.Values) _hullPicker.AddItem(Tr("HULL_" + h.Id.ToUpperInvariant()));
+        foreach (var h in PlayerHulls) _hullPicker.AddItem(Tr("HULL_" + h.Id.ToUpperInvariant()));
         _hullPicker.ItemSelected += idx =>
         {
-            var h = _data.Catalog.Hulls.Values.ElementAt((int)idx);
+            var h = PlayerHulls.ElementAt((int)idx);
             if (h != _hull) { _hull = h; Rebuild(); }
         };
         hullRow.AddChild(_hullPicker);
@@ -583,7 +586,7 @@ public partial class EditorScreen : Node2D
 
     private void SelectHullInPicker()
     {
-        int i = _data.Catalog.Hulls.Keys.ToList().IndexOf(_hull.Id);
+        int i = PlayerHulls.Select(x => x.Id).ToList().IndexOf(_hull.Id);
         if (i >= 0) _hullPicker.Select(i);
     }
 

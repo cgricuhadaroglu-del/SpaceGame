@@ -17,6 +17,8 @@ public sealed record HullDef
     /// <summary>Gövdenin kendi küçük ambarı (kargo bölmesi olmadan da biraz kazılabilsin).</summary>
     public float Cargo { get; init; }
     public float Price { get; init; }
+    /// <summary>Yalnız NPC gövdesi (ör. korsan yuvası): atölyede seçilemez.</summary>
+    public bool NpcOnly { get; init; }
     public required string[] Layout { get; init; }
 
     public int Width => Layout.Length == 0 ? 0 : Layout.Max(r => r.Length);

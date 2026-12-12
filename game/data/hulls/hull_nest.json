@@ -1,5 +1,6 @@
 {
   "id": "hull_nest",
+  "npcOnly": true,
   "mass": 60,
   "hp": 600,
   "massLimit": 220,
