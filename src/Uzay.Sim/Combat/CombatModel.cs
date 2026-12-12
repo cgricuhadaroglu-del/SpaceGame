@@ -30,6 +30,7 @@ public static class CombatModel
         ship.CurrentTargetId = target?.Id;
 
         var parts = ship.Design.Parts;
+        if (ship.Disabled) return;
         for (int i = 0; i < parts.Count; i++)
         {
             var def = parts[i].Def;
@@ -103,7 +104,7 @@ public static class CombatModel
         float bestD = range * range;
         foreach (var other in sim.Ships)
         {
-            if (other == ship || other.Destroyed || other.Faction == ship.Faction) continue;
+            if (other == ship || other.Destroyed || other.Disabled || other.Faction == ship.Faction) continue;
             float d = Vector2.DistanceSquared(other.Position, ship.Position);
             if (d <= bestD) { bestD = d; best = other; }
         }
@@ -226,6 +227,7 @@ public static class CombatModel
                 ship.Destroyed = true;
                 sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id));
             }
+            else if (!ship.Destroyed) World.Prize.CheckDisable(sim, ship);
         }
     }
 

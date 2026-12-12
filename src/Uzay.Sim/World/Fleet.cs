@@ -82,7 +82,8 @@ public static class Fleet
     {
         foreach (var f in saved)
         {
-            var design = sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == f.Design);
+            var design = sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == f.Design)
+                ?? (sim.PirateDesign?.Blueprint.Id == f.Design ? sim.PirateDesign : null); // ele geçirilen korsan (karar 409)
             if (design is null || Count(sim) >= MaxShips) continue;
             var s = Add(sim, design, around, style);
             s.HullHp = MathF.Min(f.HullHp, s.HullMax);

@@ -16,7 +16,7 @@ public static class Keybinds
         ("mine", Key.F), ("pause", Key.Space), ("map", Key.M), ("jump", Key.J), ("trade", Key.T),
         ("workshop", Key.B), ("codex", Key.K), ("fleet", Key.G), ("speed1", Key.Key1), ("speed2", Key.Key2),
         ("speed3", Key.Key3), ("speed4", Key.Key4), ("language", Key.L), ("call_pirate", Key.P),
-        ("debug_lines", Key.F3), ("sandbox", Key.F9),
+        ("debug_lines", Key.F3), ("sandbox", Key.F9), ("capture", Key.C), ("scrap", Key.X),
     };
 
     private static readonly Dictionary<string, Key> Map = Actions.ToDictionary(a => a.Action, a => a.Default);

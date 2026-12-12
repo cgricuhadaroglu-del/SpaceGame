@@ -94,6 +94,10 @@ public sealed class Ship
     public float[] TurretAngle { get; }
     public int? CurrentTargetId { get; set; }
     public bool Destroyed { get; set; }
+    /// <summary>Etkisiz (karar 408): korsan gövdesi eşik altına inince ateş edemez, kımıldayamaz; ele geçirilebilir.</summary>
+    public bool Disabled { get; set; }
+    /// <summary>Etkisiz gemi bu süre dolunca mürettebatı tarafından batırılır.</summary>
+    public float DisabledTimer { get; set; }
     public float MaxWeaponRange { get; private set; }
     public float MainProjectileSpeed { get; private set; } = 40f;
     public bool PowerOk => CurrentStats.PowerBalance >= 0;

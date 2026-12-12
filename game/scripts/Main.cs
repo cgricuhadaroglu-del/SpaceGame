@@ -140,6 +140,14 @@ public partial class Main : Node2D
         StartOrResume();
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
             Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
+        {
+            // bulutta görsel kontrol: oyuncunun yanında etkisiz korsan
+            pp.Teleport(pp.Position + new NVec(150, 0), 0); pp.Velocity = NVec.Zero;
+            var pr = _sim.Spawn(pd, pp.Position + new NVec(pp.Design.Radius + pd.Radius + 3, 0), 3.4f, 1, Uzay.Sim.AI.AiKind.Pirate);
+            pr.Shield = 0;
+            while (!pr.Disabled && !pr.Destroyed) Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, pr, pr.Position, -1, 3f, Uzay.Sim.Data.DamageType.Kinetic);
+        }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--services-demo=")) is { } sd && Player is { } dp
             && _sim.DockedStation(dp) is { } dst)
         {
@@ -703,6 +711,24 @@ public partial class Main : Node2D
         }
     }
 
+    /// <summary>Etkisiz korsanı ele geçir (karar 408/409): filoya kat ya da hurdaya sök.</summary>
+    private void TryPrize(bool keep)
+    {
+        if (Player is not { } p || Uzay.Sim.World.Prize.Nearby(_sim, p) is not { } prize) return;
+        float value = Uzay.Sim.World.Prize.ScrapValue(prize);
+        var r = keep ? Uzay.Sim.World.Prize.TakeIntoFleet(_sim, p, prize, p.Style) : Uzay.Sim.World.Prize.Scrap(_sim, p, prize);
+        if (r == Uzay.Sim.World.TradeResult.Ok)
+        {
+            Toast(keep ? Tr("TOAST_PRIZE_FLEET") : string.Format(Tr("TOAST_PRIZE_SCRAP"), value + _sim.Economy.PirateBounty));
+            AudioDirector.Ui("ui_confirm");
+        }
+        else
+        {
+            Toast(Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant()));
+            AudioDirector.Ui("ui_error");
+        }
+    }
+
     private void SpawnPirate()
     {
         if (_sim.PirateDesign is null || Player is not { } p) return;
@@ -762,6 +788,7 @@ public partial class Main : Node2D
         else if (Keybinds.Is(key, "map")) OpenMap();
         else if (Keybinds.Is(key, "codex")) OpenCodex();
         else if (Keybinds.Is(key, "fleet")) _fleet.Toggle(_sim);
+        else if (Keybinds.Is(key, "capture") || Keybinds.Is(key, "scrap")) TryPrize(Keybinds.Is(key, "capture"));
         else if (Keybinds.Is(key, "jump")) { if (_sim.PlayerGate() is { } gate) StartJump(gate); }
         else if (Keybinds.Is(key, "trade")) ToggleTrade();
         else if (Keybinds.Is(key, "call_pirate")) SpawnPirate();
@@ -857,6 +884,8 @@ public partial class Main : Node2D
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +
+            (Uzay.Sim.World.Prize.Nearby(_sim, player) is { } prz
+                ? string.Format(Tr("HUD_PRIZE"), Keybinds.Label("capture"), Keybinds.Label("scrap"), Uzay.Sim.World.Prize.ScrapValue(prz), prz.DisabledTimer) + "\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +

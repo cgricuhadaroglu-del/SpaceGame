@@ -59,6 +59,8 @@ public partial class ShipView : Node2D
         if (Ship is null) return;
         Position = Units.ToPixels(Ship.InterpolatedPosition(alpha));
         Rotation = Ship.InterpolatedAngle(alpha);
+        // etkisiz gemi (karar 408): soluk + yavaş yanıp sönen
+        Modulate = Ship.Disabled ? new Color(0.55f, 0.55f, 0.6f, 0.75f + 0.25f * Mathf.Sin(Time.GetTicksMsec() / 250f)) : Colors.White;
         QueueRedraw();
         _emit?.QueueRedraw(); // motor alevi girdiye göre değişir
     }

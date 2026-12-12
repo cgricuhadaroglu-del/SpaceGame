@@ -386,7 +386,8 @@ public sealed class Simulation
         const float dt = (float)SimClock.StepSeconds;
         foreach (var s in _ships) s.SnapshotPrevious();
         foreach (var s in _ships)
-            if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
+            if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
+            else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
             else if (s.Ai == AiKind.Nest) NestThink(s);
             else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
@@ -446,6 +447,7 @@ public sealed class Simulation
         World.Crew.Step(this, dt);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
+        World.Prize.Step(this, dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);

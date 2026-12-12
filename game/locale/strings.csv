@@ -436,3 +436,8 @@ EVENT_CRACKDOWN_TITLE,Crackdown,Sıkı denetim
 EVENT_CRACKDOWN_TEXT,"{2} patrols are scanning cargo twice as often for {3:0} minutes.","{2} devriyeleri {3:0} dakika boyunca ambarları iki kat sık tarıyor."
 EVENT_CREW_DRIFTERS_TITLE,Spacers looking for work,İş arayan gemiciler
 EVENT_CREW_DRIFTERS_TEXT,"A crowd of spacers came in to {2}. {3:0} are ready to sign on.","{2} istasyonuna bir grup gemici geldi. {3:0} kişi işe hazır."
+KEY_CAPTURE,Capture disabled ship,Etkisiz gemiyi ele geçir
+KEY_SCRAP,Scrap disabled ship,Etkisiz gemiyi hurdaya sök
+HUD_PRIZE,"DISABLED SHIP ({3:0} s left)\n{0}: take into fleet · {1}: scrap ({2:0} ¢)","ETKİSİZ GEMİ ({3:0} sn kaldı)\n{0}: filoya kat · {1}: sök ({2:0} ¢)"
+TOAST_PRIZE_FLEET,"Prize crew aboard: the ship joins your fleet and heads for repairs.","Ganimet tayfası gemide: gemi filona katıldı, onarıma gidiyor."
+TOAST_PRIZE_SCRAP,"Ship stripped and crew handed over: +{0:0} ¢","Gemi söküldü, tayfa teslim edildi: +{0:0} ¢"
