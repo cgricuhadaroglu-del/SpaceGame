@@ -28,6 +28,7 @@ public sealed record SaveGame
     public int ContractSerial { get; init; }
     public int ContractsCompleted { get; init; }
     public List<string> Codex { get; init; } = new();
+    public List<WreckSave> Wrecks { get; init; } = new();
     public int CurrentSystem { get; init; }
     public List<int> Visited { get; init; } = new();
     public List<int> Known { get; init; } = new();
@@ -92,6 +93,7 @@ public static class SaveSystem
             ContractSerial = sim.ContractSerial,
             ContractsCompleted = sim.ContractsCompleted,
             Codex = sim.CodexUnlocked.OrderBy(x => x).ToList(),
+            Wrecks = g.Systems.SelectMany(x => x.Wrecks.Select(w => new WreckSave(x.Id, w.Position.X, w.Position.Y, new Dictionary<string, float>(w.Cargo), w.Life, w.FromPlayer))).ToList(),
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
             Known = g.Systems.Where(x => x.Known).Select(x => x.Id).ToList(),
@@ -138,6 +140,9 @@ public static class SaveSystem
         sim.Contracts.AddRange(save.Contracts.Where(c => c.ToSystem >= 0 && c.ToSystem < sim.Galaxy.Systems.Count));
         sim.ContractSerial = save.ContractSerial;
         sim.ContractsCompleted = save.ContractsCompleted;
+        foreach (var sys in sim.Galaxy.Systems) sys.Wrecks.Clear();
+        foreach (var w in save.Wrecks.Where(w => w.System >= 0 && w.System < sim.Galaxy.Systems.Count))
+            sim.Galaxy[w.System].Wrecks.Add(new Wreck { Id = sim.NextWreckId++, Position = new System.Numerics.Vector2(w.X, w.Y), Cargo = new(w.Cargo), Life = w.Life, FromPlayer = w.FromPlayer });
         foreach (var c in save.Codex) sim.CodexUnlocked.Add(c); // RestoreSystem'in açtıkları da kalır
         sim.LastDock = save.LastDockSystem is int ls && save.LastDockStation is { } lst ? (ls, lst) : null;
         sim.Credits = save.Credits;
@@ -199,3 +204,5 @@ public static class SaveSystem
         }
     }
 }
+
+public sealed record WreckSave(int System, float X, float Y, Dictionary<string, float> Cargo, float Life, bool FromPlayer);

@@ -40,6 +40,8 @@ public partial class Main : Node2D
     private PauseMenu _menu = null!;
     private GalaxyMap _map = null!;
     private CodexScreen _codex = null!;
+    private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
+    private double _pickupTimer;
     private bool _pausedBeforeCodex;
     private JumpSequence _jump = null!;
     private bool _pausedBeforeMap;
@@ -148,6 +150,12 @@ public partial class Main : Node2D
             foreach (var x in new[] { "site:nest", "faction:pirates", "planet:gas", "planet:lava", "good:crystal" }) Uzay.Sim.World.Codex.Unlock(_sim, x);
             OpenCodex();
             _codex.Select(cd.Split('=')[1]);
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--wreck-demo") && Player is { } wp)
+        {
+            // bulutta görsel kontrol: oyuncu enkazı + korsan ganimeti
+            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 900, Position = wp.Position + new NVec(-14, -6), Cargo = new() { ["crystal"] = 4 }, Life = 600, FromPlayer = true });
+            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 901, Position = wp.Position + new NVec(12, 8), Cargo = new() { ["iron_ore"] = 3 }, Life = 600 });
         }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
@@ -364,6 +372,18 @@ public partial class Main : Node2D
         if (docked is not null && !_wasDocked) { AutoSave(); if (!_autopilot) Toast(Tr("TOAST_AUTOSAVED")); }
         _wasDocked = docked is not null;
         _decor.Sync(_sim);
+        if (_sim.Pickups.Count > 0)
+        {
+            // toplanan enkaz kargosu (karar 326)
+            foreach (var grp in _sim.Pickups.GroupBy(x => x.Good))
+                _pickupSum[grp.Key] = _pickupSum.GetValueOrDefault(grp.Key) + grp.Sum(x => x.Amount);
+            _pickupTimer = 0.6;
+        }
+        if (_pickupTimer > 0 && (_pickupTimer -= delta) <= 0 && _pickupSum.Count > 0)
+        {
+            Toast(Tr("TOAST_PICKUP") + " " + string.Join(", ", _pickupSum.Select(kv => $"{kv.Value:0.#} {Tr("GOOD_" + kv.Key.ToUpperInvariant())}")));
+            _pickupSum.Clear();
+        }
 
         if (_playerView is not null) _camera.Follow(_playerView.Position, delta);
         _background.CameraPosition = _camera.GetScreenCenterPosition();

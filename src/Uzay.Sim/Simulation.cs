@@ -30,6 +30,10 @@ public sealed class Simulation
     // --- dünya ve oyuncu (adım 6, MVP-1 galaksi) ---
     private readonly Dictionary<string, GoodDef> _goods = new();
     private Random _rng = new(1234);
+    private Random _lootRng = new(4321);
+    public int NextWreckId { get; set; } = 1;
+    /// <summary>Bu güncellemede toplanan kargo (görüntü katmanı için bildirim).</summary>
+    public List<(string Good, float Amount)> Pickups { get; } = new();
     private float _pirateTimer;
     private float _respawnTimer = -1;
     private float _summaryTimer;
@@ -91,6 +95,8 @@ public sealed class Simulation
         Economy = eco;
         Galaxy = galaxy;
         _rng = new Random(galaxy.Seed);
+        _lootRng = new Random(galaxy.Seed ^ 0x5a17);
+        NextWreckId = 1;
         _goods.Clear();
         foreach (var g in eco.Goods) _goods[g.Id] = g;
         _ships.Clear();
@@ -254,6 +260,7 @@ public sealed class Simulation
     public int Update(double realDeltaSeconds)
     {
         _events.Clear();
+        Pickups.Clear();
         int steps = Clock.Advance(realDeltaSeconds);
         long firstTick = Clock.Tick - steps;
         for (int i = 1; i <= steps; i++)
@@ -362,9 +369,11 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (!s.Destroyed) continue;
+            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
-                // Kayıp (karar 465 basit hali): kargo gider, kredi ve yedek parçalar kalır
+                World.Salvage.Drop(this, s, true, _lootRng);
+                // Kayıp (karar 328/330): kargo enkazda kalır (geri alınabilir), kredi ve yedek parçalar kalır
                 PlayerShipId = null;
                 _respawnTimer = Economy.RespawnDelay;
                 _lostAt = s.Position;
@@ -387,6 +396,7 @@ public sealed class Simulation
         }
         _ships.RemoveAll(s => s.Destroyed);
 
+        World.Salvage.Step(this, dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);

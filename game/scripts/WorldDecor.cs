@@ -96,6 +96,32 @@ public partial class WorldDecor : Node2D
         }
 
         foreach (var st in _sim.Stations) DrawStation(st);
+        foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
+    }
+
+    /// <summary>Enkaz/ganimet (karar 326, 330): hurda parçaları + kargo ikonu + nabız halkası; oyuncu enkazı amber.</summary>
+    private void DrawWreck(Uzay.Sim.World.Wreck w)
+    {
+        var c = Units.ToPixels(w.Position);
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 7919 + 13) };
+        var ink = new Color(0.08f, 0.07f, 0.08f);
+        for (int i = 0; i < 4; i++)
+        {
+            var o = new Vector2(rng.RandfRange(-1.5f, 1.5f), rng.RandfRange(-1.5f, 1.5f)) * U;
+            float a = rng.Randf() * Mathf.Tau + t * (0.2f + i * 0.05f);
+            float sz = rng.RandfRange(0.6f, 1.1f) * U;
+            var pts = new Vector2[4];
+            for (int k = 0; k < 4; k++) pts[k] = c + o + Vector2.FromAngle(a + k * Mathf.Tau / 4 + (k % 2) * 0.4f) * sz;
+            DrawColoredPolygon(pts, new Color(0.42f, 0.4f, 0.38f));
+            DrawPolyline(new[] { pts[0], pts[1], pts[2], pts[3], pts[0] }, ink, 1.5f, true);
+        }
+        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 3f + w.Id);
+        var ring = w.FromPlayer ? new Color(1f, 0.7f, 0.25f) : new Color(0.6f, 0.9f, 1f);
+        DrawArc(c, 2.6f * U + pulse * 4, 0, Mathf.Tau, 32, new Color(ring, 0.45f + 0.45f * pulse), 3f, true);
+        var good = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
+        if (ShipArt.Icon("goods_" + good) is { } icon)
+            DrawTextureRect(icon, new Rect2(c + new Vector2(-14, -2.6f * U - 34), new Vector2(28, 28)), false);
     }
 
     private void DrawStation(Station st)

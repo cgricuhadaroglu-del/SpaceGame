@@ -33,6 +33,8 @@ public sealed class StarSystem
     public List<Gate> Gates { get; } = new();
     public List<Station> Stations { get; } = new();
     public List<Asteroid> Asteroids { get; } = new();
+    /// <summary>Uzayda duran enkaz/ganimet (kayıtta saklanır).</summary>
+    public List<Wreck> Wrecks { get; } = new();
 
     /// <summary>Oyuncu bu sisteme girdi.</summary>
     public bool Visited { get; set; }
