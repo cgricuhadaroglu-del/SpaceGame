@@ -132,3 +132,26 @@ Kodda kalan MVP işleri (öneri sırası):
 8. Demo paketi: küçük galaksi, ilk tür, demo kaydının tam sürüme geçmesi (karar 375–376).
 9. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
 
+
+## Üstlenilen görevler, 3. tur (12.12 18:57Z; kullanıcı: "gayet güzel gidiyor 20 görev daha al ve devam")
+
+33. Zorluk: hazır ayarlar + özel çarpanlar (karar 334/393)
+34. Başlangıç senaryoları: tüccar, madenci, paralı asker (karar 339)
+35. Fırkateyn gövdesi (ağır savaş) + hazır tasarım
+36. Madenci gövdesi + hazır tasarım
+37. Subaylar: 3 rol (pilot, topçu, mühendis), istasyonda işe alım, etki, maaş
+38. Subay portreleri (yer tutucu, çizim üretici)
+39. Kurtarma görevi: gemi kaybında kaybolan tayfa (karar 329)
+40. Kapı kapatma olayı (diplomasi)
+41. İttifak zinciri: bir güce yardım, müttefiklerini sevindirir, rakiplerini kızdırır
+42. Başarımlar: 25 başarım + liste ekranı (karar 332)
+43. Bildirim geçmişi paneli (karar 391)
+44. Hasara göre duman ve kıvılcım (karar 455)
+45. Sönen motor izi (karar 454)
+46. Bulutsu: görsel + hafif etki (karar 458)
+47. Atlama/yükleme sırasında ipucu (karar 397)
+48. Oyun içi geri bildirim formu (karar 379)
+49. İsteğe bağlı çökme raporu, yalnız yerel dosya (karar 380)
+50. Demo modu: küçük galaksi, sınırlar (karar 375)
+51. Denge raporu aracı (başsız simülasyon, sayılar)
+52. Bilinen fiyatlar tablosu (son görülen istasyon fiyatları)
