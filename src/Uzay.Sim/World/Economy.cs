@@ -71,6 +71,7 @@ public static class Economy
         }
         sim.Credits += income;
         sim.GoodsSold += amount;
+        Career.Add(sim, "trade_income", income);
         Reputation.OnTrade(sim, income);
         ship.AddCargo(good, -amount);
         return TradeResult.Ok;
@@ -206,6 +207,7 @@ public static class Mining
         if (take <= 0) return; // ambar dolu
         best.Amount -= take;
         ship.AddCargo(best.Good, take);
+        if (ship.Id == sim.PlayerShipId) Career.Add(sim, "mined", take);
         if (ship.Id == sim.PlayerShipId) Fragments(sim, ship, best, take);
     }
 

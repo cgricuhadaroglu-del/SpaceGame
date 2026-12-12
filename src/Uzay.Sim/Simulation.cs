@@ -41,7 +41,12 @@ public sealed class Simulation
     private float _lostCargo;
     /// <summary>Son gemi kaybının raporu (yeni gemi verildiğinde dolar; arayüz gösterince null'lar).</summary>
     public World.LossReport? LastLoss { get; set; }
-    public int ShipsLost { get; set; }
+    public int ShipsLost => (int)World.Career.Get(this, "ships_lost");
+    /// <summary>Kariyer sayaçları (World.Career).</summary>
+    public Dictionary<string, float> CareerStats { get; } = new();
+    /// <summary>Süren savaş (yoksa null) ve son biten savaşın özeti (arayüz gösterince null'lar).</summary>
+    public World.BattleState? Battle { get; set; }
+    public World.BattleReport? LastBattle { get; set; }
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
     public List<ShipDesign> ShipyardDesigns { get; } = new();
@@ -167,7 +172,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; ShipsLost = 0; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Battle = null; LastBattle = null; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -218,6 +223,7 @@ public sealed class Simulation
     {
         if (PlayerShip is not { } p || !CanUseGate(p, gate)) return false;
         EnterSystem(gate.ToSystem, gate.System);
+        World.Career.Add(this, "jumps");
         return true;
     }
 
@@ -452,7 +458,7 @@ public sealed class Simulation
                 _lostDesign = s.Design;
                 _lostCargo = s.CargoUsed;
                 _lostCrew = World.ShipLoss.OnLost(this);
-                ShipsLost++;
+                World.Career.Add(this, "ships_lost");
             }
             else if (s.Ai == AiKind.Nest)
             {
@@ -465,6 +471,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Wingman)
             {
                 FleetLost.Add(s.Design.Blueprint.NameKey);
+                World.Career.Add(this, "fleet_lost");
             }
             else if (s.Ai == AiKind.Pirate)
             {
@@ -484,6 +491,8 @@ public sealed class Simulation
         World.Tutorial.Step(this);
         World.Species.Step(this);
         World.Scanning.Step(this, dt);
+        World.Battle.Step(this, dt);
+        World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);

@@ -535,3 +535,14 @@ TOAST_LOSS_REBUILT,"Pod landed at {0}. {1} rebuilt for {2:0} ¢.","Kapsül {0} i
 TOAST_LOSS_BASIC,"Pod landed at {0}. You got a free basic ship.","Kapsül {0} istasyonuna indi. Bedava temel gemi verildi."
 TOAST_LOSS_CREW,{0} crew did not make it to the pod.,{0} tayfa kapsüle yetişemedi.
 TOAST_LOSS_CARGO,{0:0.#} cargo is in the wreck.,{0:0.#} kargo enkazda.
+BATTLE_TITLE_WON,Battle over,Savaş bitti
+BATTLE_TITLE_LEFT,Disengaged,Savaştan çekildin
+BATTLE_TITLE_LOST,Ship lost,Gemi kaybedildi
+BATTLE_DURATION,Duration: {0:0} s,Süre: {0:0} sn
+BATTLE_KILLS,Enemies destroyed: {0},Yok edilen düşman: {0}
+BATTLE_CAPTURED,(captured or scrapped: {0}),(ele geçirilen ya da sökülen: {0})
+BATTLE_DAMAGE,Damage dealt / taken: {0:0} / {1:0},Verilen / alınan hasar: {0:0} / {1:0}
+BATTLE_AMMO,Rounds used: {0},Harcanan mermi: {0}
+BATTLE_CREDITS,Bounties and loot: +{0:0} ¢,Ödül ve ganimet: +{0:0} ¢
+BATTLE_PARTS,Parts destroyed on your ship: {0},Geminde yok olan parça: {0}
+BATTLE_FLEET,Fleet ships lost: {0},Kaybedilen filo gemisi: {0}

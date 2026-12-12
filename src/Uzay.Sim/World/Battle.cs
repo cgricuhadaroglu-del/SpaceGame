@@ -1,0 +1,98 @@
+using System.Numerics;
+using Uzay.Sim.AI;
+using Uzay.Sim.Flight;
+
+namespace Uzay.Sim.World;
+
+/// <summary>Savaş sonrası kısa özet (karar 390). Arayüz gösterince sim.LastBattle null'lanır.</summary>
+public sealed record BattleReport(
+    float Duration, int Kills, float DamageDealt, float DamageTaken, int AmmoUsed, float CreditsGained,
+    int FleetLost, int PartsLost, bool PlayerLost, bool Left, int Captured);
+
+/// <summary>Süren savaşın sayaçları.</summary>
+public sealed class BattleState
+{
+    public float Time, Calm, DamageDealt, DamageTaken;
+    public int System, Kills0, Ammo0, FleetLost0, Parts0, Captured0;
+    public float Credits0, PlayerHp;
+    public readonly Dictionary<int, float> Hostiles = new();
+}
+
+/// <summary>
+/// Savaş izleyici. Oyuncunun CombatRange içinde korsan/yuva varsa ya da oyuncu hasar alırsa savaş başlar; düşman
+/// CalmTime saniye menzilde görünmezse, oyuncu sistemden çıkarsa ya da gemi düşerse biter. Hiç hasar verilmemiş ve
+/// alınmamışsa (yalnız yakından geçen korsan) özet çıkmaz.
+/// </summary>
+public static class Battle
+{
+    public const float CombatRange = 90f;
+    public const float CalmTime = 5f;
+
+    private static bool Hostile(Ship s) => (s.Ai == AiKind.Pirate || s.Ai == AiKind.Nest) && !s.Destroyed && !s.Disabled;
+    private static float Hp(Ship s) => s.HullHp + s.Shield;
+
+    public static void Step(Simulation sim, float dt)
+    {
+        var b = sim.Battle;
+        var p = sim.PlayerShip;
+        if (b is null)
+        {
+            if (p is null) return;
+            bool near = sim.Ships.Any(s => Hostile(s) && Vector2.Distance(s.Position, p.Position) < CombatRange);
+            if (!near) return;
+            b = sim.Battle = new BattleState
+            {
+                System = sim.CurrentSystem.Id, Kills0 = sim.PiratesKilled + sim.NestsDestroyed, Ammo0 = p.Ammo,
+                FleetLost0 = (int)Career.Get(sim, "fleet_lost"), Parts0 = p.PartHp.Count(h => h <= 0), Credits0 = sim.Credits,
+                PlayerHp = Hp(p), Captured0 = (int)Career.Get(sim, "prizes"),
+            };
+        }
+        b.Time += dt;
+        if (p is null) { End(sim, playerLost: true, left: false); return; }
+        if (sim.CurrentSystem.Id != b.System) { End(sim, false, true); return; }
+
+        float hp = Hp(p);
+        if (hp < b.PlayerHp) b.DamageTaken += b.PlayerHp - hp;
+        b.PlayerHp = hp;
+
+        var seen = new HashSet<int>();
+        foreach (var s in sim.Ships)
+        {
+            if (s.Ai != AiKind.Pirate && s.Ai != AiKind.Nest) continue;
+            seen.Add(s.Id);
+            float h = s.Destroyed ? 0 : Hp(s);
+            if (b.Hostiles.TryGetValue(s.Id, out var prev) && h < prev) b.DamageDealt += prev - h;
+            if (Vector2.Distance(s.Position, p.Position) < CombatRange * 1.5f || b.Hostiles.ContainsKey(s.Id)) b.Hostiles[s.Id] = h;
+        }
+        // yok olan düşmanların kalan canı da verilen hasardır
+        foreach (var id in b.Hostiles.Keys.Where(k => !seen.Contains(k)).ToList())
+        {
+            b.DamageDealt += b.Hostiles[id];
+            b.Hostiles.Remove(id);
+        }
+
+        bool active = sim.Ships.Any(s => Hostile(s) && Vector2.Distance(s.Position, p.Position) < CombatRange);
+        b.Calm = active ? 0 : b.Calm + dt;
+        if (b.Calm >= CalmTime) End(sim, false, false);
+    }
+
+    private static void End(Simulation sim, bool playerLost, bool left)
+    {
+        var b = sim.Battle!;
+        sim.Battle = null;
+        if (b.DamageDealt < 0.5f && b.DamageTaken < 0.5f && !playerLost) return;
+        var p = sim.PlayerShip;
+        Career.Add(sim, "battles");
+        Career.Add(sim, "damage_dealt", b.DamageDealt);
+        Career.Add(sim, "damage_taken", b.DamageTaken);
+        sim.LastBattle = new BattleReport(
+            b.Time - (playerLost || left ? 0 : b.Calm),
+            sim.PiratesKilled + sim.NestsDestroyed - b.Kills0,
+            MathF.Round(b.DamageDealt), MathF.Round(b.DamageTaken),
+            p is null ? 0 : Math.Max(0, b.Ammo0 - p.Ammo),
+            MathF.Max(0, sim.Credits - b.Credits0),
+            (int)Career.Get(sim, "fleet_lost") - b.FleetLost0,
+            p is null ? 0 : Math.Max(0, p.PartHp.Count(h => h <= 0) - b.Parts0),
+            playerLost, left, (int)Career.Get(sim, "prizes") - b.Captured0);
+    }
+}

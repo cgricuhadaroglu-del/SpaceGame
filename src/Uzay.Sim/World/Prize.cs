@@ -62,6 +62,7 @@ public static class Prize
         ship.Order = FleetOrder.Escort;
         sim.Remove(prize);
         CountAsKill(sim);
+        Career.Add(sim, "prizes");
         return TradeResult.Ok;
     }
 
@@ -73,6 +74,7 @@ public static class Prize
         sim.Credits += ScrapValue(prize);
         sim.Remove(prize);
         CountAsKill(sim);
+        Career.Add(sim, "prizes");
         return TradeResult.Ok;
     }
 }

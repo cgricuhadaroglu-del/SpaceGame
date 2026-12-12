@@ -63,6 +63,7 @@ public static class Scanning
             });
         }
         Codex.Unlock(sim, "site:scan");
+        Career.Add(sim, "scans");
         var res = new ScanResult(sys.Name, cache, revealed, sim.SurveyData);
         sim.LastScanResult = res;
         return res;

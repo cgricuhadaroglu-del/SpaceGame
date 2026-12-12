@@ -41,6 +41,7 @@ public partial class Main : Node2D
     private CodexScreen _codex = null!;
     private FleetPanel _fleet = null!;
     private EventCard _eventCard = null!;
+    private BattleCard _battleCard = null!;
     private ObjectivePanel _objective = null!;
     private TipCard _tips = null!;
     private TitleScreen _title = null!;
@@ -133,6 +134,8 @@ public partial class Main : Node2D
         AddChild(_fleet);
         _eventCard = new EventCard();
         AddChild(_eventCard);
+        _battleCard = new BattleCard();
+        AddChild(_battleCard);
         _objective = new ObjectivePanel();
         AddChild(_objective);
         _tips = new TipCard();
@@ -161,6 +164,8 @@ public partial class Main : Node2D
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
+        if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
+            _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
         {
@@ -507,6 +512,11 @@ public partial class Main : Node2D
             _sim.TutorialJustDone = -1;
             Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
             AudioDirector.Ui("ui_confirm");
+        }
+        if (_sim.LastBattle is { } battle)
+        {
+            _battleCard.Show(battle);
+            _sim.LastBattle = null;
         }
         if (_sim.LastLoss is { } loss)
         {
