@@ -37,6 +37,9 @@ public partial class Main : Node2D
     private Node2D _shipLayer = null!;
     private TradePanel _trade = null!;
     private PauseMenu _menu = null!;
+    private GalaxyMap _map = null!;
+    private JumpSequence _jump = null!;
+    private bool _pausedBeforeMap;
     private Label _toast = null!;
     private double _toastTime;
     private bool _wasDocked = true;
@@ -97,8 +100,21 @@ public partial class Main : Node2D
         _menu.NewGameRequested += () => { NewWorld(); CloseMenu(); Toast(Tr("TOAST_NEW_GAME")); };
         _menu.QuitRequested += Quit;
 
+        _map = new GalaxyMap();
+        AddChild(_map);
+        _map.Closed += () => _sim.Clock.Paused = _pausedBeforeMap;
+        _map.FastTravelRequested += target =>
+        {
+            _map.Close();
+            var dest = _sim.Galaxy[target];
+            StartSequence(dest.Name, () => _sim.FastTravel(target) > 0);
+        };
+        _jump = new JumpSequence();
+        AddChild(_jump);
+
         Settings.LoadAndApply(GetTree());
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
+        _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
     }
 
@@ -127,10 +143,10 @@ public partial class Main : Node2D
     }
 
     /// <summary>Boş dünya kurar (istasyonlar, taşlar, başlangıç gemisi). Kayıt yüklerken de temel budur.</summary>
-    private Simulation CreateWorld()
+    private Simulation CreateWorld(int seed)
     {
         var sim = new Simulation(_data.Flight, _data.Combat);
-        sim.SetupWorld(_data.Economy);
+        sim.SetupGalaxy(GalaxyGenerator.Generate(_data.Galaxy, _data.Economy, seed), _data.Economy);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         return sim;
@@ -138,7 +154,9 @@ public partial class Main : Node2D
 
     private void NewWorld()
     {
-        var sim = CreateWorld();
+        // yeni oyun: rastgele seed (karar 354: seed seçimi yeni oyun ekranıyla gelecek); otomatik denemede sabit
+        int seed = _autopilot ? 42 : (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
+        var sim = CreateWorld(seed);
         var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
         if (sim.BasicDesign is null || st is null)
         {
@@ -157,7 +175,7 @@ public partial class Main : Node2D
         try
         {
             var save = SaveService.Read(slot);
-            var sim = CreateWorld();
+            var sim = CreateWorld(save.Seed);
             SaveSystem.Restore(sim, save, _data.Catalog, _data.Build);
             Session.Sim = _sim = sim;
             ResetViews();
@@ -271,7 +289,7 @@ public partial class Main : Node2D
         }
 
         if (_autopilot) Autopilot(delta);
-        else if (!_trade.IsOpen && !_menu.IsOpen) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running) ReadInput();
         if (_leaving) return;
         _sim.Update(delta);
         SyncViews();
@@ -286,6 +304,10 @@ public partial class Main : Node2D
         _fx.Sync(_sim, alpha, delta);
         var docked = Player is { } pl ? _sim.DockedStation(pl) : null;
         _decor.HighlightStation = docked?.Id;
+        var gateHere = Player is not null ? _sim.PlayerGate() : null;
+        _decor.HighlightGate = gateHere?.Id;
+        _decor.PlayerPos = Player?.Position;
+        _background.StarTint = StarColor().Lerp(Colors.White, 0.55f);
         // kenetlenince otomatik kayıt (karar 394'ün dilim hali)
         if (docked is not null && !_wasDocked) { AutoSave(); if (!_autopilot) Toast(Tr("TOAST_AUTOSAVED")); }
         _wasDocked = docked is not null;
@@ -338,6 +360,53 @@ public partial class Main : Node2D
         GetTree().ChangeSceneToFile("res://scenes/Editor.tscn");
     }
 
+    // ------------------------------------------------------------------ kapılar ve harita (MVP-1)
+
+    private string GateName(Gate gate)
+    {
+        var d = _sim.Galaxy[gate.ToSystem];
+        return d.Visited ? d.Name : "?";
+    }
+
+    private Color StarColor()
+    {
+        var st = _sim.Galaxy.Def.StarTypes.FirstOrDefault(t => t.Id == _sim.CurrentSystem.StarType);
+        return Color.FromString(st?.Color ?? "#ffd76a", new Color(1f, 0.92f, 0.8f));
+    }
+
+    private void StartJump(Gate gate)
+    {
+        var dest = _sim.Galaxy[gate.ToSystem];
+        StartSequence(dest.Visited ? dest.Name : Tr("MAP_UNKNOWN"), () => _sim.Jump(gate));
+    }
+
+    /// <summary>Atlama sekansını oynatır; dünya ekran kapalıyken değişir, sonunda otomatik kayıt.</summary>
+    private void StartSequence(string title, System.Func<bool> switchWorld)
+    {
+        bool wasPaused = _sim.Clock.Paused;
+        _sim.Clock.Paused = true;
+        if (Player is { } p) p.Control = default;
+        _jump.Play(title, () =>
+        {
+            switchWorld();
+            ResetViews();
+        }, () =>
+        {
+            _sim.Clock.Paused = wasPaused;
+            AutoSave();
+            var sys = _sim.CurrentSystem;
+            Toast(string.Format(Tr("TOAST_ARRIVED"), sys.Name, Tr(_sim.Galaxy.Faction(sys.Owner).NameKey)));
+        });
+    }
+
+    private void OpenMap()
+    {
+        _pausedBeforeMap = _sim.Clock.Paused;
+        _sim.Clock.Paused = true;
+        if (Player is { } p) p.Control = default;
+        _map.Open(_sim);
+    }
+
     // ------------------------------------------------------------------ otomatik deneme
 
     private void Autopilot(double delta)
@@ -365,6 +434,8 @@ public partial class Main : Node2D
             float cos = MathF.Cos(Angles.Delta(p.Angle, ang));
             p.Control.Thrust = cos > 0.9f ? Math.Clamp(err.Length() / 5f, 0.2f, 1f) : 0f;
         }
+
+        if (_galaxyCheck) { GalaxyAutopilot(p, FlyTo); return; }
 
         var target = p.CurrentTargetId is int id ? _sim.FindShip(id) : null;
         p.Control.Fire = target is not null;
@@ -438,6 +509,49 @@ public partial class Main : Node2D
         if (inStage > 2.5) { _trade.Close(); _autoStage = 4; _autoStageStart = _autoTime; }
     }
 
+    private bool _galaxyCheck;
+    private int _galaxyJumps;
+    private int _galaxyHome = -1;
+
+    /// <summary>"--galaxy-check": iki kapıdan atla, haritayı aç, hızlı atlamayla eve dön, ekonomi katmanını göster.</summary>
+    private void GalaxyAutopilot(Ship p, System.Action<NVec, float> flyTo)
+    {
+        _sim.PiratesEnabled = false;
+        if (_galaxyHome < 0) _galaxyHome = _sim.CurrentSystem.Id;
+        if (_jump.Running) return;
+        double inStage = _autoTime - _autoStageStart;
+        void Next(int st) { _autoStage = st; _autoStageStart = _autoTime; }
+        p.Control.Fire = false;
+        p.Control.Mine = false;
+        switch (_autoStage)
+        {
+            case 0: // keşfedilmemiş yere giden kapıya uç ve atla
+            {
+                var gate = _sim.CurrentSystem.Gates.FirstOrDefault(g => !_sim.Galaxy[g.ToSystem].Visited) ?? _sim.CurrentSystem.Gates[0];
+                flyTo(gate.Position, 0f);
+                if (_sim.PlayerGate() is { } usable) { StartJump(usable); _galaxyJumps++; Next(1); }
+                break;
+            }
+            case 1:
+                p.Control = default;
+                if (inStage > 1.5) Next(_galaxyJumps < 2 ? 0 : 2);
+                break;
+            case 2: // en yakın kapıda dur, haritayı aç
+            {
+                var gate = _sim.CurrentSystem.Gates.OrderBy(g => NVec.Distance(g.Position, p.Position)).First();
+                flyTo(gate.Position, 0f);
+                if (_sim.PlayerGate() is not null) { p.Control = default; OpenMap(); Next(3); }
+                break;
+            }
+            case 3:
+                if (inStage > 2.0) { _map.SelectAndTravel(_galaxyHome); Next(4); }
+                break;
+            case 4:
+                if (inStage > 1.5 && !_map.IsOpen) { OpenMap(); _map.ShowEconomy(); Next(5); }
+                break;
+        }
+    }
+
     private void SpawnPirate()
     {
         if (_sim.PirateDesign is null || Player is not { } p) return;
@@ -451,7 +565,7 @@ public partial class Main : Node2D
     {
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
-            if (_trade.IsOpen || _menu.IsOpen) return;
+            if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _jump.Running) return;
             if (mb.ButtonIndex == MouseButton.WheelUp) _camera.StepZoom(-1);
             else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.StepZoom(+1);
             else if (mb.ButtonIndex == MouseButton.Right) SelectTargetUnderMouse();
@@ -460,9 +574,19 @@ public partial class Main : Node2D
 
         if (e is not InputEventKey { Pressed: true, Echo: false } key) return;
 
+        if (_jump.Running)
+        {
+            if (key.Keycode is Key.Space or Key.Escape or Key.J) _jump.Skip();
+            return;
+        }
         if (_menu.IsOpen)
         {
             if (key.Keycode == Key.Escape) CloseMenu();
+            return;
+        }
+        if (_map.IsOpen)
+        {
+            if (key.Keycode is Key.M or Key.Escape) _map.Close();
             return;
         }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
@@ -481,6 +605,12 @@ public partial class Main : Node2D
         {
             case Key.Space:
                 _sim.Clock.Paused = !_sim.Clock.Paused;
+                break;
+            case Key.M:
+                OpenMap();
+                break;
+            case Key.J:
+                if (_sim.PlayerGate() is { } gate) StartJump(gate);
                 break;
             case Key.T:
                 ToggleTrade();
@@ -528,7 +658,8 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.5 (dikey dilim)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.6 (MVP-1 galaksi)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
             $"{Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}\n" +
@@ -542,8 +673,12 @@ public partial class Main : Node2D
             return;
         }
 
-        _prompt.Text = _trade.IsOpen ? ""
-            : docked is not null ? string.Format(Tr("HUD_DOCK_PROMPT"), Tr(docked.Def.NameKey))
+        var gate = _sim.PlayerGate();
+        var nearGate = _sim.CurrentSystem.Gates.FirstOrDefault(g => NVec.Distance(g.Position, player.Position) < _sim.Galaxy.Def.GateRadius * 2.5f);
+        _prompt.Text = _trade.IsOpen || _jump.Running ? ""
+            : gate is not null ? string.Format(Tr("HUD_GATE_PROMPT"), GateName(gate))
+            : nearGate is not null ? Tr("HUD_GATE_SLOW")
+            : docked is not null ? string.Format(Tr("HUD_DOCK_PROMPT"), WorldDecor.StationName(docked))
             : player.Control.Mine && player.MiningTargetId is not null && player.CargoFree <= 0.001f ? Tr("HUD_CARGO_FULL")
             : player.Control.Mine && player.MiningTargetId is null ? Tr("HUD_NO_ROCK")
             : "";

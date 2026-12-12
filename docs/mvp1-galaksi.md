@@ -37,3 +37,33 @@ Yeni oyun ekranında seed/boyut seçimi (veri dosyasında ayarlanır, menü sonr
 ## Süre (tahmin)
 
 Claude yazar, sen denersin: kod tarafı 2–4 çalışma oturumu. Senin deneme ve ayar turların dahil, günde ~3 saat tempoyla 1–2 hafta (tahmin, ilk deneme notlarına göre değişir).
+
+---
+
+## Durum (12.12, ilk uygulama bitti)
+
+Yapılanlar: kapsamın 1-6. maddeleri. 88 otomatik test geçti (10'u galaksi: aynı seed aynı galaksi, 12/24/40 sistemde ağ bağlı ve kesişmesiz, sahiplik kuralları, kapıdan atlama, hızlı atlama, istasyonsuz sistemde yeniden doğma, sistemler arası kayıt).
+
+### Nasıl oynanır
+
+| Tuş | Ne yapar |
+|---|---|
+| M | Galaksi haritası. Siyaset / Ekonomi düğmeleri katman değiştirir. Sisteme tıkla: ayrıntı |
+| Kapının içinde yavaşla, J | Kapıdan atla (Boşluk/Esc sekansı geçer) |
+| Kapıdayken M → sistem seç → Hızlı atla | Gittiğin sistemlere çok atlamalı yolculuk; her atlama ~20 sn oyun zamanı |
+
+### Varsayımlar (değiştirilebilir)
+
+1. Yeni oyunda seed rastgele; seed/boyut seçimi için yeni oyun ekranı sonra. Galaksi 24 sistem (`galaxy.json`).
+2. Cumhuriyet adları yer tutucu: **Mavi Birlik** ve **Kehribar Cumhuriyeti**. Korsan bölgesinde istasyon yok, taş zengin, korsan sık.
+3. Keşfedilmemiş sistemin adı ve içeriği bilinmez; kapı etiketi "→ ?" gösterir. Haritada yalnız gittiğin sistemlerin kapı hatları görünür.
+4. Kapıdan geçmek için kapının içinde hız ≤ 8. Atlama ücretsiz ve yakıtsız (yakıt, karar 69, sonra).
+5. Hızlı atlama yalnız gittiğin sistemler üzerinden; yol boyunca korsan yok, sadece zaman geçer.
+6. Gemi kaybında: o sistemde istasyon varsa en yakını (karar 328), yoksa son kenetlendiğin istasyon.
+7. Uzak sistemlerde yalnız istasyon stokları akar (saniyede bir özet adım). NPC trafiği ve korsan yok.
+8. Dilim (sürüm 1) kayıtları açılmaz; yeni oyun başlar ve uyarı çıkar.
+9. Yıldız türü haritada şekilden de okunur: sarı daire, turuncu karo, kırmızı üçgen, beyaz kare, mavi altıgen.
+
+### Bulutta görülen
+
+Otomatik pilotla: başlangıçtan kapıya uçtu, iki keşfedilmemiş sisteme atladı, haritayı açtı, hızlı atlamayla eve döndü, ekonomi katmanı göründü. Kayıt: `indirmeler/galaksi-denemesi.gif`. Elle oynanış hissi görülmedi.

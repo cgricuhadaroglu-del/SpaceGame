@@ -79,7 +79,7 @@ PART_ARMOR_PLATE,Armor plate,Zırh plakası
 PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
 PART_CARGO_BAY,Cargo bay,Kargo bölmesi
 PART_MINING_LASER,Mining laser,Madencilik lazeri
-HUD_HELP_ECONOMY,"Hold F: mine nearby rock | stop at a station ring, then T: trade, B: workshop","F basılı: yakındaki taşı kaz | istasyon halkasında dur, sonra T: ticaret, B: atölye"
+HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | kapının içinde yavaşla: J atla"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
 HUD_RESPAWN,New ship at the nearest station in {0} s,{0} sn içinde en yakın istasyonda yeni gemi
@@ -142,3 +142,48 @@ TOAST_LOADED,Continuing from your last save (Esc: menu),Son kayıttan devam edil
 TOAST_LOADED_AT,Loaded: {0},Yüklendi: {0}
 TOAST_AUTOSAVED,"Docked, game saved","Kenetlendin, oyun kaydedildi"
 TOAST_NEW_GAME,New game,Yeni oyun
+HUD_SYSTEM,System,Sistem
+HUD_GATE_PROMPT,Gate to {0}: J jump | M map (fast jump),{0} kapısı: J atla | M harita (hızlı atlama)
+HUD_GATE_SLOW,Slow down to use the gate,Kapıyı kullanmak için yavaşla
+TOAST_ARRIVED,{0} ({1}),{0} ({1})
+JUMP_SKIP,Space / Esc: skip,Boşluk / Esc: geç
+FACTION_REPUBLIC_A,Azure Union,Mavi Birlik
+FACTION_REPUBLIC_B,Amber Republic,Kehribar Cumhuriyeti
+FACTION_PIRATES,Pirates,Korsanlar
+FACTION_NONE,Unclaimed,Sahipsiz
+STATION_ARCH_MINING,{0} Mining Post,{0} Maden Karakolu
+STATION_ARCH_FORGE,{0} Forge,{0} Dökümhanesi
+STATION_ARCH_FARM,{0} Farm Station,{0} Tarım İstasyonu
+STATION_ARCH_TRADE,{0} Trade Hub,{0} Ticaret Merkezi
+STATION_ARCH_FRONTIER,{0} Frontier Stop,{0} Sınır Durağı
+MAP_TITLE,Galaxy,Galaksi
+MAP_MODE_POLITICS,Politics,Siyaset
+MAP_MODE_ECONOMY,Economy,Ekonomi
+MAP_CLOSE,Close (M),Kapat (M)
+MAP_UNKNOWN,Unexplored system,Keşfedilmemiş sistem
+MAP_HINT_PIRATE,"Scrambled pirate chatter on the radio. Rich rocks are rumoured, and so is trouble.","Telsizde karışık korsan konuşmaları. Zengin taşlar olduğu söyleniyor, belası da."
+MAP_HINT_REPUBLIC,Regular patrol beacons. Probably a settled system.,Düzenli devriye sinyalleri. Büyük ihtimalle yerleşik bir sistem.
+MAP_HINT_NONE,"Sparse traffic, faint signals. Few people go there.","Seyrek trafik, zayıf sinyaller. Oraya pek giden yok."
+MAP_OWNER,Owner,Sahibi
+MAP_DANGER,Danger,Tehlike
+MAP_DANGER_0,low,düşük
+MAP_DANGER_1,medium,orta
+MAP_DANGER_2,high,yüksek
+MAP_PLANETS,Planets and moons,Gezegen ve ay
+MAP_FIELDS,Asteroid fields,Asteroit alanı
+MAP_YES,yes,var
+MAP_NO,no,yok
+MAP_STATIONS,Stations,İstasyonlar
+MAP_TRAVEL,Fast jump,Hızlı atla
+MAP_YOU_ARE_HERE,You are here.,Buradasın.
+MAP_YOU,YOU,SEN
+MAP_TRAVEL_UNVISITED,Fast jump only goes to systems you have visited.,Hızlı atlama yalnız gittiğin sistemlere yapılır.
+MAP_TRAVEL_NO_PATH,No route through visited systems.,Gittiğin sistemler üzerinden yol yok.
+MAP_TRAVEL_NEED_GATE,{0} jumps away. Stop inside a gate to fast jump.,{0} atlama uzakta. Hızlı atlama için bir kapının içinde dur.
+MAP_TRAVEL_COST,"{0} jumps, about {1:0} s of game time.","{0} atlama, oyun zamanından yaklaşık {1:0} sn."
+MAP_KIND_MINING,Mining post,Maden karakolu
+MAP_KIND_FORGE,Forge,Dökümhane
+MAP_KIND_FARM,Farm,Tarım
+MAP_KIND_TRADE,Trade hub,Ticaret merkezi
+MAP_KIND_FRONTIER,Frontier stop,Sınır durağı
+MAP_HELP,Click a system for details | M / Esc: close,Ayrıntı için sisteme tıkla | M / Esc: kapat

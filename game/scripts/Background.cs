@@ -3,7 +3,7 @@ using Godot;
 namespace Uzay.Game;
 
 /// <summary>
-/// Paralaks arka plan (karar 421 yer tutucusu): 3 yıldız katmanı + uzak bir gezegen.
+/// Paralaks arka plan (karar 421 yer tutucusu): 3 yıldız katmanı (gezegenler artık sistemin kendisinde çiziliyor).
 /// Ekran uzayında çizilir (CanvasLayer içinde); kamera konumuna göre kaydırılır.
 /// </summary>
 public partial class Background : Node2D
@@ -51,12 +51,6 @@ public partial class Background : Node2D
     public override void _Draw()
     {
         var screen = GetViewportRect().Size;
-
-        // Uzak gezegen (en yavaş katman)
-        var planetPos = screen * 0.75f - CameraPosition * 0.02f;
-        DrawCircle(planetPos, 180f, new Color(0.16f, 0.2f, 0.32f));
-        DrawCircle(planetPos + new Vector2(-30, -30), 150f, new Color(0.22f, 0.3f, 0.45f));
-        DrawArc(planetPos, 186f, 0, Mathf.Tau, 96, new Color(0.5f, 0.7f, 1f, 0.25f), 6f, true);
 
         foreach (var layer in _layers)
         {

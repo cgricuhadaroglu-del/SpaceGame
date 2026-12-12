@@ -1,0 +1,370 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.Data;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Galaksi haritası (karar 387, 388, 226, 327, 336): stilize sistem simgeleri, kapı hatları,
+/// sahip bölgeleri, keşif sisi; siyaset ve ekonomi katmanı. Bir kapıdayken keşfedilmiş sisteme hızlı atlama.
+/// </summary>
+public partial class GalaxyMap : CanvasLayer
+{
+    public enum Mode { Politics, Economy }
+
+    private Simulation _sim = null!;
+    private Control _canvas = null!;
+    private PanelContainer _info = null!;
+    private Label _infoTitle = null!;
+    private Label _infoBody = null!;
+    private Button _travel = null!;
+    private Label _travelNote = null!;
+    private Button _modePolitics = null!, _modeEconomy = null!;
+    private int _hover = -1, _selected = -1;
+    private Mode _mode = Mode.Politics;
+    private Rect2 _area;
+    private Vector2 _min, _max;
+
+    public event Action<int>? FastTravelRequested;
+    public event Action? Closed;
+    public bool IsOpen => _canvas.Visible;
+
+    private static readonly Dictionary<string, Color> KindColors = new()
+    {
+        ["mining"] = new Color("#c98a4a"), ["forge"] = new Color("#b0b6c0"), ["farm"] = new Color("#7cbf4a"),
+        ["trade"] = new Color("#e0c050"), ["frontier"] = new Color("#6fd3e0"), [""] = new Color("#e8e0d0"),
+    };
+
+    public override void _Ready()
+    {
+        Layer = 25;
+        _canvas = new Control { AnchorRight = 1, AnchorBottom = 1, Visible = false, MouseFilter = Control.MouseFilterEnum.Stop };
+        _canvas.Draw += DrawMap;
+        _canvas.GuiInput += OnInput;
+        AddChild(_canvas);
+
+        var top = new HBoxContainer { OffsetLeft = 24, OffsetTop = 18 };
+        top.AddThemeConstantOverride("separation", 10);
+        _canvas.AddChild(top);
+        var title = new Label { Text = Tr("MAP_TITLE") };
+        title.AddThemeFontSizeOverride("font_size", 28);
+        title.AddThemeColorOverride("font_color", new Color(1f, 0.92f, 0.8f));
+        top.AddChild(title);
+        _modePolitics = new Button { Text = Tr("MAP_MODE_POLITICS"), ToggleMode = true, ButtonPressed = true };
+        _modeEconomy = new Button { Text = Tr("MAP_MODE_ECONOMY"), ToggleMode = true };
+        _modePolitics.Pressed += () => SetMode(Mode.Politics);
+        _modeEconomy.Pressed += () => SetMode(Mode.Economy);
+        top.AddChild(_modePolitics);
+        top.AddChild(_modeEconomy);
+        var close = new Button { Text = Tr("MAP_CLOSE") };
+        close.Pressed += Close;
+        top.AddChild(close);
+
+        _info = new PanelContainer
+        {
+            AnchorLeft = 1, AnchorRight = 1, OffsetLeft = -380, OffsetRight = -20, OffsetTop = 70, OffsetBottom = 560,
+        };
+        Paper.Apply(_info);
+        _canvas.AddChild(_info);
+        var box = new VBoxContainer();
+        box.AddThemeConstantOverride("separation", 8);
+        _info.AddChild(box);
+        _infoTitle = Paper.Title("", 24);
+        box.AddChild(_infoTitle);
+        _infoBody = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(320, 0) };
+        box.AddChild(_infoBody);
+        _travel = Paper.Button(Tr("MAP_TRAVEL"), () => { if (_selected >= 0) FastTravelRequested?.Invoke(_selected); });
+        box.AddChild(_travel);
+        _travelNote = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) };
+        box.AddChild(_travelNote);
+    }
+
+    private void SetMode(Mode m)
+    {
+        _mode = m;
+        _modePolitics.ButtonPressed = m == Mode.Politics;
+        _modeEconomy.ButtonPressed = m == Mode.Economy;
+        _canvas.QueueRedraw();
+    }
+
+    public void Open(Simulation sim)
+    {
+        _sim = sim;
+        _selected = sim.CurrentSystem.Id;
+        _canvas.Visible = true;
+        UpdateInfo();
+        _canvas.QueueRedraw();
+    }
+
+    public void Close()
+    {
+        if (!_canvas.Visible) return;
+        _canvas.Visible = false;
+        Closed?.Invoke();
+    }
+
+    public void ShowEconomy() => SetMode(Mode.Economy);
+
+    /// <summary>Otomatik deneme için: sistemi seç ve hızlı atlamayı iste.</summary>
+    public void SelectAndTravel(int system)
+    {
+        _selected = system;
+        UpdateInfo();
+        if (!_travel.Disabled) FastTravelRequested?.Invoke(system);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (IsOpen) _canvas.QueueRedraw(); // nabız animasyonu
+    }
+
+    // ------------------------------------------------------------------ yerleşim
+
+    private void Layout()
+    {
+        var size = _canvas.Size;
+        _area = new Rect2(60, 90, size.X - 60 - 420, size.Y - 90 - 60);
+        // bilinen sistemlere sığdır; çok az sistem bilinirken aşırı yakınlaşmasın diye en az galaksinin %45'i
+        var all = _sim.Galaxy.Systems.Select(s => s.MapPosition).ToList();
+        var known = _sim.Galaxy.Systems.Where(s => s.Known).Select(s => s.MapPosition).ToList();
+        if (known.Count == 0) known = all;
+        float fullSpan = Mathf.Max(all.Max(p => p.X) - all.Min(p => p.X), all.Max(p => p.Y) - all.Min(p => p.Y));
+        var kmin = new Vector2(known.Min(p => p.X), known.Min(p => p.Y));
+        var kmax = new Vector2(known.Max(p => p.X), known.Max(p => p.Y));
+        var center = (kmin + kmax) / 2;
+        var half = (kmax - kmin) / 2 * 1.15f;
+        float minHalf = fullSpan * 0.45f / 2;
+        half = new Vector2(Mathf.Max(half.X, minHalf), Mathf.Max(half.Y, minHalf));
+        _min = center - half;
+        _max = center + half;
+    }
+
+    private Vector2 ToScreen(System.Numerics.Vector2 p)
+    {
+        var span = _max - _min;
+        float scale = Mathf.Min(_area.Size.X / Mathf.Max(span.X, 1), _area.Size.Y / Mathf.Max(span.Y, 1));
+        var used = span * scale;
+        var origin = _area.Position + (_area.Size - used) / 2;
+        return origin + (new Vector2(p.X, p.Y) - _min) * scale;
+    }
+
+    private int SystemAt(Vector2 screen)
+    {
+        int best = -1;
+        float bestD = 22;
+        foreach (var s in _sim.Galaxy.Systems)
+        {
+            if (!s.Known) continue;
+            float d = ToScreen(s.MapPosition).DistanceTo(screen);
+            if (d < bestD) { bestD = d; best = s.Id; }
+        }
+        return best;
+    }
+
+    private void OnInput(InputEvent e)
+    {
+        if (e is InputEventMouseMotion mm)
+        {
+            int h = SystemAt(mm.Position);
+            if (h != _hover) { _hover = h; _canvas.QueueRedraw(); }
+        }
+        else if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mb)
+        {
+            int h = SystemAt(mb.Position);
+            if (h >= 0) { _selected = h; UpdateInfo(); }
+        }
+    }
+
+    // ------------------------------------------------------------------ bilgi paneli
+
+    private string FactionName(string owner) => Tr(_sim.Galaxy.Faction(owner).NameKey);
+
+    private void UpdateInfo()
+    {
+        var g = _sim.Galaxy;
+        if (_selected < 0) { _info.Visible = false; return; }
+        _info.Visible = true;
+        var s = g[_selected];
+        if (!s.Visited)
+        {
+            _infoTitle.Text = Tr("MAP_UNKNOWN");
+            // belirsiz ipucu (karar 327): sahibin türüne göre sinyal
+            var kind = g.Faction(s.Owner).Kind;
+            _infoBody.Text = Tr(kind switch
+            {
+                FactionKind.Pirate => "MAP_HINT_PIRATE",
+                FactionKind.Republic => "MAP_HINT_REPUBLIC",
+                _ => "MAP_HINT_NONE",
+            });
+        }
+        else
+        {
+            _infoTitle.Text = s.Name;
+            var lines = new List<string>
+            {
+                $"{Tr("MAP_OWNER")}: {FactionName(s.Owner)}",
+                $"{Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + s.Danger)}",
+                $"{Tr("MAP_PLANETS")}: {s.Planets.Count}",
+                $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
+                "",
+                Tr("MAP_STATIONS") + ":",
+            };
+            if (s.Stations.Count == 0) lines.Add("  —");
+            lines.AddRange(s.Stations.Select(st => "  " + WorldDecor.StationName(st)));
+            _infoBody.Text = string.Join("\n", lines);
+        }
+
+        bool here = _selected == _sim.CurrentSystem.Id;
+        var path = s.Visited && !here ? g.Path(_sim.CurrentSystem.Id, _selected, onlyVisited: true) : null;
+        bool atGate = _sim.PlayerGate() is not null;
+        _travel.Visible = !here;
+        _travel.Disabled = path is null || !atGate;
+        _travelNote.Text = here ? Tr("MAP_YOU_ARE_HERE")
+            : !s.Visited ? Tr("MAP_TRAVEL_UNVISITED")
+            : path is null ? Tr("MAP_TRAVEL_NO_PATH")
+            : !atGate ? string.Format(Tr("MAP_TRAVEL_NEED_GATE"), path.Count)
+            : string.Format(Tr("MAP_TRAVEL_COST"), path.Count, path.Count * g.Def.HopSeconds);
+        _canvas.QueueRedraw();
+    }
+
+    // ------------------------------------------------------------------ çizim
+
+    private void DrawMap()
+    {
+        if (_sim is null) return;
+        Layout();
+        var g = _sim.Galaxy;
+        var size = _canvas.Size;
+        var font = ThemeDB.FallbackFont;
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        var ink = new Color(0.05f, 0.05f, 0.08f);
+
+        _canvas.DrawRect(new Rect2(Vector2.Zero, size), new Color(0.03f, 0.035f, 0.06f, 1f));
+        for (float x = 0; x < size.X; x += 64) _canvas.DrawLine(new Vector2(x, 0), new Vector2(x, size.Y), new Color(1, 1, 1, 0.025f));
+        for (float y = 0; y < size.Y; y += 64) _canvas.DrawLine(new Vector2(0, y), new Vector2(size.X, y), new Color(1, 1, 1, 0.025f));
+
+        // sahip bölgeleri (karar 388: renk + yumuşak bölge)
+        if (_mode == Mode.Politics)
+            foreach (var s in g.Systems.Where(s => s.Visited))
+            {
+                var f = g.Faction(s.Owner);
+                if (f.Kind == FactionKind.None) continue;
+                var c = Color.FromString(f.Color, Colors.Gray);
+                var p = ToScreen(s.MapPosition);
+                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 22 + k * 14, new Color(c, 0.05f));
+            }
+
+        // kapı hatları: ziyaret edilen sistemlerin kapıları bilinir
+        foreach (var s in g.Systems.Where(s => s.Visited))
+            foreach (var gate in s.Gates)
+            {
+                var o = g[gate.ToSystem];
+                if (o.Visited && o.Id < s.Id) continue; // iki kez çizme
+                var a = ToScreen(s.MapPosition);
+                var b = ToScreen(o.MapPosition);
+                if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
+                else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
+            }
+
+        foreach (var s in g.Systems.Where(s => s.Known))
+        {
+            var p = ToScreen(s.MapPosition);
+            bool hover = s.Id == _hover, sel = s.Id == _selected;
+            if (!s.Visited)
+            {
+                _canvas.DrawArc(p, 9, 0, Mathf.Tau, 24, new Color(0.7f, 0.7f, 0.75f, 0.6f), 2f, true);
+                DrawText(font, p + new Vector2(0, 5), "?", 16, new Color(0.8f, 0.8f, 0.85f, 0.8f));
+            }
+            else
+            {
+                var st = g.Def.StarTypes.FirstOrDefault(x => x.Id == s.StarType);
+                var sc = Color.FromString(st?.Color ?? "#ffd76a", Colors.Yellow);
+                var f = g.Faction(s.Owner);
+                var oc = Color.FromString(f.Color, Colors.Gray);
+                _canvas.DrawArc(p, 15, 0, Mathf.Tau, 32, f.Kind == FactionKind.None ? new Color(1, 1, 1, 0.25f) : oc, 3f, true);
+                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 8 + k * 3, new Color(sc, 0.06f));
+                DrawStarShape(p, s.StarType, 9, sc, ink);
+                DrawText(font, p + new Vector2(0, 34), s.Name, hover || sel ? 20 : 17, hover || sel ? new Color(1, 1, 0.9f) : new Color(0.95f, 0.9f, 0.8f, 0.85f));
+
+                if (_mode == Mode.Economy)
+                {
+                    float x0 = p.X - s.Stations.Count * 7 + 1;
+                    for (int i = 0; i < s.Stations.Count; i++)
+                    {
+                        var kc = KindColors.GetValueOrDefault(s.Stations[i].Def.Kind, KindColors[""]);
+                        var r = new Rect2(x0 + i * 14, p.Y - 34, 11, 11);
+                        _canvas.DrawRect(r, kc);
+                        _canvas.DrawRect(r, ink, false, 2f);
+                    }
+                    if (s.Asteroids.Any(a => a.Amount > 0))
+                        _canvas.DrawCircle(p + new Vector2(20, 12), 5, new Color("#a07850"));
+                }
+            }
+            if (sel) _canvas.DrawArc(p, 21, 0, Mathf.Tau, 32, new Color(1f, 1f, 0.8f, 0.9f), 2f, true);
+            if (s.Id == _sim.CurrentSystem.Id)
+            {
+                float pulse = 24 + Mathf.Sin(t * 4) * 3;
+                _canvas.DrawArc(p, pulse, 0, Mathf.Tau, 40, new Color(0.5f, 1f, 0.6f, 0.95f), 3f, true);
+                DrawText(font, p + new Vector2(0, -44), Tr("MAP_YOU"), 16, new Color(0.6f, 1f, 0.7f));
+            }
+        }
+
+        // lejant
+        var ly = size.Y - 40f;
+        if (_mode == Mode.Economy)
+        {
+            float lx = 60;
+            foreach (var kind in new[] { "mining", "forge", "farm", "trade", "frontier" })
+            {
+                _canvas.DrawRect(new Rect2(lx, ly - 11, 11, 11), KindColors[kind]);
+                string text = Tr("MAP_KIND_" + kind.ToUpperInvariant());
+                _canvas.DrawString(font, new Vector2(lx + 16, ly), text, HorizontalAlignment.Left, -1, 16, new Color(0.9f, 0.88f, 0.8f));
+                lx += 30 + font.GetStringSize(text, HorizontalAlignment.Left, -1, 16).X;
+            }
+        }
+        else
+        {
+            float lx = 60;
+            foreach (var f in g.Def.Factions)
+            {
+                var c = Color.FromString(f.Color, Colors.Gray);
+                _canvas.DrawArc(new Vector2(lx + 6, ly - 5), 6, 0, Mathf.Tau, 16, c, 3f, true);
+                string text = Tr(f.NameKey);
+                _canvas.DrawString(font, new Vector2(lx + 18, ly), text, HorizontalAlignment.Left, -1, 16, new Color(0.9f, 0.88f, 0.8f));
+                lx += 36 + font.GetStringSize(text, HorizontalAlignment.Left, -1, 16).X;
+            }
+        }
+        _canvas.DrawString(font, new Vector2(60, ly + 24), Tr("MAP_HELP"), HorizontalAlignment.Left, -1, 15, new Color(0.7f, 0.7f, 0.75f));
+    }
+
+    /// <summary>Yıldız türü şekille de okunur (renk körlüğü, karar 169/226).</summary>
+    private void DrawStarShape(Vector2 p, string type, float r, Color fill, Color ink)
+    {
+        Vector2[] poly = type switch
+        {
+            "orange" => Regular(p, r * 1.15f, 4, 0),
+            "red" => Regular(p, r * 1.2f, 3, -Mathf.Pi / 2),
+            "white" => Regular(p, r * 1.1f, 4, Mathf.Pi / 4),
+            "blue" => Regular(p, r * 1.1f, 6, 0),
+            _ => Regular(p, r, 24, 0),
+        };
+        _canvas.DrawColoredPolygon(poly, fill);
+        var closed = poly.Append(poly[0]).ToArray();
+        _canvas.DrawPolyline(closed, ink, 2.5f, true);
+    }
+
+    private static Vector2[] Regular(Vector2 c, float r, int n, float rot) =>
+        Enumerable.Range(0, n).Select(i => c + Vector2.FromAngle(rot + Mathf.Tau * i / n) * r).ToArray();
+
+    private void DrawText(Font font, Vector2 center, string text, int size, Color col)
+    {
+        var ts = font.GetStringSize(text, HorizontalAlignment.Left, -1, size);
+        var pos = center - new Vector2(ts.X / 2, 0);
+        _canvas.DrawStringOutline(font, pos, text, HorizontalAlignment.Left, -1, size, 5, new Color(0, 0, 0, 0.9f));
+        _canvas.DrawString(font, pos, text, HorizontalAlignment.Left, -1, size, col);
+    }
+}

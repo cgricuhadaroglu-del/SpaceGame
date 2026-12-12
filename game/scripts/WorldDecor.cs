@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using Uzay.Sim;
 using Uzay.Sim.World;
@@ -6,7 +7,8 @@ using Uzay.Sim.World;
 namespace Uzay.Game;
 
 /// <summary>
-/// Dünya zemini: soluk ızgara, asteroitler (madene göre renk, kazıldıkça küçülür) ve istasyonlar.
+/// Sistem zemini: soluk ızgara, yıldız ve gezegen yörüngeleri, kapılar (karar 435), asteroitler
+/// (madene göre renk, kazıldıkça küçülür) ve istasyonlar.
 /// Yer tutucu çizim (karar 440): gerçek asteroit/istasyon sanatı sonra; veriler Uzay.Sim'den.
 /// </summary>
 public partial class WorldDecor : Node2D
@@ -19,6 +21,10 @@ public partial class WorldDecor : Node2D
 
     /// <summary>Oyuncunun kenetlenebileceği istasyon (halkası parlar).</summary>
     public string? HighlightStation { get; set; }
+    /// <summary>Oyuncunun kullanabildiği kapı (halkası parlar).</summary>
+    public string? HighlightGate { get; set; }
+    /// <summary>Oyuncu gemisinin konumu (kapı aktif/pasif durumu için).</summary>
+    public System.Numerics.Vector2? PlayerPos { get; set; }
 
     public override void _Ready() => _font = ThemeDB.FallbackFont;
 
@@ -64,6 +70,9 @@ public partial class WorldDecor : Node2D
             DrawLine(new Vector2(-ext, v), new Vector2(ext, v), grid);
         }
         if (_sim is null) return;
+
+        DrawStarAndPlanets(_sim.CurrentSystem);
+        foreach (var gate in _sim.CurrentSystem.Gates) DrawGate(gate);
 
         var outline = new Color(0.08f, 0.07f, 0.08f);
         foreach (var a in _sim.Asteroids)
@@ -123,10 +132,91 @@ public partial class WorldDecor : Node2D
         DrawCircle(c, hub * 0.55f, warm.Lightened(0.2f));
         DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
 
-        string name = Tr(st.Def.NameKey);
+        string name = StationName(st);
         var size = _font.GetStringSize(name, HorizontalAlignment.Left, -1, 22);
         var pos = c + new Vector2(-size.X / 2, -r - 12);
         DrawStringOutline(_font, pos, name, HorizontalAlignment.Left, -1, 22, 6, Colors.Black);
         DrawString(_font, pos, name, HorizontalAlignment.Left, -1, 22, hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
+    }
+
+    public static string StationName(Station st) => string.Format(TranslationServer.Translate(st.Def.NameKey), st.Def.NameArg);
+
+    private Color Col(string hex, Color fallback) => Color.FromString(hex, fallback);
+
+    /// <summary>Yıldız (türüne göre renk, katmanlı parıltı; karar 269) ve gezegenler (karar 362-363, yer tutucu).</summary>
+    private void DrawStarAndPlanets(StarSystem sys)
+    {
+        var g = _sim!.Galaxy;
+        var starDef = g.Def.StarTypes.FirstOrDefault(t => t.Id == sys.StarType);
+        var sc = Col(starDef?.Color ?? "#ffd76a", new Color(1, 0.85f, 0.4f));
+        float sr = (starDef?.Size ?? 26) * U;
+        var c = Units.ToPixels(sys.StarPosition);
+        float t = (float)Time.GetTicksMsec() / 1000f;
+
+        foreach (var p in sys.Planets)
+        {
+            DrawArc(c, p.Orbit * U, 0, Mathf.Tau, 128, new Color(1, 1, 1, 0.05f), 2f, true);
+        }
+        for (int k = 6; k >= 1; k--)
+            DrawCircle(c, sr * (1 + k * 0.35f), new Color(sc, 0.035f));
+        DrawCircle(c, sr * 1.08f + Mathf.Sin(t * 1.3f) * 3f, new Color(sc.Lightened(0.2f), 0.5f));
+        DrawCircle(c, sr, sc);
+        DrawCircle(c, sr * 0.7f, sc.Lightened(0.45f));
+
+        foreach (var p in sys.Planets)
+        {
+            var pt = g.Def.PlanetTypes.FirstOrDefault(x => x.Id == p.Type);
+            var pc = Col(pt?.Color ?? "#888888", Colors.Gray);
+            var pos = c + Vector2.FromAngle(p.Angle) * p.Orbit * U;
+            float r = p.Size * U;
+            DrawCircle(pos, r, pc.Darkened(0.35f));
+            // yıldıza bakan yüz aydınlık
+            var toStar = (c - pos).Normalized();
+            DrawCircle(pos + toStar * r * 0.22f, r * 0.78f, pc);
+            DrawArc(pos, r, 0, Mathf.Tau, 48, new Color(0.08f, 0.07f, 0.08f), 3f, true);
+            if (p.Type == "gas")
+                DrawArc(pos, r * 1.45f, -0.4f, Mathf.Pi - 0.4f, 32, new Color(pc.Lightened(0.3f), 0.6f), 3f, true);
+        }
+    }
+
+    /// <summary>Kapı (karar 264, 435): sahip renginde dönen parçalı halka; oyuncu yakınsa aktif (parlak, hızlı).</summary>
+    private void DrawGate(Gate gate)
+    {
+        var g = _sim!.Galaxy;
+        var c = Units.ToPixels(gate.Position);
+        float r = g.Def.GateRadius * U;
+        var dest = g[gate.ToSystem];
+        var owner = g.Faction(_sim.CurrentSystem.Owner);
+        var col = Col(owner.Color, Colors.Gray);
+        bool near = PlayerPos is { } pp && System.Numerics.Vector2.Distance(pp, gate.Position) < 60f;
+        bool usable = HighlightGate == gate.Id;
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        float spin = t * (usable ? 2.4f : near ? 1.0f : 0.25f);
+        var ink = new Color(0.08f, 0.07f, 0.08f);
+
+        // iç alan
+        DrawCircle(c, r * 0.92f, new Color(usable ? new Color(0.5f, 0.95f, 1f) : col, usable ? 0.28f : near ? 0.14f : 0.06f));
+        // dış gövde halkası
+        DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, ink, r * 0.34f, true);
+        DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, new Color(0.45f, 0.43f, 0.42f), r * 0.24f, true);
+        // dönen parçalar (sahip rengi)
+        int seg = 8;
+        for (int i = 0; i < seg; i++)
+        {
+            float a0 = spin + Mathf.Tau * i / seg;
+            DrawArc(c, r * 1.15f, a0, a0 + Mathf.Tau / seg * 0.55f, 8, near || usable ? col.Lightened(0.25f) : col.Darkened(0.2f), r * 0.14f, true);
+        }
+        // ışık noktaları
+        for (int i = 0; i < 4; i++)
+        {
+            var lp = c + Vector2.FromAngle(-spin * 0.5f + i * Mathf.Pi / 2) * r * 1.42f;
+            DrawCircle(lp, r * 0.07f, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.85f, 0.5f, near ? 1f : 0.5f));
+        }
+
+        string label = "→ " + (dest.Visited ? dest.Name : "?");
+        var size = _font.GetStringSize(label, HorizontalAlignment.Left, -1, 22);
+        var pos = c + new Vector2(-size.X / 2, -r * 1.6f - 10);
+        DrawStringOutline(_font, pos, label, HorizontalAlignment.Left, -1, 22, 6, Colors.Black);
+        DrawString(_font, pos, label, HorizontalAlignment.Left, -1, 22, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.92f, 0.8f));
     }
 }
