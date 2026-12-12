@@ -65,6 +65,11 @@
       "basePrice": 110,
       "color": "#b04ad0",
       "contraband": true
+    },
+    {
+      "id": "void_shard",
+      "basePrice": 240,
+      "color": "#5ac8b0"
     }
   ],
   "stations": [

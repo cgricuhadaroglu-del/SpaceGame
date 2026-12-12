@@ -36,7 +36,7 @@ public partial class GalaxyMap : CanvasLayer
     private static readonly Dictionary<string, Color> KindColors = new()
     {
         ["mining"] = new Color("#c98a4a"), ["forge"] = new Color("#b0b6c0"), ["farm"] = new Color("#7cbf4a"),
-        ["trade"] = new Color("#e0c050"), ["frontier"] = new Color("#6fd3e0"), ["refinery"] = new Color("#d8b46a"), ["factory"] = new Color("#5a87a8"), [""] = new Color("#e8e0d0"),
+        ["trade"] = new Color("#e0c050"), ["frontier"] = new Color("#6fd3e0"), ["refinery"] = new Color("#d8b46a"), ["factory"] = new Color("#5a87a8"), ["alien"] = new Color("#5ac8b0"), [""] = new Color("#e8e0d0"),
     };
 
     public override void _Ready()

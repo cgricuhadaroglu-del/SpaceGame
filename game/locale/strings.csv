@@ -499,3 +499,22 @@ FACTION_MINOR_LEAGUE,Free Port League,Serbest Liman Birliği
 FACTION_MINOR_GUILD,Deep Mining Guild,Derin Maden Loncası
 CODEX_FACTION_MINOR_LEAGUE_TEXT,"A handful of free ports that trade with everyone. They lean toward the Azure Union and dislike Amber tariffs. Helping them costs a little standing in Amber space.","Herkesle ticaret yapan birkaç serbest liman. Mavi Birlik'e yakın durur, Kehribar gümrüğünü sevmez. Onlara yardım, Kehribar tarafında itibarını biraz düşürür."
 CODEX_FACTION_MINOR_GUILD_TEXT,"Miners who hold a few rich systems. They sell ore to the Amber Republic and stay cool toward the Free Ports.","Birkaç zengin sistemi elinde tutan madenciler. Cevheri Kehribar Cumhuriyeti'ne satar, Serbest Limanlar'a soğuk durur."
+GOOD_VOID_SHARD,Void shard,Boşluk kırığı
+CODEX_GOOD_VOID_SHARD_TEXT,"Glassy splinters that bend light. Found only in one far system. The Orun pay well for them; nobody says why.","Işığı büken camsı kıymıklar. Yalnız uzak bir sistemde bulunur. Orunlar iyi öder; nedenini kimse söylemez."
+SPECIES_ORUN,Orun,Orun
+SPECIES_ASH,The Ash,Kül
+STATION_ARCH_ALIEN,{0} Orun Post,{0} Orun Durağı
+CODEX_STATION_ALIEN,Orun post,Orun durağı
+CODEX_STATION_ALIEN_TEXT,"A grown, shell-like outpost of the Orun. They trade water and parts for void shards, medicine and electronics.","Orunların büyütülmüş, kabuk gibi karakolu. Boşluk kırığı, ilaç ve elektronik karşılığında su ve parça verir."
+CODEX_SPECIES_ORUN_TEXT,"Long-limbed traders who speak in slow chimes. Patient and curious, they keep to one far system and buy void shards. They do not talk about the Ash.","Yavaş çan sesleriyle konuşan, uzun uzuvlu tüccarlar. Sabırlı ve meraklı; uzak bir sistemde durur, boşluk kırığı alırlar. Kül hakkında konuşmazlar."
+CODEX_SPECIES_ASH_TEXT,"Nobody has seen them. Crews who carry void shards report cold spots, whispers in the comms and grey dust on the hull. The Orun leave when the dust appears.","Kimse görmedi. Boşluk kırığı taşıyan tayfalar soğuk noktalar, telsizde fısıltılar ve gövdede gri toz anlatır. Toz görününce Orunlar gider."
+CODEX_SITE_RARE,Void field,Boşluk alanı
+CODEX_SITE_RARE_TEXT,"A belt of dark rock streaked with void shards, far from the republics. The only place they are found.","Cumhuriyetlerden uzak, boşluk kırığı damarlı koyu kayalardan bir kuşak. Bulundukları tek yer."
+CODEX_CAT_SPECIES,Species,Türler
+SYSTEM_NAME_FMT,{0},{0}
+EVENT_SIGNAL_TITLE,Strange signal,Garip sinyal
+EVENT_SIGNAL_TEXT,"Your comms pick up slow, chiming tones through one of the gates here. They seem to come from {2}.","Telsizin buradaki kapılardan birinin ötesinden yavaş, çan gibi sesler alıyor. {2} yönünden geliyor gibi."
+EVENT_CONTACT_TITLE,First contact,İlk temas
+EVENT_CONTACT_TEXT,"A shell-like ship glides up and hails you in chimes. The Orun have a post in {0} and want {1}. They seem friendly.","Kabuk gibi bir gemi süzülerek yaklaşıyor ve çan sesleriyle selam veriyor. Orunların {0} sisteminde bir durağı var ve {1} istiyorlar. Dost görünüyorlar."
+EVENT_ASH_TITLE,Grey dust,Gri toz
+EVENT_ASH_TEXT,"Since the {1} came aboard, the crew hears whispers in the comms. Grey dust settles on the hull. Morale -{3:0}.","{1} gemiye gireli tayfa telsizde fısıltılar duyuyor. Gövdeye gri toz çöküyor. Moral -{3:0}."

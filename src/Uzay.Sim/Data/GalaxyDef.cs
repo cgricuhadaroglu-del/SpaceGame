@@ -16,6 +16,11 @@ public sealed record GalaxyDef
     public int MaxGates { get; init; } = 4;
     /// <summary>Cumhuriyetler arası başlangıç ilişkisi (-100..100). Biriyle itibar kazanmak düşmanında itibar kaybettirir.</summary>
     public List<RelationDef> Relations { get; init; } = new();
+    /// <summary>Uzaylı türleri (GDD MVP: 1 ortak, 1 gizem/tehdit).</summary>
+    public List<SpeciesDef> Species { get; init; } = new();
+    /// <summary>Nadir kaynak bölgesi: uzaylı karakolunun arketipi ve alan türü (normal üretimde seçilmez).</summary>
+    public string RareArchetype { get; init; } = "";
+    public string RareField { get; init; } = "";
     /// <summary>Ağaç dışı ek kapı hattı olasılığı (döngüler, alternatif rotalar).</summary>
     public float ExtraGateChance { get; init; } = 0.45f;
 
@@ -89,4 +94,14 @@ public sealed record RelationDef
     public required string A { get; init; }
     public required string B { get; init; }
     public float Value { get; init; }
+}
+
+public enum SpeciesKind { Partner, Mystery }
+
+public sealed record SpeciesDef
+{
+    public required string Id { get; init; }
+    public string NameKey { get; init; } = "";
+    public SpeciesKind Kind { get; init; }
+    public string Color { get; init; } = "#888888";
 }

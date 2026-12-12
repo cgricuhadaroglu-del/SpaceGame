@@ -21,7 +21,7 @@ public partial class EventCard : CanvasLayer
         _panel = new PanelContainer
         {
             AnchorLeft = 1, AnchorRight = 1, AnchorTop = 1, AnchorBottom = 1,
-            OffsetLeft = -440, OffsetRight = -20, OffsetTop = -150, OffsetBottom = -20,
+            OffsetLeft = -440, OffsetRight = -20, OffsetTop = -20, OffsetBottom = -20, GrowVertical = Control.GrowDirection.Begin,
             Visible = false,
         };
         Paper.Apply(_panel);
@@ -48,6 +48,8 @@ public partial class EventCard : CanvasLayer
         "Tax" => "ui_credits",
         "Crackdown" => "ui_danger",
         "RichVein" => "goods_iron_ore",
+        "Contact" or "Ash" => "goods_void_shard",
+        "Signal" => "ui_map",
         _ => "ui_cargo",
     };
 

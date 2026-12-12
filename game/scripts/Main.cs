@@ -228,6 +228,13 @@ public partial class Main : Node2D
             _sim.Clock.Paused = true;
             _title.Open(_sim);
         }
+        if (OS.GetCmdlineUserArgs().Contains("--rare-demo") && Uzay.Sim.World.Species.RareSystem(_sim) is { } rz)
+        {
+            // bulutta görsel kontrol: nadir bölgeye, Orun durağının yanına
+            var alien = rz.Stations.FirstOrDefault(s => s.Def.Kind == "alien");
+            _sim.DebugEnterSystem(rz.Id, (alien?.Position ?? NVec.Zero) + new NVec(40, 20));
+            ResetViews();
+        }
         if (OS.GetCmdlineUserArgs().Contains("--map-demo")) OpenMap(); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))

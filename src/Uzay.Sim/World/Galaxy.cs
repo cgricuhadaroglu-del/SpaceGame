@@ -29,6 +29,8 @@ public sealed class StarSystem
     public Vector2 NestPosition { get; set; }
     public bool NestDestroyed { get; set; }
     public bool NestAlive => HasNest && !NestDestroyed;
+    /// <summary>Nadir kaynak bölgesi: uzaylı karakolu ve boşluk kırığı alanı.</summary>
+    public bool RareZone { get; set; }
     public List<Planet> Planets { get; } = new();
     public List<Gate> Gates { get; } = new();
     public List<Station> Stations { get; } = new();

@@ -86,6 +86,7 @@ public static class GalaxyGenerator
         }
         galaxy.StartSystem = startSystem;
         PlaceNests(galaxy, seed);
+        PlaceRareZone(galaxy, adj, seed);
         return galaxy;
     }
 
@@ -361,6 +362,40 @@ public static class GalaxyGenerator
         float x = (float)rng.NextDouble() * total;
         foreach (var it in items) { x -= weight(it); if (x < 0) return it; }
         return items[^1];
+    }
+
+    /// <summary>
+    /// Nadir bölge (GDD MVP): başlangıca en uzak, korsan olmayan sistem. Uzaylı karakolu + boşluk kırığı alanı.
+    /// Ayrı rastgele akış: galaksinin geri kalanı aynı kalır.
+    /// </summary>
+    private static void PlaceRareZone(Galaxy galaxy, List<int>[] adj, int seed)
+    {
+        var def = galaxy.Def;
+        var arch = def.Archetypes.FirstOrDefault(a => a.Id == def.RareArchetype);
+        var fieldType = def.FieldTypes.FirstOrDefault(f => f.Id == def.RareField);
+        if (arch is null || fieldType is null || galaxy.Systems.Count < 4) return;
+        var d = Bfs(adj, galaxy.StartSystem);
+        // tercihen sahipsiz sınır sistemi (başlangıçtan en az 2 kapı), yoksa korsan olmayan en uzak sistem
+        var cands = galaxy.Systems.Where(s => galaxy.Faction(s.Owner).Kind != FactionKind.Pirate && s.Id != galaxy.StartSystem).ToList();
+        var free = cands.Where(s => galaxy.Faction(s.Owner).Kind == FactionKind.None && d[s.Id] >= 2).ToList();
+        var sys = (free.Count > 0 ? free : cands).OrderByDescending(s => d[s.Id]).ThenBy(s => s.Id).FirstOrDefault();
+        if (sys is null) return;
+        var rng = new Random(unchecked(seed * 17 + 4049));
+        sys.RareZone = true;
+        if (TryPlace(rng, sys, 80, 170, p => sys.Stations.All(s => Vector2.Distance(s.Position, p) > 70) && sys.Gates.All(g => Vector2.Distance(g.Position, p) > 60), out var pos))
+            sys.Stations.Add(new Station(new StationDef
+            {
+                Id = $"s{sys.Id}_alien", NameKey = arch.NameKey, NameArg = sys.Name, Kind = arch.Id,
+                X = MathF.Round(pos.X), Y = MathF.Round(pos.Y), Radius = arch.Radius,
+                Market = arch.Market.ToList(), SellsParts = arch.SellsParts.ToList(), Recipes = arch.Recipes,
+            }));
+        int nextId = galaxy.Systems.SelectMany(s => s.Asteroids).Select(a => a.Id).DefaultIfEmpty(0).Max() + 1;
+        if (TryPlace(rng, sys, 110, 220, p => sys.Stations.All(s => Vector2.Distance(s.Position, p) > 60) && sys.Gates.All(g => Vector2.Distance(g.Position, p) > 60), out var fp))
+            FillField(sys.Asteroids, new AsteroidFieldDef
+            {
+                X = fp.X, Y = fp.Y, Radius = 30, Count = 18,
+                Goods = fieldType.Goods, MinAmount = fieldType.MinAmount, MaxAmount = fieldType.MaxAmount,
+            }, rng, ref nextId);
     }
 
     /// <summary>

@@ -601,6 +601,44 @@
           "seconds": 10
         }
       ]
+    },
+    {
+      "id": "alien",
+      "nameKey": "STATION_ARCH_ALIEN",
+      "weight": 0,
+      "radius": 14,
+      "owners": [],
+      "market": [
+        {
+          "good": "void_shard",
+          "stock": 2,
+          "target": 30,
+          "rate": -2
+        },
+        {
+          "good": "medicine",
+          "stock": 10,
+          "target": 40,
+          "rate": -2
+        },
+        {
+          "good": "electronics",
+          "stock": 10,
+          "target": 40,
+          "rate": -1.5
+        },
+        {
+          "good": "water",
+          "stock": 60,
+          "target": 40,
+          "rate": 3
+        }
+      ],
+      "sellsParts": [
+        "armor_reactive",
+        "shield_generator",
+        "missile_rack"
+      ]
     }
   ],
   "fieldTypes": [
@@ -665,6 +703,22 @@
         {
           "good": "gas",
           "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "void_field",
+      "weight": 0,
+      "minAmount": 4,
+      "maxAmount": 12,
+      "goods": [
+        {
+          "good": "void_shard",
+          "weight": 0.6
+        },
+        {
+          "good": "crystal",
+          "weight": 0.4
         }
       ]
     }
@@ -756,5 +810,21 @@
       "b": "minor_guild",
       "value": -10
     }
-  ]
+  ],
+  "species": [
+    {
+      "id": "orun",
+      "nameKey": "SPECIES_ORUN",
+      "kind": "Partner",
+      "color": "#5ac8b0"
+    },
+    {
+      "id": "ash",
+      "nameKey": "SPECIES_ASH",
+      "kind": "Mystery",
+      "color": "#c05a8a"
+    }
+  ],
+  "rareArchetype": "alien",
+  "rareField": "void_field"
 }

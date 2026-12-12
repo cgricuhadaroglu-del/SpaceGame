@@ -17,7 +17,7 @@ public partial class TipCard : CanvasLayer
         Layer = 6;
         _panel = new PanelContainer
         {
-            AnchorTop = 1, AnchorBottom = 1, OffsetLeft = 20, OffsetRight = 420, OffsetTop = -130, OffsetBottom = -20, Visible = false,
+            AnchorTop = 1, AnchorBottom = 1, OffsetLeft = 20, OffsetRight = 420, OffsetTop = -20, OffsetBottom = -20, GrowVertical = Control.GrowDirection.Begin, Visible = false,
         };
         Paper.Apply(_panel);
         AddChild(_panel);

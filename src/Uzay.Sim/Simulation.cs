@@ -90,6 +90,10 @@ public sealed class Simulation
     public float CrackdownTimer { get; set; }
     /// <summary>Toplam satılan mal (rehberli görev ve kariyer özeti için).</summary>
     public int GoodsSold { get; set; }
+    /// <summary>Uzaylı olayları (World/Species.cs), birer kez.</summary>
+    public bool ContactMade { get; set; }
+    public bool SignalHeard { get; set; }
+    public bool AshSeen { get; set; }
     /// <summary>Rehberli açılış görevi adımı (karar 400). -1 = kapalı/bitti.</summary>
     public int TutorialStep { get; set; } = -1;
     /// <summary>Adım başındaki sayaç değerleri (ilerlemeyi ölçmek için).</summary>
@@ -148,7 +152,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -175,6 +179,7 @@ public sealed class Simulation
         _trafficTimer = 2f;
         _offers.Clear(); // sisteme her girişte istasyonlar yeni teklif hazırlar
         World.Codex.OnEnterSystem(this, CurrentSystem);
+        World.Species.OnEnterSystem(this);
         _prewarmTraffic = true;
     }
 
@@ -459,6 +464,7 @@ public sealed class Simulation
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);
         World.Tutorial.Step(this);
+        World.Species.Step(this);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);
