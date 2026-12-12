@@ -181,6 +181,14 @@ public partial class Main : Node2D
         }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--access-demo=")) is { } adm)
             Settings.AccessMode = int.Parse(adm.Split('=')[1]);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--goto-good=")) is { } gg)
+        {
+            // bulutta görsel kontrol: bu malın asteroidi olan ilk sisteme ışınlan
+            var good = gg.Split('=')[1];
+            var gs = _sim.Galaxy.Systems.FirstOrDefault(s => s.Asteroids.Any(r => r.Good == good));
+            var rock = gs?.Asteroids.First(r => r.Good == good);
+            if (gs is not null && rock is not null) { _sim.DebugEnterSystem(gs.Id, rock.Position + new NVec(30, 6)); ResetViews(); }
+        }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
         {

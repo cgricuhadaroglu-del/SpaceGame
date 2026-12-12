@@ -12,84 +12,684 @@
   "planetsMin": 3,
   "planetsMax": 8,
   "starTypes": [
-    { "id": "yellow", "color": "#ffd76a", "weight": 3, "size": 26 },
-    { "id": "orange", "color": "#ff9f4a", "weight": 3, "size": 24 },
-    { "id": "red", "color": "#ff6a5a", "weight": 2, "size": 18 },
-    { "id": "white", "color": "#e8f0ff", "weight": 1, "size": 30 },
-    { "id": "blue", "color": "#8ab8ff", "weight": 1, "size": 34 }
+    {
+      "id": "yellow",
+      "color": "#ffd76a",
+      "weight": 3,
+      "size": 26
+    },
+    {
+      "id": "orange",
+      "color": "#ff9f4a",
+      "weight": 3,
+      "size": 24
+    },
+    {
+      "id": "red",
+      "color": "#ff6a5a",
+      "weight": 2,
+      "size": 18
+    },
+    {
+      "id": "white",
+      "color": "#e8f0ff",
+      "weight": 1,
+      "size": 30
+    },
+    {
+      "id": "blue",
+      "color": "#8ab8ff",
+      "weight": 1,
+      "size": 34
+    }
   ],
   "planetTypes": [
-    { "id": "rock", "color": "#8a7f74", "weight": 3 },
-    { "id": "ice", "color": "#bfe3ff", "weight": 2 },
-    { "id": "gas", "color": "#d9a36a", "weight": 2 },
-    { "id": "ocean", "color": "#3f7ec9", "weight": 1 },
-    { "id": "lava", "color": "#d9583a", "weight": 1 },
-    { "id": "desert", "color": "#d8b46a", "weight": 2 }
+    {
+      "id": "rock",
+      "color": "#8a7f74",
+      "weight": 3
+    },
+    {
+      "id": "ice",
+      "color": "#bfe3ff",
+      "weight": 2
+    },
+    {
+      "id": "gas",
+      "color": "#d9a36a",
+      "weight": 2
+    },
+    {
+      "id": "ocean",
+      "color": "#3f7ec9",
+      "weight": 1
+    },
+    {
+      "id": "lava",
+      "color": "#d9583a",
+      "weight": 1
+    },
+    {
+      "id": "desert",
+      "color": "#d8b46a",
+      "weight": 2
+    }
   ],
   "factions": [
-    { "id": "republic_a", "nameKey": "FACTION_REPUBLIC_A", "color": "#4a90d9", "kind": "Republic", "artStyle": "mavi" },
-    { "id": "republic_b", "nameKey": "FACTION_REPUBLIC_B", "color": "#e0a23a", "kind": "Republic", "artStyle": "kehribar" },
-    { "id": "pirates", "nameKey": "FACTION_PIRATES", "color": "#c0392b", "kind": "Pirate", "artStyle": "korsan" },
-    { "id": "none", "nameKey": "FACTION_NONE", "color": "#8a8a8a", "kind": "None" }
+    {
+      "id": "republic_a",
+      "nameKey": "FACTION_REPUBLIC_A",
+      "color": "#4a90d9",
+      "kind": "Republic",
+      "artStyle": "mavi"
+    },
+    {
+      "id": "republic_b",
+      "nameKey": "FACTION_REPUBLIC_B",
+      "color": "#e0a23a",
+      "kind": "Republic",
+      "artStyle": "kehribar"
+    },
+    {
+      "id": "pirates",
+      "nameKey": "FACTION_PIRATES",
+      "color": "#c0392b",
+      "kind": "Pirate",
+      "artStyle": "korsan"
+    },
+    {
+      "id": "none",
+      "nameKey": "FACTION_NONE",
+      "color": "#8a8a8a",
+      "kind": "None"
+    }
   ],
   "archetypes": [
     {
-      "id": "mining", "nameKey": "STATION_ARCH_MINING", "weight": 3, "radius": 12, "owners": ["Republic", "None"],
-      "market": [
-        { "good": "iron_ore", "stock": 40, "target": 80, "rate": -6 },
-        { "good": "food", "stock": 120, "target": 80, "rate": 6 }
+      "id": "mining",
+      "nameKey": "STATION_ARCH_MINING",
+      "weight": 3,
+      "radius": 12,
+      "owners": [
+        "Republic",
+        "None"
       ],
-      "sellsParts": ["mining_laser", "cargo_bay", "engine_small", "armor_plate"]
+      "market": [
+        {
+          "good": "iron_ore",
+          "stock": 40,
+          "target": 80,
+          "rate": -6
+        },
+        {
+          "good": "copper_ore",
+          "stock": 30,
+          "target": 60,
+          "rate": -4
+        },
+        {
+          "good": "ice",
+          "stock": 30,
+          "target": 60,
+          "rate": -3
+        },
+        {
+          "good": "food",
+          "stock": 120,
+          "target": 80,
+          "rate": 6
+        },
+        {
+          "good": "water",
+          "stock": 20,
+          "target": 60,
+          "rate": -4
+        },
+        {
+          "good": "fuel",
+          "stock": 15,
+          "target": 40,
+          "rate": -3
+        },
+        {
+          "good": "medicine",
+          "stock": 5,
+          "target": 20,
+          "rate": -1
+        }
+      ],
+      "sellsParts": [
+        "mining_laser",
+        "cargo_bay",
+        "engine_small",
+        "armor_plate"
+      ],
+      "recipes": []
     },
     {
-      "id": "forge", "nameKey": "STATION_ARCH_FORGE", "weight": 2, "radius": 14, "owners": ["Republic"],
-      "market": [
-        { "good": "iron_ore", "stock": 25, "target": 100, "rate": -10 },
-        { "good": "crystal", "stock": 25, "target": 40, "rate": -3 },
-        { "good": "food", "stock": 20, "target": 80, "rate": -6 },
-        { "good": "alloy", "stock": 90, "target": 40, "rate": 6 }
+      "id": "forge",
+      "nameKey": "STATION_ARCH_FORGE",
+      "weight": 2,
+      "radius": 14,
+      "owners": [
+        "Republic"
       ],
-      "sellsParts": ["cannon", "laser", "armor_plate", "armor_plate_wide", "reactor_small", "engine_medium"]
+      "market": [
+        {
+          "good": "iron_ore",
+          "stock": 25,
+          "target": 100,
+          "rate": 0
+        },
+        {
+          "good": "crystal",
+          "stock": 25,
+          "target": 40,
+          "rate": -3
+        },
+        {
+          "good": "food",
+          "stock": 20,
+          "target": 80,
+          "rate": -6
+        },
+        {
+          "good": "alloy",
+          "stock": 60,
+          "target": 40,
+          "rate": 0
+        },
+        {
+          "good": "fuel",
+          "stock": 15,
+          "target": 40,
+          "rate": -2
+        }
+      ],
+      "sellsParts": [
+        "cannon",
+        "laser",
+        "armor_plate",
+        "armor_plate_wide",
+        "reactor_small",
+        "engine_medium"
+      ],
+      "recipes": [
+        {
+          "in": {
+            "iron_ore": 2
+          },
+          "out": {
+            "alloy": 1
+          },
+          "seconds": 4
+        }
+      ]
     },
     {
-      "id": "farm", "nameKey": "STATION_ARCH_FARM", "weight": 2, "radius": 12, "owners": ["Republic", "None"],
-      "market": [
-        { "good": "food", "stock": 200, "target": 80, "rate": 12 },
-        { "good": "alloy", "stock": 10, "target": 40, "rate": -3 }
+      "id": "farm",
+      "nameKey": "STATION_ARCH_FARM",
+      "weight": 2,
+      "radius": 12,
+      "owners": [
+        "Republic",
+        "None"
       ],
-      "sellsParts": ["bridge", "cargo_bay", "reactor_small"]
+      "market": [
+        {
+          "good": "water",
+          "stock": 30,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "food",
+          "stock": 120,
+          "target": 80,
+          "rate": 4
+        },
+        {
+          "good": "alloy",
+          "stock": 10,
+          "target": 40,
+          "rate": -3
+        },
+        {
+          "good": "crystal",
+          "stock": 10,
+          "target": 30,
+          "rate": 0
+        },
+        {
+          "good": "medicine",
+          "stock": 10,
+          "target": 30,
+          "rate": 0
+        }
+      ],
+      "sellsParts": [
+        "bridge",
+        "cargo_bay",
+        "reactor_small"
+      ],
+      "recipes": [
+        {
+          "in": {
+            "water": 1
+          },
+          "out": {
+            "food": 2
+          },
+          "seconds": 3
+        },
+        {
+          "in": {
+            "food": 2,
+            "crystal": 1
+          },
+          "out": {
+            "medicine": 1
+          },
+          "seconds": 12
+        }
+      ]
     },
     {
-      "id": "trade", "nameKey": "STATION_ARCH_TRADE", "weight": 1, "radius": 14, "owners": ["Republic"],
-      "market": [
-        { "good": "iron_ore", "stock": 80, "target": 80, "rate": 0 },
-        { "good": "crystal", "stock": 40, "target": 40, "rate": 0 },
-        { "good": "food", "stock": 80, "target": 80, "rate": 0 },
-        { "good": "alloy", "stock": 40, "target": 40, "rate": 0 }
+      "id": "trade",
+      "nameKey": "STATION_ARCH_TRADE",
+      "weight": 1,
+      "radius": 14,
+      "owners": [
+        "Republic"
       ],
-      "sellsParts": ["turret", "shield_generator", "laser", "engine_medium", "cargo_bay", "bridge"]
+      "market": [
+        {
+          "good": "iron_ore",
+          "stock": 80,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "crystal",
+          "stock": 40,
+          "target": 40,
+          "rate": 0
+        },
+        {
+          "good": "food",
+          "stock": 80,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "alloy",
+          "stock": 40,
+          "target": 40,
+          "rate": 0
+        },
+        {
+          "good": "water",
+          "stock": 50,
+          "target": 50,
+          "rate": 0
+        },
+        {
+          "good": "fuel",
+          "stock": 40,
+          "target": 40,
+          "rate": 0
+        },
+        {
+          "good": "electronics",
+          "stock": 20,
+          "target": 20,
+          "rate": 0
+        },
+        {
+          "good": "machinery",
+          "stock": 10,
+          "target": 10,
+          "rate": 0
+        },
+        {
+          "good": "medicine",
+          "stock": 20,
+          "target": 20,
+          "rate": 0
+        }
+      ],
+      "sellsParts": [
+        "turret",
+        "shield_generator",
+        "laser",
+        "engine_medium",
+        "cargo_bay",
+        "bridge"
+      ],
+      "recipes": []
     },
     {
-      "id": "frontier", "nameKey": "STATION_ARCH_FRONTIER", "weight": 2, "radius": 11, "owners": ["None"],
-      "market": [
-        { "good": "crystal", "stock": 10, "target": 60, "rate": -4 },
-        { "good": "food", "stock": 15, "target": 60, "rate": -5 },
-        { "good": "alloy", "stock": 10, "target": 30, "rate": -2 }
+      "id": "frontier",
+      "nameKey": "STATION_ARCH_FRONTIER",
+      "weight": 2,
+      "radius": 11,
+      "owners": [
+        "None"
       ],
-      "sellsParts": ["mining_laser", "armor_plate", "turret"]
+      "market": [
+        {
+          "good": "crystal",
+          "stock": 10,
+          "target": 60,
+          "rate": -4
+        },
+        {
+          "good": "food",
+          "stock": 15,
+          "target": 60,
+          "rate": -5
+        },
+        {
+          "good": "alloy",
+          "stock": 10,
+          "target": 30,
+          "rate": -2
+        },
+        {
+          "good": "fuel",
+          "stock": 10,
+          "target": 30,
+          "rate": -3
+        },
+        {
+          "good": "machinery",
+          "stock": 2,
+          "target": 10,
+          "rate": -1
+        },
+        {
+          "good": "medicine",
+          "stock": 4,
+          "target": 20,
+          "rate": -2
+        }
+      ],
+      "sellsParts": [
+        "mining_laser",
+        "armor_plate",
+        "turret"
+      ]
+    },
+    {
+      "id": "refinery",
+      "nameKey": "STATION_ARCH_REFINERY",
+      "weight": 2,
+      "radius": 13,
+      "owners": [
+        "Republic",
+        "None"
+      ],
+      "market": [
+        {
+          "good": "ice",
+          "stock": 30,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "gas",
+          "stock": 30,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "water",
+          "stock": 40,
+          "target": 60,
+          "rate": -2
+        },
+        {
+          "good": "fuel",
+          "stock": 40,
+          "target": 60,
+          "rate": -2
+        },
+        {
+          "good": "food",
+          "stock": 20,
+          "target": 60,
+          "rate": -4
+        }
+      ],
+      "sellsParts": [
+        "engine_small",
+        "reactor_small",
+        "cargo_bay"
+      ],
+      "recipes": [
+        {
+          "in": {
+            "ice": 1
+          },
+          "out": {
+            "water": 1
+          },
+          "seconds": 2
+        },
+        {
+          "in": {
+            "gas": 2
+          },
+          "out": {
+            "fuel": 1
+          },
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "nameKey": "STATION_ARCH_FACTORY",
+      "weight": 2,
+      "radius": 14,
+      "owners": [
+        "Republic"
+      ],
+      "market": [
+        {
+          "good": "copper_ore",
+          "stock": 20,
+          "target": 80,
+          "rate": 0
+        },
+        {
+          "good": "crystal",
+          "stock": 15,
+          "target": 50,
+          "rate": 0
+        },
+        {
+          "good": "alloy",
+          "stock": 15,
+          "target": 50,
+          "rate": 0
+        },
+        {
+          "good": "electronics",
+          "stock": 20,
+          "target": 30,
+          "rate": -1
+        },
+        {
+          "good": "machinery",
+          "stock": 10,
+          "target": 20,
+          "rate": -0.5
+        },
+        {
+          "good": "food",
+          "stock": 30,
+          "target": 80,
+          "rate": -5
+        },
+        {
+          "good": "fuel",
+          "stock": 15,
+          "target": 40,
+          "rate": -2
+        }
+      ],
+      "sellsParts": [
+        "turret",
+        "laser",
+        "shield_generator",
+        "reactor_small",
+        "bridge"
+      ],
+      "recipes": [
+        {
+          "in": {
+            "copper_ore": 2,
+            "crystal": 1
+          },
+          "out": {
+            "electronics": 1
+          },
+          "seconds": 6
+        },
+        {
+          "in": {
+            "alloy": 2,
+            "electronics": 1
+          },
+          "out": {
+            "machinery": 1
+          },
+          "seconds": 10
+        }
+      ]
     }
   ],
   "fieldTypes": [
-    { "id": "iron_belt", "weight": 3, "minAmount": 8, "maxAmount": 35,
-      "goods": [ { "good": "iron_ore", "weight": 0.85 }, { "good": "crystal", "weight": 0.15 } ] },
-    { "id": "crystal_cluster", "weight": 2, "minAmount": 10, "maxAmount": 40,
-      "goods": [ { "good": "iron_ore", "weight": 0.3 }, { "good": "crystal", "weight": 0.7 } ] }
+    {
+      "id": "iron_belt",
+      "weight": 3,
+      "minAmount": 8,
+      "maxAmount": 35,
+      "goods": [
+        {
+          "good": "iron_ore",
+          "weight": 0.65
+        },
+        {
+          "good": "copper_ore",
+          "weight": 0.25
+        },
+        {
+          "good": "crystal",
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "id": "crystal_cluster",
+      "weight": 2,
+      "minAmount": 10,
+      "maxAmount": 40,
+      "goods": [
+        {
+          "good": "iron_ore",
+          "weight": 0.3
+        },
+        {
+          "good": "crystal",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "ice_field",
+      "weight": 2,
+      "minAmount": 10,
+      "maxAmount": 40,
+      "goods": [
+        {
+          "good": "ice",
+          "weight": 0.8
+        },
+        {
+          "good": "copper_ore",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "id": "gas_cloud",
+      "weight": 2,
+      "minAmount": 15,
+      "maxAmount": 50,
+      "goods": [
+        {
+          "good": "gas",
+          "weight": 1.0
+        }
+      ]
+    }
   ],
   "danger": [
-    { "level": 0, "pirateInterval": 150, "maxPirates": 1 },
-    { "level": 1, "pirateInterval": 90, "maxPirates": 2 },
-    { "level": 2, "pirateInterval": 50, "maxPirates": 3 }
+    {
+      "level": 0,
+      "pirateInterval": 150,
+      "maxPirates": 1
+    },
+    {
+      "level": 1,
+      "pirateInterval": 90,
+      "maxPirates": 2
+    },
+    {
+      "level": 2,
+      "pirateInterval": 50,
+      "maxPirates": 3
+    }
   ],
-  "nameStarts": ["Ak", "Bel", "Cer", "Dor", "Elva", "Fen", "Gal", "Har", "Ira", "Kas", "Lun", "Mor", "Nes", "Or", "Pel", "Ras", "Sel", "Tor", "Ul", "Ves", "Yar", "Zen"],
-  "nameEnds": ["an", "ar", "eya", "is", "on", "ul", "ra", "et", "ia", "os", "um", "ek", "ir"]
+  "nameStarts": [
+    "Ak",
+    "Bel",
+    "Cer",
+    "Dor",
+    "Elva",
+    "Fen",
+    "Gal",
+    "Har",
+    "Ira",
+    "Kas",
+    "Lun",
+    "Mor",
+    "Nes",
+    "Or",
+    "Pel",
+    "Ras",
+    "Sel",
+    "Tor",
+    "Ul",
+    "Ves",
+    "Yar",
+    "Zen"
+  ],
+  "nameEnds": [
+    "an",
+    "ar",
+    "eya",
+    "is",
+    "on",
+    "ul",
+    "ra",
+    "et",
+    "ia",
+    "os",
+    "um",
+    "ek",
+    "ir"
+  ]
 }

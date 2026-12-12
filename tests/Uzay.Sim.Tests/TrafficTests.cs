@@ -64,7 +64,8 @@ public class TrafficTests
         for (int i = 0; i < 60 * 240 && sim.Ships.Contains(t); i++) sim.Update(1.0 / 60);
         Assert.DoesNotContain(t, sim.Ships);
         Assert.True(sim.TradeRunsCompleted >= 1);
-        if (run.Station is not null && run.Good is not null)
+        // tarifte girdi olan mal teslimden sonra işlenebilir (üretim zinciri), o zaman stok karşılaştırılmaz
+        if (run.Station is not null && run.Good is not null && !sim.FindStation(run.Station)!.Def.Recipes.Any(r => r.In.ContainsKey(run.Good)))
             Assert.True(sim.FindStation(run.Station)!.Entry(run.Good)!.Stock > before - 0.01f + run.Amount * 0.5f);
     }
 

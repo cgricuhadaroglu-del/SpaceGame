@@ -98,12 +98,37 @@ public static class Economy
     public static void StepStations(IEnumerable<Station> stations, float dt)
     {
         foreach (var st in stations)
+        {
             foreach (var m in st.Market)
             {
                 m.Stock += m.RatePerMinute * dt / 60f;
                 // stok sonsuza gitmesin: hedefin 0..4 katı
                 m.Stock = Math.Clamp(m.Stock, 0, m.Target * 4);
             }
+            foreach (var r in st.Def.Recipes) RunRecipe(st, r, dt);
+        }
+    }
+
+    /// <summary>Tarifi dt kadar çalıştır: girdiye ve çıktı deposuna göre kesirli tur.</summary>
+    public static float RunRecipe(Station st, RecipeDef r, float dt)
+    {
+        float cycles = dt / MathF.Max(0.1f, r.Seconds);
+        foreach (var (g, n) in r.In)
+        {
+            var m = st.Entry(g);
+            if (m is null || n <= 0) return 0;
+            cycles = MathF.Min(cycles, m.Stock / n);
+        }
+        foreach (var (g, n) in r.Out)
+        {
+            var m = st.Entry(g);
+            if (m is null || n <= 0) continue;
+            cycles = MathF.Min(cycles, MathF.Max(0, m.Target * 4 - m.Stock) / n);
+        }
+        if (cycles <= 0) return 0;
+        foreach (var (g, n) in r.In) st.Entry(g)!.Stock -= n * cycles;
+        foreach (var (g, n) in r.Out) if (st.Entry(g) is { } m) m.Stock += n * cycles;
+        return cycles;
     }
 }
 

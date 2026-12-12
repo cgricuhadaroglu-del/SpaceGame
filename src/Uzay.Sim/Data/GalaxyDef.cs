@@ -65,6 +65,7 @@ public sealed record StationArchetypeDef
     public List<FactionKind> Owners { get; init; } = new() { FactionKind.Republic, FactionKind.None };
     public List<MarketEntryDef> Market { get; init; } = new();
     public List<string> SellsParts { get; init; } = new();
+    public List<RecipeDef> Recipes { get; init; } = new();
 }
 
 public sealed record FieldArchetypeDef

@@ -371,3 +371,25 @@ KEY_LANGUAGE,Switch language,Dil değiştir
 KEY_CALL_PIRATE,Call a pirate (test),Korsan çağır (deneme)
 KEY_DEBUG_LINES,Debug lines,Hata ayıklama çizgileri
 KEY_SANDBOX,Sandbox,Kum havuzu
+GOOD_COPPER_ORE,Copper ore,Bakır cevheri
+GOOD_ICE,Ice,Buz
+GOOD_GAS,Gas,Gaz
+GOOD_WATER,Water,Su
+GOOD_FUEL,Fuel cells,Yakıt hücresi
+GOOD_ELECTRONICS,Electronics,Elektronik
+GOOD_MACHINERY,Machinery,Makine
+GOOD_MEDICINE,Medicine,İlaç
+"STATION_ARCH_REFINERY","{0} Refinery","{0} Rafinerisi"
+"STATION_ARCH_FACTORY","{0} Factory","{0} Fabrikası"
+CODEX_STATION_REFINERY,Refinery,Rafineri
+CODEX_STATION_REFINERY_TEXT,"Gas tanks around a flare stack. Melts ice into water and compresses gas into fuel cells. Buys ice and gas, sells water and fuel.","Alev bacası çevresinde gaz tankları. Buzu suya, gazı yakıt hücresine çevirir. Buz ve gaz alır, su ve yakıt satar."
+CODEX_STATION_FACTORY,Factory,Fabrika
+CODEX_STATION_FACTORY_TEXT,"Assembly halls on a conveyor cross. Copper and crystal become electronics; alloy and electronics become machinery.","Taşıyıcı bant çevresinde montaj salonları. Bakır ve kristalden elektronik, alaşım ve elektronikten makine yapar."
+CODEX_GOOD_COPPER_ORE_TEXT,Green-streaked ore from the iron belts. Factories need it for electronics.,Demir kuşaklarından yeşil damarlı cevher. Fabrikalar elektronik için ister.
+CODEX_GOOD_ICE_TEXT,Dirty ice from ice fields. Refineries melt it into water.,Buz alanlarından kirli buz. Rafineriler suya çevirir.
+CODEX_GOOD_GAS_TEXT,Collected from gas clouds with a mining laser. Refineries turn it into fuel.,Gaz bulutlarından kazı lazeriyle toplanır. Rafineriler yakıta çevirir.
+CODEX_GOOD_WATER_TEXT,Farm rings turn it into food. Mining crews drink a lot of it.,Tarım halkaları yiyeceğe çevirir. Maden ekipleri çok içer.
+CODEX_GOOD_FUEL_TEXT,Compressed gas cells. Outposts and forges burn them.,Sıkıştırılmış gaz hücreleri. Karakollar ve dökümhaneler yakar.
+CODEX_GOOD_ELECTRONICS_TEXT,Circuit boards from factories. Needed for machinery.,Fabrikalardan devre kartları. Makine için gerekir.
+CODEX_GOOD_MACHINERY_TEXT,The most valuable common good. Frontier outposts pay well for it.,En değerli sıradan mal. Sınır karakolları iyi para verir.
+CODEX_GOOD_MEDICINE_TEXT,Made on farm rings from food and crystal. Mining stations and outposts always need some.,Tarım halkalarında yiyecek ve kristalden yapılır. Maden istasyonları ve karakollar hep ister.

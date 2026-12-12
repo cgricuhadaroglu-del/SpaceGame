@@ -664,6 +664,36 @@ def station(kind):
         gloss(d, c - 14, c - 16, 14, 10)
         d.emit.append(circ(c, c, 20, '#d8f6ff', sw=0, extra='opacity="0.35"'))
         window_dots(d, c, 28, 10, col='#e8ffd0')
+    elif kind == 'refinery':
+        # rafineri: dört küresel gaz tankı, boru halkası, alev bacası
+        ring_segments(d, c, 70, 10, 10, metf, gap=.1)
+        for i in range(4):
+            a = i * math.tau / 4 + math.pi / 4
+            x, y = c + math.cos(a) * 66, c + math.sin(a) * 66
+            arm(d, c, a, 20, 50, 6, metf)
+            d.add(circ(x, y, 30, d.cel('#d8c49a', '#f4e6c4', '#9a8458'), sw=2.8))
+            d.add(line(x - 26, y, x + 26, y, st.p1, 3))
+            gloss(d, x - 10, y - 12, 10, 7)
+        d.add(circ(c, c, 26, hullf, sw=3))
+        d.add(rect(c - 6, c - 118, 12, 92, metf, sw=2))
+        d.emit.append(f'<ellipse cx="{c}" cy="{c - 120}" rx="10" ry="16" fill="{d.glow("#ffb04a", .8)}"/>')
+        d.emit.append(circ(c, c - 120, 5, '#fff0b0', sw=0))
+        window_dots(d, c, 18, 6)
+    elif kind == 'factory':
+        # fabrika: dikdörtgen bloklar, taşıyıcı bant, çatı ışıkları
+        blocks = [(c - 80, c - 60, 70, 50), (c + 10, c - 60, 70, 50), (c - 80, c + 10, 70, 50), (c + 10, c + 10, 70, 50)]
+        for (x, y, w, h) in blocks:
+            d.add(path(plate_d(x, y, w, h, st, 8), hullf, sw=2.6))
+            for k in range(3):
+                d.add(rect(x + 8 + k * 20, y + 8, 12, 8, d.cel(P['window'], '#e2f6ff', P['window_d']), sw=1.2))
+                d.emit.append(rect(x + 9 + k * 20, y + 9, 10, 6, '#d8f6ff', sw=0, extra='opacity="0.5"'))
+            d.add(rect(x + 6, y + h - 12, w - 12, 6, st.p1, sw=1.2))
+        d.add(rect(c - 10, c - 110, 20, 220, metf, sw=2.2))
+        for y in range(int(c - 104), int(c + 104), 12):
+            d.add(rect(c - 7, y, 14, 7, P['cargo'], sw=1))
+        d.add(rect(c - 110, c - 8, 220, 16, metf, sw=2.2))
+        d.add(circ(c, c, 16, d.cel(st.p1, st.p1l, st.p1d), sw=2.4))
+        d.emit.append(circ(c, c, 5, '#9fffb0', sw=0))
     else:  # frontier
         # küçük modüler karakol: çapraz modüller, anten, tek rıhtım
         d.add(rect(c - 72, c + 57, 144, 6, P['metal_d'], sw=1.8))
@@ -792,7 +822,11 @@ def icon_frame(d, col, dark):
 def icon(kind, name):
     d = Doc(96, 96)
     if kind == 'goods':
-        cols = {'iron_ore': ('#a0603a', '#6e3e22'), 'crystal': ('#8a62c8', '#5a3a8a'), 'food': ('#6f9a3a', '#4a6a22'), 'alloy': ('#5a87a8', '#355a75')}
+        cols = {'iron_ore': ('#a0603a', '#6e3e22'), 'crystal': ('#8a62c8', '#5a3a8a'), 'food': ('#6f9a3a', '#4a6a22'), 'alloy': ('#5a87a8', '#355a75'),
+                # karar 437: grup rengi — ham madde kahve/turuncu, işlenmiş mavi-gri, ileri ürün altın, yaşam yeşil
+                'copper_ore': ('#a0603a', '#6e3e22'), 'ice': ('#4a8ab0', '#2e5a78'), 'gas': ('#b08a3a', '#7a5e22'),
+                'water': ('#3a7ab0', '#22507a'), 'fuel': ('#5a87a8', '#355a75'), 'electronics': ('#c09a3a', '#86691f'),
+                'machinery': ('#c09a3a', '#86691f'), 'medicine': ('#6f9a3a', '#4a6a22')}
         icon_frame(d, *cols[name])
         if name == 'iron_ore':
             for (x, y, r) in [(40, 54, 18), (60, 44, 14), (54, 64, 11)]:
@@ -811,13 +845,51 @@ def icon(kind, name):
             d.add(path('M48,40 C40,26 30,24 26,26 C30,36 40,40 48,40 Z', '#9cc65a', sw=2.2))
             d.add(path('M48,40 C54,24 64,20 70,22 C66,34 56,40 48,40 Z', '#7ab040', sw=2.2))
             d.add(rect(34, 58, 28, 8, P['cream'], rx=2, sw=1.6))
+        elif name == 'copper_ore':
+            for (x, y, r) in [(42, 52, 17), (60, 60, 12), (58, 40, 10)]:
+                blob = [(x + math.cos(a) * r * (.85 + .2 * ((k * 3) % 3) / 2), y + math.sin(a) * r * (.85 + .2 * ((k * 5) % 3) / 2)) for k, a in enumerate([k * math.tau / 7 for k in range(7)])]
+                d.add(poly(blob, d.cel('#8a7f74', '#b0a496', '#5e554c'), sw=2.5))
+                d.add(circ(x - 2, y - 3, r * .3, '#e08a3a', sw=1.4)); d.add(circ(x + r * .3, y + 4, r * .2, '#4ab08a', sw=1.2))
+        elif name == 'ice':
+            p = [(30, 66), (34, 36), (48, 26), (64, 34), (68, 62), (52, 72)]
+            d.add(poly(p, d.cel('#cfe8f6', '#ffffff', '#8ab8d6'), sw=2.6))
+            d.add(line(40, 40, 46, 60, '#ffffff', 2, .8)); d.add(line(54, 34, 58, 52, '#ffffff', 1.6, .6))
+        elif name == 'gas':
+            for (x, y, r, c) in [(38, 56, 16, '#e8c070'), (56, 50, 18, '#f0d48a'), (48, 38, 13, '#ffe3a0')]:
+                d.add(circ(x, y, r, d.cel(c, '#fff4d0', '#b08a3a'), sw=2.2))
+            d.emit.append(circ(50, 48, 22, d.glow('#ffe0a0', .35), sw=0))
+        elif name == 'water':
+            d.add(rect(32, 34, 32, 40, d.cel('#9cc8e8', '#e0f2ff', '#4a8ab0'), rx=5, sw=2.5))
+            d.add(rect(40, 24, 16, 12, P['cream'], rx=2, sw=2))
+            d.add(path('M48,44 C42,54 42,60 48,62 C54,60 54,54 48,44 Z', '#3a7ab0', sw=1.8))
+        elif name == 'fuel':
+            d.add(rect(34, 28, 28, 46, d.cel('#d9583a', '#f08a6a', '#8a2e1a'), rx=4, sw=2.5))
+            d.add(rect(34, 40, 28, 10, '#f0d48a', sw=1.8))
+            d.add(rect(42, 20, 12, 9, '#7a8a96', rx=2, sw=1.8))
+            d.emit.append(rect(36, 42, 24, 6, d.glow('#ffd070', .5), sw=0))
+        elif name == 'electronics':
+            d.add(rect(26, 30, 44, 36, d.cel('#3a8a5a', '#5ab07a', '#22583a'), rx=3, sw=2.5))
+            d.add(rect(40, 40, 16, 16, '#2a2a2a', rx=1, sw=1.8))
+            for k in range(4):
+                d.add(line(30, 36 + k * 8, 40, 36 + k * 8, '#f0d48a', 1.6)); d.add(line(56, 36 + k * 8, 66, 36 + k * 8, '#f0d48a', 1.6))
+            d.emit.append(circ(48, 48, 4, d.glow('#9cffb0', .7), sw=0))
+        elif name == 'machinery':
+            pts = []
+            for k in range(16):
+                a = k * math.tau / 16; r = 26 if k % 2 == 0 else 20
+                pts.append((48 + math.cos(a) * r, 48 + math.sin(a) * r))
+            d.add(poly(pts, d.cel('#b8c4cc', '#e6eef2', '#7a8a96'), sw=2.5))
+            d.add(circ(48, 48, 8, '#5a87a8', sw=2.2))
+        elif name == 'medicine':
+            d.add(rect(28, 34, 40, 34, d.cel(P['cream'], '#ffffff', '#c8b898'), rx=4, sw=2.5))
+            d.add(rect(43, 39, 10, 24, '#d9583a', sw=1.6)); d.add(rect(36, 46, 24, 10, '#d9583a', sw=1.6))
         else:  # alloy
             for (x, y) in [(28, 56), (50, 56), (39, 40)]:
                 p = [(x, y), (x + 20, y), (x + 17, y - 12), (x + 3, y - 12)]
                 d.add(poly([(px, py + 8) for px, py in p], d.cel('#b8c4cc', '#e6eef2', '#7a8a96'), sw=2.4))
             d.add(line(34, 36, 54, 36, '#ffffff', 1.6, .7))
     elif kind == 'station':
-        cols = {'mining': '#8a62c8', 'forge': '#d9583a', 'farm': '#6f9a3a', 'trade': '#e0a23a', 'frontier': '#7a8a96', 'outpost': '#e0a23a'}
+        cols = {'mining': '#8a62c8', 'forge': '#d9583a', 'farm': '#6f9a3a', 'trade': '#e0a23a', 'frontier': '#7a8a96', 'outpost': '#e0a23a', 'refinery': '#d8b46a', 'factory': '#5a87a8'}
         col = cols[name]
         icon_frame(d, '#3a3430', '#241f1c')
         d.add(circ(48, 48, 22, 'none', sw=7, stroke=INK)); d.add(circ(48, 48, 22, 'none', sw=4, stroke=P['metal_l']))
@@ -887,8 +959,8 @@ def icon(kind, name):
             d.add(rect(45, 36, 6, 20, Ld, rx=2, sw=1.8)); d.add(circ(48, 63, 3.5, Ld, sw=1.8))
     return d
 
-ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy')] + \
-        [('station', s) for s in ('mining', 'forge', 'farm', 'trade', 'frontier')] + \
+ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy', 'copper_ore', 'ice', 'gas', 'water', 'fuel', 'electronics', 'machinery', 'medicine')] + \
+        [('station', s) for s in ('mining', 'forge', 'farm', 'trade', 'frontier', 'refinery', 'factory')] + \
         [('planet', p) for p in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert')] + \
         [('ui', u) for u in ('credits', 'cargo', 'shield', 'hull', 'power', 'map', 'workshop', 'trade', 'jump', 'danger')]
 
@@ -914,7 +986,7 @@ def main():
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
     write('hulls/hull_nest.svg', hull_nest()); n += 1
-    for k in ('trade', 'mining', 'forge', 'farm', 'frontier'):
+    for k in ('trade', 'mining', 'forge', 'farm', 'frontier', 'refinery', 'factory'):
         write(f'stations/station_{k}.svg', station(k)); n += 1
     for k in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert'):
         write(f'planets/planet_{k}.svg', planet(k)); n += 1

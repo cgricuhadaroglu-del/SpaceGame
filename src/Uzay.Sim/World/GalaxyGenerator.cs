@@ -285,6 +285,7 @@ public static class GalaxyGenerator
                 Radius = arch.Radius,
                 Market = arch.Market.Select(m => m with { Stock = MathF.Round(m.Stock * (0.7f + 0.6f * (float)rng.NextDouble())) }).ToList(),
                 SellsParts = arch.SellsParts.ToList(),
+                Recipes = arch.Recipes,
             }));
         }
     }

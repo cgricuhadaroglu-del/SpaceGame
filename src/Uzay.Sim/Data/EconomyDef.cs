@@ -71,6 +71,19 @@ public sealed record StationDef
     public float Radius { get; init; } = 10;
     public List<MarketEntryDef> Market { get; init; } = new();
     public List<string> SellsParts { get; init; } = new();
+    /// <summary>Üretim tarifleri (GDD MVP: 2-3 kısa zincir).</summary>
+    public List<RecipeDef> Recipes { get; init; } = new();
+}
+
+/// <summary>
+/// Üretim tarifi: Seconds saniyede bir kez In mallarını tüketip Out mallarını üretir.
+/// Girdi yetmezse ya da çıktı deposu (hedefin 4 katı) doluysa durur. Böylece zincirler taşımaya bağlıdır.
+/// </summary>
+public sealed record RecipeDef
+{
+    public Dictionary<string, float> In { get; init; } = new();
+    public Dictionary<string, float> Out { get; init; } = new();
+    public float Seconds { get; init; } = 10;
 }
 
 /// <param name="Good">Mal kimliği.</param>

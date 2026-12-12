@@ -140,7 +140,7 @@ public partial class CodexScreen : CanvasLayer
         foreach (var a in g.Archetypes)
             _cards.Add(new Card("station:" + a.Id, "station", Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}"), Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}_TEXT"),
                 () => ShipArt.World("stations", "station_" + a.Id)?.Lit.DiffuseTexture, null));
-        foreach (var good in new[] { "iron_ore", "crystal", "food", "alloy" })
+        foreach (var good in _sim.Economy.Goods.Select(x => x.Id))
             _cards.Add(new Card("good:" + good, "good", Tr("GOOD_" + good.ToUpperInvariant()), Tr($"CODEX_GOOD_{good.ToUpperInvariant()}_TEXT"),
                 () => ShipArt.Icon("goods_" + good), null));
         foreach (var part in _catalog.Parts.Values.OrderBy(p => p.Id))

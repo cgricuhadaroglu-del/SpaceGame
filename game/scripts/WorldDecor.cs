@@ -78,6 +78,7 @@ public partial class WorldDecor : Node2D
         foreach (var a in _sim.Asteroids)
         {
             if (a.Amount <= 0) continue;
+            if (a.Good == "gas") { DrawGasCloud(a); continue; }
             float k = 0.45f + 0.55f * Mathf.Sqrt(a.Amount / Mathf.Max(a.StartAmount, 0.01f));
             float r = a.Radius * U * k;
             var center = Units.ToPixels(a.Position);
@@ -97,6 +98,24 @@ public partial class WorldDecor : Node2D
 
         foreach (var st in _sim.Stations) DrawStation(st);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
+    }
+
+    /// <summary>Gaz bulutu (GDD MVP: 1 gaz bulutu): üst üste binen yarı saydam yuvarlaklar, yavaş nefes alır.</summary>
+    private void DrawGasCloud(Uzay.Sim.World.Asteroid a)
+    {
+        float k = 0.5f + 0.5f * Mathf.Sqrt(a.Amount / Mathf.Max(a.StartAmount, 0.01f));
+        float r = a.Radius * U * k * 1.3f;
+        var c = Units.ToPixels(a.Position);
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        var col = GoodColor(a.Good);
+        var unit = Shape(a);
+        for (int i = 0; i < unit.Length; i++)
+        {
+            float br = 1f + 0.06f * Mathf.Sin(t * 0.7f + i + a.Id);
+            DrawCircle(c + unit[i] * r * 0.75f, r * 0.62f * br, new Color(col, 0.10f));
+        }
+        DrawCircle(c, r * 0.7f, new Color(col.Lightened(0.2f), 0.14f));
+        DrawArc(c, r * 1.2f, 0, Mathf.Tau, 40, new Color(col, 0.12f), 2f, true);
     }
 
     /// <summary>Enkaz/ganimet (karar 326, 330): hurda parçaları + kargo ikonu + nabız halkası; oyuncu enkazı amber.</summary>
