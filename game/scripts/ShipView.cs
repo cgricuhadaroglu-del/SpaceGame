@@ -24,6 +24,8 @@ public partial class ShipView : Node2D
 
     public Ship? Ship { get; private set; }
     public bool IsPlayer { get; set; }
+    /// <summary>Filo gemisi: yeşil kesikli halka + görev harfi (karar 312).</summary>
+    public bool IsWingman { get; set; }
 
     public override void _Ready()
     {
@@ -70,6 +72,13 @@ public partial class ShipView : Node2D
         {
             float r = Mathf.Max(hull.Width, hull.Height) * U * 0.62f;
             DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.3f, 0.85f, 1f, 0.35f), 2f, true);
+        }
+
+        if (IsWingman)
+        {
+            float r = Mathf.Max(hull.Width, hull.Height) * U * 0.62f;
+            var col = new Color(0.45f, 0.95f, 0.5f, 0.55f);
+            for (int k = 0; k < 16; k += 2) DrawArc(Vector2.Zero, r, k * Mathf.Tau / 16, (k + 1) * Mathf.Tau / 16, 6, col, 2f, true);
         }
 
         // Gövde

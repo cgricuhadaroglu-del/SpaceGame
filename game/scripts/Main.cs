@@ -40,6 +40,7 @@ public partial class Main : Node2D
     private PauseMenu _menu = null!;
     private GalaxyMap _map = null!;
     private CodexScreen _codex = null!;
+    private FleetPanel _fleet = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
     private double _pickupTimer;
     private bool _pausedBeforeCodex;
@@ -118,6 +119,8 @@ public partial class Main : Node2D
             var dest = _sim.Galaxy[target];
             StartSequence(dest.Name, () => _sim.FastTravel(target) > 0);
         };
+        _fleet = new FleetPanel();
+        AddChild(_fleet);
         _codex = new CodexScreen();
         AddChild(_codex);
         _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
@@ -156,6 +159,14 @@ public partial class Main : Node2D
             // bulutta görsel kontrol: oyuncu enkazı + korsan ganimeti
             _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 900, Position = wp.Position + new NVec(-14, -6), Cargo = new() { ["crystal"] = 4 }, Life = 600, FromPlayer = true });
             _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 901, Position = wp.Position + new NVec(12, 8), Cargo = new() { ["iron_ore"] = 3 }, Life = 600 });
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--fleet-demo") && Player is { } fp && _sim.DockedStation(fp) is { } fst)
+        {
+            // bulutta görsel kontrol: üç filo gemisi (2 eskort, 1 madenci) + filo paneli
+            _sim.Credits = 20000;
+            foreach (var id in new[] { "light_scout", "light_scout", "mining_barge" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } fd) Uzay.Sim.World.Fleet.Buy(_sim, fp, fst, fd);
+            _fleet.Toggle(_sim);
         }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
@@ -205,6 +216,8 @@ public partial class Main : Node2D
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         foreach (var id in _data.Economy.TraderShips)
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
+        foreach (var id in _data.Economy.FleetShips)
+            if (Design(id) is { } fd) sim.ShipyardDesigns.Add(fd);
         return sim;
     }
 
@@ -335,7 +348,7 @@ public partial class Main : Node2D
             _views.Remove(id);
         }
         _playerView = Player is { } p && _views.TryGetValue(p.Id, out var pv) ? pv : null;
-        foreach (var v in _views.Values) v.IsPlayer = v == _playerView;
+        foreach (var v in _views.Values) { v.IsPlayer = v == _playerView; v.IsWingman = v.Ship?.Ai == Uzay.Sim.AI.AiKind.Wingman; }
     }
 
     public override void _Process(double delta)
@@ -379,6 +392,7 @@ public partial class Main : Node2D
                 _pickupSum[grp.Key] = _pickupSum.GetValueOrDefault(grp.Key) + grp.Sum(x => x.Amount);
             _pickupTimer = 0.6;
         }
+        foreach (var lost in _sim.FleetLost) Toast(string.Format(Tr("TOAST_FLEET_LOST"), Tr(lost)));
         if (_pickupTimer > 0 && (_pickupTimer -= delta) <= 0 && _pickupSum.Count > 0)
         {
             Toast(Tr("TOAST_PICKUP") + " " + string.Join(", ", _pickupSum.Select(kv => $"{kv.Value:0.#} {Tr("GOOD_" + kv.Key.ToUpperInvariant())}")));
@@ -700,6 +714,9 @@ public partial class Main : Node2D
                 break;
             case Key.K:
                 OpenCodex();
+                break;
+            case Key.G:
+                _fleet.Toggle(_sim);
                 break;
             case Key.J:
                 if (_sim.PlayerGate() is { } gate) StartJump(gate);

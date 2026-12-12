@@ -79,7 +79,7 @@ PART_ARMOR_PLATE,Armor plate,Zırh plakası
 PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
 PART_CARGO_BAY,Cargo bay,Kargo bölmesi
 PART_MINING_LASER,Mining laser,Madencilik lazeri
-HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | kapının içinde yavaşla: J atla"
+HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | G: fleet | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | G: filo | kapının içinde yavaşla: J atla"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
 HUD_RESPAWN,New ship at the nearest station in {0} s. Your cargo stays in the wreck: go back and fly over it.,{0} sn içinde en yakın istasyonda yeni gemi. Kargon enkazda kaldı: geri dönüp üstünden geç.
@@ -305,3 +305,26 @@ CONTRACT_ERR_NOTFINISHED,The hunt is not finished yet,Av henüz bitmedi
 TOAST_BOUNTY_TARGET,Pirate hunt target: pirates you down here count.,Korsan avı hedefi: burada düşürdüğün korsanlar sayılır.
 TOAST_PICKUP,Picked up:,Toplandı:
 SHIP_MINING_BARGE,Mining barge,Maden mavnası
+TRADE_TAB_SHIPYARD,Shipyard,Tersane
+YARD_FOR_SALE,Ships for sale (they join your fleet),Satılık gemiler (filona katılır)
+"YARD_LINE","{0}  ·  hull {1:0}  ·  guns {2}  ·  mining lasers {3}  ·  cargo {4:0}  ·  {5:0} ¢","{0}  ·  gövde {1:0}  ·  silah {2}  ·  kazı lazeri {3}  ·  ambar {4:0}  ·  {5:0} ¢"
+YARD_BUY,Buy,Satın al
+TRADE_ERR_NOSPACE,Your fleet is full (5 ships),Filon dolu (5 gemi)
+FLEET_TITLE,Fleet,Filo
+FLEET_CLOSE,Close (G),Kapat (G)
+"FLEET_HEADER","Fleet {0}/{1}  ·  earned by miners: {2:0} ¢","Filo {0}/{1}  ·  madencilerin kazancı: {2:0} ¢"
+FLEET_EMPTY,No fleet ships yet. Buy one at a station's Shipyard tab.,Henüz filo gemin yok. Bir istasyonun Tersane sekmesinden al.
+FLEET_ALL,All:,Hepsi:
+FLEET_ORDER_ESCORT,Escort,Koru
+FLEET_ORDER_MINE,Mine,Kaz
+FLEET_ORDER_ATTACK,Attack,Saldır
+FLEET_RISK_BOLD,Bold,Cesur
+FLEET_RISK_CAUTIOUS,Cautious,Temkinli
+"FLEET_RETREAT","Retreat: {0}","Geri çekil: {0}"
+FLEET_RETREAT_OFF,off,kapalı
+"FLEET_SELL","Sell {0:0} ¢","Sat {0:0} ¢"
+FLEET_STATE_RETREAT,(retreating),(geri çekiliyor)
+FLEET_STATE_SELLING,(going to sell),(satışa gidiyor)
+FLEET_CARGO,Cargo,Ambar
+FLEET_HELP,"Escort: follows you and fights enemies near you. Mine: mines the nearest asteroid and sells at a station, the money is yours. Attack: hunts enemies in the system. Cautious ships only answer close threats; bold ones go looking. Retreat: below this hull level the ship flies to a station and repairs itself with your credits. Your fleet jumps through gates with you.","Koru: seni izler, yakınındaki düşmanla savaşır. Kaz: en yakın asteroidi kazar, istasyonda satar, para senin. Saldır: sistemdeki düşmanları avlar. Temkinli gemi yalnız yakın tehdide karşılık verir, cesur olan arar. Geri çekil: gövde bu düzeyin altına inince gemi istasyona gider ve kendini senin kredinle onarır. Filon kapılardan seninle geçer."
+"TOAST_FLEET_LOST","Fleet ship lost: {0}","Filo gemisi kaybedildi: {0}"

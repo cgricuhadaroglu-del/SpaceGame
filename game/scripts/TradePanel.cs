@@ -27,6 +27,7 @@ public partial class TradePanel : CanvasLayer
     private GridContainer _parts = null!;
     private VBoxContainer _contracts = null!;
     private VBoxContainer _services = null!;
+    private VBoxContainer _yard = null!;
     private TabContainer _tabs = null!;
 
     public void ShowTab(int i) => _tabs.CurrentTab = i;
@@ -72,6 +73,9 @@ public partial class TradePanel : CanvasLayer
         _services = new VBoxContainer();
         _services.AddThemeConstantOverride("separation", 8);
         tabs.AddChild(Scroll(_services, Tr("TRADE_TAB_SERVICES")));
+        _yard = new VBoxContainer();
+        _yard.AddThemeConstantOverride("separation", 6);
+        tabs.AddChild(Scroll(_yard, Tr("TRADE_TAB_SHIPYARD")));
 
         _status = new Label { Modulate = new Color(0.65f, 0.15f, 0.12f) };
         box.AddChild(_status);
@@ -185,6 +189,7 @@ public partial class TradePanel : CanvasLayer
         }
         RefreshContracts(ship);
         RefreshServices(ship);
+        RefreshYard(ship);
     }
 
     private void DoContract(Func<ContractResult> action)
@@ -273,6 +278,30 @@ public partial class TradePanel : CanvasLayer
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         });
         _services.AddChild(new Label { Text = Tr("SERVICE_REP_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+    }
+
+    /// <summary>Tersane (GDD MVP filo): hazır tasarımlar + sahip olunan filo, emirler, satış.</summary>
+    private void RefreshYard(Ship ship)
+    {
+        foreach (var c in _yard.GetChildren()) c.QueueFree();
+        _yard.AddChild(Header(Tr("YARD_FOR_SALE")));
+        foreach (var d in _sim.ShipyardDesigns)
+        {
+            var row = new HBoxContainer();
+            if (ShipArt.Hull(d.Hull.Id, ship.Style) is { } art)
+                row.AddChild(new TextureRect { Texture = art.Lit.DiffuseTexture, CustomMinimumSize = new Vector2(64, 40), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            int guns = d.Parts.Count(p => p.Def.IsGun), lasers = d.Parts.Count(p => p.Def.Category == Uzay.Sim.Data.PartCategory.MiningLaser);
+            row.AddChild(new Label
+            {
+                Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d)),
+                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            });
+            var dd = d;
+            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Count(_sim) < Fleet.MaxShips && Fleet.Price(d) <= _sim.Credits));
+            _yard.AddChild(row);
+        }
+        _yard.AddChild(new HSeparator());
+        FleetUi.Build(_yard, _sim, Refresh, m => Do((s, _) => Fleet.Sell(_sim, s, m)));
     }
 
     private static Label Header(string text)

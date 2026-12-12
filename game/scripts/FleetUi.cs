@@ -1,0 +1,136 @@
+using System;
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.AI;
+using Uzay.Sim.Flight;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>Filo satırları (karar 319 MVP: liste + basit toplu işlem). İstasyonun Tersane sekmesi ve G paneli ortak kullanır.</summary>
+public static class FleetUi
+{
+    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK" };
+    public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
+
+    public static string Name(Ship s) => TranslationServer.Translate(s.Design.Blueprint.NameKey) + " #" + (s.FleetSlot + 1);
+
+    /// <summary>Filo listesini kutuya doldurur. sell != null ise satış düğmesi de çıkar.</summary>
+    public static void Build(VBoxContainer box, Simulation sim, Action changed, Action<Ship>? sell = null)
+    {
+        string T(string k) => TranslationServer.Translate(k);
+        var members = Fleet.Members(sim).OrderBy(s => s.FleetSlot).ToList();
+        box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.MaxShips, sim.FleetIncome), 15, 0.7f));
+        if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
+
+        // toplu emir
+        var all = new HBoxContainer();
+        all.AddChild(new Label { Text = T("FLEET_ALL") });
+        for (int o = 0; o < 3; o++)
+        {
+            var order = (FleetOrder)o;
+            all.AddChild(Btn(T(OrderKeys[o]), () => { foreach (var s in Fleet.Members(sim)) s.Order = order; changed(); }));
+        }
+        box.AddChild(all);
+
+        foreach (var s in members)
+        {
+            var row = new HBoxContainer();
+            row.AddThemeConstantOverride("separation", 6);
+            string state = s.FleetState == FleetState.Retreating ? T("FLEET_STATE_RETREAT")
+                : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
+            row.AddChild(new Label
+            {
+                Text = $"{Name(s)}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}  {state}",
+                CustomMinimumSize = new Vector2(420, 0),
+            });
+            for (int o = 0; o < 3; o++)
+            {
+                var order = (FleetOrder)o;
+                var b = Btn(T(OrderKeys[o]), () => { s.Order = order; changed(); });
+                b.ToggleMode = true; b.ButtonPressed = s.Order == order;
+                if (order == FleetOrder.Mine && s.MiningRange <= 0) b.Disabled = true;
+                if (order == FleetOrder.Attack && s.MaxWeaponRange <= 0) b.Disabled = true;
+                row.AddChild(b);
+            }
+            row.AddChild(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
+                () => { s.Risk = s.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); }));
+            int ri = Array.IndexOf(RetreatSteps, s.RetreatAt);
+            row.AddChild(Btn(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"),
+                () => { s.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); }));
+            if (sell is not null)
+                row.AddChild(Btn(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), () => sell(s)));
+            box.AddChild(row);
+        }
+        box.AddChild(Label(T("FLEET_HELP"), 13, 0.65f));
+    }
+
+    private static Label Label(string text, int size, float alpha)
+    {
+        var l = new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, alpha) };
+        l.AddThemeFontSizeOverride("font_size", size);
+        return l;
+    }
+
+    private static Button Btn(string text, Action press)
+    {
+        var b = new Button { Text = text };
+        b.Pressed += press;
+        return b;
+    }
+}
+
+/// <summary>G: filo paneli; oyun duraklamaz (gerçek zamanlı emir), her saniye tazelenir.</summary>
+public partial class FleetPanel : CanvasLayer
+{
+    private PanelContainer _panel = null!;
+    private VBoxContainer _box = null!;
+    private Simulation? _sim;
+    private double _t;
+
+    public bool IsOpen => _panel.Visible;
+
+    public override void _Ready()
+    {
+        Layer = 24;
+        _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 1, AnchorBottom = 1,
+            OffsetLeft = -560, OffsetRight = 560, OffsetTop = -380, OffsetBottom = -16, Visible = false };
+        Paper.Apply(_panel);
+        AddChild(_panel);
+        var v = new VBoxContainer();
+        _panel.AddChild(v);
+        var head = new HBoxContainer();
+        v.AddChild(head);
+        head.AddChild(Paper.Title(Tr("FLEET_TITLE"), 22));
+        head.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+        head.AddChild(Paper.Button(Tr("FLEET_CLOSE"), Close, expand: false));
+        _box = new VBoxContainer();
+        _box.AddThemeConstantOverride("separation", 6);
+        v.AddChild(_box);
+    }
+
+    public void Toggle(Simulation sim)
+    {
+        if (IsOpen) { Close(); return; }
+        _sim = sim;
+        _panel.Visible = true;
+        Refresh();
+    }
+
+    public void Close() => _panel.Visible = false;
+
+    private void Refresh()
+    {
+        if (_sim is null) return;
+        foreach (var c in _box.GetChildren()) c.QueueFree();
+        FleetUi.Build(_box, _sim, Refresh);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!IsOpen) return;
+        _t += delta;
+        if (_t > 1) { _t = 0; Refresh(); }
+    }
+}
