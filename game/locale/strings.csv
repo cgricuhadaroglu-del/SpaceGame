@@ -546,3 +546,28 @@ BATTLE_AMMO,Rounds used: {0},Harcanan mermi: {0}
 BATTLE_CREDITS,Bounties and loot: +{0:0} ¢,Ödül ve ganimet: +{0:0} ¢
 BATTLE_PARTS,Parts destroyed on your ship: {0},Geminde yok olan parça: {0}
 BATTLE_FLEET,Fleet ships lost: {0},Kaybedilen filo gemisi: {0}
+MENU_CAREER,Career,Kariyer
+CAREER_TITLE,Career summary,Kariyer özeti
+CAREER_RANK,"Standing: {0}","Ün: {0}"
+CAREER_RANK_0,Newcomer,Çaylak
+CAREER_RANK_1,Known pilot,Tanınan pilot
+CAREER_RANK_2,Captain,Kaptan
+CAREER_RANK_3,Veteran captain,Kıdemli kaptan
+CAREER_RANK_4,Legend of the gates,Kapıların efsanesi
+CAREER_PLAY_TIME,Time played,Oynanan süre
+CAREER_CREDITS,Credits,Kredi
+CAREER_TRADE_INCOME,Trade income,Ticaret geliri
+CAREER_GOODS_SOLD,Goods sold,Satılan mal
+CAREER_MINED,Ore mined,Kazılan maden
+CAREER_CONTRACTS,Contracts completed,Tamamlanan sözleşme
+CAREER_SYSTEMS,Systems visited,Gezilen sistem
+CAREER_JUMPS,Gate jumps,Kapı atlaması
+CAREER_SCANS,Systems scanned,Taranan sistem
+CAREER_CODEX,Encyclopedia cards,Ansiklopedi kartı
+CAREER_BATTLES,Battles,Savaş
+CAREER_PIRATES,Pirates destroyed,Yok edilen korsan
+CAREER_NESTS,Nests destroyed,Yok edilen yuva
+CAREER_PRIZES,Ships captured or scrapped,Ele geçirilen ya da sökülen gemi
+CAREER_DAMAGE,Damage dealt / taken,Verilen / alınan hasar
+CAREER_SHIPS_LOST,Ships lost,Kaybedilen gemi
+CAREER_FLEET_LOST,Fleet ships lost,Kaybedilen filo gemisi

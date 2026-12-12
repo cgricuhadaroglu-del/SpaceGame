@@ -28,6 +28,9 @@ public partial class PauseMenu : CanvasLayer
     public static readonly int[] Sizes = { 16, 24, 40 };
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
+    private VBoxContainer _career = null!;
+    /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
+    public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
     private LineEdit _seed = null!;
     private OptionButton _size = null!, _density = null!;
     public event Action? QuitRequested;
@@ -57,6 +60,7 @@ public partial class PauseMenu : CanvasLayer
         _loadButton = Paper.Button(Tr("MENU_LOAD"), () => LoadRequested?.Invoke());
         _main.AddChild(_loadButton);
         _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
+        _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
         _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
         _status = new Label { HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -171,6 +175,37 @@ public partial class PauseMenu : CanvasLayer
         _newGame.AddChild(new Label { Text = Tr("NEW_WARNING"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
         _newGame.AddChild(Paper.Button(Tr("NEW_START"), StartNew));
         _newGame.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+
+        // ---- kariyer özeti (karar 401)
+        _career = new VBoxContainer { Visible = false };
+        _career.AddThemeConstantOverride("separation", 4);
+        root.AddChild(_career);
+    }
+
+    /// <summary>Kariyer özeti: unvan + iki sütunlu sayaç tablosu (Uzay.Sim.World.Career).</summary>
+    public void OpenCareer()
+    {
+        foreach (var c in _career.GetChildren()) c.QueueFree();
+        _career.AddChild(Paper.Title(Tr("CAREER_TITLE"), 28));
+        if (SimSource?.Invoke() is { } sim)
+        {
+            var rank = Paper.Title(string.Format(Tr("CAREER_RANK"), Tr(Uzay.Sim.World.Career.RankKey(sim))), 20);
+            _career.AddChild(rank);
+            var grid = new GridContainer { Columns = 2 };
+            grid.AddThemeConstantOverride("h_separation", 18);
+            foreach (var l in Uzay.Sim.World.Career.Lines(sim))
+            {
+                var k = new Label { Text = Tr(l.Key), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+                k.AddThemeColorOverride("font_color", Paper.Ink);
+                var v = new Label { Text = l.Value, HorizontalAlignment = HorizontalAlignment.Right };
+                v.AddThemeColorOverride("font_color", Paper.Ink);
+                grid.AddChild(k);
+                grid.AddChild(v);
+            }
+            _career.AddChild(grid);
+        }
+        _career.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        Show(_career);
     }
 
     private void StartNew()
@@ -191,6 +226,7 @@ public partial class PauseMenu : CanvasLayer
         _access.Visible = panel == _access;
         _keys.Visible = panel == _keys;
         _newGame.Visible = panel == _newGame;
+        _career.Visible = panel == _career;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }
 

@@ -116,6 +116,7 @@ public partial class Main : Node2D
         _menu.LoadRequested += () => { if (LoadLatest()) CloseMenu(); };
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
+        _menu.SimSource = () => _sim;
 
         _map = new GalaxyMap();
         AddChild(_map);
@@ -164,6 +165,12 @@ public partial class Main : Node2D
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
+        if (OS.GetCmdlineUserArgs().Contains("--career-demo")) // bulutta görsel kontrol
+        {
+            Uzay.Sim.World.Career.Add(_sim, "play_time", 5420); Uzay.Sim.World.Career.Add(_sim, "trade_income", 18400);
+            Uzay.Sim.World.Career.Add(_sim, "jumps", 23); Uzay.Sim.World.Career.Add(_sim, "battles", 7); Uzay.Sim.World.Career.Add(_sim, "mined", 160);
+            OpenMenu(); _menu.OpenCareer();
+        }
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
