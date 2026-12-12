@@ -30,6 +30,7 @@ public partial class Main : Node2D
     private Background _background = null!;
     private WorldDecor _decor = null!;
     private CombatFx _fx = null!;
+    private ShipFx _shipFx = null!;
     private Label _info = null!;
     private HudBar _bar = null!;
     private Label _stats = null!;
@@ -84,6 +85,8 @@ public partial class Main : Node2D
         _background = GetNode<Background>("BackgroundLayer/Background");
         _decor = GetNode<WorldDecor>("WorldDecor");
         _fx = GetNode<CombatFx>("CombatFx");
+        _shipFx = new ShipFx { Name = "ShipFx" };
+        AddChild(_shipFx);
         _info = GetNode<Label>("Hud/Info");
         _stats = GetNode<Label>("Hud/Stats");
         _shipLayer = GetNode<Node2D>("Ships");
@@ -191,6 +194,10 @@ public partial class Main : Node2D
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
+        if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
+        {
+            dmp.DestroyPart(1); dmp.DestroyPart(3); dmp.HullHp = dmp.HullMax * 0.25f;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--log-demo")) // bulutta görsel kontrol: bildirim geçmişi
         {
             Toast(Tr("TOAST_NEW_GAME")); Uzay.Sim.World.Events.Fire(_sim, "gate_closure");
@@ -557,6 +564,7 @@ public partial class Main : Node2D
         }
         _fx.MarkedTargetId = Player?.CurrentTargetId;
         _fx.Sync(_sim, alpha, delta);
+        _shipFx.Step(_sim, alpha, (float)delta);
         _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
         if (Player is { } hp)
         {
