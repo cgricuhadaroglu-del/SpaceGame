@@ -4,6 +4,8 @@ public enum DamageType
 {
     Kinetic,
     Energy,
+    /// <summary>Patlayıcı (füze): kalkana zayıf, zırha ve gövdeye güçlü.</summary>
+    Explosive,
 }
 
 public enum PartCategory
@@ -67,6 +69,14 @@ public sealed record PartDef
     public float Price { get; init; }
     /// <summary>Mermili silah: gemi mermi deposuna kattığı mermi (karar 70: mermili silah ikmal ister, enerji silahı istemez).</summary>
     public int Magazine { get; init; }
+    /// <summary>Atış başına saçma sayısı (şarapnel topu). 1 = tek mermi.</summary>
+    public int Pellets { get; init; } = 1;
+    /// <summary>Saçmaların yayılma açısı (derece, toplam).</summary>
+    public float Spread { get; init; }
+    /// <summary>Güdümlü mermi dönüş hızı (radyan/sn). 0 = güdümsüz.</summary>
+    public float Homing { get; init; }
+    /// <summary>Zırh: patlayıcı hasar çarpanı (reaktif zırh &lt; 1).</summary>
+    public float ExplosiveResist { get; init; } = 1f;
 
     public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
 

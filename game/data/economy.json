@@ -143,7 +143,10 @@
         "engine_medium",
         "armor_plate",
         "armor_plate_wide",
-        "reactor_small"
+        "reactor_small",
+        "flak_cannon",
+        "missile_rack",
+        "armor_reactive"
       ]
     }
   ],

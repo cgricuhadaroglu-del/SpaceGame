@@ -212,7 +212,9 @@
         "armor_plate",
         "armor_plate_wide",
         "reactor_small",
-        "engine_medium"
+        "engine_medium",
+        "flak_cannon",
+        "armor_reactive"
       ],
       "recipes": [
         {
@@ -429,7 +431,8 @@
       "sellsParts": [
         "mining_laser",
         "armor_plate",
-        "turret"
+        "turret",
+        "flak_cannon"
       ]
     },
     {
@@ -556,7 +559,9 @@
         "laser",
         "shield_generator",
         "reactor_small",
-        "bridge"
+        "bridge",
+        "missile_rack",
+        "armor_reactive"
       ],
       "recipes": [
         {

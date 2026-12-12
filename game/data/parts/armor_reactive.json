@@ -1,0 +1,13 @@
+{
+  "id": "armor_reactive",
+  "category": "armor",
+  "width": 1,
+  "height": 1,
+  "mass": 1.8,
+  "hp": 32,
+  "explosiveResist": 0.4,
+  "tags": [
+    "reactive"
+  ],
+  "price": 140
+}

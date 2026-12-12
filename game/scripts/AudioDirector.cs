@@ -158,6 +158,7 @@ public partial class AudioDirector : Node
             {
                 case CombatEventKind.Fired:
                     Play(e.Type == Uzay.Sim.Data.DamageType.Energy ? "shot_energy" : "shot_kinetic", gain); break;
+                case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive: Play("explosion_small", gain * 0.7f); break;
                 case CombatEventKind.ShieldHit: Play("hit_shield", gain); break;
                 case CombatEventKind.Hit: Play("hit_hull", gain); break;
                 case CombatEventKind.PartDestroyed: Play("part_break", gain); break;

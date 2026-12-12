@@ -449,3 +449,9 @@ TOAST_FLEET_RETREAT,Fleet: all ships retreat to the nearest station and wait.,Fi
 TOAST_FLEET_RECALL,Fleet: regroup on me.,Filo: bana toplanın.
 KEY_FLEET_RETREAT,Fleet: all retreat,Filo: hepsi geri çekil
 KEY_FLEET_RECALL,Fleet: regroup,Filo: toplan
+PART_MISSILE_RACK,Missile rack,Füze rampası
+PART_FLAK_CANNON,Flak cannon,Şarapnel topu
+PART_ARMOR_REACTIVE,Reactive armor,Reaktif zırh
+CODEX_PART_EXPLOSIVE,"Explosive: weak against shields, strong against armor and hull. Missiles steer toward their target.","Patlayıcı: kalkana zayıf, zırha ve gövdeye güçlü. Füzeler hedefe doğru döner."
+CODEX_PART_PELLETS,"Fires {0} pellets in a {1:0}° cone. Deadly up close.","Her atışta {0} saçma, {1:0}° koni. Yakında öldürücü."
+CODEX_PART_REACTIVE,Takes only {0:0}% of explosive damage.,Patlayıcı hasarın yalnız %{0:0}'ini alır.

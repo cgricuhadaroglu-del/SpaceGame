@@ -551,6 +551,53 @@ def hull_nest(st=None):
     damage(d, 919, [(40, 40, 90, 90), (160, 150, 90, 90), (60, 170, 80, 60)], holes=3)
     return d
 
+def part_missile_rack(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 3, 60, 26, st, 8)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    # dört füze tüpü, uçları kırmızı başlık
+    for i, y in enumerate((7, 13, 19, 25)):
+        tube = f'M14,{y-2.6} L50,{y-2.6} L50,{y+2.6} L14,{y+2.6} Z'
+        d.add(path(tube, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=1.6))
+        if st.rounded:
+            d.add(path(f'M50,{y-2.6} C56,{y-2.6} 58,{y} 58,{y} C58,{y} 56,{y+2.6} 50,{y+2.6} Z', '#d9583a', sw=1.4))
+        else:
+            d.add(poly([(50, y - 2.6), (58, y), (50, y + 2.6)], '#d9583a', sw=1.4))
+        d.emit.append(circ(12, y, 1.6, '#ffd27a', sw=0))
+    d.add(rect(4, 6, 8, 20, st.p1, rx=2 if st.rounded else 0, sw=1.5))
+    rivets(d, [(7, 4.5), (7, 27.5)], r=1.1)
+    damage(d, 71, [(4, 4, 56, 24)], holes=0)
+    return d
+
+def part_flak(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 4, 24, 24, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(circ(14, 16, 8, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2))
+    # kısa, geniş, çok ağızlı namlu kümesi
+    d.add(rect(22, 7, 22, 18, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=3 if st.rounded else 1, sw=2.2))
+    for y in (10, 16, 22):
+        d.add(rect(44, y - 2.5, 14, 5, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=2, sw=1.6))
+        d.add(circ(58, y, 1.8, INK, sw=0))
+    d.add(rect(24, 15, 18, 2, st.p1, sw=0))
+    rivets(d, [(6, 8), (6, 24)], r=1.2)
+    damage(d, 81, [(4, 4, 40, 24)], holes=0)
+    return d
+
+def part_armor_reactive(st):
+    d = Doc(C, C)
+    dd = plate_d(2, 2, C - 4, C - 4, st, 8)
+    d.add(path(dd, d.cel(P['armor'], P['armor_l'], P['armor_d']), sw=2.5))
+    # 2x2 patlayıcı tuğla: her biri ayrı karo, ortada uyarı şeridi
+    for (x, y) in [(6, 6), (17, 6), (6, 17), (17, 17)]:
+        d.add(rect(x, y, 9, 9, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2 if st.rounded else 0, sw=1.5))
+        d.add(circ(x + 4.5, y + 4.5, 1.4, '#d9583a', sw=0))
+    d.add(line(4, 16, 28, 16, st.p1, 2))
+    damage(d, 33, [(4, 4, C - 8, C - 8)], holes=0)
+    return d
+
 PARTS = {
     'armor_plate': lambda st: part_armor(st, 1),
     'armor_plate_wide': lambda st: part_armor(st, 2),
@@ -558,6 +605,7 @@ PARTS = {
     'turret': part_turret, 'cargo_bay': part_cargo,
     'engine_small': lambda st: part_engine(st, 1), 'engine_medium': lambda st: part_engine(st, 2),
     'reactor_small': part_reactor, 'shield_generator': part_shield,
+    'missile_rack': part_missile_rack, 'flak_cannon': part_flak, 'armor_reactive': part_armor_reactive,
 }
 HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler}
 

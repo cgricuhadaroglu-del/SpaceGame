@@ -78,20 +78,29 @@ public static class CombatModel
             bool needsAmmo = def.Magazine > 0 && ship.UsesAmmo;
             if (needsAmmo && ship.Ammo <= 0) continue; // mermi bitti: yalnız enerji silahları ateşler
 
+            int pellets = Math.Max(1, def.Pellets);
             var dir = new Vector2(MathF.Cos(fireAngle), MathF.Sin(fireAngle));
             var start = muzzle + dir * (MathF.Max(def.Width, def.Height) * 0.5f);
-            sim.AddProjectile(new Projectile
+            for (int k = 0; k < pellets; k++)
             {
-                OwnerId = ship.Id,
-                Faction = ship.Faction,
-                Damage = def.Damage,
-                Type = def.DamageType,
-                WeaponId = def.Id,
-                Position = start,
-                PrevPosition = start,
-                Velocity = dir * def.ProjectileSpeed + ship.Velocity,
-                Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
-            });
+                // saçma: yayılma açısına eşit dağıtılır (rastgelesiz, belirlenimci)
+                float a = pellets == 1 ? fireAngle : fireAngle + Deg(def.Spread) * (k / (float)(pellets - 1) - 0.5f);
+                var pd = new Vector2(MathF.Cos(a), MathF.Sin(a));
+                sim.AddProjectile(new Projectile
+                {
+                    OwnerId = ship.Id,
+                    Faction = ship.Faction,
+                    Damage = def.Damage,
+                    Type = def.DamageType,
+                    WeaponId = def.Id,
+                    Position = start,
+                    PrevPosition = start,
+                    Velocity = pd * def.ProjectileSpeed + ship.Velocity,
+                    Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
+                    HomingTargetId = def.Homing > 0 ? target?.Id : null,
+                    Homing = def.Homing,
+                });
+            }
             ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
@@ -132,6 +141,17 @@ public static class CombatModel
         for (int pi = list.Count - 1; pi >= 0; pi--)
         {
             var p = list[pi];
+            if (p.Homing > 0 && p.HomingTargetId is int ht && sim.FindShip(ht) is { Destroyed: false } tgt)
+            {
+                // güdüm: hızın yönünü hedefe doğru sınırlı döndür, büyüklük aynı
+                float speed = p.Velocity.Length();
+                float cur = MathF.Atan2(p.Velocity.Y, p.Velocity.X);
+                var toT = tgt.Position - p.Position;
+                float want = MathF.Atan2(toT.Y, toT.X);
+                float step = p.Homing * dt;
+                cur += Math.Clamp(Angles.Delta(cur, want), -step, step);
+                p.Velocity = new Vector2(MathF.Cos(cur), MathF.Sin(cur)) * speed;
+            }
             p.PrevPosition = p.Position;
             var from = p.Position;
             var to = from + p.Velocity * dt;
@@ -200,6 +220,7 @@ public static class CombatModel
             var def = ship.Design.Parts[partIndex].Def;
             var layer = def.Category == PartCategory.Armor ? DamageLayer.Armor : DamageLayer.Hull;
             float mul = cs.Multiplier(type, layer);
+            if (type == DamageType.Explosive && layer == DamageLayer.Armor) mul *= def.ExplosiveResist; // reaktif zırh
             float dealt = damage * mul;
             float before = ship.PartHp[partIndex];
             ship.PartHp[partIndex] = before - dealt;

@@ -62,6 +62,9 @@ public partial class CombatFx : Node2D
         var pos = Units.ToPixels(e.Position);
         switch (e.Kind)
         {
+            case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.5f, Size = 30, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(8, 60) });
+                break;
             case CombatEventKind.Hit:
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.25f, Size = 10, Color = new Color(1f, 0.75f, 0.35f), Debris = Scatter(5, 40) });
                 break;
@@ -96,7 +99,17 @@ public partial class CombatFx : Node2D
         {
             var pos = Units.ToPixels(p.InterpolatedPosition(_alpha));
             var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
-            if (p.Type == Uzay.Sim.Data.DamageType.Energy)
+            if (p.Type == Uzay.Sim.Data.DamageType.Explosive)
+            {
+                // füze: duman izi + gövde + alev ucu
+                for (int k = 1; k <= 5; k++)
+                    DrawCircle(pos - dir * (6f + k * 6f), 2.5f + k * 0.9f, new Color(0.75f, 0.72f, 0.7f, 0.32f - k * 0.05f));
+                DrawLine(pos - dir * 9f, pos + dir * 3f, Paper.Ink, 6f);
+                DrawLine(pos - dir * 8f, pos + dir * 2f, new Color(0.85f, 0.85f, 0.8f), 3.6f);
+                DrawCircle(pos + dir * 3f, 2f, new Color(0.85f, 0.35f, 0.23f));
+                DrawCircle(pos - dir * 10f, 3f, new Color(1f, 0.8f, 0.4f, 0.9f));
+            }
+            else if (p.Type == Uzay.Sim.Data.DamageType.Energy)
             {
                 DrawLine(pos - dir * 22f, pos, new Color(1f, 0.35f, 0.3f, 0.9f), 3f);
                 DrawLine(pos - dir * 14f, pos, new Color(1f, 0.9f, 0.85f, 1f), 1.2f);

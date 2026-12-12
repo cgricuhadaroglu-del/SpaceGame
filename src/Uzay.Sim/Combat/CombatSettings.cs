@@ -16,6 +16,9 @@ public sealed record CombatSettings
     public float ArmorVsEnergy { get; init; } = 0.6f;
     public float HullVsKinetic { get; init; } = 1.0f;
     public float HullVsEnergy { get; init; } = 1.0f;
+    public float ShieldVsExplosive { get; init; } = 0.6f;
+    public float ArmorVsExplosive { get; init; } = 1.4f;
+    public float HullVsExplosive { get; init; } = 1.2f;
 
     /// <summary>Hasar aldıktan sonra kalkan yenilenmesine kadar bekleme (sn).</summary>
     public float ShieldRegenDelay { get; init; } = 3f;
@@ -38,6 +41,9 @@ public sealed record CombatSettings
         (DamageType.Energy, DamageLayer.Armor) => ArmorVsEnergy,
         (DamageType.Kinetic, DamageLayer.Hull) => HullVsKinetic,
         (DamageType.Energy, DamageLayer.Hull) => HullVsEnergy,
+        (DamageType.Explosive, DamageLayer.Shield) => ShieldVsExplosive,
+        (DamageType.Explosive, DamageLayer.Armor) => ArmorVsExplosive,
+        (DamageType.Explosive, DamageLayer.Hull) => HullVsExplosive,
         _ => 1f,
     };
 }

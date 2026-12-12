@@ -158,6 +158,9 @@ public partial class CodexScreen : CanvasLayer
             string.Format(Tr("CODEX_PART_STATS"), p.Width, p.Height, p.Mass.ToString("0.#"), p.Hp.ToString("0"), p.Price.ToString("0")),
         };
         if (p.Damage > 0) lines.Add(string.Format(Tr("CODEX_PART_WEAPON"), p.Damage.ToString("0.#"), p.FireRate.ToString("0.#"), p.Range.ToString("0")));
+        if (p.DamageType == Uzay.Sim.Data.DamageType.Explosive) lines.Add(Tr("CODEX_PART_EXPLOSIVE"));
+        if (p.Pellets > 1) lines.Add(string.Format(Tr("CODEX_PART_PELLETS"), p.Pellets, p.Spread));
+        if (p.ExplosiveResist < 1) lines.Add(string.Format(Tr("CODEX_PART_REACTIVE"), p.ExplosiveResist * 100));
         if (p.PowerOutput > 0 || p.PowerDraw > 0) lines.Add(string.Format(Tr("CODEX_PART_POWER"), p.PowerOutput.ToString("0.#"), p.PowerDraw.ToString("0.#")));
         return string.Join("\n", lines);
     }

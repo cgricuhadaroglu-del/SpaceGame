@@ -17,6 +17,9 @@ public sealed class Projectile
     public Vector2 Velocity { get; set; }
     /// <summary>Kalan ömür (sn).</summary>
     public float Life { get; set; }
+    /// <summary>Güdümlü: hedef gemi ve dönüş hızı (radyan/sn).</summary>
+    public int? HomingTargetId { get; init; }
+    public float Homing { get; init; }
 
     public Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PrevPosition, Position, alpha);
 }
