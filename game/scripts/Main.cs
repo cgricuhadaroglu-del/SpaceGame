@@ -81,6 +81,8 @@ public partial class Main : Node2D
     {
         // dil önce: alt ekranlar _Ready'de metinlerini Tr() ile kuruyor
         Settings.LoadAndApply(GetTree());
+        CrashReporter.Install();
+        CrashReporter.SimSource = () => _sim;
         _camera = GetNode<CameraRig>("Camera");
         _background = GetNode<Background>("BackgroundLayer/Background");
         _decor = GetNode<WorldDecor>("WorldDecor");
@@ -129,6 +131,12 @@ public partial class Main : Node2D
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
         _menu.SimSource = () => _sim;
+        if (CrashReporter.Unseen(Settings.LastReportSeen) is { Length: > 0 } unseen) // önceki oturumdan kalan hata raporu
+        {
+            Settings.LastReportSeen = unseen[^1];
+            Settings.Save();
+            GetTree().CreateTimer(2.0).Timeout += () => Toast(string.Format(Tr("TOAST_REPORT_SAVED"), unseen.Length, CrashReporter.DirPath), true);
+        }
 
         _map = new GalaxyMap();
         AddChild(_map);
@@ -196,6 +204,12 @@ public partial class Main : Node2D
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--nebula-demo=")) is { } nbd && Player is { } nbp) // bulutta görsel kontrol: bulutsu
             _sim.CurrentSystem.Nebula = new Uzay.Sim.World.Nebula(nbd.Split('=')[1], nbp.Position + new NVec(40, 10), 60);
+        if (OS.GetCmdlineUserArgs().Contains("--crash-test")) // bulutta kontrol: hata raporu yazılıyor mu
+        {
+            Settings.CrashReports = true;
+            GetTree().CreateTimer(0.5).Timeout += () => throw new System.InvalidOperationException("crash-test");
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--feedback-demo")) { OpenMenu(); _menu.OpenFeedback(); }
         if (OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
             GetTree().CreateTimer(0.5).Timeout += () => StartJump(jg);
         if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
@@ -387,6 +401,9 @@ public partial class Main : Node2D
     }
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
+    /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
+    public const string Version = "0.13";
+
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
     private void NewWorld(NewGameOptions? opt = null)
@@ -1104,7 +1121,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.12 (MVP-1: galaksi, filo, ekonomi, keşif)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v{Version} (MVP-1: galaksi, filo, ekonomi, keşif)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +

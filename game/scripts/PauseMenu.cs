@@ -28,7 +28,7 @@ public partial class PauseMenu : CanvasLayer
     public static readonly int[] Sizes = { 16, 24, 40 };
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
-    private VBoxContainer _career = null!, _backups = null!, _achievements = null!;
+    private VBoxContainer _career = null!, _backups = null!, _achievements = null!, _feedback = null!;
     public event System.Action<string>? LoadSlotRequested;
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
     public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
@@ -68,6 +68,7 @@ public partial class PauseMenu : CanvasLayer
         _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
         _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
         _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
+        _main.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
         _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
         _status = new Label { HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -135,6 +136,12 @@ public partial class PauseMenu : CanvasLayer
         tips.AddThemeColorOverride("font_hover_color", Paper.Ink);
         tips.Toggled += on => { Settings.Tips = on; if (on) Settings.TipsSeen.Clear(); Changed(); };
         _access.AddChild(tips);
+        var crash = new CheckBox { Text = Tr("SET_CRASH_REPORTS"), ButtonPressed = Settings.CrashReports };
+        crash.AddThemeColorOverride("font_color", Paper.Ink);
+        crash.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        crash.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        crash.Toggled += on => { Settings.CrashReports = on; Changed(); };
+        _access.AddChild(crash);
         _access.AddChild(new Label { Text = Tr("SET_ACCESS_MODE") });
         var mode = new OptionButton();
         for (int i = 0; i < 3; i++) mode.AddItem(Tr("SET_ACCESS_MODE_" + i));
@@ -223,6 +230,11 @@ public partial class PauseMenu : CanvasLayer
         _achievements.AddThemeConstantOverride("separation", 6);
         root.AddChild(_achievements);
 
+        // ---- geri bildirim (karar 379)
+        _feedback = new VBoxContainer { Visible = false };
+        _feedback.AddThemeConstantOverride("separation", 6);
+        root.AddChild(_feedback);
+
         // ---- yedekler (karar 394)
         _backups = new VBoxContainer { Visible = false };
         _backups.AddThemeConstantOverride("separation", 6);
@@ -268,6 +280,44 @@ public partial class PauseMenu : CanvasLayer
         _achievements.AddChild(scroll);
         _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
         Show(_achievements);
+    }
+
+    /// <summary>
+    /// Geri bildirim formu: tür + metin + (isteğe bağlı) oyun durumu özeti, user://reports altına metin dosyası olarak kaydedilir.
+    /// Ağ yok (karar 380); oyuncu dosyayı Steam forumu ya da Discord'a kendisi ekler.
+    /// </summary>
+    public void OpenFeedback()
+    {
+        foreach (var c in _feedback.GetChildren()) c.QueueFree();
+        _feedback.AddChild(Paper.Title(Tr("FEEDBACK_TITLE"), 28));
+        _feedback.AddChild(new Label { Text = Tr("FEEDBACK_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) });
+        var cat = new OptionButton();
+        foreach (var k in Uzay.Sim.World.Reports.Categories) cat.AddItem(Tr("FEEDBACK_CAT_" + k.ToUpperInvariant()));
+        _feedback.AddChild(cat);
+        var text = new TextEdit { CustomMinimumSize = new Vector2(0, 200), PlaceholderText = Tr("FEEDBACK_HINT"), WrapMode = TextEdit.LineWrappingMode.Boundary };
+        _feedback.AddChild(text);
+        var state = new CheckBox { Text = Tr("FEEDBACK_STATE"), ButtonPressed = true };
+        state.AddThemeColorOverride("font_color", Paper.Ink);
+        state.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        state.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        _feedback.AddChild(state);
+        var result = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        result.AddThemeColorOverride("font_color", Paper.Ink);
+        _feedback.AddChild(Paper.Button(Tr("FEEDBACK_SAVE"), () =>
+        {
+            var now = System.DateTime.Now;
+            string body = Uzay.Sim.World.Reports.Feedback(Uzay.Sim.World.Reports.Categories[Mathf.Max(0, cat.Selected)], text.Text, Main.Version, OS.GetName(),
+                now.ToString("yyyy-MM-dd HH:mm"), state.ButtonPressed ? SimSource?.Invoke() : null);
+            DirAccess.MakeDirRecursiveAbsolute(CrashReporter.Dir);
+            string path = ProjectSettings.GlobalizePath($"{CrashReporter.Dir}/feedback-{Uzay.Sim.World.Reports.Stamp(now)}.txt");
+            System.IO.File.WriteAllText(path, body);
+            result.Text = string.Format(Tr("FEEDBACK_SAVED"), path);
+            text.Text = "";
+        }));
+        _feedback.AddChild(result);
+        _feedback.AddChild(Paper.Button(Tr("FEEDBACK_OPEN_DIR"), () => OS.ShellOpen(ProjectSettings.GlobalizePath(CrashReporter.Dir))));
+        _feedback.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        Show(_feedback);
     }
 
     /// <summary>Dönen yedekler: en yeni 10 yedek, her biri yüklenebilir.</summary>
@@ -341,6 +391,7 @@ public partial class PauseMenu : CanvasLayer
         _newGame.Visible = panel == _newGame;
         _career.Visible = panel == _career;
         _achievements.Visible = panel == _achievements;
+        _feedback.Visible = panel == _feedback;
         _backups.Visible = panel == _backups;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }

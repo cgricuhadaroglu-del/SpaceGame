@@ -23,6 +23,10 @@ public static class Settings
     public static int AccessMode;
     /// <summary>Bağlamsal ipuçları (karar 392) ve görülenler.</summary>
     public static bool Tips = true;
+    /// <summary>Hata raporu yerel dosyaya yazılsın mı (karar 380: varsayılan kapalı).</summary>
+    public static bool CrashReports;
+    /// <summary>Bildirilen son rapor dosyasının adı.</summary>
+    public static string LastReportSeen = "";
     public static readonly HashSet<string> TipsSeen = new();
     private static bool _loaded;
 
@@ -43,6 +47,8 @@ public static class Settings
                 ScreenShake = (bool)cfg.GetValue("access", "shake", ScreenShake);
                 AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
                 Tips = (bool)cfg.GetValue("game", "tips", true);
+                CrashReports = (bool)cfg.GetValue("game", "crash_reports", false);
+                LastReportSeen = (string)cfg.GetValue("game", "last_report", "");
                 TipsSeen.Clear();
                 foreach (var t in ((string)cfg.GetValue("game", "tips_seen", "")).Split(',', System.StringSplitOptions.RemoveEmptyEntries)) TipsSeen.Add(t);
                 Keybinds.Load(cfg);
@@ -74,6 +80,8 @@ public static class Settings
         cfg.SetValue("access", "shake", ScreenShake);
         cfg.SetValue("access", "mode", AccessMode);
         cfg.SetValue("game", "tips", Tips);
+        cfg.SetValue("game", "crash_reports", CrashReports);
+        cfg.SetValue("game", "last_report", LastReportSeen);
         cfg.SetValue("game", "tips_seen", string.Join(",", TipsSeen));
         Keybinds.Save(cfg);
         cfg.Save(FilePath);

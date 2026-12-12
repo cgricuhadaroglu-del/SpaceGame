@@ -745,3 +745,17 @@ LOAD_TIP_15,Esc → Backups keeps your last five saves. Nothing is lost for good
 LOAD_TIP_16,F10 opens photo mode. Shots go to your screenshots folder.,F10 fotoğraf modunu açar. Kareler ekran görüntüsü klasörüne gider.
 LOAD_TIP_17,Pirate nests keep launching raiders. Destroying one lowers the danger of the system.,Korsan yuvaları akıncı göndermeye devam eder. Yuvayı yıkmak sistemin tehlikesini düşürür.
 LOAD_TIP_18,Plan a route on the galaxy map (M). The arrow points to the next gate.,Galaksi haritasında (M) rota çiz. Ok bir sonraki kapıyı gösterir.
+MENU_FEEDBACK,Feedback,Geri bildirim
+FEEDBACK_TITLE,Send feedback,Geri bildirim
+FEEDBACK_NOTE,Your note is saved as a text file on this computer. Nothing is sent anywhere. Attach the file on the Steam forum or Discord.,Notun bu bilgisayarda metin dosyası olarak kaydedilir. Hiçbir yere gönderilmez. Dosyayı Steam forumuna ya da Discord'a ekleyebilirsin.
+FEEDBACK_CAT_BUG,Bug,Hata
+FEEDBACK_CAT_BALANCE,Balance,Denge
+FEEDBACK_CAT_IDEA,Idea,Öneri
+FEEDBACK_CAT_OTHER,Other,Diğer
+FEEDBACK_HINT,What happened? What did you expect?,Ne oldu? Ne bekliyordun?
+FEEDBACK_STATE,"Add a short game-state summary (seed, system, ship)","Kısa oyun durumu özeti ekle (seed, sistem, gemi)"
+FEEDBACK_SAVE,Save note,Notu kaydet
+FEEDBACK_SAVED,Saved: {0},Kaydedildi: {0}
+FEEDBACK_OPEN_DIR,Open folder,Klasörü aç
+SET_CRASH_REPORTS,Write error reports to a local file (nothing is sent),Hata raporlarını yerel dosyaya yaz (hiçbir şey gönderilmez)
+TOAST_REPORT_SAVED,{0} error report(s) were saved last time: {1},Geçen sefer {0} hata raporu kaydedildi: {1}
