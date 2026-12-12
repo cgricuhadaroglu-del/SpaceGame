@@ -577,3 +577,14 @@ MAP_ROUTE_CLEAR,Clear route,Rotayı kaldır
 MAP_ROUTE_NONE,No known route,Bilinen yol yok
 HUD_ROUTE,Route: {0} ({1} jumps) - next gate {2},Rota: {0} ({1} atlama) - sıradaki kapı {2}
 TOAST_ROUTE_ARRIVED,Route complete: you reached your destination.,Rota tamam: hedefe vardın.
+RECAP_TITLE,Where you left off ({0}),Kaldığın yer ({0})
+RECAP_WHERE,"{0}, {1}","{0}, {1}"
+RECAP_DOCKED,docked at {0},{0} istasyonuna kenetli
+RECAP_SHIP,"{0}: hull {1:0}/{2:0}, cargo {3:0.#}/{4:0}","{0}: gövde {1:0}/{2:0}, kargo {3:0.#}/{4:0}"
+RECAP_FLEET,+{0} fleet ships,+{0} filo gemisi
+RECAP_CREDITS,Credits: {0:0} ¢,Kredi: {0:0} ¢
+RECAP_WAGES,unpaid wages: {0:0} ¢,ödenmemiş maaş: {0:0} ¢
+RECAP_CONTRACTS,Open contracts: {0},Açık sözleşme: {0}
+RECAP_ROUTE,Route set to {0},Rota: {0}
+RECAP_WANTED,Wanted level: {0:0},Aranma: {0:0}
+RECAP_TIME,Time played: {0}:{1:00},Oynanan süre: {0}:{1:00}

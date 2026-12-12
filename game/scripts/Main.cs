@@ -42,6 +42,8 @@ public partial class Main : Node2D
     private FleetPanel _fleet = null!;
     private EventCard _eventCard = null!;
     private BattleCard _battleCard = null!;
+    /// <summary>Yüklemeden sonra ana menü kapanınca gösterilecek özet.</summary>
+    private (string SavedAt, Uzay.Sim.World.RecapData Data)? _pendingRecap;
     private ObjectivePanel _objective = null!;
     private TipCard _tips = null!;
     private TitleScreen _title = null!;
@@ -170,6 +172,12 @@ public partial class Main : Node2D
             Uzay.Sim.World.Career.Add(_sim, "play_time", 5420); Uzay.Sim.World.Career.Add(_sim, "trade_income", 18400);
             Uzay.Sim.World.Career.Add(_sim, "jumps", 23); Uzay.Sim.World.Career.Add(_sim, "battles", 7); Uzay.Sim.World.Career.Add(_sim, "mined", 160);
             OpenMenu(); _menu.OpenCareer();
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--recap-demo")) // bulutta görsel kontrol
+        {
+            Uzay.Sim.World.Events.Fire(_sim, _sim.Economy.Events[0].Id); _sim.NewEvent = null;
+            Uzay.Sim.World.Career.Add(_sim, "play_time", 3900);
+            _pendingRecap = ("2026-12-12 18:40", Uzay.Sim.World.Recap.Build(_sim));
         }
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
@@ -350,6 +358,7 @@ public partial class Main : Node2D
             Session.Sim = _sim = sim;
             ResetViews();
             if (!quiet) Toast(string.Format(Tr("TOAST_LOADED_AT"), save.SavedAt));
+            _pendingRecap = (save.SavedAt, Uzay.Sim.World.Recap.Build(sim));
             return true;
         }
         catch (System.Exception e)
@@ -526,6 +535,12 @@ public partial class Main : Node2D
             _sim.TutorialJustDone = -1;
             Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
             AudioDirector.Ui("ui_confirm");
+        }
+        if (_pendingRecap is { } rc && !_title.IsOpen && !_menu.IsOpen)
+        {
+            _pendingRecap = null;
+            _battleCard.ShowText(string.Format(Tr("RECAP_TITLE"), rc.SavedAt),
+                BattleCard.FormatRecap(rc.Data, id => _sim.FindStation(id) is { } fs ? WorldDecor.StationName(fs) : id), "ui_map", 16f);
         }
         if (_sim.RouteArrived)
         {

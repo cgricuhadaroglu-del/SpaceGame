@@ -4,13 +4,14 @@ using Uzay.Sim.World;
 namespace Uzay.Game;
 
 /// <summary>
-/// Savaş sonrası kısa özet (karar 390): alt ortada kağıt kart, oyunu durdurmaz, 12 sn sonra kendiliğinden kapanır.
+/// Savaş sonrası kısa özet (karar 390) ve yüklemede "kaldığın yer" özeti (karar 344): alt ortada kağıt kart, oyunu durdurmaz, 12 sn sonra kendiliğinden kapanır.
 /// Sayılar Uzay.Sim.World.Battle'dan gelir.
 /// </summary>
 public partial class BattleCard : CanvasLayer
 {
     private PanelContainer _panel = null!;
     private Label _title = null!, _text = null!;
+    private TextureRect _icon = null!;
     private float _life;
     public const float Life = 12f;
 
@@ -28,7 +29,7 @@ public partial class BattleCard : CanvasLayer
         var v = new VBoxContainer();
         _panel.AddChild(v);
         var head = new HBoxContainer();
-        var icon = new TextureRect { CustomMinimumSize = new Vector2(32, 32), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Texture = ShipArt.Icon("ui_danger") };
+        var icon = _icon = new TextureRect { CustomMinimumSize = new Vector2(32, 32), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Texture = ShipArt.Icon("ui_danger") };
         head.AddChild(icon);
         _title = Paper.Title("", 20);
         _title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -56,14 +57,39 @@ public partial class BattleCard : CanvasLayer
         return string.Join("\n", lines);
     }
 
-    public void Show(BattleReport r)
+    public void Show(BattleReport r) =>
+        ShowText(TranslationServer.Translate(r.PlayerLost ? "BATTLE_TITLE_LOST" : r.Left ? "BATTLE_TITLE_LEFT" : "BATTLE_TITLE_WON"), Format(r), "ui_danger", Life);
+
+    /// <summary>Genel özet kartı: savaş özeti ve "kaldığın yer" özeti aynı kartı kullanır.</summary>
+    public void ShowText(string title, string text, string icon, float life)
     {
-        _title.Text = TranslationServer.Translate(r.PlayerLost ? "BATTLE_TITLE_LOST" : r.Left ? "BATTLE_TITLE_LEFT" : "BATTLE_TITLE_WON");
-        _text.Text = Format(r);
+        _title.Text = title;
+        _text.Text = text;
+        _icon.Texture = ShipArt.Icon(icon);
+        _panel.Modulate = Colors.White;
         _panel.Visible = true;
         UiFx.In(_panel);
-        _life = Life;
+        _life = life;
         AudioDirector.Ui("ui_confirm");
+    }
+
+    /// <summary>"Kaldığın yer" özeti (karar 344).</summary>
+    public static string FormatRecap(RecapData r, System.Func<string, string> stationName)
+    {
+        string T(string k) => TranslationServer.Translate(k);
+        var t = System.TimeSpan.FromSeconds(r.PlayTime);
+        var lines = new System.Collections.Generic.List<string>
+        {
+            string.Format(T("RECAP_WHERE"), r.System, T(r.OwnerNameKey)) + (r.DockedStationId is { } d ? "  " + string.Format(T("RECAP_DOCKED"), stationName(d)) : ""),
+            string.Format(T("RECAP_SHIP"), T(r.ShipNameKey), r.Hull, r.HullMax, r.Cargo, r.CargoCap) + (r.FleetShips > 0 ? "  " + string.Format(T("RECAP_FLEET"), r.FleetShips) : ""),
+            string.Format(T("RECAP_CREDITS"), r.Credits) + (r.WagesOwed > 0 ? "  " + string.Format(T("RECAP_WAGES"), r.WagesOwed) : ""),
+        };
+        if (r.Contracts > 0) lines.Add(string.Format(T("RECAP_CONTRACTS"), r.Contracts));
+        if (r.RouteTo is { } rt) lines.Add(string.Format(T("RECAP_ROUTE"), rt));
+        if (r.Wanted > 0) lines.Add(string.Format(T("RECAP_WANTED"), r.Wanted));
+        foreach (var e in r.RecentEvents) lines.Add("• " + T("EVENT_" + e.Id.ToUpperInvariant() + "_TITLE") + " (" + e.System + ")");
+        lines.Add(string.Format(T("RECAP_TIME"), (int)t.TotalHours, t.Minutes));
+        return string.Join("\n", lines);
     }
 
     public new void Hide() => _panel.Visible = false;
