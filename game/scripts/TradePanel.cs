@@ -282,7 +282,7 @@ public partial class TradePanel : CanvasLayer
         }
         // onarım
         _services.AddChild(Header(Tr("SERVICE_REPAIR")));
-        float cost = Repair.Cost(ship);
+        float cost = Repair.Cost(_sim, ship);
         int lost = ship.PartHp.Count(h => h <= 0);
         _services.AddChild(new Label
         {
@@ -317,6 +317,8 @@ public partial class TradePanel : CanvasLayer
         _services.AddChild(crow);
         _services.AddChild(new Label { Text = Tr("SERVICE_CREW_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
         _services.AddChild(new HSeparator());
+        AddOfficerSection();
+        _services.AddChild(new HSeparator());
         // itibar
         _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
         foreach (var f in Reputation.Republics(_sim))
@@ -348,10 +350,54 @@ public partial class TradePanel : CanvasLayer
 
     /// <summary>Gemi adı, boya ve amblem (karar 370). Ücretsiz, anında uygulanır.</summary>
     /// <summary>Bulutta görsel kontrol: Hizmetler sekmesini en alta kaydır.</summary>
+    public void ScrollServicesBy(int px) => GetTree().CreateTimer(0.3).Timeout += () =>
+    {
+        if (_services.GetParent() is ScrollContainer sc) sc.ScrollVertical = px;
+    };
+
     public void ScrollServicesToEnd() => GetTree().CreateTimer(0.3).Timeout += () =>
     {
         if (_services.GetParent() is ScrollContainer sc) sc.ScrollVertical = (int)sc.GetVScrollBar().MaxValue;
     };
+
+    /// <summary>Subaylar (görev 37): görevdekiler + bu istasyonun adayları.</summary>
+    private void AddOfficerSection()
+    {
+        _services.AddChild(Header(Tr("SERVICE_OFFICERS")));
+        foreach (OfficerRole role in Enum.GetValues<OfficerRole>())
+        {
+            var o = Officers.Get(_sim, role);
+            var row = new HBoxContainer();
+            row.AddChild(new PortraitView { Officer = o, CustomMinimumSize = new Vector2(64, 64) });
+            row.AddChild(new Label
+            {
+                Text = o is null ? $"{Tr(Officers.RoleKey(role))}: {Tr("OFFICER_EMPTY")}"
+                    : $"{Tr(Officers.RoleKey(role))}: {o.Name}  ({string.Format(Tr("OFFICER_LEVEL"), o.Level)}, +{Officers.Bonus(o) * 100:0}%)",
+                CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center,
+            });
+            if (o is not null) { var b = Small(Tr("OFFICER_DISMISS"), () => Do((s, st) => Officers.Dismiss(_sim, s, role)), true); b.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; row.AddChild(b); }
+            _services.AddChild(row);
+        }
+        _services.AddChild(new Label { Text = Tr("OFFICER_CANDIDATES"), Modulate = new Color(1, 1, 1, 0.8f) });
+        var cands = Officers.Candidates(_sim, _station!);
+        if (cands.Count == 0) _services.AddChild(new Label { Text = Tr("OFFICER_NONE"), Modulate = new Color(1, 1, 1, 0.65f) });
+        foreach (var c in cands)
+        {
+            var row = new HBoxContainer();
+            row.AddChild(new PortraitView { Officer = c, CustomMinimumSize = new Vector2(64, 64) });
+            row.AddChild(new Label
+            {
+                Text = $"{c.Name}, {Tr(Officers.RoleKey(c.Role))} ({string.Format(Tr("OFFICER_LEVEL"), c.Level)})\n{Tr(Officers.RoleKey(c.Role) + "_EFFECT")} +{Officers.Bonus(c) * 100:0}%  |  {Officers.HireCost(c):0} ¢, {Officers.WagePerLevel * c.Level:0} ¢/{Tr("OFFICER_DAY")}",
+                CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center,
+            });
+            var cc = c;
+            var hb = Small(Tr("OFFICER_HIRE"), () => Do((s, st) => Officers.Hire(_sim, s, st, cc)), _sim.Credits >= Officers.HireCost(c));
+            hb.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+            row.AddChild(hb);
+            _services.AddChild(row);
+        }
+        _services.AddChild(new Label { Text = Tr("OFFICER_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+    }
 
     private void AddLiverySection()
     {

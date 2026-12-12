@@ -90,6 +90,10 @@ public sealed class Ship
     public int Ammo { get; set; }
     /// <summary>Atanmış mürettebat; -1 = hesaba katılmaz (NPC).</summary>
     public int Crew { get; set; } = -1;
+    /// <summary>Subay etkileri (World.Officers.Apply); NPC'de 1.</summary>
+    public float ThrustBonus { get; set; } = 1f;
+    public float DamageBonus { get; set; } = 1f;
+    public float ShieldBonus { get; set; } = 1f;
     public float CrewFactor => Uzay.Sim.World.Crew.Factor(Crew, Uzay.Sim.World.Crew.Needed(this));
     public int AmmoMax { get; }
     public bool HasEnergyWeapon => Design.Parts.Any(p => p.Def.IsGun && p.Def.Magazine == 0);

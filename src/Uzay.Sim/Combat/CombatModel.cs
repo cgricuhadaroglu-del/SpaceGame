@@ -18,7 +18,7 @@ public static class CombatModel
         {
             ship.ShieldRegenTimer -= dt;
             if (ship.ShieldRegenTimer <= 0 && ship.PowerOk)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * dt);
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
@@ -90,7 +90,7 @@ public static class CombatModel
                 {
                     OwnerId = ship.Id,
                     Faction = ship.Faction,
-                    Damage = ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage,
+                    Damage = (ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage) * ship.DamageBonus,
                     Type = def.DamageType,
                     WeaponId = def.Id,
                     Position = start,

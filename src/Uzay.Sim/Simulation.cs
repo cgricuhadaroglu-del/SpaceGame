@@ -69,6 +69,10 @@ public sealed class Simulation
     public float WagesOwed { get; set; }
     public float CrewDayTimer { get; set; }
     public int CrewDeserted { get; set; }
+    /// <summary>Geçen oyun günü (Crew.DaySeconds).</summary>
+    public int Day { get; set; }
+    public List<World.Officer> Officers { get; } = new();
+    public HashSet<string> OfficersTaken { get; } = new();
     public Dictionary<string, int> CrewPools { get; } = new();
     /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
     public List<string> FleetLost { get; } = new();
@@ -494,6 +498,7 @@ public sealed class Simulation
 
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
+        World.Officers.Apply(this);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);

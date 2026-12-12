@@ -160,11 +160,14 @@ public static class Repair
         return MathF.Ceiling(cost);
     }
 
+    /// <summary>Mühendis subay indirimiyle ücret.</summary>
+    public static float Cost(Simulation sim, Ship ship) => MathF.Ceiling(Cost(ship) * Officers.RepairFactor(sim));
+
     public static TradeResult Apply(Simulation sim, Ship ship, Station st)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (Law.Refused(sim)) return TradeResult.Wanted;
-        float cost = Cost(ship);
+        float cost = Cost(sim, ship);
         if (cost <= 0) return TradeResult.Ok;
         if (cost > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= cost;

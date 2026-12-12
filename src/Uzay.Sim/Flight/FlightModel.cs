@@ -13,8 +13,9 @@ public static class FlightModel
         // --- Doğrusal hareket ---
         float thrust = Math.Clamp(c.Thrust, -1f, 1f);
         float strafe = Math.Clamp(c.Strafe, -1f, 1f);
-        float fwdAccel = thrust >= 0 ? thrust * perf.ForwardAccel : thrust * perf.ManeuverAccel;
-        var local = new Vector2(fwdAccel, strafe * perf.ManeuverAccel);
+        float tb = ship.ThrustBonus;
+        float fwdAccel = (thrust >= 0 ? thrust * perf.ForwardAccel : thrust * perf.ManeuverAccel) * tb;
+        var local = new Vector2(fwdAccel, strafe * perf.ManeuverAccel * tb);
         var accel = Rotate(local, ship.Angle);
 
         var v = ship.Velocity + accel * dt;
@@ -25,7 +26,7 @@ public static class FlightModel
         ship.Position += v * dt;
 
         // --- Dönüş: hedef açıya aşmadan yaklaş ---
-        float alpha = perf.AngularAccel;
+        float alpha = perf.AngularAccel * tb;
         float maxRate = perf.MaxTurnRate;
         float desiredRate = 0f;
         if (c.TargetAngle is float target)

@@ -220,6 +220,12 @@ public partial class Main : Node2D
             dp.DestroyPart(1); dp.HullHp -= 25;
             foreach (var f in Uzay.Sim.World.Reputation.Republics(_sim)) Uzay.Sim.World.Reputation.Add(_sim, f, f == _sim.CurrentSystem.Owner ? 35 : 12);
             _sim.Credits = 2400;
+            if (OS.GetCmdlineUserArgs().Contains("--officer-demo"))
+            {
+                _sim.Credits = 9000;
+                Uzay.Sim.World.Officers.Hire(_sim, dp, dst, new Uzay.Sim.World.Officer("Deniz Kaya", Uzay.Sim.World.OfficerRole.Gunner, 2, 3));
+                Uzay.Sim.World.Officers.Hire(_sim, dp, dst, new Uzay.Sim.World.Officer("Vel-Oru", Uzay.Sim.World.OfficerRole.Engineer, 3, 1, "orun"));
+            }
             var offer = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault(o => !o.IsBounty);
             if (offer is not null) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, offer);
             var hunt = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault(o => o.IsBounty);
@@ -232,6 +238,7 @@ public partial class Main : Node2D
             _sim.Clock.Paused = true;
             _trade.Open(_sim, _data.Catalog, dst);
             _trade.ShowTab(int.Parse(sd.Split('=')[1]));
+            if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--scroll=")) is { } scr) _trade.ScrollServicesBy(int.Parse(scr.Split('=')[1]));
         }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--codex-demo=")) is { } cd)
         {

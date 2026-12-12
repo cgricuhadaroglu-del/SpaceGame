@@ -59,7 +59,8 @@ public static class Crew
         sim.CrewDayTimer += dt;
         if (sim.CrewDayTimer < DaySeconds) return;
         sim.CrewDayTimer -= DaySeconds;
-        float bill = sim.CrewTotal * Wage + sim.WagesOwed;
+        sim.Day++;
+        float bill = sim.CrewTotal * Wage + Officers.Wages(sim) + sim.WagesOwed;
         if (bill <= 0) return;
         if (sim.Credits >= bill)
         {

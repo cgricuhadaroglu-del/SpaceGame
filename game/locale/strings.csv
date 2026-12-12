@@ -641,3 +641,18 @@ SCENARIO_MINER,Miner,Madenci
 SCENARIO_MINER_TEXT,"A mining barge and very little money. The rocks pay; pirates know it too.","Maden gemisi ve çok az para. Kayalar kazandırır; korsanlar da bunu bilir."
 SCENARIO_MERCENARY,Mercenary,Paralı asker
 SCENARIO_MERCENARY_TEXT,"A patrol corvette, a larger crew, standing with the local republic and a pirate hunt to start with.","Devriye korveti, kalabalık tayfa, yerel cumhuriyette itibar ve başlangıçta bir korsan avı."
+SERVICE_OFFICERS,Officers,Subaylar
+OFFICER_PILOT,Pilot,Pilot
+OFFICER_GUNNER,Gunner,Topçu
+OFFICER_ENGINEER,Engineer,Mühendis
+OFFICER_PILOT_EFFECT,thrust and turning,itki ve dönüş
+OFFICER_GUNNER_EFFECT,weapon damage,silah hasarı
+OFFICER_ENGINEER_EFFECT,"shield regen, repair discount","kalkan yenilenmesi, onarım indirimi"
+OFFICER_EMPTY,vacant,boş
+OFFICER_LEVEL,level {0},seviye {0}
+OFFICER_DISMISS,Release,Ayır
+OFFICER_HIRE,Hire,İşe al
+OFFICER_CANDIDATES,Candidates at this station today:,Bu istasyonda bugünkü adaylar:
+OFFICER_NONE,No candidates left today.,Bugün aday kalmadı.
+OFFICER_DAY,day,gün
+OFFICER_HELP,One officer per role. A new hire replaces the current one. Officers are paid daily with the crew.,Her rolde bir subay olur. Yeni subay eskisinin yerini alır. Maaşları tayfayla birlikte günlük ödenir.
