@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
@@ -198,7 +198,7 @@ public static class Mining
         if (best is null) return;
 
         ship.MiningTargetId = best.Id;
-        float take = MathF.Min(MathF.Min(rate * dt, best.Amount), ship.CargoFree);
+        float take = MathF.Min(MathF.Min(rate * ship.CrewFactor * dt, best.Amount), ship.CargoFree);
         if (take <= 0) return; // ambar dolu
         best.Amount -= take;
         ship.AddCargo(best.Good, take);

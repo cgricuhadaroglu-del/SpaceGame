@@ -822,6 +822,7 @@ public partial class Main : Node2D
         _bar.Set("danger", Tr("MAP_DANGER_" + danger), danger >= 2 ? warn : danger == 1 ? new Color(1f, 0.85f, 0.5f) : null);
         int lost = player.PartHp.Count(hp => hp <= 0);
         var target = player.CurrentTargetId is int tid ? _sim.FindShip(tid) : null;
+        Crew.Assign(_sim); // duraklatılmışken de güncel kadro
         string cargo = string.Join("\n", player.Cargo.Where(kv => kv.Value > 0.05f)
             .Select(kv => $"  {Tr("GOOD_" + kv.Key.ToUpperInvariant())}: {kv.Value:0.#}"));
         _stats.Text =
@@ -832,6 +833,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
+            $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +

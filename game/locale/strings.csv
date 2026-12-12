@@ -393,3 +393,14 @@ CODEX_GOOD_FUEL_TEXT,Compressed gas cells. Outposts and forges burn them.,Sıkı
 CODEX_GOOD_ELECTRONICS_TEXT,Circuit boards from factories. Needed for machinery.,Fabrikalardan devre kartları. Makine için gerekir.
 CODEX_GOOD_MACHINERY_TEXT,The most valuable common good. Frontier outposts pay well for it.,En değerli sıradan mal. Sınır karakolları iyi para verir.
 CODEX_GOOD_MEDICINE_TEXT,Made on farm rings from food and crystal. Mining stations and outposts always need some.,Tarım halkalarında yiyecek ve kristalden yapılır. Maden istasyonları ve karakollar hep ister.
+TRADE_ERR_WAGESOWED,Nobody signs on while you owe wages,Maaş borcun varken kimse gemiye yazılmaz
+SERVICE_CREW,Crew,Mürettebat
+SERVICE_CREW_STATE,"Crew: {0} / {1} needed (all ships)   Morale: {2:0}   Daily wages: {3:0} ¢   Available here: {4}   Hiring fee: {5:0} ¢","Mürettebat: {0} / {1} gerekli (tüm gemiler)   Moral: {2:0}   Günlük maaş: {3:0} ¢   Burada boşta: {4}   İşe alma: {5:0} ¢"
+SERVICE_CREW_OWED,Unpaid wages: {0:0} ¢. Morale is falling and crew may desert.,Ödenmemiş maaş: {0:0} ¢. Moral düşüyor ve tayfa kaçabilir.
+SERVICE_CREW_HIRE,Hire 1,1 kişi al
+SERVICE_CREW_DISMISS,Dismiss 1,1 kişi bırak
+SERVICE_CREW_PAY,Pay wages,Maaşları öde
+SERVICE_CREW_HELP,"Each bridge, engine, reactor, shield, weapon and mining laser needs one crew member. Short-handed ships fire and mine slower (down to half). The player ship is staffed first, then the fleet in order. Wages are paid every 5 minutes.","Her köprü, motor, reaktör, kalkan, silah ve maden lazeri bir kişi ister. Eksik kadrolu gemi daha yavaş ateş eder ve kazar (en fazla yarıya kadar). Önce oyuncu gemisi, sonra filo sırayla doldurulur. Maaş 5 dakikada bir ödenir."
+HUD_CREW,Crew,Tayfa
+HUD_MORALE,Morale,Moral
+HUD_WAGES_OWED,(wages owed!),(maaş borcu!)

@@ -91,7 +91,7 @@ public static class CombatModel
                 Velocity = dir * def.ProjectileSpeed + ship.Velocity,
                 Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
             });
-            ship.Cooldown[i] = 1f / def.FireRate;
+            ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }

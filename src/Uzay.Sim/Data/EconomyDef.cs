@@ -7,6 +7,8 @@ public sealed record EconomyDef
     public List<StationDef> Stations { get; init; } = new();
     public List<AsteroidFieldDef> Fields { get; init; } = new();
     public float StartCredits { get; init; } = 500;
+    /// <summary>Başlangıç mürettebatı (temel gemiyi tam kadro yapar).</summary>
+    public int StartCrew { get; init; } = 6;
     /// <summary>Oyuncunun başladığı istasyon.</summary>
     public string StartStation { get; init; } = "";
     /// <summary>Başlangıç ve kayıpta verilen temel gemi (karar 465'in basit hali).</summary>

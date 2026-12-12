@@ -37,6 +37,15 @@ public sealed class Simulation
     public List<ShipDesign> ShipyardDesigns { get; } = new();
     /// <summary>Filo madencilerinin satışlardan kazandığı toplam kredi.</summary>
     public float FleetIncome { get; set; }
+
+    // ---- mürettebat (World/Crew.cs)
+    public int CrewTotal { get; set; }
+    public int CrewIdle { get; internal set; }
+    public float Morale { get; set; } = 70;
+    public float WagesOwed { get; set; }
+    public float CrewDayTimer { get; set; }
+    public int CrewDeserted { get; set; }
+    public Dictionary<string, int> CrewPools { get; } = new();
     /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
     public List<string> FleetLost { get; } = new();
     /// <summary>Bu güncellemede toplanan kargo (görüntü katmanı için bildirim).</summary>
@@ -109,6 +118,7 @@ public sealed class Simulation
         _ships.Clear();
         _projectiles.Clear();
         Credits = eco.StartCredits;
+        CrewTotal = eco.StartCrew; Morale = 70; WagesOwed = 0; CrewDayTimer = 0; CrewDeserted = 0; CrewPools.Clear();
         Reputation.Clear();
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -413,6 +423,7 @@ public sealed class Simulation
         _ships.RemoveAll(s => s.Destroyed);
 
         World.Salvage.Step(this, dt);
+        World.Crew.Step(this, dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);

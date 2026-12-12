@@ -84,6 +84,9 @@ public sealed class Ship
     public float[] Cooldown { get; }
     /// <summary>Mermi deposu (lojistik, GDD MVP: istasyonda ikmal). Yalnız oyuncu tarafı harcar.</summary>
     public int Ammo { get; set; }
+    /// <summary>Atanmış mürettebat; -1 = hesaba katılmaz (NPC).</summary>
+    public int Crew { get; set; } = -1;
+    public float CrewFactor => Uzay.Sim.World.Crew.Factor(Crew, Uzay.Sim.World.Crew.Needed(this));
     public int AmmoMax { get; }
     public bool HasEnergyWeapon => Design.Parts.Any(p => p.Def.IsGun && p.Def.Magazine == 0);
     public bool UsesAmmo => Ai is AiKind.None or AiKind.Wingman;

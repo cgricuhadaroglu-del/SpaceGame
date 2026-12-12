@@ -31,6 +31,13 @@ public sealed record SaveGame
     public List<WreckSave> Wrecks { get; init; } = new();
     public List<FleetSave> Fleet { get; init; } = new();
     public float FleetIncome { get; init; }
+    /// <summary>-1 = eski kayıt (başlangıç kadrosu).</summary>
+    public int CrewTotal { get; init; } = -1;
+    public float Morale { get; init; } = 70;
+    public float WagesOwed { get; init; }
+    public float CrewDayTimer { get; init; }
+    public int CrewDeserted { get; init; }
+    public Dictionary<string, int> CrewPools { get; init; } = new();
     public int CurrentSystem { get; init; }
     public List<int> Visited { get; init; } = new();
     public List<int> Known { get; init; } = new();
@@ -100,6 +107,8 @@ public static class SaveSystem
             Codex = sim.CodexUnlocked.OrderBy(x => x).ToList(),
             Fleet = World.Fleet.Capture(sim),
             FleetIncome = sim.FleetIncome,
+            CrewTotal = sim.CrewTotal, Morale = sim.Morale, WagesOwed = sim.WagesOwed, CrewDayTimer = sim.CrewDayTimer,
+            CrewDeserted = sim.CrewDeserted, CrewPools = new Dictionary<string, int>(sim.CrewPools),
             Wrecks = g.Systems.SelectMany(x => x.Wrecks.Select(w => new WreckSave(x.Id, w.Position.X, w.Position.Y, new Dictionary<string, float>(w.Cargo), w.Life, w.FromPlayer))).ToList(),
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
@@ -196,6 +205,10 @@ public static class SaveSystem
         }
         sim.PlayerShipId = ship?.Id;
         sim.FleetIncome = save.FleetIncome;
+        if (save.CrewTotal >= 0) sim.CrewTotal = save.CrewTotal;
+        sim.Morale = save.Morale; sim.WagesOwed = save.WagesOwed; sim.CrewDayTimer = save.CrewDayTimer; sim.CrewDeserted = save.CrewDeserted;
+        sim.CrewPools.Clear();
+        foreach (var (k, v) in save.CrewPools) sim.CrewPools[k] = v;
         if (ship is not null) World.Fleet.Restore(sim, save.Fleet, ship.Position, ship.Style);
     }
 

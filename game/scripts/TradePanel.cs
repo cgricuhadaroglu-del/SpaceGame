@@ -268,6 +268,22 @@ public partial class TradePanel : CanvasLayer
         });
         _services.AddChild(Small(Tr("SERVICE_AMMO_DO"), () => Do((s, st) => Resupply.Apply(_sim, s, st)), ammoCost > 0));
         _services.AddChild(new HSeparator());
+        // mürettebat (GDD MVP: istasyon havuzu, maaş, moral)
+        _services.AddChild(Header(Tr("SERVICE_CREW")));
+        int need = Crew.Needed(ship) + Fleet.Members(_sim).Sum(m => Crew.Needed(m));
+        _services.AddChild(new Label
+        {
+            Text = string.Format(Tr("SERVICE_CREW_STATE"), _sim.CrewTotal, need, _sim.Morale, _sim.CrewTotal * Crew.Wage, Crew.Pool(_sim, _station!), Crew.HireCost)
+                + (_sim.WagesOwed > 0 ? "\n" + string.Format(Tr("SERVICE_CREW_OWED"), _sim.WagesOwed) : ""),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        });
+        var crow = new HBoxContainer();
+        crow.AddChild(Small(Tr("SERVICE_CREW_HIRE"), () => Do((s, st) => Crew.Hire(_sim, s, st)), Crew.Pool(_sim, _station!) > 0));
+        crow.AddChild(Small(Tr("SERVICE_CREW_DISMISS"), () => Do((s, st) => Crew.Dismiss(_sim, s)), _sim.CrewTotal > 0));
+        crow.AddChild(Small(Tr("SERVICE_CREW_PAY"), () => Do((s, st) => Crew.PayWages(_sim)), _sim.WagesOwed > 0));
+        _services.AddChild(crow);
+        _services.AddChild(new Label { Text = Tr("SERVICE_CREW_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        _services.AddChild(new HSeparator());
         // itibar
         _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
         foreach (var f in Reputation.Republics(_sim))
