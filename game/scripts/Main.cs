@@ -36,6 +36,11 @@ public partial class Main : Node2D
     private Label _prompt = null!;
     private Node2D _shipLayer = null!;
     private TradePanel _trade = null!;
+    private PauseMenu _menu = null!;
+    private Label _toast = null!;
+    private double _toastTime;
+    private bool _wasDocked = true;
+    private bool _pausedBeforeMenu;
     private bool _pausedBeforePanel;
     private bool _leaving; // sahne değişimi istendi: bu kare artık ağaçta sayılmayız
 
@@ -73,6 +78,26 @@ public partial class Main : Node2D
         _trade.Closed += () => _sim.Clock.Paused = _pausedBeforePanel;
         _trade.WorkshopRequested += OpenWorkshop;
 
+        _toast = new Label
+        {
+            AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -400, OffsetRight = 400, OffsetTop = 24, OffsetBottom = 60,
+            HorizontalAlignment = HorizontalAlignment.Center,
+        };
+        _toast.AddThemeColorOverride("font_color", new Color(0.75f, 1f, 0.8f));
+        _toast.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _toast.AddThemeConstantOverride("outline_size", 6);
+        _toast.AddThemeFontSizeOverride("font_size", 22);
+        GetNode("Hud").AddChild(_toast);
+
+        _menu = new PauseMenu();
+        AddChild(_menu);
+        _menu.ResumeRequested += CloseMenu;
+        _menu.SaveRequested += () => _menu.SetStatus(SaveService.Write(_sim, SaveService.Manual) ? Tr("MENU_SAVED") : Tr("MENU_SAVE_FAILED"));
+        _menu.LoadRequested += () => { if (LoadLatest()) CloseMenu(); };
+        _menu.NewGameRequested += () => { NewWorld(); CloseMenu(); Toast(Tr("TOAST_NEW_GAME")); };
+        _menu.QuitRequested += Quit;
+
+        Settings.LoadAndApply(GetTree());
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
         StartOrResume();
     }
@@ -83,19 +108,10 @@ public partial class Main : Node2D
         _data = Session.Data ??= GameData.Load();
         if (Session.Sim is null)
         {
-            var sim = new Simulation(_data.Flight, _data.Combat);
-            sim.SetupWorld(_data.Economy);
-            sim.BasicDesign = Design(_data.Economy.BasicShip);
-            sim.PirateDesign = Design(_data.Economy.PirateShip);
-            var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
-            if (sim.BasicDesign is null || st is null)
-            {
-                GD.PushError("[Uzay] economy.json: başlangıç gemisi ya da istasyonu bulunamadı.");
-                return;
-            }
-            var p = sim.Spawn(sim.BasicDesign, st.Position);
-            sim.PlayerShipId = p.Id;
-            Session.Sim = sim;
+            // ilk açılış: son kayıt varsa ondan devam (otomatik denemede kayıtlar yok sayılır)
+            if (_autopilot || !LoadLatest(quiet: true)) NewWorld();
+            else Toast(Tr("TOAST_LOADED"));
+            return;
         }
         _sim = Session.Sim;
 
@@ -104,8 +120,103 @@ public partial class Main : Node2D
             Session.FlyBlueprint = null;
             var r = ShipBuilder.Build(fly, _data.Catalog, _data.Build);
             if (r.Design is not null) _sim.ReplacePlayerShip(r.Design);
+            AutoSave();
         }
         _sim.Clock.Paused = false;
+        ResetViews();
+    }
+
+    /// <summary>Boş dünya kurar (istasyonlar, taşlar, başlangıç gemisi). Kayıt yüklerken de temel budur.</summary>
+    private Simulation CreateWorld()
+    {
+        var sim = new Simulation(_data.Flight, _data.Combat);
+        sim.SetupWorld(_data.Economy);
+        sim.BasicDesign = Design(_data.Economy.BasicShip);
+        sim.PirateDesign = Design(_data.Economy.PirateShip);
+        return sim;
+    }
+
+    private void NewWorld()
+    {
+        var sim = CreateWorld();
+        var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
+        if (sim.BasicDesign is null || st is null)
+        {
+            GD.PushError("[Uzay] economy.json: başlangıç gemisi ya da istasyonu bulunamadı.");
+            return;
+        }
+        sim.PlayerShipId = sim.Spawn(sim.BasicDesign, st.Position).Id;
+        Session.Sim = _sim = sim;
+        ResetViews();
+    }
+
+    private bool LoadLatest(bool quiet = false)
+    {
+        var slot = SaveService.Latest();
+        if (slot is null) return false;
+        try
+        {
+            var save = SaveService.Read(slot);
+            var sim = CreateWorld();
+            SaveSystem.Restore(sim, save, _data.Catalog, _data.Build);
+            Session.Sim = _sim = sim;
+            ResetViews();
+            if (!quiet) Toast(string.Format(Tr("TOAST_LOADED_AT"), save.SavedAt));
+            return true;
+        }
+        catch (System.Exception e)
+        {
+            GD.PushWarning($"[Uzay] Kayıt yüklenemedi: {e.Message}");
+            if (!quiet) _menu.SetStatus(Tr("MENU_LOAD_FAILED"));
+            else Toast(Tr("MENU_LOAD_FAILED"));
+            return false;
+        }
+    }
+
+    private void AutoSave()
+    {
+        if (_autopilot || _sim is null) return;
+        SaveService.Write(_sim, SaveService.Auto);
+    }
+
+    private void Quit()
+    {
+        AutoSave();
+        GetTree().Quit();
+    }
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest) AutoSave();
+    }
+
+    private void Toast(string text)
+    {
+        _toast.Text = text;
+        _toastTime = 3.0;
+    }
+
+    private void OpenMenu()
+    {
+        _pausedBeforeMenu = _sim.Clock.Paused;
+        _sim.Clock.Paused = true;
+        if (Player is { } p) p.Control = default;
+        _menu.Open();
+    }
+
+    private void CloseMenu()
+    {
+        _menu.Close();
+        _sim.Clock.Paused = _pausedBeforeMenu;
+    }
+
+    /// <summary>Dünya değişti (yeni oyun / yükleme): tüm görüntüleri yeniden kur, kamerayı gemiye al.</summary>
+    private void ResetViews()
+    {
+        foreach (var v in _views.Values) v.QueueFree();
+        _views.Clear();
+        _trade?.Close();
+        _wasDocked = true; // yüklenir yüklenmez otomatik kayıt yapma
         SyncViews();
         if (_playerView is not null) _camera.Position = _playerView.Position;
     }
@@ -153,8 +264,14 @@ public partial class Main : Node2D
     {
         if (_sim is null || _leaving || !IsInsideTree()) return;
 
+        if (_toastTime > 0)
+        {
+            _toastTime -= delta;
+            _toast.Modulate = new Color(1, 1, 1, Mathf.Clamp((float)_toastTime, 0, 1));
+        }
+
         if (_autopilot) Autopilot(delta);
-        else if (!_trade.IsOpen) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen) ReadInput();
         if (_leaving) return;
         _sim.Update(delta);
         SyncViews();
@@ -169,6 +286,9 @@ public partial class Main : Node2D
         _fx.Sync(_sim, alpha, delta);
         var docked = Player is { } pl ? _sim.DockedStation(pl) : null;
         _decor.HighlightStation = docked?.Id;
+        // kenetlenince otomatik kayıt (karar 394'ün dilim hali)
+        if (docked is not null && !_wasDocked) { AutoSave(); if (!_autopilot) Toast(Tr("TOAST_AUTOSAVED")); }
+        _wasDocked = docked is not null;
         _decor.Sync(_sim);
 
         if (_playerView is not null) _camera.Follow(_playerView.Position, delta);
@@ -213,6 +333,7 @@ public partial class Main : Node2D
         if (Player is not { } p) return;
         if (!Session.Sandbox && _sim.DockedStation(p) is null) return; // kariyerde yalnız istasyonda
         Session.EditBlueprint = p.Design.Blueprint;
+        AutoSave();
         _leaving = true;
         GetTree().ChangeSceneToFile("res://scenes/Editor.tscn");
     }
@@ -222,6 +343,7 @@ public partial class Main : Node2D
     private void Autopilot(double delta)
     {
         _autoTime += delta;
+        if (_autoStage == 99) return;
         if (OS.GetCmdlineUserArgs().Contains("--autolog") && (int)(_autoTime * 2) != (int)((_autoTime - delta) * 2) && Player is { } lp)
             GD.Print($"[auto] t={_autoTime:0.0} st={_autoStage} pos={lp.Position} v={lp.Velocity.Length():0.0} cargo={lp.CargoUsed:0.0} dock={_sim.DockedStation(lp)?.Id} ships={_sim.Ships.Count}");
         _sim.PiratesEnabled = _autoStage >= 4; // önce kaz-sat döngüsü görünsün
@@ -300,6 +422,19 @@ public partial class Main : Node2D
         double inStage = _autoTime - _autoStageStart;
         if (inStage > 1.0 && _autoStage == 3) { _trade.SellAll(); _autoStage = 31; }
         if (inStage > 2.5 && OS.GetCmdlineUserArgs().Contains("--workshop-check")) { _trade.Close(); OpenWorkshop(); return; }
+        if (inStage > 2.5 && OS.GetCmdlineUserArgs().Contains("--save-check"))
+        {
+            // kaydet → yükle → karşılaştır, sonra menüyü açık bırak (görsel kontrol)
+            _trade.Close();
+            float credits = _sim.Credits;
+            var pos = Player?.Position;
+            bool ok = SaveService.Write(_sim, SaveService.Manual);
+            bool loaded = LoadLatest();
+            GD.Print($"[save-check] yazıldı={ok} yüklendi={loaded} kredi {credits:0} -> {_sim.Credits:0} konum {pos} -> {Player?.Position}");
+            _autoStage = 99;
+            OpenMenu();
+            return;
+        }
         if (inStage > 2.5) { _trade.Close(); _autoStage = 4; _autoStageStart = _autoTime; }
     }
 
@@ -316,7 +451,7 @@ public partial class Main : Node2D
     {
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
-            if (_trade.IsOpen) return;
+            if (_trade.IsOpen || _menu.IsOpen) return;
             if (mb.ButtonIndex == MouseButton.WheelUp) _camera.StepZoom(-1);
             else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.StepZoom(+1);
             else if (mb.ButtonIndex == MouseButton.Right) SelectTargetUnderMouse();
@@ -325,6 +460,16 @@ public partial class Main : Node2D
 
         if (e is not InputEventKey { Pressed: true, Echo: false } key) return;
 
+        if (_menu.IsOpen)
+        {
+            if (key.Keycode == Key.Escape) CloseMenu();
+            return;
+        }
+        if (key.Keycode == Key.Escape && !_trade.IsOpen)
+        {
+            OpenMenu();
+            return;
+        }
         if (_trade.IsOpen)
         {
             if (key.Keycode is Key.T or Key.Escape) _trade.Close();
@@ -353,7 +498,9 @@ public partial class Main : Node2D
                 ShipView.ShowDebug = !ShipView.ShowDebug;
                 break;
             case Key.L:
-                TranslationServer.SetLocale(TranslationServer.GetLocale().StartsWith("tr") ? "en" : "tr");
+                Settings.Locale = TranslationServer.GetLocale().StartsWith("tr") ? "en" : "tr";
+                Settings.Apply(GetTree());
+                Settings.Save();
                 break;
             default:
                 int i = System.Array.IndexOf(SpeedKeys, key.Keycode);
@@ -381,7 +528,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.4 (dilim: uç, kaz, sat, savaş)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.5 (dikey dilim)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
             $"{Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}\n" +

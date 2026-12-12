@@ -3,7 +3,7 @@ GAME_TITLE,Uzay,Uzay
 HUD_TICK,Tick,Adım
 HUD_SPEED,Speed,Hız
 HUD_PAUSED,PAUSED,DURAKLATILDI
-HUD_HELP,W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Space: pause | 1-4: speed | F3: debug lines | L: language | F9: sandbox,W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Boşluk: duraklat | 1-4: hız | F3: hata ayıklama çizgileri | L: dil | F9: kum havuzu
+HUD_HELP,W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Space: pause | 1-4: speed | Esc: menu | F3: debug lines | L: language | F9: sandbox,W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Boşluk: duraklat | 1-4: hız | Esc: menü | F3: hata ayıklama çizgileri | L: dil | F9: kum havuzu
 HUD_SHIP,Ship,Gemi
 HUD_VELOCITY,Velocity,Hız
 HUD_ZOOM,Zoom,Yakınlık
@@ -123,3 +123,22 @@ EDITOR_MISSING,Missing part,Eksik parça
 EDITOR_CANT_APPLY,Fix the red items first,Önce kırmızı maddeleri düzelt
 EDITOR_HULL_COST,Hull change cost,Gövde değişim bedeli
 SHIP_PIRATE_RAIDER,Pirate raider,Korsan akıncı
+MENU_TITLE,Paused,Duraklatıldı
+MENU_RESUME,Resume (Esc),Devam et (Esc)
+MENU_SAVE,Save,Kaydet
+MENU_LOAD,Load last save,Son kaydı yükle
+MENU_NEW_GAME,New game,Yeni oyun
+MENU_SETTINGS,Settings,Ayarlar
+MENU_QUIT,Save and quit,Kaydet ve çık
+MENU_BACK,Back,Geri
+MENU_SAVED,Saved.,Kaydedildi.
+MENU_SAVE_FAILED,Could not save.,Kaydedilemedi.
+MENU_LOAD_FAILED,Save could not be loaded; started fresh.,Kayıt yüklenemedi; yeni oyunla devam.
+SET_FULLSCREEN,Fullscreen,Tam ekran
+SET_UI_SCALE,Interface scale,Arayüz ölçeği
+SET_LANGUAGE,Language,Dil
+SET_LANGUAGE_NOTE,Some panels update after reopening.,Bazı paneller yeniden açılınca güncellenir.
+TOAST_LOADED,Continuing from your last save (Esc: menu),Son kayıttan devam ediliyor (Esc: menü)
+TOAST_LOADED_AT,Loaded: {0},Yüklendi: {0}
+TOAST_AUTOSAVED,"Docked, game saved","Kenetlendin, oyun kaydedildi"
+TOAST_NEW_GAME,New game,Yeni oyun
