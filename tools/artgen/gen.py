@@ -689,7 +689,28 @@ def hull_freighter(st):
     outline = [(8, 20), (30, 6), (318, 6), (344, 22), (348, cy), (344, 170), (318, 186), (30, 186), (8, 172)]
     return generic_hull(st, W, H, outline, 73, 290, [(24, 56), (cy + 12, 56)], [70, 110, 150, 190, 230, 270], [(300, 12, '#ff5a4a'), (300, 180, '#6aff8a'), (20, 12, '#ffd27a'), (20, 180, '#ffd27a')])
 
-HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter}
+def hull_frigate(st):
+    """Ağır savaş fırkateyni: sivri burun, kalın omuz zırhı, iki büyük motor yuvası."""
+    W, H = 10 * C, 6 * C; cy = H / 2
+    outline = [(8, 50), (36, 30), (64, 6), (250, 6), (290, 34), (316, cy), (290, 158), (250, 186), (64, 186), (36, 162), (8, 142)]
+    d = generic_hull(st, W, H, outline, 83, 214, [(cy - 58, 50), (cy + 8, 50)], [60, 100, 140, 180, 220], [(250, 14, '#ff5a4a'), (250, 178, '#6aff8a'), (300, cy, '#ffd27a'), (70, 14, '#ffd27a'), (70, 178, '#ffd27a')])
+    # omuz zırhı şeritleri
+    for y0 in (12, H - 24):
+        d.add(rect(96, y0, 120, 12, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=6 if st.rounded else 1, sw=2))
+    return d
+
+def hull_miner(st):
+    """Derin madenci: geniş kutu gövde, önde iki kazı çatalı, yan cevher kasaları."""
+    W, H = 9 * C, 7 * C; cy = H / 2
+    outline = [(6, 36), (30, 8), (230, 8), (282, 22), (282, 74), (252, 86), (252, 138), (282, 150), (282, 202), (230, 216), (30, 216), (6, 188)]
+    d = generic_hull(st, W, H, outline, 97, 196, [(24, 60), (cy + 18, 60)], [64, 104, 144, 184], [(236, 16, '#ff5a4a'), (236, 208, '#6aff8a'), (262, cy, '#c98cff')])
+    for y0 in (40, H - 72):
+        d.add(rect(120, y0, 56, 32, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), rx=8 if st.rounded else 2, sw=2))
+        d.add(line(120, y0 + 16, 176, y0 + 16, P['cargo_d'], 1.6))
+    return d
+
+HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
+         'hull_frigate': hull_frigate, 'hull_miner': hull_miner}
 
 # ================================================================ İSTASYONLAR (256 px, yukarıdan)
 def station_base(d, st, R=128):

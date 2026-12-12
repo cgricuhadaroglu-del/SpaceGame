@@ -202,7 +202,9 @@
     "mining_barge",
     "heavy_hauler",
     "patrol_corvette",
-    "bulk_freighter"
+    "bulk_freighter",
+    "heavy_frigate",
+    "deep_miner"
   ],
   "pirateShip": "pirate_raider",
   "pirateNest": "pirate_nest",

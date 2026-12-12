@@ -1,0 +1,97 @@
+{
+  "id": "deep_miner",
+  "nameKey": "SHIP_DEEP_MINER",
+  "hull": "hull_miner",
+  "parts": [
+    {
+      "part": "engine_medium",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "part": "engine_medium",
+      "x": 1,
+      "y": 5
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "part": "scanner",
+      "x": 3.5,
+      "y": 3.5
+    },
+    {
+      "part": "cargo_bay",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "part": "shield_generator",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 5,
+      "y": 3.5
+    },
+    {
+      "part": "bridge",
+      "x": 7,
+      "y": 3.5
+    },
+    {
+      "part": "mining_laser",
+      "x": 8,
+      "y": 1.5
+    },
+    {
+      "part": "mining_laser",
+      "x": 8,
+      "y": 5.5
+    },
+    {
+      "part": "cannon",
+      "x": 7,
+      "y": 2.5
+    },
+    {
+      "part": "cannon",
+      "x": 7,
+      "y": 4.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 4.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 7,
+      "y": 0.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 7,
+      "y": 6.5
+    }
+  ]
+}

@@ -252,7 +252,7 @@ public partial class Main : Node2D
         {
             // bulutta görsel kontrol: üç filo gemisi (2 eskort, 1 madenci) + filo paneli
             _sim.Credits = 40000;
-            var ids = OS.GetCmdlineUserArgs().Contains("--new-hulls") ? new[] { "patrol_corvette", "patrol_corvette", "bulk_freighter" } : new[] { "light_scout", "light_scout", "mining_barge" };
+            var ids = OS.GetCmdlineUserArgs().Contains("--hulls3") ? new[] { "heavy_frigate", "deep_miner", "heavy_frigate" } : OS.GetCmdlineUserArgs().Contains("--new-hulls") ? new[] { "patrol_corvette", "patrol_corvette", "bulk_freighter" } : new[] { "light_scout", "light_scout", "mining_barge" };
             foreach (var id in ids)
                 if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } fd) Uzay.Sim.World.Fleet.Buy(_sim, fp, fst, fd);
             _fleet.Toggle(_sim);
