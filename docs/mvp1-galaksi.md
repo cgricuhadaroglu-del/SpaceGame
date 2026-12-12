@@ -136,3 +136,33 @@ Esc → Yeni oyun: **seed** (sayı ya da kelime; aynı seed aynı galaksi, "Rast
 3. Onarım anında olur, istasyon türü fark etmez.
 
 102 otomatik test (5 yeni).
+
+## Durum 5 (12.12, aynı 1 saatlik tur devamı): ansiklopedi, korsan avı, enkaz
+
+### Ansiklopedi (karar 335, 460) — **K** tuşu
+- Soldaki listede kategoriler: Taraflar, Yerler, Yıldızlar, Gezegenler, İstasyonlar, Mallar, Gemi parçaları (şu an 38 kart). Sağda büyük çizim, başlık, kısa düz metin (karar 371).
+- Kartlar keşfettikçe açılır: sisteme girince sahibi/yıldızı/gezegenleri/istasyon türleri/kapı/yuva/asteroit; ambara giren mal; gemide ya da depoda olan parça; ilk korsan düşünce korsanlar. Açılmamış kart "???" ve kararmış silüet.
+- Parça kartları veriden üretilir (boyut, kütle, can, fiyat, silah ve enerji değerleri). Açılan kartlar kayıtta.
+- Hata düzeltme: dil ayarı artık ekranlar kurulmadan önce uygulanıyor (harita ve ansiklopedi başlıkları Türkçede İngilizce kalıyordu).
+
+### Korsan avı sözleşmesi (karar 323 ikinci şablon)
+- Cumhuriyet istasyonları, 0–2 atlama içinde tehlikesi ≥ 1 olan bir sistem için av verir: 2–4 korsan (tehlikeye göre). Ödül korsan başına 160 ¢ + atlama başına 80 ¢; teminat yok.
+- Hedef sistemde düşen korsan sayılır (yuva 2 sayılır). Bitince ödül **herhangi bir istasyonda** "Ödülü al" ile; itibar avı veren cumhuriyete (+2 + korsan sayısı).
+- Haritada hedef halkası tehlike ikonuyla, sistem bilgisinde "korsan avı 1/3"; sisteme varınca bildirim.
+
+### Enkaz ve ganimet (karar 326, 330)
+- Düşen gemi enkaz bırakır: oyuncunun ambarı (15 dk durur, amber halka), tüccarın taşıdığı mal, korsanın ganimeti (%55 cevher, %25 kristal, %12 alaşım, %8 boş; 3 dk durur, mavi halka).
+- Üstünden geçince ambar yettiği kadar toplanır, kalanı enkazda bekler (karar 326 "ambar sınırı"). Bildirim: "Toplandı: 3 Kristal".
+- Korsanlar oyuncu enkazının 10 birim yakınındaysa saniyede 0,5 birim yağmalar (karar 330).
+- Enkazlar kayıtta, her sistemde ayrı. Ölünce gelen yazı artık "Kargon enkazda kaldı" diyor.
+
+### Hata düzeltme
+- Korsan yuvası gövdesi atölyenin gövde listesinde görünüyordu (bedava 600 canlı gövde). Gövdelere `npcOnly` eklendi.
+
+### Varsayımlar (değiştirilebilir)
+1. Ansiklopedi metinleri kısa ve kurudur; adlar yer tutucudur (Mavi Birlik / Kehribar Cumhuriyeti).
+2. Av ödülü herhangi bir istasyonda alınır (geri dönmek zorunlu değil). İstenirse yalnız veren istasyon yapılır.
+3. Geliştirici tuşu P ile çağrılan korsan da ava sayılır (P çıkış sürümünde kapanacak).
+4. Enkaz ömürleri ve yağma hızı kodda sabit (`Salvage.cs`).
+
+107 otomatik test (5 yeni). Görsel kontrol bayrakları: `--codex-demo=<kart>`, `--wreck-demo`, `--services-demo=2 --accept-hunt`.
