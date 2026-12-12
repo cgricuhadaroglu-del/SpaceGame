@@ -105,6 +105,14 @@ public sealed class Ship
             TurretAngle[i] = Angles.Normalize(Angle + Design.Parts[i].Rot * MathF.PI / 180f);
     }
 
+    /// <summary>Parçayı doğrudan yok eder (kayıt yükleme, deneme). Savaşta hasar CombatModel üzerinden gelir.</summary>
+    public void DestroyPart(int index)
+    {
+        if (PartHp[index] <= 0) return;
+        PartHp[index] = 0;
+        OnPartDestroyed(index);
+    }
+
     /// <summary>Parça yok olunca itki, tork, enerji ve kalkan yeniden hesaplanır (kapanan sistemler).</summary>
     internal void OnPartDestroyed(int index)
     {

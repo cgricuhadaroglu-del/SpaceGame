@@ -48,7 +48,7 @@ public sealed class Simulation
     public ShipDesign? PirateDesign { get; set; }
     /// <summary>Oyuncu gemisi yok olduysa yeniden doğmaya kalan süre, yoksa -1.</summary>
     public float RespawnIn => _respawnTimer;
-    public int PiratesKilled { get; private set; }
+    public int PiratesKilled { get; internal set; }
     /// <summary>Kendiliğinden korsan çıkışı (kapalıyken yalnız elle çağrılır; deneme/otomatik kontrol için).</summary>
     public bool PiratesEnabled { get; set; } = true;
 
