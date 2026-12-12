@@ -459,3 +459,18 @@ SHIP_PATROL_CORVETTE,Patrol corvette,Devriye korveti
 SHIP_BULK_FREIGHTER,Bulk freighter,Dökme yük gemisi
 HULL_HULL_CORVETTE,Corvette hull (8×5),Korvet gövdesi (8×5)
 HULL_HULL_FREIGHTER,Freighter hull (11×6),Yük gemisi gövdesi (11×6)
+TUTORIAL_HEADER,Guide {0}/{1}:,Rehber {0}/{1}:
+TUTORIAL_SKIP,Skip guide,Rehberi atla
+TUTORIAL_DONE,Guide step done: {0} (+{1:0} ¢),Rehber adımı tamam: {0} (+{1:0} ¢)
+TUTORIAL_0_TITLE,Leave the dock,İskeleden ayrıl
+TUTORIAL_0_TEXT,"Hold W to thrust, steer with the mouse. Fly a little way from the station.","İleri için W'ye bas, fareyle yön ver. İstasyondan biraz uzaklaş."
+TUTORIAL_1_TITLE,Mine ore,Maden kaz
+TUTORIAL_1_TEXT,"Fly to the marked asteroid, stop next to it and hold {0} to mine. Collect 5 units.","İşaretli asteroide git, yanında dur ve kazmak için {0} tuşunu basılı tut. 5 birim topla."
+TUTORIAL_2_TITLE,Sell it,Sat
+TUTORIAL_2_TEXT,"Take the ore to the marked station. Stop inside its ring, press {1} and sell 5 units.","Madeni işaretli istasyona götür. Halkasının içinde dur, {1} tuşuna bas ve 5 birim sat."
+TUTORIAL_3_TITLE,Take a contract,Sözleşme al
+TUTORIAL_3_TEXT,"In the station panel open Contracts and accept one. Contracts pay well and build reputation.","İstasyon panelinde Sözleşmeler sekmesini aç ve birini kabul et. Sözleşmeler iyi öder, itibar kazandırır."
+TUTORIAL_4_TITLE,Cross a gate,Kapıdan geç
+TUTORIAL_4_TEXT,"Open the galaxy map with {2}. Fly into the marked gate, slow down and press {3} to jump.","Galaksi haritasını {2} ile aç. İşaretli kapının içine gir, yavaşla ve atlamak için {3} tuşuna bas."
+TUTORIAL_5_TITLE,Beat a pirate,Bir korsanı yen
+TUTORIAL_5_TEXT,"Pirates lurk farther out. Destroy one, or cripple it and press {4} to take it into your fleet.","Korsanlar daha uzakta dolaşır. Birini yok et ya da etkisiz bırakıp {4} ile filona kat."

@@ -26,6 +26,10 @@ public sealed record SaveGame
     public Dictionary<string, float> Reputation { get; init; } = new();
     public Dictionary<string, float> Wanted { get; init; } = new();
     public float EventTimer { get; init; } = -1;
+    public int GoodsSold { get; init; }
+    public int TutorialStep { get; init; } = -1;
+    public float TutorialBase { get; init; }
+    public int TutorialBaseSystem { get; init; }
     public float CrackdownTimer { get; init; }
     public List<EventRecord> EventLog { get; init; } = new();
     public Dictionary<string, float> Relations { get; init; } = new();
@@ -106,7 +110,7 @@ public static class SaveSystem
             DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
             NestsDestroyed = sim.NestsDestroyed,
             Reputation = new Dictionary<string, float>(sim.Reputation),
-            Wanted = new Dictionary<string, float>(sim.Wanted), EventTimer = sim.EventTimer, CrackdownTimer = sim.CrackdownTimer, EventLog = sim.EventLog.ToList(), Relations = new Dictionary<string, float>(sim.Relations),
+            Wanted = new Dictionary<string, float>(sim.Wanted), EventTimer = sim.EventTimer, GoodsSold = sim.GoodsSold, TutorialStep = sim.TutorialStep, TutorialBase = sim.TutorialBase, TutorialBaseSystem = sim.TutorialBaseSystem, CrackdownTimer = sim.CrackdownTimer, EventLog = sim.EventLog.ToList(), Relations = new Dictionary<string, float>(sim.Relations),
             Contracts = sim.Contracts.ToList(),
             ContractSerial = sim.ContractSerial,
             ContractsCompleted = sim.ContractsCompleted,
@@ -159,6 +163,7 @@ public static class SaveSystem
         sim.Reputation.Clear();
         foreach (var (k, v) in save.Reputation) sim.Reputation[k] = v;
         sim.Wanted.Clear();
+        sim.GoodsSold = save.GoodsSold; sim.TutorialStep = save.TutorialStep; sim.TutorialBase = save.TutorialBase; sim.TutorialBaseSystem = save.TutorialBaseSystem;
         sim.EventTimer = save.EventTimer; sim.CrackdownTimer = save.CrackdownTimer;
         sim.EventLog.Clear(); sim.EventLog.AddRange(save.EventLog);
         foreach (var (k, v) in save.Wanted) sim.Wanted[k] = v;

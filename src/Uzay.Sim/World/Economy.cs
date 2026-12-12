@@ -70,6 +70,7 @@ public static class Economy
             income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim);
         }
         sim.Credits += income;
+        sim.GoodsSold += amount;
         Reputation.OnTrade(sim, income);
         ship.AddCargo(good, -amount);
         return TradeResult.Ok;

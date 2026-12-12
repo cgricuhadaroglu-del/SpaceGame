@@ -69,7 +69,7 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 11. Korsan gemisi ele geçirme (#9)
 12. TR/EN eksik metin testi (#25)
 
-## Üstlenilen görevler, 2. tur (12.12; kullanıcı: "işin bitince bir 10 görev daha al")
+## Üstlenilen görevler, 2. tur (12.12; kullanıcı: "işin bitince bir 10 görev daha al", 17:27Z "20 görev daha al" → 20 göreve çıktı)
 
 13. Grup emri ve geri çekilme: filoya tek tuşla "hepsi geri çekil / hepsi bana katıl", eşik otomasyonu (#2, #13)
 14. Yeni silahlar ve zırh: füze rampası, şarapnel topu, reaktif zırh (#15)
@@ -81,3 +81,13 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 20. Uzaylı türleri: 2 tür verisi, 1 temas olayı, nadir kaynak bölgesi (#7)
 21. Tarama: tarama modülü + süre, sistem taraması gizli enkaz/kaynak gösterir (#11)
 22. Madencilikte kopan parçaların toplanması (#12)
+23. Gemi kaybı bedeli ve dost istasyonda bedava temel gemi kuralı (#14, karar 328/465)
+24. Zoom'a göre etiketler ve kısa arayüz geçişleri (#20, karar 451/452)
+25. Savaş sonrası kısa özet paneli (karar 390)
+26. Kariyer özeti ekranı (karar 401)
+27. Galaksi haritasında rota planlama (seçilen sisteme en kısa kapı yolu, hedef işareti; karar 403)
+28. Yüklemede "sen yokken" kısa özeti (karar 344)
+29. Dönen otomatik yedek kayıtlar (karar 394)
+30. Fotoğraf modu: arayüzü gizle, serbest kamera, ekran görüntüsü (karar 333)
+31. Şablon dosyası içe/dışa aktarma + gemi kartı görseli (karar 338/396)
+32. Gemi adı, boya ve amblem (karar 370)

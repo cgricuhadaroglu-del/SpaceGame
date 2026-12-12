@@ -41,6 +41,7 @@ public partial class Main : Node2D
     private CodexScreen _codex = null!;
     private FleetPanel _fleet = null!;
     private EventCard _eventCard = null!;
+    private ObjectivePanel _objective = null!;
     private AudioDirector _audio = null!;
     private DamageFlash _flash = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
@@ -129,6 +130,8 @@ public partial class Main : Node2D
         AddChild(_fleet);
         _eventCard = new EventCard();
         AddChild(_eventCard);
+        _objective = new ObjectivePanel();
+        AddChild(_objective);
         _codex = new CodexScreen();
         AddChild(_codex);
         _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
@@ -276,6 +279,8 @@ public partial class Main : Node2D
             return;
         }
         sim.PlayerShipId = sim.Spawn(sim.BasicDesign, st.Position).Id;
+        // rehberli açılış (karar 400): her yeni oyunda; bulut otomatik pilotunda yalnız istenirse
+        if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tutorial-demo")) Uzay.Sim.World.Tutorial.Start(sim);
         Session.Sim = _sim = sim;
         ResetViews();
     }
@@ -449,6 +454,14 @@ public partial class Main : Node2D
             Toast(string.Format(Tr("TOAST_SCANNED"), Tr(_sim.Galaxy.Faction(scan.Faction).NameKey), scan.Seized, scan.Fine));
             AudioDirector.Ui("alert");
             _sim.LastScan = null;
+        }
+        _objective.Sync(_sim);
+        if (_sim.TutorialJustDone >= 0)
+        {
+            int done = _sim.TutorialJustDone;
+            _sim.TutorialJustDone = -1;
+            Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
+            AudioDirector.Ui("ui_confirm");
         }
         if (_sim.NewEvent is { } newEv)
         {

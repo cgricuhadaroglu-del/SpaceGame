@@ -88,6 +88,15 @@ public sealed class Simulation
     internal Random LawRng = new(77);
     /// <summary>Sıkı denetim (olay): süre boyunca tarama olasılığı iki katı.</summary>
     public float CrackdownTimer { get; set; }
+    /// <summary>Toplam satılan mal (rehberli görev ve kariyer özeti için).</summary>
+    public int GoodsSold { get; set; }
+    /// <summary>Rehberli açılış görevi adımı (karar 400). -1 = kapalı/bitti.</summary>
+    public int TutorialStep { get; set; } = -1;
+    /// <summary>Adım başındaki sayaç değerleri (ilerlemeyi ölçmek için).</summary>
+    public float TutorialBase { get; set; }
+    public int TutorialBaseSystem { get; set; }
+    /// <summary>Arayüzün göstermediği tamamlanan adım (ödül bildirimi), yoksa -1.</summary>
+    public int TutorialJustDone { get; set; } = -1;
     public float EventTimer { get; set; } = -1;
     /// <summary>Son olaylar (en yeni sonda, en çok 10). Arayüz son kaydı kart olarak gösterir.</summary>
     public List<World.EventRecord> EventLog { get; } = new();
@@ -139,6 +148,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -448,6 +458,7 @@ public sealed class Simulation
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);
+        World.Tutorial.Step(this);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);
