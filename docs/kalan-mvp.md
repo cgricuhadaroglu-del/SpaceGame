@@ -1,0 +1,55 @@
+# Kalan MVP işleri (v0.10 itibarıyla, 12.12)
+
+Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listesi (karar 462–463, onaylı). Her satır: GDD'nin MVP'de istediği → kodda şu an olan → kalan iş. Öncelik: **A** = çekirdek döngüyü ("kaz → sat → gemi al → riskli bölgeye aç", 30–60 dk) kanıtlamak için şart, **B** = demo için şart, **C** = demo öncesi cila.
+
+## Oynanış
+
+| # | GDD MVP | Şu an | Kalan | Öncelik |
+|---|---|---|---|---|
+| 1 | En çok 5 gemilik otomatik filo; görevler kaz/koru/saldır; 2 politika (risk, geri çekilme eşiği) | Tek gemi | Gemi satın alma (tersane), filo gemisi, görevler, politikalar, filo paneli | A |
+| 2 | Savaş komutları: kendi gemi + grup seçimi/emir (346), geri çekilme emri (316–317) | Kendi gemi, sağ tık hedef | Grup emri, geri çekil | A (filoyla) |
+| 3 | 12–15 kaynak, 2–3 kısa üretim zinciri; 1 asteroit kuşağı + 1 gaz bulutu | 4 mal, asteroit, 5 istasyon türü | 8–11 yeni mal, zincirler (istasyon girdisi→çıktısı), gaz bulutu kazısı | A |
+| 4 | Lojistik: istasyonda ikmal (yakıt, mermi), filolar ikmale döner | Yok | Mermili silahlarda mermi, istasyonda ikmal; yakıt (varsayım: yok, kapı atlaması bedava) | B |
+| 5 | Subaylar + basit mürettebat rolleri; maaş ve moral (342–343) | Yok | Mürettebat havuzu (istasyon), gemi başına mürettebat sayısı, maaş, ödenmezse moral/firar | B |
+| 6 | Diplomasi: 2 büyük + 2 küçük güç; aralarında tavır, ittifak/düşmanlık zinciri, kapı açma-kapama | 2 cumhuriyet + korsan, oyuncu itibarı | 2 küçük güç, güçler arası ilişki tablosu, "birine yardım diğerini etkiler", kapı kapatma olayı, aranma (410) | B |
+| 7 | 2 uzaylı türü (1 ortak, 1 gizem/tehdit), tek temas olayı, nadir kaynak bölgesi | Yok | Tür verisi, 1 temas sahnesi, nadir bölge | B |
+| 8 | Macera: sis altında harita (var), 8–10 üretilmiş olay kartı | Sis var | Olay kartı sistemi + 8–10 kart | B |
+| 9 | Gemi ele geçirme: yalnız korsan, etkisiz bırak + filoya kat/sat (408–409) | Yok | Etkisiz bırakma, ele geçirme, filoya/satışa | B |
+| 10 | Rehberli açılış görevi (400), bağlamsal ipuçları (392), öncelikli bildirimler (391) | Yardım satırları, toast | Görev zinciri + ipucu sistemi | B |
+| 11 | Tarama: modül + süre (364) | Yok | Tarama modülü, sistem/gezegen taraması | C |
+| 12 | Madencilik: lazer + parçacık toplama + basit kargo seçimi (365) | Lazer, doğrudan ambara | Kopan parçacıkların toplanması | C |
+| 13 | Eşik otomasyonu (345) | Yok | Filoyla birlikte: "ambar dolunca sat", "can %X altında dön" | B (filoyla) |
+| 14 | Tek başlangıç senaryosu, kaçış kapsülü, temel gemi her dost istasyonda | Kapsül + yeni gemi var | Temel gemi "ücretsiz" kuralı kodda bedelsiz; yeni gemi bedeli (328) yok | C |
+| 15 | Silah 5–6, 2 zırh türü; gövde 6–8 | 3 silah (top, lazer, taret), 1 zırh, 2 gövde | 2–3 silah (füze vb.), 1 zırh türü, 4–6 gövde | B |
+
+## Görsel ve arayüz
+
+| # | GDD MVP | Şu an | Kalan | Öncelik |
+|---|---|---|---|---|
+| 16 | Ana menü: canlı galaksi arka planı + logo + son gemi (361, 459) | Doğrudan oyun açılıyor, Esc menüsü | Ana menü sahnesi | B |
+| 17 | Tuş atama (383), UI ölçeği (var) | Tuşlar kodda sabit | Eylem tabanlı giriş + atama ekranı | B |
+| 18 | Orta düzey erişilebilirlik: renk körü paletleri + yüksek kontrast (305, 395), sarsıntı kapatma (428) | Yok | Ayarlar + uygulama | B |
+| 19 | Kamera sarsıntısı + kırmızı kenar (428) | Yok | Efekt + ayar | C |
+| 20 | Zoom'a göre etiketler (452), kısa UI geçişleri (451) | Kısmen | Cila | C |
+| 21 | 6–8 gövde ailesi, ortak hasar katmanı | 2 gövde, hasar katmanı var | 4–6 gövde çizimi | B |
+
+## Ses
+
+| # | GDD MVP | Şu an | Kalan | Öncelik |
+|---|---|---|---|---|
+| 22 | Temel müzik seti + katmanlı savaş müziği (443–445), kanal mikseri (402), stilize SFX (296) | **Hiç ses yok** | Ses altyapısı (veri tabanlı ses kimlikleri, kanallar), yer tutucu SFX, mikser ayarı; müzik sonra (YZ müzik lisans kontrolü, 446) | A (altyapı) |
+
+## Yayın / teknik
+
+| # | GDD MVP | Şu an | Kalan | Öncelik |
+|---|---|---|---|---|
+| 23 | Steam Cloud + otomatik yedek (394), kayıt sürümleme (376) | Kayıt sürümlü, yerel | Steam entegrasyonu (GodotSteam) demo öncesi | C |
+| 24 | İsteğe bağlı çökme raporu (380), oyun içi geri bildirim (379) | Yok | Demo öncesi | C |
+| 25 | TR + EN (373) | Tüm metinler iki dilde | Kontrol: eksik anahtar testi | C |
+
+## Kapsam planıyla çelişen / dikkat
+
+- **Galaksi 24 sistem** varsayılanı GDD'nin 20–30 aralığında; yeni oyun ekranındaki 40 seçeneği MVP'nin üstünde (zararsız, deneme için).
+- **Ansiklopedi** GDD'de 1.0'a yazılmıştı (kodeks kartları, 460), dikey dilimden sonra MVP-1'e erken girdi. Kart sanatı mevcut sprite'lardan otomatik, GDD'nin MVP önerisiyle uyumlu.
+- **Korsan avı + teslimat sözleşmeleri** GDD'de "görev şablonları" (323) olarak 1.0 tablosundaydı; basit hali MVP'ye alındı.
+- **Kaybedilen kargo enkazda kalır** (330) uygulandı; GDD MVP satırı "kargo kaybı" diyordu, yani daha yumuşak. Kart gerekirse kapatılabilir.
