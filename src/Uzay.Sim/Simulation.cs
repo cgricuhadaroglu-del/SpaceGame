@@ -375,12 +375,14 @@ public sealed class Simulation
                 NestsDestroyed++;
                 Credits += Economy.NestBounty;
                 World.Reputation.OnNestDestroyed(this);
+                World.Contracts.OnPirateKilled(this, 2);
             }
             else if (s.Ai == AiKind.Pirate)
             {
                 PiratesKilled++;
                 Credits += Economy.PirateBounty;
                 World.Reputation.OnPirateKilled(this);
+                World.Contracts.OnPirateKilled(this);
             }
         }
         _ships.RemoveAll(s => s.Destroyed);

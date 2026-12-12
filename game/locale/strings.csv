@@ -214,7 +214,7 @@ CONTRACT_ACCEPT,Accept,Kabul et
 "CONTRACT_ACTIVE","Your contracts ({0}/{1})","Sözleşmelerin ({0}/{1})"
 CONTRACT_DELIVER,Deliver,Teslim et
 CONTRACT_ABANDON,Drop,Bırak
-"CONTRACT_HELP","The cargo is loaded into your hold and its value is taken as deposit. Deliver it to the target station to get deposit + reward. If you sell or lose the cargo, the deposit is gone. Targets are marked on the galaxy map.","Mal ambarına yüklenir, değeri teminat olarak alınır. Hedef istasyona teslim edince teminat + ödül ödenir. Malı satarsan ya da kaybedersen teminat yanar. Hedefler galaksi haritasında işaretli."
+"CONTRACT_HELP","The cargo is loaded into your hold and its value is taken as deposit. Deliver it to the target station to get deposit + reward. If you sell or lose the cargo, the deposit is gone. Targets are marked on the galaxy map. Pirate hunts need no deposit: down the pirates in the target system, then claim the reward at any station.","Mal ambarına yüklenir, değeri teminat olarak alınır. Hedef istasyona teslim edince teminat + ödül ödenir. Malı satarsan ya da kaybedersen teminat yanar. Hedefler galaksi haritasında işaretli. Korsan avında teminat yok: hedef sistemde korsanları düşür, ödülü herhangi bir istasyonda al."
 CONTRACT_ERR_NOTDOCKED,You are not docked here,Burada kenetli değilsin
 CONTRACT_ERR_TOOMANY,You already have 3 contracts,Zaten 3 sözleşmen var
 CONTRACT_ERR_NOTENOUGHSPACE,Not enough cargo space,Ambarda yer yok
@@ -298,3 +298,8 @@ CODEX_GOOD_ALLOY_TEXT,Refined metal from the forges. Shipyards and stations pay 
 "CODEX_PART_WEAPON","Damage {0} · rate {1}/s · range {2}","Hasar {0} · atış {1}/sn · menzil {2}"
 "CODEX_PART_POWER","Power: +{0} / -{1}","Enerji: +{0} / -{1}"
 CODEX_CLOSE,Close (K),Kapat (K)
+"CONTRACT_BOUNTY_LINE","Pirate hunt: down {0} pirates in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0}","Korsan avı: {1} sisteminde {0} korsan düşür  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}"
+CONTRACT_CLAIM,Claim,Ödülü al
+CONTRACT_ERR_NOTFINISHED,The hunt is not finished yet,Av henüz bitmedi
+"MAP_BOUNTY","pirate hunt {0}/{1}","korsan avı {0}/{1}"
+TOAST_BOUNTY_TARGET,Pirate hunt target: pirates you down here count.,Korsan avı hedefi: burada düşürdüğün korsanlar sayılır.

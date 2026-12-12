@@ -132,8 +132,10 @@ public partial class Main : Node2D
             dp.DestroyPart(1); dp.HullHp -= 25;
             foreach (var f in Uzay.Sim.World.Reputation.Republics(_sim)) Uzay.Sim.World.Reputation.Add(_sim, f, f == _sim.CurrentSystem.Owner ? 35 : 12);
             _sim.Credits = 2400;
-            var offer = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault();
+            var offer = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault(o => !o.IsBounty);
             if (offer is not null) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, offer);
+            var hunt = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault(o => o.IsBounty);
+            if (hunt is not null && OS.GetCmdlineUserArgs().Contains("--accept-hunt")) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, hunt);
             _sim.Clock.Paused = true;
             _trade.Open(_sim, _data.Catalog, dst);
             _trade.ShowTab(int.Parse(sd.Split('=')[1]));
@@ -446,7 +448,8 @@ public partial class Main : Node2D
             AutoSave();
             var sys = _sim.CurrentSystem;
             Toast(string.Format(Tr("TOAST_ARRIVED"), sys.Name, Tr(_sim.Galaxy.Faction(sys.Owner).NameKey)) +
-                  (_sim.Contracts.Any(c => c.ToSystem == sys.Id) ? "\n" + Tr("TOAST_CONTRACT_TARGET") : ""));
+                  (_sim.Contracts.Any(c => c.ToSystem == sys.Id && !c.IsBounty) ? "\n" + Tr("TOAST_CONTRACT_TARGET") : "") +
+                  (_sim.Contracts.Any(c => c.ToSystem == sys.Id && c.IsBounty && !c.BountyDone) ? "\n" + Tr("TOAST_BOUNTY_TARGET") : ""));
         });
     }
 

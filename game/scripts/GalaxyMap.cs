@@ -211,7 +211,7 @@ public partial class GalaxyMap : CanvasLayer
                 s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
                 g.Faction(s.Owner).Kind == FactionKind.Republic
                     ? $"{Tr("MAP_REPUTATION")}: {Reputation.Get(_sim, s.Owner):0} ({Tr(Reputation.TierKey(Reputation.Get(_sim, s.Owner)))})" : "",
-                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
+                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
                 $"{Tr("MAP_PLANETS")}: {s.Planets.Count}",
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
                 "",
@@ -297,7 +297,8 @@ public partial class GalaxyMap : CanvasLayer
                     // sözleşme hedefi (karar 403: isteğe bağlı hedef işareti)
                     float pulse = 0.6f + 0.4f * Mathf.Sin((float)Time.GetTicksMsec() / 250f);
                     _canvas.DrawArc(p, 22, 0, Mathf.Tau, 40, new Color(1f, 0.85f, 0.3f, pulse), 3f, true);
-                    if (ShipArt.Icon("ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
+                    bool hunt = _sim.Contracts.Any(c => c.ToSystem == s.Id && c.IsBounty);
+                    if (ShipArt.Icon(hunt ? "ui_danger" : "ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
                 }
                 if (s.HasNest && ShipArt.Icon("ui_danger") is { } nestIcon)
                     _canvas.DrawTextureRect(nestIcon, new Rect2(p + new Vector2(10, -30), new Vector2(20, 20)), false,

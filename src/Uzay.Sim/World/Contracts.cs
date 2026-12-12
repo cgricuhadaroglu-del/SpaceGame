@@ -20,9 +20,17 @@ public sealed record Contract
     public float Deposit { get; init; }
     public float Reward { get; init; }
     public int Jumps { get; init; }
+    /// <summary>"delivery" (teslimat) ya da "bounty" (korsan avı). Eski kayıtlarda boş = teslimat.</summary>
+    public string Kind { get; init; } = "";
+    /// <summary>Korsan avı: hedef sistemde gereken korsan sayısı ve şu ana kadarki.</summary>
+    public int Kills { get; init; }
+    public int Progress { get; init; }
+
+    public bool IsBounty => Kind == Contracts.Bounty;
+    public bool BountyDone => IsBounty && Progress >= Kills;
 }
 
-public enum ContractResult { Ok, NotDocked, TooMany, NotEnoughSpace, NotEnoughCredits, NotEnoughCargo, WrongStation, Unknown }
+public enum ContractResult { Ok, NotDocked, TooMany, NotEnoughSpace, NotEnoughCredits, NotEnoughCargo, WrongStation, NotFinished, Unknown }
 
 public static class Contracts
 {
@@ -31,6 +39,10 @@ public static class Contracts
     public const float RewardPerJump = 90f;
     public const float RewardPerUnitValue = 0.35f;
     public const int MaxJumps = 3;
+    public const string Bounty = "bounty";
+    public const float BountyRewardPerKill = 160f;
+    public const float BountyRewardPerJump = 80f;
+    public const int BountyMaxJumps = 2;
 
     /// <summary>Bu istasyonun teklifleri; yoksa ekonomiye göre üretir (aynı istasyonda aynı teklif kalır).</summary>
     public static IReadOnlyList<Contract> Offers(Simulation sim, Station st)
@@ -63,12 +75,13 @@ public static class Contracts
                     if (st.Entry(m.Good) is { } src && src.Stock > 10)
                         candidates.Add((other, t, jumps, m, src));
         }
+        if (MakeBounty(sim, sys, st, rng) is { } bounty) result.Add(bounty);
         if (candidates.Count == 0) return result;
         // ihtiyacı büyük olanlar önce, biraz rastgele
         var ordered = candidates.OrderByDescending(c => (c.m.Target - c.m.Stock) + rng.NextDouble() * 30).ToList();
         foreach (var c in ordered)
         {
-            if (result.Count >= OffersPerStation) break;
+            if (result.Count(r => !r.IsBounty) >= OffersPerStation) break;
             if (result.Any(r => r.ToStation == c.t.Id && r.ToSystem == c.s.Id)) continue;
             int amount = Math.Min(10, Math.Max(3, (int)(c.src.Stock / 4)));
             float value = sim.Good(c.m.Good).BasePrice * amount;
@@ -86,8 +99,56 @@ public static class Contracts
         return result;
     }
 
+    /// <summary>
+    /// Korsan avı (karar 323 ikinci şablon): yakındaki (0..2 atlama) tehlikeli bir sistemde N korsan düşür.
+    /// Cumhuriyet istasyonları verir; korsan sistemi ya da tehlike ≥ 1 olan sistem hedef olur.
+    /// </summary>
+    private static Contract? MakeBounty(Simulation sim, StarSystem sys, Station st, Random rng)
+    {
+        var g = sim.Galaxy;
+        if (g.Faction(sys.Owner).Kind != Data.FactionKind.Republic) return null;
+        var targets = new List<(StarSystem s, int jumps)>();
+        foreach (var other in g.Systems)
+        {
+            if (other.Danger < 1) continue;
+            var path = g.Path(sys.Id, other.Id);
+            if (path is null || path.Count - 1 > BountyMaxJumps) continue;
+            targets.Add((other, path.Count - 1));
+        }
+        if (targets.Count == 0) return null;
+        var (t, j) = targets[rng.Next(targets.Count)];
+        int kills = Math.Clamp(1 + t.Danger, 2, 4);
+        return new Contract
+        {
+            Id = $"c{sim.ContractSerial++}", Kind = Bounty,
+            FromSystem = sys.Id, FromStation = st.Id,
+            ToSystem = t.Id, ToStation = "",
+            Good = "", Kills = kills, Jumps = j,
+            Reward = kills * BountyRewardPerKill + j * BountyRewardPerJump,
+        };
+    }
+
+    /// <summary>Korsan düşünce: hedefi bu sistem olan avlara ilerleme (yuva = 2).</summary>
+    public static void OnPirateKilled(Simulation sim, int count = 1)
+    {
+        for (int i = 0; i < sim.Contracts.Count; i++)
+        {
+            var c = sim.Contracts[i];
+            if (c.IsBounty && c.ToSystem == sim.CurrentSystem.Id && !c.BountyDone)
+                sim.Contracts[i] = c with { Progress = Math.Min(c.Kills, c.Progress + count) };
+        }
+    }
+
     public static ContractResult Accept(Simulation sim, Ship ship, Station st, Contract c)
     {
+        if (c.IsBounty)
+        {
+            if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
+            if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
+            if (!sim.ContractOffers.TryGetValue(sim.CurrentSystem.Id + "/" + st.Id, out var bo) || !bo.Remove(c)) return ContractResult.Unknown;
+            sim.Contracts.Add(c);
+            return ContractResult.Ok;
+        }
         if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
         if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
         if (ship.CargoFree < c.Amount - 0.001f) return ContractResult.NotEnoughSpace;
@@ -100,12 +161,25 @@ public static class Contracts
         return ContractResult.Ok;
     }
 
-    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) =>
-        sim.CurrentSystem.Id == c.ToSystem && sim.DockedStation(ship)?.Id == c.ToStation && ship.CargoOf(c.Good) >= c.Amount - 0.001f;
+    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) => c.IsBounty
+        ? c.BountyDone && sim.DockedStation(ship) is not null
+        : sim.CurrentSystem.Id == c.ToSystem && sim.DockedStation(ship)?.Id == c.ToStation && ship.CargoOf(c.Good) >= c.Amount - 0.001f;
 
     public static ContractResult Deliver(Simulation sim, Ship ship, Contract c)
     {
         if (!sim.Contracts.Contains(c)) return ContractResult.Unknown;
+        if (c.IsBounty)
+        {
+            // av bitince herhangi bir istasyonda ödenir; itibar avı veren cumhuriyete
+            if (!c.BountyDone) return ContractResult.NotFinished;
+            if (sim.DockedStation(ship) is null) return ContractResult.NotDocked;
+            sim.Credits += c.Reward;
+            sim.Contracts.Remove(c);
+            sim.ContractsCompleted++;
+            var issuer = sim.Galaxy[c.FromSystem].Owner;
+            if (sim.Galaxy.Faction(issuer).Kind == Data.FactionKind.Republic) Reputation.Add(sim, issuer, 2 + c.Kills);
+            return ContractResult.Ok;
+        }
         if (sim.CurrentSystem.Id != c.ToSystem || sim.DockedStation(ship) is not { } st || st.Id != c.ToStation) return ContractResult.WrongStation;
         if (ship.CargoOf(c.Good) < c.Amount - 0.001f) return ContractResult.NotEnoughCargo;
         ship.AddCargo(c.Good, -c.Amount);

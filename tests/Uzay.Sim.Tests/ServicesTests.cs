@@ -79,8 +79,8 @@ public class ServicesTests
     {
         var (sim, p, st) = World();
         var offers = Contracts.Offers(sim, st);
-        Assert.NotEmpty(offers);
-        var c = offers[0];
+        Assert.Contains(offers, o => !o.IsBounty);
+        var c = offers.First(o => !o.IsBounty);
         float credits = sim.Credits;
         Assert.Equal(ContractResult.Ok, Contracts.Accept(sim, p, st, c));
         Assert.Equal(credits - c.Deposit, sim.Credits, 1);
@@ -111,12 +111,54 @@ public class ServicesTests
     public void Contract_Limits()
     {
         var (sim, p, st) = World();
-        var c = Contracts.Offers(sim, st)[0];
+        var c = Contracts.Offers(sim, st).First(o => !o.IsBounty);
         sim.Credits = 0;
         Assert.Equal(ContractResult.NotEnoughCredits, Contracts.Accept(sim, p, st, c));
         sim.Credits = 5000;
         p.AddCargo("iron_ore", p.CargoFree);
         Assert.Equal(ContractResult.NotEnoughSpace, Contracts.Accept(sim, p, st, c));
+    }
+
+    [Fact]
+    public void Bounty_CountsKillsInTargetSystem_PaysAtAnyStation()
+    {
+        Simulation? sim = null; Ship? p = null; Station? st = null; Contract? c = null;
+        for (int seed = 1; seed < 60 && c is null; seed++)
+        {
+            (sim, p, st) = World(seed);
+            c = Contracts.Offers(sim, st).FirstOrDefault(o => o.IsBounty);
+        }
+        Assert.NotNull(c);
+        Assert.True(c!.Kills >= 2 && c.Reward > 0 && c.Deposit == 0);
+        Assert.True(sim!.Galaxy[c.ToSystem].Danger >= 1);
+        float credits = sim.Credits;
+        Assert.Equal(ContractResult.Ok, Contracts.Accept(sim, p!, st!, c));
+        Assert.Equal(credits, sim.Credits);
+
+        // başka sistemde düşen korsan sayılmaz (hedef başlangıç sistemi değilse)
+        if (c.ToSystem != sim.CurrentSystem.Id)
+        {
+            Contracts.OnPirateKilled(sim);
+            Assert.Equal(0, sim.Contracts[0].Progress);
+        }
+        var target = sim.Galaxy[c.ToSystem];
+        sim.DebugEnterSystem(target.Id, target.Stations.Count > 0 ? target.Stations[0].Position : new System.Numerics.Vector2(0, 0));
+        for (int i = 0; i < c.Kills + 2; i++) Contracts.OnPirateKilled(sim);
+        var done = sim.Contracts[0];
+        Assert.True(done.BountyDone);
+        Assert.Equal(done.Kills, done.Progress);
+
+        // kayıt ilerlemeyi korur
+        var save = SaveSystem.Capture(sim, "t");
+        Assert.Contains(save.Contracts, x => x.Id == c.Id && x.Progress == c.Kills);
+
+        // başlangıç istasyonuna dön, öde
+        var home = sim.Galaxy[c.FromSystem];
+        sim.DebugEnterSystem(home.Id, home.Stations.First(s => s.Id == c.FromStation).Position);
+        Assert.True(Contracts.CanDeliver(sim, p!, done));
+        Assert.Equal(ContractResult.Ok, Contracts.Deliver(sim, p!, done));
+        Assert.Equal(credits + c.Reward, sim.Credits, 1);
+        Assert.True(Reputation.Get(sim, home.Owner) >= 2 + c.Kills);
     }
 
     [Fact]
