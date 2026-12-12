@@ -67,6 +67,7 @@ public partial class EditorScreen : Node2D
         Session.Data = _data;
         SetupCareer();
         _demo = OS.GetCmdlineUserArgs().Contains("--editor-demo");
+        if (OS.GetCmdlineUserArgs().Contains("--card-demo")) Callable.From(() => { _ = Export(); }).CallDeferred(); // bulutta görsel kontrol
 
         var bgLayer = new CanvasLayer { Layer = -1 };
         AddChild(bgLayer);
@@ -371,6 +372,75 @@ public partial class EditorScreen : Node2D
         FillLoadPicker();
     }
 
+    // ------------------------------------------------------------------ paylaşım (karar 338/396)
+
+    public const string ExportDir = "user://exports";
+
+    private string StatsText()
+    {
+        if (_build.Design is null) return "";
+        var s = _build.Design.Stats;
+        var perf = FlightPerformance.From(s, _data.Flight);
+        return $"{Tr("STAT_MASS")}: {s.Mass:0.#}\n" +
+               $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
+               $"{Tr("STAT_TOP_SPEED")}: {perf.TopSpeed:0.0}\n" +
+               $"{Tr("STAT_HALF_TURN")}: {perf.HalfTurnSeconds:0.0} s\n" +
+               $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}\n{Tr("STAT_HP")}: {s.Hp:0}\n" +
+               $"{Tr("EDITOR_DPS")}: {s.Dps:0.#}\n{Tr("STAT_CARGO")}: {s.Cargo:0}\n" +
+               $"{Tr("EDITOR_PARTS")}: {_parts.Count}";
+    }
+
+    /// <summary>Planı user://exports altına .uzay-ship.json olarak yaz, yanına gemi kartı PNG'si çiz.</summary>
+    private async System.Threading.Tasks.Task Export()
+    {
+        var bp = CurrentBlueprint();
+        if (_build.Design is null) { _status.Text = Tr("EDITOR_EXPORT_FAIL"); return; }
+        DirAccess.MakeDirRecursiveAbsolute(ExportDir);
+        string json = $"{ExportDir}/{bp.Id}{Uzay.Sim.Ships.BlueprintShare.Extension}";
+        using (var f = FileAccess.Open(json, FileAccess.ModeFlags.Write))
+        {
+            if (f is null) { _status.Text = Tr("EDITOR_EXPORT_FAIL"); return; }
+            f.StoreString(Uzay.Sim.Ships.BlueprintShare.Export(bp));
+        }
+        string png = $"{ExportDir}/{bp.Id}-kart.png";
+        await ShipCard.Render(this, _build.Design, _data.Flight, _name, Tr("HULL_" + _hull.Id.ToUpperInvariant()), StatsText(), png);
+        _status.Text = string.Format(Tr("EDITOR_EXPORTED"), ProjectSettings.GlobalizePath(ExportDir));
+    }
+
+    private FileDialog? _importDialog;
+
+    private void OpenImport()
+    {
+        if (_importDialog is null)
+        {
+            _importDialog = new FileDialog
+            {
+                FileMode = FileDialog.FileModeEnum.OpenFile, Access = FileDialog.AccessEnum.Filesystem, UseNativeDialog = true,
+                Filters = new[] { "*.json ; Uzay" }, Title = Tr("EDITOR_IMPORT"),
+            };
+            _importDialog.FileSelected += ImportFile;
+            AddChild(_importDialog);
+        }
+        _importDialog.CurrentDir = ProjectSettings.GlobalizePath(ExportDir);
+        _importDialog.PopupCentered(new Vector2I(900, 600));
+    }
+
+    private void ImportFile(string path)
+    {
+        var text = FileAccess.GetFileAsString(path);
+        var r = Uzay.Sim.Ships.BlueprintShare.Import(text ?? "", _data.Catalog, _data.Blueprints.Select(b => b.Id));
+        if (r.Blueprint is null)
+        {
+            _status.Text = string.Format(Tr(r.ErrorKey ?? "SHARE_ERR_PARSE"), r.Detail ?? "");
+            return;
+        }
+        GameData.SaveUserBlueprint(r.Blueprint);
+        _data = GameData.Load();
+        FillLoadPicker();
+        LoadBlueprint(r.Blueprint);
+        _status.Text = string.Format(Tr("EDITOR_IMPORTED"), r.Blueprint.NameKey);
+    }
+
     private void FlyTest()
     {
         var bp = CurrentBlueprint();
@@ -467,6 +537,10 @@ public partial class EditorScreen : Node2D
         buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save));
         buttons.AddChild(Button(Tr(_career ? "EDITOR_APPLY" : "EDITOR_FLY"), FlyTest));
         rbox.AddChild(buttons);
+        var share = new HBoxContainer();
+        share.AddChild(Button(Tr("EDITOR_EXPORT"), () => _ = Export()));
+        share.AddChild(Button(Tr("EDITOR_IMPORT"), OpenImport));
+        rbox.AddChild(share);
         rbox.AddChild(Button(Tr("EDITOR_BACK"), Back));
         _careerLabel = new Label();
         rbox.AddChild(_careerLabel);

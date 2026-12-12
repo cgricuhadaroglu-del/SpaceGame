@@ -599,3 +599,15 @@ KEY_PHOTO,Photo mode,Fotoğraf modu
 PHOTO_HINT,"PHOTO MODE  |  WASD: move  |  wheel: zoom  |  Enter or Space: save picture  |  {0} or Esc: exit","FOTOĞRAF MODU  |  WASD: kaydır  |  tekerlek: yakınlaştır  |  Enter ya da Boşluk: resmi kaydet  |  {0} ya da Esc: çık"
 PHOTO_SAVED,Saved: {0},Kaydedildi: {0}
 PHOTO_FAILED,Could not save the picture.,Resim kaydedilemedi.
+EDITOR_EXPORT,Export,Dışa aktar
+EDITOR_IMPORT,Import,İçe aktar
+EDITOR_EXPORTED,Plan and ship card saved to {0},Plan ve gemi kartı kaydedildi: {0}
+EDITOR_EXPORT_FAIL,Could not export this design.,Bu tasarım dışa aktarılamadı.
+EDITOR_IMPORTED,Imported: {0},İçe aktarıldı: {0}
+SHARE_ERR_PARSE,This file is not a ship plan.,Bu dosya bir gemi planı değil.
+SHARE_ERR_FORMAT,This file is not an Uzay ship plan.,Bu dosya Uzay gemi planı değil.
+SHARE_ERR_VERSION,This plan was made with a newer version of the game.,Bu plan oyunun daha yeni bir sürümüyle yapılmış.
+SHARE_ERR_TOO_BIG,This plan has too many parts.,Bu planda çok fazla parça var.
+SHARE_ERR_HULL,Unknown or unavailable hull: {0},Bilinmeyen ya da kullanılamayan gövde: {0}
+SHARE_ERR_PART,Unknown part: {0},Bilinmeyen parça: {0}
+SHARE_ERR_BUILD,This plan cannot be built.,Bu plan kurulamıyor.
