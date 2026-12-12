@@ -83,7 +83,7 @@ HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
 HUD_RESPAWN,New ship at the nearest station in {0} s. Your cargo stays in the wreck: go back and fly over it.,{0} sn içinde en yakın istasyonda yeni gemi. Kargon enkazda kaldı: geri dönüp üstünden geç.
-HUD_SHIP_LOST,Ship lost. Cargo is gone; credits and stored parts are safe.,Gemi kaybedildi. Kargo gitti; kredi ve depodaki parçalar duruyor.
+HUD_SHIP_LOST,Ship lost. Cargo stays in the wreck; credits and stored parts are safe.,Gemi kaybedildi. Kargo enkazda kaldı; kredi ve depodaki parçalar duruyor.
 HUD_DOCK_PROMPT,Docked at {0}: T trade | B workshop,{0} istasyonuna kenetlendin: T ticaret | B atölye
 HUD_CARGO_FULL,Cargo hold is full: sell at a station,Ambar dolu: istasyonda sat
 HUD_NO_ROCK,No rock in mining range: get closer,Kazı menzilinde taş yok: yaklaş
@@ -304,3 +304,4 @@ CONTRACT_ERR_NOTFINISHED,The hunt is not finished yet,Av henüz bitmedi
 "MAP_BOUNTY","pirate hunt {0}/{1}","korsan avı {0}/{1}"
 TOAST_BOUNTY_TARGET,Pirate hunt target: pirates you down here count.,Korsan avı hedefi: burada düşürdüğün korsanlar sayılır.
 TOAST_PICKUP,Picked up:,Toplandı:
+SHIP_MINING_BARGE,Mining barge,Maden mavnası

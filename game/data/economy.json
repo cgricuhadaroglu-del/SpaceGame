@@ -142,6 +142,7 @@
   "startCredits": 400,
   "startStation": "station_outpost",
   "basicShip": "light_scout",
+  "fleetShips": ["light_scout", "mining_barge", "heavy_hauler"],
   "pirateShip": "pirate_raider",
   "pirateNest": "pirate_nest",
   "nestBounty": 1500,

@@ -53,3 +53,18 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 - **Ansiklopedi** GDD'de 1.0'a yazılmıştı (kodeks kartları, 460), dikey dilimden sonra MVP-1'e erken girdi. Kart sanatı mevcut sprite'lardan otomatik, GDD'nin MVP önerisiyle uyumlu.
 - **Korsan avı + teslimat sözleşmeleri** GDD'de "görev şablonları" (323) olarak 1.0 tablosundaydı; basit hali MVP'ye alındı.
 - **Kaybedilen kargo enkazda kalır** (330) uygulandı; GDD MVP satırı "kargo kaybı" diyordu, yani daha yumuşak. Kart gerekirse kapatılabilir.
+
+## Üstlenilen görevler (12.12, ikinci tur; kullanıcı: "en az 10 görev")
+
+1. Filo: tersane, en çok 5 gemi, kaz/koru/saldır görevleri, risk ve geri çekilme politikası (#1, #2, #13)
+2. Mermi ve istasyonda ikmal (#4)
+3. Ses altyapısı, yer tutucu efektler, kanal mikseri (#22)
+4. Kamera sarsıntısı ve kırmızı kenar, kapatılabilir (#19)
+5. Erişilebilirlik: renk körü dostu dost/düşman işaretleri, yüksek kontrast (#18)
+6. Tuş atama ekranı (#17)
+7. Yeni mallar ve kısa üretim zincirleri (#3)
+8. Mürettebat: işe alım, maaş, moral (#5)
+9. Diplomasi: güçler arası ilişki ve aranma (#6)
+10. Olay kartları, 8-10 adet (#8)
+11. Korsan gemisi ele geçirme (#9)
+12. TR/EN eksik metin testi (#25)

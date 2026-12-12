@@ -31,7 +31,14 @@ public sealed class Simulation
     private readonly Dictionary<string, GoodDef> _goods = new();
     private Random _rng = new(1234);
     private Random _lootRng = new(4321);
+    private int _lostSystem = -1;
     public int NextWreckId { get; set; } = 1;
+    /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
+    public List<ShipDesign> ShipyardDesigns { get; } = new();
+    /// <summary>Filo madencilerinin satışlardan kazandığı toplam kredi.</summary>
+    public float FleetIncome { get; set; }
+    /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
+    public List<string> FleetLost { get; } = new();
     /// <summary>Bu güncellemede toplanan kargo (görüntü katmanı için bildirim).</summary>
     public List<(string Good, float Amount)> Pickups { get; } = new();
     private float _pirateTimer;
@@ -173,7 +180,7 @@ public sealed class Simulation
     private void EnterSystem(int target, int fromSystem)
     {
         var player = PlayerShip;
-        _ships.RemoveAll(s => s != player);
+        _ships.RemoveAll(s => s != player && s.Ai != AiKind.Wingman);
         _projectiles.Clear();
         SetCurrentSystem(target);
         if (player is null) return;
@@ -186,6 +193,7 @@ public sealed class Simulation
         player.Velocity = Vector2.Zero;
         player.AngularVelocity = 0;
         player.Control = default;
+        World.Fleet.Regroup(this, pos, ang);
     }
 
     /// <summary>İstasyonu tüm galakside arar.</summary>
@@ -261,6 +269,7 @@ public sealed class Simulation
     {
         _events.Clear();
         Pickups.Clear();
+        FleetLost.Clear();
         int steps = Clock.Advance(realDeltaSeconds);
         long firstTick = Clock.Tick - steps;
         for (int i = 1; i <= steps; i++)
@@ -283,12 +292,13 @@ public sealed class Simulation
         else if (Galaxy[Galaxy.StartSystem].Stations.FirstOrDefault() is { } s2) { st = s2; sysId = Galaxy.StartSystem; }
         if (sysId != CurrentSystem.Id)
         {
-            _ships.Clear();
+            _ships.RemoveAll(s => s.Ai != AiKind.Wingman);
             _projectiles.Clear();
             SetCurrentSystem(sysId);
         }
         var ship = Spawn(BasicDesign, st?.Position ?? Vector2.Zero, 0, 0);
         PlayerShipId = ship.Id;
+        if (sysId != _lostSystem) World.Fleet.Regroup(this, ship.Position, 0);
     }
 
     private Station? FindStationInSystem(int system, string id) =>
@@ -349,6 +359,7 @@ public sealed class Simulation
             if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
             else if (s.Ai == AiKind.Nest) NestThink(s);
+            else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
             if (s.Ai == AiKind.Nest) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva sabit
@@ -377,6 +388,7 @@ public sealed class Simulation
                 PlayerShipId = null;
                 _respawnTimer = Economy.RespawnDelay;
                 _lostAt = s.Position;
+                _lostSystem = CurrentSystem.Id;
             }
             else if (s.Ai == AiKind.Nest)
             {
@@ -385,6 +397,10 @@ public sealed class Simulation
                 Credits += Economy.NestBounty;
                 World.Reputation.OnNestDestroyed(this);
                 World.Contracts.OnPirateKilled(this, 2);
+            }
+            else if (s.Ai == AiKind.Wingman)
+            {
+                FleetLost.Add(s.Design.Blueprint.NameKey);
             }
             else if (s.Ai == AiKind.Pirate)
             {

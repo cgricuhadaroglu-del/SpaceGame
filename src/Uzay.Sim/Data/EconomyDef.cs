@@ -25,6 +25,8 @@ public sealed record EconomyDef
     /// <summary>Alış ve satış fiyatı farkı (oran, ör. 0.05 = %5 yukarı/aşağı).</summary>
     public float Spread { get; init; } = 0.06f;
     /// <summary>Parça istasyona geri satılırken fiyatın bu oranı ödenir.</summary>
+    /// <summary>Tersanede satılan filo gemileri (blueprint kimlikleri).</summary>
+    public List<string> FleetShips { get; init; } = new();
     public float PartResale { get; init; } = 0.5f;
     public int Seed { get; init; } = 1234;
 

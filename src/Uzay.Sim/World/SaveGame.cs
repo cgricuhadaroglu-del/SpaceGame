@@ -29,6 +29,8 @@ public sealed record SaveGame
     public int ContractsCompleted { get; init; }
     public List<string> Codex { get; init; } = new();
     public List<WreckSave> Wrecks { get; init; } = new();
+    public List<FleetSave> Fleet { get; init; } = new();
+    public float FleetIncome { get; init; }
     public int CurrentSystem { get; init; }
     public List<int> Visited { get; init; } = new();
     public List<int> Known { get; init; } = new();
@@ -93,6 +95,8 @@ public static class SaveSystem
             ContractSerial = sim.ContractSerial,
             ContractsCompleted = sim.ContractsCompleted,
             Codex = sim.CodexUnlocked.OrderBy(x => x).ToList(),
+            Fleet = World.Fleet.Capture(sim),
+            FleetIncome = sim.FleetIncome,
             Wrecks = g.Systems.SelectMany(x => x.Wrecks.Select(w => new WreckSave(x.Id, w.Position.X, w.Position.Y, new Dictionary<string, float>(w.Cargo), w.Life, w.FromPlayer))).ToList(),
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
@@ -187,6 +191,8 @@ public static class SaveSystem
             ship = sim.Spawn(sim.BasicDesign, st?.Position ?? System.Numerics.Vector2.Zero, 0, 0);
         }
         sim.PlayerShipId = ship?.Id;
+        sim.FleetIncome = save.FleetIncome;
+        if (ship is not null) World.Fleet.Restore(sim, save.Fleet, ship.Position, ship.Style);
     }
 
     public static string ToJson(SaveGame save) => JsonSerializer.Serialize(save, GameCatalog.JsonOptions);

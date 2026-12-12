@@ -41,6 +41,27 @@ public sealed class Ship
     /// <summary>NPC tüccar görevi (yalnız Ai = Trader).</summary>
     public TradeRun? Trade { get; set; }
 
+    // ---- filo (AiKind.Wingman) ----
+    public FleetOrder Order { get; set; } = FleetOrder.Escort;
+    public FleetRisk Risk { get; set; } = FleetRisk.Cautious;
+    /// <summary>Geri çekilme eşiği: can bu oranın altına inince istasyona döner. 0 = kapalı.</summary>
+    public float RetreatAt { get; set; } = 0.3f;
+    public FleetState FleetState { get; set; }
+    /// <summary>Düzendeki sıra (0..4).</summary>
+    public int FleetSlot { get; set; }
+
+    /// <summary>Çalışan madencilik lazerlerinin en uzun menzili (0 = lazer yok).</summary>
+    public float MiningRange
+    {
+        get
+        {
+            float r = 0;
+            for (int i = 0; i < Design.Parts.Count; i++)
+                if (Design.Parts[i].Def.Category == PartCategory.MiningLaser && IsPartAlive(i)) r = MathF.Max(r, Design.Parts[i].Def.Range);
+            return r;
+        }
+    }
+
     /// <summary>Sağlam parçalarla hesaplanan güncel değerler (parça kopunca değişir).</summary>
     public ShipStats CurrentStats { get; private set; }
     public FlightPerformance Performance { get; private set; }

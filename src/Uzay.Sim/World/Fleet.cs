@@ -1,0 +1,94 @@
+using System.Numerics;
+using Uzay.Sim.AI;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+
+namespace Uzay.Sim.World;
+
+/// <summary>Kayıttaki filo gemisi.</summary>
+public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo);
+
+/// <summary>
+/// Otomatik filo (GDD MVP: kaptan gemisi + en çok 5 gemilik filo; karar 14, 21, 323, 345).
+/// Gemiler istasyon tersanesinden alınır, oyuncuyla birlikte kapıdan geçer, kayıtta saklanır.
+/// </summary>
+public static class Fleet
+{
+    public const int MaxShips = 5;
+
+    public static IEnumerable<Ship> Members(Simulation sim) => sim.Ships.Where(s => s.Ai == AiKind.Wingman && !s.Destroyed);
+
+    public static int Count(Simulation sim) => Members(sim).Count();
+
+    /// <summary>Tasarım fiyatı: gövde + parçalar.</summary>
+    public static float Price(ShipDesign d) => d.Hull.Price + d.Parts.Sum(p => p.Def.Price);
+
+    /// <summary>Satış: fiyatın PartResale oranı, gövde hasarıyla orantılı.</summary>
+    public static float SellValue(Simulation sim, Ship s) =>
+        MathF.Round(Price(s.Design) * sim.Economy.PartResale * Math.Clamp(s.HullHp / MathF.Max(1, s.HullMax), 0.2f, 1f));
+
+    public static TradeResult Buy(Simulation sim, Ship player, Station st, ShipDesign design)
+    {
+        if (sim.DockedStation(player) != st) return TradeResult.NotDocked;
+        if (Count(sim) >= MaxShips) return TradeResult.NoSpace;
+        float price = Price(design);
+        if (price > sim.Credits) return TradeResult.NotEnoughCredits;
+        sim.Credits -= price;
+        Add(sim, design, st.Position + new Vector2(st.Def.Radius * 0.6f, 0), player.Style);
+        return TradeResult.Ok;
+    }
+
+    public static Ship Add(Simulation sim, ShipDesign design, Vector2 pos, string style)
+    {
+        var used = Members(sim).Select(s => s.FleetSlot).ToHashSet();
+        int slot = Enumerable.Range(0, MaxShips).First(i => !used.Contains(i));
+        var ship = sim.Spawn(design, pos, 0, 0, AiKind.Wingman);
+        ship.FleetSlot = slot;
+        ship.Style = style;
+        // madenci lazeri olan gemi varsayılan olarak kazar
+        ship.Order = ship.MiningRange > 0 && ship.MaxWeaponRange <= 0 ? FleetOrder.Mine : FleetOrder.Escort;
+        return ship;
+    }
+
+    public static TradeResult Sell(Simulation sim, Ship player, Ship member)
+    {
+        if (sim.DockedStation(player) is null) return TradeResult.NotDocked;
+        if (member.Ai != AiKind.Wingman) return TradeResult.NoMarket;
+        sim.Credits += SellValue(sim, member);
+        // ambardaki mal oyuncuya geçmez, gemiyle satılır (varsayım)
+        sim.Remove(member);
+        return TradeResult.Ok;
+    }
+
+    /// <summary>Oyuncu sistem değiştirince filo yanında belirir.</summary>
+    internal static void Regroup(Simulation sim, Vector2 around, float angle)
+    {
+        foreach (var s in Members(sim))
+        {
+            var off = new Vector2(-8 - s.FleetSlot / 2 * 5, (s.FleetSlot % 2 == 0 ? 1 : -1) * (5 + s.FleetSlot / 2 * 5));
+            var rot = new Vector2(off.X * MathF.Cos(angle) - off.Y * MathF.Sin(angle), off.X * MathF.Sin(angle) + off.Y * MathF.Cos(angle));
+            s.Teleport(around + rot, angle);
+            s.Velocity = Vector2.Zero;
+            s.AngularVelocity = 0;
+            s.Control = default;
+            s.FleetState = FleetState.Working;
+        }
+    }
+
+    public static List<FleetSave> Capture(Simulation sim) =>
+        Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo))).ToList();
+
+    public static void Restore(Simulation sim, IEnumerable<FleetSave> saved, Vector2 around, string style)
+    {
+        foreach (var f in saved)
+        {
+            var design = sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == f.Design);
+            if (design is null || Count(sim) >= MaxShips) continue;
+            var s = Add(sim, design, around, style);
+            s.HullHp = MathF.Min(f.HullHp, s.HullMax);
+            s.Order = f.Order; s.Risk = f.Risk; s.RetreatAt = f.RetreatAt; s.FleetSlot = f.Slot;
+            foreach (var (g, v) in f.Cargo) s.AddCargo(g, v);
+        }
+        Regroup(sim, around, 0);
+    }
+}
