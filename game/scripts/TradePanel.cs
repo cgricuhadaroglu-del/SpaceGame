@@ -347,6 +347,12 @@ public partial class TradePanel : CanvasLayer
     }
 
     /// <summary>Gemi adı, boya ve amblem (karar 370). Ücretsiz, anında uygulanır.</summary>
+    /// <summary>Bulutta görsel kontrol: Hizmetler sekmesini en alta kaydır.</summary>
+    public void ScrollServicesToEnd() => GetTree().CreateTimer(0.3).Timeout += () =>
+    {
+        if (_services.GetParent() is ScrollContainer sc) sc.ScrollVertical = (int)sc.GetVScrollBar().MaxValue;
+    };
+
     private void AddLiverySection()
     {
         var lv = _sim.Livery;

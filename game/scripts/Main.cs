@@ -198,7 +198,10 @@ public partial class Main : Node2D
         }
         if (OS.GetCmdlineUserArgs().Contains("--photo-demo")) { _camera.StepZoom(-1); TogglePhoto(); if (OS.GetCmdlineUserArgs().Contains("--photo-save")) _ = TakePhoto(); } // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--livery-demo") && Player is { } lvp) // bulutta görsel kontrol
+        {
             Uzay.Sim.World.Livery.Set(_sim, lvp, "Kızıl Kartal", 3, 0);
+            if (_trade.IsOpen) { _trade.Refresh(); _trade.ScrollServicesToEnd(); }
+        }
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
