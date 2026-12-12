@@ -1,6 +1,6 @@
 # Uzay (çalışma adı)
 
-Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim, adım 1 (temel kurulum)**.
+Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim, adım 2 (simülasyon çekirdeği ve uçuş)**. Ayrıntı ve deneme listesi: `docs/adim2-ucus.md`.
 
 ## Yapı
 
@@ -15,6 +15,7 @@ game/                    Godot 4.7 projesi (ince katman: çizim, girdi, ses)
 art/source/              Vektör sanat kaynakları (Git LFS)
 art/reference/           Referans / fikir görselleri (oyuna girmez)
 docs/naming.md           Dosya adı ve klasör kuralları
+docs/adim2-ucus.md       Uçuş adımı: tuşlar, his kontrol listesi, ayar rehberi, varsayımlar
 tools/                   Export ve yardımcı scriptler (adım 3)
 ```
 
@@ -30,10 +31,7 @@ Kural: oyun mantığı `Uzay.Sim` içinde yazılır ve testlenir; `game/` yalnı
 
 1. Godot'u (.NET) aç → **Import** → `game/project.godot` dosyasını seç.
 2. İlk açılışta Godot dosyaları içe aktarır; sağ üstte **Build** (çekiç) düğmesine bas.
-3. **F5** ile çalıştır. Ekranda dönen turuncu bir kutu ve adım sayacı görünmeli.
-   - `Boşluk`: duraklat / devam
-   - `1` `2` `3` `4`: hız 0,5x / 1x / 2x / 4x
-   - `L`: dil TR ↔ EN
+3. **F5** ile çalıştır. Gemiyi W/A/S/D ve fareyle uçur; tüm tuşlar ve neyi denemen gerektiği `docs/adim2-ucus.md` içinde.
 
 ## Testler
 

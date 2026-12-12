@@ -9,3 +9,6 @@
 - Git yalnız yerel; uzak depo ekleme, push yapma (kullanıcı kararı).
 - Bulutta çalışırken depo `/mnt/project-files/Uzay` (ağ diski): derleme/test için `/tmp`'ye kopyalayıp orada çalıştır, bin/obj'yi ağ diskine yazma.
 - Her oturum çalışan bir derleme ve kısa "ne değişti, neyi dene" notuyla biter.
+- Veri: `game/data/{parts,hulls,ships}/*.json` + `flight.json`; testler bu gerçek dosyaları yükler (`TestData`). Oyunda R tuşu veriyi yeniden okur.
+- Görsel kontrol bulutta mümkün: Godot 4.7.2 mono Linux'u GitHub releases'tan indir, `xvfb` kur, `--rendering-method gl_compatibility --write-movie /tmp/f.png --quit-after N -- --autopilot` ile kare al.
+- Açık tasarım çelişkisi: karar 20 serbest yerleşim, şu an ızgara (docs/adim2-ucus.md varsayım 1); adım 4'te kullanıcıya sor.
