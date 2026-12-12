@@ -133,7 +133,7 @@ Kodda kalan MVP işleri (öneri sırası):
 9. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
 
 
-## Üstlenilen görevler, 3. tur (12.12 18:57Z; kullanıcı: "gayet güzel gidiyor 20 görev daha al ve devam")
+## Üstlenilen görevler, 3. tur (12.12 18:57Z; kullanıcı: "gayet güzel gidiyor 20 görev daha al ve devam") — HEPSİ BİTTİ (v0.13, 214 test)
 
 33. Zorluk: hazır ayarlar + özel çarpanlar (karar 334/393)
 34. Başlangıç senaryoları: tüccar, madenci, paralı asker (karar 339)
@@ -155,3 +155,38 @@ Kodda kalan MVP işleri (öneri sırası):
 50. Demo modu: küçük galaksi, sınırlar (karar 375)
 51. Denge raporu aracı (başsız simülasyon, sayılar)
 52. Bilinen fiyatlar tablosu (son görülen istasyon fiyatları)
+
+## 3. tur: uygulama notları ve varsayımlar (v0.13)
+
+- **33 Zorluk:** Kolay / Normal / Zor + Özel (5 çarpan: düşman hasarı, korsan sıklığı, gelir, yeniden yapım payı, başlangıç kredisi). Sayılar tahmin; denge raporunda tablo var.
+- **34 Senaryolar:** Genç pilot (rehberli), Tüccar (yük gemisi, ×2,5 kredi, teslimat sözleşmesi), Madenci (maden gemisi, ×0,5 kredi), Paralı asker (korvet, av sözleşmesi). Rehberli görev yalnız Genç pilotta.
+- **35-36 Gövdeler:** Fırkateyn 10×6 (ağır savaş, `heavy_frigate`), Madenci 9×7 (`deep_miner`, 2 kazı lazeri + tarayıcı). Üç şekil dilinde sanat (Kehribar, Mavi, Korsan). İkisi de tersanede satılır.
+- **37-38 Subaylar:** Rol başına bir subay; seviye 1-3, seviye başına %6 etki (pilot itki/dönüş, topçu hasar, mühendis kalkan yenilenmesi ×2 ve onarım indirimi). İşe alma 500 ¢ × seviye, maaş 8 ¢ × seviye/gün. İstasyonda günde 2 aday; nadir bölgede biri Orun. Portreler koddan çizilen yer tutucu (12 çeşit); dış sanatçının portreleri gelince aynı numaralarla PNG'ye geçilecek.
+- **39 Kurtarma:** Gemi kaybında her subay %50 olasılıkla kapsülde kalır, kaybedilen tayfanın yarısı da. Sinyal süresiz bekler (karar 360: katı süre yok). Yanında yavaşlayınca herkes döner; rolü dolu subay teşekkür parası bırakıp ayrılır.
+- **40 Kapı mühürleme:** Olay kartı; yalnız en az 2 kapılı cumhuriyet sisteminde, 5 dakika, ilişkisi en kötü komşuya giden kapı (dönüş kapısı da). Sahibiyle 40+ itibar geçiş izni verir. Hızlı atlama kapalı kapıdan geçmez.
+- **41 İttifak zinciri:** Yardımın yarısı ilişki oranıyla dostlara eklenir (önceden yalnız rakiplerden düşüyordu). Tek halka.
+- **42 Başarımlar:** 25 başarım, Steam adı ACH_<KİMLİK>. Liste Esc > Başarımlar. Steam bağlantısı (GodotSteam) henüz yok.
+- **43 Bildirimler:** N tuşu; oturumluk 60 satır, kayda girmez. Önemliler (kayıp, olay, başarım, mühür, kurtarma) turuncu işaretli.
+- **44-45 Parçacıklar:** Gövde %65 altı duman, %35 altı kıvılcım, kopan parça yerinden tüter; motor izi turuncudan maviye söner. VFX kalite ayarı henüz yok (üst sınır 1600 parçacık).
+- **46 Bulutsu:** Sistemlerin ~%33'ü (başlangıç hariç). İyon: kalkan dolmaz. Toz: hız %25 düşer, korsanlar yarı menzilden fark eder. Haritada renkli sis.
+- **47 İpuçları:** Atlama ekranında 18 ipucu sırayla.
+- **48-49 Raporlar:** Geri bildirim formu ve hata raporu yalnız yerel dosya (user://reports, Windows'ta %APPDATA%/Godot/app_userdata/Uzay/reports). Hata raporu ayarı varsayılan kapalı (Ayarlar > Erişilebilirlik). Hiçbir şey ağa gitmez.
+- **50 Demo:** "Windows Demo" export ön ayarı (özellik etiketi demo). 12 sistem, 4 gemi (kaşif, maden gemisi, yük gemisi, korvet), 2 senaryo. Demo kaydı tam sürümde sınırsız devam eder.
+- **51 Denge raporu:** `dotnet run --project tools/Uzay.Balance` → docs/denge-raporu.md. İlk bulgular aşağıda.
+- **52 Fiyat defteri:** Kenetliyken 5 sn'de bir istasyon fiyatları yazılır; İstasyon > Fiyat defteri sekmesi + Mallar sekmesinde "bilinen en iyi satış" sütunu.
+
+### Denge raporundan ilk bulgular (karar senin, değiştirmedim)
+- Başlangıç gemisi (hafif kaşif) yapay zekâ düellosunda tek korsan akıncısına 10'da 10 yeniliyor (akıncının gövdesi daha kalın: 235'e 185). Elle oynayan oyuncu kaçabilir ama ilk savaş sert olabilir.
+- Derin madenci savaşta korvet kadar güçlü (2 top + zırh). Madenci kimliği için topları azaltmak düşünülebilir.
+- Kazı hızlı: bir lazer saniyede 1,5 birim, kaşifin ambarı 7 sn'de doluyor. Kazı geliri ambar boyutu ve yol süresiyle sınırlı.
+- En kârlı ticaret: makine ve kaçak mal (20 birimde ~4.700-4.900 ¢), en zayıf: buz ve gaz (~110 ¢).
+
+## Kalan işler (v0.13 sonrası)
+
+1. **Elle oynama ve denge:** hâlâ hiçbir şey Windows'ta elle denenmedi. Denge raporundaki bulgular karar bekliyor.
+2. Steam: GodotSteam, Steam Cloud, başarımların Steam'e bağlanması, mağaza sayfası.
+3. VFX kalite ayarı (karar 398) ve parçacık sınırının ayara bağlanması.
+4. Gerçek müzik/ses (YZ lisans kontrolü, karar 446-447) ve dış sanatçıdan portre/anahtar görsel (karar 431/461).
+5. Kalan gövdeler (GDD 6-8 MVP; şu an 6 oyuncu gövdesi) ve ikinci tür.
+6. Kurtarma için korsanların sinyali bulması / süre (şu an süresiz, güvenli).
+7. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
