@@ -727,3 +727,21 @@ NEBULA_ION,Ion nebula,İyon bulutsusu
 NEBULA_DUST,Dust nebula,Toz bulutsusu
 HUD_NEBULA_ION,Ion nebula: shields do not recharge,İyon bulutsusu: kalkan dolmuyor
 HUD_NEBULA_DUST,"Dust nebula: slower, harder to spot","Toz bulutsusu: yavaşsın, zor fark edilirsin"
+LOAD_TIP_1,Slow down inside a gate ring to jump. Fast travel works between visited systems.,Kapıdan geçmek için halkanın içinde yavaşla. Hızlı atlama ziyaret ettiğin sistemler arasında çalışır.
+LOAD_TIP_2,Hold Z to scan a system. A scanner part makes it three times faster.,Sistemi taramak için Z'yi basılı tut. Tarayıcı parçası bunu üç kat hızlandırır.
+LOAD_TIP_3,"Officers hire at stations. A pilot speeds you up, a gunner hits harder, an engineer fixes cheaper.","Subaylar istasyonlarda işe alınır. Pilot hızlandırır, topçu sert vurur, mühendis ucuza onarır."
+LOAD_TIP_4,Lost a ship? Some officers may wait in a rescue capsule. Go back and slow down beside it.,"Gemi mi kaybettin? Bazı subaylar kurtarma kapsülünde bekliyor olabilir. Geri dön, yanında yavaşla."
+LOAD_TIP_5,Ion nebulae stop shields from recharging. Do not pick a fight inside one.,İyon bulutsusunda kalkan dolmaz. İçinde kavgaya girme.
+LOAD_TIP_6,"Dust nebulae slow you down, but pirates notice you only from half the usual range.",Toz bulutsusu seni yavaşlatır ama korsanlar seni ancak yarı menzilden fark eder.
+LOAD_TIP_7,Helping a power earns standing with its friends and costs some with its rivals.,"Bir güce yardım, dostlarında itibar kazandırır, rakiplerinde biraz kaybettirir."
+LOAD_TIP_8,A sealed gate lets trusted captains through. Reputation 40 with the owner is enough.,Mühürlü kapı güvenilen kaptanları geçirir. Sahibiyle 40 itibar yeter.
+LOAD_TIP_9,Disabled pirates can be captured with C or scrapped with X.,"Etkisiz korsanı C ile ele geçirebilir, X ile hurdaya çıkarabilirsin."
+LOAD_TIP_10,Mining drops fragments beside the rock. Fly over them to pick them up.,Kazı sırasında taşın yanına parçalar düşer. Üstünden geçerek topla.
+LOAD_TIP_11,"Contraband pays well, but republic patrols scan holds.",Kaçak mal iyi kazandırır ama cumhuriyet devriyeleri ambarı tarar.
+LOAD_TIP_12,"Unpaid wages lower morale. Below 30, crew start to desert.",Ödenmeyen maaş morali düşürür. 30'un altında tayfa kaçmaya başlar.
+LOAD_TIP_13,The workshop (B) lets you place parts freely. Sockets snap them in place.,Atölyede (B) parçaları serbestçe yerleştirirsin. Soketler onları yerine oturtur.
+LOAD_TIP_14,Press N to see every notification you missed.,Kaçırdığın bildirimlerin hepsi için N'ye bas.
+LOAD_TIP_15,Esc → Backups keeps your last five saves. Nothing is lost for good.,Esc → Yedekler son beş kaydı tutar. Hiçbir şey kalıcı olarak kaybolmaz.
+LOAD_TIP_16,F10 opens photo mode. Shots go to your screenshots folder.,F10 fotoğraf modunu açar. Kareler ekran görüntüsü klasörüne gider.
+LOAD_TIP_17,Pirate nests keep launching raiders. Destroying one lowers the danger of the system.,Korsan yuvaları akıncı göndermeye devam eder. Yuvayı yıkmak sistemin tehlikesini düşürür.
+LOAD_TIP_18,Plan a route on the galaxy map (M). The arrow points to the next gate.,Galaksi haritasında (M) rota çiz. Ok bir sonraki kapıyı gösterir.

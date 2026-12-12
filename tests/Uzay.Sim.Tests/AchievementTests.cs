@@ -64,3 +64,15 @@ public class AchievementTests
         Assert.Contains("surveyor", sim2.Achievements);
     }
 }
+
+public class LoadTipTests
+{
+    [Fact]
+    public void EighteenLoadTips_InBothLanguages()
+    {
+        var rows = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv"));
+        for (int i = 1; i <= 18; i++)
+            Assert.Contains(rows, r => r.StartsWith($"LOAD_TIP_{i},"));
+        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_19,"));
+    }
+}

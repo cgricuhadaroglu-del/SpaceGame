@@ -21,6 +21,10 @@ public partial class JumpSequence : CanvasLayer
 
     public bool Running => _t >= 0;
     public string Destination { get; private set; } = "";
+    /// <summary>Yükleme ipuçları (karar 397): her atlamada sıradaki LOAD_TIP_n.</summary>
+    public const int TipCount = 18;
+    private int _tip = -1;
+    public string Tip { get; private set; } = "";
 
     public override void _Ready()
     {
@@ -36,6 +40,8 @@ public partial class JumpSequence : CanvasLayer
     public void Play(string destination, Action switchWorld, Action? done = null)
     {
         Destination = destination;
+        _tip = _tip < 0 ? _rng.RandiRange(0, TipCount - 1) : (_tip + 1) % TipCount;
+        Tip = TranslationServer.Translate($"LOAD_TIP_{_tip + 1}");
         _switch = switchWorld;
         _done = done;
         _switched = false;
@@ -110,5 +116,15 @@ public partial class JumpSequence : CanvasLayer
         string hint = TranslationServer.Translate("JUMP_SKIP");
         var hs = font.GetStringSize(hint, HorizontalAlignment.Left, -1, 18);
         _canvas.DrawString(font, c + new Vector2(-hs.X / 2, size.Y * 0.32f + 34), hint, HorizontalAlignment.Left, -1, 18, new Color(0.7f, 0.8f, 0.9f, cover * 0.8f));
+        if (Tip.Length > 0)
+        {
+            // ipucu kartı: alt ortada koyu şerit + başlık + metin
+            float w = Mathf.Min(760, size.X - 80);
+            var box = new Rect2(c.X - w / 2, Mathf.Min(c.Y + size.Y * 0.32f + 50, size.Y - 90), w, 80);
+            _canvas.DrawRect(box, new Color(0.03f, 0.05f, 0.1f, 0.85f * cover));
+            _canvas.DrawRect(box, new Color(0.6f, 0.9f, 1f, 0.35f * cover), false, 1.5f);
+            _canvas.DrawString(font, box.Position + new Vector2(16, 26), TranslationServer.Translate("TIP_TITLE"), HorizontalAlignment.Left, -1, 18, new Color(1f, 0.85f, 0.45f, cover));
+            _canvas.DrawMultilineString(font, box.Position + new Vector2(16, 52), Tip, HorizontalAlignment.Left, w - 32, 18, 2, new Color(0.88f, 0.94f, 1f, cover));
+        }
     }
 }
