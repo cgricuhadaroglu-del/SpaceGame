@@ -56,6 +56,15 @@ public sealed class Simulation
     /// <summary>Korsan yuvası tasarımı (sabit, silahlı üs).</summary>
     public ShipDesign? NestDesign { get; set; }
     public int NestsDestroyed { get; internal set; }
+    /// <summary>Taraf kimliği → itibar (-100..100).</summary>
+    public Dictionary<string, float> Reputation { get; } = new();
+    /// <summary>Kabul edilmiş teslimat sözleşmeleri.</summary>
+    public List<Contract> Contracts { get; } = new();
+    /// <summary>İstasyon teklifleri ("sistem/istasyon" → liste). Kaydedilmez: yüklemede yeniden üretilir.</summary>
+    public Dictionary<string, List<Contract>> ContractOffers => _offers;
+    private readonly Dictionary<string, List<Contract>> _offers = new();
+    public int ContractSerial { get; internal set; }
+    public int ContractsCompleted { get; internal set; }
     private float _nestTimer;
     /// <summary>NPC tüccar tasarımları (boşsa trafik yok).</summary>
     public List<ShipDesign> TraderDesigns { get; } = new();
@@ -85,6 +94,9 @@ public sealed class Simulation
         _ships.Clear();
         _projectiles.Clear();
         Credits = eco.StartCredits;
+        Reputation.Clear();
+        Contracts.Clear();
+        _offers.Clear();
         LastDock = null;
         SetCurrentSystem(galaxy.StartSystem);
     }
@@ -105,6 +117,7 @@ public sealed class Simulation
         foreach (var n in Galaxy.Neighbors(id)) Galaxy[n].Known = true;
         _pirateTimer = PirateInterval * 0.5f;
         _trafficTimer = 2f;
+        _offers.Clear(); // sisteme her girişte istasyonlar yeni teklif hazırlar
         _prewarmTraffic = true;
     }
 
@@ -356,11 +369,13 @@ public sealed class Simulation
                 DestroyNest(CurrentSystem);
                 NestsDestroyed++;
                 Credits += Economy.NestBounty;
+                World.Reputation.OnNestDestroyed(this);
             }
             else if (s.Ai == AiKind.Pirate)
             {
                 PiratesKilled++;
                 Credits += Economy.PirateBounty;
+                World.Reputation.OnPirateKilled(this);
             }
         }
         _ships.RemoveAll(s => s.Destroyed);

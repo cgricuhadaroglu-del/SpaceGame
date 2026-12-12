@@ -117,6 +117,15 @@ public sealed class Ship
         OnPartDestroyed(index);
     }
 
+    /// <summary>Tüm parçaları ve gövdeyi tam cana döndürür (istasyon onarımı).</summary>
+    public void RepairAll()
+    {
+        for (int i = 0; i < PartHp.Length; i++) PartHp[i] = Design.Parts[i].Def.Hp;
+        HullHp = HullMax;
+        OnPartDestroyed(-1); // istatistikleri yeniden hesapla
+        Shield = ShieldMax;
+    }
+
     /// <summary>Parça yok olunca itki, tork, enerji ve kalkan yeniden hesaplanır (kapanan sistemler).</summary>
     internal void OnPartDestroyed(int index)
     {

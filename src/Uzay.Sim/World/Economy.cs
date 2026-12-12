@@ -24,11 +24,11 @@ public static class Economy
 
     /// <summary>Oyuncunun ödediği (istasyonun sattığı) birim fiyat.</summary>
     public static float BuyPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) : float.NaN;
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) * Reputation.BuyFactor(sim) : float.NaN;
 
     /// <summary>Oyuncunun aldığı (istasyonun ödediği) birim fiyat.</summary>
     public static float SellPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) : float.NaN;
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) : float.NaN;
 
     public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
     {
@@ -41,7 +41,7 @@ public static class Economy
         // birim birim: büyük alım fiyatı yükseltir
         for (int i = 0; i < amount; i++)
         {
-            cost += MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread);
+            cost += MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) * Reputation.BuyFactor(sim);
             m.Stock -= 1;
         }
         if (cost > sim.Credits)
@@ -51,6 +51,7 @@ public static class Economy
         }
         sim.Credits -= cost;
         ship.AddCargo(good, amount);
+        Reputation.OnTrade(sim, cost);
         return TradeResult.Ok;
     }
 
@@ -64,9 +65,10 @@ public static class Economy
         for (int i = 0; i < amount; i++)
         {
             m.Stock += 1;
-            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread);
+            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim);
         }
         sim.Credits += income;
+        Reputation.OnTrade(sim, income);
         ship.AddCargo(good, -amount);
         return TradeResult.Ok;
     }
@@ -106,6 +108,41 @@ public static class Economy
 }
 
 /// <summary>Madencilik lazeri (karar 365'in dilim hali): yakındaki asteroide kilitlenir, kargoya aktarır.</summary>
+/// <summary>
+/// İstasyonda onarım (karar 318'in basit hali): gövde ve hasarlı/kopmuş parçalar kredi karşılığı
+/// tek seferde onarılır. Modül seçerek, malzeme ve süreyle onarım sonra.
+/// </summary>
+public static class Repair
+{
+    /// <summary>Gövde puanı başına ücret.</summary>
+    public const float PerHullPoint = 2f;
+    /// <summary>Kopmuş parçanın fiyatının bu oranı; hasarlı parça kaybettiği can oranıyla.</summary>
+    public const float PartFactor = 0.3f;
+
+    public static float Cost(Ship ship)
+    {
+        float cost = (ship.HullMax - ship.HullHp) * PerHullPoint;
+        for (int i = 0; i < ship.Design.Parts.Count; i++)
+        {
+            var def = ship.Design.Parts[i].Def;
+            float lost = def.Hp > 0 ? 1f - Math.Clamp(ship.PartHp[i] / def.Hp, 0f, 1f) : 0f;
+            cost += lost * def.Price * PartFactor;
+        }
+        return MathF.Ceiling(cost);
+    }
+
+    public static TradeResult Apply(Simulation sim, Ship ship, Station st)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        float cost = Cost(ship);
+        if (cost <= 0) return TradeResult.Ok;
+        if (cost > sim.Credits) return TradeResult.NotEnoughCredits;
+        sim.Credits -= cost;
+        ship.RepairAll();
+        return TradeResult.Ok;
+    }
+}
+
 public static class Mining
 {
     public static void Step(Simulation sim, Ship ship, float dt)

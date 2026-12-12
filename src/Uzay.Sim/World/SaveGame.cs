@@ -23,6 +23,10 @@ public sealed record SaveGame
     /// <summary>Yok edilmiş korsan yuvalarının sistemleri.</summary>
     public List<int> DestroyedNests { get; init; } = new();
     public int NestsDestroyed { get; init; }
+    public Dictionary<string, float> Reputation { get; init; } = new();
+    public List<Contract> Contracts { get; init; } = new();
+    public int ContractSerial { get; init; }
+    public int ContractsCompleted { get; init; }
     public int CurrentSystem { get; init; }
     public List<int> Visited { get; init; } = new();
     public List<int> Known { get; init; } = new();
@@ -82,6 +86,10 @@ public static class SaveSystem
             Density = g.Def.Density,
             DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
             NestsDestroyed = sim.NestsDestroyed,
+            Reputation = new Dictionary<string, float>(sim.Reputation),
+            Contracts = sim.Contracts.ToList(),
+            ContractSerial = sim.ContractSerial,
+            ContractsCompleted = sim.ContractsCompleted,
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
             Known = g.Systems.Where(x => x.Known).Select(x => x.Id).ToList(),
@@ -122,6 +130,12 @@ public static class SaveSystem
         sim.CurrentSystem.Visited = sim.CurrentSystem.Known = true;
         foreach (var v in save.DestroyedNests.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) Simulation.DestroyNest(sim.Galaxy[v]);
         sim.NestsDestroyed = save.NestsDestroyed;
+        sim.Reputation.Clear();
+        foreach (var (k, v) in save.Reputation) sim.Reputation[k] = v;
+        sim.Contracts.Clear();
+        sim.Contracts.AddRange(save.Contracts.Where(c => c.ToSystem >= 0 && c.ToSystem < sim.Galaxy.Systems.Count));
+        sim.ContractSerial = save.ContractSerial;
+        sim.ContractsCompleted = save.ContractsCompleted;
         sim.LastDock = save.LastDockSystem is int ls && save.LastDockStation is { } lst ? (ls, lst) : null;
         sim.Credits = save.Credits;
         sim.Inventory.Clear();
