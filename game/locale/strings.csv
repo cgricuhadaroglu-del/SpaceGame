@@ -416,3 +416,23 @@ HUD_WANTED,Wanted,Aranma
 HUD_REFUSED,(stations refuse you),(istasyonlar kapalı)
 HUD_CONTRABAND_RISK,Contraband aboard: patrols may scan you,Ambarda kaçak mal: devriye tarayabilir
 SERVICE_LAW,Law,Yasa
+EVENT_SHORTAGE_TITLE,Shortage,Kıtlık
+EVENT_SHORTAGE_TEXT,"{2} in {0} has run short of {1}. Prices there are high until stocks recover.","{0} sistemindeki {2} istasyonunda {1} tükendi. Stok toparlanana kadar fiyat yüksek."
+EVENT_GLUT_TITLE,Glut,Mal bolluğu
+EVENT_GLUT_TEXT,"{2} in {0} is overflowing with {1}. A good time to buy cheap.","{0} sistemindeki {2} istasyonunda {1} yığıldı. Ucuza almanın tam zamanı."
+EVENT_PIRATE_RAID_TITLE,Raid,Baskın
+EVENT_PIRATE_RAID_TEXT,"{3:0} pirate ships dropped out of the dark near you. Fight or run for a station.","Yakınında {3:0} korsan gemisi karanlıktan çıktı. Savaş ya da istasyona kaç."
+EVENT_DISTRESS_TITLE,Distress signal,İmdat sinyali
+EVENT_DISTRESS_TEXT,"A drifting wreck nearby still carries {3:0} {1}. It will not last long. Look for it around your ship.","Yakında sürüklenen bir enkazda hâlâ {3:0} {1} var. Uzun durmaz. Geminin çevresine bak."
+EVENT_CONVOY_TITLE,Convoy,Kervan
+EVENT_CONVOY_TEXT,"{3:0} merchant ships arrived in {0} together. Markets will move.","{0} sistemine {3:0} tüccar gemisi birlikte geldi. Piyasalar oynayacak."
+EVENT_FESTIVAL_TITLE,Shore leave,Karada izin
+EVENT_FESTIVAL_TEXT,"A station festival lifted the crew's spirits. Morale +{3:0}.","İstasyon şenliği tayfanın keyfini yerine getirdi. Moral +{3:0}."
+EVENT_WAR_TAX_TITLE,Special levy,Olağanüstü vergi
+EVENT_WAR_TAX_TEXT,"{2} collected a one-off levy from every captain in {0}: {3:0} ¢.","{2}, {0} sistemindeki her kaptandan bir kerelik vergi aldı: {3:0} ¢."
+EVENT_RICH_VEIN_TITLE,Rich vein,Zengin damar
+EVENT_RICH_VEIN_TEXT,"Survey drones found deeper seams in the asteroids of {0}. Every rock holds {3:0}% more.","Tarama dronları {0} asteroitlerinde daha derin damarlar buldu. Her kaya %{3:0} daha fazla taşıyor."
+EVENT_CRACKDOWN_TITLE,Crackdown,Sıkı denetim
+EVENT_CRACKDOWN_TEXT,"{2} patrols are scanning cargo twice as often for {3:0} minutes.","{2} devriyeleri {3:0} dakika boyunca ambarları iki kat sık tarıyor."
+EVENT_CREW_DRIFTERS_TITLE,Spacers looking for work,İş arayan gemiciler
+EVENT_CREW_DRIFTERS_TEXT,"A crowd of spacers came in to {2}. {3:0} are ready to sign on.","{2} istasyonuna bir grup gemici geldi. {3:0} kişi işe hazır."

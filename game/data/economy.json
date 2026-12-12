@@ -212,5 +212,69 @@
   "dockSpeed": 6,
   "spread": 0.06,
   "partResale": 0.5,
-  "seed": 1234
+  "seed": 1234,
+  "eventIntervalMin": 240,
+  "eventIntervalMax": 420,
+  "events": [
+    {
+      "id": "shortage",
+      "kind": "Shortage",
+      "weight": 3,
+      "amount": 0.15
+    },
+    {
+      "id": "glut",
+      "kind": "Glut",
+      "weight": 3,
+      "amount": 2.5
+    },
+    {
+      "id": "pirate_raid",
+      "kind": "PirateRaid",
+      "weight": 2,
+      "amount": 2
+    },
+    {
+      "id": "distress",
+      "kind": "Distress",
+      "weight": 2,
+      "amount": 8
+    },
+    {
+      "id": "convoy",
+      "kind": "Convoy",
+      "weight": 2,
+      "amount": 3
+    },
+    {
+      "id": "festival",
+      "kind": "Morale",
+      "weight": 1.5,
+      "amount": 15
+    },
+    {
+      "id": "war_tax",
+      "kind": "Tax",
+      "weight": 1,
+      "amount": 0.05
+    },
+    {
+      "id": "rich_vein",
+      "kind": "RichVein",
+      "weight": 2,
+      "amount": 0.5
+    },
+    {
+      "id": "crackdown",
+      "kind": "Crackdown",
+      "weight": 1.5,
+      "amount": 180
+    },
+    {
+      "id": "crew_drifters",
+      "kind": "CrewOffer",
+      "weight": 1.5,
+      "amount": 0
+    }
+  ]
 }

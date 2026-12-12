@@ -50,7 +50,7 @@ public static class Law
 
     public static void Step(Simulation sim, float dt)
     {
-        sim.LastScan = null;
+        sim.CrackdownTimer = MathF.Max(0, sim.CrackdownTimer - dt);
         foreach (var k in sim.Wanted.Keys.ToList())
         {
             sim.Wanted[k] = MathF.Max(0, sim.Wanted[k] - DecayPerMinute * dt / 60f);
@@ -61,7 +61,7 @@ public static class Law
         sim.ScanTimer += dt;
         if (sim.ScanTimer < ScanInterval) return;
         sim.ScanTimer = 0;
-        if (sim.LawRng.NextDouble() < ScanChance) Catch(sim, p, rep);
+        if (sim.LawRng.NextDouble() < ScanChance * (sim.CrackdownTimer > 0 ? 2f : 1f)) Catch(sim, p, rep);
     }
 
     /// <summary>Tarama yakaladı: el koy, ceza kes, aranma ve itibar.</summary>

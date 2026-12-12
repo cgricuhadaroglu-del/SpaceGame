@@ -49,6 +49,20 @@ public sealed record EconomyDef
     public float TraderCargo { get; init; } = 15;
     /// <summary>Tüccarların kullandığı şablonlar.</summary>
     public List<string> TraderShips { get; init; } = new();
+
+    // ---- olay kartları (karar 360: takvim hafifçe olay üretir, sıkı süre yok)
+    public float EventIntervalMin { get; init; } = 240;
+    public float EventIntervalMax { get; init; } = 420;
+    public List<EventDef> Events { get; init; } = new();
+}
+
+/// <summary>Olay kartı. Kind kodda tanımlı etkiyi seçer; Amount etkinin büyüklüğü (türe göre).</summary>
+public sealed record EventDef
+{
+    public required string Id { get; init; }
+    public required string Kind { get; init; }
+    public float Weight { get; init; } = 1;
+    public float Amount { get; init; }
 }
 
 public sealed record GoodDef

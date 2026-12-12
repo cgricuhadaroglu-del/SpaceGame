@@ -83,9 +83,18 @@ public sealed class Simulation
     /// <summary>Cumhuriyetler arası ilişki ("a|b" sıralı anahtar).</summary>
     public Dictionary<string, float> Relations { get; } = new();
     public float ScanTimer { get; set; }
-    /// <summary>Bu adımda olan tarama (arayüz bildirimi için): el konan miktar, ceza; yoksa null.</summary>
+    /// <summary>Arayüzün henüz göstermediği tarama: el konan miktar, ceza; arayüz gösterince null yapar.</summary>
     public (float Seized, float Fine, string Faction)? LastScan { get; set; }
     internal Random LawRng = new(77);
+    /// <summary>Sıkı denetim (olay): süre boyunca tarama olasılığı iki katı.</summary>
+    public float CrackdownTimer { get; set; }
+    public float EventTimer { get; set; } = -1;
+    /// <summary>Son olaylar (en yeni sonda, en çok 10). Arayüz son kaydı kart olarak gösterir.</summary>
+    public List<World.EventRecord> EventLog { get; } = new();
+    /// <summary>Arayüzün henüz göstermediği son olay; arayüz gösterince null yapar.</summary>
+    public World.EventRecord? NewEvent { get; set; }
+    public bool EventsEnabled { get; set; } = true;
+    internal Random EventRng = new(99);
     /// <summary>Kabul edilmiş teslimat sözleşmeleri.</summary>
     public List<Contract> Contracts { get; } = new();
     /// <summary>İstasyon teklifleri ("sistem/istasyon" → liste). Kaydedilmez: yüklemede yeniden üretilir.</summary>
@@ -129,6 +138,7 @@ public sealed class Simulation
         CrewTotal = eco.StartCrew; Morale = 70; WagesOwed = 0; CrewDayTimer = 0; CrewDeserted = 0; CrewPools.Clear();
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
+        EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -435,6 +445,7 @@ public sealed class Simulation
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
         World.Law.Step(this, dt);
+        World.Events.Step(this, dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);
@@ -490,6 +501,17 @@ public sealed class Simulation
     /// Ekonomiye göre bir sefer seçer: fazlası olan istasyondan ihtiyacı olana; ya da kapıdan gelen ithalat
     /// (ihtiyacı en büyük mal) / kapıya giden ihracat (fazlası en büyük mal); hiçbiri yoksa transit geçiş.
     /// </summary>
+    /// <summary>Olay: oyuncunun çevresinde korsan.</summary>
+    internal Ship? SpawnPirateNear(Vector2 center, float distance)
+    {
+        if (PirateDesign is null) return null;
+        float ang = (float)(_rng.NextDouble() * MathF.Tau);
+        var pos = center + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * distance;
+        var pirate = Spawn(PirateDesign, pos, ang + MathF.PI, 1, AiKind.Pirate);
+        pirate.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+        return pirate;
+    }
+
     internal Ship? SpawnTrader(bool midRoute)
     {
         var gates = CurrentSystem.Gates;

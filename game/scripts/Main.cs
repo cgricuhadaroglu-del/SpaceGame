@@ -40,6 +40,7 @@ public partial class Main : Node2D
     private GalaxyMap _map = null!;
     private CodexScreen _codex = null!;
     private FleetPanel _fleet = null!;
+    private EventCard _eventCard = null!;
     private AudioDirector _audio = null!;
     private DamageFlash _flash = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
@@ -126,6 +127,8 @@ public partial class Main : Node2D
         AddChild(_flash);
         _fleet = new FleetPanel();
         AddChild(_fleet);
+        _eventCard = new EventCard();
+        AddChild(_eventCard);
         _codex = new CodexScreen();
         AddChild(_codex);
         _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
@@ -135,6 +138,8 @@ public partial class Main : Node2D
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
+            Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--services-demo=")) is { } sd && Player is { } dp
             && _sim.DockedStation(dp) is { } dst)
         {
@@ -434,6 +439,12 @@ public partial class Main : Node2D
         {
             Toast(string.Format(Tr("TOAST_SCANNED"), Tr(_sim.Galaxy.Faction(scan.Faction).NameKey), scan.Seized, scan.Fine));
             AudioDirector.Ui("alert");
+            _sim.LastScan = null;
+        }
+        if (_sim.NewEvent is { } newEv)
+        {
+            _eventCard.Show(newEv);
+            _sim.NewEvent = null;
         }
         if (_pickupTimer > 0 && (_pickupTimer -= delta) <= 0 && _pickupSum.Count > 0)
         {
