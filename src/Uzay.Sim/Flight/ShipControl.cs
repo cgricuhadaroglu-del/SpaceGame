@@ -19,6 +19,8 @@ public struct ShipControl
     public bool Fire;
     /// <summary>Hedef yokken taretlerin nişan aldığı dünya noktası (oyuncu için fare).</summary>
     public Vector2? AimPoint;
+    /// <summary>Madencilik lazeri açık.</summary>
+    public bool Mine;
     /// <summary>Elle seçilen hedef (karar 347). null = otomatik en yakın düşman.</summary>
     public int? TargetId;
 }

@@ -1,0 +1,51 @@
+{
+  "goods": [
+    { "id": "iron_ore", "basePrice": 12, "color": "#b07a4a" },
+    { "id": "crystal", "basePrice": 30, "color": "#6fd3e0" },
+    { "id": "food", "basePrice": 20, "color": "#8bc34a" },
+    { "id": "alloy", "basePrice": 45, "color": "#c0c0c8" }
+  ],
+  "stations": [
+    {
+      "id": "station_outpost",
+      "nameKey": "STATION_OUTPOST",
+      "x": 0, "y": 0, "radius": 12,
+      "market": [
+        { "good": "iron_ore", "stock": 60, "target": 80, "rate": -4 },
+        { "good": "food", "stock": 140, "target": 80, "rate": 8 },
+        { "good": "alloy", "stock": 12, "target": 40, "rate": -3 }
+      ],
+      "sellsParts": ["bridge", "reactor_small", "engine_small", "mining_laser", "cargo_bay", "armor_plate"]
+    },
+    {
+      "id": "station_forge",
+      "nameKey": "STATION_FORGE",
+      "x": -170, "y": -110, "radius": 14,
+      "market": [
+        { "good": "iron_ore", "stock": 25, "target": 100, "rate": -10 },
+        { "good": "crystal", "stock": 10, "target": 40, "rate": -3 },
+        { "good": "food", "stock": 20, "target": 80, "rate": -6 },
+        { "good": "alloy", "stock": 90, "target": 40, "rate": 6 }
+      ],
+      "sellsParts": ["cannon", "laser", "turret", "shield_generator", "engine_medium", "armor_plate", "armor_plate_wide", "reactor_small"]
+    }
+  ],
+  "fields": [
+    { "x": 110, "y": 35, "radius": 45, "count": 45, "minAmount": 8, "maxAmount": 35,
+      "goods": [ { "good": "iron_ore", "weight": 0.75 }, { "good": "crystal", "weight": 0.25 } ] },
+    { "x": -110, "y": -30, "radius": 28, "count": 18, "minAmount": 10, "maxAmount": 40,
+      "goods": [ { "good": "iron_ore", "weight": 0.4 }, { "good": "crystal", "weight": 0.6 } ] }
+  ],
+  "startCredits": 400,
+  "startStation": "station_outpost",
+  "basicShip": "light_scout",
+  "pirateShip": "light_scout",
+  "pirateInterval": 75,
+  "maxPirates": 2,
+  "pirateBounty": 120,
+  "respawnDelay": 3,
+  "dockSpeed": 4,
+  "spread": 0.06,
+  "partResale": 0.5,
+  "seed": 1234
+}

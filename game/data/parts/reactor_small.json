@@ -1,1 +1,10 @@
-{ "id": "reactor_small", "category": "reactor", "width": 2, "height": 2, "mass": 3, "hp": 25, "powerOutput": 14 }
+{
+  "id": "reactor_small",
+  "category": "reactor",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 25,
+  "powerOutput": 14,
+  "price": 400
+}

@@ -59,6 +59,13 @@ public sealed record PartDef
     /// <summary>Saniyede yenilenen kalkan (hasar aldıktan sonra kısa bir beklemeden sonra).</summary>
     public float ShieldRegen { get; init; }
 
+    // --- Madencilik lazeri ---
+    /// <summary>Saniyede kazılan birim.</summary>
+    public float MineRate { get; init; }
+
+    /// <summary>İstasyonda satın alma fiyatı (kredi).</summary>
+    public float Price { get; init; }
+
     public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
 
     public string[] Tags { get; init; } = Array.Empty<string>();

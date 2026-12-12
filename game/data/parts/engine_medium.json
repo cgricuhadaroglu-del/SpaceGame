@@ -1,1 +1,12 @@
-{ "id": "engine_medium", "category": "engine", "width": 2, "height": 2, "mass": 5, "hp": 45, "powerDraw": 6, "thrust": 320, "maneuverThrust": 10 }
+{
+  "id": "engine_medium",
+  "category": "engine",
+  "width": 2,
+  "height": 2,
+  "mass": 5,
+  "hp": 45,
+  "powerDraw": 6,
+  "thrust": 320,
+  "maneuverThrust": 10,
+  "price": 600
+}

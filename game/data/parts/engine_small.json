@@ -1,1 +1,12 @@
-{ "id": "engine_small", "category": "engine", "width": 1, "height": 1, "mass": 1.5, "hp": 20, "powerDraw": 3, "thrust": 150, "maneuverThrust": 5 }
+{
+  "id": "engine_small",
+  "category": "engine",
+  "width": 1,
+  "height": 1,
+  "mass": 1.5,
+  "hp": 20,
+  "powerDraw": 3,
+  "thrust": 150,
+  "maneuverThrust": 5,
+  "price": 250
+}

@@ -1,0 +1,69 @@
+namespace Uzay.Sim.Data;
+
+/// <summary>Dilim ekonomisi. Dosya: game/data/economy.json.</summary>
+public sealed record EconomyDef
+{
+    public List<GoodDef> Goods { get; init; } = new();
+    public List<StationDef> Stations { get; init; } = new();
+    public List<AsteroidFieldDef> Fields { get; init; } = new();
+    public float StartCredits { get; init; } = 500;
+    /// <summary>Oyuncunun başladığı istasyon.</summary>
+    public string StartStation { get; init; } = "";
+    /// <summary>Başlangıç ve kayıpta verilen temel gemi (karar 465'in basit hali).</summary>
+    public string BasicShip { get; init; } = "";
+    /// <summary>Korsanların kullandığı şablon.</summary>
+    public string PirateShip { get; init; } = "";
+    /// <summary>Korsan çıkış aralığı (sn) ve aynı anda en fazla korsan.</summary>
+    public float PirateInterval { get; init; } = 90;
+    public int MaxPirates { get; init; } = 2;
+    /// <summary>Korsan başına ödül (kredi).</summary>
+    public float PirateBounty { get; init; } = 120;
+    /// <summary>Gemi kaybında yeniden doğma bekleme süresi (sn).</summary>
+    public float RespawnDelay { get; init; } = 3;
+    /// <summary>Yanaşma için en yüksek hız.</summary>
+    public float DockSpeed { get; init; } = 4;
+    /// <summary>Alış ve satış fiyatı farkı (oran, ör. 0.05 = %5 yukarı/aşağı).</summary>
+    public float Spread { get; init; } = 0.06f;
+    /// <summary>Parça istasyona geri satılırken fiyatın bu oranı ödenir.</summary>
+    public float PartResale { get; init; } = 0.5f;
+    public int Seed { get; init; } = 1234;
+}
+
+public sealed record GoodDef
+{
+    public required string Id { get; init; }
+    public float BasePrice { get; init; }
+    /// <summary>Kaynak grubu rengi (karar 437), "#rrggbb".</summary>
+    public string Color { get; init; } = "#cccccc";
+}
+
+public sealed record StationDef
+{
+    public required string Id { get; init; }
+    public string NameKey { get; init; } = "";
+    public float X { get; init; }
+    public float Y { get; init; }
+    /// <summary>Yanaşma yarıçapı (birim).</summary>
+    public float Radius { get; init; } = 10;
+    public List<MarketEntryDef> Market { get; init; } = new();
+    public List<string> SellsParts { get; init; } = new();
+}
+
+/// <param name="Good">Mal kimliği.</param>
+/// <param name="Stock">Başlangıç stoğu.</param>
+/// <param name="Target">Fiyatın taban fiyata eşit olduğu "olağan" stok.</param>
+/// <param name="Rate">Dakikada stok değişimi: + üretir, - tüketir.</param>
+public sealed record MarketEntryDef(string Good, float Stock, float Target, float Rate);
+
+public sealed record AsteroidFieldDef
+{
+    public float X { get; init; }
+    public float Y { get; init; }
+    public float Radius { get; init; } = 60;
+    public int Count { get; init; } = 40;
+    public List<FieldGoodDef> Goods { get; init; } = new();
+    public float MinAmount { get; init; } = 10;
+    public float MaxAmount { get; init; } = 40;
+}
+
+public sealed record FieldGoodDef(string Good, float Weight);

@@ -1,0 +1,142 @@
+using System.Numerics;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+
+namespace Uzay.Sim.World;
+
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold }
+
+/// <summary>
+/// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
+/// Stok az → pahalı, çok → ucuz. İstasyonlar dakikada üretir/tüketir.
+/// </summary>
+public static class Economy
+{
+    public const float Elasticity = 0.6f;
+    public const float MinFactor = 0.35f;
+    public const float MaxFactor = 2.8f;
+
+    public static float MidPrice(GoodDef good, MarketEntry m)
+    {
+        float ratio = m.Target / MathF.Max(m.Stock, 1f);
+        return good.BasePrice * Math.Clamp(MathF.Pow(ratio, Elasticity), MinFactor, MaxFactor);
+    }
+
+    /// <summary>Oyuncunun ödediği (istasyonun sattığı) birim fiyat.</summary>
+    public static float BuyPrice(Simulation sim, Station st, string good) =>
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) : float.NaN;
+
+    /// <summary>Oyuncunun aldığı (istasyonun ödediği) birim fiyat.</summary>
+    public static float SellPrice(Simulation sim, Station st, string good) =>
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) : float.NaN;
+
+    public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        var m = st.Entry(good);
+        if (m is null) return TradeResult.NoMarket;
+        if (m.Stock < amount) return TradeResult.NotEnoughStock;
+        if (ship.CargoFree < amount) return TradeResult.NotEnoughSpace;
+        float cost = 0;
+        // birim birim: büyük alım fiyatı yükseltir
+        for (int i = 0; i < amount; i++)
+        {
+            cost += MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread);
+            m.Stock -= 1;
+        }
+        if (cost > sim.Credits)
+        {
+            m.Stock += amount;
+            return TradeResult.NotEnoughCredits;
+        }
+        sim.Credits -= cost;
+        ship.AddCargo(good, amount);
+        return TradeResult.Ok;
+    }
+
+    public static TradeResult Sell(Simulation sim, Ship ship, Station st, string good, int amount)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        var m = st.Entry(good);
+        if (m is null) return TradeResult.NoMarket;
+        if (ship.CargoOf(good) < amount - 0.001f) return TradeResult.NotEnoughCargo;
+        float income = 0;
+        for (int i = 0; i < amount; i++)
+        {
+            m.Stock += 1;
+            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread);
+        }
+        sim.Credits += income;
+        ship.AddCargo(good, -amount);
+        return TradeResult.Ok;
+    }
+
+    public static TradeResult BuyPart(Simulation sim, Ship ship, Station st, PartDef part)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (!st.Def.SellsParts.Contains(part.Id)) return TradeResult.NoMarket;
+        if (part.Price > sim.Credits) return TradeResult.NotEnoughCredits;
+        sim.Credits -= part.Price;
+        sim.Inventory[part.Id] = sim.Inventory.GetValueOrDefault(part.Id) + 1;
+        return TradeResult.Ok;
+    }
+
+    public static TradeResult SellPart(Simulation sim, Ship ship, Station st, PartDef part)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (sim.Inventory.GetValueOrDefault(part.Id) <= 0) return TradeResult.NotSold;
+        sim.Inventory[part.Id]--;
+        sim.Credits += part.Price * sim.Economy.PartResale;
+        return TradeResult.Ok;
+    }
+
+    /// <summary>İstasyon üretimi/tüketimi (her adım).</summary>
+    public static void StepStations(Simulation sim, float dt)
+    {
+        foreach (var st in sim.Stations)
+            foreach (var m in st.Market)
+            {
+                m.Stock += m.RatePerMinute * dt / 60f;
+                // stok sonsuza gitmesin: hedefin 0..4 katı
+                m.Stock = Math.Clamp(m.Stock, 0, m.Target * 4);
+            }
+    }
+}
+
+/// <summary>Madencilik lazeri (karar 365'in dilim hali): yakındaki asteroide kilitlenir, kargoya aktarır.</summary>
+public static class Mining
+{
+    public static void Step(Simulation sim, Ship ship, float dt)
+    {
+        ship.MiningTargetId = null;
+        if (!ship.Control.Mine || !ship.PowerOk) return;
+
+        float rate = 0, range = 0;
+        Vector2 laserLocal = Vector2.Zero;
+        var parts = ship.Design.Parts;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (parts[i].Def.Category != PartCategory.MiningLaser || !ship.IsPartAlive(i)) continue;
+            rate += parts[i].Def.MineRate;
+            if (parts[i].Def.Range > range) { range = parts[i].Def.Range; laserLocal = ship.Design.PartCenterLocal(i); }
+        }
+        if (rate <= 0) return;
+
+        var origin = ship.Position + FlightModel.Rotate(laserLocal, ship.Angle);
+        Asteroid? best = null;
+        float bestD = float.MaxValue;
+        foreach (var a in sim.Asteroids)
+        {
+            if (a.Amount <= 0) continue;
+            float d = Vector2.Distance(origin, a.Position) - a.Radius;
+            if (d <= range && d < bestD) { bestD = d; best = a; }
+        }
+        if (best is null) return;
+
+        ship.MiningTargetId = best.Id;
+        float take = MathF.Min(MathF.Min(rate * dt, best.Amount), ship.CargoFree);
+        if (take <= 0) return; // ambar dolu
+        best.Amount -= take;
+        ship.AddCargo(best.Good, take);
+    }
+}

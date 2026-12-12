@@ -1,1 +1,10 @@
-{ "id": "cargo_bay", "category": "cargo", "width": 2, "height": 2, "mass": 2, "hp": 25, "cargo": 20 }
+{
+  "id": "cargo_bay",
+  "category": "cargo",
+  "width": 2,
+  "height": 2,
+  "mass": 2,
+  "hp": 25,
+  "cargo": 20,
+  "price": 200
+}

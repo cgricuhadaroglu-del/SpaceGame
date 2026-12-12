@@ -35,6 +35,9 @@ public static class TestData
     public static Combat.CombatSettings LoadCombat() =>
         GameCatalog.Parse<Combat.CombatSettings>(File.ReadAllText(Path.Combine(DataDir, "combat.json")), "combat.json");
 
+    public static EconomyDef LoadEconomy() =>
+        GameCatalog.Parse<EconomyDef>(File.ReadAllText(Path.Combine(DataDir, "economy.json")), "economy.json");
+
     public static FlightSettings LoadFlight() =>
         GameCatalog.Parse<FlightSettings>(File.ReadAllText(Path.Combine(DataDir, "flight.json")), "flight.json");
 }

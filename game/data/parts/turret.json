@@ -1,1 +1,19 @@
-{"id": "turret", "category": "turret", "width": 2, "height": 2, "mass": 3, "hp": 30, "powerDraw": 2, "tags": ["kinetic"], "damage": 8, "fireRate": 2, "projectileSpeed": 40, "range": 36, "damageType": "kinetic", "turnRate": 3.0}
+{
+  "id": "turret",
+  "category": "turret",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 30,
+  "powerDraw": 2,
+  "tags": [
+    "kinetic"
+  ],
+  "damage": 8,
+  "fireRate": 2,
+  "projectileSpeed": 40,
+  "range": 36,
+  "damageType": "kinetic",
+  "turnRate": 3.0,
+  "price": 550
+}

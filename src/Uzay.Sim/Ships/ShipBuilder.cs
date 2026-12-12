@@ -164,7 +164,7 @@ public static class ShipBuilder
             Torque = hull.Torque + parts.Sum(p => p.Def.Torque),
             PowerOutput = parts.Sum(p => p.Def.PowerOutput),
             PowerDraw = parts.Sum(p => p.Def.PowerDraw),
-            Cargo = parts.Sum(p => p.Def.Cargo),
+            Cargo = hull.Cargo + parts.Sum(p => p.Def.Cargo),
             Hp = hull.Hp + parts.Sum(p => p.Def.Hp),
             ShieldCapacity = parts.Sum(p => p.Def.ShieldCapacity),
             ShieldRegen = parts.Sum(p => p.Def.ShieldRegen),

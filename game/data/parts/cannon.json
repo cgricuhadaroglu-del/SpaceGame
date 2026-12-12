@@ -1,1 +1,18 @@
-{"id": "cannon", "category": "weapon", "width": 2, "height": 1, "mass": 2, "hp": 20, "powerDraw": 1, "tags": ["kinetic"], "damage": 12, "fireRate": 2.5, "projectileSpeed": 45, "range": 40, "damageType": "kinetic"}
+{
+  "id": "cannon",
+  "category": "weapon",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 20,
+  "powerDraw": 1,
+  "tags": [
+    "kinetic"
+  ],
+  "damage": 12,
+  "fireRate": 2.5,
+  "projectileSpeed": 45,
+  "range": 40,
+  "damageType": "kinetic",
+  "price": 350
+}

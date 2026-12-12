@@ -65,6 +65,24 @@ public sealed class Ship
 
     public bool IsPartAlive(int i) => PartHp[i] > 0;
 
+    // --- kargo ve madencilik ---
+    private readonly Dictionary<string, float> _cargo = new();
+    public IReadOnlyDictionary<string, float> Cargo => _cargo;
+    public float CargoCapacity => CurrentStats.Cargo;
+    public float CargoUsed => _cargo.Values.Sum();
+    public float CargoFree => MathF.Max(0, CargoCapacity - CargoUsed);
+    public float CargoOf(string good) => _cargo.GetValueOrDefault(good);
+    public int? MiningTargetId { get; set; }
+
+    public void AddCargo(string good, float amount)
+    {
+        float v = _cargo.GetValueOrDefault(good) + amount;
+        if (v <= 0.0001f) _cargo.Remove(good);
+        else _cargo[good] = v;
+    }
+
+    public void ClearCargo() => _cargo.Clear();
+
     /// <summary>Bir önceki adımdaki değerler; görüntü katmanı Alpha ile ara değer bulur.</summary>
     public Vector2 PrevPosition { get; internal set; }
     public float PrevAngle { get; internal set; }

@@ -14,6 +14,9 @@ public sealed record HullDef
     public float MassLimit { get; init; }
     public float ManeuverThrust { get; init; }
     public float Torque { get; init; }
+    /// <summary>Gövdenin kendi küçük ambarı (kargo bölmesi olmadan da biraz kazılabilsin).</summary>
+    public float Cargo { get; init; }
+    public float Price { get; init; }
     public required string[] Layout { get; init; }
 
     public int Width => Layout.Length == 0 ? 0 : Layout.Max(r => r.Length);
