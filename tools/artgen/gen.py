@@ -607,7 +607,72 @@ PARTS = {
     'reactor_small': part_reactor, 'shield_generator': part_shield,
     'missile_rack': part_missile_rack, 'flak_cannon': part_flak, 'armor_reactive': part_armor_reactive,
 }
-HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler}
+
+def smooth_d(points):
+    """Kapalı Catmull-Rom → kübik Bezier (Mavi yuvarlak şekil dili)."""
+    n = len(points); out = [f'M{f(points[0][0])},{f(points[0][1])}']
+    for i in range(n):
+        p0, p1, p2, p3 = points[(i - 1) % n], points[i], points[(i + 1) % n], points[(i + 2) % n]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        out.append(f'C{f(c1[0])},{f(c1[1])} {f(c2[0])},{f(c2[1])} {f(p2[0])},{f(p2[1])}')
+    return ' '.join(out) + ' Z'
+
+def inset(points, cx, cy, k):
+    return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in points]
+
+def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
+    """Ortak gövde çizimi: dış kabuk, boya kuşağı, iç güverte, panel çizgileri, motor yuvaları, ışıklar, hasar."""
+    d = Doc(W, H); cy = H / 2; cx = W / 2
+    outer = smooth_d(outline) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in outline) + ' Z'
+    inner_pts = inset(outline, cx, cy, 0.82)
+    inner = smooth_d(inner_pts) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in inner_pts) + ' Z'
+    d.add(path(outer, d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
+    oc = d.clip(f'<path d="{outer}"/>')
+    g = [f'<g clip-path="url(#{oc})">']
+    if st.rounded:
+        g.append(path(f'M{band_x},-4 C{band_x-18},{H*.3} {band_x-18},{H*.7} {band_x},{H+4} L{W+8},{H+4} L{W+8},-4 Z', d.cel(st.p1, st.p1l, st.p1d), sw=2.2))
+        g.append(path(f'M{band_x+6},-4 C{band_x-10},{H*.3} {band_x-10},{H*.7} {band_x+6},{H+4}', 'none', sw=2.4, stroke=st.p2))
+    else:
+        g.append(poly([(band_x, -4), (W + 8, -4), (W + 8, H + 4), (band_x, H + 4), (band_x + 18, cy)], d.cel(st.p1, st.p1l, st.p1d), sw=2.2))
+        g.append(poly([(band_x, -4), (band_x + 10, -4), (band_x + 28, cy), (band_x + 10, H + 4), (band_x, H + 4), (band_x + 18, cy)], st.p2, sw=1.5))
+    g.append('</g>')
+    d.add(''.join(g))
+    if not st.rounded:
+        stripes(d, f'<path d="{outer}"/>', 0, 0, 22, H, st.p1, st.p2, step=7)
+    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2))
+    ic = d.clip(f'<path d="{inner}"/>')
+    pl = [f'<g clip-path="url(#{ic})" opacity="0.65">']
+    for x in panel_xs:
+        pl.append(line(x, 0, x, H, P['panel'], 1.4))
+    pl.append(line(0, cy - H * 0.2, W, cy - H * 0.2, P['panel'], 1.2))
+    pl.append(line(0, cy + H * 0.2, W, cy + H * 0.2, P['panel'], 1.2))
+    pl.append('</g>')
+    d.add(''.join(pl))
+    for (ey, eh) in engines:
+        d.add(rect(5, ey, 18, eh, P['metal_d'], rx=6 if st.rounded else 2, sw=2))
+        for i in range(int(eh // 12)):
+            d.add(line(8, ey + 8 + i * 12, 20, ey + 8 + i * 12, INK, 2, .8))
+    rnd = random.Random(seed)
+    rv = [(x, rnd.choice([H * 0.18, H * 0.82])) for x in panel_xs]
+    rivets(d, rv)
+    for (x, y, c) in lights:
+        d.add(circ(x, y, 3, INK, sw=0))
+        d.emit.append(circ(x, y, 3, c, sw=0)); d.emit.append(circ(x, y, 7, d.glow(c, .7), sw=0))
+    damage(d, seed, [(W * .2, H * .2, W * .25, H * .3), (W * .55, H * .5, W * .25, H * .3)])
+    return d
+
+def hull_corvette(st):
+    W, H = 8 * C, 5 * C; cy = H / 2
+    outline = [(10, 40), (40, 8), (150, 6), (200, 34), (252, cy), (200, 126), (150, 154), (40, 152), (10, 120)]
+    return generic_hull(st, W, H, outline, 61, 168, [(cy - 46, 40), (cy + 6, 40)], [56, 88, 120, 152], [(146, 14, '#ff5a4a'), (146, 146, '#6aff8a'), (236, cy, '#ffd27a')])
+
+def hull_freighter(st):
+    W, H = 11 * C, 6 * C; cy = H / 2
+    outline = [(8, 20), (30, 6), (318, 6), (344, 22), (348, cy), (344, 170), (318, 186), (30, 186), (8, 172)]
+    return generic_hull(st, W, H, outline, 73, 290, [(24, 56), (cy + 12, 56)], [70, 110, 150, 190, 230, 270], [(300, 12, '#ff5a4a'), (300, 180, '#6aff8a'), (20, 12, '#ffd27a'), (20, 180, '#ffd27a')])
+
+HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter}
 
 # ================================================================ İSTASYONLAR (256 px, yukarıdan)
 def station_base(d, st, R=128):

@@ -9,7 +9,7 @@ public class DataTests
     {
         var cat = TestData.LoadCatalog();
         Assert.True(cat.Parts.Count >= 12);
-        Assert.Equal(3, cat.Hulls.Count); // scout, hauler, korsan yuvası
+        Assert.Equal(5, cat.Hulls.Count); // scout, hauler, korvet, yük gemisi, korsan yuvası
         Assert.True(cat.Hulls["hull_nest"].NpcOnly); // atölyede seçilemez
         Assert.False(cat.Hulls["hull_scout"].NpcOnly);
         TestData.LoadFlight();

@@ -455,3 +455,7 @@ PART_ARMOR_REACTIVE,Reactive armor,Reaktif zırh
 CODEX_PART_EXPLOSIVE,"Explosive: weak against shields, strong against armor and hull. Missiles steer toward their target.","Patlayıcı: kalkana zayıf, zırha ve gövdeye güçlü. Füzeler hedefe doğru döner."
 CODEX_PART_PELLETS,"Fires {0} pellets in a {1:0}° cone. Deadly up close.","Her atışta {0} saçma, {1:0}° koni. Yakında öldürücü."
 CODEX_PART_REACTIVE,Takes only {0:0}% of explosive damage.,Patlayıcı hasarın yalnız %{0:0}'ini alır.
+SHIP_PATROL_CORVETTE,Patrol corvette,Devriye korveti
+SHIP_BULK_FREIGHTER,Bulk freighter,Dökme yük gemisi
+HULL_HULL_CORVETTE,Corvette hull (8×5),Korvet gövdesi (8×5)
+HULL_HULL_FREIGHTER,Freighter hull (11×6),Yük gemisi gövdesi (11×6)

@@ -186,8 +186,9 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--fleet-demo") && Player is { } fp && _sim.DockedStation(fp) is { } fst)
         {
             // bulutta görsel kontrol: üç filo gemisi (2 eskort, 1 madenci) + filo paneli
-            _sim.Credits = 20000;
-            foreach (var id in new[] { "light_scout", "light_scout", "mining_barge" })
+            _sim.Credits = 40000;
+            var ids = OS.GetCmdlineUserArgs().Contains("--new-hulls") ? new[] { "patrol_corvette", "patrol_corvette", "bulk_freighter" } : new[] { "light_scout", "light_scout", "mining_barge" };
+            foreach (var id in ids)
                 if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } fd) Uzay.Sim.World.Fleet.Buy(_sim, fp, fst, fd);
             _fleet.Toggle(_sim);
             if (OS.GetCmdlineUserArgs().Contains("--fight")) { _fleet.Close(); fp.Teleport(fp.Position + new NVec(120, 0), 0); fp.Velocity = NVec.Zero; Uzay.Sim.World.Fleet.Regroup(_sim, fp.Position, 0); SpawnPirate(); SpawnPirate(); }

@@ -1,0 +1,17 @@
+{
+  "id": "hull_corvette",
+  "mass": 12,
+  "hp": 130,
+  "massLimit": 50,
+  "maneuverThrust": 190,
+  "torque": 900,
+  "layout": [
+    ".#####..",
+    "#######.",
+    "########",
+    "#######.",
+    ".#####.."
+  ],
+  "cargo": 8,
+  "price": 2000
+}

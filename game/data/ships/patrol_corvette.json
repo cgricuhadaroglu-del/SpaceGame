@@ -1,0 +1,72 @@
+{
+  "id": "patrol_corvette",
+  "nameKey": "SHIP_PATROL_CORVETTE",
+  "hull": "hull_corvette",
+  "parts": [
+    {
+      "part": "engine_medium",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "part": "shield_generator",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "part": "flak_cannon",
+      "x": 5,
+      "y": 1.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 4.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 5.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 6.5,
+      "y": 1.5
+    },
+    {
+      "part": "bridge",
+      "x": 7,
+      "y": 2.5
+    },
+    {
+      "part": "missile_rack",
+      "x": 2,
+      "y": 0.5
+    },
+    {
+      "part": "missile_rack",
+      "x": 4,
+      "y": 0.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 6.5,
+      "y": 3.5
+    }
+  ]
+}

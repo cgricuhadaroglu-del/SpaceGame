@@ -194,7 +194,9 @@
   "fleetShips": [
     "light_scout",
     "mining_barge",
-    "heavy_hauler"
+    "heavy_hauler",
+    "patrol_corvette",
+    "bulk_freighter"
   ],
   "pirateShip": "pirate_raider",
   "pirateNest": "pirate_nest",
@@ -203,7 +205,8 @@
   "nestLaunchInterval": 20,
   "traderShips": [
     "heavy_hauler",
-    "light_scout"
+    "light_scout",
+    "bulk_freighter"
   ],
   "maxTraders": 4,
   "trafficInterval": 24,
