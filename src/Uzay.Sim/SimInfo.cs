@@ -1,3 +1,4 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Uzay.Sim.Tests")]
 namespace Uzay.Sim;
 
 public static class SimInfo

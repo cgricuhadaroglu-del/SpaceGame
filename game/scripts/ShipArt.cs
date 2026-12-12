@@ -16,8 +16,12 @@ public static class ShipArt
 
     private static readonly Dictionary<string, Entry?> Cache = new();
 
-    public static Entry? Hull(string id) => Get("hulls", id);
-    public static Entry? Part(string id) => Get("parts", id);
+    public static Entry? Hull(string id, string style = "") => Styled("hulls", id, style);
+    public static Entry? Part(string id, string style = "") => Styled("parts", id, style);
+
+    /// <summary>Şekil dili varyantı (karar 418): assets/sprites/variants/&lt;stil&gt;/..., yoksa varsayılan çizim.</summary>
+    private static Entry? Styled(string kind, string id, string style) =>
+        (string.IsNullOrEmpty(style) ? null : Get($"variants/{style}/{kind}", id)) ?? Get(kind, id);
     /// <summary>Dünya çizimleri: istasyon, gezegen, kapı (art/source/{stations,planets,gates}).</summary>
     public static Entry? World(string kind, string id) => Get(kind, id);
 

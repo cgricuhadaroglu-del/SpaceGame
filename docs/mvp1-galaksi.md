@@ -67,3 +67,25 @@ Yapılanlar: kapsamın 1-6. maddeleri. 88 otomatik test geçti (10'u galaksi: ay
 ### Bulutta görülen
 
 Otomatik pilotla: başlangıçtan kapıya uçtu, iki keşfedilmemiş sisteme atladı, haritayı açtı, hızlı atlamayla eve döndü, ekonomi katmanı göründü. Kayıt: `indirmeler/galaksi-denemesi.gif`. Elle oynanış hissi görülmedi.
+
+---
+
+## Durum 2 (12.12, ikinci tur): NPC trafiği + sanat bağlantıları
+
+Kullanıcı: "Devam edelim, yorumlar sonra." Kapsam dışı listesindeki **NPC trafiği (karar 313)** ilk hali eklendi; sanat turunun açık kalan iki işi bağlandı.
+
+### Ne var
+- **Tüccarlar** (`AI/TraderAi.cs`, `Simulation.StepTraffic`): cumhuriyet sisteminde en çok 4, sahipsiz sistemde 2, korsan bölgesinde 0. Sefer ekonomiden seçilir: fazlası olan istasyondan ihtiyacı olana mal taşır; ya da kapıdan gelip en çok ihtiyaç duyulan malı getirir (ithalat), ya da fazlayı alıp kapıdan çıkar (ihracat); istasyonsuz sistemde kapıdan kapıya geçer. Teslimde istasyon stoğu artar, kalkışta azalır: oyuncunun fiyatları trafikten etkilenir.
+- Tüccar savaşmaz; 40 m içinde düşman görürse tam gazla hedefine kaçar (silahı varsa ateş eder). **Korsanlar en yakın düşmana saldırdığı için tüccarlara da saldırır.** Oyuncunun otomatik nişanı tüccarı hedeflemez (aynı taraf).
+- Sisteme girince yolda olan 1–2 tüccar hazır gelir (boş sistem hissi olmasın).
+- **Şekil dili seçimi:** gemi sahibine göre çizim. Mavi Birlik sisteminde tüccarlar Mavi, Kehribar'da Kehribar; sahipsiz sistemde ikisinden rastgele; korsanlar yeni **korsan boyası** (kırmızı + is siyahı şerit). Oyuncu gemisi şimdilik Kehribar (karar kartı açık).
+- **Üst bilgi çubuğu:** ekranın üst ortasında ikonlu kredi, kargo, gövde, kalkan, güç, sistem tehlikesi; dolu kargo, düşük gövde, güç açığı turuncu yanar. Ayrıntılı metin paneli sağda kalır.
+- Veri: `economy.json` → `traderShips`, `maxTraders`, `trafficInterval`, `traderCargo`; `galaxy.json` → taraf başına `artStyle`.
+- 91 test (3 yeni: trafik sahibe göre, tüccar teslim eder, korsan tüccarı hedefler).
+
+### Varsayımlar (değiştirilebilir)
+1. Tüccar gemileri oyuncunun şablonlarıyla aynı (ağır yük gemisi, hafif keşif). Ayrı NPC şablonları sonra.
+2. Tüccar kaydedilmez; kayıt yüklenince ve sisteme girince yeniden çıkar.
+3. Tüccarı korumanın ödülü ya da ona saldırmanın cezası yok (karar 410'daki aranma sistemi sonra).
+4. Uzak sistemlerde trafik yok, yalnız stok akışı (özet simülasyon değişmedi).
+5. Tüccarlar istasyonların içinden geçebilir (çarpışma yok).

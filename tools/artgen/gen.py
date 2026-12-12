@@ -42,7 +42,8 @@ class Style:
 
 KEHRIBAR = Style('kehribar', 'Kehribar Cumhuriyeti', '#e0a23a', '#b67a22', '#f3c66c', '#5a3a2a', '#3d271c', '#efe6d2', False)
 MAVI = Style('mavi', 'Mavi Birlik', '#4a90d9', '#2f66a6', '#8cc0f0', '#e8e4da', '#bfb9ad', '#1f3f66', True)
-STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI}
+KORSAN = Style('korsan', 'Korsanlar', '#c0392b', '#8a2a20', '#e0604a', '#2a2420', '#1a1512', '#d9c9a8', False)
+STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN}
 
 # ---------------------------------------------------------------- SVG yardımcıları
 def f(v):

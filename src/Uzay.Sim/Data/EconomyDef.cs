@@ -27,6 +27,16 @@ public sealed record EconomyDef
     /// <summary>Parça istasyona geri satılırken fiyatın bu oranı ödenir.</summary>
     public float PartResale { get; init; } = 0.5f;
     public int Seed { get; init; } = 1234;
+
+    // ---- NPC trafiği (karar 313: orta yoğunluk, ekonomiyi yansıtır)
+    /// <summary>Cumhuriyet sisteminde aynı anda en fazla tüccar; sahipsiz sistemde yarısı, korsan bölgesinde yok.</summary>
+    public int MaxTraders { get; init; } = 4;
+    /// <summary>Yeni tüccar aralığı (sn), istasyon sayısına bölünür.</summary>
+    public float TrafficInterval { get; init; } = 24;
+    /// <summary>Tüccar başına taşınan mal.</summary>
+    public float TraderCargo { get; init; } = 15;
+    /// <summary>Tüccarların kullandığı şablonlar.</summary>
+    public List<string> TraderShips { get; init; } = new();
 }
 
 public sealed record GoodDef

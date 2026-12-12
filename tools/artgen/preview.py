@@ -14,8 +14,8 @@ FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 def font(sz, bold=True): return ImageFont.truetype(FB if bold else FR, sz)
 PAPER = (236, 226, 204, 255); INK = (30, 26, 23, 255); SPACE = (18, 20, 28, 255)
-STYLE_DIRS = {'kehribar': SPR, 'mavi': os.path.join(VAR, 'mavi')}
-STYLE_NAMES = {'kehribar': 'Kehribar Cumhuriyeti  (köşeli, pahlı, uyarı şeritli)', 'mavi': 'Mavi Birlik  (yuvarlak, akıcı yaylar, beyaz kuşak)'}
+STYLE_DIRS = {'kehribar': SPR, 'mavi': os.path.join(SPR, 'variants', 'mavi'), 'korsan': os.path.join(SPR, 'variants', 'korsan')}
+STYLE_NAMES = {'kehribar': 'Kehribar Cumhuriyeti  (köşeli, pahlı, uyarı şeritli)', 'mavi': 'Mavi Birlik  (yuvarlak, akıcı yaylar, beyaz kuşak)', 'korsan': 'Korsanlar  (köşeli, kan kırmızısı + is siyahı şerit)'}
 PART_TR = {'armor_plate': 'Zırh plakası', 'armor_plate_wide': 'Geniş zırh', 'bridge': 'Köprü', 'cannon': 'Top', 'laser': 'Lazer',
            'mining_laser': 'Kazı lazeri', 'turret': 'Taret', 'cargo_bay': 'Kargo bölmesi', 'engine_small': 'Küçük motor',
            'engine_medium': 'Orta motor', 'reactor_small': 'Küçük reaktör', 'shield_generator': 'Kalkan üreteci'}
@@ -97,10 +97,10 @@ def sheet_parts():
 
 # ------------------------------------------------------------ 2: gemiler
 def sheet_ships():
-    W, H = 1900, 1180
-    img = stars(Image.new('RGBA', (W, H), SPACE), 900, 2); d = ImageDraw.Draw(img)
-    title(d, 40, 30, 'Uzay · Gemi bileşimleri', 'Oyundaki tasarım kayıtları (data/ships) ile birleştirildi. Üst: Kehribar · Alt: Mavi Birlik · Sağda hasarlı hâl', (240, 230, 210, 255))
-    for row, style in enumerate(('kehribar', 'mavi')):
+    W, H = 1900, 1700
+    img = stars(Image.new('RGBA', (W, H), SPACE), 1300, 2); d = ImageDraw.Draw(img)
+    title(d, 40, 30, 'Uzay · Gemi bileşimleri', 'Oyundaki tasarım kayıtları (data/ships) ile birleştirildi. Kehribar · Mavi Birlik · Korsanlar · Sağda hasarlı hâl', (240, 230, 210, 255))
+    for row, style in enumerate(('kehribar', 'mavi', 'korsan')):
         y0 = 140 + row * 520
         d.text((40, y0), STYLE_NAMES[style], font=font(24), fill=(240, 230, 210, 255))
         x = 40

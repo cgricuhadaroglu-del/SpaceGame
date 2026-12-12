@@ -32,6 +32,7 @@ public partial class Main : Node2D
     private WorldDecor _decor = null!;
     private CombatFx _fx = null!;
     private Label _info = null!;
+    private HudBar _bar = null!;
     private Label _stats = null!;
     private Label _prompt = null!;
     private Node2D _shipLayer = null!;
@@ -91,6 +92,8 @@ public partial class Main : Node2D
         _toast.AddThemeConstantOverride("outline_size", 6);
         _toast.AddThemeFontSizeOverride("font_size", 22);
         GetNode("Hud").AddChild(_toast);
+        _bar = new HudBar { Name = "Bar" };
+        GetNode("Hud").AddChild(_bar);
 
         _menu = new PauseMenu();
         AddChild(_menu);
@@ -149,6 +152,8 @@ public partial class Main : Node2D
         sim.SetupGalaxy(GalaxyGenerator.Generate(_data.Galaxy, _data.Economy, seed), _data.Economy);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
+        foreach (var id in _data.Economy.TraderShips)
+            if (Design(id) is { } td) sim.TraderDesigns.Add(td);
         return sim;
     }
 
@@ -557,7 +562,8 @@ public partial class Main : Node2D
         if (_sim.PirateDesign is null || Player is not { } p) return;
         float ang = (float)GD.RandRange(0, Mathf.Tau);
         var pos = p.Position + new NVec(Mathf.Cos(ang), Mathf.Sin(ang)) * 55f;
-        _sim.Spawn(_sim.PirateDesign, pos, ang + Mathf.Pi, PirateFaction, AiKind.Pirate);
+        var pirate = _sim.Spawn(_sim.PirateDesign, pos, ang + Mathf.Pi, PirateFaction, AiKind.Pirate);
+        pirate.Style = "korsan";
         SyncViews();
     }
 
@@ -658,7 +664,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.6 (MVP-1 galaksi)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.7 (MVP-1 galaksi + trafik)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
@@ -684,6 +690,14 @@ public partial class Main : Node2D
             : "";
 
         var s = player.CurrentStats;
+        var warn = new Color(1f, 0.55f, 0.4f);
+        _bar.Set("credits", $"{_sim.Credits:0}");
+        _bar.Set("cargo", $"{player.CargoUsed:0.#}/{player.CargoCapacity:0}", player.CargoFree <= 0.001f ? warn : null);
+        _bar.Set("hull", $"{player.HullHp:0}/{player.HullMax:0}", player.HullHp < player.HullMax * 0.35f ? warn : null);
+        _bar.Set("shield", $"{player.Shield:0}/{player.ShieldMax:0}");
+        _bar.Set("power", $"{s.PowerOutput:0.#}/{s.PowerDraw:0.#}", s.PowerDraw > s.PowerOutput ? warn : null);
+        int danger = _sim.CurrentSystem.Danger;
+        _bar.Set("danger", Tr("MAP_DANGER_" + danger), danger >= 2 ? warn : danger == 1 ? new Color(1f, 0.85f, 0.5f) : null);
         int lost = player.PartHp.Count(hp => hp <= 0);
         var target = player.CurrentTargetId is int tid ? _sim.FindShip(tid) : null;
         string cargo = string.Join("\n", player.Cargo.Where(kv => kv.Value > 0.05f)

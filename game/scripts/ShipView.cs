@@ -73,7 +73,7 @@ public partial class ShipView : Node2D
         }
 
         // Gövde
-        var hullArt = ShipArt.Hull(hull.Id);
+        var hullArt = ShipArt.Hull(hull.Id, Ship.Style);
         if (hullArt is not null)
         {
             DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false);
@@ -97,7 +97,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
-            var art = ShipArt.Part(p.Def.Id);
+            var art = ShipArt.Part(p.Def.Id, Ship?.Style ?? "");
             if (art is not null)
             {
                 Texture2D tex = hpRatio < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
@@ -201,7 +201,7 @@ public partial class EmitView : Node2D
         if (ship is null) return;
         var design = ship.Design;
 
-        var hullArt = ShipArt.Hull(design.Hull.Id);
+        var hullArt = ShipArt.Hull(design.Hull.Id, ship.Style);
         if (hullArt?.Emit is { } he)
             DrawTextureRect(he, ShipView.HullRect(design).Grow(ShipArt.PadPx), false);
 
@@ -219,7 +219,7 @@ public partial class EmitView : Node2D
         {
             var p = design.Parts[i];
             if (!ship.IsPartAlive(i)) continue;
-            if (ShipArt.Part(p.Def.Id)?.Emit is { } pe)
+            if (ShipArt.Part(p.Def.Id, ship.Style)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
                 DrawFlame(ShipView.PartRect(design, p), thrust);

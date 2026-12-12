@@ -50,6 +50,8 @@ public sealed record FactionDef
     public string NameKey { get; init; } = "";
     public string Color { get; init; } = "#888888";
     public FactionKind Kind { get; init; }
+    /// <summary>Bu tarafın gemilerinin şekil dili (art/source/variants/&lt;stil&gt;), boş = varsayılan çizim.</summary>
+    public string ArtStyle { get; init; } = "";
 }
 
 /// <summary>Üretilen istasyonların şablonu: pazar ve satılan parçalar (stok ±%30 oynar).</summary>

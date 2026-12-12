@@ -33,6 +33,8 @@ public sealed class Simulation
     private float _pirateTimer;
     private float _respawnTimer = -1;
     private float _summaryTimer;
+    private float _trafficTimer;
+    private bool _prewarmTraffic;
     private Vector2 _lostAt;
 
     public EconomyDef Economy { get; private set; } = new();
@@ -51,6 +53,11 @@ public sealed class Simulation
     /// <summary>Kayıpta verilen temel gemi tasarımı.</summary>
     public ShipDesign? BasicDesign { get; set; }
     public ShipDesign? PirateDesign { get; set; }
+    /// <summary>NPC tüccar tasarımları (boşsa trafik yok).</summary>
+    public List<ShipDesign> TraderDesigns { get; } = new();
+    public bool TrafficEnabled { get; set; } = true;
+    /// <summary>Bu oturumda tamamlanan tüccar seferleri (istasyona teslim ya da kapıdan çıkış).</summary>
+    public int TradeRunsCompleted { get; private set; }
     /// <summary>Oyuncu gemisi yok olduysa yeniden doğmaya kalan süre, yoksa -1.</summary>
     public float RespawnIn => _respawnTimer;
     public int PiratesKilled { get; internal set; }
@@ -93,6 +100,8 @@ public sealed class Simulation
         CurrentSystem.Known = true;
         foreach (var n in Galaxy.Neighbors(id)) Galaxy[n].Known = true;
         _pirateTimer = PirateInterval * 0.5f;
+        _trafficTimer = 2f;
+        _prewarmTraffic = true;
     }
 
     private float PirateInterval => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval;
@@ -273,7 +282,8 @@ public sealed class Simulation
 
         float ang = (float)(_rng.NextDouble() * MathF.Tau);
         var pos = player.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 60f;
-        Spawn(PirateDesign, pos, ang + MathF.PI, 1, AiKind.Pirate);
+        var pirate = Spawn(PirateDesign, pos, ang + MathF.PI, 1, AiKind.Pirate);
+        pirate.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
     }
 
     private void Step(long tick)
@@ -282,6 +292,7 @@ public sealed class Simulation
         foreach (var s in _ships) s.SnapshotPrevious();
         foreach (var s in _ships)
             if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
+            else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships) CombatModel.UpdateShip(s, this, dt);
         foreach (var s in _ships) Mining.Step(this, s, dt);
@@ -316,6 +327,115 @@ public sealed class Simulation
 
         StepRespawn(dt);
         StepPirates(dt);
+        StepTraffic(dt);
         Stepped?.Invoke(tick);
+    }
+
+    // ------------------------------------------------------------------ NPC trafiği (karar 313)
+
+    /// <summary>Bu sistemde aynı anda en fazla tüccar: sahibine göre.</summary>
+    public int MaxTradersHere
+    {
+        get
+        {
+            var kind = Galaxy.Faction(CurrentSystem.Owner).Kind;
+            int max = kind switch { FactionKind.Republic => Economy.MaxTraders, FactionKind.None => Economy.MaxTraders / 2, _ => 0 };
+            return Stations.Count == 0 && CurrentSystem.Gates.Count < 2 ? 0 : max;
+        }
+    }
+
+    private void StepTraffic(float dt)
+    {
+        // varış: istasyona teslim ya da kapıdan çıkış
+        foreach (var s in _ships)
+        {
+            if (s.Ai != AiKind.Trader || s.Trade is not { } run || s.Destroyed) continue;
+            float reach = run.Station is not null ? (FindStation(run.Station)?.Def.Radius ?? 10f) * 0.6f : Galaxy.Def.GateRadius * 0.6f;
+            if (Vector2.Distance(s.Position, run.Destination) > reach || s.Velocity.Length() > Economy.DockSpeed * 1.5f) continue;
+            if (run.Station is not null && run.Good is not null && FindStation(run.Station)?.Entry(run.Good) is { } e)
+                e.Stock += run.Amount;
+            s.Trade = null; // kaldırılacak
+            TradeRunsCompleted++;
+        }
+        _ships.RemoveAll(s => s.Ai == AiKind.Trader && s.Trade is null);
+
+        if (!TrafficEnabled || TraderDesigns.Count == 0) return;
+        int max = MaxTradersHere;
+        if (max <= 0) return;
+        if (_prewarmTraffic)
+        {
+            // sisteme girince yolda olan birkaç tüccar (boş sistem hissi olmasın)
+            _prewarmTraffic = false;
+            int n = Math.Max(1, max / 2);
+            for (int i = 0; i < n; i++) SpawnTrader(midRoute: true);
+            return;
+        }
+        _trafficTimer -= dt;
+        if (_trafficTimer > 0) return;
+        _trafficTimer = Economy.TrafficInterval / Math.Max(1, Stations.Count) * (0.7f + 0.6f * (float)_rng.NextDouble());
+        if (_ships.Count(s => s.Ai == AiKind.Trader) < max) SpawnTrader(midRoute: false);
+    }
+
+    /// <summary>
+    /// Ekonomiye göre bir sefer seçer: fazlası olan istasyondan ihtiyacı olana; ya da kapıdan gelen ithalat
+    /// (ihtiyacı en büyük mal) / kapıya giden ihracat (fazlası en büyük mal); hiçbiri yoksa transit geçiş.
+    /// </summary>
+    internal Ship? SpawnTrader(bool midRoute)
+    {
+        var gates = CurrentSystem.Gates;
+        var stations = Stations;
+        if (TraderDesigns.Count == 0 || (stations.Count == 0 && gates.Count < 2)) return null;
+
+        Vector2 from, to; string? toStation = null, toGate = null, good = null; float amount = 0;
+        var surplus = stations.SelectMany(st => st.Market.Select(m => (st, m, v: m.Stock - m.Target))).Where(x => x.v > 2).OrderByDescending(x => x.v).ToList();
+        var need = stations.SelectMany(st => st.Market.Select(m => (st, m, v: m.Target - m.Stock))).Where(x => x.v > 2).OrderByDescending(x => x.v).ToList();
+        double roll = _rng.NextDouble();
+
+        var local = surplus.SelectMany(a => need.Where(b => b.m.Good == a.m.Good && b.st != a.st).Select(b => (a, b))).FirstOrDefault();
+        if (local.a.st is not null && (roll < 0.5 || gates.Count == 0))
+        {
+            amount = MathF.Min(Economy.TraderCargo, local.a.v);
+            local.a.m.Stock -= amount;
+            from = local.a.st.Position; to = local.b.st.Position; toStation = local.b.st.Id; good = local.a.m.Good;
+        }
+        else if (gates.Count > 0 && stations.Count > 0 && (roll < 0.75 || surplus.Count == 0) && need.Count > 0)
+        {
+            var g = gates[_rng.Next(gates.Count)];
+            var n = need[0];
+            from = g.Position; to = n.st.Position; toStation = n.st.Id; good = n.m.Good; amount = Economy.TraderCargo;
+        }
+        else if (gates.Count > 0 && surplus.Count > 0)
+        {
+            var sp = surplus[0];
+            var g = gates[_rng.Next(gates.Count)];
+            amount = MathF.Min(Economy.TraderCargo, sp.v);
+            sp.m.Stock -= amount;
+            from = sp.st.Position; to = g.Position; toGate = g.Id; good = sp.m.Good;
+        }
+        else if (gates.Count >= 2)
+        {
+            int a = _rng.Next(gates.Count), b = (a + 1 + _rng.Next(gates.Count - 1)) % gates.Count;
+            from = gates[a].Position; to = gates[b].Position; toGate = gates[b].Id;
+        }
+        else return null;
+
+        var dir = to - from;
+        if (dir.LengthSquared() < 1f) return null;
+        var unit = Vector2.Normalize(dir);
+        var pos = midRoute ? from + dir * (0.2f + 0.5f * (float)_rng.NextDouble()) : from + unit * 14f;
+        var design = TraderDesigns[_rng.Next(TraderDesigns.Count)];
+        var ship = Spawn(design, pos, MathF.Atan2(unit.Y, unit.X), 0, AiKind.Trader);
+        if (midRoute) ship.Velocity = unit * ship.Performance.TopSpeed * TraderAi.CruiseFactor * 0.8f;
+        ship.Trade = new TradeRun { Destination = to, Station = toStation, Gate = toGate, Good = good, Amount = amount };
+        ship.Style = TraderStyle();
+        return ship;
+    }
+
+    private string TraderStyle()
+    {
+        var owner = Galaxy.Faction(CurrentSystem.Owner);
+        if (owner.Kind == FactionKind.Republic) return owner.ArtStyle;
+        var reps = Galaxy.Def.Factions.Where(f => f.Kind == FactionKind.Republic).ToList();
+        return reps.Count == 0 ? "" : reps[_rng.Next(reps.Count)].ArtStyle;
     }
 }

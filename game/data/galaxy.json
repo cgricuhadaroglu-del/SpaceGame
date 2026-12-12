@@ -27,9 +27,9 @@
     { "id": "desert", "color": "#d8b46a", "weight": 2 }
   ],
   "factions": [
-    { "id": "republic_a", "nameKey": "FACTION_REPUBLIC_A", "color": "#4a90d9", "kind": "Republic" },
-    { "id": "republic_b", "nameKey": "FACTION_REPUBLIC_B", "color": "#e0a23a", "kind": "Republic" },
-    { "id": "pirates", "nameKey": "FACTION_PIRATES", "color": "#c0392b", "kind": "Pirate" },
+    { "id": "republic_a", "nameKey": "FACTION_REPUBLIC_A", "color": "#4a90d9", "kind": "Republic", "artStyle": "mavi" },
+    { "id": "republic_b", "nameKey": "FACTION_REPUBLIC_B", "color": "#e0a23a", "kind": "Republic", "artStyle": "kehribar" },
+    { "id": "pirates", "nameKey": "FACTION_PIRATES", "color": "#c0392b", "kind": "Pirate", "artStyle": "korsan" },
     { "id": "none", "nameKey": "FACTION_NONE", "color": "#8a8a8a", "kind": "None" }
   ],
   "archetypes": [

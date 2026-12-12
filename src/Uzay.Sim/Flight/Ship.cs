@@ -36,6 +36,10 @@ public sealed class Ship
     /// <summary>0 = oyuncu tarafı, 1 = korsan. Farklı taraflar birbirine düşmandır (dilim).</summary>
     public int Faction { get; }
     public AiKind Ai { get; set; } = AiKind.None;
+    /// <summary>Görsel şekil dili (karar 418): "" varsayılan, "mavi", "kehribar", "korsan". Simülasyonu etkilemez.</summary>
+    public string Style { get; set; } = "";
+    /// <summary>NPC tüccar görevi (yalnız Ai = Trader).</summary>
+    public TradeRun? Trade { get; set; }
 
     /// <summary>Sağlam parçalarla hesaplanan güncel değerler (parça kopunca değişir).</summary>
     public ShipStats CurrentStats { get; private set; }

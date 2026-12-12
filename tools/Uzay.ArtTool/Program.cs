@@ -85,6 +85,24 @@ public static class Program
                 count++;
             }
         }
+        // şekil dili varyantları (karar 418): art/source/variants/<stil>/{hulls,parts}
+        var varRoot = Path.Combine(root, "art", "source", "variants");
+        if (Directory.Exists(varRoot))
+            foreach (var styleDir in Directory.GetDirectories(varRoot).OrderBy(p => p, StringComparer.Ordinal))
+                foreach (var kind in new[] { "hulls", "parts" })
+                {
+                    var srcDir = Path.Combine(styleDir, kind);
+                    if (!Directory.Exists(srcDir)) continue;
+                    var outDir = Path.Combine(root, "game", "assets", "sprites", "variants", Path.GetFileName(styleDir), kind);
+                    Directory.CreateDirectory(outDir);
+                    foreach (var svgPath in Directory.GetFiles(srcDir, "*.svg").OrderBy(p => p, StringComparer.Ordinal))
+                    {
+                        string id = Path.GetFileNameWithoutExtension(svgPath);
+                        if (only is not null && id != only) continue;
+                        ExportOne(svgPath, outDir, id);
+                        count++;
+                    }
+                }
         Console.WriteLine($"Bitti: {count} çizim dışa aktarıldı, {problems} sorun.");
         return problems == 0 ? 0 : 1;
     }
