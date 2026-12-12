@@ -62,6 +62,9 @@ public sealed class Simulation
     public List<ShipDesign> ShipyardDesigns { get; } = new();
     /// <summary>Demo sınırları açık (World.DemoMode).</summary>
     public bool DemoMode { get; set; }
+    /// <summary>Bilinen fiyatlar (World.PriceBook): "istasyon|mal" → son görülen.</summary>
+    public Dictionary<string, World.PriceQuote> Prices { get; } = new();
+    public float PriceTimer { get; set; }
     /// <summary>Filo madencilerinin satışlardan kazandığı toplam kredi.</summary>
     public float FleetIncome { get; set; }
 
@@ -197,7 +200,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -519,6 +522,7 @@ public sealed class Simulation
         World.Rescue.Step(this);
         World.GateClosure.Step(this, dt);
         World.Achievements.Step(this, dt);
+        World.PriceBook.Step(this, dt);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);

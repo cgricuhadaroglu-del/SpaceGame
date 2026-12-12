@@ -23,7 +23,7 @@ public partial class TradePanel : CanvasLayer
     private PanelContainer _panel = null!;
     private Label _title = null!;
     private Label _summary = null!;
-    private GridContainer _goods = null!;
+    private GridContainer _goods = null!, _prices = null!;
     private GridContainer _parts = null!;
     private VBoxContainer _contracts = null!;
     private VBoxContainer _services = null!;
@@ -61,7 +61,7 @@ public partial class TradePanel : CanvasLayer
 
         var tabs = _tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         box.AddChild(tabs);
-        _goods = new GridContainer { Columns = 9, Name = Tr("TRADE_TAB_GOODS") };
+        _goods = new GridContainer { Columns = 10, Name = Tr("TRADE_TAB_GOODS") };
         _goods.AddThemeConstantOverride("h_separation", 14);
         tabs.AddChild(Scroll(_goods, Tr("TRADE_TAB_GOODS")));
         _parts = new GridContainer { Columns = 6 };
@@ -76,6 +76,9 @@ public partial class TradePanel : CanvasLayer
         _yard = new VBoxContainer();
         _yard.AddThemeConstantOverride("separation", 6);
         tabs.AddChild(Scroll(_yard, Tr("TRADE_TAB_SHIPYARD")));
+        _prices = new GridContainer { Columns = 5 };
+        _prices.AddThemeConstantOverride("h_separation", 18);
+        tabs.AddChild(Scroll(_prices, Tr("TRADE_TAB_PRICES")));
 
         _status = new Label { Modulate = new Color(0.65f, 0.15f, 0.12f) };
         box.AddChild(_status);
@@ -141,7 +144,7 @@ public partial class TradePanel : CanvasLayer
             $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}";
 
         foreach (var c in _goods.GetChildren()) c.QueueFree();
-        foreach (var h in new[] { "TRADE_GOOD", "TRADE_IN_HOLD", "TRADE_STOCK", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "", "", "", "" })
+        foreach (var h in new[] { "TRADE_GOOD", "TRADE_IN_HOLD", "TRADE_STOCK", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "TRADE_BEST_KNOWN", "", "", "", "" })
             _goods.AddChild(Header(h == "" ? "" : Tr(h)));
 
         var goods = _station.Market.Select(m => m.Good)
@@ -162,12 +165,20 @@ public partial class TradePanel : CanvasLayer
             _goods.AddChild(new Label { Text = m is null ? "—" : $"{m.Stock:0}" });
             _goods.AddChild(new Label { Text = m is null ? "—" : $"{Economy.BuyPrice(_sim, _station, g):0.0}" });
             _goods.AddChild(new Label { Text = m is null ? Tr("TRADE_NOT_WANTED") : $"{Economy.SellPrice(_sim, _station, g):0.0}" });
+            // bilinen en iyi satış yeri (görev 52): buradan iyiyse yeşil
+            var best = PriceBook.BestSell(_sim, g, _station.Id);
+            float here = m is null ? 0 : Economy.SellPrice(_sim, _station, g);
+            var bl = new Label { Text = best is null ? "—" : $"{best.Sell:0} @ {_sim.Galaxy[best.System].Name}", TooltipText = best is null ? "" : string.Format(Tr("PRICES_AGE"), PriceBook.AgeMinutes(_sim, best)) };
+            if (best is not null && best.Sell > here * 1.1f) bl.AddThemeColorOverride("font_color", new Color(0.15f, 0.5f, 0.2f));
+            _goods.AddChild(bl);
             _goods.AddChild(Small("+1", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 1)), m is not null));
             _goods.AddChild(Small("+10", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 10)), m is not null));
             _goods.AddChild(Small("−1", () => Do((s, st) => Economy.Sell(_sim, s, st, good, 1)), m is not null));
             _goods.AddChild(Small(Tr("TRADE_SELL_ALL"), () => Do((s, st) =>
                 Economy.Sell(_sim, s, st, good, (int)MathF.Floor(s.CargoOf(good) + 0.001f))), m is not null));
         }
+
+        BuildPrices();
 
         foreach (var c in _parts.GetChildren()) c.QueueFree();
         foreach (var h in new[] { "TRADE_PART", "TRADE_OWNED", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "", "" })
@@ -359,6 +370,34 @@ public partial class TradePanel : CanvasLayer
     {
         if (_services.GetParent() is ScrollContainer sc) sc.ScrollVertical = (int)sc.GetVScrollBar().MaxValue;
     };
+
+    /// <summary>Fiyat defteri sekmesi (görev 52): her mal için bilinen en ucuz alış ve en iyi satış yeri, ne kadar eski olduğu.</summary>
+    private void BuildPrices()
+    {
+        foreach (var c in _prices.GetChildren()) c.QueueFree();
+        foreach (var h in new[] { "TRADE_GOOD", "PRICES_CHEAPEST", "PRICES_BEST_SELL", "PRICES_MARGIN", "PRICES_SEEN" })
+            _prices.AddChild(Header(Tr(h)));
+        string Where(PriceQuote q)
+        {
+            var st = _sim.Galaxy[q.System].Stations.FirstOrDefault(x => x.Id == q.StationId);
+            return $"{(st is null ? q.StationId : WorldDecor.StationName(st))} ({_sim.Galaxy[q.System].Name})";
+        }
+        var goods = PriceBook.Goods(_sim).OrderBy(g => g).ToList();
+        if (goods.Count == 0) { _prices.AddChild(new Label { Text = Tr("PRICES_EMPTY") }); return; }
+        foreach (var g in goods)
+        {
+            var lo = PriceBook.BestBuy(_sim, g); var hi = PriceBook.BestSell(_sim, g);
+            _prices.AddChild(new Label { Text = Tr("GOOD_" + g.ToUpperInvariant()) });
+            _prices.AddChild(new Label { Text = lo is null ? "—" : $"{lo.Buy:0} ¢  {Where(lo)}" });
+            _prices.AddChild(new Label { Text = hi is null ? "—" : $"{hi.Sell:0} ¢  {Where(hi)}" });
+            float margin = lo is null || hi is null ? 0 : hi.Sell - lo.Buy;
+            var ml = new Label { Text = lo is null || hi is null || lo.StationId == hi.StationId ? "—" : $"{margin:+0;-0} ¢" };
+            if (margin > 0 && lo!.StationId != hi!.StationId) ml.AddThemeColorOverride("font_color", new Color(0.15f, 0.5f, 0.2f));
+            _prices.AddChild(ml);
+            float age = MathF.Max(lo is null ? 0 : PriceBook.AgeMinutes(_sim, lo), hi is null ? 0 : PriceBook.AgeMinutes(_sim, hi));
+            _prices.AddChild(new Label { Text = string.Format(Tr("PRICES_AGE"), age), Modulate = new Color(1, 1, 1, age > 30 ? 0.5f : 0.85f) });
+        }
+    }
 
     /// <summary>Subaylar (görev 37): görevdekiler + bu istasyonun adayları.</summary>
     private void AddOfficerSection()

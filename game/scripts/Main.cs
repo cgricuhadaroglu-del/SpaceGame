@@ -265,6 +265,18 @@ public partial class Main : Node2D
             dp.DestroyPart(1); dp.HullHp -= 25;
             foreach (var f in Uzay.Sim.World.Reputation.Republics(_sim)) Uzay.Sim.World.Reputation.Add(_sim, f, f == _sim.CurrentSystem.Owner ? 35 : 12);
             _sim.Credits = 2400;
+            if (OS.GetCmdlineUserArgs().Contains("--prices-demo")) // fiyat defterine birkaç uzak istasyon
+            {
+                Uzay.Sim.World.Career.Add(_sim, "play_time", 900);
+                foreach (var sys in _sim.Galaxy.Systems.Take(4))
+                    foreach (var pst in sys.Stations.Take(1))
+                        foreach (var pm in pst.Market)
+                        {
+                            float mid = Uzay.Sim.World.Economy.MidPrice(_sim.Good(pm.Good), pm);
+                            _sim.Prices[pst.Id + "|" + pm.Good] = new Uzay.Sim.World.PriceQuote(pst.Id, sys.Id, pm.Good, mid * 1.08f, mid * 0.92f, 900 - sys.Id * 60);
+                        }
+                Uzay.Sim.World.PriceBook.Record(_sim, dst);
+            }
             if (OS.GetCmdlineUserArgs().Contains("--officer-demo"))
             {
                 _sim.Credits = 9000;
