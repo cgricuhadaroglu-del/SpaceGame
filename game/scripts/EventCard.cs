@@ -54,13 +54,19 @@ public partial class EventCard : CanvasLayer
         _ => "ui_cargo",
     };
 
-    public void Show(EventRecord e)
+    /// <summary>Kartın başlık ve metni (bildirim geçmişi de kullanır).</summary>
+    public static (string Title, string Text) Describe(EventRecord e)
     {
         string id = e.Id.ToUpperInvariant();
         string station = e.StationKey is null ? "" : string.Format(TranslationServer.Translate(e.StationKey), e.StationArg ?? "");
         string good = e.Good is null ? "" : TranslationServer.Translate("GOOD_" + e.Good.ToUpperInvariant());
-        _title.Text = TranslationServer.Translate("EVENT_" + id + "_TITLE");
-        _text.Text = string.Format(TranslationServer.Translate("EVENT_" + id + "_TEXT"), e.System, good, station, e.Amount);
+        return (TranslationServer.Translate("EVENT_" + id + "_TITLE"),
+            string.Format(TranslationServer.Translate("EVENT_" + id + "_TEXT"), e.System, good, station, e.Amount));
+    }
+
+    public void Show(EventRecord e)
+    {
+        (_title.Text, _text.Text) = Describe(e);
         _icon.Texture = ShipArt.Icon(Icon(e));
         _panel.Visible = true;
         UiFx.In(_panel);

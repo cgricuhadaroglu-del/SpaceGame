@@ -42,6 +42,7 @@ public partial class Main : Node2D
     private FleetPanel _fleet = null!;
     private EventCard _eventCard = null!;
     private BattleCard _battleCard = null!;
+    private NotificationLog _log = null!;
     /// <summary>Yüklemeden sonra ana menü kapanınca gösterilecek özet.</summary>
     private (string SavedAt, Uzay.Sim.World.RecapData Data)? _pendingRecap;
     private ObjectivePanel _objective = null!;
@@ -145,6 +146,8 @@ public partial class Main : Node2D
         AddChild(_eventCard);
         _battleCard = new BattleCard();
         AddChild(_battleCard);
+        _log = new NotificationLog();
+        AddChild(_log);
         _objective = new ObjectivePanel();
         AddChild(_objective);
         _photoLayer = new CanvasLayer { Layer = 20, Visible = false };
@@ -188,6 +191,13 @@ public partial class Main : Node2D
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
+        if (OS.GetCmdlineUserArgs().Contains("--log-demo")) // bulutta görsel kontrol: bildirim geçmişi
+        {
+            Toast(Tr("TOAST_NEW_GAME")); Uzay.Sim.World.Events.Fire(_sim, "gate_closure");
+            Toast("★ " + string.Format(Tr("TOAST_ACHIEVEMENT"), Tr("ACH_FIRST_JUMP_NAME")), true);
+            Toast(string.Format(Tr("TOAST_RESCUED"), "Ayla Kaya", 2), true);
+            GetTree().CreateTimer(0.5).Timeout += _log.Toggle;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--career-demo")) // bulutta görsel kontrol
         {
             Uzay.Sim.World.Career.Add(_sim, "play_time", 5420); Uzay.Sim.World.Career.Add(_sim, "trade_income", 18400);
@@ -434,8 +444,10 @@ public partial class Main : Node2D
     }
 
     /// <summary>Kısa bildirim. Önceki bildirim hâlâ okunuyorsa üstüne yazmaz, altına ekler (en çok 3 satır).</summary>
-    private void Toast(string text)
+    private void Toast(string text, bool important = false)
     {
+        var pt = TimeSpan.FromSeconds(Uzay.Sim.World.Career.Get(_sim, "play_time"));
+        _log?.Add(text, important, $"{(int)pt.TotalMinutes}:{pt.Seconds:00}");
         if (_toastTime > 0.8 && _toast.Text.Length > 0 && _toast.Text != text)
         {
             var lines = _toast.Text.Split('\n').TakeLast(2).Append(text);
@@ -615,18 +627,18 @@ public partial class Main : Node2D
                 : string.Format(Tr("TOAST_LOSS_BASIC"), where);
             Toast(head + (loss.CrewLost > 0 ? "  " + string.Format(Tr("TOAST_LOSS_CREW"), loss.CrewLost) : "")
                 + (loss.CargoInWreck > 0.05f ? "  " + string.Format(Tr("TOAST_LOSS_CARGO"), loss.CargoInWreck) : "")
-                + (loss.OfficersStranded > 0 ? "  " + string.Format(Tr("TOAST_LOSS_OFFICERS"), loss.OfficersStranded) : ""));
+                + (loss.OfficersStranded > 0 ? "  " + string.Format(Tr("TOAST_LOSS_OFFICERS"), loss.OfficersStranded) : ""), true);
             _sim.LastLoss = null;
         }
         if (_sim.NewAchievements.TryDequeue(out var achId))
         {
-            Toast("★ " + string.Format(Tr("TOAST_ACHIEVEMENT"), Tr("ACH_" + achId.ToUpperInvariant() + "_NAME")));
+            Toast("★ " + string.Format(Tr("TOAST_ACHIEVEMENT"), Tr("ACH_" + achId.ToUpperInvariant() + "_NAME")), true);
             AudioDirector.Ui("ui_confirm");
         }
         if (_sim.LastRescue is { } rsc)
         {
             Toast(string.Format(Tr("TOAST_RESCUED"), rsc.Names.Count > 0 ? string.Join(", ", rsc.Names) : "-", rsc.Crew)
-                + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""));
+                + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""), true);
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
         }
@@ -639,6 +651,9 @@ public partial class Main : Node2D
         if (_sim.NewEvent is { } newEv)
         {
             _eventCard.Show(newEv);
+            var (evT, evX) = EventCard.Describe(newEv);
+            var ept = TimeSpan.FromSeconds(Uzay.Sim.World.Career.Get(_sim, "play_time"));
+            _log.Add(evT + ": " + evX, true, $"{(int)ept.TotalMinutes}:{ept.Seconds:00}");
             _sim.NewEvent = null;
         }
         if (_pickupTimer > 0 && (_pickupTimer -= delta) <= 0 && _pickupSum.Count > 0)
@@ -754,7 +769,7 @@ public partial class Main : Node2D
         var dest = _sim.Galaxy[gate.ToSystem];
         if (Uzay.Sim.World.GateClosure.Blocks(_sim, gate))
         {
-            Toast(string.Format(Tr("TOAST_GATE_CLOSED"), _sim.ClosedGates.GetValueOrDefault(gate.Id) / 60f, Uzay.Sim.World.GateClosure.PassRep));
+            Toast(string.Format(Tr("TOAST_GATE_CLOSED"), _sim.ClosedGates.GetValueOrDefault(gate.Id) / 60f, Uzay.Sim.World.GateClosure.PassRep), true);
             AudioDirector.Ui("ui_error");
             return;
         }
@@ -1013,6 +1028,11 @@ public partial class Main : Node2D
             if (key.Keycode == Key.Escape || Keybinds.Is(key, "map")) _map.Close();
             return;
         }
+        if (_log.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "notifications")))
+        {
+            _log.Close();
+            return;
+        }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
         {
             OpenMenu();
@@ -1026,6 +1046,7 @@ public partial class Main : Node2D
         }
 
         if (Keybinds.Is(key, "photo")) TogglePhoto();
+        else if (Keybinds.Is(key, "notifications")) _log.Toggle();
         else if (Keybinds.Is(key, "pause")) _sim.Clock.Paused = !_sim.Clock.Paused;
         else if (Keybinds.Is(key, "map")) OpenMap();
         else if (Keybinds.Is(key, "codex")) OpenCodex();

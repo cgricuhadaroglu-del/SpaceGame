@@ -3,7 +3,7 @@ GAME_TITLE,Uzay,Uzay
 HUD_TICK,Tick,Adım
 HUD_SPEED,Speed,Hız
 HUD_PAUSED,PAUSED,DURAKLATILDI
-HUD_HELP,W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Space: pause | 1-4: speed | Esc: menu\nF10: photo | F3: debug | L: language | F9: sandbox,W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Boşluk: duraklat | 1-4: hız | Esc: menü\nF10: fotoğraf | F3: hata ayıklama | L: dil | F9: kum havuzu
+HUD_HELP,W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Space: pause | 1-4: speed | Esc: menu\nF10: photo | N: log | F3: debug | L: language | F9: sandbox,W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Boşluk: duraklat | 1-4: hız | Esc: menü\nF10: fotoğraf | N: bildirimler | F3: hata ayıklama | L: dil | F9: kum havuzu
 HUD_SHIP,Ship,Gemi
 HUD_VELOCITY,Velocity,Hız
 HUD_ZOOM,Zoom,Yakınlık
@@ -720,3 +720,6 @@ MENU_ACHIEVEMENTS,Achievements,Başarımlar
 ACH_TITLE,Achievements ({0}/{1}),Başarımlar ({0}/{1})
 ACH_HIDDEN,Hidden achievement,Gizli başarım
 TOAST_ACHIEVEMENT,Achievement unlocked: {0},Başarım açıldı: {0}
+KEY_NOTIFICATIONS,Notification log,Bildirim geçmişi
+LOG_TITLE,Notifications ({0}),Bildirimler ({0})
+LOG_EMPTY,Nothing yet.,Henüz bir şey yok.
