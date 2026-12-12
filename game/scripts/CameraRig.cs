@@ -26,6 +26,16 @@ public partial class CameraRig : Camera2D
 
     public void StepZoom(int dir) => ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1);
 
+    /// <summary>Fotoğraf modu: verilen noktada dur, yalnız yakınlık yumuşak değişir (ileri bakış ve sarsıntı yok).</summary>
+    public void Hold(Vector2 pos, double delta)
+    {
+        float tz = 1f - Mathf.Exp(-ZoomSharpness * (float)delta);
+        float z = Mathf.Lerp(Zoom.X, ZoomLevels[ZoomIndex], tz);
+        Zoom = new Vector2(z, z);
+        Position = pos;
+        Offset = Vector2.Zero;
+    }
+
     /// <param name="target">Takip edilen nokta (piksel, dünya).</param>
     public void Follow(Vector2 target, double delta)
     {

@@ -46,6 +46,11 @@ public partial class Main : Node2D
     private (string SavedAt, Uzay.Sim.World.RecapData Data)? _pendingRecap;
     private ObjectivePanel _objective = null!;
     private TipCard _tips = null!;
+    // fotoğraf modu (karar 333): arayüz gizli, oyun duraklı, serbest kamera, ekran görüntüsü
+    private bool _photo, _photoPausedBefore;
+    private Vector2 _photoPos;
+    private CanvasLayer _photoLayer = null!;
+    private Label _photoHint = null!;
     private TitleScreen _title = null!;
     private AudioDirector _audio = null!;
     private DamageFlash _flash = null!;
@@ -142,6 +147,12 @@ public partial class Main : Node2D
         AddChild(_battleCard);
         _objective = new ObjectivePanel();
         AddChild(_objective);
+        _photoLayer = new CanvasLayer { Layer = 20, Visible = false };
+        AddChild(_photoLayer);
+        _photoHint = new Label { Position = new Vector2(20, 20) };
+        _photoHint.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _photoHint.AddThemeConstantOverride("outline_size", 6);
+        _photoLayer.AddChild(_photoHint);
         _tips = new TipCard();
         AddChild(_tips);
         _title = new TitleScreen();
@@ -185,6 +196,7 @@ public partial class Main : Node2D
             for (int i = 0; i < 3; i++) SaveService.Write(_sim, SaveService.Manual);
             OpenMenu(); _menu.OpenBackups();
         }
+        if (OS.GetCmdlineUserArgs().Contains("--photo-demo")) { _camera.StepZoom(-1); TogglePhoto(); if (OS.GetCmdlineUserArgs().Contains("--photo-save")) _ = TakePhoto(); } // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
@@ -484,6 +496,7 @@ public partial class Main : Node2D
         }
 
         if (_autopilot) Autopilot(delta);
+        else if (_photo) PhotoPan(delta);
         else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen) ReadInput();
         if (_leaving) return;
         _sim.Update(delta);
@@ -533,7 +546,8 @@ public partial class Main : Node2D
             AudioDirector.Ui("alert");
             _sim.LastScan = null;
         }
-        GetNode<CanvasLayer>("Hud").Visible = _objective.Visible = !_title.IsOpen; // ana menüde arayüz gizli
+        GetNode<CanvasLayer>("Hud").Visible = _objective.Visible = !_title.IsOpen && !_photo; // ana menüde ve fotoğrafta arayüz gizli
+        _eventCard.Visible = _battleCard.Visible = _tips.Visible = _fleet.Visible = !_photo;
         _objective.Sync(_sim);
         if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tips-demo")) _tips.Sync(_sim, GetProcessDeltaTime());
         if (_sim.TutorialJustDone >= 0)
@@ -585,11 +599,51 @@ public partial class Main : Node2D
             _pickupSum.Clear();
         }
 
-        if (_playerView is not null) _camera.Follow(_playerView.Position, delta);
+        if (_photo) _camera.Hold(_photoPos, delta);
+        else if (_playerView is not null) _camera.Follow(_playerView.Position, delta);
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;
 
         UpdateHud(docked);
+    }
+
+    private void TogglePhoto()
+    {
+        _photo = !_photo;
+        if (_photo)
+        {
+            _photoPausedBefore = _sim.Clock.Paused;
+            _sim.Clock.Paused = true;
+            if (Player is { } p) p.Control = default;
+            _photoPos = _camera.Position;
+            _photoHint.Text = string.Format(Tr("PHOTO_HINT"), Keybinds.Label("photo"));
+        }
+        else _sim.Clock.Paused = _photoPausedBefore;
+        _photoLayer.Visible = _photo;
+    }
+
+    /// <summary>Fotoğraf modunda WASD (atanan tuşlar) ile kaydır; hız yakınlığa göre.</summary>
+    private void PhotoPan(double delta)
+    {
+        var dir = new Vector2((Keybinds.Held("strafe_right") ? 1 : 0) - (Keybinds.Held("strafe_left") ? 1 : 0),
+                              (Keybinds.Held("reverse") ? 1 : 0) - (Keybinds.Held("thrust") ? 1 : 0));
+        _photoPos += dir * (float)(700 * delta / _camera.Zoom.X);
+    }
+
+    /// <summary>İpucu satırı görünmeden bir kare çiz, sonra user://screenshots altına PNG yaz.</summary>
+    private async System.Threading.Tasks.Task TakePhoto()
+    {
+        _photoLayer.Visible = false;
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        var img = GetViewport().GetTexture().GetImage();
+        DirAccess.MakeDirRecursiveAbsolute("user://screenshots");
+        string path = $"user://screenshots/uzay-{System.DateTime.Now:yyyyMMdd-HHmmss}.png";
+        var err = img.SavePng(path);
+        _photoLayer.Visible = _photo;
+        _photoHint.Text = string.Format(Tr("PHOTO_HINT"), Keybinds.Label("photo")) + "\n" +
+            (err == Error.Ok ? string.Format(Tr("PHOTO_SAVED"), ProjectSettings.GlobalizePath(path)) : Tr("PHOTO_FAILED"));
+        AudioDirector.Ui("ui_confirm");
     }
 
     private void ReadInput()
@@ -884,6 +938,12 @@ public partial class Main : Node2D
             return;
         }
         if (_title.IsOpen) return; // ana menü: yalnız düğmeler
+        if (_photo)
+        {
+            if (key.Keycode == Key.Escape || Keybinds.Is(key, "photo")) TogglePhoto();
+            else if (key.Keycode is Key.Enter or Key.KpEnter || Keybinds.Is(key, "pause")) _ = TakePhoto();
+            return;
+        }
         if (_menu.IsOpen)
         {
             if (key.Keycode == Key.Escape) CloseMenu();
@@ -911,7 +971,8 @@ public partial class Main : Node2D
             return;
         }
 
-        if (Keybinds.Is(key, "pause")) _sim.Clock.Paused = !_sim.Clock.Paused;
+        if (Keybinds.Is(key, "photo")) TogglePhoto();
+        else if (Keybinds.Is(key, "pause")) _sim.Clock.Paused = !_sim.Clock.Paused;
         else if (Keybinds.Is(key, "map")) OpenMap();
         else if (Keybinds.Is(key, "codex")) OpenCodex();
         else if (Keybinds.Is(key, "fleet")) _fleet.Toggle(_sim);
