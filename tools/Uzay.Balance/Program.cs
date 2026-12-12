@@ -1,0 +1,175 @@
+using System.Globalization;
+using System.Numerics;
+using System.Text;
+using Uzay.Sim;
+using Uzay.Sim.AI;
+using Uzay.Sim.Combat;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+using Uzay.Sim.World;
+
+namespace Uzay.Balance;
+
+/// <summary>
+/// Denge raporu (görev 51). Kullanım (depo kökünden):
+///   dotnet run --project tools/Uzay.Balance -- [çıktı.md] [seed]
+/// Varsayılan çıktı docs/denge-raporu.md, seed 42. Bölümler: gemi tablosu, korsana karşı düello (1-3 akıncı, 10 tekrar),
+/// ticaret makası (galaksi boyunca en ucuz/en pahalı istasyon), kazı geliri, zorluk ön ayarları.
+/// Sayılar oyunun gerçek verisinden ve kurallarından gelir; denge değişince yeniden çalıştırılır.
+/// </summary>
+public static class Program
+{
+    private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+
+    public static int Main(string[] args)
+    {
+        string root = FindRoot();
+        string data = Path.Combine(root, "game", "data");
+        string output = args.Length > 0 ? args[0] : Path.Combine(root, "docs", "denge-raporu.md");
+        int seed = args.Length > 1 ? int.Parse(args[1], Inv) : 42;
+
+        var cat = new GameCatalog();
+        foreach (var f in Directory.GetFiles(Path.Combine(data, "parts"), "*.json")) cat.AddPartJson(File.ReadAllText(f), f);
+        foreach (var f in Directory.GetFiles(Path.Combine(data, "hulls"), "*.json")) cat.AddHullJson(File.ReadAllText(f), f);
+        T Load<T>(string n) => GameCatalog.Parse<T>(File.ReadAllText(Path.Combine(data, n)), n);
+        var eco = Load<EconomyDef>("economy.json");
+        var flight = Load<FlightSettings>("flight.json");
+        var combat = Load<CombatSettings>("combat.json");
+        var gdef = Load<GalaxyDef>("galaxy.json");
+        ShipDesign Design(string id) => ShipBuilder.Build(GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(data, "ships", id + ".json")), id), cat).Design!;
+
+        var ids = Directory.GetFiles(Path.Combine(data, "ships"), "*.json").Select(Path.GetFileNameWithoutExtension).Where(i => i != eco.PirateNest).OrderBy(i => i).ToList();
+        var sb = new StringBuilder();
+        sb.AppendLine("# Uzay: denge raporu");
+        sb.AppendLine();
+        sb.AppendLine($"Üreten: tools/Uzay.Balance (seed {seed}, {DateTime.Now:yyyy-MM-dd HH:mm}). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).");
+        sb.AppendLine();
+
+        // 1) gemi tablosu
+        sb.AppendLine("## 1. Gemiler");
+        sb.AppendLine();
+        sb.AppendLine("| Tasarım | Gövde | Fiyat ¢ | Gövde can | Kalkan | DPS | Son hız | İvme | Kargo | Enerji ± | Tayfa |");
+        sb.AppendLine("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+        foreach (var id in ids)
+        {
+            var d = Design(id!);
+            var perf = FlightPerformance.From(d.Stats, flight);
+            sb.AppendLine(string.Format(Inv, "| {0} | {1} | {2:0} | {3:0} | {4:0} | {5:0.0} | {6:0.0} | {7:0.0} | {8:0} | {9:+0.#;-0.#;0} | {10} |",
+                id, d.Hull.Id.Replace("hull_", ""), Fleet.Price(d), d.Stats.Hp, d.Stats.ShieldCapacity, d.Stats.Dps, perf.TopSpeed, perf.ForwardAccel, d.Stats.Cargo, d.Stats.PowerBalance, d.Parts.Sum(p => Crew.Needed(p.Def))));
+        }
+        sb.AppendLine();
+
+        // 2) düello
+        sb.AppendLine("## 2. Korsana karşı düello");
+        sb.AppendLine();
+        sb.AppendLine($"Her tasarım {eco.PirateShip} akıncılarına karşı, açık uzayda, 120 sn sınırla 10 kez dövüşür (iki taraf da korsan yapay zekâsıyla uçar). K: kazandı, Y: yenildi, B: 120 sn içinde sonuç yok; parantezde kazanılan dövüşlerin ortalama süresi:");
+        sb.AppendLine();
+        sb.AppendLine("| Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |");
+        sb.AppendLine("|---|---|---|---|");
+        var pirate = Design(eco.PirateShip);
+        foreach (var id in ids.Where(i => i != eco.PirateShip))
+        {
+            var d = Design(id!);
+            var cells = new List<string>();
+            for (int n = 1; n <= 3; n++)
+            {
+                int wins = 0, losses = 0; float time = 0;
+                for (int rep = 0; rep < 10; rep++)
+                {
+                    var (won, lost, t) = Duel(flight, combat, gdef, eco, seed + rep, d, pirate, n);
+                    if (won) { wins++; time += t; }
+                    if (lost) losses++;
+                }
+                cells.Add(string.Format(Inv, "K{0} Y{1} B{2}{3}", wins, losses, 10 - wins - losses, wins > 0 ? $" ({time / wins:0} sn)" : ""));
+            }
+            sb.AppendLine($"| {id} | {string.Join(" | ", cells)} |");
+        }
+        sb.AppendLine();
+
+        // 3) ticaret makası
+        var galaxy = GalaxyGenerator.Generate(gdef, eco, seed);
+        sb.AppendLine("## 3. Ticaret makası");
+        sb.AppendLine();
+        sb.AppendLine($"Galaksi: {galaxy.Systems.Count} sistem. Her mal için başlangıç stoklarıyla orta fiyat (itibar indirimi hariç) en düşük ve en yüksek istasyon, aradaki atlama sayısı ve 20 birimlik yükte brüt kâr.");
+        sb.AppendLine();
+        sb.AppendLine("| Mal | En ucuz | ¢ | En pahalı | ¢ | Atlama | 20 birim kâr ¢ |");
+        sb.AppendLine("|---|---|---:|---|---:|---:|---:|");
+        foreach (var g in eco.Goods)
+        {
+            var quotes = galaxy.Systems.SelectMany(s => s.Stations.Select(st => (s, st, m: st.Entry(g.Id)))).Where(x => x.m is not null)
+                .Select(x => (x.s, x.st, price: Economy.MidPrice(g, x.m!))).ToList();
+            if (quotes.Count < 2) continue;
+            var lo = quotes.MinBy(q => q.price); var hi = quotes.MaxBy(q => q.price);
+            int hops = galaxy.Path(lo.s.Id, hi.s.Id)?.Count ?? -1;
+            sb.AppendLine(string.Format(Inv, "| {0} | {1} ({2}) | {3:0} | {4} ({5}) | {6:0} | {7} | {8:0} |", g.Id, lo.s.Name, lo.st.Def.Id, lo.price, hi.s.Name, hi.st.Def.Id, hi.price, hops, (hi.price - lo.price) * 20));
+        }
+        sb.AppendLine();
+
+        // 4) kazı geliri
+        sb.AppendLine("## 4. Kazı geliri");
+        sb.AppendLine();
+        sb.AppendLine("Kazı lazeri olan tasarımlar: dakikada kazılan birim (tam tayfa, taş yanındayken), ambarın dolma süresi ve bir dolu ambarın demir cevheri ortalama fiyatıyla değeri. Gerçek gelir istasyona gidiş-dönüşle sınırlıdır.");
+        sb.AppendLine();
+        sb.AppendLine("| Tasarım | Birim/dk | Ambar dolar (dk) | Dolu ambar ¢ (demir) |");
+        sb.AppendLine("|---|---:|---:|---:|");
+        var ore = eco.Goods.FirstOrDefault(g => g.Id == "iron_ore");
+        float orePrice = ore is null ? 0 : galaxy.Systems.SelectMany(s => s.Stations).Select(st => st.Entry("iron_ore")).Where(m => m is not null).Select(m => Economy.MidPrice(ore, m!)).DefaultIfEmpty(0).Average();
+        foreach (var id in ids)
+        {
+            var d = Design(id!);
+            float rate = d.Parts.Where(p => p.Def.Category == PartCategory.MiningLaser).Sum(p => p.Def.MineRate) * 60f;
+            if (rate <= 0) continue;
+            sb.AppendLine(string.Format(Inv, "| {0} | {1:0} | {2:0.0} | {3:0} |", id, rate, d.Stats.Cargo / rate, d.Stats.Cargo * orePrice));
+        }
+        sb.AppendLine();
+
+        // 5) zorluk
+        sb.AppendLine("## 5. Zorluk ön ayarları");
+        sb.AppendLine();
+        sb.AppendLine("| Ön ayar | Düşman hasarı | Korsan sıklığı | Gelir | Yeniden yapım payı | Başlangıç kredisi |");
+        sb.AppendLine("|---|---:|---:|---:|---:|---:|");
+        foreach (var (key, dd) in Difficulty.Presets)
+            sb.AppendLine(string.Format(Inv, "| {0} | ×{1:0.##} | ×{2:0.##} | ×{3:0.##} | %{4:0} | {5:0} ¢ |", key, dd.EnemyDamage, dd.PirateFrequency, dd.Income, dd.RebuildShare * 100, eco.StartCredits * dd.StartCredits));
+        sb.AppendLine();
+
+        Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+        File.WriteAllText(output, sb.ToString());
+        Console.WriteLine($"Yazıldı: {output}");
+        return 0;
+    }
+
+    /// <summary>Tasarım (taraf 0) n akıncıya (taraf 1) karşı. Dönen: kazandı mı, yenildi mi, süre.</summary>
+    public static (bool Won, bool Lost, float Time) Duel(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, ShipDesign hero, ShipDesign pirate, int n)
+    {
+        var sim = new Simulation(flight, combat);
+        sim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
+        sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
+        var origin = new Vector2(500, 500);
+        var h = sim.Spawn(hero, origin, 0, 0, AiKind.Pirate);
+        var rng = new Random(seed);
+        var foes = new List<Ship>();
+        for (int i = 0; i < n; i++)
+        {
+            float a = (float)(rng.NextDouble() * MathF.Tau);
+            foes.Add(sim.Spawn(pirate, origin + new Vector2(MathF.Cos(a), MathF.Sin(a)) * 60f, a + MathF.PI, 1, AiKind.Pirate));
+        }
+        const double dt = 1.0 / 60;
+        float t = 0;
+        while (t < 120)
+        {
+            sim.Update(dt);
+            t += (float)dt;
+            if (h.Destroyed || h.HullHp <= 0 || h.Disabled) return (false, true, t);
+            if (foes.All(f => f.Destroyed || f.HullHp <= 0 || f.Disabled)) return (true, false, t);
+        }
+        return (false, false, t);
+    }
+
+    private static string FindRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Uzay.sln"))) dir = dir.Parent;
+        return dir?.FullName ?? Directory.GetCurrentDirectory();
+    }
+}

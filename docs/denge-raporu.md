@@ -1,0 +1,69 @@
+# Uzay: denge raporu
+
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-12 19:30). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+
+## 1. Gemiler
+
+| Tasarım | Gövde | Fiyat ¢ | Gövde can | Kalkan | DPS | Son hız | İvme | Kargo | Enerji ± | Tayfa |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| bulk_freighter | freighter | 7550 | 860 | 60 | 16.0 | 15.2 | 9.1 | 110 | +9 | 7 |
+| deep_miner | miner | 7690 | 837 | 60 | 60.0 | 16.3 | 9.8 | 50 | +2 | 11 |
+| heavy_frigate | frigate | 9870 | 946 | 60 | 106.6 | 15.5 | 9.3 | 6 | +1 | 11 |
+| heavy_hauler | hauler | 6050 | 740 | 60 | 60.0 | 13.7 | 8.2 | 40 | +12 | 8 |
+| light_scout | scout | 2750 | 185 | 0 | 30.0 | 25.6 | 15.4 | 10 | +1 | 6 |
+| mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
+| patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
+| pirate_raider | scout | 2260 | 235 | 0 | 30.0 | 12.8 | 7.7 | 10 | +9 | 4 |
+
+## 2. Korsana karşı düello
+
+Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sınırla 10 kez dövüşür (iki taraf da korsan yapay zekâsıyla uçar). K: kazandı, Y: yenildi, B: 120 sn içinde sonuç yok; parantezde kazanılan dövüşlerin ortalama süresi:
+
+| Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |
+|---|---|---|---|
+| bulk_freighter | K10 Y0 B0 (6 sn) | K9 Y1 B0 (12 sn) | K0 Y10 B0 |
+| deep_miner | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (10 sn) |
+| heavy_frigate | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
+| heavy_hauler | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K7 Y3 B0 (11 sn) |
+| light_scout | K0 Y10 B0 | K0 Y10 B0 | K0 Y10 B0 |
+| mining_barge | K0 Y10 B0 | K0 Y10 B0 | K0 Y10 B0 |
+| patrol_corvette | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
+
+## 3. Ticaret makası
+
+Galaksi: 24 sistem. Her mal için başlangıç stoklarıyla orta fiyat (itibar indirimi hariç) en düşük ve en yüksek istasyon, aradaki atlama sayısı ve 20 birimlik yükte brüt kâr.
+
+| Mal | En ucuz | ¢ | En pahalı | ¢ | Atlama | 20 birim kâr ¢ |
+|---|---|---:|---|---:|---:|---:|
+| iron_ore | Fenra (s6_1) | 11 | Belia (s19_2) | 32 | 2 | 418 |
+| crystal | Zenul (s20_1) | 27 | Doron (s5_1) | 84 | 1 | 1142 |
+| food | Iraum (s18_1) | 14 | Akan (s16_0) | 56 | 5 | 847 |
+| alloy | Morar (station_forge) | 28 | Zenon (s7_1) | 118 | 1 | 1811 |
+| copper_ore | Doron (s5_0) | 22 | Fenra (s6_2) | 44 | 2 | 439 |
+| ice | Fenra (s6_0) | 11 | Elvaul (s1_1) | 16 | 5 | 112 |
+| gas | Elvaul (s1_1) | 16 | Selra (s12_0) | 22 | 3 | 111 |
+| water | Orul (s3_alien) | 11 | Orul (s3_1) | 31 | 0 | 399 |
+| fuel | Zenul (s20_1) | 31 | Iraeya (s23_0) | 62 | 3 | 609 |
+| electronics | Nesia (s2_0) | 80 | Orul (s3_alien) | 165 | 4 | 1702 |
+| machinery | Zenul (s20_1) | 150 | Yaris (s13_0) | 394 | 2 | 4880 |
+| medicine | Fenra (s6_1) | 62 | Doron (s5_1) | 179 | 2 | 2341 |
+| contraband | Yaris (s13_0) | 74 | Fenra (s6_1) | 308 | 3 | 4686 |
+
+## 4. Kazı geliri
+
+Kazı lazeri olan tasarımlar: dakikada kazılan birim (tam tayfa, taş yanındayken), ambarın dolma süresi ve bir dolu ambarın demir cevheri ortalama fiyatıyla değeri. Gerçek gelir istasyona gidiş-dönüşle sınırlıdır.
+
+| Tasarım | Birim/dk | Ambar dolar (dk) | Dolu ambar ¢ (demir) |
+|---|---:|---:|---:|
+| deep_miner | 180 | 0.3 | 1009 |
+| light_scout | 90 | 0.1 | 202 |
+| mining_barge | 180 | 0.2 | 808 |
+
+## 5. Zorluk ön ayarları
+
+| Ön ayar | Düşman hasarı | Korsan sıklığı | Gelir | Yeniden yapım payı | Başlangıç kredisi |
+|---|---:|---:|---:|---:|---:|
+| DIFF_EASY | ×0.7 | ×0.7 | ×1.25 | %30 | 800 ¢ |
+| DIFF_NORMAL | ×1 | ×1 | ×1 | %50 | 400 ¢ |
+| DIFF_HARD | ×1.3 | ×1.35 | ×0.85 | %75 | 200 ¢ |
+
