@@ -47,6 +47,7 @@ public partial class EventCard : CanvasLayer
         "PirateRaid" => "ui_danger",
         "Tax" => "ui_credits",
         "Crackdown" => "ui_danger",
+        "GateClosure" => "ui_map",
         "RichVein" => "goods_iron_ore",
         "Contact" or "Ash" => "goods_void_shard",
         "Signal" => "ui_map",

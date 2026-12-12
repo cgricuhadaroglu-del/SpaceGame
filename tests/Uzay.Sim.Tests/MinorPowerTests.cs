@@ -28,13 +28,13 @@ public class MinorPowerTests
     }
 
     [Fact]
-    public void HelpingLeague_HurtsAmber_NotAzure()
+    public void HelpingLeague_HurtsItsRival_PleasesItsAlly()
     {
         var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
         sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), TestData.LoadEconomy(), 42), TestData.LoadEconomy());
         Reputation.Help(sim, "minor_league", 10);
         Assert.True(Reputation.Get(sim, "republic_b") < 0);
-        Assert.Equal(0, Reputation.Get(sim, "republic_a"));
+        Assert.Equal(10 * Law.Relation(sim, "minor_league", "republic_a") / 100f * Law.Spill, Reputation.Get(sim, "republic_a"), 2); // ittifak zinciri
         Assert.Contains("minor_guild", Reputation.Republics(sim));
     }
 }

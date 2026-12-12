@@ -376,6 +376,18 @@ public partial class WorldDecor : Node2D
         }
 
         string label = "→ " + (dest.Visited ? dest.Name : "?");
+        if (Uzay.Sim.World.GateClosure.IsClosed(_sim, gate))
+        {
+            // kapalı kapı (görev 40): kırmızı mühür çaprazı + kalan süre
+            bool pass = !Uzay.Sim.World.GateClosure.Blocks(_sim, gate);
+            var red = pass ? new Color(1f, 0.8f, 0.3f, 0.8f) : new Color(1f, 0.3f, 0.25f, 0.85f);
+            DrawArc(c, r * 0.95f, 0, Mathf.Tau, 48, red, r * 0.08f, true);
+            DrawLine(c + new Vector2(-r, -r) * 0.6f, c + new Vector2(r, r) * 0.6f, red, r * 0.1f, true);
+            DrawLine(c + new Vector2(-r, r) * 0.6f, c + new Vector2(r, -r) * 0.6f, red, r * 0.1f, true);
+            label += "  " + string.Format(Tr(pass ? "GATE_CLOSED_PASS" : "GATE_CLOSED"), _sim.ClosedGates[gate.Id] / 60f);
+            WorldLabel(c + new Vector2(0, -r * 1.6f - 10), label, red);
+            return;
+        }
         WorldLabel(c + new Vector2(0, -r * 1.6f - 10), label, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.92f, 0.8f));
     }
 }

@@ -295,6 +295,12 @@
       "kind": "CrewOffer",
       "weight": 1.5,
       "amount": 0
+    },
+    {
+      "id": "gate_closure",
+      "kind": "GateClosure",
+      "weight": 1.2,
+      "amount": 300
     }
   ]
 }

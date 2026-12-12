@@ -54,6 +54,7 @@ public static class Events
         "RichVein" => sim.Asteroids.Any(a => a.Amount > 0),
         "CrewOffer" => sim.Stations.Count > 0,
         "Morale" or "Distress" => true,
+        "GateClosure" => GateClosure.Fits(sim),
         _ => false,
     };
 
@@ -114,6 +115,12 @@ public static class Events
             case "Crackdown":
                 sim.CrackdownTimer = e.Amount;
                 return new EventRecord(e.Id, e.Kind, sys, StationKey: sim.Galaxy.Faction(sim.CurrentSystem.Owner).NameKey, Amount: e.Amount / 60f);
+            case "GateClosure":
+            {
+                var g = GateClosure.Close(sim, e.Amount, rng);
+                if (g is null) return null;
+                return new EventRecord(e.Id, e.Kind, sys, StationKey: sim.Galaxy.Faction(sim.CurrentSystem.Owner).NameKey, StationArg: sim.Galaxy[g.ToSystem].Name, Amount: e.Amount / 60f);
+            }
             case "CrewOffer":
             {
                 var st = sim.Stations[rng.Next(sim.Stations.Count)];

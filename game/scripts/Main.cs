@@ -175,6 +175,12 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
             foreach (var (dx, dy, g) in new[] { (10f, -4f, "iron_ore"), (14f, 5f, "crystal"), (7f, 8f, "iron_ore") })
                 _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 950 + (int)dx, Position = frp.Position + new NVec(dx, dy), Cargo = new() { [g] = 2 }, Life = 40, Fragment = true });
+        if (OS.GetCmdlineUserArgs().Contains("--gate-demo") && Player is { } gp // bulutta görsel kontrol: mühürlü kapı
+            && Uzay.Sim.World.GateClosure.Close(_sim, 300, new System.Random(1)) is { } cg)
+        {
+            gp.Teleport(cg.Position + new NVec(-30, 6), 0); gp.Velocity = NVec.Zero;
+            if (OS.GetCmdlineUserArgs().Contains("--map-demo")) _map.Open(_sim);
+        }
         if (OS.GetCmdlineUserArgs().Contains("--beacon-demo") && Player is { } bp) // bulutta görsel kontrol: kurtarma sinyali
             _sim.Beacons.Add(new Uzay.Sim.World.RescueBeacon(_sim.CurrentSystem.Id, bp.Position.X + 30, bp.Position.Y - 10,
                 new() { new Uzay.Sim.World.Officer("Ayla Kaya", Uzay.Sim.World.OfficerRole.Pilot, 2, 0) }, 2));
@@ -740,6 +746,12 @@ public partial class Main : Node2D
     private void StartJump(Gate gate)
     {
         var dest = _sim.Galaxy[gate.ToSystem];
+        if (Uzay.Sim.World.GateClosure.Blocks(_sim, gate))
+        {
+            Toast(string.Format(Tr("TOAST_GATE_CLOSED"), _sim.ClosedGates.GetValueOrDefault(gate.Id) / 60f, Uzay.Sim.World.GateClosure.PassRep));
+            AudioDirector.Ui("ui_error");
+            return;
+        }
         StartSequence(dest.Visited ? dest.Name : Tr("MAP_UNKNOWN"), () => _sim.Jump(gate));
     }
 

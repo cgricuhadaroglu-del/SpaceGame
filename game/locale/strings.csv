@@ -229,7 +229,7 @@ SERVICE_REPAIR_DO,Repair all,Tümünü onar
 SERVICE_REPUTATION,Reputation,İtibar
 "SERVICE_REP_EFFECT","Here your reputation gives {0:0.#}% off purchases and {1:0.#}% more on sales.","Burada itibarın alışta %{0:0.#} indirim, satışta %{1:0.#} fazla fiyat sağlıyor."
 SERVICE_REP_NO_EFFECT,This system belongs to no republic: reputation has no price effect here.,Bu sistem bir cumhuriyete ait değil: itibarın burada fiyatı etkilemiyor.
-"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations. Helping one republic costs you some standing with its rivals.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat. Bir cumhuriyete yardım, rakibinde itibarını biraz düşürür."
+"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations. Helping one power costs you some standing with its rivals and earns some with its friends.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat. Bir güce yardım, rakiplerinde itibarını biraz düşürür, dostlarında biraz artırır."
 REP_HOSTILE,Hostile,Düşman
 REP_NEUTRAL,Neutral,Tarafsız
 REP_KNOWN,Known,Tanınan
@@ -661,3 +661,8 @@ TOAST_LOSS_OFFICERS,{0} officer(s) stuck in the rescue capsule: go back for them
 TOAST_RESCUED,"Rescued: {0}, {1} crew back aboard.","Kurtarıldı: {0}, {1} tayfa gemiye döndü."
 TOAST_RESCUE_THANKS,Role already filled; they left you {0:0} ¢ as thanks.,"Rolü dolu olan subay istasyona geçti, teşekkür olarak {0:0} ¢ bıraktı."
 HUD_RESCUE,Rescue signal: {0} (slow down near it),Kurtarma sinyali: {0} (yanında yavaşla)
+EVENT_GATE_CLOSURE_TITLE,Gate sealed,Kapı mühürlendi
+EVENT_GATE_CLOSURE_TEXT,{2} sealed the gate from {0} for {3:0} minutes. Only captains it trusts may pass.,"{2}, {0} sistemindeki bir kapıyı {3:0} dakikalığına mühürledi. Yalnız güvendiği kaptanlar geçebilir."
+GATE_CLOSED,"[sealed, {0:0.0} min]","[mühürlü, {0:0.0} dk]"
+GATE_CLOSED_PASS,"[sealed, you have a pass]","[mühürlü, geçiş iznin var]"
+TOAST_GATE_CLOSED,This gate is sealed for {0:0.0} more minutes. Reputation {1:0}+ with its owner grants a pass.,Bu kapı {0:0.0} dakika daha mühürlü. Sahibiyle itibarın {1:0} ve üstüyse geçiş izni verilir.

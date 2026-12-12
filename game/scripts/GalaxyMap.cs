@@ -286,7 +286,15 @@ public partial class GalaxyMap : CanvasLayer
                 if (o.Visited && o.Id < s.Id) continue; // iki kez çizme
                 var a = ToScreen(s.MapPosition);
                 var b = ToScreen(o.MapPosition);
-                if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
+                if (Uzay.Sim.World.GateClosure.IsClosed(_sim, gate))
+                {
+                    // kapalı kapı (görev 40): kırmızı kesik çizgi + ortada çarpı
+                    _canvas.DrawDashedLine(a, b, new Color(1f, 0.3f, 0.25f, 0.85f), 3f, 6f, true);
+                    var m = (a + b) / 2;
+                    _canvas.DrawLine(m + new Vector2(-6, -6), m + new Vector2(6, 6), new Color(1f, 0.3f, 0.25f), 3f, true);
+                    _canvas.DrawLine(m + new Vector2(-6, 6), m + new Vector2(6, -6), new Color(1f, 0.3f, 0.25f), 3f, true);
+                }
+                else if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
                 else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
             }
 

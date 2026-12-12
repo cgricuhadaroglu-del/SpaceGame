@@ -77,6 +77,8 @@ public sealed class Simulation
     /// <summary>Kurtarma sinyalleri (World.Rescue).</summary>
     public List<World.RescueBeacon> Beacons { get; } = new();
     public World.RescueReport? LastRescue { get; set; }
+    /// <summary>Süreli kapalı kapılar: kapı kimliği → kalan saniye (World.GateClosure).</summary>
+    public Dictionary<string, float> ClosedGates { get; } = new();
     public Dictionary<string, int> CrewPools { get; } = new();
     /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
     public List<string> FleetLost { get; } = new();
@@ -189,7 +191,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -238,7 +240,7 @@ public sealed class Simulation
     /// <summary>Kapıdan karşı sisteme geçer. Oyuncu dönüş kapısının biraz içinde çıkar.</summary>
     public bool Jump(Gate gate)
     {
-        if (PlayerShip is not { } p || !CanUseGate(p, gate)) return false;
+        if (PlayerShip is not { } p || !CanUseGate(p, gate) || World.GateClosure.Blocks(this, gate)) return false;
         EnterSystem(gate.ToSystem, gate.System);
         World.Career.Add(this, "jumps");
         return true;
@@ -254,6 +256,9 @@ public sealed class Simulation
         if (target == CurrentSystem.Id || !Galaxy[target].Visited) return -1;
         var path = Galaxy.Path(CurrentSystem.Id, target, onlyVisited: true);
         if (path is null) return -1;
+        // kapalı kapıdan geçen hızlı atlama yok (görev 40)
+        for (int i = 0, hopFrom = CurrentSystem.Id; i < path.Count; hopFrom = path[i], i++)
+            if (Galaxy[hopFrom].Gates.FirstOrDefault(g => g.ToSystem == path[i]) is { } pg && World.GateClosure.Blocks(this, pg)) return -1;
         float seconds = path.Count * Galaxy.Def.HopSeconds;
         World.Economy.StepStations(Galaxy.Systems.SelectMany(s => s.Stations), seconds);
         int from = path.Count >= 2 ? path[^2] : CurrentSystem.Id;
@@ -505,6 +510,7 @@ public sealed class Simulation
         World.Crew.Step(this, dt);
         World.Officers.Apply(this);
         World.Rescue.Step(this);
+        World.GateClosure.Step(this, dt);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);

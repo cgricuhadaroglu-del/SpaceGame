@@ -28,8 +28,9 @@ public static class Reputation
     }
 
     /// <summary>
-    /// Bir cumhuriyete yardım (ticaret, sözleşme): kazancın bir kısmı ona düşman olan cumhuriyetlerden düşer
-    /// (ilişki -100 → kazancın %50'si kadar kayıp). Korsan avı herkese yaradığı için yayılmaz.
+    /// Bir cumhuriyete yardım (ticaret, sözleşme): ittifak zinciri (görev 41). Kazancın bir kısmı ona düşman olan
+    /// cumhuriyetlerden düşer (ilişki -100 → kazancın %50'si kadar kayıp), dostlarına ise aynı oranla eklenir
+    /// (ilişki +100 → %50). Tek halka: dostun dostuna yayılmaz. Korsan avı herkese yaradığı için yayılmaz.
     /// </summary>
     public static void Help(Simulation sim, string faction, float amount)
     {
@@ -39,7 +40,7 @@ public static class Reputation
         {
             if (other == faction) continue;
             float rel = Law.Relation(sim, faction, other);
-            if (rel < 0) Add(sim, other, amount * rel / 100f * Law.Spill);
+            if (rel != 0) Add(sim, other, amount * rel / 100f * Law.Spill);
         }
     }
 
