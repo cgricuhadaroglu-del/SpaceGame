@@ -28,7 +28,8 @@ public partial class PauseMenu : CanvasLayer
     public static readonly int[] Sizes = { 16, 24, 40 };
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
-    private VBoxContainer _career = null!;
+    private VBoxContainer _career = null!, _backups = null!;
+    public event System.Action<string>? LoadSlotRequested;
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
     public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
     private LineEdit _seed = null!;
@@ -59,6 +60,7 @@ public partial class PauseMenu : CanvasLayer
         _main.AddChild(Paper.Button(Tr("MENU_SAVE"), () => SaveRequested?.Invoke()));
         _loadButton = Paper.Button(Tr("MENU_LOAD"), () => LoadRequested?.Invoke());
         _main.AddChild(_loadButton);
+        _main.AddChild(Paper.Button(Tr("MENU_BACKUPS"), OpenBackups));
         _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
         _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
@@ -180,6 +182,32 @@ public partial class PauseMenu : CanvasLayer
         _career = new VBoxContainer { Visible = false };
         _career.AddThemeConstantOverride("separation", 4);
         root.AddChild(_career);
+
+        // ---- yedekler (karar 394)
+        _backups = new VBoxContainer { Visible = false };
+        _backups.AddThemeConstantOverride("separation", 6);
+        root.AddChild(_backups);
+    }
+
+    /// <summary>Dönen yedekler: en yeni 10 yedek, her biri yüklenebilir.</summary>
+    public void OpenBackups()
+    {
+        foreach (var c in _backups.GetChildren()) c.QueueFree();
+        _backups.AddChild(Paper.Title(Tr("BACKUPS_TITLE"), 28));
+        _backups.AddChild(new Label { Text = Tr("BACKUPS_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) });
+        var list = SaveService.ListBackups();
+        if (list.Count == 0) _backups.AddChild(new Label { Text = Tr("BACKUPS_NONE") });
+        foreach (var e in list.Take(10))
+        {
+            var row = new HBoxContainer();
+            string kind = Tr(e.Name.StartsWith(SaveService.Manual) ? "BACKUPS_MANUAL" : "BACKUPS_AUTO");
+            row.AddChild(new Label { Text = $"{e.Time:yyyy-MM-dd HH:mm}  {kind}", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            var name = e.Name;
+            row.AddChild(Paper.Button(Tr("BACKUPS_LOAD"), () => LoadSlotRequested?.Invoke(SaveService.BackupSlot(name)), false));
+            _backups.AddChild(row);
+        }
+        _backups.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        Show(_backups);
     }
 
     /// <summary>Kariyer özeti: unvan + iki sütunlu sayaç tablosu (Uzay.Sim.World.Career).</summary>
@@ -227,6 +255,7 @@ public partial class PauseMenu : CanvasLayer
         _keys.Visible = panel == _keys;
         _newGame.Visible = panel == _newGame;
         _career.Visible = panel == _career;
+        _backups.Visible = panel == _backups;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }
 

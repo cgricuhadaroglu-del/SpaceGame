@@ -116,6 +116,7 @@ public partial class Main : Node2D
         _menu.ResumeRequested += CloseMenu;
         _menu.SaveRequested += () => _menu.SetStatus(SaveService.Write(_sim, SaveService.Manual) ? Tr("MENU_SAVED") : Tr("MENU_SAVE_FAILED"));
         _menu.LoadRequested += () => { if (LoadLatest()) CloseMenu(); };
+        _menu.LoadSlotRequested += slot => { if (LoadSlot(slot)) CloseMenu(); };
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
         _menu.SimSource = () => _sim;
@@ -178,6 +179,11 @@ public partial class Main : Node2D
             Uzay.Sim.World.Events.Fire(_sim, _sim.Economy.Events[0].Id); _sim.NewEvent = null;
             Uzay.Sim.World.Career.Add(_sim, "play_time", 3900);
             _pendingRecap = ("2026-12-12 18:40", Uzay.Sim.World.Recap.Build(_sim));
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--backups-demo")) // bulutta görsel kontrol
+        {
+            for (int i = 0; i < 3; i++) SaveService.Write(_sim, SaveService.Manual);
+            OpenMenu(); _menu.OpenBackups();
         }
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
@@ -346,10 +352,11 @@ public partial class Main : Node2D
         ResetViews();
     }
 
-    private bool LoadLatest(bool quiet = false)
+    private bool LoadLatest(bool quiet = false) => SaveService.Latest() is { } slot && LoadSlot(slot, quiet);
+
+    /// <summary>Bir kayıt yuvasını (ya da yedeği) yükle.</summary>
+    private bool LoadSlot(string slot, bool quiet = false)
     {
-        var slot = SaveService.Latest();
-        if (slot is null) return false;
         try
         {
             var save = SaveService.Read(slot);

@@ -588,3 +588,10 @@ RECAP_CONTRACTS,Open contracts: {0},Açık sözleşme: {0}
 RECAP_ROUTE,Route set to {0},Rota: {0}
 RECAP_WANTED,Wanted level: {0:0},Aranma: {0:0}
 RECAP_TIME,Time played: {0}:{1:00},Oynanan süre: {0}:{1:00}
+MENU_BACKUPS,Backups,Yedekler
+BACKUPS_TITLE,Backups,Yedekler
+BACKUPS_NOTE,"Before a save is overwritten, the old one is kept here: manual saves every time, autosaves at most every 10 minutes. The newest 5 of each are kept.","Bir kayıt üzerine yazılmadan önce eskisi burada saklanır: elle kayıt her seferinde, otomatik kayıt en çok 10 dakikada bir. Her türün en yeni 5 yedeği kalır."
+BACKUPS_NONE,No backups yet.,Henüz yedek yok.
+BACKUPS_MANUAL,manual save,elle kayıt
+BACKUPS_AUTO,autosave,otomatik kayıt
+BACKUPS_LOAD,Load,Yükle
