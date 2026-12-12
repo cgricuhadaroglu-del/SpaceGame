@@ -42,6 +42,7 @@ public partial class Main : Node2D
     private FleetPanel _fleet = null!;
     private EventCard _eventCard = null!;
     private ObjectivePanel _objective = null!;
+    private TipCard _tips = null!;
     private AudioDirector _audio = null!;
     private DamageFlash _flash = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
@@ -132,6 +133,8 @@ public partial class Main : Node2D
         AddChild(_eventCard);
         _objective = new ObjectivePanel();
         AddChild(_objective);
+        _tips = new TipCard();
+        AddChild(_tips);
         _codex = new CodexScreen();
         AddChild(_codex);
         _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
@@ -456,6 +459,7 @@ public partial class Main : Node2D
             _sim.LastScan = null;
         }
         _objective.Sync(_sim);
+        if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tips-demo")) _tips.Sync(_sim, GetProcessDeltaTime());
         if (_sim.TutorialJustDone >= 0)
         {
             int done = _sim.TutorialJustDone;

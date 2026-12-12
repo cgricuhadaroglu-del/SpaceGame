@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace Uzay.Game;
@@ -20,6 +21,9 @@ public static class Settings
     public static bool ScreenShake = true;
     /// <summary>0 = normal, 1 = renk körü dostu işaretler, 2 = yüksek kontrast.</summary>
     public static int AccessMode;
+    /// <summary>Bağlamsal ipuçları (karar 392) ve görülenler.</summary>
+    public static bool Tips = true;
+    public static readonly HashSet<string> TipsSeen = new();
     private static bool _loaded;
 
     public static void LoadAndApply(SceneTree tree)
@@ -38,6 +42,9 @@ public static class Settings
                 VolUi = (float)cfg.GetValue("audio", "ui", VolUi);
                 ScreenShake = (bool)cfg.GetValue("access", "shake", ScreenShake);
                 AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
+                Tips = (bool)cfg.GetValue("game", "tips", true);
+                TipsSeen.Clear();
+                foreach (var t in ((string)cfg.GetValue("game", "tips_seen", "")).Split(',', System.StringSplitOptions.RemoveEmptyEntries)) TipsSeen.Add(t);
                 Keybinds.Load(cfg);
             }
             _loaded = true;
@@ -66,6 +73,8 @@ public static class Settings
         cfg.SetValue("audio", "ui", VolUi);
         cfg.SetValue("access", "shake", ScreenShake);
         cfg.SetValue("access", "mode", AccessMode);
+        cfg.SetValue("game", "tips", Tips);
+        cfg.SetValue("game", "tips_seen", string.Join(",", TipsSeen));
         Keybinds.Save(cfg);
         cfg.Save(FilePath);
     }

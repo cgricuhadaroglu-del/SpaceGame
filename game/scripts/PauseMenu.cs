@@ -118,6 +118,12 @@ public partial class PauseMenu : CanvasLayer
         shake.AddThemeColorOverride("font_hover_color", Paper.Ink);
         shake.Toggled += on => { Settings.ScreenShake = on; Changed(); };
         _access.AddChild(shake);
+        var tips = new CheckBox { Text = Tr("SET_TIPS"), ButtonPressed = Settings.Tips };
+        tips.AddThemeColorOverride("font_color", Paper.Ink);
+        tips.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        tips.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        tips.Toggled += on => { Settings.Tips = on; if (on) Settings.TipsSeen.Clear(); Changed(); };
+        _access.AddChild(tips);
         _access.AddChild(new Label { Text = Tr("SET_ACCESS_MODE") });
         var mode = new OptionButton();
         for (int i = 0; i < 3; i++) mode.AddItem(Tr("SET_ACCESS_MODE_" + i));

@@ -474,3 +474,18 @@ TUTORIAL_4_TITLE,Cross a gate,Kapıdan geç
 TUTORIAL_4_TEXT,"Open the galaxy map with {2}. Fly into the marked gate, slow down and press {3} to jump.","Galaksi haritasını {2} ile aç. İşaretli kapının içine gir, yavaşla ve atlamak için {3} tuşuna bas."
 TUTORIAL_5_TITLE,Beat a pirate,Bir korsanı yen
 TUTORIAL_5_TEXT,"Pirates lurk farther out. Destroy one, or cripple it and press {4} to take it into your fleet.","Korsanlar daha uzakta dolaşır. Birini yok et ya da etkisiz bırakıp {4} ile filona kat."
+TIP_TITLE,Tip,İpucu
+TIP_OFF,Turn tips off,İpuçlarını kapat
+SET_TIPS,Show contextual tips (turning on again resets seen tips),Bağlamsal ipuçlarını göster (yeniden açınca görülenler sıfırlanır)
+TIP_LOW_HULL,"Your hull is low. Dock at any station and use Services → Repair. Lost parts come back too.","Gövden zayıf. Herhangi bir istasyona yanaş, Hizmetler → Onarım. Kopan parçalar da geri gelir."
+TIP_NO_AMMO,"Out of ammunition: guns that use rounds are silent. Refill at a station under Services → Resupply. Lasers need no ammo.","Mermin bitti: mermili silahlar susuyor. İstasyonda Hizmetler → İkmal ile doldur. Lazerler mermi istemez."
+TIP_WANTED,"A republic is looking for you. At 50 their stations refuse you. Pay the fine at one of their stations, or wait for it to fade.","Bir cumhuriyet seni arıyor. 50'de istasyonları kapını kapatır. Onların bir istasyonunda cezayı öde ya da sönmesini bekle."
+TIP_DISABLED_SHIP,"That pirate is disabled. Take it into your fleet or scrap it before its crew scuttles it.","Bu korsan etkisiz. Mürettebatı batırmadan önce filona kat ya da hurdaya sök."
+TIP_CONTRABAND,"Contraband pays well, but republic patrols scan holds. Frontier outposts sell it; trade hubs buy it.","Kaçak mal iyi kazandırır ama cumhuriyet devriyeleri ambar tarar. Sınır karakolları satar, ticaret merkezleri alır."
+TIP_WAGES_OWED,"You owe wages. Morale is falling and crew will desert. Pay at any station under Services → Crew.","Maaş borcun var. Moral düşüyor, tayfa kaçacak. Herhangi bir istasyonda Hizmetler → Mürettebat ile öde."
+TIP_CREW_SHORT,"Your ship is short-handed: it fires and mines slower. Hire crew at a station under Services → Crew.","Gemin eksik kadrolu: daha yavaş ateş eder ve kazar. İstasyonda Hizmetler → Mürettebat ile tayfa al."
+TIP_CARGO_FULL,"Your hold is full. Sell at a station that buys it. The trade panel shows which goods each station takes.","Ambarın dolu. Malı alan bir istasyonda sat. Ticaret paneli hangi istasyonun ne aldığını gösterir."
+TIP_FLEET_RETREATING,"A fleet ship is retreating to repair. It pays for repairs with your credits, then returns to its order.","Bir filo gemin onarıma çekiliyor. Onarımı senin kredinle öder, sonra görevine döner."
+TIP_NEAR_GATE,"Gates link systems. Slow down inside the ring and press the jump key. The map shows where each gate leads.","Kapılar sistemleri bağlar. Halkanın içinde yavaşla ve atlama tuşuna bas. Harita her kapının nereye gittiğini gösterir."
+TIP_FIRST_WRECK,"Wrecks keep their cargo for a while. Fly over one to pick it up, if your hold has space.","Enkazlar bir süre kargolarını tutar. Ambarında yer varsa üstünden geçerek topla."
+TIP_RICH_STATION,"You have money for a second ship. Station shipyards sell fleet ships that mine or escort for you.","İkinci bir gemiye paran var. İstasyon tersaneleri senin için kazan ya da seni koruyan filo gemileri satar."
