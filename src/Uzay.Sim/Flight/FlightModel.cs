@@ -21,7 +21,8 @@ public static class FlightModel
         var v = ship.Velocity + accel * dt;
         v /= 1f + settings.LinearDamping * dt; // kapalı (implicit) sönüm: her dt'de kararlı
         float speed = v.Length();
-        if (speed > settings.MaxSpeed) v *= settings.MaxSpeed / speed;
+        float maxSpeed = settings.MaxSpeed * ship.SpeedFactor;
+        if (speed > maxSpeed) v *= maxSpeed / speed;
         ship.Velocity = v;
         ship.Position += v * dt;
 

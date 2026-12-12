@@ -31,6 +31,8 @@ public sealed class StarSystem
     public bool NestAlive => HasNest && !NestDestroyed;
     /// <summary>Nadir kaynak bölgesi: uzaylı karakolu ve boşluk kırığı alanı.</summary>
     public bool RareZone { get; set; }
+    /// <summary>Bulutsu (World.Nebulae), yoksa null.</summary>
+    public Nebula? Nebula { get; set; }
     /// <summary>Sistem taraması yapıldı (karar 364).</summary>
     public bool Scanned { get; set; }
     public List<Planet> Planets { get; } = new();

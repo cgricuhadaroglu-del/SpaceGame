@@ -71,6 +71,7 @@ public partial class WorldDecor : Node2D
             DrawLine(new Vector2(v, -ext), new Vector2(v, ext), grid);
             DrawLine(new Vector2(-ext, v), new Vector2(ext, v), grid);
         }
+        if (_sim?.CurrentSystem.Nebula is { } neb) DrawNebula(neb);
         if (_sim is null) return;
 
         DrawStarAndPlanets(_sim.CurrentSystem);
@@ -171,6 +172,36 @@ public partial class WorldDecor : Node2D
     }
 
     /// <summary>Enkaz/ganimet (karar 326, 330): hurda parçaları + kargo ikonu + nabız halkası; oyuncu enkazı amber.</summary>
+    /// <summary>
+    /// Bulutsu (görev 46): üst üste binen yumuşak lekeler, yavaşça kayar. Seed sistemden gelir, her açılışta aynı şekil.
+    /// İyon mavi, toz kehribar; sınır ince kesik halkayla belirtilir (oyun etkisi olduğu için okunur olmalı).
+    /// </summary>
+    private void DrawNebula(Uzay.Sim.World.Nebula n)
+    {
+        var c = Units.ToPixels(n.Center);
+        float r = n.Radius * U;
+        bool ion = n.Kind == "ion";
+        var col = ion ? new Color(0.35f, 0.6f, 1f) : new Color(1f, 0.52f, 0.22f);
+        var rng = new RandomNumberGenerator { Seed = (ulong)(_sim!.CurrentSystem.Id * 7919 + 3) };
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        for (int i = 0; i < 26; i++)
+        {
+            float a = rng.Randf() * Mathf.Tau + t * 0.01f * (i % 3 - 1);
+            float d = Mathf.Sqrt(rng.Randf()) * r * 0.8f;
+            float br = r * rng.RandfRange(0.25f, 0.5f);
+            var p = c + Vector2.FromAngle(a) * d;
+            for (int k = 3; k >= 1; k--) DrawCircle(p, br * (0.5f + k * 0.2f), new Color(col, 0.014f * (4 - k)));
+        }
+        for (int i = 0; i < 40; i++)
+        {
+            var p = c + Vector2.FromAngle(rng.Randf() * Mathf.Tau) * Mathf.Sqrt(rng.Randf()) * r;
+            DrawCircle(p, rng.RandfRange(1f, 2.5f), new Color(col.Lightened(0.4f), 0.35f));
+        }
+        float seg = Mathf.Tau / 48;
+        for (int i = 0; i < 48; i += 2) DrawArc(c, r, i * seg + t * 0.02f, (i + 1) * seg + t * 0.02f, 4, new Color(col, 0.35f), 2f, true);
+        WorldLabel(c + new Vector2(0, -r - 14), Tr(ion ? "NEBULA_ION" : "NEBULA_DUST"), new Color(col.Lightened(0.3f), 0.9f), 20);
+    }
+
     /// <summary>Kurtarma kapsülü: küçük kapsül + yayılan sinyal halkaları (görev 39).</summary>
     private void DrawBeacon(Uzay.Sim.World.RescueBeacon b)
     {

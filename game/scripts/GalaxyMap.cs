@@ -328,6 +328,8 @@ public partial class GalaxyMap : CanvasLayer
                 var f = g.Faction(s.Owner);
                 var oc = Color.FromString(f.Color, Colors.Gray);
                 _canvas.DrawArc(p, 15, 0, Mathf.Tau, 32, f.Kind == FactionKind.None ? new Color(1, 1, 1, 0.25f) : oc, 3f, true);
+                if (s.Nebula is { } nb) // bulutsu (görev 46): sistemin ardında renkli sis
+                    for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p + new Vector2(8, -4), 14 + k * 6, new Color(nb.Kind == "ion" ? new Color(0.35f, 0.6f, 1f) : new Color(0.95f, 0.65f, 0.3f), 0.07f));
                 for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 8 + k * 3, new Color(sc, 0.06f));
                 DrawStarShape(p, s.StarType, 9, sc, ink);
                 if (_sim.Contracts.Any(c => c.ToSystem == s.Id))

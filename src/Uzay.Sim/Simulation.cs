@@ -446,6 +446,8 @@ public sealed class Simulation
     {
         const float dt = (float)SimClock.StepSeconds;
         foreach (var s in _ships) s.SnapshotPrevious();
+        World.Officers.Apply(this); // subay ve bulutsu etkileri uçuş/savaştan önce
+        World.Nebulae.Apply(this);
         foreach (var s in _ships)
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
@@ -512,7 +514,6 @@ public sealed class Simulation
 
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
-        World.Officers.Apply(this);
         World.Rescue.Step(this);
         World.GateClosure.Step(this, dt);
         World.Achievements.Step(this, dt);

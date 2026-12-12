@@ -94,6 +94,9 @@ public sealed class Ship
     public float ThrustBonus { get; set; } = 1f;
     public float DamageBonus { get; set; } = 1f;
     public float ShieldBonus { get; set; } = 1f;
+    /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>
+    public float SpeedFactor { get; set; } = 1f;
+    public float ShieldRegenFactor { get; set; } = 1f;
     public float CrewFactor => Uzay.Sim.World.Crew.Factor(Crew, Uzay.Sim.World.Crew.Needed(this));
     public int AmmoMax { get; }
     public bool HasEnergyWeapon => Design.Parts.Any(p => p.Def.IsGun && p.Def.Magazine == 0);

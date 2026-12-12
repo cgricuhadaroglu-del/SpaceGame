@@ -18,7 +18,7 @@ public static class CombatModel
         {
             ship.ShieldRegenTimer -= dt;
             if (ship.ShieldRegenTimer <= 0 && ship.PowerOk)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * dt);
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman

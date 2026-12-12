@@ -723,3 +723,7 @@ TOAST_ACHIEVEMENT,Achievement unlocked: {0},Başarım açıldı: {0}
 KEY_NOTIFICATIONS,Notification log,Bildirim geçmişi
 LOG_TITLE,Notifications ({0}),Bildirimler ({0})
 LOG_EMPTY,Nothing yet.,Henüz bir şey yok.
+NEBULA_ION,Ion nebula,İyon bulutsusu
+NEBULA_DUST,Dust nebula,Toz bulutsusu
+HUD_NEBULA_ION,Ion nebula: shields do not recharge,İyon bulutsusu: kalkan dolmuyor
+HUD_NEBULA_DUST,"Dust nebula: slower, harder to spot","Toz bulutsusu: yavaşsın, zor fark edilirsin"

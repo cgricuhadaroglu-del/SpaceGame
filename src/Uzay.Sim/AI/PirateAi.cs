@@ -15,6 +15,8 @@ public static class PirateAi
     public static void Think(Ship ship, Simulation sim)
     {
         var target = CombatModel.FindNearestHostile(ship, sim, 120f);
+        // toz bulutsusu: içindeki gemi yarı menzilden fark edilir (görev 46)
+        if (target is not null && Vector2.Distance(target.Position, ship.Position) > 120f * World.Nebulae.DetectFactor(sim, target)) target = null;
         ref var c = ref ship.Control;
         if (target is null)
         {

@@ -194,6 +194,8 @@ public partial class Main : Node2D
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--nebula-demo=")) is { } nbd && Player is { } nbp) // bulutta görsel kontrol: bulutsu
+            _sim.CurrentSystem.Nebula = new Uzay.Sim.World.Nebula(nbd.Split('=')[1], nbp.Position + new NVec(40, 10), 60);
         if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
         {
             dmp.DestroyPart(1); dmp.DestroyPart(3); dmp.HullHp = dmp.HullMax * 0.25f;
@@ -1163,10 +1165,11 @@ public partial class Main : Node2D
                 ? string.Format(Tr("HUD_SCANNING"), _sim.ScanProgress / Uzay.Sim.World.Scanning.TimeFor(player) * 100) + "\n"
                 : !_sim.CurrentSystem.Scanned ? string.Format(Tr("HUD_SCAN_HINT"), Keybinds.Label("scan")) + "\n" : "") +
             (_sim.SurveyData > 0 ? string.Format(Tr("HUD_SURVEY_DATA"), _sim.SurveyData) + "\n" : "") +
+            (Uzay.Sim.World.Nebulae.KindAt(_sim.CurrentSystem, player.Position) is { } nbk ? Tr(nbk == "ion" ? "HUD_NEBULA_ION" : "HUD_NEBULA_DUST") + "\n" : "") +
             (_sim.Beacons.Count > 0 ? string.Format(Tr("HUD_RESCUE"), string.Join(", ", _sim.Beacons.Select(b => _sim.Galaxy[b.System].Name).Distinct())) + "\n" : "") +
             (_sim.RouteTarget is { } rtt && Uzay.Sim.World.Route.NextGate(_sim) is { } rng
                 ? string.Format(Tr("HUD_ROUTE"), _sim.Galaxy[rtt].Visited ? _sim.Galaxy[rtt].Name : "?", Uzay.Sim.World.Route.HopsLeft(_sim), GateName(rng)) + "\n" : "") +
-            $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
+            $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {MathF.Min(player.Performance.TopSpeed, _sim.Flight.MaxSpeed * player.SpeedFactor):0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +
             (target is not null
