@@ -153,6 +153,9 @@ public partial class Main : Node2D
         StartOrResume();
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
             Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
+            foreach (var (dx, dy, g) in new[] { (10f, -4f, "iron_ore"), (14f, 5f, "crystal"), (7f, 8f, "iron_ore") })
+                _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 950 + (int)dx, Position = frp.Position + new NVec(dx, dy), Cargo = new() { [g] = 2 }, Life = 40, Fragment = true });
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
         {

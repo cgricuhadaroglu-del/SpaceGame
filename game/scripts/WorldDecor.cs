@@ -123,6 +123,7 @@ public partial class WorldDecor : Node2D
     {
         var c = Units.ToPixels(w.Position);
         float t = (float)Time.GetTicksMsec() / 1000f;
+        if (w.Fragment) { DrawFragment(w, c, t); return; }
         var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 7919 + 13) };
         var ink = new Color(0.08f, 0.07f, 0.08f);
         for (int i = 0; i < 4; i++)
@@ -141,6 +142,25 @@ public partial class WorldDecor : Node2D
         var good = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
         if (ShipArt.Icon("goods_" + good) is { } icon)
             DrawTextureRect(icon, new Rect2(c + new Vector2(-14, -2.6f * U - 34), new Vector2(28, 28)), false);
+    }
+
+    /// <summary>Kazıda kopan parça: dönen küçük kaya, mal renginde parıltı; ömrü bitmeye yakın söner.</summary>
+    private void DrawFragment(Uzay.Sim.World.Wreck w, Vector2 c, float t)
+    {
+        var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 104729 + 7) };
+        var ink = new Color(0.08f, 0.07f, 0.08f);
+        string good = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
+        var glint = good == "crystal" ? new Color(0.55f, 0.9f, 1f) : new Color(1f, 0.72f, 0.4f);
+        float fade = Mathf.Clamp(w.Life / 8f, 0.25f, 1f);
+        float a = rng.Randf() * Mathf.Tau + t * 0.8f;
+        float sz = 0.9f * U;
+        var pts = new Vector2[6];
+        for (int k = 0; k < 6; k++) pts[k] = c + Vector2.FromAngle(a + k * Mathf.Tau / 6) * sz * rng.RandfRange(0.7f, 1.15f);
+        DrawCircle(c, sz * 2.2f, new Color(glint, 0.12f * fade));
+        DrawColoredPolygon(pts, new Color(0.5f, 0.45f, 0.4f, fade));
+        DrawPolyline(new[] { pts[0], pts[1], pts[2], pts[3], pts[4], pts[5], pts[0] }, new Color(ink, fade), 1.5f, true);
+        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 5f + w.Id);
+        DrawCircle(c + Vector2.FromAngle(a) * sz * 0.3f, 2.5f + pulse * 1.5f, new Color(glint, fade));
     }
 
     private void DrawStation(Station st)

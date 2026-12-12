@@ -14,6 +14,8 @@ public sealed class Wreck
     public float Life { get; set; }
     /// <summary>Oyuncunun kendi gemisinin enkazı: daha uzun durur, korsanlar yağmalar.</summary>
     public bool FromPlayer { get; init; }
+    /// <summary>Kazıda kopan zengin parça (karar 365): küçük, kısa ömürlü, yanından geçince toplanır.</summary>
+    public bool Fragment { get; init; }
     public float Total => Cargo.Values.Sum();
 }
 

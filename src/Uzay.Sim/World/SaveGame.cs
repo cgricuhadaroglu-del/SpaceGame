@@ -124,7 +124,7 @@ public static class SaveSystem
             FleetIncome = sim.FleetIncome,
             CrewTotal = sim.CrewTotal, Morale = sim.Morale, WagesOwed = sim.WagesOwed, CrewDayTimer = sim.CrewDayTimer,
             CrewDeserted = sim.CrewDeserted, CrewPools = new Dictionary<string, int>(sim.CrewPools),
-            Wrecks = g.Systems.SelectMany(x => x.Wrecks.Select(w => new WreckSave(x.Id, w.Position.X, w.Position.Y, new Dictionary<string, float>(w.Cargo), w.Life, w.FromPlayer))).ToList(),
+            Wrecks = g.Systems.SelectMany(x => x.Wrecks.Select(w => new WreckSave(x.Id, w.Position.X, w.Position.Y, new Dictionary<string, float>(w.Cargo), w.Life, w.FromPlayer, w.Fragment))).ToList(),
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
             Known = g.Systems.Where(x => x.Known).Select(x => x.Id).ToList(),
@@ -182,7 +182,7 @@ public static class SaveSystem
         sim.ContractsCompleted = save.ContractsCompleted;
         foreach (var sys in sim.Galaxy.Systems) sys.Wrecks.Clear();
         foreach (var w in save.Wrecks.Where(w => w.System >= 0 && w.System < sim.Galaxy.Systems.Count))
-            sim.Galaxy[w.System].Wrecks.Add(new Wreck { Id = sim.NextWreckId++, Position = new System.Numerics.Vector2(w.X, w.Y), Cargo = new(w.Cargo), Life = w.Life, FromPlayer = w.FromPlayer });
+            sim.Galaxy[w.System].Wrecks.Add(new Wreck { Id = sim.NextWreckId++, Position = new System.Numerics.Vector2(w.X, w.Y), Cargo = new(w.Cargo), Life = w.Life, FromPlayer = w.FromPlayer, Fragment = w.Fragment });
         foreach (var c in save.Codex) sim.CodexUnlocked.Add(c); // RestoreSystem'in açtıkları da kalır
         sim.LastDock = save.LastDockSystem is int ls && save.LastDockStation is { } lst ? (ls, lst) : null;
         sim.Credits = save.Credits;
@@ -252,4 +252,4 @@ public static class SaveSystem
     }
 }
 
-public sealed record WreckSave(int System, float X, float Y, Dictionary<string, float> Cargo, float Life, bool FromPlayer);
+public sealed record WreckSave(int System, float X, float Y, Dictionary<string, float> Cargo, float Life, bool FromPlayer, bool Fragment = false);

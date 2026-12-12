@@ -31,6 +31,10 @@ public sealed class Simulation
     private readonly Dictionary<string, GoodDef> _goods = new();
     private Random _rng = new(1234);
     private Random _lootRng = new(4321);
+    internal Random FragmentRng = new(555);
+    /// <summary>Son kopan parçadan beri kazılan miktar (kayıtta tutulmaz).</summary>
+    public float MinedSinceFragment { get; set; }
+    public int FragmentsSpawned { get; set; }
     private int _lostSystem = -1;
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
@@ -145,6 +149,7 @@ public sealed class Simulation
         Economy = eco;
         Galaxy = galaxy;
         _rng = new Random(galaxy.Seed);
+        FragmentRng = new Random(galaxy.Seed + 555); MinedSinceFragment = 0; FragmentsSpawned = 0;
         _lootRng = new Random(galaxy.Seed ^ 0x5a17);
         NextWreckId = 1;
         _goods.Clear();

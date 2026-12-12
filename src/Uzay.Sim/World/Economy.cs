@@ -206,6 +206,35 @@ public static class Mining
         if (take <= 0) return; // ambar dolu
         best.Amount -= take;
         ship.AddCargo(best.Good, take);
+        if (ship.Id == sim.PlayerShipId) Fragments(sim, ship, best, take);
+    }
+
+    /// <summary>Her FragmentEvery birim kazıda bir zengin parça kopar (karar 365: kazı + parçacık + ambar kararı).
+    /// Parça kayanın yan tarafına savrulur; toplamak için yanından geçmek ve ambarda yer gerekir.</summary>
+    public const float FragmentEvery = 5f;
+    public const float FragmentAmount = 2f;
+    public const float FragmentLife = 45f;
+    public const float FragmentBonusChance = 0.3f;
+
+    private static void Fragments(Simulation sim, Ship ship, Asteroid rock, float take)
+    {
+        sim.MinedSinceFragment += take;
+        if (sim.MinedSinceFragment < FragmentEvery) return;
+        sim.MinedSinceFragment -= FragmentEvery;
+        var rng = sim.FragmentRng;
+        var toShip = ship.Position - rock.Position;
+        var dir = toShip.LengthSquared() > 0.01f ? Vector2.Normalize(toShip) : Vector2.UnitX;
+        // kayanın yan tarafına savrulur: toplamak için kısa bir manevra gerekir
+        float ang = MathF.Atan2(dir.Y, dir.X) + (rng.NextDouble() < 0.5 ? -1 : 1) * (1.3f + (float)rng.NextDouble() * 0.8f);
+        var pos = rock.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * (rock.Radius + 4f);
+        // cevherden kopan parça bazen kristal damarı taşır
+        string good = rock.Good == "iron_ore" && sim.Economy.Goods.Any(g => g.Id == "crystal") && rng.NextDouble() < FragmentBonusChance ? "crystal" : rock.Good;
+        sim.CurrentSystem.Wrecks.Add(new Wreck
+        {
+            Id = sim.NextWreckId++, Position = pos, Cargo = new Dictionary<string, float> { [good] = FragmentAmount },
+            Life = FragmentLife, Fragment = true,
+        });
+        sim.FragmentsSpawned++;
     }
 }
 
