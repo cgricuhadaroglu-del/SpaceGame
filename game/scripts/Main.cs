@@ -96,8 +96,9 @@ public partial class Main : Node2D
 
         _toast = new Label
         {
-            AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -400, OffsetRight = 400, OffsetTop = 24, OffsetBottom = 60,
-            HorizontalAlignment = HorizontalAlignment.Center,
+            // üst çubuğun ve yardım satırlarının altında; birden çok bildirim alt alta dizilir
+            AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -520, OffsetRight = 520, OffsetTop = 250, OffsetBottom = 285,
+            HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
         _toast.AddThemeColorOverride("font_color", new Color(0.75f, 1f, 0.8f));
         _toast.AddThemeColorOverride("font_outline_color", Colors.Black);
@@ -156,6 +157,8 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
             foreach (var (dx, dy, g) in new[] { (10f, -4f, "iron_ore"), (14f, 5f, "crystal"), (7f, 8f, "iron_ore") })
                 _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 950 + (int)dx, Position = frp.Position + new NVec(dx, dy), Cargo = new() { [g] = 2 }, Life = 40, Fragment = true });
+        if (OS.GetCmdlineUserArgs().Contains("--loss-demo") && Player is { } lp) // bulutta görsel kontrol
+        { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
         {
@@ -354,8 +357,16 @@ public partial class Main : Node2D
         if (what == NotificationWMCloseRequest) AutoSave();
     }
 
+    /// <summary>Kısa bildirim. Önceki bildirim hâlâ okunuyorsa üstüne yazmaz, altına ekler (en çok 3 satır).</summary>
     private void Toast(string text)
     {
+        if (_toastTime > 0.8 && _toast.Text.Length > 0 && _toast.Text != text)
+        {
+            var lines = _toast.Text.Split('\n').TakeLast(2).Append(text);
+            _toast.Text = string.Join("\n", lines);
+            _toastTime = Math.Max(_toastTime, 2.5) + 1.0;
+            return;
+        }
         _toast.Text = text;
         _toastTime = 3.0;
     }
@@ -493,6 +504,15 @@ public partial class Main : Node2D
             _sim.TutorialJustDone = -1;
             Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
             AudioDirector.Ui("ui_confirm");
+        }
+        if (_sim.LastLoss is { } loss)
+        {
+            string where = loss.StationId is { } lsid && _sim.FindStation(lsid) is { } lst ? WorldDecor.StationName(lst) : "?";
+            string head = loss.Rebuilt ? string.Format(Tr("TOAST_LOSS_REBUILT"), where, Tr(loss.LostNameKey), loss.Cost)
+                : string.Format(Tr("TOAST_LOSS_BASIC"), where);
+            Toast(head + (loss.CrewLost > 0 ? "  " + string.Format(Tr("TOAST_LOSS_CREW"), loss.CrewLost) : "")
+                + (loss.CargoInWreck > 0.05f ? "  " + string.Format(Tr("TOAST_LOSS_CARGO"), loss.CargoInWreck) : ""));
+            _sim.LastLoss = null;
         }
         if (_sim.LastScanResult is { } sr)
         {

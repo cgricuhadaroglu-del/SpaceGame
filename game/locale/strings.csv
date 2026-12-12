@@ -82,7 +82,7 @@ PART_MINING_LASER,Mining laser,Madencilik lazeri
 HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | G: fleet | slow down inside a gate: J jump | hold Z: scan","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | G: filo | kapının içinde yavaşla: J atla | Z basılı: tara"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
-HUD_RESPAWN,New ship at the nearest station in {0} s. Your cargo stays in the wreck: go back and fly over it.,{0} sn içinde en yakın istasyonda yeni gemi. Kargon enkazda kaldı: geri dönüp üstünden geç.
+HUD_RESPAWN,"Escape pod lands at the nearest\nfriendly station in {0} s.\nHalf the price rebuilds your ship;\nif you are short, a free basic ship.\nCargo stays in the wreck.","Kurtarma kapsülü {0} sn içinde\nen yakın dost istasyona iniyor.\nFiyatın yarısı gemini yeniden yapar;\nparan yetmezse bedava temel gemi.\nKargo enkazda kalır."
 HUD_SHIP_LOST,Ship lost. Cargo stays in the wreck; credits and stored parts are safe.,Gemi kaybedildi. Kargo enkazda kaldı; kredi ve depodaki parçalar duruyor.
 HUD_DOCK_PROMPT,Docked at {0}: T trade | B workshop,{0} istasyonuna kenetlendin: T ticaret | B atölye
 HUD_CARGO_FULL,Cargo hold is full: sell at a station,Ambar dolu: istasyonda sat
@@ -531,3 +531,7 @@ SERVICE_SURVEY_STATE,"{0} records, worth {1:0} ¢","{0} kayıt, değeri {1:0} ¢
 SERVICE_SURVEY_SELL,Sell,Sat
 CODEX_SITE_SCAN,System survey,Sistem taraması
 CODEX_SITE_SCAN_TEXT,"Hold still and let the sensors listen. Any ship can do it slowly; a survey scanner does it three times faster. A survey shows the lanes two gates out, sometimes a hidden cache, and the record sells at any station.","Dur ve algılayıcıları dinlet. Her gemi yavaşça yapabilir; tarama algılayıcısı üç kat hızlı yapar. Tarama iki kapı ötesine kadar yolları gösterir, bazen saklı bir zula bulur; kayıt her istasyonda satılır."
+TOAST_LOSS_REBUILT,"Pod landed at {0}. {1} rebuilt for {2:0} ¢.","Kapsül {0} istasyonuna indi. {1} {2:0} ¢ karşılığında yeniden yapıldı."
+TOAST_LOSS_BASIC,"Pod landed at {0}. You got a free basic ship.","Kapsül {0} istasyonuna indi. Bedava temel gemi verildi."
+TOAST_LOSS_CREW,{0} crew did not make it to the pod.,{0} tayfa kapsüle yetişemedi.
+TOAST_LOSS_CARGO,{0:0.#} cargo is in the wreck.,{0:0.#} kargo enkazda.

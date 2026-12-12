@@ -36,6 +36,12 @@ public sealed class Simulation
     public float MinedSinceFragment { get; set; }
     public int FragmentsSpawned { get; set; }
     private int _lostSystem = -1;
+    private ShipDesign? _lostDesign;
+    private int _lostCrew;
+    private float _lostCargo;
+    /// <summary>Son gemi kaybının raporu (yeni gemi verildiğinde dolar; arayüz gösterince null'lar).</summary>
+    public World.LossReport? LastLoss { get; set; }
+    public int ShipsLost { get; set; }
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
     public List<ShipDesign> ShipyardDesigns { get; } = new();
@@ -161,7 +167,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; ShipsLost = 0; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -338,21 +344,19 @@ public sealed class Simulation
         _respawnTimer -= dt;
         if (_respawnTimer > 0 || BasicDesign is null) return;
         _respawnTimer = -1;
-        // kurtarma kapsülü (karar 328): bu sistemde en yakın istasyon; sistemde istasyon yoksa
-        // son kenetlenilen istasyon, o da yoksa başlangıç sisteminin ilk istasyonu
-        Station? st = NearestStation(_lostAt);
-        int sysId = CurrentSystem.Id;
-        if (st is not null) { }
-        else if (LastDock is { } ld && FindStationInSystem(ld.System, ld.Station) is { } s1) { st = s1; sysId = ld.System; }
-        else if (Galaxy[Galaxy.StartSystem].Stations.FirstOrDefault() is { } s2) { st = s2; sysId = Galaxy.StartSystem; }
+        // kurtarma kapsülü (karar 328/465): en yakın dost istasyon; yenileme bedeli yetmezse bedava temel gemi
+        var (sysId, st) = World.ShipLoss.Destination(this, _lostAt);
         if (sysId != CurrentSystem.Id)
         {
             _ships.RemoveAll(s => s.Ai != AiKind.Wingman);
             _projectiles.Clear();
             SetCurrentSystem(sysId);
         }
-        var ship = Spawn(BasicDesign, st?.Position ?? Vector2.Zero, 0, 0);
+        var (design, rebuilt, cost) = World.ShipLoss.Replacement(this, _lostDesign);
+        var ship = Spawn(design, st?.Position ?? Vector2.Zero, 0, 0);
         PlayerShipId = ship.Id;
+        LastLoss = new World.LossReport(_lostDesign?.Blueprint.NameKey ?? "", rebuilt, cost, _lostCrew, _lostCargo, st?.Id, sysId);
+        _lostDesign = null;
         if (sysId != _lostSystem) World.Fleet.Regroup(this, ship.Position, 0);
     }
 
@@ -445,6 +449,10 @@ public sealed class Simulation
                 _respawnTimer = Economy.RespawnDelay;
                 _lostAt = s.Position;
                 _lostSystem = CurrentSystem.Id;
+                _lostDesign = s.Design;
+                _lostCargo = s.CargoUsed;
+                _lostCrew = World.ShipLoss.OnLost(this);
+                ShipsLost++;
             }
             else if (s.Ai == AiKind.Nest)
             {
