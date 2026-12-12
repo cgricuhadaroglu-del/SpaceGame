@@ -53,6 +53,7 @@ public partial class TipCard : CanvasLayer
         Settings.Save();
         _text.Text = TranslationServer.Translate("TIP_" + id.ToUpperInvariant());
         _panel.Visible = true;
+        UiFx.In(_panel);
         _life = 14f;
     }
 }

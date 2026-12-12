@@ -99,6 +99,7 @@ public partial class CodexScreen : CanvasLayer
         BuildCards();
         Rebuild();
         _root.Visible = true;
+        UiFx.In(_root);
     }
 
     public void Close()

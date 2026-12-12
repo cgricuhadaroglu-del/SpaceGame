@@ -126,6 +126,7 @@ public partial class FleetPanel : CanvasLayer
         if (IsOpen) { Close(); return; }
         _sim = sim;
         _panel.Visible = true;
+        UiFx.In(_panel);
         Refresh();
     }
 

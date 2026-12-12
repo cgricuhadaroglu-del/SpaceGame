@@ -101,6 +101,7 @@ public partial class TradePanel : CanvasLayer
         _station = st;
         _status.Text = "";
         _panel.Visible = true;
+        UiFx.In(_panel);
         Refresh();
     }
 

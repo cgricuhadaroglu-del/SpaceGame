@@ -159,6 +159,8 @@ public partial class Main : Node2D
                 _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 950 + (int)dx, Position = frp.Position + new NVec(dx, dy), Cargo = new() { [g] = 2 }, Life = 40, Fragment = true });
         if (OS.GetCmdlineUserArgs().Contains("--loss-demo") && Player is { } lp) // bulutta görsel kontrol
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
+            _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
         {
@@ -476,6 +478,7 @@ public partial class Main : Node2D
         var gateHere = Player is not null ? _sim.PlayerGate() : null;
         _decor.HighlightGate = gateHere?.Id;
         _decor.PlayerPos = Player?.Position;
+        _decor.ZoomTier = _camera.ZoomIndex;
         _background.StarTint = StarColor().Lerp(Colors.White, 0.55f);
         // kenetlenince otomatik kayıt (karar 394'ün dilim hali)
         if (docked is not null && !_wasDocked) { AutoSave(); if (!_autopilot) Toast(Tr("TOAST_AUTOSAVED")); }

@@ -250,6 +250,7 @@ public partial class PauseMenu : CanvasLayer
         _loadButton.Disabled = SaveService.Latest() is null;
         ShowSettings(false);
         _panel.Visible = true;
+        UiFx.In(_panel);
     }
 
     public void Close() => _panel.Visible = false;

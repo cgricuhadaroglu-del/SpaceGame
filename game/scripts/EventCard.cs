@@ -62,6 +62,7 @@ public partial class EventCard : CanvasLayer
         _text.Text = string.Format(TranslationServer.Translate("EVENT_" + id + "_TEXT"), e.System, good, station, e.Amount);
         _icon.Texture = ShipArt.Icon(Icon(e));
         _panel.Visible = true;
+        UiFx.In(_panel);
         _life = Life;
         AudioDirector.Ui("alert");
     }

@@ -25,6 +25,8 @@ public partial class WorldDecor : Node2D
     public string? HighlightGate { get; set; }
     /// <summary>Oyuncu gemisinin konumu (kapı aktif/pasif durumu için).</summary>
     public System.Numerics.Vector2? PlayerPos { get; set; }
+    /// <summary>Kamera yakınlık kademesi (0 yakın … 3 taktik). Etiketler kademeye göre seçilir (karar 452).</summary>
+    public int ZoomTier { get; set; } = 1;
 
     public override void _Ready() => _font = ThemeDB.FallbackFont;
 
@@ -98,6 +100,55 @@ public partial class WorldDecor : Node2D
 
         foreach (var st in _sim.Stations) DrawStation(st);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
+        DrawTierLabels();
+    }
+
+    /// <summary>
+    /// Yakınlığa göre etiket (karar 452): istasyon ve kapı adları her kademede; ortadan itibaren maden alanlarının
+    /// malları; uzak/taktik kademede yıldızın üstünde sistem adı. Yazı ekranda hep aynı boyda kalır.
+    /// </summary>
+    private void DrawTierLabels()
+    {
+        if (_sim is null) return;
+        if (ZoomTier >= 1)
+        {
+            // maden alanları: yakın kayaları kümele, kümedeki malları say
+            var clusters = new List<(Vector2 Sum, int N, List<string> Goods)>();
+            foreach (var a in _sim.Asteroids)
+            {
+                if (a.Amount <= 0) continue;
+                var p = Units.ToPixels(a.Position);
+                int idx = clusters.FindIndex(c => (c.Sum / c.N).DistanceTo(p) < 70 * U);
+                if (idx < 0) clusters.Add((p, 1, new List<string> { a.Good }));
+                else
+                {
+                    var c = clusters[idx];
+                    if (!c.Goods.Contains(a.Good)) c.Goods.Add(a.Good);
+                    clusters[idx] = (c.Sum + p, c.N + 1, c.Goods);
+                }
+            }
+            foreach (var c in clusters.Where(c => c.N >= 2))
+                WorldLabel(c.Sum / c.N, string.Join(" + ", c.Goods.Select(g => Tr("GOOD_" + g.ToUpperInvariant()))),
+                    c.Goods.Count == 1 ? GoodColor(c.Goods[0]).Lightened(0.35f) : new Color(0.9f, 0.85f, 0.75f), 18);
+        }
+        if (ZoomTier >= 2)
+        {
+            var sys = _sim.CurrentSystem;
+            WorldLabel(Units.ToPixels(sys.StarPosition) + new Vector2(0, -16 * U), sys.Name, new Color(1f, 0.88f, 0.6f), 26);
+        }
+    }
+
+    /// <summary>Ekranda sabit boyda kalan dünya etiketi: kamera yakınlığına göre ters ölçeklenir.</summary>
+    private void WorldLabel(Vector2 anchor, string text, Color col, int size = 22)
+    {
+        float z = GetViewport().GetCamera2D()?.Zoom.X ?? 1f;
+        float s = Mathf.Clamp(1f / Mathf.Max(z, 0.05f), 0.6f, 4f);
+        var sz = _font.GetStringSize(text, HorizontalAlignment.Left, -1, size);
+        DrawSetTransform(anchor, 0, new Vector2(s, s));
+        var pos = new Vector2(-sz.X / 2, 0);
+        DrawStringOutline(_font, pos, text, HorizontalAlignment.Left, -1, size, 6, Colors.Black);
+        DrawString(_font, pos, text, HorizontalAlignment.Left, -1, size, col);
+        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 
     /// <summary>Gaz bulutu (GDD MVP: 1 gaz bulutu): üst üste binen yarı saydam yuvarlaklar, yavaş nefes alır.</summary>
@@ -198,11 +249,7 @@ public partial class WorldDecor : Node2D
             DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
         }
 
-        string name = StationName(st);
-        var size = _font.GetStringSize(name, HorizontalAlignment.Left, -1, 22);
-        var pos = c + new Vector2(-size.X / 2, -r - 12);
-        DrawStringOutline(_font, pos, name, HorizontalAlignment.Left, -1, 22, 6, Colors.Black);
-        DrawString(_font, pos, name, HorizontalAlignment.Left, -1, 22, hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
+        WorldLabel(c + new Vector2(0, -r - 12), StationName(st), hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
     }
 
     /// <summary>Çizim türü: arketip (galaksi istasyonları) ya da başlangıç istasyonları için kimlikten.</summary>
@@ -312,9 +359,6 @@ public partial class WorldDecor : Node2D
         }
 
         string label = "→ " + (dest.Visited ? dest.Name : "?");
-        var size = _font.GetStringSize(label, HorizontalAlignment.Left, -1, 22);
-        var pos = c + new Vector2(-size.X / 2, -r * 1.6f - 10);
-        DrawStringOutline(_font, pos, label, HorizontalAlignment.Left, -1, 22, 6, Colors.Black);
-        DrawString(_font, pos, label, HorizontalAlignment.Left, -1, 22, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.92f, 0.8f));
+        WorldLabel(c + new Vector2(0, -r * 1.6f - 10), label, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.92f, 0.8f));
     }
 }
