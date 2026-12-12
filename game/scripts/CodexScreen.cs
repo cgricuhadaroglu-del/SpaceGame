@@ -131,6 +131,7 @@ public partial class CodexScreen : CanvasLayer
         foreach (var sp in g.Species)
             _cards.Add(new Card("species:" + sp.Id, "species", Tr(sp.NameKey), Tr($"CODEX_SPECIES_{sp.Id.ToUpperInvariant()}_TEXT"),
                 () => sp.Id == "orun" ? ShipArt.World("stations", "station_alien")?.Lit.DiffuseTexture : ShipArt.Icon("goods_void_shard"), new Color(sp.Color)));
+        _cards.Add(Site("scan", () => ShipArt.Part("scanner")?.Lit.DiffuseTexture));
         _cards.Add(Site("rare", () => ShipArt.Icon("goods_void_shard")));
         _cards.Add(Site("gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
         _cards.Add(Site("nest", () => ShipArt.Hull("hull_nest", "korsan")?.Lit.DiffuseTexture));

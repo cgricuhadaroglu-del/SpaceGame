@@ -598,7 +598,24 @@ def part_armor_reactive(st):
     damage(d, 33, [(4, 4, C - 8, C - 8)], holes=0)
     return d
 
+def part_scanner(st):
+    W, H = C, C
+    d = Doc(W, H)
+    base = plate_d(2, 2, C - 4, C - 4, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    rivets(d, [(6, 6), (C - 6, 6), (6, C - 6), (C - 6, C - 6)])
+    # çanak anten + tarama yayı
+    d.add(circ(16, 16, 10, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2))
+    d.add(path('M8,16 A8,8 0 0 1 24,16', 'none', sw=1.6))
+    d.add(line(16, 16, 23, 9, P['metal_d'], 2))
+    d.add(circ(23, 9, 2.4, '#7ae0c8', sw=1.2))
+    d.emit.append(circ(23, 9, 2, '#e8fff8', sw=0)); d.emit.append(circ(23, 9, 7, d.glow('#5ad8b8', .8), sw=0))
+    d.emit.append(path('M10,12 A9,9 0 0 1 20,8', 'none', sw=1.4, stroke='#9af0d8', extra='opacity="0.7"'))
+    damage(d, 91, [(4, 4, C - 8, C - 8)], holes=0)
+    return d
+
 PARTS = {
+    'scanner': part_scanner,
     'armor_plate': lambda st: part_armor(st, 1),
     'armor_plate_wide': lambda st: part_armor(st, 2),
     'bridge': part_bridge, 'cannon': part_cannon, 'laser': part_laser, 'mining_laser': part_mining_laser,

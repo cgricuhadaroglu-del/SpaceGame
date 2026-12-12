@@ -269,6 +269,16 @@ public partial class TradePanel : CanvasLayer
             }
             _services.AddChild(new HSeparator());
         }
+        // tarama verisi (karar 364)
+        if (_sim.SurveyData > 0)
+        {
+            _services.AddChild(Header(Tr("SERVICE_SURVEY")));
+            var srow = new HBoxContainer();
+            srow.AddChild(new Label { Text = string.Format(Tr("SERVICE_SURVEY_STATE"), _sim.SurveyData, _sim.SurveyData * Scanning.DataPrice), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            srow.AddChild(Small(Tr("SERVICE_SURVEY_SELL"), () => Do((s, st) => Scanning.SellData(_sim, s)), true));
+            _services.AddChild(srow);
+            _services.AddChild(new HSeparator());
+        }
         // onarım
         _services.AddChild(Header(Tr("SERVICE_REPAIR")));
         float cost = Repair.Cost(ship);

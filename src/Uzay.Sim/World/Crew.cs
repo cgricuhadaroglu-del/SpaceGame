@@ -22,7 +22,7 @@ public static class Crew
     public static int Needed(PartDef p) => p.Category switch
     {
         PartCategory.Bridge or PartCategory.Weapon or PartCategory.Turret or PartCategory.Engine
-            or PartCategory.Reactor or PartCategory.Shield or PartCategory.MiningLaser => 1,
+            or PartCategory.Reactor or PartCategory.Shield or PartCategory.MiningLaser or PartCategory.Scanner => 1,
         _ => 0,
     };
 

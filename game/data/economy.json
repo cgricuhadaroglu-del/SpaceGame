@@ -105,7 +105,8 @@
         "engine_small",
         "mining_laser",
         "cargo_bay",
-        "armor_plate"
+        "armor_plate",
+        "scanner"
       ]
     },
     {

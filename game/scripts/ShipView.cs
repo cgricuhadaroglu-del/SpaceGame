@@ -208,6 +208,7 @@ public partial class ShipView : Node2D
         PartCategory.Cargo => new Color(0.6f, 0.45f, 0.3f),
         PartCategory.MiningLaser => new Color(0.65f, 0.4f, 0.9f),
         PartCategory.Bridge => new Color(0.35f, 0.55f, 1f),
+        PartCategory.Scanner => new Color(0.35f, 0.85f, 0.72f),
         _ => Colors.Magenta,
     };
 }

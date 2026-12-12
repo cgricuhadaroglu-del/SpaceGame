@@ -19,6 +19,8 @@ public enum PartCategory
     Cargo,
     MiningLaser,
     Bridge,
+    /// <summary>Tarayıcı (karar 364): sistem taraması.</summary>
+    Scanner,
 }
 
 /// <summary>

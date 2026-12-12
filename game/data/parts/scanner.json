@@ -1,0 +1,13 @@
+{
+  "id": "scanner",
+  "category": "scanner",
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 12,
+  "powerDraw": 1,
+  "tags": [
+    "sensor"
+  ],
+  "price": 300
+}

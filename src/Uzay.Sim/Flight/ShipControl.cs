@@ -21,6 +21,8 @@ public struct ShipControl
     public Vector2? AimPoint;
     /// <summary>Madencilik lazeri açık.</summary>
     public bool Mine;
+    /// <summary>Tarama tuşu basılı (karar 364).</summary>
+    public bool Scan;
     /// <summary>Elle seçilen hedef (karar 347). null = otomatik en yakın düşman.</summary>
     public int? TargetId;
 }

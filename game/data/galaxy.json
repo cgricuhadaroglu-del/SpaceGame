@@ -388,7 +388,8 @@
         "laser",
         "engine_medium",
         "cargo_bay",
-        "bridge"
+        "bridge",
+        "scanner"
       ],
       "recipes": []
     },
@@ -448,7 +449,8 @@
         "mining_laser",
         "armor_plate",
         "turret",
-        "flak_cannon"
+        "flak_cannon",
+        "scanner"
       ]
     },
     {

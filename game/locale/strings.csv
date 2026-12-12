@@ -79,7 +79,7 @@ PART_ARMOR_PLATE,Armor plate,Zırh plakası
 PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
 PART_CARGO_BAY,Cargo bay,Kargo bölmesi
 PART_MINING_LASER,Mining laser,Madencilik lazeri
-HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | G: fleet | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | G: filo | kapının içinde yavaşla: J atla"
+HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | G: fleet | slow down inside a gate: J jump | hold Z: scan","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | G: filo | kapının içinde yavaşla: J atla | Z basılı: tara"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
 HUD_RESPAWN,New ship at the nearest station in {0} s. Your cargo stays in the wreck: go back and fly over it.,{0} sn içinde en yakın istasyonda yeni gemi. Kargon enkazda kaldı: geri dönüp üstünden geç.
@@ -518,3 +518,16 @@ EVENT_CONTACT_TITLE,First contact,İlk temas
 EVENT_CONTACT_TEXT,"A shell-like ship glides up and hails you in chimes. The Orun have a post in {0} and want {1}. They seem friendly.","Kabuk gibi bir gemi süzülerek yaklaşıyor ve çan sesleriyle selam veriyor. Orunların {0} sisteminde bir durağı var ve {1} istiyorlar. Dost görünüyorlar."
 EVENT_ASH_TITLE,Grey dust,Gri toz
 EVENT_ASH_TEXT,"Since the {1} came aboard, the crew hears whispers in the comms. Grey dust settles on the hull. Morale -{3:0}.","{1} gemiye gireli tayfa telsizde fısıltılar duyuyor. Gövdeye gri toz çöküyor. Moral -{3:0}."
+CAT_SCANNER,Scanners,Tarayıcılar
+PART_SCANNER,Survey scanner,Tarama algılayıcısı
+KEY_SCAN,Scan system (hold),Sistemi tara (basılı tut)
+HUD_SCANNING,Scanning: {0:0}%,Taranıyor: %{0:0}
+HUD_SCAN_HINT,Not scanned: slow down and hold {0},Taranmadı: yavaşla ve {0} basılı tut
+HUD_SURVEY_DATA,Survey data: {0},Tarama verisi: {0}
+TOAST_SURVEY,"{0} scanned. {1} nearby systems added to the map.","{0} tarandı. Haritaya {1} yakın sistem eklendi."
+TOAST_SURVEY_CACHE,A hidden cargo cache is marked near the star.,Yıldızın yakınında saklı bir kargo zulası işaretlendi.
+SERVICE_SURVEY,Survey data,Tarama verisi
+SERVICE_SURVEY_STATE,"{0} records, worth {1:0} ¢","{0} kayıt, değeri {1:0} ¢"
+SERVICE_SURVEY_SELL,Sell,Sat
+CODEX_SITE_SCAN,System survey,Sistem taraması
+CODEX_SITE_SCAN_TEXT,"Hold still and let the sensors listen. Any ship can do it slowly; a survey scanner does it three times faster. A survey shows the lanes two gates out, sometimes a hidden cache, and the record sells at any station.","Dur ve algılayıcıları dinlet. Her gemi yavaşça yapabilir; tarama algılayıcısı üç kat hızlı yapar. Tarama iki kapı ötesine kadar yolları gösterir, bazen saklı bir zula bulur; kayıt her istasyonda satılır."

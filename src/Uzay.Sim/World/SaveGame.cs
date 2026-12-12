@@ -28,6 +28,8 @@ public sealed record SaveGame
     public float EventTimer { get; init; } = -1;
     public int GoodsSold { get; init; }
     public bool ContactMade { get; init; }
+    public int SurveyData { get; init; }
+    public List<int> Scanned { get; init; } = new();
     public bool SignalHeard { get; init; }
     public bool AshSeen { get; init; }
     public int TutorialStep { get; init; } = -1;
@@ -113,7 +115,7 @@ public static class SaveSystem
             DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
             NestsDestroyed = sim.NestsDestroyed,
             Reputation = new Dictionary<string, float>(sim.Reputation),
-            Wanted = new Dictionary<string, float>(sim.Wanted), EventTimer = sim.EventTimer, GoodsSold = sim.GoodsSold, ContactMade = sim.ContactMade, SignalHeard = sim.SignalHeard, AshSeen = sim.AshSeen, TutorialStep = sim.TutorialStep, TutorialBase = sim.TutorialBase, TutorialBaseSystem = sim.TutorialBaseSystem, CrackdownTimer = sim.CrackdownTimer, EventLog = sim.EventLog.ToList(), Relations = new Dictionary<string, float>(sim.Relations),
+            Wanted = new Dictionary<string, float>(sim.Wanted), EventTimer = sim.EventTimer, GoodsSold = sim.GoodsSold, ContactMade = sim.ContactMade, SurveyData = sim.SurveyData, Scanned = sim.Galaxy.Systems.Where(x => x.Scanned).Select(x => x.Id).ToList(), SignalHeard = sim.SignalHeard, AshSeen = sim.AshSeen, TutorialStep = sim.TutorialStep, TutorialBase = sim.TutorialBase, TutorialBaseSystem = sim.TutorialBaseSystem, CrackdownTimer = sim.CrackdownTimer, EventLog = sim.EventLog.ToList(), Relations = new Dictionary<string, float>(sim.Relations),
             Contracts = sim.Contracts.ToList(),
             ContractSerial = sim.ContractSerial,
             ContractsCompleted = sim.ContractsCompleted,
@@ -167,6 +169,8 @@ public static class SaveSystem
         foreach (var (k, v) in save.Reputation) sim.Reputation[k] = v;
         sim.Wanted.Clear();
         sim.GoodsSold = save.GoodsSold; sim.ContactMade = save.ContactMade; sim.SignalHeard = save.SignalHeard; sim.AshSeen = save.AshSeen; sim.TutorialStep = save.TutorialStep; sim.TutorialBase = save.TutorialBase; sim.TutorialBaseSystem = save.TutorialBaseSystem;
+        sim.SurveyData = save.SurveyData;
+        foreach (var sys in sim.Galaxy.Systems) sys.Scanned = save.Scanned.Contains(sys.Id);
         sim.NewEvent = null; sim.LastScan = null; // yüklerken sisteme giriş olayları yeniden çıkmasın
         sim.EventTimer = save.EventTimer; sim.CrackdownTimer = save.CrackdownTimer;
         sim.EventLog.Clear(); sim.EventLog.AddRange(save.EventLog);

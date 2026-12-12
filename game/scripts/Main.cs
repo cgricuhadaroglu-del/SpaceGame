@@ -153,6 +153,7 @@ public partial class Main : Node2D
         StartOrResume();
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
             Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--prize-demo") && Player is { } pp && _sim.PirateDesign is { } pd)
         {
             // bulutta görsel kontrol: oyuncunun yanında etkisiz korsan
@@ -490,6 +491,12 @@ public partial class Main : Node2D
             Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
             AudioDirector.Ui("ui_confirm");
         }
+        if (_sim.LastScanResult is { } sr)
+        {
+            Toast(string.Format(Tr("TOAST_SURVEY"), sr.System, sr.Revealed) + (sr.CacheFound ? "  " + Tr("TOAST_SURVEY_CACHE") : ""));
+            AudioDirector.Ui("ui_confirm");
+            _sim.LastScanResult = null;
+        }
         if (_sim.NewEvent is { } newEv)
         {
             _eventCard.Show(newEv);
@@ -524,6 +531,7 @@ public partial class Main : Node2D
         player.Control.AimPoint = Units.ToWorld(mouse);
         // Varsayım: madencilik F basılı tutulurken (en yakın taşa kendiliğinden kilitlenir)
         player.Control.Mine = Keybinds.Held("mine");
+        player.Control.Scan = Keybinds.Held("scan");
     }
 
     // ------------------------------------------------------------------ istasyon / atölye
@@ -930,6 +938,10 @@ public partial class Main : Node2D
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +
             (Uzay.Sim.World.Prize.Nearby(_sim, player) is { } prz
                 ? string.Format(Tr("HUD_PRIZE"), Keybinds.Label("capture"), Keybinds.Label("scrap"), Uzay.Sim.World.Prize.ScrapValue(prz), prz.DisabledTimer) + "\n" : "") +
+            (_sim.ScanProgress > 0
+                ? string.Format(Tr("HUD_SCANNING"), _sim.ScanProgress / Uzay.Sim.World.Scanning.TimeFor(player) * 100) + "\n"
+                : !_sim.CurrentSystem.Scanned ? string.Format(Tr("HUD_SCAN_HINT"), Keybinds.Label("scan")) + "\n" : "") +
+            (_sim.SurveyData > 0 ? string.Format(Tr("HUD_SURVEY_DATA"), _sim.SurveyData) + "\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +
