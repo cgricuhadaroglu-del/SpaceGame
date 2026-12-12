@@ -28,6 +28,12 @@ public partial class ShipView : Node2D
     public bool IsWingman { get; set; }
     /// <summary>Düşman (karar 239): halka rengi + şekil ipucu; renk körü kipinde turuncu, yüksek kontrastta kalın.</summary>
     public bool IsHostile { get; set; }
+    /// <summary>Oyuncu boyası (karar 370): gövdeyi bu renge çalar, oyuncu halkası da bu renkte olur.</summary>
+    public Color? Paint { get; set; }
+    /// <summary>Amblem biçimi (0-7), -1 yok.</summary>
+    public int Emblem { get; set; } = -1;
+    /// <summary>Geminin altında görünen ad (karar 309).</summary>
+    public string? NameLabel { get; set; }
 
     public override void _Ready()
     {
@@ -75,7 +81,7 @@ public partial class ShipView : Node2D
         if (IsPlayer)
         {
             float r = Mathf.Max(hull.Width, hull.Height) * U * 0.62f;
-            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.3f, 0.85f, 1f, 0.35f), 2f, true);
+            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, Paint is { } pc ? new Color(pc.Lightened(0.2f), 0.6f) : new Color(0.3f, 0.85f, 1f, 0.35f), 2.5f, true);
         }
 
         int mode = Settings.AccessMode;
@@ -109,7 +115,7 @@ public partial class ShipView : Node2D
         var hullArt = ShipArt.Hull(hull.Id, Ship.Style);
         if (hullArt is not null)
         {
-            DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false);
+            DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false, Paint is { } paint ? Colors.White.Lerp(paint, 0.45f) : Colors.White);
         }
         else
         {
@@ -159,6 +165,7 @@ public partial class ShipView : Node2D
         }
 
         if (ShowDebug) DrawDebug();
+        DrawLivery(design);
     }
 
     /// <summary>Parça dokusunu döndürmesiyle birlikte çizer (doku döndürülmemiş haliyle çizilmiştir).</summary>
@@ -195,6 +202,64 @@ public partial class ShipView : Node2D
         if (Ship.Control.TargetAngle is float t)
             DrawLine(Vector2.Zero, Vector2.FromAngle(t - Rotation) * 90f, new Color(1f, 0.9f, 0.2f, 0.8f), 2f);
         DrawLine(Vector2.Zero, Vector2.Right * 70f, new Color(1f, 1f, 1f, 0.5f), 1f);
+    }
+
+    /// <summary>Amblem (gövdenin üst kenarında, gemiyle döner) ve ad etiketi (dönmez, ekranda sabit boy).</summary>
+    private void DrawLivery(Uzay.Sim.Ships.ShipDesign design)
+    {
+        if (Emblem >= 0)
+        {
+            var hr = HullRect(design);
+            var c = new Vector2(hr.Position.X + hr.Size.X * 0.35f, hr.Position.Y + U * 0.75f);
+            DrawEmblem(this, c, U * 0.55f, Emblem, Paint ?? new Color(0.95f, 0.9f, 0.8f));
+        }
+        if (!string.IsNullOrEmpty(NameLabel))
+        {
+            float z = GetViewport().GetCamera2D()?.Zoom.X ?? 1f;
+            float s = Mathf.Clamp(1f / Mathf.Max(z, 0.05f), 0.6f, 4f);
+            float r = Mathf.Max(design.Hull.Width, design.Hull.Height) * U * 0.62f;
+            var font = ThemeDB.FallbackFont;
+            var size = font.GetStringSize(NameLabel, HorizontalAlignment.Left, -1, 20);
+            DrawSetTransform(Vector2.Zero, -Rotation, new Vector2(s, s));
+            var pos = new Vector2(-size.X / 2, r / s + 18);
+            DrawStringOutline(font, pos, NameLabel, HorizontalAlignment.Left, -1, 20, 5, Colors.Black);
+            DrawString(font, pos, NameLabel, HorizontalAlignment.Left, -1, 20, Paint is { } pc ? pc.Lightened(0.35f) : new Color(0.6f, 0.9f, 1f));
+            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        }
+    }
+
+    /// <summary>8 basit amblem biçimi (karar 370): yıldız, halka, şerit, üçgen, elmas, haç, hilal, kanat.</summary>
+    public static void DrawEmblem(CanvasItem ci, Vector2 c, float r, int kind, Color col)
+    {
+        var ink = new Color(0.08f, 0.07f, 0.08f);
+        Vector2[] Poly(int n, float rot, float k = 1f) { var p = new Vector2[n]; for (int i = 0; i < n; i++) p[i] = c + Vector2.FromAngle(rot + i * Mathf.Tau / n) * r * k; return p; }
+        void Fill(Vector2[] p) { ci.DrawColoredPolygon(p, col); var cl = new Vector2[p.Length + 1]; p.CopyTo(cl, 0); cl[^1] = p[0]; ci.DrawPolyline(cl, ink, 1.5f, true); }
+        switch (kind)
+        {
+            case 0: // yıldız
+                var st = new Vector2[10];
+                for (int i = 0; i < 10; i++) st[i] = c + Vector2.FromAngle(-Mathf.Pi / 2 + i * Mathf.Pi / 5) * r * (i % 2 == 0 ? 1f : 0.45f);
+                Fill(st); break;
+            case 1: // halka
+                ci.DrawArc(c, r * 0.75f, 0, Mathf.Tau, 24, ink, r * 0.55f, true);
+                ci.DrawArc(c, r * 0.75f, 0, Mathf.Tau, 24, col, r * 0.35f, true); break;
+            case 2: // şerit (çift ok)
+                Fill(new[] { c + new Vector2(-r, -r * 0.2f), c + new Vector2(0, -r), c + new Vector2(r, -r * 0.2f), c + new Vector2(r, r * 0.3f), c + new Vector2(0, -r * 0.5f), c + new Vector2(-r, r * 0.3f) });
+                break;
+            case 3: Fill(Poly(3, -Mathf.Pi / 2)); break; // üçgen
+            case 4: Fill(Poly(4, 0)); break; // elmas
+            case 5: // haç
+                Fill(new[] { c + new Vector2(-r * 0.3f, -r), c + new Vector2(r * 0.3f, -r), c + new Vector2(r * 0.3f, -r * 0.3f), c + new Vector2(r, -r * 0.3f), c + new Vector2(r, r * 0.3f), c + new Vector2(r * 0.3f, r * 0.3f), c + new Vector2(r * 0.3f, r), c + new Vector2(-r * 0.3f, r), c + new Vector2(-r * 0.3f, r * 0.3f), c + new Vector2(-r, r * 0.3f), c + new Vector2(-r, -r * 0.3f), c + new Vector2(-r * 0.3f, -r * 0.3f) });
+                break;
+            case 6: // hilal: dış yay sola, iç yay sağa kaymış
+                var cr = new System.Collections.Generic.List<Vector2>();
+                for (int i = 0; i <= 12; i++) cr.Add(c + Vector2.FromAngle(Mathf.Lerp(0.8f, Mathf.Tau - 0.8f, i / 12f)) * r);
+                for (int i = 12; i >= 0; i--) cr.Add(c + new Vector2(r * 0.4f, 0) + Vector2.FromAngle(Mathf.Lerp(1.15f, Mathf.Tau - 1.15f, i / 12f)) * r * 0.72f);
+                Fill(cr.ToArray()); break;
+            default: // kanat
+                Fill(new[] { c + new Vector2(0, -r * 0.3f), c + new Vector2(r, -r * 0.7f), c + new Vector2(r * 0.7f, r * 0.2f), c + new Vector2(0, r * 0.6f), c + new Vector2(-r * 0.7f, r * 0.2f), c + new Vector2(-r, -r * 0.7f) });
+                break;
+        }
     }
 
     public static Color ColorOf(PartCategory c) => c switch

@@ -342,6 +342,70 @@ public partial class TradePanel : CanvasLayer
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         });
         _services.AddChild(new Label { Text = Tr("SERVICE_REP_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        _services.AddChild(new HSeparator());
+        AddLiverySection();
+    }
+
+    /// <summary>Gemi adı, boya ve amblem (karar 370). Ücretsiz, anında uygulanır.</summary>
+    private void AddLiverySection()
+    {
+        var lv = _sim.Livery;
+        _services.AddChild(Header(Tr("SERVICE_LIVERY")));
+        var nameRow = new HBoxContainer();
+        nameRow.AddChild(new Label { Text = Tr("LIVERY_NAME") });
+        var nameEdit = new LineEdit { Text = lv.Name, MaxLength = Livery.MaxName, PlaceholderText = Tr("LIVERY_NAME_HINT"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        void ApplyName() { if (nameEdit.Text != _sim.Livery.Name) Do((s, st) => Livery.Set(_sim, s, nameEdit.Text, _sim.Livery.Paint, _sim.Livery.Emblem)); }
+        nameEdit.TextSubmitted += _ => ApplyName();
+        nameEdit.FocusExited += ApplyName;
+        nameRow.AddChild(nameEdit);
+        _services.AddChild(nameRow);
+
+        var paintRow = new HBoxContainer();
+        paintRow.AddChild(new Label { Text = Tr("LIVERY_PAINT"), CustomMinimumSize = new Vector2(90, 0) });
+        for (int i = -1; i < Livery.Palette.Length; i++)
+        {
+            int idx = i;
+            var sw = new Swatch { Fill = i < 0 ? null : new Color(Livery.Palette[i]), Selected = lv.Paint == i, CustomMinimumSize = new Vector2(30, 30), TooltipText = i < 0 ? Tr("LIVERY_NONE") : "" };
+            sw.Pressed += () => Do((s, st) => Livery.Set(_sim, s, _sim.Livery.Name, idx, _sim.Livery.Emblem));
+            paintRow.AddChild(sw);
+        }
+        _services.AddChild(paintRow);
+
+        var emblemRow = new HBoxContainer();
+        emblemRow.AddChild(new Label { Text = Tr("LIVERY_EMBLEM"), CustomMinimumSize = new Vector2(90, 0) });
+        var ec = Livery.PaintHex(_sim) is { } ph ? new Color(ph) : new Color(0.95f, 0.9f, 0.8f);
+        for (int i = -1; i < Livery.EmblemCount; i++)
+        {
+            int idx = i;
+            var sw = new Swatch { Emblem = i, EmblemColor = ec, Selected = lv.Emblem == i, CustomMinimumSize = new Vector2(30, 30), TooltipText = i < 0 ? Tr("LIVERY_NONE") : "" };
+            sw.Pressed += () => Do((s, st) => Livery.Set(_sim, s, _sim.Livery.Name, _sim.Livery.Paint, idx));
+            emblemRow.AddChild(sw);
+        }
+        _services.AddChild(emblemRow);
+        _services.AddChild(new Label { Text = Tr("LIVERY_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+    }
+
+    /// <summary>Boya/amblem seçme kutusu: renk karesi ya da amblem çizimi; seçiliyse kalın çerçeve.</summary>
+    private partial class Swatch : Button
+    {
+        public Color? Fill;
+        public int Emblem = -2;
+        public Color EmblemColor = Colors.White;
+        public bool Selected;
+
+        public override void _Draw()
+        {
+            var r = new Rect2(Vector2.One * 3, Size - Vector2.One * 6);
+            var dark = new Color(0.12f, 0.1f, 0.09f);
+            if (Emblem >= 0) { DrawRect(r, new Color(0.18f, 0.19f, 0.22f)); ShipView.DrawEmblem(this, Size / 2, Size.X * 0.32f, Emblem, EmblemColor); }
+            else if (Emblem == -1 || Fill is null)
+            {
+                DrawRect(r, new Color(0.85f, 0.8f, 0.7f));
+                DrawLine(r.Position, r.End, new Color(0.7f, 0.2f, 0.15f), 2f, true); // yok
+            }
+            else DrawRect(r, Fill.Value);
+            DrawRect(r, dark, false, Selected ? 3f : 1f);
+        }
     }
 
     /// <summary>Tersane (GDD MVP filo): hazır tasarımlar + sahip olunan filo, emirler, satış.</summary>

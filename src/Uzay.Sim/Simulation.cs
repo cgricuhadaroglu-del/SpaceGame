@@ -49,6 +49,8 @@ public sealed class Simulation
     public World.BattleReport? LastBattle { get; set; }
     /// <summary>Haritada seçilen rota hedefi (World.Route) ve varış bildirimi (arayüz false'a çeker).</summary>
     public int? RouteTarget { get; set; }
+    /// <summary>Oyuncu gemisinin adı, boyası, amblemi (World.Livery).</summary>
+    public World.LiveryData Livery { get; set; } = World.Livery.Default;
     public bool RouteArrived { get; set; }
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
@@ -175,7 +177,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();

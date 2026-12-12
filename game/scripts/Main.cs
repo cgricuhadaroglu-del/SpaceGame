@@ -197,6 +197,8 @@ public partial class Main : Node2D
             OpenMenu(); _menu.OpenBackups();
         }
         if (OS.GetCmdlineUserArgs().Contains("--photo-demo")) { _camera.StepZoom(-1); TogglePhoto(); if (OS.GetCmdlineUserArgs().Contains("--photo-save")) _ = TakePhoto(); } // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().Contains("--livery-demo") && Player is { } lvp) // bulutta görsel kontrol
+            Uzay.Sim.World.Livery.Set(_sim, lvp, "Kızıl Kartal", 3, 0);
         if (OS.GetCmdlineUserArgs().Contains("--battle-demo")) // bulutta görsel kontrol
             _sim.LastBattle = new Uzay.Sim.World.BattleReport(42, 3, 610, 145, 38, 360, 0, 1, false, false, 1);
         if (OS.GetCmdlineUserArgs().Contains("--scan-demo")) Uzay.Sim.World.Scanning.Complete(_sim); // bulutta görsel kontrol
@@ -483,6 +485,14 @@ public partial class Main : Node2D
         }
         _playerView = Player is { } p && _views.TryGetValue(p.Id, out var pv) ? pv : null;
         foreach (var v in _views.Values) { v.IsPlayer = v == _playerView; v.IsWingman = v.Ship?.Ai == Uzay.Sim.AI.AiKind.Wingman; v.IsHostile = v.Ship is { } vs && vs.Faction != 0; }
+        if (_playerView is not null)
+        {
+            // kişiselleştirme (karar 370) yalnız oyuncu gemisinde
+            var lv = _sim.Livery;
+            _playerView.Paint = Uzay.Sim.World.Livery.PaintHex(_sim) is { } ph ? new Color(ph) : null;
+            _playerView.Emblem = lv.Emblem;
+            _playerView.NameLabel = lv.Name.Length > 0 ? lv.Name : null;
+        }
     }
 
     public override void _Process(double delta)

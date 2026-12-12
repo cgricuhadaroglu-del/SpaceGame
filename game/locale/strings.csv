@@ -611,3 +611,10 @@ SHARE_ERR_TOO_BIG,This plan has too many parts.,Bu planda çok fazla parça var.
 SHARE_ERR_HULL,Unknown or unavailable hull: {0},Bilinmeyen ya da kullanılamayan gövde: {0}
 SHARE_ERR_PART,Unknown part: {0},Bilinmeyen parça: {0}
 SHARE_ERR_BUILD,This plan cannot be built.,Bu plan kurulamıyor.
+SERVICE_LIVERY,Ship name and paint,Gemi adı ve boyası
+LIVERY_NAME,Name,Ad
+LIVERY_NAME_HINT,give your ship a name,gemine bir ad ver
+LIVERY_PAINT,Paint,Boya
+LIVERY_EMBLEM,Emblem,Amblem
+LIVERY_NONE,None,Yok
+LIVERY_HELP,"Free at any station. The name shows under your ship, the paint tints the hull and your ring.","Her istasyonda ücretsiz. Ad geminin altında görünür, boya gövdeyi ve halkanı renklendirir."
