@@ -14,6 +14,8 @@ public static class Session
     /// <summary>Süren oyun dünyası (kredi, envanter, istasyon stokları). null = yeni oyun.</summary>
     public static Simulation? Sim;
     public static GameData? Data;
+    /// <summary>Ana menü bu oturumda gösterildi mi (atölyeden dönüşte tekrar çıkmaz).</summary>
+    public static bool TitleShown;
 
     /// <summary>
     /// Kum havuzu (F9): atölye her yerde açılır, parça sınırı ve ücret yok. Tasarım denemek için.

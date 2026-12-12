@@ -489,3 +489,9 @@ TIP_FLEET_RETREATING,"A fleet ship is retreating to repair. It pays for repairs 
 TIP_NEAR_GATE,"Gates link systems. Slow down inside the ring and press the jump key. The map shows where each gate leads.","Kapılar sistemleri bağlar. Halkanın içinde yavaşla ve atlama tuşuna bas. Harita her kapının nereye gittiğini gösterir."
 TIP_FIRST_WRECK,"Wrecks keep their cargo for a while. Fly over one to pick it up, if your hold has space.","Enkazlar bir süre kargolarını tutar. Ambarında yer varsa üstünden geçerek topla."
 TIP_RICH_STATION,"You have money for a second ship. Station shipyards sell fleet ships that mine or escort for you.","İkinci bir gemiye paran var. İstasyon tersaneleri senin için kazan ya da seni koruyan filo gemileri satar."
+TITLE_SUBTITLE,working title · a space trading and fleet game,çalışma adı · uzay ticareti ve filo oyunu
+TITLE_CONTINUE,Continue,Devam et
+TITLE_NEW,New game,Yeni oyun
+TITLE_SETTINGS,Settings,Ayarlar
+TITLE_QUIT,Quit,Çıkış
+TITLE_LAST_SHIP,"Last ship: {0} · {1} system · {2:0} ¢","Son gemin: {0} · {1} sistemi · {2:0} ¢"

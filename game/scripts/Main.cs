@@ -43,6 +43,7 @@ public partial class Main : Node2D
     private EventCard _eventCard = null!;
     private ObjectivePanel _objective = null!;
     private TipCard _tips = null!;
+    private TitleScreen _title = null!;
     private AudioDirector _audio = null!;
     private DamageFlash _flash = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
@@ -135,6 +136,12 @@ public partial class Main : Node2D
         AddChild(_objective);
         _tips = new TipCard();
         AddChild(_tips);
+        _title = new TitleScreen();
+        AddChild(_title);
+        _title.ContinueRequested += () => { _title.Close(); _sim.Clock.Paused = false; };
+        _title.NewGameRequested += () => { _title.Close(); _menu.OpenNewGame(); };
+        _title.SettingsRequested += () => { _title.Close(); _menu.OpenSettingsPage(0); };
+        _title.QuitRequested += Quit;
         _codex = new CodexScreen();
         AddChild(_codex);
         _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
@@ -213,6 +220,13 @@ public partial class Main : Node2D
             var gs = _sim.Galaxy.Systems.FirstOrDefault(s => s.Asteroids.Any(r => r.Good == good));
             var rock = gs?.Asteroids.First(r => r.Good == good);
             if (gs is not null && rock is not null) { _sim.DebugEnterSystem(gs.Id, rock.Position + new NVec(30, 6)); ResetViews(); }
+        }
+        if ((!_autopilot && !Session.TitleShown) || OS.GetCmdlineUserArgs().Contains("--title-demo"))
+        {
+            // ana menü (karar 361/459): son kaydın dünyası arkada, duraklatılmış
+            Session.TitleShown = true;
+            _sim.Clock.Paused = true;
+            _title.Open(_sim);
         }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
@@ -410,7 +424,7 @@ public partial class Main : Node2D
         }
 
         if (_autopilot) Autopilot(delta);
-        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen) ReadInput();
         if (_leaving) return;
         _sim.Update(delta);
         SyncViews();
@@ -458,6 +472,7 @@ public partial class Main : Node2D
             AudioDirector.Ui("alert");
             _sim.LastScan = null;
         }
+        GetNode<CanvasLayer>("Hud").Visible = _objective.Visible = !_title.IsOpen; // ana menüde arayüz gizli
         _objective.Sync(_sim);
         if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tips-demo")) _tips.Sync(_sim, GetProcessDeltaTime());
         if (_sim.TutorialJustDone >= 0)
@@ -775,6 +790,7 @@ public partial class Main : Node2D
             if (key.Keycode == Key.Escape || Keybinds.Is(key, "pause") || Keybinds.Is(key, "jump")) _jump.Skip();
             return;
         }
+        if (_title.IsOpen) return; // ana menü: yalnız düğmeler
         if (_menu.IsOpen)
         {
             if (key.Keycode == Key.Escape) CloseMenu();
