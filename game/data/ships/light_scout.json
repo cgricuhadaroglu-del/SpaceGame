@@ -3,11 +3,11 @@
   "nameKey": "SHIP_LIGHT_SCOUT",
   "hull": "hull_scout",
   "parts": [
-    { "part": "engine_small", "x": 1, "y": 1 },
-    { "part": "engine_small", "x": 1, "y": 3 },
-    { "part": "reactor_small", "x": 2, "y": 1 },
-    { "part": "bridge", "x": 4, "y": 2 },
-    { "part": "laser", "x": 4, "y": 1 },
-    { "part": "mining_laser", "x": 4, "y": 3 }
+    { "part": "engine_small", "x": 1.5, "y": 1.5 },
+    { "part": "engine_small", "x": 1.5, "y": 3.5 },
+    { "part": "reactor_small", "x": 3, "y": 2 },
+    { "part": "bridge", "x": 5, "y": 2.5 },
+    { "part": "laser", "x": 5, "y": 1.5 },
+    { "part": "mining_laser", "x": 5, "y": 3.5 }
   ]
 }

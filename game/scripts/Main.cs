@@ -91,7 +91,7 @@ public partial class Main : Node2D
 
         foreach (var bp in _data.Blueprints)
         {
-            var r = ShipBuilder.Build(bp, _data.Catalog);
+            var r = ShipBuilder.Build(bp, _data.Catalog, _data.Build);
             if (!r.IsValid)
                 GD.PushWarning($"[Uzay] '{bp.Id}' geçersiz: {string.Join(", ", r.Issues.Select(i => i.Code))}");
             if (r.Design is not null) _designs.Add((bp.NameKey, r));

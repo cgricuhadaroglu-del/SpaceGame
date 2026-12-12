@@ -49,19 +49,15 @@ public sealed record BuildResult(ShipDesign? Design, IReadOnlyList<BuildIssue> I
 /// </summary>
 public static class ShipBuilder
 {
-    public static BuildResult Build(Blueprint bp, GameCatalog catalog)
+    public static BuildResult Build(Blueprint bp, GameCatalog catalog, BuildSettings? settings = null)
     {
+        settings ??= BuildSettings.Default;
         var issues = new List<BuildIssue>();
         if (!catalog.Hulls.TryGetValue(bp.Hull, out var hull))
         {
             issues.Add(new BuildIssue(BuildIssueCode.UnknownHull));
             return new BuildResult(null, issues);
         }
-
-        var occupied = new int[hull.Width, hull.Height];
-        for (int x = 0; x < hull.Width; x++)
-            for (int y = 0; y < hull.Height; y++)
-                occupied[x, y] = -1;
 
         var placed = new List<PlacedPart>();
         for (int i = 0; i < bp.Parts.Count; i++)
@@ -72,35 +68,13 @@ public static class ShipBuilder
                 issues.Add(new BuildIssue(BuildIssueCode.UnknownPart, i));
                 continue;
             }
-            if (p.Rot is not (0 or 90 or 180 or 270))
+            var code = CheckPlacement(hull, placed, def, new Vector2(p.X, p.Y), p.Rot, settings);
+            if (code is not null)
             {
-                issues.Add(new BuildIssue(BuildIssueCode.InvalidRotation, i));
+                issues.Add(new BuildIssue(code.Value, i));
                 continue;
             }
-            bool swap = p.Rot is 90 or 270;
-            int w = swap ? def.Height : def.Width;
-            int h = swap ? def.Width : def.Height;
-
-            // Varsayım (adım 2): motorlar yalnız geriye bakar (Rot 0); yön itkisi adım 4'te açılabilir.
-            if (def.Category == PartCategory.Engine && p.Rot != 0)
-            {
-                issues.Add(new BuildIssue(BuildIssueCode.EngineNotFacingBack, i));
-                continue;
-            }
-
-            bool inside = true, overlap = false;
-            for (int cx = p.X; cx < p.X + w && inside; cx++)
-                for (int cy = p.Y; cy < p.Y + h; cy++)
-                {
-                    if (!hull.IsMountCell(cx, cy)) { inside = false; break; }
-                    if (occupied[cx, cy] >= 0) overlap = true;
-                }
-            if (!inside) { issues.Add(new BuildIssue(BuildIssueCode.OutsideHull, i)); continue; }
-            if (overlap) { issues.Add(new BuildIssue(BuildIssueCode.Overlap, i)); continue; }
-
-            for (int cx = p.X; cx < p.X + w; cx++)
-                for (int cy = p.Y; cy < p.Y + h; cy++)
-                    occupied[cx, cy] = i;
+            var (w, h) = PlacedPart.Footprint(def, p.Rot);
             placed.Add(new PlacedPart(def, p.X, p.Y, p.Rot, w, h));
         }
 
@@ -116,6 +90,43 @@ public static class ShipBuilder
             issues.Add(new BuildIssue(BuildIssueCode.OverMassLimit));
 
         return new BuildResult(new ShipDesign(bp, hull, placed, stats), issues);
+    }
+
+    /// <summary>
+    /// Tek parçanın bu konuma konup konamayacağı (editörde yeşil/kırmızı gösterge, karar 456).
+    /// null = uygun.
+    /// </summary>
+    public static BuildIssueCode? CheckPlacement(HullDef hull, IReadOnlyList<PlacedPart> existing, PartDef def,
+        Vector2 center, int rot, BuildSettings? settings = null)
+    {
+        settings ??= BuildSettings.Default;
+        if (rot is not (0 or 90 or 180 or 270)) return BuildIssueCode.InvalidRotation;
+        // Varsayım: motorlar yalnız geriye bakar (Rot 0); itki yönü sonra açılabilir.
+        if (def.Category == PartCategory.Engine && rot != 0) return BuildIssueCode.EngineNotFacingBack;
+
+        var (w, h) = PlacedPart.Footprint(def, rot);
+        var rect = RectF.FromCenter(center, w, h);
+        if (SupportFraction(hull, rect) < settings.MinSupport) return BuildIssueCode.OutsideHull;
+        foreach (var o in existing)
+            if (rect.OverlapArea(o.Rect) > settings.OverlapTolerance) return BuildIssueCode.Overlap;
+        return null;
+    }
+
+    /// <summary>Dikdörtgenin gövde hücreleri üstündeki alan oranı (örnekleme ile, hücre başına 4×4).</summary>
+    public static float SupportFraction(HullDef hull, RectF r)
+    {
+        const float step = 0.25f;
+        int nx = Math.Max(1, (int)MathF.Round(r.W / step));
+        int ny = Math.Max(1, (int)MathF.Round(r.H / step));
+        int inside = 0;
+        for (int ix = 0; ix < nx; ix++)
+            for (int iy = 0; iy < ny; iy++)
+            {
+                float x = r.X + (ix + 0.5f) * r.W / nx;
+                float y = r.Y + (iy + 0.5f) * r.H / ny;
+                if (hull.IsMountCell((int)MathF.Floor(x), (int)MathF.Floor(y))) inside++;
+            }
+        return inside / (float)(nx * ny);
     }
 
     public static ShipStats ComputeStats(HullDef hull, IReadOnlyList<PlacedPart> parts)
@@ -157,6 +168,7 @@ public static class ShipBuilder
             Hp = hull.Hp + parts.Sum(p => p.Def.Hp),
             ShieldCapacity = parts.Sum(p => p.Def.ShieldCapacity),
             ShieldRegen = parts.Sum(p => p.Def.ShieldRegen),
+            Dps = parts.Where(p => p.Def.IsGun).Sum(p => p.Def.Damage * p.Def.FireRate),
         };
     }
 }

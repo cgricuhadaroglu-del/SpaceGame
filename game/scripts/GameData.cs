@@ -3,6 +3,7 @@ using Godot;
 using Uzay.Sim.Combat;
 using Uzay.Sim.Data;
 using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
 
 namespace Uzay.Game;
 
@@ -17,6 +18,7 @@ public sealed class GameData
     public GameCatalog Catalog { get; } = new();
     public FlightSettings Flight { get; private set; } = FlightSettings.Default;
     public CombatSettings Combat { get; private set; } = CombatSettings.Default;
+    public BuildSettings Build { get; private set; } = BuildSettings.Default;
     public List<Blueprint> Blueprints { get; } = new();
 
     public static GameData Load()
@@ -30,8 +32,38 @@ public sealed class GameData
             d.Blueprints.Add(GameCatalog.Parse<Blueprint>(Read(path), path));
         d.Flight = GameCatalog.Parse<FlightSettings>(Read($"{Root}/flight.json"), "flight.json");
         d.Combat = GameCatalog.Parse<CombatSettings>(Read($"{Root}/combat.json"), "combat.json");
+        d.Build = GameCatalog.Parse<BuildSettings>(Read($"{Root}/editor.json"), "editor.json");
+        d.LoadUserBlueprints();
         GD.Print($"[Uzay] Veri yüklendi: {d.Catalog.Parts.Count} parça, {d.Catalog.Hulls.Count} gövde, {d.Blueprints.Count} şablon");
         return d;
+    }
+
+    /// <summary>Oyuncunun editörde kaydettiği şablonlar (user://blueprints, Windows'ta %APPDATA%/Godot/app_userdata/Uzay).</summary>
+    public const string UserBlueprintDir = "user://blueprints";
+
+    private void LoadUserBlueprints()
+    {
+        if (!DirAccess.DirExistsAbsolute(UserBlueprintDir)) return;
+        foreach (var path in JsonFiles(UserBlueprintDir))
+        {
+            try
+            {
+                var bp = GameCatalog.Parse<Blueprint>(Read(path), path);
+                Blueprints.RemoveAll(b => b.Id == bp.Id); // oyuncu kaydı aynı kimlikli hazır şablonu ezer
+                Blueprints.Add(bp);
+            }
+            catch (System.Exception e)
+            {
+                GD.PushWarning($"[Uzay] {path} okunamadı: {e.Message}");
+            }
+        }
+    }
+
+    public static void SaveUserBlueprint(Blueprint bp)
+    {
+        DirAccess.MakeDirRecursiveAbsolute(UserBlueprintDir);
+        using var f = FileAccess.Open($"{UserBlueprintDir}/{bp.Id}.json", FileAccess.ModeFlags.Write);
+        f.StoreString(GameCatalog.ToJson(bp));
     }
 
     private static IEnumerable<string> JsonFiles(string dir)

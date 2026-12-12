@@ -3,11 +3,33 @@ using Uzay.Sim.Data;
 
 namespace Uzay.Sim.Ships;
 
-/// <summary>Gövdeye yerleştirilmiş bir parça (hücreler döndürme sonrası).</summary>
-public sealed record PlacedPart(PartDef Def, int X, int Y, int Rot, int W, int H)
+/// <summary>Eksene hizalı dikdörtgen (gövde ızgarası koordinatında, hücre birimi).</summary>
+public readonly record struct RectF(float X, float Y, float W, float H)
 {
-    /// <summary>Hücre koordinatında merkez (sol üst köşe 0,0).</summary>
-    public Vector2 CellCenter => new(X + W / 2f, Y + H / 2f);
+    public float Right => X + W;
+    public float Bottom => Y + H;
+    public Vector2 Center => new(X + W / 2f, Y + H / 2f);
+
+    public static RectF FromCenter(Vector2 c, float w, float h) => new(c.X - w / 2f, c.Y - h / 2f, w, h);
+
+    public bool Contains(Vector2 p) => p.X >= X && p.X < Right && p.Y >= Y && p.Y < Bottom;
+
+    public float OverlapArea(RectF o)
+    {
+        float w = MathF.Min(Right, o.Right) - MathF.Max(X, o.X);
+        float h = MathF.Min(Bottom, o.Bottom) - MathF.Max(Y, o.Y);
+        return w > 0 && h > 0 ? w * h : 0f;
+    }
+}
+
+/// <summary>Gövdeye yerleştirilmiş bir parça. Konum serbest (ondalıklı), merkez gövde ızgarası koordinatında.</summary>
+public sealed record PlacedPart(PartDef Def, float CX, float CY, int Rot, float W, float H)
+{
+    public Vector2 CellCenter => new(CX, CY);
+    public RectF Rect => RectF.FromCenter(CellCenter, W, H);
+
+    public static (float w, float h) Footprint(PartDef def, int rot) =>
+        rot is 90 or 270 ? (def.Height, def.Width) : (def.Width, def.Height);
 }
 
 /// <summary>Gemi kurulumundan çıkan toplam değerler. Uçuş bunlardan hesaplanır.</summary>
@@ -28,14 +50,14 @@ public sealed record ShipStats
     public float Hp { get; init; }
     public float ShieldCapacity { get; init; }
     public float ShieldRegen { get; init; }
+    /// <summary>Saniyedeki toplam silah hasarı (çarpansız).</summary>
+    public float Dps { get; init; }
 
     public float PowerBalance => PowerOutput - PowerDraw;
 }
 
 public sealed class ShipDesign
 {
-    private readonly int[,] _occupancy;
-
     public ShipDesign(Blueprint blueprint, HullDef hull, IReadOnlyList<PlacedPart> parts, ShipStats stats)
     {
         Blueprint = blueprint;
@@ -43,27 +65,24 @@ public sealed class ShipDesign
         Parts = parts;
         Stats = stats;
 
-        _occupancy = new int[hull.Width, hull.Height];
-        for (int x = 0; x < hull.Width; x++)
-            for (int y = 0; y < hull.Height; y++)
-                _occupancy[x, y] = -1;
-        for (int i = 0; i < parts.Count; i++)
+        // Kaba yarıçap: gövde köşeleri ve taşan parçalar dahil
+        float r = new Vector2(hull.Width, hull.Height).Length() / 2f;
+        foreach (var p in parts)
         {
-            var p = parts[i];
-            for (int x = p.X; x < p.X + p.W; x++)
-                for (int y = p.Y; y < p.Y + p.H; y++)
-                    _occupancy[x, y] = i;
+            var rc = p.Rect;
+            foreach (var corner in new[] { new Vector2(rc.X, rc.Y), new Vector2(rc.Right, rc.Y), new Vector2(rc.X, rc.Bottom), new Vector2(rc.Right, rc.Bottom) })
+                r = MathF.Max(r, (corner - new Vector2(hull.Width / 2f, hull.Height / 2f)).Length());
         }
-        Radius = new Vector2(hull.Width, hull.Height).Length() / 2f + Stats.CenterOfMass.Length();
+        Radius = r + Stats.CenterOfMass.Length();
     }
-
-    /// <summary>Kütle merkezinden en uzak noktanın yaklaşık uzaklığı (kaba çarpışma testi).</summary>
-    public float Radius { get; }
 
     public Blueprint Blueprint { get; }
     public HullDef Hull { get; }
     public IReadOnlyList<PlacedPart> Parts { get; }
     public ShipStats Stats { get; }
+
+    /// <summary>Kütle merkezinden en uzak noktanın yaklaşık uzaklığı (kaba çarpışma testi).</summary>
+    public float Radius { get; }
 
     /// <summary>Hücre koordinatını gemi yerel koordinatına çevirir (kütle merkezi = 0,0).</summary>
     public Vector2 CellToLocal(Vector2 cell) =>
@@ -72,16 +91,17 @@ public sealed class ShipDesign
     public Vector2 LocalToCell(Vector2 local) =>
         local + Stats.CenterOfMass + new Vector2(Hull.Width / 2f, Hull.Height / 2f);
 
-    /// <summary>Yerel noktadaki hücre: gövde dışıysa false; parça varsa partIndex ≥ 0.</summary>
-    public bool TryGetCell(Vector2 local, out int x, out int y, out int partIndex)
+    /// <summary>
+    /// Yerel noktada gemi var mı? Önce parçalar (üstteki önce), sonra gövde hücreleri.
+    /// partIndex: vurulan parça, gövdeyse -1.
+    /// </summary>
+    public bool TryHit(Vector2 local, out int partIndex)
     {
         var c = LocalToCell(local);
-        x = (int)MathF.Floor(c.X);
-        y = (int)MathF.Floor(c.Y);
+        for (int i = Parts.Count - 1; i >= 0; i--)
+            if (Parts[i].Rect.Contains(c)) { partIndex = i; return true; }
         partIndex = -1;
-        if (!Hull.IsMountCell(x, y)) return false;
-        partIndex = _occupancy[x, y];
-        return true;
+        return Hull.IsMountCell((int)MathF.Floor(c.X), (int)MathF.Floor(c.Y));
     }
 
     /// <summary>Parçanın merkezi, gemi yerel koordinatında.</summary>

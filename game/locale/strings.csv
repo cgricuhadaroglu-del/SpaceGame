@@ -20,7 +20,7 @@ BUILD_VALID,Design valid,Tasarım geçerli
 BUILD_UNKNOWN_HULL,Unknown hull,Bilinmeyen gövde
 BUILD_UNKNOWN_PART,Unknown part,Bilinmeyen parça
 BUILD_INVALID_ROTATION,Invalid rotation,Geçersiz döndürme
-BUILD_OUTSIDE_HULL,Part is outside the hull,Parça gövdenin dışında
+BUILD_OUTSIDE_HULL,Part is not supported by the hull,Parça gövdeye yeterince oturmuyor
 BUILD_OVERLAP,Parts overlap,Parçalar üst üste
 BUILD_ENGINE_FACING,Engines must face backwards,Motorlar geriye bakmalı
 BUILD_POWER_DEFICIT,Not enough power,Enerji yetmiyor

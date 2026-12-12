@@ -158,7 +158,7 @@ public static class CombatModel
             {
                 var pt = Vector2.Lerp(from, to, k / (float)samples);
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
-                if (!ship.Design.TryGetCell(local, out _, out _, out int part)) continue; // boş köşe: geçer
+                if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
                 ApplyHit(sim, ship, pt, part, p.Damage, p.Type, p.WeaponId);
                 p.Position = pt;
                 return true;

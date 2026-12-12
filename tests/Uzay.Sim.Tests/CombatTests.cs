@@ -113,8 +113,8 @@ public class CombatTests
         var d = Design("light_scout");
         // hull_scout (0,0) '.' hücresinin merkezi
         var local = d.CellToLocal(new Vector2(0.5f, 0.5f));
-        Assert.False(d.TryGetCell(local, out _, out _, out _));
-        Assert.True(d.TryGetCell(d.CellToLocal(new Vector2(3.5f, 2.5f)), out _, out _, out _));
+        Assert.False(d.TryHit(local, out _));
+        Assert.True(d.TryHit(d.CellToLocal(new Vector2(3.5f, 2.5f)), out _));
     }
 
     [Fact]

@@ -13,8 +13,11 @@ public sealed record Blueprint
     public List<PartPlacement> Parts { get; init; } = new();
 }
 
+/// <summary>
+/// Serbest yerleşim (karar 20, 247; 12.12.2026 "tamamen serbest + soket"): konum ondalıklıdır.
+/// </summary>
 /// <param name="Part">Parça kimliği.</param>
-/// <param name="X">Sol üst hücre sütunu (gövde ızgarasında).</param>
-/// <param name="Y">Sol üst hücre satırı.</param>
+/// <param name="X">Parça MERKEZİ, gövde ızgarası koordinatında (hücre birimi, 0 = gövdenin sol kenarı).</param>
+/// <param name="Y">Parça merkezi, 0 = gövdenin üst kenarı.</param>
 /// <param name="Rot">Saat yönünde 0, 90, 180, 270 derece.</param>
-public sealed record PartPlacement(string Part, int X, int Y, int Rot = 0);
+public sealed record PartPlacement(string Part, float X, float Y, int Rot = 0);

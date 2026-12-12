@@ -75,7 +75,7 @@ public partial class ShipView : Node2D
         var hullArt = ShipArt.Hull(hull.Id);
         if (hullArt is not null)
         {
-            DrawTextureRect(hullArt.Lit, CellRect(design, 0, 0, hull.Width, hull.Height).Grow(ShipArt.PadPx), false);
+            DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false);
         }
         else
         {
@@ -105,7 +105,7 @@ public partial class ShipView : Node2D
             }
             else
             {
-                var rect = CellRect(design, p.X, p.Y, p.W, p.H).Grow(-2f);
+                var rect = PartRect(design, p).Grow(-2f);
                 var col = ColorOf(p.Def.Category);
                 if (hpRatio <= 0f) col = col.Darkened(0.7f);
                 DrawRect(rect, col);
@@ -118,7 +118,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             if (p.Def.Category != PartCategory.Turret || !Ship.IsPartAlive(i)) continue;
-            var c = CellRect(design, p.X, p.Y, p.W, p.H).GetCenter();
+            var c = PartRect(design, p).GetCenter();
             var dir = Vector2.FromAngle(Ship.TurretAngle[i] - Rotation);
             DrawLine(c, c + dir * p.Def.Width * U * 0.55f, new Color(0.15f, 0.13f, 0.12f), 5f);
             DrawCircle(c, p.Def.Width * U * 0.22f, new Color(0.6f, 0.2f, 0.18f));
@@ -131,18 +131,26 @@ public partial class ShipView : Node2D
     internal void DrawPartTexture(ShipDesign design, PlacedPart p, Texture2D tex, CanvasItem? target = null, Color? modulate = null)
     {
         target ??= this;
-        var placed = CellRect(design, p.X, p.Y, p.W, p.H);
+        var placed = PartRect(design, p);
         var size = new Vector2(p.Def.Width * U, p.Def.Height * U);
         target.DrawSetTransform(placed.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
         target.DrawTextureRect(tex, new Rect2(-size / 2f, size).Grow(ShipArt.PadPx), false, modulate);
         target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
-    internal static Rect2 CellRect(ShipDesign d, int x, int y, int w, int h)
+    internal static Rect2 CellRect(ShipDesign d, float x, float y, float w, float h)
     {
         var topLeft = Units.ToPixels(d.CellToLocal(new System.Numerics.Vector2(x, y)));
         return new Rect2(topLeft, new Vector2(w * U, h * U));
     }
+
+    internal static Rect2 PartRect(ShipDesign d, PlacedPart p)
+    {
+        var r = p.Rect;
+        return CellRect(d, r.X, r.Y, r.W, r.H);
+    }
+
+    internal static Rect2 HullRect(ShipDesign d) => CellRect(d, 0, 0, d.Hull.Width, d.Hull.Height);
 
     private void DrawDebug()
     {
@@ -194,7 +202,7 @@ public partial class EmitView : Node2D
 
         var hullArt = ShipArt.Hull(design.Hull.Id);
         if (hullArt?.Emit is { } he)
-            DrawTextureRect(he, ShipView.CellRect(design, 0, 0, design.Hull.Width, design.Hull.Height).Grow(ShipArt.PadPx), false);
+            DrawTextureRect(he, ShipView.HullRect(design).Grow(ShipArt.PadPx), false);
 
         // Kalkan balonu: hasar alınca parlar, yavaşça söner
         if (ship.ShieldMax > 0 && ship.Shield > 0)
@@ -213,7 +221,7 @@ public partial class EmitView : Node2D
             if (ShipArt.Part(p.Def.Id)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
-                DrawFlame(ShipView.CellRect(design, p.X, p.Y, p.W, p.H), thrust);
+                DrawFlame(ShipView.PartRect(design, p), thrust);
         }
     }
 

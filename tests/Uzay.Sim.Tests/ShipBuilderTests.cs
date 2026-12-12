@@ -34,7 +34,7 @@ public class ShipBuilderTests
     [Fact]
     public void PartOutsideHull_IsReported()
     {
-        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 0, 0)), Cat); // (0,0) '.' hücre
+        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 0.5f, 0.5f)), Cat); // (0,0) '.' hücre
         Assert.False(r.IsValid);
         Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.OutsideHull && i.PartIndex == 6);
     }
@@ -42,7 +42,7 @@ public class ShipBuilderTests
     [Fact]
     public void Overlap_IsReported()
     {
-        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 4, 2)), Cat); // köprünün üstü
+        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 4.5f, 2.5f)), Cat); // köprünün üstü
         Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.Overlap);
     }
 
@@ -50,16 +50,16 @@ public class ShipBuilderTests
     public void Rotation_SwapsFootprint()
     {
         // 2x1 zırh 90 derece dönünce 1x2 olur: (2,3)-(2,4) boş ve takılabilir.
-        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate_wide", 2, 3, 90)), Cat);
+        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate_wide", 2.5f, 4f, 90)), Cat);
         Assert.True(r.IsValid, string.Join(", ", r.Issues));
         var placed = r.Design!.Parts[^1];
-        Assert.Equal((1, 2), (placed.W, placed.H));
+        Assert.Equal((1f, 2f), (placed.W, placed.H));
     }
 
     [Fact]
     public void EngineMustFaceBack()
     {
-        var r = ShipBuilder.Build(Scout(new PartPlacement("engine_small", 2, 3, 180)), Cat);
+        var r = ShipBuilder.Build(Scout(new PartPlacement("engine_small", 2.5f, 3.5f, 180)), Cat);
         Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.EngineNotFacingBack);
     }
 
@@ -79,7 +79,7 @@ public class ShipBuilderTests
     {
         var cat = TestData.LoadCatalog();
         cat.AddPart(new PartDef { Id = "lead", Category = PartCategory.Armor, Mass = 100 });
-        var r = ShipBuilder.Build(Scout(new PartPlacement("lead", 2, 3)), cat);
+        var r = ShipBuilder.Build(Scout(new PartPlacement("lead", 2.5f, 3.5f)), cat);
         Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.OverMassLimit);
     }
 
@@ -118,5 +118,42 @@ public class ShipBuilderTests
             var key = new BuildIssue(code).TextKey;
             Assert.Contains("\n" + key + ",", csv);
         }
+    }
+
+    [Fact]
+    public void FreePlacement_OffGrid_IsValid()
+    {
+        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 2.75f, 3.5f)), Cat);
+        Assert.True(r.IsValid, string.Join(", ", r.Issues));
+        Assert.Equal(2.75f, r.Design!.Parts[^1].CX);
+    }
+
+    [Fact]
+    public void SupportFraction_CountsHullCoverage()
+    {
+        var hull = Cat.Hulls["hull_scout"];
+        // satır 2 tamamen dolu (x 0..7); 2x1 dikdörtgenin yarısı burnun dışında
+        Assert.Equal(0.5f, ShipBuilder.SupportFraction(hull, new RectF(6, 2, 2, 1)), 2);
+        Assert.Equal(1f, ShipBuilder.SupportFraction(hull, new RectF(1, 2, 2, 1)), 2);
+    }
+
+    [Fact]
+    public void PartialOverhang_AllowedAboveMinSupport()
+    {
+        var hull = Cat.Hulls["hull_hauler"];
+        // hauler sağ kenarı x=9; 2x1 parça %62,5 gövdede
+        var code = ShipBuilder.CheckPlacement(hull, Array.Empty<PlacedPart>(), Cat.Parts["armor_plate_wide"], new System.Numerics.Vector2(8.75f, 3.5f), 0);
+        Assert.Null(code);
+        var tooFar = ShipBuilder.CheckPlacement(hull, Array.Empty<PlacedPart>(), Cat.Parts["armor_plate_wide"], new System.Numerics.Vector2(9.6f, 3.5f), 0);
+        Assert.Equal(BuildIssueCode.OutsideHull, tooFar);
+    }
+
+    [Fact]
+    public void EdgeTouching_IsNotOverlap()
+    {
+        var hull = Cat.Hulls["hull_hauler"];
+        var a = new PlacedPart(Cat.Parts["armor_plate"], 4.5f, 3.5f, 0, 1, 1);
+        Assert.Null(ShipBuilder.CheckPlacement(hull, new[] { a }, Cat.Parts["armor_plate"], new System.Numerics.Vector2(5.5f, 3.5f), 0));
+        Assert.Equal(BuildIssueCode.Overlap, ShipBuilder.CheckPlacement(hull, new[] { a }, Cat.Parts["armor_plate"], new System.Numerics.Vector2(5.3f, 3.5f), 0));
     }
 }

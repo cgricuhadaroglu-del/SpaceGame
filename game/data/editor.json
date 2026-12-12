@@ -1,0 +1,6 @@
+{
+  "minSupport": 0.6,
+  "overlapTolerance": 0.02,
+  "snapDistance": 0.45,
+  "gridSnapDistance": 0.2
+}
