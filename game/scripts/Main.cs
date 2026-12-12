@@ -397,6 +397,7 @@ public partial class Main : Node2D
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
         foreach (var id in _data.Economy.FleetShips)
             if (Design(id) is { } fd) sim.ShipyardDesigns.Add(fd);
+        if (Session.Demo) Uzay.Sim.World.DemoMode.Apply(sim);
         return sim;
     }
 
@@ -410,7 +411,7 @@ public partial class Main : Node2D
     {
         // yeni oyun (karar 354): seçenekler yeni oyun ekranından; ilk açılışta galaxy.json varsayılanları
         int seed = opt?.Seed ?? (_autopilot ? 42 : RandomSeed());
-        var sim = CreateWorld(seed, opt?.SystemCount ?? 0, opt?.Density ?? 0);
+        var sim = CreateWorld(seed, Session.Demo ? Uzay.Sim.World.DemoMode.SystemCount : opt?.SystemCount ?? 0, opt?.Density ?? 0);
         var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
         if (sim.BasicDesign is null || st is null)
         {
@@ -439,6 +440,7 @@ public partial class Main : Node2D
             var save = SaveService.Read(slot);
             var sim = CreateWorld(save.Seed, save.SystemCount, save.Density);
             SaveSystem.Restore(sim, save, _data.Catalog, _data.Build);
+            sim.DemoMode = Session.Demo; // demo kaydı tam sürümde sınırsız devam eder (karar 376)
             Session.Sim = _sim = sim;
             ResetViews();
             if (!quiet) Toast(string.Format(Tr("TOAST_LOADED_AT"), save.SavedAt));
@@ -1121,7 +1123,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v{Version} (MVP-1: galaksi, filo, ekonomi, keşif)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v{Version} (MVP-1: galaksi, filo, ekonomi, keşif)" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +

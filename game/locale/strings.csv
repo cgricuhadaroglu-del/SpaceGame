@@ -759,3 +759,6 @@ FEEDBACK_SAVED,Saved: {0},Kaydedildi: {0}
 FEEDBACK_OPEN_DIR,Open folder,Klasörü aç
 SET_CRASH_REPORTS,Write error reports to a local file (nothing is sent),Hata raporlarını yerel dosyaya yaz (hiçbir şey gönderilmez)
 TOAST_REPORT_SAVED,{0} error report(s) were saved last time: {1},Geçen sefer {0} hata raporu kaydedildi: {1}
+HUD_DEMO,DEMO,DEMO
+TITLE_DEMO,"Free demo: small galaxy, basic ships. Your save carries over to the full game.","Ücretsiz demo: küçük galaksi, temel gemiler. Kaydın tam sürümde devam eder."
+DEMO_SIZE,Demo (12 systems),Demo (12 sistem)

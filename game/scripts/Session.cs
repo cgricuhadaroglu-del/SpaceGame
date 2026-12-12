@@ -1,3 +1,5 @@
+using System.Linq;
+using Godot;
 using Uzay.Sim;
 using Uzay.Sim.Data;
 
@@ -6,6 +8,9 @@ namespace Uzay.Game;
 /// <summary>Sahneler arası paylaşılan durum (uçuş ↔ atölye). Dünya sahne değişiminde kaybolmaz.</summary>
 public static class Session
 {
+    /// <summary>Demo derlemesi (özellik etiketi "demo") ya da bulutta --demo (karar 375).</summary>
+    public static bool Demo => OS.HasFeature("demo") || OS.GetCmdlineUserArgs().Contains("--demo");
+
     /// <summary>Editörden "Uç" ile gelinince oyuncuya verilecek şablon.</summary>
     public static Blueprint? FlyBlueprint;
     /// <summary>Uçuştan B ile editöre gelinince açılacak şablon.</summary>

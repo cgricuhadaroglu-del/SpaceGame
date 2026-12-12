@@ -117,7 +117,8 @@ public partial class EditorScreen : Node2D
     private int Available(string id) => _career ? _stock.GetValueOrDefault(id) - Used(id) : int.MaxValue;
 
     /// <summary>Atölyede seçilebilen gövdeler (NPC gövdeleri hariç).</summary>
-    private System.Collections.Generic.List<HullDef> PlayerHulls => _data.Catalog.Hulls.Values.Where(h => !h.NpcOnly).ToList();
+    private System.Collections.Generic.List<HullDef> PlayerHulls => _data.Catalog.Hulls.Values
+        .Where(h => !h.NpcOnly && (!Session.Demo || Uzay.Sim.World.DemoMode.Hulls.Contains(h.Id))).ToList();
 
     private float HullCost =>
         !_career || _origHull is null || _origHull.Id == _hull.Id

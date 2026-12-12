@@ -60,6 +60,8 @@ public sealed class Simulation
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
     public List<ShipDesign> ShipyardDesigns { get; } = new();
+    /// <summary>Demo sınırları açık (World.DemoMode).</summary>
+    public bool DemoMode { get; set; }
     /// <summary>Filo madencilerinin satışlardan kazandığı toplam kredi.</summary>
     public float FleetIncome { get; set; }
 

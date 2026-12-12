@@ -180,6 +180,7 @@ public partial class PauseMenu : CanvasLayer
         _size = new OptionButton();
         for (int i = 0; i < Sizes.Length; i++) _size.AddItem(Tr("NEW_SIZE_" + i));
         _size.Select(1);
+        if (Session.Demo) { _size.Clear(); _size.AddItem(Tr("DEMO_SIZE")); _size.Select(0); _size.Disabled = true; }
         _newGame.AddChild(_size);
         _newGame.AddChild(new Label { Text = Tr("NEW_DENSITY") });
         _density = new OptionButton();
@@ -189,7 +190,7 @@ public partial class PauseMenu : CanvasLayer
         // başlangıç senaryosu (karar 339)
         _newGame.AddChild(new Label { Text = Tr("NEW_SCENARIO") });
         _scenario = new OptionButton();
-        _scenarioIds = (Session.Data ??= GameData.Load()).Economy.Scenarios.Select(s => s.Id).ToArray();
+        _scenarioIds = (Session.Data ??= GameData.Load()).Economy.Scenarios.Select(s => s.Id).Where(id => Uzay.Sim.World.DemoMode.AllowsScenario(Session.Demo, id)).ToArray();
         foreach (var id in _scenarioIds) _scenario.AddItem(Tr("SCENARIO_" + id.ToUpperInvariant()));
         _newGame.AddChild(_scenario);
         _scenarioText = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f), CustomMinimumSize = new Vector2(0, 44) };

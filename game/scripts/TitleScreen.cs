@@ -39,7 +39,7 @@ public partial class TitleScreen : CanvasLayer
         _logo.AddThemeConstantOverride("shadow_offset_x", 6);
         _logo.AddThemeConstantOverride("shadow_offset_y", 6);
         v.AddChild(_logo);
-        var sub = new Label { Text = TranslationServer.Translate("TITLE_SUBTITLE"), Modulate = new Color(1, 1, 1, 0.75f) };
+        var sub = new Label { Text = TranslationServer.Translate("TITLE_SUBTITLE") + (Session.Demo ? "   ·   " + TranslationServer.Translate("TITLE_DEMO") : ""), Modulate = new Color(1, 1, 1, 0.75f) };
         sub.AddThemeFontSizeOverride("font_size", 18);
         v.AddChild(sub);
         v.AddChild(new Control { CustomMinimumSize = new Vector2(0, 30) });
