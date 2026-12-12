@@ -6,7 +6,7 @@ using Uzay.Sim.Ships;
 namespace Uzay.Sim.World;
 
 /// <summary>Kayıttaki filo gemisi.</summary>
-public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo);
+public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1);
 
 /// <summary>
 /// Otomatik filo (GDD MVP: kaptan gemisi + en çok 5 gemilik filo; karar 14, 21, 323, 345).
@@ -76,7 +76,7 @@ public static class Fleet
     }
 
     public static List<FleetSave> Capture(Simulation sim) =>
-        Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo))).ToList();
+        Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo), s.Ammo)).ToList();
 
     public static void Restore(Simulation sim, IEnumerable<FleetSave> saved, Vector2 around, string style)
     {
@@ -88,6 +88,7 @@ public static class Fleet
             s.HullHp = MathF.Min(f.HullHp, s.HullMax);
             s.Order = f.Order; s.Risk = f.Risk; s.RetreatAt = f.RetreatAt; s.FleetSlot = f.Slot;
             foreach (var (g, v) in f.Cargo) s.AddCargo(g, v);
+            if (f.Ammo >= 0) s.Ammo = Math.Min(f.Ammo, s.AmmoMax);
         }
         Regroup(sim, around, 0);
     }

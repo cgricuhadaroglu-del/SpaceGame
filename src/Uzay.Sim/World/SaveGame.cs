@@ -54,6 +54,8 @@ public sealed record ShipSave
     public float Shield { get; init; }
     public float[] PartHp { get; init; } = Array.Empty<float>();
     public Dictionary<string, float> Cargo { get; init; } = new();
+    /// <summary>-1 = eski kayıt, dolu depo.</summary>
+    public int Ammo { get; init; } = -1;
 }
 
 public sealed record StationSave(string Id, Dictionary<string, float> Stock);
@@ -78,6 +80,7 @@ public static class SaveSystem
                 Shield = p.Shield,
                 PartHp = p.PartHp.ToArray(),
                 Cargo = p.Cargo.ToDictionary(kv => kv.Key, kv => kv.Value),
+                Ammo = p.Ammo,
             };
         }
         var g = sim.Galaxy;
@@ -183,6 +186,7 @@ public static class SaveSystem
                 ship.HullHp = Math.Clamp(ps.HullHp, 1, ship.HullMax);
                 ship.Shield = Math.Clamp(ps.Shield, 0, ship.ShieldMax);
                 foreach (var (g, a) in ps.Cargo) ship.AddCargo(g, a);
+                if (ps.Ammo >= 0) ship.Ammo = Math.Min(ps.Ammo, ship.AmmoMax);
             }
         }
         if (ship is null && sim.BasicDesign is not null)

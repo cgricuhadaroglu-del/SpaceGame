@@ -179,3 +179,23 @@ public static class Mining
         ship.AddCargo(best.Good, take);
     }
 }
+
+/// <summary>İstasyonda mermi ikmali (GDD MVP lojistik). Mermi başı sabit fiyat.</summary>
+public static class Resupply
+{
+    public const float PricePerRound = 1.5f;
+
+    public static float Cost(Ship ship) => MathF.Ceiling((ship.AmmoMax - ship.Ammo) * PricePerRound);
+
+    public static TradeResult Apply(Simulation sim, Ship ship, Station st)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        int need = ship.AmmoMax - ship.Ammo;
+        if (need <= 0) return TradeResult.Ok;
+        int afford = (int)MathF.Min(need, MathF.Floor(sim.Credits / PricePerRound));
+        if (afford <= 0) return TradeResult.NotEnoughCredits;
+        sim.Credits -= MathF.Ceiling(afford * PricePerRound);
+        ship.Ammo += afford;
+        return TradeResult.Ok;
+    }
+}

@@ -74,6 +74,8 @@ public static class CombatModel
             }
 
             if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || !ship.PowerOk || def.FireRate <= 0) continue;
+            bool needsAmmo = def.Magazine > 0 && ship.UsesAmmo;
+            if (needsAmmo && ship.Ammo <= 0) continue; // mermi bitti: yalnız enerji silahları ateşler
 
             var dir = new Vector2(MathF.Cos(fireAngle), MathF.Sin(fireAngle));
             var start = muzzle + dir * (MathF.Max(def.Width, def.Height) * 0.5f);
@@ -90,6 +92,7 @@ public static class CombatModel
                 Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
             });
             ship.Cooldown[i] = 1f / def.FireRate;
+            if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }
     }

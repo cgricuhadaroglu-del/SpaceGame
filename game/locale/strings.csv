@@ -328,3 +328,9 @@ FLEET_STATE_SELLING,(going to sell),(satışa gidiyor)
 FLEET_CARGO,Cargo,Ambar
 FLEET_HELP,"Escort: follows you and fights enemies near you. Mine: mines the nearest asteroid and sells at a station, the money is yours. Attack: hunts enemies in the system. Cautious ships only answer close threats; bold ones go looking. Retreat: below this hull level the ship flies to a station and repairs itself with your credits. Your fleet jumps through gates with you.","Koru: seni izler, yakınındaki düşmanla savaşır. Kaz: en yakın asteroidi kazar, istasyonda satar, para senin. Saldır: sistemdeki düşmanları avlar. Temkinli gemi yalnız yakın tehdide karşılık verir, cesur olan arar. Geri çekil: gövde bu düzeyin altına inince gemi istasyona gider ve kendini senin kredinle onarır. Filon kapılardan seninle geçer."
 "TOAST_FLEET_LOST","Fleet ship lost: {0}","Filo gemisi kaybedildi: {0}"
+SERVICE_AMMO,Resupply,İkmal
+SERVICE_AMMO_NONE,Your ship has no guns that use ammunition.,Geminde mermili silah yok.
+"SERVICE_AMMO_STATE","Ammunition {0}/{1}. Refill: {2:0} ¢","Mermi {0}/{1}. Doldurma: {2:0} ¢"
+SERVICE_AMMO_DO,Refill,Doldur
+HUD_AMMO,Ammo,Mermi
+HUD_AMMO_EMPTY,(empty: only energy weapons fire),(bitti: yalnız enerji silahları ateşler)

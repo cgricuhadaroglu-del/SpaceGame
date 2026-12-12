@@ -29,6 +29,8 @@ public sealed class Ship
         HullMax = HullHp = design.Hull.Hp;
         ShieldMax = Shield = design.Stats.ShieldCapacity;
         RefreshWeaponInfo();
+        AmmoMax = design.Parts.Sum(p => p.Def.Magazine);
+        Ammo = AmmoMax;
     }
 
     public int Id { get; }
@@ -80,6 +82,11 @@ public sealed class Ship
     public float ShieldRegenTimer { get; set; }
     public float[] PartHp { get; }
     public float[] Cooldown { get; }
+    /// <summary>Mermi deposu (lojistik, GDD MVP: istasyonda ikmal). Yalnız oyuncu tarafı harcar.</summary>
+    public int Ammo { get; set; }
+    public int AmmoMax { get; }
+    public bool HasEnergyWeapon => Design.Parts.Any(p => p.Def.IsGun && p.Def.Magazine == 0);
+    public bool UsesAmmo => Ai is AiKind.None or AiKind.Wingman;
     /// <summary>Taretlerin dünya açısı.</summary>
     public float[] TurretAngle { get; }
     public int? CurrentTargetId { get; set; }

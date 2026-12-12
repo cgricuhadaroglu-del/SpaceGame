@@ -258,6 +258,16 @@ public partial class TradePanel : CanvasLayer
         });
         _services.AddChild(Small(Tr("SERVICE_REPAIR_DO"), () => Do((s, st) => Repair.Apply(_sim, s, st)), cost > 0));
         _services.AddChild(new HSeparator());
+        // ikmal (GDD MVP lojistik)
+        _services.AddChild(Header(Tr("SERVICE_AMMO")));
+        float ammoCost = Resupply.Cost(ship);
+        _services.AddChild(new Label
+        {
+            Text = ship.AmmoMax <= 0 ? Tr("SERVICE_AMMO_NONE")
+                : string.Format(Tr("SERVICE_AMMO_STATE"), ship.Ammo, ship.AmmoMax, ammoCost),
+        });
+        _services.AddChild(Small(Tr("SERVICE_AMMO_DO"), () => Do((s, st) => Resupply.Apply(_sim, s, st)), ammoCost > 0));
+        _services.AddChild(new HSeparator());
         // itibar
         _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
         foreach (var f in Reputation.Republics(_sim))

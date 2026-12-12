@@ -819,6 +819,7 @@ public partial class Main : Node2D
             $"\n{Tr("HUD_SHIP")}: {Tr(player.Design.Blueprint.NameKey)}\n" +
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
+            (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +

@@ -35,6 +35,8 @@ public static class FleetAi
 
         // geri çekilme (karar 316-317 basit hali, eşik politikası karar 345)
         if (ship.RetreatAt > 0 && ship.HullHp < ship.HullMax * ship.RetreatAt) ship.FleetState = FleetState.Retreating;
+        // mermili gemi mermisi bitince ikmale döner (GDD: filolar kendiliğinden ikmale döner)
+        if (ship.AmmoMax > 0 && ship.Ammo <= 0 && ship.MaxWeaponRange > 0 && !ship.HasEnergyWeapon) ship.FleetState = FleetState.Retreating;
         if (ship.FleetState == FleetState.Retreating)
         {
             var st = sim.NearestStation(ship.Position);
@@ -42,7 +44,10 @@ public static class FleetAi
             if (Arrive(ship, st.Position, sim.Economy.DockSpeed * 0.6f, fast: true) && sim.DockedStation(ship) == st)
             {
                 Repair.Apply(sim, ship, st);
-                if (ship.HullHp >= ship.HullMax * 0.99f || Repair.Cost(ship) > sim.Credits) ship.FleetState = FleetState.Working;
+                Resupply.Apply(sim, ship, st);
+                bool fixedUp = ship.HullHp >= ship.HullMax * 0.99f || Repair.Cost(ship) > sim.Credits;
+                bool stocked = ship.Ammo > 0 || ship.AmmoMax == 0 || ship.HasEnergyWeapon || sim.Credits < Resupply.PricePerRound;
+                if (fixedUp && stocked) ship.FleetState = FleetState.Working;
             }
             return;
         }

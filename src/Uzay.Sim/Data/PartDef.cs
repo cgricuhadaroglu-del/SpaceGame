@@ -65,6 +65,8 @@ public sealed record PartDef
 
     /// <summary>İstasyonda satın alma fiyatı (kredi).</summary>
     public float Price { get; init; }
+    /// <summary>Mermili silah: gemi mermi deposuna kattığı mermi (karar 70: mermili silah ikmal ister, enerji silahı istemez).</summary>
+    public int Magazine { get; init; }
 
     public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
 

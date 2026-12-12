@@ -14,6 +14,7 @@
   "projectileSpeed": 40,
   "range": 36,
   "damageType": "kinetic",
+  "magazine": 120,
   "turnRate": 3.0,
   "price": 550
 }

@@ -42,7 +42,7 @@ public static class FleetUi
                 : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
             row.AddChild(new Label
             {
-                Text = $"{Name(s)}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}  {state}",
+                Text = $"{Name(s)}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
             for (int o = 0; o < 3; o++)
