@@ -48,6 +48,10 @@ public sealed class Ship
     public FleetRisk Risk { get; set; } = FleetRisk.Cautious;
     /// <summary>Geri çekilme eşiği: can bu oranın altına inince istasyona döner. 0 = kapalı.</summary>
     public float RetreatAt { get; set; } = 0.3f;
+    /// <summary>Eşik otomasyonu (karar 345): madenci ambar bu orana dolunca satışa gider.</summary>
+    public float SellAt { get; set; } = 1f;
+    /// <summary>Elle geri çekilme emri (karar 316): istasyona kaçar ve "toplan" emrine kadar orada bekler.</summary>
+    public bool HoldAtStation { get; set; }
     public FleetState FleetState { get; set; }
     /// <summary>Düzendeki sıra (0..4).</summary>
     public int FleetSlot { get; set; }

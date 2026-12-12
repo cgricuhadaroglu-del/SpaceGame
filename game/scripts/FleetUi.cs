@@ -13,6 +13,7 @@ public static class FleetUi
 {
     public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK" };
     public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
+    public static readonly float[] SellSteps = { 1f, 0.75f, 0.5f };
 
     public static string Name(Ship s) => TranslationServer.Translate(s.Design.Blueprint.NameKey) + " #" + (s.FleetSlot + 1);
 
@@ -32,13 +33,17 @@ public static class FleetUi
             var order = (FleetOrder)o;
             all.AddChild(Btn(T(OrderKeys[o]), () => { foreach (var s in Fleet.Members(sim)) s.Order = order; changed(); }));
         }
+        all.AddChild(new VSeparator());
+        all.AddChild(Btn(string.Format(T("FLEET_RETREAT_ALL"), Keybinds.Label("fleet_retreat")), () => { Fleet.RetreatAll(sim); changed(); }));
+        all.AddChild(Btn(string.Format(T("FLEET_RECALL"), Keybinds.Label("fleet_recall")), () => { Fleet.Recall(sim); changed(); }));
         box.AddChild(all);
 
         foreach (var s in members)
         {
             var row = new HBoxContainer();
             row.AddThemeConstantOverride("separation", 6);
-            string state = s.FleetState == FleetState.Retreating ? T("FLEET_STATE_RETREAT")
+            string state = s.HoldAtStation ? T("FLEET_STATE_HOLD")
+                : s.FleetState == FleetState.Retreating ? T("FLEET_STATE_RETREAT")
                 : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
             row.AddChild(new Label
             {
@@ -59,6 +64,12 @@ public static class FleetUi
             int ri = Array.IndexOf(RetreatSteps, s.RetreatAt);
             row.AddChild(Btn(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"),
                 () => { s.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); }));
+            if (s.MiningRange > 0)
+            {
+                int si = Array.IndexOf(SellSteps, s.SellAt);
+                row.AddChild(Btn(string.Format(T("FLEET_SELL_AT"), s.SellAt * 100),
+                    () => { s.SellAt = SellSteps[(Math.Max(si, 0) + 1) % SellSteps.Length]; changed(); }));
+            }
             if (sell is not null)
                 row.AddChild(Btn(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), () => sell(s)));
             box.AddChild(row);

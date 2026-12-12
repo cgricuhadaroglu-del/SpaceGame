@@ -441,3 +441,11 @@ KEY_SCRAP,Scrap disabled ship,Etkisiz gemiyi hurdaya sök
 HUD_PRIZE,"DISABLED SHIP ({3:0} s left)\n{0}: take into fleet · {1}: scrap ({2:0} ¢)","ETKİSİZ GEMİ ({3:0} sn kaldı)\n{0}: filoya kat · {1}: sök ({2:0} ¢)"
 TOAST_PRIZE_FLEET,"Prize crew aboard: the ship joins your fleet and heads for repairs.","Ganimet tayfası gemide: gemi filona katıldı, onarıma gidiyor."
 TOAST_PRIZE_SCRAP,"Ship stripped and crew handed over: +{0:0} ¢","Gemi söküldü, tayfa teslim edildi: +{0:0} ¢"
+FLEET_RETREAT_ALL,All retreat ({0}),Hepsi geri çekil ({0})
+FLEET_RECALL,Regroup on me ({0}),Bana toplan ({0})
+FLEET_STATE_HOLD,(waiting at station),(istasyonda bekliyor)
+FLEET_SELL_AT,Sell at {0:0}%,Satış: %{0:0} dolunca
+TOAST_FLEET_RETREAT,Fleet: all ships retreat to the nearest station and wait.,Filo: herkes en yakın istasyona çekiliyor ve bekleyecek.
+TOAST_FLEET_RECALL,Fleet: regroup on me.,Filo: bana toplanın.
+KEY_FLEET_RETREAT,Fleet: all retreat,Filo: hepsi geri çekil
+KEY_FLEET_RECALL,Fleet: regroup,Filo: toplan

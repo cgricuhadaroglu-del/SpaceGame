@@ -54,7 +54,7 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 - **Korsan avı + teslimat sözleşmeleri** GDD'de "görev şablonları" (323) olarak 1.0 tablosundaydı; basit hali MVP'ye alındı.
 - **Kaybedilen kargo enkazda kalır** (330) uygulandı; GDD MVP satırı "kargo kaybı" diyordu, yani daha yumuşak. Kart gerekirse kapatılabilir.
 
-## Üstlenilen görevler (12.12, ikinci tur; kullanıcı: "en az 10 görev")
+## Üstlenilen görevler, 1. tur (12.12; kullanıcı: "en az 10 görev") — HEPSİ BİTTİ (v0.11)
 
 1. Filo: tersane, en çok 5 gemi, kaz/koru/saldır görevleri, risk ve geri çekilme politikası (#1, #2, #13)
 2. Mermi ve istasyonda ikmal (#4)
@@ -68,3 +68,16 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 10. Olay kartları, 8-10 adet (#8)
 11. Korsan gemisi ele geçirme (#9)
 12. TR/EN eksik metin testi (#25)
+
+## Üstlenilen görevler, 2. tur (12.12; kullanıcı: "işin bitince bir 10 görev daha al")
+
+13. Grup emri ve geri çekilme: filoya tek tuşla "hepsi geri çekil / hepsi bana katıl", eşik otomasyonu (#2, #13)
+14. Yeni silahlar ve zırh: füze rampası, şarapnel topu, reaktif zırh (#15)
+15. İki yeni gövde: korvet ve yük gemisi, iki şekil dilinde çizim (#21)
+16. Rehberli açılış görevi: adım adım hedef + haritada işaret (#10, karar 400/403)
+17. Bağlamsal ipuçları: ilk kez olan durumlarda kısa ipucu, kapatılabilir (#10, karar 392)
+18. Ana menü: canlı arka plan, logo, son gemi; Devam / Yeni oyun / Ayarlar / Çıkış (#16)
+19. İki küçük güç: galakside birkaç sistem, ilişki tablosunda yer (#6)
+20. Uzaylı türleri: 2 tür verisi, 1 temas olayı, nadir kaynak bölgesi (#7)
+21. Tarama: tarama modülü + süre, sistem taraması gizli enkaz/kaynak gösterir (#11)
+22. Madencilikte kopan parçaların toplanması (#12)

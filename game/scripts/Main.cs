@@ -788,6 +788,8 @@ public partial class Main : Node2D
         else if (Keybinds.Is(key, "map")) OpenMap();
         else if (Keybinds.Is(key, "codex")) OpenCodex();
         else if (Keybinds.Is(key, "fleet")) _fleet.Toggle(_sim);
+        else if (Keybinds.Is(key, "fleet_retreat") && Uzay.Sim.World.Fleet.Count(_sim) > 0) { Uzay.Sim.World.Fleet.RetreatAll(_sim); Toast(Tr("TOAST_FLEET_RETREAT")); }
+        else if (Keybinds.Is(key, "fleet_recall") && Uzay.Sim.World.Fleet.Count(_sim) > 0) { Uzay.Sim.World.Fleet.Recall(_sim); Toast(Tr("TOAST_FLEET_RECALL")); }
         else if (Keybinds.Is(key, "capture") || Keybinds.Is(key, "scrap")) TryPrize(Keybinds.Is(key, "capture"));
         else if (Keybinds.Is(key, "jump")) { if (_sim.PlayerGate() is { } gate) StartJump(gate); }
         else if (Keybinds.Is(key, "trade")) ToggleTrade();

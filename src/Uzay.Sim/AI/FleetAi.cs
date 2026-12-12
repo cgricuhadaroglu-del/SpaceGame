@@ -47,7 +47,7 @@ public static class FleetAi
                 Resupply.Apply(sim, ship, st);
                 bool fixedUp = ship.HullHp >= ship.HullMax * 0.99f || Repair.Cost(ship) > sim.Credits;
                 bool stocked = ship.Ammo > 0 || ship.AmmoMax == 0 || ship.HasEnergyWeapon || sim.Credits < Resupply.PricePerRound;
-                if (fixedUp && stocked) ship.FleetState = FleetState.Working;
+                if (fixedUp && stocked && !ship.HoldAtStation) ship.FleetState = FleetState.Working;
             }
             return;
         }
@@ -91,7 +91,7 @@ public static class FleetAi
     private static void MineStep(Ship ship, Simulation sim)
     {
         ref var c = ref ship.Control;
-        if (ship.FleetState == FleetState.ToStation || ship.CargoFree < 0.5f)
+        if (ship.FleetState == FleetState.ToStation || ship.CargoFree < 0.5f || ship.CargoUsed >= ship.CargoCapacity * ship.SellAt - 0.01f)
         {
             ship.FleetState = FleetState.ToStation;
             if (ship.CargoUsed < 0.01f) { ship.FleetState = FleetState.Working; return; }
@@ -99,7 +99,7 @@ public static class FleetAi
             var st = sim.Stations
                 .Where(s => ship.Cargo.Keys.Any(g => s.Entry(g) is not null))
                 .OrderBy(s => Vector2.DistanceSquared(s.Position, ship.Position)).FirstOrDefault();
-            if (st is null) { Stop(ship); return; }
+            if (st is null || Law.Refused(sim)) { Stop(ship); return; } // aranırken satamaz: bekler
             if (Arrive(ship, st.Position, sim.Economy.DockSpeed * 0.6f) && sim.DockedStation(ship) == st)
             {
                 float before = sim.Credits;

@@ -6,7 +6,7 @@ using Uzay.Sim.Ships;
 namespace Uzay.Sim.World;
 
 /// <summary>Kayıttaki filo gemisi.</summary>
-public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1);
+public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1, float SellAt = 1f, bool Hold = false);
 
 /// <summary>
 /// Otomatik filo (GDD MVP: kaptan gemisi + en çok 5 gemilik filo; karar 14, 21, 323, 345).
@@ -75,8 +75,25 @@ public static class Fleet
         }
     }
 
+    /// <summary>Toplu geri çekil (karar 316): herkes en yakın istasyona kaçar ve orada bekler.</summary>
+    public static void RetreatAll(Simulation sim)
+    {
+        foreach (var s in Members(sim)) { s.HoldAtStation = true; s.FleetState = FleetState.Retreating; s.Control.TargetId = null; }
+    }
+
+    /// <summary>Toplan: bekleyenler göreve döner, hepsi oyuncuya eskort olur.</summary>
+    public static void Recall(Simulation sim)
+    {
+        foreach (var s in Members(sim))
+        {
+            s.HoldAtStation = false;
+            s.Order = FleetOrder.Escort;
+            if (s.HullHp >= s.HullMax * s.RetreatAt) s.FleetState = FleetState.Working;
+        }
+    }
+
     public static List<FleetSave> Capture(Simulation sim) =>
-        Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo), s.Ammo)).ToList();
+        Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo), s.Ammo, s.SellAt, s.HoldAtStation)).ToList();
 
     public static void Restore(Simulation sim, IEnumerable<FleetSave> saved, Vector2 around, string style)
     {
@@ -90,6 +107,8 @@ public static class Fleet
             s.Order = f.Order; s.Risk = f.Risk; s.RetreatAt = f.RetreatAt; s.FleetSlot = f.Slot;
             foreach (var (g, v) in f.Cargo) s.AddCargo(g, v);
             if (f.Ammo >= 0) s.Ammo = Math.Min(f.Ammo, s.AmmoMax);
+            s.SellAt = f.SellAt; s.HoldAtStation = f.Hold;
+            if (f.Hold) s.FleetState = FleetState.Retreating;
         }
         Regroup(sim, around, 0);
     }
