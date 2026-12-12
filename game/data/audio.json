@@ -1,0 +1,25 @@
+{
+  "comment": "Ses eşlemesi (karar 296, 402, 443-446). Dosyalar assets/audio altında; gerçek sesler gelince aynı adla değiştir. volume dB, maxPerSecond aynı sesin saniyede en çok çalınma sayısı.",
+  "sounds": {
+    "shot_kinetic": { "file": "sfx/shot_kinetic.wav", "volume": -10, "bus": "SFX", "maxPerSecond": 14 },
+    "shot_energy": { "file": "sfx/shot_energy.wav", "volume": -12, "bus": "SFX", "maxPerSecond": 14 },
+    "hit_shield": { "file": "sfx/hit_shield.wav", "volume": -14, "bus": "SFX", "maxPerSecond": 10 },
+    "hit_hull": { "file": "sfx/hit_hull.wav", "volume": -10, "bus": "SFX", "maxPerSecond": 10 },
+    "part_break": { "file": "sfx/part_break.wav", "volume": -6, "bus": "SFX", "maxPerSecond": 6 },
+    "explosion_small": { "file": "sfx/explosion_small.wav", "volume": -4, "bus": "SFX", "maxPerSecond": 4 },
+    "explosion_big": { "file": "sfx/explosion_big.wav", "volume": 0, "bus": "SFX", "maxPerSecond": 2 },
+    "mining_loop": { "file": "sfx/mining_loop.wav", "volume": -14, "bus": "SFX", "maxPerSecond": 1 },
+    "ui_click": { "file": "sfx/ui_click.wav", "volume": -12, "bus": "UI", "maxPerSecond": 20 },
+    "ui_confirm": { "file": "sfx/ui_confirm.wav", "volume": -10, "bus": "UI", "maxPerSecond": 6 },
+    "ui_error": { "file": "sfx/ui_error.wav", "volume": -12, "bus": "UI", "maxPerSecond": 6 },
+    "pickup": { "file": "sfx/pickup.wav", "volume": -8, "bus": "SFX", "maxPerSecond": 4 },
+    "jump": { "file": "sfx/jump.wav", "volume": -6, "bus": "SFX", "maxPerSecond": 2 },
+    "alert": { "file": "sfx/alert.wav", "volume": -10, "bus": "UI", "maxPerSecond": 1 }
+  },
+  "music": {
+    "ambient": { "file": "music/ambient.wav", "volume": -8 },
+    "combat": { "file": "music/combat_layer.wav", "volume": -8 }
+  },
+  "hearingRange": 160,
+  "combatRange": 110
+}

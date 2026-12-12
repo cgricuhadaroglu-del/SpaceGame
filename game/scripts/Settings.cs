@@ -14,6 +14,12 @@ public static class Settings
     public static bool Fullscreen;
     public static int UiScaleIndex;
     public static string Locale = "";
+    // ses (karar 402: kanal mikseri)
+    public static float VolMaster = 0.8f, VolMusic = 0.6f, VolSfx = 0.8f, VolUi = 0.7f;
+    // erişilebilirlik (karar 305, 395, 428)
+    public static bool ScreenShake = true;
+    /// <summary>0 = normal, 1 = renk körü dostu işaretler, 2 = yüksek kontrast.</summary>
+    public static int AccessMode;
     private static bool _loaded;
 
     public static void LoadAndApply(SceneTree tree)
@@ -26,6 +32,13 @@ public static class Settings
                 Fullscreen = (bool)cfg.GetValue("display", "fullscreen", false);
                 UiScaleIndex = Mathf.Clamp((int)cfg.GetValue("display", "ui_scale", 0), 0, UiScales.Length - 1);
                 Locale = (string)cfg.GetValue("game", "locale", "");
+                VolMaster = (float)cfg.GetValue("audio", "master", VolMaster);
+                VolMusic = (float)cfg.GetValue("audio", "music", VolMusic);
+                VolSfx = (float)cfg.GetValue("audio", "sfx", VolSfx);
+                VolUi = (float)cfg.GetValue("audio", "ui", VolUi);
+                ScreenShake = (bool)cfg.GetValue("access", "shake", ScreenShake);
+                AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
+                Keybinds.Load(cfg);
             }
             _loaded = true;
         }
@@ -38,6 +51,7 @@ public static class Settings
             DisplayServer.WindowSetMode(Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
         tree.Root.ContentScaleFactor = UiScales[UiScaleIndex];
         if (!string.IsNullOrEmpty(Locale)) TranslationServer.SetLocale(Locale);
+        AudioDirector.ApplyVolumes(VolMaster, VolMusic, VolSfx, VolUi);
     }
 
     public static void Save()
@@ -46,6 +60,13 @@ public static class Settings
         cfg.SetValue("display", "fullscreen", Fullscreen);
         cfg.SetValue("display", "ui_scale", UiScaleIndex);
         cfg.SetValue("game", "locale", Locale);
+        cfg.SetValue("audio", "master", VolMaster);
+        cfg.SetValue("audio", "music", VolMusic);
+        cfg.SetValue("audio", "sfx", VolSfx);
+        cfg.SetValue("audio", "ui", VolUi);
+        cfg.SetValue("access", "shake", ScreenShake);
+        cfg.SetValue("access", "mode", AccessMode);
+        Keybinds.Save(cfg);
         cfg.Save(FilePath);
     }
 }

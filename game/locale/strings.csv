@@ -334,3 +334,40 @@ SERVICE_AMMO_NONE,Your ship has no guns that use ammunition.,Geminde mermili sil
 SERVICE_AMMO_DO,Refill,Doldur
 HUD_AMMO,Ammo,Mermi
 HUD_AMMO_EMPTY,(empty: only energy weapons fire),(bitti: yalnız enerji silahları ateşler)
+SET_SOUND,Sound,Ses
+SET_VOL_MASTER,Master,Genel
+SET_VOL_MUSIC,Music,Müzik
+SET_VOL_SFX,Effects,Efektler
+SET_VOL_UI,Interface,Arayüz
+SET_SOUND_NOTE,"Sounds and music are placeholders made by a script; real ones come later.","Sesler ve müzik betikle üretilmiş yer tutuculardır; gerçekleri sonra gelecek."
+SET_ACCESS,Accessibility,Erişilebilirlik
+SET_SHAKE,Camera shake and red edge flash,Kamera sarsıntısı ve kırmızı kenar parlaması
+SET_ACCESS_MODE,Friend/enemy markers,Dost/düşman işaretleri
+SET_ACCESS_MODE_0,Normal,Normal
+SET_ACCESS_MODE_1,Colour-blind friendly (blue/orange + shapes),Renk körü dostu (mavi/turuncu + şekil)
+SET_ACCESS_MODE_2,"High contrast (thick, yellow/black)","Yüksek kontrast (kalın, sarı/siyah)"
+SET_ACCESS_NOTE,"Enemies get four corner marks, your fleet a dashed ring. Shape tells them apart even without colour.","Düşmanlara dört köşe işareti, filona kesikli halka çizilir. Şekil, renk olmadan da ayırt ettirir."
+SET_KEYS,Controls,Tuşlar
+SET_KEYS_PRESS,press a key…,bir tuşa bas…
+SET_KEYS_RESET,Reset to defaults,Varsayılana döndür
+SET_KEYS_NOTE,"Click a key, then press the new one. Esc cancels. If the key is already used, the two actions swap. The help lines on screen still show the default keys.","Bir tuşa tıkla, sonra yenisine bas. Esc vazgeçer. Tuş başka eylemdeyse iki eylem yer değiştirir. Ekrandaki yardım satırları hâlâ varsayılan tuşları gösterir."
+KEY_THRUST,Thrust,İleri itki
+KEY_REVERSE,Reverse,Geri itki
+KEY_STRAFE_LEFT,Strafe left,Sola kay
+KEY_STRAFE_RIGHT,Strafe right,Sağa kay
+KEY_MINE,Mine (hold),Kaz (basılı tut)
+KEY_PAUSE,Pause,Duraklat
+KEY_MAP,Galaxy map,Galaksi haritası
+KEY_JUMP,Jump through gate,Kapıdan atla
+KEY_TRADE,Station panel,İstasyon paneli
+KEY_WORKSHOP,Workshop,Atölye
+KEY_CODEX,Encyclopedia,Ansiklopedi
+KEY_FLEET,Fleet,Filo
+KEY_SPEED1,Speed 0.5x,Hız 0.5x
+KEY_SPEED2,Speed 1x,Hız 1x
+KEY_SPEED3,Speed 2x,Hız 2x
+KEY_SPEED4,Speed 4x,Hız 4x
+KEY_LANGUAGE,Switch language,Dil değiştir
+KEY_CALL_PIRATE,Call a pirate (test),Korsan çağır (deneme)
+KEY_DEBUG_LINES,Debug lines,Hata ayıklama çizgileri
+KEY_SANDBOX,Sandbox,Kum havuzu

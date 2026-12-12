@@ -533,11 +533,12 @@ public sealed class Simulation
     public void DebugEnterSystem(int id, Vector2 pos)
     {
         var p = PlayerShip;
-        _ships.RemoveAll(s => s != p);
+        _ships.RemoveAll(s => s != p && s.Ai != AiKind.Wingman);
         _projectiles.Clear();
         SetCurrentSystem(id);
         p?.Teleport(pos, 0);
         if (p is not null) p.Velocity = Vector2.Zero;
+        World.Fleet.Regroup(this, pos, 0);
     }
 
     /// <summary>Yuva pilotu: yerinden kıpırdamaz, menzildeki en yakın düşmana taretleriyle ateş eder.</summary>

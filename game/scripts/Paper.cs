@@ -50,6 +50,7 @@ public static class Paper
     public static Button Button(string text, System.Action onPress, bool expand = true)
     {
         var b = new Button { Text = text, SizeFlagsHorizontal = expand ? Control.SizeFlags.ExpandFill : Control.SizeFlags.ShrinkBegin };
+        b.Pressed += () => AudioDirector.Ui("ui_click");
         b.Pressed += onPress;
         return b;
     }

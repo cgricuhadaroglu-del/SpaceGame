@@ -19,6 +19,10 @@ public partial class CameraRig : Camera2D
     public int ZoomIndex { get; private set; } = 1;
 
     private Vector2 _lookOffset;
+    private float _trauma;
+
+    /// <summary>Sarsıntı ekle (0..1).</summary>
+    public void Shake(float amount) => _trauma = Mathf.Min(1f, _trauma + amount);
 
     public void StepZoom(int dir) => ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1);
 
@@ -38,5 +42,11 @@ public partial class CameraRig : Camera2D
         _lookOffset = _lookOffset.Lerp(wanted, t);
 
         Position = target + _lookOffset; // izleme anlık; yumuşaklığı ileri bakış verir
+        // sarsıntı (karar 240, 428): hafif, hızla söner; ayarlardan kapatılabilir
+        _trauma = Mathf.Max(0, _trauma - (float)delta * 1.6f);
+        float k = _trauma * _trauma * 14f;
+        Offset = Settings.ScreenShake && k > 0.01f
+            ? new Vector2((float)GD.RandRange(-1, 1), (float)GD.RandRange(-1, 1)) * k
+            : Vector2.Zero;
     }
 }

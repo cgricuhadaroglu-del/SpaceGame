@@ -20,7 +20,6 @@ namespace Uzay.Game;
 public partial class Main : Node2D
 {
     private const int PirateFaction = 1;
-    private static readonly Key[] SpeedKeys = { Key.Key1, Key.Key2, Key.Key3, Key.Key4 };
 
     private GameData _data = null!;
     private Simulation _sim = null!;
@@ -41,6 +40,8 @@ public partial class Main : Node2D
     private GalaxyMap _map = null!;
     private CodexScreen _codex = null!;
     private FleetPanel _fleet = null!;
+    private AudioDirector _audio = null!;
+    private DamageFlash _flash = null!;
     private readonly System.Collections.Generic.Dictionary<string, float> _pickupSum = new();
     private double _pickupTimer;
     private bool _pausedBeforeCodex;
@@ -119,6 +120,10 @@ public partial class Main : Node2D
             var dest = _sim.Galaxy[target];
             StartSequence(dest.Name, () => _sim.FastTravel(target) > 0);
         };
+        _audio = new AudioDirector();
+        AddChild(_audio);
+        _flash = new DamageFlash();
+        AddChild(_flash);
         _fleet = new FleetPanel();
         AddChild(_fleet);
         _codex = new CodexScreen();
@@ -167,7 +172,15 @@ public partial class Main : Node2D
             foreach (var id in new[] { "light_scout", "light_scout", "mining_barge" })
                 if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } fd) Uzay.Sim.World.Fleet.Buy(_sim, fp, fst, fd);
             _fleet.Toggle(_sim);
+            if (OS.GetCmdlineUserArgs().Contains("--fight")) { _fleet.Close(); fp.Teleport(fp.Position + new NVec(120, 0), 0); fp.Velocity = NVec.Zero; Uzay.Sim.World.Fleet.Regroup(_sim, fp.Position, 0); SpawnPirate(); SpawnPirate(); }
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--settings-demo=")) is { } sdm)
+        {
+            _sim.Clock.Paused = true;
+            _menu.OpenSettingsPage(int.Parse(sdm.Split('=')[1]));
+        }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--access-demo=")) is { } adm)
+            Settings.AccessMode = int.Parse(adm.Split('=')[1]);
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
         {
@@ -348,7 +361,7 @@ public partial class Main : Node2D
             _views.Remove(id);
         }
         _playerView = Player is { } p && _views.TryGetValue(p.Id, out var pv) ? pv : null;
-        foreach (var v in _views.Values) { v.IsPlayer = v == _playerView; v.IsWingman = v.Ship?.Ai == Uzay.Sim.AI.AiKind.Wingman; }
+        foreach (var v in _views.Values) { v.IsPlayer = v == _playerView; v.IsWingman = v.Ship?.Ai == Uzay.Sim.AI.AiKind.Wingman; v.IsHostile = v.Ship is { } vs && vs.Faction != 0; }
     }
 
     public override void _Process(double delta)
@@ -375,6 +388,17 @@ public partial class Main : Node2D
         }
         _fx.MarkedTargetId = Player?.CurrentTargetId;
         _fx.Sync(_sim, alpha, delta);
+        _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
+        if (Player is { } hp)
+        {
+            foreach (var ev in _sim.Events)
+            {
+                if (ev.ShipId == hp.Id && ev.Kind is Uzay.Sim.Combat.CombatEventKind.Hit or Uzay.Sim.Combat.CombatEventKind.PartDestroyed)
+                { _camera.Shake(ev.Kind == Uzay.Sim.Combat.CombatEventKind.Hit ? 0.12f : 0.3f); _flash.Flash(0.35f); }
+                else if (ev.Kind == Uzay.Sim.Combat.CombatEventKind.ShipDestroyed && NVec.Distance(ev.Position, hp.Position) < 60)
+                    _camera.Shake(0.35f);
+            }
+        }
         var docked = Player is { } pl ? _sim.DockedStation(pl) : null;
         _decor.HighlightStation = docked?.Id;
         var gateHere = Player is not null ? _sim.PlayerGate() : null;
@@ -410,8 +434,8 @@ public partial class Main : Node2D
     {
         if (Player is not { } player || _playerView is null) return;
         // Varsayım: tuşlar sabit; tam yeniden atama (karar 383) ayarlar menüsüyle gelecek.
-        float thrust = (Input.IsKeyPressed(Key.W) ? 1 : 0) - (Input.IsKeyPressed(Key.S) ? 1 : 0);
-        float strafe = (Input.IsKeyPressed(Key.D) ? 1 : 0) - (Input.IsKeyPressed(Key.A) ? 1 : 0);
+        float thrust = (Keybinds.Held("thrust") ? 1 : 0) - (Keybinds.Held("reverse") ? 1 : 0);
+        float strafe = (Keybinds.Held("strafe_right") ? 1 : 0) - (Keybinds.Held("strafe_left") ? 1 : 0);
         var mouse = GetGlobalMousePosition();
         var toMouse = mouse - _playerView.Position;
 
@@ -421,7 +445,7 @@ public partial class Main : Node2D
         player.Control.Fire = Input.IsMouseButtonPressed(MouseButton.Left);
         player.Control.AimPoint = Units.ToWorld(mouse);
         // Varsayım: madencilik F basılı tutulurken (en yakın taşa kendiliğinden kilitlenir)
-        player.Control.Mine = Input.IsKeyPressed(Key.F);
+        player.Control.Mine = Keybinds.Held("mine");
     }
 
     // ------------------------------------------------------------------ istasyon / atölye
@@ -469,6 +493,7 @@ public partial class Main : Node2D
     /// <summary>Atlama sekansını oynatır; dünya ekran kapalıyken değişir, sonunda otomatik kayıt.</summary>
     private void StartSequence(string title, System.Func<bool> switchWorld)
     {
+        AudioDirector.Ui("jump");
         bool wasPaused = _sim.Clock.Paused;
         _sim.Clock.Paused = true;
         if (Player is { } p) p.Control = default;
@@ -674,7 +699,7 @@ public partial class Main : Node2D
 
         if (_jump.Running)
         {
-            if (key.Keycode is Key.Space or Key.Escape or Key.J) _jump.Skip();
+            if (key.Keycode == Key.Escape || Keybinds.Is(key, "pause") || Keybinds.Is(key, "jump")) _jump.Skip();
             return;
         }
         if (_menu.IsOpen)
@@ -684,12 +709,12 @@ public partial class Main : Node2D
         }
         if (_codex.IsOpen)
         {
-            if (key.Keycode is Key.K or Key.Escape) _codex.Close();
+            if (key.Keycode == Key.Escape || Keybinds.Is(key, "codex")) _codex.Close();
             return;
         }
         if (_map.IsOpen)
         {
-            if (key.Keycode is Key.M or Key.Escape) _map.Close();
+            if (key.Keycode == Key.Escape || Keybinds.Is(key, "map")) _map.Close();
             return;
         }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
@@ -699,52 +724,31 @@ public partial class Main : Node2D
         }
         if (_trade.IsOpen)
         {
-            if (key.Keycode is Key.T or Key.Escape) _trade.Close();
-            else if (key.Keycode == Key.B) OpenWorkshop();
+            if (key.Keycode == Key.Escape || Keybinds.Is(key, "trade")) _trade.Close();
+            else if (Keybinds.Is(key, "workshop")) OpenWorkshop();
             return;
         }
 
-        switch (key.Keycode)
+        if (Keybinds.Is(key, "pause")) _sim.Clock.Paused = !_sim.Clock.Paused;
+        else if (Keybinds.Is(key, "map")) OpenMap();
+        else if (Keybinds.Is(key, "codex")) OpenCodex();
+        else if (Keybinds.Is(key, "fleet")) _fleet.Toggle(_sim);
+        else if (Keybinds.Is(key, "jump")) { if (_sim.PlayerGate() is { } gate) StartJump(gate); }
+        else if (Keybinds.Is(key, "trade")) ToggleTrade();
+        else if (Keybinds.Is(key, "call_pirate")) SpawnPirate();
+        else if (Keybinds.Is(key, "workshop")) OpenWorkshop();
+        else if (Keybinds.Is(key, "sandbox")) Session.Sandbox = !Session.Sandbox;
+        else if (Keybinds.Is(key, "debug_lines")) ShipView.ShowDebug = !ShipView.ShowDebug;
+        else if (Keybinds.Is(key, "language"))
         {
-            case Key.Space:
-                _sim.Clock.Paused = !_sim.Clock.Paused;
-                break;
-            case Key.M:
-                OpenMap();
-                break;
-            case Key.K:
-                OpenCodex();
-                break;
-            case Key.G:
-                _fleet.Toggle(_sim);
-                break;
-            case Key.J:
-                if (_sim.PlayerGate() is { } gate) StartJump(gate);
-                break;
-            case Key.T:
-                ToggleTrade();
-                break;
-            case Key.P:
-                SpawnPirate();
-                break;
-            case Key.B:
-                OpenWorkshop();
-                break;
-            case Key.F9:
-                Session.Sandbox = !Session.Sandbox;
-                break;
-            case Key.F3:
-                ShipView.ShowDebug = !ShipView.ShowDebug;
-                break;
-            case Key.L:
-                Settings.Locale = TranslationServer.GetLocale().StartsWith("tr") ? "en" : "tr";
-                Settings.Apply(GetTree());
-                Settings.Save();
-                break;
-            default:
-                int i = System.Array.IndexOf(SpeedKeys, key.Keycode);
-                if (i >= 0) _sim.Clock.Speed = SimClock.AllowedSpeeds[i];
-                break;
+            Settings.Locale = TranslationServer.GetLocale().StartsWith("tr") ? "en" : "tr";
+            Settings.Apply(GetTree());
+            Settings.Save();
+        }
+        else
+        {
+            for (int i = 0; i < 4; i++)
+                if (Keybinds.Is(key, "speed" + (i + 1))) _sim.Clock.Speed = SimClock.AllowedSpeeds[i];
         }
     }
 

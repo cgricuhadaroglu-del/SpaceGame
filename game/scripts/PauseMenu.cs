@@ -13,6 +13,9 @@ public partial class PauseMenu : CanvasLayer
     private PanelContainer _panel = null!;
     private VBoxContainer _main = null!;
     private VBoxContainer _settings = null!;
+    private VBoxContainer _sound = null!, _access = null!, _keys = null!;
+    private GridContainer _keyGrid = null!;
+    private string? _waitingKey;
     private Button _loadButton = null!;
     private Label _status = null!;
 
@@ -37,7 +40,7 @@ public partial class PauseMenu : CanvasLayer
         _panel = new PanelContainer
         {
             AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
-            OffsetLeft = -240, OffsetRight = 240, OffsetTop = -260, OffsetBottom = 260,
+            OffsetLeft = -240, OffsetRight = 240, OffsetTop = -300, OffsetBottom = 300,
             Visible = false,
         };
         Paper.Apply(_panel);
@@ -87,7 +90,56 @@ public partial class PauseMenu : CanvasLayer
         _settings.AddChild(lang);
         _settings.AddChild(new Label { Text = Tr("SET_LANGUAGE_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
 
+        _settings.AddChild(Paper.Button(Tr("SET_SOUND"), () => Show(_sound)));
+        _settings.AddChild(Paper.Button(Tr("SET_ACCESS"), () => Show(_access)));
+        _settings.AddChild(Paper.Button(Tr("SET_KEYS"), () => { RefreshKeys(); Show(_keys); }));
         _settings.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(false)));
+
+        // ---- ses (karar 402: kanal mikseri)
+        _sound = new VBoxContainer { Visible = false };
+        _sound.AddThemeConstantOverride("separation", 8);
+        root.AddChild(_sound);
+        _sound.AddChild(Paper.Title(Tr("SET_SOUND"), 28));
+        Slider(_sound, "SET_VOL_MASTER", Settings.VolMaster, v => Settings.VolMaster = v);
+        Slider(_sound, "SET_VOL_MUSIC", Settings.VolMusic, v => Settings.VolMusic = v);
+        Slider(_sound, "SET_VOL_SFX", Settings.VolSfx, v => Settings.VolSfx = v);
+        Slider(_sound, "SET_VOL_UI", Settings.VolUi, v => Settings.VolUi = v);
+        _sound.AddChild(new Label { Text = Tr("SET_SOUND_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
+        _sound.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(true)));
+
+        // ---- erişilebilirlik (karar 305, 395, 428)
+        _access = new VBoxContainer { Visible = false };
+        _access.AddThemeConstantOverride("separation", 8);
+        root.AddChild(_access);
+        _access.AddChild(Paper.Title(Tr("SET_ACCESS"), 28));
+        var shake = new CheckBox { Text = Tr("SET_SHAKE"), ButtonPressed = Settings.ScreenShake };
+        shake.AddThemeColorOverride("font_color", Paper.Ink);
+        shake.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        shake.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        shake.Toggled += on => { Settings.ScreenShake = on; Changed(); };
+        _access.AddChild(shake);
+        _access.AddChild(new Label { Text = Tr("SET_ACCESS_MODE") });
+        var mode = new OptionButton();
+        for (int i = 0; i < 3; i++) mode.AddItem(Tr("SET_ACCESS_MODE_" + i));
+        mode.Select(Settings.AccessMode);
+        mode.ItemSelected += i => { Settings.AccessMode = (int)i; Changed(); };
+        _access.AddChild(mode);
+        _access.AddChild(new Label { Text = Tr("SET_ACCESS_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
+        _access.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(true)));
+
+        // ---- tuşlar (karar 383)
+        _keys = new VBoxContainer { Visible = false };
+        _keys.AddThemeConstantOverride("separation", 6);
+        root.AddChild(_keys);
+        _keys.AddChild(Paper.Title(Tr("SET_KEYS"), 28));
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 330), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _keys.AddChild(scroll);
+        _keyGrid = new GridContainer { Columns = 2, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _keyGrid.AddThemeConstantOverride("h_separation", 12);
+        scroll.AddChild(_keyGrid);
+        _keys.AddChild(new Label { Text = Tr("SET_KEYS_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
+        _keys.AddChild(Paper.Button(Tr("SET_KEYS_RESET"), () => { Keybinds.ResetDefaults(); Changed(); RefreshKeys(); }));
+        _keys.AddChild(Paper.Button(Tr("MENU_BACK"), () => { _waitingKey = null; ShowSettings(true); }));
 
         // ---- yeni oyun ekranı
         _newGame = new VBoxContainer { Visible = false };
@@ -129,6 +181,9 @@ public partial class PauseMenu : CanvasLayer
     {
         _main.Visible = panel == _main;
         _settings.Visible = panel == _settings;
+        _sound.Visible = panel == _sound;
+        _access.Visible = panel == _access;
+        _keys.Visible = panel == _keys;
         _newGame.Visible = panel == _newGame;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }
@@ -139,7 +194,49 @@ public partial class PauseMenu : CanvasLayer
         Settings.Save();
     }
 
+    private void Slider(VBoxContainer box, string key, float value, System.Action<float> set)
+    {
+        var row = new HBoxContainer();
+        row.AddChild(new Label { Text = Tr(key), CustomMinimumSize = new Vector2(150, 0) });
+        var sl = new HSlider { MinValue = 0, MaxValue = 1, Step = 0.05, Value = value, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(200, 24) };
+        var pct = new Label { Text = $"%{value * 100:0}", CustomMinimumSize = new Vector2(48, 0) };
+        sl.ValueChanged += v => { set((float)v); pct.Text = $"%{v * 100:0}"; Changed(); };
+        row.AddChild(sl);
+        row.AddChild(pct);
+        box.AddChild(row);
+    }
+
+    private void RefreshKeys()
+    {
+        foreach (var c in _keyGrid.GetChildren()) c.QueueFree();
+        foreach (var (a, _) in Keybinds.Actions)
+        {
+            _keyGrid.AddChild(new Label { Text = Tr("KEY_" + a.ToUpperInvariant()), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            var b = new Button { Text = _waitingKey == a ? Tr("SET_KEYS_PRESS") : Keybinds.Label(a), CustomMinimumSize = new Vector2(120, 0) };
+            var action = a;
+            b.Pressed += () => { _waitingKey = action; RefreshKeys(); };
+            _keyGrid.AddChild(b);
+        }
+    }
+
+    public override void _Input(InputEvent e)
+    {
+        if (_waitingKey is null || !_keys.Visible || e is not InputEventKey { Pressed: true, Echo: false } k) return;
+        GetViewport().SetInputAsHandled();
+        if (k.Keycode != Key.Escape) { Keybinds.Set(_waitingKey, k.Keycode != Key.None ? k.Keycode : k.PhysicalKeycode); Changed(); }
+        _waitingKey = null;
+        RefreshKeys();
+    }
+
     private void ShowSettings(bool on) => Show(on ? _settings : _main);
+
+    /// <summary>Otomatik görsel kontrol: 1 ses, 2 erişilebilirlik, 3 tuşlar.</summary>
+    public void OpenSettingsPage(int i)
+    {
+        Open();
+        if (i == 3) RefreshKeys();
+        Show(i == 1 ? _sound : i == 2 ? _access : _keys);
+    }
 
     public void Open()
     {

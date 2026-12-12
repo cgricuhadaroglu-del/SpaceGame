@@ -61,7 +61,7 @@ public static class Fleet
     }
 
     /// <summary>Oyuncu sistem değiştirince filo yanında belirir.</summary>
-    internal static void Regroup(Simulation sim, Vector2 around, float angle)
+    public static void Regroup(Simulation sim, Vector2 around, float angle)
     {
         foreach (var s in Members(sim))
         {

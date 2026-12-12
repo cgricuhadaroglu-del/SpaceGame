@@ -26,6 +26,8 @@ public partial class ShipView : Node2D
     public bool IsPlayer { get; set; }
     /// <summary>Filo gemisi: yeşil kesikli halka + görev harfi (karar 312).</summary>
     public bool IsWingman { get; set; }
+    /// <summary>Düşman (karar 239): halka rengi + şekil ipucu; renk körü kipinde turuncu, yüksek kontrastta kalın.</summary>
+    public bool IsHostile { get; set; }
 
     public override void _Ready()
     {
@@ -74,11 +76,31 @@ public partial class ShipView : Node2D
             DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.3f, 0.85f, 1f, 0.35f), 2f, true);
         }
 
+        int mode = Settings.AccessMode;
+        float lw = mode == 2 ? 4f : 2f;
         if (IsWingman)
         {
+            // dost: kesikli halka (renk körü kipinde mavi)
             float r = Mathf.Max(hull.Width, hull.Height) * U * 0.62f;
-            var col = new Color(0.45f, 0.95f, 0.5f, 0.55f);
-            for (int k = 0; k < 16; k += 2) DrawArc(Vector2.Zero, r, k * Mathf.Tau / 16, (k + 1) * Mathf.Tau / 16, 6, col, 2f, true);
+            var col = mode == 1 ? new Color(0.25f, 0.6f, 1f, 0.75f) : mode == 2 ? new Color(1, 1, 1, 0.95f) : new Color(0.45f, 0.95f, 0.5f, 0.55f);
+            for (int k = 0; k < 16; k += 2) DrawArc(Vector2.Zero, r, k * Mathf.Tau / 16, (k + 1) * Mathf.Tau / 16, 6, col, lw, true);
+        }
+        if (IsHostile && mode > 0)
+        {
+            // düşman: dört köşeli işaret (şekil ipucu), renk körü kipinde turuncu, yüksek kontrastta sarı-siyah
+            float r = Mathf.Max(hull.Width, hull.Height) * U * 0.66f;
+            var col = mode == 1 ? new Color(1f, 0.6f, 0.1f, 0.9f) : new Color(1f, 0.95f, 0.1f, 1f);
+            DrawSetTransform(Vector2.Zero, -Rotation, Vector2.One);
+            for (int k = 0; k < 4; k++)
+            {
+                var dir = Vector2.FromAngle(k * Mathf.Pi / 2 + Mathf.Pi / 4);
+                var tip = dir * r;
+                var a1 = tip + dir.Rotated(2.5f) * 9;
+                var a2 = tip + dir.Rotated(-2.5f) * 9;
+                if (mode == 2) DrawPolyline(new[] { a1, tip, a2 }, Colors.Black, lw + 3, true);
+                DrawPolyline(new[] { a1, tip, a2 }, col, lw, true);
+            }
+            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
         }
 
         // Gövde
