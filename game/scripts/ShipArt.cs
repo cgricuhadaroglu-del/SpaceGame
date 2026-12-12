@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using Godot;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Parça/gövde kimliğinden sprite bulur (karar 303: dosya adı = kayıt kimliği, docs/naming.md).
+/// Sprite yoksa null döner ve ShipView yer tutucu kutu çizer; yeni çizim eklemek kod gerektirmez.
+/// </summary>
+public static class ShipArt
+{
+    /// <summary>Araçtaki saydam pay (@2x 8 px) dünya pikselinde.</summary>
+    public const float PadPx = 4f;
+
+    public sealed record Entry(CanvasTexture Lit, Texture2D? Emit, Texture2D? Damaged);
+
+    private static readonly Dictionary<string, Entry?> Cache = new();
+
+    public static Entry? Hull(string id) => Get("hulls", id);
+    public static Entry? Part(string id) => Get("parts", id);
+
+    public static void Clear() => Cache.Clear();
+
+    private static Entry? Get(string kind, string id)
+    {
+        string key = kind + "/" + id;
+        if (Cache.TryGetValue(key, out var e)) return e;
+
+        string basePath = $"res://assets/sprites/{kind}/{id}";
+        var diffuse = Load($"{basePath}@2x.png");
+        if (diffuse is null)
+        {
+            Cache[key] = null;
+            return null;
+        }
+        var lit = new CanvasTexture
+        {
+            DiffuseTexture = diffuse,
+            NormalTexture = Load($"{basePath}_n@2x.png"),
+            TextureFilter = CanvasItem.TextureFilterEnum.Linear,
+        };
+        e = new Entry(lit, Load($"{basePath}_emit@2x.png"), Load($"{basePath}_dmg@2x.png"));
+        Cache[key] = e;
+        return e;
+    }
+
+    private static Texture2D? Load(string path) =>
+        ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+}

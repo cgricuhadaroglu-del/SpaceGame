@@ -16,7 +16,8 @@ art/source/              Vektör sanat kaynakları (Git LFS)
 art/reference/           Referans / fikir görselleri (oyuna girmez)
 docs/naming.md           Dosya adı ve klasör kuralları
 docs/adim2-ucus.md       Uçuş adımı: tuşlar, his kontrol listesi, ayar rehberi, varsayımlar
-tools/                   Export ve yardımcı scriptler (adım 3)
+docs/stil-rehberi.md     Gemi/parça çizim kuralları v1 ve dışa aktarma
+tools/                   Sanat dışa aktarma aracı (Uzay.ArtTool) ve sanat-export.bat
 ```
 
 Kural: oyun mantığı `Uzay.Sim` içinde yazılır ve testlenir; `game/` yalnızca okur, çizer, girdiyi iletir.

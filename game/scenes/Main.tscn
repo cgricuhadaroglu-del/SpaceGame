@@ -14,6 +14,15 @@ layer = -1
 [node name="Background" type="Node2D" parent="BackgroundLayer"]
 script = ExtResource("3_bg")
 
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.75, 0.75, 0.82, 1)
+
+[node name="StarLight" type="DirectionalLight2D" parent="."]
+rotation = 0.7853982
+color = Color(1, 0.9, 0.75, 1)
+energy = 0.7
+height = 0.35
+
 [node name="WorldDecor" type="Node2D" parent="."]
 script = ExtResource("4_decor")
 

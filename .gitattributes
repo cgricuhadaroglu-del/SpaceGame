@@ -12,3 +12,4 @@
 *.md text
 *.svg text
 
+*.bat text eol=crlf

@@ -12,3 +12,5 @@
 - Veri: `game/data/{parts,hulls,ships}/*.json` + `flight.json`; testler bu gerçek dosyaları yükler (`TestData`). Oyunda R tuşu veriyi yeniden okur.
 - Görsel kontrol bulutta mümkün: Godot 4.7.2 mono Linux'u GitHub releases'tan indir, `xvfb` kur, `--rendering-method gl_compatibility --write-movie /tmp/f.png --quit-after N -- --autopilot` ile kare al.
 - Açık tasarım çelişkisi: karar 20 serbest yerleşim, şu an ızgara (docs/adim2-ucus.md varsayım 1); adım 4'te kullanıcıya sor.
+- Sanat hattı: `art/source/{hulls,parts}/<id>.svg` (32 px/hücre @2x, katmanlar emit/dmg) → `tools/Uzay.ArtTool export` → `game/assets/sprites/`. Yoksa ShipView kutu çizer. Bulutta export'u /tmp kopyasında çalıştır, PNG + .import dosyalarını geri kopyala.
+- Mevcut SVG'ler Claude'un yer tutucu çizimleri (scratch üretici /tmp'deydi, depoda değil); elle düzenlenebilir.

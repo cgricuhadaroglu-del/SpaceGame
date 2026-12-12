@@ -6,7 +6,8 @@ using Uzay.Sim.Ships;
 namespace Uzay.Game;
 
 /// <summary>
-/// Gemiyi yer tutucu kutularla çizer (adım 3'te sprite'lara geçilecek).
+/// Gemiyi çizer. Çizimi olan gövde/parça sprite (normal map + kontur shader) ile, olmayan yer tutucu
+/// kutu ile çizilir. Işıklı pencereler ve motor alevi ayrı, ışıktan etkilenmeyen katmanda (EmitView).
 /// Konum/dönüş her karede ara değerli simülasyon durumundan atanır.
 /// </summary>
 public partial class ShipView : Node2D
@@ -16,8 +17,22 @@ public partial class ShipView : Node2D
     /// <summary>F3: hız vektörü (yeşil) ve hedef yön (sarı) çizgileri.</summary>
     public static bool ShowDebug;
 
+    private static Shader? _outlineShader;
+    private ShaderMaterial _material = null!;
+    private EmitView _emit = null!;
+
     public Ship? Ship { get; private set; }
     public bool IsPlayer { get; set; }
+
+    public override void _Ready()
+    {
+        _outlineShader ??= GD.Load<Shader>("res://shaders/ship_outline.gdshader");
+        _material = new ShaderMaterial { Shader = _outlineShader };
+        Material = _material;
+
+        _emit = new EmitView { Source = this, Name = "Emit" };
+        AddChild(_emit);
+    }
 
     public void Bind(Ship ship)
     {
@@ -25,12 +40,21 @@ public partial class ShipView : Node2D
         QueueRedraw();
     }
 
+    /// <summary>Kontur kalınlığını yakınlaştırmaya göre ayarlar (ekranda ~2,5 px kalsın).</summary>
+    public void SetZoom(float zoom)
+    {
+        // @2x doku pikseli → ekran pikseli = zoom × 0.5
+        float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
+        _material?.SetShaderParameter("outline_px", px);
+    }
+
     public void Sync(float alpha)
     {
         if (Ship is null) return;
         Position = Units.ToPixels(Ship.InterpolatedPosition(alpha));
         Rotation = Ship.InterpolatedAngle(alpha);
-        QueueRedraw(); // motor alevi girdiye göre değişir
+        QueueRedraw();
+        _emit.QueueRedraw(); // motor alevi girdiye göre değişir
     }
 
     public override void _Draw()
@@ -46,30 +70,60 @@ public partial class ShipView : Node2D
             DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.3f, 0.85f, 1f, 0.35f), 2f, true);
         }
 
-        // Gövde hücreleri
-        var hullFill = new Color(0.30f, 0.34f, 0.40f);
-        var hullEdge = new Color(0.12f, 0.13f, 0.16f);
-        for (int y = 0; y < hull.Height; y++)
-            for (int x = 0; x < hull.Width; x++)
-                if (hull.IsMountCell(x, y))
-                {
-                    var rect = CellRect(design, x, y, 1, 1);
-                    DrawRect(rect, hullFill);
-                    DrawRect(rect, hullEdge, false, 1f);
-                }
+        // Gövde
+        var hullArt = ShipArt.Hull(hull.Id);
+        if (hullArt is not null)
+        {
+            DrawTextureRect(hullArt.Lit, CellRect(design, 0, 0, hull.Width, hull.Height).Grow(ShipArt.PadPx), false);
+        }
+        else
+        {
+            var hullFill = new Color(0.30f, 0.34f, 0.40f);
+            var hullEdge = new Color(0.12f, 0.13f, 0.16f);
+            for (int y = 0; y < hull.Height; y++)
+                for (int x = 0; x < hull.Width; x++)
+                    if (hull.IsMountCell(x, y))
+                    {
+                        var rect = CellRect(design, x, y, 1, 1);
+                        DrawRect(rect, hullFill);
+                        DrawRect(rect, hullEdge, false, 1f);
+                    }
+        }
 
         // Parçalar
         foreach (var p in design.Parts)
         {
-            var rect = CellRect(design, p.X, p.Y, p.W, p.H).Grow(-2f);
-            DrawRect(rect, ColorOf(p.Def.Category));
-            DrawRect(rect, new Color(0.05f, 0.05f, 0.07f), false, 2f); // kalın kontur (karar 417'nin yer tutucusu)
-
-            if (p.Def.Category == PartCategory.Engine)
-                DrawFlame(rect);
+            var art = ShipArt.Part(p.Def.Id);
+            if (art is not null)
+            {
+                DrawPartTexture(design, p, art.Lit);
+            }
+            else
+            {
+                var rect = CellRect(design, p.X, p.Y, p.W, p.H).Grow(-2f);
+                DrawRect(rect, ColorOf(p.Def.Category));
+                DrawRect(rect, new Color(0.05f, 0.05f, 0.07f), false, 2f);
+            }
         }
 
         if (ShowDebug) DrawDebug();
+    }
+
+    /// <summary>Parça dokusunu döndürmesiyle birlikte çizer (doku döndürülmemiş haliyle çizilmiştir).</summary>
+    internal void DrawPartTexture(ShipDesign design, PlacedPart p, Texture2D tex, CanvasItem? target = null)
+    {
+        target ??= this;
+        var placed = CellRect(design, p.X, p.Y, p.W, p.H);
+        var size = new Vector2(p.Def.Width * U, p.Def.Height * U);
+        target.DrawSetTransform(placed.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+        target.DrawTextureRect(tex, new Rect2(-size / 2f, size).Grow(ShipArt.PadPx), false);
+        target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
+    }
+
+    internal static Rect2 CellRect(ShipDesign d, int x, int y, int w, int h)
+    {
+        var topLeft = Units.ToPixels(d.CellToLocal(new System.Numerics.Vector2(x, y)));
+        return new Rect2(topLeft, new Vector2(w * U, h * U));
     }
 
     private void DrawDebug()
@@ -81,28 +135,6 @@ public partial class ShipView : Node2D
         if (Ship.Control.TargetAngle is float t)
             DrawLine(Vector2.Zero, Vector2.FromAngle(t - Rotation) * 90f, new Color(1f, 0.9f, 0.2f, 0.8f), 2f);
         DrawLine(Vector2.Zero, Vector2.Right * 70f, new Color(1f, 1f, 1f, 0.5f), 1f);
-    }
-
-    private void DrawFlame(Rect2 engineRect)
-    {
-        if (Ship is null) return;
-        float thrust = Mathf.Clamp(Ship.Control.Thrust, 0f, 1f);
-        if (thrust <= 0.01f) return;
-        float len = engineRect.Size.Y * (0.8f + 1.6f * thrust) * (0.9f + 0.1f * Mathf.Sin(Time.GetTicksMsec() * 0.05f));
-        float x0 = engineRect.Position.X;
-        float yTop = engineRect.Position.Y + 2f;
-        float yBot = engineRect.End.Y - 2f;
-        float yMid = (yTop + yBot) / 2f;
-        DrawColoredPolygon(new[] { new Vector2(x0, yTop), new Vector2(x0 - len, yMid), new Vector2(x0, yBot) },
-            new Color(1f, 0.65f, 0.25f, 0.85f));
-        DrawColoredPolygon(new[] { new Vector2(x0, yMid - 2f), new Vector2(x0 - len * 0.55f, yMid), new Vector2(x0, yMid + 2f) },
-            new Color(1f, 0.95f, 0.8f, 0.95f));
-    }
-
-    private static Rect2 CellRect(ShipDesign d, int x, int y, int w, int h)
-    {
-        var topLeft = Units.ToPixels(d.CellToLocal(new System.Numerics.Vector2(x, y)));
-        return new Rect2(topLeft, new Vector2(w * U, h * U));
     }
 
     public static Color ColorOf(PartCategory c) => c switch
@@ -118,4 +150,55 @@ public partial class ShipView : Node2D
         PartCategory.Bridge => new Color(0.35f, 0.55f, 1f),
         _ => Colors.Magenta,
     };
+}
+
+/// <summary>
+/// Işıktan etkilenmeyen, toplamalı (additive) katman: emisyon maskeleri (karar 453) ve motor alevi.
+/// </summary>
+public partial class EmitView : Node2D
+{
+    public ShipView Source = null!;
+
+    public override void _Ready()
+    {
+        Material = new CanvasItemMaterial
+        {
+            BlendMode = CanvasItemMaterial.BlendModeEnum.Add,
+            LightMode = CanvasItemMaterial.LightModeEnum.Unshaded,
+        };
+    }
+
+    public override void _Draw()
+    {
+        var ship = Source.Ship;
+        if (ship is null) return;
+        var design = ship.Design;
+
+        var hullArt = ShipArt.Hull(design.Hull.Id);
+        if (hullArt?.Emit is { } he)
+            DrawTextureRect(he, ShipView.CellRect(design, 0, 0, design.Hull.Width, design.Hull.Height).Grow(ShipArt.PadPx), false);
+
+        float thrust = Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
+        foreach (var p in design.Parts)
+        {
+            if (ShipArt.Part(p.Def.Id)?.Emit is { } pe)
+                Source.DrawPartTexture(design, p, pe, this);
+            if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
+                DrawFlame(ShipView.CellRect(design, p.X, p.Y, p.W, p.H), thrust);
+        }
+    }
+
+    private void DrawFlame(Rect2 engineRect, float thrust)
+    {
+        float flicker = 0.9f + 0.1f * Mathf.Sin(Time.GetTicksMsec() * 0.05f);
+        float len = engineRect.Size.Y * (0.8f + 1.6f * thrust) * flicker;
+        float x0 = engineRect.Position.X + 1f;
+        float yTop = engineRect.Position.Y + engineRect.Size.Y * 0.22f;
+        float yBot = engineRect.End.Y - engineRect.Size.Y * 0.22f;
+        float yMid = (yTop + yBot) / 2f;
+        DrawColoredPolygon(new[] { new Vector2(x0, yTop), new Vector2(x0 - len, yMid), new Vector2(x0, yBot) },
+            new Color(1f, 0.55f, 0.2f, 0.8f));
+        DrawColoredPolygon(new[] { new Vector2(x0, yMid - 2f), new Vector2(x0 - len * 0.55f, yMid), new Vector2(x0, yMid + 2f) },
+            new Color(1f, 0.9f, 0.7f, 0.9f));
+    }
 }

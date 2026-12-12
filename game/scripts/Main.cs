@@ -137,7 +137,11 @@ public partial class Main : Node2D
         _sim.Update(delta);
 
         float alpha = (float)_sim.Clock.Alpha;
-        foreach (var v in _views) v.Sync(alpha);
+        foreach (var v in _views)
+        {
+            v.Sync(alpha);
+            v.SetZoom(_camera.Zoom.X);
+        }
 
         _camera.Follow(_playerView.Position, delta);
         _background.CameraPosition = _camera.GetScreenCenterPosition();
@@ -190,6 +194,7 @@ public partial class Main : Node2D
                 SwitchPlayerShip();
                 break;
             case Key.R:
+                ShipArt.Clear();
                 BuildWorld(keepState: true); // veri dosyalarını yeniden oku (uçuş ayarı denemek için)
                 break;
             case Key.F3:
