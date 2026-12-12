@@ -24,6 +24,8 @@ public sealed record SaveGame
     public List<int> DestroyedNests { get; init; } = new();
     public int NestsDestroyed { get; init; }
     public Dictionary<string, float> Reputation { get; init; } = new();
+    public Dictionary<string, float> Wanted { get; init; } = new();
+    public Dictionary<string, float> Relations { get; init; } = new();
     public List<Contract> Contracts { get; init; } = new();
     public int ContractSerial { get; init; }
     public int ContractsCompleted { get; init; }
@@ -101,6 +103,7 @@ public static class SaveSystem
             DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
             NestsDestroyed = sim.NestsDestroyed,
             Reputation = new Dictionary<string, float>(sim.Reputation),
+            Wanted = new Dictionary<string, float>(sim.Wanted), Relations = new Dictionary<string, float>(sim.Relations),
             Contracts = sim.Contracts.ToList(),
             ContractSerial = sim.ContractSerial,
             ContractsCompleted = sim.ContractsCompleted,
@@ -152,6 +155,9 @@ public static class SaveSystem
         sim.NestsDestroyed = save.NestsDestroyed;
         sim.Reputation.Clear();
         foreach (var (k, v) in save.Reputation) sim.Reputation[k] = v;
+        sim.Wanted.Clear();
+        foreach (var (k, v) in save.Wanted) sim.Wanted[k] = v;
+        foreach (var (k, v) in save.Relations) sim.Relations[k] = v; // yoksa veri dosyasındaki başlangıç kalır
         sim.Contracts.Clear();
         sim.Contracts.AddRange(save.Contracts.Where(c => c.ToSystem >= 0 && c.ToSystem < sim.Galaxy.Systems.Count));
         sim.ContractSerial = save.ContractSerial;

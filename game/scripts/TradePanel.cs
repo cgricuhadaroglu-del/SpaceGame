@@ -247,6 +247,28 @@ public partial class TradePanel : CanvasLayer
     private void RefreshServices(Ship ship)
     {
         foreach (var c in _services.GetChildren()) c.QueueFree();
+        // aranma önce: istasyon iş yapmıyorsa neden ve çözüm en üstte görünsün
+        if (_sim.Wanted.Count > 0)
+        {
+            _services.AddChild(Header(Tr("SERVICE_LAW")));
+            foreach (var f in Reputation.Republics(_sim))
+            {
+                float w = Law.WantedOf(_sim, f);
+                if (w <= 0) continue;
+                var wrow = new HBoxContainer();
+                var wl = new Label
+                {
+                    Text = string.Format(Tr(w >= Law.RefuseAt ? "SERVICE_WANTED_HIGH" : "SERVICE_WANTED"), Tr(_sim.Galaxy.Faction(f).NameKey), w, Law.Fine(_sim, f)),
+                    SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                };
+                wl.AddThemeColorOverride("font_color", new Color(0.66f, 0.18f, 0.12f));
+                wrow.AddChild(wl);
+                var ff = f;
+                wrow.AddChild(Small(Tr("SERVICE_PAY_FINE"), () => Do((s, st) => Law.PayFine(_sim, s, ff)), Reputation.RepublicOf(_sim, _sim.CurrentSystem) == f));
+                _services.AddChild(wrow);
+            }
+            _services.AddChild(new HSeparator());
+        }
         // onarım
         _services.AddChild(Header(Tr("SERVICE_REPAIR")));
         float cost = Repair.Cost(ship);
@@ -296,6 +318,11 @@ public partial class TradePanel : CanvasLayer
             row.AddChild(bar);
             _services.AddChild(row);
         }
+        // diplomasi ve aranma (karar 410)
+        var reps = Reputation.Republics(_sim).ToList();
+        for (int i = 0; i < reps.Count; i++)
+            for (int j = i + 1; j < reps.Count; j++)
+                _services.AddChild(new Label { Text = string.Format(Tr("SERVICE_RELATION"), Tr(_sim.Galaxy.Faction(reps[i]).NameKey), Tr(_sim.Galaxy.Faction(reps[j]).NameKey), Law.Relation(_sim, reps[i], reps[j])) });
         float bf = Reputation.BuyFactor(_sim), sf = Reputation.SellFactor(_sim);
         _services.AddChild(new Label
         {

@@ -177,7 +177,7 @@ public static class Contracts
             sim.Contracts.Remove(c);
             sim.ContractsCompleted++;
             var issuer = sim.Galaxy[c.FromSystem].Owner;
-            if (sim.Galaxy.Faction(issuer).Kind == Data.FactionKind.Republic) Reputation.Add(sim, issuer, 2 + c.Kills);
+            if (sim.Galaxy.Faction(issuer).Kind == Data.FactionKind.Republic) Reputation.Help(sim, issuer, 2 + c.Kills);
             return ContractResult.Ok;
         }
         if (sim.CurrentSystem.Id != c.ToSystem || sim.DockedStation(ship) is not { } st || st.Id != c.ToStation) return ContractResult.WrongStation;
@@ -187,7 +187,7 @@ public static class Contracts
         sim.Credits += c.Deposit + c.Reward;
         sim.Contracts.Remove(c);
         sim.ContractsCompleted++;
-        if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Add(sim, r, 3 + c.Jumps);
+        if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Help(sim, r, 3 + c.Jumps);
         return ContractResult.Ok;
     }
 

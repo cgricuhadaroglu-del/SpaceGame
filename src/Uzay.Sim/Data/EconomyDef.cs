@@ -57,6 +57,8 @@ public sealed record GoodDef
     public float BasePrice { get; init; }
     /// <summary>Kaynak grubu rengi (karar 437), "#rrggbb".</summary>
     public string Color { get; init; } = "#cccccc";
+    /// <summary>Kaçak mal (karar 412): cumhuriyet sisteminde devriye taramasında el konur, ceza + aranma.</summary>
+    public bool Contraband { get; init; }
 }
 
 public sealed record StationDef

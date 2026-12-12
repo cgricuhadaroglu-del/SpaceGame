@@ -59,6 +59,12 @@
       "id": "medicine",
       "basePrice": 64,
       "color": "#e8e0d0"
+    },
+    {
+      "id": "contraband",
+      "basePrice": 110,
+      "color": "#b04ad0",
+      "contraband": true
     }
   ],
   "stations": [

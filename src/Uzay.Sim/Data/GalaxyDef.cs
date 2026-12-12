@@ -14,6 +14,8 @@ public sealed record GalaxyDef
     /// <summary>Yıldız yoğunluğu: 1 = olağan. Büyüdükçe sistemler sıklaşır (karar 354).</summary>
     public float Density { get; init; } = 1;
     public int MaxGates { get; init; } = 4;
+    /// <summary>Cumhuriyetler arası başlangıç ilişkisi (-100..100). Biriyle itibar kazanmak düşmanında itibar kaybettirir.</summary>
+    public List<RelationDef> Relations { get; init; } = new();
     /// <summary>Ağaç dışı ek kapı hattı olasılığı (döngüler, alternatif rotalar).</summary>
     public float ExtraGateChance { get; init; } = 0.45f;
 
@@ -79,3 +81,10 @@ public sealed record FieldArchetypeDef
 
 /// <summary>Tehlike düzeyine göre korsan sıklığı. 0 = cumhuriyet çekirdeği, 1 = sınır, 2 = korsan bölgesi.</summary>
 public sealed record DangerDef(int Level, float PirateInterval, int MaxPirates);
+
+public sealed record RelationDef
+{
+    public required string A { get; init; }
+    public required string B { get; init; }
+    public float Value { get; init; }
+}

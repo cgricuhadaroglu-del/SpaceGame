@@ -26,7 +26,8 @@ public class ChainTests
         // her ham madde bir alanda çıkar, her işlenmiş mal bir tarifte üretilir
         var mined = gal.FieldTypes.SelectMany(f => f.Goods.Select(g => g.Good)).ToHashSet();
         var made = gal.Archetypes.SelectMany(a => a.Recipes.SelectMany(r => r.Out.Keys)).ToHashSet();
-        foreach (var g in ids.Where(g => g != "food"))
+        var native = gal.Archetypes.SelectMany(a => a.Market.Where(m => m.Rate > 0).Select(m => m.Good)).ToHashSet(); // istasyonun kendi ürettiği (yiyecek, kaçak mal)
+        foreach (var g in ids.Where(g => !native.Contains(g)))
             Assert.True(mined.Contains(g) || made.Contains(g), g + " ne kazılıyor ne üretiliyor");
     }
 

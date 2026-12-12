@@ -78,6 +78,14 @@ public sealed class Simulation
     public int NestsDestroyed { get; internal set; }
     /// <summary>Taraf kimliği → itibar (-100..100).</summary>
     public Dictionary<string, float> Reputation { get; } = new();
+    /// <summary>Cumhuriyet başına aranma (0..100; karar 410). 50 ve üstünde o tarafın istasyonları iş yapmaz.</summary>
+    public Dictionary<string, float> Wanted { get; } = new();
+    /// <summary>Cumhuriyetler arası ilişki ("a|b" sıralı anahtar).</summary>
+    public Dictionary<string, float> Relations { get; } = new();
+    public float ScanTimer { get; set; }
+    /// <summary>Bu adımda olan tarama (arayüz bildirimi için): el konan miktar, ceza; yoksa null.</summary>
+    public (float Seized, float Fine, string Faction)? LastScan { get; set; }
+    internal Random LawRng = new(77);
     /// <summary>Kabul edilmiş teslimat sözleşmeleri.</summary>
     public List<Contract> Contracts { get; } = new();
     /// <summary>İstasyon teklifleri ("sistem/istasyon" → liste). Kaydedilmez: yüklemede yeniden üretilir.</summary>
@@ -119,7 +127,9 @@ public sealed class Simulation
         _projectiles.Clear();
         Credits = eco.StartCredits;
         CrewTotal = eco.StartCrew; Morale = 70; WagesOwed = 0; CrewDayTimer = 0; CrewDeserted = 0; CrewPools.Clear();
-        Reputation.Clear();
+        Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
+        LawRng = new Random(galaxy.Seed ^ 0x1a77);
+        World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
         _offers.Clear();
@@ -424,6 +434,7 @@ public sealed class Simulation
 
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
+        World.Law.Step(this, dt);
         StepRespawn(dt);
         StepPirates(dt);
         StepTraffic(dt);

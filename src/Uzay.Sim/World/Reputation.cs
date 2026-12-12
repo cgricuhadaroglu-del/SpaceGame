@@ -5,7 +5,7 @@ namespace Uzay.Sim.World;
 /// <summary>
 /// Cumhuriyetlerle itibar (karar 35/105 ilişkiler, 410 aranma temeli). -100..100, başlangıç 0.
 /// Kazanç: korsan avı, yuva yıkımı, ticaret, sözleşme teslimi. Etki: o tarafın istasyonlarında fiyat
-/// (en çok ±%10) ve kademe adı. Aranma/düşmanlık eşiği ileride (şimdilik itibar düşüren eylem yok).
+/// (en çok ±%10) ve kademe adı. Aranma ve cumhuriyetler arası ilişki: World/Law.cs.
 /// </summary>
 public static class Reputation
 {
@@ -25,6 +25,22 @@ public static class Reputation
     {
         if (string.IsNullOrEmpty(faction)) return;
         sim.Reputation[faction] = Math.Clamp(Get(sim, faction) + amount, Min, Max);
+    }
+
+    /// <summary>
+    /// Bir cumhuriyete yardım (ticaret, sözleşme): kazancın bir kısmı ona düşman olan cumhuriyetlerden düşer
+    /// (ilişki -100 → kazancın %50'si kadar kayıp). Korsan avı herkese yaradığı için yayılmaz.
+    /// </summary>
+    public static void Help(Simulation sim, string faction, float amount)
+    {
+        Add(sim, faction, amount);
+        if (amount <= 0) return;
+        foreach (var other in Republics(sim))
+        {
+            if (other == faction) continue;
+            float rel = Law.Relation(sim, faction, other);
+            if (rel < 0) Add(sim, other, amount * rel / 100f * Law.Spill);
+        }
     }
 
     public static string TierKey(float rep)
@@ -53,7 +69,7 @@ public static class Reputation
     /// <summary>Ticaret: işlem değerinin 1/400'ü kadar (işlem başına en çok 3).</summary>
     public static void OnTrade(Simulation sim, float value)
     {
-        if (RepublicOf(sim, sim.CurrentSystem) is { } r) Add(sim, r, MathF.Min(3f, value / 400f));
+        if (RepublicOf(sim, sim.CurrentSystem) is { } r) Help(sim, r, MathF.Min(3f, value / 400f));
     }
 
     public static IEnumerable<string> Republics(Simulation sim) =>

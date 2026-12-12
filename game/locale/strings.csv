@@ -229,7 +229,7 @@ SERVICE_REPAIR_DO,Repair all,Tümünü onar
 SERVICE_REPUTATION,Reputation,İtibar
 "SERVICE_REP_EFFECT","Here your reputation gives {0:0.#}% off purchases and {1:0.#}% more on sales.","Burada itibarın alışta %{0:0.#} indirim, satışta %{1:0.#} fazla fiyat sağlıyor."
 SERVICE_REP_NO_EFFECT,This system belongs to no republic: reputation has no price effect here.,Bu sistem bir cumhuriyete ait değil: itibarın burada fiyatı etkilemiyor.
-"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat."
+"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations. Helping one republic costs you some standing with its rivals.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat. Bir cumhuriyete yardım, rakibinde itibarını biraz düşürür."
 REP_HOSTILE,Hostile,Düşman
 REP_NEUTRAL,Neutral,Tarafsız
 REP_KNOWN,Known,Tanınan
@@ -404,3 +404,15 @@ SERVICE_CREW_HELP,"Each bridge, engine, reactor, shield, weapon and mining laser
 HUD_CREW,Crew,Tayfa
 HUD_MORALE,Morale,Moral
 HUD_WAGES_OWED,(wages owed!),(maaş borcu!)
+TRADE_ERR_WANTED,This republic has a warrant out on you: pay the fine first,Bu cumhuriyet seni arıyor: önce cezayı öde
+GOOD_CONTRABAND,Contraband,Kaçak mal
+CODEX_GOOD_CONTRABAND_TEXT,"Sealed crates nobody asks about. Frontier outposts sell them cheap, republic trade hubs pay well. Patrols in republic space scan cargo: if caught, the crates are seized, you are fined and wanted.","Kimsenin sormadığı mühürlü sandıklar. Sınır karakolları ucuza satar, cumhuriyet ticaret merkezleri iyi öder. Cumhuriyet sistemlerinde devriye ambarı tarar: yakalanırsan mala el konur, ceza yersin ve aranırsın."
+SERVICE_RELATION,{0} and {1}: relation {2:0},{0} ile {1}: ilişki {2:0}
+SERVICE_WANTED,"Wanted by {0}: {1:0} (fades slowly). Fine: {2:0} ¢","{0} seni arıyor: {1:0} (yavaşça azalır). Ceza: {2:0} ¢"
+SERVICE_WANTED_HIGH,"Wanted by {0}: {1:0}. Their stations refuse to trade, repair or resupply you. Fine: {2:0} ¢","{0} seni arıyor: {1:0}. İstasyonları sana satış, onarım ve ikmal yapmıyor. Ceza: {2:0} ¢"
+SERVICE_PAY_FINE,Pay fine,Cezayı öde
+TOAST_SCANNED,"{0} patrol scanned your hold: {1:0} contraband seized, fined {2:0} ¢. You are wanted.","{0} devriyesi ambarını taradı: {1:0} kaçak mala el konuldu, {2:0} ¢ ceza. Aranıyorsun."
+HUD_WANTED,Wanted,Aranma
+HUD_REFUSED,(stations refuse you),(istasyonlar kapalı)
+HUD_CONTRABAND_RISK,Contraband aboard: patrols may scan you,Ambarda kaçak mal: devriye tarayabilir
+SERVICE_LAW,Law,Yasa

@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
@@ -33,6 +33,7 @@ public static class Economy
     public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
         var m = st.Entry(good);
         if (m is null) return TradeResult.NoMarket;
         if (m.Stock < amount) return TradeResult.NotEnoughStock;
@@ -58,6 +59,7 @@ public static class Economy
     public static TradeResult Sell(Simulation sim, Ship ship, Station st, string good, int amount)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
         var m = st.Entry(good);
         if (m is null) return TradeResult.NoMarket;
         if (ship.CargoOf(good) < amount - 0.001f) return TradeResult.NotEnoughCargo;
@@ -159,6 +161,7 @@ public static class Repair
     public static TradeResult Apply(Simulation sim, Ship ship, Station st)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
         float cost = Cost(ship);
         if (cost <= 0) return TradeResult.Ok;
         if (cost > sim.Credits) return TradeResult.NotEnoughCredits;
@@ -215,6 +218,7 @@ public static class Resupply
     public static TradeResult Apply(Simulation sim, Ship ship, Station st)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
         int need = ship.AmmoMax - ship.Ammo;
         if (need <= 0) return TradeResult.Ok;
         int afford = (int)MathF.Min(need, MathF.Floor(sim.Credits / PricePerRound));

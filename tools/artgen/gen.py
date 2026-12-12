@@ -826,7 +826,7 @@ def icon(kind, name):
                 # karar 437: grup rengi — ham madde kahve/turuncu, işlenmiş mavi-gri, ileri ürün altın, yaşam yeşil
                 'copper_ore': ('#a0603a', '#6e3e22'), 'ice': ('#4a8ab0', '#2e5a78'), 'gas': ('#b08a3a', '#7a5e22'),
                 'water': ('#3a7ab0', '#22507a'), 'fuel': ('#5a87a8', '#355a75'), 'electronics': ('#c09a3a', '#86691f'),
-                'machinery': ('#c09a3a', '#86691f'), 'medicine': ('#6f9a3a', '#4a6a22')}
+                'machinery': ('#c09a3a', '#86691f'), 'medicine': ('#6f9a3a', '#4a6a22'), 'contraband': ('#7a3a8a', '#4a2058')}
         icon_frame(d, *cols[name])
         if name == 'iron_ore':
             for (x, y, r) in [(40, 54, 18), (60, 44, 14), (54, 64, 11)]:
@@ -883,6 +883,16 @@ def icon(kind, name):
         elif name == 'medicine':
             d.add(rect(28, 34, 40, 34, d.cel(P['cream'], '#ffffff', '#c8b898'), rx=4, sw=2.5))
             d.add(rect(43, 39, 10, 24, '#d9583a', sw=1.6)); d.add(rect(36, 46, 24, 10, '#d9583a', sw=1.6))
+        elif name == 'contraband':
+            # kilitli kara kutu + uyarı şeridi (karar 412 kaçak mal)
+            d.add(rect(26, 36, 44, 34, d.cel('#4a4048', '#6a5e66', '#2a2228'), rx=3, sw=2.5))
+            for k in range(4):
+                x0 = 28 + k * 11
+                d.add(poly([(x0, 46), (x0 + 6, 46), (x0 + 2, 54), (x0 - 4, 54)], '#e0a23a', sw=0))
+            d.add(rect(26, 46, 44, 8, 'none', sw=1.8))
+            d.add(path('M42,36 L42,30 C42,24 54,24 54,30 L54,36', 'none', sw=3))
+            d.add(rect(44, 58, 8, 7, '#d9583a', rx=1, sw=1.5))
+            d.emit.append(circ(48, 61, 5, d.glow('#ff7a5a', .6), sw=0))
         else:  # alloy
             for (x, y) in [(28, 56), (50, 56), (39, 40)]:
                 p = [(x, y), (x + 20, y), (x + 17, y - 12), (x + 3, y - 12)]
@@ -959,7 +969,7 @@ def icon(kind, name):
             d.add(rect(45, 36, 6, 20, Ld, rx=2, sw=1.8)); d.add(circ(48, 63, 3.5, Ld, sw=1.8))
     return d
 
-ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy', 'copper_ore', 'ice', 'gas', 'water', 'fuel', 'electronics', 'machinery', 'medicine')] + \
+ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy', 'copper_ore', 'ice', 'gas', 'water', 'fuel', 'electronics', 'machinery', 'medicine', 'contraband')] + \
         [('station', s) for s in ('mining', 'forge', 'farm', 'trade', 'frontier', 'refinery', 'factory')] + \
         [('planet', p) for p in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert')] + \
         [('ui', u) for u in ('credits', 'cargo', 'shield', 'hull', 'power', 'map', 'workshop', 'trade', 'jump', 'danger')]

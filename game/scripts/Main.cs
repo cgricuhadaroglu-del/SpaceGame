@@ -146,6 +146,11 @@ public partial class Main : Node2D
             if (offer is not null) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, offer);
             var hunt = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault(o => o.IsBounty);
             if (hunt is not null && OS.GetCmdlineUserArgs().Contains("--accept-hunt")) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, hunt);
+            if (OS.GetCmdlineUserArgs().Contains("--wanted") && Uzay.Sim.World.Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } wr)
+            {
+                Uzay.Sim.World.Law.AddWanted(_sim, wr, 60);
+                dp.AddCargo("contraband", 3);
+            }
             _sim.Clock.Paused = true;
             _trade.Open(_sim, _data.Catalog, dst);
             _trade.ShowTab(int.Parse(sd.Split('=')[1]));
@@ -425,6 +430,11 @@ public partial class Main : Node2D
             _pickupTimer = 0.6;
         }
         foreach (var lost in _sim.FleetLost) Toast(string.Format(Tr("TOAST_FLEET_LOST"), Tr(lost)));
+        if (_sim.LastScan is { } scan)
+        {
+            Toast(string.Format(Tr("TOAST_SCANNED"), Tr(_sim.Galaxy.Faction(scan.Faction).NameKey), scan.Seized, scan.Fine));
+            AudioDirector.Ui("alert");
+        }
         if (_pickupTimer > 0 && (_pickupTimer -= delta) <= 0 && _pickupSum.Count > 0)
         {
             Toast(Tr("TOAST_PICKUP") + " " + string.Join(", ", _pickupSum.Select(kv => $"{kv.Value:0.#} {Tr("GOOD_" + kv.Key.ToUpperInvariant())}")));
@@ -834,6 +844,8 @@ public partial class Main : Node2D
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
+            (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
+            (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +
