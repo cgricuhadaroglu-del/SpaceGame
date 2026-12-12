@@ -3,7 +3,7 @@ GAME_TITLE,Uzay,Uzay
 HUD_TICK,Tick,Adım
 HUD_SPEED,Speed,Hız
 HUD_PAUSED,PAUSED,DURAKLATILDI
-HUD_HELP,"W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Tab: switch ship | Space: pause | 1-4: speed | R: reload data | F3: debug lines | L: language","W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Tab: gemi değiştir | Boşluk: duraklat | 1-4: hız | R: veriyi yeniden oku | F3: hata ayıklama çizgileri | L: dil"
+HUD_HELP,W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Space: pause | 1-4: speed | F3: debug lines | L: language | F9: sandbox,W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Boşluk: duraklat | 1-4: hız | F3: hata ayıklama çizgileri | L: dil | F9: kum havuzu
 HUD_SHIP,Ship,Gemi
 HUD_VELOCITY,Velocity,Hız
 HUD_ZOOM,Zoom,Yakınlık
@@ -32,7 +32,7 @@ ZOOM_NEAR,Near,Yakın
 ZOOM_MID,Medium,Orta
 ZOOM_FAR,Far,Uzak
 ZOOM_TACTICAL,Tactical,Taktik
-HUD_HELP_COMBAT,"Left mouse: fire | Right mouse: pick target (empty = auto) | P: call a pirate | B: workshop (ship editor)","Sol tık: ateş | Sağ tık: hedef seç (boşa = otomatik) | P: korsan çağır | B: atölye (gemi editörü)"
+HUD_HELP_COMBAT,Left mouse: fire | Right mouse: pick target (empty = auto) | P: call a pirate,Sol tık: ateş | Sağ tık: hedef seç (boşa = otomatik) | P: korsan çağır
 HUD_SHIELD,Shield,Kalkan
 HUD_HULL,Hull,Gövde
 HUD_TARGET,Target,Hedef
@@ -53,8 +53,8 @@ EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
 EDITOR_THRUST,Thrust,İtki
 EDITOR_DPS,Damage/s,Hasar/sn
 EDITOR_RANGE,range,menzil
-EDITOR_HINT,"Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom","Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır"
-EDITOR_HINT_PLACE,"Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop","Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak"
+EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom,"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır"
+EDITOR_HINT_PLACE,Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop,Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
 CAT_ALL,All,Hepsi
 CAT_REACTOR,Reactors,Reaktörler
 CAT_ENGINE,Engines,Motorlar
@@ -79,3 +79,47 @@ PART_ARMOR_PLATE,Armor plate,Zırh plakası
 PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
 PART_CARGO_BAY,Cargo bay,Kargo bölmesi
 PART_MINING_LASER,Mining laser,Madencilik lazeri
+HUD_HELP_ECONOMY,"Hold F: mine nearby rock | stop at a station ring, then T: trade, B: workshop","F basılı: yakındaki taşı kaz | istasyon halkasında dur, sonra T: ticaret, B: atölye"
+HUD_CREDITS,Credits,Kredi
+HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
+HUD_RESPAWN,New ship at the nearest station in {0} s,{0} sn içinde en yakın istasyonda yeni gemi
+HUD_SHIP_LOST,Ship lost. Cargo is gone; credits and stored parts are safe.,Gemi kaybedildi. Kargo gitti; kredi ve depodaki parçalar duruyor.
+HUD_DOCK_PROMPT,Docked at {0}: T trade | B workshop,{0} istasyonuna kenetlendin: T ticaret | B atölye
+HUD_CARGO_FULL,Cargo hold is full: sell at a station,Ambar dolu: istasyonda sat
+HUD_NO_ROCK,No rock in mining range: get closer,Kazı menzilinde taş yok: yaklaş
+HUD_PIRATES_KILLED,Pirates destroyed,Yok edilen korsan
+STATION_OUTPOST,Frontier Outpost,Sınır Karakolu
+STATION_FORGE,Demirci Forge,Demirci Dökümhanesi
+GOOD_IRON_ORE,Iron ore,Demir cevheri
+GOOD_CRYSTAL,Crystal,Kristal
+GOOD_FOOD,Food,Yiyecek
+GOOD_ALLOY,Alloy,Alaşım
+TRADE_TAB_GOODS,Goods,Mallar
+TRADE_TAB_PARTS,Parts,Parçalar
+TRADE_GOOD,Good,Mal
+TRADE_PART,Part,Parça
+TRADE_IN_HOLD,In hold,Ambarda
+TRADE_OWNED,In storage,Depoda
+TRADE_STOCK,Station stock,İstasyon stoğu
+TRADE_BUY_PRICE,Buy,Alış
+TRADE_SELL_PRICE,Sell,Satış
+TRADE_NOT_WANTED,not bought here,burada alınmıyor
+TRADE_SELL_ALL,Sell all,Hepsini sat
+TRADE_BUY,Buy,Al
+TRADE_SELL,Sell,Sat
+TRADE_WORKSHOP,Workshop (B),Atölye (B)
+TRADE_CLOSE,Close (T),Kapat (T)
+TRADE_ERR_NOTDOCKED,You are not docked,Kenetli değilsin
+TRADE_ERR_NOMARKET,This station does not trade that,Bu istasyon bunu alıp satmıyor
+TRADE_ERR_NOTENOUGHCREDITS,Not enough credits,Kredi yetmiyor
+TRADE_ERR_NOTENOUGHSTOCK,Station is out of stock,İstasyonda stok yok
+TRADE_ERR_NOTENOUGHCARGO,Not enough in your hold,Ambarında o kadar yok
+TRADE_ERR_NOTENOUGHSPACE,Not enough cargo space,Ambarda yer yok
+TRADE_ERR_NOTSOLD,Nothing to sell,Satacak bir şey yok
+EDITOR_APPLY,Apply and fly (F5),Onayla ve uç (F5)
+EDITOR_BACK,Back without changes,Değiştirmeden dön
+EDITOR_NO_STOCK,None in storage: buy it at a station,Depoda yok: istasyondan satın al
+EDITOR_MISSING,Missing part,Eksik parça
+EDITOR_CANT_APPLY,Fix the red items first,Önce kırmızı maddeleri düzelt
+EDITOR_HULL_COST,Hull change cost,Gövde değişim bedeli
+SHIP_PIRATE_RAIDER,Pirate raider,Korsan akıncı

@@ -19,6 +19,7 @@ public sealed class GameData
     public FlightSettings Flight { get; private set; } = FlightSettings.Default;
     public CombatSettings Combat { get; private set; } = CombatSettings.Default;
     public BuildSettings Build { get; private set; } = BuildSettings.Default;
+    public EconomyDef Economy { get; private set; } = new();
     public List<Blueprint> Blueprints { get; } = new();
 
     public static GameData Load()
@@ -33,6 +34,7 @@ public sealed class GameData
         d.Flight = GameCatalog.Parse<FlightSettings>(Read($"{Root}/flight.json"), "flight.json");
         d.Combat = GameCatalog.Parse<CombatSettings>(Read($"{Root}/combat.json"), "combat.json");
         d.Build = GameCatalog.Parse<BuildSettings>(Read($"{Root}/editor.json"), "editor.json");
+        d.Economy = GameCatalog.Parse<EconomyDef>(Read($"{Root}/economy.json"), "economy.json");
         d.LoadUserBlueprints();
         GD.Print($"[Uzay] Veri yüklendi: {d.Catalog.Parts.Count} parça, {d.Catalog.Hulls.Count} gövde, {d.Blueprints.Count} şablon");
         return d;

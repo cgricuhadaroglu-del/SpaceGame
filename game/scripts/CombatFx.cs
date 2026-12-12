@@ -134,6 +134,8 @@ public partial class CombatFx : Node2D
             }
         }
 
+        DrawMining();
+
         // Hedef işareti (köşe parantezleri)
         if (MarkedTargetId is int id && _sim.FindShip(id) is { } target)
         {
@@ -147,6 +149,48 @@ public partial class CombatFx : Node2D
                 var sy = new Vector2(0, k < 2 ? 10 : -10);
                 DrawLine(corner, corner + sx, col, 2f);
                 DrawLine(corner, corner + sy, col, 2f);
+            }
+        }
+    }
+
+    /// <summary>Madencilik ışını (karar 365): lazer parçasından taşa titrek ışın + taştan gemiye akan parçacıklar.</summary>
+    private void DrawMining()
+    {
+        if (_sim is null) return;
+        float time = (float)Time.GetTicksMsec() / 1000f;
+        foreach (var ship in _sim.Ships)
+        {
+            if (ship.MiningTargetId is not int aid) continue;
+            Uzay.Sim.World.Asteroid? rock = null;
+            foreach (var a in _sim.Asteroids) if (a.Id == aid) { rock = a; break; }
+            if (rock is null) continue;
+
+            var parts = ship.Design.Parts;
+            int li = -1;
+            for (int i = 0; i < parts.Count; i++)
+                if (parts[i].Def.Category == Uzay.Sim.Data.PartCategory.MiningLaser && ship.IsPartAlive(i)) { li = i; break; }
+            if (li < 0) continue;
+
+            var pos = ship.InterpolatedPosition(_alpha);
+            float ang = ship.InterpolatedAngle(_alpha);
+            var from = Units.ToPixels(pos + Uzay.Sim.Flight.FlightModel.Rotate(ship.Design.PartCenterLocal(li), ang));
+            var rockPx = Units.ToPixels(rock.Position);
+            var dir = (rockPx - from).Normalized();
+            var to = rockPx - dir * rock.Radius * U * 0.5f;
+            float flick = 0.75f + 0.25f * Mathf.Sin(time * 40f);
+
+            DrawLine(from, to, new Color(0.3f, 1f, 0.75f, 0.35f * flick), 7f);
+            DrawLine(from, to, new Color(0.75f, 1f, 0.9f, 0.9f), 2f);
+            DrawCircle(to, 7f * flick, new Color(0.5f, 1f, 0.8f, 0.6f));
+
+            // taştan gemiye akan maden zerreleri
+            var ore = Color.FromString(_sim.Good(rock.Good).Color, Colors.White);
+            bool full = ship.CargoFree <= 0.001f;
+            for (int k = 0; k < 6 && !full; k++)
+            {
+                float t = Mathf.PosMod(time * 1.6f + k / 6f, 1f);
+                var side = dir.Orthogonal() * Mathf.Sin(k * 2.3f + time * 3f) * 6f;
+                DrawCircle(to.Lerp(from, t) + side * (1 - t), 2.6f, new Color(ore, 1f - t * 0.6f));
             }
         }
     }

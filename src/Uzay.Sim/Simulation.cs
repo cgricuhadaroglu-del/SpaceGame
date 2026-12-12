@@ -49,6 +49,8 @@ public sealed class Simulation
     /// <summary>Oyuncu gemisi yok olduysa yeniden doğmaya kalan süre, yoksa -1.</summary>
     public float RespawnIn => _respawnTimer;
     public int PiratesKilled { get; private set; }
+    /// <summary>Kendiliğinden korsan çıkışı (kapalıyken yalnız elle çağrılır; deneme/otomatik kontrol için).</summary>
+    public bool PiratesEnabled { get; set; } = true;
 
     public GoodDef Good(string id) => _goods.TryGetValue(id, out var g) ? g : new GoodDef { Id = id, BasePrice = 10 };
     public IReadOnlyDictionary<string, GoodDef> Goods => _goods;
@@ -175,7 +177,7 @@ public sealed class Simulation
     /// <summary>Korsan çıkışı: aralıkla, oyuncudan uzakta, istasyon yakınında değilken.</summary>
     private void StepPirates(float dt)
     {
-        if (PirateDesign is null || Economy.PirateInterval <= 0) return;
+        if (!PiratesEnabled || PirateDesign is null || Economy.PirateInterval <= 0) return;
         var player = PlayerShip;
         if (player is null) return;
         _pirateTimer -= dt;

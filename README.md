@@ -1,6 +1,6 @@
 # Uzay (çalışma adı)
 
-Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim: uçuş (adım 2), gemi editörü (adım 4) ve savaş çekirdeği hazır, sanat hattı araçları kurulu**. Deneme listeleri: `docs/adim2-ucus.md`, `docs/adim4-editor.md`, `docs/savas-cekirdegi.md`. Oyunda B tuşu atölyeyi açar.
+Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim döngüsü oynanabilir: uç, kaz, istasyonda sat, parça al, atölyede gemiyi değiştir, korsanla savaş**. Deneme listeleri: `docs/adim6-ekonomi.md` (önce bunu oku), `docs/adim2-ucus.md`, `docs/adim4-editor.md`, `docs/savas-cekirdegi.md`.
 
 ## Yapı
 
@@ -19,6 +19,7 @@ docs/adim2-ucus.md       Uçuş adımı: tuşlar, his kontrol listesi, ayar rehb
 docs/stil-rehberi.md     Gemi/parça çizim kuralları v1 ve dışa aktarma
 docs/savas-cekirdegi.md  Savaş kuralları, değerler, varsayımlar
 docs/adim4-editor.md     Gemi editörü: kullanım, serbest yerleşim kuralları, varsayımlar
+docs/adim6-ekonomi.md    Madencilik, ticaret, istasyonlar, gemi kaybı, varsayımlar
 tools/                   Sanat dışa aktarma aracı (Uzay.ArtTool) ve sanat-export.bat
 ```
 

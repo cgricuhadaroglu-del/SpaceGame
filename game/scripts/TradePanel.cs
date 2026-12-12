@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// İstasyon paneli (dilim adım 6): mal al/sat, parça al/sat, atölyeye geçiş.
+/// Kurallar Uzay.Sim.World.Economy içinde; burası yalnız düğmeler ve tablo.
+/// Varsayım: panel açıkken oyun duraklar (dilimde istasyon içi güvenli kabul edildi).
+/// </summary>
+public partial class TradePanel : CanvasLayer
+{
+    private Simulation _sim = null!;
+    private GameCatalog _catalog = null!;
+    private Station? _station;
+
+    private PanelContainer _panel = null!;
+    private Label _title = null!;
+    private Label _summary = null!;
+    private GridContainer _goods = null!;
+    private GridContainer _parts = null!;
+    private Label _status = null!;
+
+    public event Action? WorkshopRequested;
+    public event Action? Closed;
+
+    public bool IsOpen => _panel.Visible;
+    public Station? Station => _station;
+
+    public override void _Ready()
+    {
+        Layer = 20;
+        _panel = new PanelContainer
+        {
+            AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
+            OffsetLeft = -500, OffsetRight = 500, OffsetTop = -270, OffsetBottom = 270,
+            Visible = false,
+        };
+        Paper.Apply(_panel);
+        AddChild(_panel);
+
+        var box = new VBoxContainer();
+        box.AddThemeConstantOverride("separation", 8);
+        _panel.AddChild(box);
+        _title = Paper.Title("", 26);
+        box.AddChild(_title);
+        _summary = new Label();
+        box.AddChild(_summary);
+
+        var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        box.AddChild(tabs);
+        _goods = new GridContainer { Columns = 9, Name = Tr("TRADE_TAB_GOODS") };
+        _goods.AddThemeConstantOverride("h_separation", 14);
+        tabs.AddChild(Scroll(_goods, Tr("TRADE_TAB_GOODS")));
+        _parts = new GridContainer { Columns = 6 };
+        _parts.AddThemeConstantOverride("h_separation", 14);
+        tabs.AddChild(Scroll(_parts, Tr("TRADE_TAB_PARTS")));
+
+        _status = new Label { Modulate = new Color(0.65f, 0.15f, 0.12f) };
+        box.AddChild(_status);
+
+        var buttons = new HBoxContainer();
+        buttons.AddChild(Paper.Button(Tr("TRADE_WORKSHOP"), () => WorkshopRequested?.Invoke()));
+        buttons.AddChild(Paper.Button(Tr("TRADE_CLOSE"), Close));
+        box.AddChild(buttons);
+    }
+
+    private static ScrollContainer Scroll(Control content, string name)
+    {
+        var s = new ScrollContainer { Name = name, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        content.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        s.AddChild(content);
+        return s;
+    }
+
+    public void Open(Simulation sim, GameCatalog catalog, Station st)
+    {
+        _sim = sim;
+        _catalog = catalog;
+        _station = st;
+        _status.Text = "";
+        _panel.Visible = true;
+        Refresh();
+    }
+
+    public void Close()
+    {
+        if (!_panel.Visible) return;
+        _panel.Visible = false;
+        _station = null;
+        Closed?.Invoke();
+    }
+
+    private Ship? Player => _sim.PlayerShip;
+
+    private void Do(Func<Ship, Station, TradeResult> action)
+    {
+        if (Player is not { } ship || _station is null) return;
+        var r = action(ship, _station);
+        _status.Text = r == TradeResult.Ok ? "" : Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant());
+        Refresh();
+    }
+
+    /// <summary>Hepsini sat: kazılan maden ondalıklı gelir; tam birimler satılır, küsurat ambarda kalır.</summary>
+    public void SellAll()
+    {
+        if (Player is not { } ship || _station is null) return;
+        foreach (var (good, amount) in ship.Cargo.ToList())
+            if ((int)MathF.Floor(amount + 0.001f) is int n && n > 0 && _station.Entry(good) is not null)
+                Economy.Sell(_sim, ship, _station, good, n);
+        Refresh();
+    }
+
+    public void Refresh()
+    {
+        if (_station is null || Player is not { } ship) return;
+        _title.Text = Tr(_station.Def.NameKey);
+        _summary.Text =
+            $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}";
+
+        foreach (var c in _goods.GetChildren()) c.QueueFree();
+        foreach (var h in new[] { "TRADE_GOOD", "TRADE_IN_HOLD", "TRADE_STOCK", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "", "", "", "" })
+            _goods.AddChild(Header(h == "" ? "" : Tr(h)));
+
+        var goods = _station.Market.Select(m => m.Good)
+            .Concat(ship.Cargo.Where(kv => kv.Value > 0.001f).Select(kv => kv.Key))
+            .Distinct();
+        foreach (var g in goods)
+        {
+            var m = _station.Entry(g);
+            string good = g;
+            var row = new Label { Text = Tr("GOOD_" + g.ToUpperInvariant()) };
+            row.AddThemeColorOverride("font_color", Color.FromString(_sim.Good(g).Color, Paper.Ink).Darkened(0.5f));
+            _goods.AddChild(row);
+            _goods.AddChild(new Label { Text = $"{ship.CargoOf(g):0.#}" });
+            _goods.AddChild(new Label { Text = m is null ? "—" : $"{m.Stock:0}" });
+            _goods.AddChild(new Label { Text = m is null ? "—" : $"{Economy.BuyPrice(_sim, _station, g):0.0}" });
+            _goods.AddChild(new Label { Text = m is null ? Tr("TRADE_NOT_WANTED") : $"{Economy.SellPrice(_sim, _station, g):0.0}" });
+            _goods.AddChild(Small("+1", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 1)), m is not null));
+            _goods.AddChild(Small("+10", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 10)), m is not null));
+            _goods.AddChild(Small("−1", () => Do((s, st) => Economy.Sell(_sim, s, st, good, 1)), m is not null));
+            _goods.AddChild(Small(Tr("TRADE_SELL_ALL"), () => Do((s, st) =>
+                Economy.Sell(_sim, s, st, good, (int)MathF.Floor(s.CargoOf(good) + 0.001f))), m is not null));
+        }
+
+        foreach (var c in _parts.GetChildren()) c.QueueFree();
+        foreach (var h in new[] { "TRADE_PART", "TRADE_OWNED", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "", "" })
+            _parts.AddChild(Header(h == "" ? "" : Tr(h)));
+        var partIds = _station.Def.SellsParts
+            .Concat(_sim.Inventory.Where(kv => kv.Value > 0).Select(kv => kv.Key))
+            .Distinct()
+            .Where(_catalog.Parts.ContainsKey);
+        foreach (var id in partIds)
+        {
+            var def = _catalog.Parts[id];
+            bool sold = _station.Def.SellsParts.Contains(id);
+            _parts.AddChild(new Label { Text = Tr("PART_" + id.ToUpperInvariant()) });
+            _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(id)}" });
+            _parts.AddChild(new Label { Text = sold ? $"{def.Price:0}" : "—" });
+            _parts.AddChild(new Label { Text = $"{def.Price * _sim.Economy.PartResale:0}" });
+            _parts.AddChild(Small(Tr("TRADE_BUY"), () => Do((s, st) => Economy.BuyPart(_sim, s, st, def)), sold));
+            _parts.AddChild(Small(Tr("TRADE_SELL"), () => Do((s, st) => Economy.SellPart(_sim, s, st, def)),
+                _sim.Inventory.GetValueOrDefault(id) > 0));
+        }
+    }
+
+    private static Label Header(string text)
+    {
+        var l = new Label { Text = text };
+        l.AddThemeFontSizeOverride("font_size", 15);
+        l.Modulate = new Color(1, 1, 1, 0.65f);
+        return l;
+    }
+
+    private static Button Small(string text, Action onPress, bool enabled)
+    {
+        var b = new Button { Text = text, Disabled = !enabled, CustomMinimumSize = new Vector2(56, 0) };
+        b.Pressed += onPress;
+        return b;
+    }
+}

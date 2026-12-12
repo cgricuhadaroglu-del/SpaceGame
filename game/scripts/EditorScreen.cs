@@ -51,6 +51,12 @@ public partial class EditorScreen : Node2D
     private Label _status = null!;
     private readonly List<PartDef> _listedParts = new();
 
+    // kariyer: parçalar envanterden gelir (Session.Sim); kum havuzunda sınırsız
+    private bool _career;
+    private readonly Dictionary<string, int> _stock = new();
+    private HullDef? _origHull;
+    private Label _careerLabel = null!;
+
     private bool _demo;
     private double _demoTime;
     private NVec? _demoMouse;
@@ -58,6 +64,8 @@ public partial class EditorScreen : Node2D
     public override void _Ready()
     {
         _data = GameData.Load();
+        Session.Data = _data;
+        SetupCareer();
         _demo = OS.GetCmdlineUserArgs().Contains("--editor-demo");
 
         var bgLayer = new CanvasLayer { Layer = -1 };
@@ -82,6 +90,39 @@ public partial class EditorScreen : Node2D
         if (start is not null) LoadBlueprint(start);
         else NewDesign(_data.Catalog.Hulls.Values.First());
     }
+
+    // ------------------------------------------------------------------ kariyer envanteri
+
+    /// <summary>
+    /// Kariyerde kullanılabilir parça = envanter + şu anki gemideki parçalar. Gövde değişimi:
+    /// yeni gövde fiyatı − eski gövdenin geri satış değeri (varsayım; gövde pazarı sonra).
+    /// </summary>
+    private void SetupCareer()
+    {
+        var sim = Session.Sim;
+        _career = sim is not null && !Session.Sandbox;
+        _stock.Clear();
+        if (!_career || sim is null) return;
+        foreach (var (id, n) in sim.Inventory) _stock[id] = n;
+        if (sim.PlayerShip is { } ship)
+        {
+            foreach (var pp in ship.Design.Blueprint.Parts)
+                _stock[pp.Part] = _stock.GetValueOrDefault(pp.Part) + 1;
+            _origHull = ship.Design.Hull;
+        }
+    }
+
+    private int Used(string id) => _parts.Count(p => p.Part == id) + (_moving?.Part == id ? 1 : 0);
+    private int Available(string id) => _career ? _stock.GetValueOrDefault(id) - Used(id) : int.MaxValue;
+
+    private float HullCost =>
+        !_career || _origHull is null || _origHull.Id == _hull.Id
+            ? 0
+            : _hull.Price - _origHull.Price * (Session.Sim?.Economy.PartResale ?? 0.5f);
+
+    private List<string> Shortages() => !_career
+        ? new List<string>()
+        : _parts.Select(p => p.Part).Distinct().Where(id => Available(id) < 0).ToList();
 
     // ------------------------------------------------------------------ şablon
 
@@ -248,7 +289,12 @@ public partial class EditorScreen : Node2D
                 _moving = null;
                 _ghost = null; // taşıma bitti
             }
-            // listeden seçilen parça elde kalır: art arda koymak için
+            // listeden seçilen parça elde kalır: art arda koymak için (envanter bitene dek)
+            else if (Available(_ghost.Id) <= 0)
+            {
+                _ghost = null;
+                _partList.DeselectAll();
+            }
             Rebuild();
             return;
         }
@@ -298,6 +344,14 @@ public partial class EditorScreen : Node2D
     private void PickPart(PartDef def)
     {
         if (_moving is not null) { _parts.Add(_moving); _moving = null; }
+        if (Available(def.Id) <= 0)
+        {
+            _status.Text = Tr("EDITOR_NO_STOCK");
+            _ghost = null;
+            _partList.DeselectAll();
+            Rebuild();
+            return;
+        }
         _ghost = def;
         _ghostRot = 0;
         Rebuild();
@@ -318,7 +372,28 @@ public partial class EditorScreen : Node2D
     {
         var bp = CurrentBlueprint();
         if (_build.Design is null) return;
+        if (_career && Session.Sim is { } sim)
+        {
+            if (!_build.IsValid || Shortages().Count > 0) { _status.Text = Tr("EDITOR_CANT_APPLY"); return; }
+            float cost = HullCost;
+            if (cost > sim.Credits) { _status.Text = Tr("TRADE_ERR_NOTENOUGHCREDITS"); return; }
+            if (_moving is not null) { _parts.Add(_moving); _moving = null; }
+            sim.Credits -= cost;
+            sim.Inventory.Clear();
+            foreach (var (id, n) in _stock)
+            {
+                int left = n - _parts.Count(p => p.Part == id);
+                if (left > 0) sim.Inventory[id] = left;
+            }
+        }
         Session.FlyBlueprint = bp;
+        GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
+    }
+
+    /// <summary>Değişiklik yapmadan uçuşa dön (kariyerde envanter ve gemi aynı kalır).</summary>
+    private void Back()
+    {
+        if (Session.Sim is null) { FlyTest(); return; }
         GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
     }
 
@@ -387,8 +462,11 @@ public partial class EditorScreen : Node2D
         var buttons = new HBoxContainer();
         buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull)));
         buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save));
-        buttons.AddChild(Button(Tr("EDITOR_FLY"), FlyTest));
+        buttons.AddChild(Button(Tr(_career ? "EDITOR_APPLY" : "EDITOR_FLY"), FlyTest));
         rbox.AddChild(buttons);
+        rbox.AddChild(Button(Tr("EDITOR_BACK"), Back));
+        _careerLabel = new Label();
+        rbox.AddChild(_careerLabel);
         _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f) };
         rbox.AddChild(_status);
 
@@ -462,10 +540,24 @@ public partial class EditorScreen : Node2D
             if (sel > 0 && (int)p.Category != sel - 1) continue;
             _listedParts.Add(p);
             var icon = ShipArt.Part(p.Id)?.Lit.DiffuseTexture;
-            int idx = _partList.AddItem($"{Tr("PART_" + p.Id.ToUpperInvariant())}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)", icon);
+            int idx = _partList.AddItem(PartLabel(p), icon);
             _partList.SetItemTooltip(idx, PartTooltip(p));
         }
         _partList.FixedIconSize = new Vector2I(48, 32);
+        if (_career) RefreshPartCounts();
+    }
+
+    private string PartLabel(PartDef p) =>
+        $"{Tr("PART_" + p.Id.ToUpperInvariant())}{(_career ? $"  ×{Mathf.Max(Available(p.Id), 0)}" : "")}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)";
+
+    /// <summary>Kariyerde parça sayılarını günceller (liste yeniden kurulmaz, seçim korunur).</summary>
+    private void RefreshPartCounts()
+    {
+        for (int i = 0; i < _listedParts.Count; i++)
+        {
+            _partList.SetItemText(i, PartLabel(_listedParts[i]));
+            _partList.SetItemCustomFgColor(i, Available(_listedParts[i].Id) > 0 ? new Color(0.95f, 0.95f, 0.95f) : new Color(0.5f, 0.5f, 0.5f, 0.7f));
+        }
     }
 
     private string PartTooltip(PartDef p)
@@ -523,6 +615,17 @@ public partial class EditorScreen : Node2D
         else
             _issues.Text = string.Join("\n", _build.Issues.Select(i =>
                 $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + Tr("PART_" + _parts[i.PartIndex].Part.ToUpperInvariant()) : "")}[/color]"));
+        foreach (var id in Shortages())
+            _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {Tr("PART_" + id.ToUpperInvariant())} ×{-Available(id)}[/color]";
+
+        if (_careerLabel is not null)
+        {
+            var sim = Session.Sim;
+            _careerLabel.Text = _career && sim is not null
+                ? $"{Tr("HUD_CREDITS")}: {sim.Credits:0} ¢" + (HullCost != 0 ? $"\n{Tr("EDITOR_HULL_COST")}: {HullCost:0} ¢" : "")
+                : Tr("HUD_SANDBOX");
+        }
+        if (_career) RefreshPartCounts();
     }
 
     // ------------------------------------------------------------------ otomatik deneme
