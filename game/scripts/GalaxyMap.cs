@@ -21,7 +21,7 @@ public partial class GalaxyMap : CanvasLayer
     private PanelContainer _info = null!;
     private Label _infoTitle = null!;
     private Label _infoBody = null!;
-    private Button _travel = null!;
+    private Button _travel = null!, _route = null!;
     private Label _travelNote = null!;
     private Button _modePolitics = null!, _modeEconomy = null!;
     private int _hover = -1, _selected = -1;
@@ -79,6 +79,8 @@ public partial class GalaxyMap : CanvasLayer
         box.AddChild(_infoBody);
         _travel = Paper.Button(Tr("MAP_TRAVEL"), () => { if (_selected >= 0) FastTravelRequested?.Invoke(_selected); });
         box.AddChild(_travel);
+        _route = Paper.Button(Tr("MAP_ROUTE_SET"), ToggleRoute);
+        box.AddChild(_route);
         _travelNote = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) };
         box.AddChild(_travelNote);
     }
@@ -183,6 +185,15 @@ public partial class GalaxyMap : CanvasLayer
 
     private string FactionName(string owner) => Tr(_sim.Galaxy.Faction(owner).NameKey);
 
+    /// <summary>Seçili sisteme rota çiz ya da mevcut rotayı kaldır (World.Route).</summary>
+    private void ToggleRoute()
+    {
+        if (_selected < 0) return;
+        if (_sim.RouteTarget == _selected) Route.Clear(_sim);
+        else Route.Set(_sim, _selected);
+        UpdateInfo();
+    }
+
     private void UpdateInfo()
     {
         var g = _sim.Galaxy;
@@ -226,6 +237,11 @@ public partial class GalaxyMap : CanvasLayer
         var path = s.Visited && !here ? g.Path(_sim.CurrentSystem.Id, _selected, onlyVisited: true) : null;
         bool atGate = _sim.PlayerGate() is not null;
         _travel.Visible = !here;
+        var plan = here ? null : Route.Plan(_sim, _selected);
+        _route.Visible = !here;
+        _route.Disabled = plan is null;
+        _route.Text = _sim.RouteTarget == _selected ? Tr("MAP_ROUTE_CLEAR")
+            : plan is null ? Tr("MAP_ROUTE_NONE") : string.Format(Tr("MAP_ROUTE_SET_N"), plan.Count);
         _travel.Disabled = path is null || !atGate;
         _travelNote.Text = here ? Tr("MAP_YOU_ARE_HERE")
             : !s.Visited ? Tr("MAP_TRAVEL_UNVISITED")
@@ -273,6 +289,20 @@ public partial class GalaxyMap : CanvasLayer
                 if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
                 else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
             }
+
+        // rota (karar 403): altın kesikli olmayan kalın hat, sıradaki atlama nabız gibi
+        if (_sim.RouteTarget is { } rt && Route.Plan(_sim, rt) is { Count: > 0 } rp)
+        {
+            var prev = ToScreen(_sim.CurrentSystem.MapPosition);
+            float pulse = 0.6f + 0.4f * Mathf.Sin(t * 5f);
+            for (int i = 0; i < rp.Count; i++)
+            {
+                var next = ToScreen(g[rp[i]].MapPosition);
+                _canvas.DrawLine(prev, next, new Color(1f, 0.8f, 0.3f, i == 0 ? pulse : 0.85f), 6f, true);
+                prev = next;
+            }
+            _canvas.DrawArc(prev, 27, 0, Mathf.Tau, 40, new Color(1f, 0.8f, 0.3f, 0.95f), 3f, true);
+        }
 
         foreach (var s in g.Systems.Where(s => s.Known))
         {

@@ -41,7 +41,8 @@ public partial class ObjectivePanel : CanvasLayer
         _sim = sim;
         bool on = Tutorial.Active(sim);
         _panel.Visible = on;
-        _marker.Target = on && Tutorial.Target(sim) is { } t ? Units.ToPixels(t) : null;
+        _marker.Target = on && Tutorial.Target(sim) is { } t ? Units.ToPixels(t)
+            : Route.NextGate(sim) is { } rg ? Units.ToPixels(rg.Position) : null; // rota: sıradaki kapı
         _marker.QueueRedraw();
         if (!on) return;
         int n = sim.TutorialStep;

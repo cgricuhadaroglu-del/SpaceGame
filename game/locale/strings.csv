@@ -571,3 +571,9 @@ CAREER_PRIZES,Ships captured or scrapped,Ele geçirilen ya da sökülen gemi
 CAREER_DAMAGE,Damage dealt / taken,Verilen / alınan hasar
 CAREER_SHIPS_LOST,Ships lost,Kaybedilen gemi
 CAREER_FLEET_LOST,Fleet ships lost,Kaybedilen filo gemisi
+MAP_ROUTE_SET,Plot route,Rota çiz
+MAP_ROUTE_SET_N,Plot route ({0} jumps),Rota çiz ({0} atlama)
+MAP_ROUTE_CLEAR,Clear route,Rotayı kaldır
+MAP_ROUTE_NONE,No known route,Bilinen yol yok
+HUD_ROUTE,Route: {0} ({1} jumps) - next gate {2},Rota: {0} ({1} atlama) - sıradaki kapı {2}
+TOAST_ROUTE_ARRIVED,Route complete: you reached your destination.,Rota tamam: hedefe vardın.

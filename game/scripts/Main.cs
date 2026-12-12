@@ -256,6 +256,13 @@ public partial class Main : Node2D
             _sim.DebugEnterSystem(rz.Id, (alien?.Position ?? NVec.Zero) + new NVec(40, 20));
             ResetViews();
         }
+        if (OS.GetCmdlineUserArgs().Contains("--route-demo")) // bulutta görsel kontrol: komşuları "gezilmiş" say, 3 atlamalık rota
+        {
+            var g = _sim.Galaxy;
+            foreach (var n in g.Neighbors(_sim.CurrentSystem.Id).ToList()) { g[n].Visited = true; foreach (var m in g.Neighbors(n)) { g[m].Known = true; } }
+            var far = g.Systems.Where(x => x.Known && Uzay.Sim.World.Route.Plan(_sim, x.Id) is { } pl && pl.Count >= 2).OrderByDescending(x => Uzay.Sim.World.Route.Plan(_sim, x.Id)!.Count).FirstOrDefault();
+            if (far is not null) Uzay.Sim.World.Route.Set(_sim, far.Id);
+        }
         if (OS.GetCmdlineUserArgs().Contains("--map-demo")) OpenMap(); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
@@ -519,6 +526,11 @@ public partial class Main : Node2D
             _sim.TutorialJustDone = -1;
             Toast(string.Format(Tr("TUTORIAL_DONE"), Tr($"TUTORIAL_{done}_TITLE"), done == Uzay.Sim.World.Tutorial.Count - 1 ? Uzay.Sim.World.Tutorial.FinalReward : Uzay.Sim.World.Tutorial.StepReward));
             AudioDirector.Ui("ui_confirm");
+        }
+        if (_sim.RouteArrived)
+        {
+            _sim.RouteArrived = false;
+            Toast(Tr("TOAST_ROUTE_ARRIVED"));
         }
         if (_sim.LastBattle is { } battle)
         {
@@ -985,6 +997,8 @@ public partial class Main : Node2D
                 ? string.Format(Tr("HUD_SCANNING"), _sim.ScanProgress / Uzay.Sim.World.Scanning.TimeFor(player) * 100) + "\n"
                 : !_sim.CurrentSystem.Scanned ? string.Format(Tr("HUD_SCAN_HINT"), Keybinds.Label("scan")) + "\n" : "") +
             (_sim.SurveyData > 0 ? string.Format(Tr("HUD_SURVEY_DATA"), _sim.SurveyData) + "\n" : "") +
+            (_sim.RouteTarget is { } rtt && Uzay.Sim.World.Route.NextGate(_sim) is { } rng
+                ? string.Format(Tr("HUD_ROUTE"), _sim.Galaxy[rtt].Visited ? _sim.Galaxy[rtt].Name : "?", Uzay.Sim.World.Route.HopsLeft(_sim), GateName(rng)) + "\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +
             $"{Tr("STAT_POWER")}: {s.PowerOutput:0.#} / {s.PowerDraw:0.#}\n" +
             $"{Tr("HUD_PIRATES_KILLED")}: {_sim.PiratesKilled}" +

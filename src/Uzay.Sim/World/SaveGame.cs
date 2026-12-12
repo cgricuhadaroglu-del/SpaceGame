@@ -62,6 +62,7 @@ public sealed record SaveGame
     public int PiratesKilled { get; init; }
     /// <summary>Kariyer sayaçları (World.Career).</summary>
     public Dictionary<string, float> Career { get; init; } = new();
+    public int? RouteTarget { get; init; }
     public ShipSave? Player { get; init; }
     public List<StationSave> Stations { get; init; } = new();
     public List<AsteroidSave> Asteroids { get; init; } = new();
@@ -135,7 +136,7 @@ public static class SaveSystem
             Credits = sim.Credits,
             Inventory = sim.Inventory.Where(kv => kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value),
             PiratesKilled = sim.PiratesKilled,
-            Career = new Dictionary<string, float>(sim.CareerStats),
+            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget,
             Player = player,
             Stations = g.Systems.SelectMany(x => x.Stations)
                 .Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
@@ -194,6 +195,7 @@ public static class SaveSystem
         sim.PiratesKilled = save.PiratesKilled;
         sim.CareerStats.Clear();
         foreach (var (k, v) in save.Career ?? new()) sim.CareerStats[k] = v;
+        sim.RouteTarget = save.RouteTarget;
 
         foreach (var ss in save.Stations)
         {
