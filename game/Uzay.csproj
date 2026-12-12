@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- İnce Godot katmanı: çizim, girdi, ses. Oyun kuralları Uzay.Sim içinde. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Uzay.Game</RootNamespace>
+    <AssemblyName>Uzay</AssemblyName>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\Uzay.Sim\Uzay.Sim.csproj" />
+  </ItemGroup>
+</Project>

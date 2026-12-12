@@ -1,0 +1,28 @@
+# .NET derleme çıktıları
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+TestResults/
+
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+/build/
+/dist/
+
+# Sanat ara dosyaları
+art/**/*.tmp
+art/**/~*
+*.kra~
+*.bak
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

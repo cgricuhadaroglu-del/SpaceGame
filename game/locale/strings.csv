@@ -1,0 +1,6 @@
+keys,en,tr
+GAME_TITLE,Uzay,Uzay
+HUD_TICK,Tick,Adım
+HUD_SPEED,Speed,Hız
+HUD_PAUSED,PAUSED,DURAKLATILDI
+HUD_HELP,"Space: pause | 1-4: speed | L: language","Boşluk: duraklat | 1-4: hız | L: dil"

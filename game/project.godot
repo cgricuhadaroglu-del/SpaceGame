@@ -1,0 +1,35 @@
+; Engine configuration file.
+; Godot 4.7 + C#. Bu dosyayı Godot editörü de düzenler.
+
+config_version=5
+
+[application]
+
+config/name="Uzay"
+config/description="Uzay (çalışma adı) - dikey dilim"
+run/main_scene="res://scenes/Main.tscn"
+config/icon="res://icon.svg"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="Uzay"
+project/solution_directory="../"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/strings.en.translation", "res://locale/strings.tr.translation")
+locale/fallback="en"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1

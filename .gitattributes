@@ -1,0 +1,14 @@
+# Metin dosyaları: satır sonu deposunda LF
+* text=auto eol=lf
+*.cs text diff=csharp
+*.sln text eol=crlf
+*.csproj text
+*.tscn text
+*.tres text
+*.godot text
+*.gd text
+*.json text
+*.csv text
+*.md text
+*.svg text
+
