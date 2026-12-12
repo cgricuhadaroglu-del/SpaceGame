@@ -656,3 +656,8 @@ OFFICER_CANDIDATES,Candidates at this station today:,Bu istasyonda bugünkü ada
 OFFICER_NONE,No candidates left today.,Bugün aday kalmadı.
 OFFICER_DAY,day,gün
 OFFICER_HELP,One officer per role. A new hire replaces the current one. Officers are paid daily with the crew.,Her rolde bir subay olur. Yeni subay eskisinin yerini alır. Maaşları tayfayla birlikte günlük ödenir.
+WORLD_BEACON,"Rescue signal: {0} officer(s), {1} crew","Kurtarma sinyali: {0} subay, {1} tayfa"
+TOAST_LOSS_OFFICERS,{0} officer(s) stuck in the rescue capsule: go back for them.,{0} subay kurtarma kapsülünde kaldı: onları geri al.
+TOAST_RESCUED,"Rescued: {0}, {1} crew back aboard.","Kurtarıldı: {0}, {1} tayfa gemiye döndü."
+TOAST_RESCUE_THANKS,Role already filled; they left you {0:0} ¢ as thanks.,"Rolü dolu olan subay istasyona geçti, teşekkür olarak {0:0} ¢ bıraktı."
+HUD_RESCUE,Rescue signal: {0} (slow down near it),Kurtarma sinyali: {0} (yanında yavaşla)

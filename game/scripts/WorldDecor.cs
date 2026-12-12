@@ -100,6 +100,7 @@ public partial class WorldDecor : Node2D
 
         foreach (var st in _sim.Stations) DrawStation(st);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
+        foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);
         DrawTierLabels();
     }
 
@@ -170,6 +171,22 @@ public partial class WorldDecor : Node2D
     }
 
     /// <summary>Enkaz/ganimet (karar 326, 330): hurda parçaları + kargo ikonu + nabız halkası; oyuncu enkazı amber.</summary>
+    /// <summary>Kurtarma kapsülü: küçük kapsül + yayılan sinyal halkaları (görev 39).</summary>
+    private void DrawBeacon(Uzay.Sim.World.RescueBeacon b)
+    {
+        var c = Units.ToPixels(b.Position);
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        for (int i = 0; i < 3; i++)
+        {
+            float k = (t * 0.6f + i / 3f) % 1f;
+            DrawArc(c, U * (1.5f + k * 9f), 0, Mathf.Tau, 48, new Color(0.4f, 1f, 0.55f, (1 - k) * 0.6f), 2f, true);
+        }
+        DrawCircle(c, U * 1.1f, new Color(0.08f, 0.07f, 0.08f));
+        DrawCircle(c, U * 0.9f, new Color(0.85f, 0.8f, 0.7f));
+        DrawCircle(c, U * 0.35f, new Color(0.4f, 1f, 0.55f, 0.6f + 0.4f * Mathf.Sin(t * 6)));
+        WorldLabel(c + new Vector2(0, -3 * U), string.Format(Tr("WORLD_BEACON"), b.Officers.Count, b.Crew), new Color(0.6f, 1f, 0.7f), 20);
+    }
+
     private void DrawWreck(Uzay.Sim.World.Wreck w)
     {
         var c = Units.ToPixels(w.Position);

@@ -38,6 +38,7 @@ public sealed class Simulation
     private int _lostSystem = -1;
     private ShipDesign? _lostDesign;
     private int _lostCrew;
+    private int _lostOfficers;
     private float _lostCargo;
     /// <summary>Son gemi kaybının raporu (yeni gemi verildiğinde dolar; arayüz gösterince null'lar).</summary>
     public World.LossReport? LastLoss { get; set; }
@@ -73,6 +74,9 @@ public sealed class Simulation
     public int Day { get; set; }
     public List<World.Officer> Officers { get; } = new();
     public HashSet<string> OfficersTaken { get; } = new();
+    /// <summary>Kurtarma sinyalleri (World.Rescue).</summary>
+    public List<World.RescueBeacon> Beacons { get; } = new();
+    public World.RescueReport? LastRescue { get; set; }
     public Dictionary<string, int> CrewPools { get; } = new();
     /// <summary>Bu güncellemede kaybedilen filo gemileri (bildirim için, karar 324).</summary>
     public List<string> FleetLost { get; } = new();
@@ -185,7 +189,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -374,7 +378,7 @@ public sealed class Simulation
         var (design, rebuilt, cost) = World.ShipLoss.Replacement(this, _lostDesign);
         var ship = Spawn(design, st?.Position ?? Vector2.Zero, 0, 0);
         PlayerShipId = ship.Id;
-        LastLoss = new World.LossReport(_lostDesign?.Blueprint.NameKey ?? "", rebuilt, cost, _lostCrew, _lostCargo, st?.Id, sysId);
+        LastLoss = new World.LossReport(_lostDesign?.Blueprint.NameKey ?? "", rebuilt, cost, _lostCrew, _lostCargo, st?.Id, sysId, _lostOfficers);
         _lostDesign = null;
         if (sysId != _lostSystem) World.Fleet.Regroup(this, ship.Position, 0);
     }
@@ -471,6 +475,7 @@ public sealed class Simulation
                 _lostDesign = s.Design;
                 _lostCargo = s.CargoUsed;
                 _lostCrew = World.ShipLoss.OnLost(this);
+                _lostOfficers = World.Rescue.Strand(this, CurrentSystem.Id, s.Position, _lostCrew);
                 World.Career.Add(this, "ships_lost");
             }
             else if (s.Ai == AiKind.Nest)
@@ -499,6 +504,7 @@ public sealed class Simulation
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
         World.Officers.Apply(this);
+        World.Rescue.Step(this);
         World.Law.Step(this, dt);
         World.Events.Step(this, dt);
         World.Prize.Step(this, dt);

@@ -330,6 +330,13 @@ public partial class GalaxyMap : CanvasLayer
                     bool hunt = _sim.Contracts.Any(c => c.ToSystem == s.Id && c.IsBounty);
                     if (ShipArt.Icon(hunt ? "ui_danger" : "ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
                 }
+                if (_sim.Beacons.Any(b => b.System == s.Id))
+                {
+                    // kurtarma sinyali (görev 39): yeşil yanıp sönen halka
+                    float bp = 0.5f + 0.5f * Mathf.Sin((float)Time.GetTicksMsec() / 180f);
+                    _canvas.DrawArc(p, 26, 0, Mathf.Tau, 40, new Color(0.4f, 1f, 0.55f, bp), 3f, true);
+                    DrawText(font, p + new Vector2(0, -32), "SOS", 14, new Color(0.5f, 1f, 0.6f));
+                }
                 if (s.HasNest && ShipArt.Icon("ui_danger") is { } nestIcon)
                     _canvas.DrawTextureRect(nestIcon, new Rect2(p + new Vector2(10, -30), new Vector2(20, 20)), false,
                         s.NestDestroyed ? new Color(1, 1, 1, 0.3f) : Colors.White);

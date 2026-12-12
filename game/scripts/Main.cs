@@ -175,6 +175,9 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
             foreach (var (dx, dy, g) in new[] { (10f, -4f, "iron_ore"), (14f, 5f, "crystal"), (7f, 8f, "iron_ore") })
                 _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 950 + (int)dx, Position = frp.Position + new NVec(dx, dy), Cargo = new() { [g] = 2 }, Life = 40, Fragment = true });
+        if (OS.GetCmdlineUserArgs().Contains("--beacon-demo") && Player is { } bp) // bulutta görsel kontrol: kurtarma sinyali
+            _sim.Beacons.Add(new Uzay.Sim.World.RescueBeacon(_sim.CurrentSystem.Id, bp.Position.X + 30, bp.Position.Y - 10,
+                new() { new Uzay.Sim.World.Officer("Ayla Kaya", Uzay.Sim.World.OfficerRole.Pilot, 2, 0) }, 2));
         if (OS.GetCmdlineUserArgs().Contains("--loss-demo") && Player is { } lp) // bulutta görsel kontrol
         { lp.AddCargo("iron_ore", 4); _sim.CrewTotal = 6; Uzay.Sim.Combat.CombatModel.ApplyHit(_sim, lp, lp.Position, -1, 1e6f, Uzay.Sim.Data.DamageType.Kinetic); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--zoom=")) is { } zd) // bulutta görsel kontrol
@@ -604,8 +607,16 @@ public partial class Main : Node2D
             string head = loss.Rebuilt ? string.Format(Tr("TOAST_LOSS_REBUILT"), where, Tr(loss.LostNameKey), loss.Cost)
                 : string.Format(Tr("TOAST_LOSS_BASIC"), where);
             Toast(head + (loss.CrewLost > 0 ? "  " + string.Format(Tr("TOAST_LOSS_CREW"), loss.CrewLost) : "")
-                + (loss.CargoInWreck > 0.05f ? "  " + string.Format(Tr("TOAST_LOSS_CARGO"), loss.CargoInWreck) : ""));
+                + (loss.CargoInWreck > 0.05f ? "  " + string.Format(Tr("TOAST_LOSS_CARGO"), loss.CargoInWreck) : "")
+                + (loss.OfficersStranded > 0 ? "  " + string.Format(Tr("TOAST_LOSS_OFFICERS"), loss.OfficersStranded) : ""));
             _sim.LastLoss = null;
+        }
+        if (_sim.LastRescue is { } rsc)
+        {
+            Toast(string.Format(Tr("TOAST_RESCUED"), rsc.Names.Count > 0 ? string.Join(", ", rsc.Names) : "-", rsc.Crew)
+                + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""));
+            AudioDirector.Ui("ui_confirm");
+            _sim.LastRescue = null;
         }
         if (_sim.LastScanResult is { } sr)
         {
@@ -1105,6 +1116,7 @@ public partial class Main : Node2D
                 ? string.Format(Tr("HUD_SCANNING"), _sim.ScanProgress / Uzay.Sim.World.Scanning.TimeFor(player) * 100) + "\n"
                 : !_sim.CurrentSystem.Scanned ? string.Format(Tr("HUD_SCAN_HINT"), Keybinds.Label("scan")) + "\n" : "") +
             (_sim.SurveyData > 0 ? string.Format(Tr("HUD_SURVEY_DATA"), _sim.SurveyData) + "\n" : "") +
+            (_sim.Beacons.Count > 0 ? string.Format(Tr("HUD_RESCUE"), string.Join(", ", _sim.Beacons.Select(b => _sim.Galaxy[b.System].Name).Distinct())) + "\n" : "") +
             (_sim.RouteTarget is { } rtt && Uzay.Sim.World.Route.NextGate(_sim) is { } rng
                 ? string.Format(Tr("HUD_ROUTE"), _sim.Galaxy[rtt].Visited ? _sim.Galaxy[rtt].Name : "?", Uzay.Sim.World.Route.HopsLeft(_sim), GateName(rng)) + "\n" : "") +
             $"{Tr("HUD_VELOCITY")}: {player.Velocity.Length():0.0} / {player.Performance.TopSpeed:0.0}\n" +

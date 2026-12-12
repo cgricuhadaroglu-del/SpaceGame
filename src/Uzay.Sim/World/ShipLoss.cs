@@ -4,7 +4,7 @@ using Uzay.Sim.Ships;
 namespace Uzay.Sim.World;
 
 /// <summary>Gemi kaybı raporu: arayüz gösterince null'a çeker.</summary>
-public sealed record LossReport(string LostNameKey, bool Rebuilt, float Cost, int CrewLost, float CargoInWreck, string? StationId, int System);
+public sealed record LossReport(string LostNameKey, bool Rebuilt, float Cost, int CrewLost, float CargoInWreck, string? StationId, int System, int OfficersStranded = 0);
 
 /// <summary>
 /// Gemi kaybı (karar 328: kurtarma kapsülü + yenileme bedeli + kargo/mürettebat kaybı riski; karar 465: her dost
