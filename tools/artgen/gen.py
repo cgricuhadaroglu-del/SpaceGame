@@ -508,6 +508,49 @@ def part_shield(st):
     damage(d, 121, [(10, 10, 44, 44)], holes=1)
     return d
 
+def hull_nest(st=None):
+    """Korsan yuvası: oyulmuş asteroit + yamalı hurda plakalar (korsan boyası)."""
+    st = KORSAN
+    W = H = 9 * C
+    d = Doc(W, H); c = W / 2
+    rnd = random.Random(909)
+    rock = []
+    for i in range(16):
+        a = i * math.tau / 16
+        r = 138 * (0.9 + 0.1 * rnd.random()) if i % 2 else 142
+        rock.append((c + math.cos(a) * r, c + math.sin(a) * r))
+    d.add(poly(rock, d.cel('#6e655b', '#8a7f74', '#4e463e'), sw=3))
+    rc = d.clip(f'<polygon points="{pts(rock)}"/>')
+    g = [f'<g clip-path="url(#{rc})">']
+    for _ in range(14):  # kraterler
+        x, y, r = rnd.uniform(10, W - 10), rnd.uniform(10, H - 10), rnd.uniform(6, 16)
+        g.append(circ(x, y, r, '#5a5148', sw=1.5, extra='opacity="0.8"'))
+        g.append(circ(x + r * .25, y + r * .25, r * .6, '#433c35', sw=0, extra='opacity="0.7"'))
+    g.append('</g>')
+    d.add(''.join(g))
+    # yamalı hurda plakalar
+    plates = [(30, 60, 80, 40, -8), (170, 40, 90, 36, 6), (40, 190, 96, 44, 5), (160, 200, 100, 40, -6), (100, 110, 90, 70, 0)]
+    for (x, y, w, h, rot) in plates:
+        tr = f'transform="rotate({rot} {x + w / 2} {y + h / 2})"'
+        d.add(f'<g {tr}>' + path(plate_d(x, y, w, h, st, 6), d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.4) + '</g>')
+        d.add(f'<g {tr}>' + ''.join(circ(px, py, 1.6, P['metal_ll'], sw=0.8) for px, py in
+                                     [(x + 5, y + 5), (x + w - 5, y + 5), (x + 5, y + h - 5), (x + w - 5, y + h - 5)]) + '</g>')
+    stripes(d, f'<polygon points="{pts(rock)}"/>', 0, c - 10, 40, 20, st.p1, st.p2, step=6)
+    stripes(d, f'<polygon points="{pts(rock)}"/>', W - 40, c - 10, 40, 20, st.p1, st.p2, step=6)
+    # hangar ağzı (önde, sağda) + kızıl iç ışık
+    d.add(path(f'M{W-60},{c-28} L{W-14},{c-36} L{W-14},{c+36} L{W-60},{c+28} Z', '#1a1412', sw=2.6))
+    d.emit.append(path(f'M{W-56},{c-22} L{W-18},{c-28} L{W-18},{c+28} L{W-56},{c+22} Z', '#ff5a3a', sw=0, extra='opacity="0.45"'))
+    d.emit.append(f'<ellipse cx="{W-36}" cy="{c}" rx="40" ry="34" fill="{d.glow("#ff4a2a", .5)}"/>')
+    # antenler ve kızıl uyarı ışıkları
+    for (x, y) in [(c, 10), (c, H - 10), (22, 60), (22, H - 60), (W - 30, 40), (W - 30, H - 40)]:
+        d.add(circ(x, y, 4, P['metal_d'], sw=1.6))
+        d.emit.append(circ(x, y, 3, '#ff3a2a', sw=0)); d.emit.append(circ(x, y, 10, d.glow('#ff3a2a', .7), sw=0))
+    # kafatası benzeri korsan işareti (boyalı)
+    d.add(circ(64, c, 14, st.trim, sw=2)); d.add(circ(59, c - 3, 3.5, INK, sw=0)); d.add(circ(69, c - 3, 3.5, INK, sw=0))
+    d.add(rect(58, c + 6, 12, 6, st.trim, sw=1.5))
+    damage(d, 919, [(40, 40, 90, 90), (160, 150, 90, 90), (60, 170, 80, 60)], holes=3)
+    return d
+
 PARTS = {
     'armor_plate': lambda st: part_armor(st, 1),
     'armor_plate_wide': lambda st: part_armor(st, 2),
@@ -870,6 +913,7 @@ def main():
             write(f'{base}hulls/{hid}.svg', fn(st)); n += 1
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
+    write('hulls/hull_nest.svg', hull_nest()); n += 1
     for k in ('trade', 'mining', 'forge', 'farm', 'frontier'):
         write(f'stations/station_{k}.svg', station(k)); n += 1
     for k in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert'):

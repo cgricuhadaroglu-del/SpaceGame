@@ -85,6 +85,7 @@ public static class GalaxyGenerator
             }
         }
         galaxy.StartSystem = startSystem;
+        PlaceNests(galaxy, seed);
         return galaxy;
     }
 
@@ -341,5 +342,22 @@ public static class GalaxyGenerator
         float x = (float)rng.NextDouble() * total;
         foreach (var it in items) { x -= weight(it); if (x < 0) return it; }
         return items[^1];
+    }
+
+    /// <summary>
+    /// Korsan yuvaları: korsan bölgesindeki her sistemde bir yuva. Ayrı rastgele akışla yerleşir,
+    /// böylece aynı seed'in galaksisi (sistemler, kapılar, istasyonlar) değişmez.
+    /// </summary>
+    private static void PlaceNests(Galaxy galaxy, int seed)
+    {
+        foreach (var sys in galaxy.Systems)
+        {
+            if (galaxy.Faction(sys.Owner).Kind != FactionKind.Pirate) continue;
+            var rng = new Random(unchecked(seed * 31 + sys.Id * 977 + 5));
+            float ang = (float)(rng.NextDouble() * MathF.Tau);
+            float dist = 120f + (float)rng.NextDouble() * 60f;
+            sys.HasNest = true;
+            sys.NestPosition = new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * dist;
+        }
     }
 }

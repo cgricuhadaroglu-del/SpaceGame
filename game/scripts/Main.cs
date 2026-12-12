@@ -100,7 +100,7 @@ public partial class Main : Node2D
         _menu.ResumeRequested += CloseMenu;
         _menu.SaveRequested += () => _menu.SetStatus(SaveService.Write(_sim, SaveService.Manual) ? Tr("MENU_SAVED") : Tr("MENU_SAVE_FAILED"));
         _menu.LoadRequested += () => { if (LoadLatest()) CloseMenu(); };
-        _menu.NewGameRequested += () => { NewWorld(); CloseMenu(); Toast(Tr("TOAST_NEW_GAME")); };
+        _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
 
         _map = new GalaxyMap();
@@ -119,6 +119,13 @@ public partial class Main : Node2D
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
+        if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
+        if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
+        {
+            // bulutta görsel kontrol: korsan yuvasının yanına ışınlan
+            var ps = _sim.Galaxy.Systems.FirstOrDefault(s => s.NestAlive);
+            if (ps is not null) { _sim.DebugEnterSystem(ps.Id, ps.NestPosition + new NVec(26, 10)); ResetViews(); }
+        }
     }
 
     /// <summary>Session'da dünya varsa onu kullanır, yoksa yeni oyun kurar. Atölyeden gelen şablonu gemiye uygular.</summary>
@@ -146,10 +153,16 @@ public partial class Main : Node2D
     }
 
     /// <summary>Boş dünya kurar (istasyonlar, taşlar, başlangıç gemisi). Kayıt yüklerken de temel budur.</summary>
-    private Simulation CreateWorld(int seed)
+    private Simulation CreateWorld(int seed, int systemCount = 0, float density = 0)
     {
         var sim = new Simulation(_data.Flight, _data.Combat);
-        sim.SetupGalaxy(GalaxyGenerator.Generate(_data.Galaxy, _data.Economy, seed), _data.Economy);
+        var def = _data.Galaxy with
+        {
+            SystemCount = systemCount > 0 ? systemCount : _data.Galaxy.SystemCount,
+            Density = density > 0 ? density : _data.Galaxy.Density,
+        };
+        sim.SetupGalaxy(GalaxyGenerator.Generate(def, _data.Economy, seed), _data.Economy);
+        sim.NestDesign = Design(_data.Economy.PirateNest);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         foreach (var id in _data.Economy.TraderShips)
@@ -157,11 +170,14 @@ public partial class Main : Node2D
         return sim;
     }
 
-    private void NewWorld()
+    /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
+    public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
+
+    private void NewWorld(NewGameOptions? opt = null)
     {
-        // yeni oyun: rastgele seed (karar 354: seed seçimi yeni oyun ekranıyla gelecek); otomatik denemede sabit
-        int seed = _autopilot ? 42 : (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
-        var sim = CreateWorld(seed);
+        // yeni oyun (karar 354): seçenekler yeni oyun ekranından; ilk açılışta galaxy.json varsayılanları
+        int seed = opt?.Seed ?? (_autopilot ? 42 : RandomSeed());
+        var sim = CreateWorld(seed, opt?.SystemCount ?? 0, opt?.Density ?? 0);
         var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
         if (sim.BasicDesign is null || st is null)
         {
@@ -180,7 +196,7 @@ public partial class Main : Node2D
         try
         {
             var save = SaveService.Read(slot);
-            var sim = CreateWorld(save.Seed);
+            var sim = CreateWorld(save.Seed, save.SystemCount, save.Density);
             SaveSystem.Restore(sim, save, _data.Catalog, _data.Build);
             Session.Sim = _sim = sim;
             ResetViews();
@@ -236,6 +252,7 @@ public partial class Main : Node2D
     /// <summary>Dünya değişti (yeni oyun / yükleme): tüm görüntüleri yeniden kur, kamerayı gemiye al.</summary>
     private void ResetViews()
     {
+        _nestsSeen = _sim.NestsDestroyed;
         foreach (var v in _views.Values) v.QueueFree();
         _views.Clear();
         _trade?.Close();
@@ -515,6 +532,7 @@ public partial class Main : Node2D
     }
 
     private bool _galaxyCheck;
+    private int _nestsSeen;
     private int _galaxyJumps;
     private int _galaxyHome = -1;
 
@@ -664,7 +682,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.7 (MVP-1 galaksi + trafik)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.8 (MVP-1: galaksi, trafik, yuvalar)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
@@ -679,6 +697,12 @@ public partial class Main : Node2D
             return;
         }
 
+        // korsan yuvası yok edildi mi (karar: yuva ödülü)
+        if (_sim.NestsDestroyed > _nestsSeen) Toast(string.Format(Tr("TOAST_NEST_DESTROYED"), _data.Economy.NestBounty));
+        _nestsSeen = _sim.NestsDestroyed;
+        var nest = _sim.Nest;
+        bool nearNest = nest is not null && NVec.Distance(nest.Position, player.Position) < _data.Economy.NestRange;
+
         var gate = _sim.PlayerGate();
         var nearGate = _sim.CurrentSystem.Gates.FirstOrDefault(g => NVec.Distance(g.Position, player.Position) < _sim.Galaxy.Def.GateRadius * 2.5f);
         _prompt.Text = _trade.IsOpen || _jump.Running ? ""
@@ -687,6 +711,7 @@ public partial class Main : Node2D
             : docked is not null ? string.Format(Tr("HUD_DOCK_PROMPT"), WorldDecor.StationName(docked))
             : player.Control.Mine && player.MiningTargetId is not null && player.CargoFree <= 0.001f ? Tr("HUD_CARGO_FULL")
             : player.Control.Mine && player.MiningTargetId is null ? Tr("HUD_NO_ROCK")
+            : nearNest ? Tr("HUD_NEST_NEAR")
             : "";
 
         var s = player.CurrentStats;

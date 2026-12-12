@@ -22,7 +22,13 @@ public sealed class StarSystem
     public required string StarType { get; init; }
     public Vector2 StarPosition { get; init; }
     public required string Owner { get; init; }
-    public int Danger { get; init; }
+    /// <summary>Tehlike düzeyi 0-2. Korsan yuvası yok edilince bir düşer.</summary>
+    public int Danger { get; set; }
+    /// <summary>Korsan yuvası (korsan bölgesindeki sistemlerde).</summary>
+    public bool HasNest { get; set; }
+    public Vector2 NestPosition { get; set; }
+    public bool NestDestroyed { get; set; }
+    public bool NestAlive => HasNest && !NestDestroyed;
     public List<Planet> Planets { get; } = new();
     public List<Gate> Gates { get; } = new();
     public List<Station> Stations { get; } = new();

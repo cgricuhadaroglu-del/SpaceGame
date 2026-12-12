@@ -89,3 +89,22 @@ Kullanıcı: "Devam edelim, yorumlar sonra." Kapsam dışı listesindeki **NPC t
 3. Tüccarı korumanın ödülü ya da ona saldırmanın cezası yok (karar 410'daki aranma sistemi sonra).
 4. Uzak sistemlerde trafik yok, yalnız stok akışı (özet simülasyon değişmedi).
 5. Tüccarlar istasyonların içinden geçebilir (çarpışma yok).
+
+---
+
+## Durum 3 (12.12, üçüncü tur): yeni oyun ekranı + korsan yuvası
+
+### Yeni oyun ekranı (karar 354)
+Esc → Yeni oyun: **seed** (sayı ya da kelime; aynı seed aynı galaksi, "Rastgele" düğmesi), **galaksi boyutu** (Küçük 16 / Orta 24 / Büyük 40 sistem), **yıldız yoğunluğu** (Seyrek / Olağan / Sık: sistemler arası harita mesafesi). Kayıt boyutu ve yoğunluğu hatırlar; yüklemede galaksi aynı ayarlarla yeniden üretilir. İlk açılışta kayıt yoksa galaxy.json varsayılanlarıyla başlar.
+
+### Korsan yuvası
+- Korsan bölgesindeki her sistemde bir yuva: oyulmuş asteroit üzerine hurda plakalar, 4 taret, kalkan, 600 gövde (`data/ships/pirate_nest.json`, `hulls/hull_nest.json`). Yuva yerleşimi ayrı rastgele akışla yapılır, aynı seed'in galaksisi değişmez (eski kayıtlar açılır).
+- Oyuncu yuvaya 220 m'den yakınsa 20 sn'de bir akıncı çıkarır (sistemin korsan sınırı +1). Taretler menzildeki düşmana ateş eder; yuva kıpırdamaz.
+- Yok edilince: **1.500 ¢ ödül**, sistemin tehlikesi bir düşer (akıncı daha seyrek), haritada işaret soluklaşır, kayıtta kalıcı. Yuva yeniden kurulmaz (şimdilik).
+- Haritada ziyaret edilmiş korsan sistemlerinde kırmızı uyarı işareti; bilgi panelinde "Korsan yuvası: etkin / yok edildi". Yakına gelince ekranda uyarı yazısı.
+
+### Varsayımlar (değiştirilebilir)
+1. Yuva bilerek zor: başlangıç keşif gemisi taret menzilinde birkaç saniyede düşer. Ağır yük gemisi + kalkan + ek silahla, ya da menzil dışından yıpratarak alınması hedefleniyor. Deneme notuna göre can/taret sayısı ayarlanır.
+2. Korsan sisteminde istasyon olmadığı için gemi kaybında son kenetlenilen istasyona dönülür (karar 328 kuralı aynen).
+3. Yuva ele geçirilemez, üs kurulamaz; yeniden kurulma ve yuva baskını görevleri sonra.
+4. Seed kelime olarak yazılırsa sayıya çevrilir (aynı kelime hep aynı galaksi).

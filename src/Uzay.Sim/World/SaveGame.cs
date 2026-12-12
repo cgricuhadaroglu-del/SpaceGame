@@ -17,6 +17,12 @@ public sealed record SaveGame
     public string SavedAt { get; init; } = "";
     public int Seed { get; init; }
     public int GeneratorVersion { get; init; }
+    /// <summary>Yeni oyun ekranında seçilen galaksi boyutu ve yoğunluğu (karar 354). 0 = galaxy.json'daki değer.</summary>
+    public int SystemCount { get; init; }
+    public float Density { get; init; }
+    /// <summary>Yok edilmiş korsan yuvalarının sistemleri.</summary>
+    public List<int> DestroyedNests { get; init; } = new();
+    public int NestsDestroyed { get; init; }
     public int CurrentSystem { get; init; }
     public List<int> Visited { get; init; } = new();
     public List<int> Known { get; init; } = new();
@@ -72,6 +78,10 @@ public static class SaveSystem
             SavedAt = savedAt,
             Seed = g.Seed,
             GeneratorVersion = g.GeneratorVersion,
+            SystemCount = g.Def.SystemCount,
+            Density = g.Def.Density,
+            DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
+            NestsDestroyed = sim.NestsDestroyed,
             CurrentSystem = sim.CurrentSystem.Id,
             Visited = g.Systems.Where(x => x.Visited).Select(x => x.Id).ToList(),
             Known = g.Systems.Where(x => x.Known).Select(x => x.Id).ToList(),
@@ -100,6 +110,8 @@ public static class SaveSystem
             throw new SaveException("Kayıt galaksi öncesi sürümden (dikey dilim); yeni oyun gerekir.");
         if (save.Seed != sim.Galaxy.Seed || save.GeneratorVersion != sim.Galaxy.GeneratorVersion)
             throw new SaveException("Kayıt başka bir galaksiye ait (seed ya da üretici sürümü farklı).");
+        if (save.SystemCount > 0 && save.SystemCount != sim.Galaxy.Systems.Count)
+            throw new SaveException("Kayıttaki galaksi boyutu farklı.");
         if (save.CurrentSystem < 0 || save.CurrentSystem >= sim.Galaxy.Systems.Count)
             throw new SaveException("Kayıttaki sistem galakside yok.");
 
@@ -108,6 +120,8 @@ public static class SaveSystem
         foreach (var v in save.Visited.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) sim.Galaxy[v].Visited = true;
         foreach (var v in save.Known.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) sim.Galaxy[v].Known = true;
         sim.CurrentSystem.Visited = sim.CurrentSystem.Known = true;
+        foreach (var v in save.DestroyedNests.Where(v => v >= 0 && v < sim.Galaxy.Systems.Count)) Simulation.DestroyNest(sim.Galaxy[v]);
+        sim.NestsDestroyed = save.NestsDestroyed;
         sim.LastDock = save.LastDockSystem is int ls && save.LastDockStation is { } lst ? (ls, lst) : null;
         sim.Credits = save.Credits;
         sim.Inventory.Clear();

@@ -187,3 +187,22 @@ MAP_KIND_FARM,Farm,Tarım
 MAP_KIND_TRADE,Trade hub,Ticaret merkezi
 MAP_KIND_FRONTIER,Frontier stop,Sınır durağı
 MAP_HELP,Click a system for details | M / Esc: close,Ayrıntı için sisteme tıkla | M / Esc: kapat
+SHIP_PIRATE_NEST,Pirate nest,Korsan yuvası
+NEW_TITLE,New game,Yeni oyun
+NEW_SEED,Seed (same seed = same galaxy),Seed (aynı seed = aynı galaksi)
+NEW_RANDOM,Random,Rastgele
+NEW_SIZE,Galaxy size,Galaksi boyutu
+NEW_SIZE_0,Small (16 systems),Küçük (16 sistem)
+NEW_SIZE_1,Medium (24 systems),Orta (24 sistem)
+NEW_SIZE_2,Large (40 systems),Büyük (40 sistem)
+NEW_DENSITY,Star density,Yıldız yoğunluğu
+NEW_DENSITY_0,Sparse (longer routes),Seyrek (uzun rotalar)
+NEW_DENSITY_1,Normal,Olağan
+NEW_DENSITY_2,Dense (short routes),Sık (kısa rotalar)
+NEW_START,Start,Başla
+NEW_WARNING,Your current progress stays in the save slots; the new game autosaves over the autosave slot.,Şimdiki ilerlemen elle kayıtta kalır; yeni oyun otomatik kaydın üzerine yazar.
+MAP_NEST,Pirate nest,Korsan yuvası
+MAP_NEST_ALIVE,active,etkin
+MAP_NEST_DESTROYED,destroyed,yok edildi
+HUD_NEST_NEAR,Pirate nest nearby: it launches raiders while you are close,Yakında korsan yuvası: yakınındayken akıncı çıkarır
+TOAST_NEST_DESTROYED,Pirate nest destroyed! Bounty: {0} ¢. The system is safer now.,Korsan yuvası yok edildi! Ödül: {0} ¢. Sistem artık daha güvenli.

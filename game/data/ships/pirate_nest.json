@@ -1,0 +1,20 @@
+{
+  "id": "pirate_nest",
+  "nameKey": "SHIP_PIRATE_NEST",
+  "hull": "hull_nest",
+  "parts": [
+    { "part": "turret", "x": 2, "y": 2 },
+    { "part": "turret", "x": 7, "y": 2 },
+    { "part": "turret", "x": 2, "y": 7 },
+    { "part": "turret", "x": 7, "y": 7 },
+    { "part": "reactor_small", "x": 4, "y": 4 },
+    { "part": "reactor_small", "x": 6, "y": 4 },
+    { "part": "shield_generator", "x": 4, "y": 6 },
+    { "part": "bridge", "x": 6, "y": 5.5 },
+    { "part": "engine_small", "x": 0.5, "y": 4.5 },
+    { "part": "armor_plate", "x": 4.5, "y": 0.5 },
+    { "part": "armor_plate", "x": 4.5, "y": 8.5 },
+    { "part": "armor_plate", "x": 8.5, "y": 4.5 },
+    { "part": "armor_plate_wide", "x": 5, "y": 7.5 }
+  ]
+}

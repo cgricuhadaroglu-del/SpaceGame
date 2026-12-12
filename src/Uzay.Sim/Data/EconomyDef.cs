@@ -28,6 +28,14 @@ public sealed record EconomyDef
     public float PartResale { get; init; } = 0.5f;
     public int Seed { get; init; } = 1234;
 
+    // ---- korsan yuvası
+    /// <summary>Yuvanın şablonu (boşsa yuva yok).</summary>
+    public string PirateNest { get; init; } = "";
+    public float NestBounty { get; init; } = 1500;
+    /// <summary>Oyuncu bu mesafedeyken yuva korsan çıkarır.</summary>
+    public float NestRange { get; init; } = 220;
+    public float NestLaunchInterval { get; init; } = 20;
+
     // ---- NPC trafiği (karar 313: orta yoğunluk, ekonomiyi yansıtır)
     /// <summary>Cumhuriyet sisteminde aynı anda en fazla tüccar; sahipsiz sistemde yarısı, korsan bölgesinde yok.</summary>
     public int MaxTraders { get; init; } = 4;

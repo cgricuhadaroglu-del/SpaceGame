@@ -53,6 +53,10 @@ public sealed class Simulation
     /// <summary>Kayıpta verilen temel gemi tasarımı.</summary>
     public ShipDesign? BasicDesign { get; set; }
     public ShipDesign? PirateDesign { get; set; }
+    /// <summary>Korsan yuvası tasarımı (sabit, silahlı üs).</summary>
+    public ShipDesign? NestDesign { get; set; }
+    public int NestsDestroyed { get; internal set; }
+    private float _nestTimer;
     /// <summary>NPC tüccar tasarımları (boşsa trafik yok).</summary>
     public List<ShipDesign> TraderDesigns { get; } = new();
     public bool TrafficEnabled { get; set; } = true;
@@ -266,9 +270,36 @@ public sealed class Simulation
     private Station? FindStationInSystem(int system, string id) =>
         system >= 0 && system < Galaxy.Systems.Count ? Galaxy[system].Stations.FirstOrDefault(s => s.Id == id) : null;
 
+    /// <summary>Bu sistemdeki yuva gemisi (yoksa null).</summary>
+    public Ship? Nest => _ships.FirstOrDefault(s => s.Ai == AiKind.Nest);
+
+    /// <summary>Yuva: sistemde canlıysa yerinde durur; oyuncu yakınsa aralıkla korsan çıkarır.</summary>
+    private void StepNest(float dt)
+    {
+        if (!CurrentSystem.NestAlive || NestDesign is null) return;
+        var nest = Nest;
+        if (nest is null)
+        {
+            nest = Spawn(NestDesign, CurrentSystem.NestPosition, 0, 1, AiKind.Nest);
+            nest.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+            _nestTimer = Economy.NestLaunchInterval * 0.3f;
+        }
+        if (!PiratesEnabled || PirateDesign is null || PlayerShip is not { } player) return;
+        if (Vector2.Distance(player.Position, nest.Position) > Economy.NestRange) return;
+        _nestTimer -= dt;
+        if (_nestTimer > 0) return;
+        _nestTimer = Economy.NestLaunchInterval;
+        if (_ships.Count(s => s.Ai == AiKind.Pirate) >= MaxPirates + 1) return;
+        var dir = Vector2.Normalize(player.Position - nest.Position);
+        var pos = nest.Position + dir * (nest.Design.Radius + 8f);
+        var pirate = Spawn(PirateDesign, pos, MathF.Atan2(dir.Y, dir.X), 1, AiKind.Pirate);
+        pirate.Style = nest.Style;
+    }
+
     /// <summary>Korsan çıkışı: aralıkla, oyuncudan uzakta, istasyon yakınında değilken.</summary>
     private void StepPirates(float dt)
     {
+        StepNest(dt);
         if (!PiratesEnabled || PirateDesign is null || PirateInterval <= 0) return;
         var player = PlayerShip;
         if (player is null) return;
@@ -293,7 +324,10 @@ public sealed class Simulation
         foreach (var s in _ships)
             if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
+            else if (s.Ai == AiKind.Nest) NestThink(s);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
+        foreach (var s in _ships)
+            if (s.Ai == AiKind.Nest) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva sabit
         foreach (var s in _ships) CombatModel.UpdateShip(s, this, dt);
         foreach (var s in _ships) Mining.Step(this, s, dt);
         CombatModel.StepProjectiles(this, dt);
@@ -316,6 +350,12 @@ public sealed class Simulation
                 PlayerShipId = null;
                 _respawnTimer = Economy.RespawnDelay;
                 _lostAt = s.Position;
+            }
+            else if (s.Ai == AiKind.Nest)
+            {
+                DestroyNest(CurrentSystem);
+                NestsDestroyed++;
+                Credits += Economy.NestBounty;
             }
             else if (s.Ai == AiKind.Pirate)
             {
@@ -437,5 +477,36 @@ public sealed class Simulation
         if (owner.Kind == FactionKind.Republic) return owner.ArtStyle;
         var reps = Galaxy.Def.Factions.Where(f => f.Kind == FactionKind.Republic).ToList();
         return reps.Count == 0 ? "" : reps[_rng.Next(reps.Count)].ArtStyle;
+    }
+
+    // ------------------------------------------------------------------ korsan yuvası
+
+    /// <summary>Hata ayıklama/görsel kontrol: oyuncuyu bir sistemde bir noktaya koyar.</summary>
+    public void DebugEnterSystem(int id, Vector2 pos)
+    {
+        var p = PlayerShip;
+        _ships.RemoveAll(s => s != p);
+        _projectiles.Clear();
+        SetCurrentSystem(id);
+        p?.Teleport(pos, 0);
+        if (p is not null) p.Velocity = Vector2.Zero;
+    }
+
+    /// <summary>Yuva pilotu: yerinden kıpırdamaz, menzildeki en yakın düşmana taretleriyle ateş eder.</summary>
+    private void NestThink(Ship nest)
+    {
+        ref var c = ref nest.Control;
+        c.Thrust = 0; c.Strafe = 0; c.TargetAngle = null;
+        var target = CombatModel.FindNearestHostile(nest, this, nest.MaxWeaponRange > 0 ? nest.MaxWeaponRange : 40f);
+        c.TargetId = target?.Id;
+        c.Fire = target is not null;
+    }
+
+    /// <summary>Yuva yok edildi: sistemin tehlikesi bir düşer (kayıtta da uygulanır).</summary>
+    internal static void DestroyNest(StarSystem sys)
+    {
+        if (!sys.NestAlive) return;
+        sys.NestDestroyed = true;
+        sys.Danger = Math.Max(0, sys.Danger - 1);
     }
 }

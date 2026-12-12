@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.AI;
 
-public enum AiKind { None, Pirate, Trader }
+public enum AiKind { None, Pirate, Trader, Nest }
 
 /// <summary>
 /// Basit rol tabanlı korsan (karar 337'nin dilimdeki hali): hedefe yaklaş, tercih edilen mesafede

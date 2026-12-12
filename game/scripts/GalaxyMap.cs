@@ -208,6 +208,7 @@ public partial class GalaxyMap : CanvasLayer
             {
                 $"{Tr("MAP_OWNER")}: {FactionName(s.Owner)}",
                 $"{Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + s.Danger)}",
+                s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
                 $"{Tr("MAP_PLANETS")}: {s.Planets.Count}",
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
                 "",
@@ -288,6 +289,9 @@ public partial class GalaxyMap : CanvasLayer
                 _canvas.DrawArc(p, 15, 0, Mathf.Tau, 32, f.Kind == FactionKind.None ? new Color(1, 1, 1, 0.25f) : oc, 3f, true);
                 for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 8 + k * 3, new Color(sc, 0.06f));
                 DrawStarShape(p, s.StarType, 9, sc, ink);
+                if (s.HasNest && ShipArt.Icon("ui_danger") is { } nestIcon)
+                    _canvas.DrawTextureRect(nestIcon, new Rect2(p + new Vector2(10, -30), new Vector2(20, 20)), false,
+                        s.NestDestroyed ? new Color(1, 1, 1, 0.3f) : Colors.White);
                 DrawText(font, p + new Vector2(0, 34), s.Name, hover || sel ? 20 : 17, hover || sel ? new Color(1, 1, 0.9f) : new Color(0.95f, 0.9f, 0.8f, 0.85f));
 
                 if (_mode == Mode.Economy)
