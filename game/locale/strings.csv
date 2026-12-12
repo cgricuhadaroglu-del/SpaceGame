@@ -79,7 +79,7 @@ PART_ARMOR_PLATE,Armor plate,Zırh plakası
 PART_ARMOR_PLATE_WIDE,Wide armor plate,Geniş zırh plakası
 PART_CARGO_BAY,Cargo bay,Kargo bölmesi
 PART_MINING_LASER,Mining laser,Madencilik lazeri
-HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | kapının içinde yavaşla: J atla"
+HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | slow down inside a gate: J jump","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | kapının içinde yavaşla: J atla"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
 HUD_RESPAWN,New ship at the nearest station in {0} s,{0} sn içinde en yakın istasyonda yeni gemi
@@ -238,3 +238,63 @@ REP_ALLY,Ally,Müttefik
 MAP_REPUTATION,Your reputation,İtibarın
 MAP_CONTRACT_TARGET,Contract target,Sözleşme hedefi
 TOAST_CONTRACT_TARGET,Contract target here: dock and open the Contracts tab,Sözleşme hedefi burada: kenetlen ve Sözleşmeler sekmesini aç
+CODEX_TITLE,Encyclopedia,Ansiklopedi
+CODEX_HELP,"Cards open as you discover things: visit systems, carry goods, use parts. K or Esc closes.","Kartlar keşfettikçe açılır: sistem gez, mal taşı, parça kullan. K ya da Esc kapatır."
+CODEX_LOCKED,Not discovered yet,Henüz keşfedilmedi
+"CODEX_PROGRESS","{0} / {1} cards","{0} / {1} kart"
+CODEX_CAT_FACTION,Factions,Taraflar
+CODEX_CAT_SITE,Places,Yerler
+CODEX_CAT_STAR,Stars,Yıldızlar
+CODEX_CAT_PLANET,Planets,Gezegenler
+CODEX_CAT_STATION,Stations,İstasyonlar
+CODEX_CAT_GOOD,Goods,Mallar
+CODEX_CAT_PART,Ship parts,Gemi parçaları
+CODEX_FACTION_REPUBLIC_A_TEXT,"One of the two republics that share the gate network. Its ships use rounded hulls with blue and white paint. It prefers order on its routes and pays for pirate hunting.","Kapı ağını paylaşan iki cumhuriyetten biri. Gemileri yuvarlak gövdeli, mavi-beyaz boyalı. Rotalarında düzen ister, korsan avına para öder."
+CODEX_FACTION_REPUBLIC_B_TEXT,"The second republic. Its yards build angular hulls with amber paint and warning stripes. Most forges and heavy industry are on its side of the network.","İkinci cumhuriyet. Tersaneleri köşeli, amber boyalı, uyarı şeritli gövdeler yapar. Dökümhanelerin ve ağır sanayinin çoğu onun tarafında."
+CODEX_FACTION_PIRATES_TEXT,"Crews without a flag. They hold a few systems at the edge of the network, run them from nests carved into asteroids and raid traders on nearby routes.","Bayraksız mürettebatlar. Ağın kıyısında birkaç sistemi tutar, asteroitlere oyulmuş yuvalardan yönetir, yakın rotalardaki tüccarlara baskın yapar."
+CODEX_SITE_GATE,Gate,Kapı
+CODEX_SITE_GATE_TEXT,"An old ring that links two systems. Nobody living built them. Slow down inside the ring and jump. Who built them and why is still unknown.","İki sistemi bağlayan eski bir halka. Yaşayan kimse yapmadı. Halkanın içinde yavaşla ve atla. Kimin, neden yaptığı hâlâ bilinmiyor."
+CODEX_SITE_NEST,Pirate nest,Korsan yuvası
+CODEX_SITE_NEST_TEXT,"A hollowed asteroid covered in scrap plating, with turrets and a hangar. It launches raiders when a ship comes close. Destroying it pays a bounty and makes the system safer.","Hurda plakalarla kaplanmış, oyulmuş bir asteroit; taretleri ve hangarı var. Yakına gelen gemiye akıncı çıkarır. Yok etmek ödül getirir, sistemi güvenli kılar."
+CODEX_SITE_ASTEROIDS,Asteroid field,Asteroit alanı
+CODEX_SITE_ASTEROIDS_TEXT,"Loose rock with ore and crystal veins. A mining laser cuts it; the cargo bay limits how much you carry home.","Cevher ve kristal damarlı gevşek kayalar. Kazı lazeri keser; ne kadar taşıyacağını ambar belirler."
+CODEX_STAR_YELLOW,Yellow star,Sarı yıldız
+CODEX_STAR_YELLOW_TEXT,The most common star on the network. Steady light; most settled systems orbit one.,Ağdaki en yaygın yıldız. Işığı sabit; yerleşik sistemlerin çoğu böyle bir yıldızın çevresinde.
+CODEX_STAR_ORANGE,Orange star,Turuncu yıldız
+CODEX_STAR_ORANGE_TEXT,Cooler than a yellow star and long-lived. Often has many rocky planets.,Sarı yıldızdan serin ve uzun ömürlü. Çoğunlukla çok sayıda kayalık gezegeni olur.
+CODEX_STAR_RED,Red dwarf,Kırmızı cüce
+CODEX_STAR_RED_TEXT,Small and dim. Systems around it are quiet and cheap to hold.,Küçük ve sönük. Çevresindeki sistemler sakin ve tutması ucuz.
+CODEX_STAR_WHITE,White star,Beyaz yıldız
+CODEX_STAR_WHITE_TEXT,Hot and bright. Its light is hard on ship paint.,Sıcak ve parlak. Işığı gemi boyasını yıpratır.
+CODEX_STAR_BLUE,Blue giant,Mavi dev
+CODEX_STAR_BLUE_TEXT,Rare and very bright. Visible from far across the map.,Nadir ve çok parlak. Haritanın öbür ucundan bile görünür.
+CODEX_PLANET_ROCK,Rock planet,Kaya gezegen
+CODEX_PLANET_ROCK_TEXT,Bare crust and craters. Easy to land on in theory; nobody bothers yet.,Çıplak kabuk ve kraterler. Kâğıt üstünde inmesi kolay; henüz kimse uğraşmıyor.
+CODEX_PLANET_ICE,Ice planet,Buz gezegen
+CODEX_PLANET_ICE_TEXT,Frozen water and gas. Useful later for fuel and life support.,Donmuş su ve gaz. İleride yakıt ve yaşam desteği için işe yarar.
+CODEX_PLANET_GAS,Gas giant,Gaz devi
+CODEX_PLANET_GAS_TEXT,"Bands of storm and cloud, sometimes with rings. No surface.","Fırtına ve bulut kuşakları, bazen halkalı. Yüzeyi yok."
+CODEX_PLANET_OCEAN,Ocean planet,Okyanus gezegen
+CODEX_PLANET_OCEAN_TEXT,Water with a few green islands. The rarest kind and the most wanted for colonies.,Birkaç yeşil adası olan su dünyası. En nadir tür; koloni için en çok istenen.
+CODEX_PLANET_LAVA,Lava planet,Lav gezegen
+CODEX_PLANET_LAVA_TEXT,A cracked crust over molten rock. Glows on the night side.,Erimiş kaya üstünde çatlak bir kabuk. Gece tarafı parlar.
+CODEX_PLANET_DESERT,Desert planet,Çöl gezegen
+CODEX_PLANET_DESERT_TEXT,Dry sand and wind. Thin air; hard but possible to live on.,Kuru kum ve rüzgâr. Hava ince; yaşamak zor ama mümkün.
+CODEX_STATION_TRADE,Trade station,Ticaret istasyonu
+CODEX_STATION_TRADE_TEXT,A ring of docks and containers. Buys and sells a bit of everything; prices follow stock.,Rıhtım ve konteyner halkası. Her şeyden biraz alır satar; fiyat stoğa göre oynar.
+CODEX_STATION_MINING,Mining station,Maden istasyonu
+CODEX_STATION_MINING_TEXT,"Ore silos and drill arms. Wants food, sells ore and mining gear.","Cevher siloları ve sondaj kolları. Yiyecek ister, cevher ve kazı donanımı satar."
+CODEX_STATION_FORGE,Forge,Dökümhane
+CODEX_STATION_FORGE_TEXT,"Melts ore into alloy. The glowing channel runs day and night. Buys ore, sells alloy and weapons.","Cevheri eritip alaşım yapar. Kızgın kanal gece gündüz çalışır. Cevher alır, alaşım ve silah satar."
+CODEX_STATION_FARM,Farm ring,Tarım halkası
+CODEX_STATION_FARM_TEXT,Greenhouse pods on a spinning ring. Feeds the mining stations around it.,Dönen bir halkada sera bölmeleri. Çevredeki maden istasyonlarını besler.
+CODEX_STATION_FRONTIER,Frontier outpost,Sınır karakolu
+CODEX_STATION_FRONTIER_TEXT,A few modules and solar panels at the edge of claimed space. Small market; last stop before trouble.,Sahiplenilmiş bölgenin kıyısında birkaç modül ve güneş paneli. Küçük pazar; beladan önceki son durak.
+CODEX_GOOD_IRON_ORE_TEXT,The base of all industry. Cheap where it is mined and wanted at every forge.,Tüm sanayinin temeli. Kazıldığı yerde ucuz; her dökümhane ister.
+CODEX_GOOD_CRYSTAL_TEXT,Purple crystal from rare veins. Light and valuable.,Nadir damarlardan çıkan mor kristal. Hafif ve değerli.
+CODEX_GOOD_FOOD_TEXT,Rations and fresh crops from farm rings. Mining crews go through it fast.,Tarım halkalarından erzak ve taze ürün. Maden ekipleri çabuk tüketir.
+CODEX_GOOD_ALLOY_TEXT,Refined metal from the forges. Shipyards and stations pay well for it.,Dökümhanelerden çıkan arıtılmış metal. Tersaneler ve istasyonlar iyi para verir.
+"CODEX_PART_STATS","Size {0}×{1} · mass {2} · health {3} · price {4} ¢","Boyut {0}×{1} · kütle {2} · can {3} · fiyat {4} ¢"
+"CODEX_PART_WEAPON","Damage {0} · rate {1}/s · range {2}","Hasar {0} · atış {1}/sn · menzil {2}"
+"CODEX_PART_POWER","Power: +{0} / -{1}","Enerji: +{0} / -{1}"
+CODEX_CLOSE,Close (K),Kapat (K)

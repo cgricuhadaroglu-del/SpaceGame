@@ -39,6 +39,8 @@ public partial class Main : Node2D
     private TradePanel _trade = null!;
     private PauseMenu _menu = null!;
     private GalaxyMap _map = null!;
+    private CodexScreen _codex = null!;
+    private bool _pausedBeforeCodex;
     private JumpSequence _jump = null!;
     private bool _pausedBeforeMap;
     private Label _toast = null!;
@@ -59,6 +61,8 @@ public partial class Main : Node2D
 
     public override void _Ready()
     {
+        // dil önce: alt ekranlar _Ready'de metinlerini Tr() ile kuruyor
+        Settings.LoadAndApply(GetTree());
         _camera = GetNode<CameraRig>("Camera");
         _background = GetNode<Background>("BackgroundLayer/Background");
         _decor = GetNode<WorldDecor>("WorldDecor");
@@ -112,10 +116,12 @@ public partial class Main : Node2D
             var dest = _sim.Galaxy[target];
             StartSequence(dest.Name, () => _sim.FastTravel(target) > 0);
         };
+        _codex = new CodexScreen();
+        AddChild(_codex);
+        _codex.Closed += () => _sim.Clock.Paused = _pausedBeforeCodex;
         _jump = new JumpSequence();
         AddChild(_jump);
 
-        Settings.LoadAndApply(GetTree());
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
@@ -131,6 +137,15 @@ public partial class Main : Node2D
             _sim.Clock.Paused = true;
             _trade.Open(_sim, _data.Catalog, dst);
             _trade.ShowTab(int.Parse(sd.Split('=')[1]));
+        }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--codex-demo=")) is { } cd)
+        {
+            // bulutta görsel kontrol: birkaç kartı aç, ansiklopediyi istenen kartta göster
+            Uzay.Sim.World.Codex.OnEnterSystem(_sim, _sim.CurrentSystem);
+            Uzay.Sim.World.Codex.OnTick(_sim);
+            foreach (var x in new[] { "site:nest", "faction:pirates", "planet:gas", "planet:lava", "good:crystal" }) Uzay.Sim.World.Codex.Unlock(_sim, x);
+            OpenCodex();
+            _codex.Select(cd.Split('=')[1]);
         }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
@@ -435,6 +450,14 @@ public partial class Main : Node2D
         });
     }
 
+    private void OpenCodex()
+    {
+        _pausedBeforeCodex = _sim.Clock.Paused;
+        _sim.Clock.Paused = true;
+        if (Player is { } p) p.Control = default;
+        _codex.Open(_sim, _data.Catalog);
+    }
+
     private void OpenMap()
     {
         _pausedBeforeMap = _sim.Clock.Paused;
@@ -603,7 +626,7 @@ public partial class Main : Node2D
     {
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
-            if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _jump.Running) return;
+            if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running) return;
             if (mb.ButtonIndex == MouseButton.WheelUp) _camera.StepZoom(-1);
             else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.StepZoom(+1);
             else if (mb.ButtonIndex == MouseButton.Right) SelectTargetUnderMouse();
@@ -620,6 +643,11 @@ public partial class Main : Node2D
         if (_menu.IsOpen)
         {
             if (key.Keycode == Key.Escape) CloseMenu();
+            return;
+        }
+        if (_codex.IsOpen)
+        {
+            if (key.Keycode is Key.K or Key.Escape) _codex.Close();
             return;
         }
         if (_map.IsOpen)
@@ -646,6 +674,9 @@ public partial class Main : Node2D
                 break;
             case Key.M:
                 OpenMap();
+                break;
+            case Key.K:
+                OpenCodex();
                 break;
             case Key.J:
                 if (_sim.PlayerGate() is { } gate) StartJump(gate);
@@ -696,7 +727,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.9 (MVP-1: galaksi, trafik, yuvalar, sözleşmeler)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.10 (MVP-1: galaksi, trafik, yuvalar, sözleşmeler, ansiklopedi)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +

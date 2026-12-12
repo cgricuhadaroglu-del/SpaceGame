@@ -118,4 +118,22 @@ public class ServicesTests
         p.AddCargo("iron_ore", p.CargoFree);
         Assert.Equal(ContractResult.NotEnoughSpace, Contracts.Accept(sim, p, st, c));
     }
+
+    [Fact]
+    public void Codex_UnlocksByDiscovery_AndSaves()
+    {
+        var (sim, p, st) = World();
+        Assert.Contains("star:" + sim.CurrentSystem.StarType, sim.CodexUnlocked);
+        Assert.Contains("station:" + Codex.StationKind(st), sim.CodexUnlocked);
+        Assert.DoesNotContain("good:crystal", sim.CodexUnlocked);
+        p.AddCargo("crystal", 1);
+        sim.Update(1.2);
+        for (int i = 0; i < 80; i++) sim.Update(1.0 / 60);
+        Assert.Contains("good:crystal", sim.CodexUnlocked);
+        Assert.Contains("part:" + p.Design.Parts[0].Def.Id, sim.CodexUnlocked);
+        var save = SaveSystem.Capture(sim, "t");
+        var (sim2, _, _) = World();
+        SaveSystem.Restore(sim2, save, Cat);
+        Assert.Contains("good:crystal", sim2.CodexUnlocked);
+    }
 }

@@ -1,0 +1,239 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.Data;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Ansiklopedi (karar 335, 460): keşfettikçe açılan resimli kartlar. Solda kategoriye göre liste,
+/// sağda büyük çizim + başlık + düz, kuru metin (karar 371). Açılmamış kart "???" görünür.
+/// </summary>
+public partial class CodexScreen : CanvasLayer
+{
+    private sealed record Card(string Id, string Category, string Title, string Text, Func<Texture2D?> Art, Color? Disc);
+
+    private Simulation _sim = null!;
+    private GameCatalog _catalog = null!;
+    private Control _root = null!;
+    private Tree _list = null!;
+    private Label _title = null!, _body = null!, _progress = null!, _head = null!, _help = null!;
+    private Button _close = null!;
+    private Control _art = null!;
+    private Card? _shown;
+    private bool _shownLocked;
+    private readonly List<Card> _cards = new();
+
+    public event Action? Closed;
+    public bool IsOpen => _root.Visible;
+
+    public override void _Ready()
+    {
+        Layer = 26;
+        _root = new Control { AnchorRight = 1, AnchorBottom = 1, Visible = false, MouseFilter = Control.MouseFilterEnum.Stop };
+        AddChild(_root);
+        var dim = new ColorRect { AnchorRight = 1, AnchorBottom = 1, Color = new Color(0.03f, 0.03f, 0.06f, 0.82f) };
+        _root.AddChild(dim);
+
+        var panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
+            OffsetLeft = -620, OffsetRight = 620, OffsetTop = -380, OffsetBottom = 380 };
+        Paper.Apply(panel);
+        _root.AddChild(panel);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 10);
+        panel.AddChild(v);
+
+        var head = new HBoxContainer();
+        head.AddThemeConstantOverride("separation", 16);
+        v.AddChild(head);
+        _head = Paper.Title("", 30);
+        head.AddChild(_head);
+        _progress = new Label { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
+        head.AddChild(_progress);
+        _close = Paper.Button("", Close, expand: false);
+        head.AddChild(_close);
+        _help = new Label { Modulate = new Color(1, 1, 1, 0.75f) };
+        v.AddChild(_help);
+
+        var h = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        h.AddThemeConstantOverride("separation", 18);
+        v.AddChild(h);
+
+        _list = new Tree { HideRoot = true, CustomMinimumSize = new Vector2(360, 0), SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _list.AddThemeColorOverride("font_color", Paper.Ink);
+        _list.AddThemeColorOverride("font_selected_color", Paper.Ink);
+        var bg = new StyleBoxFlat { BgColor = new Color(0.98f, 0.95f, 0.88f), BorderColor = new Color(Paper.Ink, 0.5f) };
+        bg.SetBorderWidthAll(1);
+        bg.SetContentMarginAll(6);
+        _list.AddThemeStyleboxOverride("panel", bg);
+        var sel = new StyleBoxFlat { BgColor = new Color(0.88f, 0.7f, 0.4f, 0.6f) };
+        _list.AddThemeStyleboxOverride("selected", sel);
+        _list.AddThemeStyleboxOverride("selected_focus", sel);
+        _list.ItemSelected += () => { if (_list.GetSelected()?.GetMetadata(0).AsString() is { Length: > 0 } id) ShowCard(id); };
+        h.AddChild(_list);
+
+        var right = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        right.AddThemeConstantOverride("separation", 12);
+        h.AddChild(right);
+        _art = new Control { CustomMinimumSize = new Vector2(0, 360), ClipContents = true };
+        _art.Draw += DrawArt;
+        right.AddChild(_art);
+        _title = Paper.Title("", 28);
+        right.AddChild(_title);
+        _body = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _body.AddThemeFontSizeOverride("font_size", 18);
+        right.AddChild(_body);
+    }
+
+    public void Open(Simulation sim, GameCatalog catalog)
+    {
+        _sim = sim;
+        _catalog = catalog;
+        // metinler açılışta: dil ayarı _Ready'den sonra uygulanıyor
+        _head.Text = Tr("CODEX_TITLE");
+        _close.Text = Tr("CODEX_CLOSE");
+        _help.Text = Tr("CODEX_HELP");
+        BuildCards();
+        Rebuild();
+        _root.Visible = true;
+    }
+
+    public void Close()
+    {
+        if (!_root.Visible) return;
+        _root.Visible = false;
+        Closed?.Invoke();
+    }
+
+    /// <summary>Otomatik deneme: belirli bir kartı göster.</summary>
+    public void Select(string id)
+    {
+        for (var h = _list.GetRoot()?.GetFirstChild(); h is not null; h = h.GetNext())
+            for (var it = h.GetFirstChild(); it is not null; it = it.GetNext())
+                if (it.GetMetadata(0).AsString() == id) { it.Select(0); _list.ScrollToItem(it); }
+        ShowCard(id);
+    }
+
+    private void BuildCards()
+    {
+        _cards.Clear();
+        var g = _sim.Galaxy.Def;
+        foreach (var f in g.Factions.Where(f => f.Kind != FactionKind.None))
+        {
+            string hull = f.Kind == FactionKind.Pirate ? "hull_scout" : "hull_hauler";
+            string style = f.ArtStyle ?? "";
+            _cards.Add(new Card("faction:" + f.Id, "faction", Tr(f.NameKey), Tr($"CODEX_FACTION_{f.Id.ToUpperInvariant()}_TEXT"),
+                () => ShipArt.Hull(hull, style)?.Lit.DiffuseTexture, null));
+        }
+        _cards.Add(Site("gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
+        _cards.Add(Site("nest", () => ShipArt.Hull("hull_nest", "korsan")?.Lit.DiffuseTexture));
+        _cards.Add(Site("asteroids", () => ShipArt.Icon("goods_iron_ore")));
+        foreach (var s in g.StarTypes)
+            _cards.Add(new Card("star:" + s.Id, "star", Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}"), Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}_TEXT"),
+                () => null, new Color(s.Color)));
+        foreach (var p in g.PlanetTypes)
+            _cards.Add(new Card("planet:" + p.Id, "planet", Tr($"CODEX_PLANET_{p.Id.ToUpperInvariant()}"), Tr($"CODEX_PLANET_{p.Id.ToUpperInvariant()}_TEXT"),
+                () => ShipArt.World("planets", "planet_" + p.Id)?.Lit.DiffuseTexture, null));
+        foreach (var a in g.Archetypes)
+            _cards.Add(new Card("station:" + a.Id, "station", Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}"), Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}_TEXT"),
+                () => ShipArt.World("stations", "station_" + a.Id)?.Lit.DiffuseTexture, null));
+        foreach (var good in new[] { "iron_ore", "crystal", "food", "alloy" })
+            _cards.Add(new Card("good:" + good, "good", Tr("GOOD_" + good.ToUpperInvariant()), Tr($"CODEX_GOOD_{good.ToUpperInvariant()}_TEXT"),
+                () => ShipArt.Icon("goods_" + good), null));
+        foreach (var part in _catalog.Parts.Values.OrderBy(p => p.Id))
+            _cards.Add(new Card("part:" + part.Id, "part", Tr("PART_" + part.Id.ToUpperInvariant()), PartText(part),
+                () => ShipArt.Part(part.Id)?.Lit.DiffuseTexture, null));
+    }
+
+    private Card Site(string id, Func<Texture2D?> art) =>
+        new("site:" + id, "site", Tr($"CODEX_SITE_{id.ToUpperInvariant()}"), Tr($"CODEX_SITE_{id.ToUpperInvariant()}_TEXT"), art, null);
+
+    private string PartText(PartDef p)
+    {
+        var lines = new List<string>
+        {
+            string.Format(Tr("CODEX_PART_STATS"), p.Width, p.Height, p.Mass.ToString("0.#"), p.Hp.ToString("0"), p.Price.ToString("0")),
+        };
+        if (p.Damage > 0) lines.Add(string.Format(Tr("CODEX_PART_WEAPON"), p.Damage.ToString("0.#"), p.FireRate.ToString("0.#"), p.Range.ToString("0")));
+        if (p.PowerOutput > 0 || p.PowerDraw > 0) lines.Add(string.Format(Tr("CODEX_PART_POWER"), p.PowerOutput.ToString("0.#"), p.PowerDraw.ToString("0.#")));
+        return string.Join("\n", lines);
+    }
+
+    private void Rebuild()
+    {
+        _list.Clear();
+        var root = _list.CreateItem();
+        int open = 0;
+        string? first = null;
+        foreach (var cat in Codex.Categories)
+        {
+            var cards = _cards.Where(c => c.Category == cat).ToList();
+            if (cards.Count == 0) continue;
+            int n = cards.Count(c => Codex.IsUnlocked(_sim, c.Id));
+            var head = _list.CreateItem(root);
+            head.SetText(0, $"{Tr("CODEX_CAT_" + cat.ToUpperInvariant())}  ({n}/{cards.Count})");
+            head.SetSelectable(0, false);
+            head.SetCustomColor(0, new Color(0.45f, 0.25f, 0.08f));
+            foreach (var c in cards)
+            {
+                bool on = Codex.IsUnlocked(_sim, c.Id);
+                var it = _list.CreateItem(head);
+                it.SetText(0, on ? c.Title : "???");
+                it.SetMetadata(0, c.Id);
+                if (!on) it.SetCustomColor(0, new Color(Paper.Ink, 0.4f));
+                if (on) { open++; first ??= c.Id; }
+            }
+        }
+        _progress.Text = string.Format(Tr("CODEX_PROGRESS"), open, _cards.Count);
+        ShowCard(first ?? _cards.FirstOrDefault()?.Id ?? "");
+    }
+
+    private void ShowCard(string id)
+    {
+        _shown = _cards.FirstOrDefault(c => c.Id == id);
+        if (_shown is null) return;
+        _shownLocked = !Codex.IsUnlocked(_sim, id);
+        _title.Text = _shownLocked ? "???" : _shown.Title;
+        _body.Text = _shownLocked ? Tr("CODEX_LOCKED") : _shown.Text;
+        _art.QueueRedraw();
+    }
+
+    private void DrawArt()
+    {
+        var size = _art.Size;
+        // kart zemini: koyu uzay paneli, kâğıt çerçeve içinde
+        _art.DrawRect(new Rect2(Vector2.Zero, size), new Color(0.07f, 0.08f, 0.13f));
+        var rng = new RandomNumberGenerator { Seed = 7 };
+        for (int i = 0; i < 90; i++)
+            _art.DrawCircle(new Vector2(rng.Randf() * size.X, rng.Randf() * size.Y), rng.Randf() * 1.3f + 0.3f, new Color(1, 1, 1, rng.Randf() * 0.5f + 0.2f));
+        _art.DrawRect(new Rect2(Vector2.Zero, size), Paper.Ink, false, 3);
+        if (_shown is null) return;
+
+        var c = size / 2;
+        var tint = _shownLocked ? new Color(0, 0, 0, 0.92f) : Colors.White;
+        if (_shown.Disc is { } col)
+        {
+            // yıldız: parlama halkaları + disk
+            var dc = _shownLocked ? new Color(0.15f, 0.15f, 0.18f) : col;
+            for (int i = 6; i >= 1; i--) _art.DrawCircle(c, 60 + i * 18, new Color(dc, 0.05f));
+            _art.DrawCircle(c, 70, dc);
+            _art.DrawCircle(c - new Vector2(18, 18), 28, new Color(1, 1, 1, _shownLocked ? 0 : 0.35f));
+        }
+        else if (_shown.Art() is { } tex)
+        {
+            var ts = tex.GetSize();
+            float s = Mathf.Min((size.Y - 40) / ts.Y, (size.X - 40) / ts.X);
+            s = Mathf.Min(s, 4f);
+            var d = ts * s;
+            _art.DrawTextureRect(tex, new Rect2(c - d / 2, d), false, tint);
+        }
+        if (_shownLocked)
+        {
+            var font = ThemeDB.FallbackFont;
+            _art.DrawString(font, c + new Vector2(-40, 24), "?", HorizontalAlignment.Center, 80, 96, new Color(0.9f, 0.85f, 0.7f, 0.6f));
+        }
+    }
+}

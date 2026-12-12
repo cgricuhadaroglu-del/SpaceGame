@@ -65,6 +65,8 @@ public sealed class Simulation
     private readonly Dictionary<string, List<Contract>> _offers = new();
     public int ContractSerial { get; internal set; }
     public int ContractsCompleted { get; internal set; }
+    /// <summary>Açılmış ansiklopedi kartları (Codex).</summary>
+    public HashSet<string> CodexUnlocked { get; } = new();
     private float _nestTimer;
     /// <summary>NPC tüccar tasarımları (boşsa trafik yok).</summary>
     public List<ShipDesign> TraderDesigns { get; } = new();
@@ -96,6 +98,7 @@ public sealed class Simulation
         Credits = eco.StartCredits;
         Reputation.Clear();
         Contracts.Clear();
+        CodexUnlocked.Clear();
         _offers.Clear();
         LastDock = null;
         SetCurrentSystem(galaxy.StartSystem);
@@ -118,6 +121,7 @@ public sealed class Simulation
         _pirateTimer = PirateInterval * 0.5f;
         _trafficTimer = 2f;
         _offers.Clear(); // sisteme her girişte istasyonlar yeni teklif hazırlar
+        World.Codex.OnEnterSystem(this, CurrentSystem);
         _prewarmTraffic = true;
     }
 
@@ -350,6 +354,7 @@ public sealed class Simulation
         if (_summaryTimer >= 1f)
         {
             World.Economy.StepStations(Galaxy.Systems.Where(x => x != CurrentSystem).SelectMany(x => x.Stations), _summaryTimer);
+            World.Codex.OnTick(this);
             _summaryTimer = 0;
         }
         if (PlayerShip is { } pl && DockedStation(pl) is { } dock) LastDock = (CurrentSystem.Id, dock.Id);
