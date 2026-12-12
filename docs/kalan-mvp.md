@@ -1,4 +1,4 @@
-# Kalan MVP işleri (v0.10 itibarıyla, 12.12)
+# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1. ve 2. tur sonrası durum en altta)
 
 Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listesi (karar 462–463, onaylı). Her satır: GDD'nin MVP'de istediği → kodda şu an olan → kalan iş. Öncelik: **A** = çekirdek döngüyü ("kaz → sat → gemi al → riskli bölgeye aç", 30–60 dk) kanıtlamak için şart, **B** = demo için şart, **C** = demo öncesi cila.
 
@@ -69,7 +69,7 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 11. Korsan gemisi ele geçirme (#9)
 12. TR/EN eksik metin testi (#25)
 
-## Üstlenilen görevler, 2. tur (12.12; kullanıcı: "işin bitince bir 10 görev daha al", 17:27Z "20 görev daha al" → 20 göreve çıktı)
+## Üstlenilen görevler, 2. tur (12.12; kullanıcı: "işin bitince bir 10 görev daha al", 17:27Z "20 görev daha al" → 20 göreve çıktı) — HEPSİ BİTTİ (v0.12, 178 test)
 
 13. Grup emri ve geri çekilme: filoya tek tuşla "hepsi geri çekil / hepsi bana katıl", eşik otomasyonu (#2, #13)
 14. Yeni silahlar ve zırh: füze rampası, şarapnel topu, reaktif zırh (#15)
@@ -91,3 +91,44 @@ Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listes
 30. Fotoğraf modu: arayüzü gizle, serbest kamera, ekran görüntüsü (karar 333)
 31. Şablon dosyası içe/dışa aktarma + gemi kartı görseli (karar 338/396)
 32. Gemi adı, boya ve amblem (karar 370)
+
+## 2. tur: uygulama notları ve varsayımlar (v0.12)
+
+Her görev ayrı commit ve test; görsel kontrol bulutta (ekran görüntüleri indirmeler/sanat/oyun-*.png).
+
+- **13 Grup emri:** R hepsi geri çekil, V hepsi bana katıl; eşik otomasyonu = "ambar dolunca istasyonda sat", "can eşiğinde dön" (filo panelinde). Kural düzenleyici yok (karar: sonra).
+- **14 Silahlar:** füze rampası (güdümlü, patlayıcı), şarapnel topu (saçma), reaktif zırh (patlayıcıya dayanıklı). Patlayıcı çarpanları kalkan 0,6 / zırh 1,4 / gövde 1,2 (varsayım, denge testi gerek).
+- **15 Gövdeler:** korvet 8×5, yük gemisi 11×6; artık 5 gövde (GDD MVP 6–8 → 1–3 eksik). İki şekil dilinde çizildi.
+- **16 Rehber:** 6 adım (ayrıl, 5 kaz, 5 sat, sözleşme al, sistem değiştir, korsan yen), adım başı 50 ¢, sonda 300 ¢; atlanabilir. Her yeni oyunda açılır.
+- **17 İpuçları:** 12 bağlamsal ipucu, ayarlardan kapatılır, görülenler hatırlanır.
+- **18 Ana menü:** canlı (duraklı) dünya arka planı, logo, son gemi satırı. Logo yer tutucu yazı.
+- **19 Küçük güçler:** Serbest Liman Birliği ve Derin Maden Loncası; büyük güçlerden sonra, başkentlerine yakın 1–2 sistem. Cumhuriyet kurallarıyla çalışırlar (varsayım). Üretici değişti: **aynı seed'de başlangıç sistemi ve istasyonlar farklı olabilir, eski kayıtlar farklı açılır.**
+- **20 Uzaylılar:** Orun (ortak, durak + takas), Ash (gizem, yalnız iz ve olay); nadir bölge cumhuriyetlerden uzak sahipsiz bir sistemde, boşluk kırığı malı. Olay metinleri sade (karar 371).
+- **21 Tarama:** Z basılı tut, yavaşken; tarayıcı parçası 8 sn, parçasız köprü algılayıcısıyla 24 sn (varsayım: temel gemiye parça eklemedik, ShipBuilder testleri ve mürettebat sayısı bozulmasın diye). Tarama 2 kapı ötesini haritaya ekler, sisteme göre sabit %60 zula şansı, veri 120 ¢.
+- **22 Kopan parçalar:** her 5 birim kazıda kayanın yanına 2 birimlik parça savrulur, 45 sn durur, yanından geçince toplanır; cevherde %30 kristal şansı.
+- **23 Gemi kaybı:** kapsül en yakın DOST istasyona (korsan sistemi ve seni geri çeviren cumhuriyet sayılmaz). Fiyatın yarısı paran varsa aynı gemi otomatik yeniden yapılır, yoksa bedava temel gemi. Tayfanın dörtte biri kaybolur (kurtarma görevi, karar 329, sonra). Varsayım: otomatik yeniden yapımı kapatma seçeneği yok.
+- **24 Etiketler/geçişler:** yazılar her yakınlıkta aynı boyda; ortadan itibaren maden alanı malları, uzakta sistem adı. Paneller 0,15 sn solup büyüyerek açılır (sarsıntı kapalıysa yalnız solma). Bildirimler artık üst üste binmiyor, alt alta diziliyor.
+- **25 Savaş özeti:** korsan 90 m içine girince başlar, 5 sn sakinlikte biter; süre, yok edilen, verilen/alınan hasar, mermi, ödül, kayıp parça/filo. Yakından geçen ve hiç hasar olmayan karşılaşmada kart çıkmaz.
+- **26 Kariyer:** Esc > Kariyer; 17 sayaç + ün unvanı (Çaylak → Kapıların efsanesi, puan formülü varsayım). Sayaçlar kayıtta.
+- **27 Rota:** haritada sisteme tıkla > Rota çiz; yalnız gezilmiş sistemlerin kapılarından geçer, sıradaki kapıya ekran oku, varınca kalkar. Otomatik pilot yok (karar 336).
+- **28 Kaldığın yer:** yüklemede kart: konum, gemi, kredi/borç, sözleşmeler, rota, aranma, son iki olay, oynanan süre.
+- **29 Yedekler:** user://saves/backups; elle kayıt her seferinde, otomatik en çok 10 dk'da bir, türüne göre 5 yedek; Esc > Yedekler'den yüklenir. Steam Cloud yayında.
+- **30 Fotoğraf modu:** F10; arayüz gizli, oyun duraklı, WASD/tekerlek, Enter/Boşluk ile user://screenshots altına PNG.
+- **31 Paylaşım:** atölyede Dışa aktar (user://exports/<ad>.uzay-ship.json + gemi kartı PNG), İçe aktar (dosya seçici). Bilinmeyen parça/gövde ve NPC gövdeleri reddedilir. Windows dosya seçicisi bulutta denenemedi.
+- **32 Kişiselleştirme:** istasyon > Hizmetler'in en altında ad, 8 boya, 8 amblem; ücretsiz. Boya gövdeyi renklendirir, oyuncu halkası boya renginde, ad geminin altında.
+
+Genel varsayımlar: sesler betikle üretilmiş yer tutucu; yardım satırları varsayılan tuşları gösterir (atama değişse de); ana menüdeki dünya duraklı.
+
+## Kalan işler (v0.12 sonrası)
+
+Kodda kalan MVP işleri (öneri sırası):
+1. **Elle oynama ve denge:** hiçbir şey Windows'ta elle denenmedi. Uçuş hissi, korsan zorluğu, fiyatlar, yeni silah çarpanları, gemi kaybı bedeli.
+2. 1–3 gövde daha (GDD 6–8) ve gövde başına uygun hazır tasarımlar.
+3. Subaylar (portreli kilit karakterler, karar 300/430) — mürettebat şu an yalnız sayı.
+4. Kapı kapatma olayı ve "ittifak zinciri" (diplomasi #6'nın kalan kısmı).
+5. Kurtarma görevi: kaybolan tayfa/subay (karar 329).
+6. Steam: GodotSteam, Steam Cloud, başarımlar (50–80, karar 332), isteğe bağlı çökme raporu, oyun içi geri bildirim.
+7. Gerçek müzik/ses (YZ lisans kontrolü, karar 446–447) ve dış sanatçıdan portre/anahtar görsel (karar 431/461).
+8. Demo paketi: küçük galaksi, ilk tür, demo kaydının tam sürüme geçmesi (karar 375–376).
+9. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
+
