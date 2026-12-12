@@ -19,7 +19,9 @@ public static class Program
     /// <summary>Her çıktının çevresine eklenen saydam pay (@2x piksel). Kontur shader'ı ve parıltı için.</summary>
     public const int Pad2x = 8;
 
-    private static readonly string[] Kinds = { "hulls", "parts" };
+    private static readonly string[] Kinds = { "hulls", "parts", "stations", "planets", "gates", "icons" };
+    /// <summary>Normal map üretilmeyen türler (arayüzde düz çizilir).</summary>
+    private static readonly string[] FlatKinds = { "icons" };
 
     public static int Main(string[] args)
     {
@@ -32,6 +34,7 @@ public static class Program
             {
                 "export" => Export(root, only),
                 "check" => Check(root),
+                "render" when args.Length > 2 => RenderDir(args[1], args[2]),
                 _ => Usage(),
             };
         }
@@ -44,7 +47,7 @@ public static class Program
 
     private static int Usage()
     {
-        Console.WriteLine("Kullanım: export [kimlik] | check");
+        Console.WriteLine("Kullanım: export [kimlik] | check | render <svg-klasörü> <çıktı-klasörü>");
         return 1;
     }
 
@@ -77,7 +80,7 @@ public static class Program
                     problems++;
                     continue;
                 }
-                var written = ExportOne(svgPath, outDir, id);
+                var written = ExportOne(svgPath, outDir, id, normals: !FlatKinds.Contains(kind));
                 Console.WriteLine($"  {kind}/{id}: {string.Join(", ", written)}");
                 count++;
             }
@@ -88,7 +91,23 @@ public static class Program
 
     private static bool ValidName(string id) => id.Length > 0 && id.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '_');
 
-    private static List<string> ExportOne(string svgPath, string outDir, string id)
+    /// <summary>Önizleme için: bir klasördeki SVG'leri (alt klasörler dahil) aynı düzende PNG'ye çevirir.</summary>
+    private static int RenderDir(string src, string dst)
+    {
+        int n = 0;
+        foreach (var svgPath in Directory.GetFiles(src, "*.svg", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
+        {
+            var rel = Path.GetDirectoryName(Path.GetRelativePath(src, svgPath)) ?? "";
+            var outDir = Path.Combine(dst, rel);
+            Directory.CreateDirectory(outDir);
+            ExportOne(svgPath, outDir, Path.GetFileNameWithoutExtension(svgPath), normals: false);
+            n++;
+        }
+        Console.WriteLine($"Bitti: {n} çizim.");
+        return 0;
+    }
+
+    private static List<string> ExportOne(string svgPath, string outDir, string id, bool normals = true)
     {
         var doc = XDocument.Load(svgPath);
         var written = new List<string>();
@@ -100,8 +119,11 @@ public static class Program
         using var main = Render(WithLayers(doc, hide: new[] { "dmg" }));
         Save(main, outDir, id, "", written);
 
-        using (var normal = NormalMap.FromImage(main))
+        if (normals)
+        {
+            using var normal = NormalMap.FromImage(main);
             Save(normal, outDir, id, "_n", written);
+        }
 
         if (hasEmit)
         {
@@ -206,7 +228,7 @@ public static class Program
     private static int Check(string root)
     {
         int errors = 0, warnings = 0;
-        foreach (var kind in Kinds)
+        foreach (var kind in new[] { "hulls", "parts" }) // veri kaydı olan türler
         {
             var dataDir = Path.Combine(root, "game", "data", kind);
             var srcDir = Path.Combine(root, "art", "source", kind);

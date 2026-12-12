@@ -113,30 +113,39 @@ public partial class WorldDecor : Node2D
         for (int i = 0; i < seg; i += 2)
             DrawArc(c, r, Mathf.Tau * i / seg, Mathf.Tau * (i + 1) / seg, 4, ringCol, hi ? 3f : 2f, true);
 
-        // gövde: dört kol + halka + göbek
-        float hub = r * 0.32f;
-        for (int k = 0; k < 4; k++)
+        var art = ShipArt.World("stations", "station_" + StationArtKind(st));
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        if (art is not null)
         {
-            var dir = Vector2.FromAngle(Mathf.Pi / 4 + k * Mathf.Pi / 2);
-            var side = dir.Orthogonal() * hub * 0.28f;
-            var tip = c + dir * r * 0.72f;
-            var arm = new[] { c + side, tip + side, tip - side, c - side };
-            DrawColoredPolygon(arm, metal.Darkened(0.15f));
-            DrawPolyline(new[] { arm[0], arm[1], arm[2], arm[3], arm[0] }, ink, 2f, true);
-            DrawCircle(tip, hub * 0.32f, warm);
-            DrawArc(tip, hub * 0.32f, 0, Mathf.Tau, 16, ink, 2f, true);
+            // istasyon sprite'ı (256 px @2x = 128 dünya px) yarıçapa ölçeklenir, yavaşça döner
+            float sz = r * 1.9f;
+            DrawSetTransform(c, t * 0.05f + st.Id.Length * 0.9f, Vector2.One);
+            var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
+            DrawTextureRect(art.Lit, rect, false);
+            if (art.Emit is not null) DrawTextureRect(art.Emit, rect, false, new Color(1, 1, 1, 0.9f));
+            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
         }
-        DrawArc(c, r * 0.55f, 0, Mathf.Tau, 48, ink, hub * 0.32f, true);
-        DrawArc(c, r * 0.55f, 0, Mathf.Tau, 48, metal, hub * 0.2f, true);
-        DrawCircle(c, hub, metal);
-        DrawCircle(c, hub * 0.55f, warm.Lightened(0.2f));
-        DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
+        else
+        {
+            float hub = r * 0.32f;
+            DrawCircle(c, hub, metal);
+            DrawCircle(c, hub * 0.55f, warm.Lightened(0.2f));
+            DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
+        }
 
         string name = StationName(st);
         var size = _font.GetStringSize(name, HorizontalAlignment.Left, -1, 22);
         var pos = c + new Vector2(-size.X / 2, -r - 12);
         DrawStringOutline(_font, pos, name, HorizontalAlignment.Left, -1, 22, 6, Colors.Black);
         DrawString(_font, pos, name, HorizontalAlignment.Left, -1, 22, hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
+    }
+
+    /// <summary>Çizim türü: arketip (galaksi istasyonları) ya da başlangıç istasyonları için kimlikten.</summary>
+    public static string StationArtKind(Station st)
+    {
+        var k = st.Def.Kind;
+        if (!string.IsNullOrEmpty(k)) return k;
+        return st.Def.Id.Contains("forge") ? "forge" : st.Def.Id.Contains("mining") ? "mining" : "trade";
     }
 
     public static string StationName(Station st) => string.Format(TranslationServer.Translate(st.Def.NameKey), st.Def.NameArg);
@@ -169,9 +178,20 @@ public partial class WorldDecor : Node2D
             var pc = Col(pt?.Color ?? "#888888", Colors.Gray);
             var pos = c + Vector2.FromAngle(p.Angle) * p.Orbit * U;
             float r = p.Size * U;
-            DrawCircle(pos, r, pc.Darkened(0.35f));
-            // yıldıza bakan yüz aydınlık
             var toStar = (c - pos).Normalized();
+            var pArt = ShipArt.World("planets", "planet_" + p.Type);
+            if (pArt is not null)
+            {
+                // çizimin ışıklı yüzü +X: yıldıza döndür (176 px disk / 192 px kare)
+                float size = r * 2f * 192f / 176f;
+                DrawSetTransform(pos, toStar.Angle(), Vector2.One);
+                var rect = new Rect2(-size / 2, -size / 2, size, size);
+                DrawTextureRect(pArt.Lit, rect, false);
+                if (pArt.Emit is not null) DrawTextureRect(pArt.Emit, rect, false);
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                continue;
+            }
+            DrawCircle(pos, r, pc.Darkened(0.35f));
             DrawCircle(pos + toStar * r * 0.22f, r * 0.78f, pc);
             DrawArc(pos, r, 0, Mathf.Tau, 48, new Color(0.08f, 0.07f, 0.08f), 3f, true);
             if (p.Type == "gas")
@@ -196,9 +216,22 @@ public partial class WorldDecor : Node2D
 
         // iç alan
         DrawCircle(c, r * 0.92f, new Color(usable ? new Color(0.5f, 0.95f, 1f) : col, usable ? 0.28f : near ? 0.14f : 0.06f));
-        // dış gövde halkası
-        DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, ink, r * 0.34f, true);
-        DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, new Color(0.45f, 0.43f, 0.42f), r * 0.24f, true);
+        // dış gövde halkası: çizim varsa kadim taş-metal çerçeve (halka yarıçapı 122/320 px)
+        var gArt = ShipArt.World("gates", "gate_ring");
+        if (gArt is not null)
+        {
+            float sz = r * 1.15f * 320f / 122f;
+            DrawSetTransform(c, -spin * 0.1f, Vector2.One);
+            var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
+            DrawTextureRect(gArt.Lit, rect, false);
+            if (gArt.Emit is not null) DrawTextureRect(gArt.Emit, rect, false, new Color(1, 1, 1, usable ? 1f : near ? 0.7f : 0.35f));
+            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        }
+        else
+        {
+            DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, ink, r * 0.34f, true);
+            DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, new Color(0.45f, 0.43f, 0.42f), r * 0.24f, true);
+        }
         // dönen parçalar (sahip rengi)
         int seg = 8;
         for (int i = 0; i < seg; i++)

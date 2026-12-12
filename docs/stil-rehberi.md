@@ -1,4 +1,4 @@
-# Stil rehberi v1 (taslak): gemiler ve parçalar
+# Stil rehberi v2: gemiler, parçalar, dünya çizimleri ve ikonlar
 
 Dikey dilim için ilk sürüm (plan: "stil rehberinin ilk sürümü dilimin ilk işidir"). Kararlar: 211, 214, 215, 246/415, 413/414, 416, 417, 418, 429, 442, 453. Örnek çizimler `art/source/` altında; bunlar **yer tutucu kalitede** Claude çizimleridir, son çizim elle yapılır (karar 301).
 
@@ -77,3 +77,42 @@ Bir çizim oyuna "gerçek" olarak girmeden önce:
 - Korsan paleti (dilimde aynı gövdeler farklı paletle) henüz yok: palet değiştirme shader ile mi, ayrı export ile mi yapılacak, adım 5'te karar.
 - Font seçimi (karar 425) henüz yapılmadı.
 - Serbest yerleşime geçilirse (karar 20) parça ölçüleri yine 32 px/hücre ızgarasına göre çizilir.
+
+
+---
+
+## v2 eklemeleri (2026-12-12, sanat turu)
+
+Kaynaklar artık elle değil **`tools/artgen/gen.py`** ile üretilir (Python, bağımlılık yok); çıktılar düz SVG, Inkscape'te açılıp düzenlenebilir. Elle düzenlenen dosyayı üreticideki `KORU` listesine ekleyin, yoksa yeniden üretimde üzerine yazılır.
+
+```
+python3 tools/artgen/gen.py                      # SVG'leri yaz (varsayılan şekil dili: kehribar)
+dotnet run --project tools/Uzay.ArtTool -- export # PNG @1x/@2x + normal + emit + dmg
+dotnet run --project tools/Uzay.ArtTool -- render art/source/variants /tmp/variants
+python3 tools/artgen/preview.py /tmp/variants /tmp/onizleme   # önizleme levhaları
+```
+
+### Boyama yöntemi
+- **Sert duraklı geçiş (cel)**: her yüzey üstte açık şerit, ortada ana renk, altta gölge şeridi. Yumuşak geçiş yalnız ışık katmanında.
+- İç mürekkep 2–3 px, perçinler koyu halka + açık nokta, panel çizgileri `#4a423a` %65.
+- Cam/kubbe: üstte beyaz parlama yayı.
+
+### İki cumhuriyetin imza şekil dili (karar 418)
+| | Kehribar Cumhuriyeti | Mavi Birlik |
+|---|---|---|
+| Köşe | pah kırılmış, köşeli | yuvarlak, akıcı yay |
+| Boya 1 / 2 / şerit | `#e0a23a` / `#5a3a2a` / `#efe6d2` | `#4a90d9` / `#e8e4da` / `#1f3f66` |
+| İmza ayrıntı | çapraz uyarı şeritleri, köşeli kalkan burun | beyaz kıç kuşağı, yay sınırlı burun boyası |
+| Parçalar | pahlı plaka, altıgen kalkan, köşeli kanopi | yuvarlak plaka, daire kalkan, damla kanopi |
+
+Oyunda şimdilik **Kehribar** varsayılan (`art/source/hulls|parts`); Mavi Birlik çizimleri `art/source/variants/mavi/` altında, yalnız önizlemede. Gemi sahibine göre çizim seçimi ileride (`ShipArt` aynı kimlikle `variants/<stil>` klasörüne bakacak şekilde genişler).
+
+### Yeni türler
+| Tür | Klasör | Boyut (@2x) | Not |
+|---|---|---|---|
+| İstasyon | `stations/station_<arketip>` | 256 | trade, mining, forge, farm, frontier; oyunda yarıçap × 1,9, yavaş döner |
+| Gezegen | `planets/planet_<tür>` | 192 (disk 176) | ışıklı yüz **+X**; oyun yıldıza döndürür |
+| Kapı | `gates/gate_ring` | 320 (halka r=122) | sahip rengi parçalar kodda çizilir (karar 435) |
+| İkon | `icons/<grup>_<ad>` | 96 | grup: goods, station, planet, ui; normal map üretilmez; oyunda @1x (48 px) |
+
+Mal ikonları grup rengi rozet + özel şekil (karar 437); arayüz ikonları koyu yuvarlak kare zemin + renk kodu (karar 424).

@@ -18,8 +18,21 @@ public static class ShipArt
 
     public static Entry? Hull(string id) => Get("hulls", id);
     public static Entry? Part(string id) => Get("parts", id);
+    /// <summary>Dünya çizimleri: istasyon, gezegen, kapı (art/source/{stations,planets,gates}).</summary>
+    public static Entry? World(string kind, string id) => Get(kind, id);
 
-    public static void Clear() => Cache.Clear();
+    private static readonly Dictionary<string, Texture2D?> Icons = new();
+
+    /// <summary>Arayüz ikonu (art/source/icons, normal map yok). Örn. "goods_crystal", "ui_credits".</summary>
+    public static Texture2D? Icon(string id)
+    {
+        if (Icons.TryGetValue(id, out var t)) return t;
+        t = Load($"res://assets/sprites/icons/{id}@1x.png");
+        Icons[id] = t;
+        return t;
+    }
+
+    public static void Clear() { Cache.Clear(); Icons.Clear(); }
 
     private static Entry? Get(string kind, string id)
     {

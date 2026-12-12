@@ -1,0 +1,882 @@
+#!/usr/bin/env python3
+"""Uzay vektör sanat üreticisi (v2).
+
+Stil rehberi v2'ye (docs/stil-rehberi.md) göre SVG kaynakları yazar:
+  art/source/{hulls,parts}/        oyunda kullanılan varsayılan şekil dili
+  art/source/variants/<stil>/...   karşılaştırma için öbür cumhuriyetin şekil dili
+  art/source/{stations,planets,gates,icons}/
+Çıkan SVG'ler Inkscape ile elle düzenlenebilir; üretici yeniden çalışırsa üzerine yazar,
+o yüzden elle düzenlenen dosyayı `KORU` listesine ekleyin.
+
+Kullanım (depo kökünden):  python3 tools/artgen/gen.py [--default kehribar|mavi]
+Sonra:  dotnet run --project tools/Uzay.ArtTool -- export
+"""
+import math, os, random, sys, zlib
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+C = 32            # @2x: bir hücre 32 px
+INK = '#1e1a17'
+KORU = set()      # elle düzenlenmiş, üzerine yazılmayacak dosyalar (ör. 'parts/bridge')
+
+# ---------------------------------------------------------------- palet (stil rehberi)
+P = dict(
+    hull='#8a7f72', hull_d='#6a6158', hull_l='#a79c8e', hull_ll='#c2b8a9', panel='#4a423a',
+    metal='#6e6a66', metal_d='#4b4845', metal_l='#8f8a84', metal_ll='#b0aaa2',
+    reactor='#7f9a3a', reactor_glow='#d8ff7a', weapon='#b5473a', weapon_d='#8a3329', weapon_l='#d46a55',
+    shield='#3f93a8', shield_d='#2c6b7c', shield_glow='#9ff0ff',
+    armor='#a39a8c', armor_d='#7d7569', armor_l='#c4bcae',
+    cargo='#8c6a45', cargo_d='#6b4f33', cargo_l='#ad8a5f',
+    mining='#7b52b0', mining_d='#5a3a85', mining_glow='#e3b8ff',
+    window='#9fd8ff', window_d='#4f8fb8', flame='#ffb347', ember='#ff7a2a', soot='#2a2420',
+    accent='#f2d16b', cream='#efe6d2',
+)
+
+class Style:
+    """Cumhuriyet şekil dili (karar 418): boya bölgeleri + köşe dili."""
+    def __init__(self, key, name, p1, p1d, p1l, p2, p2d, trim, rounded):
+        self.key, self.name = key, name
+        self.p1, self.p1d, self.p1l = p1, p1d, p1l      # ana boya
+        self.p2, self.p2d = p2, p2d                     # ikinci boya
+        self.trim = trim                                # şerit/ayrıntı
+        self.rounded = rounded
+
+KEHRIBAR = Style('kehribar', 'Kehribar Cumhuriyeti', '#e0a23a', '#b67a22', '#f3c66c', '#5a3a2a', '#3d271c', '#efe6d2', False)
+MAVI = Style('mavi', 'Mavi Birlik', '#4a90d9', '#2f66a6', '#8cc0f0', '#e8e4da', '#bfb9ad', '#1f3f66', True)
+STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI}
+
+# ---------------------------------------------------------------- SVG yardımcıları
+def f(v):
+    return f'{v:.1f}'.rstrip('0').rstrip('.') if isinstance(v, float) else str(v)
+
+def pts(points):
+    return ' '.join(f'{f(float(x))},{f(float(y))}' for x, y in points)
+
+class Doc:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+        self.defs, self.body, self.emit, self.dmg = [], [], [], []
+        self.grads = set()
+        self._n = 0
+
+    def uid(self, p='c'):
+        self._n += 1
+        return f'{p}{self._n}'
+
+    def cel(self, base, light, dark, vertical=True, hi=0.24, lo=0.74):
+        """Sert duraklı geçiş: üstte açık şerit, altta gölge şeridi (boyalı çizgi roman, karar 416)."""
+        key = (base, light, dark, vertical, hi, lo)
+        gid = 'g' + str(zlib.crc32(repr(key).encode()) % 10**8)
+        if gid not in self.grads:
+            self.grads.add(gid)
+            x2, y2 = ('0', '1') if vertical else ('1', '0')
+            self.defs.append(
+                f'<linearGradient id="{gid}" x1="0" y1="0" x2="{x2}" y2="{y2}">'
+                f'<stop offset="0" stop-color="{light}"/><stop offset="{hi}" stop-color="{light}"/>'
+                f'<stop offset="{hi}" stop-color="{base}"/><stop offset="{lo}" stop-color="{base}"/>'
+                f'<stop offset="{lo}" stop-color="{dark}"/><stop offset="1" stop-color="{dark}"/></linearGradient>')
+        return f'url(#{gid})'
+
+    def radial(self, inner, outer, mid=None, fx=0.5, fy=0.5):
+        gid = self.uid('r')
+        stops = f'<stop offset="0" stop-color="{inner}"/>'
+        if mid: stops += f'<stop offset="0.5" stop-color="{mid}"/>'
+        stops += f'<stop offset="1" stop-color="{outer}"/>'
+        self.defs.append(f'<radialGradient id="{gid}" cx="0.5" cy="0.5" r="0.5" fx="{fx}" fy="{fy}">{stops}</radialGradient>')
+        return f'url(#{gid})'
+
+    def glow(self, color, a0=1.0):
+        gid = self.uid('e')
+        self.defs.append(f'<radialGradient id="{gid}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{color}" stop-opacity="{a0}"/>'
+                         f'<stop offset="0.45" stop-color="{color}" stop-opacity="{a0*0.6}"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>')
+        return f'url(#{gid})'
+
+    def clip(self, inner):
+        cid = self.uid('k')
+        self.defs.append(f'<clipPath id="{cid}">{inner}</clipPath>')
+        return cid
+
+    def add(self, s): self.body.append(s)
+
+    def render(self):
+        out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}">']
+        if self.defs: out.append('<defs>' + ''.join(self.defs) + '</defs>')
+        out.append('<g id="art">'); out += self.body; out.append('</g>')
+        if self.emit: out.append('<g id="emit">'); out += self.emit; out.append('</g>')
+        if self.dmg: out.append('<g id="dmg">'); out += self.dmg; out.append('</g>')
+        out.append('</svg>')
+        return '\n'.join(out) + '\n'
+
+def path(d, fill, sw=2.5, stroke=INK, extra=''):
+    return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" {extra}/>'
+
+def poly(points, fill, sw=2.5, stroke=INK, extra=''):
+    return f'<polygon points="{pts(points)}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" {extra}/>'
+
+def line(x1, y1, x2, y2, stroke=INK, sw=1.5, op=1.0, cap='round'):
+    return f'<line x1="{f(float(x1))}" y1="{f(float(y1))}" x2="{f(float(x2))}" y2="{f(float(y2))}" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="{cap}" opacity="{op}"/>'
+
+def circ(cx, cy, r, fill, sw=2.0, stroke=INK, extra=''):
+    s = f' stroke="{stroke}" stroke-width="{sw}"' if sw else ''
+    return f'<circle cx="{f(float(cx))}" cy="{f(float(cy))}" r="{f(float(r))}" fill="{fill}"{s} {extra}/>'
+
+def rect(x, y, w, h, fill, rx=0, sw=2.0, stroke=INK, extra=''):
+    s = f' stroke="{stroke}" stroke-width="{sw}"' if sw else ''
+    return f'<rect x="{f(float(x))}" y="{f(float(y))}" width="{f(float(w))}" height="{f(float(h))}" rx="{f(float(rx))}" fill="{fill}"{s} stroke-linejoin="round" {extra}/>'
+
+def plate_d(x, y, w, h, st, k=None):
+    """Plaka biçimi: Mavi yuvarlak köşe, Kehribar pah kırılmış köşe."""
+    k = k if k is not None else min(w, h) * 0.28
+    if st.rounded:
+        r = k
+        return (f'M{f(x+r)},{f(y)} H{f(x+w-r)} Q{f(x+w)},{f(y)} {f(x+w)},{f(y+r)} V{f(y+h-r)} Q{f(x+w)},{f(y+h)} {f(x+w-r)},{f(y+h)} '
+                f'H{f(x+r)} Q{f(x)},{f(y+h)} {f(x)},{f(y+h-r)} V{f(y+r)} Q{f(x)},{f(y)} {f(x+r)},{f(y)} Z')
+    c = k * 0.8
+    return (f'M{f(x+c)},{f(y)} H{f(x+w-c)} L{f(x+w)},{f(y+c)} V{f(y+h-c)} L{f(x+w-c)},{f(y+h)} '
+            f'H{f(x+c)} L{f(x)},{f(y+h-c)} V{f(y+c)} Z')
+
+def rivets(d, points, r=1.5, fill=None):
+    fill = fill or P['metal_ll']
+    for x, y in points:
+        d.add(circ(x, y, r + 0.6, INK, sw=0))
+        d.add(circ(x - 0.3, y - 0.3, r * 0.8, fill, sw=0))
+
+def stripes(d, clip_inner, x, y, w, h, c1, c2, step=8, angle=45):
+    """Uyarı şeridi (Kehribar imzası)."""
+    cid = d.clip(clip_inner)
+    rid = d.clip(f'<rect x="{f(float(x))}" y="{f(float(y))}" width="{f(float(w))}" height="{f(float(h))}"/>')
+    s = [f'<g clip-path="url(#{cid})"><g clip-path="url(#{rid})">', rect(x, y, w, h, c1, sw=0)]
+    span = int(w + h) + step * 2
+    for i in range(-span, span, step * 2):
+        s.append(f'<polygon points="{pts([(x+i, y+h), (x+i+step, y+h), (x+i+step+h, y), (x+i+h, y)])}" fill="{c2}"/>')
+    s.append('</g></g>')
+    d.add(''.join(s))
+
+def gloss(d, x, y, w, h, op=0.55):
+    """Cam/kubbe parlaması."""
+    d.add(f'<path d="M{f(x)},{f(y+h)} Q{f(x)},{f(y)} {f(x+w)},{f(y)}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="{op}"/>')
+
+def damage(d, seed, areas, holes=1):
+    """Hasar katmanı: kurum lekesi, çatlak, kopuk plaka, kor noktaları (karar 429)."""
+    rnd = random.Random(seed)
+    g = d.radial(P['soot'], P['soot'] + '00') if False else None
+    for (x, y, w, h) in areas:
+        cx, cy = rnd.uniform(x + w * .3, x + w * .7), rnd.uniform(y + h * .3, y + h * .7)
+        r = min(w, h) * rnd.uniform(.28, .4)
+        sid = d.uid('s')
+        d.defs.append(f'<radialGradient id="{sid}"><stop offset="0" stop-color="{P["soot"]}" stop-opacity="0.95"/>'
+                      f'<stop offset="0.6" stop-color="{P["soot"]}" stop-opacity="0.6"/><stop offset="1" stop-color="{P["soot"]}" stop-opacity="0"/></radialGradient>')
+        d.dmg.append(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(r*1.4)}" ry="{f(r)}" fill="url(#{sid})"/>')
+        if holes > 0:
+            hp = [(cx + math.cos(a) * r * rnd.uniform(.35, .6), cy + math.sin(a) * r * rnd.uniform(.35, .6)) for a in [i * math.tau / 7 for i in range(7)]]
+            d.dmg.append(poly(hp, '#120f0d', sw=1.6, stroke='#3a302a'))
+            d.dmg.append(circ(cx + rnd.uniform(-2, 2), cy + rnd.uniform(-2, 2), 1.8, P['ember'], sw=0))
+            holes -= 1
+        for _ in range(3):
+            a = rnd.uniform(0, math.tau); L = r * rnd.uniform(1.0, 1.8)
+            p = [(cx, cy)]
+            for k in range(3):
+                a += rnd.uniform(-.6, .6)
+                p.append((p[-1][0] + math.cos(a) * L / 3, p[-1][1] + math.sin(a) * L / 3))
+            d.dmg.append(f'<polyline points="{pts(p)}" fill="none" stroke="{INK}" stroke-width="1.4" stroke-linecap="round"/>')
+        for _ in range(2):
+            d.dmg.append(circ(cx + rnd.uniform(-r, r), cy + rnd.uniform(-r, r), rnd.uniform(.8, 1.4), P['flame'], sw=0))
+
+# ================================================================ GÖVDELER
+def hull_scout(st):
+    W, H = 7 * C, 5 * C
+    d = Doc(W, H); cy = H / 2
+    if st.rounded:
+        outer = (f'M8,{cy} C8,38 56,6 116,6 C168,6 204,40 220,{cy} C204,120 168,154 116,154 C56,154 8,122 8,{cy} Z')
+        inner = (f'M30,{cy} C30,50 68,24 116,24 C156,24 184,50 198,{cy} C184,110 156,136 116,136 C68,136 30,110 30,{cy} Z')
+    else:
+        outer = f'M8,56 L42,22 L94,6 L152,6 L192,38 L220,{cy} L192,122 L152,154 L94,154 L42,138 L8,104 Z'
+        inner = f'M30,62 L54,38 L98,24 L146,24 L178,48 L198,{cy} L178,112 L146,136 L98,136 L54,122 L30,98 Z'
+    d.add(path(outer, d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
+    oc = d.clip(f'<path d="{outer}"/>')
+    g = [f'<g clip-path="url(#{oc})">']
+    if st.rounded:
+        # ön kalkan: yumuşak yay sınırlı boya, arkada açık renk kuşak + ince mavi şerit
+        g.append(path(f'M150,-4 C132,40 132,120 150,164 L230,164 L230,-4 Z', d.cel(st.p1, st.p1l, st.p1d), sw=2.2))
+        g.append(path(f'M156,-4 C140,40 140,120 156,164', 'none', sw=2.4, stroke=st.p2))
+        g.append(path(f'M-4,-4 L40,-4 C26,40 26,120 40,164 L-4,164 Z', d.cel(st.p2, '#ffffff', st.p2d), sw=2.2))
+        g.append(path(f'M33,-4 C20,40 20,120 33,164', 'none', sw=2.4, stroke=st.p1))
+    else:
+        # ön kalkan: köşeli boya, koyu pah şeridi
+        g.append(poly([(146, -4), (230, -4), (230, 164), (146, 164), (164, 80)], d.cel(st.p1, st.p1l, st.p1d), sw=2.2))
+        g.append(poly([(146, -4), (156, -4), (174, 80), (156, 164), (146, 164), (164, 80)], st.p2, sw=1.5))
+    g.append('</g>')
+    d.add(''.join(g))
+    if not st.rounded:
+        stripes(d, f'<path d="{outer}"/>', 0, 0, 24, H, st.p1, st.p2, step=7)
+        d.add(line(24, 36, 24, 124, INK, 2))
+    # iç güverte plakası
+    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2))
+    # panel çizgileri
+    ic = d.clip(f'<path d="{inner}"/>')
+    pl = [f'<g clip-path="url(#{ic})" opacity="0.65">']
+    for x in (64, 96, 128, 160):
+        pl.append(line(x, 0, x, H, P['panel'], 1.4))
+    pl.append(line(0, cy - 30, W, cy - 30, P['panel'], 1.2))
+    pl.append(line(0, cy + 30, W, cy + 30, P['panel'], 1.2))
+    pl.append('</g>')
+    d.add(''.join(pl))
+    # burun
+    if st.rounded:
+        d.add(path(f'M196,{cy-20} C208,{cy-14} 216,{cy-6} 220,{cy} C216,{cy+6} 208,{cy+14} 196,{cy+20} C200,{cy+8} 200,{cy-8} 196,{cy-20} Z', st.p1, sw=2))
+    else:
+        d.add(poly([(192, cy - 22), (220, cy), (192, cy + 22), (200, cy)], st.p1, sw=2))
+    # kıç motor yuvası
+    d.add(rect(6, cy - 26, 18, 52, P['metal_d'], rx=6 if st.rounded else 2, sw=2))
+    for i in range(4):
+        d.add(line(9, cy - 18 + i * 12, 21, cy - 18 + i * 12, INK, 2, .8))
+    # perçin ve havalandırma
+    rv = [(46 + i * 24, 30 + abs(i - 3) * 4) for i in range(7)] + [(46 + i * 24, 130 - abs(i - 3) * 4) for i in range(7)]
+    rivets(d, rv)
+    # seyir lambaları
+    d.emit.append(circ(150, 12, 3, '#ff5a4a', sw=0)); d.emit.append(circ(150, 148, 3, '#6aff8a', sw=0))
+    d.emit.append(circ(150, 12, 7, d.glow('#ff5a4a', .7), sw=0)); d.emit.append(circ(150, 148, 7, d.glow('#6aff8a', .7), sw=0))
+    d.add(circ(150, 12, 3, '#7a2a22', sw=1.2)); d.add(circ(150, 148, 3, '#2a6a3a', sw=1.2))
+    damage(d, 11, [(40, 30, 60, 40), (120, 90, 60, 40)])
+    return d
+
+def hull_hauler(st):
+    W, H = 9 * C, 7 * C
+    d = Doc(W, H); cy = H / 2
+    if st.rounded:
+        outer = f'M42,6 L214,6 C258,6 284,52 284,{cy} C284,172 258,218 214,218 L42,218 C20,218 6,202 6,180 L6,44 C6,22 20,6 42,6 Z'
+    else:
+        outer = f'M6,30 L30,6 L240,6 L282,46 L282,178 L240,218 L30,218 L6,194 Z'
+    d.add(path(outer, d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
+    oc = d.clip(f'<path d="{outer}"/>')
+    # gövde kaburgaları
+    g = [f'<g clip-path="url(#{oc})">']
+    for x in range(32, 256, 32):
+        if st.rounded:
+            g.append(f'<path d="M{x},0 C{x+10},60 {x+10},164 {x},224" fill="none" stroke="{P["panel"]}" stroke-width="1.6" opacity="0.7"/>')
+        else:
+            g.append(line(x, 0, x, H, P['panel'], 1.6, .7))
+    g.append('</g>')
+    d.add(''.join(g))
+    # üst/alt boya kuşağı
+    if st.rounded:
+        d.add(path(f'M24,10 L214,10 C240,10 258,24 270,44 L24,44 Z', st.p1, sw=2))
+        d.add(path(f'M24,214 L214,214 C240,214 258,200 270,180 L24,180 Z', st.p1, sw=2))
+        d.add(path('M24,44 L270,44', 'none', sw=3, stroke=st.p2))
+        d.add(path('M24,180 L270,180', 'none', sw=3, stroke=st.p2))
+    else:
+        band1 = f'<polygon points="{pts([(26,10),(238,10),(270,40),(26,40)])}"/>'
+        band2 = f'<polygon points="{pts([(26,214),(238,214),(270,184),(26,184)])}"/>'
+        stripes(d, band1, 20, 8, 260, 34, st.p1, st.p2, step=9)
+        stripes(d, band2, 20, 182, 260, 34, st.p1, st.p2, step=9)
+        d.add(poly([(26, 10), (238, 10), (270, 40), (26, 40)], 'none', sw=2))
+        d.add(poly([(26, 214), (238, 214), (270, 184), (26, 184)], 'none', sw=2))
+    # omurga (orta güverte)
+    spine = plate_d(30, cy - 70, 220, 140, st, 22)
+    d.add(path(spine, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2))
+    for x in (90, 150, 210):
+        d.add(line(x, cy - 68, x, cy + 68, P['panel'], 1.3, .6))
+    # yan kapaklar ve perçinler
+    rv = [(x, 24) for x in range(40, 240, 20)] + [(x, 200) for x in range(40, 240, 20)]
+    rivets(d, rv)
+    # burun burnu
+    if st.rounded:
+        d.add(path(f'M252,{cy-46} C276,{cy-30} 280,{cy+30} 252,{cy+46} C262,{cy+18} 262,{cy-18} 252,{cy-46} Z', st.p1, sw=2))
+    else:
+        d.add(poly([(250, cy - 50), (280, cy - 26), (280, cy + 26), (250, cy + 50), (260, cy)], st.p1, sw=2))
+    # kıç: motor yuvaları
+    for yy in (cy - 52, cy + 22):
+        d.add(rect(4, yy, 20, 30, P['metal_d'], rx=6 if st.rounded else 2, sw=2))
+    # ışıklar (emit)
+    for (x, y, c) in [(240, 14, '#ff5a4a'), (240, 210, '#6aff8a'), (20, 14, '#ffd27a'), (20, 210, '#ffd27a')]:
+        d.add(circ(x, y, 3, INK, sw=0))
+        d.emit.append(circ(x, y, 3, c, sw=0)); d.emit.append(circ(x, y, 8, d.glow(c, .6), sw=0))
+    # pencere sırası
+    for x in range(60, 230, 24):
+        d.add(rect(x, cy - 80 + 2, 10, 5, P['window_d'], rx=2, sw=1.2))
+        d.emit.append(rect(x + 1, cy - 77, 8, 3, '#cfeeff', rx=1.5, sw=0))
+    damage(d, 21, [(40, 40, 80, 60), (150, 120, 90, 60), (200, 30, 50, 40)], holes=2)
+    return d
+
+# ================================================================ PARÇALAR
+def part_armor(st, n):
+    W, H = n * C, C
+    d = Doc(W, H)
+    for i in range(n):
+        x = i * C
+        dd = plate_d(x + 2, 2, C - 4, C - 4, st, 8)
+        d.add(path(dd, d.cel(P['armor'], P['armor_l'], P['armor_d']), sw=2.5))
+        inner = plate_d(x + 8, 8, C - 16, C - 16, st, 5)
+        d.add(path(inner, 'none', sw=1.3, stroke=P['armor_d']))
+        if st.rounded:
+            d.add(f'<path d="M{x+9},{20} Q{x+16},{11} {x+23},{20}" fill="none" stroke="{P["armor_l"]}" stroke-width="2" stroke-linecap="round"/>')
+        else:
+            cid = d.clip(f'<path d="{inner}"/>')
+            d.add(f'<g clip-path="url(#{cid})">' + line(x + 4, 28, x + 28, 4, st.p1, 4) + '</g>')
+        rivets(d, [(x + 6.5, 6.5), (x + C - 6.5, 6.5), (x + 6.5, C - 6.5), (x + C - 6.5, C - 6.5)], r=1.3)
+    damage(d, 30 + n, [(4, 4, W - 8, H - 8)], holes=0)
+    return d
+
+def part_bridge(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    body = plate_d(2, 3, 58, 26, st, 9)
+    d.add(path(body, d.cel(P['hull_l'], P['hull_ll'], P['hull_d']), sw=2.5))
+    d.add(rect(4, 12, 16, 8, st.p1, rx=3 if st.rounded else 0, sw=1.5))
+    if st.rounded:
+        canopy = 'M26,7 C44,7 60,10 61,16 C60,22 44,25 26,25 C22,20 22,12 26,7 Z'
+        d.add(path(canopy, d.cel(P['window'], '#e2f6ff', P['window_d'], hi=.3, lo=.7), sw=2.2))
+        gloss(d, 30, 9, 16, 4)
+        d.emit.append(path(canopy, '#bfeaff', sw=0, extra='opacity="0.28"'))
+    else:
+        canopy = [(26, 7), (50, 7), (61, 16), (50, 25), (26, 25), (30, 16)]
+        d.add(poly(canopy, d.cel(P['window'], '#e2f6ff', P['window_d'], hi=.3, lo=.7), sw=2.2))
+        d.add(line(50, 7, 44, 16, INK, 1.4)); d.add(line(44, 16, 50, 25, INK, 1.4)); d.add(line(30, 16, 44, 16, INK, 1.4))
+        d.add(line(32, 10, 44, 10, '#ffffff', 2, .6))
+        d.emit.append(poly(canopy, '#bfeaff', sw=0, extra='opacity="0.28"'))
+    d.add(circ(12, 6.5, 2, INK, sw=0)); d.emit.append(circ(12, 6.5, 2, '#ffd27a', sw=0)); d.emit.append(circ(12, 6.5, 5, d.glow('#ffd27a', .6), sw=0))
+    rivets(d, [(7, 26), (17, 26)], r=1.2)
+    damage(d, 41, [(20, 4, 40, 24)], holes=0)
+    return d
+
+def part_cannon(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 4, 26, 24, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(circ(15, 16, 8, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2))
+    d.add(circ(15, 16, 3, P['metal_d'], sw=1.5))
+    # namlu
+    d.add(rect(22, 11, 30, 10, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2, sw=2.2))
+    for x in (30, 38):
+        d.add(rect(x, 10, 3, 12, P['metal_d'], sw=1.2))
+    # namlu ağzı freni
+    d.add(rect(50, 8, 10, 16, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=2, sw=2.2))
+    d.add(line(55, 9, 55, 23, INK, 1.4))
+    d.add(rect(24, 13, 26, 2, st.p1, sw=0))
+    rivets(d, [(6, 8), (6, 24)], r=1.2)
+    damage(d, 51, [(4, 4, 26, 24)], holes=0)
+    return d
+
+def part_laser(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 5, 30, 22, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(rect(6, 9, 6, 14, P['weapon'], rx=1, sw=1.5))
+    # odak tüpü
+    if st.rounded:
+        tube = 'M24,10 L50,10 C56,10 60,13 60,16 C60,19 56,22 50,22 L24,22 Z'
+    else:
+        tube = 'M24,10 L52,10 L60,16 L52,22 L24,22 Z'
+    d.add(path(tube, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2.2))
+    for x in (30, 36, 42):
+        d.add(rect(x, 9, 3, 14, P['weapon'], sw=1.2))
+    d.add(circ(54, 16, 4, '#ff8a6a', sw=1.6))
+    d.emit.append(circ(54, 16, 3, '#ffd0c0', sw=0)); d.emit.append(circ(54, 16, 9, d.glow('#ff6a4a', .8), sw=0))
+    d.emit.append(rect(7, 10, 4, 12, '#ff9a7a', rx=1, sw=0, extra='opacity="0.6"'))
+    damage(d, 61, [(4, 6, 28, 20)], holes=0)
+    return d
+
+def part_mining_laser(st):
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 4, 24, 24, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(rect(5, 8, 5, 16, P['accent'], sw=1.3))
+    d.add(rect(5, 8, 5, 16, 'none', sw=0))
+    # bobinli gövde
+    d.add(rect(20, 9, 26, 14, d.cel(P['mining'], '#9a76cf', P['mining_d']), rx=4 if st.rounded else 1, sw=2.2))
+    for x in range(24, 46, 5):
+        d.add(line(x, 9.5, x, 22.5, P['mining_d'], 2))
+    # çatal uç
+    d.add(poly([(46, 8), (60, 11), (56, 14), (46, 13)], P['metal_l'], sw=1.8))
+    d.add(poly([(46, 24), (60, 21), (56, 18), (46, 19)], P['metal_l'], sw=1.8))
+    d.add(circ(52, 16, 3, P['mining_glow'], sw=1.4))
+    d.emit.append(circ(52, 16, 2.6, '#ffffff', sw=0)); d.emit.append(circ(52, 16, 9, d.glow('#c98cff', .9), sw=0))
+    for x in range(26, 46, 5):
+        d.emit.append(line(x, 11, x, 21, '#d6a8ff', 1, .5))
+    damage(d, 71, [(20, 6, 30, 20)], holes=0)
+    return d
+
+def part_turret(st):
+    W, H = 2 * C, 2 * C
+    d = Doc(W, H)
+    base = plate_d(4, 4, 56, 56, st, 14)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    rivets(d, [(10, 10), (54, 10), (10, 54), (54, 54)])
+    d.add(circ(32, 32, 22, P['metal_d'], sw=2.2))
+    for a in range(0, 360, 30):
+        r0, r1 = 19, 22
+        d.add(line(32 + math.cos(math.radians(a)) * r0, 32 + math.sin(math.radians(a)) * r0,
+                   32 + math.cos(math.radians(a)) * r1, 32 + math.sin(math.radians(a)) * r1, INK, 1.2, .8))
+    # baş + ikiz namlu (sağa)
+    d.add(rect(36, 22, 26, 6, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1.5, sw=2))
+    d.add(rect(36, 36, 26, 6, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1.5, sw=2))
+    if st.rounded:
+        d.add(circ(32, 32, 16, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2.4))
+    else:
+        d.add(poly([(20, 22), (36, 18), (46, 26), (46, 38), (36, 46), (20, 42), (16, 32)], d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2.4))
+    d.add(rect(22, 28, 14, 8, st.p1, rx=2, sw=1.5))
+    d.add(circ(26, 32, 2, INK, sw=0))
+    d.emit.append(circ(26, 32, 1.8, '#ffe08a', sw=0)); d.emit.append(circ(26, 32, 5, d.glow('#ffb347', .6), sw=0))
+    damage(d, 81, [(8, 8, 48, 48)], holes=1)
+    return d
+
+def part_cargo(st):
+    W, H = 2 * C, 2 * C
+    d = Doc(W, H)
+    frame = plate_d(2, 2, 60, 60, st, 10)
+    d.add(path(frame, P['metal_d'], sw=2.5))
+    for (x, y) in [(6, 6), (34, 6), (6, 34), (34, 34)]:
+        box = plate_d(x, y, 24, 24, st, 4)
+        d.add(path(box, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), sw=2))
+        d.add(line(x + 3, y + 3, x + 21, y + 21, P['cargo_d'], 2))
+        d.add(line(x + 21, y + 3, x + 3, y + 21, P['cargo_d'], 2))
+        d.add(rect(x + 2, y + 9, 20, 6, st.p1, sw=1.2))
+    rivets(d, [(32, 4), (32, 60), (4, 32), (60, 32)])
+    damage(d, 91, [(6, 6, 52, 52)], holes=1)
+    return d
+
+def part_engine(st, n):
+    W, H = n * C, n * C
+    d = Doc(W, H)
+    s = W / 64.0
+    def S(v): return v * s
+    # gövde (sağda) + çan (solda)
+    body = plate_d(S(22), S(8), S(40), S(48), st, S(10))
+    d.add(path(body, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(rect(S(40), S(14), S(16), S(36), st.p1, rx=S(4) if st.rounded else 0, sw=1.8))
+    for k in range(3):
+        d.add(line(S(44 + k * 4), S(17), S(44 + k * 4), S(47), st.p1d, 1.3))
+    bell = f'M{f(S(26))},{f(S(16))} L{f(S(4))},{f(S(4))} Q{f(S(0))},{f(S(32))} {f(S(4))},{f(S(60))} L{f(S(26))},{f(S(48))} Z'
+    d.add(path(bell, d.cel(P['metal_d'], P['metal'], '#363331', vertical=True), sw=2.5))
+    d.add(path(f'M{f(S(8))},{f(S(10))} Q{f(S(4))},{f(S(32))} {f(S(8))},{f(S(54))}', 'none', sw=1.6, stroke=P['metal_l']))
+    # iç ağız (koyu) + emit parıltı
+    mouth = f'M{f(S(6))},{f(S(12))} Q{f(S(2))},{f(S(32))} {f(S(6))},{f(S(52))} L{f(S(14))},{f(S(46))} Q{f(S(10))},{f(S(32))} {f(S(14))},{f(S(18))} Z'
+    d.add(path(mouth, '#1a1412', sw=1.2))
+    d.emit.append(path(mouth, '#ffb347', sw=0, extra='opacity="0.9"'))
+    d.emit.append(f'<ellipse cx="{f(S(8))}" cy="{f(S(32))}" rx="{f(S(9))}" ry="{f(S(22))}" fill="{d.glow("#ff9a3a", .7)}"/>')
+    for yy in (S(20), S(44)):
+        d.add(rect(S(26), yy - S(3), S(10), S(6), P['metal_d'], sw=1.4))
+    rivets(d, [(S(30), S(12)), (S(30), S(52)), (S(58), S(12)), (S(58), S(52))], r=1.1 if n == 1 else 1.5)
+    damage(d, 100 + n, [(S(20), S(10), S(40), S(44))], holes=1 if n > 1 else 0)
+    return d
+
+def part_reactor(st):
+    W, H = 2 * C, 2 * C
+    d = Doc(W, H)
+    base = plate_d(3, 3, 58, 58, st, 14)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    # soğutma kanatları
+    for a in range(0, 360, 45):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        p1 = (32 + ca * 20 - sa * 4, 32 + sa * 20 + ca * 4); p2 = (32 + ca * 20 + sa * 4, 32 + sa * 20 - ca * 4)
+        p3 = (32 + ca * 28 + sa * 3, 32 + sa * 28 - ca * 3); p4 = (32 + ca * 28 - sa * 3, 32 + sa * 28 + ca * 3)
+        d.add(poly([p1, p2, p3, p4], P['metal_d'], sw=1.6))
+    d.add(circ(32, 32, 19, d.cel(st.p1, st.p1l, st.p1d), sw=2.4))
+    d.add(circ(32, 32, 12, d.cel(P['reactor'], '#a5c25a', '#5d7228'), sw=2.2))
+    d.add(circ(32, 32, 6, P['reactor_glow'], sw=1.6))
+    gloss(d, 24, 23, 8, 6, .5)
+    d.emit.append(circ(32, 32, 6, '#f4ffd0', sw=0)); d.emit.append(circ(32, 32, 18, d.glow('#b8ff4a', .8), sw=0))
+    for a in range(0, 360, 90):
+        x, y = 32 + math.cos(math.radians(a + 45)) * 15.5, 32 + math.sin(math.radians(a + 45)) * 15.5
+        d.add(circ(x, y, 1.6, INK, sw=0))
+    damage(d, 111, [(10, 10, 44, 44)], holes=1)
+    return d
+
+def part_shield(st):
+    W, H = 2 * C, 2 * C
+    d = Doc(W, H)
+    base = plate_d(3, 3, 58, 58, st, 14)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    # dört yayıcı ayak
+    for (x, y) in [(10, 10), (54, 10), (10, 54), (54, 54)]:
+        d.add(circ(x, y, 4.5, P['shield_d'], sw=1.8))
+        d.emit.append(circ(x, y, 2.2, '#cffbff', sw=0))
+    d.add(circ(32, 32, 21, P['metal_d'], sw=2.2))
+    if st.rounded:
+        d.add(circ(32, 32, 17, d.cel(P['shield'], '#6fc0d2', P['shield_d']), sw=2.4))
+    else:
+        hexp = [(32 + math.cos(math.radians(a)) * 18, 32 + math.sin(math.radians(a)) * 18) for a in range(30, 390, 60)]
+        d.add(poly(hexp, d.cel(P['shield'], '#6fc0d2', P['shield_d']), sw=2.4))
+    d.add(circ(32, 32, 9, P['shield_glow'], sw=1.8))
+    d.add(circ(32, 32, 13, 'none', sw=1.2, stroke=P['shield_d']))
+    gloss(d, 22, 20, 10, 8, .6)
+    d.emit.append(circ(32, 32, 8, '#e8ffff', sw=0)); d.emit.append(circ(32, 32, 22, d.glow('#7fe8ff', .7), sw=0))
+    d.add(rect(28, 56, 8, 4, st.p1, sw=1.2))
+    damage(d, 121, [(10, 10, 44, 44)], holes=1)
+    return d
+
+PARTS = {
+    'armor_plate': lambda st: part_armor(st, 1),
+    'armor_plate_wide': lambda st: part_armor(st, 2),
+    'bridge': part_bridge, 'cannon': part_cannon, 'laser': part_laser, 'mining_laser': part_mining_laser,
+    'turret': part_turret, 'cargo_bay': part_cargo,
+    'engine_small': lambda st: part_engine(st, 1), 'engine_medium': lambda st: part_engine(st, 2),
+    'reactor_small': part_reactor, 'shield_generator': part_shield,
+}
+HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler}
+
+# ================================================================ İSTASYONLAR (256 px, yukarıdan)
+def station_base(d, st, R=128):
+    c = R
+    return c
+
+def ring_segments(d, c, r, w, n, fill, gap=0.18, sw=2.2):
+    for i in range(n):
+        a0 = i * math.tau / n + gap / 2; a1 = (i + 1) * math.tau / n - gap / 2
+        ro, ri = r + w / 2, r - w / 2
+        p = (f'M{f(c+math.cos(a0)*ro)},{f(c+math.sin(a0)*ro)} A{f(ro)},{f(ro)} 0 0 1 {f(c+math.cos(a1)*ro)},{f(c+math.sin(a1)*ro)} '
+             f'L{f(c+math.cos(a1)*ri)},{f(c+math.sin(a1)*ri)} A{f(ri)},{f(ri)} 0 0 0 {f(c+math.cos(a0)*ri)},{f(c+math.sin(a0)*ri)} Z')
+        d.add(path(p, fill, sw=sw))
+
+def arm(d, c, a, r0, r1, w, fill):
+    ca, sa = math.cos(a), math.sin(a)
+    q = [(c + ca * r0 - sa * w, c + sa * r0 + ca * w), (c + ca * r1 - sa * w, c + sa * r1 + ca * w),
+         (c + ca * r1 + sa * w, c + sa * r1 - ca * w), (c + ca * r0 + sa * w, c + sa * r0 - ca * w)]
+    d.add(poly(q, fill, sw=2))
+
+def window_dots(d, c, r, n, col='#ffd27a', off=0.0):
+    for i in range(n):
+        a = off + i * math.tau / n
+        x, y = c + math.cos(a) * r, c + math.sin(a) * r
+        d.add(circ(x, y, 2.2, '#2a2420', sw=0))
+        d.emit.append(circ(x, y, 2, col, sw=0))
+
+def station(kind):
+    S = 256; d = Doc(S, S); c = S / 2
+    st = KEHRIBAR
+    hullf = d.cel(P['hull'], P['hull_l'], P['hull_d'])
+    metf = d.cel(P['metal'], P['metal_l'], P['metal_d'])
+    if kind == 'trade':
+        # büyük ticaret halkası, 6 rıhtım kolu, konteyner kümeleri
+        for i in range(6):
+            arm(d, c, i * math.tau / 6, 40, 118, 7, metf)
+            a = i * math.tau / 6; x, y = c + math.cos(a) * 112, c + math.sin(a) * 112
+            d.add(circ(x, y, 9, d.cel(st.p1, st.p1l, st.p1d), sw=2))
+            d.emit.append(circ(x, y, 3, '#9fffb0', sw=0)); d.emit.append(circ(x, y, 9, d.glow('#6aff8a', .6), sw=0))
+        ring_segments(d, c, 82, 20, 12, hullf)
+        for i in range(12):
+            a = (i + .5) * math.tau / 12
+            x, y = c + math.cos(a) * 82, c + math.sin(a) * 82
+            d.add(rect(x - 5, y - 5, 10, 10, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), sw=1.5, extra=f'transform="rotate({f(math.degrees(a))} {f(x)} {f(y)})"'))
+        d.add(circ(c, c, 44, hullf, sw=3))
+        d.add(circ(c, c, 30, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2.4))
+        d.add(circ(c, c, 14, P['accent'], sw=2))
+        window_dots(d, c, 37, 16)
+        d.emit.append(circ(c, c, 12, d.glow('#ffe08a', .7), sw=0))
+    elif kind == 'mining':
+        # kaba kafes gövde, iki sondaj kolu, cevher siloları
+        body = [(c - 60, c - 30), (c - 30, c - 60), (c + 30, c - 60), (c + 60, c - 30), (c + 60, c + 30), (c + 30, c + 60), (c - 30, c + 60), (c - 60, c + 30)]
+        d.add(poly(body, hullf, sw=3))
+        for k in (-1, 1):
+            d.add(rect(c - 8 + k * 0, c + k * 64 - 8 if k > 0 else c - 120, 16, 56, metf, sw=2))
+            ty = c + 120 if k > 0 else c - 120
+            d.add(poly([(c - 14, ty - k * 4), (c + 14, ty - k * 4), (c, ty + k * 10)], P['metal_d'], sw=2))
+        stripes(d, f'<polygon points="{pts(body)}"/>', c - 60, c - 8, 120, 16, st.p1, st.p2, step=7)
+        d.add(poly(body, 'none', sw=3))
+        for (x, y) in [(c - 30, c - 30), (c + 30, c - 30), (c - 30, c + 30), (c + 30, c + 30)]:
+            d.add(circ(x, y, 17, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), sw=2.2))
+            d.add(circ(x, y, 8, P['cargo_d'], sw=1.5))
+        for i in range(3):
+            arm(d, c, math.pi * (i - 1) * 0.25, 60, 104, 5, metf)
+            a = math.pi * (i - 1) * 0.25
+            d.add(circ(c + math.cos(a) * 106, c + math.sin(a) * 106, 7, P['mining'], sw=2))
+            d.emit.append(circ(c + math.cos(a) * 106, c + math.sin(a) * 106, 8, d.glow('#c98cff', .7), sw=0))
+        d.add(circ(c, c, 12, P['metal_d'], sw=2)); d.emit.append(circ(c, c, 4, '#ffd27a', sw=0))
+        window_dots(d, c, 50, 10, off=.3)
+    elif kind == 'forge':
+        # dökümhane: kalın gövde, iki baca, kızgın eriyik kanalı
+        body = plate_d(c - 70, c - 54, 140, 108, st, 20)
+        d.add(path(body, hullf, sw=3))
+        d.add(path(plate_d(c - 52, c - 36, 104, 72, st, 12), P['metal_d'], sw=2.2))
+        d.add(rect(c - 46, c - 8, 92, 16, '#3a1a10', rx=3, sw=2))
+        d.emit.append(rect(c - 44, c - 6, 88, 12, '#ff8a2a', rx=3, sw=0))
+        d.emit.append(f'<ellipse cx="{c}" cy="{c}" rx="60" ry="22" fill="{d.glow("#ff6a1a", .6)}"/>')
+        for x in (c - 40, c + 40):
+            for y in (c - 76, c + 76):
+                d.add(circ(x, y, 16, metf, sw=2.4)); d.add(circ(x, y, 9, '#1a1412', sw=1.6))
+                d.emit.append(circ(x, y, 7, '#ff9a3a', sw=0)); d.emit.append(circ(x, y, 16, d.glow('#ff7a2a', .6), sw=0))
+        for x in range(int(c - 66), int(c + 70), 22):
+            d.add(rect(x, c - 52, 10, 8, st.p1, sw=1.3)); d.add(rect(x, c + 44, 10, 8, st.p1, sw=1.3))
+        arm(d, c, 0, 70, 116, 8, metf); arm(d, c, math.pi, 70, 116, 8, metf)
+        for a in (0, math.pi):
+            d.add(circ(c + math.cos(a) * 114, c, 9, d.cel(st.p1, st.p1l, st.p1d), sw=2))
+            d.emit.append(circ(c + math.cos(a) * 114, c, 3, '#9fffb0', sw=0))
+    elif kind == 'farm':
+        # dönen tarım halkası: yeşil seralar
+        for i in range(4):
+            arm(d, c, i * math.tau / 4 + math.pi / 4, 30, 92, 6, metf)
+        ring_segments(d, c, 96, 28, 8, hullf)
+        for i in range(8):
+            a0 = i * math.tau / 8 + .2; a1 = (i + 1) * math.tau / 8 - .2
+            ro, ri = 104, 88
+            p = (f'M{f(c+math.cos(a0)*ro)},{f(c+math.sin(a0)*ro)} A{ro},{ro} 0 0 1 {f(c+math.cos(a1)*ro)},{f(c+math.sin(a1)*ro)} '
+                 f'L{f(c+math.cos(a1)*ri)},{f(c+math.sin(a1)*ri)} A{ri},{ri} 0 0 0 {f(c+math.cos(a0)*ri)},{f(c+math.sin(a0)*ri)} Z')
+            d.add(path(p, d.cel('#6f9a3a', '#9cc65a', '#4f7228'), sw=1.6))
+            d.emit.append(path(p, '#c8ff8a', sw=0, extra='opacity="0.25"'))
+        d.add(circ(c, c, 34, hullf, sw=3))
+        d.add(circ(c, c, 22, d.cel(P['window'], '#e2f6ff', P['window_d']), sw=2.2))
+        gloss(d, c - 14, c - 16, 14, 10)
+        d.emit.append(circ(c, c, 20, '#d8f6ff', sw=0, extra='opacity="0.35"'))
+        window_dots(d, c, 28, 10, col='#e8ffd0')
+    else:  # frontier
+        # küçük modüler karakol: çapraz modüller, anten, tek rıhtım
+        d.add(rect(c - 72, c + 57, 144, 6, P['metal_d'], sw=1.8))
+        mods = [(c - 22, c - 22, 44, 44), (c + 26, c - 14, 40, 28), (c - 66, c - 14, 40, 28), (c - 14, c - 66, 28, 40), (c - 14, c + 26, 28, 40)]
+        for (x, y, w, h) in mods[1:]:
+            d.add(path(plate_d(x, y, w, h, st, 8), hullf, sw=2.4))
+            d.add(rect(x + 4, y + h / 2 - 3, w - 8, 6, st.p1, sw=1.2))
+        d.add(path(plate_d(*mods[0], st, 10), d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=3))
+        d.add(circ(c, c, 10, P['accent'], sw=2))
+        arm(d, c, -math.pi / 4, 30, 100, 3, P['metal_d'])
+        d.add(circ(c + 72, c - 72, 10, P['metal_l'], sw=2)); d.add(circ(c + 72, c - 72, 3, INK, sw=0))
+        d.emit.append(circ(c + 72, c - 72, 3, '#ff5a4a', sw=0)); d.emit.append(circ(c + 72, c - 72, 9, d.glow('#ff5a4a', .7), sw=0))
+        # güneş panelleri
+        for k in (-1, 1):
+            x0 = c + k * 70
+            d.add(rect(x0 - 10 if k > 0 else x0 - 30, c + 50, 40, 22, d.cel(P['shield_d'], P['shield'], '#1f4a56'), sw=2))
+            d.add(line(x0 + (10 if k > 0 else -10), c + 50, x0 + (10 if k > 0 else -10), c + 72, INK, 1.2))
+        window_dots(d, c, 16, 6)
+    damage(d, zlib.crc32(kind.encode()) % 1000, [(c - 60, c - 60, 120, 120)], holes=1)
+    return d
+
+# ================================================================ GEZEGENLER (192 px, ışık +X yönünden)
+def planet(kind):
+    S = 192; d = Doc(S, S); c = S / 2; R = 88
+    pal = {
+        'rock':   ('#8a7f74', '#a99f92', '#5e554c', '#6e655b'),
+        'ice':    ('#bfe3ff', '#eaf7ff', '#7fa8c8', '#9fc8e6'),
+        'gas':    ('#d9a36a', '#f0c48c', '#a8723e', '#c48650'),
+        'ocean':  ('#3f7ec9', '#6aa6e6', '#244f86', '#5fae6a'),
+        'lava':   ('#4a2a22', '#6a3a2a', '#2a1612', '#ff6a2a'),
+        'desert': ('#d8b46a', '#ecd090', '#a8823e', '#c49a50'),
+    }[kind]
+    base, light, dark, det = pal
+    disk = f'<circle cx="{c}" cy="{c}" r="{R}"/>'
+    cid = d.clip(disk)
+    d.add(circ(c, c, R, base, sw=0))
+    rnd = random.Random(kind)
+    g = [f'<g clip-path="url(#{cid})">']
+    if kind == 'gas':
+        y = c - R
+        cols = [light, base, det, base, light, det, base, dark]
+        i = 0
+        while y < c + R:
+            h = rnd.uniform(10, 26)
+            wob = rnd.uniform(3, 7)
+            g.append(f'<path d="M0,{f(y)} Q{f(c/2)},{f(y-wob)} {c},{f(y)} T{S},{f(y)} L{S},{f(y+h)} Q{f(c*1.5)},{f(y+h+wob)} {c},{f(y+h)} T0,{f(y+h)} Z" fill="{cols[i%len(cols)]}"/>')
+            y += h; i += 1
+        g.append(f'<ellipse cx="{c-24}" cy="{c+26}" rx="18" ry="10" fill="{dark}" stroke="{INK}" stroke-width="1.5"/>')
+        g.append(f'<ellipse cx="{c-24}" cy="{c+26}" rx="10" ry="5" fill="{det}"/>')
+    elif kind in ('ocean',):
+        for _ in range(6):
+            x, y = rnd.uniform(c - R, c + R), rnd.uniform(c - R, c + R); r = rnd.uniform(14, 30)
+            blob = [(x + math.cos(a) * r * rnd.uniform(.6, 1.2), y + math.sin(a) * r * rnd.uniform(.6, 1.2)) for a in [k * math.tau / 9 for k in range(9)]]
+            g.append(poly(blob, det, sw=1.6))
+            g.append(poly([(px + 3, py + 3) for px, py in blob[:5]], '#3f8a4a', sw=0))
+        for _ in range(5):
+            y = rnd.uniform(c - R, c + R)
+            g.append(f'<path d="M{f(rnd.uniform(0,c))},{f(y)} q30,-8 60,0 t50,0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>')
+    elif kind == 'lava':
+        for _ in range(7):
+            x, y = rnd.uniform(c - R, c + R), rnd.uniform(c - R, c + R)
+            p = [(x, y)]
+            for k in range(4):
+                p.append((p[-1][0] + rnd.uniform(-26, 26), p[-1][1] + rnd.uniform(-26, 26)))
+            g.append(f'<polyline points="{pts(p)}" fill="none" stroke="#2a1612" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
+            g.append(f'<polyline points="{pts(p)}" fill="none" stroke="{det}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.emit.append(f'<polyline points="{pts(p)}" fill="none" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{cid})"/>')
+    else:
+        n = 9 if kind != 'ice' else 5
+        for _ in range(n):
+            x, y = rnd.uniform(c - R, c + R), rnd.uniform(c - R, c + R); r = rnd.uniform(5, 16)
+            if kind == 'ice':
+                g.append(f'<path d="M{f(x-r*2)},{f(y)} L{f(x+r*2)},{f(y+rnd.uniform(-8,8))}" stroke="{dark}" stroke-width="2" opacity="0.7"/>')
+            else:
+                g.append(circ(x, y, r, det, sw=1.5, extra='opacity="0.9"'))
+                g.append(circ(x + r * .25, y + r * .25, r * .6, dark, sw=0, extra='opacity="0.6"'))
+        if kind == 'ice':
+            g.append(f'<ellipse cx="{c}" cy="{c-R}" rx="{R*.8}" ry="26" fill="#ffffff"/>')
+            g.append(f'<ellipse cx="{c}" cy="{c+R}" rx="{R*.7}" ry="22" fill="#ffffff"/>')
+        if kind == 'desert':
+            for _ in range(4):
+                y = rnd.uniform(c - R * .7, c + R * .7)
+                g.append(f'<path d="M0,{f(y)} q40,-10 80,0 t80,0 t80,0" fill="none" stroke="{light}" stroke-width="4" opacity="0.8"/>')
+    # cel gölge: ışık sağdan (+X); sol yarı karanlık hilal
+    g.append(f'<path d="M{c},{c-R} A{R},{R} 0 0 0 {c},{c+R} A{R*0.62},{R} 0 0 1 {c},{c-R} Z" fill="{INK}" opacity="0.45"/>')
+    g.append(f'<path d="M{c+R*0.35},{c-R*0.94} A{R},{R} 0 0 1 {c+R*0.35},{c+R*0.94} A{R*0.88},{R} 0 0 0 {c+R*0.35},{c-R*0.94} Z" fill="{light}" opacity="0.55"/>')
+    g.append('</g>')
+    d.add(''.join(g))
+    d.add(circ(c, c, R, 'none', sw=3.5))
+    if kind in ('ocean', 'ice', 'gas'):
+        d.add(circ(c, c, R + 4, 'none', sw=4, stroke={'ocean': '#8fd0ff', 'ice': '#e8f8ff', 'gas': '#f6d8a8'}[kind], extra='opacity="0.45"'))
+    if kind == 'lava':
+        d.emit.append(circ(c, c, R + 6, d.glow('#ff5a1a', .25), sw=0))
+    return d
+
+# ================================================================ KAPI (320 px; dönen sahip renkli parçalar kodda)
+def gate():
+    S = 320; d = Doc(S, S); c = S / 2
+    metf = d.cel(P['metal'], P['metal_l'], P['metal_d'])
+    # dört direk
+    for i in range(4):
+        a = i * math.tau / 4 + math.pi / 4
+        ca, sa = math.cos(a), math.sin(a)
+        base = [(c + ca * 120 - sa * 16, c + sa * 120 + ca * 16), (c + ca * 156 - sa * 10, c + sa * 156 + ca * 10),
+                (c + ca * 156 + sa * 10, c + sa * 156 - ca * 10), (c + ca * 120 + sa * 16, c + sa * 120 - ca * 16)]
+        d.add(poly(base, metf, sw=2.5))
+        x, y = c + ca * 148, c + sa * 148
+        d.add(circ(x, y, 7, P['accent'], sw=2))
+        d.emit.append(circ(x, y, 4, '#fff2b0', sw=0)); d.emit.append(circ(x, y, 12, d.glow('#ffd27a', .7), sw=0))
+    # ana halka: kalın taş-metal, kadim oymalar
+    ring_segments(d, c, 122, 34, 16, d.cel('#7a7068', '#9a9088', '#544c45'), gap=0.05, sw=2.4)
+    for i in range(16):
+        a = (i + .5) * math.tau / 16
+        x, y = c + math.cos(a) * 122, c + math.sin(a) * 122
+        d.add(f'<path d="M{f(x-5)},{f(y)} L{f(x)},{f(y-5)} L{f(x+5)},{f(y)} L{f(x)},{f(y+5)} Z" fill="#3a332e" transform="rotate({f(math.degrees(a))} {f(x)} {f(y)})"/>')
+        d.emit.append(f'<path d="M{f(x-3)},{f(y)} L{f(x)},{f(y-3)} L{f(x+3)},{f(y)} L{f(x)},{f(y+3)} Z" fill="#8ff0ff" opacity="0.7" transform="rotate({f(math.degrees(a))} {f(x)} {f(y)})"/>')
+    d.add(circ(c, c, 104, 'none', sw=3))
+    d.add(circ(c, c, 140, 'none', sw=3))
+    return d
+
+# ================================================================ İKONLAR (96 px)
+def icon_frame(d, col, dark):
+    d.add(circ(48, 48, 42, d.cel(col, col, dark, hi=0.0, lo=0.62), sw=3.5))
+    d.add(circ(48, 48, 36, 'none', sw=1.5, stroke='#ffffff', extra='opacity="0.25"'))
+
+def icon(kind, name):
+    d = Doc(96, 96)
+    if kind == 'goods':
+        cols = {'iron_ore': ('#a0603a', '#6e3e22'), 'crystal': ('#8a62c8', '#5a3a8a'), 'food': ('#6f9a3a', '#4a6a22'), 'alloy': ('#5a87a8', '#355a75')}
+        icon_frame(d, *cols[name])
+        if name == 'iron_ore':
+            for (x, y, r) in [(40, 54, 18), (60, 44, 14), (54, 64, 11)]:
+                blob = [(x + math.cos(a) * r * (.8 + .25 * ((k * 7) % 3) / 2), y + math.sin(a) * r * (.8 + .25 * ((k * 5) % 3) / 2)) for k, a in enumerate([k * math.tau / 7 for k in range(7)])]
+                d.add(poly(blob, d.cel('#8a7f74', '#b0a496', '#5e554c'), sw=2.5))
+                d.add(circ(x - 3, y - 2, r * .28, '#c46a3a', sw=1.5)); d.add(circ(x + r * .35, y + 3, r * .18, '#c46a3a', sw=1.2))
+        elif name == 'crystal':
+            for (x, h, w, col) in [(36, 40, 14, '#b48cf0'), (50, 50, 16, '#d8b8ff'), (63, 34, 12, '#9a6ae0')]:
+                p = [(x, 72 - h), (x + w / 2, 72 - h + 10), (x + w / 2, 72), (x - w / 2, 72), (x - w / 2, 72 - h + 10)]
+                d.add(poly(p, d.cel(col, '#f0e0ff', '#6a3aa8', vertical=False, hi=.3, lo=.7), sw=2.4))
+                d.add(line(x, 72 - h + 2, x, 70, '#ffffff', 1.4, .6))
+            d.emit.append(circ(50, 48, 26, d.glow('#e3b8ff', .5), sw=0))
+        elif name == 'food':
+            d.add(rect(26, 40, 44, 32, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), rx=3, sw=2.5))
+            d.add(line(26, 52, 70, 52, P['cargo_d'], 2))
+            d.add(path('M48,40 C40,26 30,24 26,26 C30,36 40,40 48,40 Z', '#9cc65a', sw=2.2))
+            d.add(path('M48,40 C54,24 64,20 70,22 C66,34 56,40 48,40 Z', '#7ab040', sw=2.2))
+            d.add(rect(34, 58, 28, 8, P['cream'], rx=2, sw=1.6))
+        else:  # alloy
+            for (x, y) in [(28, 56), (50, 56), (39, 40)]:
+                p = [(x, y), (x + 20, y), (x + 17, y - 12), (x + 3, y - 12)]
+                d.add(poly([(px, py + 8) for px, py in p], d.cel('#b8c4cc', '#e6eef2', '#7a8a96'), sw=2.4))
+            d.add(line(34, 36, 54, 36, '#ffffff', 1.6, .7))
+    elif kind == 'station':
+        cols = {'mining': '#8a62c8', 'forge': '#d9583a', 'farm': '#6f9a3a', 'trade': '#e0a23a', 'frontier': '#7a8a96', 'outpost': '#e0a23a'}
+        col = cols[name]
+        icon_frame(d, '#3a3430', '#241f1c')
+        d.add(circ(48, 48, 22, 'none', sw=7, stroke=INK)); d.add(circ(48, 48, 22, 'none', sw=4, stroke=P['metal_l']))
+        d.add(circ(48, 48, 11, col, sw=2.4))
+        sym = {
+            'mining': '<path d="M40,56 L56,40 M50,36 L60,46" stroke="#1e1a17" stroke-width="4" stroke-linecap="round"/>',
+            'forge': '<path d="M42,54 C40,46 48,44 48,38 C52,44 56,46 54,54 Z" fill="#ffd27a" stroke="#1e1a17" stroke-width="2"/>',
+            'farm': '<path d="M48,56 C42,50 42,42 48,38 C54,42 54,50 48,56 Z" fill="#c8ff8a" stroke="#1e1a17" stroke-width="2"/>',
+            'trade': '<path d="M41,44 H55 M51,40 L55,44 L51,48 M55,52 H41 M45,48 L41,52 L45,56" fill="none" stroke="#1e1a17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+            'frontier': '<path d="M44,56 V38 L56,42 L44,46" fill="#efe6d2" stroke="#1e1a17" stroke-width="2.2" stroke-linejoin="round"/>',
+        }.get(name, '')
+        for i in range(4):
+            a = i * math.tau / 4 + math.pi / 4
+            d.add(circ(48 + math.cos(a) * 30, 48 + math.sin(a) * 30, 5, col, sw=2))
+        d.add(sym)
+    elif kind == 'planet':
+        pc = {'rock': '#8a7f74', 'ice': '#bfe3ff', 'gas': '#d9a36a', 'ocean': '#3f7ec9', 'lava': '#d9583a', 'desert': '#d8b46a'}[name]
+        d.add(circ(48, 48, 34, d.cel(pc, '#ffffff', INK, vertical=False, hi=0.0, lo=0.62), sw=0))
+        d.add(circ(48, 48, 34, pc, sw=0, extra='opacity="0.75"'))
+        d.add(f'<path d="M48,14 A34,34 0 0 0 48,82 A20,34 0 0 1 48,14 Z" fill="{INK}" opacity="0.4"/>')
+        if name == 'gas':
+            d.add(f'<ellipse cx="48" cy="48" rx="46" ry="12" fill="none" stroke="#f6d8a8" stroke-width="4" transform="rotate(-20 48 48)"/>')
+        d.add(circ(48, 48, 34, 'none', sw=3.5))
+    elif kind == 'ui':
+        d.add(rect(6, 6, 84, 84, d.cel('#3a3430', '#4a433e', '#2a2522'), rx=18, sw=3.5))
+        Y, Ld = P['accent'], '#efe6d2'
+        if name == 'credits':
+            d.add(circ(48, 48, 26, d.cel(Y, '#fff0b0', '#c09a3a'), sw=3)); d.add(circ(48, 48, 19, 'none', sw=1.8, stroke='#8a6a22'))
+            d.add(poly([(48, 32), (52, 44), (64, 48), (52, 52), (48, 64), (44, 52), (32, 48), (44, 44)], '#8a6a22', sw=2.2))
+        elif name == 'cargo':
+            d.add(rect(24, 32, 48, 36, d.cel(P['cargo'], P['cargo_l'], P['cargo_d']), rx=3, sw=3))
+            d.add(line(24, 44, 72, 44, INK, 2)); d.add(rect(42, 40, 12, 8, Ld, sw=2))
+        elif name == 'shield':
+            d.add(path('M48,20 L72,28 C72,50 64,66 48,76 C32,66 24,50 24,28 Z', d.cel(P['shield'], '#7fd0e0', P['shield_d']), sw=3))
+            d.add(path('M48,30 L62,35 C62,50 57,60 48,66 Z', P['shield_glow'], sw=0, extra='opacity="0.7"'))
+        elif name == 'hull':
+            d.add(path(plate_d(22, 26, 52, 44, MAVI, 10), d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
+            rivets(d, [(30, 34), (66, 34), (30, 62), (66, 62)], r=2.2)
+            d.add(line(36, 48, 60, 48, P['panel'], 3))
+        elif name == 'power':
+            d.add(poly([(54, 18), (30, 52), (46, 52), (40, 78), (66, 42), (50, 42)], Y, sw=3))
+        elif name == 'map':
+            d.add(poly([(20, 28), (38, 22), (58, 28), (76, 22), (76, 70), (58, 76), (38, 70), (20, 76)], Ld, sw=3))
+            d.add(line(38, 22, 38, 70, INK, 2)); d.add(line(58, 28, 58, 76, INK, 2))
+            d.add('<path d="M28,62 L44,44 L54,52 L68,34" fill="none" stroke="#b5473a" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>')
+        elif name == 'workshop':
+            d.add(circ(56, 52, 16, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=3))
+            for a in range(0, 360, 45):
+                x, y = 56 + math.cos(math.radians(a)) * 19, 52 + math.sin(math.radians(a)) * 19
+                d.add(circ(x, y, 4, P['metal_l'], sw=2))
+            d.add(circ(56, 52, 6, '#3a3430', sw=2))
+            d.add(path('M24,72 L46,50 C42,42 46,30 56,28 L50,36 L54,42 L62,40 C62,50 52,56 46,54 L30,76 Z', P['accent'], sw=2.6))
+        elif name == 'trade':
+            d.add('<path d="M24,38 H66 M58,30 L68,38 L58,46" fill="none" stroke="#1e1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add('<path d="M24,38 H66 M58,30 L68,38 L58,46" fill="none" stroke="#f2d16b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add('<path d="M72,60 H30 M38,52 L28,60 L38,68" fill="none" stroke="#1e1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add('<path d="M72,60 H30 M38,52 L28,60 L38,68" fill="none" stroke="#9fd8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+        elif name == 'jump':
+            d.add(circ(48, 48, 24, 'none', sw=11, stroke=INK)); d.add(circ(48, 48, 24, 'none', sw=7, stroke=P['metal_l']))
+            for i in range(6):
+                a = i * math.tau / 6
+                d.add(circ(48 + math.cos(a) * 24, 48 + math.sin(a) * 24, 3, '#8ff0ff', sw=1.4))
+            d.add(circ(48, 48, 15, '#8ff0ff', sw=0, extra='opacity="0.35"'))
+            d.add(poly([(40, 40), (58, 48), (40, 56), (44, 48)], Ld, sw=2.4))
+        elif name == 'danger':
+            d.add(poly([(48, 18), (78, 72), (18, 72)], P['weapon'], sw=3.4))
+            d.add(rect(45, 36, 6, 20, Ld, rx=2, sw=1.8)); d.add(circ(48, 63, 3.5, Ld, sw=1.8))
+    return d
+
+ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy')] + \
+        [('station', s) for s in ('mining', 'forge', 'farm', 'trade', 'frontier')] + \
+        [('planet', p) for p in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert')] + \
+        [('ui', u) for u in ('credits', 'cargo', 'shield', 'hull', 'power', 'map', 'workshop', 'trade', 'jump', 'danger')]
+
+# ================================================================ yazma
+def write(rel, doc):
+    key = rel[:-4] if rel.endswith('.svg') else rel
+    if key in KORU:
+        print('  korundu:', rel); return
+    p = os.path.join(ROOT, 'art', 'source', rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(doc.render())
+
+def main():
+    default = 'kehribar'
+    if '--default' in sys.argv:
+        default = sys.argv[sys.argv.index('--default') + 1]
+    n = 0
+    for key, st in STYLES.items():
+        base = '' if key == default else f'variants/{key}/'
+        for hid, fn in HULLS.items():
+            write(f'{base}hulls/{hid}.svg', fn(st)); n += 1
+        for pid, fn in PARTS.items():
+            write(f'{base}parts/{pid}.svg', fn(st)); n += 1
+    for k in ('trade', 'mining', 'forge', 'farm', 'frontier'):
+        write(f'stations/station_{k}.svg', station(k)); n += 1
+    for k in ('rock', 'ice', 'gas', 'ocean', 'lava', 'desert'):
+        write(f'planets/planet_{k}.svg', planet(k)); n += 1
+    write('gates/gate_ring.svg', gate()); n += 1
+    for kind, name in ICONS:
+        write(f'icons/{kind}_{name}.svg', icon(kind, name)); n += 1
+    print(f'{n} SVG yazıldı (varsayılan şekil dili: {default}).')
+
+if __name__ == '__main__':
+    main()

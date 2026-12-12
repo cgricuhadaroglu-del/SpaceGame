@@ -135,8 +135,12 @@ public partial class TradePanel : CanvasLayer
         {
             var m = _station.Entry(g);
             string good = g;
-            var row = new Label { Text = Tr("GOOD_" + g.ToUpperInvariant()) };
-            row.AddThemeColorOverride("font_color", Color.FromString(_sim.Good(g).Color, Paper.Ink).Darkened(0.5f));
+            var row = new HBoxContainer();
+            if (ShipArt.Icon("goods_" + g) is { } icon)
+                row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            var name = new Label { Text = Tr("GOOD_" + g.ToUpperInvariant()) };
+            name.AddThemeColorOverride("font_color", Color.FromString(_sim.Good(g).Color, Paper.Ink).Darkened(0.5f));
+            row.AddChild(name);
             _goods.AddChild(row);
             _goods.AddChild(new Label { Text = $"{ship.CargoOf(g):0.#}" });
             _goods.AddChild(new Label { Text = m is null ? "—" : $"{m.Stock:0}" });
