@@ -234,9 +234,16 @@ public static class GalaxyGenerator
                 .OrderByDescending(i => dists.Min(d => d[i])).ThenBy(i => i).First();
             pd = Bfs(adj, core);
         }
+        // korsan bölgesi: çekirdek + komşuları
         for (int i = 0; i < n; i++)
+            if (pd is not null && pd[i] <= 1 && !capitals.Contains(i)) owners[i] = pirate!.Id;
+        // cumhuriyetler: yakından uzağa, her biri en çok kota kadar sistem alır; eşit uzaklık sınır olur
+        int quota = Math.Max(2, (int)MathF.Round(n * 0.3f));
+        var counts = new int[capitals.Count];
+        var order = Enumerable.Range(0, n).Where(i => owners[i] is null)
+            .OrderBy(i => dists.Min(d => d[i])).ThenBy(i => i);
+        foreach (int i in order)
         {
-            if (pd is not null && pd[i] <= 1 && !capitals.Contains(i)) { owners[i] = pirate!.Id; continue; }
             int bestR = -1, bestD = int.MaxValue;
             bool tie = false;
             for (int r = 0; r < capitals.Count; r++)
@@ -245,7 +252,9 @@ public static class GalaxyGenerator
                 if (d < bestD) { bestD = d; bestR = r; tie = false; }
                 else if (d == bestD) tie = true;
             }
-            owners[i] = bestD <= reach && !tie ? republics[bestR].Id : null;
+            if (bestD > reach || tie || counts[bestR] >= quota) continue;
+            owners[i] = republics[bestR].Id;
+            counts[bestR]++;
         }
         return owners;
     }
@@ -257,9 +266,10 @@ public static class GalaxyGenerator
         int count = kind switch { FactionKind.Republic => rng.Next(1, 4), FactionKind.Pirate => 0, _ => rng.Next(0, 3) };
         var allowed = def.Archetypes.Where(a => a.Owners.Contains(kind)).ToList();
         if (allowed.Count == 0) return;
-        for (int k = 0; k < count; k++)
+        for (int k = 0; k < count && allowed.Count > 0; k++)
         {
             var arch = Pick(rng, allowed, a => a.Weight)!;
+            allowed.Remove(arch); // aynı sistemde iki aynı tür istasyon olmasın
             if (!TryPlace(rng, sys, 70, 190, p =>
                     sys.Stations.All(s => Vector2.Distance(s.Position, p) > 70) &&
                     sys.Gates.All(g => Vector2.Distance(g.Position, p) > 60), out var pos))
