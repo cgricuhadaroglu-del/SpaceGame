@@ -84,7 +84,7 @@ public class GalaxyTests
             Assert.Equal(Eco.Stations.Select(s => s.Id), start.Stations.Select(s => s.Id));
             Assert.Contains(g.Systems, s => g.Faction(s.Owner).Kind == FactionKind.Pirate);
             Assert.All(g.Systems.Where(s => g.Faction(s.Owner).Kind == FactionKind.Pirate), s => Assert.Empty(s.Stations));
-            Assert.Equal(2, g.Systems.Select(s => s.Owner).Where(o => g.Faction(o).Kind == FactionKind.Republic).Distinct().Count());
+            Assert.Equal(4, g.Systems.Select(s => s.Owner).Where(o => g.Faction(o).Kind == FactionKind.Republic).Distinct().Count()); // 2 büyük + 2 küçük güç
 
             var stationIds = g.Systems.SelectMany(s => s.Stations).Select(s => s.Id).ToList();
             Assert.Equal(stationIds.Count, stationIds.Distinct().Count());

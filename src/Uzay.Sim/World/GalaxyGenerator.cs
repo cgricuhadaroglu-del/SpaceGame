@@ -206,14 +206,15 @@ public static class GalaxyGenerator
     }
 
     /// <summary>
-    /// İki (ya da daha çok) cumhuriyet başkenti birbirinden uzağa, korsan çekirdeği ikisinden de uzağa.
+    /// İki (ya da daha çok) cumhuriyet başkenti (küçük güçler dahil, onların kotası küçük) birbirinden uzağa, korsan çekirdeği ikisinden de uzağa.
     /// Cumhuriyet başkentine yakın sistemler onundur; ortada kalanlar sahipsiz sınır.
     /// </summary>
     private static string?[] AssignOwners(GalaxyDef def, List<int>[] adj, Random rng, out int startSystem)
     {
         int n = adj.Length;
         var owners = new string?[n];
-        var republics = def.Factions.Where(f => f.Kind == FactionKind.Republic).ToList();
+        var republics = def.Factions.Where(f => f.Kind == FactionKind.Republic && !f.Minor).ToList();
+        var minors = def.Factions.Where(f => f.Kind == FactionKind.Republic && f.Minor).ToList();
         var pirate = def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate);
         startSystem = rng.Next(n);
         if (republics.Count == 0) return owners;
@@ -240,6 +241,7 @@ public static class GalaxyGenerator
             if (pd is not null && pd[i] <= 1 && !capitals.Contains(i)) owners[i] = pirate!.Id;
         // cumhuriyetler: yakından uzağa, her biri en çok kota kadar sistem alır; eşit uzaklık sınır olur
         int quota = Math.Max(2, (int)MathF.Round(n * 0.3f));
+        int minorQuota = Math.Max(1, (int)MathF.Round(n * 0.08f));
         var counts = new int[capitals.Count];
         var order = Enumerable.Range(0, n).Where(i => owners[i] is null)
             .OrderBy(i => dists.Min(d => d[i])).ThenBy(i => i);
@@ -256,6 +258,22 @@ public static class GalaxyGenerator
             if (bestD > reach || tie || counts[bestR] >= quota) continue;
             owners[i] = republics[bestR].Id;
             counts[bestR]++;
+        }
+        // küçük güçler: büyüklerden sonra, sahipsiz sınırda; başkent büyük başkentlere en uzak sahipsiz sistem
+        foreach (var m in minors)
+        {
+            var free = Enumerable.Range(0, n).Where(i => owners[i] is null).ToList();
+            if (free.Count == 0) break;
+            int cap = free.OrderByDescending(i => dists.Min(d => d[i])).ThenBy(i => i).First();
+            var md = Bfs(adj, cap);
+            int got = 0;
+            foreach (int i in free.OrderBy(i => md[i]).ThenBy(i => i))
+            {
+                if (got >= minorQuota || md[i] > 1) break;
+                owners[i] = m.Id;
+                got++;
+            }
+            dists.Add(md); // sonraki küçük güç bundan da uzak dursun
         }
         return owners;
     }

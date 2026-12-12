@@ -54,6 +54,8 @@ public sealed record FactionDef
     public FactionKind Kind { get; init; }
     /// <summary>Bu tarafın gemilerinin şekil dili (art/source/variants/&lt;stil&gt;), boş = varsayılan çizim.</summary>
     public string ArtStyle { get; init; } = "";
+    /// <summary>Küçük güç (GDD MVP: 2 büyük + 2 küçük güç): cumhuriyet kurallarıyla işler ama az sistem alır.</summary>
+    public bool Minor { get; init; }
 }
 
 /// <summary>Üretilen istasyonların şablonu: pazar ve satılan parçalar (stok ±%30 oynar).</summary>

@@ -228,6 +228,7 @@ public partial class Main : Node2D
             _sim.Clock.Paused = true;
             _title.Open(_sim);
         }
+        if (OS.GetCmdlineUserArgs().Contains("--map-demo")) OpenMap(); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
         {

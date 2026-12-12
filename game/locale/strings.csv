@@ -495,3 +495,7 @@ TITLE_NEW,New game,Yeni oyun
 TITLE_SETTINGS,Settings,Ayarlar
 TITLE_QUIT,Quit,Çıkış
 TITLE_LAST_SHIP,"Last ship: {0} · {1} system · {2:0} ¢","Son gemin: {0} · {1} sistemi · {2:0} ¢"
+FACTION_MINOR_LEAGUE,Free Port League,Serbest Liman Birliği
+FACTION_MINOR_GUILD,Deep Mining Guild,Derin Maden Loncası
+CODEX_FACTION_MINOR_LEAGUE_TEXT,"A handful of free ports that trade with everyone. They lean toward the Azure Union and dislike Amber tariffs. Helping them costs a little standing in Amber space.","Herkesle ticaret yapan birkaç serbest liman. Mavi Birlik'e yakın durur, Kehribar gümrüğünü sevmez. Onlara yardım, Kehribar tarafında itibarını biraz düşürür."
+CODEX_FACTION_MINOR_GUILD_TEXT,"Miners who hold a few rich systems. They sell ore to the Amber Republic and stay cool toward the Free Ports.","Birkaç zengin sistemi elinde tutan madenciler. Cevheri Kehribar Cumhuriyeti'ne satar, Serbest Limanlar'a soğuk durur."

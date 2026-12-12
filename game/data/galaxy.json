@@ -91,6 +91,22 @@
       "artStyle": "kehribar"
     },
     {
+      "id": "minor_league",
+      "nameKey": "FACTION_MINOR_LEAGUE",
+      "color": "#3aa88a",
+      "kind": "Republic",
+      "artStyle": "mavi",
+      "minor": true
+    },
+    {
+      "id": "minor_guild",
+      "nameKey": "FACTION_MINOR_GUILD",
+      "color": "#9a6ae0",
+      "kind": "Republic",
+      "artStyle": "kehribar",
+      "minor": true
+    },
+    {
       "id": "pirates",
       "nameKey": "FACTION_PIRATES",
       "color": "#c0392b",
@@ -714,6 +730,31 @@
       "a": "republic_a",
       "b": "republic_b",
       "value": -40
+    },
+    {
+      "a": "minor_league",
+      "b": "republic_a",
+      "value": 30
+    },
+    {
+      "a": "minor_league",
+      "b": "republic_b",
+      "value": -20
+    },
+    {
+      "a": "minor_guild",
+      "b": "republic_b",
+      "value": 25
+    },
+    {
+      "a": "minor_guild",
+      "b": "republic_a",
+      "value": 0
+    },
+    {
+      "a": "minor_league",
+      "b": "minor_guild",
+      "value": -10
     }
   ]
 }
