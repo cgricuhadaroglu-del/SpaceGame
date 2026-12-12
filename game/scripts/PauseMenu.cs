@@ -5,7 +5,7 @@ using Godot;
 namespace Uzay.Game;
 
 /// <summary>Yeni oyun seçenekleri (karar 354): seed + galaksi boyutu + yıldız yoğunluğu.</summary>
-public sealed record NewGameOptions(int Seed, int SystemCount, float Density);
+public sealed record NewGameOptions(int Seed, int SystemCount, float Density, Uzay.Sim.World.DifficultyData? Difficulty = null, string? Scenario = null);
 
 /// <summary>Esc menüsü: devam, kaydet, yükle, yeni oyun, ayarlar, çık. Kâğıt panel (karar 423).</summary>
 public partial class PauseMenu : CanvasLayer
@@ -33,7 +33,11 @@ public partial class PauseMenu : CanvasLayer
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
     public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
     private LineEdit _seed = null!;
-    private OptionButton _size = null!, _density = null!;
+    private OptionButton _size = null!, _density = null!, _difficulty = null!, _scenario = null!;
+    private Label _scenarioText = null!;
+    private string[] _scenarioIds = System.Array.Empty<string>();
+    private GridContainer _customDiff = null!;
+    private readonly SpinBox[] _diffSpins = new SpinBox[5];
     public event Action? QuitRequested;
 
     public bool IsOpen => _panel.Visible;
@@ -44,7 +48,7 @@ public partial class PauseMenu : CanvasLayer
         _panel = new PanelContainer
         {
             AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
-            OffsetLeft = -240, OffsetRight = 240, OffsetTop = -300, OffsetBottom = 300,
+            OffsetLeft = -260, OffsetRight = 260, OffsetTop = -340, OffsetBottom = 340,
             Visible = false,
         };
         Paper.Apply(_panel);
@@ -174,6 +178,36 @@ public partial class PauseMenu : CanvasLayer
         for (int i = 0; i < Densities.Length; i++) _density.AddItem(Tr("NEW_DENSITY_" + i));
         _density.Select(1);
         _newGame.AddChild(_density);
+        // başlangıç senaryosu (karar 339)
+        _newGame.AddChild(new Label { Text = Tr("NEW_SCENARIO") });
+        _scenario = new OptionButton();
+        _scenarioIds = (Session.Data ??= GameData.Load()).Economy.Scenarios.Select(s => s.Id).ToArray();
+        foreach (var id in _scenarioIds) _scenario.AddItem(Tr("SCENARIO_" + id.ToUpperInvariant()));
+        _newGame.AddChild(_scenario);
+        _scenarioText = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f), CustomMinimumSize = new Vector2(0, 44) };
+        _newGame.AddChild(_scenarioText);
+        void ShowScenario(long i) => _scenarioText.Text = i >= 0 && i < _scenarioIds.Length ? Tr("SCENARIO_" + _scenarioIds[i].ToUpperInvariant() + "_TEXT") : "";
+        _scenario.ItemSelected += ShowScenario;
+        if (_scenarioIds.Length > 0) { _scenario.Select(0); ShowScenario(0); }
+        // zorluk (karar 393): hazır + özel çarpanlar
+        _newGame.AddChild(new Label { Text = Tr("NEW_DIFFICULTY") });
+        _difficulty = new OptionButton();
+        foreach (var (key, _) in Uzay.Sim.World.Difficulty.Presets) _difficulty.AddItem(Tr(key));
+        _difficulty.AddItem(Tr("DIFF_CUSTOM"));
+        _difficulty.Select(1);
+        _newGame.AddChild(_difficulty);
+        _customDiff = new GridContainer { Columns = 2, Visible = false };
+        string[] keys = { "DIFF_ENEMY_DAMAGE", "DIFF_PIRATES", "DIFF_INCOME", "DIFF_REBUILD", "DIFF_START_CREDITS" };
+        var n = Uzay.Sim.World.Difficulty.Normal;
+        float[] vals = { n.EnemyDamage, n.PirateFrequency, n.Income, n.RebuildShare, n.StartCredits };
+        for (int i = 0; i < 5; i++)
+        {
+            _customDiff.AddChild(new Label { Text = Tr(keys[i]), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            _diffSpins[i] = new SpinBox { MinValue = i == 3 ? 0 : 0.25, MaxValue = i == 4 ? 10 : 3, Step = 0.05, Value = vals[i], CustomMinimumSize = new Vector2(110, 0) };
+            _customDiff.AddChild(_diffSpins[i]);
+        }
+        _newGame.AddChild(_customDiff);
+        _difficulty.ItemSelected += idx => _customDiff.Visible = idx == Uzay.Sim.World.Difficulty.Presets.Length;
         _newGame.AddChild(new Label { Text = Tr("NEW_WARNING"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
         _newGame.AddChild(Paper.Button(Tr("NEW_START"), StartNew));
         _newGame.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
@@ -243,7 +277,11 @@ public partial class PauseMenu : CanvasLayer
         int seed = t.Length == 0 ? Main.RandomSeed()
             : int.TryParse(t, out var n) ? n
             : t.Aggregate(17, (h, ch) => unchecked(h * 31 + ch)) & int.MaxValue;
-        NewGameRequested?.Invoke(new NewGameOptions(seed, Sizes[_size.Selected], Densities[_density.Selected]));
+        var diff = _difficulty.Selected < Uzay.Sim.World.Difficulty.Presets.Length
+            ? Uzay.Sim.World.Difficulty.Presets[_difficulty.Selected].Data
+            : new Uzay.Sim.World.DifficultyData((float)_diffSpins[0].Value, (float)_diffSpins[1].Value, (float)_diffSpins[2].Value, (float)_diffSpins[3].Value, (float)_diffSpins[4].Value);
+        string? scen = _scenario.Selected >= 0 && _scenario.Selected < _scenarioIds.Length ? _scenarioIds[_scenario.Selected] : null;
+        NewGameRequested?.Invoke(new NewGameOptions(seed, Sizes[_size.Selected], Densities[_density.Selected], diff, scen));
     }
 
     private void Show(Control panel)

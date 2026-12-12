@@ -227,6 +227,12 @@
   "seed": 1234,
   "eventIntervalMin": 240,
   "eventIntervalMax": 420,
+  "scenarios": [
+    { "id": "pilot", "ship": "light_scout", "credits": 1, "tutorial": true },
+    { "id": "trader", "ship": "heavy_hauler", "credits": 2.5, "cargo": { "food": 10 }, "reputation": 10, "crew": 6, "contract": "delivery" },
+    { "id": "miner", "ship": "mining_barge", "credits": 0.5, "crew": 6 },
+    { "id": "mercenary", "ship": "patrol_corvette", "credits": 0.75, "reputation": 20, "crew": 8, "contract": "hunt" }
+  ],
   "events": [
     {
       "id": "shortage",

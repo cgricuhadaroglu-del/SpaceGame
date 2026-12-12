@@ -51,6 +51,10 @@ public sealed class Simulation
     public int? RouteTarget { get; set; }
     /// <summary>Oyuncu gemisinin adı, boyası, amblemi (World.Livery).</summary>
     public World.LiveryData Livery { get; set; } = World.Livery.Default;
+    /// <summary>Zorluk çarpanları (World.Difficulty). Yeni oyunda seçilir, kayıtta.</summary>
+    public World.DifficultyData Difficulty { get; set; } = World.Difficulty.Normal;
+    /// <summary>Başlangıç senaryosu (World.Scenarios).</summary>
+    public string ScenarioId { get; set; } = "";
     public bool RouteArrived { get; set; }
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
@@ -209,7 +213,7 @@ public sealed class Simulation
         _prewarmTraffic = true;
     }
 
-    private float PirateInterval => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval;
+    private float PirateInterval => (Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval) / MathF.Max(Difficulty.PirateFrequency, 0.05f);
     private int MaxPirates => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
 
     // ------------------------------------------------------------------ kapılar (karar 28, 336)
@@ -481,7 +485,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Pirate)
             {
                 PiratesKilled++;
-                Credits += Economy.PirateBounty;
+                Credits += Economy.PirateBounty * Difficulty.Income;
                 World.Reputation.OnPirateKilled(this);
                 World.Contracts.OnPirateKilled(this);
             }

@@ -618,3 +618,22 @@ LIVERY_PAINT,Paint,Boya
 LIVERY_EMBLEM,Emblem,Amblem
 LIVERY_NONE,None,Yok
 LIVERY_HELP,"Free at any station. The name shows under your ship, the paint tints the hull and your ring.","Her istasyonda ücretsiz. Ad geminin altında görünür, boya gövdeyi ve halkanı renklendirir."
+NEW_DIFFICULTY,Difficulty,Zorluk
+DIFF_EASY,Easy,Kolay
+DIFF_NORMAL,Normal,Normal
+DIFF_HARD,Hard,Zor
+DIFF_CUSTOM,Custom,Özel
+DIFF_ENEMY_DAMAGE,Enemy damage ×,Düşman hasarı ×
+DIFF_PIRATES,Pirate frequency ×,Korsan sıklığı ×
+DIFF_INCOME,Income ×,Gelir ×
+DIFF_REBUILD,Rebuild cost (share of price),Yeniden yapım (fiyat payı)
+DIFF_START_CREDITS,Starting credits ×,Başlangıç kredisi ×
+NEW_SCENARIO,Start,Başlangıç
+SCENARIO_PILOT,Young pilot,Genç pilot
+SCENARIO_PILOT_TEXT,"A light scout, a few credits and a guided first mission. The usual way in.","Hafif kaşif, biraz kredi ve rehberli ilk görev. Alışılmış giriş."
+SCENARIO_TRADER,Trader,Tüccar
+SCENARIO_TRADER_TEXT,"A heavy hauler with food in the hold, more credits and a delivery already signed. Slow and weakly armed.","Ambarında yiyecek olan ağır yük gemisi, daha çok kredi ve imzalanmış bir teslimat. Yavaş ve az silahlı."
+SCENARIO_MINER,Miner,Madenci
+SCENARIO_MINER_TEXT,"A mining barge and very little money. The rocks pay; pirates know it too.","Maden gemisi ve çok az para. Kayalar kazandırır; korsanlar da bunu bilir."
+SCENARIO_MERCENARY,Mercenary,Paralı asker
+SCENARIO_MERCENARY_TEXT,"A patrol corvette, a larger crew, standing with the local republic and a pirate hunt to start with.","Devriye korveti, kalabalık tayfa, yerel cumhuriyette itibar ve başlangıçta bir korsan avı."

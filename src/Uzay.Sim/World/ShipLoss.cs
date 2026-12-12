@@ -19,7 +19,7 @@ public static class ShipLoss
     public const float RebuildShare = 0.5f;
     public const float CrewLossShare = 0.25f;
 
-    public static float RebuildCost(ShipDesign d) => MathF.Round(Fleet.Price(d) * RebuildShare);
+    public static float RebuildCost(ShipDesign d, float share = RebuildShare) => MathF.Round(Fleet.Price(d) * share);
 
     public static bool IsBasic(Simulation sim, ShipDesign d) =>
         sim.BasicDesign is null || d.Blueprint.Id == sim.BasicDesign.Blueprint.Id;
@@ -69,7 +69,7 @@ public static class ShipLoss
     public static (ShipDesign Design, bool Rebuilt, float Cost) Replacement(Simulation sim, ShipDesign? lost)
     {
         if (lost is null || IsBasic(sim, lost)) return (sim.BasicDesign ?? lost!, false, 0);
-        float cost = RebuildCost(lost);
+        float cost = RebuildCost(lost, sim.Difficulty.RebuildShare);
         if (sim.Credits >= cost) { sim.Credits -= cost; return (lost, true, cost); }
         return (sim.BasicDesign!, false, 0);
     }

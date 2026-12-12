@@ -47,7 +47,7 @@ public static class Prize
     private static void CountAsKill(Simulation sim)
     {
         sim.PiratesKilled++;
-        sim.Credits += sim.Economy.PirateBounty;
+        sim.Credits += sim.Economy.PirateBounty * sim.Difficulty.Income;
         Reputation.OnPirateKilled(sim);
         Contracts.OnPirateKilled(sim);
     }

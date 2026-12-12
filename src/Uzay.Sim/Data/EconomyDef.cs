@@ -54,6 +54,8 @@ public sealed record EconomyDef
     public float EventIntervalMin { get; init; } = 240;
     public float EventIntervalMax { get; init; } = 420;
     public List<EventDef> Events { get; init; } = new();
+    /// <summary>Başlangıç senaryoları (karar 339).</summary>
+    public List<ScenarioDef> Scenarios { get; init; } = new();
 }
 
 /// <summary>Olay kartı. Kind kodda tanımlı etkiyi seçer; Amount etkinin büyüklüğü (türe göre).</summary>
@@ -122,3 +124,19 @@ public sealed record AsteroidFieldDef
 }
 
 public sealed record FieldGoodDef(string Good, float Weight);
+
+/// <summary>Başlangıç senaryosu: gemi, kredi çarpanı, ambar, itibar, mürettebat, ilk sözleşme türü.</summary>
+public sealed record ScenarioDef
+{
+    public string Id { get; init; } = "";
+    public string Ship { get; init; } = "";
+    public float Credits { get; init; } = 1f;
+    public Dictionary<string, float> Cargo { get; init; } = new();
+    /// <summary>Başlangıç sisteminin sahibi cumhuriyete itibar.</summary>
+    public float Reputation { get; init; }
+    public int Crew { get; init; } = -1;
+    /// <summary>"hunt", "delivery" ya da boş: başlangıç istasyonundan kabul edilen ilk sözleşme.</summary>
+    public string Contract { get; init; } = "";
+    /// <summary>Senaryoda rehber görev açılsın mı (ilk oyun senaryosu).</summary>
+    public bool Tutorial { get; init; }
+}

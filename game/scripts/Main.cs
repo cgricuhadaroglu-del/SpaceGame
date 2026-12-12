@@ -362,9 +362,14 @@ public partial class Main : Node2D
             GD.PushError("[Uzay] economy.json: başlangıç gemisi ya da istasyonu bulunamadı.");
             return;
         }
+        Uzay.Sim.World.Difficulty.Apply(sim, opt?.Difficulty ?? Uzay.Sim.World.Difficulty.Normal);
         sim.PlayerShipId = sim.Spawn(sim.BasicDesign, st.Position).Id;
-        // rehberli açılış (karar 400): her yeni oyunda; bulut otomatik pilotunda yalnız istenirse
-        if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tutorial-demo")) Uzay.Sim.World.Tutorial.Start(sim);
+        // başlangıç senaryosu (karar 339); ilk açılışta "genç pilot"
+        sim.Update(1.0 / 60); // kenetlenme durumu otursun (senaryo sözleşmesi için)
+        var scen = Uzay.Sim.World.Scenarios.Find(sim, opt?.Scenario ?? OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--scenario="))?["--scenario=".Length..]);
+        if (scen is not null) Uzay.Sim.World.Scenarios.Apply(sim, scen, Design(scen.Ship));
+        // rehberli açılış (karar 400): senaryo isterse; bulut otomatik pilotunda yalnız istenirse
+        if ((scen?.Tutorial ?? true) && (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tutorial-demo"))) Uzay.Sim.World.Tutorial.Start(sim);
         Session.Sim = _sim = sim;
         ResetViews();
     }

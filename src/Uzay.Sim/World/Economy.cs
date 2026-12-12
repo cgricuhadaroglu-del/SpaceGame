@@ -67,7 +67,7 @@ public static class Economy
         for (int i = 0; i < amount; i++)
         {
             m.Stock += 1;
-            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim);
+            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * sim.Difficulty.Income;
         }
         sim.Credits += income;
         sim.GoodsSold += amount;

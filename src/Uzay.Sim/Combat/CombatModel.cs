@@ -90,7 +90,7 @@ public static class CombatModel
                 {
                     OwnerId = ship.Id,
                     Faction = ship.Faction,
-                    Damage = def.Damage,
+                    Damage = ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage,
                     Type = def.DamageType,
                     WeaponId = def.Id,
                     Position = start,
