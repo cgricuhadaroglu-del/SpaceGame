@@ -3,4 +3,32 @@ GAME_TITLE,Uzay,Uzay
 HUD_TICK,Tick,Adım
 HUD_SPEED,Speed,Hız
 HUD_PAUSED,PAUSED,DURAKLATILDI
-HUD_HELP,"Space: pause | 1-4: speed | L: language","Boşluk: duraklat | 1-4: hız | L: dil"
+HUD_HELP,"W/S: thrust | A/D: strafe | mouse: aim | wheel: zoom | Tab: switch ship | Space: pause | 1-4: speed | L: language","W/S: itki | A/D: yana kay | fare: yön | tekerlek: yakınlaştır | Tab: gemi değiştir | Boşluk: duraklat | 1-4: hız | L: dil"
+HUD_SHIP,Ship,Gemi
+HUD_VELOCITY,Velocity,Hız
+HUD_ZOOM,Zoom,Yakınlık
+STAT_MASS,Mass,Kütle
+STAT_ACCEL,Acceleration,İvme
+STAT_TOP_SPEED,Top speed,Azami hız
+STAT_HALF_TURN,180° turn,180° dönüş
+STAT_POWER,Power,Enerji
+STAT_CARGO,Cargo,Kargo
+STAT_HP,Structure,Dayanıklılık
+SHIP_LIGHT_SCOUT,Light Scout,Hafif Kaşif
+SHIP_HEAVY_HAULER,Heavy Hauler,Ağır Yük Gemisi
+BUILD_VALID,Design valid,Tasarım geçerli
+BUILD_UNKNOWN_HULL,Unknown hull,Bilinmeyen gövde
+BUILD_UNKNOWN_PART,Unknown part,Bilinmeyen parça
+BUILD_INVALID_ROTATION,Invalid rotation,Geçersiz döndürme
+BUILD_OUTSIDE_HULL,Part is outside the hull,Parça gövdenin dışında
+BUILD_OVERLAP,Parts overlap,Parçalar üst üste
+BUILD_ENGINE_FACING,Engines must face backwards,Motorlar geriye bakmalı
+BUILD_POWER_DEFICIT,Not enough power,Enerji yetmiyor
+BUILD_OVER_MASS,Over the mass limit,Kütle sınırı aşıldı
+BUILD_NO_ENGINE,No engine,Motor yok
+BUILD_NO_BRIDGE,No bridge,Köprü yok
+BUILD_UNKNOWN,Unknown problem,Bilinmeyen sorun
+ZOOM_NEAR,Near,Yakın
+ZOOM_MID,Medium,Orta
+ZOOM_FAR,Far,Uzak
+ZOOM_TACTICAL,Tactical,Taktik

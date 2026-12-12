@@ -1,0 +1,6 @@
+{
+  "linearDamping": 0.6,
+  "maxSpeed": 60,
+  "maxTurnRate": 3.5,
+  "headingTolerance": 0.002
+}

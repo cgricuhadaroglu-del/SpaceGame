@@ -1,0 +1,37 @@
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+
+namespace Uzay.Sim.Tests;
+
+/// <summary>Oyunun gerçek veri dosyalarını (game/data) yükler; böylece testler gönderilen veriyi de doğrular.</summary>
+public static class TestData
+{
+    private static readonly Lazy<string> Root = new(() =>
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Uzay.sln")))
+            dir = dir.Parent;
+        return dir?.FullName ?? throw new InvalidOperationException("Uzay.sln bulunamadı");
+    });
+
+    public static string DataDir => Path.Combine(Root.Value, "game", "data");
+
+    public static GameCatalog LoadCatalog()
+    {
+        var cat = new GameCatalog();
+        foreach (var f in Directory.GetFiles(Path.Combine(DataDir, "parts"), "*.json"))
+            cat.AddPartJson(File.ReadAllText(f), f);
+        foreach (var f in Directory.GetFiles(Path.Combine(DataDir, "hulls"), "*.json"))
+            cat.AddHullJson(File.ReadAllText(f), f);
+        return cat;
+    }
+
+    public static Blueprint LoadBlueprint(string id) =>
+        GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(DataDir, "ships", id + ".json")), id);
+
+    public static IEnumerable<string> BlueprintIds =>
+        Directory.GetFiles(Path.Combine(DataDir, "ships"), "*.json").Select(Path.GetFileNameWithoutExtension)!;
+
+    public static FlightSettings LoadFlight() =>
+        GameCatalog.Parse<FlightSettings>(File.ReadAllText(Path.Combine(DataDir, "flight.json")), "flight.json");
+}

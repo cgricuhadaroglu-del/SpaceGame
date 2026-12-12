@@ -1,0 +1,1 @@
+{ "id": "bridge", "category": "bridge", "width": 2, "height": 1, "mass": 2, "hp": 30, "powerDraw": 1, "torque": 60, "maneuverThrust": 5 }
