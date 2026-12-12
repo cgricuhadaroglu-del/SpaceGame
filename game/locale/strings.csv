@@ -206,3 +206,35 @@ MAP_NEST_ALIVE,active,etkin
 MAP_NEST_DESTROYED,destroyed,yok edildi
 HUD_NEST_NEAR,Pirate nest nearby: it launches raiders while you are close,Yakında korsan yuvası: yakınındayken akıncı çıkarır
 TOAST_NEST_DESTROYED,Pirate nest destroyed! Bounty: {0} ¢. The system is safer now.,Korsan yuvası yok edildi! Ödül: {0} ¢. Sistem artık daha güvenli.
+TRADE_TAB_CONTRACTS,Contracts,Sözleşmeler
+TRADE_TAB_SERVICES,Services,Hizmetler
+CONTRACT_OFFERS,Offers at this station,Bu istasyonun teklifleri
+"CONTRACT_LINE","{0} {1} → {2}  ·  {3} jump(s)  ·  deposit {4:0} ¢  ·  reward {5:0} ¢","{0} {1} → {2}  ·  {3} atlama  ·  teminat {4:0} ¢  ·  ödül {5:0} ¢"
+CONTRACT_ACCEPT,Accept,Kabul et
+"CONTRACT_ACTIVE","Your contracts ({0}/{1})","Sözleşmelerin ({0}/{1})"
+CONTRACT_DELIVER,Deliver,Teslim et
+CONTRACT_ABANDON,Drop,Bırak
+"CONTRACT_HELP","The cargo is loaded into your hold and its value is taken as deposit. Deliver it to the target station to get deposit + reward. If you sell or lose the cargo, the deposit is gone. Targets are marked on the galaxy map.","Mal ambarına yüklenir, değeri teminat olarak alınır. Hedef istasyona teslim edince teminat + ödül ödenir. Malı satarsan ya da kaybedersen teminat yanar. Hedefler galaksi haritasında işaretli."
+CONTRACT_ERR_NOTDOCKED,You are not docked here,Burada kenetli değilsin
+CONTRACT_ERR_TOOMANY,You already have 3 contracts,Zaten 3 sözleşmen var
+CONTRACT_ERR_NOTENOUGHSPACE,Not enough cargo space,Ambarda yer yok
+CONTRACT_ERR_NOTENOUGHCREDITS,Not enough credits for the deposit,Teminat için kredi yetmiyor
+CONTRACT_ERR_NOTENOUGHCARGO,The contract cargo is no longer in your hold,Sözleşme malı artık ambarında değil
+CONTRACT_ERR_WRONGSTATION,This is not the target station,Burası hedef istasyon değil
+CONTRACT_ERR_UNKNOWN,Contract not found,Sözleşme bulunamadı
+SERVICE_REPAIR,Repair,Onarım
+SERVICE_REPAIR_NONE,Your ship is in full health.,Gemin tam sağlam.
+"SERVICE_REPAIR_STATE","Hull {0:0}/{1:0}, destroyed parts: {2}. Full repair: {3:0} ¢","Gövde {0:0}/{1:0}, kopan parça: {2}. Tam onarım: {3:0} ¢"
+SERVICE_REPAIR_DO,Repair all,Tümünü onar
+SERVICE_REPUTATION,Reputation,İtibar
+"SERVICE_REP_EFFECT","Here your reputation gives {0:0.#}% off purchases and {1:0.#}% more on sales.","Burada itibarın alışta %{0:0.#} indirim, satışta %{1:0.#} fazla fiyat sağlıyor."
+SERVICE_REP_NO_EFFECT,This system belongs to no republic: reputation has no price effect here.,Bu sistem bir cumhuriyete ait değil: itibarın burada fiyatı etkilemiyor.
+"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat."
+REP_HOSTILE,Hostile,Düşman
+REP_NEUTRAL,Neutral,Tarafsız
+REP_KNOWN,Known,Tanınan
+REP_FRIEND,Friend,Dost
+REP_ALLY,Ally,Müttefik
+MAP_REPUTATION,Your reputation,İtibarın
+MAP_CONTRACT_TARGET,Contract target,Sözleşme hedefi
+TOAST_CONTRACT_TARGET,Contract target here: dock and open the Contracts tab,Sözleşme hedefi burada: kenetlen ve Sözleşmeler sekmesini aç

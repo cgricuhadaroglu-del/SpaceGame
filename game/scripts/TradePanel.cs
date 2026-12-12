@@ -25,6 +25,11 @@ public partial class TradePanel : CanvasLayer
     private Label _summary = null!;
     private GridContainer _goods = null!;
     private GridContainer _parts = null!;
+    private VBoxContainer _contracts = null!;
+    private VBoxContainer _services = null!;
+    private TabContainer _tabs = null!;
+
+    public void ShowTab(int i) => _tabs.CurrentTab = i;
     private Label _status = null!;
 
     public event Action? WorkshopRequested;
@@ -53,7 +58,7 @@ public partial class TradePanel : CanvasLayer
         _summary = new Label();
         box.AddChild(_summary);
 
-        var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var tabs = _tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         box.AddChild(tabs);
         _goods = new GridContainer { Columns = 9, Name = Tr("TRADE_TAB_GOODS") };
         _goods.AddThemeConstantOverride("h_separation", 14);
@@ -61,6 +66,12 @@ public partial class TradePanel : CanvasLayer
         _parts = new GridContainer { Columns = 6 };
         _parts.AddThemeConstantOverride("h_separation", 14);
         tabs.AddChild(Scroll(_parts, Tr("TRADE_TAB_PARTS")));
+        _contracts = new VBoxContainer();
+        _contracts.AddThemeConstantOverride("separation", 6);
+        tabs.AddChild(Scroll(_contracts, Tr("TRADE_TAB_CONTRACTS")));
+        _services = new VBoxContainer();
+        _services.AddThemeConstantOverride("separation", 8);
+        tabs.AddChild(Scroll(_services, Tr("TRADE_TAB_SERVICES")));
 
         _status = new Label { Modulate = new Color(0.65f, 0.15f, 0.12f) };
         box.AddChild(_status);
@@ -172,6 +183,92 @@ public partial class TradePanel : CanvasLayer
             _parts.AddChild(Small(Tr("TRADE_SELL"), () => Do((s, st) => Economy.SellPart(_sim, s, st, def)),
                 _sim.Inventory.GetValueOrDefault(id) > 0));
         }
+        RefreshContracts(ship);
+        RefreshServices(ship);
+    }
+
+    private void DoContract(Func<ContractResult> action)
+    {
+        var r = action();
+        _status.Text = r == ContractResult.Ok ? "" : Tr("CONTRACT_ERR_" + r.ToString().ToUpperInvariant());
+        Refresh();
+    }
+
+    private string StationLabel(int system, string stationId)
+    {
+        var sys = _sim.Galaxy[system];
+        var st = sys.Stations.FirstOrDefault(x => x.Id == stationId);
+        return $"{(st is null ? stationId : WorldDecor.StationName(st))} ({sys.Name})";
+    }
+
+    private string ContractLine(Contract c) => string.Format(Tr("CONTRACT_LINE"),
+        c.Amount, Tr("GOOD_" + c.Good.ToUpperInvariant()), StationLabel(c.ToSystem, c.ToStation), c.Jumps, c.Deposit, c.Reward);
+
+    private void RefreshContracts(Ship ship)
+    {
+        foreach (var c in _contracts.GetChildren()) c.QueueFree();
+        _contracts.AddChild(Header(Tr("CONTRACT_OFFERS")));
+        var offers = Contracts.Offers(_sim, _station!);
+        if (offers.Count == 0) _contracts.AddChild(new Label { Text = "—" });
+        foreach (var c in offers.ToList())
+        {
+            var row = new HBoxContainer();
+            if (ShipArt.Icon("goods_" + c.Good) is { } icon)
+                row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
+            row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            var cc = c;
+            row.AddChild(Small(Tr("CONTRACT_ACCEPT"), () => DoContract(() => Contracts.Accept(_sim, ship, _station!, cc)), true));
+            _contracts.AddChild(row);
+        }
+        _contracts.AddChild(new HSeparator());
+        _contracts.AddChild(Header(string.Format(Tr("CONTRACT_ACTIVE"), _sim.Contracts.Count, Contracts.MaxActive)));
+        if (_sim.Contracts.Count == 0) _contracts.AddChild(new Label { Text = "—" });
+        foreach (var c in _sim.Contracts.ToList())
+        {
+            var row = new HBoxContainer();
+            row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            var cc = c;
+            row.AddChild(Small(Tr("CONTRACT_DELIVER"), () => DoContract(() => Contracts.Deliver(_sim, ship, cc)), Contracts.CanDeliver(_sim, ship, c)));
+            row.AddChild(Small(Tr("CONTRACT_ABANDON"), () => { Contracts.Abandon(_sim, cc); Refresh(); }, true));
+            _contracts.AddChild(row);
+        }
+        _contracts.AddChild(new Label { Text = Tr("CONTRACT_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+    }
+
+    private void RefreshServices(Ship ship)
+    {
+        foreach (var c in _services.GetChildren()) c.QueueFree();
+        // onarım
+        _services.AddChild(Header(Tr("SERVICE_REPAIR")));
+        float cost = Repair.Cost(ship);
+        int lost = ship.PartHp.Count(h => h <= 0);
+        _services.AddChild(new Label
+        {
+            Text = cost <= 0 ? Tr("SERVICE_REPAIR_NONE")
+                : string.Format(Tr("SERVICE_REPAIR_STATE"), ship.HullHp, ship.HullMax, lost, cost),
+        });
+        _services.AddChild(Small(Tr("SERVICE_REPAIR_DO"), () => Do((s, st) => Repair.Apply(_sim, s, st)), cost > 0));
+        _services.AddChild(new HSeparator());
+        // itibar
+        _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
+        foreach (var f in Reputation.Republics(_sim))
+        {
+            float rep = Reputation.Get(_sim, f);
+            var row = new HBoxContainer();
+            row.AddChild(new Label { Text = $"{Tr(_sim.Galaxy.Faction(f).NameKey)}: {rep:0}  ({Tr(Reputation.TierKey(rep))})", CustomMinimumSize = new Vector2(380, 0) });
+            var bar = new ProgressBar { MinValue = -100, MaxValue = 100, Value = rep, ShowPercentage = false, CustomMinimumSize = new Vector2(240, 18) };
+            bar.AddThemeStyleboxOverride("fill", new StyleBoxFlat { BgColor = Color.FromString(_sim.Galaxy.Faction(f).Color, Colors.Gray) });
+            row.AddChild(bar);
+            _services.AddChild(row);
+        }
+        float bf = Reputation.BuyFactor(_sim), sf = Reputation.SellFactor(_sim);
+        _services.AddChild(new Label
+        {
+            Text = Reputation.RepublicOf(_sim, _sim.CurrentSystem) is null ? Tr("SERVICE_REP_NO_EFFECT")
+                : string.Format(Tr("SERVICE_REP_EFFECT"), (1 - bf) * 100, (sf - 1) * 100),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        });
+        _services.AddChild(new Label { Text = Tr("SERVICE_REP_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
     }
 
     private static Label Header(string text)

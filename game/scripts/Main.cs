@@ -119,6 +119,19 @@ public partial class Main : Node2D
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--services-demo=")) is { } sd && Player is { } dp
+            && _sim.DockedStation(dp) is { } dst)
+        {
+            // bulutta görsel kontrol: hasar, itibar, bir sözleşme; istasyon paneli istenen sekmede
+            dp.DestroyPart(1); dp.HullHp -= 25;
+            foreach (var f in Uzay.Sim.World.Reputation.Republics(_sim)) Uzay.Sim.World.Reputation.Add(_sim, f, f == _sim.CurrentSystem.Owner ? 35 : 12);
+            _sim.Credits = 2400;
+            var offer = Uzay.Sim.World.Contracts.Offers(_sim, dst).FirstOrDefault();
+            if (offer is not null) Uzay.Sim.World.Contracts.Accept(_sim, dp, dst, offer);
+            _sim.Clock.Paused = true;
+            _trade.Open(_sim, _data.Catalog, dst);
+            _trade.ShowTab(int.Parse(sd.Split('=')[1]));
+        }
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
         {
@@ -417,7 +430,8 @@ public partial class Main : Node2D
             _sim.Clock.Paused = wasPaused;
             AutoSave();
             var sys = _sim.CurrentSystem;
-            Toast(string.Format(Tr("TOAST_ARRIVED"), sys.Name, Tr(_sim.Galaxy.Faction(sys.Owner).NameKey)));
+            Toast(string.Format(Tr("TOAST_ARRIVED"), sys.Name, Tr(_sim.Galaxy.Faction(sys.Owner).NameKey)) +
+                  (_sim.Contracts.Any(c => c.ToSystem == sys.Id) ? "\n" + Tr("TOAST_CONTRACT_TARGET") : ""));
         });
     }
 
@@ -682,7 +696,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v0.8 (MVP-1: galaksi, trafik, yuvalar)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v0.9 (MVP-1: galaksi, trafik, yuvalar, sözleşmeler)" + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +

@@ -108,3 +108,31 @@ Esc → Yeni oyun: **seed** (sayı ya da kelime; aynı seed aynı galaksi, "Rast
 2. Korsan sisteminde istasyon olmadığı için gemi kaybında son kenetlenilen istasyona dönülür (karar 328 kuralı aynen).
 3. Yuva ele geçirilemez, üs kurulamaz; yeniden kurulma ve yuva baskını görevleri sonra.
 4. Seed kelime olarak yazılırsa sayıya çevrilir (aynı kelime hep aynı galaksi).
+
+---
+
+## Durum 4 (12.12, 1 saatlik tur): itibar, onarım, teslimat sözleşmeleri
+
+İstasyon panelinde iki yeni sekme: **Sözleşmeler** ve **Hizmetler**.
+
+### İtibar (ilişki sisteminin temeli)
+- Her cumhuriyetle -100..100 itibar; kademeler: Düşman (< -30), Tarafsız, Tanınan (10+), Dost (40+), Müttefik (75+).
+- Kazanç: korsan avı (+2 sistem sahibine; sahipsiz/korsan sistemde iki cumhuriyete +1), yuva yıkımı (+20 ikisine), ticaret (işlem değerinin 1/400'ü, işlem başına en çok 3), sözleşme teslimi (+3 + atlama sayısı).
+- Etki: o cumhuriyetin sistemindeki istasyonlarda alışta indirim, satışta prim; 100 itibar = %10. Haritada sistem bilgisinde ve Hizmetler sekmesinde görünür. Kayıtta saklanır.
+- **Şimdilik itibar düşüren eylem yok** (tüccarlar oyuncuyla aynı tarafta, vurulamıyor). Aranma (karar 410) ve düşmanlık etkisi, gemi ele geçirme ve kaçak mal gelince.
+
+### Onarım (karar 318'in basit hali)
+- Hizmetler → "Tümünü onar": gövde puanı başına 2 ¢ + hasarlı/kopmuş parçalar fiyatlarının %30'u (hasar oranıyla). Modül seçerek, malzeme ve süreyle onarım sonra.
+
+### Teslimat sözleşmeleri (karar 323 görev şablonlarının ilki)
+- Her istasyon 2 teklif sunar: 1–3 atlama uzaktaki, o malın ihtiyacı olan bir istasyona 3–10 birim mal. Ödül = mal değerinin %35'i + atlama başına 90 ¢.
+- Kabulde mal ambara yüklenir, değeri **teminat** alınır; teslimde teminat + ödül ödenir, hedef istasyonun stoğu artar. Mal satılır ya da kaybedilirse teminat yanar. En çok 3 etkin sözleşme. "Bırak" ile vazgeçilir (teminat yanar, mal sende kalır).
+- Galaksi haritasında hedef sistem sarı yanıp sönen halka + kargo ikonuyla işaretli (karar 403); sisteme varınca bildirim.
+- Teklifler kaydedilmez; sisteme her girişte istasyon yeni teklif hazırlar. Kabul edilmiş sözleşmeler kayıtta kalır.
+
+### Varsayımlar (değiştirilebilir)
+1. Sözleşmelerin süresi yok (karar 360: katı son tarih yok).
+2. Teminat = taban fiyat × miktar; ödül oranları veri dosyasına taşınabilir, şimdilik kodda sabit (`Contracts.cs`).
+3. Onarım anında olur, istasyon türü fark etmez.
+
+102 otomatik test (5 yeni).
