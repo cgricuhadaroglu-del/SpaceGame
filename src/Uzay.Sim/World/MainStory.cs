@@ -220,7 +220,7 @@ public static class MainStory
         var used = sim.MainStory.Refs.Values.ToHashSet();
         var all = g.Systems.Where(s => s.Id != start).ToList();
         if (all.Count == 0) return start;
-        var rng = new Random(unchecked(g.Seed * 389 + reference.GetHashCode() % 10007));
+        var rng = new Random(unchecked(g.Seed * 389 + StableHash(reference) % 10007));
         int Best(IEnumerable<StarSystem> pool, Func<StarSystem, float> score)
         {
             var list = pool.Where(s => !used.Contains(s.Id)).ToList();
@@ -241,6 +241,17 @@ public static class MainStory
                 var pool = all.Where(s => Reputation.RepublicOf(sim, s) is { } r
                     && g.Neighbors(s.Id).Any(n => Reputation.RepublicOf(sim, g[n]) is { } r2 && r2 != r)).ToList();
                 return Best(pool.Count > 0 ? pool : all, s => -Hops(sim, sim.CurrentSystem.Id, s.Id) + (s.Stations.Count > 0 ? 5 : 0));
+            }
+            case "vault": // Bekçi kasası: başlangıçtan uzak, sakin, megayapısız
+                return Best(all.Where(s => Hops(sim, start, s.Id) is >= 5 and <= 9 && s.Mega is null), s => Hops(sim, start, s.Id) - s.Danger * 2 + (float)rng.NextDouble());
+            case "ash_nest": // Kül yuvası: uzak ve tehlikeli
+                return Best(all.Where(s => Hops(sim, start, s.Id) >= 4), s => s.Danger * 10 + Hops(sim, start, s.Id) + (float)rng.NextDouble());
+            case var o when o.StartsWith("port:"): // bir sahibin istasyonlu en yakın sistemi
+            {
+                string owner = o[5..];
+                var pool = all.Where(s => s.Owner == owner && s.Stations.Count > 0).ToList();
+                if (g[start].Owner == owner && g[start].Stations.Count > 0) return start;
+                return Best(pool.Count > 0 ? pool : all.Where(s => s.Stations.Count > 0), s => -Hops(sim, start, s.Id));
             }
             case "anchor_far": // çapadan 3-6 atlama, aynı Hane bölgesinde değilse de olur
             {
@@ -344,7 +355,7 @@ public static class MainStory
         if (idx < 0) idx = s.Step + 1;
         // IfFlag: bayrak yoksa adım atlanır (dallar ortak gövdeye döner)
         while (idx < arc.Steps.Count && !string.IsNullOrEmpty(arc.Steps[idx].IfFlag) && !FlagMatch(sim, arc.Steps[idx].IfFlag))
-            idx = string.IsNullOrEmpty(arc.Steps[idx].Next) ? idx + 1 : Math.Max(idx + 1, arc.Steps.FindIndex(x => x.Id == arc.Steps[idx].Next));
+            idx++; // kardeş dallar sırayla denenir; dalın kendi Next'i yalnız tamamlanınca kullanılır
         s.Step = idx;
         if (s.Step >= arc.Steps.Count)
         {
@@ -353,7 +364,8 @@ public static class MainStory
             return;
         }
         // perde değişimi: başlık kartı
-        if (arc.Steps[s.Step].Act > step.Act && arc.Steps[s.Step].Act > 0)
+        if (arc.Steps[s.Step].Act > step.Act && arc.Steps[s.Step].Act > 0
+            && !(arc.Steps[s.Step].Say ?? new()).Any(l => l.Key == "MS_ACT_" + arc.Steps[s.Step].Act))
             st.Lines.Add(new StoryLine("narrator", "act", "MS_ACT_" + arc.Steps[s.Step].Act));
         BeginStep(sim, s);
     }
@@ -420,6 +432,15 @@ public static class MainStory
         }
     }
 
+    /// <summary>Ana hikâye açıksa Sessiz Kapı kararı yalnız son adıma (m4_choice) gelince verilebilir; Son Bekçi önce aşılır.</summary>
+    public static bool FinalReady(Simulation sim)
+    {
+        if (!sim.MainStory.On || State(sim, MainId) is not { } s || StoryBook.Main is not { } arc) return true;
+        if (s.Done) return true;
+        int choice = arc.Steps.FindIndex(x => x.Id == "m4_choice");
+        return choice < 0 || s.Step >= choice;
+    }
+
     /// <summary>Yol i tamamlandı mı (gerekirse ilerlemeyi işler, deliver malı harcar).</summary>
     private static bool Check(Simulation sim, ArcState s, StoryStep step, int i, Ship p, float dt)
     {
@@ -461,6 +482,7 @@ public static class MainStory
             case "career" or "sold" or "lore_read":
                 return Counter(sim, a) - s.Base[i] >= (a.Count > 0 ? a.Count : a.Amount);
             case "lore": return Lore.Found(sim) >= a.Count;
+            case "chronicle": return KeeperHouses.Total(sim) >= a.Count;
             case "tech": return TechCount(sim, (int)a.Amount) >= a.Count;
             case "day": return sim.Day >= a.Count;
             case "flag": return FlagMatch(sim, a.Key);
@@ -733,6 +755,7 @@ public static class MainStory
                 "site" => (p, a.Time),
                 "career" or "sold" or "lore_read" => (Counter(sim, a) - b, a.Count > 0 ? a.Count : a.Amount),
                 "lore" => (Lore.Found(sim), a.Count),
+                "chronicle" => (KeeperHouses.Total(sim), a.Count),
                 "fleet" => (Fleet.Count(sim), a.Count),
                 "credits" => (sim.Credits, a.Amount),
                 "cargo" or "deliver" => (sim.PlayerShip?.CargoOf(a.Good) ?? 0, a.Amount),

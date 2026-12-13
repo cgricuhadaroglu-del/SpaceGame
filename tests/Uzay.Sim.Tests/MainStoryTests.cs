@@ -231,4 +231,64 @@ public class MainStoryTests
         Tick(sim);
         Assert.True(p.DamageBonus > d0);
     }
+
+    [Fact]
+    public void TableChoice_OpensOnlyItsOwnJob_ThenJoinsCommonPath()
+    {
+        foreach (var (opt, job) in new[] { ("amber", "m1_job_amber"), ("azure", "m1_job_azure"), ("secret", "m1_job_secret") })
+        {
+            var sim = Sim();
+            Main(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_table");
+            Dock(sim);
+            Assert.True(MainStory.Choose(sim, "main", opt));
+            Assert.Equal(job, Cur(sim).Id);
+            // işi bitirince diğer iki iş atlanır, ortak gövdeye (m1_dust) dönülür
+            var s = Main(sim);
+            int i = StoryBook.Main!.Steps.FindIndex(x => x.Id == job);
+            Assert.Equal("m1_dust", string.IsNullOrEmpty(StoryBook.Main.Steps[i].Next) ? StoryBook.Main.Steps[i + 1].Id : StoryBook.Main.Steps[i].Next);
+        }
+    }
+
+    [Fact]
+    public void MainArc_IsLong_AndEveryStepHasANonCombatWay()
+    {
+        var steps = StoryBook.Main!.Steps;
+        Assert.True(steps.Count >= 40, "ana hikâye ~20 saat için en az 40 adım");
+        foreach (var st in steps.Where(s => !s.IsChoice && s.Alts is { Count: > 0 }))
+            Assert.True(st.Alts!.Any(a => a.Role != "combat"), st.Id + " yalnız savaşla bitiyor");
+        // her perde var, çağlar sırayla açılır
+        var eras = steps.Where(s => s.Reward?.Era > 0).Select(s => s.Reward!.Era).ToList();
+        Assert.Equal(new[] { 2, 3, 4, 5 }, eras);
+    }
+
+    [Fact]
+    public void SilentGateDecision_WaitsForTheLastKeeper()
+    {
+        var sim = Sim();
+        Assert.False(MainStory.FinalReady(sim));
+        Main(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m4_lastkeeper");
+        Assert.False(MainStory.FinalReady(sim));
+        Main(sim).Step = StoryBook.Main.Steps.FindIndex(s => s.Id == "m4_choice");
+        Assert.True(MainStory.FinalReady(sim));
+    }
+
+    [Fact]
+    public void RoleGearTechs_NeedTheRoleItem()
+    {
+        var sim = Sim();
+        sim.Mech.ResearchExtra = 50000;
+        sim.Day = 999;
+        foreach (var t in Research.Techs.Where(t => t.Era <= 3)) sim.Mech.Techs.Add(t.Id);
+        sim.MainStory.Era = 5;
+        var xeno = Research.Techs.First(t => t.Id == "t_xenology");
+        Assert.Equal("gear:archaeology", Research.Missing(sim, xeno));
+        sim.Mech.Techs.Remove("t_xenology");
+        Assert.NotEqual(TradeResult.Ok, Research.Learn(sim, "t_xenology"));
+        // her rol eşyası gerçekten bir parçada var ve her kilitli teknoloji bir parça açıyor
+        foreach (var t in Research.Techs.Where(t => t.Gear != ""))
+        {
+            Assert.Contains(Round5Tests.Cat.Parts.Values, p => p.HasTag(t.Gear));
+            Assert.NotEmpty(t.Parts);
+        }
+    }
 }

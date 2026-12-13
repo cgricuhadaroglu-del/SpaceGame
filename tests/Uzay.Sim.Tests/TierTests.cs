@@ -41,7 +41,7 @@ public class TierTests
         for (int era = 1; era <= 5; era++)
         {
             Assert.Equal(era, Research.Era(sim));
-            foreach (var t in Research.Techs.Where(t => t.Era == era)) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
+            foreach (var t in Research.Techs.Where(t => t.Era == era && Research.Missing(sim, t) == "")) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
         }
         Assert.False(Research.DesignLocked(sim, bs));
         Assert.True(Research.HullLocked(Round5Tests.NewSim(), "hull_battleship"));

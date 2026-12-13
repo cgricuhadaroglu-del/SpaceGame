@@ -158,6 +158,177 @@
      "nearStation": true
     },
     {
+     "id": "m1_job_amber",
+     "act": 1,
+     "say": [
+      {
+       "who": "vela",
+       "expr": "polite",
+       "key": "MS_M1_JOB_AMBER_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "vela",
+       "expr": "polite",
+       "key": "MS_M1_JOB_AMBER_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "port:republic_b",
+       "good": "alloy",
+       "amount": 6
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 4
+      },
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 30
+      }
+     ],
+     "reward": {
+      "credits": 250,
+      "rep": {
+       "republic_b": 5
+      }
+     },
+     "next": "m1_dust",
+     "ifFlag": "told_amber"
+    },
+    {
+     "id": "m1_job_azure",
+     "act": 1,
+     "say": [
+      {
+       "who": "noor",
+       "expr": "stern",
+       "key": "MS_M1_JOB_AZURE_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "noor",
+       "expr": "approving",
+       "key": "MS_M1_JOB_AZURE_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "planet_surveys",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "discoveries",
+       "count": 3
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 4
+      }
+     ],
+     "reward": {
+      "credits": 200,
+      "rep": {
+       "republic_a": 5
+      }
+     },
+     "next": "m1_dust",
+     "ifFlag": "told_azure"
+    },
+    {
+     "id": "m1_job_secret",
+     "act": 1,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "grin",
+       "key": "MS_M1_JOB_SECRET_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M1_JOB_SECRET_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "wrecks_recovered",
+       "count": 2
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "start",
+       "good": "iron_ore",
+       "amount": 12
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 40
+      }
+     ],
+     "reward": {
+      "credits": 200,
+      "rep": {
+       "orun": 5
+      }
+     },
+     "ifFlag": "kept_secret"
+    },
+    {
+     "id": "m1_dust",
+     "act": 1,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M1_DUST_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M1_DUST_DONE1"
+      },
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_M1_DUST_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "start",
+       "time": 6
+      }
+     ],
+     "reward": {
+      "research": 8
+     },
+     "nearStation": true
+    },
+    {
      "id": "m1_read",
      "act": 1,
      "say": [
@@ -195,6 +366,44 @@
      "reward": {
       "credits": 150,
       "research": 10
+     }
+    },
+    {
+     "id": "m1_ready",
+     "act": 1,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M1_READY_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "credits",
+       "role": "trade",
+       "amount": 1500
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 60
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 6
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "discoveries",
+       "count": 4
+      }
+     ],
+     "reward": {
+      "credits": 150
      }
     },
     {
@@ -379,6 +588,40 @@
      ]
     },
     {
+     "id": "m2_outfit",
+     "act": 2,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M2_OUTFIT_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M2_OUTFIT_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "tech",
+       "role": "any",
+       "count": 2,
+       "amount": 2
+      },
+      {
+       "type": "fleet",
+       "role": "fleet",
+       "count": 2
+      }
+     ],
+     "reward": {
+      "credits": 150
+     }
+    },
+    {
      "id": "m2_den",
      "act": 2,
      "say": [
@@ -425,6 +668,67 @@
        "station": "dock"
       }
      ]
+    },
+    {
+     "id": "m2_refugees",
+     "act": 2,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M2_REFUGEES_SAY1"
+      },
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_M2_REFUGEES_SAY2"
+      }
+     ],
+     "choice": [
+      {
+       "id": "shelter",
+       "credits": -500,
+       "requires": "credits:500",
+       "flag": "refugees_saved",
+       "morale": 5,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M2_REFUGEES_SHELTER"
+        }
+       ]
+      },
+      {
+       "id": "orun",
+       "rep": {
+        "orun": 5
+       },
+       "flag": "refugees_orun",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M2_REFUGEES_ORUN"
+        }
+       ]
+      },
+      {
+       "id": "away",
+       "credits": 200,
+       "flag": "refugees_away",
+       "morale": -5,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M2_REFUGEES_AWAY"
+        }
+       ]
+      }
+     ],
+     "site": "start",
+     "nearStation": true
     },
     {
      "id": "m2_rescue",
@@ -520,6 +824,61 @@
      }
     },
     {
+     "id": "m2_ledger",
+     "act": 2,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M2_LEDGER_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M2_LEDGER_DONE1"
+      },
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M2_LEDGER_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 40
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 6
+      },
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 1
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 80
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 3,
+      "system": "pirate_near"
+     },
+     "reward": {
+      "credits": 300,
+      "research": 15
+     }
+    },
+    {
      "id": "m3_chime",
      "act": 3,
      "say": [
@@ -602,6 +961,131 @@
      "reward": {
       "rep": {
        "orun": 15
+      },
+      "research": 20
+     }
+    },
+    {
+     "id": "m3_voyage",
+     "act": 3,
+     "say": [
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M3_VOYAGE_SAY1"
+      },
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M3_VOYAGE_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_VOYAGE_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "vault"
+      }
+     ],
+     "reward": {
+      "credits": 200
+     }
+    },
+    {
+     "id": "m3_vault",
+     "act": 3,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_M3_VAULT_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_VAULT_DONE1"
+      },
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_VAULT_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "vault",
+       "time": 25
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "vault",
+       "time": 8,
+       "gear": "archaeology"
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "vault",
+       "faction": "ash",
+       "count": 6
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 4,
+      "system": "vault"
+     },
+     "reward": {
+      "fragment": true,
+      "research": 30,
+      "credits": 300
+     }
+    },
+    {
+     "id": "m3_split",
+     "act": 3,
+     "say": [
+      {
+       "who": "dort_can",
+       "expr": "dim",
+       "key": "MS_M3_SPLIT_SAY1"
+      },
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M3_SPLIT_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M3_SPLIT_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "orun",
+       "station": "alien"
+      }
+     ],
+     "reward": {
+      "rep": {
+       "orun": 10
       },
       "research": 20
      }
@@ -699,6 +1183,159 @@
      "site": "border"
     },
     {
+     "id": "m3_after_vela",
+     "act": 3,
+     "say": [
+      {
+       "who": "vela",
+       "expr": "cold",
+       "key": "MS_M3_AFTER_VELA_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_AFTER_VELA_DONE1"
+      },
+      {
+       "who": "vela",
+       "expr": "alarmed",
+       "key": "MS_M3_AFTER_VELA_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "border",
+       "count": 5
+      },
+      {
+       "type": "deliver",
+       "role": "trade",
+       "system": "border",
+       "good": "electronics",
+       "amount": 10
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 4,
+      "system": "border"
+     },
+     "reward": {
+      "credits": 500,
+      "rep": {
+       "republic_b": 5
+      }
+     },
+     "next": "m3_night",
+     "ifFlag": "gave_vela"
+    },
+    {
+     "id": "m3_after_noor",
+     "act": 3,
+     "say": [
+      {
+       "who": "noor",
+       "expr": "stern",
+       "key": "MS_M3_AFTER_NOOR_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "noor",
+       "expr": "approving",
+       "key": "MS_M3_AFTER_NOOR_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 5
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "discoveries",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "charts",
+       "count": 1
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 4,
+      "system": "here",
+      "boss": true
+     },
+     "reward": {
+      "credits": 400,
+      "rep": {
+       "republic_a": 5
+      }
+     },
+     "next": "m3_night",
+     "ifFlag": "warned_noor"
+    },
+    {
+     "id": "m3_after_unite",
+     "act": 3,
+     "say": [
+      {
+       "who": "vela",
+       "expr": "polite",
+       "key": "MS_M3_AFTER_UNITE_SAY1"
+      },
+      {
+       "who": "noor",
+       "expr": "tired",
+       "key": "MS_M3_AFTER_UNITE_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_AFTER_UNITE_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "faction": "ash",
+       "count": 4
+      },
+      {
+       "type": "deliver",
+       "role": "trade",
+       "system": "border",
+       "good": "medicine",
+       "amount": 8
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 3,
+      "system": "border"
+     },
+     "reward": {
+      "credits": 300,
+      "rep": {
+       "republic_a": 5,
+       "republic_b": 5
+      }
+     },
+     "ifFlag": "united"
+    },
+    {
      "id": "m3_night",
      "act": 3,
      "say": [
@@ -743,6 +1380,96 @@
      "reward": {
       "fragment": true,
       "credits": 300
+     }
+    },
+    {
+     "id": "m3_herald",
+     "act": 3,
+     "say": [
+      {
+       "who": "dort_can",
+       "expr": "dim",
+       "key": "MS_M3_HERALD_SAY1"
+      },
+      {
+       "who": "whisper",
+       "expr": "song",
+       "key": "MS_M3_HERALD_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_HERALD_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "ash_nest",
+       "faction": "ash",
+       "count": 7
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "ash_nest",
+       "good": "void_shard",
+       "amount": 12,
+       "station": "none"
+      },
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 4
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 6,
+      "system": "ash_nest",
+      "boss": true,
+      "power": 2.5
+     },
+     "reward": {
+      "fragment": true,
+      "credits": 600,
+      "research": 30
+     }
+    },
+    {
+     "id": "m3_reveal",
+     "act": 3,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M3_REVEAL_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M3_REVEAL_DONE1"
+      },
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M3_REVEAL_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "start"
+      }
+     ],
+     "reward": {
+      "credits": 200
      }
     },
     {
@@ -816,6 +1543,163 @@
      }
     },
     {
+     "id": "m4_forge",
+     "act": 4,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "grin",
+       "key": "MS_M4_FORGE_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "tech",
+       "role": "any",
+       "count": 4,
+       "amount": 4
+      },
+      {
+       "type": "fleet",
+       "role": "fleet",
+       "count": 6
+      }
+     ],
+     "reward": {
+      "credits": 500
+     }
+    },
+    {
+     "id": "m4_raven_spared",
+     "act": 4,
+     "say": [
+      {
+       "who": "kuzgun",
+       "expr": "smug",
+       "key": "MS_M4_RAVEN_SPARED_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "kuzgun",
+       "expr": "laugh",
+       "key": "MS_M4_RAVEN_SPARED_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "den"
+      }
+     ],
+     "reward": {
+      "credits": 400,
+      "research": 20,
+      "flag": "raven_ally"
+     },
+     "next": "m4_storm",
+     "ifFlag": "kuzgun_spared"
+    },
+    {
+     "id": "m4_raven_jailed",
+     "act": 4,
+     "say": [
+      {
+       "who": "kuzgun",
+       "expr": "furious",
+       "key": "MS_M4_RAVEN_JAILED_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "kuzgun",
+       "expr": "smug",
+       "key": "MS_M4_RAVEN_JAILED_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 6
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "amount": 3000
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 6,
+      "system": "here",
+      "boss": true,
+      "power": 1.5
+     },
+     "reward": {
+      "credits": 300
+     },
+     "ifFlag": "kuzgun_jailed"
+    },
+    {
+     "id": "m4_storm",
+     "act": 4,
+     "say": [
+      {
+       "who": "noor",
+       "expr": "stern",
+       "key": "MS_M4_STORM_SAY1"
+      },
+      {
+       "who": "vela",
+       "expr": "cold",
+       "key": "MS_M4_STORM_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M4_STORM_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "faction": "ash",
+       "count": 10
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "start",
+       "good": "food",
+       "amount": 20
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "start",
+       "amount": 5000
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 5,
+      "system": "start"
+     },
+     "reward": {
+      "credits": 600,
+      "research": 40,
+      "rep": {
+       "republic_a": 5,
+       "republic_b": 5
+      }
+     }
+    },
+    {
      "id": "m4_wake",
      "act": 4,
      "alts": [
@@ -846,6 +1730,67 @@
        "count": 3
       }
      ]
+    },
+    {
+     "id": "m4_lastkeeper",
+     "act": 4,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M4_LASTKEEPER_SAY1"
+      },
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M4_LASTKEEPER_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M4_LASTKEEPER_DONE1"
+      },
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M4_LASTKEEPER_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "silent",
+       "faction": "ash",
+       "count": 8
+      },
+      {
+       "type": "chronicle",
+       "role": "explore",
+       "count": 16
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "silent",
+       "good": "void_shard",
+       "amount": 20,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 7,
+      "system": "silent",
+      "boss": true,
+      "power": 3.0
+     },
+     "reward": {
+      "research": 50,
+      "title": "keeper_heard"
+     }
     },
     {
      "id": "m4_choice",

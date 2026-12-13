@@ -78,7 +78,7 @@ public static class Story
 
     /// <summary>3. aşamada Sessiz Kapı'nın yanında yavaş mı (karar paneli açılabilir)?</summary>
     public static bool AtChoice(Simulation sim) =>
-        sim.StoryStage == StageChoice && sim.GateHold is null && sim.PlayerShip is { } p && Lore.SilentSystem(sim.Galaxy) == sim.CurrentSystem
+        sim.StoryStage == StageChoice && sim.GateHold is null && MainStory.FinalReady(sim) && sim.PlayerShip is { } p && Lore.SilentSystem(sim.Galaxy) == sim.CurrentSystem
         && Vector2.Distance(p.Position, sim.CurrentSystem.MegaPosition) < Lore.SilentRange && p.Velocity.Length() < Lore.ReadSpeed;
 
     public static bool CanChoose(Simulation sim, string ending) => ending switch

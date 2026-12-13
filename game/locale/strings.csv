@@ -3168,3 +3168,193 @@ MS_ERA_OPEN_2,A new era opens: tier 2 parts and doctrines can now be researched.
 MS_ERA_OPEN_3,A new era opens: tier 3 parts and doctrines can now be researched.,Yeni çağ açıldı: 3. kademe parçalar ve doktrinler artık araştırılabilir.
 MS_ERA_OPEN_4,A new era opens: tier 4 parts and doctrines can now be researched.,Yeni çağ açıldı: 4. kademe parçalar ve doktrinler artık araştırılabilir.
 MS_ERA_OPEN_5,A new era opens: tier 5 parts and doctrines can now be researched.,Yeni çağ açıldı: 5. kademe parçalar ve doktrinler artık araştırılabilir.
+PART_ENGINE_ION,Ion engine,İyon motoru
+PART_DESC_ENGINE_ION,"Thin and efficient: half the power draw and almost no heat, but weak push. For long-range scouts and haulers.","İnce ve verimli: yarı enerji, neredeyse sıfır ısı, ama itki zayıf. Uzun yol kâşifleri ve yük gemileri için."
+PART_ENGINE_VECTOR,Vector thruster,Manevra iticisi
+PART_DESC_ENGINE_VECTOR,"Small steering engine: little forward push, a lot of turning and strafing. Makes heavy ships answer the helm.","Küçük yön motoru: ileri itkisi az, dönüş ve yana kayma gücü çok. Ağır gemiyi dümene duyarlı yapar."
+PART_ENGINE_HEAVY,Heavy lifter,Ağır itici
+PART_DESC_ENGINE_HEAVY,"Slow-burning freight engine: strong push for its price, heavy and clumsy. Runs hot.","Ağır yanan yük motoru: fiyatına göre güçlü itki, ağır ve hantal. Sıcak çalışır."
+PART_ENGINE_AFTERBURNER,Afterburner,Art yakıcı
+PART_DESC_ENGINE_AFTERBURNER,"Fighter engine: brutal acceleration, hungry for power and very hot. Pair it with radiators.","Avcı motoru: sert ivme, çok enerji yer ve çok ısınır. Radyatörle kullan."
+PART_ENGINE_SMALL_T3,Tuned small engine,Ayarlı küçük motor
+PART_DESC_ENGINE_SMALL_T3,Third-era small engine: more push from the same single tile.,Üçüncü çağ küçük motoru: aynı tek kareden daha çok itki.
+PART_ENGINE_FUSION,Fusion drive,Füzyon sürücüsü
+PART_DESC_ENGINE_FUSION,Capital-ship engine with a white-blue torch. Moves cruisers and carriers like smaller ships.,Beyaz-mavi meşaleli büyük gemi motoru. Kruvazör ve taşıyıcıyı küçük gemi gibi yürütür.
+PART_ENGINE_PLASMA,Plasma engine,Plazma motoru
+PART_DESC_ENGINE_PLASMA,"Fourth-era medium engine: violet plasma jet, strong and balanced.","Dördüncü çağ orta motoru: mor plazma jeti, güçlü ve dengeli."
+PART_ENGINE_ANTIMATTER,Antimatter engine,Karşımadde motoru
+PART_DESC_ENGINE_ANTIMATTER,Last-era medium engine. Nothing this size pushes harder.,Son çağ orta motoru. Bu boyda daha güçlüsü yok.
+PART_ENGINE_TITAN,Titan drive,Titan sürücüsü
+PART_DESC_ENGINE_TITAN,Four-by-four engine block for battleships and dreadnoughts.,Zırhlılar ve dretnotlar için dörde dört motor bloğu.
+PART_ENGINE_MAVI,Union glide engine,Birlik süzülme motoru
+PART_DESC_ENGINE_MAVI,"Blue Union design: smooth, cool-running and very agile, a little less push.","Mavi Birlik tasarımı: yumuşak, serin çalışır ve çok çevik; itkisi biraz az."
+PART_ENGINE_ORUN,Orun resonance engine,Orun rezonans motoru
+PART_DESC_ENGINE_ORUN,"Crystal engine that sings instead of burning. No heat, mends itself slowly.","Yanmak yerine çınlayan kristal motor. Isı üretmez, kendini yavaşça onarır."
+PART_ENGINE_KUL,Ash phase engine,Kül faz motoru
+PART_DESC_ENGINE_KUL,Ash technology: leaves a grey mist instead of a flame. Very fast and fragile.,Kül teknolojisi: alev yerine gri bir sis bırakır. Çok hızlı ve kırılgan.
+PART_MINING_LASER_T2,Twin mining laser,Çift kazı lazeri
+PART_DESC_MINING_LASER_T2,Second-era mining laser: digs 70% faster.,İkinci çağ kazı lazeri: %70 daha hızlı kazar.
+PART_MINING_LASER_T4,Fusion cutter,Füzyon kesici
+PART_DESC_MINING_LASER_T4,"Fourth-era cutter: slices rock from farther away, three times the first laser.","Dördüncü çağ kesicisi: kayayı daha uzaktan keser, ilk lazerin üç katı."
+PART_DRILL_HEAVY,Heavy drill,Ağır matkap
+PART_DESC_DRILL_HEAVY,"Short reach, slow to start, but it bores deep: double yield from big rocks.","Menzili kısa, yavaş başlar ama derine iner: büyük kayadan iki kat verim."
+PART_PROSPECTOR,Prospector scanner,Maden arayıcı
+PART_DESC_PROSPECTOR,Shows how rich each rock is and guides the beam: +25% mining yield.,Her kayanın ne kadar zengin olduğunu gösterir ve ışını yönlendirir: kazı verimi +%25.
+PART_REFINERY,Ore refinery,Cevher rafinerisi
+PART_DESC_REFINERY,Refines ore on board: a fifth of what you dig becomes a more valuable good.,Cevheri gemide işler: kazdığının beşte biri daha değerli mala döner.
+PART_ORE_HOLD,Ore hold,Cevher ambarı
+PART_DESC_ORE_HOLD,Wide bulk hold for miners and haulers.,Madenciler ve yük gemileri için geniş dökme ambar.
+PART_ARCHAEOLOGY_KIT,Excavation kit,Kazı takımı
+PART_DESC_ARCHAEOLOGY_KIT,Opens what others fly past: ruins and inscriptions read 50% faster and give extra research; some sites need it.,"Başkalarının geçip gittiğini açar: kalıntı ve yazıtlar %50 hızlı okunur, fazladan araştırma verir; bazı yerler onsuz açılmaz."
+PART_SURVEY_SCANNER,Survey scanner,Gezegen tarayıcı
+PART_DESC_SURVEY_SCANNER,Planet scans take 30% less time.,Gezegen taraması %30 kısalır.
+PART_PROBE_LAUNCHER,Probe launcher,Sonda rampası
+PART_DESC_PROBE_LAUNCHER,"Scans anomalies from a distance, without flying into the danger.",Anomalileri uzaktan tarar; tehlikenin içine girmen gerekmez.
+PART_XENO_DECODER,Xeno decoder,Dil çözücü
+PART_DESC_XENO_DECODER,Translates Orun and Ash signals: extra dialogue choices and faster reputation with them.,Orun ve Kül sinyallerini çevirir: ek konuşma seçenekleri ve onlarla daha hızlı itibar.
+PART_ANALYSIS_LAB,Analysis lab,Analiz laboratuvarı
+PART_DESC_ANALYSIS_LAB,"A full laboratory: counts as a lab and an excavation kit, and unlocks hidden research branches.","Tam donanımlı laboratuvar: hem lab hem kazı takımı sayılır, gizli araştırma dallarını açar."
+PART_CARGO_BAY_T3,Compact cargo bay,Sıkı ambar
+PART_DESC_CARGO_BAY_T3,Third-era bay: 70% more room in the same four tiles.,Üçüncü çağ ambarı: aynı dört karede %70 fazla yer.
+PART_MARKET_LINK,Market link,Piyasa bağlantısı
+PART_DESC_MARKET_LINK,Reads distant prices and haggles for you: +3% on sales.,Uzak fiyatları okur ve senin için pazarlık eder: satışta +%3.
+PART_SMUGGLER_HOLD,Hidden hold,Gizli ambar
+PART_DESC_SMUGGLER_HOLD,A small shielded hold: contraband inside it is invisible to patrols.,"Küçük, perdelenmiş ambar: içindeki kaçak malı devriye göremez."
+PART_REPAIR_BAY,Repair bay,Onarım atölyesi
+PART_DESC_REPAIR_BAY,Field workshop: slowly repairs every fleet ship nearby between fights.,Saha atölyesi: çatışma aralarında yakındaki bütün filo gemilerini yavaşça onarır.
+PART_REPAIR_BEAM_T4,Nanite repair beam,Nanit onarım ışını
+PART_DESC_REPAIR_BEAM_T4,"Fourth-era repair beam: twice the rate, longer reach.","Dördüncü çağ onarım ışını: iki kat hız, daha uzun menzil."
+PART_KOR_CANNON,Ember cannon,Kor topu
+PART_DESC_KOR_CANNON,"The Hearth House gun: a slow, heavy shell that bursts in a resonant blast.","Ocak Hanesi topu: yavaş, ağır bir mermi; rezonans patlamasıyla dağılır."
+PART_SKIP_DRIVE,Skip drive,Sıçrama sürücüsü
+PART_DESC_SKIP_DRIVE,The Wanderer engine: enormous thrust and a short jump.,Yolcu motoru: çok yüksek itki ve kısa sıçrama.
+PART_LIVING_HULL,Living plating,Canlı kaplama
+PART_DESC_LIVING_HULL,Garden House plating that grows back.,Bahçe Hanesi kaplaması: kendi kendine yeniden büyür.
+PART_SHIELD_PROJECTOR,Shield projector,Kalkan projektörü
+PART_DESC_SHIELD_PROJECTOR,The Wall House projector: shields nearby friends as well.,Sur Hanesi projektörü: yakındaki dostları da kalkanlar.
+PART_DUST_CLOAK,Dust cloak,Toz pelerini
+PART_DESC_DUST_CLOAK,Ash technology: a veil of dust that hides the ship. The crew does not like it.,Kül teknolojisi: gemiyi gizleyen bir toz perdesi. Tayfa bundan hoşlanmaz.
+MS_M1_JOB_AMBER_SAY1,"Captain. The Republic pays for results, not stories. Alloy to our yards, or fewer pirates on our roads. Either will do.",Kaptan. Cumhuriyet hikâyeye değil sonuca para öder. Tersanelerimize alaşım ya da yollarımızda daha az korsan. İkisi de olur.
+MS_M1_JOB_AMBER_DONE1,Good. You are useful. I keep a short list of useful people. You are on it now.,Güzel. İşe yararsınız. İşe yarayanların kısa bir listesini tutarım. Artık üzerindesiniz.
+MS_M1_JOB_AMBER_TITLE,Amber's first job,Kehribar'ın ilk işi
+MS_M1_JOB_AMBER_TEXT,"Vela wants proof you can deliver. Bring 6 alloy to any Amber station, or clear pirates off an Amber route.",Vela iş bitirebildiğinin kanıtını istiyor. Herhangi bir Kehribar istasyonuna 6 alaşım götür ya da bir Kehribar rotasındaki korsanları temizle.
+MS_M1_JOB_AZURE_SAY1,"If gates blink, ships vanish. If ships vanish, I want to know where. Survey, scout, or shoot. File a report after each.","Kapılar kırpışırsa gemiler kaybolur. Gemiler kaybolursa nereye gittiğini bilmek isterim. Tara, keşfet ya da ateş et. Her birinden sonra rapor yazın."
+MS_M1_JOB_AZURE_DONE1,Report received. Clear. Short. I could get used to this.,Rapor alındı. Açık. Kısa. Buna alışabilirim.
+MS_M1_JOB_AZURE_TITLE,The Union's patrol,Birlik'in devriyesi
+MS_M1_JOB_AZURE_TEXT,"Noor wants the space around the blinking gate watched. Survey planets, scout nearby systems, or hunt pirates.","Noor kırpışan kapının çevresinin izlenmesini istiyor. Gezegen tara, yakın sistemleri keşfet ya da korsan avla."
+MS_M1_JOB_SECRET_SAY1,Secrets are expensive. Earn your keep like an honest salvager: junk or rocks. Nobody asks questions about rocks.,Sırlar pahalıdır. Dürüst bir hurdacı gibi ekmeğini kazan: hurda ya da taş. Taş hakkında kimse soru sormaz.
+MS_M1_JOB_SECRET_DONE1,See? Nobody looked twice. That's the trick. Be boring until you don't have to be.,Gördün mü? Kimse iki kez bakmadı. İşin sırrı bu. Gerek kalmayana dek sıkıcı ol.
+MS_M1_JOB_SECRET_TITLE,Usta's crate,Usta'nın sandığı
+MS_M1_JOB_SECRET_TEXT,"Usta wants to keep you off the radar: pick up salvage, or mine ore and bring it to the start station.",Usta seni radarın dışında tutmak istiyor: enkaz topla ya da maden kazıp başlangıç istasyonuna getir.
+MS_M1_DUST_SAY1,Night shift found dust on a freighter. Grey. Cold. It moves when nobody is looking at it. I'd like you to look at it.,Gece vardiyası bir yük gemisinde toz buldu. Gri. Soğuk. Kimse bakmazken kımıldıyor. Senin bakmanı isterim.
+MS_M1_DUST_DONE1,The dust forms a shape on the scanner glass for half a second: eight points in a ring. Then it is just dust again.,Toz tarayıcı camında yarım saniyeliğine bir şekil oluşturuyor: bir halka üzerinde sekiz nokta. Sonra yine yalnız toz.
+MS_M1_DUST_DONE2,...one... ...of eight... ...yours...,...bir... ...sekizden... ...seninki...
+MS_M1_DUST_TITLE,Night shift,Gece vardiyası
+MS_M1_DUST_TEXT,The dock crew found grey dust on an incoming hull. Scan the quarantined ship near the station.,İskele ekibi gelen bir gövdede gri toz buldu. İstasyonun yanında karantinaya alınan gemiyi tara.
+MS_M1_READY_SAY1,"You fly like you've got a spare ship. You don't. Make some money, fix that hull, learn the roads. Then go poke Raven.","Yedek gemin varmış gibi uçuyorsun. Yok. Biraz para kazan, gövdeni onar, yolları öğren. Sonra git Kuzgun'u dürt."
+MS_M1_READY_TITLE,Open space,Açık uzay
+MS_M1_READY_TEXT,"Before chasing Raven, get some weight behind you: save credits, mine, fight, or chart new systems.","Kuzgun'un peşine düşmeden önce arkana biraz ağırlık al: kredi biriktir, maden kaz, savaş ya da yeni sistemler keşfet."
+MS_M2_OUTFIT_SAY1,"Pinned under the cup, a second sheet in the same neat hand: ""If I'm gone, you're going after me. Don't come in that tin can. — T.""","Fincanın altında, aynı düzgün el yazısıyla ikinci bir kâğıt: ""Ben yoksam peşimden geleceksin. O teneke kutuyla gelme. — T."""
+MS_M2_OUTFIT_DONE1,"The dock crew paints a small cup on your hull without asking. ""For luck,"" says the welder. ""He'd hate it.""","İskele ekibi sormadan gövdene küçük bir fincan resmi çiziyor. ""Uğur için,"" diyor kaynakçı. ""O nefret ederdi."""
+MS_M2_OUTFIT_TITLE,Usta's list,Usta'nın listesi
+MS_M2_OUTFIT_TEXT,"Usta is gone, but his last work order is on the table: a better ship. Learn two new technologies or doctrines, or add a second ship to your fleet.",Usta yok ama son iş emri masada: daha iyi bir gemi. İki yeni teknoloji ya da doktrin öğren veya filona ikinci bir gemi kat.
+MS_M2_REFUGEES_SAY1,"Forty-one people. Two of them cough grey. The station master keeps the docking clamps locked and looks at you, because you have seen the dust before.","Kırk bir kişi. İkisi gri öksürüyor. İstasyon şefi kenetleri kilitli tutuyor ve sana bakıyor, çünkü tozu daha önce sen gördün."
+MS_M2_REFUGEES_SAY2,...let them in... ...we are already in...,...içeri al... ...biz zaten içerideyiz...
+MS_M2_REFUGEES_SHELTER,The two who coughed grey die in quarantine. The other thirty-nine walk out on the sixth day. One of them leaves a hand-drawn ore map on your seat.,Gri öksürenlerin ikisi karantinada ölüyor. Kalan otuz dokuz kişi altıncı gün yürüyerek çıkıyor. Biri koltuğuna elle çizilmiş bir maden haritası bırakıyor.
+MS_M2_REFUGEES_OPT_SHELTER,"Vouch for them, pay for quarantine","Kefil ol, karantinayı öde"
+MS_M2_REFUGEES_OPT_SHELTER_TEXT,Costs 500 cr. They live. Miners remember who opened the door.,500 kr tutar. Yaşarlar. Madenciler kapıyı kimin açtığını unutmaz.
+MS_M2_REFUGEES_ORUN,"The freighter turns toward the Orun border. Weeks later a chime arrives on your comms, three notes, no words. You think it means thank you.","Yük gemisi Orun sınırına dönüyor. Haftalar sonra telsize üç notalık bir çan sesi geliyor, kelimesiz. Teşekkür olduğunu düşünüyorsun."
+MS_M2_REFUGEES_OPT_ORUN,Send them to the Orun,Orun'a gönder
+MS_M2_REFUGEES_OPT_ORUN_TEXT,No cost. The Orun take anyone touched by dust and ask nothing. Orun standing +5.,Bedeli yok. Orun tozun dokunduğu herkesi alır ve soru sormaz. Orun itibarı +5.
+MS_M2_REFUGEES_AWAY,"The freighter drifts out past the beacon and its lights go off one by one. Later, a pirate crew claims it. Nobody asks what they found inside.","Yük gemisi fişeğin ötesine sürükleniyor, ışıkları teker teker sönüyor. Sonra bir korsan tayfası onu sahipleniyor. İçinde ne bulduklarını kimse sormuyor."
+MS_M2_REFUGEES_OPT_AWAY,Turn them away,Geri çevir
+MS_M2_REFUGEES_OPT_AWAY_TEXT,The station pays you 200 cr for the advice. Nobody will thank you.,İstasyon tavsiyen için 200 kr öder. Kimse teşekkür etmez.
+MS_M2_REFUGEES_TITLE,Grey refugees,Gri kaçaklar
+MS_M2_REFUGEES_TEXT,A freighter full of miners fled a dusted colony. The station won't let them dock. Decide what happens to them.,Tozlanmış bir koloniden kaçan madencilerle dolu bir yük gemisi geldi. İstasyon yanaşmalarına izin vermiyor. Ne olacaklarına sen karar ver.
+MS_M2_LEDGER_SAY1,"Credits don't come in colors. If somebody sees them as grey, somebody printed them wrong. Or printed them somewhere we don't print.",Kredinin rengi olmaz. Biri gri görüyorsa biri yanlış basmıştır. Ya da bizim basmadığımız bir yerde basmıştır.
+MS_M2_LEDGER_DONE1,"Every grey credit carries the same serial: a ring of eight points, one of them filled. The bank says the serial does not exist. The bank is lying, or scared.","Her gri kredide aynı seri numarası var: sekiz noktalı bir halka, biri dolu. Banka böyle bir seri olmadığını söylüyor. Banka ya yalan söylüyor ya korkuyor."
+MS_M2_LEDGER_DONE2,Somebody is buying the key with money printed by the people who made the lock. Go ask the Orun. They've been around longer than banks.,"Biri anahtarı, kilidi yapanların bastığı parayla satın alıyor. Git Orun'a sor. Onlar bankalardan eski."
+MS_M2_LEDGER_TITLE,Grey credits,Gri krediler
+MS_M2_LEDGER_TEXT,"Raven said the buyer paid in grey credits. Trace the money: sell goods and listen in trade halls, hunt the couriers carrying it, or read the old charts it was paid for.","Kuzgun alıcının gri krediyle ödediğini söyledi. Paranın izini sür: mal satıp ticaret salonlarını dinle, onu taşıyan kuryeleri avla ya da karşılığında satın alınan eski haritaları oku."
+MS_M3_VOYAGE_SAY1,"The Keepers called themselves Ennari. They kept their memory in vaults, like you keep seeds. One vault never closed. Go and read it before the Ash do.","Bekçiler kendilerine Ennari derdi. Hafızalarını kasalarda saklarlardı, sizin tohum sakladığınız gibi. Bir kasa hiç kapanmadı. Kül okumadan git ve oku."
+MS_M3_VOYAGE_SAY2,That's a long way from any repair dock. Take spare parts. Take food. Take a friend if you have one.,Orası her tamir iskelesinden çok uzak. Yedek parça al. Yiyecek al. Varsa bir dost al.
+MS_M3_VOYAGE_DONE1,"No traffic. No beacons. The star here is old and red, and something in orbit around it reflects light in eight directions at once.","Trafik yok. Fişek yok. Buradaki yıldız yaşlı ve kırmızı, yörüngesindeki bir şey ışığı aynı anda sekiz yöne yansıtıyor."
+MS_M3_VOYAGE_TITLE,The long way out,Uzun yol
+MS_M3_VOYAGE_TEXT,"Four Chimes gave you coordinates for a Keeper vault in {0}, far past the charted lanes. Get there.","Dört Çan sana haritalı yolların çok ötesinde, {0} sisteminde bir Bekçi kasasının yerini verdi. Oraya ulaş."
+MS_M3_VAULT_SAY1,"...this is ours... ...you are reading our diary, little one...",...bu bizim... ...günlüğümüzü okuyorsun ufaklık...
+MS_M3_VAULT_DONE1,"The vault speaks in a voice made of many voices. ""We were Ennari. We built the gates to travel. Then half of us stopped wanting bodies.""","Kasa birçok sesten oluşan tek bir sesle konuşuyor. ""Biz Ennari idik. Kapıları yolculuk için yaptık. Sonra yarımız beden istemez oldu."""
+MS_M3_VAULT_DONE2,"""They went through, into the place between the gates, and became something that eats warmth. We stayed behind and built a fence. We called them the Ascended. You will call them Ash.""","""Geçtiler, kapıların arasındaki yere, ve sıcaklık yiyen bir şeye dönüştüler. Biz geride kalıp bir çit kurduk. Onlara Yükselenler dedik. Siz Kül diyeceksiniz."""
+MS_M3_VAULT_TITLE,The open vault,Açık kasa
+MS_M3_VAULT_TEXT,Hold still beside the vault and let it read you. Ash shades guard it. An archaeology kit reads it much faster.,Kasanın yanında sabit dur ve seni okumasına izin ver. Kül gölgeleri onu koruyor. Bir arkeoloji kiti çok daha hızlı okur.
+MS_M3_SPLIT_SAY1,"So now you know. The Ash are not strangers. They are the Keepers' own children, gone hungry. The Keepers who stayed became the gates. Every ring you jump through is a person, holding a door shut.","Artık biliyorsun. Kül yabancı değil. Bekçilerin kendi çocukları, aç kalmışlar. Kalan Bekçiler kapıya dönüştü. İçinden atladığın her halka, bir kapıyı kapalı tutan birisi."
+MS_M3_SPLIT_SAY2,We Orun were their gardeners. We stayed small and quiet so the fence would last. You humans are loud. That is not an insult. Loud may be what is needed now.,Biz Orun onların bahçıvanıydık. Çit dayansın diye küçük ve sessiz kaldık. Siz insanlar gürültülüsünüz. Bu hakaret değil. Belki şimdi gereken gürültü.
+MS_M3_SPLIT_DONE1,I've been flying through people for forty years and never said thank you. ...Huh. I'll start now.,Kırk yıldır insanların içinden uçuyormuşum ve bir kez teşekkür etmemişim. ...Hıh. Şimdi başlarım.
+MS_M3_SPLIT_TITLE,Two halves,İki yarım
+MS_M3_SPLIT_TEXT,Bring what you read back to Four Chimes.,Okuduklarını Dört Çan'a götür.
+MS_M3_AFTER_VELA_SAY1,"You gave us the key. Now help us turn it. Carefully, captain. We only want to dim one gate. For a minute.",Anahtarı bize verdiniz. Şimdi çevirmemize yardım edin. Dikkatle kaptan. Yalnız bir kapıyı karartmak istiyoruz. Bir dakikalığına.
+MS_M3_AFTER_VELA_DONE1,"The gate dims for one minute. In that minute, every Ash shade within three jumps turns toward it. Vela watches the screen and says nothing for a long time.",Kapı bir dakika kararıyor. O dakikada üç atlama içindeki bütün Kül gölgeleri ona dönüyor. Vela ekrana bakıyor ve uzun süre hiçbir şey söylemiyor.
+MS_M3_AFTER_VELA_DONE2,...We will not do that again. Not until we understand. You have my word.,...Bunu bir daha yapmayacağız. Anlayana kadar yapmayacağız. Söz.
+MS_M3_AFTER_VELA_TITLE,Amber's switch,Kehribar'ın şalteri
+MS_M3_AFTER_VELA_TEXT,"Vela's engineers are testing a gate switch at the border. Guard the test from Union raiders, or deliver the electronics they need.",Vela'nın mühendisleri sınırda bir kapı şalterini deniyor. Denemeyi Birlik akıncılarından koru ya da ihtiyaç duydukları elektroniği götür.
+MS_M3_AFTER_NOOR_SAY1,Amber knows you warned us. Their hunters will be quiet and polite and very well armed. My fleet cannot be everywhere. Be somewhere else.,"Kehribar bizi uyardığınızı biliyor. Avcıları sessiz, kibar ve çok iyi silahlı olur. Filom her yerde olamaz. Başka bir yerde olun."
+MS_M3_AFTER_NOOR_DONE1,Their hunters went home. I've put your name on our short list. It's very short. My sister is not on it.,Avcıları eve döndü. Adınızı kısa listemize yazdım. Çok kısa bir liste. Kız kardeşim bile yok.
+MS_M3_AFTER_NOOR_TITLE,Noor's quiet war,Noor'un sessiz savaşı
+MS_M3_AFTER_NOOR_TEXT,"Amber agents are hunting you now. Shake them off: beat their hunters, or lose them by charting a route nobody knows.",Kehribar ajanları artık seni avlıyor. Onlardan kurtul: avcılarını yen ya da kimsenin bilmediği bir rota çizip izini kaybettir.
+MS_M3_AFTER_UNITE_SAY1,"One joint patrol. If nobody shoots anybody, we call it a success.",Bir ortak devriye. Kimse kimseye ateş etmezse başarı sayarız.
+MS_M3_AFTER_UNITE_SAY2,"My officers have shot at hers for twelve years. Don't expect miracles, captain. Expect paperwork.",Subaylarım onunkilere on iki yıl ateş etti. Mucize beklemeyin kaptan. Evrak bekleyin.
+MS_M3_AFTER_UNITE_DONE1,"Somewhere on the joint patrol, an Amber pilot and an Azure pilot share a ration bar. It is in neither report.",Ortak devriyenin bir yerinde bir Kehribar pilotu ile bir Mavi pilotu bir erzak barını bölüşüyor. Hiçbir raporda yok.
+MS_M3_AFTER_UNITE_TITLE,A fragile truce,Kırılgan ateşkes
+MS_M3_AFTER_UNITE_TEXT,"The truce needs proof it works. Escort a joint patrol, or deliver medicine to both border stations.",Ateşkesin işe yaradığına kanıt lazım. Ortak bir devriyeye eşlik et ya da iki sınır istasyonuna ilaç götür.
+MS_M3_HERALD_SAY1,"The Herald was once an Ennari singer. It still sings, but only to the hungry. Do not listen too long.",Haberci bir zamanlar bir Ennari şarkıcısıydı. Hâlâ şarkı söylüyor ama yalnız açlara. Çok uzun dinleme.
+MS_M3_HERALD_SAY2,...la... ...come and be warm with us... ...la...,"...la... ...gel, bizimle ısın... ...la..."
+MS_M3_HERALD_DONE1,"The song stops mid-note. In the silence, a piece of the key drifts free, still humming the last note.","Şarkı notanın ortasında kesiliyor. Sessizlikte anahtarın bir parçası süzülerek kurtuluyor, son notayı hâlâ mırıldanarak."
+MS_M3_HERALD_TITLE,The Grey Herald,Gri Haberci
+MS_M3_HERALD_TEXT,"A great Ash ship gathers the shades in {0}. It carries one of the key pieces. Destroy it, starve it by sealing its rifts with void shards, or follow its trail in Keeper writing.","Büyük bir Kül gemisi {0} sisteminde gölgeleri topluyor. Anahtar parçalarından birini taşıyor. Yok et, yarıklarını boşluk kırığıyla mühürleyip aç bırak ya da izini Bekçi yazılarında sür."
+MS_M3_REVEAL_SAY1,Sit. Drink. Then tell me. Slowly.,Otur. İç. Sonra anlat. Yavaş.
+MS_M3_REVEAL_DONE1,"So the Ash are the Keepers who left, and the gates are the Keepers who stayed. And the whisper on your comms has been one of them, all along, wearing my voice.","Demek Kül gidenler, kapılar kalanlar. Telsizindeki fısıltı da baştan beri onlardan biriymiş, benim sesimi giymiş."
+MS_M3_REVEAL_DONE2,"Then finish the key, captain. Whatever you do at that gate, do it awake.","O zaman anahtarı tamamla kaptan. O kapıda ne yaparsan yap, uyanık yap."
+MS_M3_REVEAL_TITLE,Coffee at home,Evde kahve
+MS_M3_REVEAL_TEXT,Go home to the start station. Usta wants to hear everything.,"Başlangıç istasyonuna, eve dön. Usta her şeyi duymak istiyor."
+MS_M4_FORGE_SAY1,The yards have been building things they're scared of. Go and buy some. I'll pretend not to know.,Tersaneler korktukları şeyleri yapıyor. Git birkaç tane al. Ben bilmiyormuş gibi yaparım.
+MS_M4_FORGE_TITLE,Tools for the end,Son için aletler
+MS_M4_FORGE_TEXT,"The last era's tools are within reach. Learn four tier-4 or higher technologies or doctrines, or build a fleet of six.","Son çağın aletleri artık elinde. Dört tane 4. kademe ya da üstü teknoloji veya doktrin öğren, ya da altı gemilik bir filo kur."
+MS_M4_RAVEN_SPARED_SAY1,"Chick! You let me go once. I don't like owing people. I have charts, guns and a very bad idea. Come over.","Yavru! Beni bir kez bıraktın. Borçlu kalmayı sevmem. Haritalarım, silahlarım ve çok kötü bir fikrim var. Gel."
+MS_M4_RAVEN_SPARED_DONE1,Every pirate captain I owe money to will be at the Silent Gate when you go. They don't know that yet. Debt settled.,Para borçlu olduğum her korsan kaptanı sen gittiğinde Sessiz Kapı'da olacak. Henüz bilmiyorlar. Borç kapandı.
+MS_M4_RAVEN_SPARED_TITLE,Raven's debt,Kuzgun'un borcu
+MS_M4_RAVEN_SPARED_TEXT,Raven calls in. She has seen Ash fleets massing and wants to pay her debt. Meet her in {0}.,Kuzgun arıyor. Toplanan Kül filolarını görmüş ve borcunu ödemek istiyor. {0} sisteminde onunla buluş.
+MS_M4_RAVEN_JAILED_SAY1,"Two years of prison coffee, chick. Two years. I'm not even angry. I'm just here to collect.",İki yıl hapishane kahvesi yavru. İki yıl. Kızgın bile değilim. Sadece alacağımı almaya geldim.
+MS_M4_RAVEN_JAILED_DONE1,Fine. Fine! Go save the galaxy. Somebody has to keep it around so I can rob it.,Tamam. Tamam! Git galaksiyi kurtar. Soyabileyim diye birinin onu ayakta tutması lazım.
+MS_M4_RAVEN_JAILED_TITLE,Raven returns,Kuzgun döndü
+MS_M4_RAVEN_JAILED_TEXT,"Raven broke out of prison and wants her stone back. Beat her raiders, or pay her to leave.",Kuzgun hapisten kaçtı ve taşını geri istiyor. Akıncılarını yen ya da gitmesi için para öde.
+MS_M4_STORM_SAY1,"Eleven gates dark. Convoys stranded between them. I need guns, food and money, in that order, and I'll take any of them from anyone.","On bir kapı karanlık. Konvoylar aralarında mahsur. Silah, yiyecek ve para lazım, bu sırayla, ve kimden gelirse alırım."
+MS_M4_STORM_SAY2,"Amber yards are open to you, captain. Today, at cost. Do not get used to it.",Kehribar tersaneleri size açık kaptan. Bugün maliyetine. Alışmayın.
+MS_M4_STORM_DONE1,"The gates flicker back one by one. Near the last one, a voice you have never heard says, very quietly: ""Thank you. We are tired.""","Kapılar teker teker geri geliyor. Sonuncusunun yanında hiç duymadığın bir ses çok sessizce diyor: ""Teşekkürler. Yorgunuz."""
+MS_M4_STORM_TITLE,Gatestorm,Kapı fırtınası
+MS_M4_STORM_TEXT,"The gates are failing one after another and the Ash pour through. Hold the line: fight the shades, feed the stranded with food, or fund emergency repairs.","Kapılar birbiri ardına bozuluyor ve Kül içeri akıyor. Hattı tut: gölgelerle savaş, mahsur kalanlara yiyecek götür ya da acil onarımları finanse et."
+MS_M4_LASTKEEPER_SAY1,"Something unfolds from the Silent Gate: a ship that is also a body, eight arms of light, older than any star you have charted.","Sessiz Kapı'dan bir şey açılıyor: aynı zamanda beden olan bir gemi, sekiz ışık kolu, haritaladığın her yıldızdan yaşlı."
+MS_M4_LASTKEEPER_SAY2,I am the one who stayed awake. My brothers became doors. My sisters became hunger. You carry all eight keys. Prove you know what they open.,Ben uyanık kalanım. Kardeşlerim kapı oldu. Kız kardeşlerim açlık oldu. Sekiz anahtarı birden taşıyorsun. Neyi açtıklarını bildiğini kanıtla.
+MS_M4_LASTKEEPER_DONE1,"...Enough. You are loud, but you listened. Choose, small one. I am too tired to choose for them anymore.",...Yeter. Gürültülüsün ama dinledin. Seç ufaklık. Artık onlar adına seçemeyecek kadar yorgunum.
+MS_M4_LASTKEEPER_DONE2,"Captain. Whatever you choose, come home after. The coffee's on.","Kaptan. Ne seçersen seç, sonra eve gel. Kahve ocakta."
+MS_M4_LASTKEEPER_TITLE,The Last Keeper,Son Bekçi
+MS_M4_LASTKEEPER_TEXT,"The Silent Gate's warden has woken: the last Ennari who never became a gate or Ash. It will not let anyone choose for its people. Defeat it, speak to it with the chronicles of the Eight Houses, or feed the gate enough void shards to calm it.","Sessiz Kapı'nın bekçisi uyandı: ne kapıya ne Küle dönüşen son Ennari. Halkı adına kimsenin seçmesine izin vermeyecek. Onu yen, Sekiz Hane'nin kronikleriyle onunla konuş ya da kapıyı yatıştıracak kadar boşluk kırığıyla besle."
+MS_ALT_CAREER_PLANET_SURVEYS,Survey planets ({0:0}/{1:0}),Gezegen tara ({0:0}/{1:0})
+MS_ALT_CAREER_DISCOVERIES,Discover new places ({0:0}/{1:0}),Yeni yer keşfet ({0:0}/{1:0})
+MS_ALT_CAREER_WRECKS_RECOVERED,Recover wrecks ({0:0}/{1:0}),Enkaz topla ({0:0}/{1:0})
+MS_ALT_CAREER_SCOUT_REPORTS,File scout reports ({0:0}/{1:0}),Keşif raporu ver ({0:0}/{1:0})
+MS_ALT_CAREER_CHARTS,Chart routes ({0:0}/{1:0}),Rota haritala ({0:0}/{1:0})
+MS_ALT_CAREER_RESCUES,Rescue crews ({0:0}/{1:0}),Mürettebat kurtar ({0:0}/{1:0})
+MS_ALT_CAREER_CAMPS_CLEARED,Clear enemy camps ({0:0}/{1:0}),Düşman kampı temizle ({0:0}/{1:0})
+MS_ALT_CAREER_PROBES,Launch probes ({0:0}/{1:0}),Sonda fırlat ({0:0}/{1:0})
+MS_ALT_CAREER_DERELICTS,Board derelicts ({0:0}/{1:0}),Terk edilmiş gemiye çık ({0:0}/{1:0})
+MS_ALT_CAREER_CONTRACTS_DONE,Finish contracts ({0:0}/{1:0}),Sözleşme bitir ({0:0}/{1:0})
+MS_ALT_CHRONICLE,Read chapters of the Eight Houses' chronicle ({0:0}/{1:0}),Sekiz Hane kroniğinden bölüm oku ({0:0}/{1:0})
+MS_ALT_DAY,Wait until day {1:0} (day {0:0}),{1:0}. güne kadar bekle ({0:0}. gün)
+MS_ALT_FLAG,Finish the earlier story step,Önceki hikâye adımını bitir
+MS_ALT_KILL_ASH_IN,Defeat Ash shades in {3} ({0:0}/{1:0}),{3} sisteminde Kül gölgesi yen ({0:0}/{1:0})
+MS_ALT_GEAR,needs: {0},gerekir: {0}
+TITLE_KEEPER_HEARD,Heard by the Last Keeper,Son Bekçi'nin Dinlediği
+MS_ALT_TECH_1,Learn tier 1+ technologies or doctrines ({0:0}/{1:0}),1. kademe ve üstü teknoloji ya da doktrin öğren ({0:0}/{1:0})
+MS_ALT_TECH_2,Learn tier 2+ technologies or doctrines ({0:0}/{1:0}),2. kademe ve üstü teknoloji ya da doktrin öğren ({0:0}/{1:0})
+MS_ALT_TECH_3,Learn tier 3+ technologies or doctrines ({0:0}/{1:0}),3. kademe ve üstü teknoloji ya da doktrin öğren ({0:0}/{1:0})
+MS_ALT_TECH_4,Learn tier 4+ technologies or doctrines ({0:0}/{1:0}),4. kademe ve üstü teknoloji ya da doktrin öğren ({0:0}/{1:0})
+MS_ALT_TECH_5,Learn tier 5+ technologies or doctrines ({0:0}/{1:0}),5. kademe ve üstü teknoloji ya da doktrin öğren ({0:0}/{1:0})

@@ -1,7 +1,9 @@
 namespace Uzay.Sim.World;
 
 /// <summary>Teknoloji: kimlik, çağ (= açtığı kademe), bedel (araştırma puanı), açtığı parçalar ve gövdeler.</summary>
-public sealed record TechDef(string Id, int Era, float Cost, string[] Parts, string[]? Hulls = null)
+/// Gear: araştırmak için filoda bu etiketli parça olmalı (rol eşyası: araştırmacının arkeoloji kiti, madencinin sondası).
+/// Rep: "taraf:değer" itibar şartı (ırk motorları).
+public sealed record TechDef(string Id, int Era, float Cost, string[] Parts, string[]? Hulls = null, string Gear = "", string Rep = "")
 {
     public string[] HullIds => Hulls ?? Array.Empty<string>();
 }
@@ -41,6 +43,10 @@ public static class Research
         new("t_magazines", 2, 26, new[] { "missile_magazine" }),
         new("t_missile_emp", 2, 28, Array.Empty<string>()),
         new("t_capacitors", 2, 28, new[] { "capacitor" }),
+        new("t_drive_tuning", 2, 26, new[] { "engine_ion", "engine_vector", "engine_heavy" }),
+        new("t_prospecting", 2, 24, new[] { "mining_laser_t2", "prospector", "ore_hold" }),
+        new("t_survey", 2, 24, new[] { "archaeology_kit", "survey_scanner" }),
+        new("t_brokerage", 2, 24, new[] { "market_link" }),
         new("t_frigates", 2, 32, new[] { "repair_beam" }, new[] { "hull_frigate", "hull_freighter", "hull_destroyer" }),
         // 3. çağ: T3
         new("t_rail", 3, 50, new[] { "cannon_t3", "turret_heavy", "turret_light_t3", "flak_t3" }),
@@ -55,10 +61,15 @@ public static class Research
         new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long", "engine_medium_t3" }),
         new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
         new("t_carriers", 3, 55, new[] { "hangar" }),
-        new("t_damage_control", 3, 45, Array.Empty<string>()),
+        new("t_damage_control", 3, 45, new[] { "repair_bay" }),
         new("t_servos", 3, 45, Array.Empty<string>()),
         new("t_drone_wings", 3, 50, Array.Empty<string>()),
         new("t_shield_matrix", 3, 48, new[] { "shield_t3" }),
+        new("t_afterburners", 3, 45, new[] { "engine_afterburner", "engine_small_t3" }),
+        new("t_union_drive", 3, 45, new[] { "engine_mavi" }, Rep: "republic_a:30"),
+        new("t_deep_mining", 3, 45, new[] { "drill_heavy", "refinery" }, Gear: "prospector"),
+        new("t_xenology", 3, 48, new[] { "probe_launcher", "xeno_decoder" }, Gear: "archaeology"),
+        new("t_bulk_freight", 3, 42, new[] { "cargo_bay_t3", "smuggler_hold" }),
         // 4. çağ: T4
         new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma", "turret_t4" }),
         new("t_aegis", 4, 75, new[] { "shield_t4" }),
@@ -68,15 +79,22 @@ public static class Research
         new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
         new("t_hardened", 4, 70, Array.Empty<string>()),
         new("t_targeting", 4, 75, Array.Empty<string>()),
-        new("t_rapid_repair", 4, 70, Array.Empty<string>()),
+        new("t_rapid_repair", 4, 70, new[] { "repair_beam_t4" }),
         new("t_lances", 4, 75, new[] { "laser_t4" }),
+        // 13.12 20:00Z: rol ve ırk parçaları (rol eşyası olmadan açılmayan dallar: kullanıcı "araştırmacıya açılan item ile bazı şeyler araştırılsın")
+        new("t_fusion_drive", 4, 75, new[] { "engine_fusion", "engine_plasma" }),
+        new("t_orun_drive", 4, 70, new[] { "engine_orun" }, Rep: "orun:30"),
+        new("t_ash_drive", 4, 80, new[] { "engine_kul" }, Gear: "xeno"),
+        new("t_core_mining", 4, 70, new[] { "mining_laser_t4" }, Gear: "drill_heavy"),
+        new("t_keeper_science", 4, 75, new[] { "analysis_lab" }, Gear: "archaeology"),
         // 5. çağ: T5
         new("t_void", 5, 120, new[] { "void_lance" }),
         new("t_nova", 5, 130, new[] { "turret_nova" }),
         new("t_fusion", 5, 110, new[] { "reactor_fusion" }),
-        new("t_titan", 5, 140, new[] { "armor_t5" }, new[] { "hull_battleship" }),
+        new("t_titan", 5, 140, new[] { "armor_t5", "engine_titan" }, new[] { "hull_battleship" }),
         new("t_swarm_drones", 5, 100, Array.Empty<string>()),
         new("t_swarm_missiles", 5, 110, new[] { "missile_t5" }),
+        new("t_antimatter", 5, 120, new[] { "engine_antimatter" }),
         new("t_dreadnought", 5, 160, Array.Empty<string>(), new[] { "hull_dreadnought" }),
     };
 
@@ -121,7 +139,17 @@ public static class Research
     /// <summary>Bir sonraki çağ ana hikâye yüzünden mi kapalı (arayüz nedeni gösterir).</summary>
     public static bool StoryLocked(Simulation sim) => RawEra(sim) > Era(sim) || (Era(sim) < MaxEra && Era(sim) >= MainStory.EraCap(sim));
 
-    public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim) && !TimeLocked(sim, t.Era);
+    public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim) && !TimeLocked(sim, t.Era) && Missing(sim, t) == "";
+
+    /// <summary>Rol eşyası ya da itibar şartı eksikse nedeni ("gear:etiket" / "rep:taraf:değer"), yoksa "".</summary>
+    public static string Missing(Simulation sim, TechDef t)
+    {
+        if (sim.Mech.ResearchAll) return "";
+        if (t.Gear != "" && !MainStory.HasGear(sim, t.Gear)) return "gear:" + t.Gear;
+        if (t.Rep != "" && t.Rep.Split(':') is [var who, var v] && float.TryParse(v, System.Globalization.CultureInfo.InvariantCulture, out float need)
+            && Reputation.Get(sim, who) < need) return "rep:" + t.Rep;
+        return "";
+    }
 
     public static TradeResult Learn(Simulation sim, string id)
     {
