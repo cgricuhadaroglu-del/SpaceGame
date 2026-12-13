@@ -79,6 +79,7 @@ public static class FleetUi
         tac.AddChild(Tip(Btn(string.Format(T("FLEET_SORT"), T(SortKeys[SortMode])), () => { SortMode = (SortMode + 1) % SortKeys.Length; changed(); }), "FLEET_SORT_TIP"));
         if (members.Any(s => s.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar)))
             tac.AddChild(Tip(Btn(T(sim.Mech.DronesRecalled ? "FLEET_DRONES_RECALLED" : "FLEET_DRONES_OUT"), () => { GroupTools.ToggleDrones(sim); changed(); }), "FLEET_DRONES_TIP"));
+        tac.AddChild(Tip(Btn(T("FLEET_RANK"), () => { Round12.RankSlots(sim); changed(); }), "FLEET_RANK_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoRetreat ? "FLEET_AUTORETREAT_ON" : "FLEET_AUTORETREAT_OFF"), () => { sim.Mech.AutoRetreat = !sim.Mech.AutoRetreat; changed(); }), "FLEET_AUTORETREAT_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoResupply ? "FLEET_AUTOAMMO_ON" : "FLEET_AUTOAMMO_OFF"), () => { sim.Mech.AutoResupply = !sim.Mech.AutoResupply; changed(); }), "FLEET_AUTOAMMO_TIP"));
         if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });

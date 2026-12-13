@@ -183,6 +183,9 @@ public sealed class MechState
     [JsonIgnore] public List<int> UniqueGuards { get; set; } = new();
     [JsonIgnore] public float UniqueProgress { get; set; }
     [JsonIgnore] public string? LastUnique { get; set; }
+    [JsonIgnore] public string? LastAce { get; set; }
+    [JsonIgnore] public string? LastWreckSalvage { get; set; }
+    [JsonIgnore] public int LastRanked { get; set; }
     [JsonIgnore] public bool AutoRetreatDone { get; set; }
     [JsonIgnore] public float Tick11 { get; set; }
     [JsonIgnore] public string? LastProbe { get; set; }

@@ -365,6 +365,9 @@ public partial class EditorScreen : Node2D
         {
             switch (mb.ButtonIndex)
             {
+                // parça elindeyken tekerlek döndürür (görev 266); Ctrl+tekerlek her zaman yakınlaştırır
+                case MouseButton.WheelUp when _ghost is not null && !mb.CtrlPressed: RotateGhost(-90); break;
+                case MouseButton.WheelDown when _ghost is not null && !mb.CtrlPressed: RotateGhost(90); break;
                 case MouseButton.WheelUp: _zoomIndex = Mathf.Max(0, _zoomIndex - 1); break;
                 case MouseButton.WheelDown: _zoomIndex = Mathf.Min(Zooms.Length - 1, _zoomIndex + 1); break;
                 case MouseButton.Left when mb.ShiftPressed && _ghost is null: ToggleSelect(); break;
@@ -965,6 +968,13 @@ public partial class EditorScreen : Node2D
             $"{Tr("STAT_HALF_TURN")}: {perf.HalfTurnSeconds:0.0} s\n" +
             $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}   {Tr("EDITOR_DPS")}: {s.Dps:0.#}\n" +
             $"{Tr("STAT_CARGO")}: {s.Cargo:0}   {Tr("STAT_HP")}: {s.Hp:0}";
+        // maliyet dökümü (görev 268): gövde + kategoriye göre parçalar, en yüksek kademe
+        if (_build.Design is { } bd)
+        {
+            var byCat = bd.Parts.GroupBy(p => p.Def.Category).Select(g => (cat: g.Key, sum: g.Sum(p => p.Def.Price))).OrderByDescending(x => x.sum).Take(4);
+            _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_COST_LINE"), bd.Hull.Price + bd.Parts.Sum(p => p.Def.Price), bd.Hull.Price,
+                string.Join(", ", byCat.Select(x => $"{Tr("CAT_" + x.cat.ToString().ToUpperInvariant())} {x.sum:0}")), ResearchPanel.TierBadge(TradePanel.DesignTier(bd)));
+        }
         if (_origStats is { } o)
         {
             // mevcut gemiyle fark (görev 221): + iyi, - kötü

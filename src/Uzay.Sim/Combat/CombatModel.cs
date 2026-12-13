@@ -168,6 +168,12 @@ public static class CombatModel
                 list.RemoveAt(pi);
                 continue;
             }
+            if (World.Round12.BlockedByRock(sim, to)) // asteroit siper (görev 257)
+            {
+                sim.Emit(new CombatEvent(CombatEventKind.Hit, to, 0, -1, p.Type, p.WeaponId));
+                list.RemoveAt(pi);
+                continue;
+            }
             if (p.Life <= 0) list.RemoveAt(pi);
         }
     }
@@ -200,6 +206,7 @@ public static class CombatModel
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
                 if (p.Ion) World.Gunnery.IonHit(ship, dmg);
                 ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId);
+                World.Round12.TorpedoSplashAt(sim, p, ship, pt, dmg);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
                 p.Position = pt;
                 return true;

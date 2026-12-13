@@ -53,7 +53,7 @@ EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
 EDITOR_THRUST,Thrust,İtki
 EDITOR_DPS,Damage/s,Hasar/sn
 EDITOR_RANGE,range,menzil
-EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom,"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır"
+EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom (while holding a part: rotate; Ctrl+wheel: zoom),"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır (parça elindeyken: döndür; Ctrl+tekerlek: yakınlaştır)"
 EDITOR_HINT_PLACE,Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop,Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
 CAT_ALL,All,Hepsi
 CAT_REACTOR,Reactors,Reaktörler
@@ -1776,3 +1776,38 @@ PART_ANCIENT_CORE,Ancient Core (unique),Kadim Çekirdek (benzersiz)
 PART_DESC_ANCIENT_CORE,Small reactor with the power of a giant one.,Dev bir reaktörün gücünde küçük çekirdek.
 PART_WARDEN_LANCE,Warden Lance (unique),Muhafız Mızrağı (benzersiz)
 PART_DESC_WARDEN_LANCE,Fixed energy lance with very long reach.,Çok uzun menzilli sabit enerji mızrağı.
+MAP_MODE_DANGER,Danger,Tehlike
+MAP_MODE_DANGER_TIP,"Colors systems and gate routes by pirate danger (green safe, red deadly). Pirate nests add one level.","Sistemleri ve kapı hatlarını korsan tehlikesine göre boyar (yeşil güvenli, kırmızı ölümcül). Korsan yuvası bir kademe ekler."
+TOAST_ACE,Ace! {0} downed 3 enemies in one fight: crew morale up,As! {0} bir savaşta 3 düşman düşürdü: tayfa morali yükseldi
+ACE_YOU,Your ship,Gemin
+TOAST_WRECK_SALVAGE,Fleet wreck salvaged ({0}): {1}¢ {2},Filo enkazı kurtarıldı ({0}): {1}¢ {2}
+FLEET_RANK,Order by role,Role göre diz
+FLEET_RANK_TIP,"Warships take the front slots, carriers and repair ships go to the back.","Savaş gemileri öne, taşıyıcı ve onarım gemileri arkaya geçer."
+TOAST_RANKED,Fleet ordered by role ({0} ships),Filo role göre dizildi ({0} gemi)
+EDITOR_COST_LINE,Cost {0:0}¢ (hull {1:0}¢ · {2}) · tier {3},Maliyet {0:0}¢ (gövde {1:0}¢ · {2}) · kademe {3}
+ACH_ONE_OF_A_KIND_NAME,One of a Kind,Tek Örnek
+ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
+ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
+ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
+ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
+ACH_ALL_LEGENDS_DESC,Finish all 10 unique events in one galaxy.,Bir galakside 10 benzersiz olayın hepsini tamamla.
+ACH_NEW_ERA_NAME,New Era,Yeni Çağ
+ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
+ACH_FINAL_ERA_NAME,Final Era,Son Çağ
+ACH_FINAL_ERA_DESC,Reach era 5 (tier T5).,5. çağa ulaş (T5 kademesi).
+ACH_POLYMATH_NAME,Polymath,Çok Yönlü
+ACH_POLYMATH_DESC,Learn every technology.,Bütün teknolojileri öğren.
+ACH_ACE_NAME,Ace,As
+ACH_ACE_DESC,Down 3 enemies with one ship in one fight.,Bir savaşta tek gemiyle 3 düşman düşür.
+ACH_WORMHOLE_RIDER_NAME,Wormhole Rider,Solucan Deliği Yolcusu
+ACH_WORMHOLE_RIDER_DESC,Travel through a wormhole.,Bir solucan deliğinden geç.
+ACH_PROBER_NAME,Far Eyes,Uzak Gözler
+ACH_PROBER_DESC,Chart 5 systems with probes.,Sondayla 5 sistem haritala.
+ACH_NO_ONE_LEFT_NAME,No One Left Behind,Kimse Geride Kalmaz
+ACH_NO_ONE_LEFT_DESC,Salvage the wreck of a lost fleet ship.,Kayıp bir filo gemisinin enkazını kurtar.
+LOAD_TIP_46,Weapons and parts come in tiers T1-T5. Open the technology tree with F2 to unlock the next tier.,Silah ve parçalar T1-T5 kademelidir. Sonraki kademeyi açmak için F2 ile teknoloji ağacını aç.
+LOAD_TIP_47,"Short on research points? Invest credits at a station, or fit a research lab to your ship.",Araştırma puanın mı az? İstasyonda kredi yatır ya da gemine araştırma laboratuvarı tak.
+LOAD_TIP_48,Each galaxy hides 10 unique events. They happen only once and give one-of-a-kind parts and titles.,"Her galakside 10 benzersiz olay saklıdır. Yalnız bir kez olur, tek örnek parça ve unvan verir."
+LOAD_TIP_49,Drag with the middle mouse button to look around; Home brings the camera back to your ship.,Etrafa bakmak için orta tuşla sürükle; Home kamerayı gemine döndürür.
+LOAD_TIP_50,Asteroids stop shots. Fight near a rock field to take cover from long-range guns.,Asteroitler mermiyi keser. Uzun menzilli silahlardan korunmak için kaya alanının yanında savaş.
+LOAD_TIP_51,The map's Danger mode colors systems and gate routes from safe green to deadly red.,Haritanın Tehlike modu sistemleri ve kapı hatlarını güvenli yeşilden ölümcül kırmızıya boyar.

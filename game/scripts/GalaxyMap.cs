@@ -14,7 +14,7 @@ namespace Uzay.Game;
 /// </summary>
 public partial class GalaxyMap : CanvasLayer
 {
-    public enum Mode { Politics, Economy }
+    public enum Mode { Politics, Economy, Danger }
 
     private Simulation _sim = null!;
     private Control _canvas = null!;
@@ -26,6 +26,10 @@ public partial class GalaxyMap : CanvasLayer
     private Button _modePolitics = null!, _modeEconomy = null!;
     private int _hover = -1, _selected = -1;
     private Mode _mode = Mode.Politics;
+    private Button _modeDanger = null!;
+
+    /// <summary>Tehlike rengi: 0 yeşil, 1 sarı, 2 turuncu, 3 kırmızı.</summary>
+    public static Color DangerColor(int d) => d switch { <= 0 => new Color(0.4f, 0.9f, 0.5f), 1 => new Color(1f, 0.85f, 0.35f), 2 => new Color(1f, 0.55f, 0.25f), _ => new Color(1f, 0.28f, 0.25f) };
     private Rect2 _area;
     private Vector2 _min, _max;
 
@@ -60,6 +64,10 @@ public partial class GalaxyMap : CanvasLayer
         _modeEconomy.Pressed += () => SetMode(Mode.Economy);
         top.AddChild(_modePolitics);
         top.AddChild(_modeEconomy);
+        // tehlike katmanı (görev 260, 264): sistem tehlikesi + korsan yuvası + akın, hatlar tehlikeye göre renkli
+        _modeDanger = new Button { Text = Tr("MAP_MODE_DANGER"), ToggleMode = true, TooltipText = Tr("MAP_MODE_DANGER_TIP") };
+        _modeDanger.Pressed += () => SetMode(Mode.Danger);
+        top.AddChild(_modeDanger);
         var close = new Button { Text = Tr("MAP_CLOSE") };
         close.Pressed += Close;
         top.AddChild(close);
@@ -99,6 +107,7 @@ public partial class GalaxyMap : CanvasLayer
         _mode = m;
         _modePolitics.ButtonPressed = m == Mode.Politics;
         _modeEconomy.ButtonPressed = m == Mode.Economy;
+        _modeDanger.ButtonPressed = m == Mode.Danger;
         _canvas.QueueRedraw();
     }
 
@@ -301,6 +310,14 @@ public partial class GalaxyMap : CanvasLayer
                 for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 22 + k * 14, new Color(c, 0.05f));
             }
 
+        if (_mode == Mode.Danger)
+            foreach (var s in g.Systems.Where(s => s.Visited))
+            {
+                var p = ToScreen(s.MapPosition);
+                var c = DangerColor(s.Danger + (s.HasNest && !s.NestDestroyed ? 1 : 0));
+                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 18 + k * 12, new Color(c, 0.07f));
+            }
+
         // kapı hatları: ziyaret edilen sistemlerin kapıları bilinir
         foreach (var s in g.Systems.Where(s => s.Visited))
             foreach (var gate in s.Gates)
@@ -323,6 +340,7 @@ public partial class GalaxyMap : CanvasLayer
                     _canvas.DrawLine(a, b, new Color(0.35f, 0.95f, 1f, 0.18f), 9f, true);
                     _canvas.DrawDashedLine(a, b, new Color(0.45f, 0.95f, 1f, ap), 3f, 10f, true);
                 }
+                else if (o.Visited && _mode == Mode.Danger) _canvas.DrawLine(a, b, new Color(DangerColor(Math.Max(s.Danger, o.Danger)), 0.8f), 4f, true);
                 else if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
                 else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
             }

@@ -25,8 +25,8 @@ public class AchievementTests
     [Fact]
     public void Has25UniqueAchievements_WithStrings_AndKnownStats()
     {
-        Assert.Equal(54, Achievements.All.Length);
-        Assert.Equal(54, Achievements.All.Select(a => a.Id).Distinct().Count());
+        Assert.Equal(64, Achievements.All.Length);
+        Assert.Equal(64, Achievements.All.Select(a => a.Id).Distinct().Count());
         var keys = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv")).Select(l => l.Split(',')[0].Trim('"')).ToHashSet();
         var sim = World();
         foreach (var a in Achievements.All)
@@ -71,9 +71,9 @@ public class LoadTipTests
     public void ThirtyLoadTips_InBothLanguages()
     {
         var rows = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv"));
-        for (int i = 1; i <= 45; i++)
+        for (int i = 1; i <= 51; i++)
             Assert.Contains(rows, r => r.StartsWith($"LOAD_TIP_{i},"));
-        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_46,"));
+        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_52,"));
     }
 }
 

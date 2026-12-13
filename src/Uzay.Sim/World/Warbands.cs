@@ -126,6 +126,10 @@ public static class LostShips
     public static void Step(Simulation sim)
     {
         var p = sim.PlayerShip;
+        // filo enkazı kurtarma (görev 270): enkaza varınca değerin bir kısmı ve bir parça geri gelir
+        if (p is not null)
+            foreach (var m in sim.Mech.LostMarkers.Where(m => m.System == sim.CurrentSystem.Id && (m.X != 0 || m.Y != 0) && Vector2.Distance(p.Position, new Vector2(m.X, m.Y)) < 15f).ToList())
+                Round12.SalvageWreck(sim, m);
         sim.Mech.LostMarkers.RemoveAll(m => sim.Day - m.Day > KeepDays
             || (p is not null && m.System == sim.CurrentSystem.Id && (m.X != 0 || m.Y != 0) && Vector2.Distance(p.Position, new Vector2(m.X, m.Y)) < 15f));
     }

@@ -13,6 +13,15 @@ public partial class Main
     private void Round12Toasts()
     {
         var m = _sim.Mech;
+        if (m.LastAce is { } ace) { Toast(string.Format(Tr("TOAST_ACE"), ace.Length == 0 ? Tr("ACE_YOU") : Tr(ace)), true); AudioDirector.Ui("ui_confirm"); m.LastAce = null; }
+        if (m.LastWreckSalvage is { } ws)
+        {
+            var f = ws.Split('|');
+            Toast(string.Format(Tr("TOAST_WRECK_SALVAGE"), Tr(f[0]), f[1], f.Length > 2 && f[2].Length > 0 ? "+ " + Tr("PART_" + f[2].ToUpperInvariant()) : ""), true);
+            AudioDirector.Ui("ui_confirm");
+            m.LastWreckSalvage = null;
+        }
+        if (m.LastRanked > 0) { Toast(string.Format(Tr("TOAST_RANKED"), m.LastRanked)); m.LastRanked = 0; }
         if (m.LastUnique is { } lu)
         {
             var f = lu.Split('|');

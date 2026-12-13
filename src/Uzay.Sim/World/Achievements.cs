@@ -34,6 +34,10 @@ public static class Achievements
         // 5. tur (görev 78-79): sonlar + Kül → 54
         new("ending_seal", "ending_seal", 1, Hidden: true), new("ending_orun", "ending_orun", 1, Hidden: true),
         new("ending_open", "ending_open", 1, Hidden: true), new("ash_hunter", "ash_killed", 10),
+        // 11-12. tur: kademeler, benzersiz olaylar, savaş → 64
+        new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 10, Hidden: true),
+        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 28),
+        new("ace", "aces", 1), new("wormhole_rider", "wormholes", 1, Hidden: true), new("prober", "probes", 5), new("no_one_left", "wrecks_recovered", 1),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch
@@ -54,6 +58,7 @@ public static class Achievements
         "max_towers" => sim.Towers.Count == 0 ? 0 : sim.Towers.Values.Max(),
         "legacy" => sim.Legacy is null ? 0 : 1,
         "day" => sim.Day,
+        "era" => Research.Era(sim),
         "codex" => sim.CodexUnlocked.Count,
         "visited_all" => sim.Galaxy.Systems.All(s => s.Visited) ? 1 : 0,
         "officer_max" => sim.Officers.Count == 0 ? 0 : sim.Officers.Max(o => o.Level),

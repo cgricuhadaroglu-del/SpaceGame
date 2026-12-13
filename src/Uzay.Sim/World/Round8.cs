@@ -101,9 +101,14 @@ public static class Systems8
                         float d = Vector2.DistanceSquared(p.Position, s.Position);
                         if (d < bd) { bd = d; hit = k; }
                     }
-                    if (hit < 0) continue;
-                    var pos = list[hit].Position;
-                    list.RemoveAt(hit);
+                    Vector2 pos;
+                    if (hit < 0)
+                    {
+                        // füze yoksa düşman dronu (görev 255)
+                        if (Round12.PdShootDrone(sim, s, def) is not { } dp) continue;
+                        pos = dp;
+                    }
+                    else { pos = list[hit].Position; list.RemoveAt(hit); }
                     s.Cooldown[i] = 1f / MathF.Max(0.1f, def.FireRate * s.CrewFactor);
                     var muzzle = s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle);
                     sim.Emit(new CombatEvent(CombatEventKind.Fired, muzzle, s.Id, i, DamageType.Energy, def.Id));
