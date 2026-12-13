@@ -1,0 +1,17 @@
+{
+  "id": "engine_mavi",
+  "category": "engine",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 3.6,
+  "hp": 42,
+  "powerDraw": 5,
+  "thrust": 400,
+  "maneuverThrust": 24,
+  "price": 2600,
+  "tags": [
+    "mavi",
+    "cool"
+  ]
+}

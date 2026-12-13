@@ -2,7 +2,6 @@
   "id": "laser_t3",
   "category": "weapon",
   "tier": 3,
-  "sprite": "laser",
   "width": 2,
   "height": 1,
   "mass": 1.8,

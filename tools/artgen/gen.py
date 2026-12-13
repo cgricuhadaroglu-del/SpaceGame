@@ -1471,6 +1471,449 @@ ICONS = [('goods', g) for g in ('iron_ore', 'crystal', 'food', 'alloy', 'copper_
         [('ui', u) for u in ('credits', 'cargo', 'shield', 'hull', 'power', 'map', 'workshop', 'trade', 'jump', 'danger')]
 
 # ================================================================ yazma
+# ================================================================ v0.44 SANAT TURU: her parçaya kendi çizimi
+# Renk üçlüleri (taban, koyu, açık)
+R_GREEN = ('#5fa83a', '#3f7a25', '#9be06a'); R_BLUE = ('#3f7fd0', '#2a5a9a', '#7fb8ff'); R_VIOLET = ('#8a5ad0', '#5f3a9a', '#c09aff')
+R_GOLD = ('#d8a83a', '#a07a20', '#ffe08a'); R_CYAN = ('#3fb8c8', '#2a8290', '#9ff0ff'); R_PINK = ('#d05a9a', '#9a3a6e', '#ff9ad0')
+R_ORANGE = ('#e07a2a', '#a8551a', '#ffb060'); R_WHITE = ('#d8d8e0', '#a0a0b0', '#ffffff'); R_TEAL = ('#3fae98', '#2a7d6d', '#7fe0c8')
+R_ASH = ('#5a5258', '#3a3438', '#8a8088'); R_RED = ('#b5473a', '#8a3329', '#d46a55'); R_STEEL = ('#6e6a66', '#4b4845', '#8f8a84')
+TIER_COL = {1: '#b8b0a4', 2: '#7fd66a', 3: '#5ab8ff', 4: '#b88aff', 5: '#ffd45a'}
+
+def recolor(d, mapping):
+    """Çizimdeki renkleri değiştirir (kademe/benzersiz varyant): mapping {eski_hex: yeni_hex}."""
+    def rep(s):
+        for a, b in mapping.items(): s = s.replace(a, b)
+        return s
+    d.defs = [rep(s) for s in d.defs]; d.body = [rep(s) for s in d.body]; d.emit = [rep(s) for s in d.emit]
+    return d
+
+def swap(key, ramp):
+    """Palet anahtarının (weapon, reactor...) üç tonunu yeni renk üçlüsüne eşler."""
+    m = {}
+    for suf, col in (('', ramp[0]), ('_d', ramp[1]), ('_l', ramp[2]), ('_glow', ramp[2])):
+        if key + suf in P: m[P[key + suf]] = col
+    return m
+
+def resize(d, W, H):
+    """Çizimi yeni hücre boyutuna ölçekler (taban çizim başka boydaysa)."""
+    if d.w == W and d.h == H: return d
+    sx, sy = W / d.w, H / d.h
+    n = Doc(W, H); n.defs = d.defs; n.grads = d.grads; n._n = d._n + 500
+    g = f'<g transform="scale({sx:.4f},{sy:.4f})">'
+    n.body = [g] + d.body + ['</g>']
+    n.emit = ([g] + d.emit + ['</g>']) if d.emit else []
+    n.dmg = ([g] + d.dmg + ['</g>']) if d.dmg else []
+    return n
+
+def tier_trim(d, tier, unique=False):
+    """Kademe imzası: sağ alt köşede kademe sayısı kadar ışıklı nokta; T3+ ince kademe çerçevesi; benzersizde altın köşe parantezleri."""
+    W, H = d.w, d.h; col = TIER_COL.get(tier, TIER_COL[1])
+    if tier >= 2:
+        for k in range(tier):
+            x = W - 5 - k * 4.2; y = H - 4.2
+            d.add(circ(x, y, 1.9, INK, sw=0)); d.add(circ(x, y, 1.2, col, sw=0))
+            d.emit.append(circ(x, y, 1.1, col, sw=0)); d.emit.append(circ(x, y, 3.2, d.glow(col, .6), sw=0))
+    if tier >= 3:
+        d.add(rect(3.2, 3.2, W - 6.4, H - 6.4, 'none', rx=3, sw=1.1, stroke=col, extra='opacity="0.55"'))
+    if unique:
+        g = '#ffd45a'; L = min(W, H) * 0.22
+        for (x, y, sx, sy) in ((2, 2, 1, 1), (W - 2, 2, -1, 1), (2, H - 2, 1, -1), (W - 2, H - 2, -1, -1)):
+            pth = f'M{f(x + sx * L)},{f(float(y))} L{f(float(x))},{f(float(y))} L{f(float(x))},{f(y + sy * L)}'
+            d.add(path(pth, 'none', sw=3.4)); d.add(path(pth, 'none', sw=1.8, stroke=g))
+            d.emit.append(path(pth, 'none', sw=1.4, stroke=g, extra='opacity="0.8"'))
+    return d
+
+def variant(base, tier, ramp=None, key='weapon', unique=False, size=None, extra=None, also=None):
+    def fn(st):
+        d = base(st)
+        if ramp: recolor(d, swap(key, ramp))
+        if also:
+            for k2, r2 in also: recolor(d, swap(k2, r2))
+        if size: d = resize(d, size[0] * C, size[1] * C)
+        if extra: extra(d, st)
+        return tier_trim(d, tier, unique)
+    return fn
+
+# ---------------------------------------------------------------- motorlar (çan solda, gövde sağda)
+def engine2(st, wc, hc, ramp, glow, kind='bell', bells=1, tier=1, unique=False, seed=300):
+    W, H = wc * C, hc * C
+    d = Doc(W, H)
+    bx = W * 0.36  # gövde başlangıcı
+    body = plate_d(bx, 3, W - bx - 2, H - 6, st, min(W, H) * 0.16)
+    d.add(path(body, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    # boya bandı + soğutma olukları
+    d.add(rect(W * 0.62, 6, W * 0.26, H - 12, ramp[0], rx=3 if st.rounded else 0, sw=1.6))
+    nfin = max(2, int(W * 0.26 / 5))
+    for k in range(nfin):
+        x = W * 0.62 + 3 + k * (W * 0.26 - 6) / max(1, nfin - 1)
+        d.add(line(x, 8, x, H - 8, ramp[1], 1.2))
+    bh = H / bells
+    for b in range(bells):
+        y0 = b * bh; cy = y0 + bh / 2; m = bh * 0.06
+        if kind == 'ion':
+            # ızgara yayıcı: çan yok, üç ışıklı yarık
+            d.add(rect(2, y0 + m + 2, bx + 2, bh - 2 * m - 4, d.cel(P['metal_d'], P['metal'], '#363331'), rx=2, sw=2.2))
+            for k in range(3):
+                yy = y0 + bh * (0.25 + 0.25 * k)
+                d.add(rect(4, yy - 1.8, bx - 4, 3.6, '#10202a', rx=1.5, sw=1))
+                d.emit.append(rect(4.5, yy - 1.2, bx - 5, 2.4, glow, rx=1.2, sw=0, extra='opacity="0.95"'))
+            d.emit.append(f'<ellipse cx="{f(4.0)}" cy="{f(cy)}" rx="{f(8.0)}" ry="{f(bh * .42)}" fill="{d.glow(glow, .7)}"/>')
+            continue
+        if kind == 'crystal':
+            # Orun: çan yerine ışıyan kristal çatal
+            for s in (-1, 1):
+                tip = (3, cy + s * bh * 0.12)
+                pts3 = [(bx + 2, cy + s * bh * 0.40), tip, (bx + 2, cy + s * bh * 0.10)]
+                d.add(poly(pts3, ramp[0], sw=2)); d.add(poly([(bx, cy + s * bh * 0.30), tip, (bx, cy + s * bh * 0.2)], ramp[2], sw=0))
+                d.emit.append(poly(pts3, glow, sw=0, extra='opacity="0.55"'))
+            d.emit.append(circ(bx * 0.5, cy, bh * 0.12, '#ffffff', sw=0)); d.emit.append(circ(bx * 0.5, cy, bh * 0.4, d.glow(glow, .85), sw=0))
+            continue
+        top, bot = y0 + bh * 0.24, y0 + bh * 0.76
+        if kind == 'petal':
+            # art yakıcı: uzun, dilimli, açılan nozul
+            bell = f'M{f(bx + 3)},{f(top)} L{f(3.0)},{f(y0 + m + 1)} L{f(3.0)},{f(y0 + bh - m - 1)} L{f(bx + 3)},{f(bot)} Z'
+        elif kind == 'cowl':
+            # Kül: kapalı davlumbaz, dar ağız
+            bell = f'M{f(bx + 3)},{f(y0 + m)} L{f(bx * .45)},{f(y0 + m)} Q{f(2.0)},{f(cy)} {f(bx * .45)},{f(y0 + bh - m)} L{f(bx + 3)},{f(y0 + bh - m)} Z'
+        elif kind == 'smooth':
+            bell = f'M{f(bx + 3)},{f(top - 2)} C{f(bx * .5)},{f(y0 + m)} {f(2.0)},{f(y0 + bh * .2)} {f(3.0)},{f(cy)} C{f(2.0)},{f(y0 + bh * .8)} {f(bx * .5)},{f(y0 + bh - m)} {f(bx + 3)},{f(bot + 2)} Z'
+        else:
+            bell = f'M{f(bx + 3)},{f(top)} L{f(4.0)},{f(y0 + m)} Q{f(0.0)},{f(cy)} {f(4.0)},{f(y0 + bh - m)} L{f(bx + 3)},{f(bot)} Z'
+        d.add(path(bell, d.cel(P['metal_d'], P['metal'], '#363331'), sw=2.5))
+        if kind == 'petal':
+            for k in range(1, 5):
+                yy = y0 + m + (bh - 2 * m) * k / 5
+                d.add(line(4, yy, bx + 2, top + (bot - top) * k / 5, '#2a2624', 1.2))
+            d.add(line(bx * .55, y0 + bh * .12, bx * .55, y0 + bh * .88, ramp[0], 2.2))
+        mw = bx * (0.30 if kind != 'cowl' else 0.18)
+        mouth = f'M{f(5.0)},{f(y0 + bh * .18)} Q{f(1.5)},{f(cy)} {f(5.0)},{f(y0 + bh * .82)} L{f(5 + mw)},{f(y0 + bh * .70)} Q{f(3 + mw)},{f(cy)} {f(5 + mw)},{f(y0 + bh * .30)} Z'
+        d.add(path(mouth, '#1a1412', sw=1.2))
+        d.emit.append(path(mouth, glow, sw=0, extra='opacity="0.95"'))
+        d.emit.append(f'<ellipse cx="{f(7.0)}" cy="{f(cy)}" rx="{f(bx * .45)}" ry="{f(bh * .36)}" fill="{d.glow(glow, .75)}"/>')
+        if kind in ('coil', 'sphere'):
+            # manyetik halkalar (füzyon/plazma)
+            for k in range(3 if wc >= 3 else 2):
+                x = bx * (0.42 + 0.2 * k)
+                d.add(line(x, y0 + bh * (0.14 + 0.03 * k), x, y0 + bh * (0.86 - 0.03 * k), INK, 4.2)); d.add(line(x, y0 + bh * (0.15 + 0.03 * k), x, y0 + bh * (0.85 - 0.03 * k), ramp[0], 2.4))
+                d.emit.append(line(x, y0 + bh * .2, x, y0 + bh * .8, glow, 1.2, .7))
+    if kind == 'sphere':
+        # karşımadde: gövdede ışıyan tutma küresi
+        cx, cy, r = W * 0.5, H * 0.5, min(W, H) * 0.17
+        d.add(circ(cx, cy, r + 3, P['metal_d'], sw=2)); d.add(circ(cx, cy, r, d.radial('#ffffff', ramp[1], ramp[2]), sw=1.6))
+        d.emit.append(circ(cx, cy, r * .9, glow, sw=0, extra='opacity="0.9"')); d.emit.append(circ(cx, cy, r * 2.2, d.glow(glow, .8), sw=0))
+    if kind == 'vector':
+        # manevra iticisi: üstte ve altta iki küçük yan nozul
+        for s in (0, 1):
+            y = 2 if s == 0 else H - 9
+            d.add(rect(W * .5, y, W * .22, 7, P['metal_d'], rx=1.5, sw=1.5))
+            d.emit.append(rect(W * .52, y + (0 if s == 0 else 4), W * .18, 3, glow, sw=0, extra='opacity="0.9"'))
+    if kind == 'ring':
+        # sıçrama sürücüsü: altın halka
+        cx, cy, r = W * 0.56, H * 0.5, min(W, H) * 0.30
+        d.add(circ(cx, cy, r, 'none', sw=6)); d.add(circ(cx, cy, r, 'none', sw=3.2, stroke=ramp[0]))
+        d.emit.append(circ(cx, cy, r, 'none', sw=1.6, stroke=glow)); d.emit.append(circ(cx, cy, r * .5, d.glow(glow, .7), sw=0))
+    for yy in (H * 0.3, H * 0.7):
+        d.add(rect(bx + 2, yy - 2.5, W * 0.14, 5, P['metal_d'], sw=1.3))
+    rivets(d, [(bx + 5, 7), (bx + 5, H - 7), (W - 6, 7), (W - 6, H - 7)], r=1.1 if min(wc, hc) == 1 else 1.5)
+    damage(d, seed, [(bx, 5, W - bx - 4, H - 10)], holes=1 if wc * hc > 2 else 0)
+    return tier_trim(d, tier, unique)
+
+# ---------------------------------------------------------------- rol modülleri
+def module(st, wc, hc, ramp, motif, tier=1, unique=False, seed=400):
+    W, H = wc * C, hc * C
+    d = Doc(W, H)
+    base = plate_d(2, 2, W - 4, H - 4, st, min(W, H) * 0.2)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    ix, iy, iw, ih = 6, 6, W - 12, H - 12
+    cx, cy = W / 2, H / 2; m = min(iw, ih)
+    g = ramp[2]
+    def panel(fill=None):
+        d.add(rect(ix, iy, iw, ih, fill or d.cel(ramp[0], ramp[2], ramp[1]), rx=3 if st.rounded else 1, sw=1.8))
+    if motif == 'drill':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        # sağa bakan konik matkap ucu + sarmal oluklar
+        tip = [(W - 3, cy), (W * .42, cy - ih * .42), (W * .42, cy + ih * .42)]
+        d.add(poly(tip, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2.4))
+        for k in range(1, 6):
+            x = W * .42 + (W * .55) * k / 6; hh = ih * .42 * (1 - k / 6)
+            d.add(line(x, cy - hh, x + 5, cy + hh, INK, 1.6))
+        d.add(rect(ix + 1, cy - ih * .3, W * .3, ih * .6, ramp[0], rx=2, sw=1.8))
+        d.add(circ(ix + W * .15, cy, m * .12, ramp[2], sw=1.4)); d.emit.append(circ(ix + W * .15, cy, m * .1, '#ffffff', sw=0)); d.emit.append(circ(ix + W * .15, cy, m * .3, d.glow(g, .8), sw=0))
+    elif motif == 'refinery':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        for k, (tx, ty) in enumerate(((W * .3, H * .32), (W * .3, H * .68))):
+            d.add(circ(tx, ty, m * .2, d.cel(ramp[0], ramp[2], ramp[1]), sw=2)); d.add(circ(tx, ty, m * .08, P['metal_d'], sw=1.2))
+        d.add(path(f'M{f(W * .3 + m * .2)},{f(H * .32)} H{f(W * .62)} V{f(H * .68)} H{f(W * .3 + m * .2)}', 'none', sw=4)); d.add(path(f'M{f(W * .3 + m * .2)},{f(H * .32)} H{f(W * .62)} V{f(H * .68)} H{f(W * .3 + m * .2)}', 'none', sw=2, stroke=P['metal_l']))
+        d.add(rect(W * .62, H * .3, W * .24, H * .4, '#2a1a12', rx=2, sw=1.8))
+        d.emit.append(rect(W * .64, H * .34, W * .2, H * .32, '#ff9a3a', rx=2, sw=0)); d.emit.append(circ(W * .74, cy, m * .34, d.glow('#ff7a2a', .8), sw=0))
+    elif motif == 'ore':
+        panel(d.cel(P['cargo'], P['cargo_l'], P['cargo_d']))
+        rnd = random.Random(seed)
+        for k in range(int(wc * hc * 2.5)):
+            x = rnd.uniform(ix + 6, ix + iw - 6); y = rnd.uniform(iy + 6, iy + ih - 6); r = rnd.uniform(2.5, 4.5)
+            ptsr = [(x + math.cos(a) * r * rnd.uniform(.7, 1.1), y + math.sin(a) * r * rnd.uniform(.7, 1.1)) for a in [i * math.tau / 5 for i in range(5)]]
+            d.add(poly(ptsr, rnd.choice(['#b07a4a', '#6fd3e0', '#c87a3a', '#9a8f84']), sw=1.2))
+        for k in range(1, wc):
+            d.add(line(ix + iw * k / wc, iy, ix + iw * k / wc, iy + ih, P['cargo_d'], 2.2))
+        d.add(rect(ix, iy, iw, ih, 'none', rx=1, sw=2.2))
+    elif motif == 'archaeology':
+        panel()
+        # altın yazıt tableti + fırça
+        d.add(rect(cx - m * .28, cy - m * .3, m * .56, m * .6, '#3a2f22', rx=2, sw=1.8))
+        for k in range(3):
+            yy = cy - m * .18 + k * m * .18
+            d.add(line(cx - m * .18, yy, cx + m * .18 - (k % 2) * m * .1, yy, '#ffd45a', 1.6)); d.emit.append(line(cx - m * .18, yy, cx + m * .18 - (k % 2) * m * .1, yy, '#ffe08a', 1.2, .9))
+        d.emit.append(circ(cx, cy, m * .5, d.glow('#ffd45a', .5), sw=0))
+        if wc > 1:
+            d.add(line(ix + 4, iy + ih - 4, ix + iw * .28, iy + 5, P['cargo_l'], 2.6)); d.add(circ(ix + iw * .28, iy + 5, 2.4, P['cream'], sw=1.2))
+    elif motif in ('survey', 'prospect'):
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        d.add(circ(cx, cy, m * .36, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2))
+        for k in (1, 2, 3):
+            d.add(circ(cx, cy, m * .36 * k / 3.4, 'none', sw=1.2, stroke=ramp[1])); d.emit.append(circ(cx, cy, m * .36 * k / 3.4, 'none', sw=.9, stroke=g, extra='opacity="0.8"'))
+        if motif == 'prospect':
+            # elmas biçimli cevher işareti
+            dm = [(cx, cy - m * .16), (cx + m * .12, cy), (cx, cy + m * .16), (cx - m * .12, cy)]
+            d.add(poly(dm, ramp[0], sw=1.4)); d.emit.append(poly(dm, g, sw=0, extra='opacity="0.8"'))
+        else:
+            d.add(line(cx, cy, cx + m * .3, cy - m * .2, INK, 2.2)); d.emit.append(line(cx, cy, cx + m * .3, cy - m * .2, g, 1.2, .9)); d.emit.append(circ(cx, cy, 2, '#ffffff', sw=0))
+        d.emit.append(circ(cx, cy, m * .5, d.glow(g, .45), sw=0))
+    elif motif == 'probe':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        for k in range(2):
+            y = iy + ih * (0.28 + 0.44 * k)
+            d.add(rect(ix + 3, y - ih * .14, iw * .62, ih * .28, '#1a1612', rx=3, sw=1.6))
+            d.add(circ(ix + iw * .68, y, ih * .13, ramp[0], sw=1.5)); d.add(line(ix + iw * .68, y, ix + iw * .9, y, INK, 1.4)); d.add(circ(ix + iw * .9, y, 1.6, ramp[2], sw=.8))
+            d.emit.append(circ(ix + iw * .9, y, 1.4, g, sw=0)); d.emit.append(circ(ix + iw * .9, y, 4.5, d.glow(g, .7), sw=0))
+    elif motif == 'xeno':
+        panel()
+        hx = [(cx + math.cos(a) * m * .32, cy + math.sin(a) * m * .32) for a in [i * math.tau / 6 for i in range(6)]]
+        d.add(poly(hx, '#1c2230', sw=1.8))
+        gly = f'M{f(cx - m * .14)},{f(cy - m * .12)} L{f(cx + m * .1)},{f(cy - m * .16)} L{f(cx - m * .04)},{f(cy + m * .02)} L{f(cx + m * .14)},{f(cy + m * .14)}'
+        d.add(path(gly, 'none', sw=2, stroke=ramp[2])); d.emit.append(path(gly, 'none', sw=1.5, stroke=g)); d.emit.append(circ(cx, cy, m * .4, d.glow(g, .6), sw=0))
+    elif motif == 'lab':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        cols = ['#7fe0c8', '#ffb347', '#c09aff', '#ff9ad0']
+        n = 2 if wc * hc <= 2 else 4
+        for k in range(n):
+            x = ix + iw * (0.25 + 0.5 * (k % 2)); y = iy + ih * (0.5 if n == 2 else (0.28 + 0.44 * (k // 2)))
+            r = m * (0.2 if n == 2 else 0.15)
+            d.add(circ(x, y, r, '#1a2026', sw=1.8)); d.add(circ(x, y, r * .7, cols[k], sw=1))
+            d.emit.append(circ(x, y, r * .6, cols[k], sw=0, extra='opacity="0.9"')); d.emit.append(circ(x, y, r * 1.8, d.glow(cols[k], .6), sw=0))
+    elif motif == 'market':
+        panel()
+        d.add(circ(cx, cy, m * .28, '#ffd45a', sw=2)); d.add(circ(cx, cy, m * .18, '#d8a83a', sw=1.2))
+        d.add(line(cx, cy - m * .1, cx, cy + m * .1, INK, 1.8))
+        d.emit.append(circ(cx, cy, m * .26, '#ffe08a', sw=0, extra='opacity="0.35"')); d.emit.append(circ(cx, cy, m * .5, d.glow('#ffd45a', .5), sw=0))
+        d.add(line(cx + m * .2, cy - m * .2, cx + m * .38, cy - m * .38, P['metal_ll'], 1.8)); d.add(circ(cx + m * .38, cy - m * .38, 1.8, '#7fe0c8', sw=.8))
+    elif motif == 'smuggler':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        d.add(rect(ix + 4, iy + 4, iw - 8, ih - 8, 'none', rx=2, sw=1.4, stroke=P['metal_l'], extra='stroke-dasharray="4 3"'))
+        d.add(circ(cx, cy, m * .12, '#2a2420', sw=1.4)); d.emit.append(circ(cx, cy, m * .06, '#c05a8a', sw=0)); d.emit.append(circ(cx, cy, m * .3, d.glow('#c05a8a', .4), sw=0))
+    elif motif == 'repairbay':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        d.add(line(ix + 4, iy + 6, ix + iw - 4, iy + 6, P['accent'], 4)); d.add(line(ix + 4, iy + 6, ix + iw - 4, iy + 6, INK, 1))
+        d.add(line(cx, iy + 6, cx, cy, P['metal_ll'], 3)); d.add(circ(cx, cy, m * .1, P['metal_l'], sw=1.4))
+        d.add(line(cx - m * .22, cy + m * .2, cx + m * .22, cy + m * .2, '#9be06a', 4)); d.add(line(cx, cy + m * .02, cx, cy + m * .38, '#9be06a', 4))
+        d.emit.append(line(cx - m * .22, cy + m * .2, cx + m * .22, cy + m * .2, '#c8ffa0', 2, .9)); d.emit.append(line(cx, cy + m * .02, cx, cy + m * .38, '#c8ffa0', 2, .9)); d.emit.append(circ(cx, cy + m * .2, m * .4, d.glow('#7fd66a', .5), sw=0))
+    elif motif == 'capacitor':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        n = max(3, int(max(iw, ih) / 9)); vert = ih >= iw
+        for k in range(n):
+            if vert:
+                y = iy + 3 + k * (ih - 6) / n; hh = (ih - 6) / n - 2.5
+                d.add(rect(ix + 3, y, iw - 6, hh, '#10202a', rx=1.5, sw=1.2)); d.emit.append(rect(ix + 4, y + .8, (iw - 8) * (0.5 + 0.5 * ((k * 7) % 3) / 2), hh - 1.6, g, rx=1, sw=0, extra='opacity="0.9"'))
+            else:
+                x = ix + 3 + k * (iw - 6) / n; ww = (iw - 6) / n - 2.5
+                d.add(rect(x, iy + 3, ww, ih - 6, '#10202a', rx=1.5, sw=1.2)); d.emit.append(rect(x + .8, iy + 4, ww - 1.6, ih - 8, g, rx=1, sw=0, extra='opacity="0.9"'))
+        d.emit.append(circ(cx, cy, m * .7, d.glow(g, .35), sw=0))
+    elif motif == 'fabricator':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        d.add(rect(ix + 3, iy + ih * .55, iw - 6, ih * .35, '#1a1612', rx=2, sw=1.5))
+        d.add(line(ix + 3, iy + ih * .22, ix + iw - 3, iy + ih * .22, P['metal_ll'], 3.4)); d.add(rect(cx - 4, iy + ih * .16, 8, ih * .3, ramp[0], rx=1, sw=1.5))
+        d.add(poly([(cx - 3, iy + ih * .46), (cx + 3, iy + ih * .46), (cx, iy + ih * .58)], P['metal_l'], sw=1.2))
+        d.emit.append(circ(cx, iy + ih * .62, 2.2, '#ffffff', sw=0)); d.emit.append(circ(cx, iy + ih * .62, m * .3, d.glow('#ffb347', .9), sw=0))
+        d.add(rect(cx - m * .16, iy + ih * .64, m * .32, ih * .16, P['metal_l'], sw=1.2))
+    elif motif == 'magazine':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        nx, ny = max(2, int(iw / 11)), max(2, int(ih / 11))
+        for a in range(nx):
+            for b in range(ny):
+                x = ix + iw * (a + .5) / nx; y = iy + ih * (b + .5) / ny
+                d.add(circ(x, y, 4, '#1a1612', sw=1.2)); d.add(circ(x, y, 2.6, ramp[0], sw=.8)); d.add(circ(x - .6, y - .6, 1, ramp[2], sw=0))
+    elif motif == 'quarters':
+        panel(d.cel(P['cargo'], P['cargo_l'], P['cargo_d']))
+        for a in range(2):
+            for b in range(2):
+                x = ix + iw * (0.08 + 0.5 * a); y = iy + ih * (0.1 + 0.48 * b)
+                d.add(rect(x, y, iw * .36, ih * .32, P['cream'], rx=2, sw=1.4)); d.add(rect(x, y, iw * .12, ih * .32, st.p1, rx=2, sw=1))
+        d.emit.append(circ(cx, cy, 2.2, '#ffe9b0', sw=0)); d.emit.append(circ(cx, cy, m * .5, d.glow('#ffd98a', .45), sw=0))
+    elif motif == 'corridor':
+        # yürüme yolu: açık zemin, ok şeritleri, yan korkuluk
+        d.body = []
+        d.add(rect(1, 1, W - 2, H - 2, d.cel('#8f8a84', '#a8a29a', '#77726c'), rx=2, sw=2))
+        for k in range(3):
+            x = W * (0.25 + 0.25 * k)
+            d.add(path(f'M{f(x - 3)},{f(H * .3)} L{f(x + 3)},{f(cy)} L{f(x - 3)},{f(H * .7)}', 'none', sw=1.8, stroke=P['accent']))
+        d.add(line(3, 4, W - 3, 4, P['metal_d'], 1.6)); d.add(line(3, H - 4, W - 3, H - 4, P['metal_d'], 1.6))
+        d.emit.append(circ(cx, cy, 1.4, '#ffe9b0', sw=0, extra='opacity="0.5"'))
+    elif motif == 'supply':
+        panel(d.cel(P['cargo'], P['cargo_l'], P['cargo_d']))
+        d.add(line(cx - m * .22, cy, cx + m * .22, cy, '#9be06a', 4.4)); d.add(line(cx, cy - m * .22, cx, cy + m * .22, '#9be06a', 4.4))
+        d.emit.append(circ(cx, cy, m * .4, d.glow('#7fd66a', .5), sw=0))
+    elif motif == 'radiator':
+        d.body = []
+        d.add(rect(2, 2, W - 4, H - 4, '#2a2624', rx=2, sw=2.2))
+        n = max(4, int(W / 5))
+        for k in range(n):
+            x = 5 + k * (W - 10) / (n - 1)
+            d.add(line(x, 4.5, x, H - 4.5, P['metal_ll'], 2)); d.emit.append(line(x, 6, x, H - 6, '#ff7a2a', 1, .55))
+        d.emit.append(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(W * .5)}" ry="{f(H * .5)}" fill="{d.glow("#ff7a2a", .35)}"/>')
+    elif motif == 'tractor':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        d.add(rect(ix + 2, cy - ih * .28, iw * .4, ih * .56, ramp[0], rx=2, sw=1.6))
+        for s in (-1, 1):
+            d.add(poly([(ix + iw * .42, cy + s * ih * .3), (ix + iw - 2, cy + s * ih * .42), (ix + iw - 6, cy + s * ih * .12), (ix + iw * .42, cy + s * ih * .1)], P['metal_l'], sw=1.6))
+        d.emit.append(line(ix + iw * .5, cy, ix + iw - 2, cy, g, 2.4, .9)); d.emit.append(circ(ix + iw * .8, cy, ih * .5, d.glow(g, .6), sw=0))
+    elif motif == 'rocketpod':
+        panel(d.cel(P['metal_d'], P['metal'], '#363331'))
+        for a in range(2):
+            for b in range(2):
+                x = ix + iw * (0.28 + 0.44 * a); y = iy + ih * (0.28 + 0.44 * b)
+                d.add(circ(x, y, m * .17, '#1a1612', sw=1.5)); d.add(circ(x, y, m * .1, ramp[0], sw=1)); d.add(circ(x - 1, y - 1, m * .04, ramp[2], sw=0))
+    elif motif == 'cloak':
+        panel(d.cel('#3a3438', '#5a5258', '#241c22'))
+        for k in range(3):
+            r = m * (0.14 + 0.1 * k); a0 = k * 1.9
+            x1, y1 = cx + math.cos(a0) * r, cy + math.sin(a0) * r; x2, y2 = cx + math.cos(a0 + 3.6) * r, cy + math.sin(a0 + 3.6) * r
+            pth = f'M{f(x1)},{f(y1)} A{f(r)},{f(r)} 0 1 1 {f(x2)},{f(y2)}'
+            d.add(path(pth, 'none', sw=2, stroke=ramp[2])); d.emit.append(path(pth, 'none', sw=1.2, stroke=g, extra='opacity="0.8"'))
+        d.emit.append(circ(cx, cy, m * .5, d.glow(g, .4), sw=0))
+    elif motif == 'living':
+        d.body = []
+        d.add(path(plate_d(2, 2, W - 4, H - 4, st, min(W, H) * .3), d.cel(ramp[0], ramp[2], ramp[1]), sw=2.5))
+        rnd = random.Random(seed)
+        for k in range(4 * wc):
+            x = rnd.uniform(8, W - 8); y = rnd.uniform(7, H - 7)
+            pth = f'M{f(x)},{f(y)} q{f(rnd.uniform(-6, 6))},{f(rnd.uniform(-5, 5))} {f(rnd.uniform(-9, 9))},{f(rnd.uniform(-7, 7))}'
+            d.add(path(pth, 'none', sw=1.6, stroke=ramp[1])); d.emit.append(path(pth, 'none', sw=1, stroke='#c8ffa0', extra='opacity="0.7"'))
+    else:
+        panel()
+    if motif not in ('corridor', 'radiator', 'living'):
+        rivets(d, [(5, 5), (W - 5, 5), (5, H - 5), (W - 5, H - 5)], r=1.1)
+    damage(d, seed, [(4, 4, W - 8, H - 8)], holes=1 if wc * hc >= 4 else 0)
+    return tier_trim(d, tier, unique)
+
+def kor_cannon(st):
+    """Kor topu (Ocak Hanesi): 3x2, kısa kalın namlu, içinde kor."""
+    W, H = 3 * C, 2 * C; d = Doc(W, H); cy = H / 2
+    d.add(path(plate_d(2, 4, W * .5, H - 8, st, 10), d.cel('#8a7a4a', '#c8b070', '#5a4e2e'), sw=2.5))
+    d.add(rect(W * .4, cy - 15, W * .5, 30, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=4, sw=2.4))
+    for x in (W * .5, W * .62, W * .74):
+        d.add(rect(x, cy - 17, 5, 34, '#d8a83a', sw=1.4))
+    d.add(circ(W - 9, cy, 11, '#2a1a12', sw=2.4)); d.add(circ(W - 9, cy, 7, '#ff7a2a', sw=1.2))
+    d.emit.append(circ(W - 9, cy, 6, '#ffe0a0', sw=0)); d.emit.append(circ(W - 9, cy, 20, d.glow('#ff7a2a', .9), sw=0))
+    d.add(circ(W * .2, cy, 10, '#3a2f22', sw=2)); d.emit.append(circ(W * .2, cy, 6, '#ffb347', sw=0)); d.emit.append(circ(W * .2, cy, 16, d.glow('#ffb347', .7), sw=0))
+    rivets(d, [(7, 9), (7, H - 9), (W * .46, 9), (W * .46, H - 9)])
+    damage(d, 777, [(6, 6, W * .5, H - 12)], holes=1)
+    return tier_trim(d, 5, True)
+
+def _stripe(color):
+    def ex(d, st):
+        d.add(line(d.w * .12, d.h - 6.5, d.w * .5, d.h - 6.5, INK, 3.4)); d.add(line(d.w * .12, d.h - 6.5, d.w * .5, d.h - 6.5, color, 2))
+    return ex
+
+E1 = lambda **k: (lambda st: engine2(st, **k))
+M1 = lambda **k: (lambda st: module(st, **k))
+PARTS.update({
+    # --- motorlar
+    'engine_ion': E1(wc=1, hc=2, ramp=R_BLUE, glow='#7fd0ff', kind='ion', bells=2, tier=2, seed=301),
+    'engine_vector': E1(wc=1, hc=1, ramp=R_GREEN, glow='#ffd98a', kind='vector', tier=2, seed=302),
+    'engine_heavy': E1(wc=2, hc=3, ramp=R_STEEL, glow='#ff9a3a', kind='bell', bells=2, tier=2, seed=303),
+    'engine_afterburner': E1(wc=2, hc=2, ramp=R_ORANGE, glow='#ffc060', kind='petal', tier=3, seed=304),
+    'engine_small_t3': E1(wc=1, hc=1, ramp=R_BLUE, glow='#7fe0ff', kind='bell', tier=3, seed=305),
+    'engine_medium_t3': E1(wc=2, hc=2, ramp=R_BLUE, glow='#7fe0ff', kind='bell', tier=3, seed=306),
+    'engine_fusion': E1(wc=3, hc=3, ramp=R_CYAN, glow='#c8f8ff', kind='coil', tier=4, seed=307),
+    'engine_plasma': E1(wc=2, hc=2, ramp=R_VIOLET, glow='#d0a8ff', kind='coil', tier=4, seed=308),
+    'engine_antimatter': E1(wc=2, hc=2, ramp=R_PINK, glow='#ffb0e0', kind='sphere', tier=5, seed=309),
+    'engine_titan': E1(wc=4, hc=4, ramp=R_GOLD, glow='#fff0b0', kind='coil', bells=2, tier=5, seed=310),
+    'engine_mavi': E1(wc=2, hc=2, ramp=R_BLUE, glow='#a8d8ff', kind='smooth', tier=3, seed=311),
+    'engine_orun': E1(wc=2, hc=2, ramp=R_TEAL, glow='#7fffd8', kind='crystal', tier=4, seed=312),
+    'engine_kul': E1(wc=2, hc=2, ramp=R_ASH, glow='#ff8ac0', kind='cowl', tier=4, seed=313),
+    'skip_drive': E1(wc=2, hc=2, ramp=R_GOLD, glow='#fff0b0', kind='ring', tier=5, unique=True, seed=314),
+    'solar_sail': E1(wc=2, hc=2, ramp=R_GOLD, glow='#fff8d0', kind='ion', bells=1, tier=3, unique=True, seed=315),
+    'drift_engine': E1(wc=2, hc=2, ramp=R_CYAN, glow='#a0ffe8', kind='smooth', tier=4, unique=True, seed=316),
+    'comet_drive': E1(wc=3, hc=3, ramp=R_WHITE, glow='#d8f0ff', kind='petal', tier=5, unique=True, seed=317),
+    'corsair_engine': E1(wc=2, hc=2, ramp=R_RED, glow='#ff7a5a', kind='petal', tier=5, unique=True, seed=318),
+    # --- rol modülleri
+    'drill_heavy': M1(wc=2, hc=2, ramp=R_VIOLET, motif='drill', tier=3, seed=401),
+    'prospector': M1(wc=1, hc=1, ramp=R_VIOLET, motif='prospect', tier=2, seed=402),
+    'refinery': M1(wc=2, hc=2, ramp=R_ORANGE, motif='refinery', tier=3, seed=403),
+    'ore_hold': M1(wc=3, hc=2, ramp=R_ORANGE, motif='ore', tier=2, seed=404),
+    'archaeology_kit': M1(wc=2, hc=1, ramp=R_GOLD, motif='archaeology', tier=2, seed=405),
+    'survey_scanner': M1(wc=1, hc=1, ramp=R_BLUE, motif='survey', tier=2, seed=406),
+    'probe_launcher': M1(wc=2, hc=1, ramp=R_CYAN, motif='probe', tier=3, seed=407),
+    'xeno_decoder': M1(wc=1, hc=1, ramp=R_TEAL, motif='xeno', tier=3, seed=408),
+    'analysis_lab': M1(wc=2, hc=2, ramp=R_CYAN, motif='lab', tier=4, seed=409),
+    'research_lab': M1(wc=2, hc=1, ramp=R_CYAN, motif='lab', tier=1, seed=410),
+    'market_link': M1(wc=1, hc=1, ramp=R_GOLD, motif='market', tier=2, seed=411),
+    'smuggler_hold': M1(wc=2, hc=1, ramp=R_ASH, motif='smuggler', tier=3, seed=412),
+    'repair_bay': M1(wc=2, hc=2, ramp=R_GREEN, motif='repairbay', tier=3, seed=413),
+    'capacitor': M1(wc=1, hc=2, ramp=R_CYAN, motif='capacitor', tier=2, seed=414),
+    'capacitor_large': M1(wc=2, hc=2, ramp=R_CYAN, motif='capacitor', tier=3, seed=415),
+    'fabricator': M1(wc=2, hc=2, ramp=R_ORANGE, motif='fabricator', tier=3, seed=416),
+    'missile_magazine': M1(wc=2, hc=2, ramp=R_RED, motif='magazine', tier=2, seed=417),
+    'quarters': M1(wc=2, hc=2, ramp=R_STEEL, motif='quarters', tier=1, seed=418),
+    'corridor': M1(wc=1, hc=1, ramp=R_STEEL, motif='corridor', tier=1, seed=419),
+    'supply_bay': M1(wc=1, hc=1, ramp=R_GREEN, motif='supply', tier=2, seed=420),
+    'radiator': M1(wc=1, hc=1, ramp=R_ORANGE, motif='radiator', tier=1, seed=421),
+    'radiator_large': M1(wc=2, hc=1, ramp=R_ORANGE, motif='radiator', tier=3, seed=422),
+    'tractor_beam': M1(wc=2, hc=1, ramp=R_GOLD, motif='tractor', tier=2, seed=423),
+    'rocket_pod': M1(wc=1, hc=1, ramp=R_RED, motif='rocketpod', tier=1, seed=424),
+    'dust_cloak': M1(wc=1, hc=1, ramp=R_ASH, motif='cloak', tier=5, unique=True, seed=425),
+    'phase_cloak': M1(wc=1, hc=1, ramp=R_VIOLET, motif='cloak', tier=5, unique=True, seed=426),
+    'living_hull': M1(wc=2, hc=1, ramp=R_GREEN, motif='living', tier=5, unique=True, seed=427),
+    'cargo_bay_t3': variant(part_cargo, 3, R_BLUE, 'cargo'),
+    'kor_cannon': kor_cannon,
+    # --- kademe varyantları: aynı silah ailesi, kademe rengi ve işaretleri
+    'mining_laser_t2': variant(part_mining_laser, 2, R_GREEN, 'mining'),
+    'mining_laser_t4': variant(part_mining_laser, 4, R_PINK, 'mining', extra=_stripe('#ffd45a')),
+    'cannon_t2': variant(part_cannon, 2, R_ORANGE, extra=_stripe('#7fd66a')),
+    'cannon_t3': variant(part_cannon, 3, R_BLUE, extra=_stripe('#5ab8ff')),
+    'flak_t3': variant(part_flak, 3, R_BLUE),
+    'laser_t2': variant(part_laser, 2, R_GREEN), 'laser_t3': variant(part_laser, 3, R_BLUE), 'laser_t4': variant(part_laser, 4, R_VIOLET),
+    'missile_t3': variant(part_missile_rack, 3, R_BLUE), 'missile_t4': variant(part_missile_rack, 4, R_VIOLET), 'missile_t5': variant(part_missile_rack, 5, R_GOLD),
+    'plasma_t4': variant(part_void_lance, 4, R_GREEN, 'mining', also=[('weapon', R_GREEN)]),
+    'pd_heavy': variant(part_point_defense, 3, R_BLUE),
+    'turret_light_t3': variant(part_turret_light, 3, R_BLUE), 'turret_t4': variant(part_turret, 4, R_VIOLET),
+    'turret_plasma': variant(part_turret_heavy, 4, R_GREEN), 'turret_nova': variant(part_turret_heavy, 5, R_GOLD),
+    'armor_nanite': variant(part_armor_reactive, 3, R_GREEN, 'armor'), 'armor_t5': variant(part_armor_reactive, 5, R_GOLD, 'armor'),
+    'armor_wide_t4': variant(lambda st: part_armor(st, 2), 4, R_VIOLET, 'armor'),
+    'shield_t2': variant(part_shield, 2, R_GREEN, 'shield'), 'shield_t3': variant(part_shield, 3, R_BLUE, 'shield'), 'shield_t4': variant(part_shield, 4, R_VIOLET, 'shield'),
+    'reactor_fusion': variant(part_reactor_large, 4, R_CYAN, 'reactor'),
+    'repair_beam_t4': variant(part_repair_beam, 4, R_VIOLET),
+    # --- benzersiz parçalar: altın köşeli, kendi rengi
+    'admiral_bridge': variant(part_bridge, 5, R_GOLD, unique=True, size=(2, 1)),
+    'ancient_core': variant(part_reactor, 5, R_GOLD, 'reactor', unique=True, size=(2, 2)),
+    'ark_reactor': variant(part_reactor, 4, R_CYAN, 'reactor', unique=True, size=(2, 1)),
+    'chrono_reactor': variant(part_reactor, 5, R_VIOLET, 'reactor', unique=True, size=(2, 2)),
+    'titan_reactor': variant(part_reactor_large, 5, R_ORANGE, 'reactor', unique=True),
+    'beacon_core': variant(part_scanner_long, 4, R_GOLD, unique=True), 'choir_array': variant(part_scanner_long, 5, R_TEAL, unique=True),
+    'whisper_array': variant(part_scanner_long, 5, R_ASH, unique=True), 'siren_beacon': variant(part_ecm_suite, 4, R_PINK, unique=True),
+    'comet_armor': variant(lambda st: part_armor(st, 1), 5, R_WHITE, 'armor', unique=True),
+    'titan_plate': variant(lambda st: part_armor(st, 2), 5, R_ORANGE, 'armor', unique=True),
+    'phoenix_plating': variant(part_armor_reactive, 5, R_ORANGE, 'armor', unique=True), 'vault_plating': variant(part_armor_reactive, 5, R_STEEL, 'armor', unique=True),
+    'eater_shield': variant(part_shield, 5, R_PINK, 'shield', unique=True), 'mirror_shield': variant(part_shield, 5, R_WHITE, 'shield', unique=True),
+    'tide_shield': variant(part_shield, 5, R_BLUE, 'shield', unique=True), 'shield_projector': variant(part_shield, 5, R_GOLD, 'shield', unique=True),
+    'frost_lance': variant(part_cannon, 4, R_CYAN, unique=True), 'graviton_cannon': variant(part_cannon, 5, R_VIOLET, unique=True),
+    'warlord_cannon': variant(part_cannon, 5, R_RED, unique=True, extra=_stripe('#ffd45a')),
+    'hoard_cannon': variant(part_turret, 5, R_GOLD, unique=True), 'reef_turret': variant(part_turret, 4, R_TEAL, unique=True), 'storm_turret': variant(part_turret, 5, R_BLUE, unique=True),
+    'leviathan_maw': variant(part_void_lance, 5, R_RED, 'mining', unique=True), 'warden_lance': variant(part_void_lance, 5, R_GOLD, 'mining', unique=True),
+    'pulsar_lance': variant(part_laser, 5, R_CYAN, unique=True, size=(3, 1)),
+    'nanite_beam': variant(part_repair_beam, 5, R_GREEN, unique=True),
+    'hive_hangar': variant(part_hangar, 5, R_ORANGE, unique=True), 'swarm_bay': variant(part_hangar, 5, R_TEAL, unique=True),
+})
+
 def write(rel, doc):
     key = rel[:-4] if rel.endswith('.svg') else rel
     if key in KORU:

@@ -2,7 +2,6 @@
   "id": "reactor_fusion",
   "category": "reactor",
   "tier": 5,
-  "sprite": "reactor_large",
   "width": 3,
   "height": 3,
   "mass": 8,

@@ -1,0 +1,17 @@
+{
+  "id": "engine_heavy",
+  "category": "engine",
+  "tier": 2,
+  "width": 2,
+  "height": 3,
+  "mass": 9,
+  "hp": 80,
+  "powerDraw": 7,
+  "thrust": 520,
+  "maneuverThrust": 8,
+  "price": 1100,
+  "tags": [
+    "heavy",
+    "hot"
+  ]
+}

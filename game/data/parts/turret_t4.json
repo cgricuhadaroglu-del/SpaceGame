@@ -2,7 +2,6 @@
   "id": "turret_t4",
   "category": "turret",
   "tier": 4,
-  "sprite": "turret",
   "width": 2,
   "height": 2,
   "mass": 3.4,

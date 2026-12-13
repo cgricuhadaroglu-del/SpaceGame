@@ -2,7 +2,6 @@
   "id": "tractor_beam",
   "category": "utility",
   "tier": 2,
-  "sprite": "repair_beam",
   "width": 2,
   "height": 1,
   "mass": 1,

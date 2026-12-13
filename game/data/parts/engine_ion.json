@@ -1,0 +1,17 @@
+{
+  "id": "engine_ion",
+  "category": "engine",
+  "tier": 2,
+  "width": 1,
+  "height": 2,
+  "mass": 1.2,
+  "hp": 18,
+  "powerDraw": 1.5,
+  "thrust": 170,
+  "maneuverThrust": 4,
+  "price": 700,
+  "tags": [
+    "ion",
+    "cool"
+  ]
+}

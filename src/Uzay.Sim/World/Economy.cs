@@ -215,6 +215,7 @@ public static class Mining
         if (best is null) return;
 
         ship.MiningTargetId = best.Id;
+        rate += RoleGear.DrillBonus(ship, best) * Yield;
         float take = MathF.Min(MathF.Min(rate * ship.CrewFactor * dt, best.Amount), ship.CargoFree);
         if (take <= 0) return; // ambar dolu
         best.Amount -= take;

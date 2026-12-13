@@ -72,6 +72,6 @@ public class TierTests
         Assert.True(Dps("cannon_t3") > Dps("cannon_t2") * 0.9f && c["cannon_t3"].Range > c["cannon_t2"].Range);
         Assert.True(Dps("laser_t3") > Dps("laser_t2") && Dps("laser_t2") > Dps("laser"));
         Assert.True(Dps("turret_nova") > Dps("turret_plasma") && Dps("turret_plasma") > Dps("turret_heavy"));
-        Assert.Equal("cannon", c["cannon_t2"].Art);
+        Assert.Equal("cannon_t2", c["cannon_t2"].Art); // v0.44: her parçanın kendi çizimi var
     }
 }

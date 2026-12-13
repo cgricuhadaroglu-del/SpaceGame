@@ -1,0 +1,14 @@
+{
+  "id": "smuggler_hold",
+  "category": "cargo",
+  "tier": 3,
+  "width": 2,
+  "height": 1,
+  "mass": 1.5,
+  "hp": 20,
+  "cargo": 8,
+  "price": 1800,
+  "tags": [
+    "smuggler"
+  ]
+}

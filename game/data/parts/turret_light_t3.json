@@ -2,7 +2,6 @@
   "id": "turret_light_t3",
   "category": "turret",
   "tier": 3,
-  "sprite": "turret_light",
   "width": 1,
   "height": 1,
   "mass": 1.3,

@@ -1,0 +1,14 @@
+{
+  "id": "market_link",
+  "category": "utility",
+  "tier": 2,
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 12,
+  "powerDraw": 1,
+  "price": 1400,
+  "tags": [
+    "market"
+  ]
+}

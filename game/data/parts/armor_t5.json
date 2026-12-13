@@ -2,7 +2,6 @@
   "id": "armor_t5",
   "category": "armor",
   "tier": 5,
-  "sprite": "armor_reactive",
   "width": 1,
   "height": 1,
   "mass": 1.5,

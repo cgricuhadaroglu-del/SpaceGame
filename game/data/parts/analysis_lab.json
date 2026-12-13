@@ -1,0 +1,15 @@
+{
+  "id": "analysis_lab",
+  "category": "utility",
+  "tier": 4,
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 40,
+  "powerDraw": 6,
+  "price": 4500,
+  "tags": [
+    "lab",
+    "archaeology"
+  ]
+}

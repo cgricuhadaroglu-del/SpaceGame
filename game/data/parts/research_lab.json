@@ -2,7 +2,6 @@
   "id": "research_lab",
   "category": "utility",
   "tier": 1,
-  "sprite": "scanner_long",
   "width": 2,
   "height": 1,
   "mass": 2,

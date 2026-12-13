@@ -1,0 +1,17 @@
+{
+  "id": "dust_cloak",
+  "category": "scanner",
+  "tier": 5,
+  "unique": true,
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 26,
+  "powerDraw": 4,
+  "price": 13000,
+  "tags": [
+    "ecm",
+    "cloak",
+    "dust"
+  ]
+}

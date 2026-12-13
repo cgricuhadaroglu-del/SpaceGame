@@ -544,29 +544,48 @@ public partial class EmitView : Node2D
             if (ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
-                DrawFlame(ShipView.PartRect(design, p), thrust, FlameColor(p.Def.Tier, ship.Style ?? ""));
+                DrawFlame(ShipView.PartRect(design, p), thrust, FlameStyle(p.Def, ship.Style ?? ""));
         }
     }
 
-    /// <summary>Motor alevi rengi: kademe (T1 turuncu → T5 beyaz-altın) ve ırk stili (Mavi Birlik mavi, Orun yeşil, Kül mor, korsan kirli kırmızı).</summary>
-    public static Color FlameColor(int tier, string style) => style switch
+    /// <summary>
+    /// Motor alevi imzası (v0.44): etiket ve ırk stiline göre renk, boy ve en. İyon ince ve uzun mavi, art yakıcı uzun turuncu,
+    /// füzyon beyaz-camgöbeği, plazma mor, karşımadde pembe, Orun kısa turkuaz, Kül kısa geniş gri-pembe sis, sıçrama altın.
+    /// </summary>
+    public static (Color Col, float Len, float Wid) FlameStyle(PartDef def, string style)
     {
-        "mavi" => new Color(0.35f, 0.7f, 1f),
-        "orun" => new Color(0.4f, 1f, 0.6f),
-        "kul" => new Color(0.8f, 0.45f, 1f),
-        "korsan" => new Color(1f, 0.35f, 0.22f),
-        _ => tier switch { <= 1 => new Color(1f, 0.55f, 0.2f), 2 => new Color(1f, 0.75f, 0.3f), 3 => new Color(0.4f, 0.85f, 1f), 4 => new Color(0.65f, 0.55f, 1f), _ => new Color(1f, 0.92f, 0.6f) },
-    };
+        bool T(string t) => System.Array.IndexOf(def.Tags, t) >= 0;
+        if (T("ion")) return (new Color(0.5f, 0.82f, 1f), 1.7f, 0.5f);
+        if (T("afterburner")) return (new Color(1f, 0.62f, 0.22f), 1.6f, 0.95f);
+        if (T("antimatter")) return (new Color(1f, 0.6f, 0.85f), 1.25f, 1f);
+        if (T("plasma")) return (new Color(0.75f, 0.55f, 1f), 1.2f, 1f);
+        if (T("fusion")) return (new Color(0.7f, 0.95f, 1f), 1.35f, 1.1f);
+        if (T("crystal")) return (new Color(0.45f, 1f, 0.82f), 0.75f, 1.2f);
+        if (T("kul")) return (new Color(0.85f, 0.6f, 0.75f), 0.7f, 1.5f);
+        if (T("skip")) return (new Color(1f, 0.9f, 0.55f), 1.5f, 0.8f);
+        if (T("mavi")) return (new Color(0.5f, 0.78f, 1f), 1f, 0.9f);
+        if (T("vector")) return (new Color(1f, 0.85f, 0.5f), 0.6f, 0.8f);
+        var c = style switch
+        {
+            "mavi" => new Color(0.35f, 0.7f, 1f),
+            "orun" => new Color(0.4f, 1f, 0.6f),
+            "kul" => new Color(0.8f, 0.45f, 1f),
+            "korsan" => new Color(1f, 0.35f, 0.22f),
+            _ => def.Tier switch { <= 1 => new Color(1f, 0.55f, 0.2f), 2 => new Color(1f, 0.75f, 0.3f), 3 => new Color(0.4f, 0.85f, 1f), 4 => new Color(0.65f, 0.55f, 1f), _ => new Color(1f, 0.92f, 0.6f) },
+        };
+        return (c, 1f, 1f);
+    }
 
-    private void DrawFlame(Rect2 engineRect, float thrust, Color col)
+    private void DrawFlame(Rect2 engineRect, float thrust, (Color Col, float Len, float Wid) fs)
     {
+        var col = fs.Col;
         float time = Time.GetTicksMsec() * 0.001f;
         float seed = engineRect.Position.X * 0.37f + engineRect.Position.Y * 0.11f;
         float flicker = 0.88f + 0.08f * Mathf.Sin(time * 47f + seed) + 0.04f * Mathf.Sin(time * 113f + seed * 2f);
-        float h = engineRect.Size.Y;
-        float len = h * (0.9f + 2.2f * thrust) * flicker;
+        float h = engineRect.Size.Y * fs.Wid;
+        float len = engineRect.Size.Y * (0.9f + 2.2f * thrust) * flicker * fs.Len;
         float x0 = engineRect.Position.X + 1f;
-        float yMid = engineRect.Position.Y + h * 0.5f;
+        float yMid = engineRect.Position.Y + engineRect.Size.Y * 0.5f;
         var head = new Vector2(x0, yMid);
         var back = Vector2.Left;
         // geniş soluk hale, renkli gövde, sıcak beyaz çekirdek (yumuşak dokular, toplamalı)

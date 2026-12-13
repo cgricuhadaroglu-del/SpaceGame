@@ -1,0 +1,21 @@
+{
+  "id": "kor_cannon",
+  "category": "weapon",
+  "tier": 5,
+  "unique": true,
+  "width": 3,
+  "height": 2,
+  "mass": 7,
+  "hp": 70,
+  "powerDraw": 10,
+  "tags": [
+    "kinetic",
+    "kor"
+  ],
+  "damage": 260,
+  "fireRate": 0.22,
+  "projectileSpeed": 38,
+  "range": 70,
+  "damageType": "explosive",
+  "price": 15000
+}

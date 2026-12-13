@@ -2,7 +2,6 @@
   "id": "cannon_t2",
   "category": "weapon",
   "tier": 2,
-  "sprite": "cannon",
   "width": 2,
   "height": 1,
   "mass": 2.2,

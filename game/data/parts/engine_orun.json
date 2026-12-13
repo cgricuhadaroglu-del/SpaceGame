@@ -1,0 +1,19 @@
+{
+  "id": "engine_orun",
+  "category": "engine",
+  "tier": 4,
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 70,
+  "powerDraw": 4,
+  "thrust": 520,
+  "maneuverThrust": 20,
+  "price": 4800,
+  "tags": [
+    "orun",
+    "crystal",
+    "cool",
+    "selfrepair"
+  ]
+}

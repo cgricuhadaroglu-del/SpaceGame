@@ -1,0 +1,16 @@
+{
+  "id": "engine_plasma",
+  "category": "engine",
+  "tier": 4,
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 50,
+  "powerDraw": 7,
+  "thrust": 600,
+  "maneuverThrust": 18,
+  "price": 3200,
+  "tags": [
+    "plasma"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "engine_kul",
+  "category": "engine",
+  "tier": 4,
+  "width": 2,
+  "height": 2,
+  "mass": 2.6,
+  "hp": 34,
+  "powerDraw": 6,
+  "thrust": 640,
+  "maneuverThrust": 30,
+  "price": 5200,
+  "tags": [
+    "kul",
+    "phase"
+  ]
+}

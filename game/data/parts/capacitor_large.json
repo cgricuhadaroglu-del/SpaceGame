@@ -2,7 +2,6 @@
   "id": "capacitor_large",
   "category": "utility",
   "tier": 4,
-  "sprite": "reactor_large",
   "width": 2,
   "height": 2,
   "mass": 3.5,

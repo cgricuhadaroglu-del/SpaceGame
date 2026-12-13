@@ -2,7 +2,6 @@
   "id": "turret_plasma",
   "category": "turret",
   "tier": 4,
-  "sprite": "turret_heavy",
   "width": 3,
   "height": 3,
   "mass": 7.5,

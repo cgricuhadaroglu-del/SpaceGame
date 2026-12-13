@@ -1,0 +1,14 @@
+{
+  "id": "probe_launcher",
+  "category": "utility",
+  "tier": 3,
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 18,
+  "powerDraw": 2,
+  "price": 2000,
+  "tags": [
+    "probe"
+  ]
+}

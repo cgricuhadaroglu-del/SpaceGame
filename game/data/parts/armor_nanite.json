@@ -2,7 +2,6 @@
   "id": "armor_nanite",
   "category": "armor",
   "tier": 4,
-  "sprite": "armor_reactive",
   "width": 1,
   "height": 1,
   "mass": 1.6,

@@ -1,0 +1,13 @@
+{
+  "id": "mining_laser_t2",
+  "category": "miningLaser",
+  "tier": 2,
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 18,
+  "powerDraw": 4,
+  "price": 900,
+  "mineRate": 1.7,
+  "range": 12
+}

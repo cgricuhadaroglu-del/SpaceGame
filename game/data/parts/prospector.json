@@ -1,0 +1,15 @@
+{
+  "id": "prospector",
+  "category": "scanner",
+  "tier": 2,
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 14,
+  "powerDraw": 2,
+  "price": 1100,
+  "tags": [
+    "sensor",
+    "prospector"
+  ]
+}

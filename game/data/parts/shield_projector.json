@@ -1,0 +1,18 @@
+{
+  "id": "shield_projector",
+  "category": "shield",
+  "tier": 5,
+  "unique": true,
+  "width": 2,
+  "height": 2,
+  "mass": 5,
+  "hp": 60,
+  "powerDraw": 10,
+  "shieldCapacity": 420,
+  "shieldRegen": 14,
+  "price": 16000,
+  "tags": [
+    "projector",
+    "aegis"
+  ]
+}

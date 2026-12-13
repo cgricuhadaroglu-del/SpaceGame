@@ -2,7 +2,6 @@
   "id": "missile_t4",
   "category": "weapon",
   "tier": 4,
-  "sprite": "missile_rack",
   "width": 2,
   "height": 1,
   "mass": 3,

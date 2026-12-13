@@ -3,7 +3,6 @@
   "category": "bridge",
   "tier": 4,
   "unique": true,
-  "sprite": "bridge",
   "width": 2,
   "height": 1,
   "mass": 2,

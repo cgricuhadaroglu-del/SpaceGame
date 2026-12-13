@@ -2,7 +2,6 @@
   "id": "missile_magazine",
   "category": "cargo",
   "tier": 2,
-  "sprite": "cargo_bay",
   "width": 2,
   "height": 2,
   "mass": 3,

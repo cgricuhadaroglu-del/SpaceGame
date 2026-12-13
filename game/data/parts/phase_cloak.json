@@ -3,7 +3,6 @@
   "category": "scanner",
   "tier": 5,
   "unique": true,
-  "sprite": "ecm_suite",
   "width": 1,
   "height": 1,
   "mass": 1,

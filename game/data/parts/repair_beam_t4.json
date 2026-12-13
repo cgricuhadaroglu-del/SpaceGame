@@ -1,0 +1,16 @@
+{
+  "id": "repair_beam_t4",
+  "category": "utility",
+  "tier": 4,
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 22,
+  "powerDraw": 5,
+  "tags": [
+    "repair"
+  ],
+  "range": 48,
+  "repairRate": 9,
+  "price": 3400
+}

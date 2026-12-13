@@ -1,0 +1,18 @@
+{
+  "id": "skip_drive",
+  "category": "engine",
+  "tier": 5,
+  "unique": true,
+  "width": 2,
+  "height": 2,
+  "mass": 2.5,
+  "hp": 50,
+  "powerDraw": 7,
+  "thrust": 980,
+  "maneuverThrust": 45,
+  "price": 14000,
+  "tags": [
+    "skip",
+    "phase"
+  ]
+}

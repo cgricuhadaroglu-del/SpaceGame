@@ -2,7 +2,6 @@
   "id": "quarters",
   "category": "utility",
   "tier": 1,
-  "sprite": "cargo_bay",
   "width": 2,
   "height": 2,
   "mass": 2,

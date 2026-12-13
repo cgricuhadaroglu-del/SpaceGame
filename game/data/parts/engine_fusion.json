@@ -1,0 +1,17 @@
+{
+  "id": "engine_fusion",
+  "category": "engine",
+  "tier": 4,
+  "width": 3,
+  "height": 3,
+  "mass": 10,
+  "hp": 130,
+  "powerDraw": 14,
+  "thrust": 1050,
+  "maneuverThrust": 36,
+  "price": 4200,
+  "tags": [
+    "fusion",
+    "heavy"
+  ]
+}

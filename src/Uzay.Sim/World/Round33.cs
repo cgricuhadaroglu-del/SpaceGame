@@ -405,6 +405,7 @@ public static class Roster
         m.RosterTick += dt;
         if (m.RosterTick < 1f) return;
         m.RosterTick = 0;
+        RoleGear.StepSecond(sim);
         Cull(sim);
         if (sim.PlayerShip is { } p && sim.DockedStation(p) is not null && m.Roster.Count < CountFor(p.Design, true))
         {

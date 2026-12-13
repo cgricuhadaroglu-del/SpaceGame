@@ -1,0 +1,14 @@
+{
+  "id": "refinery",
+  "category": "utility",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 5,
+  "hp": 50,
+  "powerDraw": 4,
+  "price": 2800,
+  "tags": [
+    "refinery"
+  ]
+}

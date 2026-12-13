@@ -3,7 +3,6 @@
   "category": "weapon",
   "tier": 5,
   "unique": true,
-  "sprite": "laser",
   "width": 3,
   "height": 1,
   "mass": 2.5,

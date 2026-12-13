@@ -2,7 +2,6 @@
   "id": "fabricator",
   "category": "utility",
   "tier": 2,
-  "sprite": "cargo_bay",
   "width": 2,
   "height": 2,
   "mass": 3,

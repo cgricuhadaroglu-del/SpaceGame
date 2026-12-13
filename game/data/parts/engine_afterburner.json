@@ -1,0 +1,17 @@
+{
+  "id": "engine_afterburner",
+  "category": "engine",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 4.5,
+  "hp": 40,
+  "powerDraw": 10,
+  "thrust": 560,
+  "maneuverThrust": 14,
+  "price": 2200,
+  "tags": [
+    "afterburner",
+    "hot"
+  ]
+}

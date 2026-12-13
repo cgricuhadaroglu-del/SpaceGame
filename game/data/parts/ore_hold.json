@@ -1,0 +1,11 @@
+{
+  "id": "ore_hold",
+  "category": "cargo",
+  "tier": 2,
+  "width": 3,
+  "height": 2,
+  "mass": 4,
+  "hp": 45,
+  "cargo": 45,
+  "price": 700
+}

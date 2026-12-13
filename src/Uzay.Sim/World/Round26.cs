@@ -94,7 +94,7 @@ public static class Heat
             if (!def.IsGun || def.FireRate <= 0) continue;
             g += ShotHeat(d, i) * def.FireRate * Layout.For(d).Fire[i];
         }
-        return g;
+        return g + RoleGear.EngineHeat(d);
     }
 
     /// <summary>Üretim / soğutma: 1'in altı sürekli ateşte ısınmaz.</summary>

@@ -3,7 +3,6 @@
   "category": "weapon",
   "tier": 4,
   "unique": true,
-  "sprite": "cannon",
   "width": 2,
   "height": 1,
   "mass": 2.2,

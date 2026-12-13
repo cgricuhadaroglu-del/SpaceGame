@@ -1,0 +1,16 @@
+{
+  "id": "drill_heavy",
+  "category": "miningLaser",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 6,
+  "hp": 60,
+  "powerDraw": 6,
+  "price": 2400,
+  "mineRate": 2.6,
+  "range": 6,
+  "tags": [
+    "drill_heavy"
+  ]
+}

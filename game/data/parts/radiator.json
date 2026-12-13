@@ -2,7 +2,6 @@
   "id": "radiator",
   "category": "utility",
   "tier": 1,
-  "sprite": "armor_plate",
   "width": 1,
   "height": 1,
   "mass": 0.8,

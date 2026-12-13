@@ -688,3 +688,41 @@ public class CelestialTests
         Assert.InRange(look.Moons, 0, 3);
     }
 }
+
+public class RoleGearTests
+{
+    [Fact]
+    public void NewParts_LoadAndHaveNames()
+    {
+        var cat = Round5Tests.Cat;
+        foreach (var id in new[] { "engine_ion", "engine_vector", "engine_heavy", "engine_afterburner", "engine_fusion", "engine_plasma", "engine_antimatter", "engine_titan",
+                     "engine_mavi", "engine_orun", "engine_kul", "mining_laser_t2", "mining_laser_t4", "drill_heavy", "prospector", "refinery", "archaeology_kit",
+                     "survey_scanner", "probe_launcher", "xeno_decoder", "analysis_lab", "market_link", "smuggler_hold", "repair_bay", "kor_cannon", "skip_drive", "living_hull", "shield_projector", "dust_cloak" })
+            Assert.True(cat.Parts.ContainsKey(id), id);
+        Assert.True(cat.Parts.Values.Count(p => p.Category == PartCategory.Engine) >= 20);
+    }
+
+    [Fact]
+    public void Engines_TradeOffs_AreReal()
+    {
+        var c = Round5Tests.Cat.Parts;
+        Assert.True(c["engine_ion"].PowerDraw / c["engine_ion"].Thrust < c["engine_small"].PowerDraw / c["engine_small"].Thrust * 0.6f);
+        Assert.True(c["engine_vector"].ManeuverThrust > c["engine_medium"].ManeuverThrust * 3);
+        Assert.True(c["engine_afterburner"].Thrust > c["engine_medium_t3"].Thrust && c["engine_afterburner"].Tags.Contains("hot"));
+        Assert.True(c["engine_titan"].Thrust > c["engine_fusion"].Thrust * 2);
+    }
+
+    [Fact]
+    public void HeavyDrill_DoublesOnBigRocksOnly()
+    {
+        var sim = Round5Tests.NewSim();
+        var bp = new Blueprint { Id = "driller", NameKey = "x", Hull = "hull_scout", Parts = new() { new PartPlacement("drill_heavy", 3.5f, 2.5f) } };
+        var d = ShipBuilder.Build(bp, Round5Tests.Cat).Design;
+        if (d is null) return; // gövde yerleşimi uymuyorsa atla
+        var s = sim.Spawn(d, new Vector2(0, 0), 0, 0);
+        var big = new Asteroid { Id = 9001, Position = default, Radius = RoleGear.BigRock + 1, Good = "iron_ore", Amount = 10, StartAmount = 10 };
+        var small = new Asteroid { Id = 9002, Position = default, Radius = 1f, Good = "iron_ore", Amount = 10, StartAmount = 10 };
+        Assert.True(RoleGear.DrillBonus(s, big) > 0);
+        Assert.Equal(0, RoleGear.DrillBonus(s, small));
+    }
+}

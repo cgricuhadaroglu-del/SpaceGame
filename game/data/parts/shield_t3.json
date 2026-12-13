@@ -2,7 +2,6 @@
   "id": "shield_t3",
   "category": "shield",
   "tier": 3,
-  "sprite": "shield_generator",
   "width": 2,
   "height": 2,
   "mass": 3,

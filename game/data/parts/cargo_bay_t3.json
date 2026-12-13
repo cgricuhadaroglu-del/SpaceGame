@@ -1,0 +1,11 @@
+{
+  "id": "cargo_bay_t3",
+  "category": "cargo",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 2,
+  "hp": 35,
+  "cargo": 34,
+  "price": 900
+}

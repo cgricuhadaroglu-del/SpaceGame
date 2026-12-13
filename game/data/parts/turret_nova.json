@@ -2,7 +2,6 @@
   "id": "turret_nova",
   "category": "turret",
   "tier": 5,
-  "sprite": "turret_heavy",
   "width": 3,
   "height": 3,
   "mass": 8,

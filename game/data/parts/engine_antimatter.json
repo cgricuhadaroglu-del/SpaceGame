@@ -1,0 +1,16 @@
+{
+  "id": "engine_antimatter",
+  "category": "engine",
+  "tier": 5,
+  "width": 2,
+  "height": 2,
+  "mass": 3.5,
+  "hp": 60,
+  "powerDraw": 9,
+  "thrust": 820,
+  "maneuverThrust": 26,
+  "price": 7000,
+  "tags": [
+    "antimatter"
+  ]
+}

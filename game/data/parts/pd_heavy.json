@@ -2,7 +2,6 @@
   "id": "pd_heavy",
   "category": "turret",
   "tier": 3,
-  "sprite": "point_defense",
   "width": 1,
   "height": 1,
   "mass": 1.2,

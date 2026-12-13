@@ -1,0 +1,17 @@
+{
+  "id": "engine_vector",
+  "category": "engine",
+  "tier": 2,
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 16,
+  "powerDraw": 2.5,
+  "thrust": 90,
+  "maneuverThrust": 38,
+  "torque": 60,
+  "price": 650,
+  "tags": [
+    "vector"
+  ]
+}

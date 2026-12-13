@@ -3,7 +3,6 @@
   "category": "reactor",
   "tier": 5,
   "unique": true,
-  "sprite": "reactor_small",
   "width": 2,
   "height": 2,
   "mass": 3,

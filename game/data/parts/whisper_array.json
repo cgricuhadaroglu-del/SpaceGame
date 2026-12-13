@@ -3,7 +3,6 @@
   "category": "scanner",
   "tier": 4,
   "unique": true,
-  "sprite": "scanner_long",
   "width": 2,
   "height": 1,
   "mass": 2,

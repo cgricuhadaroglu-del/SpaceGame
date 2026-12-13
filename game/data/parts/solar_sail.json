@@ -3,7 +3,6 @@
   "category": "engine",
   "tier": 3,
   "unique": true,
-  "sprite": "engine_medium",
   "width": 2,
   "height": 2,
   "mass": 2,

@@ -1,0 +1,15 @@
+{
+  "id": "repair_bay",
+  "category": "utility",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 45,
+  "powerDraw": 4,
+  "price": 2600,
+  "tags": [
+    "repair_bay",
+    "supply"
+  ]
+}
