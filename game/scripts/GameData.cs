@@ -22,6 +22,8 @@ public sealed class GameData
     public EconomyDef Economy { get; private set; } = new();
     public GalaxyDef Galaxy { get; private set; } = new();
     public List<Blueprint> Blueprints { get; } = new();
+    /// <summary>Sürüm kanalı ve "Neler yeni" (C8).</summary>
+    public Uzay.Sim.World.ChangelogFile Changelog { get; private set; } = new("test", new());
 
     public static GameData Load()
     {
@@ -38,6 +40,7 @@ public sealed class GameData
         d.Build = GameCatalog.Parse<BuildSettings>(Read($"{Root}/editor.json"), "editor.json");
         d.Economy = GameCatalog.Parse<EconomyDef>(Read($"{Root}/economy.json"), "economy.json");
         d.Galaxy = GameCatalog.Parse<GalaxyDef>(Read($"{Root}/galaxy.json"), "galaxy.json");
+        if (FileAccess.FileExists($"{Root}/changelog.json")) d.Changelog = Uzay.Sim.World.ChangelogFile.Parse(Read($"{Root}/changelog.json"));
         d.LoadUserBlueprints();
         GD.Print($"[Uzay] Veri yüklendi: {d.Catalog.Parts.Count} parça, {d.Catalog.Hulls.Count} gövde, {d.Blueprints.Count} şablon");
         return d;

@@ -37,7 +37,8 @@ public partial class PauseMenu : CanvasLayer
         _legacy.Visible = b is not null;
         if (b is not null) _legacy.Text = string.Format(Tr("NEW_LEGACY"), b.Careers, Tr(b.RankKey), b.Credits, b.Reputation);
     }
-    private VBoxContainer _career = null!, _backups = null!, _achievements = null!, _feedback = null!;
+    private VBoxContainer _career = null!, _backups = null!, _achievements = null!, _feedback = null!, _changes = null!;
+    private const string ChangesSeenFile = "user://changelog_seen.txt";
     public event System.Action<string>? LoadSlotRequested;
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
     public System.Func<Uzay.Sim.Simulation?>? SimSource { get; set; }
@@ -79,6 +80,9 @@ public partial class PauseMenu : CanvasLayer
         _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
         _main.AddChild(Paper.Button(Tr("MENU_LORE"), OpenLore));
         _main.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
+        var log = Session.Data?.Changelog;
+        bool fresh = log is not null && log.IsNewerThan(FileAccess.FileExists(ChangesSeenFile) ? FileAccess.GetFileAsString(ChangesSeenFile).Trim() : null);
+        _main.AddChild(Paper.Button(Tr("MENU_CHANGELOG") + (fresh ? "  ◈ " + Tr("MENU_CHANGELOG_NEW") : ""), OpenChanges));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
         _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
         _status = new Label { HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -270,6 +274,11 @@ public partial class PauseMenu : CanvasLayer
         _achievements.AddThemeConstantOverride("separation", 6);
         root.AddChild(_achievements);
 
+        // ---- neler yeni (C8)
+        _changes = new VBoxContainer { Visible = false };
+        _changes.AddThemeConstantOverride("separation", 6);
+        root.AddChild(_changes);
+
         // ---- geri bildirim (karar 379)
         _feedback = new VBoxContainer { Visible = false };
         _feedback.AddThemeConstantOverride("separation", 6);
@@ -378,7 +387,7 @@ public partial class PauseMenu : CanvasLayer
         _feedback.AddChild(Paper.Button(Tr("FEEDBACK_SAVE"), () =>
         {
             var now = System.DateTime.Now;
-            string body = Uzay.Sim.World.Reports.Feedback(Uzay.Sim.World.Reports.Categories[Mathf.Max(0, cat.Selected)], text.Text, Main.Version, OS.GetName(),
+            string body = Uzay.Sim.World.Reports.Feedback(Uzay.Sim.World.Reports.Categories[Mathf.Max(0, cat.Selected)], text.Text, $"{Main.Version} ({Session.Data?.Changelog.Channel ?? "test"})", OS.GetName(),
                 now.ToString("yyyy-MM-dd HH:mm"), state.ButtonPressed ? SimSource?.Invoke() : null);
             DirAccess.MakeDirRecursiveAbsolute(CrashReporter.Dir);
             string path = ProjectSettings.GlobalizePath($"{CrashReporter.Dir}/feedback-{Uzay.Sim.World.Reports.Stamp(now)}.txt");
@@ -390,6 +399,33 @@ public partial class PauseMenu : CanvasLayer
         _feedback.AddChild(Paper.Button(Tr("FEEDBACK_OPEN_DIR"), () => OS.ShellOpen(ProjectSettings.GlobalizePath(CrashReporter.Dir))));
         _feedback.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
         Show(_feedback);
+    }
+
+    /// <summary>Neler yeni (C8): sürüm kanalı, son sürümlerin notları, test sürümü ve geri bildirim yolu.</summary>
+    public void OpenChanges()
+    {
+        foreach (var c in _changes.GetChildren()) c.QueueFree();
+        var log = Session.Data?.Changelog;
+        _changes.AddChild(Paper.Title(Tr("CHANGELOG_TITLE"), 28));
+        string channel = log?.Channel ?? "test";
+        _changes.AddChild(new Label { Text = string.Format(Tr("CHANGELOG_CHANNEL"), Main.Version, Tr("CHANNEL_" + channel.ToUpperInvariant())) + "\n" + Tr("CHANNEL_" + channel.ToUpperInvariant() + "_NOTE"),
+            AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.8f) });
+        var text = new RichTextLabel { BbcodeEnabled = true, FitContent = true, CustomMinimumSize = new Vector2(520, 0), ScrollActive = false };
+        text.AddThemeColorOverride("default_color", Paper.Ink);
+        var sb = new System.Text.StringBuilder();
+        string lang = TranslationServer.GetLocale();
+        foreach (var e in (log?.Entries ?? new()).Take(3))
+        {
+            sb.Append($"[b]v{e.Version}[/b]  ({e.Date})\n");
+            foreach (var line in Uzay.Sim.World.ChangelogFile.Lines(e, lang)) sb.Append("  • ").Append(line).Append('\n');
+            sb.Append('\n');
+        }
+        text.Text = sb.ToString();
+        _changes.AddChild(text);
+        _changes.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
+        _changes.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        if (log?.Latest is { } l) { using var f = FileAccess.Open(ChangesSeenFile, FileAccess.ModeFlags.Write); f?.StoreString(l.Version); }
+        Show(_changes);
     }
 
     /// <summary>Dönen yedekler: en yeni 10 yedek, her biri yüklenebilir.</summary>

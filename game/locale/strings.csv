@@ -2492,3 +2492,13 @@ VARIANT_DESC_RELIC,Relic: an ancient refit found in anomalies. Stronger in every
 REFIT_TITLE,Part refit (from your stock),Parça dönüşümü (ambarından)
 REFIT_DO,Refit,Dönüştür
 TOAST_RELIC,Relic part found: {0}. It is in your stock; fit it in the workshop.,Kalıntı parça bulundu: {0}. Ambarına kondu; atölyede tak.
+MENU_CHANGELOG,What's new,Neler yeni
+MENU_CHANGELOG_NEW,new,yeni
+CHANGELOG_TITLE,What's new,Neler yeni
+CHANGELOG_CHANNEL,Version {0} · {1},Sürüm {0} · {1}
+CHANNEL_TEST,test build,test sürümü
+CHANNEL_DEMO,demo,demo
+CHANNEL_RELEASE,,
+CHANNEL_TEST_NOTE,Test builds go to the Discord test channel first. Saves may break between test builds; please send notes from Feedback.,Test sürümleri önce Discord test kanalına çıkar. Test sürümleri arasında kayıtlar bozulabilir; notlarını Geri bildirim'den gönder.
+CHANNEL_DEMO_NOTE,Free demo: your save carries over to the full game.,Ücretsiz demo: kaydın tam sürüme taşınır.
+CHANNEL_RELEASE_NOTE,Thanks for playing.,Oynadığın için teşekkürler.

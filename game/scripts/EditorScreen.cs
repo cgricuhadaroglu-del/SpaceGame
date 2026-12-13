@@ -18,7 +18,7 @@ namespace Uzay.Game;
 public partial class EditorScreen : Node2D
 {
     private const float U = Units.PixelsPerUnit;
-    private static readonly float[] Zooms = { 4.5f, 3.4f, 2.6f, 1.9f };
+    private static readonly float[] Zooms = { 4.5f, 3.4f, 2.6f, 1.9f, 1.4f, 1.0f, 0.7f };
 
     private GameData _data = null!;
     private HullDef _hull = null!;
@@ -314,8 +314,25 @@ public partial class EditorScreen : Node2D
         return string.IsNullOrEmpty(id) ? "ship" : "user_" + id;
     }
 
+    private Vector2I _fitFor = new(-1, -1);
+
+    /// <summary>Gövde iki panel arasındaki boşluğa sığacak en yakın zum (oynama notu: büyük gemi panel altında kalmasın).</summary>
+    private void FitZoom()
+    {
+        var dims = new Vector2I(_hull.Width, _hull.Height);
+        if (dims == _fitFor) return;
+        _fitFor = dims;
+        var vp = GetViewport().GetVisibleRect().Size;
+        float freeW = vp.X - 286 - Mathf.Clamp(vp.X * 0.25f, 300f, 360f) - 48, freeH = vp.Y - 120;
+        float u = Units.PixelsPerUnit;
+        for (int i = 1; i < Zooms.Length; i++)
+            if (_hull.Width * u * Zooms[i] <= freeW * 0.8f && _hull.Height * u * Zooms[i] <= freeH * 0.85f) { _zoomIndex = i; return; }
+        _zoomIndex = Zooms.Length - 1;
+    }
+
     private void Rebuild()
     {
+        FitZoom();
         _sel.RemoveAll(x => !_parts.Contains(x));
         _build = ShipBuilder.Build(CurrentBlueprint(), _data.Catalog, _data.Build);
         if (_build.Design is not null)
@@ -842,7 +859,7 @@ public partial class EditorScreen : Node2D
         var lbox = new VBoxContainer();
         left.AddChild(lbox);
         lbox.AddChild(Title(Tr("EDITOR_PARTS")));
-        _categoryFilter = new OptionButton();
+        _categoryFilter = new OptionButton { FitToLongestItem = false, ClipText = true };
         _categoryFilter.AddItem(Tr("CAT_ALL"));
         foreach (var c in System.Enum.GetValues<PartCategory>()) _categoryFilter.AddItem(Tr("CAT_" + c.ToString().ToUpperInvariant()));
         _categoryFilter.ItemSelected += _ => FillPartList();
@@ -860,7 +877,7 @@ public partial class EditorScreen : Node2D
         _onlyUsable.Toggled += _ => FillPartList();
         trow.AddChild(_onlyUsable);
         lbox.AddChild(trow);
-        _variantFilter = new OptionButton { TooltipText = Tr("EDITOR_VARIANT_FILTER_TIP") };
+        _variantFilter = new OptionButton { TooltipText = Tr("EDITOR_VARIANT_FILTER_TIP"), FitToLongestItem = false, ClipText = true };
         _variantFilter.AddItem(Tr("EDITOR_VARIANT_BASE"));
         _variantFilter.AddItem(Tr("EDITOR_VARIANT_ALL"));
         foreach (var v in Variants.Defs.Keys.OrderBy(k => k)) { _variantIds.Add(v); _variantFilter.AddItem(Tr("VARIANT_" + v.ToUpperInvariant())); }
@@ -872,9 +889,13 @@ public partial class EditorScreen : Node2D
         FillPartList();
 
         // Sağ: şablon + istatistik
-        var right = Panel(ui, new Vector2(-376, 16), new Vector2(360, 0), anchorRight: true, anchorBottom: true);
-        var rbox = new VBoxContainer();
-        right.AddChild(rbox);
+        // ekrana sığsın (oynama notu 13.12): genişlik ekrana göre, içerik dikey kaydırılır, satırlar sığmazsa alta kayar
+        float rw = Mathf.Clamp(GetViewport().GetVisibleRect().Size.X * 0.25f, 300f, 360f);
+        var right = Panel(ui, new Vector2(-rw - 16, 16), new Vector2(rw, 0), anchorRight: true, anchorBottom: true);
+        var rscroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        right.AddChild(rscroll);
+        var rbox = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        rscroll.AddChild(rbox);
         rbox.AddChild(Title(Tr("EDITOR_DESIGN")));
         _nameEdit = new LineEdit { PlaceholderText = Tr("EDITOR_NAME") };
         _nameEdit.TextChanged += t => { _name = t; };
@@ -882,7 +903,7 @@ public partial class EditorScreen : Node2D
 
         var hullRow = new HBoxContainer();
         hullRow.AddChild(new Label { Text = Tr("EDITOR_HULL") });
-        _hullPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _hullPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, FitToLongestItem = false, ClipText = true };
         foreach (var h in PlayerHulls)
         {
             // kademe ve kilit (kariyerde araştırılmamış gövde seçilemez)
@@ -900,20 +921,20 @@ public partial class EditorScreen : Node2D
 
         var loadRow = new HBoxContainer();
         loadRow.AddChild(new Label { Text = Tr("EDITOR_TEMPLATE") });
-        _loadPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = Tr("EDITOR_TEMPLATE_TIP") };
+        _loadPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = Tr("EDITOR_TEMPLATE_TIP"), FitToLongestItem = false, ClipText = true };
         _loadPicker.ItemSelected += idx => { if (idx > 0) LoadBlueprint(_data.Blueprints[(int)idx - 1]); };
         loadRow.AddChild(_loadPicker);
         rbox.AddChild(loadRow);
         FillLoadPicker();
 
         // araç satırı: geri al / yinele / ayna / ızgara
-        var tools = new HBoxContainer();
+        var tools = new HFlowContainer();
         _undoBtn = Button("↶ " + Tr("EDITOR_UNDO"), Undo, Tr("EDITOR_UNDO_TIP"));
         _redoBtn = Button("↷ " + Tr("EDITOR_REDO"), Redo, Tr("EDITOR_REDO_TIP"));
         tools.AddChild(_undoBtn);
         tools.AddChild(_redoBtn);
         rbox.AddChild(tools);
-        var toggles = new HBoxContainer();
+        var toggles = new HFlowContainer();
         _mirrorBtn = new CheckButton { Text = Tr("EDITOR_MIRROR"), TooltipText = Tr("EDITOR_MIRROR_TIP"), ButtonPressed = _mirror, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _mirrorBtn.Toggled += on => { _mirror = on; _overlay.QueueRedraw(); };
         _gridBtn = new CheckButton { Text = Tr("EDITOR_GRID"), TooltipText = Tr("EDITOR_GRID_TIP"), ButtonPressed = _grid, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -925,13 +946,13 @@ public partial class EditorScreen : Node2D
         toggles.AddChild(_arcsBtn);
         rbox.AddChild(toggles);
         // serbest gövde çizimi (Cosmoteer C13): sol tık/sürükle ekle, sağ tık sil
-        var shapeRow = new HBoxContainer();
+        var shapeRow = new HFlowContainer();
         _drawBtn = new CheckButton { Text = Tr("EDITOR_DRAW_HULL"), TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _drawBtn.Toggled += on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; UpdatePanel(); _overlay.QueueRedraw(); };
         shapeRow.AddChild(_drawBtn);
         shapeRow.AddChild(Button(Tr("EDITOR_RESET_SHAPE"), ResetShape, Tr("EDITOR_RESET_SHAPE_TIP")));
         rbox.AddChild(shapeRow);
-        var helpers = new HBoxContainer();
+        var helpers = new HFlowContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_BALANCE_POWER"), BalancePower, Tr("EDITOR_BALANCE_POWER_TIP")));
         // otomatik doldur (görev 522): rol seç, boş yerler dolsun
@@ -943,7 +964,7 @@ public partial class EditorScreen : Node2D
         helpers.AddChild(Button(Tr("EDITOR_TEST_FIGHT"), TestFight, Tr("EDITOR_TEST_FIGHT_TIP")));
         rbox.AddChild(helpers);
         // test arenası + dosyayla düello (Cosmoteer C2/C9): kaynak harcamadan anında rapor
-        var arenaRow = new HBoxContainer();
+        var arenaRow = new HFlowContainer();
         _arena = new MenuButton { Text = Tr("EDITOR_ARENA"), TooltipText = Tr("EDITOR_ARENA_TIP"), Flat = false };
         _arena.AboutToPopup += FillArenaMenu;
         _arena.GetPopup().IdPressed += id => RunArena((int)id);
@@ -956,34 +977,35 @@ public partial class EditorScreen : Node2D
         _massBar = Bar(rbox);
         rbox.AddChild(new Label { Text = Tr("EDITOR_POWER_USE") });
         _powerBar = Bar(rbox);
-        _statsLabel = new Label();
+        _statsLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         rbox.AddChild(_statsLabel);
         rbox.AddChild(new HSeparator());
         _issues = new RichTextLabel { BbcodeEnabled = true, FitContent = true, CustomMinimumSize = new Vector2(0, 90), ScrollActive = false };
         rbox.AddChild(_issues);
 
-        var buttons = new HBoxContainer();
+        var buttons = new HFlowContainer();
         buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull), Tr("EDITOR_NEW_TIP")));
         buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save, Tr("EDITOR_SAVE_TIP")));
         _flyBtn = Button(Tr(_career ? "EDITOR_APPLY" : "EDITOR_FLY"), FlyTest, Tr("EDITOR_FLY_TIP"));
         buttons.AddChild(_flyBtn);
         rbox.AddChild(buttons);
-        var share = new HBoxContainer();
+        var share = new HFlowContainer();
         share.AddChild(Button(Tr("EDITOR_EXPORT"), () => _ = Export(), Tr("EDITOR_EXPORT_TIP")));
         share.AddChild(Button(Tr("EDITOR_IMPORT"), OpenImport, Tr("EDITOR_IMPORT_TIP")));
         rbox.AddChild(share);
         rbox.AddChild(Button(Tr("EDITOR_BACK"), Back, Tr("EDITOR_BACK_TIP")));
-        _careerLabel = new Label();
+        _careerLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         rbox.AddChild(_careerLabel);
-        _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f) };
+        _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         rbox.AddChild(_status);
 
         // Alt: ipucu
         _hint = new Label
         {
             AnchorTop = 1, AnchorBottom = 1, AnchorLeft = 0.5f, AnchorRight = 0.5f,
-            OffsetTop = -44, OffsetBottom = -16, OffsetLeft = -420, OffsetRight = 420,
-            HorizontalAlignment = HorizontalAlignment.Center,
+            OffsetTop = -60, OffsetBottom = -16, OffsetLeft = -340, OffsetRight = 340,
+            HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            VerticalAlignment = VerticalAlignment.Bottom,
         };
         _hint.AddThemeColorOverride("font_outline_color", Colors.Black);
         _hint.AddThemeConstantOverride("outline_size", 6);

@@ -1,0 +1,35 @@
+// Neler yeni (Cosmoteer C8). En yeni sürüm en üstte. channel: test | demo | release
+{
+  "channel": "test",
+  "entries": [
+    {
+      "version": "0.40", "date": "2026-12-13",
+      "tr": [
+        "Mürettebat mermi ve enerjiyi silahlara taşır; koridor ve mürettebat odası ikmali hızlandırır.",
+        "Yakın savaşta yangın ve gövde yırtılması: mürettebat söndürür, yamar, savaş sonrası onarır.",
+        "Atölyede serbest gövde çizimi (H): şablondan başla, hücre ekle ya da sil.",
+        "Parça varyantları: dayanıklı, hafif, uzun menzil, aşırı şarjlı; anomalilerden kalıntı parçalar.",
+        "Saldırı altındaki üsse rota kendiliğinden çizilir.",
+        "Radyatörlü Mk III tasarımlar tersanede."
+      ],
+      "en": [
+        "Crew carry ammo and energy to the guns; corridors and crew quarters speed up supply.",
+        "Fires and hull breaches in close combat: the crew puts them out, patches and repairs after battle.",
+        "Free hull drawing in the workshop (H): start from a template, add or remove cells.",
+        "Part variants: hardened, light, long-range, overcharged; relic parts from anomalies.",
+        "A route to a base under attack is plotted automatically.",
+        "Mk III designs with radiators at the shipyard."
+      ]
+    },
+    {
+      "version": "0.36", "date": "2026-12-13",
+      "tr": [ "Üs ağı, koloniler, kendi cumhuriyetin ve ittifaklar (0 tuşu).", "Isı ve aşırı yük (Ctrl+Y), yerleşim bonusları, tasarım analizi.", "Atölyede test arenası ve dosyadan düello." ],
+      "en": [ "Base network, colonies, your own republic and alliances (key 0).", "Heat and overload (Ctrl+Y), layout bonuses, design analysis.", "Test arena and file duels in the workshop." ]
+    },
+    {
+      "version": "0.34", "date": "2026-12-13",
+      "tr": [ "Dretnot gövdesi, savaş ağaları, doktrinler ve otomatik tasarım doldurma." ],
+      "en": [ "Dreadnought hull, warlords, doctrines and auto-fill designs." ]
+    }
+  ]
+}

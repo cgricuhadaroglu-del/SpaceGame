@@ -1571,7 +1571,7 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v{Version} (MVP-1: galaksi, filo, ekonomi, keşif)" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v{Version} {Tr("CHANNEL_" + (Session.Data?.Changelog.Channel ?? "test").ToUpperInvariant())} (MVP-1: galaksi, filo, ekonomi, keşif)" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +

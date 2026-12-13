@@ -250,3 +250,21 @@ public class PartVariantTests
         Assert.NotNull(design.Design);
     }
 }
+
+public class ChangelogTests
+{
+    [Fact]
+    public void Changelog_Parses_NewestFirst_BothLanguages()
+    {
+        var f = ChangelogFile.Parse(File.ReadAllText(Path.Combine(TestData.DataDir, "changelog.json")));
+        Assert.Contains(f.Channel, ChangelogFile.Channels);
+        Assert.NotEmpty(f.Entries);
+        var versions = f.Entries.Select(e => new Version(e.Version)).ToList();
+        Assert.Equal(versions.OrderByDescending(v => v), versions);
+        foreach (var e in f.Entries) { Assert.NotEmpty(e.Tr); Assert.Equal(e.Tr.Count, e.En.Count); }
+        Assert.True(f.IsNewerThan("0.1"));
+        Assert.False(f.IsNewerThan(f.Latest!.Version));
+        Assert.Same(f.Latest!.En, ChangelogFile.Lines(f.Latest, "en"));
+        Assert.Same(f.Latest!.Tr, ChangelogFile.Lines(f.Latest, "tr_TR"));
+    }
+}
