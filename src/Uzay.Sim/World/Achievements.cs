@@ -4,7 +4,7 @@ namespace Uzay.Sim.World;
 public sealed record AchievementDef(string Id, string Stat, float Threshold, bool Hidden = false);
 
 /// <summary>
-/// Başarımlar (karar 332: orta, 50-80 hedef; MVP'de 25). Saniyede bir kontrol edilir, açılan kayda yazılır ve kart/bildirim olur.
+/// Başarımlar (karar 332: orta, 50-80 hedef; şu an 50). Saniyede bir kontrol edilir, açılan kayda yazılır ve kart/bildirim olur.
 /// Kimlikler Steam başarım API adlarıyla birebir kullanılacak (ACH_ + büyük harf). Kaynak: kariyer sayaçları ve oyun durumu.
 /// </summary>
 public static class Achievements
@@ -21,6 +21,16 @@ public static class Achievements
         new("first_contact", "contact", 1), new("grey_dust", "ash", 1, Hidden: true),
         new("survivor", "ships_lost", 1), new("rescuer", "rescues", 1), new("full_bridge", "officers", 3),
         new("trusted", "rep_max", 60), new("veteran", "battles", 20),
+        // 4. tur (görev 67): 25 başarım daha → 50
+        new("inscription_reader", "inscriptions", 1), new("lorekeeper", "lore", 5), new("full_sequence", "lore", 8),
+        new("gate_awake", "awake", 1, Hidden: true), new("ruin_diver", "ruins", 1), new("ruin_scholar", "ruins", 3),
+        new("wonders", "wonders", 3), new("first_tower", "towers_built", 1), new("fortress", "max_towers", 3),
+        new("raid_breaker", "raids_repelled", 1), new("raid_wall", "raids_repelled", 5), new("spymaster", "spy_missions", 1),
+        new("saboteur", "sabotages", 3), new("burned", "spies_caught", 1, Hidden: true), new("heir", "legacy", 1),
+        new("year_one", "day", 100), new("rush_courier", "rush_deliveries", 5), new("gate_runner", "jumps", 50),
+        new("scholar", "codex", 40), new("everywhere", "visited_all", 1), new("armada", "fleet", 5),
+        new("ace_crew", "officer_max", 3), new("weathered", "hazards_seen", 2), new("war_hardened", "battles", 100),
+        new("magnate", "credits", 200000),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch
@@ -35,6 +45,16 @@ public static class Achievements
         "contact" => sim.ContactMade ? 1 : 0,
         "ash" => sim.AshSeen ? 1 : 0,
         "rep_max" => sim.Reputation.Count == 0 ? 0 : sim.Reputation.Values.Max(),
+        "lore" => Lore.Found(sim),
+        "awake" => Lore.IsAwake(sim) ? 1 : 0,
+        "wonders" => sim.Galaxy.Systems.Count(s => s.Visited && s.Mega is not null),
+        "max_towers" => sim.Towers.Count == 0 ? 0 : sim.Towers.Values.Max(),
+        "legacy" => sim.Legacy is null ? 0 : 1,
+        "day" => sim.Day,
+        "codex" => sim.CodexUnlocked.Count,
+        "visited_all" => sim.Galaxy.Systems.All(s => s.Visited) ? 1 : 0,
+        "officer_max" => sim.Officers.Count == 0 ? 0 : sim.Officers.Max(o => o.Level),
+        "hazards_seen" => (sim.CodexUnlocked.Contains("site:radiation") ? 1 : 0) + (sim.CodexUnlocked.Contains("site:storm") ? 1 : 0),
         _ => Career.Get(sim, stat),
     };
 

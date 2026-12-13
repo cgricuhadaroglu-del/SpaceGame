@@ -25,8 +25,8 @@ public class AchievementTests
     [Fact]
     public void Has25UniqueAchievements_WithStrings_AndKnownStats()
     {
-        Assert.Equal(25, Achievements.All.Length);
-        Assert.Equal(25, Achievements.All.Select(a => a.Id).Distinct().Count());
+        Assert.Equal(50, Achievements.All.Length);
+        Assert.Equal(50, Achievements.All.Select(a => a.Id).Distinct().Count());
         var keys = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv")).Select(l => l.Split(',')[0].Trim('"')).ToHashSet();
         var sim = World();
         foreach (var a in Achievements.All)
@@ -74,5 +74,23 @@ public class LoadTipTests
         for (int i = 1; i <= 18; i++)
             Assert.Contains(rows, r => r.StartsWith($"LOAD_TIP_{i},"));
         Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_19,"));
+    }
+}
+
+public class AchievementRound4Tests
+{
+    [Fact]
+    public void NewStats_UnlockLoreTowerAndLegacy()
+    {
+        var eco = TestData.LoadEconomy();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        for (int i = 0; i < 8; i++) sim.Lore.Add("gate:t" + i);
+        sim.Towers["x"] = 3;
+        sim.Legacy = new LegacyBonus(1, 100, "CAREER_RANK_1", 200, 1);
+        sim.Day = 100;
+        var fresh = Achievements.Check(sim).Select(a => a.Id).ToList();
+        foreach (var id in new[] { "lorekeeper", "full_sequence", "fortress", "heir", "year_one" }) Assert.Contains(id, fresh);
+        Assert.DoesNotContain("gate_awake", fresh);
     }
 }

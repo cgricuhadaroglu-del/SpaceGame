@@ -853,3 +853,53 @@ TOAST_RUSH_BONUS,Fast delivery bonus: +{0:0} ¢,Hızlı teslim primi: +{0:0} ¢
 CONTRACT_RUSH_OFFER,| fast delivery within {0} days: +{1:0}%,| {0} gün içinde teslimde +%{1:0}
 CONTRACT_RUSH_ACTIVE,| fast delivery until day {0}: +{1:0} ¢,| {0}. güne kadar teslimde +{1:0} ¢
 CONTRACT_RUSH_LATE,| fast delivery bonus missed (still pays),| hızlı teslim primi kaçtı (ödeme sürer)
+ACH_INSCRIPTION_READER_NAME,Marks on the ring,Halkadaki işaretler
+ACH_INSCRIPTION_READER_DESC,Read a gate inscription.,Bir kapı yazıtı oku.
+ACH_LOREKEEPER_NAME,Keeper of fragments,Parçaların bekçisi
+ACH_LOREKEEPER_DESC,Find 5 ancient fragments.,5 kadim parça bul.
+ACH_FULL_SEQUENCE_NAME,The whole key,Anahtarın tamamı
+ACH_FULL_SEQUENCE_DESC,Find all 8 ancient fragments.,8 kadim parçanın hepsini bul.
+ACH_GATE_AWAKE_NAME,It turns,Dönüyor
+ACH_GATE_AWAKE_DESC,Wake the Silent Gate.,Sessiz Kapı'yı uyandır.
+ACH_RUIN_DIVER_NAME,Cold hull,Soğuk gövde
+ACH_RUIN_DIVER_DESC,Survey a ruin.,Bir kalıntıyı incele.
+ACH_RUIN_SCHOLAR_NAME,Ruin reader,Kalıntı okuru
+ACH_RUIN_SCHOLAR_DESC,Survey 3 ruins.,3 kalıntı incele.
+ACH_WONDERS_NAME,Built by no one alive,Yaşayan kimsenin yapmadığı
+ACH_WONDERS_DESC,Visit all 3 megastructures.,3 megayapının hepsini ziyaret et.
+ACH_FIRST_TOWER_NAME,First tower,İlk kule
+ACH_FIRST_TOWER_DESC,Build a defense tower at a station.,Bir istasyona savunma kulesi kur.
+ACH_FORTRESS_NAME,Fortress,Kale
+ACH_FORTRESS_DESC,Give one station all 3 towers.,Bir istasyona 3 kulenin hepsini kur.
+ACH_RAID_BREAKER_NAME,Not today,Bugün olmaz
+ACH_RAID_BREAKER_DESC,Repel a station raid.,Bir istasyon baskınını püskürt.
+ACH_RAID_WALL_NAME,The wall,Duvar
+ACH_RAID_WALL_DESC,Repel 5 station raids.,5 istasyon baskınını püskürt.
+ACH_SPYMASTER_NAME,Quiet work,Sessiz iş
+ACH_SPYMASTER_DESC,Send an agent.,Bir ajan gönder.
+ACH_SABOTEUR_NAME,Saboteur,Sabotajcı
+ACH_SABOTEUR_DESC,Finish 3 sabotage missions.,3 sabotaj görevini bitir.
+ACH_BURNED_NAME,Burned,Deşifre
+ACH_BURNED_DESC,Have an agent caught.,Bir ajanın yakalansın.
+ACH_HEIR_NAME,Heir,Varis
+ACH_HEIR_DESC,Start a game with a legacy.,Mirasla yeni bir oyuna başla.
+ACH_YEAR_ONE_NAME,A full year,Koca bir yıl
+ACH_YEAR_ONE_DESC,Reach day 100.,100. güne ulaş.
+ACH_RUSH_COURIER_NAME,Ahead of time,Vaktinden önce
+ACH_RUSH_COURIER_DESC,Earn the fast delivery bonus 5 times.,Hızlı teslim primini 5 kez al.
+ACH_GATE_RUNNER_NAME,Gate runner,Kapı koşucusu
+ACH_GATE_RUNNER_DESC,Jump through gates 50 times.,Kapılardan 50 kez atla.
+ACH_SCHOLAR_NAME,Well read,Çok okumuş
+ACH_SCHOLAR_DESC,Unlock 40 encyclopedia cards.,40 ansiklopedi kartı aç.
+ACH_EVERYWHERE_NAME,Everywhere,Her yerde
+ACH_EVERYWHERE_DESC,Visit every system in the galaxy.,Galaksideki her sistemi ziyaret et.
+ACH_ARMADA_NAME,Full wing,Tam kanat
+ACH_ARMADA_DESC,Have 5 ships in your fleet.,Filonda 5 gemi olsun.
+ACH_ACE_CREW_NAME,Seasoned officer,Kurt subay
+ACH_ACE_CREW_DESC,Have a level 3 officer aboard.,Gemide 3. seviye bir subay olsun.
+ACH_WEATHERED_NAME,Weathered,Fırtına görmüş
+ACH_WEATHERED_DESC,Find both kinds of hazard zone.,İki tür tehlike bölgesini de bul.
+ACH_WAR_HARDENED_NAME,War-hardened,Savaş görmüş
+ACH_WAR_HARDENED_DESC,Fight 100 battles.,100 savaşa gir.
+ACH_MAGNATE_NAME,Magnate,Kodaman
+ACH_MAGNATE_DESC,"Hold 200,000 credits.",200.000 krediye sahip ol.

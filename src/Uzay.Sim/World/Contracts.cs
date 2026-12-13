@@ -189,6 +189,7 @@ public static class Contracts
         float rush = Calendar.RushBonus(sim, c);
         sim.Credits += c.Deposit + c.Reward + rush;
         sim.LastRushBonus = rush;
+        if (rush > 0) Career.Add(sim, "rush_deliveries");
         sim.Contracts.Remove(c);
         sim.ContractsCompleted++;
         if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Help(sim, r, 3 + c.Jumps);
