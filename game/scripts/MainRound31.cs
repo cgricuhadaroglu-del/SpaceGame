@@ -183,6 +183,39 @@ public partial class Main
             Uzay.Sim.World.Fleet.Regroup(_sim, p.Position, 0);
             _sim.Mech.God = true;
         }
+        if (args.FirstOrDefault(a => a.StartsWith("--planet-demo")) is { } pd)
+        {
+            string want = pd.Contains('=') ? pd[(pd.IndexOf('=') + 1)..] : "gas";
+            var psys = _sim.Galaxy.Systems.FirstOrDefault(s => s.Planets.Any(x => x.Type == want)) ?? _sim.CurrentSystem;
+            var pl = psys.Planets.FirstOrDefault(x => x.Type == want) ?? psys.Planets.First();
+            var pp = psys.StarPosition + new NVec(Mathf.Cos(pl.Angle), Mathf.Sin(pl.Angle)) * pl.Orbit;
+            _sim.DebugEnterSystem(psys.Id, pp + new NVec(pl.Size + 22, 6)); _holdStill = true; ResetViews();
+        }
+        if (args.Contains("--gate-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } gd)
+        { p.Teleport(gd.Position + new NVec(34, 8), 0); p.Velocity = NVec.Zero; _holdStill = true; }
+        if (args.Contains("--star-demo")) { p.Teleport(_sim.CurrentSystem.StarPosition + new NVec(70, 30), 0); p.Velocity = NVec.Zero; _holdStill = true; }
+        if (args.FirstOrDefault(a => a.StartsWith("--mood=")) is { } md0) _background.Mood = md0[7..];
+        if (args.Contains("--portrait-demo"))
+        {
+            var layer = new CanvasLayer { Layer = 90 };
+            AddChild(layer);
+            var panel = new PanelContainer { Position = new Vector2(40, 40) };
+            layer.AddChild(panel);
+            var grid = new GridContainer { Columns = 10 };
+            panel.AddChild(grid);
+            for (int i = 0; i < 20; i++)
+                grid.AddChild(new PortraitView { CustomMinimumSize = new Vector2(140, 160), Officer = new Officer("Subay " + i, (OfficerRole)(i % 4), 1 + i % 5, i, "human") });
+            foreach (var (who, ex) in new[] { ("usta", "calm"), ("usta", "grin"), ("usta", "worried"), ("vela", "polite"), ("vela", "cold"), ("noor", "stern"), ("noor", "alarmed"), ("kuzgun", "smug"), ("kuzgun", "furious"), ("kuzgun", "laugh") })
+            {
+                var sp = new StoryPortrait { CustomMinimumSize = new Vector2(140, 160) };
+                sp.Set(who, ex); grid.AddChild(sp);
+            }
+            foreach (var (who, ex) in new[] { ("tally", "calm"), ("dort_can", "bright"), ("whisper", "calm"), ("choir", "calm"), ("debt", "calm"), ("slow", "calm"), ("carrier", "calm") })
+            {
+                var sp = new StoryPortrait { CustomMinimumSize = new Vector2(140, 160) };
+                sp.Set(who, ex); grid.AddChild(sp);
+            }
+        }
         if (args.Contains("--camp-demo"))
         {
             _sim.Mech.ResearchAll = true;

@@ -1,3 +1,4 @@
+using Uzay.Game;
 using System;
 using Godot;
 using Uzay.Sim.World;
@@ -41,7 +42,21 @@ public partial class PortraitView : Control
         // arka plan: rol renginde yumuşak ışık
         DrawCircle(new Vector2(w * 0.5f, h * 0.45f), w * 0.48f, uni.Darkened(0.55f));
         if (o.Species == "orun") DrawOrun(o, w, h, uni);
-        else DrawHuman(o, w, h, uni, rng);
+        else
+        {
+            int n = o.Portrait;
+            PortraitArt.Bust(this, s, new PortraitArt.Look
+            {
+                Bg = uni.Darkened(0.35f), Skin = Skins[n % Skins.Length], HairCol = Hairs[(n / 2) % Hairs.Length], Coat = uni, Trim = uni.Lightened(0.35f),
+                Eye = new[] { new Color(0.35f, 0.25f, 0.15f), new Color(0.25f, 0.45f, 0.6f), new Color(0.3f, 0.5f, 0.3f), new Color(0.45f, 0.4f, 0.35f) }[(n / 3) % 4],
+                Style = (PortraitArt.Hair)(n % 7), Jaw = 0.66f + 0.06f * (n % 5),
+                Mood = (n % 6) switch { 0 => PortraitArt.Mood.Happy, 1 => PortraitArt.Mood.Cold, 2 => PortraitArt.Mood.Smug, _ => PortraitArt.Mood.Calm },
+                Beard = n % 9 == 4, Moustache = n % 11 == 3, Scar = n % 7 == 5, Old = n % 8 == 6,
+                Visor = o.Role == OfficerRole.Pilot, Earpiece = o.Role == OfficerRole.Engineer, Collar = o.Role == OfficerRole.Commander || o.Role == OfficerRole.Gunner,
+                Rank = Mathf.Clamp(o.Level, 0, 5),
+            });
+            return;
+        }
         DrawRect(bg, Ink, false, 2);
     }
 

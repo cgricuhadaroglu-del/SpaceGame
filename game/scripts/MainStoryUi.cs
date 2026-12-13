@@ -412,6 +412,7 @@ public partial class MainStoryUi : Control
 public partial class StoryPortrait : Control
 {
     private string _who = "usta", _expr = "calm";
+    public override void _Ready() { ClipContents = true; }
 
     public void Set(string who, string expr) { _who = who; _expr = expr; QueueRedraw(); }
 
@@ -448,6 +449,20 @@ public partial class StoryPortrait : Control
             DrawCircle(c + new Vector2(r * 0.35f, 0), 3.5f, eye);
             DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
             QueueRedraw(); // toz kımıldar
+            return;
+        }
+        if (_who is "usta" or "vela" or "noor" or "kuzgun")
+        {
+            // sanat turu v0.44: insan konuşanlar ortak portre çizimiyle (PortraitArt), ifade anahtarları aynı
+            var look = new Uzay.Game.PortraitArt.Look { Bg = bg, Skin = skin, HairCol = hair, Coat = coat, Trim = coat.Lightened(0.3f), Mood = Uzay.Game.PortraitArt.MoodOf(_expr), Eye = new Color(0.35f, 0.25f, 0.15f), Jaw = 0.74f };
+            switch (_who)
+            {
+                case "usta": look.Style = Uzay.Game.PortraitArt.Hair.Receding; look.Beard = true; look.Old = true; look.Jaw = 0.84f; look.Earpiece = true; look.Eye = new Color(0.4f, 0.5f, 0.55f); break;
+                case "vela": look.Style = Uzay.Game.PortraitArt.Hair.Long; look.Collar = true; look.Jaw = 0.66f; look.Rank = 3; break;
+                case "noor": look.Style = Uzay.Game.PortraitArt.Hair.Cap; look.Collar = true; look.Rank = 4; look.Jaw = 0.78f; look.Trim = coat.Darkened(0.2f); break;
+                case "kuzgun": look.Style = Uzay.Game.PortraitArt.Hair.Mohawk; look.Patch = true; look.Scar = true; look.Scarf = true; look.Trim = new Color(0.75f, 0.2f, 0.15f); look.Jaw = 0.88f; look.Eye = new Color(0.6f, 0.5f, 0.2f); break;
+            }
+            Uzay.Game.PortraitArt.Bust(this, s, look);
             return;
         }
         // gövde/omuz (insan ve Orun)
@@ -497,6 +512,7 @@ public partial class StoryPortrait : Control
     private bool DrawAlien(Vector2 c, float r, float w, float h)
     {
         float t = (float)(Time.GetTicksMsec() / 1000.0);
+        if (Uzay.Game.PortraitArt.Alien(this, Size, _who, _expr, t)) { QueueRedraw(); return true; }
         switch (_who)
         {
             case "tally":

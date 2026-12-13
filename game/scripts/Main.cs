@@ -997,6 +997,12 @@ public partial class Main : Node2D
         _decor.ZoomTier = _camera.ZoomIndex;
         _background.StarTint = StarColor().Lerp(Colors.White, 0.55f);
         _background.SystemSeed = _sim.Galaxy.Seed * 31 + _sim.CurrentSystem.Id;
+        {
+            // bölge havası: Sayıcı bölgesi, Orun kuşağı, sahibin şekil dili
+            var bsys = _sim.CurrentSystem;
+            string style = _sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Id == bsys.Owner)?.ArtStyle ?? "";
+            if (!OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--mood="))) _background.Mood = Uzay.Sim.World.Tactics.MachineSystem(_sim, bsys) ? "machine" : bsys.RareZone ? "orun" : style;
+        }
         // kenetlenince otomatik kayıt (karar 394'ün dilim hali)
         if (docked is not null && !_wasDocked) { AutoSave(); if (!_autopilot) Toast(Tr("TOAST_AUTOSAVED")); }
         _wasDocked = docked is not null;

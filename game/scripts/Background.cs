@@ -28,6 +28,23 @@ public partial class Background : Node2D
     /// <summary>Sistem tohumu: her sistemin kendi bulutsu deseni ve rengi olur (sanat turu v0.44).</summary>
     public int SystemSeed { get => _seed; set { if (value != _seed) { _seed = value; Build(); } } }
 
+    /// <summary>Bölge havası (v0.44): "" olağan, "mavi", "kehribar", "korsan", "orun" (kristal zerreler), "kul" (kor kıvılcımları),
+    /// "machine" (Sayıcılar: renksiz gök, kırmızı tarama çizgisi, sayım noktaları). Palet ve ortam katmanını değiştirir.</summary>
+    public string Mood { get => _mood; set { if (value != _mood) { _mood = value; Build(); } } }
+    private string _mood = "";
+    private struct Mote { public Vector2 Pos; public float Size, Phase; }
+    private Mote[] _motes = System.Array.Empty<Mote>();
+    private static (Color A, Color B)? MoodPalette(string mood) => mood switch
+    {
+        "mavi" => (new Color(0.15f, 0.3f, 0.6f), new Color(0.2f, 0.45f, 0.65f)),
+        "kehribar" => (new Color(0.6f, 0.36f, 0.12f), new Color(0.5f, 0.22f, 0.12f)),
+        "korsan" => (new Color(0.5f, 0.14f, 0.1f), new Color(0.3f, 0.1f, 0.12f)),
+        "orun" => (new Color(0.08f, 0.5f, 0.46f), new Color(0.4f, 0.22f, 0.65f)),
+        "kul" => (new Color(0.3f, 0.26f, 0.28f), new Color(0.45f, 0.2f, 0.3f)),
+        "machine" => (new Color(0.3f, 0.3f, 0.32f), new Color(0.42f, 0.42f, 0.45f)),
+        _ => null,
+    };
+
     // yıldız tayfı: mavi-beyaz, beyaz, sarı, turuncu, kırmızı
     private static readonly Color[] Spectrum =
     {
@@ -53,6 +70,9 @@ public partial class Background : Node2D
         var rng = new RandomNumberGenerator { Seed = (ulong)(12345 + _seed * 7919) };
         _layers = new[] { MakeLayer(rng, 0.02f, 420, 0.7f, 1.3f, 0.55f), MakeLayer(rng, 0.07f, 200, 1.0f, 2.0f, 0.8f), MakeLayer(rng, 0.18f, 70, 1.6f, 3.2f, 1f) };
         var pal = Palettes[(int)(rng.Randi() % (uint)Palettes.Length)];
+        if (MoodPalette(_mood) is { } mp) pal = mp;
+        _motes = new Mote[_mood is "orun" or "kul" or "machine" ? 46 : 22];
+        for (int i = 0; i < _motes.Length; i++) _motes[i] = new Mote { Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = rng.RandfRange(1.2f, 3.2f), Phase = rng.RandfRange(0, Mathf.Tau) };
         // bulutsu: 3-4 çekirdek etrafında kümelenen yumuşak bulutlar (çok düşük alfa, üst üste binince derinleşir)
         var clouds = new System.Collections.Generic.List<Cloud>();
         int cores = 3 + (int)(rng.Randi() % 2);
@@ -112,7 +132,16 @@ public partial class Background : Node2D
             var doff = -CameraPosition * 0.008f;
             foreach (var d in _dust) Tiled(d.Pos + doff, d.Radius, screen, q => Glow.Disc(this, q, d.Radius, d.Color));
             var coff = -CameraPosition * 0.03f;
-            foreach (var c in _clouds) Tiled(c.Pos + coff, c.Radius, screen, q => Glow.Disc(this, q, c.Radius, new Color(c.Color.R, c.Color.G, c.Color.B, c.Color.A)));
+            // bulutsu nefes alır ve ağır ağır akar (her bulut kendi fazında)
+            for (int i = 0; i < _clouds.Length; i++)
+            {
+                var c = _clouds[i];
+                float ph = i * 1.7f;
+                var drift = new Vector2(Mathf.Sin(time * 0.05f + ph), Mathf.Cos(time * 0.04f + ph * 0.7f)) * 26f;
+                float rad = c.Radius * (1f + 0.06f * Mathf.Sin(time * 0.11f + ph));
+                float al = c.Color.A * (0.85f + 0.15f * Mathf.Sin(time * 0.17f + ph * 1.3f));
+                Tiled(c.Pos + coff + drift, rad, screen, q => Glow.Disc(this, q, rad, new Color(c.Color.R, c.Color.G, c.Color.B, al)));
+            }
         }
 
         foreach (var layer in _layers)
@@ -140,6 +169,71 @@ public partial class Background : Node2D
                     }
                 });
             }
+        }
+        if (rich) DrawAmbient(screen, time);
+    }
+
+    /// <summary>Ortam katmanı: yakın toz zerreleri (hız hissi verir), kayan yıldız ve bölgeye özgü etkiler.</summary>
+    private void DrawAmbient(Vector2 screen, float time)
+    {
+        var off = -CameraPosition * 0.45f;
+        foreach (var m in _motes)
+        {
+            float tw = 0.5f + 0.5f * Mathf.Sin(time * 1.3f + m.Phase);
+            var basePos = m.Pos + off;
+            switch (_mood)
+            {
+                case "orun": // kristal zerre: yavaş dönen, ara sıra parlayan eşkenar dörtgen
+                {
+                    var col = new Color(0.5f, 1f, 0.88f, 0.16f + 0.3f * tw * tw);
+                    float sz = m.Size * 2.2f;
+                    Tiled(basePos + new Vector2(0, Mathf.Sin(time * 0.2f + m.Phase) * 12f), 16f, screen, q =>
+                    {
+                        DrawColoredPolygon(new[] { q + new Vector2(0, -sz), q + new Vector2(sz * 0.55f, 0), q + new Vector2(0, sz), q + new Vector2(-sz * 0.55f, 0) }, col);
+                        if (tw > 0.92f) Glow.Disc(this, q, sz * 4f, new Color(0.6f, 1f, 0.9f, 0.35f), Glow.Hot);
+                    });
+                    break;
+                }
+                case "kul": // kor kıvılcımı: yukarı süzülür, söner
+                {
+                    float rise = Mathf.PosMod(time * (8f + m.Size * 3f) + m.Phase * 90f, Tile);
+                    var col = new Color(1f, 0.5f, 0.35f, 0.12f + 0.28f * tw);
+                    Tiled(basePos + new Vector2(Mathf.Sin(time * 0.6f + m.Phase) * 10f, -rise), 12f, screen, q => Glow.Disc(this, q, m.Size * 2.4f, col, Glow.Hot));
+                    break;
+                }
+                case "machine": // sayım noktaları: ızgaraya oturmuş, sırayla yanıp sönen beyaz kareler
+                {
+                    var g = new Vector2(Mathf.Snapped(m.Pos.X, 64f), Mathf.Snapped(m.Pos.Y, 64f)) + off;
+                    bool on = Mathf.PosMod(time * 0.8f + m.Phase, Mathf.Tau) < 1.1f;
+                    var col = new Color(0.9f, 0.9f, 0.92f, on ? 0.4f : 0.1f);
+                    Tiled(g, 8f, screen, q => DrawRect(new Rect2(q - new Vector2(2, 2), new Vector2(4, 4)), col));
+                    break;
+                }
+                default:
+                {
+                    var col = new Color(0.75f, 0.82f, 1f, 0.08f + 0.1f * tw);
+                    Tiled(basePos, 8f, screen, q => Glow.Disc(this, q, m.Size * 1.6f, col));
+                    break;
+                }
+            }
+        }
+        if (_mood == "machine")
+        {
+            // tarama çizgisi: ekranı yukarıdan aşağı ağır ağır geçen ince kırmızı çizgi
+            float y = Mathf.PosMod(time * 46f, screen.Y + 400f) - 200f;
+            DrawRect(new Rect2(0, y, screen.X, 1.5f), new Color(1f, 0.2f, 0.15f, 0.22f));
+            DrawRect(new Rect2(0, y - 26f, screen.X, 26f), new Color(1f, 0.2f, 0.15f, 0.025f));
+        }
+        // kayan yıldız: 9 saniyede bir, yarım saniyelik ince iz
+        float cycle = 9f; float tt = Mathf.PosMod(time, cycle); int idx = (int)(time / cycle);
+        if (tt < 0.55f)
+        {
+            var rng = new RandomNumberGenerator { Seed = (ulong)(idx * 7919 + _seed + 17) };
+            var from = new Vector2(rng.RandfRange(0.1f, 0.9f) * screen.X, rng.RandfRange(0.05f, 0.6f) * screen.Y);
+            var dir = Vector2.FromAngle(rng.RandfRange(0.3f, 1.1f) * (rng.Randf() < 0.5f ? 1f : -1f) + (rng.Randf() < 0.5f ? 0f : Mathf.Pi));
+            float k = tt / 0.55f;
+            var head = from + dir * k * 420f;
+            Glow.Streak(this, head, dir, 120f * Mathf.Sin(k * Mathf.Pi), 2.2f, new Color(0.9f, 0.95f, 1f, 0.75f * Mathf.Sin(k * Mathf.Pi)), Glow.Hot);
         }
     }
 }

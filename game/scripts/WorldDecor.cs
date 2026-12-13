@@ -560,6 +560,29 @@ public partial class WorldDecor : Node2D
             Glow.Disc(this, c + Vector2.FromAngle(ga) * gd, sr * (0.3f + 0.05f * (k % 3)), new Color(k % 3 == 0 ? sc.Darkened(0.18f) : sc.Lightened(0.35f), 0.5f));
         }
         Glow.Disc(this, c, sr * 0.75f, new Color(sc.Lightened(0.6f), 0.85f), Glow.Hot);
+        if (Settings.VfxScale > 0.3f)
+        {
+            // taç püskürmeleri: yüzeyden yükselip sönen yaylar (her biri kendi döngüsünde)
+            for (int k = 0; k < 4; k++)
+            {
+                float period = 7f + k * 2.3f;
+                float ph = Mathf.PosMod(t + k * 3.1f, period) / period;           // 0..1
+                int turn = (int)((t + k * 3.1f) / period);
+                float ang = (turn * 2.399f + k * 1.7f) % Mathf.Tau;
+                float grow = Mathf.Sin(ph * Mathf.Pi);                              // yüksel, sön
+                var bp = c + Vector2.FromAngle(ang) * sr * 0.98f;
+                DrawSetTransform(bp, ang + Mathf.Pi / 2, new Vector2(1f, 0.6f + grow));
+                DrawArc(Vector2.Zero, sr * 0.22f, Mathf.Pi, Mathf.Tau, 14, new Color(sc.Lightened(0.45f), 0.75f * grow), 2.5f + 2f * grow, true);
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                Glow.Disc(this, bp + Vector2.FromAngle(ang) * sr * 0.2f * grow, sr * 0.5f, new Color(sc.Lightened(0.3f), 0.35f * grow), Glow.Hot);
+            }
+            // yüzeyde gezen sıcak hücreler
+            for (int k = 0; k < 5; k++)
+            {
+                float a = t * (0.05f + 0.01f * k) + k * 1.26f;
+                Glow.Disc(this, c + Vector2.FromAngle(a) * sr * (0.35f + 0.1f * Mathf.Sin(t * 0.3f + k)), sr * 0.22f, new Color(sc.Lightened(0.7f), 0.35f));
+            }
+        }
 
         foreach (var p in sys.Planets)
         {
@@ -584,6 +607,7 @@ public partial class WorldDecor : Node2D
                 DrawTextureRect(pArt.Lit, rect, false);
                 if (pArt.Emit is not null) DrawTextureRect(pArt.Emit, rect, false);
                 DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                PlanetWeather(pos, r, toStar, pc, p.Type, pIndex, t);
                 PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
                 continue;
             }
@@ -592,6 +616,57 @@ public partial class WorldDecor : Node2D
             DrawArc(pos, r, 0, Mathf.Tau, 48, new Color(0.08f, 0.07f, 0.08f), 3f, true);
             PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
         }
+    }
+
+    /// <summary>
+    /// Gezegen havası (v0.44 animasyon): disk üstünde kayan bulut şeritleri (diskin içinde kalır), gaz devinde hızlı bantlar ve
+    /// fırtına lekesi, lavda nabız atan çatlak ışığı, buzda kutup ışığı, okyanusta güneş parıltısı; hepsinin üstünde gece yüzü gölgesi.
+    /// </summary>
+    private void PlanetWeather(Vector2 pos, float r, Vector2 toStar, Color pc, string type, int index, float t)
+    {
+        if (Settings.VfxScale <= 0.3f) return;
+        bool gas = type == "gas";
+        int bands = gas ? 6 : type is "ocean" or "rock" or "desert" ? 4 : type == "ice" ? 3 : 0;
+        var cloud = type switch { "gas" => pc.Lightened(0.35f), "desert" => new Color(0.95f, 0.85f, 0.65f), _ => new Color(1f, 1f, 1f) };
+        for (int b = 0; b < bands; b++)
+        {
+            float lat = ((b + 0.5f) / bands * 2f - 1f) * 0.82f;                   // -1..1
+            float half = Mathf.Sqrt(Mathf.Max(0f, 1f - lat * lat)) * r * 0.96f;   // o enlemde diskin yarı genişliği
+            float speed = (gas ? 0.09f : 0.035f) * (b % 2 == 0 ? 1f : -0.7f);
+            for (int k = 0; k < (gas ? 2 : 3); k++)
+            {
+                float u = Mathf.PosMod(t * speed + k * 0.37f + b * 0.21f + index * 0.13f, 1f);   // 0..1 boyunca kayar
+                float x = (u * 2f - 1f) * half;
+                float len = half * (gas ? 0.9f : 0.42f) * (0.7f + 0.3f * Mathf.Sin(b * 2.1f + k));
+                float fade = Mathf.Sin(u * Mathf.Pi);                                // kenarda incelip kaybolur
+                float l = Mathf.Min(len, (half - Mathf.Abs(x)) * 1.6f);
+                if (l < 2f) continue;
+                Glow.Streak(this, pos + new Vector2(x + l * 0.5f, lat * r), Vector2.Right, l, r * (gas ? 0.13f : 0.09f), new Color(cloud, (gas ? 0.22f : 0.3f) * fade));
+            }
+        }
+        if (gas)
+        {
+            float u = Mathf.PosMod(t * 0.02f + index * 0.3f, 1f);
+            Glow.Disc(this, pos + new Vector2((u * 2f - 1f) * r * 0.6f, r * 0.28f), r * 0.2f, new Color(pc.Darkened(0.3f), 0.55f * Mathf.Sin(u * Mathf.Pi)));
+        }
+        else if (type == "lava")
+        {
+            for (int k = 0; k < 5; k++)
+            {
+                var lp = pos + Vector2.FromAngle(k * 1.9f + index) * r * (0.25f + 0.11f * k);
+                Glow.Disc(this, lp, r * 0.2f, new Color(1f, 0.5f, 0.15f, 0.25f + 0.22f * Mathf.Sin(t * 1.1f + k * 1.3f)), Glow.Hot);
+            }
+        }
+        else if (type == "ice")
+        {
+            for (int k = 0; k < 2; k++)
+                DrawArc(pos, r * (0.86f - 0.1f * k), -Mathf.Pi / 2 - 0.7f + 0.2f * Mathf.Sin(t * 0.4f + k), -Mathf.Pi / 2 + 0.7f + 0.2f * Mathf.Cos(t * 0.3f + k), 14,
+                    new Color(0.4f, 1f, 0.75f, 0.2f + 0.12f * Mathf.Sin(t * 0.9f + k * 2f)), r * 0.06f, true);
+        }
+        else if (type == "ocean")
+            Glow.Disc(this, pos + toStar * r * 0.45f, r * 0.22f, new Color(1f, 1f, 0.95f, 0.3f + 0.08f * Mathf.Sin(t * 1.7f)), Glow.Hot);
+        // gece yüzü: yıldızın tersinde yumuşak gölge
+        Glow.Disc(this, pos - toStar * r * 0.62f, r * 0.95f, new Color(0f, 0f, 0.02f, 0.42f));
     }
 
     /// <summary>Halka: eğik elips, iki bant; arka yarı gezegenden önce, ön yarı sonra çizilir.</summary>
@@ -642,6 +717,29 @@ public partial class WorldDecor : Node2D
 
         // iç alan
         DrawCircle(c, r * 0.92f, new Color(usable ? new Color(0.5f, 0.95f, 1f) : col, usable ? 0.28f : near ? 0.14f : 0.06f));
+        if (Settings.VfxScale > 0.3f)
+        {
+            // girdap: içeri doğru kıvrılan ışık kolları + nabız; yaklaşınca hızlanır ve parlar
+            var vcol = usable ? new Color(0.6f, 1f, 1f) : col.Lightened(0.35f);
+            float power = usable ? 1f : near ? 0.6f : 0.28f;
+            Glow.Disc(this, c, r * (0.75f + 0.05f * Mathf.Sin(t * 2f)), new Color(vcol, 0.22f * power));
+            for (int arm = 0; arm < 3; arm++)
+                for (int k = 0; k < 9; k++)
+                {
+                    float f = k / 9f;                                              // 0 kenar, 1 merkez
+                    float a = spin * 0.8f + arm * Mathf.Tau / 3 + f * 2.6f;
+                    var vp = c + Vector2.FromAngle(a) * r * 0.86f * (1f - f);
+                    Glow.Disc(this, vp, r * (0.16f - 0.1f * f), new Color(vcol, (0.5f - 0.3f * f) * power), Glow.Hot);
+                }
+            Glow.Disc(this, c, r * 0.2f, new Color(1f, 1f, 1f, 0.5f * power), Glow.Hot);
+            // içeri çekilen zerreler
+            for (int k = 0; k < 10; k++)
+            {
+                float u = Mathf.PosMod(t * (0.25f + 0.5f * power) + k * 0.1f, 1f);
+                var vp = c + Vector2.FromAngle(k * 2.4f + u * 1.5f) * r * 1.05f * (1f - u);
+                DrawCircle(vp, 1.6f, new Color(vcol, (1f - u) * power));
+            }
+        }
         // dış gövde halkası: çizim varsa kadim taş-metal çerçeve (halka yarıçapı 122/320 px)
         var gArt = ShipArt.World("gates", "gate_ring");
         if (gArt is not null)
