@@ -2552,3 +2552,6 @@ CHEAT_Q_GOD,God mode,Tanrı kipi
 CHEAT_Q_MAP,Reveal map,Haritayı aç
 CHEAT_Q_REP,Reputation 80,İtibar 80
 HUD_CHEATED,[cheated save: no achievements],[hileli kayıt: başarım yok]
+RESEARCH_ERA_DAY,"Opens on day {0} (in {1} days, about {2:0.#} h of play)","{0}. günde açılır ({1} gün sonra, yaklaşık {2:0.#} saat oyun)"
+RESEARCH_ERA_COST,Research costs ×{0:0.#} in this era,Bu çağda araştırma ×{0:0.#} pahalı
+RESEARCH_INVEST_CAP,You can invest at most {0} times a day. Come back tomorrow.,Günde en çok {0} kez yatırım yapılabilir. Yarın tekrar gel.

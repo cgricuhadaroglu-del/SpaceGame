@@ -25,7 +25,7 @@ public class TierTests
             Assert.Equal(h.Tier, Research.UnlockerOf(h.Id)!.Era);
         }
         // her çağda en az EraNeeds teknoloji
-        for (int e = 1; e <= Research.MaxEra; e++) Assert.True(Research.Techs.Count(t => t.Era == e) >= Research.EraNeeds);
+        for (int e = 1; e <= Research.MaxEra; e++) Assert.True(Research.Techs.Count(t => t.Era == e) >= Research.Needs(e));
     }
 
     [Fact]
@@ -36,7 +36,8 @@ public class TierTests
         var bs = sim.ShipyardDesigns.First(d => d.Blueprint.Id == "battleship");
         Assert.True(Research.DesignLocked(sim, bs));
         Assert.False(Research.DesignLocked(sim, sim.ShipyardDesigns.First(d => d.Blueprint.Id == "mining_barge")));
-        sim.Mech.ResearchExtra = 5000;
+        sim.Mech.ResearchExtra = 50000;
+        sim.Day = 999; // takvim kilidi (uzun eğri) geçilsin
         for (int era = 1; era <= 5; era++)
         {
             Assert.Equal(era, Research.Era(sim));

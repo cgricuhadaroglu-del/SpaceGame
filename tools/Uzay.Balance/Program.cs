@@ -367,6 +367,37 @@ public static class Program
         }
         sb.AppendLine();
 
+        // 14. teknoloji eğrisi (kullanıcı 13.12 18:03Z): T5'e ulaşma süresi
+        sb.AppendLine("## 14. Teknoloji eğrisi ve T5'e ulaşma süresi");
+        sb.AppendLine();
+        sb.AppendLine("Kural: çağdan çıkmak için gereken teknoloji sayısı, çağ başına maliyet çarpanı ve en erken açılış günü (1 gün = 5 dk oyun). Takvim kilidi hile ve ResearchAll dışında aşılamaz; yatırım günde en çok 3 kez.");
+        sb.AppendLine();
+        sb.AppendLine("| Çağ | Çıkmak için | Maliyet ×| En erken gün | En erken saat | En ucuz yol (puan) |");
+        sb.AppendLine("|---:|---:|---:|---:|---:|---:|");
+        {
+            var csim = new Simulation(flight, combat);
+            csim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
+            float path = 0;
+            for (int e = 1; e <= Research.MaxEra; e++)
+            {
+                float step = e < Research.MaxEra
+                    ? Research.Techs.Where(t => t.Era == e).Select(t => ResearchQueue.Cost(csim, t)).OrderBy(c => c).Take(Research.Needs(e)).Sum()
+                    : ResearchQueue.Cost(csim, Research.Techs.First(t => t.Id == "t_void"));
+                path += step;
+                sb.AppendLine(string.Format(Inv, "| {0} | {1} | {2:0.#} | {3} | {4:0.#} | {5:0} (toplam {6:0}) |", e, e < Research.MaxEra ? Research.Needs(e).ToString() : "—",
+                    Research.EraCost[e], Research.EraMinDay[e], Research.EraMinDay[e] * 5 / 60f, step, path));
+            }
+            sb.AppendLine();
+            sb.AppendLine("İlk T5 silahına (Boşluk Mızrağı) en ucuz yol ve tahmini süre. Puan geliri ölçülmedi; üç oyuncu temposu VARSAYIMDIR (tarama, sinyal, harabe, anomali, laboratuvar, yatırım toplamı):");
+            sb.AppendLine();
+            sb.AppendLine("| Tempo (puan/saat) | Puanla süre | Takvim tabanı | T5 tahmini |");
+            sb.AppendLine("|---|---:|---:|---:|");
+            float floor = Research.EraMinDay[5] * 5 / 60f;
+            foreach (var (name, rate) in new[] { ("yavaş keşif (60)", 60f), ("orta (120)", 120f), ("yoğun araştırma (200)", 200f) })
+                sb.AppendLine(string.Format(Inv, "| {0} | {1:0.#} sa | {2:0.#} sa | {3:0.#} sa |", name, path / rate, floor, MathF.Max(path / rate, floor)));
+            sb.AppendLine();
+        }
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");

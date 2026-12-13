@@ -80,7 +80,7 @@ public partial class ResearchPanel : CanvasLayer
     {
         if (_sim?.PlayerShip is not { } p) return;
         var r = Research.Invest(_sim, p);
-        _status.Text = r == TradeResult.Ok ? "" : Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant());
+        _status.Text = r == TradeResult.Ok ? "" : r == TradeResult.Busy ? string.Format(Tr("RESEARCH_INVEST_CAP"), Research.InvestPerDay) : Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant());
         AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error");
         Refresh();
     }
@@ -126,10 +126,14 @@ public partial class ResearchPanel : CanvasLayer
             title.AddThemeColorOverride("font_color", TierColor(e).Darkened(0.35f));
             col.AddChild(title);
             int learned = sim.Mech.Techs.Count(t => Research.Techs.FirstOrDefault(x => x.Id == t)?.Era == e);
-            string state = e > era ? string.Format(Tr("RESEARCH_ERA_LOCKED"), Research.EraNeeds, e - 1)
-                : e < Research.MaxEra ? string.Format(Tr("RESEARCH_ERA_PROGRESS"), Math.Min(learned, Research.EraNeeds), Research.EraNeeds, e + 1) : "";
+            string state = e > era ? string.Format(Tr("RESEARCH_ERA_LOCKED"), Research.Needs(e - 1), e - 1)
+                : e < Research.MaxEra ? string.Format(Tr("RESEARCH_ERA_PROGRESS"), Math.Min(learned, Research.Needs(e)), Research.Needs(e), e + 1) : "";
+            // takvim kilidi (uzun eğri): çağ belli bir günden önce açılmaz
+            if (Research.TimeLocked(sim, e))
+                state += (state.Length > 0 ? "\n" : "") + string.Format(Tr("RESEARCH_ERA_DAY"), Research.EraMinDay[e], Research.EraMinDay[e] - sim.Day, (Research.EraMinDay[e] - sim.Day) * 5f / 60f);
+            else if (Research.EraCost[e] > 1) state += (state.Length > 0 ? "\n" : "") + string.Format(Tr("RESEARCH_ERA_COST"), Research.EraCost[e]);
             if (state.Length > 0) col.AddChild(new Label { Text = state, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Modulate = new Color(1, 1, 1, 0.65f) });
-            foreach (var t in Research.Techs.Where(t => t.Era == e)) col.AddChild(Card(sim, t, e <= era));
+            foreach (var t in Research.Techs.Where(t => t.Era == e)) col.AddChild(Card(sim, t, e <= era && !Research.TimeLocked(sim, e)));
             _cols.AddChild(col);
         }
     }

@@ -332,3 +332,58 @@ public class CheatTests
         Assert.True(sim.Mech.Clone().Cheated);
     }
 }
+
+public class TechCurveTests
+{
+    [Fact]
+    public void LateEras_AreTimeLocked_EvenWithPoints()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Mech.ResearchExtra = 1_000_000;
+        foreach (var t in Research.Techs.Where(t => t.Era <= 2)) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
+        Assert.Equal(3, Research.Era(sim));
+        // 3. çağ teknolojileri 20. günden önce açılmaz
+        Assert.Equal(TradeResult.NoMarket, Research.Learn(sim, "t_rail"));
+        sim.Day = Research.EraMinDay[3];
+        Assert.Equal(TradeResult.Ok, Research.Learn(sim, "t_rail"));
+        foreach (var t in Research.Techs.Where(t => t.Era == 3)) Research.Learn(sim, t.Id);
+        Assert.Equal(4, Research.Era(sim));
+        Assert.Equal(TradeResult.NoMarket, Research.Learn(sim, "t_plasma"));
+        sim.Day = Research.EraMinDay[4];
+        foreach (var t in Research.Techs.Where(t => t.Era == 4)) Research.Learn(sim, t.Id);
+        Assert.Equal(5, Research.Era(sim));
+        Assert.Equal(TradeResult.NoMarket, Research.Learn(sim, "t_void"));
+        Assert.True(Research.PartLocked(sim, "void_lance"));
+        sim.Day = Research.EraMinDay[5];
+        Assert.Equal(TradeResult.Ok, Research.Learn(sim, "t_void"));
+    }
+
+    [Fact]
+    public void Costs_RiseByEra_AndT5PathIsLong()
+    {
+        var sim = Round5Tests.NewSim();
+        var t5 = Research.Techs.First(t => t.Id == "t_void");
+        Assert.True(ResearchQueue.Cost(sim, t5) >= 4 * t5.Cost - 1);
+        // en ucuz yol: her çağda gereken en ucuz teknolojiler + ilk T5 silahı
+        float path = 0;
+        for (int e = 1; e < Research.MaxEra; e++)
+            path += Research.Techs.Where(t => t.Era == e).Select(t => ResearchQueue.Cost(sim, t)).OrderBy(c => c).Take(Research.Needs(e)).Sum();
+        path += ResearchQueue.Cost(sim, t5);
+        Assert.True(path > 1500, $"T5 yolu {path} puan");
+        Assert.True(Research.EraMinDay[5] * 300 / 3600f >= 10, "T5 en erken 10 saatten sonra");
+    }
+
+    [Fact]
+    public void Invest_IsCapped_PerDay()
+    {
+        var sim = Round5Tests.NewSim();
+        var p = sim.PlayerShip!;
+        var st = sim.Stations.First();
+        p.Position = st.Position; p.Velocity = Vector2.Zero;
+        sim.Credits = 1_000_000;
+        for (int i = 0; i < Research.InvestPerDay; i++) Assert.Equal(TradeResult.Ok, Research.Invest(sim, p));
+        Assert.Equal(TradeResult.Busy, Research.Invest(sim, p));
+        sim.Day++;
+        Assert.Equal(TradeResult.Ok, Research.Invest(sim, p));
+    }
+}

@@ -245,6 +245,8 @@ public sealed class MechState
     public int SupportReadyDay { get; set; }
     public PendingChoice? Choice { get; set; }
     public List<string> Allies { get; set; } = new();
+    public int InvestDay { get; set; } = -1;
+    public int InvestToday { get; set; }
     /// <summary>Bu kayıtta hile kullanıldı (karar 205: başarımlar kapanır).</summary>
     public bool Cheated { get; set; }
     /// <summary>Hile: oyuncu gemisi hasar almaz.</summary>

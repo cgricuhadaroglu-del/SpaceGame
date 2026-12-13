@@ -367,7 +367,7 @@ public static class ResearchQueue
 
     /// <summary>Teknolojinin bu oyundaki bedeli (ilham ve tersine mühendislik indirimiyle).</summary>
     public static float Cost(Simulation sim, TechDef t) =>
-        MathF.Round(t.Cost * (sim.Mech.Eureka.Contains(t.Id) ? 1 - EurekaCut : 1) * (sim.Mech.Reversed.Contains(t.Id) ? 1 - ReverseCut : 1));
+        MathF.Round(t.Cost * Research.EraCost[t.Era] * (sim.Mech.Eureka.Contains(t.Id) ? 1 - EurekaCut : 1) * (sim.Mech.Reversed.Contains(t.Id) ? 1 - ReverseCut : 1));
 
     public static void Toggle(Simulation sim, string id)
     {

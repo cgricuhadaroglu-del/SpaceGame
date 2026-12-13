@@ -76,6 +76,17 @@ public static class Research
     public const int Era2Needs = 3;
     public const int EraNeeds = 3, MaxEra = 5;
 
+    // ---- uzun ilerleme eğrisi (kullanıcı 13.12 18:03Z: teknoloji hemen kazanılmasın, T5 oyun sonunda)
+    /// <summary>Çağdan çıkmak için o çağdan gereken teknoloji sayısı (dizin = çağ).</summary>
+    public static readonly int[] NeedsToLeave = { 0, 3, 5, 6, 6, 0 };
+    /// <summary>Çağın teknolojilerinin açılabileceği en erken oyun günü (1 gün = 5 dk). Hileler ve ResearchAll hariç.</summary>
+    public static readonly int[] EraMinDay = { 0, 0, 0, 20, 60, 140 };
+    /// <summary>Teknoloji maliyet çarpanı (dizin = çağ).</summary>
+    public static readonly float[] EraCost = { 1, 1, 1, 1.6f, 2.5f, 4f };
+    public static int Needs(int era) => NeedsToLeave[Math.Clamp(era, 0, MaxEra)];
+    /// <summary>Çağ henüz takvimden dolayı kapalı mı.</summary>
+    public static bool TimeLocked(Simulation sim, int era) => !sim.Mech.ResearchAll && sim.Day < EraMinDay[Math.Clamp(era, 0, MaxEra)];
+
     /// <summary>Kredi yatırımı: istasyonda, çağ başına artan fiyatla 5 puan.</summary>
     public const float InvestPoints = 5f, InvestBase = 250f;
     /// <summary>Laboratuvar: lab etiketli sağlam parça başına dakikada 1 puan.</summary>
@@ -92,11 +103,11 @@ public static class Research
     public static int Era(Simulation sim)
     {
         int era = 1;
-        while (era < MaxEra && sim.Mech.Techs.Count(t => Techs.FirstOrDefault(x => x.Id == t)?.Era == era) >= EraNeeds) era++;
+        while (era < MaxEra && sim.Mech.Techs.Count(t => Techs.FirstOrDefault(x => x.Id == t)?.Era == era) >= Needs(era)) era++;
         return era;
     }
 
-    public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim);
+    public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim) && !TimeLocked(sim, t.Era);
 
     public static TradeResult Learn(Simulation sim, string id)
     {
@@ -130,13 +141,18 @@ public static class Research
     /// <summary>Parçayı ya da gövdeyi açan teknoloji (yoksa null).</summary>
     public static TechDef? UnlockerOf(string id) => Techs.FirstOrDefault(t => t.Parts.Contains(id) || t.HullIds.Contains(id));
 
-    public static float InvestPrice(Simulation sim) => InvestBase * Era(sim);
+    /// <summary>Yatırım fiyatı çağın karesiyle artar ve günde en çok <see cref="InvestPerDay"/> kez yapılır (parayla hızlı atlama olmasın).</summary>
+    public static float InvestPrice(Simulation sim) => InvestBase * Era(sim) * Era(sim);
+    public const int InvestPerDay = 3;
 
     public static TradeResult Invest(Simulation sim, Flight.Ship player)
     {
         if (sim.DockedStation(player) is null) return TradeResult.NotDocked;
         float price = InvestPrice(sim);
+        if (sim.Mech.InvestDay == sim.Day && sim.Mech.InvestToday >= InvestPerDay) return TradeResult.Busy;
         if (sim.Credits < price) return TradeResult.NotEnoughCredits;
+        if (sim.Mech.InvestDay != sim.Day) { sim.Mech.InvestDay = sim.Day; sim.Mech.InvestToday = 0; }
+        sim.Mech.InvestToday++;
         sim.Credits -= price;
         sim.Mech.ResearchExtra += InvestPoints;
         Career.Add(sim, "research_invested", price);
