@@ -42,6 +42,12 @@ public static class Uniques
         new("storm_forge", new[] { new UniqueStep("scan", 8), new UniqueStep("deliver", Good: "crystal", Amount: 8) }, Part: "storm_turret", MinDanger: 1),
         new("drifting_giant", new[] { new UniqueStep("scan", 6), new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "drift_engine", Research: 30, Title: "pathfinder"),
         new("chrono_rift", new[] { new UniqueStep("scan", 14) }, Part: "chrono_reactor", Research: 80, MinDanger: 2),
+        // 16. tur (görev 353-358): beş yeni olay → 20
+        new("ghost_convoy", new[] { new UniqueStep("scan", 6), new UniqueStep("deliver", Good: "fuel", Amount: 10) }, Part: "solar_sail", Credits: 2000),
+        new("hive_moon", new[] { new UniqueStep("scan", 6), new UniqueStep("fight", Guards: Ash, Count: 5) }, Part: "hive_hangar", MinDanger: 1),
+        new("mirror_world", new[] { new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "mirror_shield", Research: 40),
+        new("graviton_wreck", new[] { new UniqueStep("scan", 6), new UniqueStep("fight", Guards: Capital, Count: 3) }, Part: "graviton_cannon", MinDanger: 2),
+        new("phantom_signal", new[] { new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("scan", 8) }, Part: "phase_cloak", Title: "ghost_hunter"),
     };
 
     public static UniqueDef Def(string id) => Defs.First(d => d.Id == id);

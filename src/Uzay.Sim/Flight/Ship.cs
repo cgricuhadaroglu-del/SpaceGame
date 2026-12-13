@@ -121,6 +121,12 @@ public sealed class Ship
     public float BurnDps { get; set; }
     /// <summary>Komutan yeteneği "kaçınma".</summary>
     public float EvadeBonus { get; set; }
+    // 15. tur
+    public float ShieldBreakTimer { get; set; }
+    /// <summary>Seçkin niteliği: 0 yok, 1 zırhlı, 2 keskin, 3 hızlı.</summary>
+    public int EliteTrait { get; set; }
+    private bool? _aegis;
+    public bool HasAegis => _aegis ??= Design.Parts.Any(p => p.Def.HasTag("aegis"));
     /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>
     public float SpeedFactor { get; set; } = 1f;
     public float ShieldRegenFactor { get; set; } = 1f;

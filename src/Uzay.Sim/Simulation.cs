@@ -501,8 +501,8 @@ public sealed class Simulation
     public ShipDesign PickPirate(Random rng)
     {
         float share = CurrentSystem.Danger >= 3 ? 0.45f : CurrentSystem.Danger == 2 ? 0.25f : 0f;
-        if (PirateVariants.Count == 0 || rng.NextDouble() >= share) return PirateDesign!;
-        return PirateVariants[rng.Next(PirateVariants.Count)];
+        var pick = PirateVariants.Count == 0 || rng.NextDouble() >= share ? PirateDesign! : PirateVariants[rng.Next(PirateVariants.Count)];
+        return World.Round15.Counter(this, pick, rng); // karşı uyum (görev 335)
     }
 
     /// <summary>Bu sistemdeki yuva gemisi (yoksa null).</summary>

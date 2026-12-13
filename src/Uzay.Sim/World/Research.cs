@@ -41,17 +41,21 @@ public static class Research
         new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long" }),
         new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
         new("t_carriers", 3, 55, new[] { "hangar" }),
+        new("t_damage_control", 3, 45, Array.Empty<string>()),
         // 4. çağ: T4
         new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma" }),
         new("t_aegis", 4, 75, new[] { "shield_t4" }),
         new("t_nanite", 4, 70, new[] { "armor_nanite" }),
         new("t_power", 4, 70, new[] { "reactor_large" }),
         new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
+        new("t_hardened", 4, 70, Array.Empty<string>()),
+        new("t_targeting", 4, 75, Array.Empty<string>()),
         // 5. çağ: T5
         new("t_void", 5, 120, new[] { "void_lance" }),
         new("t_nova", 5, 130, new[] { "turret_nova" }),
         new("t_fusion", 5, 110, new[] { "reactor_fusion" }),
         new("t_titan", 5, 140, Array.Empty<string>(), new[] { "hull_battleship" }),
+        new("t_swarm_drones", 5, 100, Array.Empty<string>()),
     };
 
     public const int Era2Needs = 3;

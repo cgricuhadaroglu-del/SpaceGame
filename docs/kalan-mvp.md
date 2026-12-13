@@ -436,3 +436,12 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Denge: cannon_t3 60×1.0, laser_t3 6/sn, plasma_t4 48×2, void_lance 36×3.2 (7500¢), missile_t3 0.7/sn, turret_plasma 40×1.6, turret_nova 70×1.3; benzersiz silahlar mağaza T5'in altında kalmasın diye güçlendirildi. Rapor bölüm 7 kademe tablosu.
 - Arayüz: araştırma kartlarında sıra/satın al/inceleme/ilham ve filo emri, tersanede yükseltme, eylem çubuğunda 6/7/8, seçkin ve yanık işaretleri, nova şimşeği, editörde kademe süzgeci + "yalnız kullanılabilir", dükkânda kıyas ipucu, kariyer özetinde 12 yeni sayaç. 70 başarım, 56 ipucu. Demo: --tier-demo. 399 test.
 - Yapılmadı: mermi görselinin kademeye göre büyümesi; yükseltme sonrası güç açığı yalnız ipucunda uyarılıyor.
+
+## 15-16. tur (görev 327-376, v0.26, 13.12)
+- Silah görseli kademeyle büyür: mermi, namlu ateşi ve isabet kademe başına %18 iri; T3+ kademe renginde hale, T4+ kıvılcım kuyruğu (Projectile.Tier, CombatFx.Tiers). Kalkan çöküşü kırık halka efekti ve sesi.
+- Güç: yükseltme planı güç güvenli (güç açığı doğuracak değişimler bekletilir, tersanede "artan güç önce → sonra" ve uyarı); HUD'da güçsüz gemiler listelenir; atölyede güç açığının etkisi yazılır; atölyede U ile parça yükseltme.
+- World/Round15.cs: kalkan çöküşü (2 sn +%10 hasar), korsan karşı uyumu (2. çağdan sonra kalkan ağır filoya kinetik, zırh ağır filoya enerji silahlı çeşit), seçkin nitelikleri (zırhlı/keskin/hızlı) ve cumhuriyet ödülü (çağ × 300 ¢ + itibar), ön hat dizilişi (amiral gemisi %25'e kadar az hasar), hedef işaretleme (odak ateşi + uzun menzilli tarayıcı = +%10), aegis kalkanı (dolum gecikmesi yarı).
+- 4 yeni teknoloji (toplam 32): hasar kontrol ekipleri, sertleştirilmiş gövde, yan hedefleme, sürü dronları.
+- Mk II hazır tasarımlar (araştırmayla açılır): ağır fırkateyn, akın muhribi, ağır kruvazör, zırhlı. Üretim: `dotnet run --project tools/Uzay.Balance -- --mk-designs` (yükseltme zincirinden, güç güvenli).
+- 5 yeni benzersiz olay (toplam 20) ve ödül parçaları: Hayalet Konvoy, Kovan Ay, Ayna Dünya, Graviton Enkazı, Hayalet Sinyal.
+- Arayüz: tersane kademeye göre sıralı, filo satırında kademe rozeti, hedef panelinde seçkin niteliği ve çağ gücü, HUD'da çağ ve araştırma puanı, araştırma ağacında arama. 73 başarım, 61 ipucu. Denge raporu bölüm 8 (çağ ölçeği). Demo: --mk-demo. 412 test.

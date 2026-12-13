@@ -1,0 +1,17 @@
+{
+  "id": "hive_hangar",
+  "category": "hangar",
+  "tier": 4,
+  "unique": true,
+  "sprite": "hangar",
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 80,
+  "powerDraw": 2,
+  "tags": [
+    "hangar"
+  ],
+  "drones": 4,
+  "price": 7000
+}

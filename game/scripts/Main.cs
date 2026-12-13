@@ -310,9 +310,21 @@ public partial class Main : Node2D
             foreach (var ps in _sim.Ships.Where(x => x.Faction == PirateFaction && !x.Destroyed))
             {
                 Uzay.Sim.World.Round13.Scale(_sim, ps);
-                if (k++ % 3 == 0 && !ps.Elite) { ps.Elite = true; ps.Toughness *= 1.4f; ps.Threat *= 1.25f; }
+                if (k++ % 3 == 0 && !ps.Elite) { ps.Elite = true; ps.Toughness *= 1.4f; ps.Threat *= 1.25f; Uzay.Sim.World.Round15.RollTrait(_sim, ps); }
             }
             Uzay.Sim.World.Abilities.Use(_sim, "barrage");
+            _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--mk-demo") && Player is { } mkp) // bulutta görsel kontrol: Mk II filo, ön hat, kademe mermileri (15-16. tur)
+        {
+            mkp.Teleport(mkp.Position + new NVec(0, -200), 0); mkp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var id in new[] { "heavy_cruiser_mk2", "heavy_frigate_mk2", "heavy_frigate_mk2", "strike_destroyer_mk2", "strike_destroyer_mk2" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md) Uzay.Sim.World.Fleet.Add(_sim, md, mkp.Position, mkp.Style);
+            _sim.Mech.Formation = Uzay.Sim.World.Round15.Vanguard;
+            Uzay.Sim.World.Fleet.Regroup(_sim, mkp.Position, 0);
+            _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(1);
+            Uzay.Sim.World.Warbands.Launch(_sim, 10);
             _sim.Mech.PatrolTimer = -1;
         }
         if (OS.GetCmdlineUserArgs().Contains("--signal-demo") && Player is { } sgp) // bulutta görsel kontrol: sinyaller (görev 107)
@@ -558,6 +570,7 @@ public partial class Main : Node2D
     private void StartOrResume()
     {
         _data = Session.Data ??= GameData.Load();
+        foreach (var pd in _data.Catalog.Parts.Values) CombatFx.Tiers[pd.Id] = pd.Tier; // kademe görseli (görev 328)
         if (Session.TestFight is { } tf) { StartTestFight(tf); return; }
         if (Session.Sim is null)
         {
@@ -606,7 +619,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.24";
+    public const string Version = "0.26";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

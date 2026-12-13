@@ -10,5 +10,8 @@
   "powerDraw": 7,
   "shieldCapacity": 150,
   "shieldRegen": 18,
-  "price": 4000
+  "price": 4000,
+  "tags": [
+    "aegis"
+  ]
 }

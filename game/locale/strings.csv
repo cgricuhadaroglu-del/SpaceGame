@@ -53,7 +53,7 @@ EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
 EDITOR_THRUST,Thrust,İtki
 EDITOR_DPS,Damage/s,Hasar/sn
 EDITOR_RANGE,range,menzil
-EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | Wheel: zoom (while holding a part: rotate; Ctrl+wheel: zoom),"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | Tekerlek: yakınlaştır (parça elindeyken: döndür; Ctrl+tekerlek: yakınlaştır)"
+EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | U: upgrade part | Wheel: zoom (while holding a part: rotate; Ctrl+wheel: zoom),"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | U: parçayı yükselt | Tekerlek: yakınlaştır (parça elindeyken: döndür; Ctrl+tekerlek: yakınlaştır)"
 EDITOR_HINT_PLACE,Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop,Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
 CAT_ALL,All,Hepsi
 CAT_REACTOR,Reactors,Reaktörler
@@ -1790,7 +1790,7 @@ ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
 ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
 ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
 ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
-ACH_ALL_LEGENDS_DESC,Finish all 15 unique events in one galaxy.,Bir galakside 15 benzersiz olayın hepsini tamamla.
+ACH_ALL_LEGENDS_DESC,Finish all 20 unique events in one galaxy.,Bir galakside 20 benzersiz olayın hepsini tamamla.
 ACH_NEW_ERA_NAME,New Era,Yeni Çağ
 ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
 ACH_FINAL_ERA_NAME,Final Era,Son Çağ
@@ -1916,3 +1916,74 @@ LOAD_TIP_54,"At a shipyard, upgrade your fleet's parts to the newest researched 
 LOAD_TIP_55,Queue technologies in the research tree (F2): they are learned as soon as you have the points.,Araştırma ağacında (F2) teknolojileri sıraya koy: puan yetince kendiliğinden öğrenilir.
 LOAD_TIP_56,"Shots from behind deal more damage. Plasma sets hulls on fire, nova bolts jump to a second ship.","Arkadan gelen atış daha çok hasar verir. Plazma gövdeyi tutuşturur, nova atışı ikinci gemiye sıçrar."
 RESEARCH_ABILITY,Fleet order: {0} [{1}],Filo emri: {0} [{1}]
+YARD_UPGRADE_POWER,power left {0:+0;-0;0} → {1:+0;-0;0},artan güç {0:+0;-0;0} → {1:+0;-0;0}
+YARD_UPGRADE_SKIPPED,{0} upgrades held back: not enough power (upgrade the reactor first),{0} yükseltme bekletildi: güç yetmiyor (önce reaktörü yükselt)
+YARD_UPGRADE_POWER_TIP,Upgrades never leave a ship short of power: upgrades that would need more power than the reactor gives are held back. A ship short of power fires and recharges slower.,Yükseltme gemiyi güçsüz bırakmaz: reaktörün vereceğinden fazla güç isteyen yükseltmeler bekletilir. Gücü yetmeyen gemi daha yavaş ateş eder ve kalkanı yavaş dolar.
+SHIP_HEAVY_FRIGATE_MK2,Heavy frigate Mk II,Ağır fırkateyn Mk II
+SHIP_STRIKE_DESTROYER_MK2,Strike Destroyer Mk II,Akın Muhribi Mk II
+SHIP_HEAVY_CRUISER_MK2,Heavy cruiser Mk II,Ağır kruvazör Mk II
+SHIP_BATTLESHIP_MK2,Battleship Mk II,Zırhlı savaş gemisi Mk II
+UNIQUE_GHOST_CONVOY,The Ghost Convoy,Hayalet Konvoy
+UNIQUE_GHOST_CONVOY_TEXT,"Freighters drifting in perfect formation, tanks empty, crews gone. Refuel the lead ship and it opens its holds.","Kusursuz düzende süzülen, depoları boş, tayfası kayıp yük gemileri. Öncü gemiye yakıt ver, ambarlarını açsın."
+UNIQUE_HIVE_MOON,The Hive Moon,Kovan Ay
+UNIQUE_HIVE_MOON_TEXT,A moon hollowed into a drone nest. The Ash have claimed it; its hangars still hum.,Dron yuvasına çevrilmiş oyuk bir ay. Kül onu ele geçirmiş; hangarları hâlâ uğulduyor.
+UNIQUE_MIRROR_WORLD,The Mirror World,Ayna Dünya
+UNIQUE_MIRROR_WORLD_TEXT,A planet whose surface reflects a different sky. Its twin waits a few jumps away.,Yüzeyi başka bir göğü yansıtan bir gezegen. İkizi birkaç atlama ötede bekliyor.
+UNIQUE_GRAVITON_WRECK,The Graviton Wreck,Graviton Enkazı
+UNIQUE_GRAVITON_WRECK_TEXT,A warship that bent space around its guns. Pirate warlords fight over what is left.,Toplarının çevresinde uzayı büken bir savaş gemisi. Korsan beyleri kalanı için çarpışıyor.
+UNIQUE_PHANTOM_SIGNAL,The Phantom Signal,Hayalet Sinyal
+UNIQUE_PHANTOM_SIGNAL_TEXT,A signal that is always one system away. Follow it long enough and it stops running.,Hep bir sistem ötede olan bir sinyal. Yeterince izlersen kaçmayı bırakır.
+TITLE_GHOST_HUNTER,Ghost Hunter,Hayalet Avcısı
+PART_SOLAR_SAIL,Solar Sail Drive (unique),Güneş Yelkeni (benzersiz)
+PART_DESC_SOLAR_SAIL,Light engine that needs no power.,Güç istemeyen hafif motor.
+PART_HIVE_HANGAR,Hive Hangar (unique),Kovan Hangarı (benzersiz)
+PART_DESC_HIVE_HANGAR,Holds four drones instead of two.,İki yerine dört dron taşır.
+PART_MIRROR_SHIELD,Mirror Shield (unique),Ayna Kalkan (benzersiz)
+PART_DESC_MIRROR_SHIELD,Fast-recovering shield; starts recharging twice as soon.,Hızlı toparlanan kalkan; iki kat erken dolmaya başlar.
+PART_GRAVITON_CANNON,Graviton Cannon (unique),Graviton Topu (benzersiz)
+PART_DESC_GRAVITON_CANNON,Fixed rail gun of crushing force. Pierces armor.,Ezici güçte sabit ray topu. Zırh deler.
+PART_PHASE_CLOAK,Phase Cloak (unique),Faz Örtüsü (benzersiz)
+PART_DESC_PHASE_CLOAK,Jams enemy aim and paints targets for the fleet.,Düşman nişanını bozar ve filo için hedef işaretler.
+TECH_T_DAMAGE_CONTROL,Damage control crews,Hasar kontrol ekipleri
+TECH_T_DAMAGE_CONTROL_DESC,"parts repair twice as fast after battle, and slowly during battle","parçalar savaştan sonra iki kat hızlı, savaşta yavaşça onarılır"
+TECH_T_HARDENED,Hardened hulls,Sertleştirilmiş gövde
+TECH_T_HARDENED_DESC,your ships take half the suppression and plasma fire,gemilerin baskı ve plazma yanığını yarı alır
+TECH_T_TARGETING,Flank targeting,Yan hedefleme
+TECH_T_TARGETING_DESC,your shots from behind deal +30% instead of +15%,arkadan atışların +%15 yerine +%30 hasar verir
+TECH_T_SWARM_DRONES,Swarm drones,Sürü dronları
+TECH_T_SWARM_DRONES_DESC,your hangar drones deal +30% damage,hangar dronların +%30 hasar verir
+FORMATION_VANGUARD,vanguard,ön hat
+FORMATION_BONUS_VANGUARD,flagship takes less damage,amiral gemisi az hasar alır
+ELITE_TRAIT_1,armored,zırhlı
+ELITE_TRAIT_2,sharpshooter,keskin nişancı
+ELITE_TRAIT_3,swift,hızlı
+TOAST_BOUNTY,Bounty: {1:0} ¢ and reputation from {0} for the elite pirate.,Ödül: seçkin korsan için {0} {1:0} ¢ ve itibar verdi.
+HUD_SHIELD_BROKEN,Shield down: incoming damage +10%,Kalkan çöktü: gelen hasar +%10
+HUD_POWER_SHORT,Short of power: {0} (weapons and shields slower),Güç yetmiyor: {0} (silah ve kalkan yavaş)
+HUD_PAINTING,Long-range scanner marks the focus target: +10% damage,Uzun menzilli tarayıcı odak hedefini işaretliyor: +%10 hasar
+HUD_PIRATE_COUNTER_0,Pirates are adapting: more kinetic guns against your shields,Korsanlar uyum sağlıyor: kalkanlarına karşı daha çok kinetik silah
+HUD_PIRATE_COUNTER_1,Pirates are adapting: more energy weapons against your armor,Korsanlar uyum sağlıyor: zırhına karşı daha çok enerji silahı
+EDITOR_POWER_SHORT,Power short by {0:0}: weapons and shields work at {1:0}% speed,Güç {0:0} eksik: silah ve kalkan %{1:0} hızla çalışır
+EDITOR_UPGRADE_PART,Upgrade to {0} (+{1:0} ¢),{0} parçasına yükselt (+{1:0} ¢)
+EDITOR_UPGRADE_PART_TIP,Swap the selected part for the best researched part of the same shape.,Seçili parçayı aynı biçimdeki en iyi araştırılmış parçayla değiştir.
+RESEARCH_SEARCH,Find a part or technology…,Parça ya da teknoloji ara…
+HUD_ERA,Era {0},Çağ {0}
+TARGET_ELITE,Elite pirate ({0}),Seçkin korsan ({0})
+TARGET_THREAT,"Era strength: +{0:0}% damage, +{1:0}% toughness","Çağ gücü: +%{0:0} hasar, +%{1:0} dayanıklılık"
+YARD_TIER_SORT,Sort: {0},Sırala: {0}
+YARD_SORT_PRICE,price,fiyat
+YARD_SORT_TIER,tier,kademe
+EDITOR_UPGRADED,{0} parts upgraded (price difference {1:0} ¢).,{0} parça yükseltildi (fiyat farkı {1:0} ¢).
+EDITOR_UPGRADE_NONE,No higher researched tier for this part.,Bu parçanın araştırılmış üst kademesi yok.
+ACH_BOUNTY_HUNTER_NAME,Bounty hunter,Ödül avcısı
+ACH_BOUNTY_HUNTER_DESC,Collect a republic bounty for an elite pirate.,Bir seçkin korsan için cumhuriyet ödülü al.
+ACH_BOUNTY_LORD_NAME,Most wanted list,Aranan listesi
+ACH_BOUNTY_LORD_DESC,Collect 10 bounties.,10 ödül topla.
+ACH_LEGEND_SEEKER_NAME,Legend seeker,Efsane arayıcısı
+ACH_LEGEND_SEEKER_DESC,Finish 15 unique events in one galaxy.,Bir galakside 15 benzersiz olay tamamla.
+LOAD_TIP_57,"When a shield collapses, the ship takes 10% more damage for two seconds. Focus fire right after.",Kalkan çöktüğünde gemi iki saniye %10 fazla hasar alır. Hemen ardından odaklan.
+LOAD_TIP_58,"From era 2 on, pirates watch your fleet: heavy shields bring kinetic guns, heavy armor brings energy weapons.","2. çağdan sonra korsanlar filonu izler: kalkanın ağırsa kinetik, zırhın ağırsa enerji silahıyla gelirler."
+LOAD_TIP_59,The vanguard formation puts your fleet in front: the flagship takes up to 25% less damage.,Ön hat dizilişi filoyu öne koyar: amiral gemisi %25'e kadar az hasar alır.
+LOAD_TIP_60,"In the workshop, press U to upgrade the part under the mouse to the best researched tier.",Atölyede U tuşu fare altındaki parçayı araştırılmış en iyi kademeye yükseltir.
+LOAD_TIP_61,Mk II ships at the shipyard come with upper-tier weapons. They unlock with research.,Tersanedeki Mk II gemiler üst kademe silahlarla gelir. Araştırmayla açılır.
+HUD_RESEARCH_POINTS,research points {0:0} (F2),araştırma puanı {0:0} (F2)

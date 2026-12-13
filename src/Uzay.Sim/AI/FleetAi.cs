@@ -145,6 +145,12 @@ public static class FleetAi
                 // kol (görev 227): arka arkaya tek sıra, dar geçit ve kapı için
                 return player.Position + back * (baseD + slot * unit * 1.2f);
             }
+            case 5:
+            {
+                // ön hat (görev 341): oyuncunun önünde yan yana duvar
+                float off = (slot % 2 == 0 ? 1 : -1) * ((slot + 1) / 2) * unit * 1.4f;
+                return player.Position - back * (baseD + 6f + (slot / 8) * unit * 1.6f) + side * off;
+            }
             case 4:
             {
                 // yayılma (görev 227): geniş ızgara, patlama hasarı azalır

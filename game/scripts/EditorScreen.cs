@@ -400,6 +400,7 @@ public partial class EditorScreen : Node2D
                 case Key.Escape: CancelGhost(); _sel.Clear(); _overlay.QueueRedraw(); break;
                 case Key.Delete when _sel.Count > 0: DeleteSelection(); break;
                 case Key.Delete when _hover >= 0: RemoveAt(_hover); break;
+                case Key.U when _sel.Count > 0 || _hover >= 0: UpgradeParts(); break;
                 case Key.F5: FlyTest(); break;
                 case Key.F6: TestFight(); break;
             }
@@ -505,6 +506,28 @@ public partial class EditorScreen : Node2D
         if (_ghost is not null) { CancelGhost(); return; }
         int i = PartAt(MouseCell);
         if (i >= 0) RemoveAt(i);
+    }
+
+    /// <summary>Atölyede parça yükseltme (görev 371): U ile seçili ya da fare altındaki parçalar bir üst açık kademeye.</summary>
+    private void UpgradeParts()
+    {
+        var targets = _sel.Count > 0 ? _sel.ToList() : new List<PartPlacement> { _parts[_hover] };
+        var sim = Session.Sim ?? new Uzay.Sim.Simulation(_data.Flight, _data.Combat) { };
+        if (Session.Sim is null) sim.Mech.ResearchAll = true;
+        int n = 0; float cost = 0;
+        Remember();
+        foreach (var t in targets)
+        {
+            int i = _parts.IndexOf(t);
+            if (i < 0 || !_data.Catalog.Parts.TryGetValue(t.Part, out var def) || Uzay.Sim.World.Upgrades.Next(sim, _data.Catalog, def) is not { } next) continue;
+            _parts[i] = t with { Part = next.Id };
+            cost += next.Price - def.Price;
+            n++;
+        }
+        _sel.Clear();
+        _status.Text = n > 0 ? string.Format(Tr("EDITOR_UPGRADED"), n, cost) : Tr("EDITOR_UPGRADE_NONE");
+        AudioDirector.Ui(n > 0 ? "ui_confirm" : "ui_error");
+        Rebuild();
     }
 
     private void RemoveAt(int i)
@@ -982,6 +1005,7 @@ public partial class EditorScreen : Node2D
             $"{Tr("STAT_HALF_TURN")}: {perf.HalfTurnSeconds:0.0} s\n" +
             $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}   {Tr("EDITOR_DPS")}: {s.Dps:0.#}\n" +
             $"{Tr("STAT_CARGO")}: {s.Cargo:0}   {Tr("STAT_HP")}: {s.Hp:0}";
+        if (s.PowerBalance < 0) _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_POWER_SHORT"), -s.PowerBalance, 100f * s.PowerOutput / Mathf.Max(0.01f, s.PowerDraw)); // güç açığı açıklaması (görev 332)
         // maliyet dökümü (görev 268): gövde + kategoriye göre parçalar, en yüksek kademe
         if (_build.Design is { } bd)
         {

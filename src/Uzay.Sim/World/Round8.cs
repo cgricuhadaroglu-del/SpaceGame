@@ -496,7 +496,7 @@ public static class BattlePower
     public static float Of(IEnumerable<Ship> ships)
     {
         float hp = 0, dps = 0;
-        foreach (var s in ships) { hp += s.HullHp + s.Shield; dps += TaskGroups.Dps(s.Design) * s.DamageBonus; }
+        foreach (var s in ships) { hp += (s.HullHp + s.Shield) * s.Toughness; dps += TaskGroups.Dps(s.Design) * s.DamageBonus * s.Threat; } // çağ ve seçkin (görev 346)
         return MathF.Sqrt(MathF.Max(0, hp * dps));
     }
 

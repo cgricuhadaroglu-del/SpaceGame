@@ -49,6 +49,24 @@ public static class Program
         var gdef = Load<GalaxyDef>("galaxy.json");
         ShipDesign Design(string id) => ShipBuilder.Build(GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(data, "ships", id + ".json")), id), cat).Design!;
 
+        if (args.Length > 0 && args[0] == "--mk-designs") // görev 347-350: üst kademe hazır tasarımlar (yükseltme zincirinden, güç güvenli)
+        {
+            foreach (var (baseId, era) in new[] { ("heavy_frigate", 3), ("strike_destroyer", 3), ("heavy_cruiser", 4), ("battleship", 5) })
+            {
+                var sim = new Simulation(flight, combat);
+                foreach (var t in Research.Techs.Where(t => t.Era <= era)) sim.Mech.Techs.Add(t.Id);
+                var d = Design(baseId);
+                var plan = Upgrades.For(sim, cat, d);
+                if (plan is null) { Console.WriteLine(baseId + ": yükseltme yok"); continue; }
+                var bp = plan.Blueprint with { Id = baseId + "_mk2", NameKey = "SHIP_" + baseId.ToUpperInvariant() + "_MK2" };
+                var built = ShipBuilder.Build(bp, cat);
+                Console.WriteLine($"{bp.Id}: {plan.Swaps} değişim, güç {plan.PowerAfter:0}, geçerli {built.IsValid}, DPS {TaskGroups.Dps(d):0} -> {TaskGroups.Dps(built.Design!):0}");
+                if (!built.IsValid) continue;
+                var opts = new System.Text.Json.JsonSerializerOptions(GameCatalog.JsonOptions) { WriteIndented = true, DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault };
+                File.WriteAllText(Path.Combine(data, "ships", bp.Id + ".json"), System.Text.Json.JsonSerializer.Serialize(bp, opts) + "\n");
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--perf") // görev 72: 500 birim performans ölçümü
             return Perf(flight, combat, gdef, eco, Design(eco.PirateShip), Design("light_scout"), args.Length > 1 ? int.Parse(args[1], Inv) : 500,
                 Path.Combine(root, "docs", "performans.md"));
@@ -182,6 +200,36 @@ public static class Program
         }
         sb.AppendLine();
 
+        // 8) çağ ölçeği (görev 362): aynı filo, çağ ilerledikçe güçlenen korsanlara karşı; Mk II filo
+        sb.AppendLine("## 8. Çağ ölçeği (görev 362)");
+        sb.AppendLine();
+        sb.AppendLine("Korsanlar oyuncunun çağıyla güçlenir. Aynı akın (14 korsan) farklı çağlarda; filo tasarımları hazır şablonlardan (Mk II = üst kademe silahlı). Oyuncunun teknoloji bonusları (filo hasarı vb.) bu sınamada yok; yalnız korsan ölçeği. 4 tekrar.");
+        sb.AppendLine();
+        sb.AppendLine("| Filo | Çağ | Kazanma | Ort. süre | Ort. kayıp |");
+        sb.AppendLine("|---|---:|---:|---:|---:|");
+        var eraFleets = new (string Name, string[] Ships)[]
+        {
+            ("2 ağır kruvazör + 4 önleyici", new[] { "heavy_cruiser", "heavy_cruiser", "interceptor", "interceptor", "interceptor", "interceptor" }),
+            ("2 ağır kruvazör Mk II + 4 önleyici", new[] { "heavy_cruiser_mk2", "heavy_cruiser_mk2", "interceptor", "interceptor", "interceptor", "interceptor" }),
+            ("2 fırkateyn Mk II + 2 muhrip Mk II", new[] { "heavy_frigate_mk2", "heavy_frigate_mk2", "strike_destroyer_mk2", "strike_destroyer_mk2" }),
+        };
+        foreach (var (name, shipIds) in eraFleets)
+        {
+            var ds = shipIds.Select(Design).ToList();
+            foreach (int era in new[] { 1, 3, 5 })
+            {
+                int wins = 0; float tt = 0, lost = 0;
+                for (int rep = 0; rep < 4; rep++)
+                {
+                    var (won, t, l) = FleetBattle(flight, combat, gdef, eco, seed + rep * 7, ds, pirates, 14, era);
+                    if (won) wins++;
+                    tt += t; lost += l;
+                }
+                sb.AppendLine(string.Format(Inv, "| {0} | {1} | {2}/4 | {3:0} sn | {4:0} ¢ |", name, era, wins, tt / 4, lost / 4));
+            }
+        }
+        sb.AppendLine();
+
         // 7) kademe tablosu (görev 278-279)
         sb.AppendLine("## 7. Silah kademeleri (görev 278)");
         sb.AppendLine();
@@ -212,10 +260,11 @@ public static class Program
     }
 
     /// <summary>Filo (taraf 0) n korsana (taraf 1). Dönen: kazandı mı, süre, batan gemilerin fiyatı.</summary>
-    public static (bool Won, float Time, float Lost) FleetBattle(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, List<ShipDesign> fleet, List<ShipDesign> pirates, int n)
+    public static (bool Won, float Time, float Lost) FleetBattle(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, List<ShipDesign> fleet, List<ShipDesign> pirates, int n, int era = 1)
     {
         var sim = new Simulation(flight, combat);
         sim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
+        foreach (var td in Research.Techs.Where(x => x.Era < era)) sim.Mech.Techs.Add(td.Id); // çağ ölçeği (görev 362)
         sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
         var origin = new Vector2(500, 500);
         var ours = new List<Ship>();

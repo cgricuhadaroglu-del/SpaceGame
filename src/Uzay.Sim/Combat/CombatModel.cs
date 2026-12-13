@@ -105,6 +105,7 @@ public static class CombatModel
                     Plasma = def.HasTag("plasma"),
                     Nova = def.HasTag("nova"),
                     Smart = def.HasTag("swarm"),
+                    Tier = def.Tier,
                 });
             }
             ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio);
@@ -227,7 +228,7 @@ public static class CombatModel
     public static void ApplyHit(Simulation sim, Ship ship, Vector2 worldPoint, int partIndex, float damage, DamageType type, string weaponId = "")
     {
         var cs = sim.Combat;
-        ship.ShieldRegenTimer = cs.ShieldRegenDelay;
+        ship.ShieldRegenTimer = cs.ShieldRegenDelay * World.Round15.RegenDelay(ship);
 
         // 1) Kalkan
         if (ship.Shield > 0)
@@ -236,6 +237,7 @@ public static class CombatModel
             float effective = damage * mul;
             float absorbed = MathF.Min(ship.Shield, effective);
             ship.Shield -= absorbed;
+            if (ship.Shield <= 0.0001f && absorbed > 0 && ship.ShieldMax > 0) World.Round15.OnShieldBreak(sim, ship, worldPoint); // kalkan çöküşü (görev 333)
             damage = mul > 0 ? (effective - absorbed) / mul : damage;
             sim.Emit(new CombatEvent(CombatEventKind.ShieldHit, worldPoint, ship.Id, partIndex, type, weaponId));
             if (damage <= 0.0001f) return;

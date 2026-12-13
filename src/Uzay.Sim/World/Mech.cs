@@ -201,6 +201,11 @@ public sealed class MechState
     public float AbilityLeft { get; set; }
     public Dictionary<string, float> AbilityCd { get; set; } = new();
     [JsonIgnore] public float Tick13 { get; set; }
+    [JsonIgnore] public float Tick15 { get; set; }
+    [JsonIgnore] public int PirateCounter { get; set; } = -1;
+    [JsonIgnore] public bool Painting { get; set; }
+    [JsonIgnore] public bool LastShieldBreak { get; set; }
+    [JsonIgnore] public string? LastBounty { get; set; }
     [JsonIgnore] public string? LastTech { get; set; }
     [JsonIgnore] public string? LastAffordable { get; set; }
     [JsonIgnore] public string? LastEureka { get; set; }

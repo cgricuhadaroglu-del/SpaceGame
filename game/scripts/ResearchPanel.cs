@@ -23,6 +23,7 @@ public partial class ResearchPanel : CanvasLayer
     private HBoxContainer _cols = null!;
     private Label _head = null!, _status = null!;
     private Button _invest = null!;
+    private LineEdit _search = null!; // arama (görev 373)
     private Simulation? _sim;
     private GameCatalog? _cat;
     private double _t;
@@ -45,6 +46,9 @@ public partial class ResearchPanel : CanvasLayer
         v.AddChild(top);
         top.AddChild(Paper.Title(Tr("RESEARCH_TITLE"), 22));
         top.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+        _search = new LineEdit { PlaceholderText = Tr("RESEARCH_SEARCH"), ClearButtonEnabled = true, CustomMinimumSize = new Vector2(260, 0) };
+        _search.TextChanged += _ => Refresh();
+        top.AddChild(_search);
         _invest = Paper.Button("", Invest, expand: false);
         _invest.TooltipText = Tr("RESEARCH_INVEST_TIP");
         top.AddChild(_invest);
@@ -134,6 +138,14 @@ public partial class ResearchPanel : CanvasLayer
     {
         bool has = Research.Has(sim, t.Id);
         var panel = new PanelContainer();
+        if (_search.Text.Length > 0)
+        {
+            string q = _search.Text;
+            bool hit = Tr("TECH_" + t.Id.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase)
+                || t.Parts.Any(p => Tr("PART_" + p.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase))
+                || t.HullIds.Any(h => Tr("HULL_" + h.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase));
+            panel.Modulate = hit ? Colors.White : new Color(1, 1, 1, 0.25f);
+        }
         var sb = new StyleBoxFlat
         {
             BgColor = has ? new Color(0.85f, 0.95f, 0.8f, 0.9f) : eraOpen ? new Color(1f, 0.98f, 0.92f, 0.9f) : new Color(0.8f, 0.78f, 0.74f, 0.6f),

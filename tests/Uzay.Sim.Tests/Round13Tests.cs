@@ -53,7 +53,8 @@ public class Round13Tests
         Assert.NotNull(plan);
         Assert.True(plan!.Swaps > 0 && plan.Cost > 0);
         var built = ShipBuilder.Build(plan.Blueprint, Round5Tests.Cat);
-        Assert.NotNull(built.Design);
+        Assert.True(built.IsValid); // güç güvenli (görev 330)
+        Assert.True(plan.PowerAfter >= 0);
         Assert.Equal(Upgrades.For(sim, Round5Tests.Cat, d)!.Blueprint.Id, plan.Blueprint.Id); // belirlenimci kimlik
         Assert.True(TaskGroups.Dps(built.Design!) > TaskGroups.Dps(d));
     }
@@ -148,7 +149,7 @@ public class Round13Tests
     public void NewUniques_AddedToOldSaves_WithoutMovingOld()
     {
         var sim = Sim();
-        Assert.Equal(15, Uniques.Defs.Length);
+        Assert.Equal(20, Uniques.Defs.Length);
         Uniques.Ensure(sim);
         int n = sim.Mech.Uniques.Count;
         Assert.True(n >= 10);

@@ -28,6 +28,8 @@ public sealed class Projectile
     public bool Plasma { get; init; }
     public bool Nova { get; init; }
     public bool Smart { get; init; }
+    /// <summary>Silah kademesi (görsel boyut ve parıltı, görev 327).</summary>
+    public int Tier { get; init; } = 1;
     /// <summary>Kaçırdığı (sıyırıp geçtiği) gemi (görev 138).</summary>
     public int Ignore { get; set; }
 
@@ -41,6 +43,8 @@ public enum CombatEventKind
     Hit,
     PartDestroyed,
     ShipDestroyed,
+    /// <summary>Kalkan çöktü (görev 333-334).</summary>
+    ShieldBreak,
 }
 
 /// <summary>Görüntü/ses katmanı için olay (kıvılcım, patlama, ses). Simülasyonu etkilemez.</summary>

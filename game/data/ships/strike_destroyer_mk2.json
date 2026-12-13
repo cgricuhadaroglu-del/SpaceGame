@@ -1,0 +1,107 @@
+{
+  "id": "strike_destroyer_mk2",
+  "nameKey": "SHIP_STRIKE_DESTROYER_MK2",
+  "hull": "hull_destroyer",
+  "parts": [
+    {
+      "part": "engine_medium",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "part": "engine_small",
+      "x": 1.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_small",
+      "x": 2.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 4
+    },
+    {
+      "part": "shield_generator",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "part": "turret",
+      "x": 6,
+      "y": 4
+    },
+    {
+      "part": "laser",
+      "x": 4,
+      "y": 0.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 6,
+      "y": 0.5
+    },
+    {
+      "part": "missile_t3",
+      "x": 8,
+      "y": 0.5
+    },
+    {
+      "part": "missile_t3",
+      "x": 8,
+      "y": 4.5
+    },
+    {
+      "part": "bridge",
+      "x": 8,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 8,
+      "y": 2.5
+    },
+    {
+      "part": "cannon",
+      "x": 8,
+      "y": 3.5
+    },
+    {
+      "part": "laser",
+      "x": 10,
+      "y": 2.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 11.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 10.5,
+      "y": 1.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 10.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 9.5,
+      "y": 0.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 9.5,
+      "y": 4.5
+    }
+  ]
+}

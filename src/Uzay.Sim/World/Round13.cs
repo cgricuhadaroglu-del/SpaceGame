@@ -46,30 +46,61 @@ public static class Upgrades
         return null;
     }
 
-    public sealed record Plan(Blueprint Blueprint, int Swaps, float Cost);
+    /// <summary>Yükseltme planı. Skipped: güç yetmediği için bekletilen değişim sayısı (görev 329-330).</summary>
+    public sealed record Plan(Blueprint Blueprint, int Swaps, float Cost, float PowerBefore = 0, float PowerAfter = 0, int Skipped = 0);
 
-    /// <summary>Tasarımın yükseltilmiş hâli. Değişen parça yoksa null.</summary>
+    /// <summary>
+    /// Tasarımın yükseltilmiş hâli. Değişen parça yoksa null. Güç güvenli (görev 330): yükseltme güç açığı
+    /// doğuracaksa önce reaktör yükseltmeleri tutulur, sonra en çok güç isteyen değişimler geri alınır.
+    /// </summary>
     public static Plan? For(Simulation sim, GameCatalog cat, ShipDesign d)
     {
+        var orig = d.Blueprint.Parts;
+        var target = new string?[orig.Count];
+        for (int i = 0; i < orig.Count; i++)
+            if (cat.Parts.TryGetValue(orig[i].Part, out var def) && Next(sim, cat, def) is { } n) target[i] = n.Id;
+        if (target.All(t => t is null)) return null;
+
+        float powerBefore = d.Stats.PowerBalance;
+        float Balance() =>
+            orig.Select((pl, i) => cat.Parts.TryGetValue(target[i] ?? pl.Part, out var pd) ? pd.PowerOutput - pd.PowerDraw : 0).Sum();
+        int skipped = 0;
+        // güç açığı: en çok ek güç isteyen değişimi geri al (reaktör değişimleri hep kalır)
+        while (Balance() < 0 && powerBefore >= 0)
+        {
+            int worst = -1; float worstDelta = 0;
+            for (int i = 0; i < orig.Count; i++)
+            {
+                if (target[i] is not { } t) continue;
+                var a = cat.Parts[orig[i].Part]; var b = cat.Parts[t];
+                float delta = (b.PowerDraw - b.PowerOutput) - (a.PowerDraw - a.PowerOutput);
+                if (delta > worstDelta) { worstDelta = delta; worst = i; }
+            }
+            if (worst < 0) break;
+            target[worst] = null;
+            skipped++;
+        }
+        if (target.All(t => t is null)) return null;
+
         int swaps = 0; float cost = 0;
         var parts = new List<PartPlacement>();
-        foreach (var pl in d.Blueprint.Parts)
+        for (int i = 0; i < orig.Count; i++)
         {
-            if (cat.Parts.TryGetValue(pl.Part, out var def) && Next(sim, cat, def) is { } n)
+            if (target[i] is { } t)
             {
+                var a = cat.Parts[orig[i].Part]; var b = cat.Parts[t];
                 swaps++;
-                cost += MathF.Max(0, n.Price - def.Price) + n.Price * Fee;
-                parts.Add(pl with { Part = n.Id });
+                cost += MathF.Max(0, b.Price - a.Price) + b.Price * Fee;
+                parts.Add(orig[i] with { Part = t });
             }
-            else parts.Add(pl);
+            else parts.Add(orig[i]);
         }
-        if (swaps == 0) return null;
         string baseId = d.Blueprint.Id.Split('+')[0];
-        // kimlik belirlenimci olsun: string hash süreçten sürece değişir, bu yüzden basit toplam kullan
+        // kimlik belirlenimci olsun: string hash süreçten sürece değişir, bu yüzden FNV kullan
         uint h = 2166136261;
         foreach (var p in parts) foreach (char c in p.Part) h = (h ^ c) * 16777619;
         string id = baseId + "+u" + h.ToString("x8");
-        return new Plan(d.Blueprint with { Id = id, Parts = parts }, swaps, MathF.Round(cost));
+        return new Plan(d.Blueprint with { Id = id, Parts = parts }, swaps, MathF.Round(cost), powerBefore, Balance(), skipped);
     }
 
     /// <summary>Filo gemisini yükselt (istasyonda). Can oranı ve emirler korunur.</summary>
@@ -193,6 +224,7 @@ public static class Round13
                 s.Elite = true;
                 s.Threat *= EliteDamage;
                 s.Toughness *= EliteTough;
+                Round15.RollTrait(sim, s);
             }
         }
     }
@@ -205,9 +237,10 @@ public static class Round13
         if (p.Velocity.LengthSquared() > 1f)
         {
             var fwd = new Vector2(MathF.Cos(ship.Angle), MathF.Sin(ship.Angle));
-            if (Vector2.Dot(Vector2.Normalize(p.Velocity), fwd) > 0.5f) k *= RearBonus;
+            if (Vector2.Dot(Vector2.Normalize(p.Velocity), fwd) > 0.5f) k *= Round15.RearBonus(sim, p);
         }
         // ray topu zırh deler (görev 296)
+        k *= Round15.HitFactor(sim, p, ship);
         if (p.Rail && part >= 0 && part < ship.Design.Parts.Count && ship.Design.Parts[part].Def.Category == PartCategory.Armor) k *= RailArmor;
         return k;
     }
@@ -215,8 +248,9 @@ public static class Round13
     /// <summary>İsabet sonrası (görev 292, 294, 295): baskı, plazma yanığı, nova zinciri.</summary>
     public static void AfterHit(Simulation sim, Projectile p, Ship ship, Vector2 at, float dmg)
     {
-        ship.Suppression = MathF.Min(1f, ship.Suppression + dmg / MathF.Max(20f, ship.HullMax * 0.2f));
-        if (p.Plasma) { ship.BurnTimer = BurnTime; ship.BurnDps = MathF.Max(ship.BurnDps, dmg * BurnShare); }
+        float hard = Round15.HardenedFactor(sim, ship);
+        ship.Suppression = MathF.Min(1f, ship.Suppression + hard * dmg / MathF.Max(20f, ship.HullMax * 0.2f));
+        if (p.Plasma) { ship.BurnTimer = BurnTime; ship.BurnDps = MathF.Max(ship.BurnDps, hard * dmg * BurnShare); }
         if (p.Nova)
         {
             Ship? best = null; float bd = NovaRange * NovaRange;
@@ -261,6 +295,7 @@ public static class Round13
         sim.Mech.ResearchExtra += pts;
         if (!dead.Elite) return;
         Career.Add(sim, "elites");
+        Round15.Bounty(sim);
         int era = Research.Era(sim);
         uint h = unchecked((uint)(dead.Id * 2246822519u) ^ (uint)sim.Galaxy.Seed);
         int tier = Math.Clamp(era + ((h % 4) == 0 ? 1 : 0), 2, Research.MaxEra);
@@ -280,6 +315,7 @@ public static class Round13
             if (s.Suppression > 0) s.Suppression = MathF.Max(0, s.Suppression - SuppressDecay * dt);
         }
         Abilities.Step(sim, dt);
+        Round15.Step(sim, dt);
         sim.Mech.Tick13 += dt;
         if (sim.Mech.Tick13 < 0.5f) return;
         float tick = sim.Mech.Tick13;

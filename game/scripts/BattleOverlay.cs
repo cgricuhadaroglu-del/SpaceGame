@@ -113,7 +113,7 @@ public partial class BattleOverlay : Node2D
             {
                 DrawArc(pos, r + 8f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.9f), 2.5f * scale, true);
                 DrawArc(pos, r + 12f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.45f), 1.5f * scale, true);
-                if (!s.Nemesis) DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), TranslationServer.Translate("ELITE_TAG"), HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(1f, 0.7f, 0.3f));
+                if (!s.Nemesis) DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), TranslationServer.Translate("ELITE_TAG") + (s.EliteTrait > 0 ? " · " + TranslationServer.Translate("ELITE_TRAIT_" + s.EliteTrait) : ""), HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(1f, 0.7f, 0.3f));
             }
             if (s.BurnTimer > 0)
             {

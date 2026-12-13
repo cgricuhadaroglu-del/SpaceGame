@@ -173,6 +173,9 @@ public partial class Main
         string cls = Tr(ShipScale.ClassKeys[s.Design.Hull.SizeClass]);
         string head = $"{name} ({cls}, {side})";
         string hp = string.Format(Tr("SHIPLINE_HP"), s.HullHp, s.HullMax, s.Shield, s.ShieldMax);
+        // seçkin ve çağ gücü (görev 345, 365)
+        if (s.Elite) head += "\n" + (s.EliteTrait > 0 ? string.Format(Tr("TARGET_ELITE"), Tr("ELITE_TRAIT_" + s.EliteTrait)) : Tr("ELITE_TAG"));
+        if (full && s.Faction == 1 && (s.Threat > 1.01f || s.Toughness > 1.01f)) hp += "\n" + string.Format(Tr("TARGET_THREAT"), (s.Threat - 1) * 100, (s.Toughness - 1) * 100);
         if (!full) return $"{head}\n{hp}";
         return $"{head}\n{hp}  ·  {string.Format(Tr("SHIPLINE_GUNS"), fixedGuns, turrets)}  ·  {string.Format(Tr("SHIPLINE_SPEED"), s.Performance.TopSpeed)}"
             + (s.Disabled ? "  ·  " + Tr("SHIPLINE_DISABLED") : "");

@@ -35,12 +35,14 @@ public static class Achievements
         new("ending_seal", "ending_seal", 1, Hidden: true), new("ending_orun", "ending_orun", 1, Hidden: true),
         new("ending_open", "ending_open", 1, Hidden: true), new("ash_hunter", "ash_killed", 10),
         // 11-12. tur: kademeler, benzersiz olaylar, savaş → 64
-        new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 15, Hidden: true),
-        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 28),
+        new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 20, Hidden: true),
+        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 32),
         new("ace", "aces", 1), new("wormhole_rider", "wormholes", 1, Hidden: true), new("prober", "probes", 5), new("no_one_left", "wrecks_recovered", 1),
         // 13-14. tur → 70
         new("elite_slayer", "elites", 1), new("elite_hunter", "elites", 10), new("upgrader", "upgrades", 10),
         new("reverse_engineer", "reversed", 1), new("tech_buyer", "techs_bought", 1), new("fleet_commander", "abilities", 10),
+        // 15-16. tur → 73
+        new("bounty_hunter", "bounties", 1), new("bounty_lord", "bounties", 10), new("legend_seeker", "uniques", 15),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch

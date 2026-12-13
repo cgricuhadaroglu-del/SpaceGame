@@ -399,7 +399,7 @@ public static class FormationBonus
     public const float Slack = 25f;
     /// <summary>Yayılma dizilişinde yerindeki gemi patlama/sıçrama hasarının %60'ını alır (görev 227).</summary>
     public const float SpreadSplash = 0.6f;
-    public const int Count = 5;
+    public const int Count = 6;
 
     public static bool InPlace(Simulation sim, Ship s, Ship player) =>
         s.Order == FleetOrder.Escort && s.FleetState == FleetState.Working && s.CurrentTargetId is null
@@ -423,6 +423,7 @@ public static class FormationBonus
             else if (sim.Mech.Formation == 3) s.InColumn = true;
         }
         sim.Mech.InFormation = n;
+        Round15.ApplyVanguard(sim, n);
         if (sim.Mech.Formation == 2) p.ShieldBonus *= 1f + MathF.Min(0.3f, 0.06f * n);
     }
 }

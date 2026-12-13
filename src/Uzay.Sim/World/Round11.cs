@@ -170,14 +170,16 @@ public static class Combat11
     /// <summary>Savaş dışında hasar kontrolü: yarı hasarlı (yok olmamış) parçalar saniyede %2 toparlar.</summary>
     public static void DamageControl(Simulation sim)
     {
-        if (sim.Battle is not null) return;
+        bool dc = Research.Has(sim, "t_damage_control"); // hasar kontrol ekipleri (görev 337): iki kat, savaşta da yarım hızla
+        if (sim.Battle is not null && !dc) return;
+        float rate = DamageControlRate * (dc ? (sim.Battle is null ? 2f : 0.5f) : 1f);
         foreach (var s in sim.Ships)
         {
             if (s.Faction != 0 || s.Destroyed || s.Ai is AiKind.Drone) continue;
             for (int i = 0; i < s.PartHp.Length; i++)
             {
                 float max = s.Design.Parts[i].Def.Hp;
-                if (s.PartHp[i] > 0 && s.PartHp[i] < max) s.PartHp[i] = MathF.Min(max, s.PartHp[i] + max * DamageControlRate);
+                if (s.PartHp[i] > 0 && s.PartHp[i] < max) s.PartHp[i] = MathF.Min(max, s.PartHp[i] + max * rate);
             }
         }
     }

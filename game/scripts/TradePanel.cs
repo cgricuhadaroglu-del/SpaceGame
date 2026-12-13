@@ -607,7 +607,7 @@ public partial class TradePanel : CanvasLayer
     {
         foreach (var c in _yard.GetChildren()) c.QueueFree();
         _yard.AddChild(Header(Tr("YARD_FOR_SALE")));
-        foreach (var d in _sim.ShipyardDesigns)
+        foreach (var d in _sim.ShipyardDesigns.OrderBy(DesignTier).ThenBy(x => Fleet.Price(x))) // kademeye göre sıralı (görev 351)
         {
             var row = new HBoxContainer();
             if (ShipArt.Hull(d.Hull.Id, ship.Style) is { } art)
@@ -690,7 +690,12 @@ public partial class TradePanel : CanvasLayer
             var row = new HBoxContainer();
             var swaps = ship.Design.Blueprint.Parts.Zip(plan!.Blueprint.Parts).Where(z => z.First.Part != z.Second.Part)
                 .GroupBy(z => (z.First.Part, z.Second.Part)).Select(g => $"{g.Count()}× {Tr("PART_" + g.Key.Item1.ToUpperInvariant())} → {Tr("PART_" + g.Key.Item2.ToUpperInvariant())}");
-            row.AddChild(new Label { Text = "  " + FleetUi.Name(ship) + ": " + string.Join(", ", swaps), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            string power = string.Format(Tr("YARD_UPGRADE_POWER"), plan.PowerBefore, plan.PowerAfter) + (plan.Skipped > 0 ? "  " + string.Format(Tr("YARD_UPGRADE_SKIPPED"), plan.Skipped) : "");
+            var lbl = new Label { Text = "  " + FleetUi.Name(ship) + ": " + string.Join(", ", swaps) + "\n    " + power, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            if (plan.Skipped > 0 || plan.PowerAfter < 0) lbl.AddThemeColorOverride("font_color", new Color(1f, 0.6f, 0.35f));
+            lbl.TooltipText = Tr("YARD_UPGRADE_POWER_TIP");
+            lbl.MouseFilter = Control.MouseFilterEnum.Pass;
+            row.AddChild(lbl);
             var sh = ship;
             row.AddChild(Small(string.Format(Tr("YARD_UPGRADE_ONE"), plan.Cost), () => Do((_, _) => Upgrades.Apply(_sim, _catalog, sh)), _sim.Credits >= plan.Cost));
             _yard.AddChild(row);

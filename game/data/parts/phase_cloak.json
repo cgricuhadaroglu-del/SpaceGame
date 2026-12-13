@@ -1,0 +1,17 @@
+{
+  "id": "phase_cloak",
+  "category": "scanner",
+  "tier": 5,
+  "unique": true,
+  "sprite": "ecm_suite",
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 30,
+  "powerDraw": 3,
+  "tags": [
+    "ecm",
+    "longscan"
+  ],
+  "price": 8000
+}
