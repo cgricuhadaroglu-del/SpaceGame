@@ -4,7 +4,7 @@
   "hull": "hull_destroyer",
   "parts": [
     {
-      "part": "engine_medium",
+      "part": "engine_medium_t3",
       "x": 2,
       "y": 2
     },

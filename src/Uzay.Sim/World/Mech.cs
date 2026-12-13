@@ -212,4 +212,17 @@ public sealed class MechState
     [JsonIgnore] public string? LastEliteLoot { get; set; }
     /// <summary>Nova zinciri çizimi için (arayüz okur ve temizler).</summary>
     [JsonIgnore] public List<(System.Numerics.Vector2 From, System.Numerics.Vector2 To)> NovaArcs { get; set; } = new();
+    // ---- 17-18. tur (görev 377-426)
+    public int Doctrine { get; set; }
+    public bool DroneBomber { get; set; }
+    public int MapMilestone { get; set; }
+    public HashSet<string> StarTypes { get; set; } = new();
+    public int ArmadaEra { get; set; }
+    public ArmadaState? Armada { get; set; }
+    public int ArmadasWon { get; set; }
+    [JsonIgnore] public float Tick17 { get; set; }
+    [JsonIgnore] public int LastMapMilestone { get; set; }
+    [JsonIgnore] public string? LastStarType { get; set; }
+    [JsonIgnore] public string? LastArmada { get; set; }
+    [JsonIgnore] public int LastEliteCall { get; set; }
 }

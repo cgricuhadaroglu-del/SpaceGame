@@ -89,112 +89,112 @@
       "y": 5.5
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 16,
       "y": 1
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 16,
       "y": 11
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 18,
       "y": 1
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 18,
       "y": 11
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 14,
       "y": 11
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 20,
       "y": 1
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 20,
       "y": 11
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 12,
       "y": 11
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 14.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 13.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 12.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 11.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 21.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 21.5,
       "y": 11.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 10.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 10.5,
       "y": 11.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 9.5,
       "y": 0.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 9.5,
       "y": 11.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 8.5,
       "y": 0.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 8.5,
       "y": 11.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 7.5,
       "y": 0.5
     },
     {
-      "part": "turret_light",
+      "part": "turret_light_t3",
       "x": 7.5,
       "y": 11.5
     },
@@ -239,52 +239,52 @@
       "y": 7.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 11,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 22,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 22,
       "y": 10.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 10,
       "y": 10.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 9,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 24,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 24,
       "y": 10.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 8,
       "y": 10.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 7,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 6,
       "y": 10.5
     },

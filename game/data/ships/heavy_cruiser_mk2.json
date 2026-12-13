@@ -29,7 +29,7 @@
       "y": 5.5
     },
     {
-      "part": "shield_t4",
+      "part": "shield_generator",
       "x": 9,
       "y": 1
     },
@@ -39,52 +39,52 @@
       "y": 7
     },
     {
-      "part": "turret_plasma",
+      "part": "turret_heavy",
       "x": 14.5,
       "y": 3.5
     },
     {
-      "part": "turret_plasma",
+      "part": "turret_heavy",
       "x": 17.5,
       "y": 3.5
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 11,
       "y": 1
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 11,
       "y": 7
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 13,
       "y": 1
     },
     {
-      "part": "turret",
+      "part": "turret_t4",
       "x": 13,
       "y": 7
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 7.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 14.5,
       "y": 0.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 7.5,
       "y": 7.5
     },
     {
-      "part": "point_defense",
+      "part": "pd_heavy",
       "x": 14.5,
       "y": 7.5
     },
@@ -99,37 +99,37 @@
       "y": 1.5
     },
     {
-      "part": "plasma_t4",
+      "part": "cannon",
       "x": 18,
       "y": 6.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 6,
       "y": 0.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 16,
       "y": 0.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 6,
       "y": 7.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 16,
       "y": 7.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 7,
       "y": 1.5
     },
     {
-      "part": "armor_plate_wide",
+      "part": "armor_wide_t4",
       "x": 15,
       "y": 1.5
     },

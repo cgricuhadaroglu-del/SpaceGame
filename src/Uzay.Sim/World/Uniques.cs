@@ -48,6 +48,12 @@ public static class Uniques
         new("mirror_world", new[] { new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "mirror_shield", Research: 40),
         new("graviton_wreck", new[] { new UniqueStep("scan", 6), new UniqueStep("fight", Guards: Capital, Count: 3) }, Part: "graviton_cannon", MinDanger: 2),
         new("phantom_signal", new[] { new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("scan", 8) }, Part: "phase_cloak", Title: "ghost_hunter"),
+        // 18. tur (görev 398-402): beş yeni olay → 25
+        new("derelict_dock", new[] { new UniqueStep("scan", 8), new UniqueStep("deliver", Good: "machinery", Amount: 6) }, Part: "nanite_beam", Research: 30),
+        new("singing_reef", new[] { new UniqueStep("scan", 6), new UniqueStep("travel"), new UniqueStep("fight", Guards: Pirates, Count: 5) }, Part: "reef_turret", MinDanger: 1),
+        new("colony_ark", new[] { new UniqueStep("scan", 6), new UniqueStep("deliver", Good: "food", Amount: 12), new UniqueStep("travel") }, Part: "ark_reactor", Credits: 3000, Title: "ark_keeper"),
+        new("twin_pulsar", new[] { new UniqueStep("scan", 10), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "pulsar_lance", Research: 50),
+        new("corsair_king", new[] { new UniqueStep("fight", Guards: Pirates, Count: 7), new UniqueStep("scan", 5) }, Part: "corsair_engine", Credits: 5000, Title: "king_breaker", MinDanger: 2),
     };
 
     public static UniqueDef Def(string id) => Defs.First(d => d.Id == id);

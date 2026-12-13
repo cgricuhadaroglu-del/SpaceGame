@@ -20,7 +20,14 @@ public static class Upgrades
         new[] { "missile_rack", "missile_t3" },
         new[] { "turret_heavy", "turret_plasma", "turret_nova" },
         new[] { "reactor_large", "reactor_fusion" },
-        new[] { "shield_generator", "shield_t4" },
+        new[] { "shield_generator", "shield_t2", "shield_t4" },
+        // 17. tur (görev 377-381, 421-423): taret, hafif taret, nokta savunma, şarapnel, geniş zırh, motor
+        new[] { "turret", "turret_t4" },
+        new[] { "turret_light", "turret_light_t3" },
+        new[] { "point_defense", "pd_heavy" },
+        new[] { "flak_cannon", "flak_t3" },
+        new[] { "armor_plate_wide", "armor_wide_t4" },
+        new[] { "engine_medium", "engine_medium_t3" },
         new[] { "armor_plate", "armor_reactive", "armor_nanite" },
     };
 
@@ -191,6 +198,9 @@ public static class Abilities
                 case "evasive": s.EvadeBonus = EvadeBonus; break;
             }
     }
+
+    /// <summary>Doktrin ve yetenek birlikte: Round7.Apply çağırır.</summary>
+    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); }
 }
 
 /// <summary>
@@ -202,7 +212,7 @@ public static class Round13
     public const float ThreatPerEra = 0.1f, ToughPerEra = 0.15f, EliteBase = 0.08f, ElitePerEra = 0.04f;
     public const float EliteDamage = 1.25f, EliteTough = 1.4f;
     public const float RearBonus = 1.15f, RailArmor = 1.3f, BurnShare = 0.15f, BurnTime = 3f, NovaArc = 0.35f, NovaRange = 24f;
-    public const float SuppressDecay = 0.25f, SuppressSlow = 0.3f;
+    public const float SuppressDecay = 0.25f, SuppressSlow = 0.3f, PatrolPerEra = 0.12f;
 
     /// <summary>Korsan tehdit düzeyi: oyuncunun çağı (görev 280, 311-312). Çağ 1 = 0.</summary>
     public static int ThreatLevel(Simulation sim) => Research.Era(sim) - 1;
@@ -212,8 +222,15 @@ public static class Round13
     {
         if (s.Scaled) return;
         s.Scaled = true;
-        if (s.Faction != 1 || s.TowerOf is not null) return;
+        if (s.TowerOf is not null) return;
         int lvl = ThreatLevel(sim);
+        if (s.Faction == 0 && s.Ai == AiKind.Patrol) // cumhuriyet devriyesi de çağla güçlenir (görev 391)
+        {
+            s.Threat = 1f + PatrolPerEra * lvl;
+            s.Toughness = 1f + PatrolPerEra * lvl;
+            return;
+        }
+        if (s.Faction != 1) return;
         s.Threat = 1f + ThreatPerEra * lvl;
         s.Toughness = 1f + ToughPerEra * lvl;
         if (s.Ai is AiKind.Pirate or AiKind.Patrol && sim.CurrentSystem.Danger >= 1)
@@ -241,6 +258,7 @@ public static class Round13
         }
         // ray topu zırh deler (görev 296)
         k *= Round15.HitFactor(sim, p, ship);
+        k *= Round17.DroneFactor(sim, p, ship);
         if (p.Rail && part >= 0 && part < ship.Design.Parts.Count && ship.Design.Parts[part].Def.Category == PartCategory.Armor) k *= RailArmor;
         return k;
     }
@@ -316,6 +334,7 @@ public static class Round13
         }
         Abilities.Step(sim, dt);
         Round15.Step(sim, dt);
+        Round17.Step(sim, dt);
         sim.Mech.Tick13 += dt;
         if (sim.Mech.Tick13 < 0.5f) return;
         float tick = sim.Mech.Tick13;

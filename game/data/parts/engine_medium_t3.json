@@ -1,0 +1,14 @@
+{
+  "id": "engine_medium_t3",
+  "category": "engine",
+  "tier": 3,
+  "sprite": "engine_medium",
+  "width": 2,
+  "height": 2,
+  "mass": 4.2,
+  "hp": 60,
+  "powerDraw": 6,
+  "thrust": 430,
+  "maneuverThrust": 13,
+  "price": 1500
+}

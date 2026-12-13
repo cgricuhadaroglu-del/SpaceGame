@@ -1,0 +1,15 @@
+{
+  "id": "corsair_engine",
+  "category": "engine",
+  "tier": 5,
+  "unique": true,
+  "sprite": "engine_medium",
+  "width": 2,
+  "height": 2,
+  "mass": 2.5,
+  "hp": 90,
+  "powerDraw": 3,
+  "thrust": 640,
+  "maneuverThrust": 24,
+  "price": 8000
+}

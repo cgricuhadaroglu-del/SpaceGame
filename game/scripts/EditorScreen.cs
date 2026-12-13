@@ -175,6 +175,34 @@ public partial class EditorScreen : Node2D
             string.Join(", ", added.Select(id => Tr("PART_" + id.ToUpperInvariant()))));
     }
 
+    /// <summary>Gücü dengele (görev 404): reaktörleri zincirde yükselt, yetmezse boş yere reaktör ekle.</summary>
+    private void BalancePower()
+    {
+        CancelGhost();
+        if (_build.Design is not { } d0 || d0.Stats.PowerBalance >= 0) { _status.Text = Tr("EDITOR_POWER_OK"); return; }
+        var sim = Session.Sim ?? new Uzay.Sim.Simulation(_data.Flight, _data.Combat);
+        if (Session.Sim is null) sim.Mech.ResearchAll = true;
+        Remember();
+        int up = 0;
+        for (int i = 0; i < _parts.Count; i++)
+        {
+            if (!_data.Catalog.Parts.TryGetValue(_parts[i].Part, out var def) || def.Category != PartCategory.Reactor) continue;
+            var cur = def;
+            while (Uzay.Sim.World.Upgrades.Next(sim, _data.Catalog, cur) is { } next && next.PowerOutput > cur.PowerOutput && Available(next.Id) > 0) cur = next;
+            if (cur != def) { _parts[i] = _parts[i] with { Part = cur.Id }; up++; }
+        }
+        Rebuild();
+        var added = new List<string>();
+        if (_build.Design is { } d1 && d1.Stats.PowerBalance < 0)
+        {
+            var (parts, add) = DesignTools.Complete(CurrentBlueprint(), _data.Catalog, _data.Build, id => Available(id) > 0);
+            if (add.Count > 0) { _parts.Clear(); _parts.AddRange(parts); added = add; Rebuild(); }
+        }
+        bool ok = _build.Design is { } d2 && d2.Stats.PowerBalance >= 0;
+        _status.Text = string.Format(Tr(ok ? "EDITOR_POWER_BALANCED" : "EDITOR_POWER_STILL_SHORT"), up, added.Count);
+        AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
+    }
+
     // ------------------------------------------------------------------ rehber (görev 160)
 
     private void ShowGuide(bool show)
@@ -788,6 +816,7 @@ public partial class EditorScreen : Node2D
         rbox.AddChild(toggles);
         var helpers = new HBoxContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
+        helpers.AddChild(Button(Tr("EDITOR_BALANCE_POWER"), BalancePower, Tr("EDITOR_BALANCE_POWER_TIP")));
         helpers.AddChild(Button("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_TEST_FIGHT"), TestFight, Tr("EDITOR_TEST_FIGHT_TIP")));
         rbox.AddChild(helpers);
@@ -1006,6 +1035,15 @@ public partial class EditorScreen : Node2D
             $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}   {Tr("EDITOR_DPS")}: {s.Dps:0.#}\n" +
             $"{Tr("STAT_CARGO")}: {s.Cargo:0}   {Tr("STAT_HP")}: {s.Hp:0}";
         if (s.PowerBalance < 0) _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_POWER_SHORT"), -s.PowerBalance, 100f * s.PowerOutput / Mathf.Max(0.01f, s.PowerDraw)); // güç açığı açıklaması (görev 332)
+        // sabit/taret özeti (görev 403): kaç sabit, kaç taret ve her birinin ham DPS'i
+        if (_build.Design is { } wd && wd.Parts.Any(p => p.Def.IsGun))
+        {
+            var guns = wd.Parts.Where(p => p.Def.IsGun).ToList();
+            float Dps(IEnumerable<Uzay.Sim.Ships.PlacedPart> l) => l.Sum(p => p.Def.Damage * p.Def.FireRate * Mathf.Max(1, p.Def.Pellets));
+            var fixedG = guns.Where(p => p.Def.Category != PartCategory.Turret).ToList();
+            var turrets = guns.Where(p => p.Def.Category == PartCategory.Turret).ToList();
+            _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_GUN_SUMMARY"), fixedG.Count, Dps(fixedG), turrets.Count, Dps(turrets));
+        }
         // maliyet dökümü (görev 268): gövde + kategoriye göre parçalar, en yüksek kademe
         if (_build.Design is { } bd)
         {

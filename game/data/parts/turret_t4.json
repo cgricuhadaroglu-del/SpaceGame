@@ -1,0 +1,21 @@
+{
+  "id": "turret_t4",
+  "category": "turret",
+  "tier": 4,
+  "sprite": "turret",
+  "width": 2,
+  "height": 2,
+  "mass": 3.4,
+  "hp": 45,
+  "powerDraw": 5,
+  "tags": [
+    "energy"
+  ],
+  "damage": 14,
+  "fireRate": 3,
+  "projectileSpeed": 60,
+  "range": 44,
+  "damageType": "energy",
+  "turnRate": 4.0,
+  "price": 3200
+}

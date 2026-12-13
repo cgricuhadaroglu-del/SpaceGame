@@ -143,11 +143,14 @@ public static class Systems8
         {
             if (o == s || o.Destroyed || o.Faction != s.Faction || o.Ai is AiKind.Drone or AiKind.Trader) continue;
             if (Vector2.Distance(o.Position, s.Position) > def.Range + o.Design.Radius) continue;
+            // görev 389: kalkan açığı da sayılır (yarım ağırlıkla)
             float f = o.HullHp / MathF.Max(1, o.HullMax);
+            if (o.ShieldMax > 0) f = MathF.Min(f, 0.5f + 0.5f * o.Shield / o.ShieldMax);
             if (f < bestF) { bestF = f; best = o; }
         }
         if (best is null) return;
         best.HullHp = MathF.Min(best.HullMax, best.HullHp + def.RepairRate * dt);
+        Round17.BeamShield(best, def.RepairRate * 0.5f, dt);
         sim.Beams.Add((s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle), best.Position, 2));
         Career.Add(sim, "repair_beam", def.RepairRate * dt);
     }

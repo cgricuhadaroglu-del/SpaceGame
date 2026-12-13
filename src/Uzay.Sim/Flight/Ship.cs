@@ -233,6 +233,8 @@ public sealed class Ship
     /// <summary>Korsan akın filosu kimliği (görev 132); 0 akın değil.</summary>
     public int Band { get; set; }
     public bool Leader { get; set; }
+    /// <summary>Seçkin takviye çağrısını kullandı (görev 390).</summary>
+    public bool Called { get; set; }
     /// <summary>Morali kırıldı, kaçıyor (görev 133).</summary>
     public bool Routed { get; set; }
 

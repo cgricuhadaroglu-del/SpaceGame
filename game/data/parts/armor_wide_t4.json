@@ -1,0 +1,12 @@
+{
+  "id": "armor_wide_t4",
+  "category": "armor",
+  "tier": 4,
+  "sprite": "armor_plate_wide",
+  "width": 2,
+  "height": 1,
+  "mass": 2.6,
+  "hp": 190,
+  "explosiveResist": 0.75,
+  "price": 1100
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pulsar_lance",
+  "category": "weapon",
+  "tier": 5,
+  "unique": true,
+  "sprite": "laser",
+  "width": 3,
+  "height": 1,
+  "mass": 2.5,
+  "hp": 40,
+  "powerDraw": 9,
+  "tags": [
+    "energy",
+    "beam"
+  ],
+  "damage": 34,
+  "fireRate": 3,
+  "projectileSpeed": 150,
+  "range": 64,
+  "damageType": "energy",
+  "price": 9500
+}

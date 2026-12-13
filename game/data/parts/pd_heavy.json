@@ -1,0 +1,22 @@
+{
+  "id": "pd_heavy",
+  "category": "turret",
+  "tier": 3,
+  "sprite": "point_defense",
+  "width": 1,
+  "height": 1,
+  "mass": 1.2,
+  "hp": 18,
+  "powerDraw": 3,
+  "tags": [
+    "pd",
+    "energy"
+  ],
+  "damage": 0,
+  "fireRate": 4,
+  "projectileSpeed": 0,
+  "range": 38,
+  "damageType": "energy",
+  "turnRate": 10.0,
+  "price": 1500
+}

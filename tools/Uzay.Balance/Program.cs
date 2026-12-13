@@ -51,7 +51,7 @@ public static class Program
 
         if (args.Length > 0 && args[0] == "--mk-designs") // görev 347-350: üst kademe hazır tasarımlar (yükseltme zincirinden, güç güvenli)
         {
-            foreach (var (baseId, era) in new[] { ("heavy_frigate", 3), ("strike_destroyer", 3), ("heavy_cruiser", 4), ("battleship", 5) })
+            foreach (var (baseId, era) in new[] { ("heavy_frigate", 3), ("strike_destroyer", 3), ("heavy_cruiser", 4), ("battleship", 5), ("interceptor", 3), ("fleet_carrier", 4) })
             {
                 var sim = new Simulation(flight, combat);
                 foreach (var t in Research.Techs.Where(t => t.Era <= era)) sim.Mech.Techs.Add(t.Id);
@@ -251,6 +251,29 @@ public static class Program
             sb.AppendLine(string.Format(Inv, "- T{0}: {1} silah, ortalama ham DPS {2:0.0}, ortalama fiyat {3:0} ¢", g.Key, g.Count(), g.Average(x => x.Damage * x.FireRate * Math.Max(1, x.Pellets)), g.Average(x => x.Price)));
         sb.AppendLine();
         sb.AppendLine("Çağ ölçeği: korsan hasarı çağ başına +%10, dayanıklılığı +%15; seçkin korsan ayrıca ×1,25 hasar, ×1,4 dayanıklılık (Round13).");
+        sb.AppendLine();
+
+        // 9) taret mi sabit mi (görev 421): hücre başına DPS ve güç başına DPS, kademe kademe
+        sb.AppendLine("## 9. Taret ve sabit silah karşılaştırması (görev 421)");
+        sb.AppendLine();
+        sb.AppendLine("Sabit silah gemiyle döner (±12°, t_gimbal ile ±20°); taret kendi döner (t_servos ile %50 hızlı). Hücre başına DPS yerleşim verimini, güç başına DPS reaktör yükünü gösterir. Benzersizler hariç.");
+        sb.AppendLine();
+        sb.AppendLine("| Kademe | Sabit: sayı | Sabit DPS/hücre | Sabit DPS/güç | Taret: sayı | Taret DPS/hücre | Taret DPS/güç | Taret/Sabit (hücre) |");
+        sb.AppendLine("|---:|---:|---:|---:|---:|---:|---:|---:|");
+        static float Dps(PartDef x) => x.Damage * x.FireRate * Math.Max(1, x.Pellets);
+        foreach (int tier in Enumerable.Range(1, 5))
+        {
+            var guns = cat.Parts.Values.Where(x => x.IsGun && x.Damage > 0 && !x.Unique && x.Tier == tier).ToList();
+            var fx = guns.Where(x => x.Category != PartCategory.Turret).ToList();
+            var tu = guns.Where(x => x.Category == PartCategory.Turret).ToList();
+            float Cell(List<PartDef> l) => l.Count == 0 ? 0 : l.Average(x => Dps(x) / Math.Max(1, x.Width * x.Height));
+            float Pow(List<PartDef> l) => l.Count == 0 ? 0 : l.Average(x => Dps(x) / Math.Max(1f, x.PowerDraw));
+            float fc = Cell(fx), tc = Cell(tu);
+            sb.AppendLine(string.Format(Inv, "| T{0} | {1} | {2:0.0} | {3:0.0} | {4} | {5:0.0} | {6:0.0} | {7} |", tier, fx.Count, fc, Pow(fx), tu.Count, tc, Pow(tu),
+                fc > 0 && tc > 0 ? (tc / fc).ToString("0.00", Inv) : "-"));
+        }
+        sb.AppendLine();
+        sb.AppendLine("Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun karşılığı her yöne ateş edebilmesidir.");
         sb.AppendLine();
 
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);

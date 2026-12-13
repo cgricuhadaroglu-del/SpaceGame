@@ -4,12 +4,12 @@
   "hull": "hull_frigate",
   "parts": [
     {
-      "part": "engine_medium",
+      "part": "engine_medium_t3",
       "x": 2,
       "y": 2
     },
     {
-      "part": "engine_medium",
+      "part": "engine_medium_t3",
       "x": 2,
       "y": 4
     },
@@ -24,7 +24,7 @@
       "y": 4
     },
     {
-      "part": "shield_generator",
+      "part": "shield_t2",
       "x": 6,
       "y": 2
     },

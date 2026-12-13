@@ -327,6 +327,18 @@ public partial class Main : Node2D
             Uzay.Sim.World.Warbands.Launch(_sim, 10);
             _sim.Mech.PatrolTimer = -1;
         }
+        if (OS.GetCmdlineUserArgs().Contains("--armada-demo") && Player is { } adp) // bulutta görsel kontrol: korsan armadası (17-18. tur)
+        {
+            adp.Teleport(adp.Position + new NVec(0, -200), 0); adp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var id in new[] { "battleship_mk2", "heavy_cruiser_mk2", "fleet_carrier_mk2", "interceptor_mk2", "interceptor_mk2", "heavy_frigate_mk2" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md) Uzay.Sim.World.Fleet.Add(_sim, md, adp.Position, adp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, adp.Position, 0);
+            _sim.Mech.Doctrine = 1; _sim.Mech.DroneBomber = true; _sim.Mech.FocusFire = true;
+            _sim.Mech.Armada = new Uzay.Sim.World.ArmadaState(_sim.CurrentSystem.Id, 600, 4);
+            Uzay.Sim.World.Round17.OnEnter(_sim);
+            _sim.Mech.PatrolTimer = -1; _holdStill = true;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--signal-demo") && Player is { } sgp) // bulutta görsel kontrol: sinyaller (görev 107)
         {
             var sg = Uzay.Sim.World.Signals.Of(_sim, _sim.CurrentSystem).FirstOrDefault();
@@ -619,7 +631,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.26";
+    public const string Version = "0.28";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -955,6 +967,7 @@ public partial class Main : Node2D
         Round11Toasts();
         Round12Toasts();
         Round13Toasts();
+        Round17Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1522,7 +1535,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

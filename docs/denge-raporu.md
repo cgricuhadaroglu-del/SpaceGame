@@ -1,6 +1,6 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 13:16). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 15:21). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
@@ -8,18 +8,20 @@
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | ash_shade | scout | 2610 | 280 | 0 | 30.0 | 24.4 | 14.6 | 10 | +4 | 5 |
 | battleship | battleship | 83800 | 5292 | 240 | 490.6 | 10.2 | 6.1 | 25 | +33 | 44 |
-| battleship_mk2 | battleship | 149320 | 5918 | 600 | 753.8 | 10.1 | 6.0 | 25 | +109 | 44 |
+| battleship_mk2 | battleship | 191900 | 7222 | 600 | 1039.8 | 10.0 | 6.0 | 25 | +77 | 44 |
 | bulk_freighter | freighter | 7550 | 860 | 60 | 16.0 | 15.2 | 9.1 | 110 | +9 | 7 |
 | deep_miner | miner | 7340 | 817 | 60 | 30.0 | 16.8 | 10.1 | 50 | +3 | 10 |
 | defense_tower | tower | 2750 | 535 | 60 | 32.0 | 4.5 | 2.7 | 0 | +2 | 6 |
 | drone_fighter | drone | 1400 | 112 | 0 | 30.0 | 25.0 | 15.0 | 0 | +7 | 4 |
 | fleet_carrier | carrier | 43300 | 2729 | 120 | 32.0 | 15.0 | 9.0 | 70 | +7 | 16 |
+| fleet_carrier_mk2 | carrier | 55300 | 3440 | 120 | 32.0 | 16.0 | 9.6 | 70 | +1 | 16 |
 | heavy_cruiser | cruiser | 32120 | 2542 | 120 | 191.5 | 14.2 | 8.5 | 15 | +20 | 20 |
-| heavy_cruiser_mk2 | cruiser | 52250 | 2760 | 300 | 335.1 | 14.0 | 8.4 | 15 | 0 | 20 |
+| heavy_cruiser_mk2 | cruiser | 57400 | 3440 | 210 | 295.5 | 14.1 | 8.5 | 15 | +1 | 20 |
 | heavy_frigate | frigate | 9870 | 946 | 60 | 106.6 | 15.5 | 9.3 | 6 | +1 | 11 |
-| heavy_frigate_mk2 | frigate | 13790 | 906 | 60 | 98.4 | 14.9 | 9.0 | 6 | +1 | 11 |
+| heavy_frigate_mk2 | frigate | 16490 | 951 | 95 | 98.4 | 20.6 | 12.4 | 6 | 0 | 11 |
 | heavy_hauler | hauler | 6050 | 740 | 60 | 60.0 | 13.7 | 8.2 | 40 | +12 | 8 |
 | interceptor | interceptor | 2400 | 194 | 0 | 45.0 | 17.0 | 10.2 | 2 | +6 | 5 |
+| interceptor_mk2 | interceptor | 5090 | 199 | 0 | 94.0 | 16.2 | 9.7 | 2 | +3 | 5 |
 | light_scout | scout | 2830 | 255 | 0 | 30.0 | 23.8 | 14.3 | 10 | +1 | 6 |
 | mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
 | patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
@@ -28,7 +30,7 @@
 | pirate_raider | scout | 2260 | 265 | 0 | 30.0 | 12.8 | 7.7 | 10 | +9 | 4 |
 | pirate_sniper | scout | 2450 | 223 | 0 | 15.3 | 13.5 | 8.1 | 10 | +9 | 4 |
 | strike_destroyer | destroyer | 11240 | 991 | 60 | 136.6 | 14.5 | 8.7 | 6 | 0 | 13 |
-| strike_destroyer_mk2 | destroyer | 15100 | 959 | 60 | 128.4 | 14.0 | 8.4 | 6 | 0 | 13 |
+| strike_destroyer_mk2 | destroyer | 16000 | 974 | 60 | 128.4 | 16.7 | 10.0 | 6 | 0 | 13 |
 
 ## 2. Korsana karşı düello
 
@@ -44,12 +46,14 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 | defense_tower | K10 Y0 B0 (10 sn) | K3 Y5 B2 (29 sn) †44 sn | K0 Y10 B0 †23 sn |
 | drone_fighter | K0 Y0 B10 | K0 Y8 B2 †9 sn | K0 Y8 B2 †8 sn |
 | fleet_carrier | K10 Y0 B0 (12 sn) | K10 Y0 B0 (24 sn) | K10 Y0 B0 (35 sn) |
+| fleet_carrier_mk2 | K10 Y0 B0 (12 sn) | K10 Y0 B0 (24 sn) | K10 Y0 B0 (34 sn) |
 | heavy_cruiser | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (11 sn) |
 | heavy_cruiser_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (8 sn) |
 | heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (13 sn) |
-| heavy_frigate_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (9 sn) |
+| heavy_frigate_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (10 sn) |
 | heavy_hauler | K10 Y0 B0 (7 sn) | K10 Y0 B0 (18 sn) | K3 Y3 B4 (25 sn) †23 sn |
 | interceptor | K10 Y0 B0 (8 sn) | K5 Y3 B2 (19 sn) †12 sn | K0 Y9 B1 †11 sn |
+| interceptor_mk2 | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K5 Y2 B3 (12 sn) †12 sn |
 | light_scout | K10 Y0 B0 (10 sn) | K0 Y8 B2 †12 sn | K0 Y9 B1 †10 sn |
 | mining_barge | K0 Y0 B10 | K0 Y10 B0 †27 sn | K0 Y10 B0 †19 sn |
 | patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (13 sn) | K10 Y0 B0 (20 sn) |
@@ -114,11 +118,11 @@ Her filo karışık korsan akınına (akıncı + kaba + nişancı, sırayla) kar
 | 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 33 sn | 2400 ¢ |
 | 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 71 sn | 5400 ¢ |
 | taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 31 sn | 0 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 3/4 | 78 sn | 0 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 0/4 | 180 sn | 20240 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 4/4 | 44 sn | 2400 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 1/4 | 166 sn | 14620 ¢ |
 | zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 8 | 4/4 | 16 sn | 1200 ¢ |
 | zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 14 | 4/4 | 30 sn | 3000 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 4/4 | 43 sn | 15000 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 4/4 | 58 sn | 12600 ¢ |
 
 ## 8. Çağ ölçeği (görev 362)
 
@@ -127,14 +131,14 @@ Korsanlar oyuncunun çağıyla güçlenir. Aynı akın (14 korsan) farklı çağ
 | Filo | Çağ | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|---:|
 | 2 ağır kruvazör + 4 önleyici | 1 | 4/4 | 33 sn | 2400 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 44 sn | 2400 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 49 sn | 3600 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 17 sn | 0 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 23 sn | 1200 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 28 sn | 1200 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 4/4 | 26 sn | 10343 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 4/4 | 23 sn | 13790 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 1/4 | 143 sn | 17565 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 47 sn | 1800 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 62 sn | 3600 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 24 sn | 0 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 33 sn | 4200 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 33 sn | 600 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 4/4 | 26 sn | 4000 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 4/4 | 31 sn | 16368 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 0/4 | 180 sn | 40613 ¢ |
 
 ## 7. Silah kademeleri (görev 278)
 
@@ -149,6 +153,7 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | laser_t2 | T2 | Energy | 2×1 sabit | 1000 | 48.0 | 72.0 | 28.8 | 4 | 48.0 |
 | missile_rack | T2 | Explosive | 2×1 sabit | 620 | 15.3 | 9.2 | 21.4 | 1 | 24.7 |
 | cannon_t3 | T3 | Kinetic | 2×1 sabit | 2200 | 60.0 | 30.0 | 60.0 | 3 | 27.3 |
+| flak_t3 | T3 | Kinetic | 2×1 sabit | 1300 | 63.0 | 31.5 | 63.0 | 1 | 48.5 |
 | ion_cannon | T3 | Energy | 2×1 sabit | 700 | 11.2 | 16.8 | 6.7 | 3 | 16.0 |
 | laser_t3 | T3 | Energy | 2×1 sabit | 2300 | 66.0 | 99.0 | 39.6 | 6 | 28.7 |
 | missile_t3 | T3 | Explosive | 2×1 sabit | 2400 | 44.8 | 26.9 | 62.7 | 1 | 18.7 |
@@ -156,23 +161,41 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | plasma_t4 | T4 | Energy | 2×1 sabit | 4200 | 96.0 | 144.0 | 57.6 | 7 | 22.9 |
 | graviton_cannon (benzersiz) | T5 | Kinetic | 2×1 sabit | 9500 | 117.0 | 58.5 | 117.0 | 4 | 12.3 |
 | leviathan_maw (benzersiz) | T5 | Energy | 2×1 sabit | 8000 | 124.8 | 187.2 | 74.9 | 6 | 15.6 |
+| pulsar_lance (benzersiz) | T5 | Energy | 3×1 sabit | 9500 | 102.0 | 153.0 | 61.2 | 9 | 10.7 |
 | void_lance | T5 | Energy | 2×1 sabit | 7500 | 115.2 | 172.8 | 69.1 | 4 | 15.4 |
 | warden_lance (benzersiz) | T5 | Energy | 2×1 sabit | 9000 | 128.0 | 192.0 | 76.8 | 5 | 14.2 |
 | turret_light | T1 | Kinetic | 1×1 taret | 320 | 15.0 | 7.5 | 15.0 | 1 | 46.9 |
 | turret | T2 | Kinetic | 2×2 taret | 550 | 16.0 | 8.0 | 16.0 | 2 | 29.1 |
 | turret_heavy | T3 | Kinetic | 3×3 taret | 1400 | 25.2 | 12.6 | 25.2 | 4 | 18.0 |
+| turret_light_t3 | T3 | Kinetic | 1×1 taret | 1100 | 28.0 | 14.0 | 28.0 | 1 | 25.5 |
 | hoard_cannon (benzersiz) | T4 | Kinetic | 2×2 taret | 6000 | 72.0 | 36.0 | 72.0 | 3 | 12.0 |
+| reef_turret (benzersiz) | T4 | Kinetic | 2×2 taret | 6500 | 70.0 | 35.0 | 70.0 | 3 | 10.8 |
 | storm_turret (benzersiz) | T4 | Energy | 2×2 taret | 6500 | 61.6 | 92.4 | 37.0 | 5 | 9.5 |
 | turret_plasma | T4 | Energy | 3×3 taret | 5200 | 64.0 | 96.0 | 38.4 | 8 | 12.3 |
+| turret_t4 | T4 | Energy | 2×2 taret | 3200 | 42.0 | 63.0 | 25.2 | 5 | 13.1 |
 | turret_nova | T5 | Energy | 3×3 taret | 9000 | 91.0 | 136.5 | 54.6 | 12 | 10.1 |
 
 Kademe ortalamaları (benzersizler hariç):
 
 - T1: 3 silah, ortalama ham DPS 25.0, ortalama fiyat 373 ¢
 - T2: 5 silah, ortalama ham DPS 30.1, ortalama fiyat 698 ¢
-- T3: 6 silah, ortalama ham DPS 37.4, ortalama fiyat 1750 ¢
-- T4: 2 silah, ortalama ham DPS 80.0, ortalama fiyat 4700 ¢
+- T3: 8 silah, ortalama ham DPS 39.4, ortalama fiyat 1613 ¢
+- T4: 3 silah, ortalama ham DPS 67.3, ortalama fiyat 4200 ¢
 - T5: 2 silah, ortalama ham DPS 103.1, ortalama fiyat 8250 ¢
 
 Çağ ölçeği: korsan hasarı çağ başına +%10, dayanıklılığı +%15; seçkin korsan ayrıca ×1,25 hasar, ×1,4 dayanıklılık (Round13).
+
+## 9. Taret ve sabit silah karşılaştırması (görev 421)
+
+Sabit silah gemiyle döner (±12°, t_gimbal ile ±20°); taret kendi döner (t_servos ile %50 hızlı). Hücre başına DPS yerleşim verimini, güç başına DPS reaktör yükünü gösterir. Benzersizler hariç.
+
+| Kademe | Sabit: sayı | Sabit DPS/hücre | Sabit DPS/güç | Taret: sayı | Taret DPS/hücre | Taret DPS/güç | Taret/Sabit (hücre) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1 | 2 | 15.0 | 20.0 | 1 | 15.0 | 15.0 | 1.00 |
+| T2 | 4 | 16.8 | 24.6 | 1 | 4.0 | 8.0 | 0.24 |
+| T3 | 6 | 21.4 | 26.6 | 2 | 15.4 | 17.2 | 0.72 |
+| T4 | 1 | 48.0 | 13.7 | 2 | 8.8 | 8.2 | 0.18 |
+| T5 | 1 | 57.6 | 28.8 | 1 | 10.1 | 7.6 | 0.18 |
+
+Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun karşılığı her yöne ateş edebilmesidir.
 

@@ -1,0 +1,18 @@
+{
+  "id": "nanite_beam",
+  "category": "utility",
+  "tier": 4,
+  "unique": true,
+  "sprite": "repair_beam",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 30,
+  "powerDraw": 4,
+  "tags": [
+    "repair"
+  ],
+  "range": 60,
+  "repairRate": 12,
+  "price": 7000
+}

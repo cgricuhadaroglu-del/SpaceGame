@@ -79,9 +79,25 @@ public static class FleetUi
         tac.AddChild(Tip(Btn(string.Format(T("FLEET_SORT"), T(SortKeys[SortMode])), () => { SortMode = (SortMode + 1) % SortKeys.Length; changed(); }), "FLEET_SORT_TIP"));
         if (members.Any(s => s.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar)))
             tac.AddChild(Tip(Btn(T(sim.Mech.DronesRecalled ? "FLEET_DRONES_RECALLED" : "FLEET_DRONES_OUT"), () => { GroupTools.ToggleDrones(sim); changed(); }), "FLEET_DRONES_TIP"));
+        // 17. tur: doktrin (yalnız limanda değişir) ve dron kipi
+        var doc = Tip(Btn(string.Format(T("FLEET_DOCTRINE"), T(Round17.DoctrineKeys[sim.Mech.Doctrine])), () =>
+        {
+            Round17.SetDoctrine(sim, (sim.Mech.Doctrine + 1) % Round17.DoctrineKeys.Length);
+            changed();
+        }), "FLEET_DOCTRINE_TIP");
+        if (sim.PlayerShip is not { } dp || sim.DockedStation(dp) is null) { doc.Disabled = true; doc.TooltipText += "\n" + T("WHY_DOCTRINE_DOCK"); }
+        tac.AddChild(doc);
+        if (members.Any(s => s.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar)) || sim.PlayerShip?.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar) == true)
+            tac.AddChild(Tip(Btn(T(sim.Mech.DroneBomber ? "FLEET_DRONE_BOMBER" : "FLEET_DRONE_FIGHTER"), () => { sim.Mech.DroneBomber = !sim.Mech.DroneBomber; changed(); }), "FLEET_DRONE_MODE_TIP"));
         tac.AddChild(Tip(Btn(T("FLEET_RANK"), () => { Round12.RankSlots(sim); changed(); }), "FLEET_RANK_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoRetreat ? "FLEET_AUTORETREAT_ON" : "FLEET_AUTORETREAT_OFF"), () => { sim.Mech.AutoRetreat = !sim.Mech.AutoRetreat; changed(); }), "FLEET_AUTORETREAT_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoResupply ? "FLEET_AUTOAMMO_ON" : "FLEET_AUTOAMMO_OFF"), () => { sim.Mech.AutoResupply = !sim.Mech.AutoResupply; changed(); }), "FLEET_AUTOAMMO_TIP"));
+        // yükseltilebilir gemi ipucu (görev 405): tersanede tek tıkla yükseltme
+        if (Session.Data is { } gd)
+        {
+            int up = members.Count(s => Upgrades.For(sim, gd.Catalog, s.Design) is not null);
+            if (up > 0) tac.AddChild(new Label { Text = string.Format(T("FLEET_UPGRADABLE"), up), TooltipText = T("FLEET_UPGRADABLE_TIP"), MouseFilter = Control.MouseFilterEnum.Stop });
+        }
         if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });
         box.AddChild(tac);
 

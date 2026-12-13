@@ -1790,7 +1790,7 @@ ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
 ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
 ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
 ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
-ACH_ALL_LEGENDS_DESC,Finish all 20 unique events in one galaxy.,Bir galakside 20 benzersiz olayın hepsini tamamla.
+ACH_ALL_LEGENDS_DESC,Finish all 25 unique events in one galaxy.,Bir galakside 25 benzersiz olayın hepsini tamamla.
 ACH_NEW_ERA_NAME,New Era,Yeni Çağ
 ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
 ACH_FINAL_ERA_NAME,Final Era,Son Çağ
@@ -1987,3 +1987,93 @@ LOAD_TIP_59,The vanguard formation puts your fleet in front: the flagship takes 
 LOAD_TIP_60,"In the workshop, press U to upgrade the part under the mouse to the best researched tier.",Atölyede U tuşu fare altındaki parçayı araştırılmış en iyi kademeye yükseltir.
 LOAD_TIP_61,Mk II ships at the shipyard come with upper-tier weapons. They unlock with research.,Tersanedeki Mk II gemiler üst kademe silahlarla gelir. Araştırmayla açılır.
 HUD_RESEARCH_POINTS,research points {0:0} (F2),araştırma puanı {0:0} (F2)
+PART_TURRET_T4,Pulse turret,Darbe tareti
+PART_DESC_TURRET_T4,"Medium rotating energy turret (T4). Fast pulses, good against shields.","Orta boy döner enerji tareti (T4). Hızlı darbeler, kalkana etkili."
+PART_TURRET_LIGHT_T3,Light autoturret,Hafif otomatik taret
+PART_DESC_TURRET_LIGHT_T3,"Small rotating gun (T3). Quick to aim, chews through fighters.","Küçük döner top (T3). Çabuk nişan alır, avcıları dağıtır."
+PART_PD_HEAVY,Heavy point defense,Ağır nokta savunma
+PART_DESC_PD_HEAVY,"Shoots down missiles and drones at longer range, faster (T3).","Füze ve dronları daha uzaktan, daha hızlı düşürür (T3)."
+PART_FLAK_T3,Burst flak,Patlamalı şarapnel
+PART_DESC_FLAK_T3,"Fixed shotgun with more, heavier pellets (T3).",Daha çok ve ağır saçmalı sabit şarapnel topu (T3).
+PART_SHIELD_T2,Improved shield,Gelişmiş kalkan
+PART_DESC_SHIELD_T2,Shield generator with more capacity and faster recharge (T2).,Daha geniş ve daha hızlı dolan kalkan üreteci (T2).
+PART_ARMOR_WIDE_T4,Nanite wide plate,Nanit geniş plaka
+PART_DESC_ARMOR_WIDE_T4,Wide armor plate laced with nanites (T4).,Nanit katkılı geniş zırh plakası (T4).
+PART_ENGINE_MEDIUM_T3,Tuned engine,Ayarlı motor
+PART_DESC_ENGINE_MEDIUM_T3,Medium engine with a third more thrust (T3).,Üçte bir daha fazla itkili orta boy motor (T3).
+TECH_T_GIMBAL,Gimbal mounts,Yalpa yuvaları
+TECH_T_GIMBAL_DESC,fixed weapons on our ships can swing 20° instead of 12°,gemilerimizdeki sabit silahlar 12° yerine 20° yalpalayabilir
+TECH_T_SERVOS,Fast turret servos,Hızlı taret servoları
+TECH_T_SERVOS_DESC,our turrets turn 50% faster,taretlerimiz %50 daha hızlı döner
+DOCTRINE_NONE,Balanced,Dengeli
+DOCTRINE_ASSAULT,Assault,Saldırı
+DOCTRINE_DEFENSE,Defense,Savunma
+DOCTRINE_SWIFT,Swift,Çevik
+FLEET_DOCTRINE,Doctrine: {0},Doktrin: {0}
+FLEET_DOCTRINE_TIP,"Fleet doctrine for you and your fleet:\nAssault: damage +10%, shields -10%\nDefense: shields +20%, damage -5%\nSwift: dodge +8%, damage -5%","Sen ve filon için doktrin:\nSaldırı: hasar +%10, kalkan -%10\nSavunma: kalkan +%20, hasar -%5\nÇevik: sıyırma +%8, hasar -%5"
+WHY_DOCTRINE_DOCK,Doctrine can only be changed while docked.,Doktrin yalnız limandayken değişir.
+FLEET_DRONE_FIGHTER,Drones: fighter,Dronlar: avcı
+FLEET_DRONE_BOMBER,Drones: bomber,Dronlar: bombacı
+FLEET_DRONE_MODE_TIP,"Fighter: +20% against small ships.\nBomber: +60% against medium and larger ships, -40% against small ones.","Avcı: küçük gemilere +%20.\nBombacı: orta ve büyük gemilere +%60, küçüklere -%40."
+HUD_DOCTRINE,Doctrine: {0},Doktrin: {0}
+HUD_ARMADA,Pirate armada heading for {0}: {1}:{2:00},Korsan armadası {0} yolunda: {1}:{2:00}
+HUD_ARMADA_FIGHT,Armada battle: {0} ships left,Armada savaşı: {0} gemi kaldı
+MAP_ARMADA,ARMADA,ARMADA
+MAP_ARMADA_LINE,Pirate armada arrives in {0} min,Korsan armadası {0} dk içinde gelir
+TOAST_ARMADA_WARN,A pirate armada is heading for {0}. Get there before it strikes.,Bir korsan armadası {0} sistemine yürüyor. Vurmadan önce oraya yetiş.
+TOAST_ARMADA_ENGAGED,The armada is here at {0}. Break it!,Armada {0} sisteminde. Dağıt onu!
+TOAST_ARMADA_WON,"Armada broken. Reward {0:0} cr, +30 research, the republic is grateful.","Armada dağıtıldı. Ödül {0:0} kr, +30 araştırma, cumhuriyet minnettar."
+TOAST_ARMADA_RAIDED,The armada raided {0}. Its markets lost much of their stock.,Armada {0} sistemini yağmaladı. Pazarlar stoklarının çoğunu yitirdi.
+TOAST_MAP_MILESTONE,Mapped {0}% of the galaxy: +{1} research and credits,Galaksinin %{0} kadarı haritalandı: +{1} araştırma ve kredi
+TOAST_STAR_TYPE,First scan of a {0}: +{1} research,İlk kez {0} tarandı: +{1} araştırma
+TOAST_ELITE_CALL,The elite called {0} reinforcements!,Seçkin {0} takviye çağırdı!
+UNIQUE_DERELICT_DOCK,The Derelict Dock,Terk Edilmiş Rıhtım
+UNIQUE_DERELICT_DOCK_TEXT,"A repair dock still humming in the dark, its arms waiting for parts. Bring it machinery and it will build one last thing.","Karanlıkta hâlâ uğuldayan bir onarım rıhtımı; kolları parça bekliyor. Ona makine getir, son bir şey daha yapsın."
+UNIQUE_SINGING_REEF,The Singing Reef,Şarkı Söyleyen Resif
+UNIQUE_SINGING_REEF_TEXT,A field of hollow rocks that rings when ships pass. Pirates have built a gun nest inside it.,Gemiler geçtikçe çınlayan oyuk kayalar. Korsanlar içine bir top yuvası kurmuş.
+UNIQUE_COLONY_ARK,The Colony Ark,Koloni Gemisi
+UNIQUE_COLONY_ARK_TEXT,A sleeper ark that never reached its world. Feed the waking crew and guide them home.,"Dünyasına hiç varamamış bir uyku gemisi. Uyanan tayfayı besle, onları yurtlarına götür."
+UNIQUE_TWIN_PULSAR,The Twin Pulsar,İkiz Atarca
+UNIQUE_TWIN_PULSAR_TEXT,Two dead stars beating in step. Measure both beats from two systems apart and their rhythm becomes a weapon design.,"Aynı ritimde atan iki ölü yıldız. İki ayrı sistemden ikisini de ölç, ritimleri bir silah tasarımına dönüşür."
+UNIQUE_CORSAIR_KING,The Corsair King,Korsan Kral
+UNIQUE_CORSAIR_KING_TEXT,The pirate who claims every lane as his. Break his guard and take the engine from his flagship.,"Her yolu kendininki sayan korsan. Muhafızlarını dağıt, amiral gemisinin motorunu al."
+TITLE_ARK_KEEPER,Ark Keeper,Gemi Bekçisi
+TITLE_KING_BREAKER,King Breaker,Kral Kıran
+PART_NANITE_BEAM,Nanite Beam (unique),Nanit Işını (benzersiz)
+PART_DESC_NANITE_BEAM,Long-range repair beam that also refills shields.,Uzun menzilli onarım ışını; kalkanları da doldurur.
+PART_REEF_TURRET,Reef Turret (unique),Resif Tareti (benzersiz)
+PART_DESC_REEF_TURRET,Fast flak turret that shreds drones and missiles.,Dronları ve füzeleri parçalayan hızlı şarapnel tareti.
+PART_ARK_REACTOR,Ark Reactor (unique),Gemi Reaktörü (benzersiz)
+PART_DESC_ARK_REACTOR,Small reactor with the output of a large one.,Büyük reaktör gücünde küçük reaktör.
+PART_PULSAR_LANCE,Pulsar Lance (unique),Atarca Mızrağı (benzersiz)
+PART_DESC_PULSAR_LANCE,Fixed long-range beam weapon with a steady beat.,"Sabit, uzun menzilli, düzenli atışlı ışın silahı."
+PART_CORSAIR_ENGINE,Corsair Engine (unique),Korsan Motoru (benzersiz)
+PART_DESC_CORSAIR_ENGINE,"The fastest engine in the lanes, light on power.",Yollardaki en hızlı motor; az güç çeker.
+SHIP_INTERCEPTOR_MK2,Interceptor Mk II,Önleyici avcı Mk II
+SHIP_FLEET_CARRIER_MK2,Fleet carrier Mk II,Filo taşıyıcısı Mk II
+ACH_ARMADA_BREAKER_NAME,Armada Breaker,Armada Kıran
+ACH_ARMADA_BREAKER_DESC,Break a pirate armada before it raids a republic.,Bir korsan armadasını cumhuriyeti yağmalamadan dağıt.
+ACH_FULL_MAP_NAME,Every Star Charted,Her Yıldız Haritada
+ACH_FULL_MAP_DESC,Scan every system in the galaxy.,Galaksideki bütün sistemleri tara.
+ACH_LEGEND_MASTER_NAME,Legend Master,Efsane Ustası
+ACH_LEGEND_MASTER_DESC,Finish 20 unique events in one galaxy.,Bir galakside 20 benzersiz olayı tamamla.
+LOAD_TIP_62,Fleet doctrine (fleet panel) changes how your whole fleet fights. Pick it while docked.,Filo doktrini (filo paneli) bütün filonun savaşını değiştirir. Limandayken seç.
+LOAD_TIP_63,Bomber drones hit big ships hard. Switch to fighters against swarms of small pirates.,Bombacı dronlar büyük gemilere ağır vurur. Küçük korsan sürülerine karşı avcıya geç.
+LOAD_TIP_64,"From the third era, pirate armadas march on republic systems. Reach them in time or the markets are raided.",Üçüncü çağdan sonra korsan armadaları cumhuriyet sistemlerine yürür. Zamanında yetiş yoksa pazarlar yağmalanır.
+LOAD_TIP_65,"Scanning a quarter, half, three quarters and all of the galaxy each pays research and credits.","Galaksinin dörtte birini, yarısını, dörtte üçünü ve tamamını taramak araştırma ve kredi kazandırır."
+LOAD_TIP_66,Short on power in the workshop? The Balance power button upgrades reactors or adds one where it fits.,Atölyede güç mü yetmiyor? Gücü dengele düğmesi reaktörleri yükseltir ya da sığan yere reaktör ekler.
+EDITOR_GUN_SUMMARY,Fixed: {0} (DPS {1:0})   Turrets: {2} (DPS {3:0}),Sabit: {0} (DPS {1:0})   Taret: {2} (DPS {3:0})
+EDITOR_BALANCE_POWER,Balance power,Gücü dengele
+EDITOR_BALANCE_POWER_TIP,"Upgrades reactors to the best unlocked tier, then adds reactors in free space if power is still short.",Reaktörleri açık en iyi kademeye yükseltir; güç hâlâ yetmezse boş yere reaktör ekler.
+EDITOR_POWER_OK,Power is already balanced.,Güç zaten dengede.
+EDITOR_POWER_BALANCED,"Power balanced: {0} reactors upgraded, {1} added.","Güç dengelendi: {0} reaktör yükseltildi, {1} eklendi."
+EDITOR_POWER_STILL_SHORT,"Still short on power ({0} upgraded, {1} added). Remove a gun or make room for a reactor.","Güç hâlâ yetmiyor ({0} yükseltildi, {1} eklendi). Bir silah çıkar ya da reaktöre yer aç."
+FLEET_UPGRADABLE,{0} ships can be upgraded,{0} gemi yükseltilebilir
+FLEET_UPGRADABLE_TIP,Upgrade them at a shipyard (station > Shipyard > Upgrades).,Tersanede yükselt (istasyon > Tersane > Yükseltmeler).
+TIP_ABILITY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
+TIP_ABILITY_TECH,Unlocked by: {0},Açan teknoloji: {0}
+BATTLE_ELITES,Elites downed: {0},Düşen seçkin: {0}
+BATTLE_BOUNTIES,bounties: {0},ödül: {0}
+BATTLE_RESEARCH,Research gained: +{0:0},Kazanılan araştırma: +{0:0}
+ACH_HALF_CHARTED_NAME,Half Charted,Yarısı Haritada
+ACH_HALF_CHARTED_DESC,Scan half of the galaxy.,Galaksinin yarısını tara.

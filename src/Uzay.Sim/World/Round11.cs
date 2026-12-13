@@ -283,7 +283,7 @@ public static class Wormholes
 /// <summary>11. tur adımları.</summary>
 public static class Round11
 {
-    public static void OnEnter(Simulation sim) { Merchants.OnEnter(sim); Uniques.OnEnter(sim); }
+    public static void OnEnter(Simulation sim) { Merchants.OnEnter(sim); Uniques.OnEnter(sim); Round17.OnEnter(sim); }
 
     public static void Step(Simulation sim, float dt)
     {

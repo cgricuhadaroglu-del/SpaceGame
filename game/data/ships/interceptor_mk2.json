@@ -1,0 +1,37 @@
+{
+  "id": "interceptor_mk2",
+  "nameKey": "SHIP_INTERCEPTOR_MK2",
+  "hull": "hull_interceptor",
+  "parts": [
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 1.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "part": "bridge",
+      "x": 4,
+      "y": 1.5
+    },
+    {
+      "part": "laser_t3",
+      "x": 3,
+      "y": 2.5
+    },
+    {
+      "part": "turret_light_t3",
+      "x": 3.5,
+      "y": 0.5
+    },
+    {
+      "part": "armor_reactive",
+      "x": 1.5,
+      "y": 2.5
+    }
+  ]
+}

@@ -106,7 +106,7 @@ public static class DesignTools
         }
 
         if (!Has(PartCategory.Bridge)) TryAdd(Pick(PartCategory.Bridge, d => d.Mass), +1);
-        if (!Has(PartCategory.Engine)) TryAdd(Pick(PartCategory.Engine, d => d.Mass / MathF.Max(d.Thrust, 0.1f)), -1);
+        if (!Has(PartCategory.Engine)) TryAdd(Pick(PartCategory.Engine, d => d.Tier * 10f + d.Mass / MathF.Max(d.Thrust, 0.1f)), -1); // temel kademe önce (güç dengesi)
         for (int guard = 0; guard < 3; guard++)
         {
             var stats = ShipBuilder.ComputeStats(hull, Placed(parts, catalog));

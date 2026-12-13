@@ -8,7 +8,7 @@ namespace Uzay.Sim.World;
 public sealed record BattleReport(
     float Duration, int Kills, float DamageDealt, float DamageTaken, int AmmoUsed, float CreditsGained,
     int FleetLost, int PartsLost, bool PlayerLost, bool Left, int Captured, IReadOnlyList<ShipStat>? Ships = null,
-    IReadOnlyDictionary<string, float>? ByType = null, int Crits = 0);
+    IReadOnlyDictionary<string, float>? ByType = null, int Crits = 0, int Elites = 0, int Bounties = 0, float Research = 0);
 
 /// <summary>Savaşta gemi başına sayaç (görev 134).</summary>
 public sealed record ShipStat(string NameKey, bool Player, int Kills, float Damage, int Rank);
@@ -27,7 +27,8 @@ public sealed class BattleState
     public readonly Dictionary<int, string> Names = new();
     /// <summary>Düşmana verilen hasar, hasar türüne göre (görev 210).</summary>
     public readonly Dictionary<string, float> ByType = new();
-    public int Crits0;
+    public int Crits0, Elites0, Bounties0;
+    public float Research0;
 }
 
 /// <summary>
@@ -57,6 +58,7 @@ public static class Battle
                 System = sim.CurrentSystem.Id, Kills0 = sim.PiratesKilled + sim.NestsDestroyed, Ammo0 = p.Ammo,
                 FleetLost0 = (int)Career.Get(sim, "fleet_lost"), Parts0 = p.PartHp.Count(h => h <= 0), Credits0 = sim.Credits,
                 PlayerHp = Hp(p), PlayerId = p.Id, Captured0 = (int)Career.Get(sim, "prizes"), Crits0 = sim.Mech.Crits,
+                Elites0 = (int)Career.Get(sim, "elites"), Bounties0 = (int)Career.Get(sim, "bounties"), Research0 = Research.Earned(sim),
             };
             p.Battles++;
             foreach (var f in Fleet.Members(sim)) f.Battles++; // gemi geçmişi (görev 244)
@@ -108,7 +110,8 @@ public static class Battle
             (int)Career.Get(sim, "fleet_lost") - b.FleetLost0,
             p is null ? 0 : Math.Max(0, p.PartHp.Count(h => h <= 0) - b.Parts0),
             playerLost, left, (int)Career.Get(sim, "prizes") - b.Captured0, Stats(sim, b),
-            b.ByType.ToDictionary(k => k.Key, v => MathF.Round(v.Value)), sim.Mech.Crits - b.Crits0);
+            b.ByType.ToDictionary(k => k.Key, v => MathF.Round(v.Value)), sim.Mech.Crits - b.Crits0,
+            (int)Career.Get(sim, "elites") - b.Elites0, (int)Career.Get(sim, "bounties") - b.Bounties0, MathF.Round(Research.Earned(sim) - b.Research0));
     }
 
     private static List<ShipStat> Stats(Simulation sim, BattleState b) =>

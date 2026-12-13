@@ -640,7 +640,7 @@ public static class Round7
     {
         FormationBonus.Apply(sim);
         Round12.Apply(sim);
-        Abilities.Apply(sim);
+        Abilities.ApplyAll(sim);
         Morale.Apply(sim);
         if (sim.PlayerShip is { } p)
         {

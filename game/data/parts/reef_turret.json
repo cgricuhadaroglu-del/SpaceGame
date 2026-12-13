@@ -1,0 +1,24 @@
+{
+  "id": "reef_turret",
+  "category": "turret",
+  "tier": 4,
+  "unique": true,
+  "sprite": "turret",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 70,
+  "powerDraw": 3,
+  "tags": [
+    "kinetic",
+    "flak"
+  ],
+  "damage": 14,
+  "fireRate": 5,
+  "projectileSpeed": 110,
+  "range": 44,
+  "damageType": "kinetic",
+  "magazine": 120,
+  "turnRate": 5.0,
+  "price": 6500
+}

@@ -445,3 +445,19 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Mk II hazır tasarımlar (araştırmayla açılır): ağır fırkateyn, akın muhribi, ağır kruvazör, zırhlı. Üretim: `dotnet run --project tools/Uzay.Balance -- --mk-designs` (yükseltme zincirinden, güç güvenli).
 - 5 yeni benzersiz olay (toplam 20) ve ödül parçaları: Hayalet Konvoy, Kovan Ay, Ayna Dünya, Graviton Enkazı, Hayalet Sinyal.
 - Arayüz: tersane kademeye göre sıralı, filo satırında kademe rozeti, hedef panelinde seçkin niteliği ve çağ gücü, HUD'da çağ ve araştırma puanı, araştırma ağacında arama. 73 başarım, 61 ipucu. Denge raporu bölüm 8 (çağ ölçeği). Demo: --mk-demo. 412 test.
+
+## Tur 17-18 (görev 377-426) — v0.28
+
+- Parçalar ve zincirler (377-381): turret_t4, turret_light_t3, pd_heavy, flak_t3, shield_t2, armor_wide_t4, engine_medium_t3; teknolojilere bağlı, dükkân türlerine dağıtıldı, Upgrades zincirlerinde.
+- Teknolojiler (382-383): t_gimbal (2. çağ, sabit silah ±20°), t_servos (3. çağ, taret dönüşü ×1,5). Toplam 34.
+- Filo doktrini (384-386): Dengeli/Saldırı/Savunma/Çevik, yalnız limanda değişir; filo panelinde düğme, HUD satırı.
+- Dron kipi (387-388): avcı (küçüklere +%20) / bombacı (orta+ gemilere +%60, küçüklere −%40).
+- Onarım ışını kalkanı da doldurur (389); seçkin korsan %50 gövdenin altında bir kez 2 takviye çağırır (390); cumhuriyet devriyeleri çağla güçlenir (391).
+- Haritalama (392-393): %25/50/75/100 tarama eşiği araştırma + kredi; her yeni yıldız türünün ilk taraması +5 araştırma.
+- Korsan armadası (394-397): 3. çağdan sonra her çağda bir kez bir cumhuriyet sistemine yürür (15 dk). Haritada kırmızı nabız, HUD geri sayımı. Yetişirsen seçkin amiralli büyük akın; kazanınca kredi + 30 araştırma + itibar; yetişemezsen pazar stokları %40 düşer.
+- 5 yeni benzersiz olay (398-402), toplam 25: derelict_dock→nanite_beam, singing_reef→reef_turret, colony_ark→ark_reactor (+unvan), twin_pulsar→pulsar_lance, corsair_king→corsair_engine (+unvan).
+- Editör (403-404): sabit/taret sayısı ve DPS özeti; "Gücü dengele" reaktörleri zincirde yükseltir, yetmezse reaktör ekler. Eksikleri tamamla motoru temel kademeden seçer.
+- Arayüz (405-408): filo panelinde yükseltilebilir gemi sayısı; eylem çubuğu filo emri ipuçları (etki, bekleme, teknoloji; eksik TIP_ABILITY_* anahtarları düzeltildi); savaş özeti seçkin/ödül/araştırma satırları.
+- Mk II (409-410): interceptor_mk2, fleet_carrier_mk2 (diğer Mk II'ler yeni zincirlerle yeniden üretildi).
+- Denge raporu bölüm 9 (421): taret/sabit hücre başına DPS. BULGU: T2, T4, T5 taretler sabitin ~%20'si; sonraki turda taret dengesi.
+- Başarım 77 (armada_breaker, half_charted, full_map, legend_master), ipucu 66, demo `--armada-demo`, testler 424, perf 500 birim 1,12 ms.

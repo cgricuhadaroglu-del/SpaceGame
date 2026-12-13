@@ -62,6 +62,8 @@ public partial class BattleCard : CanvasLayer
             lines.Add(T("BATTLE_BY_TYPE") + " " + string.Join("  ", bt.OrderByDescending(k => k.Value).Select(k => $"{T("DMG_" + k.Key.ToUpperInvariant())} %{k.Value / tot * 100:0}")));
         }
         if (r.Crits > 0) lines.Add(string.Format(T("BATTLE_CRITS"), r.Crits));
+        if (r.Elites > 0) lines.Add(string.Format(T("BATTLE_ELITES"), r.Elites) + (r.Bounties > 0 ? "  " + string.Format(T("BATTLE_BOUNTIES"), r.Bounties) : ""));
+        if (r.Research >= 1) lines.Add(string.Format(T("BATTLE_RESEARCH"), r.Research));
         // gemi başına (görev 134): en iyi 4 gemi
         if (r.Ships is { Count: > 0 } ships)
         {

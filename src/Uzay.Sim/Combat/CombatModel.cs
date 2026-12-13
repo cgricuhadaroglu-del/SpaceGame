@@ -55,7 +55,7 @@ public static class CombatModel
                 if (desired is float d)
                 {
                     float delta = Angles.Delta(cur, d);
-                    float step = def.TurnRate * dt;
+                    float step = def.TurnRate * World.Round17.TurnRate(sim, ship) * dt;
                     cur = Angles.Normalize(cur + Math.Clamp(delta, -step, step));
                     ship.TurretAngle[i] = cur;
                     aligned = MathF.Abs(Angles.Delta(cur, d)) <= Deg(cs.TurretAimToleranceDegrees);
@@ -70,7 +70,7 @@ public static class CombatModel
                 if (desired is float d)
                 {
                     float delta = Angles.Delta(mountAngle, d);
-                    if (MathF.Abs(delta) <= Deg(cs.GimbalDegrees)) fireAngle = d;
+                    if (MathF.Abs(delta) <= Deg(World.Round17.Gimbal(sim, ship, cs.GimbalDegrees))) fireAngle = d;
                 }
             }
 

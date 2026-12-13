@@ -90,7 +90,16 @@ public partial class Main
             b.Text = $"{label} [{Keybinds.Label(action)}]";
             string? reason = why();
             b.Disabled = reason is not null;
-            b.TooltipText = Tr("TIP_" + action.ToUpperInvariant()) + (reason is not null ? "\n⚠ " + reason : "");
+            string tip = Tr("TIP_" + action.ToUpperInvariant());
+            if (action.StartsWith("ability_")) // filo emri ipucu: etkisi, süresi ve bekleme (görev 406)
+            {
+                string id = action["ability_".Length..];
+                tip = Tr("KEY_" + action.ToUpperInvariant());
+                float cd = Abilities.CooldownOf(_sim, id);
+                if (cd > 0) tip += "\n" + string.Format(Tr("TIP_ABILITY_COOLDOWN"), cd);
+                if (Abilities.Defs.FirstOrDefault(d => d.Id == id) is { } ad) tip += "\n" + string.Format(Tr("TIP_ABILITY_TECH"), Tr("TECH_" + ad.Tech.ToUpperInvariant()));
+            }
+            b.TooltipText = tip + (reason is not null ? "\n⚠ " + reason : "");
         }
     }
 
