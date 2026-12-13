@@ -1130,3 +1130,85 @@ LOAD_TIP_29,"E shifts power between weapons, shields and engines.","E, enerjiyi 
 LOAD_TIP_30,"A beaten pirate may surrender. Ransom, take or scrap it.","Yenilen korsan teslim olabilir. Fidye al, ele geçir ya da sök."
 HUD_BATTLE_FORCES,Battle: {0} allies vs {1} enemies,"Savaş: {0} dost, {1} düşman"
 CAPTAIN_CLOSE,Close (I),Kapat (I)
+KEY_OVERDRIVE,Emergency overdrive,Acil güç
+TOAST_GROUP_ASSIGNED,{0} ship(s) assigned to group {1},{0} gemi {1}. gruba atandı
+TOAST_GROUP_NONE,Group orders off: right click selects a target,Grup emri kapalı: sağ tık hedef seçer
+TOAST_GROUP_SELECTED,Group {0} selected ({1} ships): right click to move or attack,{0}. grup seçildi ({1} gemi): sağ tıkla git ya da saldır
+TOAST_OVERDRIVE,"Overdrive! Weapons, engines and shields boosted for 8 s","Acil güç! Silah, motor ve kalkan 8 sn güçlü"
+TOAST_OVERDRIVE_WAIT,Overdrive cooling down: {0:0} s,Acil güç soğuyor: {0:0} sn
+TOAST_GATE_RETREAT,{0} ship(s) retreating through the nearest gate,{0} gemi en yakın kapıdan çekiliyor
+TOAST_REMOTE_JUMPED,Jumped in: your task group joins the fight,Atladın: görev grubun savaşa katıldı
+TOAST_REMOTE_CANT,Cannot jump there now (no route or already in battle),Şu an oraya atlanamıyor (yol yok ya da savaştasın)
+TOAST_GROUP_ATTACK,Group {0}: {1} ship(s) attacking,{0}. grup: {1} gemi saldırıyor
+TOAST_GROUP_MOVE,Group {0}: {1} ship(s) moving,{0}. grup: {1} gemi gidiyor
+TOAST_PLANET_SURVEY,"Planet surveyed: {0} deposit, {1}","Gezegen tarandı: {0} yatağı, {1}"
+RICHNESS_0,trace,iz miktarda
+RICHNESS_1,poor,fakir
+RICHNESS_2,rich,zengin
+RICHNESS_3,very rich,çok zengin
+TOAST_REMOTE_ALERT,Task group under attack in {0}: {1} pirates. Press {2} to jump in!,{0} sisteminde görev grubuna saldırı: {1} korsan. Oraya atlamak için {2}!
+TOAST_REMOTE_WON,"Task group won in {0}: {1} pirates down, {2} ship(s) lost","{0} sisteminde görev grubu kazandı: {1} korsan düştü, {2} gemi kayıp"
+TOAST_REMOTE_LOST,"Task group beaten in {0}: {1} pirates down, {2} ship(s) lost. Survivors are coming back","{0} sisteminde görev grubu yenildi: {1} korsan düştü, {2} gemi kayıp. Kalanlar dönüyor"
+TOAST_GROUP_BACK,{0} ship(s) rejoined your fleet,{0} gemi filona geri katıldı
+TOAST_MORALE_LEADER,"Warband leader down! {0} surrendered, {1} fled","Akın lideri düştü! {0} teslim oldu, {1} kaçtı"
+TOAST_MORALE_BREAK,"Warband morale broke: {0} surrendered, {1} fled","Akının morali kırıldı: {0} teslim oldu, {1} kaçtı"
+TOAST_VETERAN,{0} is now {1},{0} artık {1}
+RANK_0,green,acemi
+RANK_1,seasoned,deneyimli
+RANK_2,veteran,kıdemli
+RANK_3,ace,usta
+HUD_OVERDRIVE_ON,OVERDRIVE {0:0.0} s,ACİL GÜÇ {0:0.0} sn
+HUD_OVERDRIVE_HOT,Overheated: weapons weak,Aşırı ısındı: silahlar zayıf
+HUD_OVERDRIVE_READY,Overdrive ready ({0}),Acil güç hazır ({0})
+HUD_OVERDRIVE_WAIT,Overdrive {0:0} s,Acil güç {0:0} sn
+HUD_GROUP_ACTIVE,Group {0} ({1} ships): right click = order,{0}. grup ({1} gemi): sağ tık = emir
+HUD_IN_FORMATION,In formation: {0} ({1}),Dizilişte: {0} ({1})
+FORMATION_BONUS_WEDGE,fleet damage +10%,filo hasarı +%10
+FORMATION_BONUS_LINE,fleet shields +25%,filo kalkanı +%25
+FORMATION_BONUS_RING,flagship shield up,amiral kalkanı güçlü
+HUD_TASKGROUP,"Task group {0}: {1}, {2} ships, {3}","Görev grubu {0}: {1}, {2} gemi, {3}"
+HUD_TASKGROUP_TRAVEL,"Task group {0}: to {1}, {2} ships, {3} ({4:0} s)","Görev grubu {0}: {1} yolunda, {2} gemi, {3} ({4:0} sn)"
+HUD_TASKGROUP_BACK,"Task group {0}: returning from {1}, {2} ships ({4:0} s)","Görev grubu {0}: {1} sisteminden dönüyor, {2} gemi ({4:0} sn)"
+MISSION_MINE,mining,kazı
+MISSION_PATROL,patrol,devriye
+MISSION_HOLD,hold,bekle
+HUD_REMOTE_ALERT,"ATTACK in {0}: {1} pirates, {2:0} s. {3}: jump in","SALDIRI {0}: {1} korsan, {2:0} sn. {3}: oraya atla"
+HUD_SURVEYING,Planet survey %{0:0},Gezegen taraması %{0:0}
+HUD_SURVEY_HINT,Unsurveyed planet: stop and hold {0},Taranmamış gezegen: dur ve {0} basılı tut
+HUD_PLANET_DATA,Planet data: {0} (sell at a station),Gezegen verisi: {0} (istasyonda sat)
+FLEET_ORDER_MOVE,Move,Git
+FLEET_ORDER_GATE,Gate retreat,Kapıdan çekil
+FLEET_GATE_RETREAT,Escape via gate (Shift+{0}),Kapıdan kaç (Shift+{0})
+FLEET_GROUP_NONE,Group: -,Grup: -
+FLEET_GROUP,Group: {0},Grup: {0}
+FLEET_GROUP_ROW,Group {0} ({1} ships):,{0}. grup ({1} gemi):
+FLEET_SEND_GROUP,Send to {1}: {0},{1} sistemine gönder: {0}
+FLEET_TASKGROUPS,Task groups away,Uzaktaki görev grupları
+FLEET_MISSION_CYCLE,Change mission,Görevi değiştir
+FLEET_GROUP_RECALL,Recall,Geri çağır
+FLEET_GROUP_HELP,"Ctrl+1-3 selects a group, Ctrl+Shift+1-3 adds ships near the cursor. Set a route target on the map (M) to send a group there.","Ctrl+1-3 grubu seçer, Ctrl+Shift+1-3 imlecin yanındaki gemileri ekler. Grubu göndermek için haritada (M) rota hedefi seç."
+SERVICE_PLANET_DATA,Planet survey data,Gezegen tarama verisi
+SERVICE_PLANET_DATA_STATE,"{0} planet(s), worth {1:0} ¢ here ({2})","{0} gezegen, burada değeri {1:0} ¢ ({2})"
+SERVICE_PLANET_DATA_FULL,republic pays full price,cumhuriyet tam fiyat öder
+SERVICE_PLANET_DATA_LOW,only 60% outside republics,cumhuriyet dışında %60
+CONTRACT_SURVEY_LINE,Survey: scan {0} planets in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Keşif: {1} sisteminde {0} gezegen tara  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
+SIZE_S,small,küçük
+SIZE_M,medium,orta
+SIZE_L,large,büyük
+SIZE_XL,huge,dev
+SIZE_XXL,capital,amiral sınıfı
+YARD_TOO_BIG,(yard too small),(tersane küçük)
+YARD_MAINTENANCE,"Fleet maintenance: {0} ship(s) nearby, {1:0} ¢ for repair and ammo","Filo bakımı: yakında {0} gemi, onarım ve cephane {1:0} ¢"
+YARD_MAINTENANCE_DO,Service all,Hepsine bak
+YARD_UPKEEP,Fleet upkeep: {0:0} ¢ per day (paid with wages),Filo gideri: günde {0:0} ¢ (maaşlarla ödenir)
+BATTLE_SHIPS,Ships:,Gemiler:
+BATTLE_SHIP_LINE,"  {0}: {1} kills, {2:0} damage {3}","  {0}: {1} leş, {2:0} hasar {3}"
+BATTLE_YOU,You,Sen
+BATTLE_BEST,Best ship: {0},En iyi gemi: {0}
+MAP_SURVEY,survey {0}/{1},keşif {0}/{1}
+MAP_SURVEYED,(surveyed {0}; rich: {1}),(taranan {0}; zengin: {1})
+MAP_TASKGROUP,"Your task group {0}: {1} ships, {2}","Görev grubun {0}: {1} gemi, {2}"
+TRADE_ERR_NEEDSYARD,This shipyard is too small for that hull,Bu tersane o gövde için küçük
+LOAD_TIP_31,"Select a fleet group with Ctrl+1-3, then right click to move or attack.","Ctrl+1-3 ile filo grubu seç, sonra sağ tıkla git ya da saldır."
+LOAD_TIP_32,Warband leaders have a gold ring. Down the leader and the rest may flee or surrender.,Akın liderinin altın halkası vardır. Lideri düşürürsen kalanlar kaçabilir ya da teslim olabilir.
+LOAD_TIP_33,Stop next to a planet and hold scan to find its deposit. Republics pay best for planet data.,"Bir gezegenin yanında durup taramayı basılı tut, yatağını bul. Gezegen verisine en iyi cumhuriyetler öder."

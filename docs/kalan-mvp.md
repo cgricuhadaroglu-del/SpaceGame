@@ -313,3 +313,23 @@ Kodda kalan MVP işleri (öneri sırası):
 3. Sanat turu (bekliyor; plan belgesi hazır), gerçek müzik/ses, dış sanatçı.
 4. Steam: App ID, GodotSteam, mağaza sayfası (ad kararı).
 5. Çizim performansı gerçek ekran kartında.
+
+## 7. tur (görev 117-136, v0.17, 13.12)
+
+Kullanıcı yönü: mekanik ağırlıklı; gemi boyutları ileride çok küçük de çok büyük de olabilir (docs/gemi-olcegi.md). Başlangıç gemileri Kehribar şekil dili (kullanıcı kararı 09:03Z; zaten varsayılan çizim).
+
+Yapılanlar (kurallar World/Round7.cs, durum MechState'te, arayüz MainRound7.cs + FleetUi/TradePanel/BattleCard/GalaxyMap):
+- 117 Gemi ölçeği notu. 118 Gövde boyut sınıfı (hücre: S <30, M <60, L <100, XL <200, XXL) ve tersane sınırı (istasyon seviyesi 1-2: L, 3: XL, 4: XXL). 119 Kamera yakınlığı oyuncu gemisinin yarıçapına göre ölçeklenir.
+- 120 Görev grupları: kontrol grubu haritadaki rota hedefine gönderilir (kazı / devriye / bekle), atlama başına 60 sn yol, dakikalık gelir; geri çağrılır. Filo sınırı ve gider uzaktaki gemileri de sayar.
+- 121 Uzak savaş otomatik çözümü (can ve ateş gücü oranı; kayıplar canı az olandan; yenilgide %40 kaçar). 122 30 sn uyarı, J ile oraya atlama (kapıda olmak gerekmez, atlama başına zaman geçer).
+- 123-124 Kontrol grupları: Ctrl+1-3 seç, Ctrl+Shift+1-3 imleç yanındakileri ata, filo panelinde grup düğmesi; sağ tık: düşman üstünde saldır, boşlukta git (aralık gemi yarıçapından).
+- 125 Kıdem: 3/8/15 leşte rütbe, rütbe başına hasar ve kalkan +%6; kayıtta kalır. 126 Kapıdan kaçış (Shift+R): grup en yakın kapıdan komşu sisteme çıkar, orada bekleyen grup olur; moral gemi başına -3.
+- 127 Gezegen taraması (gezegen yanında Z): belirlenimci yatak (tür + zenginlik 0-3). 128 Gezegen verisi satışı (cumhuriyet tam, diğerleri %60, cumhuriyet itibarı). 129 Keşif sözleşmesi (2 gezegen tara).
+- 130 Acil güç (Y): 8 sn hasar ×1.4, itki ve kalkan ×1.3; 5 sn aşırı ısınma (hasar ×0.7); 35 sn bekleme.
+- 131 Diziliş bonusları (yerindeki eskortlar): kama hasar +%10, sıra kalkan +%25, halka amiral kalkanı gemi başına +%6 (en çok %30).
+- 132 Akın lideri (altın halka, hasar +%25, yaşarken akın +%10). 133 Moral: lider düşerse ya da %60 kayıpta kalanlar %35 teslim olur, diğerleri kaçar (320 birimde sistemden çıkar).
+- 134 Savaş özeti gemi başına leş ve hasar, en iyi gemi. 135 Filo bakımı (tersane sekmesi, 300 birimdeki gemiler). 136 Filo gideri günde fiyatın %0,4'ü (en az 4 ¢), maaş faturasına eklenir.
+
+Varsayımlar (oynayınca ayarlanmalı): görev grubu gelir katsayıları (kazı 22 ¢/birim/dk, devriye 40 ¢/gemi/dk), uzak saldırı sıklığı 4-7 dk, kıdem bonusu, gider oranı, moral eşikleri.
+
+Kalan: görev grubu haritada çizim (şimdilik bilgi satırı), seçim kutusuyla grup atama, XL/XXL gövde içeriği (henüz yok), taşıyıcı + avcı kanatları (gemi-olcegi.md açık soru).

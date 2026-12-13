@@ -549,7 +549,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.16";
+    public const string Version = "0.17";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -869,6 +869,7 @@ public partial class Main : Node2D
             _sim.LastRaid = null;
         }
         Round6Toasts();
+        Round7Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -941,7 +942,7 @@ public partial class Main : Node2D
         }
 
         if (_photo) _camera.Hold(_photoPos, delta);
-        else if (_playerView is not null) _camera.Follow(_playerView.Position, delta);
+        else if (_playerView is not null) { Round7Camera(); _camera.Follow(_playerView.Position, delta); }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;
 
@@ -1273,7 +1274,7 @@ public partial class Main : Node2D
             if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running) return;
             if (mb.ButtonIndex == MouseButton.WheelUp) _camera.StepZoom(-1);
             else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.StepZoom(+1);
-            else if (mb.ButtonIndex == MouseButton.Right) SelectTargetUnderMouse();
+            else if (mb.ButtonIndex == MouseButton.Right) { if (!GroupOrderUnderMouse()) SelectTargetUnderMouse(); }
             return;
         }
 
@@ -1324,6 +1325,7 @@ public partial class Main : Node2D
             return;
         }
 
+        if (HandleRound7Key(key)) return;
         if (HandleRound6Key(key)) return;
         if (Keybinds.Is(key, "photo")) TogglePhoto();
         else if (Keybinds.Is(key, "notifications")) _log.Toggle();
@@ -1427,7 +1429,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) +
+            Round6Hud(player) + Round7Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

@@ -49,6 +49,9 @@ public partial class BattleOverlay : Node2D
             DrawRect(new Rect2(at, new Vector2(w * hp, h)), col);
             if (s.ShieldMax > 0 && s.Shield > 0)
                 DrawRect(new Rect2(at + new Vector2(0, -h * 0.8f), new Vector2(w * s.Shield / s.ShieldMax, h * 0.6f)), new Color(0.45f, 0.9f, 1f, 0.9f));
+            // akın lideri (görev 132) altın halka; kaçan korsan soluk
+            if (s.Leader && !s.Destroyed) DrawArc(pos, r + 6f * scale, 0, Mathf.Tau, 32, new Color(1f, 0.8f, 0.25f, 0.8f), 2f * scale, true);
+            if (s.Group > 0 && s.Ai == AiKind.Wingman) DrawString(ThemeDB.FallbackFont, at + new Vector2(w + 4, h + 2), s.Group.ToString(), HorizontalAlignment.Left, -1, (int)(11 * scale), new Color(0.6f, 1f, 0.65f));
             if (focus is int fid && s.Ai == AiKind.Wingman && s.Control.TargetId == fid && sim.FindShip(fid) is { } tgt)
                 DrawLine(pos, Units.ToPixels(tgt.InterpolatedPosition(_alpha)), new Color(1f, 0.45f, 0.35f, 0.25f), 1.5f * scale);
         }

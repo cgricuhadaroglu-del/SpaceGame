@@ -222,6 +222,8 @@ public partial class TradePanel : CanvasLayer
 
     private string ContractLine(Contract c) => c.IsEscort
         ? string.Format(Tr("CONTRACT_ESCORT_LINE"), _sim.FindStation(c.ToStation) is { } ets ? WorldDecor.StationName(ets) : "?", c.Kills, c.Reward)
+        : c.IsSurvey
+        ? string.Format(Tr("CONTRACT_SURVEY_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
         : c.IsBounty
         ? string.Format(Tr("CONTRACT_BOUNTY_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
         : string.Format(Tr("CONTRACT_LINE"),
@@ -239,7 +241,7 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in offers.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } icon)
+            if (ShipArt.Icon(c.IsSurvey ? "ui_map" : c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } icon)
                 row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;
@@ -252,11 +254,11 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in _sim.Contracts.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } aicon)
+            if (ShipArt.Icon(c.IsSurvey ? "ui_map" : c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } aicon)
                 row.AddChild(new TextureRect { Texture = aicon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;
-            row.AddChild(Small(Tr(c.IsBounty ? "CONTRACT_CLAIM" : "CONTRACT_DELIVER"), () => DoContract(() => Contracts.Deliver(_sim, ship, cc)), Contracts.CanDeliver(_sim, ship, c)));
+            row.AddChild(Small(Tr(c.IsTask ? "CONTRACT_CLAIM" : "CONTRACT_DELIVER"), () => DoContract(() => Contracts.Deliver(_sim, ship, cc)), Contracts.CanDeliver(_sim, ship, c)));
             row.AddChild(Small(Tr("CONTRACT_ABANDON"), () => { Contracts.Abandon(_sim, cc); Refresh(); }, true));
             _contracts.AddChild(row);
         }
@@ -296,6 +298,17 @@ public partial class TradePanel : CanvasLayer
             srow.AddChild(new Label { Text = string.Format(Tr("SERVICE_SURVEY_STATE"), _sim.SurveyData, _sim.SurveyData * Scanning.DataPrice), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
             srow.AddChild(Small(Tr("SERVICE_SURVEY_SELL"), () => Do((s, st) => Scanning.SellData(_sim, s)), true));
             _services.AddChild(srow);
+            _services.AddChild(new HSeparator());
+        }
+        // gezegen verisi (görev 128)
+        if (_sim.Mech.PlanetData.Count > 0)
+        {
+            _services.AddChild(Header(Tr("SERVICE_PLANET_DATA")));
+            var prow = new HBoxContainer();
+            prow.AddChild(new Label { Text = string.Format(Tr("SERVICE_PLANET_DATA_STATE"), _sim.Mech.PlanetData.Count, Surveys.Value(_sim, _station!),
+                Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).Kind == Uzay.Sim.Data.FactionKind.Republic ? "SERVICE_PLANET_DATA_FULL" : "SERVICE_PLANET_DATA_LOW")), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            prow.AddChild(Small(Tr("SERVICE_SURVEY_SELL"), () => Do((s, st) => Surveys.Sell(_sim, s)), true));
+            _services.AddChild(prow);
             _services.AddChild(new HSeparator());
         }
         // onarım
@@ -568,13 +581,24 @@ public partial class TradePanel : CanvasLayer
             int guns = d.Parts.Count(p => p.Def.IsGun), lasers = d.Parts.Count(p => p.Def.Category == Uzay.Sim.Data.PartCategory.MiningLaser);
             row.AddChild(new Label
             {
-                Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d)),
+                Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d))
+                    + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : ""),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
-            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Count(_sim) < Fleet.Cap(_sim) && Fleet.Price(d) <= _sim.Credits));
+            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Total(_sim) < Fleet.Cap(_sim) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!)));
             _yard.AddChild(row);
         }
+        // filo bakımı (görev 135)
+        float mcost = Maintenance.Cost(_sim, _station!);
+        if (Maintenance.Ships(_sim, _station!).Count > 0)
+        {
+            var mrow = new HBoxContainer();
+            mrow.AddChild(new Label { Text = string.Format(Tr("YARD_MAINTENANCE"), Maintenance.Ships(_sim, _station!).Count, mcost), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+            mrow.AddChild(Small(Tr("YARD_MAINTENANCE_DO"), () => Do((s, st) => Maintenance.Apply(_sim, s, st)), mcost > 0 && mcost <= _sim.Credits));
+            _yard.AddChild(mrow);
+        }
+        _yard.AddChild(new Label { Text = string.Format(Tr("YARD_UPKEEP"), Upkeep.Daily(_sim)), Modulate = new Color(1, 1, 1, 0.65f) });
         _yard.AddChild(new HSeparator());
         FleetUi.Build(_yard, _sim, Refresh, m => Do((s, _) => Fleet.Sell(_sim, s, m)));
     }

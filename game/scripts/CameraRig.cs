@@ -17,6 +17,9 @@ public partial class CameraRig : Camera2D
     [Export] public float ZoomSharpness = 8f;
 
     public int ZoomIndex { get; private set; } = 1;
+    /// <summary>Gemi boyutu ölçeği (görev 119): büyük gemide &gt; 1 (uzaklaşır), minik gemide &lt; 1.</summary>
+    public float SizeScale { get; set; } = 1f;
+    private float TargetZoom => ZoomLevels[ZoomIndex] / Mathf.Max(0.1f, SizeScale);
 
     private Vector2 _lookOffset;
     private float _trauma;
@@ -30,7 +33,7 @@ public partial class CameraRig : Camera2D
     public void Hold(Vector2 pos, double delta)
     {
         float tz = 1f - Mathf.Exp(-ZoomSharpness * (float)delta);
-        float z = Mathf.Lerp(Zoom.X, ZoomLevels[ZoomIndex], tz);
+        float z = Mathf.Lerp(Zoom.X, TargetZoom, tz);
         Zoom = new Vector2(z, z);
         Position = pos;
         Offset = Vector2.Zero;
@@ -42,7 +45,7 @@ public partial class CameraRig : Camera2D
         float t = 1f - Mathf.Exp(-FollowSharpness * (float)delta);
         float tz = 1f - Mathf.Exp(-ZoomSharpness * (float)delta);
 
-        float z = Mathf.Lerp(Zoom.X, ZoomLevels[ZoomIndex], tz);
+        float z = Mathf.Lerp(Zoom.X, TargetZoom, tz);
         Zoom = new Vector2(z, z);
 
         // İleri bakış ekran pikselinde hesaplanır, dünya pikseline çevrilir.

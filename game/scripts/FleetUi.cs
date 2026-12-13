@@ -11,7 +11,7 @@ namespace Uzay.Game;
 /// <summary>Filo satırları (karar 319 MVP: liste + basit toplu işlem). İstasyonun Tersane sekmesi ve G paneli ortak kullanır.</summary>
 public static class FleetUi
 {
-    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT" };
+    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT", "FLEET_ORDER_MOVE", "FLEET_ORDER_GATE" };
     public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
     public static readonly float[] SellSteps = { 1f, 0.75f, 0.5f };
 
@@ -23,6 +23,7 @@ public static class FleetUi
         string T(string k) => TranslationServer.Translate(k);
         var members = Fleet.Members(sim).OrderBy(s => s.FleetSlot).ToList();
         box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome), 15, 0.7f));
+        TaskGroupRows(box, sim, changed);
         if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
 
         // toplu emir
@@ -46,6 +47,7 @@ public static class FleetUi
         all.AddChild(new VSeparator());
         all.AddChild(Btn(string.Format(T("FLEET_RETREAT_ALL"), Keybinds.Label("fleet_retreat")), () => { Fleet.RetreatAll(sim); changed(); }));
         all.AddChild(Btn(string.Format(T("FLEET_RECALL"), Keybinds.Label("fleet_recall")), () => { Fleet.Recall(sim); changed(); }));
+        all.AddChild(Btn(string.Format(T("FLEET_GATE_RETREAT"), Keybinds.Label("fleet_retreat")), () => { Groups.GateRetreat(sim); changed(); }));
         box.AddChild(all);
         // 6. tur: diziliş ve odak ateşi
         var tac = new HBoxContainer();
@@ -63,9 +65,10 @@ public static class FleetUi
                 : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
             row.AddChild(new Label
             {
-                Text = $"{Name(s)}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
+                Text = $"{Name(s)}{(s.Kills > 0 ? $" ({T(Veterans.RankKeys[Veterans.Rank(s.Kills)])}, {s.Kills})" : "")}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
+            row.AddChild(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group), () => { Groups.Cycle(s); changed(); }));
             // görev: tıkla, sıradaki uygun göreve geç (keşif ayrı düğme)
             row.AddChild(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }));
             var scout = Btn(T("FLEET_SEND_SCOUT"), () => { Scouting.Send(sim, s); changed(); });
@@ -89,6 +92,45 @@ public static class FleetUi
             box.AddChild(row);
         }
         box.AddChild(Label(T("FLEET_HELP"), 13, 0.65f));
+    }
+
+    /// <summary>Kontrol grupları ve görev grupları (görev 120-124): grubu haritadaki rota hedefine gönder, görevini değiştir, geri çağır.</summary>
+    private static void TaskGroupRows(VBoxContainer box, Simulation sim, Action changed)
+    {
+        string T(string k) => TranslationServer.Translate(k);
+        int? dest = sim.RouteTarget;
+        for (int g = 1; g <= Groups.Max; g++)
+        {
+            int n = Groups.Count(sim, g);
+            if (n == 0) continue;
+            int gg = g;
+            var row = new HBoxContainer();
+            row.AddChild(new Label { Text = string.Format(T("FLEET_GROUP_ROW"), g, n) });
+            foreach (var mission in TaskGroups.Missions)
+            {
+                var b = Btn(string.Format(T("FLEET_SEND_GROUP"), T("MISSION_" + mission.ToUpperInvariant()), dest is int d ? sim.Galaxy[d].Name : "—"),
+                    () => { if (dest is int dd) TaskGroups.Send(sim, gg, dd, mission); changed(); });
+                b.Disabled = dest is null || dest == sim.CurrentSystem.Id;
+                row.AddChild(b);
+            }
+            box.AddChild(row);
+        }
+        if (sim.Mech.TaskGroups.Count > 0) box.AddChild(Label(T("FLEET_TASKGROUPS"), 14, 0.7f));
+        foreach (var tg in sim.Mech.TaskGroups.ToList())
+        {
+            var row = new HBoxContainer();
+            row.AddChild(new Label { Text = string.Format(T(tg.Returning ? "HUD_TASKGROUP_BACK" : tg.Travel > 0 ? "HUD_TASKGROUP_TRAVEL" : "HUD_TASKGROUP"),
+                tg.Id, sim.Galaxy[tg.System].Name, tg.Ships.Count, T("MISSION_" + tg.Mission.ToUpperInvariant()), tg.Travel), CustomMinimumSize = new Vector2(420, 0) });
+            if (!tg.Returning)
+            {
+                int next = (Array.IndexOf(TaskGroups.Missions, tg.Mission) + 1) % TaskGroups.Missions.Length;
+                row.AddChild(Btn(T("FLEET_MISSION_CYCLE"), () => { TaskGroups.SetMission(sim, tg.Id, TaskGroups.Missions[next]); changed(); }));
+                row.AddChild(Btn(T("FLEET_GROUP_RECALL"), () => { TaskGroups.Recall(sim, tg.Id); changed(); }));
+            }
+            box.AddChild(row);
+        }
+        if (Groups.Count(sim, 1) + Groups.Count(sim, 2) + Groups.Count(sim, 3) > 0 || sim.Mech.TaskGroups.Count > 0)
+            box.AddChild(Label(T("FLEET_GROUP_HELP"), 13, 0.65f));
     }
 
     /// <summary>Eşlik → kaz → saldır → koru → ticaret → eşlik; gemiye uymayanlar atlanır.</summary>

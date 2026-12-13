@@ -54,6 +54,15 @@ public partial class BattleCard : CanvasLayer
         if (r.CreditsGained > 0) lines.Add(string.Format(T("BATTLE_CREDITS"), r.CreditsGained));
         if (r.PartsLost > 0) lines.Add(string.Format(T("BATTLE_PARTS"), r.PartsLost));
         if (r.FleetLost > 0) lines.Add(string.Format(T("BATTLE_FLEET"), r.FleetLost));
+        // gemi başına (görev 134): en iyi 4 gemi
+        if (r.Ships is { Count: > 0 } ships)
+        {
+            lines.Add(T("BATTLE_SHIPS"));
+            foreach (var s in System.Linq.Enumerable.Take(ships, 4))
+                lines.Add(string.Format(T("BATTLE_SHIP_LINE"), s.Player ? T("BATTLE_YOU") : T(s.NameKey), s.Kills, s.Damage, s.Rank > 0 ? T(Veterans.RankKeys[s.Rank]) : ""));
+            var best = ships[0];
+            if (ships.Count > 1 && (best.Kills > 0 || best.Damage > 0)) lines.Add(string.Format(T("BATTLE_BEST"), best.Player ? T("BATTLE_YOU") : T(best.NameKey)));
+        }
         return string.Join("\n", lines);
     }
 

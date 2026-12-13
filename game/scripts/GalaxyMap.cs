@@ -222,8 +222,10 @@ public partial class GalaxyMap : CanvasLayer
                 s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
                 g.Faction(s.Owner).Kind == FactionKind.Republic
                     ? $"{Tr("MAP_REPUTATION")}: {Reputation.Get(_sim, s.Owner):0} ({Tr(Reputation.TierKey(Reputation.Get(_sim, s.Owner)))})" : "",
-                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
-                $"{Tr("MAP_PLANETS")}: {s.Planets.Count}",
+                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsSurvey ? string.Format(Tr("MAP_SURVEY"), c.Progress, c.Kills) : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
+                $"{Tr("MAP_PLANETS")}: {s.Planets.Count}" + (Surveys.CountDone(_sim, s.Id) > 0 ? "  " + string.Format(Tr("MAP_SURVEYED"), Surveys.CountDone(_sim, s.Id),
+                    string.Join(", ", Enumerable.Range(0, s.Planets.Count).Where(i => Surveys.Done(_sim, s.Id, i)).Select(i => Surveys.Deposit(_sim, s.Id, i)).Where(d => d.richness >= 2).Select(d => Tr("GOOD_" + d.good.ToUpperInvariant())))) : ""),
+                string.Join("\n", _sim.Mech.TaskGroups.Where(t => t.System == s.Id).Select(t => string.Format(Tr("MAP_TASKGROUP"), t.Id, t.Ships.Count, Tr("MISSION_" + t.Mission.ToUpperInvariant())))),
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
                 "",
                 Tr("MAP_STATIONS") + ":",
