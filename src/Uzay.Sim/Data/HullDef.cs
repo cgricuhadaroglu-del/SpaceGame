@@ -23,6 +23,10 @@ public sealed record HullDef
 
     public int Width => Layout.Length == 0 ? 0 : Layout.Max(r => r.Length);
     public int Height => Layout.Length;
+    /// <summary>Dolu hücre sayısı (docs/gemi-olcegi.md).</summary>
+    public int Cells => Layout.Sum(r => r.Count(c => c != '.'));
+    /// <summary>Boyut sınıfı 0 S, 1 M, 2 L, 3 XL, 4 XXL (hücre: 30 / 60 / 100 / 200).</summary>
+    public int SizeClass => Cells < 30 ? 0 : Cells < 60 ? 1 : Cells < 100 ? 2 : Cells < 200 ? 3 : 4;
 
     public bool IsMountCell(int x, int y) =>
         y >= 0 && y < Layout.Length && x >= 0 && x < Layout[y].Length && Layout[y][x] == '#';

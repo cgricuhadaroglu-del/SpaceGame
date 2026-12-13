@@ -49,12 +49,19 @@ public static class Warbands
         int n = count ?? Size(sim.CurrentSystem);
         float ang = (float)(sim.EventRng.NextDouble() * MathF.Tau);
         var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 110f;
-        int made = 0;
+        int made = 0, band = ++sim.Mech.BandSerial, leader = 0;
         for (int i = 0; i < n; i++)
         {
             var off = new Vector2((i % 4 - 1.5f) * 9f, (i / 4) * 9f);
-            if (sim.SpawnPirateAt(center + off, ang + MathF.PI) is not null) made++;
+            if (sim.SpawnPirateAt(center + off, ang + MathF.PI) is { } s)
+            {
+                made++;
+                s.Band = band;
+                // akın lideri (görev 132): ilk gemi
+                if (leader == 0) { s.Leader = true; leader = s.Id; }
+            }
         }
+        if (made > 0) sim.Mech.Bands.Add(new BandInfo(band, made, leader, false));
         var kind = sim.Galaxy.Faction(sim.CurrentSystem.Owner).Kind;
         if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay;
         sim.Mech.LastWarband = $"{made}|{(kind == FactionKind.Pirate ? 0 : 1)}";

@@ -186,6 +186,23 @@ public sealed class Ship
     /// <summary>Cumhuriyet devriyesinin kalan görev süresi (görev 97).</summary>
     public float PatrolLife { get; set; }
 
+    // ---- 7. tur (görev 117-136)
+    /// <summary>Filo gemisinin düşürdüğü düşman sayısı (görev 125: kıdem).</summary>
+    public int Kills { get; set; }
+    /// <summary>Bu gemiyi en son vuran geminin kimliği (leş kime yazılır).</summary>
+    public int LastHitBy { get; set; }
+    /// <summary>Kontrol grubu 0 yok, 1-3 (görev 123).</summary>
+    public int Group { get; set; }
+    /// <summary>"Buraya git" emrinin hedefi (görev 124).</summary>
+    public Vector2 MoveTarget { get; set; }
+    /// <summary>Grup saldırı emrinin hedef gemisi (görev 124); 0 yok.</summary>
+    public int OrderTarget { get; set; }
+    /// <summary>Korsan akın filosu kimliği (görev 132); 0 akın değil.</summary>
+    public int Band { get; set; }
+    public bool Leader { get; set; }
+    /// <summary>Morali kırıldı, kaçıyor (görev 133).</summary>
+    public bool Routed { get; set; }
+
     /// <summary>Tüm parçaları ve gövdeyi tam cana döndürür (istasyon onarımı).</summary>
     public void RepairAll()
     {

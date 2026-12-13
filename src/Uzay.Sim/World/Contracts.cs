@@ -33,7 +33,11 @@ public sealed record Contract
 
     public bool IsBounty => Kind == Contracts.Bounty;
     public bool IsEscort => Kind == Contracts.Escort;
-    public bool BountyDone => IsBounty && Progress >= Kills;
+    /// <summary>Keşif sözleşmesi (görev 129): ToSystem'de Kills kadar gezegen tara.</summary>
+    public bool IsSurvey => Kind == Contracts.Survey;
+    /// <summary>İlerlemeli iş (av ya da keşif): kabulde mal yok, bitince herhangi bir istasyonda ödenir.</summary>
+    public bool IsTask => IsBounty || IsSurvey;
+    public bool BountyDone => IsTask && Progress >= Kills;
 }
 
 public enum ContractResult { Ok, NotDocked, TooMany, NotEnoughSpace, NotEnoughCredits, NotEnoughCargo, WrongStation, NotFinished, Unknown }
@@ -47,6 +51,9 @@ public static class Contracts
     public const int MaxJumps = 3;
     public const string Bounty = "bounty";
     public const string Escort = "escort";
+    public const string Survey = "survey";
+    public const float SurveyReward = 240f;
+    public const float SurveyPerJump = 90f;
     public const float EscortReward = 420f;
     public const float EscortPerDanger = 160f;
     public const float BountyRewardPerKill = 160f;
@@ -106,7 +113,35 @@ public static class Contracts
                 Jumps = c.jumps,
             });
         }
+        if (MakeSurvey(sim, sys, st) is { } survey) result.Add(survey);
         return result;
+    }
+
+    /// <summary>
+    /// Keşif sözleşmesi (görev 129): cumhuriyet istasyonu 1-2 atlama ötede, en az 2 taranmamış gezegeni olan bir sistemde
+    /// 2 gezegen taratır. Ayrı rastgele akış: eski teklifler değişmez.
+    /// </summary>
+    private static Contract? MakeSurvey(Simulation sim, StarSystem sys, Station st)
+    {
+        var g = sim.Galaxy;
+        if (g.Faction(sys.Owner).Kind != Data.FactionKind.Republic) return null;
+        var rng = new Random(unchecked(g.Seed * 211 + sys.Id * 1013 + st.Id.GetStableHash() + sim.ContractSerial * 7));
+        var targets = new List<(StarSystem s, int jumps)>();
+        foreach (var other in g.Systems)
+        {
+            if (other.Planets.Count - Surveys.CountDone(sim, other.Id) < 2) continue;
+            var path = g.Path(sys.Id, other.Id);
+            if (path is null || path.Count - 1 < 1 || path.Count - 1 > 2) continue;
+            targets.Add((other, path.Count - 1));
+        }
+        if (targets.Count == 0) return null;
+        var (t, j) = targets[rng.Next(targets.Count)];
+        return new Contract
+        {
+            Id = $"c{sim.ContractSerial++}", Kind = Survey,
+            FromSystem = sys.Id, FromStation = st.Id, ToSystem = t.Id, ToStation = "",
+            Good = "", Kills = 2, Jumps = j, Reward = SurveyReward + j * SurveyPerJump,
+        };
     }
 
     /// <summary>
@@ -217,7 +252,7 @@ public static class Contracts
     public static ContractResult Accept(Simulation sim, Ship ship, Station st, Contract c)
     {
         if (c.IsEscort) return AcceptEscort(sim, ship, st, c);
-        if (c.IsBounty)
+        if (c.IsTask)
         {
             if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
             if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
@@ -237,14 +272,14 @@ public static class Contracts
         return ContractResult.Ok;
     }
 
-    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) => c.IsEscort ? false : c.IsBounty
+    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) => c.IsEscort ? false : c.IsTask
         ? c.BountyDone && sim.DockedStation(ship) is not null
         : sim.CurrentSystem.Id == c.ToSystem && sim.DockedStation(ship)?.Id == c.ToStation && ship.CargoOf(c.Good) >= c.Amount - 0.001f;
 
     public static ContractResult Deliver(Simulation sim, Ship ship, Contract c)
     {
         if (!sim.Contracts.Contains(c)) return ContractResult.Unknown;
-        if (c.IsBounty)
+        if (c.IsTask)
         {
             // av bitince herhangi bir istasyonda ödenir; itibar avı veren cumhuriyete
             if (!c.BountyDone) return ContractResult.NotFinished;
@@ -254,6 +289,7 @@ public static class Contracts
             sim.ContractsCompleted++;
             var issuer = sim.Galaxy[c.FromSystem].Owner;
             if (sim.Galaxy.Faction(issuer).Kind == Data.FactionKind.Republic) Reputation.Help(sim, issuer, 2 + c.Kills);
+            if (c.IsSurvey) Career.Add(sim, "survey_contracts");
             return ContractResult.Ok;
         }
         if (sim.CurrentSystem.Id != c.ToSystem || sim.DockedStation(ship) is not { } st || st.Id != c.ToStation) return ContractResult.WrongStation;

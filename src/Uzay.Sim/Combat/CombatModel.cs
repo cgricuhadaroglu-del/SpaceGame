@@ -189,6 +189,8 @@ public static class CombatModel
                 var pt = Vector2.Lerp(from, to, k / (float)samples);
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
                 if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
+                ship.LastHitBy = p.OwnerId;
+                if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, p.Damage * sim.Combat.DamageScale);
                 ApplyHit(sim, ship, pt, part, p.Damage * sim.Combat.DamageScale, p.Type, p.WeaponId);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
                 p.Position = pt;

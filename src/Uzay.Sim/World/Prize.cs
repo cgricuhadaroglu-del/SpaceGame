@@ -46,6 +46,13 @@ public static class Prize
         float chance = SurrenderChance + (alone ? AloneBonus : 0f);
         double roll = new Random(unchecked(sim.Galaxy.Seed * 31 + ship.Id * 7919)).NextDouble();
         if (roll >= chance) return;
+        ForceSurrender(sim, ship);
+    }
+
+    /// <summary>Teslim et (görev 133: moral kırılması da buradan geçer).</summary>
+    public static void ForceSurrender(Simulation sim, Ship ship)
+    {
+        ship.SurrenderRolled = true;
         ship.Surrendered = true;
         ship.Disabled = true;
         ship.DisabledTimer = ScuttleTime;

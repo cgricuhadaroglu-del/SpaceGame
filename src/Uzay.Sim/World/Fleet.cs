@@ -6,7 +6,7 @@ using Uzay.Sim.Ships;
 namespace Uzay.Sim.World;
 
 /// <summary>Kayıttaki filo gemisi.</summary>
-public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1, float SellAt = 1f, bool Hold = false, Uzay.Sim.Data.Blueprint? Blueprint = null);
+public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1, float SellAt = 1f, bool Hold = false, Uzay.Sim.Data.Blueprint? Blueprint = null, int Kills = 0, int Group = 0);
 
 /// <summary>
 /// Otomatik filo (GDD MVP: kaptan gemisi + en çok 5 gemilik filo; karar 14, 21, 323, 345).
@@ -26,6 +26,9 @@ public static class Fleet
 
     public static int Count(Simulation sim) => Members(sim).Count();
 
+    /// <summary>Burada + görev gruplarında + keşifte olan tüm filo gemileri (sınır ve gider bunu sayar).</summary>
+    public static int Total(Simulation sim) => Count(sim) + sim.Mech.TaskGroups.Sum(g => g.Ships.Count) + sim.Mech.Scouts.Count;
+
     /// <summary>Tasarım fiyatı: gövde + parçalar.</summary>
     public static float Price(ShipDesign d) => d.Hull.Price + d.Parts.Sum(p => p.Def.Price);
 
@@ -36,7 +39,8 @@ public static class Fleet
     public static TradeResult Buy(Simulation sim, Ship player, Station st, ShipDesign design)
     {
         if (sim.DockedStation(player) != st) return TradeResult.NotDocked;
-        if (Count(sim) >= Cap(sim)) return TradeResult.NoSpace;
+        if (Total(sim) >= Cap(sim)) return TradeResult.NoSpace;
+        if (design.Hull.SizeClass > Shipyard.MaxClass(st)) return TradeResult.NeedsYard;
         float price = Price(design);
         if (price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= price;
@@ -130,7 +134,7 @@ public static class Fleet
 
     public static List<FleetSave> Capture(Simulation sim) =>
         Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo), s.Ammo, s.SellAt, s.HoldAtStation,
-            sim.ShipyardDesigns.Any(d => d.Blueprint.Id == s.Design.Blueprint.Id) ? null : s.Design.Blueprint)).ToList();
+            sim.ShipyardDesigns.Any(d => d.Blueprint.Id == s.Design.Blueprint.Id) ? null : s.Design.Blueprint, s.Kills, s.Group)).ToList();
 
     public static void Restore(Simulation sim, IEnumerable<FleetSave> saved, Vector2 around, string style, Func<Uzay.Sim.Data.Blueprint, ShipDesign?>? build = null)
     {
@@ -146,7 +150,8 @@ public static class Fleet
             s.Order = f.Order; s.Risk = f.Risk; s.RetreatAt = f.RetreatAt; s.FleetSlot = f.Slot;
             foreach (var (g, v) in f.Cargo) s.AddCargo(g, v);
             if (f.Ammo >= 0) s.Ammo = Math.Min(f.Ammo, s.AmmoMax);
-            s.SellAt = f.SellAt; s.HoldAtStation = f.Hold;
+            s.SellAt = f.SellAt; s.HoldAtStation = f.Hold; s.Kills = f.Kills; s.Group = f.Group;
+            if (s.Order is FleetOrder.Move or FleetOrder.GateRetreat or FleetOrder.Scout) s.Order = FleetOrder.Escort;
             if (f.Hold) s.FleetState = FleetState.Retreating;
         }
         Regroup(sim, around, 0);

@@ -6,7 +6,7 @@ using Uzay.Sim.World;
 namespace Uzay.Sim.AI;
 
 /// <summary>Filo görevi (karar 323: kaz, eşlik, saldır; 6. tur: istasyonu koru, ticaret rotası, keşif).</summary>
-public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout }
+public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout, Move, GateRetreat }
 
 /// <summary>Risk politikası: temkinli yalnız yakına gelen düşmana karşılık verir, cesur arar.</summary>
 public enum FleetRisk { Cautious, Bold }
@@ -33,6 +33,13 @@ public static class FleetAi
         c.Fire = false;
         var player = sim.PlayerShip;
 
+        // kapıdan kaçış (görev 126): her şeyden önce
+        if (ship.Order == FleetOrder.GateRetreat)
+        {
+            var gate = sim.CurrentSystem.Gates.OrderBy(g => Vector2.DistanceSquared(g.Position, ship.Position)).FirstOrDefault();
+            if (gate is null) ship.Order = FleetOrder.Escort;
+            else { Arrive(ship, gate.Position, 0, fast: true); return; }
+        }
         // geri çekilme (karar 316-317 basit hali, eşik politikası karar 345)
         if (ship.RetreatAt > 0 && ship.HullHp < ship.HullMax * ship.RetreatAt) ship.FleetState = FleetState.Retreating;
         // mermili gemi mermisi bitince ikmale döner (GDD: filolar kendiliğinden ikmale döner)
@@ -61,6 +68,20 @@ public static class FleetAi
             && focus.Faction != ship.Faction && Vector2.Distance(focus.Position, ship.Position) < AttackRange)
         { Fight(ship, focus); return; }
 
+        // grup emirleri (görev 124): belirli hedefe saldır, noktaya git (orada yakına gelenle savaşır)
+        if (ship.Order == FleetOrder.Attack && ship.OrderTarget != 0)
+        {
+            if (armedF && sim.FindShip(ship.OrderTarget) is { Destroyed: false, Disabled: false } ot) { Fight(ship, ot); return; }
+            ship.OrderTarget = 0; ship.Order = FleetOrder.Move; ship.MoveTarget = ship.Position;
+        }
+        if (ship.Order == FleetOrder.Move)
+        {
+            var near = armedF ? CombatModel.FindNearestHostile(ship, sim, CautiousRange) : null;
+            if (near is not null) { Fight(ship, near); return; }
+            c.TargetId = null;
+            Arrive(ship, ship.MoveTarget, 0);
+            return;
+        }
         if (ship.Order == FleetOrder.Trade) { TradeStep(ship, sim); return; }
         if (ship.Order == FleetOrder.Guard) { GuardStep(ship, sim); return; }
 

@@ -7,7 +7,10 @@ namespace Uzay.Sim.World;
 /// <summary>Savaş sonrası kısa özet (karar 390). Arayüz gösterince sim.LastBattle null'lanır.</summary>
 public sealed record BattleReport(
     float Duration, int Kills, float DamageDealt, float DamageTaken, int AmmoUsed, float CreditsGained,
-    int FleetLost, int PartsLost, bool PlayerLost, bool Left, int Captured);
+    int FleetLost, int PartsLost, bool PlayerLost, bool Left, int Captured, IReadOnlyList<ShipStat>? Ships = null);
+
+/// <summary>Savaşta gemi başına sayaç (görev 134).</summary>
+public sealed record ShipStat(string NameKey, bool Player, int Kills, float Damage, int Rank);
 
 /// <summary>Süren savaşın sayaçları.</summary>
 public sealed class BattleState
@@ -15,7 +18,12 @@ public sealed class BattleState
     public float Time, Calm, DamageDealt, DamageTaken;
     public int System, Kills0, Ammo0, FleetLost0, Parts0, Captured0;
     public float Credits0, PlayerHp;
+    public int PlayerId;
     public readonly Dictionary<int, float> Hostiles = new();
+    /// <summary>Gemi kimliği → leş ve verilen hasar (görev 134).</summary>
+    public readonly Dictionary<int, int> Kills = new();
+    public readonly Dictionary<int, float> DamageBy = new();
+    public readonly Dictionary<int, string> Names = new();
 }
 
 /// <summary>
@@ -44,7 +52,7 @@ public static class Battle
             {
                 System = sim.CurrentSystem.Id, Kills0 = sim.PiratesKilled + sim.NestsDestroyed, Ammo0 = p.Ammo,
                 FleetLost0 = (int)Career.Get(sim, "fleet_lost"), Parts0 = p.PartHp.Count(h => h <= 0), Credits0 = sim.Credits,
-                PlayerHp = Hp(p), Captured0 = (int)Career.Get(sim, "prizes"),
+                PlayerHp = Hp(p), PlayerId = p.Id, Captured0 = (int)Career.Get(sim, "prizes"),
             };
         }
         b.Time += dt;
@@ -93,6 +101,21 @@ public static class Battle
             MathF.Max(0, sim.Credits - b.Credits0),
             (int)Career.Get(sim, "fleet_lost") - b.FleetLost0,
             p is null ? 0 : Math.Max(0, p.PartHp.Count(h => h <= 0) - b.Parts0),
-            playerLost, left, (int)Career.Get(sim, "prizes") - b.Captured0);
+            playerLost, left, (int)Career.Get(sim, "prizes") - b.Captured0, Stats(sim, b));
+    }
+
+    private static List<ShipStat> Stats(Simulation sim, BattleState b) =>
+        b.DamageBy.Keys.Union(b.Kills.Keys)
+            .Select(id => (id, s: sim.FindShip(id)))
+            .Select(x => new ShipStat(x.s?.Design.Blueprint.NameKey ?? b.Names.GetValueOrDefault(x.id, ""), x.id == b.PlayerId,
+                b.Kills.GetValueOrDefault(x.id), MathF.Round(b.DamageBy.GetValueOrDefault(x.id)), x.s is null ? 0 : Veterans.Rank(x.s.Kills)))
+            .OrderByDescending(s => s.Kills * 1000 + s.Damage).ToList();
+
+    /// <summary>Vuruş sayacı (CombatModel'den): oyuncu ve filo gemilerinin hasarı.</summary>
+    public static void OnHit(Simulation sim, Ship owner, float damage)
+    {
+        if (sim.Battle is not { } b || owner.Faction != 0) return;
+        b.DamageBy[owner.Id] = b.DamageBy.GetValueOrDefault(owner.Id) + damage;
+        b.Names[owner.Id] = owner.Design.Blueprint.NameKey;
     }
 }

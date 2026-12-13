@@ -11,6 +11,18 @@ public sealed record ScoutTrip(string Design, float HullHp, int Slot, int FromSy
 /// <summary>Sistemde aktif taramayla bulunan gizli sinyal (görev 107-108).</summary>
 public sealed record Signal(int System, int Index, string Kind, float X, float Y, bool Found, bool Done);
 
+/// <summary>Görev grubundaki gemi (görev 120): sistem dışında özetle izlenir.</summary>
+public sealed record RemoteShip(string Design, float HullHp, int Slot, string Style, int Kills, int Ammo, int Group);
+
+/// <summary>Başka sistemde çalışan görev grubu (görev 120). Travel &gt; 0 iken yolda; Returning ise oyuncuya dönüyor.</summary>
+public sealed record TaskGroup(int Id, int System, string Mission, float Travel, bool Returning, float BattleTimer, float WorkTimer, List<RemoteShip> Ships);
+
+/// <summary>Uzak savaş uyarısı (görev 121-122).</summary>
+public sealed record RemoteAlert(int GroupId, int System, int Enemies, float Timer);
+
+/// <summary>Korsan akın filosu (görev 132-133).</summary>
+public sealed record BandInfo(int Id, int Size, int LeaderId, bool Broken);
+
 /// <summary>
 /// 6. tur (görev 93-116) durumunun tek kayıt kabı. Kayıtta tek alan ("Mech") olarak saklanır; eski kayıtta boş gelir.
 /// [JsonIgnore] alanlar arayüz bildirimleri içindir, kayda girmez.
@@ -43,6 +55,29 @@ public sealed class MechState
     public List<string> RumorsBought { get; set; } = new();
     public float WarbandTimer { get; set; } = -1;
     public float PatrolTimer { get; set; } = -1;
+
+    // ---- 7. tur (görev 117-136)
+    public List<TaskGroup> TaskGroups { get; set; } = new();
+    public int GroupSerial { get; set; }
+    /// <summary>Bekleyen uzak savaş (görev 122): oyuncu süre dolmadan oraya atlayabilir.</summary>
+    public RemoteAlert? Alert { get; set; }
+    /// <summary>Etkin kontrol grubu 0 yok, 1-3 (görev 123-124).</summary>
+    public int ActiveGroup { get; set; }
+    /// <summary>Acil güç (görev 130): kalan etkin süre, ardından aşırı ısınma ve soğuma.</summary>
+    public float OverdriveTimer { get; set; }
+    public float OverdriveCooldown { get; set; }
+    public List<BandInfo> Bands { get; set; } = new();
+    public int BandSerial { get; set; }
+    /// <summary>Taranan gezegenler "sistem/sıra" (görev 127).</summary>
+    public List<string> Surveyed { get; set; } = new();
+    /// <summary>Satılmamış gezegen verileri: her biri yatak zenginliği 0-3 (görev 128).</summary>
+    public List<int> PlanetData { get; set; } = new();
+    [JsonIgnore] public float SurveyProgress { get; set; }
+    [JsonIgnore] public string? LastSurvey { get; set; }
+    [JsonIgnore] public string? LastRemote { get; set; }
+    [JsonIgnore] public string? LastMorale { get; set; }
+    [JsonIgnore] public string? LastVeteran { get; set; }
+    [JsonIgnore] public int InFormation { get; set; }
 
     [JsonIgnore] public int? NewCaptainLevel { get; set; }
     [JsonIgnore] public string? LastPromotion { get; set; }

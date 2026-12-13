@@ -306,6 +306,23 @@ public sealed class Simulation
         return path.Count;
     }
 
+    /// <summary>
+    /// Uzak savaşa atlama (görev 122): kapıda olmak gerekmez; bilinen sistemler üzerinden yol, atlama başına HopSeconds geçer.
+    /// Dönen: atlama sayısı, olmazsa -1.
+    /// </summary>
+    public int RemoteJump(int target)
+    {
+        if (PlayerShip is null || target == CurrentSystem.Id) return -1;
+        var path = Galaxy.Path(CurrentSystem.Id, target);
+        if (path is null) return -1;
+        float seconds = (path.Count - 1) * Galaxy.Def.HopSeconds;
+        World.Economy.StepStations(Galaxy.Systems.SelectMany(s => s.Stations), seconds);
+        int from = path.Count >= 2 ? path[^2] : CurrentSystem.Id;
+        EnterSystem(target, from);
+        World.Career.Add(this, "jumps");
+        return path.Count - 1;
+    }
+
     private void EnterSystem(int target, int fromSystem)
     {
         var player = PlayerShip;
@@ -529,9 +546,11 @@ public sealed class Simulation
         World.Nebulae.Apply(this);
         World.Lore.Apply(this);
         World.Power.Apply(this);
+        World.Round7.Apply(this);
         _gridStale = true;
         foreach (var s in _ships)
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
+            else if (s.Routed) World.Morale.FleeThink(s, this);
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
             else if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) NestThink(s);
@@ -560,6 +579,7 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (!s.Destroyed) continue;
+            World.Veterans.OnDestroyed(this, s);
             if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Ai != AiKind.Patrol && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
@@ -625,6 +645,7 @@ public sealed class Simulation
         World.Battle.Step(this, dt);
         World.Route.Step(this);
         World.Round6.Step(this, dt);
+        World.Round7.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);

@@ -30,7 +30,7 @@ public static class Research
 
     public static float Earned(Simulation sim) =>
         Career.Get(sim, "scans") * 3 + Career.Get(sim, "signals") * 4 + Career.Get(sim, "ruins") * 10
-        + Career.Get(sim, "inscriptions") * 6 + Career.Get(sim, "scout_reports") * 3 + sim.Mech.ResearchBonus;
+        + Career.Get(sim, "inscriptions") * 6 + Career.Get(sim, "scout_reports") * 3 + Career.Get(sim, "planet_surveys") * 2 + sim.Mech.ResearchBonus;
 
     public static float Points(Simulation sim) => Earned(sim) - sim.Mech.ResearchSpent;
 
