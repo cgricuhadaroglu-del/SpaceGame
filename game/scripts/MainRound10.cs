@@ -251,7 +251,7 @@ public partial class Main
                     }
                 }
                 else if (s.Order == FleetOrder.Attack && s.OrderTarget != 0 && sim.FindShip(s.OrderTarget) is { } t)
-                    DrawDashedLine(a, Units.ToPixels(t.Position), new Color(1f, 0.4f, 0.35f, 0.6f), 1.5f, 6f);
+                    DrawDashedLine(a, Units.ToPixels(t.Position), new Color(1f, 0.4f, 0.35f, 0.32f), 1.2f, 5f);
             }
         }
     }

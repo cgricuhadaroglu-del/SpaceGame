@@ -65,6 +65,17 @@ public static class Paper
         theme.SetColor("font_color", "ProgressBar", new Color(1f, 0.97f, 0.9f));
         var sep = new StyleBoxLine { Color = new Color(Ink, 0.25f), Thickness = 1 };
         theme.SetStylebox("separator", "HSeparator", sep);
+        // metin kutusu ve liste: açık kâğıt zemin, mürekkep yazı, kehribar seçim
+        var field = new StyleBoxFlat { BgColor = new Color(0.98f, 0.96f, 0.9f), BorderColor = new Color(Ink, 0.55f) };
+        field.SetBorderWidthAll(1); field.SetCornerRadiusAll(4); field.ContentMarginLeft = 8; field.ContentMarginRight = 8; field.ContentMarginTop = 4; field.ContentMarginBottom = 4;
+        var fieldOn = (StyleBoxFlat)field.Duplicate(); fieldOn.BorderColor = new Color(0.85f, 0.55f, 0.15f); fieldOn.SetBorderWidthAll(2);
+        theme.SetStylebox("normal", "LineEdit", field); theme.SetStylebox("focus", "LineEdit", fieldOn);
+        theme.SetColor("font_color", "LineEdit", Ink); theme.SetColor("font_placeholder_color", "LineEdit", new Color(Ink, 0.45f)); theme.SetColor("caret_color", "LineEdit", Ink);
+        theme.SetStylebox("panel", "ItemList", field); theme.SetStylebox("focus", "ItemList", new StyleBoxEmpty());
+        var sel = new StyleBoxFlat { BgColor = new Color(0.95f, 0.72f, 0.3f, 0.55f) }; sel.SetCornerRadiusAll(3);
+        var hov = new StyleBoxFlat { BgColor = new Color(0.95f, 0.72f, 0.3f, 0.2f) }; hov.SetCornerRadiusAll(3);
+        theme.SetStylebox("selected", "ItemList", sel); theme.SetStylebox("selected_focus", "ItemList", sel); theme.SetStylebox("hovered", "ItemList", hov);
+        theme.SetColor("font_color", "ItemList", Ink); theme.SetColor("font_selected_color", "ItemList", Ink); theme.SetColor("font_hovered_color", "ItemList", Ink);
         p.Theme = theme;
     }
 

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Godot;
 
@@ -45,10 +46,11 @@ public static class Settings
         if (!_loaded)
         {
             var cfg = new ConfigFile();
+            UiScaleIndex = AutoUiScale();
             if (cfg.Load(FilePath) == Error.Ok)
             {
                 Fullscreen = (bool)cfg.GetValue("display", "fullscreen", false);
-                UiScaleIndex = Mathf.Clamp((int)cfg.GetValue("display", "ui_scale", 0), 0, UiScales.Length - 1);
+                UiScaleIndex = Mathf.Clamp((int)cfg.GetValue("display", "ui_scale", AutoUiScale()), 0, UiScales.Length - 1);
                 VfxQuality = Mathf.Clamp((int)cfg.GetValue("display", "vfx", 2), 0, 2);
                 Locale = (string)cfg.GetValue("game", "locale", "");
                 VolMaster = (float)cfg.GetValue("audio", "master", VolMaster);
@@ -69,7 +71,16 @@ public static class Settings
             }
             _loaded = true;
         }
+        if (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--ui-scale="))) UiScaleIndex = Mathf.Clamp(AutoUiScale(), 0, UiScales.Length - 1);
         Apply(tree);
+    }
+
+    /// <summary>İlk açılışta (kayıtlı ayar yokken) küçük ekranlarda arayüz %125: 1366x768'de yazılar okunur kalsın.</summary>
+    private static int AutoUiScale()
+    {
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--ui-scale=")) is { } arg && int.TryParse(arg.Split('=')[1], out int forced)) return forced;
+        if (DisplayServer.GetName() == "headless") return 0;
+        return DisplayServer.ScreenGetSize().Y <= 800 ? 1 : 0;
     }
 
     public static void Apply(SceneTree tree)

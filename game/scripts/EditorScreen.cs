@@ -326,7 +326,7 @@ public partial class EditorScreen : Node2D
         if (dims == _fitFor) return;
         _fitFor = dims;
         var vp = GetViewport().GetVisibleRect().Size;
-        float freeW = vp.X - 286 - Mathf.Clamp(vp.X * 0.25f, 300f, 360f) - 48, freeH = vp.Y - 120;
+        float freeW = vp.X - 316 - Mathf.Clamp(vp.X * 0.25f, 300f, 360f) - 48, freeH = vp.Y - 120;
         float u = Units.PixelsPerUnit;
         for (int i = 1; i < Zooms.Length; i++)
             if (_hull.Width * u * Zooms[i] <= freeW * 0.8f && _hull.Height * u * Zooms[i] <= freeH * 0.85f) { _zoomIndex = i; return; }
@@ -864,7 +864,7 @@ public partial class EditorScreen : Node2D
         AddChild(ui);
 
         // Sol: parça çekmecesi
-        var left = Panel(ui, new Vector2(16, 16), new Vector2(270, 0), anchorBottom: true);
+        var left = Panel(ui, new Vector2(16, 16), new Vector2(300, 0), anchorBottom: true);
         var lbox = new VBoxContainer();
         left.AddChild(lbox);
         lbox.AddChild(Title(Tr("EDITOR_PARTS")));
@@ -1054,21 +1054,7 @@ public partial class EditorScreen : Node2D
         p.OffsetTop = pos.Y;
         p.OffsetRight = pos.X + size.X;
         p.OffsetBottom = anchorBottom ? -16 : pos.Y + size.Y;
-        var style = new StyleBoxFlat
-        {
-            BgColor = new Color(0.93f, 0.89f, 0.8f, 0.95f), // kâğıt
-            BorderColor = new Color(0.12f, 0.1f, 0.09f),
-            CornerRadiusTopLeft = 6, CornerRadiusTopRight = 6, CornerRadiusBottomLeft = 6, CornerRadiusBottomRight = 6,
-            ContentMarginLeft = 12, ContentMarginRight = 12, ContentMarginTop = 10, ContentMarginBottom = 10,
-        };
-        style.SetBorderWidthAll(3);
-        p.AddThemeStyleboxOverride("panel", style);
-        var theme = new Theme();
-        theme.SetColor("font_color", "Label", new Color(0.12f, 0.1f, 0.09f));
-        theme.SetColor("default_color", "RichTextLabel", new Color(0.12f, 0.1f, 0.09f));
-        foreach (var c in new[] { "font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color" })
-            theme.SetColor(c, "CheckButton", new Color(0.12f, 0.1f, 0.09f));
-        p.Theme = theme;
+        Paper.Apply(p); // sanat turu v0.44: atölye panelleri oyunun ortak kâğıt temasında (ceviz düğmeler, rozetler)
         ui.AddChild(p);
         return p;
     }

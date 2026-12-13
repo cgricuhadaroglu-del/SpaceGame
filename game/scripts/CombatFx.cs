@@ -466,13 +466,32 @@ public partial class CombatFx : Node2D
                         float sr = f.Size * (0.3f + 1.6f * t);
                         Glow.Shock(this, f.Pos, sr * 1.15f, new Color(1f, 0.85f, 0.6f, 0.8f * a * a));
                         if (t < 0.15f) Glow.Disc(this, f.Pos, f.Size * 2.6f, new Color(1, 1, 0.95f, 0.85f * (1 - t / 0.15f)));
+                        if (f.Size >= 28f && Settings.VfxScale > 0.3f)
+                        {
+                            // sanat turu v0.44: ikinci, gecikmeli ince şok halkası + yatay mercek parlaması + dönen ışık huzmeleri (büyük patlamalar okunur olsun)
+                            if (t > 0.12f) Glow.Shock(this, f.Pos, f.Size * (0.2f + 2.3f * (t - 0.12f)), new Color(1f, 0.6f, 0.35f, 0.45f * a * a));
+                            if (t < 0.35f)
+                            {
+                                float fa = 1 - t / 0.35f;
+                                Glow.Streak(this, f.Pos + Vector2.Right * f.Size * 2.2f, Vector2.Right, f.Size * 4.4f, f.Size * 0.22f, new Color(1f, 0.92f, 0.8f, 0.75f * fa), Glow.Hot);
+                                int rays = f.Size > 80f ? 7 : 4;
+                                for (int ry = 0; ry < rays; ry++)
+                                {
+                                    var rd = Vector2.FromAngle(ry * Mathf.Tau / rays + f.Pos.Y * 0.013f + t * 0.6f);
+                                    float rl = f.Size * (1.1f + 0.5f * Mathf.Sin(ry * 2.4f)) * (0.6f + t * 2f);
+                                    Glow.Streak(this, f.Pos + rd * rl, rd, rl, f.Size * 0.16f, new Color(1f, 0.8f, 0.5f, 0.5f * fa), Glow.Hot);
+                                }
+                            }
+                        }
                     }
                     if (f.Debris is not null)
                         foreach (var d in f.Debris)
                         {
-                            var p0 = f.Pos + d * f.Age;
-                            DrawLine(p0, p0 - d * 0.09f, new Color(1f, 0.85f, 0.45f, a), 1.8f);
-                            Glow.Disc(this, p0, 5f, new Color(1f, 0.7f, 0.3f, 0.7f * a));
+                            // kıvılcım yavaşlar ve soğur: beyaz-sarı → turuncu → kor kırmızısı
+                            var p0 = f.Pos + d * f.Age * (1f - 0.35f * t);
+                            var sc = t < 0.3f ? new Color(1f, 0.97f, 0.8f) : t < 0.65f ? new Color(1f, 0.7f, 0.3f) : new Color(0.95f, 0.35f, 0.18f);
+                            DrawLine(p0, p0 - d * 0.09f * (1f - 0.5f * t), new Color(sc, a), 1.8f);
+                            Glow.Disc(this, p0, 5f, new Color(sc, 0.7f * a));
                         }
                     break;
                 }

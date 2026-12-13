@@ -1711,5 +1711,38 @@ public partial class Main : Node2D
                   $"{Tr("HUD_SHIELD")}: {target.Shield:0}/{target.ShieldMax:0}   {Tr("HUD_HULL")}: {target.HullHp:0}/{target.HullMax:0}\n" +
                   $"{NVec.Distance(target.Position, player.Position):0} m"
                 : "");
+        _stats.Text = CompactStats(_stats.Text);
+    }
+
+    // sanat turu v0.44 (3. bölüm): sağ bilgi kutusu varsayılan olarak yalnız o an önemli satırları gösterir;
+    // hep aynı kalan durum satırları (hız, enerji, kaptan seviyesi, keşif yüzdesi...) "ayrıntı" düğmesiyle açılır.
+    private static readonly string[] QuietKeys = { "HUD_POWER", "HUD_CAPTAIN", "HUD_OVERDRIVE_READY", "HUD_DISCOVERED", "HUD_ERA", "HUD_CREW_WORK", "HUD_CREW",
+        "HUD_VELOCITY", "STAT_POWER", "HUD_PIRATES_KILLED", "HUD_NETWORK", "HUD_DOCTRINE", "HUD_STANCES", "HUD_FIRE_MODE", "HUD_OUTPOSTS", "HUD_SCAN_HINT", "HUD_MISSILE_SAVER" };
+    private string[]? _quietPrefixes;
+    private bool _statsDetail;
+    private Button? _statsToggle;
+
+    private string CompactStats(string text)
+    {
+        if (_statsToggle is null)
+        {
+            _statsToggle = new Button { Flat = true, FocusMode = Control.FocusModeEnum.None, AnchorLeft = 1, AnchorRight = 1, OffsetLeft = -330, OffsetRight = -12, OffsetTop = 30, OffsetBottom = 50, Alignment = HorizontalAlignment.Right };
+            _statsToggle.AddThemeFontSizeOverride("font_size", 12);
+            _statsToggle.AddThemeColorOverride("font_color", new Color(0.9f, 0.75f, 0.45f, 0.85f));
+            _statsToggle.Pressed += () => _statsDetail = !_statsDetail;
+            _stats.GetParent().AddChild(_statsToggle);
+        }
+        _statsToggle.Visible = _stats.Visible && !_photo;
+        _statsToggle.Text = Tr(_statsDetail ? "HUD_DETAIL_LESS" : "HUD_DETAIL_MORE");
+        if (_statsDetail) return text;
+        _quietPrefixes ??= QuietKeys.Select(k => { var t = Tr(k).TrimStart(); int cut = t.IndexOfAny(new[] { '{', ':' }); return (cut >= 3 ? t[..cut] : t).TrimEnd(); }).Where(t => t.Length >= 3).Distinct().ToArray();
+        var keep = new System.Collections.Generic.List<string>();
+        foreach (var line in text.Split('\n'))
+        {
+            var l = line.TrimStart();
+            if (l.Length > 0 && _quietPrefixes.Any(q => l.StartsWith(q, StringComparison.Ordinal))) continue;
+            keep.Add(line);
+        }
+        return string.Join("\n", keep).TrimEnd();
     }
 }

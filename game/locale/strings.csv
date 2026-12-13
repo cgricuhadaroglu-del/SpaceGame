@@ -3930,3 +3930,5 @@ BASE_BADGE_DEF,Defense {0:0},Savunma {0:0}
 BASE_BADGE_LINK,Network +{0:0}%,Ağ +%{0:0}
 BASE_BADGE_GOV,Governor,Vali
 BASE_MODULES_LABEL,Modules:,Modüller:
+HUD_DETAIL_MORE,details +,ayrıntı +
+HUD_DETAIL_LESS,details −,ayrıntı −

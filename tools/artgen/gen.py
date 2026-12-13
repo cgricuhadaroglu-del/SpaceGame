@@ -60,6 +60,117 @@ P_ORGU = dict(
     mining='#b03a30', mining_d='#7a2620', mining_glow='#ffb0a8',
     window='#ff6a58', window_d='#a02a22', flame='#ffffff', ember='#ff6a58', accent='#e03a2e', cream='#f0f0ec',
 )
+# ---- ırk gövde malzemesi (sanat turu v0.44, 3. bölüm): her ırkın kabuğu ayrı malzeme ve değer aralığı.
+# Kehribar: sıcak pirinç-bej çelik. Mavi: soğuk beyaz seramik. Korsan: paslı koyu demir, yamalı. Orun: canlı deniz kabuğu.
+# Kül: kömür karası, kor çatlaklı. Sayıcılar: beyaz-siyah dama.
+KEHRIBAR.hullpal = dict(hull='#8f7f68', hull_d='#6b5d4b', hull_l='#ad9c82', hull_ll='#cbbb9f', panel='#4a3d2e')
+MAVI.hullpal = dict(hull='#aebccb', hull_d='#7f8ea0', hull_l='#d3dde8', hull_ll='#eef3f8', panel='#5a6c82')
+KORSAN.hullpal = dict(hull='#4f3d35', hull_d='#33261f', hull_l='#6b5247', hull_ll='#7d6254', panel='#1c1411', metal_d='#241a16')
+KORSAN.jag = True
+ORUN.hullpal = dict(hull='#2c6b66', hull_d='#1c4a49', hull_l='#3f8f86', hull_ll='#59ab9f', panel='#143836')
+KUL.hullpal = dict(hull='#353034', hull_d='#211d21', hull_l='#423c41', hull_ll='#4d464b', panel='#141114', metal_d='#1a161a')
+
+def jagged(outline, cx, cy, seed):
+    """Korsan silueti: köşeler düzensiz kayar, kenarların ortasına çentik ya da diş eklenir (hurdadan kaynak)."""
+    rnd = random.Random(seed * 13 + 5)
+    out = []
+    n = len(outline)
+    for i, (x, y) in enumerate(outline):
+        k = 1 + rnd.uniform(-0.035, 0.02)
+        px, py = cx + (x - cx) * k, cy + (y - cy) * k
+        out.append((px, py))
+        nx_, ny_ = outline[(i + 1) % n]
+        ln = math.hypot(nx_ - x, ny_ - y)
+        if ln > 60 and abs(x - nx_) > 30:   # uzun yatay kenar: çentik
+            t = rnd.uniform(0.35, 0.65); w = min(14, ln * 0.12)
+            mx, my = x + (nx_ - x) * t, y + (ny_ - y) * t
+            ux, uy = (nx_ - x) / ln, (ny_ - y) / ln
+            depth = rnd.choice([9, 12, -6])
+            ix, iy = (cx - mx), (cy - my); il = math.hypot(ix, iy) or 1; ix, iy = ix / il * depth, iy / il * depth
+            out += [(mx - ux * w, my - uy * w), (mx - ux * w * .5 + ix, my - uy * w * .5 + iy), (mx + ux * w * .5 + ix, my + uy * w * .5 + iy), (mx + ux * w, my + uy * w)]
+    return out
+
+def dress(d, st, seed):
+    """Irk imzası yüzey işçiliği: gövde iç plakasına kırpılmış doku + ışıyan ayrıntı."""
+    inner = getattr(d, 'inner_path', None)
+    if inner is None: return
+    W, H = d.w, d.h; cy = H / 2; cx = W / 2
+    rnd = random.Random(seed * 31 + 7)
+    ic = d.clip(f'<path d="{inner}"/>')
+    g = [f'<g clip-path="url(#{ic})">']; e = [f'<g clip-path="url(#{ic})">']
+    k = st.key
+    if k == 'kehribar':
+        # pirinç omurga rayı + iki yanda perçinli takviye kuşağı
+        g.append(rect(W * .16, cy - 3, W * .6, 6, d.cel('#c8922f', '#f0c668', '#8f6418'), rx=1, sw=1.4))
+        for yy in (H * .26, H * .74):
+            g.append(line(W * .18, yy, W * .74, yy, '#5a4630', 2.2, .7))
+        for i in range(int(W * .56 // 26)):
+            g.append(circ(W * .19 + i * 26, cy, 1.6, '#3d2a16', sw=0))
+    elif k == 'mavi':
+        # seramik: geniş yumuşak paneller, omurgada cam şerit ve pencere sırası
+        g.append(rect(W * .2, cy - 5, W * .52, 10, d.cel('#2f66a6', '#4a90d9', '#1f3f66'), rx=5, sw=1.6))
+        n = max(3, int(W * .5 // 22))
+        for i in range(n):
+            x = W * .22 + i * (W * .48 / max(1, n - 1))
+            g.append(rect(x - 4, cy - 2.5, 8, 5, '#bfe6ff', rx=2.5, sw=0))
+            e.append(rect(x - 4, cy - 2.5, 8, 5, '#9fe0ff', rx=2.5, sw=0))
+        for yy in (H * .24, H * .76):
+            g.append(f'<path d="M{f(W*.2)},{f(yy)} Q{f(cx)},{f(yy + (6 if yy < cy else -6))} {f(W*.78)},{f(yy)}" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55"/>')
+    elif k == 'korsan':
+        # yamalar: farklı tonda kaynaklı saclar, kırmızı savaş boyası, burunda diş sırası
+        tones = [('#5d4a3e', '#3a2c25'), ('#3f302a', '#261c18'), ('#6a4a3a', '#42291f'), ('#4a4440', '#2c2826')]
+        for _ in range(max(3, int(W * H / 9000))):
+            pw, ph = rnd.uniform(W * .1, W * .2), rnd.uniform(H * .14, H * .26)
+            px, py = rnd.uniform(W * .14, W * .78 - pw), rnd.uniform(H * .14, H * .86 - ph)
+            a = rnd.uniform(-9, 9); t = rnd.choice(tones)
+            g.append(f'<g transform="rotate({f(a)} {f(px + pw/2)} {f(py + ph/2)})">' + rect(px, py, pw, ph, t[0], rx=1, sw=1.8, stroke=t[1])
+                     + ''.join(circ(px + 3 + (pw - 6) * u, py + (3 if j == 0 else ph - 3), 1.1, '#1a1210', sw=0) for u in (0, .33, .66, 1) for j in (0, 1)) + '</g>')
+        for i in range(2):
+            x0 = W * (.3 + .22 * i) + rnd.uniform(-8, 8)
+            g.append(f'<polygon points="{pts([(x0, H*.12), (x0 + 12, H*.12), (x0 - 22, H*.88), (x0 - 34, H*.88)])}" fill="#b02a20" opacity="0.85"/>')
+        tx = W * .8
+        for i in range(-3, 4):
+            yy = cy + i * H * .07
+            g.append(poly([(tx, yy - H * .03), (tx + 15, yy), (tx, yy + H * .03)], '#d9c9a8', sw=1.2))
+    elif k == 'orun':
+        # canlı kabuk: omurgadan kenara kaburgalar, omurga boyunca biyolüminesan damar
+        n = max(4, int(W // 34))
+        for i in range(n):
+            x = W * .16 + i * (W * .62 / (n - 1))
+            for sgn in (-1, 1):
+                g.append(f'<path d="M{f(x)},{f(cy)} Q{f(x - 10)},{f(cy + sgn * H * .22)} {f(x - 26)},{f(cy + sgn * H * .46)}" fill="none" stroke="#143836" stroke-width="2.2" opacity="0.8"/>')
+                g.append(f'<path d="M{f(x + 3)},{f(cy)} Q{f(x - 7)},{f(cy + sgn * H * .22)} {f(x - 23)},{f(cy + sgn * H * .46)}" fill="none" stroke="#7fe0c8" stroke-width="1" opacity="0.45"/>')
+        vein = f'M{f(W*.14)},{f(cy)} ' + ' '.join(f'L{f(W*.14 + i * W * .66 / 12)},{f(cy + (1.5 if i % 2 else -1.5))}' for i in range(1, 13))
+        g.append(f'<path d="{vein}" fill="none" stroke="#9af0dc" stroke-width="1.6" stroke-linejoin="round"/>')
+        e.append(f'<path d="{vein}" fill="none" stroke="#7fe0c8" stroke-width="4" stroke-linejoin="round" opacity="0.7"/>')
+        for i in range(n):
+            x = W * .16 + i * (W * .62 / (n - 1))
+            e.append(circ(x, cy, 4.5, d.glow('#b89aff', .9), sw=0))
+    elif k == 'kul':
+        # kömür kabuk: kor çatlakları (içten yanan), kül lekeleri
+        for _ in range(max(2, int(W * H / 14000))):
+            x, y = rnd.uniform(W * .16, W * .78), rnd.uniform(H * .18, H * .82)
+            a = rnd.uniform(0, math.tau); pp = [(x, y)]
+            for _j in range(rnd.randint(3, 5)):
+                a += rnd.uniform(-.9, .9); L = rnd.uniform(10, 22)
+                pp.append((pp[-1][0] + math.cos(a) * L, pp[-1][1] + math.sin(a) * L))
+            g.append(f'<polyline points="{pts(pp)}" fill="none" stroke="#120d10" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>')
+            g.append(f'<polyline points="{pts(pp)}" fill="none" stroke="#ffb070" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>')
+            e.append(f'<polyline points="{pts(pp)}" fill="none" stroke="#ff5a4a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>')
+        for _ in range(6):
+            g.append(f'<ellipse cx="{f(rnd.uniform(W*.15, W*.8))}" cy="{f(rnd.uniform(H*.2, H*.8))}" rx="{f(rnd.uniform(8, 20))}" ry="{f(rnd.uniform(4, 9))}" fill="#8a8088" opacity="0.14"/>')
+    elif k == 'orgu':
+        # dama: iç plaka siyah-beyaz kareler, omurgada kırmızı tarama çizgisi
+        q = C
+        for iy in range(int(H // q) + 1):
+            for ix in range(int(W // q) + 1):
+                if (ix + iy) % 2 == 0: g.append(rect(ix * q, iy * q, q, q, '#16171a', sw=0))
+        g.append(line(W * .1, cy, W * .9, cy, '#e03a2e', 2.4, 1, cap='butt'))
+        e.append(line(W * .1, cy, W * .9, cy, '#ff5a48', 4, .9, cap='butt'))
+    g.append('</g>'); e.append('</g>')
+    d.add(''.join(g))
+    if len(e) > 2: d.emit.append(''.join(e))
+
 STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN, 'orun': ORUN, 'kul': KUL, 'orgu': ORGU}
 
 # ---------------------------------------------------------------- SVG yardımcıları
@@ -228,7 +339,7 @@ def hull_scout(st):
         stripes(d, f'<path d="{outer}"/>', 0, 0, 24, H, st.p1, st.p2, step=7)
         d.add(line(24, 36, 24, 124, INK, 2))
     # iç güverte plakası
-    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2))
+    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2)); d.inner_path = inner; d.outer_path = outer
     # panel çizgileri
     ic = d.clip(f'<path d="{inner}"/>')
     pl = [f'<g clip-path="url(#{ic})" opacity="0.65">']
@@ -265,6 +376,7 @@ def hull_hauler(st):
     else:
         outer = f'M6,30 L30,6 L240,6 L282,46 L282,178 L240,218 L30,218 L6,194 Z'
     d.add(path(outer, d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
+    d.inner_path = outer; dress(d, st, 9)
     oc = d.clip(f'<path d="{outer}"/>')
     # gövde kaburgaları
     g = [f'<g clip-path="url(#{oc})">']
@@ -859,6 +971,7 @@ def inset(points, cx, cy, k):
 def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
     """Ortak gövde çizimi: dış kabuk, boya kuşağı, iç güverte, panel çizgileri, motor yuvaları, ışıklar, hasar."""
     d = Doc(W, H); cy = H / 2; cx = W / 2
+    if getattr(st, 'jag', False): outline = jagged(outline, cx, cy, seed)
     outer = smooth_d(outline) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in outline) + ' Z'
     inner_pts = inset(outline, cx, cy, 0.82)
     inner = smooth_d(inner_pts) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in inner_pts) + ' Z'
@@ -875,7 +988,7 @@ def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
     d.add(''.join(g))
     if not st.rounded:
         stripes(d, f'<path d="{outer}"/>', 0, 0, 22, H, st.p1, st.p2, step=7)
-    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2))
+    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2)); d.inner_path = inner; d.outer_path = outer
     ic = d.clip(f'<path d="{inner}"/>')
     pl = [f'<g clip-path="url(#{ic})" opacity="0.65">']
     for x in panel_xs:
@@ -884,6 +997,7 @@ def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
     pl.append(line(0, cy + H * 0.2, W, cy + H * 0.2, P['panel'], 1.2))
     pl.append('</g>')
     d.add(''.join(pl))
+    dress(d, st, seed)
     for (ey, eh) in engines:
         d.add(rect(5, ey, 18, eh, P['metal_d'], rx=6 if st.rounded else 2, sw=2))
         for i in range(int(eh // 12)):
@@ -1950,17 +2064,24 @@ def main():
     for key, st in STYLES.items():
         P.clear(); P.update(P0)
         if key == 'orgu': P.update(P_ORGU)
+        P.update(getattr(st, 'hullpal', {}))
         base = '' if key == default else f'variants/{key}/'
         for hid, fn in HULLS.items():
+            if '--only-hulls' in sys.argv and '--hull' in sys.argv and hid != sys.argv[sys.argv.index('--hull') + 1]: continue
             d = fn(st)
+            if hid == 'hull_scout': dress(d, st, 5)
             if getattr(st, 'crystal', False) and hid in ('hull_scout', 'hull_hauler'):
                 w, h = d.w, d.h  # özel çizimli gövdeler: basit eşkenar dörtgen çevreden dikenler
                 crystal_spines(d, [(w * .1, h * .3), (w * .3, h * .08), (w * .7, h * .08), (w * .92, h * .5), (w * .7, h * .92), (w * .3, h * .92), (w * .1, h * .7), (w * .05, h * .5)], w / 2, h / 2, 5, st.crystal)
             write(f'{base}hulls/{hid}.svg', d); n += 1
+        P.clear(); P.update(P0)
+        if key == 'orgu': P.update(P_ORGU)
+        if '--only-hulls' in sys.argv: continue
         if key == 'kul': continue  # Kül gölgeleri: parçalar varsayılan çizimle (ışıksız görünür)
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
     P.clear(); P.update(P0)
+    if '--only-hulls' in sys.argv: print(n, 'gövde SVG yazıldı'); return
     write('hulls/hull_nest.svg', hull_nest()); n += 1
     for k in ('trade', 'mining', 'forge', 'farm', 'frontier', 'refinery', 'factory', 'alien'):
         write(f'stations/station_{k}.svg', station(k)); n += 1
