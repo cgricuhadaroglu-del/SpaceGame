@@ -17,6 +17,8 @@ public sealed record EconomyDef
     public string PirateShip { get; init; } = "";
     /// <summary>Tehlikeli sistemlerde akıncıya karışan korsan tasarımları (görev 74).</summary>
     public List<string> PirateVariants { get; init; } = new();
+    /// <summary>Kül gölgesi (görev 79).</summary>
+    public string AshShip { get; init; } = "";
     /// <summary>Korsan çıkış aralığı (sn) ve aynı anda en fazla korsan.</summary>
     public float PirateInterval { get; init; } = 90;
     public int MaxPirates { get; init; } = 2;

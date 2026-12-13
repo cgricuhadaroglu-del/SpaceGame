@@ -45,8 +45,11 @@ MAVI = Style('mavi', 'Mavi Birlik', '#4a90d9', '#2f66a6', '#8cc0f0', '#e8e4da', 
 KORSAN = Style('korsan', 'Korsanlar', '#c0392b', '#8a2a20', '#e0604a', '#2a2420', '#1a1512', '#d9c9a8', False)
 # Orun (görev 76, karar 419: türe özgü malzeme/şekil dili): yuvarlak kabuk + kenarlarda ışıyan kristal dikenler, deniz yeşili/mor.
 ORUN = Style('orun', 'Orun', '#3fae98', '#2a7d6d', '#7fe0c8', '#6a4a9a', '#4a3270', '#d8fff4', True)
-ORUN.crystal = True
-STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN, 'orun': ORUN}
+ORUN.crystal = ('#6a4a9a', '#9a7ad0', '#4a3270', '#b89aff', '#7fe0c8', '#d8fff4', '#3fae98')
+# Kül (görev 79): gizem türü; kül grisi kabuk, kırmızımsı-pembe kor kristaller. Yalnız gövdeler kullanılır.
+KUL = Style('kul', 'Kül', '#4a4448', '#2e2a2d', '#6a6268', '#c05a8a', '#8a3a62', '#e8b8cf', True)
+KUL.crystal = ('#3a3038', '#5a4a56', '#241c22', '#ff6aa8', '#c05a8a', '#ffd0e6', '#8a3a62')
+STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN, 'orun': ORUN, 'kul': KUL}
 
 # ---------------------------------------------------------------- SVG yardımcıları
 def f(v):
@@ -680,11 +683,11 @@ def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
         d.add(circ(x, y, 3, INK, sw=0))
         d.emit.append(circ(x, y, 3, c, sw=0)); d.emit.append(circ(x, y, 7, d.glow(c, .7), sw=0))
     if getattr(st, 'crystal', False):
-        crystal_spines(d, outline, cx, cy, seed)
+        crystal_spines(d, outline, cx, cy, seed, st.crystal)
     damage(d, seed, [(W * .2, H * .2, W * .25, H * .3), (W * .55, H * .5, W * .25, H * .3)])
     return d
 
-def crystal_spines(d, outline, cx, cy, seed):
+def crystal_spines(d, outline, cx, cy, seed, cc=('#6a4a9a', '#9a7ad0', '#4a3270', '#b89aff', '#7fe0c8', '#d8fff4', '#3fae98')):
     """Orun: dış kabuk köşelerinden içe doğru büyüyen ışıyan kristal dikenler (gövde sınırı içinde kalır)."""
     rnd = random.Random(seed * 7)
     for i, (x, y) in enumerate(outline):
@@ -694,11 +697,11 @@ def crystal_spines(d, outline, cx, cy, seed):
         ln = math.hypot(nx, ny) or 1; nx, ny = nx / ln * 8, ny / ln * 8
         bx, by = x + (cx - x) * 0.04, y + (cy - y) * 0.04
         pts = [(bx + nx, by + ny), (tx, ty), (bx - nx, by - ny)]
-        d.add(poly(pts, d.cel('#6a4a9a', '#9a7ad0', '#4a3270'), sw=1.6))
-        d.emit.append(poly(pts, d.glow('#b89aff', .55), sw=0))
+        d.add(poly(pts, d.cel(cc[0], cc[1], cc[2]), sw=1.6))
+        d.emit.append(poly(pts, d.glow(cc[3], .55), sw=0))
     # gövde ortasında çekirdek kristal
-    d.add(poly([(cx - 14, cy), (cx, cy - 9), (cx + 14, cy), (cx, cy + 9)], d.cel('#7fe0c8', '#d8fff4', '#3fae98'), sw=1.8))
-    d.emit.append(circ(cx, cy, 10, d.glow('#7fe0c8', .7), sw=0))
+    d.add(poly([(cx - 14, cy), (cx, cy - 9), (cx + 14, cy), (cx, cy + 9)], d.cel(cc[4], cc[5], cc[6]), sw=1.8))
+    d.emit.append(circ(cx, cy, 10, d.glow(cc[4], .7), sw=0))
 
 def hull_corvette(st):
     W, H = 8 * C, 5 * C; cy = H / 2
@@ -1227,8 +1230,9 @@ def main():
             d = fn(st)
             if getattr(st, 'crystal', False) and hid in ('hull_scout', 'hull_hauler'):
                 w, h = d.w, d.h  # özel çizimli gövdeler: basit eşkenar dörtgen çevreden dikenler
-                crystal_spines(d, [(w * .1, h * .3), (w * .3, h * .08), (w * .7, h * .08), (w * .92, h * .5), (w * .7, h * .92), (w * .3, h * .92), (w * .1, h * .7), (w * .05, h * .5)], w / 2, h / 2, 5)
+                crystal_spines(d, [(w * .1, h * .3), (w * .3, h * .08), (w * .7, h * .08), (w * .92, h * .5), (w * .7, h * .92), (w * .3, h * .92), (w * .1, h * .7), (w * .05, h * .5)], w / 2, h / 2, 5, st.crystal)
             write(f'{base}hulls/{hid}.svg', d); n += 1
+        if key == 'kul': continue  # Kül gölgeleri: parçalar varsayılan çizimle (ışıksız görünür)
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
     write('hulls/hull_nest.svg', hull_nest()); n += 1

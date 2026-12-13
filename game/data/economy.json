@@ -209,6 +209,7 @@
   ],
   "pirateShip": "pirate_raider",
   "pirateVariants": [ "pirate_brute", "pirate_sniper" ],
+  "ashShip": "ash_shade",
   "pirateNest": "pirate_nest",
   "nestBounty": 1500,
   "nestRange": 220,

@@ -1,0 +1,14 @@
+{
+  "id": "ash_shade",
+  "nameKey": "SHIP_ASH_SHADE",
+  "hull": "hull_scout",
+  "parts": [
+    { "part": "engine_small", "x": 1.5, "y": 2.5 },
+    { "part": "engine_small", "x": 1.5, "y": 1.5 },
+    { "part": "reactor_small", "x": 3, "y": 2 },
+    { "part": "bridge", "x": 5, "y": 2.5 },
+    { "part": "laser", "x": 5, "y": 1.5 },
+    { "part": "armor_plate", "x": 2.5, "y": 3.5 },
+    { "part": "armor_plate", "x": 3.5, "y": 3.5 }
+  ]
+}

@@ -50,6 +50,8 @@ public partial class Main : Node2D
     /// <summary>Yüklemeden sonra ana menü kapanınca gösterilecek özet.</summary>
     private (string SavedAt, Uzay.Sim.World.RecapData Data)? _pendingRecap;
     private ObjectivePanel _objective = null!;
+    private StoryUi _story = null!;
+    private bool _storyDismissed, _pausedBeforeStory;
     private TipCard _tips = null!;
     // fotoğraf modu (karar 333): arayüz gizli, oyun duraklı, serbest kamera, ekran görüntüsü
     private bool _photo, _photoPausedBefore;
@@ -164,6 +166,16 @@ public partial class Main : Node2D
         AddChild(_log);
         _objective = new ObjectivePanel();
         AddChild(_objective);
+        _story = new StoryUi();
+        AddChild(_story);
+        _story.Chosen += id =>
+        {
+            _story.CloseChoice();
+            if (Uzay.Sim.World.Story.Choose(_sim, id) && id == "open") { Toast(Tr("TOAST_STORY_HOLD"), true); AudioDirector.Ui("alert"); }
+            if (!_story.IsOpen) _sim.Clock.Paused = _pausedBeforeStory;
+            _storyDismissed = true;
+        };
+        _story.Closed += () => { _storyDismissed = true; _sim.Clock.Paused = _pausedBeforeStory; };
         _photoLayer = new CanvasLayer { Layer = 20, Visible = false };
         AddChild(_photoLayer);
         _photoHint = new Label { Position = new Vector2(20, 20) };
@@ -216,6 +228,23 @@ public partial class Main : Node2D
             if (Player is { } tp) { tp.Teleport(tst.Position + new NVec(tst.Def.Radius + 25, 0), MathF.PI); tp.Velocity = NVec.Zero; }
             _sim.PiratesEnabled = true;
             if (OS.GetCmdlineUserArgs().Contains("--raid")) Uzay.Sim.World.Events.Fire(_sim, "station_raid");
+        }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--story-demo=")) is { } sdd && Player is not null) // bulutta görsel kontrol: ana hedef
+        {
+            string what = sdd.Split('=')[1];
+            var ss = Uzay.Sim.World.Lore.SilentSystem(_sim.Galaxy)!;
+            for (int i = 0; i < Uzay.Sim.World.Lore.Fragments; i++) _sim.Lore.Add("gate:demo" + i);
+            Uzay.Sim.World.Lore.Complete(_sim, new Uzay.Sim.World.LoreSite(Uzay.Sim.World.Lore.Awake, "awake", ss.MegaPosition));
+            _sim.LastLore = null;
+            int stage = what switch { "1" => 1, "2" => 2, _ => 3 };
+            _sim.StoryStage = stage;
+            NVec at = stage == 1 ? Uzay.Sim.World.Story.OrunStation(_sim)!.Position + new NVec(60, 0)
+                : stage == 2 ? Uzay.Sim.World.Story.TracePosition(_sim)!.Value + new NVec(18, 6) : ss.MegaPosition + new NVec(what == "choice" ? 12 : 60, 0);
+            _sim.DebugEnterSystem(stage == 1 ? Uzay.Sim.World.Species.RareSystem(_sim)!.Id : ss.Id, at);
+            if (Player is { } sp) { sp.Teleport(at, 0); sp.Velocity = NVec.Zero; }
+            if (what == "ash") { _sim.AshTimer = 0.01f; }
+            if (what.StartsWith("end-")) { _sim.Ending = what[4..]; _sim.LastStory = new Uzay.Sim.World.StoryReport("ending", 4, what[4..]); }
+            if (what == "hold") { if (Player is { } hp) hp.Teleport(ss.MegaPosition + new NVec(12, 0), 0); _sim.GateHold = 70; _sim.AshTimer = 0.01f; _storyDismissed = true; }
         }
         if (OS.GetCmdlineUserArgs().Contains("--pirate-mix") && Player is { } pmp && _sim.PirateDesign is { } pmd) // bulutta görsel kontrol: korsan rolleri
         {
@@ -468,6 +497,7 @@ public partial class Main : Node2D
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         foreach (var pv in _data.Economy.PirateVariants) sim.PirateVariants.Add(Design(pv));
+        sim.AshDesign = Design(_data.Economy.AshShip);
         foreach (var id in _data.Economy.TraderShips)
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
         foreach (var id in _data.Economy.FleetShips)
@@ -655,7 +685,7 @@ public partial class Main : Node2D
 
         if (_autopilot) Autopilot(delta);
         else if (_photo) PhotoPan(delta);
-        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen) ReadInput();
         if (_leaving) return;
         _sim.Update(delta);
         SyncViews();
@@ -784,6 +814,41 @@ public partial class Main : Node2D
             AudioDirector.Ui(rr.Repelled ? "ui_confirm" : "alert");
             _sim.LastRaid = null;
         }
+        if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
+        {
+            switch (story.Kind)
+            {
+                case "stage":
+                    string sysName = Uzay.Sim.World.Story.TargetSystem(_sim)?.Name ?? "";
+                    Toast(string.Format(Tr("TOAST_STORY_" + story.Stage), sysName), true);
+                    AudioDirector.Ui("ui_confirm");
+                    break;
+                case "ending":
+                    _pausedBeforeStory = _sim.Clock.Paused;
+                    _sim.Clock.Paused = true;
+                    _story.ShowEnding(_sim, story.Ending!);
+                    break;
+                case "hold_failed":
+                    Toast(Tr("TOAST_STORY_HOLD_FAILED"), true);
+                    AudioDirector.Ui("alert");
+                    break;
+                case "ash_raid":
+                    Toast(string.Format(Tr("TOAST_ASH_RAID"), story.Count), true);
+                    AudioDirector.Ui("alert");
+                    break;
+            }
+            _sim.LastStory = null;
+        }
+        if (Uzay.Sim.World.Story.AtChoice(_sim))
+        {
+            if (!_storyDismissed && !_story.IsOpen && !_menu.IsOpen && !_trade.IsOpen && !_map.IsOpen)
+            {
+                _pausedBeforeStory = _sim.Clock.Paused;
+                _sim.Clock.Paused = true;
+                _story.OpenChoice(_sim);
+            }
+        }
+        else if (_sim.PlayerShip is { } stp && stp.Velocity.Length() > 6f) _storyDismissed = false; // kapıdan uzaklaşıp dönünce yeniden sorar
         if (_sim.LastLore is { } lore)
         {
             string head = Tr("TOAST_LORE_" + lore.Kind.ToUpperInvariant());
@@ -1317,6 +1382,9 @@ public partial class Main : Node2D
             (Uzay.Sim.World.Nebulae.KindAt(_sim.CurrentSystem, player.Position) is { } nbk ? Tr(nbk == "ion" ? "HUD_NEBULA_ION" : "HUD_NEBULA_DUST") + "\n" : "") +
             (Uzay.Sim.World.Lore.Near(_sim) is { } lsite
                 ? (_sim.LoreProgress > 0 ? string.Format(Tr("HUD_LORE_READING"), _sim.LoreProgress * 100) : Tr("HUD_LORE_NEAR_" + lsite.Kind.ToUpperInvariant())) + "\n" : "") +
+            (_sim.GateHold is { } gh ? string.Format(Tr("HUD_GATE_HOLD"), gh, Uzay.Sim.World.Story.HoldRange) + "\n" : "") +
+            (_sim.StoryStage == Uzay.Sim.World.Story.StageTrace && _sim.TraceProgress > 0 ? string.Format(Tr("HUD_LORE_READING"), _sim.TraceProgress * 100) + "\n" : "") +
+            (Uzay.Sim.World.Story.AtChoice(_sim) && _storyDismissed ? Tr("HUD_STORY_CHOICE") + "\n" : "") +
             (_sim.Raid is { } raid ? string.Format(Tr("HUD_RAID"), Uzay.Sim.World.Defense.RaidersAlive(_sim), raid.Timer) + "\n" : "") +
             (Uzay.Sim.World.Hazards.KindAt(_sim.CurrentSystem, player.Position) is { } hzk ? Tr(hzk == "radiation" ? "HUD_HAZARD_RADIATION" : "HUD_HAZARD_STORM") + "\n" : "") +
             (_sim.CurrentSystem.Mega is "broken_ring" or "sun_cage" ? Tr("HUD_MEGA_" + _sim.CurrentSystem.Mega.ToUpperInvariant()) + "\n" : "") +

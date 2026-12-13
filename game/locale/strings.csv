@@ -803,7 +803,7 @@ LORE_2,"The same sequence continues. The numbers get smaller, like a countdown."
 LORE_3,"Part of a map: the gates are laid out toward one point, far from the republics.","Bir harita parçası: kapılar, cumhuriyetlerden uzakta tek bir noktaya doğru dizilmiş."
 LORE_4,The builders left no name. One mark repeats where a name would be. It reads close to 'keepers'.,Yapanlar ad bırakmamış. Adın olacağı yerde tek bir işaret tekrar ediyor; 'bekçiler'e yakın okunuyor.
 LORE_5,The gates were built to keep one way open. The point on the map is a gate larger than the others. It is silent.,Kapılar tek bir yolu açık tutmak için yapılmış. Haritadaki nokta ötekilerden büyük bir kapı. Sessiz.
-LORE_6,"A record: 'When the silent gate sleeps, the other side waits.' Ash marks are here too, newer than the rest.","Bir kayıt: 'Sessiz kapı uyuduğunda öteki taraf bekler.' Burada da Ash izleri var, ötekilerden yeni."
+LORE_6,"A record: 'When the silent gate sleeps, the other side waits.' Ash marks are here too, newer than the rest.","Bir kayıt: 'Sessiz kapı uyuduğunda öteki taraf bekler.' Burada da Kül izleri var, ötekilerden yeni."
 LORE_7,The sequence is a key. Every inscription is one part of it. The large gate answers to the whole key.,Dizi bir anahtar. Her yazıt onun bir parçası. Büyük kapı anahtarın tamamına cevap veriyor.
 LORE_8,The last part. A ship that carries the full sequence to the Silent Gate can wake it. The inscription does not say what follows.,Son parça. Diziyi tam taşıyan bir gemi Sessiz Kapı'yı uyandırabilir. Sonra ne olacağını yazıt söylemiyor.
 CODEX_SITE_INSCRIPTION,Gate inscription,Kapı yazıtı
@@ -956,3 +956,45 @@ SHIP_STRIKE_DESTROYER,Strike Destroyer,Akın Muhribi
 HULL_HULL_DESTROYER,Destroyer hull (12×5),Muhrip gövdesi (12×5)
 CODEX_HULL_DESTROYER,Destroyer hull,Muhrip gövdesi
 CODEX_HULL_DESTROYER_TEXT,"A long, narrow warship built to strike first. Faster than a frigate, thinner in the middle.","Önce vurmak için yapılmış uzun, dar bir savaş gemisi. Fırkateynden hızlı, ortası daha ince."
+SHIP_ASH_SHADE,Ash shade,Kül gölgesi
+STORY_TITLE,Main goal: past the Silent Gate,Ana hedef: Sessiz Kapı'nın ötesi
+STORY_ENVOY_NAME,Orun envoy,Orun elçisi
+STORY_1,The Silent Gate is awake. The Orun were here before the republics and may know this gate. Go to the Orun outpost in {0}.,"Sessiz Kapı uyandı. Orun buraya cumhuriyetlerden önce gelmiş, bu kapıyı tanıyor olabilir. {0} sistemindeki Orun karakoluna git."
+STORY_2,A trace of Ash appeared next to the Silent Gate in {0} when it woke. Slow down beside it and stop to examine it.,"Sessiz Kapı uyandığında {0} sisteminde, kapının yanında bir Kül izi belirdi. Yanında yavaşla ve incelemek için dur."
+STORY_2_GUIDE,The keepers closed that gate to keep the Ash out. We watched them do it. You opened it. Go and look at what came through.,"Bekçiler o kapıyı Kül'ü dışarıda tutmak için kapattı. Biz izledik. Sen açtın. Git, ne geçtiğine bak."
+STORY_3,"The trace is fresh. The Ash are waiting on the other side. Go back to the Silent Gate in {0} and decide: seal it ({1} void shards), leave the key to the Orun, or open it.","İz yeni. Kül kapının öbür yüzünde bekliyor. {0} sistemindeki Sessiz Kapı'ya dön ve karar ver: mühürle ({1} boşluk kırığı), anahtarı Orun'a bırak ya da aç."
+TOAST_STORY_1,New goal: find the Orun outpost in {0}.,Yeni hedef: {0} sistemindeki Orun karakolunu bul.
+TOAST_STORY_2,The Orun told you why the gate was closed. New goal: examine the Ash trace at the Silent Gate.,Orun kapının neden kapatıldığını anlattı. Yeni hedef: Sessiz Kapı'daki Kül izini incele.
+TOAST_STORY_3,The Ash trace is read. New goal: decide at the Silent Gate.,Kül izi okundu. Yeni hedef: Sessiz Kapı'da karar ver.
+TOAST_STORY_HOLD,The gate is opening. Stay close and hold it for 90 seconds.,Kapı açılıyor. Yakında kal ve 90 saniye tut.
+TOAST_STORY_HOLD_FAILED,You left the gate. It closed again. You can try once more.,"Kapıdan ayrıldın, yeniden kapandı. Bir daha deneyebilirsin."
+TOAST_ASH_RAID,Ash shades: {0} ships came out of nothing.,Kül gölgeleri: hiçlikten {0} gemi çıktı.
+HUD_GATE_HOLD,Holding the gate: {0:0} s left. Stay within {1:0} units.,Kapı tutuluyor: {0:0} sn kaldı. {1:0} birim içinde kal.
+HUD_STORY_CHOICE,Silent Gate: move away and come back to decide.,Sessiz Kapı: karar için uzaklaş ve geri gel.
+CHOICE_TITLE,The Silent Gate,Sessiz Kapı
+CHOICE_INTRO,The ring turns slowly. You carry the whole key. What happens to the gate now is up to you. Each choice ends the main story; you can keep playing afterwards.,Halka yavaşça dönüyor. Anahtarın tamamı sende. Kapıya ne olacağı artık senin kararın. Her seçim ana hikâyeyi bitirir; sonra oynamaya devam edebilirsin.
+CHOICE_SEAL,Seal the gate,Kapıyı mühürle
+CHOICE_SEAL_TEXT,The void shards are set into the ring and burn out. The gate will not open again. The Ash raids stop.,Boşluk kırıkları halkaya yerleştirilir ve söner. Kapı bir daha açılmaz. Kül baskınları biter.
+CHOICE_SEAL_NEED,Needs {1} void shards in the hold (you have {0:0}).,Ambarda {1} boşluk kırığı gerekir (sende {0:0}).
+CHOICE_ORUN,Leave the key to the Orun,Anahtarı Orun'a bırak
+CHOICE_ORUN_TEXT,The Orun take the sequence and keep watch over the gate. The Ash raids stop. Orun reputation +30.,Orun diziyi alır ve kapıyı bekler. Kül baskınları biter. Orun itibarı +30.
+CHOICE_OPEN,Open the gate,Kapıyı aç
+CHOICE_OPEN_TEXT,The gate opens fully. The Ash will try to come through: hold the gate for 90 seconds and stay close.,"Kapı tam açılır. Kül geçmeye çalışır: kapıyı 90 saniye tut, yakında kal."
+CHOICE_LATER,Later,Sonra
+ENDING_SEAL_TITLE,The seal,Mühür
+ENDING_SEAL_TEXT,"The shards went dark one by one. The ring stopped turning.\n\nThe Ash marks on the nearby stations faded within a week. The republics reported fewer lost ships and did not ask why. The inscriptions are still there, but they no longer answer.\n\nThe gate stays where it is: large, silent, closed.","Kırıklar birer birer karardı. Halka dönmeyi bıraktı.\n\nYakın istasyonlardaki Kül izleri bir hafta içinde silindi. Cumhuriyetler daha az gemi kaybettiklerini bildirdi ve nedenini sormadı. Yazıtlar yerinde ama artık cevap vermiyor.\n\nKapı olduğu yerde duruyor: büyük, sessiz, kapalı."
+ENDING_ORUN_TITLE,The keepers,Bekçiler
+ENDING_ORUN_TEXT,"The Orun copied the sequence and set two ships beside the gate. They did not say thank you. They said: 'We will keep it now.'\n\nThe Ash raids stopped. The Orun outpost trades with you on better terms. The gate still turns, slowly, and someone is always watching it.\n\nThe keepers left once. This time someone stayed.",Orun diziyi kopyaladı ve kapının yanına iki gemi koydu. Teşekkür etmediler. 'Bundan sonra biz bekleriz' dediler.\n\nKül baskınları bitti. Orun karakolu seninle daha iyi şartlarla ticaret yapıyor. Kapı hâlâ yavaşça dönüyor ve onu hep biri izliyor.\n\nBekçiler bir kez gitmişti. Bu sefer biri kaldı.
+ENDING_OPEN_TITLE,The other side,Öbür yüz
+ENDING_OPEN_TEXT,"The shades broke apart when the ring locked open. Past the gate there is a system no map shows: one dim star, many ships, all of them still.\n\nThe Ash were not waiting to come in. They were waiting for the gate to open from this side. What they want from the republics is not clear yet.\n\nThe way is open. Both ways.","Halka açık kilitlenince gölgeler dağıldı. Kapının ötesinde hiçbir haritada olmayan bir sistem var: tek, sönük bir yıldız, çok sayıda gemi, hepsi hareketsiz.\n\nKül içeri girmek için beklemiyormuş. Kapının bu taraftan açılmasını bekliyormuş. Cumhuriyetlerden ne istedikleri henüz belli değil.\n\nYol açık. İki yönde de."
+ENDING_STATS,Day {0} · {1} pirates · {2} systems visited · score {3:0} ({4}),{0}. gün · {1} korsan · {2} sistem gezildi · puan {3:0} ({4})
+ENDING_CONTINUE,Keep playing,Oynamaya devam et
+ACH_ENDING_SEAL_NAME,The Seal,Mühür
+ACH_ENDING_SEAL_DESC,Seal the Silent Gate.,Sessiz Kapı'yı mühürle.
+ACH_ENDING_ORUN_NAME,Keepers,Bekçiler
+ACH_ENDING_ORUN_DESC,Leave the key to the Orun.,Anahtarı Orun'a bırak.
+ACH_ENDING_OPEN_NAME,The Other Side,Öbür Yüz
+ACH_ENDING_OPEN_DESC,Hold the Silent Gate open.,Sessiz Kapı'yı açık tut.
+ACH_ASH_HUNTER_NAME,Ash Hunter,Kül Avcısı
+ACH_ASH_HUNTER_DESC,Destroy 10 Ash shades.,10 Kül gölgesi yok et.
+CODEX_SPECIES_ASH_TRACE,Ash traces are not wreckage. They are what is left where an Ash ship came through.,Kül izleri enkaz değil. Bir Kül gemisinin geçtiği yerde kalan şey.

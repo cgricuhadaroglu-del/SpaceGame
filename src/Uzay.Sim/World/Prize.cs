@@ -21,7 +21,7 @@ public static class Prize
 
     public static void CheckDisable(Simulation sim, Ship ship)
     {
-        if (ship.Disabled || ship.Ai != AiKind.Pirate || ship.HullHp > ship.HullMax * DisableAt) return;
+        if (ship.Disabled || ship.Ai != AiKind.Pirate || ship.Faction == Story.AshFaction || ship.HullHp > ship.HullMax * DisableAt) return;
         ship.Disabled = true;
         ship.DisabledTimer = ScuttleTime;
         ship.Shield = 0;

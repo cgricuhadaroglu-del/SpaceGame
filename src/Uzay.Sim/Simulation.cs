@@ -224,7 +224,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; StoryStage = 0; Ending = null; GateHold = null; TraceProgress = 0; AshTimer = 0; LastStory = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -451,6 +451,16 @@ public sealed class Simulation
     /// <summary>Korsan çeşitleri (görev 74): dalıcı ve nişancı. Boşsa yalnız PirateDesign.</summary>
     public List<ShipDesign> PirateVariants { get; } = new();
 
+    // ------------------------------------------------------------------ hikâye (görev 77-79, World/Story.cs)
+    public int StoryStage { get; set; }
+    public string? Ending { get; set; }
+    public float? GateHold { get; set; }
+    public float TraceProgress { get; set; }
+    public float AshTimer { get; set; }
+    public World.StoryReport? LastStory { get; set; }
+    /// <summary>Kül gölgesi tasarımı (economy.json ashShip).</summary>
+    public ShipDesign? AshDesign { get; set; }
+
     /// <summary>Tehlike 1: yalnız akıncı; 2: %25 çeşit; 3+: %45 çeşit (varsayım).</summary>
     public ShipDesign PickPirate(Random rng)
     {
@@ -543,7 +553,7 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (!s.Destroyed) continue;
-            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower) World.Salvage.Drop(this, s, false, _lootRng);
+            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
                 World.Salvage.Drop(this, s, true, _lootRng);
@@ -572,6 +582,12 @@ public sealed class Simulation
                 FleetLost.Add(s.Design.Blueprint.NameKey);
                 World.Career.Add(this, "fleet_lost");
             }
+            else if (s.Faction == World.Story.AshFaction)
+            {
+                // Kül gölgesi (görev 79): enkaz bırakmaz, korsan sayılmaz; ödül çift
+                Credits += Economy.PirateBounty * 2 * Difficulty.Income;
+                World.Career.Add(this, "ash_killed");
+            }
             else if (s.Ai == AiKind.Pirate)
             {
                 PiratesKilled++;
@@ -586,6 +602,7 @@ public sealed class Simulation
         World.Crew.Step(this, dt);
         World.Rescue.Step(this);
         World.Lore.Step(this, dt);
+        World.Story.Step(this, dt);
         World.Defense.Step(this, dt);
         World.Espionage.Step(this, dt);
         World.GateClosure.Step(this, dt);

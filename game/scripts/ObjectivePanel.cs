@@ -16,6 +16,9 @@ public partial class ObjectivePanel : CanvasLayer
     /// <summary>Rehber karakter (karar 298: hikâyeye gömülü, portreli NPC rehber): liman şefi, koddan çizilen portre.</summary>
     private static readonly Officer Guide = new("Derya Tan", OfficerRole.Pilot, 3, 7);
     private Marker _marker = null!;
+    private Control _who = null!, _skip = null!;
+    private Label _guideName = null!;
+    private PortraitView _portrait = null!;
 
     public override void _Ready()
     {
@@ -32,10 +35,13 @@ public partial class ObjectivePanel : CanvasLayer
         v.AddChild(_title);
         // rehber: portre + adı + kısa söz (görev 69)
         var who = new HBoxContainer();
+        _who = who;
         who.AddThemeConstantOverride("separation", 10);
-        who.AddChild(new PortraitView { Officer = Guide, CustomMinimumSize = new Vector2(72, 72) });
+        _portrait = new PortraitView { Officer = Guide, CustomMinimumSize = new Vector2(72, 72) };
+        who.AddChild(_portrait);
         var words = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         var name = new Label { Text = TranslationServer.Translate("TUTORIAL_GUIDE_NAME") };
+        _guideName = name;
         name.AddThemeColorOverride("font_color", new Color(0.45f, 0.3f, 0.1f));
         name.AddThemeFontSizeOverride("font_size", 13);
         words.AddChild(name);
@@ -51,6 +57,7 @@ public partial class ObjectivePanel : CanvasLayer
         v.AddChild(_text);
         var skip = Paper.Button(TranslationServer.Translate("TUTORIAL_SKIP"), () => { if (_sim is not null) Tutorial.Skip(_sim); }, false);
         skip.SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd;
+        _skip = skip;
         v.AddChild(skip);
     }
 
@@ -58,7 +65,22 @@ public partial class ObjectivePanel : CanvasLayer
     {
         _sim = sim;
         bool on = Tutorial.Active(sim);
-        _panel.Visible = on;
+        bool story = !on && Story.Active(sim);
+        _panel.Visible = on || story;
+        _skip.Visible = on;
+        _who.Visible = on || (story && sim.StoryStage == Story.StageTrace); // 2. aşamada Orun elçisinin sözü
+        _portrait.Visible = on; // Orun'un insan portresi yok (karar 434: kendi ifade dili; çizim sonra)
+        if (story)
+        {
+            _marker.Target = Story.Target(sim) is { } st ? Units.ToPixels(st) : Route.NextGate(sim) is { } sg ? Units.ToPixels(sg.Position) : null;
+            _marker.QueueRedraw();
+            _title.Text = TranslationServer.Translate("STORY_TITLE");
+            _guideName.Text = TranslationServer.Translate("STORY_ENVOY_NAME");
+            _guide.Text = "“" + TranslationServer.Translate("STORY_2_GUIDE") + "”";
+            _text.Text = string.Format(TranslationServer.Translate("STORY_" + sim.StoryStage), Story.TargetSystem(sim)?.Name ?? "", Story.SealShards);
+            return;
+        }
+        _guideName.Text = TranslationServer.Translate("TUTORIAL_GUIDE_NAME");
         _marker.Target = on && Tutorial.Target(sim) is { } t ? Units.ToPixels(t)
             : Route.NextGate(sim) is { } rg ? Units.ToPixels(rg.Position) : null; // rota: sıradaki kapı
         _marker.QueueRedraw();

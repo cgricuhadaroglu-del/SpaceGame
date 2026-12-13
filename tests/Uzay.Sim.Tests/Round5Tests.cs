@@ -45,3 +45,89 @@ public class Round5Tests
         if (t2 is not null) Assert.NotEqual(Species.OrunStyle, t2.Style);
     }
 }
+
+public class StoryTests
+{
+    private static Simulation Awake()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.AshDesign = Round5Tests.D("ash_shade");
+        var ss = Lore.SilentSystem(sim.Galaxy)!;
+        for (int i = 0; i < Lore.Fragments; i++) sim.Lore.Add("gate:t" + i);
+        Lore.Complete(sim, new LoreSite(Lore.Awake, "awake", ss.MegaPosition));
+        return sim;
+    }
+
+    private static void Park(Simulation sim, StarSystem sys, Vector2 at)
+    {
+        sim.DebugEnterSystem(sys.Id, at);
+        var p = sim.PlayerShip!;
+        p.Teleport(at, 0); p.Velocity = Vector2.Zero;
+    }
+
+    [Fact]
+    public void Chain_GoesOrunThenTraceThenChoice()
+    {
+        var sim = Awake();
+        Assert.Equal(Story.StageOrun, sim.StoryStage);
+        Assert.Equal("stage", sim.LastStory!.Kind);
+        var os = Story.OrunStation(sim)!;
+        Park(sim, Species.RareSystem(sim)!, os.Position + new Vector2(os.Def.Radius, 0));
+        sim.Update(0.1);
+        Assert.Equal(Story.StageTrace, sim.StoryStage);
+        var ss = Lore.SilentSystem(sim.Galaxy)!;
+        Park(sim, ss, Story.TracePosition(sim)!.Value);
+        for (int i = 0; i < 60 * 5 && sim.StoryStage == Story.StageTrace; i++) { sim.PlayerShip!.Velocity = Vector2.Zero; sim.Update(1.0 / 60); }
+        Assert.Equal(Story.StageChoice, sim.StoryStage);
+        Park(sim, ss, ss.MegaPosition + new Vector2(10, 0));
+        Assert.True(Story.AtChoice(sim));
+        Assert.False(Story.CanChoose(sim, "seal"));
+        sim.PlayerShip!.AddCargo(Species.RareGood, Story.SealShards);
+        Assert.True(Story.Choose(sim, "seal"));
+        Assert.Equal("seal", sim.Ending);
+        Assert.Equal(Story.StageDone, sim.StoryStage);
+        Assert.Equal(0, sim.PlayerShip.CargoOf(Species.RareGood), 3);
+    }
+
+    [Fact]
+    public void Open_RequiresHoldingTheGate_AndFailsIfYouLeave()
+    {
+        var sim = Awake();
+        sim.StoryStage = Story.StageChoice;
+        var ss = Lore.SilentSystem(sim.Galaxy)!;
+        Park(sim, ss, ss.MegaPosition + new Vector2(10, 0));
+        Assert.True(Story.Choose(sim, "open"));
+        Assert.NotNull(sim.GateHold);
+        sim.PlayerShip!.Teleport(ss.MegaPosition + new Vector2(Story.HoldRange + 50, 0), 0);
+        sim.Update(0.1);
+        Assert.Null(sim.GateHold);
+        Assert.Null(sim.Ending);
+        Park(sim, ss, ss.MegaPosition + new Vector2(10, 0));
+        Assert.True(Story.Choose(sim, "open"));
+        sim.PlayerShip!.HullHp = 1e9f; // test: dalgalara dayanır
+        sim.GateHold = 0.05f;
+        sim.Update(0.1);
+        Assert.Equal("open", sim.Ending);
+        Assert.Equal(1, Career.Get(sim, "ending_open"));
+    }
+
+    [Fact]
+    public void AshRaids_NearSilentGate_UntilEnding_AndSaved()
+    {
+        var sim = Awake();
+        var ss = Lore.SilentSystem(sim.Galaxy)!;
+        Park(sim, ss, ss.MegaPosition + new Vector2(200, 0));
+        sim.AshTimer = 0.01f;
+        sim.Update(0.1);
+        Assert.Contains(sim.Ships, s => s.Faction == Story.AshFaction);
+        var json = SaveSystem.ToJson(SaveSystem.Capture(sim));
+        var back = SaveSystem.FromJson(json)!;
+        Assert.Equal(sim.StoryStage, back.StoryStage);
+        sim.Ending = "orun"; sim.StoryStage = Story.StageDone;
+        int before = sim.Ships.Count(s => s.Faction == Story.AshFaction);
+        sim.AshTimer = 0.01f;
+        sim.Update(0.1);
+        Assert.True(sim.Ships.Count(s => s.Faction == Story.AshFaction) <= before);
+        Assert.False(Story.NearSilent(sim) && Story.Active(sim));
+    }
+}

@@ -118,6 +118,8 @@ public partial class WorldDecor
         }
         if (sys.Ruin is { } ruin) DrawRuin(Units.ToPixels(ruin), sys.Id, !_sim!.Lore.Contains("ruin:" + sys.Id), t);
         if (sys.Mega == "silent_gate") DrawSilentGate(Units.ToPixels(sys.MegaPosition), Lore.IsAwake(_sim!), t);
+        if (sys.Mega == "silent_gate" && _sim!.StoryStage >= Story.StageTrace && Story.TracePosition(_sim) is { } tp)
+            DrawAshTrace(Units.ToPixels(tp), _sim.StoryStage == Story.StageTrace, t);
         if (_sim!.LoreProgress > 0 && Lore.Near(_sim) is { } site)
         {
             var c = Units.ToPixels(site.Position);
@@ -181,5 +183,23 @@ public partial class WorldDecor
         }
         Glyphs(c, r, 48, 7177, awake ? LoreCyan : new Color(LoreAmber, 0.45f), awake ? t * 0.1f : 0f);
         WorldLabel(c + new Vector2(0, -r - 6 * U), Tr("MEGA_SILENT_GATE"), awake ? LoreCyan : new Color(0.75f, 0.7f, 0.65f), 24);
+    }
+
+    /// <summary>Kül izi (görev 77): kapının yanında dağınık kül lekesi, pembe kor noktaları; okunmamışsa nabız.</summary>
+    private void DrawAshTrace(Vector2 c, bool fresh, float t)
+    {
+        var rnd = new System.Random(77);
+        float pulse = fresh ? 0.6f + 0.4f * Mathf.Sin(t * 2.5f) : 0.35f;
+        for (int i = 0; i < 26; i++)
+        {
+            var o = new Vector2((float)rnd.NextDouble() - 0.5f, (float)rnd.NextDouble() - 0.5f) * U * 22f;
+            DrawCircle(c + o, U * (0.8f + (float)rnd.NextDouble() * 1.6f), new Color(0.18f, 0.16f, 0.18f, 0.55f));
+        }
+        for (int i = 0; i < 9; i++)
+        {
+            var o = new Vector2((float)rnd.NextDouble() - 0.5f, (float)rnd.NextDouble() - 0.5f) * U * 16f;
+            DrawCircle(c + o, U * 0.35f, new Color(1f, 0.42f, 0.66f, pulse));
+            DrawCircle(c + o, U * 1.1f, new Color(1f, 0.42f, 0.66f, pulse * 0.18f));
+        }
     }
 }

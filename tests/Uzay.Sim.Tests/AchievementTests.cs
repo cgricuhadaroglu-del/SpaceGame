@@ -25,8 +25,8 @@ public class AchievementTests
     [Fact]
     public void Has25UniqueAchievements_WithStrings_AndKnownStats()
     {
-        Assert.Equal(50, Achievements.All.Length);
-        Assert.Equal(50, Achievements.All.Select(a => a.Id).Distinct().Count());
+        Assert.Equal(54, Achievements.All.Length);
+        Assert.Equal(54, Achievements.All.Select(a => a.Id).Distinct().Count());
         var keys = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv")).Select(l => l.Split(',')[0].Trim('"')).ToHashSet();
         var sim = World();
         foreach (var a in Achievements.All)

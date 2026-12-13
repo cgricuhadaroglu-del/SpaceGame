@@ -31,6 +31,9 @@ public static class Achievements
         new("scholar", "codex", 40), new("everywhere", "visited_all", 1), new("armada", "fleet", 5),
         new("ace_crew", "officer_max", 3), new("weathered", "hazards_seen", 2), new("war_hardened", "battles", 100),
         new("magnate", "credits", 200000),
+        // 5. tur (görev 78-79): sonlar + Kül → 54
+        new("ending_seal", "ending_seal", 1, Hidden: true), new("ending_orun", "ending_orun", 1, Hidden: true),
+        new("ending_open", "ending_open", 1, Hidden: true), new("ash_hunter", "ash_killed", 10),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch

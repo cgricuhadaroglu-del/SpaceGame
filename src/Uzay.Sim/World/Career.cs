@@ -18,7 +18,8 @@ public static class Career
     /// <summary>Kaba ün puanı: unvan için (karar 352 miras ünü ileride bundan beslenebilir).</summary>
     public static float Score(Simulation sim) =>
         Get(sim, "trade_income") / 100f + sim.PiratesKilled * 10 + sim.NestsDestroyed * 60 + sim.ContractsCompleted * 15
-        + sim.Galaxy.Systems.Count(s => s.Visited) * 5 + Get(sim, "scans") * 4 + Get(sim, "prizes") * 12;
+        + sim.Galaxy.Systems.Count(s => s.Visited) * 5 + Get(sim, "scans") * 4 + Get(sim, "prizes") * 12
+        + Lore.Found(sim) * 25 + (sim.Ending is null ? 0 : 500); // kadim parçalar ve son (görev 78)
 
     public static readonly (float Min, string Key)[] Ranks =
     {
