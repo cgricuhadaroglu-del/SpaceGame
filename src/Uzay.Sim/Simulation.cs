@@ -603,6 +603,7 @@ public sealed class Simulation
             if (!s.Destroyed) continue;
             World.Veterans.OnDestroyed(this, s);
             World.Nemesis.OnDestroyed(this, s);
+            World.Breakup.OnDestroyed(this, s);
             if (s.Ai == AiKind.Drone) continue; // dron enkaz ve ödül bırakmaz
             if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Ai != AiKind.Patrol && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)

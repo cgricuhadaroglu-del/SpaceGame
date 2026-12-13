@@ -121,7 +121,8 @@ public static class CombatModel
                     Tier = def.Tier,
                 });
             }
-            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship) * World.Logistics.FireFactor(sim, ship));
+            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship) * World.Logistics.FireFactor(sim, ship) * World.Roster.GunFactor(sim, ship, i));
+            World.Roster.OnShot(sim, ship, i);
             World.Heat.OnShot(ship, i);
             World.Logistics.OnShot(sim, ship, i);
             if (needsAmmo) ship.Ammo--;
@@ -282,6 +283,7 @@ public static class CombatModel
                 float overflow = (dealt - before) / MathF.Max(mul, 0.0001f);
                 hullDamage = overflow * cs.OverflowToHull;
                 ship.OnPartDestroyed(partIndex);
+                World.Roster.OnPartDestroyed(sim, ship, partIndex);
                 sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, worldPoint, ship.Id, partIndex, type, weaponId));
                 World.Criticals.ReactorBlast(sim, ship, worldPoint, def); // reaktör ikincil patlaması (görev 204)
             }

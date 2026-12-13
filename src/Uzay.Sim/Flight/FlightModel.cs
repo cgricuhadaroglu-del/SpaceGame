@@ -14,8 +14,9 @@ public static class FlightModel
         float thrust = Math.Clamp(c.Thrust, -1f, 1f);
         float strafe = Math.Clamp(c.Strafe, -1f, 1f);
         float tb = ship.ThrustBonus * (ship.IonTimer > 0 ? 0.35f : 1f); // iyon (görev 139)
-        float fwdAccel = (thrust >= 0 ? thrust * perf.ForwardAccel : thrust * perf.ManeuverAccel) * tb;
-        var local = new Vector2(fwdAccel, strafe * perf.ManeuverAccel * tb);
+        var th = ship.Thrusters; // yönlü itki (tur 34): motorların baktığı yöne göre paylar
+        float fwdAccel = (thrust >= 0 ? thrust * perf.ForwardAccel * th.Forward : thrust * (perf.ManeuverAccel + perf.ForwardAccel * th.Back)) * tb;
+        var local = new Vector2(fwdAccel, strafe * (perf.ManeuverAccel + perf.ForwardAccel * th.Side * 0.5f) * tb);
         var accel = Rotate(local, ship.Angle);
 
         var v = ship.Velocity + accel * dt;

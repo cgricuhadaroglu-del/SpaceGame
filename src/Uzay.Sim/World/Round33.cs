@@ -1,0 +1,415 @@
+using System.Numerics;
+using System.Text.Json.Serialization;
+using Uzay.Sim.AI;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+
+namespace Uzay.Sim.World;
+
+/// <summary>Tayfa rolü: taşıyıcı mermi/enerji getirir, tamirci yangın söndürür ve onarır, topçu silahın başında durur.</summary>
+public enum CrewRole { Hauler, Engineer, Gunner }
+
+/// <summary>Amiral gemisinin adlı tayfası (kayıtta kalır): isim, rol, deneyim ve yaptığı iş sayaçları.</summary>
+public sealed class CrewMember
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public CrewRole Role { get; set; }
+    public float Xp { get; set; }
+    public int Hauls { get; set; }
+    public int Repairs { get; set; }
+    public int Fires { get; set; }
+    public int Shots { get; set; }
+    public int JoinDay { get; set; }
+    [JsonIgnore] public int Level => Roster.LevelOf(Xp);
+}
+
+/// <summary>Gemide fiziksel dolaşan tayfa (kayıtsız): hücre konumu, görev, taşıdığı yük.</summary>
+public sealed class CrewAgent
+{
+    public Vector2 Pos, Dest;
+    /// <summary>0 boşta, 1 kaynağa gidiyor, 2 silaha taşıyor, 3 onarım/yangın/yama başında, 4 silah başında (topçu).</summary>
+    public int Task;
+    public int Part = -1, Source = -1;
+    /// <summary>0 yok, 1 mermi, 2 enerji, 3 füze.</summary>
+    public int Carry;
+    public float Wait;
+    public CrewRole Role;
+    /// <summary>Roster'daki kimlik (yalnız amiral gemisi), yoksa -1.</summary>
+    public int Member = -1;
+    /// <summary>Kalan yol noktaları (koridorları yeğleyen yol); yüz yönü çizim için.</summary>
+    public List<Vector2>? Path;
+    public int PathAt;
+    public Vector2 Facing = new(1, 0);
+    public float Walk;
+}
+
+/// <summary>
+/// Tek tek mürettebat (tur 33, kullanıcı 18:59Z ve 19:01Z: "tayfa tek tek gemi elemanı olsun, gemide görünsün").
+/// Amiral gemisinin tayfası adlıdır (Mech.Roster), seviye atlar; yakın gemilerde adsız fiziksel tayfa dolaşır.
+/// Fiziksel tayfa taşımayı gerçekten yapar: kaynaktan (reaktör/ambar/mühimmat) silaha yürür, her teslimat tamponu doldurur.
+/// Uzak ve kalabalık gemiler eski soyut havuzu kullanır (C11). Tavan: gemi başına MaxPerShip, toplam MaxTotal.
+/// </summary>
+public static class Roster
+{
+    public const int MaxNamed = 16, MaxPerShip = 8, MaxTotal = 72, MaxLevel = 5;
+    public const float XpHaul = 1f, XpRepair = 3f, XpFire = 4f, XpShot = 0.15f;
+    public const float GunnerBonus = 0.04f, HaulBonus = 0.1f, EngineerBonus = 0.12f, LossChance = 0.25f;
+    public const float WorkTime = 1.6f;
+
+    public static readonly string[] First = { "Aras", "Belen", "Cemre", "Deniz", "Ekin", "Feza", "Göktuğ", "Hazal", "Ilgaz", "Jale", "Kaan", "Lale", "Mete", "Nehir", "Orhun", "Pelin", "Rüzgar", "Selin", "Tuna", "Umay", "Volkan", "Yağız", "Zerrin", "Asya", "Bora", "Çınar", "Doruk", "Elif", "Fırat", "Güneş" };
+    public static readonly string[] Last = { "Akın", "Balkan", "Candan", "Demir", "Erdem", "Fidan", "Güven", "Hancı", "Işık", "Kaya", "Lodos", "Meriç", "Nazlı", "Oral", "Poyraz", "Sancak", "Tekin", "Uçar", "Vural", "Yıldız", "Zorlu", "Aydın", "Bulut", "Çelik", "Doğan" };
+    public static readonly string[] RoleKeys = { "CREW_ROLE_HAULER", "CREW_ROLE_ENGINEER", "CREW_ROLE_GUNNER" };
+
+    public static int LevelOf(float xp) => Math.Min(MaxLevel, 1 + (int)MathF.Sqrt(MathF.Max(0, xp) / 20f));
+    public static float XpFor(int level) => 20f * (level - 1) * (level - 1);
+
+    public static string NameOf(int seed, int n)
+    {
+        uint h = unchecked((uint)(seed * 7919 + n * 104729));
+        h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+        return First[h % (uint)First.Length] + " " + Last[(h / 31) % (uint)Last.Length];
+    }
+
+    /// <summary>Geminin fiziksel tayfa sayısı: koşucu sayısından, tavanlı.</summary>
+    public static int CountFor(ShipDesign d, bool flagship) =>
+        Math.Clamp((int)MathF.Round(Logistics.For(d).Runners), 2, flagship ? MaxNamed : MaxPerShip);
+
+    private static CrewRole DefaultRole(int i) => (i % 4) switch { 1 => CrewRole.Engineer, 3 => CrewRole.Gunner, _ => CrewRole.Hauler };
+
+    /// <summary>Amiral gemisinin adlı kadrosunu gemiye göre tamamlar (eksikse yeni tayfa katılır).</summary>
+    public static void Sync(Simulation sim)
+    {
+        if (sim.PlayerShip is not { } p) return;
+        var m = sim.Mech;
+        int want = CountFor(p.Design, true);
+        while (m.Roster.Count < want)
+        {
+            int id = ++m.RosterSerial;
+            m.Roster.Add(new CrewMember { Id = id, Name = NameOf(sim.Galaxy.Seed, id), Role = DefaultRole(m.Roster.Count), JoinDay = sim.Day });
+        }
+    }
+
+    public static CrewMember? Member(Simulation sim, int id) => id < 0 ? null : sim.Mech.Roster.FirstOrDefault(c => c.Id == id);
+
+    public static void SetRole(Simulation sim, int id, CrewRole role)
+    {
+        if (Member(sim, id) is not { } c) return;
+        c.Role = role;
+        if (sim.PlayerShip?.Agents is { } list)
+            foreach (var a in list) if (a.Member == id) { a.Role = role; a.Task = 0; a.Carry = 0; a.Part = -1; }
+    }
+
+    public static CrewRole CycleRole(Simulation sim, int id)
+    {
+        if (Member(sim, id) is not { } c) return CrewRole.Hauler;
+        SetRole(sim, id, (CrewRole)(((int)c.Role + 1) % 3));
+        return c.Role;
+    }
+
+    private static void Credit(Simulation sim, CrewAgent a, float xp, int kind)
+    {
+        if (Member(sim, a.Member) is not { } c) return;
+        int before = c.Level;
+        c.Xp += xp;
+        if (kind == 0) c.Hauls++; else if (kind == 1) c.Repairs++; else if (kind == 2) c.Fires++; else c.Shots++;
+        if (c.Level > before) sim.Mech.LastCrewLevel = $"{c.Name}|{c.Level}";
+    }
+
+    // ------------------------------------------------------------ fiziksel tayfa
+
+    /// <summary>Bu gemide fiziksel tayfa var mı (yoksa soyut havuz). Yakın ve tavan içindeyse kurulur.</summary>
+    public static bool Active(Simulation sim, Ship s)
+    {
+        if (s.Agents is not null) return true;
+        if (s.Ai == AiKind.Drone || s.Design.Parts.Count == 0) return false;
+        bool flag = s.Id == sim.PlayerShipId;
+        if (!flag)
+        {
+            if (sim.PlayerShip is not { } p || Vector2.DistanceSquared(p.Position, s.Position) > 160f * 160f) return false;
+            if (sim.Mech.AgentCount + MaxPerShip > MaxTotal) return false;
+        }
+        Create(sim, s, flag);
+        return true;
+    }
+
+    private static void Create(Simulation sim, Ship s, bool flag)
+    {
+        if (flag) Sync(sim);
+        int n = CountFor(s.Design, flag);
+        var list = new List<CrewAgent>(n);
+        var home = Home(s);
+        for (int i = 0; i < n; i++)
+        {
+            var a = new CrewAgent { Pos = home + new Vector2((i % 3 - 1) * 0.3f, (i / 3 % 3 - 1) * 0.3f), Role = DefaultRole(i) };
+            if (flag && i < sim.Mech.Roster.Count) { a.Member = sim.Mech.Roster[i].Id; a.Role = sim.Mech.Roster[i].Role; }
+            a.Dest = a.Pos;
+            list.Add(a);
+        }
+        s.Agents = list;
+        sim.Mech.AgentCount += n;
+    }
+
+    /// <summary>Tayfanın toplandığı yer: yaşam odası, yoksa köprü, yoksa gövde ortası.</summary>
+    private static Vector2 Home(Ship s)
+    {
+        var parts = s.Design.Parts;
+        for (int i = 0; i < parts.Count; i++) if (Logistics.IsQuarters(parts[i].Def)) return parts[i].CellCenter;
+        for (int i = 0; i < parts.Count; i++) if (parts[i].Def.Category == PartCategory.Bridge) return parts[i].CellCenter;
+        return new Vector2(s.Design.Hull.Width / 2f, s.Design.Hull.Height / 2f);
+    }
+
+    /// <summary>Uzaklaşan gemilerin tayfasını bırakır (tavan başkalarına açılır). Saniyede bir.</summary>
+    public static void Cull(Simulation sim)
+    {
+        int count = 0;
+        var p = sim.PlayerShip;
+        foreach (var s in sim.Ships)
+        {
+            if (s.Agents is null) continue;
+            if (s.Id != sim.PlayerShipId && (p is null || Vector2.DistanceSquared(p.Position, s.Position) > 220f * 220f)) { s.Agents = null; continue; }
+            count += s.Agents.Count;
+        }
+        sim.Mech.AgentCount = count;
+    }
+
+    private static int CarryKind(PartDef d) => Missiles.IsLauncher(d) ? 3 : d.Magazine > 0 ? 1 : 2;
+
+    private static int NearestSource(Ship s, Vector2 from, int kind)
+    {
+        var parts = s.Design.Parts;
+        int best = -1; float bd = float.MaxValue;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (!s.IsPartAlive(i)) continue;
+            var d = parts[i].Def;
+            bool ok = kind == 2 ? d.Category == PartCategory.Reactor || d.Capacity > 0
+                : d.Category == PartCategory.Cargo || d.HasTag("supply") || d.HasTag("ammo") || d.Category == PartCategory.Reactor;
+            if (!ok) continue;
+            float dist = Manhattan(parts[i].CellCenter, from) + (kind != 2 && d.Category == PartCategory.Reactor ? 4f : 0f);
+            if (dist < bd) { bd = dist; best = i; }
+        }
+        return best;
+    }
+
+    private static float Manhattan(Vector2 a, Vector2 b) => MathF.Abs(a.X - b.X) + MathF.Abs(a.Y - b.Y);
+
+    /// <summary>Fiziksel taşıma ve müdahale adımı (Logistics.Supply yerine). Tampon yalnız teslimatla dolar.</summary>
+    public static void Step(Simulation sim, Ship s, CrewState c, float dt)
+    {
+        var agents = s.Agents!;
+        var parts = s.Design.Parts;
+        if (c.Incoming is null || c.Incoming.Length != parts.Count) c.Incoming = new float[parts.Count];
+        var info = Logistics.For(s.Design);
+        // soyut kapasiteyle aynı verim: az sayıda tayfa çok koşucuyu temsil ediyorsa yük büyür
+        float scale = MathF.Max(1f, info.Runners / agents.Count) * s.CrewFactor * (1f - 0.12f * c.Breaches);
+        float speed = Logistics.Speed;
+        bool flag = s.Id == sim.PlayerShipId;
+        foreach (var a in agents)
+        {
+            if (a.Wait > 0)
+            {
+                a.Wait -= dt;
+                if (a.Wait <= 0 && a.Task == 3) FinishWork(sim, s, c, a);
+                continue;
+            }
+            if (a.Task == 0) PickTask(sim, s, c, a);
+            if (Move(a, speed * dt)) continue; // yolda
+            switch (a.Task)
+            {
+                case 1: // kaynağa vardı: yükü al
+                    if (a.Part < 0 || !s.IsPartAlive(a.Part)) { Drop(c, a); break; }
+                    a.Carry = CarryKind(parts[a.Part].Def);
+                    a.Task = 2; Go(s, a, parts[a.Part].CellCenter); a.Wait = 0.15f;
+                    break;
+                case 2: // silaha vardı: teslim et
+                    if (a.Part >= 0 && s.IsPartAlive(a.Part))
+                    {
+                        float lvl = Member(sim, a.Member)?.Level ?? 1;
+                        c.Buffer[a.Part] = MathF.Min(Logistics.BufferShots, c.Buffer[a.Part] + Logistics.Load * scale * (1f + HaulBonus * (lvl - 1)));
+                        s.Deliveries++;
+                        if (flag) Credit(sim, a, XpHaul, 0);
+                    }
+                    Drop(c, a);
+                    break;
+                case 3: a.Wait = WorkTime; break;
+                case 4:
+                    if (a.Part < 0 || !s.IsPartAlive(a.Part)) { a.Task = 0; a.Part = -1; }
+                    break;
+            }
+        }
+    }
+
+    private static void Drop(CrewState c, CrewAgent a)
+    {
+        if (a.Part >= 0 && a.Task is 1 or 2 && c.Incoming is { } inc) inc[a.Part] = MathF.Max(0, inc[a.Part] - 1);
+        a.Task = 0; a.Carry = 0; a.Part = -1; a.Source = -1;
+    }
+
+    private static void FinishWork(Simulation sim, Ship s, CrewState c, CrewAgent a)
+    {
+        bool flag = s.Id == sim.PlayerShipId;
+        if (a.Part >= 0 && a.Part < c.Fire.Length && c.Fire[a.Part] > 0)
+        {
+            float lvl = Member(sim, a.Member)?.Level ?? 1;
+            c.Fire[a.Part] = MathF.Max(0.01f, c.Fire[a.Part] - WorkTime * (1f + EngineerBonus * lvl));
+            if (flag) Credit(sim, a, XpFire, 2);
+        }
+        else if (a.Part >= 0 && s.IsPartAlive(a.Part))
+        {
+            float max = s.Design.Parts[a.Part].Def.Hp;
+            float lvl = Member(sim, a.Member)?.Level ?? 1;
+            if (s.PartHp[a.Part] < max) { s.PartHp[a.Part] = MathF.Min(max, s.PartHp[a.Part] + max * 0.04f * (1f + EngineerBonus * lvl)); if (flag) Credit(sim, a, XpRepair, 1); }
+        }
+        else if (a.Part == -2 && c.Breaches > 0) { c.BreachWork -= WorkTime * 0.5f; if (flag) Credit(sim, a, XpRepair, 1); }
+        a.Task = 0; a.Part = -1;
+    }
+
+    private static void PickTask(Simulation sim, Ship s, CrewState c, CrewAgent a)
+    {
+        var parts = s.Design.Parts;
+        var inc = c.Incoming!;
+        if (a.Role == CrewRole.Engineer)
+        {
+            // önce yangın, sonra yırtılma, sonra hasarlı parça
+            int best = -1; float bd = float.MaxValue;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (c.Fire[i] <= 0 || !s.IsPartAlive(i)) continue;
+                float d = Manhattan(parts[i].CellCenter, a.Pos);
+                if (d < bd) { bd = d; best = i; }
+            }
+            if (best >= 0) { a.Task = 3; a.Part = best; Go(s, a, parts[best].CellCenter); return; }
+            if (c.Breaches > 0 && c.Holes.Count > 0) { a.Task = 3; a.Part = -2; Go(s, a, c.Holes[0]); return; }
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (!s.IsPartAlive(i) || s.PartHp[i] >= parts[i].Def.Hp * 0.98f) continue;
+                float d = Manhattan(parts[i].CellCenter, a.Pos) + s.PartHp[i] / parts[i].Def.Hp * 6f;
+                if (d < bd) { bd = d; best = i; }
+            }
+            if (best >= 0) { a.Task = 3; a.Part = best; Go(s, a, parts[best].CellCenter); return; }
+        }
+        if (a.Role == CrewRole.Gunner)
+        {
+            // başında kimse olmayan en büyük silah
+            int best = -1; float bv = 0;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                var d = parts[i].Def;
+                if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || s.Agents!.Any(o => o != a && o.Task == 4 && o.Part == i)) continue;
+                float v = d.Damage * d.FireRate * Math.Max(1, d.Pellets);
+                if (v > bv) { bv = v; best = i; }
+            }
+            if (best >= 0) { a.Task = 4; a.Part = best; Go(s, a, parts[best].CellCenter + new Vector2(-0.35f, 0.25f)); return; }
+        }
+        // taşıma: tamponu + yoldaki yükü en az olan silah
+        int gun = -1; float low = Logistics.BufferShots - 0.5f;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (!Logistics.IsSupplied(parts[i].Def) || !s.IsPartAlive(i)) continue;
+            float v = c.Buffer[i] + inc[i] * Logistics.Load;
+            if (v < low) { low = v; gun = i; }
+        }
+        if (gun < 0)
+        {
+            // iş yok: evine döner, dinlenir
+            if (a.Path is not null) return; // eve yürüyor
+            var home = Home(s);
+            if (Manhattan(a.Pos, home) > 1.2f) Go(s, a, home + new Vector2((a.Member & 3) * 0.25f - 0.4f, ((a.Member >> 2) & 3) * 0.25f - 0.4f));
+            else a.Wait = 0.4f;
+            return;
+        }
+        int src = NearestSource(s, parts[gun].CellCenter, CarryKind(parts[gun].Def));
+        a.Part = gun; a.Source = src; inc[gun] += 1;
+        if (src < 0) { a.Task = 2; a.Carry = CarryKind(parts[gun].Def); Go(s, a, parts[gun].CellCenter); return; }
+        a.Task = 1; Go(s, a, parts[src].CellCenter);
+    }
+
+    private static void Go(Ship s, CrewAgent a, Vector2 dest) { a.Dest = dest; a.Path = Logistics.Path(s.Design, a.Pos, dest); a.PathAt = 0; }
+
+    /// <summary>Yol noktalarını izler (koridor ucuz olduğu için yol koridordan geçer). Döner: hâlâ yolda mı.</summary>
+    private static bool Move(CrewAgent a, float step)
+    {
+        if (a.Path is null) return false;
+        while (a.PathAt < a.Path.Count && step > 0)
+        {
+            var to = a.Path[a.PathAt] - a.Pos;
+            float d = to.Length();
+            if (d <= step) { a.Pos = a.Path[a.PathAt]; a.PathAt++; step -= d; continue; }
+            var dir = to / d;
+            a.Pos += dir * step; a.Facing = dir; a.Walk += step;
+            return true;
+        }
+        if (a.PathAt >= a.Path.Count) { a.Path = null; return false; }
+        return true;
+    }
+
+    /// <summary>Topçu silahın başındaysa o silah daha hızlı atar (seviye başına %4).</summary>
+    public static float GunFactor(Simulation sim, Ship s, int part)
+    {
+        if (s.Agents is not { } list) return 1f;
+        foreach (var a in list)
+            if (a.Task == 4 && a.Part == part && Manhattan(a.Pos, a.Dest) < 0.1f)
+                return 1f + GunnerBonus * (Member(sim, a.Member)?.Level ?? 1);
+        return 1f;
+    }
+
+    public static void OnShot(Simulation sim, Ship s, int part)
+    {
+        if (s.Id != sim.PlayerShipId || s.Agents is not { } list) return;
+        foreach (var a in list) if (a.Task == 4 && a.Part == part) { Credit(sim, a, XpShot, 3); return; }
+    }
+
+    /// <summary>Parça yok olunca içindeki tayfa: amiral gemisinde %25 kayıp (adlı tayfa ölür), diğerleri kaçar.</summary>
+    public static void OnPartDestroyed(Simulation sim, Ship s, int part)
+    {
+        if (s.Agents is not { } list || part < 0 || part >= s.Design.Parts.Count) return;
+        var center = s.Design.Parts[part].CellCenter;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            var a = list[i];
+            if (Manhattan(a.Pos, center) > 0.9f) continue;
+            if (s.Id == sim.PlayerShipId && a.Member >= 0 && !sim.Mech.God)
+            {
+                uint h = unchecked((uint)(sim.Clock.Tick * 31 + part * 977 + a.Member * 131));
+                h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+                if ((h % 1000) / 1000f < LossChance && list.Count > 2)
+                {
+                    var mem = Member(sim, a.Member);
+                    if (mem is not null) { sim.Mech.Roster.Remove(mem); sim.Mech.LastCrewLost = mem.Name; sim.Mech.CrewFallen.Add($"{mem.Name}|{sim.Day}|{mem.Level}"); Career.Add(sim, "crew_lost"); }
+                    if (s.CrewLog is { } c) Drop(c, a);
+                    list.RemoveAt(i);
+                    continue;
+                }
+            }
+            if (s.CrewLog is { } c2) Drop(c2, a);
+        }
+    }
+
+    /// <summary>Limanda eksik tayfa tamamlanır (yeni isimler katılır).</summary>
+    public static int Refill(Simulation sim)
+    {
+        if (sim.PlayerShip is not { } p) return 0;
+        int before = sim.Mech.Roster.Count;
+        Sync(sim);
+        int added = sim.Mech.Roster.Count - before;
+        if (added > 0 && p.Agents is not null) { sim.Mech.AgentCount -= p.Agents.Count; p.Agents = null; }
+        return added;
+    }
+
+    /// <summary>Kare adımı: saniyede bir tavan temizliği; limanda kadro tamamlama.</summary>
+    public static void StepWorld(Simulation sim, float dt)
+    {
+        var m = sim.Mech;
+        m.RosterTick += dt;
+        if (m.RosterTick < 1f) return;
+        m.RosterTick = 0;
+        Cull(sim);
+        if (sim.PlayerShip is { } p && sim.DockedStation(p) is not null && m.Roster.Count < CountFor(p.Design, true))
+        {
+            int n = Refill(sim);
+            if (n > 0) m.LastCrewJoined = n;
+        }
+    }
+}

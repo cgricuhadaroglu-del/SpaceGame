@@ -341,5 +341,7 @@ public static class Round31
         Camps.Step(sim, dt);
         Sights.Step(sim);
         Missiles.Step(sim);
+        Roster.StepWorld(sim, dt);
+        Round34.Step(sim, dt);
     }
 }

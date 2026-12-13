@@ -281,3 +281,272 @@ public class MissileTests
         Assert.True(b.Charge <= 0.01f && MathF.Abs(b.PowerRatio - a.PowerRatio) < 0.05f, "şarj bitince açık geri gelir");
     }
 }
+
+/// <summary>33. tur: tek tek tayfa (adlı kadro, fiziksel taşıma, roller).</summary>
+public class RosterTests
+{
+    private static ShipDesign Build(params PartPlacement[] parts) =>
+        ShipBuilder.Build(new Blueprint { Id = "rs", Hull = "hull_frigate", Parts = parts.ToList() }, Round5Tests.Cat).Design!;
+
+    private static (Simulation sim, Ship s) Flag(ShipDesign d)
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Remove(sim.PlayerShip!);
+        var s = sim.Spawn(d, new Vector2(7000, 7000));
+        sim.PlayerShipId = s.Id;
+        return (sim, s);
+    }
+
+    [Fact]
+    public void Roster_HasNamedCrew_UniqueIds_RolesCycle()
+    {
+        var (sim, s) = Flag(Round5Tests.D("heavy_cruiser"));
+        sim.Update(1.0 / 60);
+        Assert.NotNull(s.Agents);
+        Assert.Equal(Roster.CountFor(s.Design, true), sim.Mech.Roster.Count);
+        Assert.All(sim.Mech.Roster, c => Assert.Contains(" ", c.Name));
+        Assert.Equal(sim.Mech.Roster.Count, sim.Mech.Roster.Select(c => c.Id).Distinct().Count());
+        Assert.Contains(sim.Mech.Roster, c => c.Role == CrewRole.Engineer);
+        var m = sim.Mech.Roster[0];
+        var r0 = m.Role;
+        Assert.NotEqual(r0, Roster.CycleRole(sim, m.Id));
+        Assert.Equal(m.Role, s.Agents!.First(a => a.Member == m.Id).Role);
+        // kayıt: kadro Mech ile saklanır
+        Assert.Equal(sim.Mech.Roster.Count, sim.Mech.Clone().Roster.Count);
+    }
+
+    [Fact]
+    public void Haulers_WalkAndDeliver_RefillBuffer_GainXp()
+    {
+        var (sim, s) = Flag(Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("laser", 8, 2.5f),
+            new("corridor", 3.5f, 2.5f), new("corridor", 4.5f, 2.5f), new("corridor", 5.5f, 2.5f), new("corridor", 6.5f, 2.5f)));
+        sim.Update(1.0 / 60);
+        var c = Logistics.State(s);
+        int gun = s.Design.Parts.ToList().FindIndex(p => p.Def.Id == "laser");
+        c.Buffer[gun] = 0;
+        Assert.False(Logistics.CanFire(sim, s, gun));
+        var start = s.Agents!.Select(a => a.Pos).ToList();
+        CampTests.Run(sim, 0.5);
+        Assert.Contains(s.Agents!, a => a.Task is 1 or 2);
+        CampTests.Run(sim, 6);
+        Assert.True(c.Buffer[gun] >= 1f, $"tampon {c.Buffer[gun]}");
+        Assert.True(s.Deliveries > 0);
+        Assert.Contains(sim.Mech.Roster, m => m.Hauls > 0 && m.Xp > 0);
+        Assert.Equal(2, Roster.LevelOf(Roster.XpFor(2)));
+    }
+
+    [Fact]
+    public void Path_PrefersCorridor()
+    {
+        var d = Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("laser", 8, 1.5f),
+            new("corridor", 3.5f, 4.5f), new("corridor", 4.5f, 4.5f), new("corridor", 5.5f, 4.5f), new("corridor", 6.5f, 4.5f));
+        var path = Logistics.Path(d, new Vector2(2.5f, 4.5f), new Vector2(7.5f, 4.5f));
+        Assert.True(path.Count >= 4);
+        Assert.All(path.Take(path.Count - 1), p => Assert.Equal(4.5f, p.Y, 1));
+    }
+
+    [Fact]
+    public void Engineer_GoesToFire_Gunner_BoostsGun()
+    {
+        var (sim, s) = Flag(Round5Tests.D("heavy_cruiser"));
+        sim.Update(1.0 / 60);
+        var c = Logistics.State(s);
+        int part = s.Design.Parts.ToList().FindIndex(p => p.Def.IsGun);
+        c.Fire[part] = 5f;
+        CampTests.Run(sim, 0.6);
+        Assert.Contains(s.Agents!, a => a.Role == CrewRole.Engineer && a.Task == 3 && a.Part == part);
+        CampTests.Run(sim, 8);
+        var g = s.Agents!.FirstOrDefault(a => a.Role == CrewRole.Gunner && a.Task == 4);
+        Assert.NotNull(g);
+        Assert.True(Roster.GunFactor(sim, s, g!.Part) > 1f);
+    }
+
+    [Fact]
+    public void FarShips_StayAbstract_NearShipsCapped()
+    {
+        var (sim, s) = Flag(Round5Tests.D("heavy_cruiser"));
+        var far = sim.Spawn(Round5Tests.D("heavy_cruiser"), new Vector2(7000 + 400, 7000), 0, 1, AiKind.None);
+        var near = sim.Spawn(Round5Tests.D("heavy_cruiser"), new Vector2(7060, 7000), 0, 1, AiKind.None);
+        Logistics.State(far); Logistics.State(near);
+        CampTests.Run(sim, 0.2);
+        Assert.Null(far.Agents);
+        Assert.NotNull(near.Agents);
+        Assert.True(near.Agents!.Count <= Roster.MaxPerShip);
+        Assert.All(near.Agents!, a => Assert.Equal(-1, a.Member));
+        near.Teleport(new Vector2(9000, 9000), 0);
+        CampTests.Run(sim, 1.2);
+        Assert.Null(near.Agents);
+    }
+}
+
+/// <summary>34. tur: kalan Cosmoteer işleri.</summary>
+public class Round34Tests
+{
+    private static ShipDesign Build(Blueprint bp) => ShipBuilder.Build(bp, Round5Tests.Cat).Design!;
+    private static ShipDesign Build(params PartPlacement[] parts) => Build(new Blueprint { Id = "g34", Hull = "hull_frigate", Parts = parts.ToList() });
+
+    [Fact]
+    public void Stance_SavedInBlueprint_ChangesPreferredRange_OrderOverrides()
+    {
+        var bp = TestData.LoadBlueprint("heavy_cruiser");
+        var far = CombatStance.With(bp, new StanceDef(2, 1, true));
+        var json = GameCatalog.ToJson(far);
+        Assert.Contains("stance", json);
+        var back = System.Text.Json.JsonSerializer.Deserialize<Blueprint>(json, GameCatalog.JsonOptions)!;
+        Assert.Equal(new StanceDef(2, 1, true), back.Stance);
+        Assert.Null(CombatStance.With(bp, StanceDef.Default).Stance);
+        var sim = Round5Tests.NewSim();
+        var s = sim.Spawn(Build(far), new Vector2(4000, 4000), 0, 0, AiKind.Wingman);
+        var a = CombatStance.Apply(s, 100);
+        Assert.Equal(90, a.Preferred, 1); Assert.NotEqual(0, a.AngleOffset); Assert.True(a.AnyAngleFire);
+        s.Order = FleetOrder.Attack;
+        Assert.Equal(60, CombatStance.Apply(s, 100).Preferred, 1);
+        Assert.InRange(CombatStance.Suggest(s.Design).Distance, 0, 2);
+    }
+
+    [Fact]
+    public void Stance_FarShip_KeepsDistance()
+    {
+        var sim = Round5Tests.NewSim();
+        var p = sim.PlayerShip!; p.Teleport(new Vector2(4000, 4000), 0);
+        var bp = TestData.LoadBlueprint("heavy_cruiser");
+        var near = sim.Spawn(Build(CombatStance.With(bp, new StanceDef(0, 0, false))), new Vector2(4000, 4040), 0, 0, AiKind.None);
+        var far = sim.Spawn(Build(CombatStance.With(bp, new StanceDef(2, 0, false))), new Vector2(4000, 3960), 0, 0, AiKind.None);
+        var foe = sim.Spawn(Round5Tests.D("heavy_cruiser"), new Vector2(4080, 4000), 0, 1, AiKind.None);
+        for (int i = 0; i < 60 * 25; i++) { FleetAi.Fight(near, foe); FleetAi.Fight(far, foe); near.Control.Fire = far.Control.Fire = false; sim.Update(1.0 / 60); foe.Teleport(new Vector2(4080, 4000), 0); foe.Velocity = Vector2.Zero; }
+        Assert.True(Vector2.Distance(far.Position, foe.Position) > Vector2.Distance(near.Position, foe.Position) + 5f,
+            $"uzak {Vector2.Distance(far.Position, foe.Position):0} yakın {Vector2.Distance(near.Position, foe.Position):0}");
+    }
+
+    [Fact]
+    public void Rebuild_UsesKits_RestoresDestroyedPart()
+    {
+        var sim = Round5Tests.NewSim();
+        var p = sim.PlayerShip!;
+        int i = p.Design.Parts.ToList().FindIndex(x => x.Def.IsGun);
+        p.PartHp[i] = 0; p.RecomputeStats();
+        Assert.Equal(TradeResult.NotEnoughCargo, Rebuild.Part(sim, p, i));
+        p.AddCargo(FieldRepair.Good, Rebuild.KitsFor(p.Design.Parts[i].Def));
+        Assert.Equal(TradeResult.Ok, Rebuild.Part(sim, p, i));
+        Assert.Equal(p.Design.Parts[i].Def.Hp * Rebuild.StartHp, p.PartHp[i], 1);
+        Assert.Equal(0, p.CargoOf(FieldRepair.Good));
+        Assert.Equal(TradeResult.NotSold, Rebuild.Part(sim, p, i));
+        Assert.InRange(Rebuild.KitsFor(Round5Tests.Cat.Parts["turret_nova"]), 1, Rebuild.MaxKits);
+    }
+
+    [Fact]
+    public void BudgetArena_CountsFromBudget_AndFights()
+    {
+        var cheap = Round5Tests.D("interceptor"); var big = Round5Tests.D("heavy_cruiser");
+        float budget = BudgetArena.Budgets[3];
+        Assert.True(BudgetArena.Count(cheap, budget) >= BudgetArena.Count(big, budget));
+        Assert.False(BudgetArena.Fits(Round5Tests.D("battleship"), 100f));
+        var sim = Round5Tests.NewSim(player: false);
+        var rep = BudgetArena.Fight(sim, cheap, big, budget, 20f);
+        Assert.NotNull(rep);
+        Assert.Null(BudgetArena.Fight(Round5Tests.NewSim(player: false), cheap, big, 10f));
+        Assert.NotEmpty(BudgetArena.Rivals(new[] { cheap, big }, budget));
+    }
+
+    [Fact]
+    public void Thrusters_ReverseEngine_GivesBrakeShare_DefaultUnchanged()
+    {
+        var normal = Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("engine_small", 0.5f, 2.5f), new("engine_small", 0.5f, 3.5f));
+        var mixed = Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("engine_small", 0.5f, 2.5f), new PartPlacement("engine_small", 0.5f, 3.5f, 180));
+        Assert.Equal(new Thrusters.Shares(1, 0, 0), Thrusters.Of(normal));
+        var m = Thrusters.Of(mixed);
+        Assert.True(mixed.Parts.Count(x => x.Def.Thrust > 0) == 2, string.Join(",", ShipBuilder.Build(new Blueprint { Id = "x", Hull = "hull_frigate", Parts = new() { new("engine_small", 0.5f, 3.5f, 180) } }, Round5Tests.Cat).Issues.Select(i => i.Code)));
+        Assert.Equal(0.5f, m.Forward, 2); Assert.Equal(0.5f, m.Back, 2);
+        var sim = Round5Tests.NewSim();
+        var a = sim.Spawn(normal, new Vector2(3000, 3000)); var b = sim.Spawn(mixed, new Vector2(3000, 3200));
+        a.Control.Thrust = b.Control.Thrust = -1;
+        CampTests.Run(sim, 2);
+        Assert.True(b.Velocity.Length() > a.Velocity.Length() * 1.2f, "ters motor daha iyi frenler/geri gider");
+    }
+
+    [Fact]
+    public void Fabricator_TurnsAlloyIntoMissiles()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Remove(sim.PlayerShip!);
+        var s = sim.Spawn(Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("missile_rack", 8, 2.5f), new("fabricator", 5, 3)), new Vector2(3000, 3000));
+        sim.PlayerShipId = s.Id;
+        sim.Update(1.0 / 60);
+        s.Missiles = 0; s.AddCargo("alloy", 2);
+        CampTests.Run(sim, Fabricator.Interval + 0.5);
+        _ = s.Design.Parts.Count;
+        Assert.True(s.Missiles == Fabricator.MissilesPerAlloy, $"füze {s.Missiles} alaşım {s.CargoOf("alloy")} son {sim.Mech.LastFab}");
+        Assert.Equal(1, s.CargoOf("alloy"));
+        Assert.Equal("missile", sim.Mech.LastFab);
+    }
+
+    [Fact]
+    public void Breakup_BigShip_LeavesChunksAndScrap()
+    {
+        var sim = Round5Tests.NewSim();
+        var p = sim.PlayerShip!;
+        var big = sim.Spawn(Round5Tests.D("battleship"), p.Position + new Vector2(80, 0), 0, 1, AiKind.None);
+        int wrecks = sim.CurrentSystem.Wrecks.Count;
+        Assert.True(Breakup.Pieces(big.Design) >= 2);
+        Breakup.OnDestroyed(sim, big);
+        Assert.Equal(Breakup.Pieces(big.Design), sim.Mech.Chunks.Count);
+        Assert.True(sim.CurrentSystem.Wrecks.Count > wrecks);
+        Assert.Equal(0, Breakup.Pieces(Round5Tests.D("interceptor")));
+    }
+
+    [Fact]
+    public void Rally_ResetsOrders_Jettison_StopsFire()
+    {
+        var sim = Round5Tests.NewSim();
+        var p = sim.PlayerShip!;
+        var w = sim.Spawn(Round5Tests.D("heavy_cruiser"), p.Position + new Vector2(30, 0), 0, 0, AiKind.Wingman);
+        w.FleetSlot = 1; w.Order = FleetOrder.Move; w.MoveTarget = new Vector2(9000, 9000);
+        Assert.Equal(1, Rally.Call(sim));
+        Assert.Equal(FleetOrder.Escort, w.Order);
+        Assert.Equal(0, Rally.Call(sim)); // bekleme süresi
+        var c = Logistics.State(w);
+        int part = w.Design.Parts.ToList().FindIndex(x => x.Def.IsGun);
+        c.Fire[part] = 5;
+        Assert.Equal(part, Jettison.Worst(w));
+        Assert.True(Jettison.Part(sim, w, part));
+        Assert.True(w.PartHp[part] <= 0 && c.Fire[part] == 0);
+        Assert.False(Jettison.Part(sim, w, part));
+    }
+
+    [Fact]
+    public void Mods_LoadNewParts_SkipDuplicatesAndBadFiles()
+    {
+        string dir = Path.Combine(Path.GetTempPath(), "uzay-mods-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(dir, "ornek", "parts"));
+        Directory.CreateDirectory(Path.Combine(dir, "ornek", "sprites"));
+        File.WriteAllText(Path.Combine(dir, "ornek", "parts", "mod_gun.json"), "{\"id\":\"mod_gun\",\"category\":\"weapon\",\"width\":1,\"height\":1,\"mass\":1,\"hp\":10,\"damage\":5,\"fireRate\":1,\"projectileSpeed\":30,\"range\":40,\"price\":100}");
+        File.WriteAllText(Path.Combine(dir, "ornek", "parts", "dup.json"), "{\"id\":\"laser\",\"category\":\"weapon\",\"width\":1,\"height\":1,\"mass\":1,\"hp\":10}");
+        File.WriteAllText(Path.Combine(dir, "ornek", "parts", "bad.json"), "{ bozuk");
+        File.WriteAllBytes(Path.Combine(dir, "ornek", "sprites", "mod_gun.png"), new byte[] { 1 });
+        var cat = new GameCatalog(); // ayrı katalog: paylaşılan statik veriye dokunmaz
+        cat.AddPartJson(File.ReadAllText(Path.Combine(TestData.DataDir, "parts", "laser.json")));
+        var rep = Mods.Load(cat, dir);
+        Assert.Equal(1, rep.Parts);
+        Assert.Equal(2, rep.Errors.Count);
+        Assert.True(cat.Parts.ContainsKey("mod_gun"));
+        Assert.Single(Mods.Sprites(dir));
+        Assert.Empty(Mods.Load(cat, Path.Combine(dir, "yok")).Mods);
+        Directory.Delete(dir, true);
+    }
+
+    [Fact]
+    public void Tractor_SlowsSmallTarget()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Remove(sim.PlayerShip!);
+        var s = sim.Spawn(Build(new("reactor_small", 2, 3), new("bridge", 8, 3.5f), new("laser", 8, 2.5f), new("tractor_beam", 5, 3)), new Vector2(3000, 3000));
+        sim.PlayerShipId = s.Id;
+        var t = sim.Spawn(Round5Tests.D("interceptor"), new Vector2(3030, 3000), 0, 1, AiKind.None);
+        var free = sim.Spawn(Round5Tests.D("interceptor"), new Vector2(3030, 3400), 0, 1, AiKind.None);
+        s.Control.TargetId = t.Id;
+        t.Velocity = free.Velocity = new Vector2(0, 12);
+        CampTests.Run(sim, 1.5);
+        Assert.Equal(t.Id, s.TractorTarget);
+        Assert.True(t.Velocity.Length() < free.Velocity.Length() * 0.8f);
+    }
+}

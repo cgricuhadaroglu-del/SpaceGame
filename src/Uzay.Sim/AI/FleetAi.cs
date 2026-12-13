@@ -336,13 +336,25 @@ public static class FleetAi
         var toTarget = target.Position - ship.Position;
         float dist = toTarget.Length();
         float range = ship.MaxWeaponRange > 0 ? ship.MaxWeaponRange : 30f;
-        float preferred = range * 0.6f;
+        var st = World.CombatStance.Apply(ship, range); // tasarıma kayıtlı duruş (tur 34)
+        float preferred = st.Preferred;
         float aim = CombatModel.LeadAngle(ship.Position, ship.Velocity, target, ship.MainProjectileSpeed);
-        c.TargetAngle = aim;
-        c.Thrust = dist > preferred + 4 ? 1f : dist < preferred - 4 ? -0.6f : 0f;
-        c.Strafe = (ship.Id % 2 == 0 ? 1f : -1f) * 0.6f;
-        float err = MathF.Abs(Angles.Delta(ship.Angle, aim));
-        c.Fire = dist < range * 0.95f && err < 0.3f;
+        float face = aim + st.AngleOffset;
+        c.TargetAngle = face;
+        if (st.AngleOffset == 0f)
+            c.Thrust = dist > preferred + 4 ? 1f : dist < preferred - 4 ? -0.6f : 0f;
+        else
+        {
+            // borda/kıç: gövde hedefe bakmıyor; mesafeyi hız vektörünün hedefe izdüşümüyle ayarla
+            var dirT = toTarget / MathF.Max(dist, 0.01f);
+            float fwdDot = MathF.Cos(ship.Angle) * dirT.X + MathF.Sin(ship.Angle) * dirT.Y;
+            float want = dist > preferred + 4 ? 1f : dist < preferred - 4 ? -1f : 0f;
+            c.Thrust = MathF.Abs(fwdDot) > 0.3f ? Math.Clamp(want * MathF.Sign(fwdDot), -0.6f, 1f) : 0f;
+            c.Strafe = MathF.Abs(fwdDot) <= 0.3f && want != 0 ? want * -MathF.Sign(MathF.Cos(ship.Angle) * dirT.Y - MathF.Sin(ship.Angle) * dirT.X) : 0f;
+        }
+        if (st.AngleOffset == 0f || st.Strafe != 0f) c.Strafe = st.AngleOffset == 0f ? st.Strafe : c.Strafe;
+        float err = MathF.Abs(Angles.Delta(ship.Angle, face));
+        c.Fire = dist < range * 0.95f && (st.AnyAngleFire || err < 0.3f);
     }
 
     private static void Stop(Ship ship)

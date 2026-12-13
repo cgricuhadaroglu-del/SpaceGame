@@ -1,0 +1,16 @@
+{
+  "id": "fabricator",
+  "category": "utility",
+  "tier": 2,
+  "sprite": "cargo_bay",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 24,
+  "powerDraw": 3,
+  "tags": [
+    "fabricator",
+    "ammo"
+  ],
+  "price": 1600
+}

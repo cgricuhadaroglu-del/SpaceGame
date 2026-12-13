@@ -19,6 +19,8 @@ public sealed class CrewState
     public List<Vector2> Holes = new();
     public float BreachWork;
     public float SinceHit = 99f;
+    /// <summary>Yoldaki teslimat sayısı (fiziksel tayfa, tur 33).</summary>
+    public float[]? Incoming;
     public float SpreadTimer;
     /// <summary>Kayıp mürettebat (yangın ve yırtılmada); savaştan sonra istasyonda tamamlanır.</summary>
     public int Lost;
@@ -54,7 +56,12 @@ public static class Logistics
         MathF.Max(1, d.Hull.Cells / (float)CellsPerCrew) + BridgeCrew * d.Parts.Count(p => p.Def.Category == PartCategory.Bridge)
         + QuartersCrew * d.Parts.Count(p => IsQuarters(p.Def));
 
-    private static Info Compute(ShipDesign d)
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ShipDesign, float[,]> CostCache = new();
+
+    /// <summary>Yürüme maliyeti ızgarası: koridor ucuz, boş zemin orta, parça içi pahalı, gövde dışı -1.</summary>
+    public static float[,] Costs(ShipDesign d) => CostCache.GetValue(d, BuildCosts);
+
+    private static float[,] BuildCosts(ShipDesign d)
     {
         var hull = d.Hull;
         int w = hull.Width, h = hull.Height;
@@ -64,6 +71,55 @@ public static class Logistics
         foreach (var p in d.Parts)
             foreach (var (x, y) in Cells(p, w, h))
                 if (cost[x, y] > 0) cost[x, y] = IsCorridor(p.Def) ? CorridorCost : PartCost;
+        return cost;
+    }
+
+    /// <summary>Hücreden hücreye en ucuz yürüyüş yolu (hücre merkezleri, hedef dahil). Yol yoksa yalnız hedef.</summary>
+    public static List<Vector2> Path(ShipDesign d, Vector2 from, Vector2 to)
+    {
+        var cost = Costs(d);
+        int w = cost.GetLength(0), h = cost.GetLength(1);
+        int sx = Math.Clamp((int)from.X, 0, w - 1), sy = Math.Clamp((int)from.Y, 0, h - 1);
+        int tx = Math.Clamp((int)to.X, 0, w - 1), ty = Math.Clamp((int)to.Y, 0, h - 1);
+        var path = new List<Vector2>();
+        if (sx == tx && sy == ty) { path.Add(to); return path; }
+        var dist = new float[w, h];
+        var prev = new int[w, h];
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { dist[x, y] = float.PositiveInfinity; prev[x, y] = -1; }
+        var pq = new PriorityQueue<(int, int), float>();
+        dist[sx, sy] = 0; pq.Enqueue((sx, sy), 0);
+        Span<(int, int)> dirs = stackalloc (int, int)[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
+        while (pq.TryDequeue(out var c, out var dc))
+        {
+            if (c.Item1 == tx && c.Item2 == ty) break;
+            if (dc > dist[c.Item1, c.Item2]) continue;
+            foreach (var (dx, dy) in dirs)
+            {
+                int nx = c.Item1 + dx, ny = c.Item2 + dy;
+                if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+                float step = cost[nx, ny] < 0 ? 6f : cost[nx, ny]; // gövde dışı: son çare
+                float nd = dc + step;
+                if (nd < dist[nx, ny]) { dist[nx, ny] = nd; prev[nx, ny] = c.Item1 + c.Item2 * w; pq.Enqueue((nx, ny), nd); }
+            }
+        }
+        path.Add(to);
+        int cx = tx, cy = ty;
+        while (prev[cx, cy] >= 0)
+        {
+            int pv = prev[cx, cy];
+            cx = pv % w; cy = pv / w;
+            if (cx == sx && cy == sy) break;
+            path.Add(new Vector2(cx + 0.5f, cy + 0.5f));
+        }
+        path.Reverse();
+        return path;
+    }
+
+    private static Info Compute(ShipDesign d)
+    {
+        var hull = d.Hull;
+        int w = hull.Width, h = hull.Height;
+        var cost = Costs(d);
         var energy = Bfs(d, cost, p => p.Def.Category == PartCategory.Reactor);
         var ammo = Bfs(d, cost, p => IsAmmoSource(p.Def));
         int n = d.Parts.Count;
@@ -250,7 +306,7 @@ public static class DamageControl
         if (s.CrewLog is not { } c || s.Destroyed) return;
         c.SinceHit += dt;
         bool physical = Logistics.Physical(sim, s);
-        if (physical) Logistics.Supply(s, c, dt);
+        if (physical) { if (Roster.Active(sim, s)) Roster.Step(sim, s, c, dt); else Logistics.Supply(s, c, dt); }
         float crew = MathF.Max(0.3f, Logistics.Capacity(s) / Logistics.Speed / 6f);
         // yangınlar
         int burning = 0;

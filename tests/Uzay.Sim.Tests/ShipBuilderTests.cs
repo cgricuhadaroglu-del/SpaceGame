@@ -57,10 +57,11 @@ public class ShipBuilderTests
     }
 
     [Fact]
-    public void EngineMustFaceBack()
+    public void Engine_MayFaceAnyWay_SinceDirectionalThrust()
     {
+        // tur 34 (yönlü itki): ters motor artık hata değil, fren itkisi verir
         var r = ShipBuilder.Build(Scout(new PartPlacement("engine_small", 2.5f, 3.5f, 180)), Cat);
-        Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.EngineNotFacingBack);
+        Assert.DoesNotContain(r.Issues, i => i.Code == BuildIssueCode.EngineNotFacingBack);
     }
 
     [Fact]

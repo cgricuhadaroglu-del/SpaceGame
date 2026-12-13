@@ -35,6 +35,7 @@ public sealed class Ship
         RefreshWeaponInfo();
         AmmoMax = design.Parts.Sum(p => p.Def.Magazine);
         Ammo = AmmoMax;
+        Thrusters = World.Thrusters.Of(design);
         MissileMax = World.Missiles.Stock(design);
         Missiles = MissileMax;
         HasCapacitor = design.Parts.Any(p => p.Def.Capacity > 0);
@@ -255,6 +256,12 @@ public sealed class Ship
     public int Camp { get; set; }
     public System.Numerics.Vector2 CampPos { get; set; }
     public bool CampRoam { get; set; }
+    /// <summary>Fiziksel tayfa (tur 33), yoksa null. Deliveries: teslimat sayacı.</summary>
+    public List<World.CrewAgent>? Agents { get; set; }
+    public int Deliveries { get; set; }
+    /// <summary>Yönlü itki payları (tur 34) ve çekici ışın hedefi.</summary>
+    public World.Thrusters.Shares Thrusters { get; }
+    public int TractorTarget { get; set; }
     // tur 32: füze stoğu ve kilit, ateş modu, kondansatör
     public int Missiles { get; set; }
     public int MissileMax { get; }

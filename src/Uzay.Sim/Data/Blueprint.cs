@@ -13,6 +13,14 @@ public sealed record Blueprint
     public List<PartPlacement> Parts { get; init; } = new();
     /// <summary>İsteğe bağlı çizilmiş gövde şekli ('#' dolu, '.' boş); null = şablon gövdenin kendi şekli (C13).</summary>
     public string[]? Shape { get; init; }
+    /// <summary>Savaş duruşu (tur 34, Cosmoteer GAP 2); null = varsayılan (orta mesafe, burun, yörüngesiz).</summary>
+    public StanceDef? Stance { get; init; }
+}
+
+/// <summary>Mesafe 0 yakın / 1 orta / 2 uzak; yön 0 burun / 1 yan / 2 kıç; yörünge.</summary>
+public sealed record StanceDef(int Distance = 1, int Facing = 0, bool Orbit = false)
+{
+    public static readonly StanceDef Default = new();
 }
 
 /// <summary>

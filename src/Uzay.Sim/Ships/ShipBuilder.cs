@@ -109,8 +109,7 @@ public static class ShipBuilder
     {
         settings ??= BuildSettings.Default;
         if (rot is not (0 or 90 or 180 or 270)) return BuildIssueCode.InvalidRotation;
-        // Varsayım: motorlar yalnız geriye bakar (Rot 0); itki yönü sonra açılabilir.
-        if (def.Category == PartCategory.Engine && rot != 0) return BuildIssueCode.EngineNotFacingBack;
+        // Yönlü itki (tur 34): motor her yöne bakabilir; 0° ileri, 180° fren, 90/270° yan itki verir.
 
         var (w, h) = PlacedPart.Footprint(def, rot);
         var rect = RectF.FromCenter(center, w, h);

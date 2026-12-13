@@ -158,6 +158,21 @@ public sealed class MechState
     [JsonIgnore] public string? LastScoutReport { get; set; }
     [JsonIgnore] public string? LastSignal { get; set; }
     [JsonIgnore] public string? LastWarband { get; set; }
+    // tur 34
+    [JsonIgnore] public float FabTimer { get; set; }
+    [JsonIgnore] public string? LastFab { get; set; }
+    [JsonIgnore] public List<HullChunk> Chunks { get; set; } = new();
+    [JsonIgnore] public float RallyTimer { get; set; }
+    [JsonIgnore] public float RallyCd { get; set; }
+    // tur 33: adlı tayfa
+    public List<CrewMember> Roster { get; set; } = new();
+    public int RosterSerial { get; set; }
+    public List<string> CrewFallen { get; set; } = new();
+    [JsonIgnore] public int AgentCount { get; set; }
+    [JsonIgnore] public float RosterTick { get; set; }
+    [JsonIgnore] public string? LastCrewLevel { get; set; }
+    [JsonIgnore] public string? LastCrewLost { get; set; }
+    [JsonIgnore] public int LastCrewJoined { get; set; }
     // tur 32: füzeler, ateş modları
     public int MissileType { get; set; }
     public bool MissileSaver { get; set; }
