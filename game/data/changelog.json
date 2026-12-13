@@ -3,6 +3,31 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.44", "date": "2026-12-13",
+      "tr": [
+        "Her sistemde düşman: korsan kampları, av filoları, adlı kamp liderleri; kamp seni selamlar (haraç, meydan okuma, çekilme).",
+        "Savaş yapay zekâsı: düşman gücünü seninkiyle tartar; saldırır, mevzide kalır, geri çekilir ya da kapıya kaçar. Kaçan gemi komşu sistemdeki kampa katılır.",
+        "Sayıcılar: siyah beyaz dama gövdeli robot ırk. Kaçmazlar, kayıp verdikçe öğrenirler; düğümü vur, sürü sersemler.",
+        "Füze sistemi, algılayıcı menzili, ateş modları, kondansatör; tayfa gemide yürür ve yük taşır.",
+        "Kare kare gemi yapımı: fırça, dikdörtgen, ayna, sıfırdan çiz. 36 yeni parça: motorlar, madenci, araştırmacı ve tüccar ekipmanı.",
+        "Ana hikâye ve görev izleyici; beş Hane'nin benzersiz gemileri.",
+        "Ekonomi sıkılaştı, teknoloji eğrisi uzadı: ilk yeni parçalar 1,25 saatte, son çağ 22 saatte.",
+        "Sanat turu: silah ve motor efektleri, bulutsu arka plan, yıldız ve gezegen animasyonları, kara delik, yeni portreler, kaptan kimlik kartı.",
+        "Galaksi boyutu 40, 100 ya da 200 sistem. Tuşlar sol ele yakın, F1 yardım."
+      ],
+      "en": [
+        "Enemies in every system: pirate camps, hunting packs and named camp leaders; camps hail you (toll, dare, withdraw).",
+        "Combat AI: the enemy weighs its strength against yours; it attacks, holds, falls back or flees to a gate. Escaped ships join a camp next door.",
+        "The Tally: a robot race in black and white checker hulls. They never flee and learn from losses; kill the node to stun the swarm.",
+        "Missiles, sensor range, fire modes, capacitors; crew walk the ship and haul cargo.",
+        "Tile by tile ship building: brush, rectangle, mirror, draw from scratch. 36 new parts: engines, miner, researcher and trader gear.",
+        "Main story and quest tracker; unique ships of the five Houses.",
+        "Tighter economy, longer tech curve: first new parts at 1.25 hours, last era at 22 hours.",
+        "Art pass: weapon and engine effects, nebula backgrounds, star and planet animation, black hole, new portraits, captain card.",
+        "Galaxy size 40, 100 or 200 systems. Keys near the left hand, F1 for help."
+      ]
+    },
+    {
       "version": "0.40", "date": "2026-12-13",
       "tr": [
         "Mürettebat mermi ve enerjiyi silahlara taşır; koridor ve mürettebat odası ikmali hızlandırır.",

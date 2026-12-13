@@ -526,3 +526,21 @@ Kaynak: Cosmoteer kararları C7, C8, C11, C12, C13 + açık kalanlar + kullanıc
 - 46 teknoloji, 98 başarım, 89 ipucu, 516 test.
 
 Kalan / sıradaki: Cosmoteer GAP MVP 7 işi (ateş modları, tasarıma kayıtlı savaş duruşu, kondansatör, algılayıcı menzili, parça yeniden kurma, terk edilmiş gemi, bütçeli arena), sonra GAP 1.0 listesi. Araştırma puanı gelirini oynanışta ölç (rapordaki tempo varsayım).
+
+## v0.44 (tek sürüm, 13.12.2026 akşam): tur 31-35 + iyileştirme + sanat turu
+
+Yapıldı: kamplar ve av filoları (her sistemde, lider adı, selam seçimi), füze/algılayıcı/ateş modu/kondansatör, adlı ve gemide görünen tayfa,
+Cosmoteer GAP işleri, uzay öğeleri, sol el tuşları, kare kare editör, sıkı ekonomi, çağa göre görev sayısı, 36 yeni parça + 104 parça çizimi,
+RoleGear, RaceKit, 5 benzersiz gemi, savaş taktik katmanı (World/Tactics.cs), Sayıcılar (stil id "orgu"), galaksi 40/100/200,
+sanat turu (Glow, arka plan, yıldız/gezegen/kapı animasyonu, bölge havası, PortraitArt, kaptan kimlik kartı), denge raporu bölüm 15-16.
+
+Özellik dondurma (kullanıcı 13.12 20:38Z): yeni sistem eklenmez; aşağıdakiler DONDURULDU, yapılmadı:
+- galaksi haritasında kamp sayısı ve kaçan filo işareti, uzay öğesi ikonları
+- editörde savaş duruşu seçici (STANCE_* metinleri hazır, arayüz yok)
+- user://mods yükleme kancası (Mods kuralları var, oyun açılışına bağlı değil)
+- hedef penceresi, Hane başına harabe motifi
+- Sayıcılar için ayrı ses imzası, dron sürüsü ve nanit onarım (hikâye belgesindeki tarif)
+
+Bilinen zayıflıklar: Sayıcı gemilerinin iç güvertesi soluk; "fısıltı" (Kül) portresi basit; filo, ticaret, imparatorluk ve ansiklopedi
+panelleri yalnız yeni portrelerden yararlandı, düzenleri elden geçmedi; 200 sistemde harita yerleşimi elle oynanarak denenmedi;
+Windows paketi bulutta üretildi, Windows'ta çalıştırılıp denenmedi.

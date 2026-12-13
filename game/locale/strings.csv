@@ -3919,3 +3919,9 @@ MS_EPI_1,"""For forty years the gates never fell silent. So we forgot how to lis
 MS_EPI_2,"""Dust does not come through the gate. It comes in the pocket of whoever left the gate open."" — Azure Union quarantine order, article one","""Toz kapıdan girmez. Toz, kapıyı açık bırakanın cebinde gelir."" — Mavi Birlik karantina yönergesi, birinci madde"
 MS_EPI_3,"""We were gardeners. What does a gardener do while the garden burns? Keeps watering."" — Orun bell inscription, untranslated for nine centuries","""Biz bahçıvandık. Bahçe yanarken bahçıvan ne yapar? Sulamaya devam eder."" — Orun çan yazıtı, dokuz yüzyıl çevrilmeden kaldı"
 MS_EPI_4,"""Every gate is someone. Every crossing is a weight. No one is left who has not paid."" — House of Memory, last entry","""Her kapı birisi. Her geçiş bir yük. Ödemeyen kimse kalmadı."" — Hafıza Hanesi, son kayıt"
+BADGE_LEVEL,Level {0},Seviye {0}
+BADGE_ERA,Era {0},Çağ {0}
+BADGE_SYSTEMS,Explored {0}/{1},Keşif {0}/{1}
+BADGE_KILLS,Pirates destroyed {0:0},Yok edilen korsan {0:0}
+BADGE_CAMPS,Camps cleared {0:0},Temizlenen kamp {0:0}
+BADGE_FLEET,Fleet {0}/{1},Filo {0}/{1}

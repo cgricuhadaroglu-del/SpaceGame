@@ -442,6 +442,60 @@ public static class Program
             sb.AppendLine();
         }
 
+        // 15) silah ve motor açılış takvimi (kullanıcı 13.12 19:42Z: silah ve motor açılışı ~20 saate yayılsın)
+        sb.AppendLine("## 15. Silah ve motor açılış takvimi");
+        sb.AppendLine();
+        sb.AppendLine("Her çağda araştırmayla açılan silah ve motorlar ile o çağın en erken açıldığı oyun saati (1 gün = 5 dk). Benzersiz ve yalnız NPC parçaları sayılmaz. Saat, takvim kilidinin tabanıdır; araştırma puanı yetmezse daha geç olur.");
+        sb.AppendLine();
+        sb.AppendLine("| Çağ | En erken saat | Yeni silah | Yeni motor | Silahlar | Motorlar |");
+        sb.AppendLine("|---:|---:|---:|---:|---|---|");
+        {
+            bool Gun(string id) => cat.Parts.TryGetValue(id, out var d) && d.IsGun && d.Damage > 0 && !d.Unique;
+            bool Eng(string id) => cat.Parts.TryGetValue(id, out var d) && d.Category == PartCategory.Engine && !d.Unique;
+            var locked = Research.Techs.SelectMany(t => t.Parts).ToHashSet();
+            var free = cat.Parts.Values.Where(d => !d.Unique && !locked.Contains(d.Id) && !Uzay.Sim.Data.Variants.IsVariant(d.Id)).Select(d => d.Id).OrderBy(x => x).ToList();
+            sb.AppendLine(string.Format(Inv, "| başlangıç | 0 | {0} | {1} | {2} | {3} |", free.Count(Gun), free.Count(Eng), string.Join(", ", free.Where(Gun)), string.Join(", ", free.Where(Eng))));
+            int totG = free.Count(Gun), totE = free.Count(Eng);
+            for (int e = 1; e <= Research.MaxEra; e++)
+            {
+                var eraIds = Research.Techs.Where(t => t.Era == e).SelectMany(t => t.Parts).Distinct().OrderBy(x => x).ToList();
+                totG += eraIds.Count(Gun); totE += eraIds.Count(Eng);
+                sb.AppendLine(string.Format(Inv, "| {0} | {1:0.#} | {2} | {3} | {4} | {5} |", e, Research.EraMinDay[e] * 5 / 60f, eraIds.Count(Gun), eraIds.Count(Eng), string.Join(", ", eraIds.Where(Gun)), string.Join(", ", eraIds.Where(Eng))));
+            }
+            sb.AppendLine();
+            sb.AppendLine($"Toplam: {totG} silah, {totE} motor. Son çağın takvim tabanı {Research.EraMinDay[Research.MaxEra] * 5 / 60f:0.#} saat.");
+            sb.AppendLine();
+        }
+
+        // 16) galaksi boyutuna göre içerik yoğunluğu (kullanıcı 13.12 20:40Z: en çok 200 sistem; 20:47Z: oyuncu boş hissetmesin)
+        sb.AppendLine("## 16. Galaksi boyutuna göre içerik yoğunluğu");
+        sb.AppendLine();
+        sb.AppendLine("Seed 42, oyun başı durumu. Kamp: sabit kamp + av filosu sayısı; kamp gemisi: başlangıçtaki toplam düşman gemisi; görülecek yer: enkaz alanı, çatışma, depo; uzay öğesi: kara delik, pulsar, kuyruklu yıldız vb. Sayıcı sistemi: robot ağının elindeki sistem. Üretim süresi tek çekirdekte ölçüldü.");
+        sb.AppendLine();
+        sb.AppendLine("| Sistem | Üretim ms | İstasyon | Kamp | Sistem başına kamp | Kamp gemisi | Görülecek yer | Uzay öğesi | Benzersiz olay | Sayıcı sistemi | Kampsız sistem |");
+        sb.AppendLine("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+        foreach (int n in new[] { 40, 100, 200 })
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var g = GalaxyGenerator.Generate(gdef with { SystemCount = n }, eco, seed);
+            long ms = sw.ElapsedMilliseconds;
+            var dsim = new Simulation(flight, combat);
+            dsim.SetupGalaxy(g, eco);
+            dsim.NpcDesigns["orgu_igne"] = Design("orgu_igne");
+            Uniques.Ensure(dsim);
+            int camps = 0, ships = 0, sights = 0, cel = 0, machine = 0, empty = 0;
+            foreach (var sys in g.Systems)
+            {
+                var sites = Camps.Sites(dsim, sys);
+                camps += sites.Count; ships += sites.Sum(c => c.Size + (c.Boss ? 1 : 0)); if (sites.Count == 0) empty++;
+                sights += Sights.For(dsim, sys).Count;
+                cel += Celestials.For(dsim, sys).Count;
+                if (Tactics.MachineSystem(dsim, sys)) machine++;
+            }
+            sb.AppendLine(string.Format(Inv, "| {0} | {1} | {2} | {3} | {4:0.0} | {5} | {6} | {7} | {8} | {9} | {10} |", n, ms, g.Systems.Sum(x => x.Stations.Count), camps, camps / (float)n, ships, sights, cel, dsim.Mech.Uniques.Count, machine, empty));
+        }
+        sb.AppendLine();
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");

@@ -14,6 +14,7 @@ public partial class CaptainPanel : CanvasLayer
 {
     private PanelContainer _panel = null!;
     private VBoxContainer _box = null!;
+    private VBoxContainer _root = null!;
     private Label _status = null!;
     private Simulation? _sim;
     private double _t;
@@ -42,6 +43,7 @@ public partial class CaptainPanel : CanvasLayer
         _box = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _box.AddThemeConstantOverride("separation", 6);
         scroll.AddChild(_box);
+        _root = _box;
     }
 
     public void Toggle(Simulation sim)
@@ -67,6 +69,7 @@ public partial class CaptainPanel : CanvasLayer
     private void Refresh()
     {
         if (_sim is not { } sim) return;
+        _box = _root;
         foreach (var c in _box.GetChildren()) c.QueueFree();
         var p = sim.PlayerShip;
         bool docked = p is not null && sim.DockedStation(p) is not null;
@@ -74,17 +77,53 @@ public partial class CaptainPanel : CanvasLayer
         // kaptan
         int lvl = Captain.Level(sim);
         float xp = Captain.Xp(sim);
+        {
+            // kimlik kartı (sanat turu v0.44): portre + seviye rozeti + kariyer rozetleri
+            var card = new HBoxContainer();
+            card.AddThemeConstantOverride("separation", 14);
+            card.AddChild(new PortraitView { CustomMinimumSize = new Vector2(112, 128), Officer = new Officer(Tr("CAPTAIN_TITLE"), OfficerRole.Commander, Mathf.Clamp(lvl / 2, 1, 5), Math.Abs(sim.Galaxy.Seed) % 97, "human") });
+            var col = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            card.AddChild(col);
+            var badges = new HFlowContainer();
+            badges.AddThemeConstantOverride("h_separation", 8); badges.AddThemeConstantOverride("v_separation", 6);
+            badges.AddChild(Badge(string.Format(Tr("BADGE_LEVEL"), lvl), new Color(0.85f, 0.6f, 0.15f)));
+            badges.AddChild(Badge(string.Format(Tr("BADGE_ERA"), Research.Era(sim)), new Color(0.3f, 0.55f, 0.8f)));
+            badges.AddChild(Badge(string.Format(Tr("BADGE_SYSTEMS"), sim.Galaxy.Systems.Count(x => x.Visited), sim.Galaxy.Systems.Count), new Color(0.3f, 0.62f, 0.5f)));
+            badges.AddChild(Badge(string.Format(Tr("BADGE_KILLS"), sim.PiratesKilled), new Color(0.75f, 0.3f, 0.25f)));
+            badges.AddChild(Badge(string.Format(Tr("BADGE_CAMPS"), Career.Get(sim, "camps_cleared")), new Color(0.6f, 0.35f, 0.25f)));
+            badges.AddChild(Badge(string.Format(Tr("BADGE_FLEET"), Fleet.Used(sim), Fleet.Cap(sim)), new Color(0.5f, 0.42f, 0.75f)));
+            col.AddChild(badges);
+            _box.AddChild(card);
+            _box = col; // seviye çubuğu ve bonus satırı kartın içine
+        }
         _box.AddChild(Head(string.Format(Tr("CAPTAIN_LEVEL"), lvl, Captain.MaxLevel)));
         _box.AddChild(Bar(lvl >= Captain.MaxLevel ? 1 : (xp - Captain.Needed(lvl)) / (Captain.Needed(lvl + 1) - Captain.Needed(lvl)),
             lvl >= Captain.MaxLevel ? $"{xp:0}" : $"{xp:0} / {Captain.Needed(lvl + 1):0}"));
         _box.AddChild(Text(string.Format(Tr("CAPTAIN_BONUS"), (Captain.SellFactor(sim) - 1) * 100, (1 - Captain.RepairFactor(sim)) * 100, Captain.FleetBonus(sim) * Fleet.LevelPoints, Fleet.Cap(sim))));
 
-        // subaylar
+        _box = _root;
+        // subaylar: portre + rol rozeti + deneyim çubuğu
         if (sim.Officers.Count > 0)
         {
             _box.AddChild(Head(Tr("CAPTAIN_OFFICERS")));
+            var grid = new HFlowContainer();
+            grid.AddThemeConstantOverride("h_separation", 12); grid.AddThemeConstantOverride("v_separation", 8);
             foreach (var o in sim.Officers)
-                _box.AddChild(Bar(OfficerXp.Progress(sim, o), $"{o.Name}  ·  {Tr(Officers.RoleKey(o.Role))}  ·  {Tr("OFFICER_LEVEL")} {o.Level}"));
+            {
+                var row = new HBoxContainer { CustomMinimumSize = new Vector2(380, 0) };
+                row.AddThemeConstantOverride("separation", 8);
+                row.AddChild(new PortraitView { CustomMinimumSize = new Vector2(60, 68), Officer = o });
+                var oc = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+                var top = new HBoxContainer();
+                top.AddChild(new Label { Text = o.Name });
+                top.AddChild(Badge(Tr(Officers.RoleKey(o.Role)), PortraitView.RoleColor(o.Role)));
+                top.AddChild(Badge($"{Tr("OFFICER_LEVEL")} {o.Level}", new Color(0.85f, 0.6f, 0.15f)));
+                oc.AddChild(top);
+                oc.AddChild(Bar(OfficerXp.Progress(sim, o), ""));
+                row.AddChild(oc);
+                grid.AddChild(row);
+            }
+            _box.AddChild(grid);
         }
 
         // araştırma
@@ -164,6 +203,19 @@ public partial class CaptainPanel : CanvasLayer
             _ => string.Format(Tr("JOURNAL_" + kind.ToUpperInvariant()), P(0)),
         };
         return string.Format(Tr("JOURNAL_LINE"), day, text);
+    }
+
+    /// <summary>Rozet: renkli zemin üstünde kısa etiket (seviye, rol, sayaç).</summary>
+    public static Control Badge(string text, Color col)
+    {
+        var pc = new PanelContainer();
+        var sb = new StyleBoxFlat { BgColor = col.Darkened(0.15f), BorderColor = col.Lightened(0.35f), ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 2, ContentMarginBottom = 2 };
+        sb.SetBorderWidthAll(1); sb.SetCornerRadiusAll(9);
+        pc.AddThemeStyleboxOverride("panel", sb);
+        var l = new Label { Text = text };
+        l.AddThemeFontSizeOverride("font_size", 13); l.AddThemeColorOverride("font_color", new Color(1f, 0.98f, 0.92f));
+        pc.AddChild(l);
+        return pc;
     }
 
     private static Label Head(string t)
