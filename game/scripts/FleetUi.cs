@@ -11,7 +11,7 @@ namespace Uzay.Game;
 /// <summary>Filo satırları (karar 319 MVP: liste + basit toplu işlem). İstasyonun Tersane sekmesi ve G paneli ortak kullanır.</summary>
 public static class FleetUi
 {
-    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK" };
+    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT" };
     public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
     public static readonly float[] SellSteps = { 1f, 0.75f, 0.5f };
 
@@ -28,15 +28,31 @@ public static class FleetUi
         // toplu emir
         var all = new HBoxContainer();
         all.AddChild(new Label { Text = T("FLEET_ALL") });
-        for (int o = 0; o < 3; o++)
+        for (int o = 0; o < 4; o++)
         {
             var order = (FleetOrder)o;
-            all.AddChild(Btn(T(OrderKeys[o]), () => { foreach (var s in Fleet.Members(sim)) s.Order = order; changed(); }));
+            all.AddChild(Btn(T(OrderKeys[o]), () =>
+            {
+                foreach (var s in Fleet.Members(sim))
+                {
+                    if (order == FleetOrder.Mine && s.MiningRange <= 0) continue;
+                    if ((order == FleetOrder.Attack || order == FleetOrder.Guard) && s.MaxWeaponRange <= 0) continue;
+                    s.Order = order;
+                    if (order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id;
+                }
+                changed();
+            }));
         }
         all.AddChild(new VSeparator());
         all.AddChild(Btn(string.Format(T("FLEET_RETREAT_ALL"), Keybinds.Label("fleet_retreat")), () => { Fleet.RetreatAll(sim); changed(); }));
         all.AddChild(Btn(string.Format(T("FLEET_RECALL"), Keybinds.Label("fleet_recall")), () => { Fleet.Recall(sim); changed(); }));
         box.AddChild(all);
+        // 6. tur: diziliş ve odak ateşi
+        var tac = new HBoxContainer();
+        tac.AddChild(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % 3; changed(); }));
+        tac.AddChild(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }));
+        if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });
+        box.AddChild(tac);
 
         foreach (var s in members)
         {
@@ -50,15 +66,13 @@ public static class FleetUi
                 Text = $"{Name(s)}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
-            for (int o = 0; o < 3; o++)
-            {
-                var order = (FleetOrder)o;
-                var b = Btn(T(OrderKeys[o]), () => { s.Order = order; changed(); });
-                b.ToggleMode = true; b.ButtonPressed = s.Order == order;
-                if (order == FleetOrder.Mine && s.MiningRange <= 0) b.Disabled = true;
-                if (order == FleetOrder.Attack && s.MaxWeaponRange <= 0) b.Disabled = true;
-                row.AddChild(b);
-            }
+            // görev: tıkla, sıradaki uygun göreve geç (keşif ayrı düğme)
+            row.AddChild(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }));
+            var scout = Btn(T("FLEET_SEND_SCOUT"), () => { Scouting.Send(sim, s); changed(); });
+            scout.Disabled = s.Order == FleetOrder.Scout || !Scouting.CanScout(sim, s) || Scouting.SuggestGate(sim) is null;
+            row.AddChild(scout);
+            if (sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null)
+                row.AddChild(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }));
             row.AddChild(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
                 () => { s.Risk = s.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); }));
             int ri = Array.IndexOf(RetreatSteps, s.RetreatAt);
@@ -75,6 +89,21 @@ public static class FleetUi
             box.AddChild(row);
         }
         box.AddChild(Label(T("FLEET_HELP"), 13, 0.65f));
+    }
+
+    /// <summary>Eşlik → kaz → saldır → koru → ticaret → eşlik; gemiye uymayanlar atlanır.</summary>
+    public static FleetOrder NextOrder(Ship s)
+    {
+        int o = (int)s.Order;
+        for (int i = 1; i <= 5; i++)
+        {
+            var n = (FleetOrder)((o + i) % 5);
+            if (n == FleetOrder.Mine && s.MiningRange <= 0) continue;
+            if ((n == FleetOrder.Attack || n == FleetOrder.Guard) && s.MaxWeaponRange <= 0) continue;
+            if (n == FleetOrder.Trade && s.CargoCapacity < 5) continue;
+            return n;
+        }
+        return FleetOrder.Escort;
     }
 
     private static Label Label(string text, int size, float alpha)

@@ -222,7 +222,7 @@ public partial class GalaxyMap : CanvasLayer
                 s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
                 g.Faction(s.Owner).Kind == FactionKind.Republic
                     ? $"{Tr("MAP_REPUTATION")}: {Reputation.Get(_sim, s.Owner):0} ({Tr(Reputation.TierKey(Reputation.Get(_sim, s.Owner)))})" : "",
-                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
+                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
                 $"{Tr("MAP_PLANETS")}: {s.Planets.Count}",
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
                 "",
@@ -347,6 +347,17 @@ public partial class GalaxyMap : CanvasLayer
                     bool hunt = _sim.Contracts.Any(c => c.ToSystem == s.Id && c.IsBounty);
                     if (ShipArt.Icon(hunt ? "ui_danger" : "ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
                 }
+                if (_sim.Mech.LostMarkers.Any(m => m.System == s.Id)) // kayıp filo gemisi (görev 105): kırmızı çarpı
+                {
+                    var lc = new Color(0.95f, 0.3f, 0.25f);
+                    var lp = p + new Vector2(22, -22);
+                    _canvas.DrawLine(lp + new Vector2(-6, -6), lp + new Vector2(6, 6), lc, 3f);
+                    _canvas.DrawLine(lp + new Vector2(-6, 6), lp + new Vector2(6, -6), lc, 3f);
+                }
+                if (_sim.Mech.Rumors.Contains(s.Id) && !s.Visited) // söylenti (görev 109): soru işareti
+                    _canvas.DrawString(ThemeDB.FallbackFont, p + new Vector2(16, 6), "?", HorizontalAlignment.Left, -1, 22, new Color(1f, 0.85f, 0.4f));
+                if (_sim.Mech.Scouts.Any(t => t.ToSystem == s.Id)) // keşifte gemi (görev 104)
+                    _canvas.DrawArc(p, 26, 0, Mathf.Tau, 40, new Color(0.5f, 0.9f, 1f, 0.8f), 2f, true);
                 if (s.Hazard is { } hz) // tehlike bölgesi (görev 61): küçük renkli üçgen
                 {
                     var hc = hz.Kind == "radiation" ? new Color(0.78f, 0.95f, 0.25f) : new Color(0.7f, 0.45f, 1f);

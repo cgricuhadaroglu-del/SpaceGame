@@ -105,7 +105,36 @@ public partial class WorldDecor : Node2D
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
         foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);
         DrawLoreSites(_sim.CurrentSystem);
+        DrawSignals();
         DrawTierLabels();
+    }
+
+    private int _pingSeen;
+    private double _pingStart = -10;
+
+    /// <summary>Sinyaller (görev 107-108): titreşen camgöbeği eşkenar dörtgen; ping dalgası oyuncudan genişler.</summary>
+    private void DrawSignals()
+    {
+        if (_sim is null) return;
+        double now = Time.GetTicksMsec() / 1000.0;
+        if (_sim.Mech.PingFlash != _pingSeen) { _pingSeen = _sim.Mech.PingFlash; _pingStart = now; }
+        float t = (float)(now - _pingStart);
+        if (t < 1.4f && PlayerPos is { } pp)
+        {
+            float range = Uzay.Sim.World.Signals.PingRange * U * Mathf.Min(t / 1.2f, 1f);
+            if (_sim.PlayerShip is { } ps) range = Uzay.Sim.World.Signals.Range(ps) * Uzay.Sim.World.Research.PingRange(_sim) * U * Mathf.Min(t / 1.2f, 1f);
+            DrawArc(Units.ToPixels(pp), range, 0, Mathf.Tau, 96, new Color(0.45f, 0.95f, 1f, 0.6f * (1 - t / 1.4f)), 4f, true);
+        }
+        float pulse = 0.55f + 0.45f * Mathf.Sin((float)now * 4f);
+        foreach (var sg in Uzay.Sim.World.Signals.Visible(_sim))
+        {
+            var c = Units.ToPixels(new System.Numerics.Vector2(sg.X, sg.Y));
+            float r = 9f;
+            var col = new Color(0.45f, 0.95f, 1f, pulse);
+            DrawColoredPolygon(new[] { c + new Vector2(0, -r), c + new Vector2(r, 0), c + new Vector2(0, r), c + new Vector2(-r, 0) }, col);
+            DrawArc(c, Uzay.Sim.World.Signals.ResolveRange * U, 0, Mathf.Tau, 48, new Color(0.45f, 0.95f, 1f, 0.25f), 2f, true);
+            if (ZoomTier <= 2) DrawString(_font, c + new Vector2(14, 5), TranslationServer.Translate("SIGNAL_LABEL"), HorizontalAlignment.Left, -1, 15, col);
+        }
     }
 
     /// <summary>

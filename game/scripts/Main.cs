@@ -161,6 +161,7 @@ public partial class Main : Node2D
         AddChild(_flash);
         _fleet = new FleetPanel();
         AddChild(_fleet);
+        SetupRound6();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -839,6 +840,7 @@ public partial class Main : Node2D
             AudioDirector.Ui(rr.Repelled ? "ui_confirm" : "alert");
             _sim.LastRaid = null;
         }
+        Round6Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1281,6 +1283,7 @@ public partial class Main : Node2D
             _log.Close();
             return;
         }
+        if (_captain.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "captain"))) { _captain.Close(); return; }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
         {
             OpenMenu();
@@ -1293,6 +1296,7 @@ public partial class Main : Node2D
             return;
         }
 
+        if (HandleRound6Key(key)) return;
         if (Keybinds.Is(key, "photo")) TogglePhoto();
         else if (Keybinds.Is(key, "notifications")) _log.Toggle();
         else if (Keybinds.Is(key, "pause")) _sim.Clock.Paused = !_sim.Clock.Paused;
@@ -1395,6 +1399,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
+            Round6Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

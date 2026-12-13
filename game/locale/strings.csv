@@ -1010,3 +1010,121 @@ LOAD_TIP_23,Stations grow as you trade with them. A bigger station produces fast
 LOAD_TIP_24,Pirate lancers shoot from far away and back off when you close in. Brawlers do the opposite.,"Korsan mızrakçılar uzaktan vurur, yaklaşınca geri çekilir. Balyozlar tersini yapar."
 LOAD_TIP_25,The Orun trust traders. Trade at their outpost before asking for their weapons.,Orun tüccarlara güvenir. Silahlarını istemeden önce karakollarında ticaret yap.
 LOAD_TIP_26,"Ash shades leave no wreck. They appear only near the Silent Gate, after it wakes.","Kül gölgeleri enkaz bırakmaz. Yalnız Sessiz Kapı uyandıktan sonra, ona yakın yerlerde görünür."
+KEY_POWER,Power distribution,Enerji dağılımı
+KEY_PING,Sensor ping,Sensör taraması (ping)
+KEY_REPAIR_KIT,Use repair kit,Onarım kiti kullan
+KEY_FLEET_FOCUS,Fleet focus fire,Filo odak ateşi
+KEY_RANSOM,Demand ransom,Fidye iste
+KEY_CAPTAIN,Captain panel,Kaptan paneli
+POWER_BALANCED,balanced,dengeli
+POWER_WEAPONS,weapons,silah
+POWER_SHIELDS,shields,kalkan
+POWER_ENGINES,engines,motor
+HUD_POWER,Power: {0}  ({1} to change),Enerji: {0}  (değiştir: {1})
+TOAST_POWER,Power to {0}.,Enerji: {0}.
+HUD_CAPTAIN,Captain level {0}  ({1}: captain),Kaptan seviyesi {0}  ({1}: kaptan)
+HUD_KITS,Repair kits: {0:0} ({1}),Onarım kiti: {0:0} ({1})
+HUD_KIT_ACTIVE,Repairing...,Onarılıyor...
+TOAST_KIT_USED,Repair kit in use.,Onarım kiti kullanılıyor.
+TOAST_KIT_NONE,No repair kits in the hold.,Ambarda onarım kiti yok.
+TOAST_KIT_NOT_NEEDED,"Nothing to repair, or a kit is already working.",Onarılacak bir şey yok ya da kit zaten çalışıyor.
+GOOD_REPAIR_KIT,Repair kit,Onarım kiti
+HUD_PRISONERS,Prisoners aboard: {0} (I: captain panel),Gemideki esir: {0} (I: kaptan paneli)
+HUD_SURRENDER,PIRATE SURRENDERED · {0}: ransom ({1:0} ¢) · C: take · X: scrap,KORSAN TESLİM OLDU · {0}: fidye ({1:0} ¢) · C: al · X: sök
+TOAST_RANSOM,Ransom paid: +{0:0} ¢. The pirate leaves.,Fidye ödendi: +{0:0} ¢. Korsan çekildi.
+HUD_FLEET_LINE,Fleet {0}/{1} · focus {2} ({3}) · {4},Filo {0}/{1} · odak {2} ({3}) · {4}
+HUD_FOCUS_ON,on,açık
+HUD_FOCUS_OFF,off,kapalı
+TOAST_FOCUS_ON,Fleet focus fire: the fleet attacks your target.,Filo odak ateşi: filo senin hedefine saldırır.
+TOAST_FOCUS_OFF,Fleet focus fire off.,Filo odak ateşi kapalı.
+HUD_SCOUTS,"Scouting: {0} ship(s), next report {1:0} s","Keşifte: {0} gemi, ilk rapor {1:0} sn"
+HUD_SIGNALS,Signals here: {0}. Slow down next to one to read it.,Buradaki sinyal: {0}. Okumak için yanında yavaşla.
+HUD_SIGNAL_RESOLVING,Reading signal: %{0:0},Sinyal okunuyor: %{0:0}
+HUD_PING_WAIT,Sensor recharging: {0:0} s,Sensör doluyor: {0:0} sn
+SIGNAL_LABEL,signal,sinyal
+TOAST_PING_FOUND,Sensor ping: {0} new signal(s).,Sensör taraması: {0} yeni sinyal.
+TOAST_PING_NONE,Sensor ping: nothing new in range.,Sensör taraması: menzilde yeni bir şey yok.
+TOAST_PING_WAIT,Sensor recharging ({0:0} s).,Sensör doluyor ({0:0} sn).
+TOAST_SIGNAL_CACHE,Hidden cache: {0}. Pick up the wreck.,Saklı depo: {0}. Enkazı topla.
+TOAST_SIGNAL_DATA,"Data cache: research +8, nearby systems marked on the map.","Veri önbelleği: araştırma +8, yakın sistemler haritada."
+TOAST_SIGNAL_DERELICT,Derelict ship: {0},Terk edilmiş gemi: {0}
+TOAST_SIGNAL_AMBUSH,It was bait. Pirates!,Yemmiş. Korsanlar!
+SIGNAL_SCRAP,"no room in the fleet, sold for scrap","filoda yer yok, hurdası satıldı"
+HUD_PATROL,Republic patrol fighting here: {0} ship(s),Cumhuriyet devriyesi burada: {0} gemi
+TOAST_WARBAND,Pirate warband: {0} ships. No patrol will come here.,Korsan akın filosu: {0} gemi. Buraya devriye gelmez.
+TOAST_WARBAND_PATROL,Pirate warband: {0} ships. A patrol is on its way.,Korsan akın filosu: {0} gemi. Devriye yolda.
+HUD_ESCORT,Convoy hull: %{0:0},Konvoy gövdesi: %{0:0}
+CONTRACT_ESCORT_LINE,Escort a freighter to {0}  ·  ambush of {1}  ·  reward {2:0} ¢,Yük gemisine {0} istasyonuna kadar eşlik et  ·  {1} korsanlık pusu  ·  ödül {2:0} ¢
+MAP_ESCORT,convoy escort,konvoy koruma
+TOAST_ESCORT_OK,Convoy arrived: +{0:0} ¢.,Konvoy vardı: +{0:0} ¢.
+TOAST_ESCORT_FAILED,Convoy lost. Contract failed.,Konvoy kayboldu. Sözleşme düştü.
+TOAST_CAPTAIN_LEVEL,Captain level {0}.,Kaptan seviyesi {0}.
+TOAST_PROMOTION,{0} ({1}) is now level {2}.,{0} ({1}) artık seviye {2}.
+TOAST_SCOUT_REPORT,"Scout report from {0}: danger {1}, {2} station(s). {3}{4}","{0} keşif raporu: tehlike {1}, {2} istasyon. {3}{4}"
+TOAST_SCOUT_LOST,The scout sent to {0} did not come back.,{0} sistemine giden keşif gemisi dönmedi.
+SCOUT_NEST,Pirate den seen. ,Korsan yuvası görüldü. 
+SCOUT_ANCIENT,Ancient remains reported.,Kadim kalıntı bildirildi.
+OFFICER_COMMANDER,Fleet commander,Filo komutanı
+OFFICER_COMMANDER_EFFECT,"fleet size, fleet damage and shields","filo sınırı, filo hasarı ve kalkanı"
+FLEET_ORDER_GUARD,Guard,Koru
+FLEET_ORDER_TRADE,Trade,Ticaret
+FLEET_ORDER_SCOUT,Scouting,Keşifte
+FLEET_ORDER_CYCLE,Order: {0},Görev: {0}
+FLEET_SEND_SCOUT,Scout,Keşfe gönder
+FLEET_FLAGSHIP,Make flagship,Amiral yap
+FLEET_FORMATION,Formation: {0},Diziliş: {0}
+FLEET_FOCUS_ON,Focus fire: on ({0}),Odak ateşi: açık ({0})
+FLEET_FOCUS_OFF,Focus fire: off ({0}),Odak ateşi: kapalı ({0})
+FORMATION_WEDGE,wedge,kama
+FORMATION_LINE,line,sıra
+FORMATION_RING,ring,halka
+TRADE_ERR_NEEDSRESEARCH,Needs research first (I: captain panel).,Önce araştırma gerekli (I: kaptan paneli).
+CAPTAIN_TITLE,Captain,Kaptan
+CAPTAIN_LEVEL,Captain level {0} / {1},Kaptan seviyesi {0} / {1}
+CAPTAIN_BONUS,"Sell prices +{0:0}%, repairs -{1:0}%, fleet size +{2} (fleet limit now {3}). Experience comes from trade, fights, contracts and exploration.","Satış fiyatı +%{0:0}, onarım -%{1:0}, filo sınırı +{2} (şu an {3}). Deneyim ticaret, savaş, sözleşme ve keşiften gelir."
+CAPTAIN_OFFICERS,Officers (experience),Subaylar (deneyim)
+CAPTAIN_KEYS,{0}: power  ·  {1}: sensor ping  ·  {2}: repair kit  ·  {3}: fleet focus  ·  {4}: ransom,{0}: enerji  ·  {1}: sensör taraması  ·  {2}: onarım kiti  ·  {3}: filo odak ateşi  ·  {4}: fidye
+RESEARCH_HEADER,Research: {0:0} points  ·  era {1},Araştırma: {0:0} puan  ·  {1}. çağ
+RESEARCH_HELP,"Points come from scans, signals, ruins, inscriptions and scout reports. Three era I technologies open era II.","Puan tarama, sinyal, kalıntı, yazıt ve keşif raporlarından gelir. 1. çağdan üç teknoloji 2. çağı açar."
+RESEARCH_LEARN,Research ({0:0}),Araştır ({0:0})
+RESEARCH_DONE,known,biliniyor
+TECH_T_SENSORS,Long sensors,Uzun sensörler
+TECH_T_SENSORS_DESC,"sensor ping range +50%, recharge -30%","sensör taraması menzili +%50, dolum -%30"
+TECH_T_KITS,Field repair,Saha onarımı
+TECH_T_KITS_DESC,repair kits restore 45% of the hull,onarım kiti gövdenin %45'ini doldurur
+TECH_T_LOGISTICS,Fleet logistics,Filo lojistiği
+TECH_T_LOGISTICS_DESC,fleet limit +1,filo sınırı +1
+TECH_T_TACTICS,Fleet tactics,Filo taktikleri
+TECH_T_TACTICS_DESC,fleet damage +10%,filo hasarı +%10
+TECH_T_SCOUT_DRIVE,Scout drives,Keşif sürücüleri
+TECH_T_SCOUT_DRIVE_DESC,"scouting 40% faster, half the risk","keşif %40 hızlı, risk yarı"
+TECH_T_FLAK,Flak,Parçacık topu
+TECH_T_FLAK_DESC,flak cannons sold in shops,dükkânlarda parçacık topu satılır
+TECH_T_MISSILES,Missiles,Füzeler
+TECH_T_MISSILES_DESC,missile racks sold in shops,dükkânlarda füze rampası satılır
+TECH_T_REACTIVE,Reactive armor,Reaktif zırh
+TECH_T_REACTIVE_DESC,reactive armor sold in shops,dükkânlarda reaktif zırh satılır
+TECH_T_SHIELDS,Shield tuning,Kalkan ayarı
+TECH_T_SHIELDS_DESC,your shield regenerates 15% faster,kalkanın %15 hızlı dolar
+TECH_T_COMMAND,Command network,Komuta ağı
+TECH_T_COMMAND_DESC,"fleet limit +1, fleet damage +10%","filo sınırı +1, filo hasarı +%10"
+PRISONERS_HEADER,Prisoners: {0},Esirler: {0}
+PRISONERS_TURN_IN,Hand over to the republic (+{0:0} ¢),Cumhuriyete teslim et (+{0:0} ¢)
+PRISONERS_RECRUIT,Take into crew (morale -{0}),Tayfaya kat (moral -{0})
+PRISONERS_RELEASE,Release (morale +5),Serbest bırak (moral +5)
+PRISONERS_DOCK,Dock at a station to decide.,Karar için bir istasyona yanaş.
+CHARTS_HEADER,Star charts and rumors,Yıldız haritası ve söylentiler
+CHARTS_BUY,Buy star chart ({0:0} ¢),Yıldız haritası al ({0:0} ¢)
+CHARTS_RUMOR,Buy a rumor ({0:0} ¢),Söylenti satın al ({0:0} ¢)
+CHARTS_DOCK,Dock at a station to buy charts and rumors.,Harita ve söylenti için bir istasyona yanaş.
+RUMOR_TEXT,Rumor: {1} in {0}. Marked on the map.,Söylenti: {0} sisteminde {1}. Haritada işaretlendi.
+RUMOR_NONE,Nobody here knows anything new today.,Bugün burada yeni bir şey bilen yok.
+RUMOR_MEGA,a huge old structure,"dev, eski bir yapı"
+RUMOR_RUIN,ruins,kalıntılar
+RUMOR_INSCRIPTION,a gate with writing on it,üzerinde yazı olan bir kapı
+RUMOR_RARE,strange traders,tuhaf tüccarlar
+RUMOR_NEST,a pirate den,bir korsan yuvası
+LOAD_TIP_27,"Press Q to ping your sensors. Hidden signals can be caches, data, old ships or a trap.","Sensörlerini taramak için Q'ya bas. Gizli sinyaller depo, veri, eski gemi ya da tuzak olabilir."
+LOAD_TIP_28,Send a fleet ship to scout an unknown system from the fleet panel (G).,Bilinmeyen bir sistemi keşfetmek için filo panelinden (G) bir gemi gönder.
+LOAD_TIP_29,"E shifts power between weapons, shields and engines.","E, enerjiyi silah, kalkan ve motor arasında kaydırır."
+LOAD_TIP_30,"A beaten pirate may surrender. Ransom, take or scrap it.","Yenilen korsan teslim olabilir. Fidye al, ele geçir ya da sök."

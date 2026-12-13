@@ -220,7 +220,9 @@ public partial class TradePanel : CanvasLayer
         return $"{(st is null ? stationId : WorldDecor.StationName(st))} ({sys.Name})";
     }
 
-    private string ContractLine(Contract c) => c.IsBounty
+    private string ContractLine(Contract c) => c.IsEscort
+        ? string.Format(Tr("CONTRACT_ESCORT_LINE"), _sim.FindStation(c.ToStation) is { } ets ? WorldDecor.StationName(ets) : "?", c.Kills, c.Reward)
+        : c.IsBounty
         ? string.Format(Tr("CONTRACT_BOUNTY_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
         : string.Format(Tr("CONTRACT_LINE"),
         c.Amount, Tr("GOOD_" + c.Good.ToUpperInvariant()), StationLabel(c.ToSystem, c.ToStation), c.Jumps, c.Deposit, c.Reward)
@@ -237,7 +239,7 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in offers.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsBounty ? "ui_danger" : "goods_" + c.Good) is { } icon)
+            if (ShipArt.Icon(c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } icon)
                 row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;
@@ -250,7 +252,7 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in _sim.Contracts.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsBounty ? "ui_danger" : "goods_" + c.Good) is { } aicon)
+            if (ShipArt.Icon(c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } aicon)
                 row.AddChild(new TextureRect { Texture = aicon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;
