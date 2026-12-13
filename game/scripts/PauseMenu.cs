@@ -68,6 +68,7 @@ public partial class PauseMenu : CanvasLayer
         _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
         _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
         _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
+        _main.AddChild(Paper.Button(Tr("MENU_LORE"), OpenLore));
         _main.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
         _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
         _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
@@ -284,6 +285,38 @@ public partial class PauseMenu : CanvasLayer
                 row.AddChild(new ProgressBar { MinValue = 0, MaxValue = 1, Value = prog, ShowPercentage = false, CustomMinimumSize = new Vector2(90, 10), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter });
             row.Modulate = done ? Colors.White : new Color(1, 1, 1, 0.75f);
             list.AddChild(row);
+        }
+        _achievements.AddChild(scroll);
+        _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        Show(_achievements);
+    }
+
+    /// <summary>Kadim parçalar (görev 58): bulunan parçaların metinleri, sırayla. Başarım sayfasının kabını kullanır.</summary>
+    public void OpenLore()
+    {
+        foreach (var c in _achievements.GetChildren()) c.QueueFree();
+        var sim = SimSource?.Invoke();
+        int found = sim is null ? 0 : Uzay.Sim.World.Lore.Found(sim);
+        _achievements.AddChild(Paper.Title(string.Format(Tr("LORE_TITLE"), found, Uzay.Sim.World.Lore.Fragments), 28));
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 470), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        list.AddThemeConstantOverride("separation", 10);
+        scroll.AddChild(list);
+        var intro = new Label { Text = Tr(found == 0 ? "LORE_NONE" : "LORE_INTRO"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) };
+        intro.AddThemeColorOverride("font_color", Paper.Ink);
+        list.AddChild(intro);
+        for (int i = 1; i <= Uzay.Sim.World.Lore.Fragments; i++)
+        {
+            var l = new Label { Text = i <= found ? $"{i}. {Tr("LORE_" + i)}" : $"{i}. …", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            l.AddThemeColorOverride("font_color", Paper.Ink);
+            if (i > found) l.Modulate = new Color(1, 1, 1, 0.4f);
+            list.AddChild(l);
+        }
+        if (sim is not null && Uzay.Sim.World.Lore.IsAwake(sim))
+        {
+            var aw = new Label { Text = Tr("LORE_AWAKE"), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            aw.AddThemeColorOverride("font_color", new Color(0.1f, 0.45f, 0.55f));
+            list.AddChild(aw);
         }
         _achievements.AddChild(scroll);
         _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));

@@ -75,6 +75,7 @@ public partial class WorldDecor : Node2D
         if (_sim is null) return;
 
         DrawStarAndPlanets(_sim.CurrentSystem);
+        DrawMegaBack(_sim.CurrentSystem);
         foreach (var gate in _sim.CurrentSystem.Gates) DrawGate(gate);
 
         var outline = new Color(0.08f, 0.07f, 0.08f);
@@ -102,6 +103,7 @@ public partial class WorldDecor : Node2D
         foreach (var st in _sim.Stations) DrawStation(st);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
         foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);
+        DrawLoreSites(_sim.CurrentSystem);
         DrawTierLabels();
     }
 

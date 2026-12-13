@@ -193,6 +193,7 @@ public static class Mining
             if (parts[i].Def.Range > range) { range = parts[i].Def.Range; laserLocal = ship.Design.PartCenterLocal(i); }
         }
         if (rate <= 0) return;
+        rate *= Lore.MineFactor(sim); // Kırık Halka (görev 60)
 
         var origin = ship.Position + FlightModel.Rotate(laserLocal, ship.Angle);
         Asteroid? best = null;

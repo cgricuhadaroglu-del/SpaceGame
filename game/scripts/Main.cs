@@ -204,6 +204,37 @@ public partial class Main : Node2D
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--nebula-demo=")) is { } nbd && Player is { } nbp) // bulutta görsel kontrol: bulutsu
             _sim.CurrentSystem.Nebula = new Uzay.Sim.World.Nebula(nbd.Split('=')[1], nbp.Position + new NVec(40, 10), 60);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-n=")) is { } lnd) // bulutta görsel kontrol: bulunmuş parçalar
+            for (int i = 0; i < int.Parse(lnd["--lore-n=".Length..]); i++) _sim.Lore.Add("gate:demo" + i);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-demo=")) is { } ld) // bulutta görsel kontrol: kadim yerler
+        {
+            string kind = ld.Split('=')[1];
+            var g = _sim.Galaxy;
+            StarSystem? ls = kind switch
+            {
+                "inscription" => g.Systems.FirstOrDefault(x => x.InscribedGate is not null),
+                "ruin" => g.Systems.FirstOrDefault(x => x.Ruin is not null),
+                "silent" => g.Systems.FirstOrDefault(x => x.Mega == "silent_gate"),
+                "ring" => g.Systems.FirstOrDefault(x => x.Mega == "broken_ring"),
+                "cage" => g.Systems.FirstOrDefault(x => x.Mega == "sun_cage"),
+                _ => null,
+            };
+            if (ls is not null)
+            {
+                NVec at = kind switch
+                {
+                    "inscription" => ls.Gates.First(x => x.Id == ls.InscribedGate).Position + new NVec(12, 4),
+                    "ruin" => ls.Ruin!.Value + new NVec(10, 4),
+                    "silent" => ls.MegaPosition + new NVec(0, 40),
+                    "ring" => ls.StarPosition + new NVec(0, 105),
+                    _ => ls.StarPosition + new NVec(0, 75),
+                };
+                ls.Visited = ls.Known = true;
+                _sim.DebugEnterSystem(ls.Id, at);
+                if (OS.GetCmdlineUserArgs().Contains("--map-demo")) _map.Open(_sim);
+            }
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--lore-page")) { OpenMenu(); _menu.OpenLore(); }
         if (OS.GetCmdlineUserArgs().Contains("--crash-test")) // bulutta kontrol: hata raporu yazılıyor mu
         {
             Settings.CrashReports = true;
@@ -684,6 +715,16 @@ public partial class Main : Node2D
                 + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""), true);
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
+        }
+        if (_sim.LastLore is { } lore)
+        {
+            string head = Tr("TOAST_LORE_" + lore.Kind.ToUpperInvariant());
+            if (lore.Credits > 0) head += "  " + string.Format(Tr("TOAST_LORE_CREDITS"), lore.Credits);
+            if (lore.Fragment > 0) head += "\n" + string.Format(Tr("TOAST_LORE_FRAGMENT"), lore.Fragment, Uzay.Sim.World.Lore.Fragments, Tr("LORE_" + lore.Fragment));
+            if (lore.Fragment == Uzay.Sim.World.Lore.RevealAt) head += "\n" + Tr("TOAST_LORE_REVEAL");
+            Toast(head, true);
+            AudioDirector.Ui("ui_confirm");
+            _sim.LastLore = null;
         }
         if (_sim.BeaconAmbush > 0)
         {
@@ -1205,6 +1246,9 @@ public partial class Main : Node2D
                 : !_sim.CurrentSystem.Scanned ? string.Format(Tr("HUD_SCAN_HINT"), Keybinds.Label("scan")) + "\n" : "") +
             (_sim.SurveyData > 0 ? string.Format(Tr("HUD_SURVEY_DATA"), _sim.SurveyData) + "\n" : "") +
             (Uzay.Sim.World.Nebulae.KindAt(_sim.CurrentSystem, player.Position) is { } nbk ? Tr(nbk == "ion" ? "HUD_NEBULA_ION" : "HUD_NEBULA_DUST") + "\n" : "") +
+            (Uzay.Sim.World.Lore.Near(_sim) is { } lsite
+                ? (_sim.LoreProgress > 0 ? string.Format(Tr("HUD_LORE_READING"), _sim.LoreProgress * 100) : Tr("HUD_LORE_NEAR_" + lsite.Kind.ToUpperInvariant())) + "\n" : "") +
+            (_sim.CurrentSystem.Mega is "broken_ring" or "sun_cage" ? Tr("HUD_MEGA_" + _sim.CurrentSystem.Mega.ToUpperInvariant()) + "\n" : "") +
             (_sim.Beacons.Count > 0 ? string.Format(Tr("HUD_RESCUE"), string.Join(", ", _sim.Beacons.Select(b => _sim.Galaxy[b.System].Name).Distinct())) + "\n" : "") +
             (_sim.RouteTarget is { } rtt && Uzay.Sim.World.Route.NextGate(_sim) is { } rng
                 ? string.Format(Tr("HUD_ROUTE"), _sim.Galaxy[rtt].Visited ? _sim.Galaxy[rtt].Name : "?", Uzay.Sim.World.Route.HopsLeft(_sim), GateName(rng)) + "\n" : "") +

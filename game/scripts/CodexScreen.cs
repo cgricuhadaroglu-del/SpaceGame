@@ -137,6 +137,11 @@ public partial class CodexScreen : CanvasLayer
         _cards.Add(Site("gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
         _cards.Add(Site("nest", () => ShipArt.Hull("hull_nest", "korsan")?.Lit.DiffuseTexture));
         _cards.Add(Site("asteroids", () => ShipArt.Icon("goods_iron_ore")));
+        _cards.Add(Site("inscription", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
+        _cards.Add(Site("ruin", () => null));
+        _cards.Add(Site("silent_gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
+        _cards.Add(Site("broken_ring", () => null));
+        _cards.Add(Site("sun_cage", () => null));
         foreach (var s in g.StarTypes)
             _cards.Add(new Card("star:" + s.Id, "star", Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}"), Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}_TEXT"),
                 () => null, new Color(s.Color)));

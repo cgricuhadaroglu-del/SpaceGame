@@ -775,3 +775,44 @@ SET_VFX_0,Low (fewer particles),Düşük (az parçacık)
 SET_VFX_1,Medium,Orta
 SET_VFX_2,High,Yüksek
 TOAST_BEACON_AMBUSH,Pirates found the rescue beacon first: {0} ships are waiting next to it.,Korsanlar kurtarma sinyalini senden önce bulmuş: yanında {0} gemi bekliyor.
+MEGA_BROKEN_RING,Broken Ring,Kırık Halka
+MEGA_SUN_CAGE,Sun Cage,Güneş Kafesi
+MEGA_SILENT_GATE,Silent Gate,Sessiz Kapı
+WORLD_RUIN,Ruin,Kalıntı
+HUD_LORE_READING,Reading: {0:0}%,Okunuyor: %{0:0}
+HUD_LORE_NEAR_INSCRIPTION,Inscription on the gate ring: stop to read it,Kapı halkasında yazıt: okumak için dur
+HUD_LORE_NEAR_RUIN,Ancient ruin: stop to survey it,Kadim kalıntı: incelemek için dur
+HUD_LORE_NEAR_SILENT,Silent Gate: stop to read the ring,Sessiz Kapı: halkayı okumak için dur
+HUD_LORE_NEAR_AWAKE,"Silent Gate: all fragments known, stop to wake it","Sessiz Kapı: bütün parçalar sende, uyandırmak için dur"
+HUD_MEGA_BROKEN_RING,Broken Ring: mining is 50% faster here,Kırık Halka: burada kazı %50 hızlı
+HUD_MEGA_SUN_CAGE,Sun Cage: shields recharge 50% faster here,Güneş Kafesi: burada kalkanlar %50 hızlı dolar
+TOAST_LORE_INSCRIPTION,Inscription read.,Yazıt okundu.
+TOAST_LORE_RUIN,Ruin surveyed.,Kalıntı incelendi.
+TOAST_LORE_SILENT,The Silent Gate's ring is read.,Sessiz Kapı'nın halkası okundu.
+TOAST_LORE_AWAKE,The Silent Gate is awake. Its ring turns for the first time.,Sessiz Kapı uyandı. Halkası ilk kez dönüyor.
+TOAST_LORE_CREDITS,Salvaged data: {0:0} ¢,Kurtarılan veri: {0:0} ¢
+TOAST_LORE_FRAGMENT,Ancient fragment {0}/{1}: {2},Kadim parça {0}/{1}: {2}
+TOAST_LORE_REVEAL,The Silent Gate is now marked on the map.,Sessiz Kapı artık haritada işaretli.
+MENU_LORE,Ancient fragments,Kadim parçalar
+LORE_TITLE,Ancient fragments ({0}/{1}),Kadim parçalar ({0}/{1})
+LORE_NONE,No fragments yet. Some gate rings carry inscriptions; ruins sometimes keep records. Stop next to them to read.,Henüz parça yok. Bazı kapı halkalarında yazıt var; kalıntılar da kayıt saklar. Okumak için yanlarında dur.
+LORE_INTRO,"Fragments come in the order you find them, whatever the source.","Parçalar, kaynağı ne olursa olsun, bulduğun sırayla gelir."
+LORE_AWAKE,The Silent Gate is awake. What lies past it is not known yet.,Sessiz Kapı uyandı. Ötesinde ne olduğu henüz bilinmiyor.
+LORE_1,"A row of marks cut into the inner face of the ring. Unreadable, but it repeats: a number, then a direction.","Halkanın iç yüzüne kazınmış bir dizi işaret. Okunmuyor ama tekrar ediyor: bir sayı, sonra bir yön."
+LORE_2,"The same sequence continues. The numbers get smaller, like a countdown.",Aynı dizi sürüyor. Sayılar küçülüyor; bir geri sayım gibi.
+LORE_3,"Part of a map: the gates are laid out toward one point, far from the republics.","Bir harita parçası: kapılar, cumhuriyetlerden uzakta tek bir noktaya doğru dizilmiş."
+LORE_4,The builders left no name. One mark repeats where a name would be. It reads close to 'keepers'.,Yapanlar ad bırakmamış. Adın olacağı yerde tek bir işaret tekrar ediyor; 'bekçiler'e yakın okunuyor.
+LORE_5,The gates were built to keep one way open. The point on the map is a gate larger than the others. It is silent.,Kapılar tek bir yolu açık tutmak için yapılmış. Haritadaki nokta ötekilerden büyük bir kapı. Sessiz.
+LORE_6,"A record: 'When the silent gate sleeps, the other side waits.' Ash marks are here too, newer than the rest.","Bir kayıt: 'Sessiz kapı uyuduğunda öteki taraf bekler.' Burada da Ash izleri var, ötekilerden yeni."
+LORE_7,The sequence is a key. Every inscription is one part of it. The large gate answers to the whole key.,Dizi bir anahtar. Her yazıt onun bir parçası. Büyük kapı anahtarın tamamına cevap veriyor.
+LORE_8,The last part. A ship that carries the full sequence to the Silent Gate can wake it. The inscription does not say what follows.,Son parça. Diziyi tam taşıyan bir gemi Sessiz Kapı'yı uyandırabilir. Sonra ne olacağını yazıt söylemiyor.
+CODEX_SITE_INSCRIPTION,Gate inscription,Kapı yazıtı
+CODEX_SITE_INSCRIPTION_TEXT,Marks cut into the inner face of some gate rings. They are older than any republic record. Stop inside the ring's reach to read one.,Bazı kapı halkalarının iç yüzüne kazınmış işaretler. Hiçbir cumhuriyet kaydından yeni değiller. Okumak için halkanın yanında dur.
+CODEX_SITE_RUIN,Ruin,Kalıntı
+CODEX_SITE_RUIN_TEXT,"A broken hull of unknown make, cold for a very long time. Surveying it pays for the data and sometimes adds an ancient fragment.","Kimin yaptığı bilinmeyen, çok uzun zamandır soğuk, kırık bir gövde. İncelemek veri parası getirir, bazen kadim bir parça da ekler."
+CODEX_SITE_SILENT_GATE,Silent Gate,Sessiz Kapı
+CODEX_SITE_SILENT_GATE_TEXT,"A gate twice the size of the others, at the far edge of the known lanes. Its ring has never turned.","Ötekilerin iki katı büyüklüğünde bir kapı, bilinen yolların en ucunda. Halkası hiç dönmedi."
+CODEX_SITE_BROKEN_RING,Broken Ring,Kırık Halka
+CODEX_SITE_BROKEN_RING_TEXT,Pieces of a ring that once went around the whole star. The loose rock in this system is rich; mining is faster here.,Bir zamanlar yıldızın çevresini saran bir halkanın parçaları. Bu sistemin gevşek kayası zengin; burada kazı daha hızlı.
+CODEX_SITE_SUN_CAGE,Sun Cage,Güneş Kafesi
+CODEX_SITE_SUN_CAGE_TEXT,"A lattice close around the star, still collecting light. Shields recharge faster anywhere in this system.",Yıldızın hemen çevresinde hâlâ ışık toplayan bir kafes. Bu sistemin her yerinde kalkanlar daha hızlı dolar.

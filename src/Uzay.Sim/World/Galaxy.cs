@@ -33,6 +33,13 @@ public sealed class StarSystem
     public bool RareZone { get; set; }
     /// <summary>Bulutsu (World.Nebulae), yoksa null.</summary>
     public Nebula? Nebula { get; set; }
+    /// <summary>Megayapı (World.Lore): silent_gate, broken_ring, sun_cage; yoksa null.</summary>
+    public string? Mega { get; set; }
+    public Vector2 MegaPosition { get; set; }
+    /// <summary>Halkasında kadim yazıt olan kapının kimliği (World.Lore).</summary>
+    public string? InscribedGate { get; set; }
+    /// <summary>Kadim kalıntının yeri (World.Lore), yoksa null.</summary>
+    public Vector2? Ruin { get; set; }
     /// <summary>Sistem taraması yapıldı (karar 364).</summary>
     public bool Scanned { get; set; }
     public List<Planet> Planets { get; } = new();

@@ -84,6 +84,11 @@ public sealed class Simulation
     public World.RescueReport? LastRescue { get; set; }
     /// <summary>Kurtarma sinyalinin yanında beliren bekçi korsan sayısı (arayüz bildirimi okuyup sıfırlar).</summary>
     public int BeaconAmbush { get; set; }
+    /// <summary>Okunmuş kadim yerler (World.Lore): "gate:id", "ruin:sistem", "mega:silent", "awake".</summary>
+    public List<string> Lore { get; } = new();
+    public float LoreProgress { get; set; }
+    public string? LoreReading { get; set; }
+    public World.LoreReport? LastLore { get; set; }
     /// <summary>Süreli kapalı kapılar: kapı kimliği → kalan saniye (World.GateClosure).</summary>
     public Dictionary<string, float> ClosedGates { get; } = new();
     /// <summary>Açılmış başarımlar (World.Achievements) ve arayüzün göstereceği yeni açılanlar.</summary>
@@ -202,7 +207,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -231,6 +236,7 @@ public sealed class Simulation
         World.Codex.OnEnterSystem(this, CurrentSystem);
         ScanProgress = 0;
         World.Species.OnEnterSystem(this);
+        World.Lore.OnEnterSystem(this, CurrentSystem);
         _prewarmTraffic = true;
     }
 
@@ -456,6 +462,7 @@ public sealed class Simulation
         foreach (var s in _ships) s.SnapshotPrevious();
         World.Officers.Apply(this); // subay ve bulutsu etkileri uçuş/savaştan önce
         World.Nebulae.Apply(this);
+        World.Lore.Apply(this);
         foreach (var s in _ships)
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
@@ -523,6 +530,7 @@ public sealed class Simulation
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
         World.Rescue.Step(this);
+        World.Lore.Step(this, dt);
         World.GateClosure.Step(this, dt);
         World.Achievements.Step(this, dt);
         World.PriceBook.Step(this, dt);

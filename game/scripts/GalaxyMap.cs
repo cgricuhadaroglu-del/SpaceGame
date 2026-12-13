@@ -320,6 +320,13 @@ public partial class GalaxyMap : CanvasLayer
             {
                 _canvas.DrawArc(p, 9, 0, Mathf.Tau, 24, new Color(0.7f, 0.7f, 0.75f, 0.6f), 2f, true);
                 DrawText(font, p + new Vector2(0, 5), "?", 16, new Color(0.8f, 0.8f, 0.85f, 0.8f));
+                if (s.Mega == "silent_gate" && Uzay.Sim.World.Lore.Found(_sim) >= Uzay.Sim.World.Lore.RevealAt)
+                {
+                    // 5. parçadan sonra Sessiz Kapı'nın yeri bilinir (karar 350)
+                    float sp = 0.6f + 0.4f * Mathf.Sin((float)Time.GetTicksMsec() / 300f);
+                    _canvas.DrawArc(p, 16, 0, Mathf.Tau, 32, new Color(0.45f, 0.95f, 1f, sp), 3f, true);
+                    DrawText(font, p + new Vector2(0, 34), Tr("MEGA_SILENT_GATE"), 13, new Color(0.45f, 0.95f, 1f));
+                }
             }
             else
             {
@@ -340,6 +347,16 @@ public partial class GalaxyMap : CanvasLayer
                     bool hunt = _sim.Contracts.Any(c => c.ToSystem == s.Id && c.IsBounty);
                     if (ShipArt.Icon(hunt ? "ui_danger" : "ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
                 }
+                if (s.Mega is { } mega) // megayapı (görev 60): sistemin altında küçük simge + ad
+                {
+                    var mc = mega == "silent_gate" ? new Color(0.45f, 0.95f, 1f) : new Color(1f, 0.74f, 0.32f);
+                    if (mega == "silent_gate") { _canvas.DrawArc(p + new Vector2(0, 30), 7, 0, Mathf.Tau, 24, mc, 3f, true); }
+                    else if (mega == "broken_ring") for (int k = 0; k < 4; k++) _canvas.DrawArc(p, 19, k * Mathf.Tau / 4, k * Mathf.Tau / 4 + 1.0f, 8, mc, 2f, true);
+                    else for (int k = 0; k < 8; k++) _canvas.DrawLine(p + Vector2.FromAngle(k * Mathf.Tau / 8) * 12, p + Vector2.FromAngle(k * Mathf.Tau / 8 + 0.3f) * 17, mc, 1.5f);
+                    DrawText(font, p + new Vector2(0, mega == "silent_gate" ? 50 : 40), Tr("MEGA_" + mega.ToUpperInvariant()), 13, mc);
+                }
+                if (s.Visited && (s.Ruin is not null && !_sim.Lore.Contains("ruin:" + s.Id) || s.InscribedGate is { } ig && !_sim.Lore.Contains("gate:" + ig)))
+                    DrawText(font, p + new Vector2(18, 20), "◈", 14, new Color(0.45f, 0.95f, 1f)); // okunmamış kadim yer
                 if (_sim.Beacons.Any(b => b.System == s.Id))
                 {
                     // kurtarma sinyali (görev 39): yeşil yanıp sönen halka
