@@ -218,7 +218,7 @@
   "startCredits": 400,
   "startStation": "station_outpost",
   "basicShip": "light_scout",
-  "fleetShips": ["light_scout", "mining_barge", "heavy_hauler", "patrol_corvette", "bulk_freighter", "heavy_frigate", "strike_destroyer", "deep_miner", "interceptor", "heavy_cruiser", "fleet_carrier", "battleship", "heavy_frigate_mk2", "strike_destroyer_mk2", "heavy_cruiser_mk2", "battleship_mk2", "interceptor_mk2", "fleet_carrier_mk2"],
+  "fleetShips": ["light_scout", "mining_barge", "heavy_hauler", "patrol_corvette", "bulk_freighter", "heavy_frigate", "strike_destroyer", "deep_miner", "interceptor", "heavy_cruiser", "fleet_carrier", "battleship", "heavy_frigate_mk2", "strike_destroyer_mk2", "heavy_cruiser_mk2", "battleship_mk2", "interceptor_mk2", "fleet_carrier_mk2", "supply_tender", "escort_carrier", "dreadnought"],
   "pirateShip": "pirate_raider",
   "pirateVariants": [
     "pirate_brute",

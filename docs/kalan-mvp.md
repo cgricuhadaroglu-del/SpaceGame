@@ -474,3 +474,19 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Denge raporu bölüm 10 (465): savaş çarpanları özeti. Bölüm 8: Mk II kruvazör filosu 5. çağda da kayıpsız kazanıyor; fırkateyn/muhrip Mk II 5. çağda 3/4.
 - Başarım 80 (beacon_keeper, unstoppable, quartermaster), ipucu 71, demo `--carrier-demo`, testler 432, perf 500 birim 1,28 ms.
 - Kalan: doktrinin filo sınamasında ölçülmesi (Balance düzeneği oyuncu filosu yerine korsan AI kullanıyor), işaretçiler arası hızlı yolculuk, ikmal gemisi hazır tasarımı.
+
+## Tur 21-24 (görev 477-576) — v0.34
+
+- Doktrin ölçümü (477-482): çarpanlar tek yerde (Round21.ApplyDoctrine), Balance bölüm 11 doktrin sınaması. HATA DÜZELTMESİ: EvadeBonus hiçbir yerde okunmuyordu (kaçınma manevrası ve Çevik doktrin etkisizdi) → Round21.DefenseFactor: gelen hasar × (1 − sıyırma), kalkan ayaktayken ÷ kalkan çarpanı. Savunma: kalkan ×1,25 (hasar cezası kalktı); Çevik: sıyırma +0,10.
+- Yeni kademeler (483-485): laser_t4 (t_lances), missile_t5 (t_swarm_missiles), shield_t3 (t_shield_matrix), armor_t5 (t_titan). Zincirler uzadı, dükkânlara eklendi. Toplam 42 teknoloji.
+- İşaretçiler arası atlama (486-488): iki işaretçi arası, 300 kr, 2 dk bekleme, savaşta olmaz; haritada düğme + nedenli ipucu.
+- Komuta menzili (489-491): amiral gemisine 150+yarıçap içindeki filo +%5 hasar; savaşta soluk kesikli halka, HUD'da menzil dışı sayısı.
+- Savaş ağası (492-494): 4. çağdan sonra seçkinlerin %20'si; zırhlı+keskin, kırmızı üçüncü halka, üç kat ödül.
+- Keşif görevi (502-505): görev grubu "keşif" ile dakikada bir en yakın taranmamış sistemi tarar.
+- Yıldız etkileri (506-510): beyaz yıldız kalkan dolumu −%15, mavi yıldız enerji silahı +%10, kırmızı cüce algılayıcı −%10; HUD satırı.
+- Dretnot (520): hull_dreadnought 40×14, t_dreadnought, gen.py çizimi (5 şekil dili). Hazır "dreadnought" tasarımı.
+- Otomatik tasarım (521-526): DesignTools.AutoFill (gunship/carrier/supply/tank; motor itki hedefi, güç ve kütle güvenli), atölyede "Otomatik doldur" menüsü, Balance `--auto-designs` → supply_tender, escort_carrier, dreadnought.
+- Tarama verisi satışı (551-553): cumhuriyet istasyonunda (kaptan paneli) taranmış sistem başına 120 kr + itibar.
+- 5 yeni benzersiz olay (556-560), toplam 35: lost_lighthouse→beacon_core, warlord_throne→warlord_cannon, phoenix_nest→phoenix_plating, tidal_moon→tide_shield, comet_race→comet_drive.
+- Başarım 85, ipucu 77, demo `--dread-demo`, testler 450, perf 500 birim 1,09 ms.
+- Kalan: Otomatik doldur envanter adedini saymıyor (sandbox dışı kariyerde fazla parça yerleştirebilir, kayıtta eksik parça uyarısı çıkar); doktrin sınaması kalkansız önleyici ağırlıklı, kalkanlı filoyla da ölçülmeli; dretnot için ayrı komuta puanı sınıfı (şimdi zırhlı ile aynı, 8).

@@ -45,13 +45,7 @@ public static class Round17
         if (d == 0) return;
         var mine = Fleet.Members(sim).ToList();
         if (sim.PlayerShip is { } p) mine.Add(p);
-        foreach (var s in mine)
-            switch (d)
-            {
-                case 1: s.DamageBonus *= 1.1f; s.ShieldBonus *= 0.9f; break;      // saldırı
-                case 2: s.ShieldBonus *= 1.2f; s.DamageBonus *= 0.95f; break;     // savunma
-                case 3: s.EvadeBonus += 0.08f; s.DamageBonus *= 0.95f; break;     // çevik
-            }
+        foreach (var s in mine) Round21.ApplyDoctrine(s, d);
     }
 
     // ---- dron kipi (görev 387)

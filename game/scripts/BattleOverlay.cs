@@ -1,6 +1,7 @@
 using Godot;
 using Uzay.Sim;
 using Uzay.Sim.AI;
+using Uzay.Sim.World;
 
 namespace Uzay.Game;
 
@@ -85,6 +86,14 @@ public partial class BattleOverlay : Node2D
         float scale = _zoom >= 3 ? 2.2f : _zoom >= 2 ? 1.5f : 1f;
         var player = sim.PlayerShip;
         int? focus = sim.Mech.FocusFire && player is not null ? (player.Control.TargetId ?? player.CurrentTargetId) : null;
+        // komuta menzili (görev 490): savaşta amiral gemisi çevresinde soluk kesikli halka
+        if (player is not null && sim.Battle is not null && Fleet.Count(sim) > 0)
+        {
+            var pp = Units.ToPixels(player.InterpolatedPosition(_alpha));
+            float cr = Round21.CommandRadius(player) * Units.PixelsPerUnit;
+            for (int q = 0; q < 48; q += 2)
+                DrawArc(pp, cr, q * Mathf.Tau / 48, (q + 1) * Mathf.Tau / 48, 4, new Color(0.5f, 0.9f, 1f, 0.22f), 1.5f * scale, true);
+        }
         foreach (var s in sim.Ships)
         {
             if (s.Destroyed || s.Ai is AiKind.Trader or AiKind.Nest or AiKind.Tower || s == player) continue;
@@ -113,6 +122,7 @@ public partial class BattleOverlay : Node2D
             {
                 DrawArc(pos, r + 8f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.9f), 2.5f * scale, true);
                 DrawArc(pos, r + 12f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.45f), 1.5f * scale, true);
+                if (s.EliteTrait == 4) DrawArc(pos, r + 17f * scale, 0, Mathf.Tau, 40, new Color(1f, 0.2f, 0.35f, 0.85f), 3f * scale, true); // savaş ağası
                 if (!s.Nemesis) DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), TranslationServer.Translate("ELITE_TAG") + (s.EliteTrait > 0 ? " · " + TranslationServer.Translate("ELITE_TRAIT_" + s.EliteTrait) : ""), HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(1f, 0.7f, 0.3f));
             }
             if (s.BurnTimer > 0)

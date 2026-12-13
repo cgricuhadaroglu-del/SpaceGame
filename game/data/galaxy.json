@@ -249,7 +249,7 @@
         "armor_nanite",
         "reactor_fusion",
         "turret_nova"
-      , "turret_t4", "flak_t3", "armor_wide_t4", "engine_medium_t3"],
+      , "turret_t4", "flak_t3", "armor_wide_t4", "engine_medium_t3", "armor_t5"],
       "recipes": [
         {
           "in": {
@@ -416,7 +416,7 @@
         "research_lab",
         "laser_t2"
       , "turret_light_t3", "shield_t2", "supply_bay", "tractor_beam"
-      ],
+      , "shield_t3"],
       "recipes": [],
       "extraMarket": [
         {
@@ -643,7 +643,7 @@
         "turret_plasma",
         "shield_t4",
         "void_lance", "pd_heavy", "shield_t2", "turret_t4", "tractor_beam"
-      ],
+      , "laser_t4", "missile_t5", "shield_t3"],
       "recipes": [
         {
           "in": {

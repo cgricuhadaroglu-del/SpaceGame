@@ -1,0 +1,14 @@
+{
+  "id": "shield_t3",
+  "category": "shield",
+  "tier": 3,
+  "sprite": "shield_generator",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 36,
+  "powerDraw": 6,
+  "shieldCapacity": 120,
+  "shieldRegen": 15,
+  "price": 2600
+}

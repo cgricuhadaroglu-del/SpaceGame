@@ -1,0 +1,77 @@
+{
+  "id": "supply_tender",
+  "nameKey": "SHIP_SUPPLY_TENDER",
+  "hull": "hull_frigate",
+  "parts": [
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 2.5
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 2.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_small",
+      "x": 1.5,
+      "y": 2.5
+    },
+    {
+      "part": "supply_bay",
+      "x": 3.5,
+      "y": 2.5
+    },
+    {
+      "part": "supply_bay",
+      "x": 6.5,
+      "y": 2.5
+    },
+    {
+      "part": "shield_t2",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "part": "reactor_small",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "part": "turret_light",
+      "x": 9.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 4.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 7.5,
+      "y": 2.5
+    }
+  ]
+}

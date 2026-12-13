@@ -157,6 +157,12 @@ public partial class Main : Node2D
             var dest = _sim.Galaxy[target];
             StartSequence(dest.Name, () => _sim.FastTravel(target) > 0);
         };
+        _map.BeaconJumpRequested += target =>
+        {
+            _map.Close();
+            var dest = _sim.Galaxy[target];
+            StartSequence(dest.Name, () => Round21.BeaconJump(_sim, target) == TradeResult.Ok);
+        };
         _audio = new AudioDirector();
         AddChild(_audio);
         _flash = new DamageFlash();
@@ -325,6 +331,18 @@ public partial class Main : Node2D
             Uzay.Sim.World.Fleet.Regroup(_sim, mkp.Position, 0);
             _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(1);
             Uzay.Sim.World.Warbands.Launch(_sim, 10);
+            _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--dread-demo") && Player is { } ddp) // bulutta görsel kontrol: dretnot + savaş ağası (21-24. tur)
+        {
+            ddp.Teleport(ddp.Position + new NVec(0, -260), 0); ddp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var id in new[] { "dreadnought", "escort_carrier", "supply_tender", "interceptor_mk2", "interceptor_mk2" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md) Uzay.Sim.World.Fleet.Add(_sim, md, ddp.Position, ddp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, ddp.Position, 0);
+            _sim.Mech.Doctrine = 1; _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(-1); _camera.StepZoom(-1); _camera.StepZoom(-1);
+            Uzay.Sim.World.Warbands.Launch(_sim, 14);
+            foreach (var s in _sim.Ships.Where(s => s.Faction == 1 && s.Leader)) { s.Elite = true; s.EliteTrait = 4; }
             _sim.Mech.PatrolTimer = -1;
         }
         if (OS.GetCmdlineUserArgs().Contains("--carrier-demo") && Player is { } cdp) // bulutta görsel kontrol: dron kanadı + bombacı kipi + ivme (19-20. tur)
@@ -642,7 +660,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.30";
+    public const string Version = "0.34";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -980,6 +998,7 @@ public partial class Main : Node2D
         Round13Toasts();
         Round17Toasts();
         Round19Toasts();
+        Round21Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1548,7 +1567,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

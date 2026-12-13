@@ -116,6 +116,76 @@ public static class DesignTools
         return (parts, added);
     }
 
+    /// <summary>Otomatik tasarım rolleri (görev 521-524).</summary>
+    public static readonly string[] AutoRoles = { "gunship", "carrier", "supply", "tank" };
+
+    /// <summary>
+    /// Boş yerleri role göre doldurur (görev 521): önce eksikler (köprü, motor, reaktör), sonra rolün parçaları,
+    /// her eklemeden sonra güç açığı olursa reaktör eklenir, olmazsa son parça geri alınır. Kütle sınırı aşılmaz.
+    /// </summary>
+    public static (List<PartPlacement> Parts, List<string> Added) AutoFill(Blueprint bp, GameCatalog catalog, string role,
+        BuildSettings? settings = null, Func<string, bool>? available = null, int maxParts = 80)
+    {
+        settings ??= BuildSettings.Default;
+        var (parts, added) = Complete(bp, catalog, settings, available);
+        if (!catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return (parts, added);
+        bool Ok(PartDef d) => !d.Unique && (available?.Invoke(d.Id) ?? true);
+        float Dps(PartDef d) => d.Damage * d.FireRate * Math.Max(1, d.Pellets);
+        PartDef? Best(Func<PartDef, bool> f, Func<PartDef, float> score) => catalog.Parts.Values.Where(d => Ok(d) && f(d)).OrderByDescending(score).ThenBy(d => d.Id).FirstOrDefault();
+        var gun = Best(d => d.IsGun && d.Damage > 0 && d.Category == PartCategory.Weapon, d => Dps(d) / (d.Width * d.Height));
+        var turret = Best(d => d.IsGun && d.Damage > 0 && d.Category == PartCategory.Turret, d => Dps(d) / (d.Width * d.Height));
+        var shield = Best(d => d.Category == PartCategory.Shield, d => d.ShieldCapacity / (d.Width * d.Height));
+        var armor = Best(d => d.Category == PartCategory.Armor, d => d.Hp / (d.Width * d.Height));
+        var reactor = Best(d => d.Category == PartCategory.Reactor, d => d.PowerOutput / (d.Width * d.Height));
+        var hangar = Best(d => d.Category == PartCategory.Hangar, d => d.Drones);
+        var supply = Best(d => d.HasTag("supply"), d => -d.Price);
+        var pd = Best(d => d.HasTag("pd"), d => d.FireRate);
+        // rol sırası: (parça, adet sınırı, tercih yönü). Önce motorlar: itki/kütle ≈ 6 hedefi (hazır savaş gemileri 6-9).
+        int cells = hull.Cells;
+        var plan = new List<(PartDef? Def, int Max, int Prefer)>();
+        var engine = Best(d => d.Category == PartCategory.Engine, d => cells >= 100 ? d.Thrust : d.Thrust / (d.Width * d.Height)); // büyük gövdeye büyük motor
+        if (engine is not null)
+        {
+            float target = 6f * (hull.Mass + hull.MassLimit * 0.45f);
+            float have = Placed(parts, catalog).Sum(pp => pp.Def.Thrust);
+            plan.Add((engine, (int)MathF.Ceiling(MathF.Max(0, target - have) / MathF.Max(1, engine.Thrust)), -1));
+        }
+        switch (role)
+        {
+            case "carrier": plan.Add((hangar, Math.Max(1, cells / 35), 0)); plan.Add((shield, Math.Max(1, cells / 80), 0)); plan.Add((pd, 2, 1)); plan.Add((turret, Math.Max(1, cells / 80), 1)); plan.Add((armor, cells / 12, 1)); break;
+            case "supply": plan.Add((supply, Math.Max(2, cells / 30), 0)); plan.Add((shield, Math.Max(1, cells / 60), 0)); plan.Add((turret, Math.Max(1, cells / 60), 1)); plan.Add((armor, cells / 10, 1)); break;
+            case "tank": plan.Add((shield, Math.Max(1, cells / 40), 0)); plan.Add((armor, cells / 4, 1)); plan.Add((turret, Math.Max(1, cells / 80), 1)); break;
+            default: plan.Add((gun, Math.Max(2, cells / 40), 1)); plan.Add((turret, Math.Max(1, cells / 120), 1)); plan.Add((shield, Math.Max(1, cells / 70), 0)); plan.Add((pd, cells >= 60 ? 2 : 0, 1)); plan.Add((armor, cells / 10, 1)); break;
+        }
+        foreach (var (def, max, prefer) in plan)
+        {
+            if (def is null) continue;
+            for (int n = 0; n < max && parts.Count < maxParts; n++)
+            {
+                var spot = FindSpot(hull, Placed(parts, catalog), def, prefer, settings);
+                if (spot is null) break;
+                parts.Add(new PartPlacement(def.Id, spot.Value.X, spot.Value.Y, 0));
+                var stats = ShipBuilder.ComputeStats(hull, Placed(parts, catalog));
+                bool fixedOk = stats.Mass <= stats.MassLimit;
+                if (fixedOk && stats.PowerBalance < 0 && reactor is not null)
+                {
+                    var rs = FindSpot(hull, Placed(parts, catalog), reactor, 0, settings);
+                    if (rs is not null)
+                    {
+                        parts.Add(new PartPlacement(reactor.Id, rs.Value.X, rs.Value.Y, 0));
+                        stats = ShipBuilder.ComputeStats(hull, Placed(parts, catalog));
+                        if (stats.PowerBalance >= 0 && stats.Mass <= stats.MassLimit) { added.Add(def.Id); added.Add(reactor.Id); continue; }
+                        parts.RemoveAt(parts.Count - 1);
+                    }
+                }
+                if (fixedOk && stats.PowerBalance >= 0) { added.Add(def.Id); continue; }
+                parts.RemoveAt(parts.Count - 1);
+                break;
+            }
+        }
+        return (parts, added);
+    }
+
     private static List<PlacedPart> Placed(List<PartPlacement> parts, GameCatalog catalog)
     {
         var list = new List<PlacedPart>();

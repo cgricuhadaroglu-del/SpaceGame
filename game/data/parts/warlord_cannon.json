@@ -1,0 +1,23 @@
+{
+  "id": "warlord_cannon",
+  "category": "weapon",
+  "tier": 5,
+  "unique": true,
+  "sprite": "cannon",
+  "width": 2,
+  "height": 1,
+  "mass": 3,
+  "hp": 50,
+  "powerDraw": 5,
+  "tags": [
+    "kinetic",
+    "rail"
+  ],
+  "damage": 48,
+  "fireRate": 2.2,
+  "projectileSpeed": 140,
+  "range": 62,
+  "damageType": "kinetic",
+  "magazine": 60,
+  "price": 9800
+}

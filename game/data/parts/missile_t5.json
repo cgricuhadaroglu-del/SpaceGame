@@ -1,0 +1,27 @@
+{
+  "id": "missile_t5",
+  "category": "weapon",
+  "tier": 5,
+  "sprite": "missile_rack",
+  "width": 2,
+  "height": 1,
+  "mass": 3,
+  "hp": 30,
+  "powerDraw": 2,
+  "tags": [
+    "explosive",
+    "missile",
+    "swarm",
+    "smart"
+  ],
+  "damage": 22,
+  "fireRate": 0.8,
+  "projectileSpeed": 30,
+  "range": 90,
+  "damageType": "explosive",
+  "homing": 2.2,
+  "pellets": 5,
+  "spread": 30,
+  "magazine": 60,
+  "price": 6800
+}

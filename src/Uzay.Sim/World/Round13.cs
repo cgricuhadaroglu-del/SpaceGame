@@ -16,11 +16,11 @@ public static class Upgrades
     public static readonly string[][] Chains =
     {
         new[] { "cannon", "cannon_t2", "cannon_t3", "plasma_t4", "void_lance" },
-        new[] { "laser", "laser_t2", "laser_t3" },
-        new[] { "missile_rack", "missile_t3" },
+        new[] { "laser", "laser_t2", "laser_t3", "laser_t4" },
+        new[] { "missile_rack", "missile_t3", "missile_t5" },
         new[] { "turret_heavy", "turret_plasma", "turret_nova" },
         new[] { "reactor_large", "reactor_fusion" },
-        new[] { "shield_generator", "shield_t2", "shield_t4" },
+        new[] { "shield_generator", "shield_t2", "shield_t3", "shield_t4" },
         // 17. tur (görev 377-381, 421-423): taret, hafif taret, nokta savunma, şarapnel, geniş zırh, motor
         new[] { "turret", "turret_t4" },
         new[] { "turret_light", "turret_light_t3" },
@@ -28,7 +28,7 @@ public static class Upgrades
         new[] { "flak_cannon", "flak_t3" },
         new[] { "armor_plate_wide", "armor_wide_t4" },
         new[] { "engine_medium", "engine_medium_t3" },
-        new[] { "armor_plate", "armor_reactive", "armor_nanite" },
+        new[] { "armor_plate", "armor_reactive", "armor_nanite", "armor_t5" },
     };
 
     /// <summary>Yükseltme ücreti: fiyat farkı + yeni parçanın %15'i işçilik.</summary>
@@ -200,7 +200,7 @@ public static class Abilities
     }
 
     /// <summary>Doktrin ve yetenek birlikte: Round7.Apply çağırır.</summary>
-    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); Round19.Apply(sim); }
+    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); Round19.Apply(sim); Round21.Apply(sim); }
 }
 
 /// <summary>
@@ -242,6 +242,7 @@ public static class Round13
                 s.Threat *= EliteDamage;
                 s.Toughness *= EliteTough;
                 Round15.RollTrait(sim, s);
+                Round21.MaybeWarlord(sim, s);
             }
         }
     }
@@ -259,6 +260,8 @@ public static class Round13
         // ray topu zırh deler (görev 296)
         k *= Round15.HitFactor(sim, p, ship);
         k *= Round17.DroneFactor(sim, p, ship);
+        k *= Round21.StarHit(sim, p);
+        k *= Round21.DefenseFactor(ship);
         if (p.Rail && part >= 0 && part < ship.Design.Parts.Count && ship.Design.Parts[part].Def.Category == PartCategory.Armor) k *= RailArmor;
         return k;
     }
@@ -314,6 +317,7 @@ public static class Round13
         if (!dead.Elite) return;
         Career.Add(sim, "elites");
         Round15.Bounty(sim);
+        Round21.OnEliteKill(sim, dead);
         int era = Research.Era(sim);
         uint h = unchecked((uint)(dead.Id * 2246822519u) ^ (uint)sim.Galaxy.Seed);
         int tier = Math.Clamp(era + ((h % 4) == 0 ? 1 : 0), 2, Research.MaxEra);
@@ -336,6 +340,7 @@ public static class Round13
         Round15.Step(sim, dt);
         Round17.Step(sim, dt);
         Round19.Step(sim, dt);
+        Round21.Step(sim, dt);
         sim.Mech.Tick13 += dt;
         if (sim.Mech.Tick13 < 0.5f) return;
         float tick = sim.Mech.Tick13;

@@ -34,6 +34,8 @@ public partial class GalaxyMap : CanvasLayer
     private Vector2 _min, _max;
 
     public event Action<int>? FastTravelRequested;
+    /// <summary>İşaretçiler arası atlama (görev 486-488).</summary>
+    public event Action<int>? BeaconJumpRequested;
     public event Action? Closed;
     public bool IsOpen => _canvas.Visible;
 
@@ -98,9 +100,12 @@ public partial class GalaxyMap : CanvasLayer
         });
         _probe.TooltipText = Tr("MAP_PROBE_TIP");
         box.AddChild(_probe);
+        _beaconJump = Paper.Button(Tr("MAP_BEACON_JUMP"), () => { if (_selected >= 0) BeaconJumpRequested?.Invoke(_selected); });
+        box.AddChild(_beaconJump);
     }
 
     private Button _probe = null!;
+    private Button _beaconJump = null!;
 
     private void SetMode(Mode m)
     {
@@ -263,6 +268,16 @@ public partial class GalaxyMap : CanvasLayer
         }
 
         _probe.Visible = !s.Visited;
+        var bj = Round21.CanBeaconJump(_sim, s.Id);
+        _beaconJump.Visible = _sim.Mech.Beacons.Contains(s.Id) && s.Id != _sim.CurrentSystem.Id;
+        _beaconJump.Disabled = bj != TradeResult.Ok;
+        _beaconJump.TooltipText = bj switch
+        {
+            TradeResult.Ok => string.Format(Tr("MAP_BEACON_JUMP_TIP"), Round21.BeaconJumpCost),
+            TradeResult.NeedsYard => Tr("WHY_BEACON_JUMP_NO_BEACON"),
+            TradeResult.NotEnoughCredits => string.Format(Tr("WHY_BEACON_CREDITS"), Round21.BeaconJumpCost),
+            _ => _sim.Mech.BeaconJumpCd > 0 ? string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.BeaconJumpCd) : Tr("WHY_BEACON_JUMP_BATTLE"),
+        };
         _probe.Disabled = _sim.Mech.Probes <= 0 || !Probes.CanTarget(_sim, s.Id);
         _probe.Text = string.Format(Tr("MAP_PROBE_N"), _sim.Mech.Probes);
         if (s.Visited) _infoBody.Text += "\n" + string.Format(Tr("MAP_STARS"), Journal.Stars(_sim, s), 3);

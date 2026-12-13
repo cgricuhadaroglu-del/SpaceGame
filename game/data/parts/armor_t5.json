@@ -1,0 +1,15 @@
+{
+  "id": "armor_t5",
+  "category": "armor",
+  "tier": 5,
+  "sprite": "armor_reactive",
+  "width": 1,
+  "height": 1,
+  "mass": 1.5,
+  "hp": 95,
+  "explosiveResist": 0.65,
+  "tags": [
+    "nanite"
+  ],
+  "price": 1100
+}

@@ -1,0 +1,17 @@
+{
+  "id": "beacon_core",
+  "category": "scanner",
+  "tier": 4,
+  "unique": true,
+  "sprite": "scanner_long",
+  "width": 2,
+  "height": 1,
+  "mass": 1.5,
+  "hp": 34,
+  "powerDraw": 2,
+  "tags": [
+    "longscan",
+    "lab"
+  ],
+  "price": 6500
+}

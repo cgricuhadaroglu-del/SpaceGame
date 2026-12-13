@@ -60,6 +60,12 @@ public static class Uniques
         new("smuggler_vault", new[] { new UniqueStep("travel"), new UniqueStep("deliver", Good: "contraband", Amount: 4), new UniqueStep("scan", 5) }, Part: "vault_plating", Credits: 4000),
         new("dead_titan", new[] { new UniqueStep("scan", 10), new UniqueStep("fight", Guards: Ash, Count: 6) }, Part: "titan_reactor", Research: 40, MinDanger: 2),
         new("star_choir", new[] { new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 8) }, Part: "choir_array", Research: 60, Title: "choir_listener"),
+        // 24. tur (görev 556-560): beş yeni olay → 35
+        new("lost_lighthouse", new[] { new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("deliver", Good: "electronics", Amount: 6) }, Part: "beacon_core", Research: 40, Title: "lightkeeper"),
+        new("warlord_throne", new[] { new UniqueStep("fight", Guards: Pirates, Count: 8), new UniqueStep("scan", 6) }, Part: "warlord_cannon", Credits: 6000, MinDanger: 2),
+        new("phoenix_nest", new[] { new UniqueStep("scan", 10), new UniqueStep("fight", Guards: Ash, Count: 5), new UniqueStep("scan", 6) }, Part: "phoenix_plating", MinDanger: 1),
+        new("tidal_moon", new[] { new UniqueStep("scan", 6), new UniqueStep("travel"), new UniqueStep("scan", 6), new UniqueStep("deliver", Good: "ice", Amount: 12) }, Part: "tide_shield", Research: 30),
+        new("comet_race", new[] { new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("scan", 4) }, Part: "comet_drive", Credits: 3000, Title: "comet_rider"),
     };
 
     public static UniqueDef Def(string id) => Defs.First(d => d.Id == id);

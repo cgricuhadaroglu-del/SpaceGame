@@ -1,0 +1,15 @@
+{
+  "id": "comet_drive",
+  "category": "engine",
+  "tier": 5,
+  "unique": true,
+  "sprite": "engine_large",
+  "width": 3,
+  "height": 3,
+  "mass": 8,
+  "hp": 140,
+  "powerDraw": 8,
+  "thrust": 1150,
+  "maneuverThrust": 40,
+  "price": 9500
+}

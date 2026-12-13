@@ -1,0 +1,18 @@
+{
+  "id": "tide_shield",
+  "category": "shield",
+  "tier": 5,
+  "unique": true,
+  "sprite": "shield_generator",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 50,
+  "powerDraw": 6,
+  "shieldCapacity": 210,
+  "shieldRegen": 22,
+  "tags": [
+    "aegis"
+  ],
+  "price": 9000
+}

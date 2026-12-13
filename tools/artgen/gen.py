@@ -1008,7 +1008,23 @@ def hull_battleship(st):
     d.add(rect(150, cy - 12, 700, 24, d.cel(st.p1, st.p1l, st.p1d), rx=12 if st.rounded else 2, sw=2.4))
     return d
 
-HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
+def hull_dreadnought(st):
+    """Dretnot (XXL+, 40×14, görev 520): katmanlı zırh kuşakları, iki köprü kulesi, uzun omurga."""
+    W, H = 40 * C, 14 * C; cy = H / 2
+    outline = [(4, 130), (60, 100), (120, 60), (200, 4), (900, 4), (1040, 40), (1160, 92), (1276, 190), (1276, 258), (1160, 356), (1040, 408), (900, 444),
+               (200, 444), (120, 388), (60, 348), (4, 318)]
+    d = generic_hull(st, W, H, outline, 251, 980, [(cy - 110, 60), (cy - 40, 60), (cy + 20, 60), (cy + 80, 60)], list(range(140, 1180, 56)),
+                     [(1250, 200, '#ff5a4a'), (1250, 248, '#6aff8a'), (1270, cy, '#ffd27a'), (220, 14, '#ffd27a'), (220, 434, '#ffd27a'), (880, 14, '#ffd27a'), (880, 434, '#ffd27a')])
+    for y in (cy - 120, cy - 60, cy + 60, cy + 120):
+        d.add(rect(200, y - 6, 860, 12, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=6 if st.rounded else 1, sw=2))
+    d.add(rect(170, cy - 14, 960, 28, d.cel(st.p1, st.p1l, st.p1d), rx=14 if st.rounded else 2, sw=2.6))
+    for x in (420, 760):
+        d.add(rect(x, cy - 34, 70, 68, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=10 if st.rounded else 2, sw=2.4))
+        d.add(circ(x + 35, cy, 12, st.p2, sw=2))
+        d.emit.append(circ(x + 35, cy, 5, '#ffe7a8', sw=0)); d.emit.append(circ(x + 35, cy, 16, d.glow('#ffcf6a', .6), sw=0))
+    return d
+
+HULLS = {'hull_dreadnought': hull_dreadnought, 'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
          'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower, 'hull_destroyer': hull_destroyer,
          'hull_interceptor': hull_interceptor, 'hull_cruiser': hull_cruiser, 'hull_carrier': hull_carrier, 'hull_battleship': hull_battleship}
 

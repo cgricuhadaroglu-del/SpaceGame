@@ -67,6 +67,23 @@ public static class Program
             }
             return 0;
         }
+        if (args.Length > 0 && args[0] == "--auto-designs") // görev 521-526: otomatik tasarımla hazır gemiler
+        {
+            foreach (var (id, hullId, role, era) in new[] { ("supply_tender", "hull_frigate", "supply", 2), ("escort_carrier", "hull_cruiser", "carrier", 4), ("dreadnought", "hull_dreadnought", "gunship", 5) })
+            {
+                var sim = new Simulation(flight, combat);
+                foreach (var t in Research.Techs.Where(t => t.Era <= era)) sim.Mech.Techs.Add(t.Id);
+                var bp0 = new Blueprint { Id = id, Hull = hullId, NameKey = "SHIP_" + id.ToUpperInvariant() };
+                var (parts, added) = DesignTools.AutoFill(bp0, cat, role, available: pid => !Research.PartLocked(sim, pid), maxParts: 120);
+                var bp = bp0 with { Parts = parts };
+                var built = ShipBuilder.Build(bp, cat);
+                Console.WriteLine($"{id}: {parts.Count} parça, geçerli {built.IsValid} {string.Join(",", built.Issues.Select(i => i.Code))}, DPS {(built.Design is { } bd ? TaskGroups.Dps(bd) : 0):0}");
+                if (!built.IsValid) continue;
+                var opts = new System.Text.Json.JsonSerializerOptions(GameCatalog.JsonOptions) { WriteIndented = true, DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault };
+                File.WriteAllText(Path.Combine(data, "ships", id + ".json"), System.Text.Json.JsonSerializer.Serialize(bp, opts) + "\n");
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--perf") // görev 72: 500 birim performans ölçümü
             return Perf(flight, combat, gdef, eco, Design(eco.PirateShip), Design("light_scout"), args.Length > 1 ? int.Parse(args[1], Inv) : 500,
                 Path.Combine(root, "docs", "performans.md"));
@@ -276,14 +293,38 @@ public static class Program
         sb.AppendLine("Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun karşılığı her yöne ateş edebilmesidir.");
         sb.AppendLine();
 
+        // 11) doktrin sınaması (görev 477-479): aynı filo, aynı akın, dört doktrin
+        sb.AppendLine("## 11. Doktrin sınaması (görev 477)");
+        sb.AppendLine();
+        sb.AppendLine("2 ağır kruvazör + 4 önleyici, 3. çağ, 16 korsana karşı, 6 tekrar. Doktrin çarpanları oyundaki işlevle aynı (Round21.ApplyDoctrine).");
+        sb.AppendLine();
+        sb.AppendLine("| Doktrin | Kazanma | Ort. süre | Ort. kayıp |");
+        sb.AppendLine("|---|---:|---:|---:|");
+        {
+            var dfleet = new[] { "heavy_cruiser", "heavy_cruiser", "interceptor", "interceptor", "interceptor", "interceptor" }.Select(Design).ToList();
+            string[] dn = { "Dengeli", "Saldırı", "Savunma", "Çevik" };
+            for (int doc = 0; doc < 4; doc++)
+            {
+                int wins = 0; float tt = 0, lost = 0;
+                for (int rep = 0; rep < 6; rep++)
+                {
+                    var (won, t, l) = FleetBattle(flight, combat, gdef, eco, seed + rep * 11, dfleet, pirates, 16, 3, doc);
+                    if (won) wins++;
+                    tt += t; lost += l;
+                }
+                sb.AppendLine(string.Format(Inv, "| {0} | {1}/6 | {2:0} sn | {3:0} ¢ |", dn[doc], wins, tt / 6, lost / 6));
+            }
+        }
+        sb.AppendLine();
+
         // 10) savaş çarpanları özeti (görev 465): 17-20. tur kuralları tek tabloda
         sb.AppendLine("## 10. Savaş çarpanları özeti (görev 465)");
         sb.AppendLine();
         sb.AppendLine("| Kural | Etki | Koşul |");
         sb.AppendLine("|---|---|---|");
         sb.AppendLine("| Doktrin: Saldırı | hasar ×1,10, kalkan ×0,90 | limanda seçilir |");
-        sb.AppendLine("| Doktrin: Savunma | kalkan ×1,20, hasar ×0,95 | limanda seçilir |");
-        sb.AppendLine("| Doktrin: Çevik | sıyırma +0,08, hasar ×0,95 | limanda seçilir |");
+        sb.AppendLine("| Doktrin: Savunma | kalkan ayaktayken gelen hasar ÷1,25 | limanda seçilir |");
+        sb.AppendLine("| Doktrin: Çevik | gelen hasar ×0,90 (sıyırma) | limanda seçilir |");
         sb.AppendLine(string.Format(Inv, "| Dron avcı | küçüklere ×{0:0.00} | hangar |", Round17.FighterSmall));
         sb.AppendLine(string.Format(Inv, "| Dron bombacı | orta+ ×{0:0.00}, küçük ×{1:0.00} | hangar |", Round17.BomberBig, Round17.BomberSmall));
         sb.AppendLine(string.Format(Inv, "| Savaş ivmesi | leş başına +%{0:0}, en çok {1} | 10 sn içinde yeni leş |", Round19.MomentumStep * 100, Round19.MomentumMax));
@@ -303,7 +344,7 @@ public static class Program
     }
 
     /// <summary>Filo (taraf 0) n korsana (taraf 1). Dönen: kazandı mı, süre, batan gemilerin fiyatı.</summary>
-    public static (bool Won, float Time, float Lost) FleetBattle(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, List<ShipDesign> fleet, List<ShipDesign> pirates, int n, int era = 1)
+    public static (bool Won, float Time, float Lost) FleetBattle(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, List<ShipDesign> fleet, List<ShipDesign> pirates, int n, int era = 1, int doctrine = 0)
     {
         var sim = new Simulation(flight, combat);
         sim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
@@ -315,6 +356,7 @@ public static class Program
         {
             var s = sim.Spawn(fleet[i], origin + new Vector2(-25 - (i % 4) * 12, ((i / 4) - 1) * 26 + (i % 2) * 9), 0, 0, AiKind.Pirate);
             s.AiRole = PirateRole.Flanker;
+            Round21.ApplyDoctrine(s, doctrine); // doktrin ölçümü (görev 477)
             ours.Add(s);
         }
         var foes = new List<Ship>();

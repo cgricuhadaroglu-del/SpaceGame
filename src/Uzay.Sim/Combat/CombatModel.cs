@@ -18,7 +18,7 @@ public static class CombatModel
         {
             ship.ShieldRegenTimer -= dt;
             if (ship.ShieldRegenTimer <= 0 && ship.PowerRatio > 0.05f)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * sim.Combat.DamageScale * ship.PowerRatio * dt);
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * World.Round21.StarShield(sim) * sim.Combat.DamageScale * ship.PowerRatio * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
@@ -117,6 +117,7 @@ public static class CombatModel
     public static Ship? FindNearestHostile(Ship ship, Simulation sim, float range)
     {
         Ship? best = null;
+        range *= World.Round21.StarSensor(sim); // kırmızı cüce (görev 509)
         float bestD = range * range;
         var cand = sim.QueryBuffer;
         cand.Clear();

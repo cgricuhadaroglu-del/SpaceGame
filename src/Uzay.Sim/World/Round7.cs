@@ -40,7 +40,7 @@ public static class TaskGroups
     /// <summary>Kazı geliri: birim kazı hızı başına dakikada kredi (varsayım).</summary>
     public const float MineIncome = 22f;
     public const float PatrolIncome = 40f;
-    public static readonly string[] Missions = { "mine", "patrol", "hold" };
+    public static readonly string[] Missions = { "mine", "patrol", "hold", "explore" };
 
     public static IEnumerable<Ship> GroupShips(Simulation sim, int group) => Fleet.Members(sim).Where(s => s.Group == group);
 
@@ -122,6 +122,7 @@ public static class TaskGroups
                 {
                     "mine" => g.Ships.Sum(s => DesignOf(sim, s.Design) is { } d ? MineRate(d) : 0) * MineIncome,
                     "patrol" => sys.Danger >= 1 ? PatrolIncome * g.Ships.Count(s => DesignOf(sim, s.Design) is { } d && Dps(d) > 0) : 0,
+                    "explore" => Round21.Explore(sim, g.System) >= 0 ? 0 : 0, // keşif görevi (görev 502)
                     _ => 0,
                 };
                 if (income > 0) { sim.Credits += MathF.Round(income * sim.Difficulty.Income); Career.Add(sim, "group_income", income); }

@@ -1,0 +1,132 @@
+{
+  "id": "escort_carrier",
+  "nameKey": "SHIP_ESCORT_CARRIER",
+  "hull": "hull_cruiser",
+  "parts": [
+    {
+      "part": "bridge",
+      "x": 19,
+      "y": 3.5
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 9.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_large",
+      "x": 1.5,
+      "y": 5.5
+    },
+    {
+      "part": "engine_large",
+      "x": 2.5,
+      "y": 2.5
+    },
+    {
+      "part": "hangar",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "part": "hangar",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "part": "hangar",
+      "x": 10,
+      "y": 6
+    },
+    {
+      "part": "hangar",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "part": "shield_t4",
+      "x": 10,
+      "y": 1
+    },
+    {
+      "part": "reactor_large",
+      "x": 12.5,
+      "y": 1.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 19.5,
+      "y": 4.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 19.5,
+      "y": 2.5
+    },
+    {
+      "part": "turret_light_t3",
+      "x": 19.5,
+      "y": 5.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 18,
+      "y": 4.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 18,
+      "y": 2.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 18,
+      "y": 5.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 18,
+      "y": 1.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 18,
+      "y": 6.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 17,
+      "y": 3.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 17,
+      "y": 0.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 17,
+      "y": 7.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 16,
+      "y": 4.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 16,
+      "y": 2.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 16,
+      "y": 5.5
+    }
+  ]
+}

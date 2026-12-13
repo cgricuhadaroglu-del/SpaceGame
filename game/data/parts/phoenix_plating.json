@@ -1,0 +1,16 @@
+{
+  "id": "phoenix_plating",
+  "category": "armor",
+  "tier": 5,
+  "unique": true,
+  "sprite": "armor_reactive",
+  "width": 1,
+  "height": 1,
+  "mass": 1.3,
+  "hp": 130,
+  "explosiveResist": 0.6,
+  "tags": [
+    "nanite"
+  ],
+  "price": 1800
+}

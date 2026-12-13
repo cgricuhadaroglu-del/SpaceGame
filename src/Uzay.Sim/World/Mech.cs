@@ -231,4 +231,9 @@ public sealed class MechState
     [JsonIgnore] public float MomentumTimer { get; set; }
     [JsonIgnore] public float Tick19 { get; set; }
     [JsonIgnore] public string? LastGift { get; set; }
+    // ---- 21-24. tur (görev 477-576)
+    public float BeaconJumpCd { get; set; }
+    public int SoldScans { get; set; }
+    [JsonIgnore] public bool LastWarlord { get; set; }
+    [JsonIgnore] public string? LastGroupScan { get; set; }
 }

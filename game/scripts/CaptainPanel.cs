@@ -121,6 +121,11 @@ public partial class CaptainPanel : CanvasLayer
                 AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error");
                 Refresh();
             }, Charts.RumorAvailable(sim, st)));
+            // tarama verisi sat (görev 552)
+            var sell = Btn(string.Format(Tr("SCANDATA_SELL"), Round21.UnsoldScans(sim), Round21.ScanDataValue(sim)), () => Do(() => Round21.SellScanData(sim, p)),
+                Round21.UnsoldScans(sim) > 0 && Reputation.RepublicOf(sim, sim.CurrentSystem) is not null);
+            sell.TooltipText = Tr("SCANDATA_SELL_TIP");
+            row.AddChild(sell);
             _box.AddChild(row);
         }
         else _box.AddChild(Text(Tr("CHARTS_DOCK")));

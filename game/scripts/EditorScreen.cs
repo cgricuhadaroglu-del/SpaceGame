@@ -175,6 +175,19 @@ public partial class EditorScreen : Node2D
             string.Join(", ", added.Select(id => Tr("PART_" + id.ToUpperInvariant()))));
     }
 
+    private void AutoFillRole(string role)
+    {
+        CancelGhost();
+        var (parts, added) = DesignTools.AutoFill(CurrentBlueprint(), _data.Catalog, role, _data.Build, id => Available(id) > 0);
+        if (added.Count == 0) { _status.Text = Tr("EDITOR_AUTOFILL_NONE"); AudioDirector.Ui("ui_error"); return; }
+        Remember();
+        _parts.Clear();
+        _parts.AddRange(parts);
+        Rebuild();
+        _status.Text = string.Format(Tr("EDITOR_AUTOFILLED"), added.Count, Tr("AUTO_ROLE_" + role.ToUpperInvariant()));
+        AudioDirector.Ui("ui_confirm");
+    }
+
     /// <summary>Gücü dengele (görev 404): reaktörleri zincirde yükselt, yetmezse boş yere reaktör ekle.</summary>
     private void BalancePower()
     {
@@ -817,6 +830,11 @@ public partial class EditorScreen : Node2D
         var helpers = new HBoxContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_BALANCE_POWER"), BalancePower, Tr("EDITOR_BALANCE_POWER_TIP")));
+        // otomatik doldur (görev 522): rol seç, boş yerler dolsun
+        var auto = new MenuButton { Text = Tr("EDITOR_AUTOFILL"), TooltipText = Tr("EDITOR_AUTOFILL_TIP"), Flat = false };
+        for (int ri = 0; ri < DesignTools.AutoRoles.Length; ri++) auto.GetPopup().AddItem(Tr("AUTO_ROLE_" + DesignTools.AutoRoles[ri].ToUpperInvariant()), ri);
+        auto.GetPopup().IdPressed += id => AutoFillRole(DesignTools.AutoRoles[(int)id]);
+        helpers.AddChild(auto);
         helpers.AddChild(Button("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_TEST_FIGHT"), TestFight, Tr("EDITOR_TEST_FIGHT_TIP")));
         rbox.AddChild(helpers);

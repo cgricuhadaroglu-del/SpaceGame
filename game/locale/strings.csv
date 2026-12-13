@@ -82,7 +82,7 @@ PART_MINING_LASER,Mining laser,Madencilik lazeri
 HUD_HELP_ECONOMY,"Hold F: mine | stop at a station ring: T trade, B workshop | M: galaxy map | K: encyclopedia | G: fleet | slow down inside a gate: J jump | hold Z: scan","F basılı: kaz | istasyon halkasında dur: T ticaret, B atölye | M: galaksi haritası | K: ansiklopedi | G: filo | kapının içinde yavaşla: J atla | Z basılı: tara"
 HUD_CREDITS,Credits,Kredi
 HUD_SANDBOX,SANDBOX: free parts,KUM HAVUZU: parçalar serbest
-HUD_RESPAWN,"Escape pod lands at the nearest\nfriendly station in {0} s.\nHalf the price rebuilds your ship;\nif you are short, a free basic ship.\nCargo stays in the wreck.","Kurtarma kapsülü {0} sn içinde\nen yakın dost istasyona iniyor.\nFiyatın yarısı gemini yeniden yapar;\nparan yetmezse bedava temel gemi.\nKargo enkazda kalır."
+HUD_RESPAWN,"Escape pod lands at the nearest\nfriendly station in {0} s.\nHalf the price rebuilds your ship;\nif you are short, a free basic ship.\nCargo stays in the wreck.",Kurtarma kapsülü {0} sn içinde\nen yakın dost istasyona iniyor.\nFiyatın yarısı gemini yeniden yapar;\nparan yetmezse bedava temel gemi.\nKargo enkazda kalır.
 HUD_SHIP_LOST,Ship lost. Cargo stays in the wreck; credits and stored parts are safe.,Gemi kaybedildi. Kargo enkazda kaldı; kredi ve depodaki parçalar duruyor.
 HUD_DOCK_PROMPT,Docked at {0}: T trade | B workshop,{0} istasyonuna kenetlendin: T ticaret | B atölye
 HUD_CARGO_FULL,Cargo hold is full: sell at a station,Ambar dolu: istasyonda sat
@@ -209,12 +209,12 @@ TOAST_NEST_DESTROYED,Pirate nest destroyed! Bounty: {0} ¢. The system is safer 
 TRADE_TAB_CONTRACTS,Contracts,Sözleşmeler
 TRADE_TAB_SERVICES,Services,Hizmetler
 CONTRACT_OFFERS,Offers at this station,Bu istasyonun teklifleri
-"CONTRACT_LINE","{0} {1} → {2}  ·  {3} jump(s)  ·  deposit {4:0} ¢  ·  reward {5:0} ¢","{0} {1} → {2}  ·  {3} atlama  ·  teminat {4:0} ¢  ·  ödül {5:0} ¢"
+CONTRACT_LINE,{0} {1} → {2}  ·  {3} jump(s)  ·  deposit {4:0} ¢  ·  reward {5:0} ¢,{0} {1} → {2}  ·  {3} atlama  ·  teminat {4:0} ¢  ·  ödül {5:0} ¢
 CONTRACT_ACCEPT,Accept,Kabul et
-"CONTRACT_ACTIVE","Your contracts ({0}/{1})","Sözleşmelerin ({0}/{1})"
+CONTRACT_ACTIVE,Your contracts ({0}/{1}),Sözleşmelerin ({0}/{1})
 CONTRACT_DELIVER,Deliver,Teslim et
 CONTRACT_ABANDON,Drop,Bırak
-"CONTRACT_HELP","The cargo is loaded into your hold and its value is taken as deposit. Deliver it to the target station to get deposit + reward. If you sell or lose the cargo, the deposit is gone. Targets are marked on the galaxy map. Pirate hunts need no deposit: down the pirates in the target system, then claim the reward at any station.","Mal ambarına yüklenir, değeri teminat olarak alınır. Hedef istasyona teslim edince teminat + ödül ödenir. Malı satarsan ya da kaybedersen teminat yanar. Hedefler galaksi haritasında işaretli. Korsan avında teminat yok: hedef sistemde korsanları düşür, ödülü herhangi bir istasyonda al."
+CONTRACT_HELP,"The cargo is loaded into your hold and its value is taken as deposit. Deliver it to the target station to get deposit + reward. If you sell or lose the cargo, the deposit is gone. Targets are marked on the galaxy map. Pirate hunts need no deposit: down the pirates in the target system, then claim the reward at any station.","Mal ambarına yüklenir, değeri teminat olarak alınır. Hedef istasyona teslim edince teminat + ödül ödenir. Malı satarsan ya da kaybedersen teminat yanar. Hedefler galaksi haritasında işaretli. Korsan avında teminat yok: hedef sistemde korsanları düşür, ödülü herhangi bir istasyonda al."
 CONTRACT_ERR_NOTDOCKED,You are not docked here,Burada kenetli değilsin
 CONTRACT_ERR_TOOMANY,You already have 3 contracts,Zaten 3 sözleşmen var
 CONTRACT_ERR_NOTENOUGHSPACE,Not enough cargo space,Ambarda yer yok
@@ -224,12 +224,12 @@ CONTRACT_ERR_WRONGSTATION,This is not the target station,Burası hedef istasyon 
 CONTRACT_ERR_UNKNOWN,Contract not found,Sözleşme bulunamadı
 SERVICE_REPAIR,Repair,Onarım
 SERVICE_REPAIR_NONE,Your ship is in full health.,Gemin tam sağlam.
-"SERVICE_REPAIR_STATE","Hull {0:0}/{1:0}, destroyed parts: {2}. Full repair: {3:0} ¢","Gövde {0:0}/{1:0}, kopan parça: {2}. Tam onarım: {3:0} ¢"
+SERVICE_REPAIR_STATE,"Hull {0:0}/{1:0}, destroyed parts: {2}. Full repair: {3:0} ¢","Gövde {0:0}/{1:0}, kopan parça: {2}. Tam onarım: {3:0} ¢"
 SERVICE_REPAIR_DO,Repair all,Tümünü onar
 SERVICE_REPUTATION,Reputation,İtibar
-"SERVICE_REP_EFFECT","Here your reputation gives {0:0.#}% off purchases and {1:0.#}% more on sales.","Burada itibarın alışta %{0:0.#} indirim, satışta %{1:0.#} fazla fiyat sağlıyor."
+SERVICE_REP_EFFECT,Here your reputation gives {0:0.#}% off purchases and {1:0.#}% more on sales.,"Burada itibarın alışta %{0:0.#} indirim, satışta %{1:0.#} fazla fiyat sağlıyor."
 SERVICE_REP_NO_EFFECT,This system belongs to no republic: reputation has no price effect here.,Bu sistem bir cumhuriyete ait değil: itibarın burada fiyatı etkilemiyor.
-"SERVICE_REP_HELP","Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations. Helping one power costs you some standing with its rivals and earns some with its friends.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat. Bir güce yardım, rakiplerinde itibarını biraz düşürür, dostlarında biraz artırır."
+SERVICE_REP_HELP,"Reputation grows by hunting pirates, destroying nests, trading and delivering contracts. Up to 10% better prices at that republic's stations. Helping one power costs you some standing with its rivals and earns some with its friends.","İtibar korsan avı, yuva yıkımı, ticaret ve sözleşme teslimiyle artar. O cumhuriyetin istasyonlarında %10'a kadar daha iyi fiyat. Bir güce yardım, rakiplerinde itibarını biraz düşürür, dostlarında biraz artırır."
 REP_HOSTILE,Hostile,Düşman
 REP_NEUTRAL,Neutral,Tarafsız
 REP_KNOWN,Known,Tanınan
@@ -241,7 +241,7 @@ TOAST_CONTRACT_TARGET,Contract target here: dock and open the Contracts tab,Söz
 CODEX_TITLE,Encyclopedia,Ansiklopedi
 CODEX_HELP,"Cards open as you discover things: visit systems, carry goods, use parts. K or Esc closes.","Kartlar keşfettikçe açılır: sistem gez, mal taşı, parça kullan. K ya da Esc kapatır."
 CODEX_LOCKED,Not discovered yet,Henüz keşfedilmedi
-"CODEX_PROGRESS","{0} / {1} cards","{0} / {1} kart"
+CODEX_PROGRESS,{0} / {1} cards,{0} / {1} kart
 CODEX_CAT_FACTION,Factions,Taraflar
 CODEX_CAT_SITE,Places,Yerler
 CODEX_CAT_STAR,Stars,Yıldızlar
@@ -249,15 +249,15 @@ CODEX_CAT_PLANET,Planets,Gezegenler
 CODEX_CAT_STATION,Stations,İstasyonlar
 CODEX_CAT_GOOD,Goods,Mallar
 CODEX_CAT_PART,Ship parts,Gemi parçaları
-CODEX_FACTION_REPUBLIC_A_TEXT,"One of the two republics that share the gate network. Its ships use rounded hulls with blue and white paint. It prefers order on its routes and pays for pirate hunting.","Kapı ağını paylaşan iki cumhuriyetten biri. Gemileri yuvarlak gövdeli, mavi-beyaz boyalı. Rotalarında düzen ister, korsan avına para öder."
-CODEX_FACTION_REPUBLIC_B_TEXT,"The second republic. Its yards build angular hulls with amber paint and warning stripes. Most forges and heavy industry are on its side of the network.","İkinci cumhuriyet. Tersaneleri köşeli, amber boyalı, uyarı şeritli gövdeler yapar. Dökümhanelerin ve ağır sanayinin çoğu onun tarafında."
+CODEX_FACTION_REPUBLIC_A_TEXT,One of the two republics that share the gate network. Its ships use rounded hulls with blue and white paint. It prefers order on its routes and pays for pirate hunting.,"Kapı ağını paylaşan iki cumhuriyetten biri. Gemileri yuvarlak gövdeli, mavi-beyaz boyalı. Rotalarında düzen ister, korsan avına para öder."
+CODEX_FACTION_REPUBLIC_B_TEXT,The second republic. Its yards build angular hulls with amber paint and warning stripes. Most forges and heavy industry are on its side of the network.,"İkinci cumhuriyet. Tersaneleri köşeli, amber boyalı, uyarı şeritli gövdeler yapar. Dökümhanelerin ve ağır sanayinin çoğu onun tarafında."
 CODEX_FACTION_PIRATES_TEXT,"Crews without a flag. They hold a few systems at the edge of the network, run them from nests carved into asteroids and raid traders on nearby routes.","Bayraksız mürettebatlar. Ağın kıyısında birkaç sistemi tutar, asteroitlere oyulmuş yuvalardan yönetir, yakın rotalardaki tüccarlara baskın yapar."
 CODEX_SITE_GATE,Gate,Kapı
-CODEX_SITE_GATE_TEXT,"An old ring that links two systems. Nobody living built them. Slow down inside the ring and jump. Who built them and why is still unknown.","İki sistemi bağlayan eski bir halka. Yaşayan kimse yapmadı. Halkanın içinde yavaşla ve atla. Kimin, neden yaptığı hâlâ bilinmiyor."
+CODEX_SITE_GATE_TEXT,An old ring that links two systems. Nobody living built them. Slow down inside the ring and jump. Who built them and why is still unknown.,"İki sistemi bağlayan eski bir halka. Yaşayan kimse yapmadı. Halkanın içinde yavaşla ve atla. Kimin, neden yaptığı hâlâ bilinmiyor."
 CODEX_SITE_NEST,Pirate nest,Korsan yuvası
 CODEX_SITE_NEST_TEXT,"A hollowed asteroid covered in scrap plating, with turrets and a hangar. It launches raiders when a ship comes close. Destroying it pays a bounty and makes the system safer.","Hurda plakalarla kaplanmış, oyulmuş bir asteroit; taretleri ve hangarı var. Yakına gelen gemiye akıncı çıkarır. Yok etmek ödül getirir, sistemi güvenli kılar."
 CODEX_SITE_ASTEROIDS,Asteroid field,Asteroit alanı
-CODEX_SITE_ASTEROIDS_TEXT,"Loose rock with ore and crystal veins. A mining laser cuts it; the cargo bay limits how much you carry home.","Cevher ve kristal damarlı gevşek kayalar. Kazı lazeri keser; ne kadar taşıyacağını ambar belirler."
+CODEX_SITE_ASTEROIDS_TEXT,Loose rock with ore and crystal veins. A mining laser cuts it; the cargo bay limits how much you carry home.,Cevher ve kristal damarlı gevşek kayalar. Kazı lazeri keser; ne kadar taşıyacağını ambar belirler.
 CODEX_STAR_YELLOW,Yellow star,Sarı yıldız
 CODEX_STAR_YELLOW_TEXT,The most common star on the network. Steady light; most settled systems orbit one.,Ağdaki en yaygın yıldız. Işığı sabit; yerleşik sistemlerin çoğu böyle bir yıldızın çevresinde.
 CODEX_STAR_ORANGE,Orange star,Turuncu yıldız
@@ -294,25 +294,25 @@ CODEX_GOOD_IRON_ORE_TEXT,The base of all industry. Cheap where it is mined and w
 CODEX_GOOD_CRYSTAL_TEXT,Purple crystal from rare veins. Light and valuable.,Nadir damarlardan çıkan mor kristal. Hafif ve değerli.
 CODEX_GOOD_FOOD_TEXT,Rations and fresh crops from farm rings. Mining crews go through it fast.,Tarım halkalarından erzak ve taze ürün. Maden ekipleri çabuk tüketir.
 CODEX_GOOD_ALLOY_TEXT,Refined metal from the forges. Shipyards and stations pay well for it.,Dökümhanelerden çıkan arıtılmış metal. Tersaneler ve istasyonlar iyi para verir.
-"CODEX_PART_STATS","Size {0}×{1} · mass {2} · health {3} · price {4} ¢","Boyut {0}×{1} · kütle {2} · can {3} · fiyat {4} ¢"
-"CODEX_PART_WEAPON","Damage {0} · rate {1}/s · range {2}","Hasar {0} · atış {1}/sn · menzil {2}"
-"CODEX_PART_POWER","Power: +{0} / -{1}","Enerji: +{0} / -{1}"
+CODEX_PART_STATS,Size {0}×{1} · mass {2} · health {3} · price {4} ¢,Boyut {0}×{1} · kütle {2} · can {3} · fiyat {4} ¢
+CODEX_PART_WEAPON,Damage {0} · rate {1}/s · range {2},Hasar {0} · atış {1}/sn · menzil {2}
+CODEX_PART_POWER,Power: +{0} / -{1},Enerji: +{0} / -{1}
 CODEX_CLOSE,Close (K),Kapat (K)
-"CONTRACT_BOUNTY_LINE","Pirate hunt: down {0} pirates in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0}","Korsan avı: {1} sisteminde {0} korsan düşür  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}"
+CONTRACT_BOUNTY_LINE,Pirate hunt: down {0} pirates in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Korsan avı: {1} sisteminde {0} korsan düşür  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
 CONTRACT_CLAIM,Claim,Ödülü al
 CONTRACT_ERR_NOTFINISHED,The hunt is not finished yet,Av henüz bitmedi
-"MAP_BOUNTY","pirate hunt {0}/{1}","korsan avı {0}/{1}"
+MAP_BOUNTY,pirate hunt {0}/{1},korsan avı {0}/{1}
 TOAST_BOUNTY_TARGET,Pirate hunt target: pirates you down here count.,Korsan avı hedefi: burada düşürdüğün korsanlar sayılır.
 TOAST_PICKUP,Picked up:,Toplandı:
 SHIP_MINING_BARGE,Mining barge,Maden mavnası
 TRADE_TAB_SHIPYARD,Shipyard,Tersane
 YARD_FOR_SALE,Ships for sale (they join your fleet),Satılık gemiler (filona katılır)
-"YARD_LINE","{0}  ·  hull {1:0}  ·  guns {2}  ·  mining lasers {3}  ·  cargo {4:0}  ·  {5:0} ¢","{0}  ·  gövde {1:0}  ·  silah {2}  ·  kazı lazeri {3}  ·  ambar {4:0}  ·  {5:0} ¢"
+YARD_LINE,{0}  ·  hull {1:0}  ·  guns {2}  ·  mining lasers {3}  ·  cargo {4:0}  ·  {5:0} ¢,{0}  ·  gövde {1:0}  ·  silah {2}  ·  kazı lazeri {3}  ·  ambar {4:0}  ·  {5:0} ¢
 YARD_BUY,Buy,Satın al
 TRADE_ERR_NOSPACE,Your fleet is full (5 ships),Filon dolu (5 gemi)
 FLEET_TITLE,Fleet,Filo
 FLEET_CLOSE,Close (G),Kapat (G)
-"FLEET_HEADER","Fleet {0} ships  ·  command {3}/{1}  ·  earned by miners: {2:0} ¢","Filo {0} gemi  ·  komuta {3}/{1}  ·  madencilerin kazancı: {2:0} ¢"
+FLEET_HEADER,Fleet {0} ships  ·  command {3}/{1}  ·  earned by miners: {2:0} ¢,Filo {0} gemi  ·  komuta {3}/{1}  ·  madencilerin kazancı: {2:0} ¢
 FLEET_EMPTY,No fleet ships yet. Buy one at a station's Shipyard tab.,Henüz filo gemin yok. Bir istasyonun Tersane sekmesinden al.
 FLEET_ALL,All:,Hepsi:
 FLEET_ORDER_ESCORT,Escort,Eşlik
@@ -320,17 +320,17 @@ FLEET_ORDER_MINE,Mine,Kaz
 FLEET_ORDER_ATTACK,Attack,Saldır
 FLEET_RISK_BOLD,Bold,Cesur
 FLEET_RISK_CAUTIOUS,Cautious,Temkinli
-"FLEET_RETREAT","Retreat: {0}","Geri çekil: {0}"
+FLEET_RETREAT,Retreat: {0},Geri çekil: {0}
 FLEET_RETREAT_OFF,off,kapalı
-"FLEET_SELL","Sell {0:0} ¢","Sat {0:0} ¢"
+FLEET_SELL,Sell {0:0} ¢,Sat {0:0} ¢
 FLEET_STATE_RETREAT,(retreating),(geri çekiliyor)
 FLEET_STATE_SELLING,(going to sell),(satışa gidiyor)
 FLEET_CARGO,Cargo,Ambar
 FLEET_HELP,"Escort: follows you and fights enemies near you. Mine: mines the nearest asteroid and sells at a station, the money is yours. Attack: hunts enemies in the system. Cautious ships only answer close threats; bold ones go looking. Retreat: below this hull level the ship flies to a station and repairs itself with your credits. Your fleet jumps through gates with you.","Eşlik: seni izler, yakınındaki düşmanla savaşır. Kaz: en yakın asteroidi kazar, istasyonda satar, para senin. Saldır: sistemdeki düşmanları avlar. Temkinli gemi yalnız yakın tehdide karşılık verir, cesur olan arar. Geri çekil: gövde bu düzeyin altına inince gemi istasyona gider ve kendini senin kredinle onarır. Filon kapılardan seninle geçer."
-"TOAST_FLEET_LOST","Fleet ship lost: {0}","Filo gemisi kaybedildi: {0}"
+TOAST_FLEET_LOST,Fleet ship lost: {0},Filo gemisi kaybedildi: {0}
 SERVICE_AMMO,Resupply,İkmal
 SERVICE_AMMO_NONE,Your ship has no guns that use ammunition.,Geminde mermili silah yok.
-"SERVICE_AMMO_STATE","Ammunition {0}/{1}. Refill: {2:0} ¢","Mermi {0}/{1}. Doldurma: {2:0} ¢"
+SERVICE_AMMO_STATE,Ammunition {0}/{1}. Refill: {2:0} ¢,Mermi {0}/{1}. Doldurma: {2:0} ¢
 SERVICE_AMMO_DO,Refill,Doldur
 HUD_AMMO,Ammo,Mermi
 HUD_AMMO_EMPTY,(empty: only energy weapons fire),(bitti: yalnız enerji silahları ateşler)
@@ -339,7 +339,7 @@ SET_VOL_MASTER,Master,Genel
 SET_VOL_MUSIC,Music,Müzik
 SET_VOL_SFX,Effects,Efektler
 SET_VOL_UI,Interface,Arayüz
-SET_SOUND_NOTE,"Sounds and music are placeholders made by a script; real ones come later.","Sesler ve müzik betikle üretilmiş yer tutuculardır; gerçekleri sonra gelecek."
+SET_SOUND_NOTE,Sounds and music are placeholders made by a script; real ones come later.,Sesler ve müzik betikle üretilmiş yer tutuculardır; gerçekleri sonra gelecek.
 SET_ACCESS,Accessibility,Erişilebilirlik
 SET_SHAKE,Camera shake and red edge flash,Kamera sarsıntısı ve kırmızı kenar parlaması
 SET_ACCESS_MODE,Friend/enemy markers,Dost/düşman işaretleri
@@ -379,12 +379,12 @@ GOOD_FUEL,Fuel cells,Yakıt hücresi
 GOOD_ELECTRONICS,Electronics,Elektronik
 GOOD_MACHINERY,Machinery,Makine
 GOOD_MEDICINE,Medicine,İlaç
-"STATION_ARCH_REFINERY","{0} Refinery","{0} Rafinerisi"
-"STATION_ARCH_FACTORY","{0} Factory","{0} Fabrikası"
+STATION_ARCH_REFINERY,{0} Refinery,{0} Rafinerisi
+STATION_ARCH_FACTORY,{0} Factory,{0} Fabrikası
 CODEX_STATION_REFINERY,Refinery,Rafineri
 CODEX_STATION_REFINERY_TEXT,"Gas tanks around a flare stack. Melts ice into water and compresses gas into fuel cells. Buys ice and gas, sells water and fuel.","Alev bacası çevresinde gaz tankları. Buzu suya, gazı yakıt hücresine çevirir. Buz ve gaz alır, su ve yakıt satar."
 CODEX_STATION_FACTORY,Factory,Fabrika
-CODEX_STATION_FACTORY_TEXT,"Assembly halls on a conveyor cross. Copper and crystal become electronics; alloy and electronics become machinery.","Taşıyıcı bant çevresinde montaj salonları. Bakır ve kristalden elektronik, alaşım ve elektronikten makine yapar."
+CODEX_STATION_FACTORY_TEXT,Assembly halls on a conveyor cross. Copper and crystal become electronics; alloy and electronics become machinery.,"Taşıyıcı bant çevresinde montaj salonları. Bakır ve kristalden elektronik, alaşım ve elektronikten makine yapar."
 CODEX_GOOD_COPPER_ORE_TEXT,Green-streaked ore from the iron belts. Factories need it for electronics.,Demir kuşaklarından yeşil damarlı cevher. Fabrikalar elektronik için ister.
 CODEX_GOOD_ICE_TEXT,Dirty ice from ice fields. Refineries melt it into water.,Buz alanlarından kirli buz. Rafineriler suya çevirir.
 CODEX_GOOD_GAS_TEXT,Collected from gas clouds with a mining laser. Refineries turn it into fuel.,Gaz bulutlarından kazı lazeriyle toplanır. Rafineriler yakıta çevirir.
@@ -395,7 +395,7 @@ CODEX_GOOD_MACHINERY_TEXT,The most valuable common good. Frontier outposts pay w
 CODEX_GOOD_MEDICINE_TEXT,Made on farm rings from food and crystal. Mining stations and outposts always need some.,Tarım halkalarında yiyecek ve kristalden yapılır. Maden istasyonları ve karakollar hep ister.
 TRADE_ERR_WAGESOWED,Nobody signs on while you owe wages,Maaş borcun varken kimse gemiye yazılmaz
 SERVICE_CREW,Crew,Mürettebat
-SERVICE_CREW_STATE,"Crew: {0} / {1} needed (all ships)   Morale: {2:0}   Daily wages: {3:0} ¢   Available here: {4}   Hiring fee: {5:0} ¢","Mürettebat: {0} / {1} gerekli (tüm gemiler)   Moral: {2:0}   Günlük maaş: {3:0} ¢   Burada boşta: {4}   İşe alma: {5:0} ¢"
+SERVICE_CREW_STATE,Crew: {0} / {1} needed (all ships)   Morale: {2:0}   Daily wages: {3:0} ¢   Available here: {4}   Hiring fee: {5:0} ¢,Mürettebat: {0} / {1} gerekli (tüm gemiler)   Moral: {2:0}   Günlük maaş: {3:0} ¢   Burada boşta: {4}   İşe alma: {5:0} ¢
 SERVICE_CREW_OWED,Unpaid wages: {0:0} ¢. Morale is falling and crew may desert.,Ödenmemiş maaş: {0:0} ¢. Moral düşüyor ve tayfa kaçabilir.
 SERVICE_CREW_HIRE,Hire 1,1 kişi al
 SERVICE_CREW_DISMISS,Dismiss 1,1 kişi bırak
@@ -408,7 +408,7 @@ TRADE_ERR_WANTED,This republic has a warrant out on you: pay the fine first,Bu c
 GOOD_CONTRABAND,Contraband,Kaçak mal
 CODEX_GOOD_CONTRABAND_TEXT,"Sealed crates nobody asks about. Frontier outposts sell them cheap, republic trade hubs pay well. Patrols in republic space scan cargo: if caught, the crates are seized, you are fined and wanted.","Kimsenin sormadığı mühürlü sandıklar. Sınır karakolları ucuza satar, cumhuriyet ticaret merkezleri iyi öder. Cumhuriyet sistemlerinde devriye ambarı tarar: yakalanırsan mala el konur, ceza yersin ve aranırsın."
 SERVICE_RELATION,{0} and {1}: relation {2:0},{0} ile {1}: ilişki {2:0}
-SERVICE_WANTED,"Wanted by {0}: {1:0} (fades slowly). Fine: {2:0} ¢","{0} seni arıyor: {1:0} (yavaşça azalır). Ceza: {2:0} ¢"
+SERVICE_WANTED,Wanted by {0}: {1:0} (fades slowly). Fine: {2:0} ¢,{0} seni arıyor: {1:0} (yavaşça azalır). Ceza: {2:0} ¢
 SERVICE_WANTED_HIGH,"Wanted by {0}: {1:0}. Their stations refuse to trade, repair or resupply you. Fine: {2:0} ¢","{0} seni arıyor: {1:0}. İstasyonları sana satış, onarım ve ikmal yapmıyor. Ceza: {2:0} ¢"
 SERVICE_PAY_FINE,Pay fine,Cezayı öde
 TOAST_SCANNED,"{0} patrol scanned your hold: {1:0} contraband seized, fined {2:0} ¢. You are wanted.","{0} devriyesi ambarını taradı: {1:0} kaçak mala el konuldu, {2:0} ¢ ceza. Aranıyorsun."
@@ -417,30 +417,30 @@ HUD_REFUSED,(stations refuse you),(istasyonlar kapalı)
 HUD_CONTRABAND_RISK,Contraband aboard: patrols may scan you,Ambarda kaçak mal: devriye tarayabilir
 SERVICE_LAW,Law,Yasa
 EVENT_SHORTAGE_TITLE,Shortage,Kıtlık
-EVENT_SHORTAGE_TEXT,"{2} in {0} has run short of {1}. Prices there are high until stocks recover.","{0} sistemindeki {2} istasyonunda {1} tükendi. Stok toparlanana kadar fiyat yüksek."
+EVENT_SHORTAGE_TEXT,{2} in {0} has run short of {1}. Prices there are high until stocks recover.,{0} sistemindeki {2} istasyonunda {1} tükendi. Stok toparlanana kadar fiyat yüksek.
 EVENT_GLUT_TITLE,Glut,Mal bolluğu
-EVENT_GLUT_TEXT,"{2} in {0} is overflowing with {1}. A good time to buy cheap.","{0} sistemindeki {2} istasyonunda {1} yığıldı. Ucuza almanın tam zamanı."
+EVENT_GLUT_TEXT,{2} in {0} is overflowing with {1}. A good time to buy cheap.,{0} sistemindeki {2} istasyonunda {1} yığıldı. Ucuza almanın tam zamanı.
 EVENT_PIRATE_RAID_TITLE,Raid,Baskın
-EVENT_PIRATE_RAID_TEXT,"{3:0} pirate ships dropped out of the dark near you. Fight or run for a station.","Yakınında {3:0} korsan gemisi karanlıktan çıktı. Savaş ya da istasyona kaç."
+EVENT_PIRATE_RAID_TEXT,{3:0} pirate ships dropped out of the dark near you. Fight or run for a station.,Yakınında {3:0} korsan gemisi karanlıktan çıktı. Savaş ya da istasyona kaç.
 EVENT_DISTRESS_TITLE,Distress signal,İmdat sinyali
-EVENT_DISTRESS_TEXT,"A drifting wreck nearby still carries {3:0} {1}. It will not last long. Look for it around your ship.","Yakında sürüklenen bir enkazda hâlâ {3:0} {1} var. Uzun durmaz. Geminin çevresine bak."
+EVENT_DISTRESS_TEXT,A drifting wreck nearby still carries {3:0} {1}. It will not last long. Look for it around your ship.,Yakında sürüklenen bir enkazda hâlâ {3:0} {1} var. Uzun durmaz. Geminin çevresine bak.
 EVENT_CONVOY_TITLE,Convoy,Kervan
-EVENT_CONVOY_TEXT,"{3:0} merchant ships arrived in {0} together. Markets will move.","{0} sistemine {3:0} tüccar gemisi birlikte geldi. Piyasalar oynayacak."
+EVENT_CONVOY_TEXT,{3:0} merchant ships arrived in {0} together. Markets will move.,{0} sistemine {3:0} tüccar gemisi birlikte geldi. Piyasalar oynayacak.
 EVENT_FESTIVAL_TITLE,Shore leave,Karada izin
-EVENT_FESTIVAL_TEXT,"A station festival lifted the crew's spirits. Morale +{3:0}.","İstasyon şenliği tayfanın keyfini yerine getirdi. Moral +{3:0}."
+EVENT_FESTIVAL_TEXT,A station festival lifted the crew's spirits. Morale +{3:0}.,İstasyon şenliği tayfanın keyfini yerine getirdi. Moral +{3:0}.
 EVENT_WAR_TAX_TITLE,Special levy,Olağanüstü vergi
-EVENT_WAR_TAX_TEXT,"{2} collected a one-off levy from every captain in {0}: {3:0} ¢.","{2}, {0} sistemindeki her kaptandan bir kerelik vergi aldı: {3:0} ¢."
+EVENT_WAR_TAX_TEXT,{2} collected a one-off levy from every captain in {0}: {3:0} ¢.,"{2}, {0} sistemindeki her kaptandan bir kerelik vergi aldı: {3:0} ¢."
 EVENT_RICH_VEIN_TITLE,Rich vein,Zengin damar
-EVENT_RICH_VEIN_TEXT,"Survey drones found deeper seams in the asteroids of {0}. Every rock holds {3:0}% more.","Tarama dronları {0} asteroitlerinde daha derin damarlar buldu. Her kaya %{3:0} daha fazla taşıyor."
+EVENT_RICH_VEIN_TEXT,Survey drones found deeper seams in the asteroids of {0}. Every rock holds {3:0}% more.,Tarama dronları {0} asteroitlerinde daha derin damarlar buldu. Her kaya %{3:0} daha fazla taşıyor.
 EVENT_CRACKDOWN_TITLE,Crackdown,Sıkı denetim
-EVENT_CRACKDOWN_TEXT,"{2} patrols are scanning cargo twice as often for {3:0} minutes.","{2} devriyeleri {3:0} dakika boyunca ambarları iki kat sık tarıyor."
+EVENT_CRACKDOWN_TEXT,{2} patrols are scanning cargo twice as often for {3:0} minutes.,{2} devriyeleri {3:0} dakika boyunca ambarları iki kat sık tarıyor.
 EVENT_CREW_DRIFTERS_TITLE,Spacers looking for work,İş arayan gemiciler
-EVENT_CREW_DRIFTERS_TEXT,"A crowd of spacers came in to {2}. {3:0} are ready to sign on.","{2} istasyonuna bir grup gemici geldi. {3:0} kişi işe hazır."
+EVENT_CREW_DRIFTERS_TEXT,A crowd of spacers came in to {2}. {3:0} are ready to sign on.,{2} istasyonuna bir grup gemici geldi. {3:0} kişi işe hazır.
 KEY_CAPTURE,Capture disabled ship,Etkisiz gemiyi ele geçir
 KEY_SCRAP,Scrap disabled ship,Etkisiz gemiyi hurdaya sök
-HUD_PRIZE,"DISABLED SHIP ({3:0} s left)\n{0}: take into fleet · {1}: scrap ({2:0} ¢)","ETKİSİZ GEMİ ({3:0} sn kaldı)\n{0}: filoya kat · {1}: sök ({2:0} ¢)"
-TOAST_PRIZE_FLEET,"Prize crew aboard: the ship joins your fleet and heads for repairs.","Ganimet tayfası gemide: gemi filona katıldı, onarıma gidiyor."
-TOAST_PRIZE_SCRAP,"Ship stripped and crew handed over: +{0:0} ¢","Gemi söküldü, tayfa teslim edildi: +{0:0} ¢"
+HUD_PRIZE,DISABLED SHIP ({3:0} s left)\n{0}: take into fleet · {1}: scrap ({2:0} ¢),ETKİSİZ GEMİ ({3:0} sn kaldı)\n{0}: filoya kat · {1}: sök ({2:0} ¢)
+TOAST_PRIZE_FLEET,Prize crew aboard: the ship joins your fleet and heads for repairs.,"Ganimet tayfası gemide: gemi filona katıldı, onarıma gidiyor."
+TOAST_PRIZE_SCRAP,Ship stripped and crew handed over: +{0:0} ¢,"Gemi söküldü, tayfa teslim edildi: +{0:0} ¢"
 FLEET_RETREAT_ALL,All retreat ({0}),Hepsi geri çekil ({0})
 FLEET_RECALL,Regroup on me ({0}),Bana toplan ({0})
 FLEET_STATE_HOLD,(waiting at station),(istasyonda bekliyor)
@@ -453,7 +453,7 @@ PART_MISSILE_RACK,Missile rack,Füze rampası
 PART_FLAK_CANNON,Flak cannon,Şarapnel topu
 PART_ARMOR_REACTIVE,Reactive armor,Reaktif zırh
 CODEX_PART_EXPLOSIVE,"Explosive: weak against shields, strong against armor and hull. Missiles steer toward their target.","Patlayıcı: kalkana zayıf, zırha ve gövdeye güçlü. Füzeler hedefe doğru döner."
-CODEX_PART_PELLETS,"Fires {0} pellets in a {1:0}° cone. Deadly up close.","Her atışta {0} saçma, {1:0}° koni. Yakında öldürücü."
+CODEX_PART_PELLETS,Fires {0} pellets in a {1:0}° cone. Deadly up close.,"Her atışta {0} saçma, {1:0}° koni. Yakında öldürücü."
 CODEX_PART_REACTIVE,Takes only {0:0}% of explosive damage.,Patlayıcı hasarın yalnız %{0:0}'ini alır.
 SHIP_PATROL_CORVETTE,Patrol corvette,Devriye korveti
 SHIP_BULK_FREIGHTER,Bulk freighter,Dökme yük gemisi
@@ -473,38 +473,38 @@ TUTORIAL_1_TEXT,"Fly to the marked asteroid, stop next to it and hold {0} to min
 TUTORIAL_2_TITLE,Sell it,Sat
 TUTORIAL_2_TEXT,"Take the ore to the marked station. Stop inside its ring, press {1} and sell 5 units.","Madeni işaretli istasyona götür. Halkasının içinde dur, {1} tuşuna bas ve 5 birim sat."
 TUTORIAL_3_TITLE,Take a contract,Sözleşme al
-TUTORIAL_3_TEXT,"In the station panel open Contracts and accept one. Contracts pay well and build reputation.","İstasyon panelinde Sözleşmeler sekmesini aç ve birini kabul et. Sözleşmeler iyi öder, itibar kazandırır."
+TUTORIAL_3_TEXT,In the station panel open Contracts and accept one. Contracts pay well and build reputation.,"İstasyon panelinde Sözleşmeler sekmesini aç ve birini kabul et. Sözleşmeler iyi öder, itibar kazandırır."
 TUTORIAL_4_TITLE,Cross a gate,Kapıdan geç
 TUTORIAL_4_TEXT,"Open the galaxy map with {2}. Fly into the marked gate, slow down and press {3} to jump.","Galaksi haritasını {2} ile aç. İşaretli kapının içine gir, yavaşla ve atlamak için {3} tuşuna bas."
 TUTORIAL_5_TITLE,Beat a pirate,Bir korsanı yen
-TUTORIAL_5_TEXT,"Pirates lurk farther out. Destroy one, or cripple it and press {4} to take it into your fleet.","Korsanlar daha uzakta dolaşır. Birini yok et ya da etkisiz bırakıp {4} ile filona kat."
+TUTORIAL_5_TEXT,"Pirates lurk farther out. Destroy one, or cripple it and press {4} to take it into your fleet.",Korsanlar daha uzakta dolaşır. Birini yok et ya da etkisiz bırakıp {4} ile filona kat.
 TIP_TITLE,Tip,İpucu
 TIP_OFF,Turn tips off,İpuçlarını kapat
 SET_TIPS,Show contextual tips (turning on again resets seen tips),Bağlamsal ipuçlarını göster (yeniden açınca görülenler sıfırlanır)
-TIP_LOW_HULL,"Your hull is low. Dock at any station and use Services → Repair. Lost parts come back too.","Gövden zayıf. Herhangi bir istasyona yanaş, Hizmetler → Onarım. Kopan parçalar da geri gelir."
-TIP_NO_AMMO,"Out of ammunition: guns that use rounds are silent. Refill at a station under Services → Resupply. Lasers need no ammo.","Mermin bitti: mermili silahlar susuyor. İstasyonda Hizmetler → İkmal ile doldur. Lazerler mermi istemez."
-TIP_WANTED,"A republic is looking for you. At 50 their stations refuse you. Pay the fine at one of their stations, or wait for it to fade.","Bir cumhuriyet seni arıyor. 50'de istasyonları kapını kapatır. Onların bir istasyonunda cezayı öde ya da sönmesini bekle."
-TIP_DISABLED_SHIP,"That pirate is disabled. Take it into your fleet or scrap it before its crew scuttles it.","Bu korsan etkisiz. Mürettebatı batırmadan önce filona kat ya da hurdaya sök."
+TIP_LOW_HULL,Your hull is low. Dock at any station and use Services → Repair. Lost parts come back too.,"Gövden zayıf. Herhangi bir istasyona yanaş, Hizmetler → Onarım. Kopan parçalar da geri gelir."
+TIP_NO_AMMO,Out of ammunition: guns that use rounds are silent. Refill at a station under Services → Resupply. Lasers need no ammo.,Mermin bitti: mermili silahlar susuyor. İstasyonda Hizmetler → İkmal ile doldur. Lazerler mermi istemez.
+TIP_WANTED,"A republic is looking for you. At 50 their stations refuse you. Pay the fine at one of their stations, or wait for it to fade.",Bir cumhuriyet seni arıyor. 50'de istasyonları kapını kapatır. Onların bir istasyonunda cezayı öde ya da sönmesini bekle.
+TIP_DISABLED_SHIP,That pirate is disabled. Take it into your fleet or scrap it before its crew scuttles it.,Bu korsan etkisiz. Mürettebatı batırmadan önce filona kat ya da hurdaya sök.
 TIP_CONTRABAND,"Contraband pays well, but republic patrols scan holds. Frontier outposts sell it; trade hubs buy it.","Kaçak mal iyi kazandırır ama cumhuriyet devriyeleri ambar tarar. Sınır karakolları satar, ticaret merkezleri alır."
-TIP_WAGES_OWED,"You owe wages. Morale is falling and crew will desert. Pay at any station under Services → Crew.","Maaş borcun var. Moral düşüyor, tayfa kaçacak. Herhangi bir istasyonda Hizmetler → Mürettebat ile öde."
-TIP_CREW_SHORT,"Your ship is short-handed: it fires and mines slower. Hire crew at a station under Services → Crew.","Gemin eksik kadrolu: daha yavaş ateş eder ve kazar. İstasyonda Hizmetler → Mürettebat ile tayfa al."
-TIP_CARGO_FULL,"Your hold is full. Sell at a station that buys it. The trade panel shows which goods each station takes.","Ambarın dolu. Malı alan bir istasyonda sat. Ticaret paneli hangi istasyonun ne aldığını gösterir."
+TIP_WAGES_OWED,You owe wages. Morale is falling and crew will desert. Pay at any station under Services → Crew.,"Maaş borcun var. Moral düşüyor, tayfa kaçacak. Herhangi bir istasyonda Hizmetler → Mürettebat ile öde."
+TIP_CREW_SHORT,Your ship is short-handed: it fires and mines slower. Hire crew at a station under Services → Crew.,Gemin eksik kadrolu: daha yavaş ateş eder ve kazar. İstasyonda Hizmetler → Mürettebat ile tayfa al.
+TIP_CARGO_FULL,Your hold is full. Sell at a station that buys it. The trade panel shows which goods each station takes.,Ambarın dolu. Malı alan bir istasyonda sat. Ticaret paneli hangi istasyonun ne aldığını gösterir.
 TIP_FLEET_RETREATING,"A fleet ship is retreating to repair. It pays for repairs with your credits, then returns to its order.","Bir filo gemin onarıma çekiliyor. Onarımı senin kredinle öder, sonra görevine döner."
-TIP_NEAR_GATE,"Gates link systems. Slow down inside the ring and press the jump key. The map shows where each gate leads.","Kapılar sistemleri bağlar. Halkanın içinde yavaşla ve atlama tuşuna bas. Harita her kapının nereye gittiğini gösterir."
-TIP_FIRST_WRECK,"Wrecks keep their cargo for a while. Fly over one to pick it up, if your hold has space.","Enkazlar bir süre kargolarını tutar. Ambarında yer varsa üstünden geçerek topla."
-TIP_RICH_STATION,"You have money for a second ship. Station shipyards sell fleet ships that mine or escort for you.","İkinci bir gemiye paran var. İstasyon tersaneleri senin için kazan ya da seni koruyan filo gemileri satar."
+TIP_NEAR_GATE,Gates link systems. Slow down inside the ring and press the jump key. The map shows where each gate leads.,Kapılar sistemleri bağlar. Halkanın içinde yavaşla ve atlama tuşuna bas. Harita her kapının nereye gittiğini gösterir.
+TIP_FIRST_WRECK,"Wrecks keep their cargo for a while. Fly over one to pick it up, if your hold has space.",Enkazlar bir süre kargolarını tutar. Ambarında yer varsa üstünden geçerek topla.
+TIP_RICH_STATION,You have money for a second ship. Station shipyards sell fleet ships that mine or escort for you.,İkinci bir gemiye paran var. İstasyon tersaneleri senin için kazan ya da seni koruyan filo gemileri satar.
 TITLE_SUBTITLE,working title · a space trading and fleet game,çalışma adı · uzay ticareti ve filo oyunu
 TITLE_CONTINUE,Continue,Devam et
 TITLE_NEW,New game,Yeni oyun
 TITLE_SETTINGS,Settings,Ayarlar
 TITLE_QUIT,Quit,Çıkış
-TITLE_LAST_SHIP,"Last ship: {0} · {1} system · {2:0} ¢","Son gemin: {0} · {1} sistemi · {2:0} ¢"
+TITLE_LAST_SHIP,Last ship: {0} · {1} system · {2:0} ¢,Son gemin: {0} · {1} sistemi · {2:0} ¢
 FACTION_MINOR_LEAGUE,Free Port League,Serbest Liman Birliği
 FACTION_MINOR_GUILD,Deep Mining Guild,Derin Maden Loncası
-CODEX_FACTION_MINOR_LEAGUE_TEXT,"A handful of free ports that trade with everyone. They lean toward the Azure Union and dislike Amber tariffs. Helping them costs a little standing in Amber space.","Herkesle ticaret yapan birkaç serbest liman. Mavi Birlik'e yakın durur, Kehribar gümrüğünü sevmez. Onlara yardım, Kehribar tarafında itibarını biraz düşürür."
-CODEX_FACTION_MINOR_GUILD_TEXT,"Miners who hold a few rich systems. They sell ore to the Amber Republic and stay cool toward the Free Ports.","Birkaç zengin sistemi elinde tutan madenciler. Cevheri Kehribar Cumhuriyeti'ne satar, Serbest Limanlar'a soğuk durur."
+CODEX_FACTION_MINOR_LEAGUE_TEXT,A handful of free ports that trade with everyone. They lean toward the Azure Union and dislike Amber tariffs. Helping them costs a little standing in Amber space.,"Herkesle ticaret yapan birkaç serbest liman. Mavi Birlik'e yakın durur, Kehribar gümrüğünü sevmez. Onlara yardım, Kehribar tarafında itibarını biraz düşürür."
+CODEX_FACTION_MINOR_GUILD_TEXT,Miners who hold a few rich systems. They sell ore to the Amber Republic and stay cool toward the Free Ports.,"Birkaç zengin sistemi elinde tutan madenciler. Cevheri Kehribar Cumhuriyeti'ne satar, Serbest Limanlar'a soğuk durur."
 GOOD_VOID_SHARD,Void shard,Boşluk kırığı
-CODEX_GOOD_VOID_SHARD_TEXT,"Glassy splinters that bend light. Found only in one far system. The Orun pay well for them; nobody says why.","Işığı büken camsı kıymıklar. Yalnız uzak bir sistemde bulunur. Orunlar iyi öder; nedenini kimse söylemez."
+CODEX_GOOD_VOID_SHARD_TEXT,Glassy splinters that bend light. Found only in one far system. The Orun pay well for them; nobody says why.,Işığı büken camsı kıymıklar. Yalnız uzak bir sistemde bulunur. Orunlar iyi öder; nedenini kimse söylemez.
 SPECIES_ORUN,Orun,Orun
 SPECIES_ASH,The Ash,Kül
 STATION_ARCH_ALIEN,{0} Orun Post,{0} Orun Durağı
@@ -519,24 +519,24 @@ SYSTEM_NAME_FMT,{0},{0}
 EVENT_SIGNAL_TITLE,Strange signal,Garip sinyal
 EVENT_SIGNAL_TEXT,"Your comms pick up slow, chiming tones through one of the gates here. They seem to come from {2}.","Telsizin buradaki kapılardan birinin ötesinden yavaş, çan gibi sesler alıyor. {2} yönünden geliyor gibi."
 EVENT_CONTACT_TITLE,First contact,İlk temas
-EVENT_CONTACT_TEXT,"A shell-like ship glides up and hails you in chimes. The Orun have a post in {0} and want {1}. They seem friendly.","Kabuk gibi bir gemi süzülerek yaklaşıyor ve çan sesleriyle selam veriyor. Orunların {0} sisteminde bir durağı var ve {1} istiyorlar. Dost görünüyorlar."
+EVENT_CONTACT_TEXT,A shell-like ship glides up and hails you in chimes. The Orun have a post in {0} and want {1}. They seem friendly.,Kabuk gibi bir gemi süzülerek yaklaşıyor ve çan sesleriyle selam veriyor. Orunların {0} sisteminde bir durağı var ve {1} istiyorlar. Dost görünüyorlar.
 EVENT_ASH_TITLE,Grey dust,Gri toz
-EVENT_ASH_TEXT,"Since the {1} came aboard, the crew hears whispers in the comms. Grey dust settles on the hull. Morale -{3:0}.","{1} gemiye gireli tayfa telsizde fısıltılar duyuyor. Gövdeye gri toz çöküyor. Moral -{3:0}."
+EVENT_ASH_TEXT,"Since the {1} came aboard, the crew hears whispers in the comms. Grey dust settles on the hull. Morale -{3:0}.",{1} gemiye gireli tayfa telsizde fısıltılar duyuyor. Gövdeye gri toz çöküyor. Moral -{3:0}.
 CAT_SCANNER,Scanners,Tarayıcılar
 PART_SCANNER,Survey scanner,Tarama algılayıcısı
 KEY_SCAN,Scan system (hold),Sistemi tara (basılı tut)
 HUD_SCANNING,Scanning: {0:0}%,Taranıyor: %{0:0}
 HUD_SCAN_HINT,Not scanned: slow down and hold {0},Taranmadı: yavaşla ve {0} basılı tut
 HUD_SURVEY_DATA,Survey data: {0},Tarama verisi: {0}
-TOAST_SURVEY,"{0} scanned. {1} nearby systems added to the map.","{0} tarandı. Haritaya {1} yakın sistem eklendi."
+TOAST_SURVEY,{0} scanned. {1} nearby systems added to the map.,{0} tarandı. Haritaya {1} yakın sistem eklendi.
 TOAST_SURVEY_CACHE,A hidden cargo cache is marked near the star.,Yıldızın yakınında saklı bir kargo zulası işaretlendi.
 SERVICE_SURVEY,Survey data,Tarama verisi
 SERVICE_SURVEY_STATE,"{0} records, worth {1:0} ¢","{0} kayıt, değeri {1:0} ¢"
 SERVICE_SURVEY_SELL,Sell,Sat
 CODEX_SITE_SCAN,System survey,Sistem taraması
 CODEX_SITE_SCAN_TEXT,"Hold still and let the sensors listen. Any ship can do it slowly; a survey scanner does it three times faster. A survey shows the lanes two gates out, sometimes a hidden cache, and the record sells at any station.","Dur ve algılayıcıları dinlet. Her gemi yavaşça yapabilir; tarama algılayıcısı üç kat hızlı yapar. Tarama iki kapı ötesine kadar yolları gösterir, bazen saklı bir zula bulur; kayıt her istasyonda satılır."
-TOAST_LOSS_REBUILT,"Pod landed at {0}. {1} rebuilt for {2:0} ¢.","Kapsül {0} istasyonuna indi. {1} {2:0} ¢ karşılığında yeniden yapıldı."
-TOAST_LOSS_BASIC,"Pod landed at {0}. You got a free basic ship.","Kapsül {0} istasyonuna indi. Bedava temel gemi verildi."
+TOAST_LOSS_REBUILT,Pod landed at {0}. {1} rebuilt for {2:0} ¢.,Kapsül {0} istasyonuna indi. {1} {2:0} ¢ karşılığında yeniden yapıldı.
+TOAST_LOSS_BASIC,Pod landed at {0}. You got a free basic ship.,Kapsül {0} istasyonuna indi. Bedava temel gemi verildi.
 TOAST_LOSS_CREW,{0} crew did not make it to the pod.,{0} tayfa kapsüle yetişemedi.
 TOAST_LOSS_CARGO,{0:0.#} cargo is in the wreck.,{0:0.#} kargo enkazda.
 BATTLE_TITLE_WON,Battle over,Savaş bitti
@@ -552,7 +552,7 @@ BATTLE_PARTS,Parts destroyed on your ship: {0},Geminde yok olan parça: {0}
 BATTLE_FLEET,Fleet ships lost: {0},Kaybedilen filo gemisi: {0}
 MENU_CAREER,Career,Kariyer
 CAREER_TITLE,Career summary,Kariyer özeti
-CAREER_RANK,"Standing: {0}","Ün: {0}"
+CAREER_RANK,Standing: {0},Ün: {0}
 CAREER_RANK_0,Newcomer,Çaylak
 CAREER_RANK_1,Known pilot,Tanınan pilot
 CAREER_RANK_2,Captain,Kaptan
@@ -600,7 +600,7 @@ BACKUPS_MANUAL,manual save,elle kayıt
 BACKUPS_AUTO,autosave,otomatik kayıt
 BACKUPS_LOAD,Load,Yükle
 KEY_PHOTO,Photo mode,Fotoğraf modu
-PHOTO_HINT,"PHOTO MODE  |  WASD: move  |  wheel: zoom  |  Enter or Space: save picture  |  {0} or Esc: exit","FOTOĞRAF MODU  |  WASD: kaydır  |  tekerlek: yakınlaştır  |  Enter ya da Boşluk: resmi kaydet  |  {0} ya da Esc: çık"
+PHOTO_HINT,PHOTO MODE  |  WASD: move  |  wheel: zoom  |  Enter or Space: save picture  |  {0} or Esc: exit,FOTOĞRAF MODU  |  WASD: kaydır  |  tekerlek: yakınlaştır  |  Enter ya da Boşluk: resmi kaydet  |  {0} ya da Esc: çık
 PHOTO_SAVED,Saved: {0},Kaydedildi: {0}
 PHOTO_FAILED,Could not save the picture.,Resim kaydedilemedi.
 EDITOR_EXPORT,Export,Dışa aktar
@@ -638,7 +638,7 @@ SCENARIO_PILOT_TEXT,"A light scout, a few credits and a guided first mission. Th
 SCENARIO_TRADER,Trader,Tüccar
 SCENARIO_TRADER_TEXT,"A heavy hauler with food in the hold, more credits and a delivery already signed. Slow and weakly armed.","Ambarında yiyecek olan ağır yük gemisi, daha çok kredi ve imzalanmış bir teslimat. Yavaş ve az silahlı."
 SCENARIO_MINER,Miner,Madenci
-SCENARIO_MINER_TEXT,"A mining barge and very little money. The rocks pay; pirates know it too.","Maden gemisi ve çok az para. Kayalar kazandırır; korsanlar da bunu bilir."
+SCENARIO_MINER_TEXT,A mining barge and very little money. The rocks pay; pirates know it too.,Maden gemisi ve çok az para. Kayalar kazandırır; korsanlar da bunu bilir.
 SCENARIO_MERCENARY,Mercenary,Paralı asker
 SCENARIO_MERCENARY_TEXT,"A patrol corvette, a larger crew, standing with the local republic and a pirate hunt to start with.","Devriye korveti, kalabalık tayfa, yerel cumhuriyette itibar ve başlangıçta bir korsan avı."
 SERVICE_OFFICERS,Officers,Subaylar
@@ -818,7 +818,7 @@ CODEX_SITE_SUN_CAGE,Sun Cage,Güneş Kafesi
 CODEX_SITE_SUN_CAGE_TEXT,"A lattice close around the star, still collecting light. Shields recharge faster anywhere in this system.",Yıldızın hemen çevresinde hâlâ ışık toplayan bir kafes. Bu sistemin her yerinde kalkanlar daha hızlı dolar.
 HAZARD_RADIATION,Radiation zone,Radyasyon bölgesi
 HAZARD_STORM,Magnetic storm,Manyetik fırtına
-HUD_HAZARD_RADIATION,"Radiation: shield and hull wear","Radyasyon: kalkan ve gövde aşınıyor"
+HUD_HAZARD_RADIATION,Radiation: shield and hull wear,Radyasyon: kalkan ve gövde aşınıyor
 HUD_HAZARD_STORM,Magnetic storm: you are being pushed off course,Manyetik fırtına: rotadan itiliyorsun
 CODEX_SITE_RADIATION,Radiation zone,Radyasyon bölgesi
 CODEX_SITE_RADIATION_TEXT,"A pocket of hard radiation. Shields drain first, then the hull wears down. It will not finish a ship, but it leaves it weak.","Sert radyasyonlu bir cep. Önce kalkan boşalır, sonra gövde aşınır. Gemiyi bitirmez ama zayıf bırakır."
@@ -1790,7 +1790,7 @@ ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
 ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
 ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
 ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
-ACH_ALL_LEGENDS_DESC,Finish all 30 unique events in one galaxy.,Bir galakside 30 benzersiz olayın hepsini tamamla.
+ACH_ALL_LEGENDS_DESC,Finish all 35 unique events in one galaxy.,Bir galakside 35 benzersiz olayın hepsini tamamla.
 ACH_NEW_ERA_NAME,New Era,Yeni Çağ
 ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
 ACH_FINAL_ERA_NAME,Final Era,Son Çağ
@@ -2010,7 +2010,7 @@ DOCTRINE_ASSAULT,Assault,Saldırı
 DOCTRINE_DEFENSE,Defense,Savunma
 DOCTRINE_SWIFT,Swift,Çevik
 FLEET_DOCTRINE,Doctrine: {0},Doktrin: {0}
-FLEET_DOCTRINE_TIP,"Fleet doctrine for you and your fleet:\nAssault: damage +10%, shields -10%\nDefense: shields +20%, damage -5%\nSwift: dodge +8%, damage -5%","Sen ve filon için doktrin:\nSaldırı: hasar +%10, kalkan -%10\nSavunma: kalkan +%20, hasar -%5\nÇevik: sıyırma +%8, hasar -%5"
+FLEET_DOCTRINE_TIP,"Fleet doctrine for you and your fleet:\nAssault: damage +10%, shields -10%\nDefense: shields 25% stronger while up\nSwift: incoming damage -10% (grazing)","Sen ve filon için doktrin:\nSaldırı: hasar +%10, kalkan -%10\nSavunma: kalkan ayaktayken %25 güçlü\nÇevik: gelen hasar -%10 (sıyırma)"
 WHY_DOCTRINE_DOCK,Doctrine can only be changed while docked.,Doktrin yalnız limandayken değişir.
 FLEET_DRONE_FIGHTER,Drones: fighter,Dronlar: avcı
 FLEET_DRONE_BOMBER,Drones: bomber,Dronlar: bombacı
@@ -2138,3 +2138,86 @@ LOAD_TIP_68,A supply bay keeps your gunships firing: it refills nearby allies' a
 LOAD_TIP_69,Deep space beacons (9) reveal the map around them and make raids rarer in that system.,Derin uzay işaretçileri (9) çevrelerindeki haritayı açar ve o sistemde akınları seyreltir.
 LOAD_TIP_70,Break a pirate armada and the republic sends you a part as thanks. Watch for the second wave.,Bir korsan armadasını dağıtırsan cumhuriyet teşekkür olarak parça gönderir. İkinci dalgaya dikkat.
 LOAD_TIP_71,"The workshop shows firing arc coverage. Fixed guns hit hardest, turrets cover every side.","Atölye atış açısı kapsamasını gösterir. Sabit silah en sert vurur, taret her yönü görür."
+SHIP_SUPPLY_TENDER,Supply tender,İkmal gemisi
+SHIP_ESCORT_CARRIER,Escort carrier,Refakat taşıyıcısı
+SHIP_DREADNOUGHT,Dreadnought,Dretnot
+ELITE_TRAIT_4,warlord,savaş ağası
+TECH_T_SHIELD_MATRIX,Shield matrix,Kalkan matrisi
+TECH_T_SHIELD_MATRIX_DESC,Mk III shield generator,Mk III kalkan üreteci
+TECH_T_LANCES,Focused lances,Odaklı mızraklar
+TECH_T_LANCES_DESC,T4 fixed laser with long reach,uzun menzilli T4 sabit lazer
+TECH_T_SWARM_MISSILES,Swarm missiles,Sürü füzeleri
+TECH_T_SWARM_MISSILES_DESC,"T5 missile rack, five smart missiles per volley","T5 füze rafı, yaylım başına beş akıllı füze"
+TECH_T_DREADNOUGHT,Dreadnought keel,Dretnot omurgası
+TECH_T_DREADNOUGHT_DESC,"the largest hull: 40×14, built only at big shipyards","en büyük gövde: 40×14, yalnız büyük tersanelerde"
+PART_LASER_T4,Lance Laser (T4),Mızrak Lazer (T4)
+PART_DESC_LASER_T4,Fixed beam weapon with long reach and high rate of fire.,"Uzun menzilli, hızlı ateş eden sabit ışın silahı."
+PART_MISSILE_T5,Swarm Missile Rack (T5),Sürü Füze Rafı (T5)
+PART_DESC_MISSILE_T5,Fires five smart missiles that pick new targets.,Hedef değiştirebilen beş akıllı füze atar.
+PART_SHIELD_T3,Shield Generator Mk III,Kalkan Üreteci Mk III
+PART_DESC_SHIELD_T3,"Stronger shield, between Mk II and Aegis.",Mk II ile Aegis arası güçlü kalkan.
+PART_ARMOR_T5,Titan Armor (T5),Titan Zırhı (T5)
+PART_DESC_ARMOR_T5,The toughest standard armor tile.,En dayanıklı standart zırh levhası.
+HULL_HULL_DREADNOUGHT,Dreadnought hull (40×14),Dretnot gövdesi (40×14)
+CODEX_HULL_DREADNOUGHT,Dreadnought hull,Dretnot gövdesi
+CODEX_HULL_DREADNOUGHT_TEXT,The largest keel any yard can lay: a flying fortress with room for a whole battery of lances and a wall of armor.,Bir tersanenin kurabileceği en büyük omurga: koca bir mızrak bataryasına ve zırh duvarına yer olan uçan kale.
+MISSION_EXPLORE,explore,keşif
+TOAST_GROUP_SCAN,Your exploration group scanned {0}.,Keşif grubun {0} sistemini taradı.
+TOAST_WARLORD_DOWN,Warlord down: triple bounty!,Savaş ağası düştü: üç kat ödül!
+HUD_OUT_OF_COMMAND,{0} ships out of command range (no +5%),{0} gemi komuta menzili dışında (+%5 yok)
+HUD_WARLORDS,Warlords nearby: {0},Yakında savaş ağası: {0}
+STAR_FX_WHITE,White star: shields recharge 15% slower,Beyaz yıldız: kalkanlar %15 yavaş dolar
+STAR_FX_BLUE,Blue star: energy weapons +10% damage,Mavi yıldız: enerji silahları +%10 hasar
+STAR_FX_RED,Red dwarf: sensors 10% shorter,Kırmızı cüce: algılayıcılar %10 kısa
+MAP_BEACON_JUMP,Jump to beacon,İşaretçiye atla
+MAP_BEACON_JUMP_TIP,"Jump straight to this beacon ({0:0} cr, 2 min cooldown). Your fleet comes too.","Doğrudan bu işaretçiye atla ({0:0} kr, 2 dk bekleme). Filon da gelir."
+WHY_BEACON_JUMP_NO_BEACON,You need a beacon here and at the target.,Burada ve hedefte işaretçi gerekir.
+WHY_BEACON_JUMP_BATTLE,Not during battle.,Savaş sırasında olmaz.
+EDITOR_AUTOFILL,Auto fill ▾,Otomatik doldur ▾
+EDITOR_AUTOFILL_TIP,Fills empty space for a role with the best parts you have. Undo with Ctrl+Z.,Boş yerleri bir role göre elindeki en iyi parçalarla doldurur. Ctrl+Z ile geri al.
+EDITOR_AUTOFILL_NONE,Nothing to add: no space or no suitable parts.,Eklenecek bir şey yok: yer ya da uygun parça yok.
+EDITOR_AUTOFILLED,{0} parts added ({1}).,{0} parça eklendi ({1}).
+AUTO_ROLE_GUNSHIP,gunship,savaş gemisi
+AUTO_ROLE_CARRIER,carrier,taşıyıcı
+AUTO_ROLE_SUPPLY,supply,ikmal
+AUTO_ROLE_TANK,tank,kalkan duvarı
+SCANDATA_SELL,"Sell scan data ({0} systems, {1:0} cr)","Tarama verisi sat ({0} sistem, {1:0} kr)"
+SCANDATA_SELL_TIP,Republic stations buy the scan data of every system you have scanned and not sold yet.,Cumhuriyet istasyonları taradığın ve henüz satmadığın her sistemin verisini alır.
+UNIQUE_LOST_LIGHTHOUSE,The Lost Lighthouse,Kayıp Fener
+UNIQUE_LOST_LIGHTHOUSE_TEXT,An ancient beacon that once guided whole fleets. Repair its electronics and it lights again.,"Bir zamanlar koca filolara yol gösteren kadim bir fener. Elektroniğini onar, yeniden yansın."
+UNIQUE_WARLORD_THRONE,The Warlord's Throne,Ağanın Tahtı
+UNIQUE_WARLORD_THRONE_TEXT,A station where pirate warlords crown themselves. Its guard is the strongest in the lanes.,Korsan ağalarının kendini taçlandırdığı istasyon. Muhafızları yolların en güçlüsü.
+UNIQUE_PHOENIX_NEST,The Phoenix Nest,Anka Yuvası
+UNIQUE_PHOENIX_NEST_TEXT,"Hull plates that heal in starlight, guarded by the Ash.",Yıldız ışığında iyileşen gövde levhaları; Kül bekliyor.
+UNIQUE_TIDAL_MOON,The Tidal Moon,Gelgit Ayı
+UNIQUE_TIDAL_MOON_TEXT,A moon whose oceans rise and fall in a perfect shield pattern. Study both tides and bring ice for the core.,"Okyanusları kusursuz bir kalkan deseniyle kabarıp çekilen bir ay. İki gelgiti incele, çekirdek için buz getir."
+UNIQUE_COMET_RACE,The Comet Race,Kuyruklu Yıldız Yarışı
+UNIQUE_COMET_RACE_TEXT,A comet that crosses three systems. Keep up with it and claim its drive.,"Üç sistemi geçen bir kuyruklu yıldız. Ona yetiş, sürücüsünü al."
+TITLE_LIGHTKEEPER,Lightkeeper,Fener Bekçisi
+TITLE_COMET_RIDER,Comet Rider,Kuyruklu Yıldız Binicisi
+PART_BEACON_CORE,Beacon Core (unique),Fener Çekirdeği (benzersiz)
+PART_DESC_BEACON_CORE,Long-range scanner that also earns research points.,Araştırma puanı da kazandıran uzun menzilli tarayıcı.
+PART_WARLORD_CANNON,Warlord Cannon (unique),Ağa Topu (benzersiz)
+PART_DESC_WARLORD_CANNON,Fast-firing armor-piercing rail gun.,"Hızlı ateşli, zırh delen ray topu."
+PART_PHOENIX_PLATING,Phoenix Plating (unique),Anka Kaplaması (benzersiz)
+PART_DESC_PHOENIX_PLATING,The strongest armor tile in the galaxy.,Galaksinin en sağlam zırh levhası.
+PART_TIDE_SHIELD,Tide Shield (unique),Gelgit Kalkanı (benzersiz)
+PART_DESC_TIDE_SHIELD,Huge shield that recovers fast after it breaks.,Çöktükten sonra hızla toparlanan dev kalkan.
+PART_COMET_DRIVE,Comet Drive (unique),Kuyruklu Yıldız Sürücüsü (benzersiz)
+PART_DESC_COMET_DRIVE,The most powerful engine ever found.,Bulunmuş en güçlü motor.
+ACH_WARLORD_SLAYER_NAME,Warlord Slayer,Ağa Avcısı
+ACH_WARLORD_SLAYER_DESC,Bring down a pirate warlord.,Bir korsan savaş ağasını düşür.
+ACH_NETWORK_RUNNER_NAME,Network Runner,Ağ Koşucusu
+ACH_NETWORK_RUNNER_DESC,Jump between beacons 5 times.,İşaretçiler arasında 5 kez atla.
+ACH_FAR_EXPLORER_NAME,Far Explorer,Uzak Kâşif
+ACH_FAR_EXPLORER_DESC,Let exploration groups scan 10 systems.,Keşif gruplarına 10 sistem taratın.
+ACH_CHART_SELLER_NAME,Chart Seller,Harita Tüccarı
+ACH_CHART_SELLER_DESC,Sell scan data of 20 systems.,20 sistemin tarama verisini sat.
+ACH_LEGEND_COLLECTOR_NAME,Legend Collector,Efsane Koleksiyoncusu
+ACH_LEGEND_COLLECTOR_DESC,Finish 25 unique events in one galaxy.,Bir galakside 25 benzersiz olayı tamamla.
+LOAD_TIP_72,Stay close to your flagship: ships inside the command ring deal 5% more damage.,Amiral gemine yakın dur: komuta halkasının içindeki gemiler %5 fazla hasar verir.
+LOAD_TIP_73,"Warlords wear a red ring. They are tough, but pay triple bounty.",Savaş ağaları kırmızı halka taşır. Serttirler ama üç kat ödül verirler.
+LOAD_TIP_74,Send a task group on an exploration mission: it scans the nearest unscanned systems by itself.,Bir görev grubunu keşfe gönder: en yakın taranmamış sistemleri kendisi tarar.
+LOAD_TIP_75,Republic stations buy your scan data. Exploring pays.,Cumhuriyet istasyonları tarama verini satın alır. Keşif para eder.
+LOAD_TIP_76,"In the workshop, Auto fill builds a gunship, carrier, supply ship or shield wall from the parts you have.","Atölyede Otomatik doldur, elindeki parçalarla savaş gemisi, taşıyıcı, ikmal gemisi ya da kalkan duvarı kurar."
+LOAD_TIP_77,"Star colors matter: blue stars boost energy weapons, white stars slow shields, red dwarfs shorten sensors.","Yıldız rengi önemli: mavi yıldız enerji silahını güçlendirir, beyaz kalkanı yavaşlatır, kırmızı cüce algılayıcıyı kısaltır."
