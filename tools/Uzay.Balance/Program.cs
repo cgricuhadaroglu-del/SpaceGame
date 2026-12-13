@@ -41,6 +41,7 @@ public static class Program
 
         var cat = new GameCatalog();
         foreach (var f in Directory.GetFiles(Path.Combine(data, "parts"), "*.json")) cat.AddPartJson(File.ReadAllText(f), f);
+        Variants.ExpandJson(cat, File.ReadAllText(Path.Combine(data, "variants.json")));
         foreach (var f in Directory.GetFiles(Path.Combine(data, "hulls"), "*.json")) cat.AddHullJson(File.ReadAllText(f), f);
         T Load<T>(string n) => GameCatalog.Parse<T>(File.ReadAllText(Path.Combine(data, n)), n);
         var eco = Load<EconomyDef>("economy.json");

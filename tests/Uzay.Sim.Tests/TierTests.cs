@@ -13,6 +13,7 @@ public class TierTests
         foreach (var p in Round5Tests.Cat.Parts.Values)
         {
             Assert.InRange(p.Tier, 1, 5);
+            if (Uzay.Sim.Data.Variants.IsVariant(p.Id)) continue; // varyant kilidi: temel + varyant teknolojisi (PartVariantTests)
             if (p.Tier == 1 || p.Unique) { Assert.Null(Research.UnlockerOf(p.Id)); continue; }
             var t = Research.UnlockerOf(p.Id);
             Assert.True(t is not null, p.Id + " kilidi açan teknoloji yok");

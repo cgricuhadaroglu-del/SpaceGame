@@ -2472,3 +2472,23 @@ EDITOR_SHAPE_RESET,Shape reset to the template hull.,Şekil şablon gövdeye dö
 EDITOR_SHAPE_INFO,"Hull cells {0} (allowed {1}-{2}, max size {3}x{4})","Gövde hücresi {0} (izin {1}-{2}, en çok {3}x{4})"
 EDITOR_SHAPE_STATS,"Drawn hull: {0:0} hp, mass limit {1:0}, price {2:0} (15% custom-build fee)","Çizilmiş gövde: {0:0} can, kütle sınırı {1:0}, fiyat {2:0} (%15 ısmarlama farkı)"
 EDITOR_HINT_DRAW,Hull drawing | Left click/drag: add cell | Right click/drag: remove cell | Ctrl+Z: undo | H: back to parts,Gövde çizimi | Sol tık/sürükle: hücre ekle | Sağ tık/sürükle: hücre sil | Ctrl+Z: geri al | H: parçalara dön
+TECH_T_VARIANTS,Part Variants,Parça Varyantları
+TECH_T_VARIANTS_DESC,"hardened, light and long-range part refits","dayanıklı, hafif ve uzun menzilli parça dönüşümleri"
+TECH_T_OVERCHARGE,Overcharge,Aşırı Şarj
+TECH_T_OVERCHARGE_DESC,overcharged part refits,aşırı şarjlı parça dönüşümü
+VARIANT_HARDENED,Hardened,Dayanıklı
+VARIANT_LIGHT,Light,Hafif
+VARIANT_LONGRANGE,Long-range,Uzun menzil
+VARIANT_OVERCHARGED,Overcharged,Aşırı şarjlı
+VARIANT_RELIC,Relic,Kalıntı
+EDITOR_VARIANT_FILTER_TIP,"Part variants: hardened, light, long-range, overcharged and relic versions of base parts. Unlock with research, get them by refitting at stations.","Parça varyantları: temel parçaların dayanıklı, hafif, uzun menzilli, aşırı şarjlı ve kalıntı sürümleri. Araştırmayla açılır, istasyonda dönüşümle edinilir."
+EDITOR_VARIANT_BASE,Base parts,Temel parçalar
+EDITOR_VARIANT_ALL,All variants,Tüm varyantlar
+VARIANT_DESC_HARDENED,"Hardened: +60% durability, +20% mass.","Dayanıklı: %60 daha sağlam, %20 daha ağır."
+VARIANT_DESC_LIGHT,"Light: -35% mass, -25% durability.","Hafif: %35 daha hafif, %25 daha az sağlam."
+VARIANT_DESC_LONGRANGE,"Long-range: +25% range, faster shots, -10% fire rate.","Uzun menzil: %25 menzil, daha hızlı mermi, %10 yavaş atış."
+VARIANT_DESC_OVERCHARGED,"Overcharged: +25% damage/output, +40% power draw, more fragile.","Aşırı şarjlı: %25 hasar/çıktı, %40 fazla güç çeker, daha kırılgan."
+VARIANT_DESC_RELIC,Relic: an ancient refit found in anomalies. Stronger in every way; cannot be bought.,Kalıntı: anomalilerde bulunan kadim bir dönüşüm. Her yönden güçlü; satın alınamaz.
+REFIT_TITLE,Part refit (from your stock),Parça dönüşümü (ambarından)
+REFIT_DO,Refit,Dönüştür
+TOAST_RELIC,Relic part found: {0}. It is in your stock; fit it in the workshop.,Kalıntı parça bulundu: {0}. Ambarına kondu; atölyede tak.

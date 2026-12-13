@@ -30,7 +30,7 @@ public partial class Main
     private void Round19Toasts()
     {
         var m = _sim.Mech;
-        if (m.LastGift is { } g) { Toast(string.Format(Tr("TOAST_GIFT"), Tr("PART_" + g.ToUpperInvariant())), true); AudioDirector.Ui("ui_confirm"); m.LastGift = null; }
+        if (m.LastGift is { } g) { Toast(string.Format(Tr("TOAST_GIFT"), PartNames.Name(g)), true); AudioDirector.Ui("ui_confirm"); m.LastGift = null; }
     }
 
     private string Round19Hud(Ship player)

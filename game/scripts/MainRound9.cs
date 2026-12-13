@@ -132,7 +132,7 @@ public partial class Main
         {
             var f = dr.Split('|');
             if (f[0] == "ship") Toast(string.Format(Tr("TOAST_DERELICT_SHIP"), Tr(f[2]), f[1]), true);
-            else Toast(string.Format(Tr("TOAST_DERELICT_SCRAP"), f[1], f[2].Length > 0 ? Tr("PART_" + f[2].ToUpperInvariant()) : "—"), true);
+            else Toast(string.Format(Tr("TOAST_DERELICT_SCRAP"), f[1], f[2].Length > 0 ? PartNames.Name(f[2]) : "—"), true);
             AudioDirector.Ui("ui_confirm");
             m.LastDerelict = null;
         }

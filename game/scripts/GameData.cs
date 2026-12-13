@@ -28,6 +28,7 @@ public sealed class GameData
         var d = new GameData();
         foreach (var path in JsonFiles($"{Root}/parts"))
             d.Catalog.AddPartJson(Read(path), path);
+        Variants.ExpandJson(d.Catalog, Read($"{Root}/variants.json")); // parça varyantları (C7)
         foreach (var path in JsonFiles($"{Root}/hulls"))
             d.Catalog.AddHullJson(Read(path), path);
         foreach (var path in JsonFiles($"{Root}/ships"))

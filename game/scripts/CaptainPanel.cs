@@ -153,7 +153,7 @@ public partial class CaptainPanel : CanvasLayer
         string kind = a[1], day = a[0];
         var f = a[2].Split('|');
         string P(int i) => i < f.Length && f[i].Length > 0 ? f[i] : "";
-        string PartName(string id) => id.Length == 0 ? "" : id.Contains('_') && id.ToUpperInvariant() == id ? Tr(id) : Tr("PART_" + id.ToUpperInvariant());
+        string PartName(string id) => id.Length == 0 ? "" : id.Contains('_') && id.ToUpperInvariant() == id ? Tr(id) : PartNames.Name(id);
         string text = kind switch
         {
             "derelict" => P(0) == "ship" ? string.Format(Tr("JOURNAL_DERELICT_SHIP"), Tr(P(2)), P(1)) : string.Format(Tr("JOURNAL_DERELICT_SCRAP"), P(1)),

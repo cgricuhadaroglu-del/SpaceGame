@@ -17,7 +17,7 @@ public partial class Main
         if (m.LastWreckSalvage is { } ws)
         {
             var f = ws.Split('|');
-            Toast(string.Format(Tr("TOAST_WRECK_SALVAGE"), Tr(f[0]), f[1], f.Length > 2 && f[2].Length > 0 ? "+ " + Tr("PART_" + f[2].ToUpperInvariant()) : ""), true);
+            Toast(string.Format(Tr("TOAST_WRECK_SALVAGE"), Tr(f[0]), f[1], f.Length > 2 && f[2].Length > 0 ? "+ " + PartNames.Name(f[2]) : ""), true);
             AudioDirector.Ui("ui_confirm");
             m.LastWreckSalvage = null;
         }
@@ -37,7 +37,7 @@ public partial class Main
                     var def = Uniques.Def(f[1]);
                     string reward = string.Join(", ", new[]
                     {
-                        def.Part is { } p ? Tr("PART_" + p.ToUpperInvariant()) : null,
+                        def.Part is { } p ? PartNames.Name(p) : null,
                         def.Title is { } t ? Tr("TITLE_" + t.ToUpperInvariant()) : null,
                         def.Credits > 0 ? $"{def.Credits:0}¢" : null,
                         def.Research > 0 ? string.Format(Tr("REWARD_RESEARCH"), def.Research) : null,

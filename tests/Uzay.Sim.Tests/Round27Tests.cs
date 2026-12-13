@@ -188,3 +188,65 @@ public class CustomHullTests
         Assert.Equal(bp.Shape, back.Shape);
     }
 }
+
+public class PartVariantTests
+{
+    private static GameCatalog Cat => Round5Tests.Cat;
+
+    [Fact]
+    public void Variants_GeneratedFromData_WithExpectedMods()
+    {
+        var b = Cat.Parts["laser"];
+        var h = Cat.Parts["laser@hardened"];
+        Assert.Equal(b.Hp * 1.6f, h.Hp, 2);
+        Assert.Equal(b.Art, h.Art);
+        Assert.True(h.HasTag("variant"));
+        var o = Cat.Parts["laser@overcharged"];
+        Assert.True(o.Damage > b.Damage && o.PowerDraw > b.PowerDraw);
+        Assert.False(Cat.Parts.ContainsKey("corridor@hardened"));
+        Assert.DoesNotContain(Cat.Parts.Values, p => p.Unique && Variants.IsVariant(p.Id));
+        foreach (var id in PartRefit.RelicPool) Assert.True(Cat.Parts.ContainsKey(id + "@relic"), id);
+    }
+
+    [Fact]
+    public void VariantLock_FollowsTech_AndBase()
+    {
+        var sim = Round5Tests.NewSim();
+        Assert.True(Research.PartLocked(sim, "laser@hardened"));
+        sim.Mech.Techs.Add("t_variants");
+        Assert.False(Research.PartLocked(sim, "laser@hardened"));
+        Assert.True(Research.PartLocked(sim, "laser@overcharged"));
+        Assert.False(Research.PartLocked(sim, "laser@relic"));
+        Assert.True(Research.PartLocked(sim, "laser_t3@hardened")); // temel kilitli
+    }
+
+    [Fact]
+    public void Refit_ConvertsStock_ForFee()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Mech.Techs.Add("t_variants");
+        var p = sim.PlayerShip!;
+        var st = sim.Stations.First(s => PartRefit.Service(s));
+        p.Position = st.Position; p.Velocity = Vector2.Zero;
+        Assert.Equal(TradeResult.NotEnoughStock, PartRefit.Convert(sim, p, st, Cat, "laser", "hardened"));
+        sim.Inventory["laser"] = 1;
+        sim.Credits = 10000;
+        Assert.Contains(PartRefit.Options(sim, Cat), o => o.Variant.Id == "laser@hardened" && !o.Locked);
+        Assert.Equal(TradeResult.NoMarket, PartRefit.Convert(sim, p, st, Cat, "laser", "relic"));
+        Assert.Equal(TradeResult.Ok, PartRefit.Convert(sim, p, st, Cat, "laser", "hardened"));
+        Assert.Equal(0, sim.Inventory["laser"]);
+        Assert.Equal(1, sim.Inventory["laser@hardened"]);
+        Assert.True(sim.Credits < 10000);
+    }
+
+    [Fact]
+    public void Relic_FromAnomaly_IsDeterministic()
+    {
+        var a = Round5Tests.NewSim();
+        var b = Round5Tests.NewSim();
+        Assert.Equal(PartRefit.GrantRelic(a, 5), PartRefit.GrantRelic(b, 5));
+        Assert.EndsWith("@relic", a.Mech.LastRelic);
+        var design = ShipBuilder.Build(new Blueprint { Id = "r", Hull = "hull_frigate", Parts = new() { new(a.Mech.LastRelic!, 6, 3) } }, Cat);
+        Assert.NotNull(design.Design);
+    }
+}

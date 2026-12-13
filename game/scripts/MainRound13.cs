@@ -42,7 +42,7 @@ public partial class Main
         if (m.LastTech is { } lt)
         {
             var t = Research.Techs.FirstOrDefault(x => x.Id == lt);
-            string unlocks = t is null ? "" : string.Join(", ", t.Parts.Select(p => Tr("PART_" + p.ToUpperInvariant())).Concat(t.HullIds.Select(h => Tr("HULL_" + h.ToUpperInvariant()))));
+            string unlocks = t is null ? "" : string.Join(", ", t.Parts.Select(p => PartNames.Name(p)).Concat(t.HullIds.Select(h => Tr("HULL_" + h.ToUpperInvariant()))));
             Toast(string.Format(Tr("TOAST_TECH_LEARNED"), Tr("TECH_" + lt.ToUpperInvariant()), unlocks.Length > 0 ? unlocks : Tr("TECH_" + lt.ToUpperInvariant() + "_DESC")), true);
             AudioDirector.Ui("ui_confirm");
             m.LastTech = null;
@@ -57,7 +57,7 @@ public partial class Main
             m.LastBounty = null;
         }
         m.LastShieldBreak = false;
-        if (m.LastEliteLoot is { } el) { Toast(string.Format(Tr("TOAST_ELITE_LOOT"), Tr("PART_" + el.ToUpperInvariant())), true); AudioDirector.Ui("ui_confirm"); m.LastEliteLoot = null; }
+        if (m.LastEliteLoot is { } el) { Toast(string.Format(Tr("TOAST_ELITE_LOOT"), PartNames.Name(el)), true); AudioDirector.Ui("ui_confirm"); m.LastEliteLoot = null; }
     }
 
     private string Round13Hud(Ship player)

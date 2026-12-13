@@ -89,7 +89,7 @@ public static class DesignTools
         bool Has(PartCategory c) => parts.Any(p => catalog.Parts.TryGetValue(p.Part, out var d) && d.Category == c);
         // aday sırası: en iyi puanlı önce; sığmazsa sıradaki (küçük gövdeye büyük reaktör sığmaz)
         List<PartDef> Pick(PartCategory c, Func<PartDef, float> score) => catalog.Parts.Values
-            .Where(d => d.Category == c && !d.Unique && (available?.Invoke(d.Id) ?? true))
+            .Where(d => d.Category == c && !d.Unique && !Variants.IsVariant(d.Id) && (available?.Invoke(d.Id) ?? true))
             .OrderBy(score).ThenBy(d => d.Id).ToList();
 
         bool TryAdd(List<PartDef> defs, int prefer)
@@ -129,7 +129,7 @@ public static class DesignTools
         settings ??= BuildSettings.Default;
         var (parts, added) = Complete(bp, catalog, settings, available);
         if (CustomHull.Resolve(catalog, bp) is not { } hull) return (parts, added);
-        bool Ok(PartDef d) => !d.Unique && (available?.Invoke(d.Id) ?? true);
+        bool Ok(PartDef d) => !d.Unique && !Variants.IsVariant(d.Id) && (available?.Invoke(d.Id) ?? true);
         float Dps(PartDef d) => d.Damage * d.FireRate * Math.Max(1, d.Pellets);
         PartDef? Best(Func<PartDef, bool> f, Func<PartDef, float> score) => catalog.Parts.Values.Where(d => Ok(d) && f(d)).OrderByDescending(score).ThenBy(d => d.Id).FirstOrDefault();
         var gun = Best(d => d.IsGun && d.Damage > 0 && d.Category == PartCategory.Weapon, d => Dps(d) / (d.Width * d.Height));

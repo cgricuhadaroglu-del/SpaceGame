@@ -47,6 +47,8 @@ public partial class EditorScreen : Node2D
     private OptionButton _categoryFilter = null!;
     private LineEdit _search = null!; // parça arama (görev 220)
     private OptionButton _tierFilter = null!; // kademe süzgeci (görev 301)
+    private OptionButton _variantFilter = null!; // varyant süzgeci (C7): 0 temel, 1 tümü, 2+ tek varyant
+    private readonly List<string> _variantIds = new();
     private CheckBox _onlyUsable = null!; // yalnız kullanılabilir (görev 316)
     private CheckButton _arcsBtn = null!; // atış açıları (görev 222)
     private bool _arcs;
@@ -175,7 +177,7 @@ public partial class EditorScreen : Node2D
         _parts.AddRange(parts);
         Rebuild();
         _status.Text = string.Format(Tr("EDITOR_COMPLETED"),
-            string.Join(", ", added.Select(id => Tr("PART_" + id.ToUpperInvariant()))));
+            string.Join(", ", added.Select(id => PartNames.Name(id))));
     }
 
     private void AutoFillRole(string role)
@@ -858,6 +860,12 @@ public partial class EditorScreen : Node2D
         _onlyUsable.Toggled += _ => FillPartList();
         trow.AddChild(_onlyUsable);
         lbox.AddChild(trow);
+        _variantFilter = new OptionButton { TooltipText = Tr("EDITOR_VARIANT_FILTER_TIP") };
+        _variantFilter.AddItem(Tr("EDITOR_VARIANT_BASE"));
+        _variantFilter.AddItem(Tr("EDITOR_VARIANT_ALL"));
+        foreach (var v in Variants.Defs.Keys.OrderBy(k => k)) { _variantIds.Add(v); _variantFilter.AddItem(Tr("VARIANT_" + v.ToUpperInvariant())); }
+        _variantFilter.ItemSelected += _ => FillPartList();
+        lbox.AddChild(_variantFilter);
         _partList = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 400) };
         _partList.ItemSelected += idx => PickPart(_listedParts[(int)idx]);
         lbox.AddChild(_partList);
@@ -1059,8 +1067,16 @@ public partial class EditorScreen : Node2D
         {
             if (sel > 0 && (int)p.Category != sel - 1) continue;
             if (_tierFilter is { Selected: > 0 } && p.Tier != _tierFilter.Selected) continue;
+            if (Variants.VariantOf(p.Id) is { } vr)
+            {
+                int vf = _variantFilter?.Selected ?? 0;
+                bool owned = _career && Available(p.Id) > 0;
+                if (vf == 0 && !owned) continue;
+                if (vf >= 2 && _variantIds[vf - 2] != vr) continue;
+            }
+            else if (_variantFilter is { Selected: >= 2 }) continue;
             if (_onlyUsable is { ButtonPressed: true } && (Session.Sim is { } us && Research.PartLocked(us, p.Id) || _career && Available(p.Id) <= 0)) continue;
-            if (_search is { Text.Length: > 0 } && !Tr("PART_" + p.Id.ToUpperInvariant()).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
+            if (_search is { Text.Length: > 0 } && !PartNames.Name(p.Id).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
                 && !p.Id.Contains(_search.Text, System.StringComparison.OrdinalIgnoreCase)) continue;
             _listedParts.Add(p);
             var icon = Uzay.Sim.World.Logistics.IsCorridor(p) || Uzay.Sim.World.Logistics.IsQuarters(p) ? null : ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
@@ -1072,7 +1088,7 @@ public partial class EditorScreen : Node2D
     }
 
     private string PartLabel(PartDef p) =>
-        $"{ResearchPanel.TierBadge(p.Tier)} {Tr("PART_" + p.Id.ToUpperInvariant())}{(_career ? $"  ×{Mathf.Max(Available(p.Id), 0)}" : "")}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)";
+        $"{ResearchPanel.TierBadge(p.Tier)} {PartNames.Name(p.Id)}{(_career ? $"  ×{Mathf.Max(Available(p.Id), 0)}" : "")}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)";
 
     /// <summary>Kariyerde parça sayılarını günceller (liste yeniden kurulmaz, seçim korunur).</summary>
     private void RefreshPartCounts()
@@ -1086,11 +1102,17 @@ public partial class EditorScreen : Node2D
 
     private string PartTooltip(PartDef p)
     {
-        var lines = new List<string> { $"{Tr("PART_" + p.Id.ToUpperInvariant())}  ({ResearchPanel.TierBadge(p.Tier)})", Tr("PART_DESC_" + p.Category.ToString().ToUpperInvariant()) };
+        var lines = new List<string> { $"{PartNames.Name(p.Id)}  ({ResearchPanel.TierBadge(p.Tier)})", Tr("PART_DESC_" + p.Category.ToString().ToUpperInvariant()) };
         if (Tr("PART_DESC_" + p.Id.ToUpperInvariant()) is var own && own != "PART_DESC_" + p.Id.ToUpperInvariant()) lines.Add(own);
         if (Session.Sim is { } rs && Research.PartLocked(rs, p.Id) && Research.UnlockerOf(p.Id) is { } ut)
             lines.Add(string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era));
         if (p.Unique) lines.Add(Tr("PART_UNIQUE"));
+        if (Variants.VariantOf(p.Id) is { } vr)
+        {
+            lines.Add(Tr("VARIANT_DESC_" + vr.ToUpperInvariant()));
+            if (Session.Sim is { } vs && Research.PartLocked(vs, p.Id) && Variants.Defs.TryGetValue(vr, out var vd) && vd.Tech is { } vt)
+                lines.Add(string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + vt.ToUpperInvariant()), Research.Techs.First(t => t.Id == vt).Era));
+        }
         // sabit / taret ayrımı (kullanıcı 13.12: önemli)
         if (p.Category == PartCategory.Weapon) lines.Add(Tr("PART_FIXED"));
         if (p.Category == PartCategory.Turret) lines.Add(string.Format(Tr("PART_TURRET_INFO"), Mathf.RadToDeg(p.TurnRate).ToString("0")));
@@ -1197,7 +1219,7 @@ public partial class EditorScreen : Node2D
             // her sorun + nasıl düzeltilir (görev 158); aynı tür sorunun ipucu bir kez
             var seen = new HashSet<BuildIssueCode>();
             _issues.Text = string.Join("\n", _build.Issues.Select(i =>
-                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + Tr("PART_" + _parts[i.PartIndex].Part.ToUpperInvariant()) : "")}[/color]" +
+                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + PartNames.Name(_parts[i.PartIndex].Part) : "")}[/color]" +
                 (seen.Add(i.Code) ? $"\n   [color=#6a5640][i]→ {Tr(DesignTools.FixKey(i))}[/i][/color]" : "")));
         }
         if (_flyBtn is not null)
@@ -1209,7 +1231,7 @@ public partial class EditorScreen : Node2D
         if (_build.Design is { } ad) _issues.Text += AnalysisText(ad);
         if (ShapeInfo() is { Length: > 0 } si) _issues.Text += $"\n[color=#2f5f8f]◈ {si.Replace("\n", "\n   ")}[/color]";
         foreach (var id in Shortages())
-            _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {Tr("PART_" + id.ToUpperInvariant())} ×{-Available(id)}[/color]";
+            _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {PartNames.Name(id)} ×{-Available(id)}[/color]";
 
         if (_careerLabel is not null)
         {

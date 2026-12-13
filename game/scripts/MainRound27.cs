@@ -14,6 +14,12 @@ public partial class Main
     private void Round27Toasts()
     {
         _crewToastCd -= (float)GetProcessDeltaTime();
+        if (_sim.Mech.LastRelic is { } relic)
+        {
+            _sim.Mech.LastRelic = null;
+            Toast(string.Format(Tr("TOAST_RELIC"), PartNames.Name(relic)), true);
+            AudioDirector.Ui("fanfare");
+        }
         if (_sim.PlayerShip is not { } p) return;
         if (p.FireStarted)
         {

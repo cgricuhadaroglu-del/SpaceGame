@@ -113,7 +113,7 @@ public partial class Main
         {
             float basePrice = _data.Catalog.Parts.TryGetValue(m.Part, out var def) ? def.Price : 1000;
             var r = Merchants.Buy(_sim, p, basePrice);
-            Toast(r == TradeResult.Ok ? string.Format(Tr("TOAST_MERCHANT_BOUGHT"), Tr("PART_" + m.Part.ToUpperInvariant()))
+            Toast(r == TradeResult.Ok ? string.Format(Tr("TOAST_MERCHANT_BOUGHT"), PartNames.Name(m.Part))
                 : string.Format(Tr("TOAST_MERCHANT_COST"), Merchants.PriceOf(_sim, m.Part, basePrice)));
             AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error");
             return true;
@@ -137,7 +137,7 @@ public partial class Main
         if (Merchants.Near(_sim, player) is { } m && _sim.DockedStation(player) is null)
         {
             float basePrice = _data.Catalog.Parts.TryGetValue(m.Part, out var def) ? def.Price : 1000;
-            sb.Append(string.Format(Tr("HUD_MERCHANT"), Tr("PART_" + m.Part.ToUpperInvariant()), Merchants.PriceOf(_sim, m.Part, basePrice), Keybinds.Label("trade"))).Append('\n');
+            sb.Append(string.Format(Tr("HUD_MERCHANT"), PartNames.Name(m.Part), Merchants.PriceOf(_sim, m.Part, basePrice), Keybinds.Label("trade"))).Append('\n');
         }
         else if (_sim.Mech.Merchant is { } mm && mm.System == _sim.CurrentSystem.Id && mm.Sold < 2)
             sb.Append(Tr("HUD_MERCHANT_HERE")).Append('\n');

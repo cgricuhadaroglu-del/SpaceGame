@@ -1,0 +1,13 @@
+// Parça varyantları (Cosmoteer C7). Kimlik: <temel>@<varyant>. Çarpanlar yalnız sıfır olmayan değerlere işler.
+[
+  { "id": "hardened", "tech": "t_variants", "categories": ["weapon", "turret", "reactor", "shield", "engine", "armor"],
+    "mods": { "hp": 1.6, "mass": 1.2, "price": 1.3 } },
+  { "id": "light", "tech": "t_variants", "categories": ["weapon", "turret", "reactor", "engine", "armor"],
+    "mods": { "mass": 0.65, "hp": 0.75, "price": 1.2 } },
+  { "id": "longrange", "tech": "t_variants", "categories": ["weapon", "turret"],
+    "mods": { "range": 1.25, "projectileSpeed": 1.15, "fireRate": 0.9, "price": 1.3 } },
+  { "id": "overcharged", "tech": "t_overcharge", "categories": ["weapon", "turret", "reactor", "shield", "engine"],
+    "mods": { "damage": 1.25, "powerDraw": 1.4, "powerOutput": 1.2, "thrust": 1.2, "shieldCapacity": 1.2, "shieldRegen": 1.2, "hp": 0.85, "price": 1.4 } },
+  { "id": "relic", "relic": true, "maxTier": 3, "categories": ["weapon", "turret", "reactor", "shield", "engine"],
+    "mods": { "damage": 1.3, "range": 1.15, "hp": 1.4, "powerOutput": 1.25, "thrust": 1.2, "shieldCapacity": 1.3, "price": 3 } }
+]

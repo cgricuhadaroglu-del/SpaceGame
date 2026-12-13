@@ -195,7 +195,7 @@ public partial class TradePanel : CanvasLayer
             bool sold = _station.Def.SellsParts.Contains(id);
             // kademe rozeti + kilit (kullanıcı 13.12: her şey teknolojiyle açılır)
             bool locked = Research.PartLocked(_sim, id) && !(def.Tags.Contains("orun") && Reputation.Get(_sim, "orun") >= Reputation.OrunPartTrust);
-            var nameLbl = new Label { Text = $"{ResearchPanel.TierBadge(def.Tier)}  {Tr("PART_" + id.ToUpperInvariant())}" + (locked ? "  " + Tr("TIER_LOCKED_MARK") : ""), MouseFilter = Control.MouseFilterEnum.Pass,
+            var nameLbl = new Label { Text = $"{ResearchPanel.TierBadge(def.Tier)}  {PartNames.Name(id)}" + (locked ? "  " + Tr("TIER_LOCKED_MARK") : ""), MouseFilter = Control.MouseFilterEnum.Pass,
                 TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant()) + Compare(def, ship) + (locked && Research.UnlockerOf(id) is { } ut ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era) : "") };
             nameLbl.AddThemeColorOverride("font_color", locked ? new Color(0.55f, 0.5f, 0.45f) : ResearchPanel.TierColor(def.Tier).Darkened(0.45f));
             _parts.AddChild(nameLbl);
@@ -206,9 +206,35 @@ public partial class TradePanel : CanvasLayer
             _parts.AddChild(Small(Tr("TRADE_SELL"), () => Do((s, st) => Economy.SellPart(_sim, s, st, def)),
                 _sim.Inventory.GetValueOrDefault(id) > 0));
         }
+        RefitRows();
         RefreshContracts(ship);
         RefreshServices(ship);
         RefreshYard(ship);
+    }
+
+    /// <summary>Parça dönüşümü (C7): ambardaki parçayı varyanta çevir; kilitliler gerekçesiyle soluk.</summary>
+    private void RefitRows()
+    {
+        if (_station is null || !PartRefit.Service(_station)) return;
+        var opts = PartRefit.Options(_sim, _catalog).OrderBy(o => o.Locked).ThenBy(o => o.Cost).Take(12).ToList();
+        if (opts.Count == 0) return;
+        _parts.AddChild(Header(Tr("REFIT_TITLE")));
+        for (int k = 0; k < 5; k++) _parts.AddChild(Header(""));
+        foreach (var o in opts)
+        {
+            string vr = Variants.VariantOf(o.Variant.Id)!;
+            var lbl = new Label { Text = "  " + PartNames.Name(o.Variant.Id), MouseFilter = Control.MouseFilterEnum.Pass,
+                TooltipText = Tr("VARIANT_DESC_" + vr.ToUpperInvariant()) + (o.Locked && Variants.Defs[vr].Tech is { } vt
+                    ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + vt.ToUpperInvariant()), Research.Techs.First(t => t.Id == vt).Era) : "") };
+            if (o.Locked) lbl.AddThemeColorOverride("font_color", new Color(0.55f, 0.5f, 0.45f));
+            _parts.AddChild(lbl);
+            _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(o.Variant.Id)}" });
+            _parts.AddChild(new Label { Text = $"{o.Cost:0}" });
+            _parts.AddChild(new Label { Text = "" });
+            var b = o.Base; string vid = vr;
+            _parts.AddChild(Small(Tr("REFIT_DO"), () => Do((s, st) => PartRefit.Convert(_sim, s, st, _catalog, b.Id, vid)), !o.Locked));
+            _parts.AddChild(new Label { Text = o.Locked ? Tr("TIER_LOCKED_MARK") : "" });
+        }
     }
 
     private void DoContract(Func<ContractResult> action)
@@ -689,7 +715,7 @@ public partial class TradePanel : CanvasLayer
         {
             var row = new HBoxContainer();
             var swaps = ship.Design.Blueprint.Parts.Zip(plan!.Blueprint.Parts).Where(z => z.First.Part != z.Second.Part)
-                .GroupBy(z => (z.First.Part, z.Second.Part)).Select(g => $"{g.Count()}× {Tr("PART_" + g.Key.Item1.ToUpperInvariant())} → {Tr("PART_" + g.Key.Item2.ToUpperInvariant())}");
+                .GroupBy(z => (z.First.Part, z.Second.Part)).Select(g => $"{g.Count()}× {PartNames.Name(g.Key.Item1)} → {PartNames.Name(g.Key.Item2)}");
             string power = string.Format(Tr("YARD_UPGRADE_POWER"), plan.PowerBefore, plan.PowerAfter) + (plan.Skipped > 0 ? "  " + string.Format(Tr("YARD_UPGRADE_SKIPPED"), plan.Skipped) : "");
             var lbl = new Label { Text = "  " + FleetUi.Name(ship) + ": " + string.Join(", ", swaps) + "\n    " + power, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
             if (plan.Skipped > 0 || plan.PowerAfter < 0) lbl.AddThemeColorOverride("font_color", new Color(1f, 0.6f, 0.35f));

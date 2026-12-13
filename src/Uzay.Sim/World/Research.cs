@@ -43,6 +43,9 @@ public static class Research
         new("t_beams", 3, 50, new[] { "laser_t3", "ion_cannon", "pd_heavy" }),
         new("t_torpedo", 3, 50, new[] { "torpedo_launcher", "missile_t3" }),
         new("t_thermal", 3, 40, new[] { "radiator_large" }),
+        // 27-30. tur (C7): parça varyantları; parçaları veriden üretilir, teknoloji yalnız kilidi açar
+        new("t_variants", 2, 30, Array.Empty<string>()),
+        new("t_overcharge", 3, 45, Array.Empty<string>()),
         new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long", "engine_medium_t3" }),
         new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
         new("t_carriers", 3, 55, new[] { "hangar" }),
@@ -108,8 +111,14 @@ public static class Research
     }
 
     /// <summary>Parça bir teknolojiye bağlı ve henüz araştırılmadı mı.</summary>
-    public static bool PartLocked(Simulation sim, string partId) =>
-        !sim.Mech.ResearchAll && Techs.Any(t => t.Parts.Contains(partId) && !Has(sim, t.Id));
+    public static bool PartLocked(Simulation sim, string partId)
+    {
+        if (sim.Mech.ResearchAll) return false;
+        if (Data.Variants.IsVariant(partId)) // varyant (C7): temel parça + varyant teknolojisi
+            return PartLocked(sim, Data.Variants.BaseOf(partId))
+                || Data.Variants.Defs.TryGetValue(Data.Variants.VariantOf(partId)!, out var v) && v.Tech is { } vt && !Has(sim, vt);
+        return Techs.Any(t => t.Parts.Contains(partId) && !Has(sim, t.Id));
+    }
 
     public static bool HullLocked(Simulation sim, string hullId) =>
         !sim.Mech.ResearchAll && Techs.Any(t => t.HullIds.Contains(hullId) && !Has(sim, t.Id));

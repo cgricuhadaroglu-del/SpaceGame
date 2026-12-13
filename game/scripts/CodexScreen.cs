@@ -148,7 +148,7 @@ public partial class CodexScreen : CanvasLayer
         // benzersiz olaylar (kullanıcı 13.12): bulununca açılır
         foreach (var u in Uniques.Defs)
             _cards.Add(new Card("unique:" + u.Id, "unique", Tr("UNIQUE_" + u.Id.ToUpperInvariant()), Tr("UNIQUE_" + u.Id.ToUpperInvariant() + "_TEXT")
-                + (u.Part is { } up ? "\n\n" + string.Format(Tr("UNIQUE_REWARD_PART"), Tr("PART_" + up.ToUpperInvariant())) : "")
+                + (u.Part is { } up ? "\n\n" + string.Format(Tr("UNIQUE_REWARD_PART"), PartNames.Name(up)) : "")
                 + (u.Title is { } ut ? "\n" + string.Format(Tr("UNIQUE_REWARD_TITLE"), Tr("TITLE_" + ut.ToUpperInvariant())) : ""),
                 () => u.Part is { } pp && _catalog.Parts.TryGetValue(pp, out var pd) ? ShipArt.Part(pd.Art)?.Lit.DiffuseTexture : null, new Color(1f, 0.45f, 0.85f)));
         _cards.Add(Site("ancient_gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
@@ -179,8 +179,8 @@ public partial class CodexScreen : CanvasLayer
         foreach (var good in _sim.Economy.Goods.Select(x => x.Id))
             _cards.Add(new Card("good:" + good, "good", Tr("GOOD_" + good.ToUpperInvariant()), Tr($"CODEX_GOOD_{good.ToUpperInvariant()}_TEXT"),
                 () => ShipArt.Icon("goods_" + good), null));
-        foreach (var part in _catalog.Parts.Values.OrderBy(p => p.Id))
-            _cards.Add(new Card("part:" + part.Id, "part", Tr("PART_" + part.Id.ToUpperInvariant()), PartText(part),
+        foreach (var part in _catalog.Parts.Values.Where(p => !Uzay.Sim.Data.Variants.IsVariant(p.Id)).OrderBy(p => p.Id))
+            _cards.Add(new Card("part:" + part.Id, "part", PartNames.Name(part.Id), PartText(part),
                 () => ShipArt.Part(part.Art)?.Lit.DiffuseTexture, null));
     }
 

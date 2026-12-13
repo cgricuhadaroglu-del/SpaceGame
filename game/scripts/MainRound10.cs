@@ -188,7 +188,7 @@ public partial class Main
         if (m.LastTreasure is { } tr)
         {
             var f = tr.Split('|');
-            string part = f.Length > 2 && f[2].Length > 0 ? Tr("PART_" + f[2].ToUpperInvariant()) : "";
+            string part = f.Length > 2 && f[2].Length > 0 ? PartNames.Name(f[2]) : "";
             Toast(string.Format(Tr("TOAST_TREASURE_" + f[0].ToUpperInvariant()), f[1], part), true);
             AudioDirector.Ui("ui_confirm");
             m.LastTreasure = null;

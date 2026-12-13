@@ -376,6 +376,7 @@ public static class Anomalies
                 break;
         }
         Career.Add(sim, "anomalies");
+        PartRefit.OnAnomaly(sim, a); // kalıntı parça (C7)
         if ((int)Career.Get(sim, "anomalies") % 2 == 0) ResearchQueue.Eureka(sim); // her ikinci anomali ilham verir (görev 286)
         Codex.Unlock(sim, "site:anomaly");
         sim.Mech.LastAnomaly = $"{a.Kind}|{detail}";

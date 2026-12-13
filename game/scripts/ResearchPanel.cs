@@ -110,7 +110,7 @@ public partial class ResearchPanel : CanvasLayer
             foreach (var part in rev)
             {
                 string pid = part;
-                var b = new Button { Text = string.Format(Tr("RESEARCH_REVERSE"), Tr("PART_" + pid.ToUpperInvariant())), TooltipText = Tr("RESEARCH_REVERSE_TIP") };
+                var b = new Button { Text = string.Format(Tr("RESEARCH_REVERSE"), PartNames.Name(pid)), TooltipText = Tr("RESEARCH_REVERSE_TIP") };
                 b.Pressed += () => { var r = ResearchQueue.Reverse(sim, pid); AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error"); Refresh(); };
                 row.AddChild(b);
             }
@@ -142,7 +142,7 @@ public partial class ResearchPanel : CanvasLayer
         {
             string q = _search.Text;
             bool hit = Tr("TECH_" + t.Id.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase)
-                || t.Parts.Any(p => Tr("PART_" + p.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase))
+                || t.Parts.Any(p => PartNames.Name(p).Contains(q, StringComparison.CurrentCultureIgnoreCase))
                 || t.HullIds.Any(h => Tr("HULL_" + h.ToUpperInvariant()).Contains(q, StringComparison.CurrentCultureIgnoreCase));
             panel.Modulate = hit ? Colors.White : new Color(1, 1, 1, 0.25f);
         }
@@ -172,7 +172,7 @@ public partial class ResearchPanel : CanvasLayer
             badge.AddThemeFontSizeOverride("font_size", 12);
             badge.AddThemeColorOverride("font_color", TierColor(tier).Darkened(0.3f));
             row.AddChild(badge);
-            var n = new Label { Text = id.StartsWith("hull_") ? Tr("HULL_" + id.ToUpperInvariant()) : Tr("PART_" + id.ToUpperInvariant()) };
+            var n = new Label { Text = id.StartsWith("hull_") ? Tr("HULL_" + id.ToUpperInvariant()) : PartNames.Name(id) };
             n.AddThemeFontSizeOverride("font_size", 12);
             n.AddThemeColorOverride("font_color", Paper.Ink);
             if (pd is not null) n.TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant());

@@ -21,6 +21,7 @@ public static class TestData
         var cat = new GameCatalog();
         foreach (var f in Directory.GetFiles(Path.Combine(DataDir, "parts"), "*.json"))
             cat.AddPartJson(File.ReadAllText(f), f);
+        Variants.ExpandJson(cat, File.ReadAllText(Path.Combine(DataDir, "variants.json")));
         foreach (var f in Directory.GetFiles(Path.Combine(DataDir, "hulls"), "*.json"))
             cat.AddHullJson(File.ReadAllText(f), f);
         return cat;

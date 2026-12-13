@@ -245,6 +245,8 @@ public sealed class MechState
     public int SupportReadyDay { get; set; }
     public PendingChoice? Choice { get; set; }
     public List<string> Allies { get; set; } = new();
+    /// <summary>Son düşen kalıntı parça (bildirim için).</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string? LastRelic { get; set; }
     public SiteAlert? SiteAlert { get; set; }
     public List<int>? SiteFight { get; set; }
     public int NetworkDay { get; set; } = -1;
