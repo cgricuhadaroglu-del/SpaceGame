@@ -12,8 +12,8 @@
   "tags": [
     "kinetic"
   ],
-  "damage": 22,
-  "fireRate": 2.2,
+  "damage": 30,
+  "fireRate": 2.4,
   "projectileSpeed": 55,
   "range": 50,
   "damageType": "kinetic",

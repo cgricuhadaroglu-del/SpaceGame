@@ -83,8 +83,9 @@ public static class Research
     {
         var t = Techs.FirstOrDefault(x => x.Id == id);
         if (t is null || !Available(sim, t)) return TradeResult.NoMarket;
-        if (Points(sim) < t.Cost) return TradeResult.NotEnoughCredits;
-        sim.Mech.ResearchSpent += t.Cost;
+        float cost = ResearchQueue.Cost(sim, t);
+        if (Points(sim) < cost) return TradeResult.NotEnoughCredits;
+        sim.Mech.ResearchSpent += cost;
         sim.Mech.Techs.Add(id);
         Career.Add(sim, "techs");
         return TradeResult.Ok;

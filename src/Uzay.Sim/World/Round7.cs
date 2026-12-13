@@ -357,6 +357,7 @@ public static class Veterans
             b.Names[killer.Id] = killer.Design.Blueprint.NameKey;
         }
         Round12.OnKill(sim, killer);
+        Round13.OnKill(sim, dead);
         if (killer.Ai != AiKind.Wingman) return;
         int before = Rank(killer.Kills);
         killer.Kills++;
@@ -638,6 +639,7 @@ public static class Round7
     {
         FormationBonus.Apply(sim);
         Round12.Apply(sim);
+        Abilities.Apply(sim);
         Morale.Apply(sim);
         if (sim.PlayerShip is { } p)
         {

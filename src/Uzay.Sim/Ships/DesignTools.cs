@@ -89,7 +89,7 @@ public static class DesignTools
         bool Has(PartCategory c) => parts.Any(p => catalog.Parts.TryGetValue(p.Part, out var d) && d.Category == c);
         // aday sırası: en iyi puanlı önce; sığmazsa sıradaki (küçük gövdeye büyük reaktör sığmaz)
         List<PartDef> Pick(PartCategory c, Func<PartDef, float> score) => catalog.Parts.Values
-            .Where(d => d.Category == c && (available?.Invoke(d.Id) ?? true))
+            .Where(d => d.Category == c && !d.Unique && (available?.Invoke(d.Id) ?? true))
             .OrderBy(score).ThenBy(d => d.Id).ToList();
 
         bool TryAdd(List<PartDef> defs, int prefer)

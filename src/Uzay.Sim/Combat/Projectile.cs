@@ -18,11 +18,16 @@ public sealed class Projectile
     /// <summary>Kalan ömür (sn).</summary>
     public float Life { get; set; }
     /// <summary>Güdümlü: hedef gemi ve dönüş hızı (radyan/sn).</summary>
-    public int? HomingTargetId { get; init; }
+    public int? HomingTargetId { get; set; }
     public float Homing { get; init; }
     /// <summary>Silah boyutu (görev 137) ve iyon (görev 139).</summary>
     public int Size { get; init; }
     public bool Ion { get; init; }
+    /// <summary>13. tur: ray (zırh deler), plazma (yanık), nova (zincir), akıllı (hedef değiştirir).</summary>
+    public bool Rail { get; init; }
+    public bool Plasma { get; init; }
+    public bool Nova { get; init; }
+    public bool Smart { get; init; }
     /// <summary>Kaçırdığı (sıyırıp geçtiği) gemi (görev 138).</summary>
     public int Ignore { get; set; }
 

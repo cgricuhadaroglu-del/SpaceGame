@@ -1,0 +1,13 @@
+{
+  "id": "chrono_reactor",
+  "category": "reactor",
+  "tier": 5,
+  "unique": true,
+  "sprite": "reactor_small",
+  "width": 2,
+  "height": 2,
+  "mass": 2.5,
+  "hp": 70,
+  "powerOutput": 40,
+  "price": 9000
+}

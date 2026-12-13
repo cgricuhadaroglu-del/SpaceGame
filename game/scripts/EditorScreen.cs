@@ -45,6 +45,8 @@ public partial class EditorScreen : Node2D
     private ItemList _partList = null!;
     private OptionButton _categoryFilter = null!;
     private LineEdit _search = null!; // parça arama (görev 220)
+    private OptionButton _tierFilter = null!; // kademe süzgeci (görev 301)
+    private CheckBox _onlyUsable = null!; // yalnız kullanılabilir (görev 316)
     private CheckButton _arcsBtn = null!; // atış açıları (görev 222)
     private bool _arcs;
     private ShipStats? _origStats; // mevcut gemiyle kıyas (görev 221)
@@ -693,6 +695,16 @@ public partial class EditorScreen : Node2D
         _search = new LineEdit { PlaceholderText = Tr("EDITOR_SEARCH"), ClearButtonEnabled = true, TooltipText = Tr("EDITOR_SEARCH_TIP") };
         _search.TextChanged += _ => FillPartList();
         lbox.AddChild(_search);
+        var trow = new HBoxContainer();
+        _tierFilter = new OptionButton { TooltipText = Tr("EDITOR_TIER_FILTER_TIP") };
+        _tierFilter.AddItem(Tr("EDITOR_TIER_ALL"));
+        for (int t = 1; t <= 5; t++) _tierFilter.AddItem(ResearchPanel.TierBadge(t));
+        _tierFilter.ItemSelected += _ => FillPartList();
+        trow.AddChild(_tierFilter);
+        _onlyUsable = new CheckBox { Text = Tr("EDITOR_ONLY_USABLE"), TooltipText = Tr("EDITOR_ONLY_USABLE_TIP") };
+        _onlyUsable.Toggled += _ => FillPartList();
+        trow.AddChild(_onlyUsable);
+        lbox.AddChild(trow);
         _partList = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 400) };
         _partList.ItemSelected += idx => PickPart(_listedParts[(int)idx]);
         lbox.AddChild(_partList);
@@ -872,6 +884,8 @@ public partial class EditorScreen : Node2D
         foreach (var p in _data.Catalog.Parts.Values.OrderBy(p => p.Category).ThenBy(p => p.Id))
         {
             if (sel > 0 && (int)p.Category != sel - 1) continue;
+            if (_tierFilter is { Selected: > 0 } && p.Tier != _tierFilter.Selected) continue;
+            if (_onlyUsable is { ButtonPressed: true } && (Session.Sim is { } us && Research.PartLocked(us, p.Id) || _career && Available(p.Id) <= 0)) continue;
             if (_search is { Text.Length: > 0 } && !Tr("PART_" + p.Id.ToUpperInvariant()).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
                 && !p.Id.Contains(_search.Text, System.StringComparison.OrdinalIgnoreCase)) continue;
             _listedParts.Add(p);

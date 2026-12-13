@@ -12,8 +12,8 @@
     "kinetic",
     "rail"
   ],
-  "damage": 46,
-  "fireRate": 0.9,
+  "damage": 60,
+  "fireRate": 1.0,
   "projectileSpeed": 120,
   "range": 62,
   "damageType": "kinetic",

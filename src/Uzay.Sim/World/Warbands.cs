@@ -23,7 +23,7 @@ public static class Warbands
     public static int Size(StarSystem sys) => Math.Min(10, 4 + 2 * sys.Danger);
 
     /// <summary>Akın gücü filoya göre (görev 146): her 2 filo gemisine +1 korsan, en çok 14.</summary>
-    public static int Size(Simulation sim, StarSystem sys) => Math.Min(14, Size(sys) + Fleet.Count(sim) / 2);
+    public static int Size(Simulation sim, StarSystem sys) => Math.Min(16, Size(sys) + Fleet.Count(sim) / 2 + Math.Max(0, Research.Era(sim) - 2)); // çağla büyür (görev 311)
 
     public static void Step(Simulation sim, float dt)
     {

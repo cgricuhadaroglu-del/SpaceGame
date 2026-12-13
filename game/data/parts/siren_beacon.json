@@ -1,0 +1,16 @@
+{
+  "id": "siren_beacon",
+  "category": "scanner",
+  "tier": 4,
+  "unique": true,
+  "sprite": "ecm_suite",
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 30,
+  "powerDraw": 2,
+  "tags": [
+    "ecm"
+  ],
+  "price": 5000
+}

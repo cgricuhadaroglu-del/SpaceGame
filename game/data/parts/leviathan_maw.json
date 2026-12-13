@@ -14,7 +14,7 @@
     "plasma"
   ],
   "damage": 48,
-  "fireRate": 1.2,
+  "fireRate": 2.6,
   "projectileSpeed": 80,
   "range": 60,
   "damageType": "energy",

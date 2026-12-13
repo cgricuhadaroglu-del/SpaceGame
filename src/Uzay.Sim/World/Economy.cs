@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch, NeedsYard }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch, NeedsYard, Busy }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
@@ -161,7 +161,7 @@ public static class Repair
         {
             var def = ship.Design.Parts[i].Def;
             float lost = def.Hp > 0 ? 1f - Math.Clamp(ship.PartHp[i] / def.Hp, 0f, 1f) : 0f;
-            cost += lost * def.Price * PartFactor;
+            cost += lost * def.Price * PartFactor * (1f + 0.1f * (def.Tier - 1)); // üst kademe onarımı pahalı (görev 318)
         }
         return MathF.Ceiling(cost);
     }

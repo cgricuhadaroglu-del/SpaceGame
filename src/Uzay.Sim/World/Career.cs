@@ -19,7 +19,7 @@ public static class Career
     public static float Score(Simulation sim) =>
         Get(sim, "trade_income") / 100f + sim.PiratesKilled * 10 + sim.NestsDestroyed * 60 + sim.ContractsCompleted * 15
         + sim.Galaxy.Systems.Count(s => s.Visited) * 5 + Get(sim, "scans") * 4 + Get(sim, "prizes") * 12
-        + Lore.Found(sim) * 25 + (sim.Ending is null ? 0 : 500); // kadim parçalar ve son (görev 78)
+        + Lore.Found(sim) * 25 + Get(sim, "uniques") * 40 + Get(sim, "elites") * 8 + (sim.Ending is null ? 0 : 500); // kadim parçalar ve son (görev 78)
 
     public static readonly (float Min, string Key)[] Ranks =
     {
@@ -55,6 +55,19 @@ public static class Career
             new("CAREER_DAMAGE", $"{Get(sim, "damage_dealt"):0} / {Get(sim, "damage_taken"):0}"),
             new("CAREER_SHIPS_LOST", $"{Get(sim, "ships_lost"):0}"),
             new("CAREER_FLEET_LOST", $"{Get(sim, "fleet_lost"):0}"),
+            // 13. tur (görev 277): yeni sayaçlar
+            new("CAREER_TECHS", $"{sim.Mech.Techs.Count} / {Research.Techs.Length}"),
+            new("CAREER_RESEARCH_INVESTED", $"{Get(sim, "research_invested"):0} ¢"),
+            new("CAREER_UNIQUES", $"{Get(sim, "uniques"):0} / {Uniques.Defs.Length}"),
+            new("CAREER_ELITES", $"{Get(sim, "elites"):0}"),
+            new("CAREER_ACES", $"{Get(sim, "aces"):0}"),
+            new("CAREER_UPGRADES", $"{Get(sim, "upgrades"):0}"),
+            new("CAREER_PROBES", $"{Get(sim, "probes"):0}"),
+            new("CAREER_WORMHOLES", $"{Get(sim, "wormholes"):0}"),
+            new("CAREER_MERCHANT_BUYS", $"{Get(sim, "merchant_buys"):0}"),
+            new("CAREER_WRECKS", $"{Get(sim, "wrecks_recovered"):0}"),
+            new("CAREER_DERELICTS", $"{Get(sim, "derelicts"):0}"),
+            new("CAREER_RESCUES", $"{Get(sim, "rescues"):0}"),
         };
     }
 }

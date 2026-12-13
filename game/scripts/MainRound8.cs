@@ -40,6 +40,7 @@ public partial class Main
         AddAction("power", "ACT_POWER", () => null);
         AddAction("subsystem", "ACT_SUBSYSTEM", () => null);
         AddAction("overdrive", "ACT_OVERDRIVE", () => Overdrive.Ready(_sim) ? null : string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.OverdriveCooldown));
+        foreach (var ab in Abilities.Defs) { string id = ab.Id; AddAction("ability_" + id, "ACT_ABILITY_" + id.ToUpperInvariant(), () => AbilityWhy(id)); }
         AddAction("repair_kit", "ACT_REPAIR", () => null);
         AddAction("ping", "ACT_PING", () => _sim.Mech.PingCooldown > 0 ? string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.PingCooldown) : null);
         AddAction("outpost", "ACT_OUTPOST", () => Player is { } p && Outposts.Buildable(_sim, p) < 0 && Outposts.NearOwn(_sim, p) < 0 ? Tr("WHY_NO_OUTPOST_SITE") : null);

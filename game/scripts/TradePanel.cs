@@ -196,7 +196,7 @@ public partial class TradePanel : CanvasLayer
             // kademe rozeti + kilit (kullanıcı 13.12: her şey teknolojiyle açılır)
             bool locked = Research.PartLocked(_sim, id) && !(def.Tags.Contains("orun") && Reputation.Get(_sim, "orun") >= Reputation.OrunPartTrust);
             var nameLbl = new Label { Text = $"{ResearchPanel.TierBadge(def.Tier)}  {Tr("PART_" + id.ToUpperInvariant())}" + (locked ? "  " + Tr("TIER_LOCKED_MARK") : ""), MouseFilter = Control.MouseFilterEnum.Pass,
-                TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant()) + (locked && Research.UnlockerOf(id) is { } ut ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era) : "") };
+                TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant()) + Compare(def, ship) + (locked && Research.UnlockerOf(id) is { } ut ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era) : "") };
             nameLbl.AddThemeColorOverride("font_color", locked ? new Color(0.55f, 0.5f, 0.45f) : ResearchPanel.TierColor(def.Tier).Darkened(0.45f));
             _parts.AddChild(nameLbl);
             _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(id)}" });
@@ -659,9 +659,66 @@ public partial class TradePanel : CanvasLayer
             _yard.AddChild(mrow);
         }
         _yard.AddChild(new Label { Text = string.Format(Tr("YARD_UPKEEP"), Upkeep.Daily(_sim)), Modulate = new Color(1, 1, 1, 0.65f) });
+        UpgradeRows();
         _yard.AddChild(new HSeparator());
         FleetUi.Build(_yard, _sim, Refresh, m => Do((s, _) => Fleet.Sell(_sim, s, m)),
             (m, to) => Do((s, _) => Refit.Apply(_sim, m, to)), _sim.ShipyardDesigns.Where(d => d.Hull.SizeClass <= Shipyard.MaxClass(_station!)).Concat(OwnDesigns().Where(d => d.Hull.SizeClass <= Shipyard.MaxClass(_station!))).ToList());
+    }
+
+    /// <summary>Parça yükseltme (görev 283-284, 313): aynı yere bir üst kademe, fiyat farkı + %15 işçilik.</summary>
+    private void UpgradeRows()
+    {
+        var ships = Fleet.Members(_sim).Select(s => (Ship: s, Plan: Upgrades.For(_sim, _catalog, s.Design))).Where(x => x.Plan is not null).ToList();
+        if (ships.Count == 0)
+        {
+            _yard.AddChild(new Label { Text = Tr("YARD_UPGRADE_NONE"), Modulate = new Color(1, 1, 1, 0.6f), TooltipText = Tr("YARD_UPGRADE_TIP"), MouseFilter = Control.MouseFilterEnum.Pass });
+            return;
+        }
+        float total = ships.Sum(x => x.Plan!.Cost);
+        var head = new HBoxContainer();
+        head.AddChild(new Label { Text = string.Format(Tr("YARD_UPGRADE_HEAD"), ships.Count, ships.Sum(x => x.Plan!.Swaps), total), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = Tr("YARD_UPGRADE_TIP"), MouseFilter = Control.MouseFilterEnum.Pass });
+        head.AddChild(Small(Tr("YARD_UPGRADE_ALL"), () =>
+        {
+            int n = Upgrades.ApplyAll(_sim, _catalog);
+            _status.Text = n > 0 ? string.Format(Tr("YARD_UPGRADE_DONE"), n) : Tr("TRADE_ERR_NOTENOUGHCREDITS");
+            AudioDirector.Ui(n > 0 ? "ui_confirm" : "ui_error");
+            Refresh();
+        }, _sim.Credits >= ships.Min(x => x.Plan!.Cost)));
+        _yard.AddChild(head);
+        foreach (var (ship, plan) in ships.Take(8))
+        {
+            var row = new HBoxContainer();
+            var swaps = ship.Design.Blueprint.Parts.Zip(plan!.Blueprint.Parts).Where(z => z.First.Part != z.Second.Part)
+                .GroupBy(z => (z.First.Part, z.Second.Part)).Select(g => $"{g.Count()}× {Tr("PART_" + g.Key.Item1.ToUpperInvariant())} → {Tr("PART_" + g.Key.Item2.ToUpperInvariant())}");
+            row.AddChild(new Label { Text = "  " + FleetUi.Name(ship) + ": " + string.Join(", ", swaps), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+            var sh = ship;
+            row.AddChild(Small(string.Format(Tr("YARD_UPGRADE_ONE"), plan.Cost), () => Do((_, _) => Upgrades.Apply(_sim, _catalog, sh)), _sim.Credits >= plan.Cost));
+            _yard.AddChild(row);
+        }
+    }
+
+    /// <summary>Dükkân kıyası (görev 314): parçanın ana değeri, gemindeki aynı türün en iyisine göre.</summary>
+    public static float KeyValue(PartDef d) => d.Category switch
+    {
+        PartCategory.Weapon or PartCategory.Turret => d.Damage * d.FireRate * System.Math.Max(1, d.Pellets),
+        PartCategory.Shield => d.ShieldCapacity,
+        PartCategory.Armor => d.Hp,
+        PartCategory.Reactor => d.PowerOutput,
+        PartCategory.Engine => d.Thrust,
+        _ => 0,
+    };
+
+    private string Compare(PartDef def, Ship ship)
+    {
+        float v = KeyValue(def);
+        if (v <= 0) return "";
+        string unit = Tr("CMP_UNIT_" + def.Category.ToString().ToUpperInvariant());
+        var mine = ship.Design.Parts.Select(x => x.Def).Where(x => x.Category == def.Category).ToList();
+        if (mine.Count == 0) return "\n" + string.Format(Tr("CMP_NONE"), v, unit);
+        float best = mine.Max(KeyValue);
+        float pct = best > 0 ? (v / best - 1f) * 100f : 0;
+        return "\n" + string.Format(Tr("CMP_LINE"), v, unit, best, pct >= 0 ? "+" + pct.ToString("0") : pct.ToString("0"))
+            + (def.PowerDraw > 0 ? "\n" + string.Format(Tr("CMP_POWER"), def.PowerDraw) : "");
     }
 
     private static Label Header(string text)

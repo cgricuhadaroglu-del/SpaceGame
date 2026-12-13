@@ -14,7 +14,7 @@
     "swarm"
   ],
   "damage": 16,
-  "fireRate": 0.5,
+  "fireRate": 0.7,
   "projectileSpeed": 26,
   "range": 80,
   "damageType": "explosive",

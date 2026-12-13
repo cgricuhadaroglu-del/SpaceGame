@@ -90,7 +90,7 @@ public static class CombatModel
                 {
                     OwnerId = ship.Id,
                     Faction = ship.Faction,
-                    Damage = (ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage) * ship.DamageBonus,
+                    Damage = (ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage) * ship.DamageBonus * ship.Threat,
                     Type = def.DamageType,
                     WeaponId = def.Id,
                     Position = start,
@@ -101,9 +101,13 @@ public static class CombatModel
                     Homing = def.Homing,
                     Size = def.WeaponSize,
                     Ion = def.HasTag("ion"),
+                    Rail = def.HasTag("rail"),
+                    Plasma = def.HasTag("plasma"),
+                    Nova = def.HasTag("nova"),
+                    Smart = def.HasTag("swarm"),
                 });
             }
-            ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor * ship.PowerRatio);
+            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }
@@ -146,6 +150,7 @@ public static class CombatModel
         for (int pi = list.Count - 1; pi >= 0; pi--)
         {
             var p = list[pi];
+            if (p.Smart) World.Round13.Retarget(sim, p); // akıllı füze (görev 293)
             if (p.Homing > 0 && p.HomingTargetId is int ht && sim.FindShip(ht) is { Destroyed: false } tgt)
             {
                 // güdüm: hızın yönünü hedefe doğru sınırlı döndür, büyüklük aynı
@@ -200,13 +205,14 @@ public static class CombatModel
                 // hıza göre sıyırma (görev 138): küçük ve hızlı gemi güdümsüz mermiden kaçabilir
                 if (p.Homing <= 0 && World.Gunnery.Evades(sim, ship, p)) { p.Ignore = ship.Id; break; }
                 part = World.Gunnery.AimedPart(sim, ship, p, part, pt); // hedefli ateş (görev 144)
-                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship) * World.Criticals.Roll(sim, p, ship);
+                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship) * World.Criticals.Roll(sim, p, ship) * World.Round13.HitFactor(sim, p, ship, part);
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { Faction: 0 }) World.Battle.OnHitType(sim, ship, p.Type, dmg);
                 ship.LastHitBy = p.OwnerId;
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
                 if (p.Ion) World.Gunnery.IonHit(ship, dmg);
                 ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId);
                 World.Round12.TorpedoSplashAt(sim, p, ship, pt, dmg);
+                World.Round13.AfterHit(sim, p, ship, pt, dmg);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
                 p.Position = pt;
                 return true;

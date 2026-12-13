@@ -11,10 +11,10 @@
     "energy",
     "orun"
   ],
-  "damage": 18,
-  "fireRate": 1.2,
+  "damage": 36,
+  "fireRate": 3.2,
   "projectileSpeed": 110,
   "range": 55,
   "damageType": "energy",
-  "price": 2400
+  "price": 7500
 }

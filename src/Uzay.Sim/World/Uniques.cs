@@ -36,6 +36,12 @@ public static class Uniques
         new("void_whale", new[] { new UniqueStep("scan", 12) }, Research: 100, Title: "whale_friend"),
         new("ancient_yard", new[] { new UniqueStep("scan", 8), new UniqueStep("deliver", Good: "iron_ore", Amount: 10) }, Part: "ancient_core"),
         new("gate_warden", new[] { new UniqueStep("fight", Guards: Capital, Count: 4), new UniqueStep("scan", 6) }, Part: "warden_lance", Title: "gate_warden", MinDanger: 2),
+        // 14. tur (görev 302-306): beş yeni olay
+        new("frozen_fleet", new[] { new UniqueStep("scan", 6), new UniqueStep("fight", Guards: Pirates, Count: 4), new UniqueStep("scan", 6) }, Part: "titan_plate", Credits: 2500, MinDanger: 1),
+        new("siren_nebula", new[] { new UniqueStep("scan", 6), new UniqueStep("travel"), new UniqueStep("scan", 6), new UniqueStep("fight", Guards: Ash, Count: 3) }, Part: "siren_beacon", Title: "siren_hunter"),
+        new("storm_forge", new[] { new UniqueStep("scan", 8), new UniqueStep("deliver", Good: "crystal", Amount: 8) }, Part: "storm_turret", MinDanger: 1),
+        new("drifting_giant", new[] { new UniqueStep("scan", 6), new UniqueStep("travel"), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "drift_engine", Research: 30, Title: "pathfinder"),
+        new("chrono_rift", new[] { new UniqueStep("scan", 14) }, Part: "chrono_reactor", Research: 80, MinDanger: 2),
     };
 
     public static UniqueDef Def(string id) => Defs.First(d => d.Id == id);
@@ -43,11 +49,15 @@ public static class Uniques
     /// <summary>İlk çağrıda tohumdan yerleri seç (başlangıç sistemi hariç, her olay ayrı sistem).</summary>
     public static void Ensure(Simulation sim)
     {
-        if (sim.Mech.Uniques.Count > 0 || sim.Galaxy.Systems.Count < 4) return;
+        if (sim.Mech.Uniques.Count >= Defs.Length || sim.Galaxy.Systems.Count < 4) return;
+        // Aynı tohum = aynı yerler. Eski kayıtta eksik olan (sonradan eklenmiş) olaylar da yerleşir (görev 302).
         var rng = new Random(unchecked(sim.Galaxy.Seed * 7919 + 17));
         var used = new HashSet<int> { sim.CurrentSystem.Id };
+        foreach (var u in sim.Mech.Uniques) used.Add(u.System);
+        var have = sim.Mech.Uniques.Select(u => u.Id).ToHashSet();
         foreach (var d in Defs)
         {
+            if (have.Contains(d.Id)) { rng.Next(); rng.NextDouble(); rng.NextDouble(); continue; }
             var pool = sim.Galaxy.Systems.Where(s => !used.Contains(s.Id) && s.Danger >= d.MinDanger).ToList();
             if (pool.Count == 0) pool = sim.Galaxy.Systems.Where(s => !used.Contains(s.Id)).ToList();
             if (pool.Count == 0) break;
@@ -126,6 +136,7 @@ public static class Uniques
         if (def.Research > 0) sim.Mech.ResearchExtra += def.Research;
         if (def.Title is { } t && !sim.Mech.Titles.Contains(t)) sim.Mech.Titles.Add(t);
         Career.Add(sim, "uniques");
+        ResearchQueue.Eureka(sim); // ilham (görev 286)
         Codex.Unlock(sim, "unique:" + u.Id);
         Journal.Add(sim, "unique_done", u.Id);
         sim.Mech.LastUnique = "done|" + u.Id;

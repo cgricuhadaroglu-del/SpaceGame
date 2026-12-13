@@ -108,6 +108,19 @@ public sealed class Ship
     /// <summary>Katıldığı savaş sayısı (görev 244).</summary>
     public int Battles { get; set; }
     public float ShieldBonus { get; set; } = 1f;
+    // 13. tur (görev 280-296)
+    public bool Scaled { get; set; }
+    /// <summary>Düşman hasar çarpanı (çağ + seçkin).</summary>
+    public float Threat { get; set; } = 1f;
+    /// <summary>Gelen hasar böleni (çağ + seçkin).</summary>
+    public float Toughness { get; set; } = 1f;
+    public bool Elite { get; set; }
+    /// <summary>Baskı 0-1: ağır ateş altında atış yavaşlar.</summary>
+    public float Suppression { get; set; }
+    public float BurnTimer { get; set; }
+    public float BurnDps { get; set; }
+    /// <summary>Komutan yeteneği "kaçınma".</summary>
+    public float EvadeBonus { get; set; }
     /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>
     public float SpeedFactor { get; set; } = 1f;
     public float ShieldRegenFactor { get; set; } = 1f;

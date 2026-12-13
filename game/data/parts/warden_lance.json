@@ -12,8 +12,8 @@
   "tags": [
     "energy"
   ],
-  "damage": 30,
-  "fireRate": 1.5,
+  "damage": 40,
+  "fireRate": 3.2,
   "projectileSpeed": 140,
   "range": 80,
   "damageType": "energy",

@@ -1,0 +1,15 @@
+{
+  "id": "drift_engine",
+  "category": "engine",
+  "tier": 4,
+  "unique": true,
+  "sprite": "engine_medium",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 80,
+  "powerDraw": 4,
+  "thrust": 560,
+  "maneuverThrust": 18,
+  "price": 6000
+}

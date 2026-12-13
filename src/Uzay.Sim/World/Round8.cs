@@ -26,7 +26,7 @@ public static class Gunnery
     public static float EvadeChance(Ship s, int weaponSize)
     {
         float baseC = TargetSize(s) switch { 0 => 0.3f, 1 => 0.12f, _ => 0f };
-        float extra = Ecm.Evade(s) + (s.InColumn ? 0.08f : 0f); // ECM ve kol dizilişi (görev 227, 234) her boyutta
+        float extra = Ecm.Evade(s) + (s.InColumn ? 0.08f : 0f) + s.EvadeBonus; // ECM ve kol dizilişi (görev 227, 234) her boyutta
         if (baseC <= 0) return extra;
         float speed = Math.Clamp(s.Velocity.Length() / 40f, 0f, 1f);
         return MathF.Min(0.6f, speed * baseC + (weaponSize > TargetSize(s) ? 0.1f * speed : 0f) + extra);
@@ -372,6 +372,7 @@ public static class Anomalies
                 break;
         }
         Career.Add(sim, "anomalies");
+        if ((int)Career.Get(sim, "anomalies") % 2 == 0) ResearchQueue.Eureka(sim); // her ikinci anomali ilham verir (görev 286)
         Codex.Unlock(sim, "site:anomaly");
         sim.Mech.LastAnomaly = $"{a.Kind}|{detail}";
     }

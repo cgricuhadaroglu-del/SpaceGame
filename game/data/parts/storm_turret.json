@@ -1,0 +1,23 @@
+{
+  "id": "storm_turret",
+  "category": "turret",
+  "tier": 4,
+  "unique": true,
+  "sprite": "turret",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 60,
+  "powerDraw": 5,
+  "tags": [
+    "energy",
+    "nova"
+  ],
+  "damage": 22,
+  "fireRate": 2.8,
+  "projectileSpeed": 60,
+  "range": 46,
+  "damageType": "energy",
+  "turnRate": 4.0,
+  "price": 6500
+}

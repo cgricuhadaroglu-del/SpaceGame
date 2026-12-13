@@ -91,6 +91,27 @@ public partial class ResearchPanel : CanvasLayer
         bool docked = sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null;
         _invest.Text = string.Format(Tr("RESEARCH_INVEST"), Research.InvestPoints, Research.InvestPrice(sim));
         _invest.Disabled = !docked || sim.Credits < Research.InvestPrice(sim);
+        // sıra, ilham, tersine mühendislik, teknoloji ticareti (görev 284-290)
+        if (sim.Mech.ResearchQueue.Count > 0)
+            _head.Text += "\n" + string.Format(Tr("RESEARCH_QUEUE_LINE"), string.Join(" > ", sim.Mech.ResearchQueue.Select(q => Tr("TECH_" + q.ToUpperInvariant()))));
+        if (ResearchQueue.Seller(sim) is { } seller) _head.Text += "\n" + string.Format(Tr("RESEARCH_SELLER"), Tr("FACTION_" + seller.ToUpperInvariant()));
+        var rev = ResearchQueue.Reversible(sim).ToList();
+        if (rev.Count > 0)
+        {
+            var row = new VBoxContainer { CustomMinimumSize = new Vector2(220, 0) };
+            var rt = new Label { Text = Tr("RESEARCH_REVERSE_TITLE"), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            rt.TooltipText = Tr("RESEARCH_REVERSE_TIP");
+            rt.MouseFilter = Control.MouseFilterEnum.Pass;
+            row.AddChild(rt);
+            foreach (var part in rev)
+            {
+                string pid = part;
+                var b = new Button { Text = string.Format(Tr("RESEARCH_REVERSE"), Tr("PART_" + pid.ToUpperInvariant())), TooltipText = Tr("RESEARCH_REVERSE_TIP") };
+                b.Pressed += () => { var r = ResearchQueue.Reverse(sim, pid); AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error"); Refresh(); };
+                row.AddChild(b);
+            }
+            _cols.AddChild(row);
+        }
 
         for (int e = 1; e <= Research.MaxEra; e++)
         {
@@ -147,12 +168,40 @@ public partial class ResearchPanel : CanvasLayer
             row.AddChild(n);
             v.AddChild(row);
         }
+        foreach (var ab in Abilities.Defs.Where(a => a.Tech == t.Id))
+        {
+            var al = new Label { Text = string.Format(Tr("RESEARCH_ABILITY"), Tr("ABILITY_" + ab.Id.ToUpperInvariant()), Keybinds.Label("ability_" + ab.Id)), TooltipText = Tr("KEY_ABILITY_" + ab.Id.ToUpperInvariant()), MouseFilter = Control.MouseFilterEnum.Pass };
+            al.AddThemeFontSizeOverride("font_size", 12);
+            al.AddThemeColorOverride("font_color", new Color(0.55f, 0.25f, 0.1f));
+            v.AddChild(al);
+        }
         if (has) v.AddChild(new Label { Text = Tr("RESEARCH_DONE"), Modulate = new Color(0.2f, 0.5f, 0.2f) });
         else
         {
-            var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), t.Cost), Disabled = !eraOpen || Research.Points(sim) < t.Cost };
-            b.TooltipText = !eraOpen ? Tr("RESEARCH_WHY_ERA") : Research.Points(sim) < t.Cost ? string.Format(Tr("RESEARCH_WHY_POINTS"), t.Cost - Research.Points(sim)) : "";
+            float cost = ResearchQueue.Cost(sim, t);
+            if (sim.Mech.Eureka.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_EUREKA"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
+            if (sim.Mech.Reversed.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_REVERSED"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
+            var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), cost), Disabled = !eraOpen || Research.Points(sim) < cost };
+            b.TooltipText = !eraOpen ? Tr("RESEARCH_WHY_ERA") : Research.Points(sim) < cost ? string.Format(Tr("RESEARCH_WHY_POINTS"), cost - Research.Points(sim)) : "";
             string id = t.Id;
+            var btns = new HBoxContainer();
+            int qi = sim.Mech.ResearchQueue.IndexOf(id);
+            var q = new Button { Text = qi >= 0 ? string.Format(Tr("RESEARCH_QUEUED"), qi + 1) : Tr("RESEARCH_QUEUE"), TooltipText = Tr("RESEARCH_QUEUE_TIP") };
+            q.Pressed += () => { ResearchQueue.Toggle(sim, id); AudioDirector.Ui("ui_click"); Refresh(); };
+            btns.AddChild(q);
+            if (ResearchQueue.Seller(sim) is not null && eraOpen)
+            {
+                float price = ResearchQueue.TradePrice(sim, t);
+                var buy = new Button { Text = string.Format(Tr("RESEARCH_BUY"), price), Disabled = sim.Credits < price, TooltipText = Tr("RESEARCH_BUY_TIP") };
+                buy.Pressed += () =>
+                {
+                    var r = ResearchQueue.Buy(sim, id);
+                    _status.Text = r == TradeResult.Ok ? "" : Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant());
+                    AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error");
+                    Refresh();
+                };
+                btns.AddChild(buy);
+            }
             b.Pressed += () =>
             {
                 var r = Research.Learn(sim, id);
@@ -161,6 +210,7 @@ public partial class ResearchPanel : CanvasLayer
                 Refresh();
             };
             v.AddChild(b);
+            v.AddChild(btns);
         }
         return panel;
     }

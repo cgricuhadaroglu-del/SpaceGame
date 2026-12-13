@@ -1,0 +1,13 @@
+{
+  "id": "titan_plate",
+  "category": "armor",
+  "tier": 5,
+  "unique": true,
+  "sprite": "armor_plate_wide",
+  "width": 2,
+  "height": 1,
+  "mass": 2.4,
+  "hp": 320,
+  "explosiveResist": 0.6,
+  "price": 8000
+}

@@ -192,4 +192,19 @@ public sealed class MechState
     [JsonIgnore] public bool LastAutoRetreat { get; set; }
     [JsonIgnore] public int LastReinforce { get; set; }
     [JsonIgnore] public string? LastWormhole { get; set; }
+    // 13-14. tur (görev 277-326)
+    public List<string> ResearchQueue { get; set; } = new();
+    public List<string> Eureka { get; set; } = new();
+    public List<string> Reversed { get; set; } = new();
+    public string NotifiedTech { get; set; } = "";
+    public string AbilityActive { get; set; } = "";
+    public float AbilityLeft { get; set; }
+    public Dictionary<string, float> AbilityCd { get; set; } = new();
+    [JsonIgnore] public float Tick13 { get; set; }
+    [JsonIgnore] public string? LastTech { get; set; }
+    [JsonIgnore] public string? LastAffordable { get; set; }
+    [JsonIgnore] public string? LastEureka { get; set; }
+    [JsonIgnore] public string? LastEliteLoot { get; set; }
+    /// <summary>Nova zinciri çizimi için (arayüz okur ve temizler).</summary>
+    [JsonIgnore] public List<(System.Numerics.Vector2 From, System.Numerics.Vector2 To)> NovaArcs { get; set; } = new();
 }

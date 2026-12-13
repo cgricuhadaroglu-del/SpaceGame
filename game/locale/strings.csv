@@ -1790,7 +1790,7 @@ ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
 ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
 ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
 ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
-ACH_ALL_LEGENDS_DESC,Finish all 10 unique events in one galaxy.,Bir galakside 10 benzersiz olayın hepsini tamamla.
+ACH_ALL_LEGENDS_DESC,Finish all 15 unique events in one galaxy.,Bir galakside 15 benzersiz olayın hepsini tamamla.
 ACH_NEW_ERA_NAME,New Era,Yeni Çağ
 ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
 ACH_FINAL_ERA_NAME,Final Era,Son Çağ
@@ -1811,3 +1811,108 @@ LOAD_TIP_48,Each galaxy hides 10 unique events. They happen only once and give o
 LOAD_TIP_49,Drag with the middle mouse button to look around; Home brings the camera back to your ship.,Etrafa bakmak için orta tuşla sürükle; Home kamerayı gemine döndürür.
 LOAD_TIP_50,Asteroids stop shots. Fight near a rock field to take cover from long-range guns.,Asteroitler mermiyi keser. Uzun menzilli silahlardan korunmak için kaya alanının yanında savaş.
 LOAD_TIP_51,The map's Danger mode colors systems and gate routes from safe green to deadly red.,Haritanın Tehlike modu sistemleri ve kapı hatlarını güvenli yeşilden ölümcül kırmızıya boyar.
+CAREER_TECHS,Technologies,Teknoloji
+CAREER_RESEARCH_INVESTED,Invested in research,Araştırmaya yatırılan
+CAREER_UNIQUES,Unique events completed,Tamamlanan benzersiz olay
+CAREER_ELITES,Elite pirates destroyed,Yok edilen seçkin korsan
+CAREER_ACES,Ace streaks,As serisi
+CAREER_UPGRADES,Parts upgraded,Yükseltilen parça
+CAREER_PROBES,Probes launched,Gönderilen sonda
+CAREER_WORMHOLES,Wormholes taken,Geçilen solucan deliği
+CAREER_MERCHANT_BUYS,Bought from wandering merchants,Gezgin tüccardan alım
+CAREER_WRECKS,Fleet wrecks recovered,Kurtarılan filo enkazı
+CAREER_DERELICTS,Derelicts searched,Aranan terk edilmiş gemi
+CAREER_RESCUES,Rescues,Kurtarma
+TRADE_ERR_BUSY,Not ready yet.,Henüz hazır değil.
+UNIQUE_FROZEN_FLEET,The Frozen Fleet,Donmuş Filo
+UNIQUE_FROZEN_FLEET_TEXT,"A whole battle line frozen in ice, crews still at their stations. Salvagers have already found it.","Bütün bir savaş hattı buza gömülmüş, tayfalar hâlâ yerinde. Yağmacılar onu çoktan bulmuş."
+UNIQUE_SIREN_NEBULA,The Siren Cloud,Siren Bulutu
+UNIQUE_SIREN_NEBULA_TEXT,A cloud that sings on every channel. Ships that follow the song do not come back.,Her kanalda şarkı söyleyen bir bulut. Şarkının peşine düşen gemiler geri dönmüyor.
+UNIQUE_STORM_FORGE,The Storm Forge,Fırtına Ocağı
+UNIQUE_STORM_FORGE_TEXT,Lightning runs between ancient pylons. Give it crystal and it shapes the storm into a weapon.,"Kadim direklerin arasında şimşek dolaşıyor. Ona kristal ver, fırtınayı silaha dönüştürsün."
+UNIQUE_DRIFTING_GIANT,The Drifting Giant,Sürüklenen Dev
+UNIQUE_DRIFTING_GIANT_TEXT,"An engine the size of a moon, still burning. It jumps away whenever someone comes close.","Ay büyüklüğünde, hâlâ yanan bir motor. Biri yaklaşınca atlayıp gidiyor."
+UNIQUE_CHRONO_RIFT,The Time Rift,Zaman Yarığı
+UNIQUE_CHRONO_RIFT_TEXT,A tear where seconds pass twice. Scanning it takes patience and a steady hand.,Saniyelerin iki kez geçtiği bir yırtık. Taramak sabır ve sağlam el ister.
+TITLE_SIREN_HUNTER,Siren Hunter,Siren Avcısı
+TITLE_PATHFINDER,Pathfinder,Yol Bulucu
+PART_TITAN_PLATE,Titan Plate (unique),Titan Plaka (benzersiz)
+PART_DESC_TITAN_PLATE,"Ice-hardened hull plate from the Frozen Fleet. Very heavy, very tough.","Donmuş Filo'dan buzla sertleşmiş zırh plakası. Çok ağır, çok dayanıklı."
+PART_SIREN_BEACON,Siren Beacon (unique),Siren Feneri (benzersiz)
+PART_DESC_SIREN_BEACON,"Sings on enemy sensors. Strong jamming, little power.","Düşman algılayıcılarında şarkı söyler. Güçlü karıştırma, az güç."
+PART_STORM_TURRET,Storm Turret (unique),Fırtına Tareti (benzersiz)
+PART_DESC_STORM_TURRET,Rotating turret whose bolts jump to a second target.,Atışları ikinci bir hedefe sıçrayan döner taret.
+PART_DRIFT_ENGINE,Drift Engine (unique),Sürüklenme Motoru (benzersiz)
+PART_DESC_DRIFT_ENGINE,Taken from the Drifting Giant. Huge thrust for its size.,Sürüklenen Dev'den alınmış. Boyuna göre çok büyük itki.
+PART_CHRONO_REACTOR,Chrono Reactor (unique),Zaman Reaktörü (benzersiz)
+PART_DESC_CHRONO_REACTOR,"Borrows power from the next second. Small reactor, giant output.","Gücü bir sonraki saniyeden ödünç alır. Küçük reaktör, dev çıktı."
+RESEARCH_QUEUE_LINE,Queue: {0},Sıra: {0}
+RESEARCH_SELLER,Friendly {0} station: technologies can be bought here for credits.,Dost {0} istasyonu: teknolojiler burada krediyle satın alınabilir.
+RESEARCH_REVERSE_TITLE,Study parts,Parça incele
+RESEARCH_REVERSE_TIP,Take apart a part you own but have not researched. The part is used up; its technology becomes 25% cheaper.,Sahip olduğun ama araştırmadığın bir parçayı sök. Parça harcanır; teknolojisi %25 ucuzlar.
+RESEARCH_REVERSE,Study {0},{0} incele
+RESEARCH_EUREKA,Insight: 30% cheaper,İlham: %30 ucuz
+RESEARCH_REVERSED,Studied part: 25% cheaper,İncelenmiş parça: %25 ucuz
+RESEARCH_QUEUED,In queue ({0}),Sırada ({0})
+RESEARCH_QUEUE,Add to queue,Sıraya ekle
+RESEARCH_QUEUE_TIP,Queued technologies are learned automatically as soon as you have the points. Click again to remove.,Sıradaki teknolojiler puan yetince kendiliğinden öğrenilir. Çıkarmak için yeniden tıkla.
+RESEARCH_BUY,Buy ({0:0} ¢),Satın al ({0:0} ¢)
+RESEARCH_BUY_TIP,A friendly republic sells you the plans. No research points are spent.,Dost bir cumhuriyet planları satar. Araştırma puanı harcanmaz.
+YARD_UPGRADE_NONE,Part upgrades: nothing to upgrade (research higher tiers first).,Parça yükseltme: yükseltilecek parça yok (önce üst kademeleri araştır).
+YARD_UPGRADE_TIP,Each part is swapped for the best researched part of the same shape and kind. Cost: price difference plus 15% labour. Check power after upgrading.,"Her parça, aynı biçim ve türdeki en iyi araştırılmış parçayla değişir. Bedel: fiyat farkı ve %15 işçilik. Yükseltmeden sonra gücü kontrol et."
+YARD_UPGRADE_HEAD,"Part upgrades: {0} ships, {1} parts, {2:0} ¢ in total","Parça yükseltme: {0} gemi, {1} parça, toplam {2:0} ¢"
+YARD_UPGRADE_ALL,Upgrade all,Hepsini yükselt
+YARD_UPGRADE_DONE,{0} ships upgraded.,{0} gemi yükseltildi.
+YARD_UPGRADE_ONE,Upgrade ({0:0} ¢),Yükselt ({0:0} ¢)
+ELITE_TAG,ELITE,SEÇKİN
+TOAST_ABILITY,Fleet order: {0}!,Filo emri: {0}!
+ABILITY_BARRAGE,Barrage,Yaylım ateşi
+ABILITY_SHIELD_WALL,Shield wall,Kalkan duvarı
+ABILITY_EVASIVE,Evasive moves,Kaçınma manevrası
+WHY_ABILITY_TECH,Needs technology: {0},Gereken teknoloji: {0}
+TOAST_TECH_LEARNED,Technology learned: {0}. Opens: {1},Teknoloji öğrenildi: {0}. Açılan: {1}
+TOAST_TECH_READY,You can research {0} now ({1}).,{0} artık araştırılabilir ({1}).
+TOAST_EUREKA,Insight! {0} is now 30% cheaper to research.,İlham! {0} artık %30 daha ucuz.
+TOAST_ELITE_LOOT,Elite pirate wreck: you recovered {0}.,Seçkin korsan enkazı: {0} kurtarıldı.
+HUD_ABILITY_ON,{0}: {1:0} s,{0}: {1:0} sn
+HUD_BURNING,Plasma fire on the hull! Raise your shields.,Gövdede plazma yangını! Kalkanı doldur.
+HUD_SUPPRESSED,Under heavy fire: weapons slower,Ağır ateş altında: silahlar yavaş
+HUD_ELITES,Elite pirates nearby: {0},Yakında seçkin korsan: {0}
+HUD_RESEARCH_NEXT,Next research: {0} ({1:0}/{2:0}),Sıradaki araştırma: {0} ({1:0}/{2:0})
+ACT_ABILITY_BARRAGE,Barrage,Yaylım
+ACT_ABILITY_SHIELD_WALL,Shield wall,Kalkan duvarı
+ACT_ABILITY_EVASIVE,Evade,Kaçınma
+KEY_ABILITY_BARRAGE,"Fleet order: barrage (+30% damage, 8 s)","Filo emri: yaylım ateşi (+%30 hasar, 8 sn)"
+KEY_ABILITY_SHIELD_WALL,"Fleet order: shield wall (+50% shields, 8 s)","Filo emri: kalkan duvarı (+%50 kalkan, 8 sn)"
+KEY_ABILITY_EVASIVE,"Fleet order: evasive moves (+15% dodge, 6 s)","Filo emri: kaçınma manevrası (+%15 sıyırma, 6 sn)"
+CMP_LINE,"{0:0} {1} (best on your ship: {2:0}, {3}%)","{0:0} {1} (gemindeki en iyi: {2:0}, %{3})"
+CMP_NONE,{0:0} {1} (your ship has none of this kind),{0:0} {1} (geminde bu türden yok)
+CMP_POWER,Power use: {0:0},Güç tüketimi: {0:0}
+CMP_UNIT_WEAPON,damage/s,hasar/sn
+CMP_UNIT_TURRET,damage/s,hasar/sn
+CMP_UNIT_SHIELD,shield,kalkan
+CMP_UNIT_ARMOR,hp,can
+CMP_UNIT_REACTOR,power,güç
+CMP_UNIT_ENGINE,thrust,itki
+EDITOR_TIER_ALL,All tiers,Tüm kademeler
+EDITOR_TIER_FILTER_TIP,Show only parts of one tier (T1-T5).,Yalnız bir kademenin parçalarını göster (T1-T5).
+EDITOR_ONLY_USABLE,Only usable,Yalnız kullanılabilir
+EDITOR_ONLY_USABLE_TIP,"Hide parts you have not researched (and, in career, parts you do not own).",Araştırmadığın (kariyerde ayrıca elinde olmayan) parçaları gizle.
+ACH_ELITE_SLAYER_NAME,Elite slayer,Seçkin avcısı
+ACH_ELITE_SLAYER_DESC,Destroy an elite pirate.,Bir seçkin korsan yok et.
+ACH_ELITE_HUNTER_NAME,Bane of the elites,Seçkinlerin belası
+ACH_ELITE_HUNTER_DESC,Destroy 10 elite pirates.,10 seçkin korsan yok et.
+ACH_UPGRADER_NAME,Always the latest,Hep en yenisi
+ACH_UPGRADER_DESC,Upgrade 10 parts at a shipyard.,Tersanede 10 parça yükselt.
+ACH_REVERSE_ENGINEER_NAME,Screwdriver science,Tornavida bilimi
+ACH_REVERSE_ENGINEER_DESC,Study a part you have not researched.,Araştırmadığın bir parçayı incele.
+ACH_TECH_BUYER_NAME,"Bought, not built","Alındı, bulunmadı"
+ACH_TECH_BUYER_DESC,Buy a technology from a friendly republic.,Dost bir cumhuriyetten teknoloji satın al.
+ACH_FLEET_COMMANDER_NAME,Fleet commander,Filo komutanı
+ACH_FLEET_COMMANDER_DESC,"Give 10 fleet orders (barrage, shield wall, evasive).","10 filo emri ver (yaylım, kalkan duvarı, kaçınma)."
+LOAD_TIP_52,"Keys 6, 7 and 8 give fleet orders: barrage, shield wall and evasive moves. Each needs a technology.","6, 7 ve 8 tuşları filo emri verir: yaylım ateşi, kalkan duvarı, kaçınma. Her biri bir teknoloji ister."
+LOAD_TIP_53,Pirates grow stronger as your era rises. Elite pirates (orange ring) drop high-tier parts.,Çağın ilerledikçe korsanlar güçlenir. Seçkin korsanlar (turuncu halka) üst kademe parça düşürür.
+LOAD_TIP_54,"At a shipyard, upgrade your fleet's parts to the newest researched tier in one click.",Tersanede filonun parçalarını tek tıkla en yeni araştırılmış kademeye yükselt.
+LOAD_TIP_55,Queue technologies in the research tree (F2): they are learned as soon as you have the points.,Araştırma ağacında (F2) teknolojileri sıraya koy: puan yetince kendiliğinden öğrenilir.
+LOAD_TIP_56,"Shots from behind deal more damage. Plasma sets hulls on fire, nova bolts jump to a second ship.","Arkadan gelen atış daha çok hasar verir. Plazma gövdeyi tutuşturur, nova atışı ikinci gemiye sıçrar."
+RESEARCH_ABILITY,Fleet order: {0} [{1}],Filo emri: {0} [{1}]

@@ -182,6 +182,29 @@ public static class Program
         }
         sb.AppendLine();
 
+        // 7) kademe tablosu (görev 278-279)
+        sb.AppendLine("## 7. Silah kademeleri (görev 278)");
+        sb.AppendLine();
+        sb.AppendLine("Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalkan/zırh sütunları combat.json çarpanlarıyla. Benzersiz ödül parçaları ayrı işaretli.");
+        sb.AppendLine();
+        sb.AppendLine("| Parça | Kademe | Tür | Boyut | Fiyat | Ham DPS | Kalkana | Zırha | Güç | DPS / 1000 ¢ |");
+        sb.AppendLine("|---|---:|---|---|---:|---:|---:|---:|---:|---:|");
+        foreach (var d in cat.Parts.Values.Where(x => x.IsGun && x.Damage > 0).OrderBy(x => x.Category).ThenBy(x => x.Tier).ThenBy(x => x.Id))
+        {
+            float dps = d.Damage * d.FireRate * Math.Max(1, d.Pellets);
+            sb.AppendLine(string.Format(Inv, "| {0}{1} | T{2} | {3} | {4}×{5} {6} | {7:0} | {8:0.0} | {9:0.0} | {10:0.0} | {11:0} | {12:0.0} |",
+                d.Id, d.Unique ? " (benzersiz)" : "", d.Tier, d.DamageType, d.Width, d.Height, d.Category == PartCategory.Turret ? "taret" : "sabit", d.Price, dps,
+                dps * combat.Multiplier(d.DamageType, DamageLayer.Shield), dps * combat.Multiplier(d.DamageType, DamageLayer.Armor), d.PowerDraw, dps / Math.Max(1, d.Price) * 1000));
+        }
+        sb.AppendLine();
+        sb.AppendLine("Kademe ortalamaları (benzersizler hariç):");
+        sb.AppendLine();
+        foreach (var g in cat.Parts.Values.Where(x => x.IsGun && x.Damage > 0 && !x.Unique).GroupBy(x => x.Tier).OrderBy(g => g.Key))
+            sb.AppendLine(string.Format(Inv, "- T{0}: {1} silah, ortalama ham DPS {2:0.0}, ortalama fiyat {3:0} ¢", g.Key, g.Count(), g.Average(x => x.Damage * x.FireRate * Math.Max(1, x.Pellets)), g.Average(x => x.Price)));
+        sb.AppendLine();
+        sb.AppendLine("Çağ ölçeği: korsan hasarı çağ başına +%10, dayanıklılığı +%15; seçkin korsan ayrıca ×1,25 hasar, ×1,4 dayanıklılık (Round13).");
+        sb.AppendLine();
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");

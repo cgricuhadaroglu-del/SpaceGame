@@ -294,6 +294,7 @@ public static class Round11
         }
         Combat11.AutoRetreat(sim);
         Uniques.Step(sim, dt);
+        Round13.Step(sim, dt);
         sim.Mech.Tick11 += dt;
         if (sim.Mech.Tick11 >= 1f)
         {

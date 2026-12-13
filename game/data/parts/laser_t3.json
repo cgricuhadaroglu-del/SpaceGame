@@ -13,7 +13,7 @@
     "beam"
   ],
   "damage": 11,
-  "fireRate": 7,
+  "fireRate": 6,
   "projectileSpeed": 120,
   "range": 46,
   "damageType": "energy",

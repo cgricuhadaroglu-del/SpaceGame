@@ -14,6 +14,8 @@ public partial class BattleOverlay : Node2D
     private Simulation? _sim;
     private float _alpha;
     private int _zoom;
+    /// <summary>Nova zinciri (görev 295): kısa ömürlü kırık şimşek çizgileri.</summary>
+    private readonly System.Collections.Generic.List<(Vector2 A, Vector2 B, float Life)> _arcs = new();
     public Rect2 Cull { get; set; } = new(-1e6f, -1e6f, 2e6f, 2e6f);
 
     public override void _Ready() => ZIndex = 20;
@@ -54,6 +56,30 @@ public partial class BattleOverlay : Node2D
                 DrawCircle(b, 3f + 2f * Mathf.Abs(Mathf.Sin(bt * 30f)), new Color(1f, 0.85f, 0.4f, 0.75f));
             }
         }
+        foreach (var (f, t) in sim.Mech.NovaArcs) if (_arcs.Count < 40) _arcs.Add((Units.ToPixels(f), Units.ToPixels(t), 0.35f));
+        sim.Mech.NovaArcs.Clear();
+        float dtA = (float)GetProcessDeltaTime();
+        for (int i = _arcs.Count - 1; i >= 0; i--)
+        {
+            var (a, b, life) = _arcs[i];
+            life -= dtA;
+            if (life <= 0) { _arcs.RemoveAt(i); continue; }
+            _arcs[i] = (a, b, life);
+            float k = life / 0.35f;
+            var prev = a;
+            var nrm = (b - a).Orthogonal().Normalized();
+            uint h = (uint)(a.X * 13 + b.Y * 7);
+            for (int q = 1; q <= 6; q++)
+            {
+                h = h * 1103515245u + 12345u;
+                var next = q == 6 ? b : a.Lerp(b, q / 6f) + nrm * (((h >> 16) % 21) - 10f);
+                DrawLine(prev, next, new Color(0.6f, 0.85f, 1f, 0.35f * k), 6f);
+                DrawLine(prev, next, new Color(0.9f, 0.97f, 1f, 0.95f * k), 2f);
+                prev = next;
+            }
+            DrawCircle(b, 6f * k + 2f, new Color(0.8f, 0.95f, 1f, 0.8f * k));
+        }
+        if (_arcs.Count > 0) QueueRedraw();
         bool show = sim.Battle is not null || _zoom >= 2 || sim.Beams.Count > 0;
         if (!show) return;
         float scale = _zoom >= 3 ? 2.2f : _zoom >= 2 ? 1.5f : 1f;
@@ -81,6 +107,19 @@ public partial class BattleOverlay : Node2D
             {
                 DrawArc(pos, r + 9f * scale, 0, Mathf.Tau, 40, new Color(0.85f, 0.25f, 1f, 0.9f), 2.5f * scale, true);
                 DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), $"☠ {nm.Name} ({nm.Level + 1})", HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(0.95f, 0.6f, 1f));
+            }
+            // seçkin korsan (görev 281): turuncu çift halka + etiket; plazma yanığı: titreşen kor
+            if (s.Elite)
+            {
+                DrawArc(pos, r + 8f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.9f), 2.5f * scale, true);
+                DrawArc(pos, r + 12f * scale, 0, Mathf.Tau, 36, new Color(1f, 0.55f, 0.15f, 0.45f), 1.5f * scale, true);
+                if (!s.Nemesis) DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), TranslationServer.Translate("ELITE_TAG"), HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(1f, 0.7f, 0.3f));
+            }
+            if (s.BurnTimer > 0)
+            {
+                float ft = (float)Time.GetTicksMsec() / 1000f;
+                for (int q = 0; q < 4; q++)
+                    DrawCircle(pos + Vector2.FromAngle(q * 1.7f + ft * 2f) * r * 0.5f, (3f + 2f * Mathf.Sin(ft * 12f + q)) * scale, new Color(1f, 0.5f + 0.1f * q, 0.15f, 0.7f));
             }
             if (s.Leader && !s.Destroyed) DrawArc(pos, r + 6f * scale, 0, Mathf.Tau, 32, new Color(1f, 0.8f, 0.25f, 0.8f), 2f * scale, true);
             if (s.Group > 0 && s.Ai == AiKind.Wingman) DrawString(ThemeDB.FallbackFont, at + new Vector2(w + 4, h + 2), s.Group.ToString(), HorizontalAlignment.Left, -1, (int)(11 * scale), new Color(0.6f, 1f, 0.65f));
