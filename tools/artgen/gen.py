@@ -709,8 +709,28 @@ def hull_miner(st):
         d.add(line(120, y0 + 16, 176, y0 + 16, P['cargo_d'], 1.6))
     return d
 
+def hull_tower(st):
+    """Savunma kulesi (görev 63): sekizgen platform, dört destek kolu, ortada taret yatağı ve anten."""
+    W = H = 5 * C; c = W / 2
+    k = 14
+    outline = [(k, 6), (W - k, 6), (W - 6, k), (W - 6, H - k), (W - k, H - 6), (k, H - 6), (6, H - k), (6, k)]
+    d = generic_hull(st, W, H, outline, 131, 104, [], [48, 80, 112], [(c, 12, '#ffd27a'), (c, H - 12, '#ffd27a'), (12, c, '#6aff8a'), (W - 12, c, '#ff5a4a')])
+    # dört destek kolu (çapraz)
+    for (x0, y0, x1, y1) in [(26, 26, 58, 58), (W - 26, 26, W - 58, 58), (26, H - 26, 58, H - 58), (W - 26, H - 26, W - 58, H - 58)]:
+        d.add(line(x0, y0, x1, y1, INK, 9)); d.add(line(x0, y0, x1, y1, P['metal'], 5))
+        d.add(circ(x0, y0, 6, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2))
+    # taret yatağı: iki halka + boyalı taç
+    d.add(circ(c, c, 30, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.6))
+    d.add(circ(c, c, 22, d.cel(st.p1, st.p1l, st.p1d), sw=2.2))
+    for i in range(8):
+        a = i * math.tau / 8
+        d.add(circ(c + math.cos(a) * 26, c + math.sin(a) * 26, 1.8, P['metal_ll'], sw=0.8))
+    d.add(circ(c, c, 9, st.p2, sw=2))
+    d.emit.append(circ(c, c, 4, '#ffe7a8', sw=0)); d.emit.append(circ(c, c, 12, d.glow('#ffcf6a', .6), sw=0))
+    return d
+
 HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
-         'hull_frigate': hull_frigate, 'hull_miner': hull_miner}
+         'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower}
 
 # ================================================================ İSTASYONLAR (256 px, yukarıdan)
 def station_base(d, st, R=128):

@@ -824,3 +824,14 @@ CODEX_SITE_RADIATION,Radiation zone,Radyasyon bölgesi
 CODEX_SITE_RADIATION_TEXT,"A pocket of hard radiation. Shields drain first, then the hull wears down. It will not finish a ship, but it leaves it weak.","Sert radyasyonlu bir cep. Önce kalkan boşalır, sonra gövde aşınır. Gemiyi bitirmez ama zayıf bırakır."
 CODEX_SITE_STORM,Magnetic storm,Manyetik fırtına
 CODEX_SITE_STORM_TEXT,"A slow storm of charged dust. Everything inside is pushed in one direction, and the direction turns over time.",Yüklü tozdan yavaş bir fırtına. İçindeki her şey tek bir yöne itilir; yön zamanla döner.
+SHIP_DEFENSE_TOWER,Defense tower,Savunma kulesi
+SERVICE_DEFENSE,Defense towers,Savunma kuleleri
+SERVICE_DEFENSE_STATUS,Towers at this station: {0}/{1}. Chance to hold a raid on its own: {2:0}%.,Bu istasyonda kule: {0}/{1}. Baskını kendi başına savma şansı: %{2:0}.
+SERVICE_DEFENSE_BUILD,Build a tower ({0:0} ¢),Kule kur ({0:0} ¢)
+SERVICE_DEFENSE_HELP,Towers stand next to the station and fire on pirates while you are in the system. A destroyed tower is gone. They are not a fleet and never leave.,"Kuleler istasyonun yanında durur, sen sistemdeyken korsanlara ateş eder. Yok edilen kule gider. Filo değildir, yerinden ayrılmaz."
+HUD_RAID,"Station raid: {0} pirates left, {1:0} s","İstasyon baskını: {0} korsan kaldı, {1:0} sn"
+TOAST_RAID_REPELLED,Raid on {0} repelled. The station paid {1:0} ¢.,{0} baskını püskürtüldü. İstasyon {1:0} ¢ ödedi.
+TOAST_RAID_HELD,{0} held off a pirate raid on its own.,{0} korsan baskınını kendi başına savdı.
+TOAST_RAID_LOOTED,Pirates looted {0}: {1:0} units of stock are gone.,Korsanlar {0} istasyonunu yağmaladı: {1:0} birim stok gitti.
+EVENT_STATION_RAID_TITLE,Station raid,İstasyon baskını
+EVENT_STATION_RAID_TEXT,"Pirates are attacking {2}. If you are close, drive them off before they loot it. If not, the station is on its own.",Korsanlar {2} istasyonuna saldırıyor. Yakınsan yağmalamadan önce kov. Değilsen istasyon kendi başının çaresine bakar.

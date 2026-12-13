@@ -330,6 +330,7 @@ public partial class TradePanel : CanvasLayer
         _services.AddChild(new HSeparator());
         AddOfficerSection();
         _services.AddChild(new HSeparator());
+        AddDefenseSection();
         // itibar
         _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
         foreach (var f in Reputation.Republics(_sim))
@@ -400,6 +401,26 @@ public partial class TradePanel : CanvasLayer
     }
 
     /// <summary>Subaylar (görev 37): görevdekiler + bu istasyonun adayları.</summary>
+    /// <summary>Savunma kuleleri (görev 63, karar 369): istasyon başına en çok 3; baskında savunma şansını artırır.</summary>
+    private void AddDefenseSection()
+    {
+        if (_station is null || !Defense.CanHost(_sim, _sim.CurrentSystem)) return;
+        _services.AddChild(Header(Tr("SERVICE_DEFENSE")));
+        int n = Defense.Towers(_sim, _station.Id);
+        var row = new HBoxContainer();
+        row.AddChild(new Label
+        {
+            Text = string.Format(Tr("SERVICE_DEFENSE_STATUS"), n, Defense.MaxTowers, Defense.DefendChance(_sim, _station) * 100),
+            CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        });
+        if (n < Defense.MaxTowers)
+            row.AddChild(Small(string.Format(Tr("SERVICE_DEFENSE_BUILD"), Defense.TowerCost(_sim, _station.Id)),
+                () => Do((s, st) => Defense.BuildTower(_sim, s, st)), _sim.Credits >= Defense.TowerCost(_sim, _station.Id)));
+        _services.AddChild(row);
+        _services.AddChild(new Label { Text = Tr("SERVICE_DEFENSE_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        _services.AddChild(new HSeparator());
+    }
+
     private void AddOfficerSection()
     {
         _services.AddChild(Header(Tr("SERVICE_OFFICERS")));

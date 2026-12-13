@@ -1,0 +1,18 @@
+{
+  "id": "hull_tower",
+  "npcOnly": true,
+  "mass": 40,
+  "hp": 380,
+  "massLimit": 80,
+  "maneuverThrust": 10,
+  "torque": 300,
+  "layout": [
+    "#####",
+    "#####",
+    "#####",
+    "#####",
+    "#####"
+  ],
+  "cargo": 0,
+  "price": 0
+}

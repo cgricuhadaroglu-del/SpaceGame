@@ -125,6 +125,12 @@ public sealed class Simulation
     public ShipDesign? PirateDesign { get; set; }
     /// <summary>Korsan yuvası tasarımı (sabit, silahlı üs).</summary>
     public ShipDesign? NestDesign { get; set; }
+    /// <summary>Savunma kulesi şablonu (World.Defense).</summary>
+    public ShipDesign? TowerDesign { get; set; }
+    /// <summary>İstasyon kimliği → kule sayısı (World.Defense).</summary>
+    public Dictionary<string, int> Towers { get; } = new();
+    public World.Raid? Raid { get; set; }
+    public World.RaidReport? LastRaid { get; set; }
     public int NestsDestroyed { get; internal set; }
     /// <summary>Taraf kimliği → itibar (-100..100).</summary>
     public Dictionary<string, float> Reputation { get; } = new();
@@ -207,7 +213,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -237,6 +243,7 @@ public sealed class Simulation
         ScanProgress = 0;
         World.Species.OnEnterSystem(this);
         World.Lore.OnEnterSystem(this, CurrentSystem);
+        World.Defense.OnEnterSystem(this);
         _prewarmTraffic = true;
     }
 
@@ -467,11 +474,11 @@ public sealed class Simulation
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
-            else if (s.Ai == AiKind.Nest) NestThink(s);
+            else if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) NestThink(s);
             else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
-            if (s.Ai == AiKind.Nest) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva sabit
+            if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva ve kule sabit
         foreach (var s in _ships) CombatModel.UpdateShip(s, this, dt);
         foreach (var s in _ships) Mining.Step(this, s, dt);
         World.Hazards.Step(this, dt);
@@ -490,7 +497,7 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (!s.Destroyed) continue;
-            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest) World.Salvage.Drop(this, s, false, _lootRng);
+            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
                 World.Salvage.Drop(this, s, true, _lootRng);
@@ -513,6 +520,7 @@ public sealed class Simulation
                 World.Reputation.OnNestDestroyed(this);
                 World.Contracts.OnPirateKilled(this, 2);
             }
+            else if (s.Ai == AiKind.Tower) World.Defense.OnTowerLost(this, s);
             else if (s.Ai == AiKind.Wingman)
             {
                 FleetLost.Add(s.Design.Blueprint.NameKey);
@@ -532,6 +540,7 @@ public sealed class Simulation
         World.Crew.Step(this, dt);
         World.Rescue.Step(this);
         World.Lore.Step(this, dt);
+        World.Defense.Step(this, dt);
         World.GateClosure.Step(this, dt);
         World.Achievements.Step(this, dt);
         World.PriceBook.Step(this, dt);

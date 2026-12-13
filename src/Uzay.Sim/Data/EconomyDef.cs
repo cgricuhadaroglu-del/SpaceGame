@@ -35,6 +35,8 @@ public sealed record EconomyDef
     // ---- korsan yuvası
     /// <summary>Yuvanın şablonu (boşsa yuva yok).</summary>
     public string PirateNest { get; init; } = "";
+    /// <summary>Savunma kulesi şablonu (World.Defense).</summary>
+    public string DefenseTower { get; init; } = "defense_tower";
     public float NestBounty { get; init; } = 1500;
     /// <summary>Oyuncu bu mesafedeyken yuva korsan çıkarır.</summary>
     public float NestRange { get; init; } = 220;

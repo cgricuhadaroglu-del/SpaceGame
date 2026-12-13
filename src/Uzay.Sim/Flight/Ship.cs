@@ -105,6 +105,8 @@ public sealed class Ship
     public float[] TurretAngle { get; }
     public int? CurrentTargetId { get; set; }
     public bool Destroyed { get; set; }
+    /// <summary>Savunma kulesiyse bağlı olduğu istasyon (World.Defense).</summary>
+    public string? TowerOf { get; set; }
     /// <summary>Etkisiz (karar 408): korsan gövdesi eşik altına inince ateş edemez, kımıldayamaz; ele geçirilebilir.</summary>
     public bool Disabled { get; set; }
     /// <summary>Etkisiz gemi bu süre dolunca mürettebatı tarafından batırılır.</summary>

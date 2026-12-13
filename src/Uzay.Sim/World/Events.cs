@@ -55,6 +55,7 @@ public static class Events
         "CrewOffer" => sim.Stations.Count > 0,
         "Morale" or "Distress" => true,
         "GateClosure" => GateClosure.Fits(sim),
+        "StationRaid" => Defense.RaidFits(sim),
         _ => false,
     };
 
@@ -120,6 +121,12 @@ public static class Events
                 var g = GateClosure.Close(sim, e.Amount, rng);
                 if (g is null) return null;
                 return new EventRecord(e.Id, e.Kind, sys, StationKey: sim.Galaxy.Faction(sim.CurrentSystem.Owner).NameKey, StationArg: sim.Galaxy[g.ToSystem].Name, Amount: e.Amount / 60f);
+            }
+            case "StationRaid":
+            {
+                var st = Defense.StartRaid(sim, Math.Max(1, (int)e.Amount), rng);
+                if (st is null) return null;
+                return new EventRecord(e.Id, e.Kind, sys, StationKey: st.Def.NameKey, StationArg: st.Def.NameArg, Amount: sim.Raid is null ? 0 : sim.Raid.Raiders.Count);
             }
             case "CrewOffer":
             {

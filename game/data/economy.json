@@ -301,6 +301,12 @@
       "kind": "GateClosure",
       "weight": 1.2,
       "amount": 300
+    },
+    {
+      "id": "station_raid",
+      "kind": "StationRaid",
+      "weight": 2,
+      "amount": 2
     }
   ]
 }

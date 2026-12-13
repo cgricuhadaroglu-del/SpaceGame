@@ -44,7 +44,7 @@ public partial class EventCard : CanvasLayer
     public static string Icon(EventRecord e) => e.Kind switch
     {
         "Shortage" or "Glut" or "Distress" => "goods_" + (e.Good ?? "food"),
-        "PirateRaid" => "ui_danger",
+        "PirateRaid" or "StationRaid" => "ui_danger",
         "Tax" => "ui_credits",
         "Crackdown" => "ui_danger",
         "GateClosure" => "ui_map",

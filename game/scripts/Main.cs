@@ -204,6 +204,14 @@ public partial class Main : Node2D
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--nebula-demo=")) is { } nbd && Player is { } nbp) // bulutta görsel kontrol: bulutsu
             _sim.CurrentSystem.Nebula = new Uzay.Sim.World.Nebula(nbd.Split('=')[1], nbp.Position + new NVec(40, 10), 60);
+        if (OS.GetCmdlineUserArgs().Contains("--tower-demo") && _sim.Stations.FirstOrDefault() is { } tst) // bulutta görsel kontrol: kuleler + baskın
+        {
+            _sim.Towers[tst.Id] = 3;
+            Uzay.Sim.World.Defense.OnEnterSystem(_sim);
+            if (Player is { } tp) { tp.Teleport(tst.Position + new NVec(tst.Def.Radius + 25, 0), MathF.PI); tp.Velocity = NVec.Zero; }
+            _sim.PiratesEnabled = true;
+            if (OS.GetCmdlineUserArgs().Contains("--raid")) Uzay.Sim.World.Events.Fire(_sim, "station_raid");
+        }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--hazard-demo=")) is { } hzd && Player is { } hzp) // bulutta görsel kontrol: tehlike bölgesi
             _sim.CurrentSystem.Hazard = new Uzay.Sim.World.Hazard(hzd.Split('=')[1], hzp.Position + new NVec(20, 5), 40);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-n=")) is { } lnd) // bulutta görsel kontrol: bulunmuş parçalar
@@ -436,6 +444,7 @@ public partial class Main : Node2D
         };
         sim.SetupGalaxy(GalaxyGenerator.Generate(def, _data.Economy, seed), _data.Economy);
         sim.NestDesign = Design(_data.Economy.PirateNest);
+        sim.TowerDesign = Design(_data.Economy.DefenseTower);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         foreach (var id in _data.Economy.TraderShips)
@@ -717,6 +726,15 @@ public partial class Main : Node2D
                 + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""), true);
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
+        }
+        if (_sim.LastRaid is { } rr)
+        {
+            string stn = string.Format(Tr(rr.StationKey), rr.StationArg ?? "");
+            Toast(rr.Repelled
+                ? (rr.ByPlayer ? string.Format(Tr("TOAST_RAID_REPELLED"), stn, rr.Reward) : string.Format(Tr("TOAST_RAID_HELD"), stn))
+                : string.Format(Tr("TOAST_RAID_LOOTED"), stn, rr.StockLost), true);
+            AudioDirector.Ui(rr.Repelled ? "ui_confirm" : "alert");
+            _sim.LastRaid = null;
         }
         if (_sim.LastLore is { } lore)
         {
@@ -1250,6 +1268,7 @@ public partial class Main : Node2D
             (Uzay.Sim.World.Nebulae.KindAt(_sim.CurrentSystem, player.Position) is { } nbk ? Tr(nbk == "ion" ? "HUD_NEBULA_ION" : "HUD_NEBULA_DUST") + "\n" : "") +
             (Uzay.Sim.World.Lore.Near(_sim) is { } lsite
                 ? (_sim.LoreProgress > 0 ? string.Format(Tr("HUD_LORE_READING"), _sim.LoreProgress * 100) : Tr("HUD_LORE_NEAR_" + lsite.Kind.ToUpperInvariant())) + "\n" : "") +
+            (_sim.Raid is { } raid ? string.Format(Tr("HUD_RAID"), Uzay.Sim.World.Defense.RaidersAlive(_sim), raid.Timer) + "\n" : "") +
             (Uzay.Sim.World.Hazards.KindAt(_sim.CurrentSystem, player.Position) is { } hzk ? Tr(hzk == "radiation" ? "HUD_HAZARD_RADIATION" : "HUD_HAZARD_STORM") + "\n" : "") +
             (_sim.CurrentSystem.Mega is "broken_ring" or "sun_cage" ? Tr("HUD_MEGA_" + _sim.CurrentSystem.Mega.ToUpperInvariant()) + "\n" : "") +
             (_sim.Beacons.Count > 0 ? string.Format(Tr("HUD_RESCUE"), string.Join(", ", _sim.Beacons.Select(b => _sim.Galaxy[b.System].Name).Distinct())) + "\n" : "") +

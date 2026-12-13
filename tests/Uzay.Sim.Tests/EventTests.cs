@@ -31,7 +31,7 @@ public class EventTests
         Assert.True(Eco.Events.Count >= 8);
         var (sim, _) = World();
         foreach (var e in Eco.Events)
-            Assert.Contains(e.Kind, new[] { "Shortage", "Glut", "PirateRaid", "Distress", "Convoy", "Morale", "Tax", "RichVein", "Crackdown", "CrewOffer", "GateClosure" });
+            Assert.Contains(e.Kind, new[] { "Shortage", "Glut", "PirateRaid", "Distress", "Convoy", "Morale", "Tax", "RichVein", "Crackdown", "CrewOffer", "GateClosure", "StationRaid" });
         Assert.True(Eco.EventIntervalMin >= 120 && Eco.EventIntervalMax > Eco.EventIntervalMin);
     }
 
