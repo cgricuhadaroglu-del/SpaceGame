@@ -25,6 +25,16 @@ public static class Program
     public static int Main(string[] args)
     {
         string root = FindRoot();
+        if (args.Length > 0 && args[0] == "--steam-table") // görev 71: Steamworks'e girilecek başarım + istatistik listesi
+        {
+            string dir = Path.Combine(root, "docs", "steam");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "basarimlar.csv"), Uzay.Sim.Platform.PlatformSync.AchievementTable());
+            File.WriteAllText(Path.Combine(dir, "istatistikler.csv"), "api_name,type,source\n" + string.Concat(
+                Uzay.Sim.Platform.PlatformSync.Stats.Select(x => $"{x.Api},INT,{x.Stat}\n")));
+            Console.WriteLine("docs/steam yazıldı");
+            return 0;
+        }
         string data = Path.Combine(root, "game", "data");
         string output = args.Length > 0 ? args[0] : Path.Combine(root, "docs", "denge-raporu.md");
         int seed = args.Length > 1 ? int.Parse(args[1], Inv) : 42;

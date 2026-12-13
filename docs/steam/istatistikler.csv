@@ -1,0 +1,10 @@
+api_name,type,source
+STAT_PIRATES,INT,pirates
+STAT_JUMPS,INT,jumps
+STAT_MINED,INT,mined
+STAT_TRADE_INCOME,INT,trade_income
+STAT_CONTRACTS,INT,contracts
+STAT_VISITED,INT,visited
+STAT_BATTLES,INT,battles
+STAT_LORE,INT,lore
+STAT_DAYS,INT,day

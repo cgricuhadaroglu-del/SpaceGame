@@ -141,3 +141,39 @@ public class StationGrowthTests
         Assert.Equal(5, StationGrowth.Trade(sim, st.Id), 2);
     }
 }
+
+public class PlatformTests
+{
+    [Fact]
+    public void Sync_SendsUnlockedAchievementsAndGrowingStatsOnce()
+    {
+        var eco = TestData.LoadEconomy();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        var np = new Uzay.Sim.Platform.NullPlatform();
+        var sync = new Uzay.Sim.Platform.PlatformSync(np);
+        sync.Sync(sim);
+        Assert.Empty(np.Unlocked);
+        sim.Achievements.Add("first_jump");
+        Career.Add(sim, "jumps", 3);
+        Assert.True(sync.Sync(sim) > 0);
+        Assert.Contains("ACH_FIRST_JUMP", np.Unlocked);
+        Assert.Equal(3, np.Stats["STAT_JUMPS"]);
+        int stores = np.StoreCount;
+        Assert.Equal(0, sync.Sync(sim)); // değişiklik yok → gönderim yok
+        Assert.Equal(stores, np.StoreCount);
+        sim.CareerStats.Clear();
+        sync.Sync(sim);
+        Assert.Equal(3, np.Stats["STAT_JUMPS"]); // istatistik geri gitmez
+    }
+
+    [Fact]
+    public void AchievementTable_HasAllWithLocalizedKeys()
+    {
+        var table = Uzay.Sim.Platform.PlatformSync.AchievementTable().Trim().Split('\n');
+        Assert.Equal(Achievements.All.Length + 1, table.Length);
+        var names = Achievements.All.Select(Achievements.SteamName).ToList();
+        Assert.Equal(names.Count, names.Distinct().Count());
+        Assert.All(names, n => Assert.True(n.Length <= 64));
+    }
+}

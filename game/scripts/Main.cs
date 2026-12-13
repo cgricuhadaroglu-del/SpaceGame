@@ -23,6 +23,9 @@ public partial class Main : Node2D
 
     private GameData _data = null!;
     private Simulation _sim = null!;
+    // platform katmanı (görev 71): Steam varsa başarım/istatistik eşitleme, yoksa NullPlatform
+    private Uzay.Sim.Platform.PlatformSync? _platform;
+    private double _platformTimer;
     private readonly Dictionary<int, ShipView> _views = new();
     private ShipView? _playerView;
 
@@ -182,6 +185,8 @@ public partial class Main : Node2D
         AddChild(_jump);
 
         _autopilot = OS.GetCmdlineUserArgs().Contains("--autopilot");
+        _platform = new Uzay.Sim.Platform.PlatformSync(_autopilot ? new Uzay.Sim.Platform.NullPlatform() : GodotSteamPlatform.Create());
+        GD.Print($"[Uzay] platform: {_platform.Platform.Name}");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
@@ -628,6 +633,8 @@ public partial class Main : Node2D
     public override void _Process(double delta)
     {
         if (_sim is null || _leaving || !IsInsideTree()) return;
+        if (_platform?.Platform is GodotSteamPlatform gsp) gsp.Tick();
+        if (_platform is not null && (_platformTimer -= delta) <= 0) { _platformTimer = 5; _platform.Sync(_sim); }
 
         if (_toastTime > 0)
         {
