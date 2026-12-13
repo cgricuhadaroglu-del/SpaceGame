@@ -1,0 +1,58 @@
+using System.Text.Json.Serialization;
+
+namespace Uzay.Sim.World;
+
+/// <summary>Kayıp filo gemisinin enkaz işareti (görev 105, karar 324).</summary>
+public sealed record LostMarker(int System, float X, float Y, int Day, string NameKey);
+
+/// <summary>Filodan komşu sisteme gönderilen keşif gemisi (görev 104).</summary>
+public sealed record ScoutTrip(string Design, float HullHp, int Slot, int FromSystem, int ToSystem, float Timer, string Style);
+
+/// <summary>Sistemde aktif taramayla bulunan gizli sinyal (görev 107-108).</summary>
+public sealed record Signal(int System, int Index, string Kind, float X, float Y, bool Found, bool Done);
+
+/// <summary>
+/// 6. tur (görev 93-116) durumunun tek kayıt kabı. Kayıtta tek alan ("Mech") olarak saklanır; eski kayıtta boş gelir.
+/// [JsonIgnore] alanlar arayüz bildirimleri içindir, kayda girmez.
+/// </summary>
+public sealed class MechState
+{
+    /// <summary>Enerji dağılımı (görev 93): 0 dengeli, 1 silah, 2 kalkan, 3 motor.</summary>
+    public int PowerMode { get; set; }
+    public int Prisoners { get; set; }
+    public float RepairKitTimer { get; set; }
+    public Dictionary<string, float> OfficerXp { get; set; } = new();
+    public int CaptainLevelSeen { get; set; } = 1;
+    /// <summary>Filo dizilişi (görev 100): 0 kama, 1 sıra, 2 halka.</summary>
+    public int Formation { get; set; }
+    /// <summary>Odak ateşi (görev 95): filo oyuncunun hedefine saldırır.</summary>
+    public bool FocusFire { get; set; }
+    public List<LostMarker> LostMarkers { get; set; } = new();
+    public List<ScoutTrip> Scouts { get; set; } = new();
+    public List<Signal> Signals { get; set; } = new();
+    public List<int> SignalSystems { get; set; } = new();
+    public float PingCooldown { get; set; }
+    public float ResearchSpent { get; set; }
+    public float ResearchBonus { get; set; }
+    public List<string> Techs { get; set; } = new();
+    /// <summary>Yıldız haritası satın alınan istasyonlar ("sistem/istasyon").</summary>
+    public List<string> ChartsBought { get; set; } = new();
+    /// <summary>Söylentiyle haritada işaretlenen sistemler (görev 109).</summary>
+    public List<int> Rumors { get; set; } = new();
+    /// <summary>Bugün söylenti alınan istasyonlar ('gün/sistem/istasyon').</summary>
+    public List<string> RumorsBought { get; set; } = new();
+    public float WarbandTimer { get; set; } = -1;
+    public float PatrolTimer { get; set; } = -1;
+
+    [JsonIgnore] public int? NewCaptainLevel { get; set; }
+    [JsonIgnore] public string? LastPromotion { get; set; }
+    [JsonIgnore] public string? LastScoutReport { get; set; }
+    [JsonIgnore] public string? LastSignal { get; set; }
+    [JsonIgnore] public string? LastWarband { get; set; }
+    [JsonIgnore] public int PingFlash { get; set; }
+    /// <summary>Çözülmekte olan sinyal ve ilerleme (0-1).</summary>
+    [JsonIgnore] public Signal? Resolving { get; set; }
+    [JsonIgnore] public float SignalProgress { get; set; }
+
+    public MechState Clone() => System.Text.Json.JsonSerializer.Deserialize<MechState>(System.Text.Json.JsonSerializer.Serialize(this))!;
+}

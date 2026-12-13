@@ -5,8 +5,8 @@ using Uzay.Sim.World;
 
 namespace Uzay.Sim.AI;
 
-/// <summary>Filo görevi (karar 323 MVP: kaz, koru, saldır).</summary>
-public enum FleetOrder { Escort, Mine, Attack }
+/// <summary>Filo görevi (karar 323: kaz, eşlik, saldır; 6. tur: istasyonu koru, ticaret rotası, keşif).</summary>
+public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout }
 
 /// <summary>Risk politikası: temkinli yalnız yakına gelen düşmana karşılık verir, cesur arar.</summary>
 public enum FleetRisk { Cautious, Bold }
@@ -52,6 +52,18 @@ public static class FleetAi
             return;
         }
 
+        if (ship.Order == FleetOrder.Scout) { ScoutStep(ship, sim); return; }
+
+        // odak ateşi (görev 95): oyuncunun hedefine hepsi birden
+        bool armedF = ship.MaxWeaponRange > 0;
+        if (armedF && sim.Mech.FocusFire && ship.Order != FleetOrder.Mine && ship.Order != FleetOrder.Trade && player is not null
+            && (player.Control.TargetId ?? player.CurrentTargetId) is int fid && sim.FindShip(fid) is { Destroyed: false, Disabled: false } focus
+            && focus.Faction != ship.Faction && Vector2.Distance(focus.Position, ship.Position) < AttackRange)
+        { Fight(ship, focus); return; }
+
+        if (ship.Order == FleetOrder.Trade) { TradeStep(ship, sim); return; }
+        if (ship.Order == FleetOrder.Guard) { GuardStep(ship, sim); return; }
+
         float engage = ship.Risk == FleetRisk.Bold ? BoldRange : CautiousRange;
         if (ship.Order == FleetOrder.Attack) engage = AttackRange;
         bool armed = ship.MaxWeaponRange > 0;
@@ -79,13 +91,141 @@ public static class FleetAi
         if (threat is not null) { Fight(ship, threat); return; }
         c.TargetId = null;
         if (player is null) { Stop(ship); return; }
-        // düzen: oyuncunun arkasında, sıraya göre yana açılır
-        int slot = ship.FleetSlot;
+        FollowPoint(ship, FormationSpot(sim, player, ship.FleetSlot), player.Velocity);
+    }
+
+    /// <summary>
+    /// Diziliş (görev 100): 0 kama (arkada V), 1 sıra (arkada yan yana tek çizgi), 2 halka (oyuncunun çevresinde).
+    /// </summary>
+    public static Vector2 FormationSpot(Simulation sim, Ship player, int slot)
+    {
         var back = player.Velocity.Length() > 1f ? -Vector2.Normalize(player.Velocity) : -new Vector2(MathF.Cos(player.Angle), MathF.Sin(player.Angle));
         var side = new Vector2(-back.Y, back.X);
-        float spread = (slot % 2 == 0 ? 1 : -1) * (1 + slot / 2) * 7f;
-        var spot = player.Position + back * (10f + player.Design.Radius + (slot / 2) * 4f) + side * spread;
-        FollowPoint(ship, spot, player.Velocity);
+        float baseD = 10f + player.Design.Radius;
+        switch (sim.Mech.Formation)
+        {
+            case 1:
+            {
+                float off = (slot % 2 == 0 ? 1 : -1) * ((slot + 1) / 2) * 9f;
+                return player.Position + back * baseD + side * off;
+            }
+            case 2:
+            {
+                int n = Math.Max(1, Fleet.Count(sim));
+                float a = MathF.Tau * slot / Math.Max(n, 3) + MathF.Atan2(back.Y, back.X);
+                return player.Position + new Vector2(MathF.Cos(a), MathF.Sin(a)) * (baseD + 4f);
+            }
+            default:
+            {
+                float spread = (slot % 2 == 0 ? 1 : -1) * (1 + slot / 2) * 7f;
+                return player.Position + back * (baseD + (slot / 2) * 4f) + side * spread;
+            }
+        }
+    }
+
+    public const float GuardRange = 110f;
+
+    /// <summary>Cumhuriyet devriyesi (görev 97): 400 birim içindeki en yakın korsana saldırır, yoksa oyuncunun yakınında süzülür.</summary>
+    public static void PatrolThink(Ship ship, Simulation sim)
+    {
+        var threat = CombatModel.FindNearestHostile(ship, sim, 400f);
+        if (threat is not null) { Fight(ship, threat); return; }
+        ship.Control.TargetId = null;
+        ship.Control.Fire = false;
+        if (sim.PlayerShip is { } p && Vector2.Distance(p.Position, ship.Position) > 40f) Arrive(ship, p.Position + new Vector2(25, 15 * (ship.Id % 3 - 1)), 0);
+        else Stop(ship);
+    }
+
+    /// <summary>İstasyonu koru (görev 102): istasyonun 110 birim çevresindeki düşmana saldırır, yoksa yanında bekler.</summary>
+    private static void GuardStep(Ship ship, Simulation sim)
+    {
+        var st = ship.GuardStation is { } gid ? sim.FindStation(gid) : null;
+        st ??= sim.NearestStation(ship.Position);
+        if (st is null) { Stop(ship); return; }
+        ship.GuardStation = st.Id;
+        if (ship.MaxWeaponRange > 0)
+        {
+            var threat = CombatModel.FindNearestHostile(ship, sim, GuardRange * 1.5f);
+            if (threat is not null && Vector2.Distance(threat.Position, st.Position) < GuardRange) { Fight(ship, threat); return; }
+        }
+        ship.Control.TargetId = null;
+        float a = MathF.Tau * ship.FleetSlot / 6f;
+        var spot = st.Position + new Vector2(MathF.Cos(a), MathF.Sin(a)) * (st.Def.Radius + 10f);
+        if (Vector2.Distance(spot, ship.Position) > 3f) Arrive(ship, spot, 0); else Stop(ship);
+    }
+
+    /// <summary>
+    /// Ticaret rotası (görev 101): sistemdeki istasyonlar arasında en kârlı malı alır, satar. Alış oyuncunun kredisiyle
+    /// (kredinin en çok %40'ı), kâr filo gelirine yazılır. Kârlı rota yoksa ya da aranıyorsa istasyonda bekler.
+    /// </summary>
+    private static void TradeStep(Ship ship, Simulation sim)
+    {
+        if (ship.CargoCapacity <= 0 || Law.Refused(sim)) { Stop(ship); return; }
+        if (ship.CargoUsed > 0.5f && ship.Trade is { Station: { } sellId, Good: { } good })
+        {
+            var sell = sim.FindStation(sellId);
+            if (sell is null) { ship.Trade = null; return; }
+            if (Arrive(ship, sell.Position, sim.Economy.DockSpeed * 0.6f) && sim.DockedStation(ship) == sell)
+            {
+                float before = sim.Credits;
+                int n = (int)ship.CargoOf(good);
+                if (n > 0) Economy.Sell(sim, ship, sell, good, n);
+                foreach (var (g, v) in ship.Cargo.ToList()) ship.AddCargo(g, -v);
+                sim.FleetIncome += sim.Credits - before - ship.Trade.Amount;
+                Career.Add(sim, "fleet_trades");
+                ship.Trade = null;
+            }
+            return;
+        }
+        if (ship.CargoUsed > 0.5f) foreach (var (g, v) in ship.Cargo.ToList()) ship.AddCargo(g, -v);
+        var plan = BestRoute(sim, ship);
+        if (plan is null)
+        {
+            var home = sim.NearestStation(ship.Position);
+            if (home is not null) Arrive(ship, home.Position, 0); else Stop(ship);
+            return;
+        }
+        var (buy, sellSt, gd, amount) = plan.Value;
+        if (Arrive(ship, buy.Position, sim.Economy.DockSpeed * 0.6f) && sim.DockedStation(ship) == buy)
+        {
+            float before = sim.Credits;
+            if (Economy.Buy(sim, ship, buy, gd, amount) == TradeResult.Ok)
+                ship.Trade = new TradeRun { Destination = sellSt.Position, Station = sellSt.Id, Good = gd, Amount = before - sim.Credits };
+        }
+    }
+
+    /// <summary>En kârlı alış-satış çifti: (alış istasyonu, satış istasyonu, mal, miktar). Birim kâr en az %8.</summary>
+    public static (Station buy, Station sell, string good, int amount)? BestRoute(Simulation sim, Ship ship)
+    {
+        float budget = sim.Credits * 0.4f;
+        (Station, Station, string, int)? best = null;
+        float bestProfit = 0;
+        foreach (var a in sim.Stations)
+            foreach (var m in a.Market)
+            {
+                if (m.Stock < 3) continue;
+                float bp = Economy.BuyPrice(sim, a, m.Good);
+                if (bp <= 0 || float.IsInfinity(bp)) continue;
+                foreach (var b in sim.Stations)
+                {
+                    if (b == a || b.Entry(m.Good) is null) continue;
+                    float sp = Economy.SellPrice(sim, b, m.Good);
+                    if (sp < bp * 1.08f) continue;
+                    int n = (int)MathF.Min(MathF.Min(ship.CargoFree, m.Stock - 1), budget / bp);
+                    if (n < 1) continue;
+                    float profit = (sp - bp) * n;
+                    if (profit > bestProfit) { bestProfit = profit; best = (a, b, m.Good, n); }
+                }
+            }
+        return best;
+    }
+
+    /// <summary>Keşif (görev 104): gemi seçilen kapıya uçar, kapıda sistemden çıkar (World.Scouting sürdürür).</summary>
+    private static void ScoutStep(Ship ship, Simulation sim)
+    {
+        var gate = sim.CurrentSystem.Gates.FirstOrDefault(g => g.Id == ship.ScoutGate);
+        if (gate is null) { ship.Order = FleetOrder.Escort; return; }
+        Arrive(ship, gate.Position, 3f, fast: true);
     }
 
     private static void MineStep(Ship ship, Simulation sim)
@@ -125,7 +265,7 @@ public static class FleetAi
     }
 
     /// <summary>Korsan pilotuyla aynı savaş davranışı: tercih edilen mesafede dön, hizalanınca ateş.</summary>
-    private static void Fight(Ship ship, Ship target)
+    internal static void Fight(Ship ship, Ship target)
     {
         ref var c = ref ship.Control;
         c.TargetId = target.Id;

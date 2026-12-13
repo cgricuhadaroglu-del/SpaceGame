@@ -28,7 +28,11 @@ public sealed record Contract
     /// <summary>Hızlı teslim primi bu güne kadar (Calendar); -1 yok.</summary>
     public int BonusDay { get; init; } = -1;
 
+    /// <summary>Konvoy koruma (görev 112): korunan tüccarın kimliği (kabulde atanır; 0 = henüz yok).</summary>
+    public int EscortShip { get; init; }
+
     public bool IsBounty => Kind == Contracts.Bounty;
+    public bool IsEscort => Kind == Contracts.Escort;
     public bool BountyDone => IsBounty && Progress >= Kills;
 }
 
@@ -42,6 +46,9 @@ public static class Contracts
     public const float RewardPerUnitValue = 0.35f;
     public const int MaxJumps = 3;
     public const string Bounty = "bounty";
+    public const string Escort = "escort";
+    public const float EscortReward = 420f;
+    public const float EscortPerDanger = 160f;
     public const float BountyRewardPerKill = 160f;
     public const float BountyRewardPerJump = 80f;
     public const int BountyMaxJumps = 2;
@@ -78,6 +85,7 @@ public static class Contracts
                         candidates.Add((other, t, jumps, m, src));
         }
         if (MakeBounty(sim, sys, st, rng) is { } bounty) result.Add(bounty);
+        if (MakeEscort(sim, sys, st, rng) is { } escort) result.Add(escort);
         if (candidates.Count == 0) return result;
         // ihtiyacı büyük olanlar önce, biraz rastgele
         var ordered = candidates.OrderByDescending(c => (c.m.Target - c.m.Stock) + rng.NextDouble() * 30).ToList();
@@ -130,6 +138,71 @@ public static class Contracts
         };
     }
 
+    /// <summary>
+    /// Konvoy koruma (görev 112; GDD: konvoy eskort görevleri). Aynı sistemdeki başka bir istasyona giden yük gemisine eşlik et.
+    /// Kabulde konvoy bu istasyondan çıkar; yolun ortasında 2 + tehlike korsan pusu kurar. Konvoy varınca ödül hemen ödenir
+    /// (teminat yok); konvoy düşerse ya da sistemden çıkarsan sözleşme düşer, itibar -3.
+    /// </summary>
+    private static Contract? MakeEscort(Simulation sim, StarSystem sys, Station st, Random rng)
+    {
+        if (sim.Galaxy.Faction(sys.Owner).Kind != Data.FactionKind.Republic || sys.Stations.Count < 2 || sim.TraderDesigns.Count == 0) return null;
+        if (rng.NextDouble() < 0.4) return null;
+        var others = sys.Stations.Where(x => x != st).ToList();
+        var to = others[rng.Next(others.Count)];
+        return new Contract
+        {
+            Id = $"c{sim.ContractSerial++}", Kind = Escort,
+            FromSystem = sys.Id, FromStation = st.Id, ToSystem = sys.Id, ToStation = to.Id,
+            Good = "", Kills = 2 + sys.Danger,
+            Reward = EscortReward + EscortPerDanger * sys.Danger,
+        };
+    }
+
+    public static ContractResult AcceptEscort(Simulation sim, Ship ship, Station st, Contract c)
+    {
+        if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
+        if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
+        var to = sim.FindStation(c.ToStation);
+        if (to is null || sim.TraderDesigns.Count == 0) return ContractResult.Unknown;
+        if (!sim.ContractOffers.TryGetValue(sim.CurrentSystem.Id + "/" + st.Id, out var offers) || !offers.Remove(c)) return ContractResult.Unknown;
+        var dir = Vector2.Normalize(to.Position - st.Position + new Vector2(0.01f, 0));
+        var convoy = sim.Spawn(sim.TraderDesigns[0], st.Position + dir * (st.Def.Radius + 6f), MathF.Atan2(dir.Y, dir.X), 0, AI.AiKind.Trader);
+        convoy.Trade = new AI.TradeRun { Destination = to.Position, Station = to.Id, Good = null, Amount = 0 };
+        convoy.Style = ship.Style;
+        // pusu: yolun ortasında, rotanın yanında
+        var mid = Vector2.Lerp(st.Position, to.Position, 0.55f) + new Vector2(-dir.Y, dir.X) * 60f;
+        for (int i = 0; i < c.Kills; i++) sim.SpawnPirateNear(mid, 8f);
+        sim.Contracts.Add(c with { EscortShip = convoy.Id });
+        return ContractResult.Ok;
+    }
+
+    /// <summary>Konvoyların varışı ve kaybı (her adım).</summary>
+    public static void StepEscorts(Simulation sim)
+    {
+        foreach (var c in sim.Contracts.Where(c => c.IsEscort).ToList())
+        {
+            var convoy = sim.FindShip(c.EscortShip);
+            if (convoy is { Destroyed: false, Trade: not null } && sim.CurrentSystem.Id == c.ToSystem) continue;
+            sim.Contracts.Remove(c);
+            var issuer = sim.Galaxy[c.FromSystem].Owner;
+            bool arrived = convoy is not null && !convoy.Destroyed && sim.CurrentSystem.Id == c.ToSystem && convoy.Trade is null
+                || (convoy is null && sim.CurrentSystem.Id == c.ToSystem && sim.LastEscortArrived == c.EscortShip);
+            if (arrived)
+            {
+                sim.Credits += c.Reward;
+                sim.ContractsCompleted++;
+                Reputation.Help(sim, issuer, 4 + c.Kills);
+                Career.Add(sim, "escorts");
+                sim.LastEscortResult = (c.Reward, true);
+            }
+            else
+            {
+                Reputation.Add(sim, issuer, -3);
+                sim.LastEscortResult = (0, false);
+            }
+        }
+    }
+
     /// <summary>Korsan düşünce: hedefi bu sistem olan avlara ilerleme (yuva = 2).</summary>
     public static void OnPirateKilled(Simulation sim, int count = 1)
     {
@@ -143,6 +216,7 @@ public static class Contracts
 
     public static ContractResult Accept(Simulation sim, Ship ship, Station st, Contract c)
     {
+        if (c.IsEscort) return AcceptEscort(sim, ship, st, c);
         if (c.IsBounty)
         {
             if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
@@ -163,7 +237,7 @@ public static class Contracts
         return ContractResult.Ok;
     }
 
-    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) => c.IsBounty
+    public static bool CanDeliver(Simulation sim, Ship ship, Contract c) => c.IsEscort ? false : c.IsBounty
         ? c.BountyDone && sim.DockedStation(ship) is not null
         : sim.CurrentSystem.Id == c.ToSystem && sim.DockedStation(ship)?.Id == c.ToStation && ship.CargoOf(c.Good) >= c.Amount - 0.001f;
 

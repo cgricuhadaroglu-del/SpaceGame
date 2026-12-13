@@ -22,7 +22,7 @@ public static class FleetUi
     {
         string T(string k) => TranslationServer.Translate(k);
         var members = Fleet.Members(sim).OrderBy(s => s.FleetSlot).ToList();
-        box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.MaxShips, sim.FleetIncome), 15, 0.7f));
+        box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome), 15, 0.7f));
         if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
 
         // toplu emir

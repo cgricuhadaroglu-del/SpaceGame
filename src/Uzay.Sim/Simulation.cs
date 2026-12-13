@@ -78,6 +78,11 @@ public sealed class Simulation
     /// <summary>Geçen oyun günü (Crew.DaySeconds).</summary>
     public int Day { get; set; }
     public List<World.Officer> Officers { get; } = new();
+    /// <summary>6. tur durumu (World/Mech.cs).</summary>
+    public World.MechState Mech { get; set; } = new();
+    /// <summary>Son varan konvoyun kimliği ve son konvoy sonucu (arayüz gösterince null'lar).</summary>
+    public int LastEscortArrived { get; set; }
+    public (float Reward, bool Ok)? LastEscortResult { get; set; }
     public HashSet<string> OfficersTaken { get; } = new();
     /// <summary>Kurtarma sinyalleri (World.Rescue).</summary>
     public List<World.RescueBeacon> Beacons { get; } = new();
@@ -224,7 +229,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; StoryStage = 0; Ending = null; GateHold = null; TraceProgress = 0; AshTimer = 0; LastStory = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; StoryStage = 0; Ending = null; GateHold = null; TraceProgress = 0; AshTimer = 0; LastStory = null; _lostDesign = null; _respawnTimer = -1; Mech = new World.MechState();
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -523,6 +528,7 @@ public sealed class Simulation
         World.Officers.Apply(this); // subay ve bulutsu etkileri uçuş/savaştan önce
         World.Nebulae.Apply(this);
         World.Lore.Apply(this);
+        World.Power.Apply(this);
         _gridStale = true;
         foreach (var s in _ships)
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
@@ -530,6 +536,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
             else if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) NestThink(s);
             else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
+            else if (s.Ai == AiKind.Patrol) FleetAi.PatrolThink(s, this);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
             if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva ve kule sabit
@@ -553,7 +560,7 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (!s.Destroyed) continue;
-            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
+            if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Ai != AiKind.Patrol && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
                 World.Salvage.Drop(this, s, true, _lootRng);
@@ -580,6 +587,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Wingman)
             {
                 FleetLost.Add(s.Design.Blueprint.NameKey);
+                World.LostShips.OnLost(this, s);
                 World.Career.Add(this, "fleet_lost");
             }
             else if (s.Faction == World.Story.AshFaction)
@@ -616,6 +624,7 @@ public sealed class Simulation
         World.Scanning.Step(this, dt);
         World.Battle.Step(this, dt);
         World.Route.Step(this);
+        World.Round6.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);
@@ -648,6 +657,7 @@ public sealed class Simulation
                 e.Stock += run.Amount;
             s.Trade = null; // kaldırılacak
             TradeRunsCompleted++;
+            if (Contracts.Any(c => c.IsEscort && c.EscortShip == s.Id)) { LastEscortArrived = s.Id; World.Contracts.StepEscorts(this); }
         }
         _ships.RemoveAll(s => s.Ai == AiKind.Trader && s.Trade is null); _gridStale = true;
 
@@ -679,6 +689,15 @@ public sealed class Simulation
         float ang = (float)(_rng.NextDouble() * MathF.Tau);
         var pos = center + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * distance;
         var pirate = Spawn(PirateDesign, pos, ang + MathF.PI, 1, AiKind.Pirate);
+        pirate.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+        return pirate;
+    }
+
+    /// <summary>Akın filosu (görev 97): tasarımı tehlikeye göre karışık bir korsan.</summary>
+    public Ship? SpawnPirateAt(Vector2 pos, float angle)
+    {
+        if (PirateDesign is null) return null;
+        var pirate = Spawn(PickPirate(_rng), pos, angle, 1, AiKind.Pirate);
         pirate.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
         return pirate;
     }

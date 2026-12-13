@@ -20,6 +20,7 @@ public partial class PortraitView : Control
     {
         OfficerRole.Pilot => new Color(0.86f, 0.62f, 0.22f),
         OfficerRole.Gunner => new Color(0.78f, 0.3f, 0.26f),
+        OfficerRole.Commander => new Color(0.55f, 0.45f, 0.8f),
         _ => new Color(0.32f, 0.6f, 0.72f),
     };
 

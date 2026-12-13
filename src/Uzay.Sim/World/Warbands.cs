@@ -1,0 +1,121 @@
+using System.Numerics;
+using Uzay.Sim.AI;
+using Uzay.Sim.Combat;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+
+namespace Uzay.Sim.World;
+
+/// <summary>
+/// Büyük çatışmalar (görev 97; kullanıcı: "büyük ölçekte eğlenceli olacak"; GDD: YZ'ler arası savaş, oyuncu taraf tutar).
+/// Takvimle (6-10 dk) tehlike 1+ sistemde bir korsan akın filosu gelir: 4 + 2 × tehlike gemi (en çok 10), karışık roller.
+/// Cumhuriyet sisteminde akından 8 sn sonra 3-4 gemilik devriye yetişir (dost, oyuncunun tarafında savaşır, 150 sn sonra çekilir).
+/// Korsan sisteminde devriye gelmez: yalnız oyuncu ve filosu. Sahipsiz sistemde 2 gemilik devriye.
+/// Devriyenin düşürdüğü korsanın ödülü de oyuncuya yazılır (varsayım: cumhuriyet ödülü paylaşır).
+/// </summary>
+public static class Warbands
+{
+    public const float MinInterval = 360f;
+    public const float MaxInterval = 600f;
+    public const float PatrolDelay = 8f;
+    public const float PatrolLife = 150f;
+
+    public static int Size(StarSystem sys) => Math.Min(10, 4 + 2 * sys.Danger);
+
+    public static void Step(Simulation sim, float dt)
+    {
+        foreach (var s in sim.Ships.Where(s => s.Ai == AiKind.Patrol && !s.Destroyed).ToList())
+        {
+            s.PatrolLife -= dt;
+            if (s.PatrolLife <= 0 && CombatModel.FindNearestHostile(s, sim, 400f) is null) sim.Remove(s);
+        }
+        if (sim.Mech.PatrolTimer > 0)
+        {
+            sim.Mech.PatrolTimer -= dt;
+            if (sim.Mech.PatrolTimer <= 0) { sim.Mech.PatrolTimer = -1; SpawnPatrol(sim); }
+        }
+        if (!sim.PiratesEnabled || sim.PirateDesign is null || sim.PlayerShip is null || sim.CurrentSystem.Danger < 1) return;
+        if (sim.Mech.WarbandTimer < 0) sim.Mech.WarbandTimer = MinInterval + (float)sim.EventRng.NextDouble() * (MaxInterval - MinInterval);
+        sim.Mech.WarbandTimer -= dt;
+        if (sim.Mech.WarbandTimer > 0) return;
+        sim.Mech.WarbandTimer = -1;
+        Launch(sim);
+    }
+
+    /// <summary>Akın filosunu oyuncunun 110 birim ötesine çıkarır; devriyeyi takvime koyar. Döner: korsan sayısı.</summary>
+    public static int Launch(Simulation sim, int? count = null)
+    {
+        if (sim.PlayerShip is not { } p) return 0;
+        int n = count ?? Size(sim.CurrentSystem);
+        float ang = (float)(sim.EventRng.NextDouble() * MathF.Tau);
+        var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 110f;
+        int made = 0;
+        for (int i = 0; i < n; i++)
+        {
+            var off = new Vector2((i % 4 - 1.5f) * 9f, (i / 4) * 9f);
+            if (sim.SpawnPirateAt(center + off, ang + MathF.PI) is not null) made++;
+        }
+        var kind = sim.Galaxy.Faction(sim.CurrentSystem.Owner).Kind;
+        if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay;
+        sim.Mech.LastWarband = $"{made}|{(kind == FactionKind.Pirate ? 0 : 1)}";
+        Career.Add(sim, "warbands");
+        return made;
+    }
+
+    /// <summary>Devriye: sistemin cumhuriyet üslubunda, silahlı tersane tasarımlarından.</summary>
+    public static int SpawnPatrol(Simulation sim)
+    {
+        if (sim.PlayerShip is not { } p) return 0;
+        var armed = sim.ShipyardDesigns.Where(d => d.Parts.Any(x => x.Def.IsGun)).ToList();
+        if (armed.Count == 0) return 0;
+        var owner = sim.Galaxy.Faction(sim.CurrentSystem.Owner);
+        int n = owner.Kind == FactionKind.Republic ? 3 + (sim.CurrentSystem.Danger <= 1 ? 1 : 0) : 2;
+        var from = sim.CurrentSystem.Gates.OrderBy(g => Vector2.DistanceSquared(g.Position, p.Position)).FirstOrDefault()?.Position ?? p.Position - new Vector2(120, 0);
+        var dir = Vector2.Normalize(p.Position - from + new Vector2(0.01f, 0));
+        string style = owner.Kind == FactionKind.Republic ? owner.ArtStyle
+            : sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Republic)?.ArtStyle ?? "";
+        for (int i = 0; i < n; i++)
+        {
+            var d = armed[(i + sim.Day) % armed.Count];
+            var s = sim.Spawn(d, from + dir * 15f + new Vector2(i * 8f, (i % 2) * 8f), MathF.Atan2(dir.Y, dir.X), 0, AiKind.Patrol);
+            s.Style = style;
+            s.PatrolLife = PatrolLife;
+        }
+        return n;
+    }
+}
+
+/// <summary>Kayıp filo gemisi işareti (görev 105, karar 324): bildirim + haritada sistem işareti, 10 gün ya da yerine gidince kalkar.</summary>
+public static class LostShips
+{
+    public const int KeepDays = 10;
+
+    public static void OnLost(Simulation sim, Ship s)
+    {
+        sim.Mech.LostMarkers.Add(new LostMarker(sim.CurrentSystem.Id, s.Position.X, s.Position.Y, sim.Day, s.Design.Blueprint.NameKey));
+        if (sim.Mech.LostMarkers.Count > 8) sim.Mech.LostMarkers.RemoveAt(0);
+    }
+
+    public static void Step(Simulation sim)
+    {
+        var p = sim.PlayerShip;
+        sim.Mech.LostMarkers.RemoveAll(m => sim.Day - m.Day > KeepDays
+            || (p is not null && m.System == sim.CurrentSystem.Id && (m.X != 0 || m.Y != 0) && Vector2.Distance(p.Position, new Vector2(m.X, m.Y)) < 15f));
+    }
+}
+
+/// <summary>6. tur adımlarını tek yerden çağırır (Simulation.Step sonu).</summary>
+public static class Round6
+{
+    public static void Step(Simulation sim, float dt)
+    {
+        FieldRepair.Step(sim, dt);
+        OfficerXp.Step(sim, dt);
+        Captain.Step(sim);
+        Scouting.Step(sim, dt);
+        Signals.Step(sim, dt);
+        Warbands.Step(sim, dt);
+        LostShips.Step(sim);
+        Contracts.StepEscorts(sim);
+    }
+}

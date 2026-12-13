@@ -32,6 +32,7 @@ public class PrizeTests
     private static void Cripple(Simulation sim, Ship s)
     {
         s.Shield = 0;
+        s.SurrenderRolled = true; // teslim olma ayrı testte (Round6Tests)
         while (!s.Disabled && !s.Destroyed)
             CombatModel.ApplyHit(sim, s, s.Position, -1, 3f, DamageType.Kinetic);
     }

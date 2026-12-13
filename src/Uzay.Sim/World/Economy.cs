@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
@@ -28,7 +28,7 @@ public static class Economy
 
     /// <summary>Oyuncunun aldığı (istasyonun ödediği) birim fiyat.</summary>
     public static float SellPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) : float.NaN;
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * Captain.SellFactor(sim) : float.NaN;
 
     public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
     {
@@ -84,6 +84,7 @@ public static class Economy
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (!st.Def.SellsParts.Contains(part.Id)) return TradeResult.NoMarket;
         if (part.Tags.Contains("orun") && Reputation.Get(sim, "orun") < Reputation.OrunPartTrust) return TradeResult.NeedsTrust; // Orun teknolojisi (görev 83)
+        if (Research.PartLocked(sim, part.Id)) return TradeResult.NeedsResearch; // 2. çağ (görev 111)
         if (part.Price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= part.Price;
         sim.Inventory[part.Id] = sim.Inventory.GetValueOrDefault(part.Id) + 1;
@@ -164,7 +165,7 @@ public static class Repair
     }
 
     /// <summary>Mühendis subay indirimiyle ücret.</summary>
-    public static float Cost(Simulation sim, Ship ship) => MathF.Ceiling(Cost(ship) * Officers.RepairFactor(sim));
+    public static float Cost(Simulation sim, Ship ship) => MathF.Ceiling(Cost(ship) * Officers.RepairFactor(sim) * Captain.RepairFactor(sim));
 
     public static TradeResult Apply(Simulation sim, Ship ship, Station st)
     {

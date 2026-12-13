@@ -570,7 +570,7 @@ public partial class TradePanel : CanvasLayer
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
-            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Count(_sim) < Fleet.MaxShips && Fleet.Price(d) <= _sim.Credits));
+            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Count(_sim) < Fleet.Cap(_sim) && Fleet.Price(d) <= _sim.Credits));
             _yard.AddChild(row);
         }
         _yard.AddChild(new HSeparator());

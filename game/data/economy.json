@@ -70,6 +70,11 @@
       "id": "void_shard",
       "basePrice": 240,
       "color": "#5ac8b0"
+    },
+    {
+      "id": "repair_kit",
+      "basePrice": 55,
+      "color": "#d9c27a"
     }
   ],
   "stations": [
@@ -139,6 +144,12 @@
           "stock": 90,
           "target": 40,
           "rate": 6
+        },
+        {
+          "good": "repair_kit",
+          "stock": 10,
+          "target": 30,
+          "rate": 1
         }
       ],
       "sellsParts": [
@@ -208,7 +219,10 @@
     "deep_miner"
   ],
   "pirateShip": "pirate_raider",
-  "pirateVariants": [ "pirate_brute", "pirate_sniper" ],
+  "pirateVariants": [
+    "pirate_brute",
+    "pirate_sniper"
+  ],
   "ashShip": "ash_shade",
   "pirateNest": "pirate_nest",
   "nestBounty": 1500,
@@ -233,10 +247,47 @@
   "eventIntervalMin": 240,
   "eventIntervalMax": 420,
   "scenarios": [
-    { "id": "pilot", "ship": "light_scout", "credits": 1, "tutorial": true },
-    { "id": "trader", "ship": "heavy_hauler", "credits": 2.5, "cargo": { "food": 10 }, "reputation": 10, "crew": 6, "contract": "delivery" },
-    { "id": "miner", "ship": "mining_barge", "credits": 0.5, "crew": 6 },
-    { "id": "mercenary", "ship": "patrol_corvette", "credits": 0.75, "reputation": 20, "crew": 8, "contract": "hunt" }
+    {
+      "id": "pilot",
+      "ship": "light_scout",
+      "credits": 1,
+      "tutorial": true,
+      "cargo": {
+        "repair_kit": 2
+      }
+    },
+    {
+      "id": "trader",
+      "ship": "heavy_hauler",
+      "credits": 2.5,
+      "cargo": {
+        "food": 10,
+        "repair_kit": 2
+      },
+      "reputation": 10,
+      "crew": 6,
+      "contract": "delivery"
+    },
+    {
+      "id": "miner",
+      "ship": "mining_barge",
+      "credits": 0.5,
+      "crew": 6,
+      "cargo": {
+        "repair_kit": 2
+      }
+    },
+    {
+      "id": "mercenary",
+      "ship": "patrol_corvette",
+      "credits": 0.75,
+      "reputation": 20,
+      "crew": 8,
+      "contract": "hunt",
+      "cargo": {
+        "repair_kit": 2
+      }
+    }
   ],
   "events": [
     {

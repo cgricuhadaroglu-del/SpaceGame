@@ -167,6 +167,25 @@ public sealed class Ship
         OnPartDestroyed(index);
     }
 
+    /// <summary>Kopmuş tek parçayı tam cana döndürür (sahada onarım kiti, görev 96).</summary>
+    public void RestorePart(int index)
+    {
+        if (index < 0 || index >= PartHp.Length) return;
+        PartHp[index] = Design.Parts[index].Def.Hp;
+        OnPartDestroyed(-1);
+    }
+
+    /// <summary>Korsan teslim oldu (görev 94): Disabled ile birlikte; fidye istenebilir.</summary>
+    public bool Surrendered { get; set; }
+    /// <summary>Teslim olma zarı atıldı mı (bir kez).</summary>
+    public bool SurrenderRolled { get; set; }
+    /// <summary>Keşif emriyle sistemden çıkıyor (görev 104): bu kapıya gidiyor.</summary>
+    public string? ScoutGate { get; set; }
+    /// <summary>Koruma emrinin istasyonu (görev 102).</summary>
+    public string? GuardStation { get; set; }
+    /// <summary>Cumhuriyet devriyesinin kalan görev süresi (görev 97).</summary>
+    public float PatrolLife { get; set; }
+
     /// <summary>Tüm parçaları ve gövdeyi tam cana döndürür (istasyon onarımı).</summary>
     public void RepairAll()
     {

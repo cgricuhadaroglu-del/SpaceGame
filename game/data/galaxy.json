@@ -180,7 +180,15 @@
         "engine_small",
         "armor_plate"
       ],
-      "recipes": []
+      "recipes": [],
+      "extraMarket": [
+        {
+          "good": "repair_kit",
+          "stock": 6,
+          "target": 20,
+          "rate": 0
+        }
+      ]
     },
     {
       "id": "forge",
@@ -391,7 +399,15 @@
         "bridge",
         "scanner"
       ],
-      "recipes": []
+      "recipes": [],
+      "extraMarket": [
+        {
+          "good": "repair_kit",
+          "stock": 6,
+          "target": 20,
+          "rate": 0
+        }
+      ]
     },
     {
       "id": "frontier",
@@ -451,6 +467,14 @@
         "turret",
         "flak_cannon",
         "scanner"
+      ],
+      "extraMarket": [
+        {
+          "good": "repair_kit",
+          "stock": 6,
+          "target": 20,
+          "rate": -0.5
+        }
       ]
     },
     {
@@ -601,6 +625,23 @@
             "machinery": 1
           },
           "seconds": 10
+        },
+        {
+          "in": {
+            "alloy": 2
+          },
+          "out": {
+            "repair_kit": 1
+          },
+          "seconds": 8
+        }
+      ],
+      "extraMarket": [
+        {
+          "good": "repair_kit",
+          "stock": 12,
+          "target": 30,
+          "rate": 0
         }
       ]
     },

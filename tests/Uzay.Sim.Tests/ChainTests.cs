@@ -19,7 +19,7 @@ public class ChainTests
             foreach (var m in a.Market) Assert.Contains(m.Good, ids);
             foreach (var r in a.Recipes)
                 foreach (var g in r.In.Keys.Concat(r.Out.Keys))
-                    Assert.True(a.Market.Any(m => m.Good == g), $"{a.Id}: tarif malı {g} pazarda yok");
+                    Assert.True(a.Market.Concat(a.ExtraMarket).Any(m => m.Good == g), $"{a.Id}: tarif malı {g} pazarda yok");
         }
         Assert.True(gal.Archetypes.Sum(a => a.Recipes.Count) >= 3);
         Assert.Contains(gal.FieldTypes, f => f.Goods.Any(g => g.Good == "gas"));

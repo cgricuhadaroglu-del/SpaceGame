@@ -2,7 +2,8 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum OfficerRole { Pilot, Gunner, Engineer }
+/// <summary>Commander (görev 103): filo komutanı; filo sınırı ve filo gemilerine hasar bonusu.</summary>
+public enum OfficerRole { Pilot, Gunner, Engineer, Commander }
 
 /// <summary>Adlı subay. Portrait: portre çizim numarası (Görev 38). Species: "human" ya da "orun".</summary>
 public sealed record Officer(string Name, OfficerRole Role, int Level, int Portrait, string Species = "human");
@@ -40,7 +41,7 @@ public static class Officers
         var list = new List<Officer>();
         for (int i = 0; i < CandidatesPerStation; i++)
         {
-            var role = (OfficerRole)rng.Next(3);
+            var role = (OfficerRole)rng.Next(4);
             int lvl = rng.NextDouble() < 0.15 ? 3 : rng.NextDouble() < 0.4 ? 2 : 1;
             bool alien = orun && i == 0;
             string name = alien ? OrunNames[rng.Next(OrunNames.Length)] : $"{First[rng.Next(First.Length)]} {Last[rng.Next(Last.Length)]}";
@@ -82,6 +83,9 @@ public static class Officers
         p.ThrustBonus = 1f + Bonus(Get(sim, OfficerRole.Pilot));
         p.DamageBonus = 1f + Bonus(Get(sim, OfficerRole.Gunner));
         p.ShieldBonus = 1f + 2f * Bonus(Get(sim, OfficerRole.Engineer));
+        float cmd = (1f + Bonus(Get(sim, OfficerRole.Commander))) * Research.FleetDamage(sim);
+        foreach (var s in sim.Ships)
+            if (s.Ai == AI.AiKind.Wingman) { s.DamageBonus = cmd; s.ShieldBonus = cmd; }
     }
 
     /// <summary>Onarım ücreti çarpanı (mühendis: seviye başına %6 indirim).</summary>

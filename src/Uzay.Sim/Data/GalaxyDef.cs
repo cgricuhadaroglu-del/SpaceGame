@@ -73,6 +73,8 @@ public sealed record StationArchetypeDef
     /// <summary>Hangi sahiplerin sisteminde çıkabilir.</summary>
     public List<FactionKind> Owners { get; init; } = new() { FactionKind.Republic, FactionKind.None };
     public List<MarketEntryDef> Market { get; init; } = new();
+    /// <summary>Sonradan eklenen mallar (6. tur: onarım kiti): rastgele akışı tüketmez, eski seed galaksileri değişmez.</summary>
+    public List<MarketEntryDef> ExtraMarket { get; init; } = new();
     public List<string> SellsParts { get; init; } = new();
     public List<RecipeDef> Recipes { get; init; } = new();
 }

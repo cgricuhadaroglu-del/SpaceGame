@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.AI;
 
-public enum AiKind { None, Pirate, Trader, Nest, Wingman, Tower }
+public enum AiKind { None, Pirate, Trader, Nest, Wingman, Tower, Patrol }
 
 /// <summary>Korsan rolü (karar 337: rol tabanlı akıllı YZ, türe özgü taktik yok). Tasarımdan türetilir.</summary>
 public enum PirateRole { Flanker, Brawler, Sniper }

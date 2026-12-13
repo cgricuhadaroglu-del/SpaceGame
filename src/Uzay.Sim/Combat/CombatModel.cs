@@ -190,6 +190,7 @@ public static class CombatModel
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
                 if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
                 ApplyHit(sim, ship, pt, part, p.Damage * sim.Combat.DamageScale, p.Type, p.WeaponId);
+                if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
                 p.Position = pt;
                 return true;
             }
@@ -254,7 +255,7 @@ public static class CombatModel
                 ship.Destroyed = true;
                 sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id));
             }
-            else if (!ship.Destroyed) World.Prize.CheckDisable(sim, ship);
+            else if (!ship.Destroyed) { World.Prize.CheckSurrender(sim, ship); World.Prize.CheckDisable(sim, ship); }
         }
     }
 
