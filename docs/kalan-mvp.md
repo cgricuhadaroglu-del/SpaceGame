@@ -376,3 +376,22 @@ Kurallar World/Round9.cs (+ Round8 karakol seviyesi, Warbands.LaunchAt), arayüz
 Varsayımlar: enkaz olasılığı (%8 + %5 × tehlike), onarım payı %25, cephe şansı %18 ve ödülü, ikmal hızı (%10/sn), karakol seviye çarpanı, kadim kapı şansı (yankının %50'si).
 
 Kalan: kutu seçiminde sürükleme sırasında gemi vurgusu, dronlara ayrı hedef emri, büyük gemi parçalarının kopması (MVP kapalı), kariyer ekranına enkaz/cephe sayaçları.
+
+## 10. tur (görev 197-226, v0.20, 13.12)
+
+Kullanıcı yönü (11:01Z): 9. tur bitince 30 görev daha; ara özet yok, sonunda toplu özet.
+
+Kurallar World/Round10.cs, arayüz MainRound10.cs + TradePanel/FleetUi/EditorScreen/BattleCard/ShipFx/WorldDecor/GalaxyMap.
+- 197-199 Filo komutu: Shift+sağ tık ara nokta sırası (normal git emri sırayı siler), duraklatınca ya da grup seçiliyken emir çizgileri, grup başına çekilme eşiği.
+- 200-202 Tersane: XL (90 sn) ve XXL (180 sn) gemiler siparişle yapılır, hazır olunca o sistemde filoya katılır; atölyede kaydedilen kendi tasarımların tersanede satılır; filo gemisine yeniden donatım (eski gemi %60 sayılır, grup/leş korunur).
+- 203 Filo listesi sıralama (numara, boyut, hasar, grup). 213 Taşıyıcı dron kanatlarını geri çağır / kaldır. 214 Torpido ve füzeler kademeli atışa girmez: salvo halinde çıkar.
+- 204-205 Reaktör yok olunca alan hasarı (zincir en çok 2), ağır silahta %12 kritik (iki kat parça hasarı).
+- 206-212 Hedef paneli (sınıf, gövde/kalkan, sabit silah/taret sayısı, hız), fareyle gemi ipucu, sağda savaş akışı, savaş özetinde hasar türü dağılımı + kritik sayısı, XL/XXL patlamasında kısa ağır çekim (ayar), büyük gemide uzun mavi motor izi.
+- 208 Mini harita (sağ alt; ayarla kapanır). 223 Tıklanabilir duraklat ve hız düğmeleri. 225 Ekran dışı tehdit okları (boyutla büyür). 224 Filo gemisi %25 altına inince uyarı.
+- 215-219 Keşif: her 3 yankı taramasında kadim depo (nadir parça + 800 ¢), kayıp koloni gemisi (Z basılı tut: kredi, 2 tayfa, moral, itibar), harita loncası unvanları (%10/25/50/75), keşif gemisi vardığı sistemin enkazını da raporlar, kadim kapıdan ilk geçişte kadim önbellek.
+- 220-222 Atölye: parça arama kutusu, mevcut gemiye göre fark satırı, "Atış açıları" (sabit silah konisi turuncu, taret dairesi mavi).
+- 226 v0.20 paket, 4 yeni yükleme ipucu (toplam 45).
+
+Varsayımlar: inşa süreleri, donatım değer payı %60, kritik oranı %12, reaktör patlama hasarı (30 × parça alanı), unvan ödülleri (500 × sıra), kayıp koloni olasılığı %7.
+
+Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş yalnız hazır tasarımlarda), mini haritaya tıklayıp kamera kaydırma, dronlara ayrı hedef emri.

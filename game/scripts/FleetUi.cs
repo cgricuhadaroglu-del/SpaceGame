@@ -18,10 +18,21 @@ public static class FleetUi
     public static string Name(Ship s) => TranslationServer.Translate(s.Design.Blueprint.NameKey) + " #" + (s.FleetSlot + 1);
 
     /// <summary>Filo listesini kutuya doldurur. sell != null ise satış düğmesi de çıkar.</summary>
-    public static void Build(VBoxContainer box, Simulation sim, Action changed, Action<Ship>? sell = null)
+    /// <summary>Liste sıralaması (görev 203): 0 sıra no, 1 boyut, 2 gövde canı, 3 grup.</summary>
+    public static int SortMode;
+    public static readonly string[] SortKeys = { "FLEET_SORT_SLOT", "FLEET_SORT_SIZE", "FLEET_SORT_HULL", "FLEET_SORT_GROUP" };
+
+    public static void Build(VBoxContainer box, Simulation sim, Action changed, Action<Ship>? sell = null,
+        Action<Ship, Uzay.Sim.Ships.ShipDesign>? refit = null, System.Collections.Generic.List<Uzay.Sim.Ships.ShipDesign>? refitDesigns = null)
     {
         string T(string k) => TranslationServer.Translate(k);
-        var members = Fleet.Members(sim).OrderBy(s => s.FleetSlot).ToList();
+        var members = (SortMode switch
+        {
+            1 => Fleet.Members(sim).OrderByDescending(s => s.Design.Hull.SizeClass).ThenBy(s => s.FleetSlot),
+            2 => Fleet.Members(sim).OrderBy(s => s.HullHp / MathF.Max(1, s.HullMax)).ThenBy(s => s.FleetSlot),
+            3 => Fleet.Members(sim).OrderBy(s => s.Group == 0 ? 99 : s.Group).ThenBy(s => s.FleetSlot),
+            _ => Fleet.Members(sim).OrderBy(s => s.FleetSlot),
+        }).ToList();
         box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome, Fleet.Used(sim)), 15, 0.7f));
         TaskGroupRows(box, sim, changed);
         if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
@@ -56,6 +67,9 @@ public static class FleetUi
         var autoGroups = Btn(T("FLEET_AUTO_GROUPS"), () => { Groups.AutoByRole(sim); changed(); });
         autoGroups.TooltipText = T("FLEET_AUTO_GROUPS_TIP");
         tac.AddChild(autoGroups);
+        tac.AddChild(Tip(Btn(string.Format(T("FLEET_SORT"), T(SortKeys[SortMode])), () => { SortMode = (SortMode + 1) % SortKeys.Length; changed(); }), "FLEET_SORT_TIP"));
+        if (members.Any(s => s.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar)))
+            tac.AddChild(Tip(Btn(T(sim.Mech.DronesRecalled ? "FLEET_DRONES_RECALLED" : "FLEET_DRONES_OUT"), () => { GroupTools.ToggleDrones(sim); changed(); }), "FLEET_DRONES_TIP"));
         if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });
         box.AddChild(tac);
 
@@ -97,6 +111,18 @@ public static class FleetUi
             }
             if (sell is not null)
                 row.AddChild(Btn(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), () => sell(s)));
+            if (refit is not null && refitDesigns is { Count: > 0 })
+            {
+                // yeniden donatım (görev 202): listeden tasarım seç, fark ücreti ödenir
+                var mb = new MenuButton { Text = T("FLEET_REFIT"), Flat = false, TooltipText = T("FLEET_REFIT_TIP") };
+                var pop = mb.GetPopup();
+                var opts = refitDesigns.Where(d => d.Blueprint.Id != s.Design.Blueprint.Id).ToList();
+                for (int k = 0; k < opts.Count; k++)
+                    pop.AddItem(string.Format(T("FLEET_REFIT_ITEM"), T(opts[k].Blueprint.NameKey is { Length: > 0 } nk ? nk : opts[k].Blueprint.Id), Refit.Cost(s, opts[k])), k);
+                var ship = s;
+                pop.IdPressed += id => { refit(ship, opts[(int)id]); };
+                row.AddChild(mb);
+            }
             box.AddChild(row);
         }
         box.AddChild(Label(T("FLEET_HELP"), 13, 0.65f));
@@ -118,6 +144,11 @@ public static class FleetUi
             var st = Btn(string.Format(T("FLEET_STANCE"), T(Stances.Keys[Stances.Of(sim, g)])), () => { Stances.Cycle(sim, gg); changed(); });
             st.TooltipText = string.Format(T("FLEET_STANCE_TIP"), g);
             row.AddChild(st);
+            // grup çekilme eşiği (görev 199)
+            float ra = Fleet.Members(sim).First(x => x.Group == g).RetreatAt;
+            var rt = Btn(string.Format(T("FLEET_GROUP_RETREAT"), ra <= 0 ? T("FLEET_RETREAT_OFF") : $"%{ra * 100:0}"), () => { GroupTools.CycleRetreat(sim, gg); changed(); });
+            rt.TooltipText = T("FLEET_RETREAT_TIP");
+            row.AddChild(rt);
             foreach (var mission in TaskGroups.Missions)
             {
                 var b = Btn(string.Format(T("FLEET_SEND_GROUP"), T("MISSION_" + mission.ToUpperInvariant()), dest is int d ? sim.Galaxy[d].Name : "—"),

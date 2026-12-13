@@ -1378,7 +1378,7 @@ WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
 WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
 HELP_TITLE,Controls,Kontroller
 HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
-HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Esc: menü."
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Shift+right click: add a waypoint. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Shift+sağ tık: ara nokta ekle. Esc: menü."
 HELP_CLOSE,Close (F1),Kapat (F1)
 HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"
 YARD_POINTS,{0} command,{0} komuta puanı
@@ -1493,3 +1493,72 @@ LOAD_TIP_38,Alt+drag a box around fleet ships to put them in a group. Alt+1-5 ch
 LOAD_TIP_39,Derelict capital ships drift in dangerous systems. Hold scan next to one to restore it for a quarter of its price.,"Tehlikeli sistemlerde terk edilmiş dev gemiler sürüklenir. Yanında taramayı basılı tut, fiyatının dörtte birine onar."
 LOAD_TIP_40,"In the workshop, 'Test fight' (F6) tries your design against two pirates. It costs nothing and is never saved.","Atölyede 'Test savaşı' (F6) tasarımını iki korsana karşı dener. Bedavadır, hiç kaydedilmez."
 LOAD_TIP_41,A freighter or carrier in the fleet refills nearby ships' ammo. Your own outposts repair hulls too.,Filodaki yük gemisi ya da taşıyıcı yakındaki gemilerin cephanesini doldurur. Kendi karakolun gövde de onarır.
+TOAST_WAYPOINT,Waypoint added for {0} ships (Shift+right click).,{0} gemiye ara nokta eklendi (Shift+sağ tık).
+SPEED_PAUSE_TIP,Pause / resume ({0}),Duraklat / devam ({0})
+SPEED_TIP,Game speed ({0}),Oyun hızı ({0})
+SHIP_UNKNOWN,Unknown ship,Bilinmeyen gemi
+FEED_KILL,{0} destroyed,{0} düştü
+FEED_LOST,Lost: {0},Kayıp: {0}
+SIDE_FRIEND,friendly,dost
+SIDE_TRADER,trader,tüccar
+SIDE_ENEMY,hostile,düşman
+SHIPLINE_HP,Hull {0:0}/{1:0}  Shield {2:0}/{3:0},Gövde {0:0}/{1:0}  Kalkan {2:0}/{3:0}
+SHIPLINE_GUNS,"Fixed guns {0}, turrets {1}","Sabit silah {0}, taret {1}"
+SHIPLINE_SPEED,Speed {0:0},Hız {0:0}
+SHIPLINE_DISABLED,DISABLED,ETKİSİZ
+TOAST_YARD_READY,Shipyard order ready: {0} joined your fleet.,Tersane siparişi hazır: {0} filona katıldı.
+TOAST_TREASURE_ECHO,Echo trail solved! Ancient stash: +{0} ¢ and {1}.,Yankı izi çözüldü! Kadim depo: +{0} ¢ ve {1}.
+TOAST_TREASURE_ANCIENT,Ancient cache behind the gate: +{0} ¢ and {1}.,Kapının ardında kadim önbellek: +{0} ¢ ve {1}.
+TOAST_TREASURE_RESCUE,"Colony ship rescued: +{0} ¢, 2 new crew, morale up.","Koloni gemisi kurtarıldı: +{0} ¢, 2 yeni tayfa, moral arttı."
+TOAST_CARTO,New title: {0}. Map guild pays {1} ¢.,Yeni unvan: {0}. Harita loncası {1} ¢ ödüyor.
+CARTO_RANK_1,Wayfinder,Yol Bulucu
+CARTO_RANK_2,Cartographer,Haritacı
+CARTO_RANK_3,Pathmaster,Yol Ustası
+CARTO_RANK_4,Star Charter,Yıldız Kâşifi
+TOAST_FLEET_CRITICAL,{0} is badly damaged! Pull it back or repair it.,{0} ağır hasarlı! Geri çek ya da onar.
+HUD_RESCUE_SCAN,Rescuing colony ship: {0:0}%,Koloni gemisi kurtarılıyor: %{0:0}
+HUD_RESCUE_HINT,Lost colony ship: hold {0} next to it to rescue.,Kayıp koloni gemisi: kurtarmak için yanında {0} basılı tut.
+HUD_YARD_ORDER,Shipyard: {0} in {1:0} s ({2}),"Tersane: {0}, {1:0} sn ({2})"
+HUD_YARD_WAITING,"Shipyard: {0} ready, go to {2}","Tersane: {0} hazır, {2} sistemine git"
+HUD_DRONES_RECALLED,Drone wings recalled,Dron kanatları geri çağrıldı
+HUD_CARTO,Title: {0},Unvan: {0}
+SET_MINIMAP,Show minimap,Mini haritayı göster
+SET_MINIMAP_TIP,Small system map at the bottom right.,Sağ altta küçük sistem haritası.
+SET_SLOWMO,Slow motion when a capital ship explodes,Dev gemi patlayınca ağır çekim
+SET_SLOWMO_TIP,A short slow down when an XL or XXL ship is destroyed on screen.,Ekranda XL ya da XXL gemi düşünce kısa yavaşlama.
+YARD_ORDER,Order ({0:0} s),Sipariş ver ({0:0} sn)
+YARD_ORDER_TIP,Capital ships take time to build. You pay now; the ship joins your fleet here when it is ready.,"Dev gemilerin yapımı sürer. Şimdi ödersin, hazır olunca burada filona katılır."
+YARD_ORDER_LINE,"On order: {0}, {1:0} s left ({2})","Siparişte: {0}, {1:0} sn kaldı ({2})"
+YARD_ORDER_READY,"Ready: {0}, waiting in {2}","Hazır: {0}, {2} sisteminde bekliyor"
+YARD_OWN_DESIGNS,Your designs (saved in the workshop),Senin tasarımların (atölyede kaydedilen)
+YARD_OWN_LINE,{0} · {1} · hull {2} · {3} guns · {4:0} ¢ · {5} pts,{0} · {1} · gövde {2} · {3} silah · {4:0} ¢ · {5} puan
+FLEET_SORT,Sort: {0},Sırala: {0}
+FLEET_SORT_TIP,Change the list order.,Liste sırasını değiştir.
+FLEET_SORT_SLOT,number,numara
+FLEET_SORT_SIZE,size,boyut
+FLEET_SORT_HULL,damage,hasar
+FLEET_SORT_GROUP,group,grup
+FLEET_DRONES_OUT,Drones: launch,Dronlar: kalkış
+FLEET_DRONES_RECALLED,Drones: recalled,Dronlar: geri çağrıldı
+FLEET_DRONES_TIP,Carrier drone wings. Recalled drones land and do not launch.,"Taşıyıcı dron kanatları. Geri çağrılan dronlar iner, kalkmaz."
+FLEET_REFIT,Refit,Donat
+FLEET_REFIT_TIP,Turn this ship into another design. You pay the difference (old ship counts 60%).,Bu gemiyi başka bir tasarıma çevir. Farkı ödersin (eski gemi %60 sayılır).
+FLEET_REFIT_ITEM,{0}: {1:0} ¢,{0}: {1:0} ¢
+FLEET_GROUP_RETREAT,Retreat: {0},Çekil: {0}
+BATTLE_BY_TYPE,Damage by type:,Türe göre hasar:
+BATTLE_CRITS,Critical hits: {0},Kritik vuruş: {0}
+DMG_KINETIC,kinetic,kinetik
+DMG_ENERGY,energy,enerji
+DMG_EXPLOSIVE,explosive,patlayıcı
+EDITOR_SEARCH,Search parts...,Parça ara...
+EDITOR_SEARCH_TIP,"Type part of a name, for example turret or reactor.","Adın bir kısmını yaz, örneğin taret ya da reaktör."
+EDITOR_ARCS,Fire arcs,Atış açıları
+EDITOR_ARCS_TIP,Orange cone: fixed weapons fire only where the ship points (small turn). Blue circle: turrets turn all around.,Turuncu koni: sabit silah yalnız geminin baktığı yöne ateş eder (küçük açı). Mavi daire: taret her yöne döner.
+EDITOR_COMPARE,"Vs current ship: speed {0}, DPS {1}, shield {2}, structure {3}, cargo {4}","Mevcut gemiye göre: hız {0}, DPS {1}, kalkan {2}, yapı {3}, kargo {4}"
+MAP_CASTAWAY_LINE,Lost colony ship signal,Kayıp koloni gemisi sinyali
+MAP_CACHE_TAKEN,Ancient cache: taken,Kadim önbellek: alındı
+CASTAWAY_LABEL,Lost colony ship,Kayıp koloni gemisi
+LOAD_TIP_42,Shift+right click adds waypoints to the selected group. Pause to see every order line.,Shift+sağ tık seçili gruba ara nokta ekler. Tüm emir çizgilerini görmek için duraklat.
+LOAD_TIP_43,Capital ships are built to order at big shipyards. Refit turns an old fleet ship into a new design.,Dev gemiler büyük tersanelerde siparişle yapılır. Donatım eski filo gemisini yeni tasarıma çevirir.
+LOAD_TIP_44,Every third echo you scan leads to an ancient stash. Exploring the galaxy earns map guild titles.,Taradığın her üç yankıdan biri kadim bir depoya çıkar. Galaksiyi keşfetmek harita loncası unvanı kazandırır.
+LOAD_TIP_45,Heavy guns can land critical hits. A destroyed reactor explodes and hurts nearby ships too.,"Ağır silahlar kritik vuruş yapabilir. Yok olan reaktör patlar, yakındaki gemilere de zarar verir."

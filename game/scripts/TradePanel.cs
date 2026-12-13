@@ -568,6 +568,28 @@ public partial class TradePanel : CanvasLayer
         }
     }
 
+    /// <summary>Oyuncunun kaydettiği geçerli şablonlar (user://blueprints), hazır tersane tasarımlarıyla aynı kimlik hariç.</summary>
+    private List<Uzay.Sim.Ships.ShipDesign> OwnDesigns()
+    {
+        var data = Session.Data;
+        var list = new List<Uzay.Sim.Ships.ShipDesign>();
+        if (data is null || !DirAccess.DirExistsAbsolute(GameData.UserBlueprintDir)) return list;
+        foreach (var f in DirAccess.GetFilesAt(GameData.UserBlueprintDir))
+        {
+            if (!f.EndsWith(".json")) continue;
+            try
+            {
+                using var fa = FileAccess.Open($"{GameData.UserBlueprintDir}/{f}", FileAccess.ModeFlags.Read);
+                var bp = Uzay.Sim.Data.GameCatalog.Parse<Uzay.Sim.Data.Blueprint>(fa.GetAsText(), f);
+                if (_sim.ShipyardDesigns.Any(x => x.Blueprint.Id == bp.Id)) continue;
+                var r = Uzay.Sim.Ships.ShipBuilder.Build(bp, data.Catalog, data.Build);
+                if (r.Design is not null && r.IsValid) list.Add(r.Design);
+            }
+            catch (Exception) { }
+        }
+        return list;
+    }
+
     /// <summary>Tersane (GDD MVP filo): hazır tasarımlar + sahip olunan filo, emirler, satış.</summary>
     private void RefreshYard(Ship ship)
     {
@@ -586,8 +608,33 @@ public partial class TradePanel : CanvasLayer
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
-            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!)));
+            // XL/XXL: sipariş, inşa süresi var (görev 200)
+            float bt = YardOrders.BuildTime(d);
+            var buy = Small(bt > 0 ? string.Format(Tr("YARD_ORDER"), bt) : Tr("YARD_BUY"), () => Do((s, st) => YardOrders.Order(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!));
+            if (bt > 0) buy.TooltipText = Tr("YARD_ORDER_TIP");
+            row.AddChild(buy);
             _yard.AddChild(row);
+        }
+        foreach (var o in _sim.Mech.YardOrders)
+            _yard.AddChild(new Label { Text = string.Format(Tr(o.Left > 0 ? "YARD_ORDER_LINE" : "YARD_ORDER_READY"), Tr(Fleet.FindDesign(_sim, o.Design)?.Blueprint.NameKey ?? o.Design), o.Left, _sim.Galaxy[o.System].Name) });
+        // kendi tasarımların (görev 201): atölyede kaydedilen şablonlar filo gemisi olarak yaptırılabilir
+        var own = OwnDesigns();
+        if (own.Count > 0)
+        {
+            _yard.AddChild(Header(Tr("YARD_OWN_DESIGNS")));
+            foreach (var d in own)
+            {
+                var row = new HBoxContainer();
+                int guns = d.Parts.Count(p => p.Def.IsGun);
+                row.AddChild(new Label
+                {
+                    Text = string.Format(Tr("YARD_OWN_LINE"), Tr(d.Blueprint.NameKey is { Length: > 0 } nk ? nk : d.Blueprint.Id), Tr(ShipScale.ClassKeys[d.Hull.SizeClass]), d.Hull.Hp, guns, Fleet.Price(d), Fleet.Points(d)),
+                    SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+                });
+                var dd = d;
+                row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!)));
+                _yard.AddChild(row);
+            }
         }
         // filo bakımı (görev 135)
         float mcost = Maintenance.Cost(_sim, _station!);
@@ -600,7 +647,8 @@ public partial class TradePanel : CanvasLayer
         }
         _yard.AddChild(new Label { Text = string.Format(Tr("YARD_UPKEEP"), Upkeep.Daily(_sim)), Modulate = new Color(1, 1, 1, 0.65f) });
         _yard.AddChild(new HSeparator());
-        FleetUi.Build(_yard, _sim, Refresh, m => Do((s, _) => Fleet.Sell(_sim, s, m)));
+        FleetUi.Build(_yard, _sim, Refresh, m => Do((s, _) => Fleet.Sell(_sim, s, m)),
+            (m, to) => Do((s, _) => Refit.Apply(_sim, m, to)), _sim.ShipyardDesigns.Where(d => d.Hull.SizeClass <= Shipyard.MaxClass(_station!)).Concat(OwnDesigns().Where(d => d.Hull.SizeClass <= Shipyard.MaxClass(_station!))).ToList());
     }
 
     private static Label Header(string text)

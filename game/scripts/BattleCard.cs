@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Uzay.Sim.World;
 
@@ -54,6 +55,13 @@ public partial class BattleCard : CanvasLayer
         if (r.CreditsGained > 0) lines.Add(string.Format(T("BATTLE_CREDITS"), r.CreditsGained));
         if (r.PartsLost > 0) lines.Add(string.Format(T("BATTLE_PARTS"), r.PartsLost));
         if (r.FleetLost > 0) lines.Add(string.Format(T("BATTLE_FLEET"), r.FleetLost));
+        // silah türüne göre hasar (görev 210) ve kritik vuruşlar
+        if (r.ByType is { Count: > 0 } bt)
+        {
+            float tot = System.Math.Max(1f, bt.Values.Sum());
+            lines.Add(T("BATTLE_BY_TYPE") + " " + string.Join("  ", bt.OrderByDescending(k => k.Value).Select(k => $"{T("DMG_" + k.Key.ToUpperInvariant())} %{k.Value / tot * 100:0}")));
+        }
+        if (r.Crits > 0) lines.Add(string.Format(T("BATTLE_CRITS"), r.Crits));
         // gemi başına (görev 134): en iyi 4 gemi
         if (r.Ships is { Count: > 0 } ships)
         {

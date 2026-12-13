@@ -153,6 +153,16 @@ public partial class PauseMenu : CanvasLayer
         bar.AddThemeColorOverride("font_hover_color", Paper.Ink);
         bar.Toggled += on => { Settings.ActionBar = on; Changed(); };
         _access.AddChild(bar);
+        foreach (var (key, get, set) in new (string, System.Func<bool>, System.Action<bool>)[]
+                 { ("SET_MINIMAP", () => Settings.Minimap, v => Settings.Minimap = v), ("SET_SLOWMO", () => Settings.SlowMo, v => Settings.SlowMo = v) })
+        {
+            var cb = new CheckBox { Text = Tr(key), ButtonPressed = get(), TooltipText = Tr(key + "_TIP") };
+            cb.AddThemeColorOverride("font_color", Paper.Ink);
+            cb.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+            cb.AddThemeColorOverride("font_hover_color", Paper.Ink);
+            cb.Toggled += on => { set(on); Changed(); };
+            _access.AddChild(cb);
+        }
         var tips = new CheckBox { Text = Tr("SET_TIPS"), ButtonPressed = Settings.Tips };
         tips.AddThemeColorOverride("font_color", Paper.Ink);
         tips.AddThemeColorOverride("font_pressed_color", Paper.Ink);

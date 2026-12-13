@@ -230,6 +230,8 @@ public partial class GalaxyMap : CanvasLayer
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
                 string.Join("\n", _sim.Mech.Outposts.Where(o => o.System == s.Id).Select(o => string.Format(Tr("MAP_OUTPOST_LINE"), Tr("GOOD_" + o.Good.ToUpperInvariant()), o.Level))),
                 _sim.Mech.Derelicts.Count(d => d.System == s.Id && !d.Done) is > 0 and var dn ? string.Format(Tr("MAP_DERELICT_LINE"), dn) : "",
+                _sim.Mech.Castaways.Any(c => c.System == s.Id && !c.Done) ? Tr("MAP_CASTAWAY_LINE") : "",
+                _sim.Mech.AncientCaches.Contains(s.Id) ? Tr("MAP_CACHE_TAKEN") : "",
                 s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) ? Tr("MAP_ANCIENT_LINK") : "",
                 "",
                 Tr("MAP_STATIONS") + ":",

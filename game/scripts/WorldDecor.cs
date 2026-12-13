@@ -108,7 +108,29 @@ public partial class WorldDecor : Node2D
         DrawSignals();
         DrawAnomalies();
         DrawDerelicts();
+        DrawCastaways();
         DrawTierLabels();
+    }
+
+    /// <summary>Kayıp koloni gemisi (görev 216): küçük kapsül, yeşil yardım ışığı, yanıp sönen halka.</summary>
+    private void DrawCastaways()
+    {
+        float t = Time.GetTicksMsec() / 1000f;
+        foreach (var c in _sim!.Mech.Castaways)
+        {
+            if (c.Done || c.System != _sim.CurrentSystem.Id) continue;
+            var p = Units.ToPixels(new System.Numerics.Vector2(c.X, c.Y));
+            DrawSetTransform(p, t * 0.15f, Vector2.One);
+            DrawRect(new Rect2(-16, -7, 32, 14), new Color(0.55f, 0.55f, 0.5f));
+            DrawRect(new Rect2(-16, -7, 32, 14), new Color(0.1f, 0.1f, 0.1f), false, 2f);
+            DrawRect(new Rect2(-22, -4, 6, 8), new Color(0.4f, 0.4f, 0.38f));
+            DrawCircle(new Vector2(6, 0), 3f, new Color(0.6f, 0.85f, 1f));
+            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+            float blink = Mathf.Sin(t * 4f) > 0 ? 1f : 0.2f;
+            DrawCircle(p + new Vector2(0, -12), 3.5f, new Color(0.4f, 1f, 0.5f, blink));
+            DrawArc(p, 30f + 8f * ((t * 0.8f) % 1f), 0, Mathf.Tau, 40, new Color(0.4f, 1f, 0.5f, 0.5f * (1 - (t * 0.8f) % 1f)), 2f, true);
+            DrawString(_font, p + new Vector2(-90, -26), TranslationServer.Translate("CASTAWAY_LABEL"), HorizontalAlignment.Center, 180, 14, new Color(0.6f, 1f, 0.65f));
+        }
     }
 
     /// <summary>Terk edilmiş dev gemiler (görev 177): soluk, karartılmış gövde çizimi + yanıp sönen işaret ışığı ve ad.</summary>

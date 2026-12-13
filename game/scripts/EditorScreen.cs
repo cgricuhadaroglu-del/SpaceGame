@@ -44,6 +44,10 @@ public partial class EditorScreen : Node2D
     // arayüz
     private ItemList _partList = null!;
     private OptionButton _categoryFilter = null!;
+    private LineEdit _search = null!; // parça arama (görev 220)
+    private CheckButton _arcsBtn = null!; // atış açıları (görev 222)
+    private bool _arcs;
+    private ShipStats? _origStats; // mevcut gemiyle kıyas (görev 221)
     private OptionButton _hullPicker = null!;
     private OptionButton _loadPicker = null!;
     private LineEdit _nameEdit = null!;
@@ -199,6 +203,7 @@ public partial class EditorScreen : Node2D
             foreach (var pp in ship.Design.Blueprint.Parts)
                 _stock[pp.Part] = _stock.GetValueOrDefault(pp.Part) + 1;
             _origHull = ship.Design.Hull;
+            _origStats = ship.Design.Stats;
         }
     }
 
@@ -295,6 +300,8 @@ public partial class EditorScreen : Node2D
     internal int Hover => _hover;
     internal IReadOnlyList<PartPlacement> Selection => _sel;
     internal bool MirrorOn => _mirror;
+    internal bool ArcsOn => _arcs;
+    internal float Gimbal => _data.Combat.GimbalDegrees;
     internal PartDef? Def(string id) => _data.Catalog.Parts.TryGetValue(id, out var d) ? d : null;
 
     private List<PlacedPart> PlacedForSnap()
@@ -680,6 +687,9 @@ public partial class EditorScreen : Node2D
         foreach (var c in System.Enum.GetValues<PartCategory>()) _categoryFilter.AddItem(Tr("CAT_" + c.ToString().ToUpperInvariant()));
         _categoryFilter.ItemSelected += _ => FillPartList();
         lbox.AddChild(_categoryFilter);
+        _search = new LineEdit { PlaceholderText = Tr("EDITOR_SEARCH"), ClearButtonEnabled = true, TooltipText = Tr("EDITOR_SEARCH_TIP") };
+        _search.TextChanged += _ => FillPartList();
+        lbox.AddChild(_search);
         _partList = new ItemList { SizeFlagsVertical = Control.SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(0, 400) };
         _partList.ItemSelected += idx => PickPart(_listedParts[(int)idx]);
         lbox.AddChild(_partList);
@@ -728,6 +738,9 @@ public partial class EditorScreen : Node2D
         _gridBtn.Toggled += on => _grid = on;
         toggles.AddChild(_mirrorBtn);
         toggles.AddChild(_gridBtn);
+        _arcsBtn = new CheckButton { Text = Tr("EDITOR_ARCS"), TooltipText = Tr("EDITOR_ARCS_TIP"), ButtonPressed = _arcs, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _arcsBtn.Toggled += on => { _arcs = on; _overlay.QueueRedraw(); };
+        toggles.AddChild(_arcsBtn);
         rbox.AddChild(toggles);
         var helpers = new HBoxContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
@@ -850,6 +863,8 @@ public partial class EditorScreen : Node2D
         foreach (var p in _data.Catalog.Parts.Values.OrderBy(p => p.Category).ThenBy(p => p.Id))
         {
             if (sel > 0 && (int)p.Category != sel - 1) continue;
+            if (_search is { Text.Length: > 0 } && !Tr("PART_" + p.Id.ToUpperInvariant()).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
+                && !p.Id.Contains(_search.Text, System.StringComparison.OrdinalIgnoreCase)) continue;
             _listedParts.Add(p);
             var icon = ShipArt.Part(p.Id)?.Lit.DiffuseTexture;
             int idx = _partList.AddItem(PartLabel(p), icon);
@@ -940,6 +955,13 @@ public partial class EditorScreen : Node2D
             $"{Tr("STAT_HALF_TURN")}: {perf.HalfTurnSeconds:0.0} s\n" +
             $"{Tr("HUD_SHIELD")}: {s.ShieldCapacity:0}   {Tr("EDITOR_DPS")}: {s.Dps:0.#}\n" +
             $"{Tr("STAT_CARGO")}: {s.Cargo:0}   {Tr("STAT_HP")}: {s.Hp:0}";
+        if (_origStats is { } o)
+        {
+            // mevcut gemiyle fark (görev 221): + iyi, - kötü
+            var op = FlightPerformance.From(o, _data.Flight);
+            string D(float v, string f = "0") => v > 0.05f ? "+" + v.ToString(f) : v < -0.05f ? v.ToString(f) : "=";
+            _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_COMPARE"), D(perf.TopSpeed - op.TopSpeed, "0.0"), D(s.Dps - o.Dps, "0.#"), D(s.ShieldCapacity - o.ShieldCapacity), D(s.Hp - o.Hp), D(s.Cargo - o.Cargo));
+        }
 
         if (_build.IsValid)
             _issues.Text = $"[color=#2f7a2f]● {Tr("BUILD_VALID")}[/color]";
@@ -981,6 +1003,7 @@ public partial class EditorScreen : Node2D
             LoadBlueprint(_data.Blueprints.First(b => b.Id == "light_scout"));
             var args = OS.GetCmdlineUserArgs();
             if (args.Contains("--editor-mirror")) _mirrorBtn.ButtonPressed = true;
+            if (args.Contains("--editor-arcs")) _arcsBtn.ButtonPressed = true;
             if (args.Contains("--editor-guide")) ShowGuide(true);
             if (args.Contains("--editor-broken")) { _parts.RemoveAll(p => Def(p.Part)?.Category is PartCategory.Engine or PartCategory.Bridge); Rebuild(); }
             PickPart(Def("armor_plate")!);
@@ -1019,6 +1042,33 @@ public partial class EditorOverlay : Node2D
             var a = Editor.CellToWorld(new NVec(0, hull.Height / 2f));
             var b = Editor.CellToWorld(new NVec(hull.Width, hull.Height / 2f));
             DrawDashedLine(a, b, new Color(0.3f, 0.75f, 1f, 0.8f), 1f, 4f);
+        }
+
+        // Atış açıları (görev 222): sabit silah ±gimbal konisi (geminin burnu yönünde), taret tam daire
+        if (Editor.ArcsOn)
+        {
+            float cell = Units.PixelsPerUnit;
+            foreach (var pl in Editor.Placements)
+            {
+                var d = Editor.Def(pl.Part);
+                if (d is null || !d.IsGun) continue;
+                var c = WorldRect(d, pl.Rot, new NVec(pl.X, pl.Y)).GetCenter();
+                float len = Mathf.Clamp(d.Range * 0.12f, 3f, 9f) * cell;
+                if (d.Category == Uzay.Sim.Data.PartCategory.Turret)
+                {
+                    DrawArc(c, len * 0.6f, 0, Mathf.Tau, 40, new Color(0.45f, 0.85f, 1f, 0.55f), 1.2f);
+                    DrawCircle(c, len * 0.6f, new Color(0.45f, 0.85f, 1f, 0.06f));
+                }
+                else
+                {
+                    float ang = Mathf.DegToRad(pl.Rot), gim = Mathf.DegToRad(Editor.Gimbal);
+                    var pts = new List<Vector2> { c };
+                    for (int k = 0; k <= 8; k++) pts.Add(c + Vector2.FromAngle(ang - gim + 2 * gim * k / 8f) * len);
+                    DrawColoredPolygon(pts.ToArray(), new Color(1f, 0.6f, 0.3f, 0.18f));
+                    DrawLine(c, c + Vector2.FromAngle(ang - gim) * len, new Color(1f, 0.6f, 0.3f, 0.8f), 1.2f);
+                    DrawLine(c, c + Vector2.FromAngle(ang + gim) * len, new Color(1f, 0.6f, 0.3f, 0.8f), 1.2f);
+                }
+            }
         }
 
         // Sorunlu ve üzerine gelinen parçalar

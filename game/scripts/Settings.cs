@@ -31,6 +31,8 @@ public static class Settings
     public static bool Tips = true;
     /// <summary>Alt eylem çubuğu görünsün mü (görev 189). Tuşları bilen oyuncu kapatabilir.</summary>
     public static bool ActionBar = true;
+    /// <summary>Mini harita (görev 208) ve dev gemi ağır çekimi (görev 211).</summary>
+    public static bool Minimap = true, SlowMo = true;
     /// <summary>Hata raporu yerel dosyaya yazılsın mı (karar 380: varsayılan kapalı).</summary>
     public static bool CrashReports;
     /// <summary>Bildirilen son rapor dosyasının adı.</summary>
@@ -57,6 +59,8 @@ public static class Settings
                 AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
                 Tips = (bool)cfg.GetValue("game", "tips", true);
                 ActionBar = (bool)cfg.GetValue("game", "action_bar", true);
+                Minimap = (bool)cfg.GetValue("game", "minimap", true);
+                SlowMo = (bool)cfg.GetValue("access", "slowmo", true);
                 CrashReports = (bool)cfg.GetValue("game", "crash_reports", false);
                 LastReportSeen = (string)cfg.GetValue("game", "last_report", "");
                 TipsSeen.Clear();
@@ -92,6 +96,8 @@ public static class Settings
         cfg.SetValue("access", "mode", AccessMode);
         cfg.SetValue("game", "tips", Tips);
         cfg.SetValue("game", "action_bar", ActionBar);
+        cfg.SetValue("game", "minimap", Minimap);
+        cfg.SetValue("access", "slowmo", SlowMo);
         cfg.SetValue("game", "crash_reports", CrashReports);
         cfg.SetValue("game", "last_report", LastReportSeen);
         cfg.SetValue("game", "tips_seen", string.Join(",", TipsSeen));
