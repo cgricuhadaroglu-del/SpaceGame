@@ -332,6 +332,13 @@ public partial class TradePanel : CanvasLayer
         });
         _services.AddChild(Small(Tr("SERVICE_AMMO_DO"), () => Do((s, st) => Resupply.Apply(_sim, s, st)), ammoCost > 0));
         _services.AddChild(new HSeparator());
+        // sonda (görev 241)
+        _services.AddChild(Header(Tr("SERVICE_PROBE")));
+        var probeRow = new HBoxContainer();
+        probeRow.AddChild(new Label { Text = string.Format(Tr("SERVICE_PROBE_STATE"), _sim.Mech.Probes, MathF.Round(Probes.Price * Reputation.BuyFactor(_sim))), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        probeRow.AddChild(Small(Tr("SERVICE_PROBE_BUY"), () => Do((s, st) => Probes.Buy(_sim, s)), true));
+        _services.AddChild(probeRow);
+        _services.AddChild(new HSeparator());
         // mürettebat (GDD MVP: istasyon havuzu, maaş, moral)
         _services.AddChild(Header(Tr("SERVICE_CREW")));
         int need = Crew.Needed(ship) + Fleet.Members(_sim).Sum(m => Crew.Needed(m));

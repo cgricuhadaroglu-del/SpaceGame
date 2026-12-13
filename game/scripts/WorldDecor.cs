@@ -109,7 +109,26 @@ public partial class WorldDecor : Node2D
         DrawAnomalies();
         DrawDerelicts();
         DrawCastaways();
+        DrawMerchant();
         DrawTierLabels();
+    }
+
+    /// <summary>Gezgin tüccar (görev 239): yavaş dönen kargo gemisi, altın halka ve ad.</summary>
+    private void DrawMerchant()
+    {
+        if (_sim!.Mech.Merchant is not { } m || m.System != _sim.CurrentSystem.Id || m.Sold >= 2) return;
+        float t = Time.GetTicksMsec() / 1000f;
+        var p = Units.ToPixels(new System.Numerics.Vector2(m.X, m.Y));
+        DrawSetTransform(p, t * 0.05f, Vector2.One);
+        DrawRect(new Rect2(-30, -12, 46, 24), new Color(0.62f, 0.5f, 0.32f));
+        DrawRect(new Rect2(-30, -12, 46, 24), new Color(0.12f, 0.1f, 0.08f), false, 2f);
+        for (int i = 0; i < 3; i++) DrawRect(new Rect2(-26 + i * 14, -9, 11, 18), new Color(0.78f, 0.62f, 0.36f));
+        DrawColoredPolygon(new[] { new Vector2(16, -12), new Vector2(30, 0), new Vector2(16, 12) }, new Color(0.55f, 0.45f, 0.3f));
+        DrawCircle(new Vector2(-34, 0), 4f, new Color(1f, 0.75f, 0.35f));
+        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        float k = (t * 0.6f) % 1f;
+        DrawArc(p, 40f + 10f * k, 0, Mathf.Tau, 40, new Color(1f, 0.82f, 0.35f, 0.55f * (1 - k)), 2f, true);
+        DrawString(_font, p + new Vector2(-110, -30), TranslationServer.Translate("MERCHANT_LABEL"), HorizontalAlignment.Center, 220, 14, new Color(1f, 0.85f, 0.45f));
     }
 
     /// <summary>Kayıp koloni gemisi (görev 216): küçük kapsül, yeşil yardım ışığı, yanıp sönen halka.</summary>
@@ -172,6 +191,7 @@ public partial class WorldDecor : Node2D
             var col = a.Kind switch
             {
                 "gravity" => new Color(0.75f, 0.5f, 1f),
+                "wormhole" => new Color(1f, 0.45f, 0.85f),
                 "ion_storm" => new Color(0.4f, 0.85f, 1f),
                 _ => new Color(0.6f, 1f, 0.7f),
             };

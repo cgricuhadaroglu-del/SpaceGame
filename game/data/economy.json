@@ -235,7 +235,8 @@
   "pirateShip": "pirate_raider",
   "pirateVariants": [
     "pirate_brute",
-    "pirate_sniper"
+    "pirate_sniper",
+    "pirate_bomber"
   ],
   "ashShip": "ash_shade",
   "pirateNest": "pirate_nest",

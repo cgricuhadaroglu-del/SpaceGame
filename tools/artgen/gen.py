@@ -800,8 +800,24 @@ def part_scanner_long(st):
     damage(d, 117, [(4, 6, 56, 20)], holes=0)
     return d
 
+def part_ecm_suite(st):
+    """ECM paketi 1×1: üç kısa anten + yanıp sönen mor karıştırıcı göz."""
+    d = Doc(C, C)
+    base = plate_d(3, 3, 26, 26, st, 6)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(circ(16, 17, 7, d.cel(P['metal_d'], P['metal'], P['metal_d']), sw=1.8))
+    for x0, x1 in ((9, 6), (16, 16), (23, 26)):
+        d.add(line(x0, 12, x1, 4, P['metal_l'], 1.6))
+        d.add(circ(x1, 4, 1.6, '#d8b0ff', sw=1))
+        d.emit.append(circ(x1, 4, 4, d.glow('#b070ff', .7), sw=0))
+    d.add(circ(16, 17, 3.2, '#c890ff', sw=1.2))
+    d.emit.append(circ(16, 17, 9, d.glow('#a060ff', .8), sw=0))
+    damage(d, 121, [(4, 4, 24, 24)], holes=0)
+    return d
+
 PARTS = {
     'scanner': part_scanner,
+    'ecm_suite': part_ecm_suite,
     'armor_plate': lambda st: part_armor(st, 1),
     'armor_plate_wide': lambda st: part_armor(st, 2),
     'bridge': part_bridge, 'cannon': part_cannon, 'laser': part_laser, 'mining_laser': part_mining_laser,

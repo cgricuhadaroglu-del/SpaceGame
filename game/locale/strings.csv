@@ -315,7 +315,7 @@ FLEET_CLOSE,Close (G),Kapat (G)
 "FLEET_HEADER","Fleet {0} ships  ·  command {3}/{1}  ·  earned by miners: {2:0} ¢","Filo {0} gemi  ·  komuta {3}/{1}  ·  madencilerin kazancı: {2:0} ¢"
 FLEET_EMPTY,No fleet ships yet. Buy one at a station's Shipyard tab.,Henüz filo gemin yok. Bir istasyonun Tersane sekmesinden al.
 FLEET_ALL,All:,Hepsi:
-FLEET_ORDER_ESCORT,Escort,Koru
+FLEET_ORDER_ESCORT,Escort,Eşlik
 FLEET_ORDER_MINE,Mine,Kaz
 FLEET_ORDER_ATTACK,Attack,Saldır
 FLEET_RISK_BOLD,Bold,Cesur
@@ -326,7 +326,7 @@ FLEET_RETREAT_OFF,off,kapalı
 FLEET_STATE_RETREAT,(retreating),(geri çekiliyor)
 FLEET_STATE_SELLING,(going to sell),(satışa gidiyor)
 FLEET_CARGO,Cargo,Ambar
-FLEET_HELP,"Escort: follows you and fights enemies near you. Mine: mines the nearest asteroid and sells at a station, the money is yours. Attack: hunts enemies in the system. Cautious ships only answer close threats; bold ones go looking. Retreat: below this hull level the ship flies to a station and repairs itself with your credits. Your fleet jumps through gates with you.","Koru: seni izler, yakınındaki düşmanla savaşır. Kaz: en yakın asteroidi kazar, istasyonda satar, para senin. Saldır: sistemdeki düşmanları avlar. Temkinli gemi yalnız yakın tehdide karşılık verir, cesur olan arar. Geri çekil: gövde bu düzeyin altına inince gemi istasyona gider ve kendini senin kredinle onarır. Filon kapılardan seninle geçer."
+FLEET_HELP,"Escort: follows you and fights enemies near you. Mine: mines the nearest asteroid and sells at a station, the money is yours. Attack: hunts enemies in the system. Cautious ships only answer close threats; bold ones go looking. Retreat: below this hull level the ship flies to a station and repairs itself with your credits. Your fleet jumps through gates with you.","Eşlik: seni izler, yakınındaki düşmanla savaşır. Kaz: en yakın asteroidi kazar, istasyonda satar, para senin. Saldır: sistemdeki düşmanları avlar. Temkinli gemi yalnız yakın tehdide karşılık verir, cesur olan arar. Geri çekil: gövde bu düzeyin altına inince gemi istasyona gider ve kendini senin kredinle onarır. Filon kapılardan seninle geçer."
 "TOAST_FLEET_LOST","Fleet ship lost: {0}","Filo gemisi kaybedildi: {0}"
 SERVICE_AMMO,Resupply,İkmal
 SERVICE_AMMO_NONE,Your ship has no guns that use ammunition.,Geminde mermili silah yok.
@@ -1066,7 +1066,7 @@ SCOUT_NEST,Pirate den seen. ,Korsan yuvası görüldü.
 SCOUT_ANCIENT,Ancient remains reported.,Kadim kalıntı bildirildi.
 OFFICER_COMMANDER,Fleet commander,Filo komutanı
 OFFICER_COMMANDER_EFFECT,"fleet size, fleet damage and shields","filo sınırı, filo hasarı ve kalkanı"
-FLEET_ORDER_GUARD,Guard,Koru
+FLEET_ORDER_GUARD,Guard,İstasyon bekle
 FLEET_ORDER_TRADE,Trade,Ticaret
 FLEET_ORDER_SCOUT,Scouting,Keşifte
 FLEET_ORDER_CYCLE,Order: {0},Görev: {0}
@@ -1378,7 +1378,7 @@ WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
 WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
 HELP_TITLE,Controls,Kontroller
 HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
-HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Shift+right click: add a waypoint. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Shift+sağ tık: ara nokta ekle. Esc: menü."
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Shift+right click: add a waypoint. Middle mouse drag: move the camera (Home: back to ship). Minimap: left click looks there, right click sends the fleet. Ctrl+number twice: jump camera to that group. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Shift+sağ tık: ara nokta ekle. Orta tuşla sürükle: kamerayı kaydır (Home: gemiye dön). Mini harita: sol tık oraya bakar, sağ tık filoyu gönderir. Ctrl+sayı iki kez: kamera o gruba gider. Esc: menü."
 HELP_CLOSE,Close (F1),Kapat (F1)
 HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"
 YARD_POINTS,{0} command,{0} komuta puanı
@@ -1433,7 +1433,7 @@ FLEET_GROUP_TIP,Click to move this ship to the next control group (Ctrl+1-5 sele
 FLEET_ORDER_ESCORT_TIP,Escort: stays near you and fights with you.,"Eşlik: yanında kalır, seninle savaşır."
 FLEET_ORDER_MINE_TIP,Mine: mines the nearest field and sells when full.,"Kaz: en yakın alanı kazar, dolunca satar."
 FLEET_ORDER_ATTACK_TIP,Attack: hunts enemies in the system.,Saldır: sistemdeki düşmanları avlar.
-FLEET_ORDER_GUARD_TIP,Guard: protects the nearest station.,Koru: en yakın istasyonu korur.
+FLEET_ORDER_GUARD_TIP,Guard: protects the nearest station.,İstasyon bekle: en yakın istasyonu korur.
 FLEET_ORDER_TRADE_TIP,Trade: buys cheap and sells dear between stations.,Ticaret: istasyonlar arasında ucuz alıp pahalı satar.
 FLEET_ORDER_SCOUT_TIP,Scout: explores another system.,Keşif: başka bir sistemi keşfeder.
 FLEET_ORDER_MOVE_TIP,Move: goes to a point you chose.,Git: seçtiğin noktaya gider.
@@ -1562,3 +1562,77 @@ LOAD_TIP_42,Shift+right click adds waypoints to the selected group. Pause to see
 LOAD_TIP_43,Capital ships are built to order at big shipyards. Refit turns an old fleet ship into a new design.,Dev gemiler büyük tersanelerde siparişle yapılır. Donatım eski filo gemisini yeni tasarıma çevirir.
 LOAD_TIP_44,Every third echo you scan leads to an ancient stash. Exploring the galaxy earns map guild titles.,Taradığın her üç yankıdan biri kadim bir depoya çıkar. Galaksiyi keşfetmek harita loncası unvanı kazandırır.
 LOAD_TIP_45,Heavy guns can land critical hits. A destroyed reactor explodes and hurts nearby ships too.,"Ağır silahlar kritik vuruş yapabilir. Yok olan reaktör patlar, yakındaki gemilere de zarar verir."
+SHIP_PIRATE_BOMBER,Pirate Bomber,Korsan Bombacısı
+PART_ECM_SUITE,ECM suite,ECM paketi
+PART_DESC_ECM_SUITE,"Jams enemy aim: +15% chance to dodge shots, works on any hull size.","Düşman nişanını bozar: mermiden sıyırma şansı +%15, her gövde boyutunda çalışır."
+ANOMALY_WORMHOLE,Wormhole,Solucan deliği
+TOAST_ANOMALY_WORMHOLE,Wormhole opens: the fleet is thrown to {0}!,Solucan deliği açıldı: filo {0} sistemine fırlatılıyor!
+FLEET_ORDER_PROTECT,Bodyguard,Yanında kal
+FLEET_ORDER_PROTECT_TIP,Protect: stays beside one fleet ship and hits anything that comes near it.,"Yanında kal: bir filo gemisinin yanında kalır, ona yaklaşanı vurur."
+FLEET_COSTS,Fleet value {0:0}¢ · upkeep {1:0}¢/day · most costly: {2} ({3:0}¢/day) · sizes: {4},Filo değeri {0:0}¢ · bakım {1:0}¢/gün · en pahalı: {2} ({3:0}¢/gün) · boyutlar: {4}
+FLEET_AUTORETREAT_ON,Auto retreat: on,Otomatik çekilme: açık
+FLEET_AUTORETREAT_OFF,Auto retreat: off,Otomatik çekilme: kapalı
+FLEET_AUTORETREAT_TIP,"When your flagship drops under 30% hull in a fight, the whole fleet falls back to the station once.",Savaşta amiral geminin gövdesi %30 altına inince tüm filo bir kez istasyona çekilir.
+FLEET_AUTOAMMO_ON,Auto ammo: on,Otomatik cephane: açık
+FLEET_AUTOAMMO_OFF,Auto ammo: off,Otomatik cephane: kapalı
+FLEET_AUTOAMMO_TIP,"When you dock, ships near the station refill ammo for a fee.",Yanaşınca istasyonun yakınındaki gemiler ücretle cephane doldurur.
+FLEET_FOCUS_SHIP_TIP,Show this ship on screen,Bu gemiyi ekranda göster
+FLEET_SHIP_HISTORY,Battles: {0} · kills: {1} · design: {2},Savaş: {0} · avlanan: {1} · tasarım: {2}
+FLEET_PROTECT,Bodyguard…,Yanında kal…
+FLEET_PROTECTING,Guarding: {0},Yanında: {0}
+FLEET_PROTECT_TIP,"Pick a ship to guard, e.g. a carrier or freighter.","Korunacak gemiyi seç, örneğin taşıyıcı ya da yük gemisi."
+FLEET_RENAME,Name,Ad
+FLEET_RENAME_TIP,Give this ship its own name,Bu gemiye kendi adını ver
+FLEET_RENAME_TITLE,Ship name,Gemi adı
+FLEET_RENAME_OK,Save,Kaydet
+FLEET_PRIORITY,Targets: {0},Hedef: {0}
+FLEET_PRIORITY_TIP,Which enemy this group shoots first. Click to change.,Bu grubun önce hangi düşmanı vuracağı. Değiştirmek için tıkla.
+FLEET_FOCUS_GROUP_TIP,Show this group on screen (or press Ctrl+number twice),Bu grubu ekranda göster (ya da Ctrl+sayı iki kez)
+PRIO_NEAREST,nearest,en yakın
+PRIO_BIGGEST,biggest,en büyük
+PRIO_WEAKEST,weakest,en zayıf
+TOPBAR_TIP_CREDITS,Credits: your money,Kredi: paran
+TOPBAR_TIP_CARGO,Cargo: used / capacity of your ship,Kargo: geminin dolu / toplam yükü
+TOPBAR_TIP_HULL,Hull: if this reaches zero your ship is lost,Gövde: sıfıra inerse gemin kaybolur
+TOPBAR_TIP_SHIELD,"Shield: absorbs damage first, recharges out of fire","Kalkan: hasarı önce o alır, ateş dışında dolar"
+TOPBAR_TIP_POWER,Power: reactor output vs. what your parts draw,Güç: reaktör çıkışı ve parçaların çektiği
+TOPBAR_TIP_DANGER,Danger: pirate threat level of this system,Tehlike: bu sistemin korsan tehdidi
+TOPBAR_TIP_DATE,Date: game day,Tarih: oyun günü
+MAP_PROBE,Send probe,Sonda gönder
+MAP_PROBE_N,Send probe ({0} left),Sonda gönder ({0} kaldı)
+MAP_PROBE_TIP,"Explores an unknown system next to one you have visited, without going there. Buy probes at stations.",Gezdiğin bir sisteme komşu bilinmeyen sistemi gitmeden keşfeder. Sondayı istasyondan al.
+MAP_STARS,Exploration: {0}/{1} stars,Keşif: {0}/{1} yıldız
+SERVICE_PROBE,Probes,Sondalar
+SERVICE_PROBE_STATE,You have {0}. A probe explores a neighbor system from the map. Price {1}¢.,Elinde {0} tane var. Sonda haritadan komşu sistemi keşfeder. Fiyat {1}¢.
+SERVICE_PROBE_BUY,Buy probe,Sonda al
+JOURNAL_HEADER,Discovery journal ({0}),Keşif günlüğü ({0})
+JOURNAL_EMPTY,"Nothing yet. Scan anomalies, derelicts and ruins.","Henüz bir şey yok. Anomali, enkaz ve kalıntı tara."
+JOURNAL_LINE,Day {0}: {1},Gün {0}: {1}
+JOURNAL_DERELICT_SHIP,repaired a derelict {0} for {1}¢,terk edilmiş {0} {1}¢ ile onarıldı
+JOURNAL_DERELICT_SCRAP,stripped a derelict for {0}¢,terk edilmiş gemi söküldü: {0}¢
+JOURNAL_TREASURE_ECHO,echo chain paid {0}¢ and {1},yankı zinciri: {0}¢ ve {1}
+JOURNAL_TREASURE_ANCIENT,ancient cache: {0}¢ and {1},kadim önbellek: {0}¢ ve {1}
+JOURNAL_TREASURE_RESCUE,"castaways rescued, {0}¢","kazazedeler kurtarıldı, {0}¢"
+JOURNAL_CARTO,new cartographer rank: {0} ({1}¢),yeni kartograf rütbesi: {0} ({1}¢)
+JOURNAL_FRONT,"front won, {0}¢","cephe kazanıldı, {0}¢"
+JOURNAL_ANCIENT,an ancient gate woke near {0},{0} yakınında kadim kapı uyandı
+JOURNAL_PROBE,probe charted {0},sonda {0} sistemini haritaladı
+JOURNAL_WORMHOLE,a wormhole threw the fleet to {0},solucan deliği filoyu {0} sistemine attı
+MERCHANT_LABEL,Wandering merchant,Gezgin tüccar
+FORMATION_COLUMN,column,kol
+FORMATION_SPREAD,spread,yayılma
+FORMATION_BONUS_COLUMN,harder to hit,vurulması zor
+FORMATION_BONUS_SPREAD,less blast damage,patlama hasarı az
+TOAST_FOCUS_GROUP,Group {0} ({1} ships),Grup {0} ({1} gemi)
+TOAST_MINIMAP_MOVE,{0} ships moving to the map point,{0} gemi harita noktasına gidiyor
+TOAST_MERCHANT_BOUGHT,Bought from the merchant: {0},Tüccardan alındı: {0}
+TOAST_MERCHANT_COST,Not enough credits: {0:0}¢ needed,Kredi yetmiyor: {0:0}¢ gerekli
+TOAST_PROBE,Probe report: {0} charted,Sonda raporu: {0} haritalandı
+TOAST_WORMHOLE,Wormhole exit: {0},Solucan deliği çıkışı: {0}
+TOAST_AUTO_RETREAT,Flagship badly hurt: fleet falls back!,Amiral gemi ağır hasarlı: filo geri çekiliyor!
+TOAST_REINFORCE,Pirate reinforcements: {0} more ships!,Korsan takviyesi: {0} gemi daha!
+HUD_MERCHANT,Merchant sells {0} for {1:0}¢ — press {2},Tüccar {0} satıyor: {1:0}¢ — {2} tuşu
+HUD_MERCHANT_HERE,A wandering merchant is in this system (gold mark on minimap),Bu sistemde gezgin tüccar var (mini haritada altın nokta)
+HUD_WORMHOLE,"Wormhole: hold {0} to enter (one-way, unknown exit)","Solucan deliği: girmek için {0} basılı tut (tek yön, çıkış bilinmez)"
+HUD_CAMERA_OFF,Camera moved — {0} to return,Kamera kaydı — dönmek için {0}
+KEY_CAMERA_RESET,Camera back to ship,Kamerayı gemiye döndür

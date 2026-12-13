@@ -145,5 +145,5 @@ public partial class Main
         return sb.ToString();
     }
 
-    public static readonly string[] FormationKeys = { "FORMATION_WEDGE", "FORMATION_LINE", "FORMATION_RING" };
+    public static readonly string[] FormationKeys = { "FORMATION_WEDGE", "FORMATION_LINE", "FORMATION_RING", "FORMATION_COLUMN", "FORMATION_SPREAD" };
 }

@@ -126,7 +126,7 @@ public partial class Main
         return sb.ToString();
     }
 
-    public static readonly string[] FormationBonusKeys = { "FORMATION_BONUS_WEDGE", "FORMATION_BONUS_LINE", "FORMATION_BONUS_RING" };
+    public static readonly string[] FormationBonusKeys = { "FORMATION_BONUS_WEDGE", "FORMATION_BONUS_LINE", "FORMATION_BONUS_RING", "FORMATION_BONUS_COLUMN", "FORMATION_BONUS_SPREAD" };
 
     /// <summary>Kamera: oyuncu gemisinin boyutuna göre ölçek (görev 119).</summary>
     private void Round7Camera()

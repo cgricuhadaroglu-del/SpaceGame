@@ -259,6 +259,29 @@ public partial class Main
         public Main Main = null!;
         private const float Map = 170f;
 
+        /// <summary>Mini harita ekran noktası → dünya konumu (görev 250); harita dışındaysa null.</summary>
+        public NVec? MinimapToWorld(Vector2 screen)
+        {
+            var sim = Main.SimRef;
+            if (sim is null || !Visible) return null;
+            var vp = GetViewportRect();
+            var o = new Vector2(vp.Size.X - Map / 2 - 16, vp.Size.Y - Map / 2 - 96);
+            if (screen.DistanceTo(o) > Map / 2) return null;
+            float extent = Extent(sim);
+            float sc = Map / 2 / extent;
+            var d = (screen - o) / sc;
+            return new NVec(sim.CurrentSystem.StarPosition.X + d.X, sim.CurrentSystem.StarPosition.Y + d.Y);
+        }
+
+        private static float Extent(Simulation sim)
+        {
+            var sys = sim.CurrentSystem;
+            float extent = 300f;
+            foreach (var g in sys.Gates) extent = Mathf.Max(extent, NVec.Distance(g.Position, sys.StarPosition));
+            foreach (var st in sim.Stations) extent = Mathf.Max(extent, NVec.Distance(st.Position, sys.StarPosition));
+            return extent * 1.1f;
+        }
+
         public override void _Draw()
         {
             var sim = Main.SimRef;
@@ -285,10 +308,7 @@ public partial class Main
             // --- mini harita
             if (!Settings.Minimap) return;
             var sys = sim.CurrentSystem;
-            float extent = 300f;
-            foreach (var g in sys.Gates) extent = Mathf.Max(extent, NVec.Distance(g.Position, sys.StarPosition));
-            foreach (var st in sim.Stations) extent = Mathf.Max(extent, NVec.Distance(st.Position, sys.StarPosition));
-            extent *= 1.1f;
+            float extent = Extent(sim);
             var o = new Vector2(vp.Size.X - Map / 2 - 16, vp.Size.Y - Map / 2 - 96);
             float sc = Map / 2 / extent;
             Vector2 M(NVec w) => o + new Vector2(w.X - sys.StarPosition.X, w.Y - sys.StarPosition.Y) * sc;
@@ -306,6 +326,7 @@ public partial class Main
                 DrawCircle(mp, s.Id == p.Id ? 3f : 1.5f + 0.5f * s.Design.Hull.SizeClass, c);
             }
             foreach (var d in Derelicts.Here(sim).Where(d => !d.Done)) DrawCircle(M(new NVec(d.X, d.Y)), 2f, new Color(0.7f, 0.75f, 0.9f));
+            if (sim.Mech.Merchant is { } mc && mc.System == sys.Id && mc.Sold < 2) DrawCircle(M(new NVec(mc.X, mc.Y)), 2.5f, new Color(1f, 0.82f, 0.35f));
             // kamera görüş alanı
             var inv = xf.AffineInverse();
             var a = Units.ToWorld(inv * Vector2.Zero);

@@ -167,6 +167,7 @@ public partial class Main : Node2D
         SetupRound8();
         SetupRound9();
         SetupRound10();
+        SetupRound11();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -567,7 +568,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.20";
+    public const string Version = "0.21";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -900,6 +901,7 @@ public partial class Main : Node2D
         Round8Toasts();
         Round9Toasts();
         Round10Toasts();
+        Round11Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -972,7 +974,7 @@ public partial class Main : Node2D
         }
 
         if (_photo) _camera.Hold(_photoPos, delta);
-        else if (_playerView is not null) { Round7Camera(); _camera.Follow(_playerView.Position, delta); }
+        else if (_playerView is not null) { Round7Camera(); _camera.Follow(CamTarget(delta), delta); }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;
 
@@ -1300,6 +1302,7 @@ public partial class Main : Node2D
     public override void _UnhandledInput(InputEvent e)
     {
         if (HandleBoxSelect(e)) return;
+        if (!(_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running || _title.IsOpen) && HandleRound11Mouse(e)) return;
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
             if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running) return;
@@ -1357,6 +1360,7 @@ public partial class Main : Node2D
             return;
         }
 
+        if (HandleRound11Key(key)) return;
         if (HandleRound9Key(key)) return;
         if (HandleRound8Key(key)) return;
         if (HandleRound7Key(key)) return;
@@ -1463,7 +1467,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

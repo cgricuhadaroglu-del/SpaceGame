@@ -99,6 +99,14 @@ public sealed class Ship
     /// <summary>Subay etkileri (World.Officers.Apply); NPC'de 1.</summary>
     public float ThrustBonus { get; set; } = 1f;
     public float DamageBonus { get; set; } = 1f;
+    /// <summary>Alan hasarı çarpanı (görev 227 yayılma dizilişi).</summary>
+    public float SplashTaken { get; set; } = 1f;
+    /// <summary>Kol dizilişinde yerinde (görev 227): kaçınma +%8.</summary>
+    public bool InColumn { get; set; }
+    /// <summary>Oyuncunun verdiği ad (görev 243); boşsa tasarım adı.</summary>
+    public string CustomName { get; set; } = "";
+    /// <summary>Katıldığı savaş sayısı (görev 244).</summary>
+    public int Battles { get; set; }
     public float ShieldBonus { get; set; } = 1f;
     /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>
     public float SpeedFactor { get; set; } = 1f;

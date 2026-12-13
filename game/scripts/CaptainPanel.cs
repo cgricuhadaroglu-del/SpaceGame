@@ -141,7 +141,32 @@ public partial class CaptainPanel : CanvasLayer
             _box.AddChild(row);
         }
         else _box.AddChild(Text(Tr("CHARTS_DOCK")));
+        // keşif günlüğü (görev 237): en yeni 14 kayıt
+        _box.AddChild(Head(string.Format(Tr("JOURNAL_HEADER"), sim.Mech.Journal.Count)));
+        if (sim.Mech.Journal.Count == 0) _box.AddChild(Text(Tr("JOURNAL_EMPTY")));
+        foreach (var line in Enumerable.Reverse(sim.Mech.Journal).Take(14)) _box.AddChild(Text(JournalLine(line)));
         _box.AddChild(Text(string.Format(Tr("CAPTAIN_KEYS"), Keybinds.Label("power"), Keybinds.Label("ping"), Keybinds.Label("repair_kit"), Keybinds.Label("fleet_focus"), Keybinds.Label("ransom"))));
+    }
+
+    /// <summary>"gün|tür|ayrıntı" kaydını okunur satıra çevirir.</summary>
+    public static string JournalLine(string line)
+    {
+        static string Tr(string k) => TranslationServer.Translate(k);
+        var a = line.Split('|', 3);
+        if (a.Length < 3) return line;
+        string kind = a[1], day = a[0];
+        var f = a[2].Split('|');
+        string P(int i) => i < f.Length && f[i].Length > 0 ? f[i] : "";
+        string PartName(string id) => id.Length == 0 ? "" : id.Contains('_') && id.ToUpperInvariant() == id ? Tr(id) : Tr("PART_" + id.ToUpperInvariant());
+        string text = kind switch
+        {
+            "derelict" => P(0) == "ship" ? string.Format(Tr("JOURNAL_DERELICT_SHIP"), Tr(P(2)), P(1)) : string.Format(Tr("JOURNAL_DERELICT_SCRAP"), P(1)),
+            "treasure" => string.Format(Tr("JOURNAL_TREASURE_" + P(0).ToUpperInvariant()), P(1), PartName(P(2))),
+            "carto" => string.Format(Tr("JOURNAL_CARTO"), Tr("CARTO_RANK_" + P(0)), P(1)),
+            "front" => string.Format(Tr("JOURNAL_FRONT"), P(1)),
+            _ => string.Format(Tr("JOURNAL_" + kind.ToUpperInvariant()), P(0)),
+        };
+        return string.Format(Tr("JOURNAL_LINE"), day, text);
     }
 
     private static Label Head(string t)

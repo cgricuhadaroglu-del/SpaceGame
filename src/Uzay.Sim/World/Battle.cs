@@ -58,6 +58,8 @@ public static class Battle
                 FleetLost0 = (int)Career.Get(sim, "fleet_lost"), Parts0 = p.PartHp.Count(h => h <= 0), Credits0 = sim.Credits,
                 PlayerHp = Hp(p), PlayerId = p.Id, Captured0 = (int)Career.Get(sim, "prizes"), Crits0 = sim.Mech.Crits,
             };
+            p.Battles++;
+            foreach (var f in Fleet.Members(sim)) f.Battles++; // gemi geçmişi (görev 244)
         }
         b.Time += dt;
         if (p is null) { End(sim, playerLost: true, left: false); return; }

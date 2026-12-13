@@ -83,7 +83,16 @@ public partial class GalaxyMap : CanvasLayer
         box.AddChild(_route);
         _travelNote = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) };
         box.AddChild(_travelNote);
+        // sonda (görev 241): bilinen komşu sistemi uzaktan keşfet
+        _probe = Paper.Button(Tr("MAP_PROBE"), () =>
+        {
+            if (_selected >= 0 && Probes.Launch(_sim, _selected)) { AudioDirector.Ui("ui_confirm"); UpdateInfo(); }
+        });
+        _probe.TooltipText = Tr("MAP_PROBE_TIP");
+        box.AddChild(_probe);
     }
+
+    private Button _probe = null!;
 
     private void SetMode(Mode m)
     {
@@ -240,6 +249,11 @@ public partial class GalaxyMap : CanvasLayer
             lines.AddRange(s.Stations.Select(st => "  " + WorldDecor.StationName(st)));
             _infoBody.Text = string.Join("\n", lines);
         }
+
+        _probe.Visible = !s.Visited;
+        _probe.Disabled = _sim.Mech.Probes <= 0 || !Probes.CanTarget(_sim, s.Id);
+        _probe.Text = string.Format(Tr("MAP_PROBE_N"), _sim.Mech.Probes);
+        if (s.Visited) _infoBody.Text += "\n" + string.Format(Tr("MAP_STARS"), Journal.Stars(_sim, s), 3);
 
         bool here = _selected == _sim.CurrentSystem.Id;
         var path = s.Visited && !here ? g.Path(_sim.CurrentSystem.Id, _selected, onlyVisited: true) : null;
@@ -417,6 +431,18 @@ public partial class GalaxyMap : CanvasLayer
                 if (s.HasNest && ShipArt.Icon("ui_danger") is { } nestIcon)
                     _canvas.DrawTextureRect(nestIcon, new Rect2(p + new Vector2(10, -30), new Vector2(20, 20)), false,
                         s.NestDestroyed ? new Color(1, 1, 1, 0.3f) : Colors.White);
+                if (s.Visited)
+                {
+                    // keşif yıldızları (görev 238): gezildi, gezegenler tarandı, bekleyen keşif kalmadı
+                    int stars = Journal.Stars(_sim, s);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        var c0 = p + new Vector2(-12 + k * 12, 50);
+                        var pts = new Vector2[10];
+                        for (int q = 0; q < 10; q++) pts[q] = c0 + Vector2.FromAngle(-Mathf.Pi / 2 + q * Mathf.Pi / 5) * (q % 2 == 0 ? 5f : 2.2f);
+                        _canvas.DrawColoredPolygon(pts, k < stars ? new Color(1f, 0.85f, 0.35f) : new Color(1f, 1f, 1f, 0.15f));
+                    }
+                }
                 DrawText(font, p + new Vector2(0, 34), s.Name, hover || sel ? 20 : 17, hover || sel ? new Color(1, 1, 0.9f) : new Color(0.95f, 0.9f, 0.8f, 0.85f));
 
                 if (_mode == Mode.Economy)

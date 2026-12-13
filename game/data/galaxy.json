@@ -481,7 +481,8 @@
         "repair_beam",
         "engine_large",
         "reactor_large",
-        "scanner_long"
+        "scanner_long",
+        "ecm_suite"
       ],
       "extraMarket": [
         {

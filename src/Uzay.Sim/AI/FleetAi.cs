@@ -6,7 +6,7 @@ using Uzay.Sim.World;
 namespace Uzay.Sim.AI;
 
 /// <summary>Filo görevi (karar 323: kaz, eşlik, saldır; 6. tur: istasyonu koru, ticaret rotası, keşif).</summary>
-public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout, Move, GateRetreat, Salvage }
+public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout, Move, GateRetreat, Salvage, Protect }
 
 /// <summary>Risk politikası: temkinli yalnız yakına gelen düşmana karşılık verir, cesur arar.</summary>
 public enum FleetRisk { Cautious, Bold }
@@ -85,6 +85,7 @@ public static class FleetAi
         if (ship.Order == FleetOrder.Trade) { TradeStep(ship, sim); return; }
         if (ship.Order == FleetOrder.Salvage) { SalvageStep(ship, sim); return; }
         if (ship.Order == FleetOrder.Guard) { GuardStep(ship, sim); return; }
+        if (ship.Order == FleetOrder.Protect) { World.Protect.Think(ship, sim); return; }
 
         float engage = ship.Risk == FleetRisk.Bold ? BoldRange : CautiousRange;
         if (ship.Order == FleetOrder.Attack) engage = AttackRange;
@@ -117,7 +118,7 @@ public static class FleetAi
     }
 
     /// <summary>
-    /// Diziliş (görev 100): 0 kama (arkada V), 1 sıra (arkada yan yana tek çizgi), 2 halka (oyuncunun çevresinde).
+    /// Diziliş (görev 100): 0 kama (arkada V), 1 sıra (arkada yan yana tek çizgi), 2 halka (oyuncunun çevresinde), 3 kol, 4 yayılma.
     /// </summary>
     public static Vector2 FormationSpot(Simulation sim, Ship player, int slot)
     {
@@ -138,6 +139,18 @@ public static class FleetAi
                 int n = Math.Max(1, Fleet.Count(sim));
                 float a = MathF.Tau * slot / Math.Max(n, 3) + MathF.Atan2(back.Y, back.X);
                 return player.Position + new Vector2(MathF.Cos(a), MathF.Sin(a)) * (baseD + 4f + unit * n / 8f);
+            }
+            case 3:
+            {
+                // kol (görev 227): arka arkaya tek sıra, dar geçit ve kapı için
+                return player.Position + back * (baseD + slot * unit * 1.2f);
+            }
+            case 4:
+            {
+                // yayılma (görev 227): geniş ızgara, patlama hasarı azalır
+                int row = slot / 4, col = slot % 4;
+                float off = (col - 1.5f) * unit * 2.6f;
+                return player.Position + back * (baseD + row * unit * 2.4f) + side * off;
             }
             default:
             {
@@ -350,7 +363,7 @@ public static class FleetAi
         return d < 6f && ship.Velocity.Length() <= MathF.Max(arriveSpeed, 0.5f) + 0.5f;
     }
 
-    private static void FollowPoint(Ship ship, Vector2 spot, Vector2 baseVel)
+    internal static void FollowPoint(Ship ship, Vector2 spot, Vector2 baseVel)
     {
         var to = spot - ship.Position;
         float d = to.Length();

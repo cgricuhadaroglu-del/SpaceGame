@@ -6,7 +6,7 @@ using Uzay.Sim.Ships;
 namespace Uzay.Sim.World;
 
 /// <summary>Kayıttaki filo gemisi.</summary>
-public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1, float SellAt = 1f, bool Hold = false, Uzay.Sim.Data.Blueprint? Blueprint = null, int Kills = 0, int Group = 0);
+public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, FleetRisk Risk, float RetreatAt, int Slot, Dictionary<string, float> Cargo, int Ammo = -1, float SellAt = 1f, bool Hold = false, Uzay.Sim.Data.Blueprint? Blueprint = null, int Kills = 0, int Group = 0, string Name = "", int Battles = 0);
 
 /// <summary>
 /// Otomatik filo (GDD MVP: kaptan gemisi + en çok 5 gemilik filo; karar 14, 21, 323, 345).
@@ -173,7 +173,7 @@ public static class Fleet
 
     public static List<FleetSave> Capture(Simulation sim) =>
         Members(sim).Select(s => new FleetSave(s.Design.Blueprint.Id, s.HullHp, s.Order, s.Risk, s.RetreatAt, s.FleetSlot, new(s.Cargo), s.Ammo, s.SellAt, s.HoldAtStation,
-            sim.ShipyardDesigns.Any(d => d.Blueprint.Id == s.Design.Blueprint.Id) ? null : s.Design.Blueprint, s.Kills, s.Group)).ToList();
+            sim.ShipyardDesigns.Any(d => d.Blueprint.Id == s.Design.Blueprint.Id) ? null : s.Design.Blueprint, s.Kills, s.Group, s.CustomName, s.Battles)).ToList();
 
     public static void Restore(Simulation sim, IEnumerable<FleetSave> saved, Vector2 around, string style, Func<Uzay.Sim.Data.Blueprint, ShipDesign?>? build = null)
     {
@@ -189,8 +189,8 @@ public static class Fleet
             s.Order = f.Order; s.Risk = f.Risk; s.RetreatAt = f.RetreatAt; s.FleetSlot = f.Slot;
             foreach (var (g, v) in f.Cargo) s.AddCargo(g, v);
             if (f.Ammo >= 0) s.Ammo = Math.Min(f.Ammo, s.AmmoMax);
-            s.SellAt = f.SellAt; s.HoldAtStation = f.Hold; s.Kills = f.Kills; s.Group = f.Group;
-            if (s.Order is FleetOrder.Move or FleetOrder.GateRetreat or FleetOrder.Scout) s.Order = FleetOrder.Escort;
+            s.SellAt = f.SellAt; s.HoldAtStation = f.Hold; s.Kills = f.Kills; s.Group = f.Group; s.CustomName = f.Name ?? ""; s.Battles = f.Battles;
+            if (s.Order is FleetOrder.Move or FleetOrder.GateRetreat or FleetOrder.Scout or FleetOrder.Protect) s.Order = FleetOrder.Escort;
             if (f.Hold) s.FleetState = FleetState.Retreating;
         }
         Regroup(sim, around, 0);

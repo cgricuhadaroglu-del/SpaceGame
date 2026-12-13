@@ -41,6 +41,9 @@ public sealed record YardOrder(string Station, int System, string Design, float 
 /// <summary>Kayıp koloni gemisi (görev 216).</summary>
 public sealed record Castaway(int System, float X, float Y, bool Done);
 
+/// <summary>Gezgin tüccar (görev 239).</summary>
+public sealed record Merchant(int System, float X, float Y, string Part, int Sold);
+
 /// <summary>Korsan akın filosu (görev 132-133).</summary>
 public sealed record BandInfo(int Id, int Size, int LeaderId, bool Broken);
 
@@ -161,4 +164,20 @@ public sealed class MechState
     [JsonIgnore] public float SignalProgress { get; set; }
 
     public MechState Clone() => System.Text.Json.JsonSerializer.Deserialize<MechState>(System.Text.Json.JsonSerializer.Serialize(this))!;
+
+    // 11. tur (görev 227-251)
+    public List<int> GroupPriority { get; set; } = new();
+    public int Probes { get; set; }
+    public Merchant? Merchant { get; set; }
+    public bool AutoRetreat { get; set; } = true;
+    public bool AutoResupply { get; set; } = true;
+    public List<int> Reinforced { get; set; } = new();
+    public List<string> Journal { get; set; } = new();
+    public int? PendingWormhole { get; set; }
+    [JsonIgnore] public bool AutoRetreatDone { get; set; }
+    [JsonIgnore] public float Tick11 { get; set; }
+    [JsonIgnore] public string? LastProbe { get; set; }
+    [JsonIgnore] public bool LastAutoRetreat { get; set; }
+    [JsonIgnore] public int LastReinforce { get; set; }
+    [JsonIgnore] public string? LastWormhole { get; set; }
 }

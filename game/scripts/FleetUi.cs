@@ -11,11 +11,15 @@ namespace Uzay.Game;
 /// <summary>Filo satırları (karar 319 MVP: liste + basit toplu işlem). İstasyonun Tersane sekmesi ve G paneli ortak kullanır.</summary>
 public static class FleetUi
 {
-    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT", "FLEET_ORDER_MOVE", "FLEET_ORDER_GATE", "FLEET_ORDER_SALVAGE" };
+    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT", "FLEET_ORDER_MOVE", "FLEET_ORDER_GATE", "FLEET_ORDER_SALVAGE", "FLEET_ORDER_PROTECT" };
     public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
     public static readonly float[] SellSteps = { 1f, 0.75f, 0.5f };
 
-    public static string Name(Ship s) => TranslationServer.Translate(s.Design.Blueprint.NameKey) + " #" + (s.FleetSlot + 1);
+    public static string Name(Ship s) => s.CustomName is { Length: > 0 } cn ? cn : TranslationServer.Translate(s.Design.Blueprint.NameKey) + " #" + (s.FleetSlot + 1);
+
+    /// <summary>Kamerayı gemiye/gruba odakla (görev 248, 269); Main bağlar.</summary>
+    public static Action<Ship>? FocusShip;
+    public static Action<int>? FocusGroup;
 
     /// <summary>Filo listesini kutuya doldurur. sell != null ise satış düğmesi de çıkar.</summary>
     /// <summary>Liste sıralaması (görev 203): 0 sıra no, 1 boyut, 2 gövde canı, 3 grup.</summary>
@@ -36,6 +40,11 @@ public static class FleetUi
         box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome, Fleet.Used(sim)), 15, 0.7f));
         TaskGroupRows(box, sim, changed);
         if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
+        // maliyet dökümü (görev 242)
+        float value = members.Sum(x => Fleet.Price(x.Design));
+        var dear = members.OrderByDescending(x => Upkeep.PerShip(x.Design)).First();
+        var bySize = string.Join(" ", Enumerable.Range(0, 5).Select(c => (c, n: members.Count(x => x.Design.Hull.SizeClass == c))).Where(t => t.n > 0).Select(t => $"{new[] { "S", "M", "L", "XL", "XXL" }[t.c]}×{t.n}"));
+        box.AddChild(Label(string.Format(T("FLEET_COSTS"), value, Upkeep.Daily(sim), Name(dear), Upkeep.PerShip(dear.Design), bySize), 13, 0.8f));
 
         // toplu emir
         var all = new HBoxContainer();
@@ -62,7 +71,7 @@ public static class FleetUi
         box.AddChild(all);
         // 6. tur: diziliş ve odak ateşi
         var tac = new HBoxContainer();
-        tac.AddChild(Tip(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % 3; changed(); }), "FLEET_FORMATION_TIP"));
+        tac.AddChild(Tip(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % FormationBonus.Count; changed(); }), "FLEET_FORMATION_TIP"));
         tac.AddChild(Tip(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }), "FLEET_FOCUS_TIP"));
         var autoGroups = Btn(T("FLEET_AUTO_GROUPS"), () => { Groups.AutoByRole(sim); changed(); });
         autoGroups.TooltipText = T("FLEET_AUTO_GROUPS_TIP");
@@ -70,6 +79,8 @@ public static class FleetUi
         tac.AddChild(Tip(Btn(string.Format(T("FLEET_SORT"), T(SortKeys[SortMode])), () => { SortMode = (SortMode + 1) % SortKeys.Length; changed(); }), "FLEET_SORT_TIP"));
         if (members.Any(s => s.Design.Parts.Any(p => p.Def.Category == Uzay.Sim.Data.PartCategory.Hangar)))
             tac.AddChild(Tip(Btn(T(sim.Mech.DronesRecalled ? "FLEET_DRONES_RECALLED" : "FLEET_DRONES_OUT"), () => { GroupTools.ToggleDrones(sim); changed(); }), "FLEET_DRONES_TIP"));
+        tac.AddChild(Tip(Btn(T(sim.Mech.AutoRetreat ? "FLEET_AUTORETREAT_ON" : "FLEET_AUTORETREAT_OFF"), () => { sim.Mech.AutoRetreat = !sim.Mech.AutoRetreat; changed(); }), "FLEET_AUTORETREAT_TIP"));
+        tac.AddChild(Tip(Btn(T(sim.Mech.AutoResupply ? "FLEET_AUTOAMMO_ON" : "FLEET_AUTOAMMO_OFF"), () => { sim.Mech.AutoResupply = !sim.Mech.AutoResupply; changed(); }), "FLEET_AUTOAMMO_TIP"));
         if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });
         box.AddChild(tac);
 
@@ -80,8 +91,14 @@ public static class FleetUi
             string state = s.HoldAtStation ? T("FLEET_STATE_HOLD")
                 : s.FleetState == FleetState.Retreating ? T("FLEET_STATE_RETREAT")
                 : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
+            var ship0 = s;
+            var focus = new Button { Text = "◎", TooltipText = T("FLEET_FOCUS_SHIP_TIP"), FocusMode = Control.FocusModeEnum.None };
+            focus.Pressed += () => FocusShip?.Invoke(ship0);
+            row.AddChild(focus);
             row.AddChild(new Label
             {
+                TooltipText = string.Format(T("FLEET_SHIP_HISTORY"), s.Battles, s.Kills, T(s.Design.Blueprint.NameKey)),
+                MouseFilter = Control.MouseFilterEnum.Pass,
                 Text = $"{Name(s)}{(s.Kills > 0 ? $" ({T(Veterans.RankKeys[Veterans.Rank(s.Kills)])}, {s.Kills})" : "")}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
@@ -96,6 +113,16 @@ public static class FleetUi
             auto.Disabled = scout.Disabled;
             auto.TooltipText = ScoutReason(sim, s) ?? T("FLEET_AUTO_SCOUT_TIP");
             row.AddChild(auto);
+            // koru (görev 228): başka bir filo gemisinin yanında kal
+            if (s.MaxWeaponRange > 0 && members.Count > 1)
+            {
+                var pm = new MenuButton { Text = s.Order == FleetOrder.Protect && sim.FindShip(s.OrderTarget) is { } ward ? string.Format(T("FLEET_PROTECTING"), Name(ward)) : T("FLEET_PROTECT"), Flat = false, TooltipText = T("FLEET_PROTECT_TIP") };
+                var wards = members.Where(x => x != s).OrderByDescending(x => x.Design.Hull.SizeClass).Take(12).ToList();
+                for (int k = 0; k < wards.Count; k++) pm.GetPopup().AddItem(Name(wards[k]), k);
+                pm.GetPopup().IdPressed += id => { Protect.Set(sim, ship0, wards[(int)id]); changed(); };
+                row.AddChild(pm);
+            }
+            row.AddChild(Tip(Btn(T("FLEET_RENAME"), () => Rename(box, ship0, changed)), "FLEET_RENAME_TIP"));
             if (sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null)
                 row.AddChild(Tip(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }), "FLEET_FLAGSHIP_TIP"));
             row.AddChild(Tip(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
@@ -149,6 +176,9 @@ public static class FleetUi
             var rt = Btn(string.Format(T("FLEET_GROUP_RETREAT"), ra <= 0 ? T("FLEET_RETREAT_OFF") : $"%{ra * 100:0}"), () => { GroupTools.CycleRetreat(sim, gg); changed(); });
             rt.TooltipText = T("FLEET_RETREAT_TIP");
             row.AddChild(rt);
+            // hedef önceliği (görev 229) ve kamera odağı (görev 248)
+            row.AddChild(Tip(Btn(string.Format(T("FLEET_PRIORITY"), T(TargetPriority.Keys[TargetPriority.Of(sim, g)])), () => { TargetPriority.Cycle(sim, gg); changed(); }), "FLEET_PRIORITY_TIP"));
+            row.AddChild(Tip(Btn("◎", () => FocusGroup?.Invoke(gg)), "FLEET_FOCUS_GROUP_TIP"));
             foreach (var mission in TaskGroups.Missions)
             {
                 var b = Btn(string.Format(T("FLEET_SEND_GROUP"), T("MISSION_" + mission.ToUpperInvariant()), dest is int d ? sim.Galaxy[d].Name : "—"),
@@ -207,6 +237,21 @@ public static class FleetUi
         var l = new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, alpha) };
         l.AddThemeFontSizeOverride("font_size", size);
         return l;
+    }
+
+    /// <summary>Gemiye ad ver (görev 243): küçük pencere, Enter ile kaydeder, boş bırakılırsa tasarım adına döner.</summary>
+    private static void Rename(Control anchor, Ship s, Action changed)
+    {
+        var dlg = new AcceptDialog { Title = T("FLEET_RENAME_TITLE"), OkButtonText = T("FLEET_RENAME_OK"), Exclusive = true };
+        var edit = new LineEdit { Text = s.CustomName, PlaceholderText = TranslationServer.Translate(s.Design.Blueprint.NameKey), MaxLength = 28, CustomMinimumSize = new Vector2(280, 0) };
+        dlg.AddChild(edit);
+        void Save() { s.CustomName = edit.Text.Trim(); changed(); }
+        dlg.Confirmed += Save;
+        edit.TextSubmitted += _ => { Save(); dlg.Hide(); };
+        dlg.VisibilityChanged += () => { if (!dlg.Visible) dlg.QueueFree(); };
+        anchor.GetTree().Root.AddChild(dlg);
+        dlg.PopupCentered();
+        edit.GrabFocus();
     }
 
     /// <summary>Düğmeye açıklama ipucu (görev 186).</summary>

@@ -26,9 +26,10 @@ public static class Gunnery
     public static float EvadeChance(Ship s, int weaponSize)
     {
         float baseC = TargetSize(s) switch { 0 => 0.3f, 1 => 0.12f, _ => 0f };
-        if (baseC <= 0) return 0;
+        float extra = Ecm.Evade(s) + (s.InColumn ? 0.08f : 0f); // ECM ve kol dizilişi (görev 227, 234) her boyutta
+        if (baseC <= 0) return extra;
         float speed = Math.Clamp(s.Velocity.Length() / 40f, 0f, 1f);
-        return MathF.Min(0.5f, speed * baseC + (weaponSize > TargetSize(s) ? 0.1f * speed : 0f));
+        return MathF.Min(0.6f, speed * baseC + (weaponSize > TargetSize(s) ? 0.1f * speed : 0f) + extra);
     }
 
     public static bool Evades(Simulation sim, Ship s, Projectile p) =>
@@ -286,7 +287,8 @@ public static class Anomalies
         if (rng.NextDouble() >= Chance) return;
         float ang = (float)(rng.NextDouble() * MathF.Tau), r = 160 + (float)rng.NextDouble() * 220;
         var pos = sys.StarPosition + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * r;
-        sim.Mech.Anomalies.Add(new Anomaly(sys.Id, pos.X, pos.Y, Kinds[rng.Next(Kinds.Length)], Life, false));
+        string kind = Wormholes.Maybe(Kinds[rng.Next(Kinds.Length)], new Random(unchecked(sim.Galaxy.Seed * 59 + sys.Id * 211 + sim.Day)));
+        sim.Mech.Anomalies.Add(new Anomaly(sys.Id, pos.X, pos.Y, kind, Life, false));
     }
 
     public static IEnumerable<Anomaly> Here(Simulation sim) => sim.Mech.Anomalies.Where(a => a.System == sim.CurrentSystem.Id);
@@ -311,7 +313,7 @@ public static class Anomalies
                 var to = c - s.Position;
                 float d = to.Length();
                 if (d > Radius || d < 0.5f) continue;
-                if (a.Kind == "gravity") s.Velocity += to / d * 5f * (1 - d / Radius) * dt;
+                if (a.Kind is "gravity" or "wormhole") s.Velocity += to / d * 5f * (1 - d / Radius) * dt;
                 else if (a.Kind == "ion_storm") s.ShieldRegenTimer = MathF.Max(s.ShieldRegenTimer, 0.5f);
             }
         }
@@ -335,6 +337,13 @@ public static class Anomalies
         switch (a.Kind)
         {
             case "gravity": sim.Mech.ResearchBonus += 6; detail = "6"; break;
+            case "wormhole": // solucan deliği (görev 240): bir sonraki adımda uzak gezilmemiş sisteme fırlatır
+            {
+                int t = Wormholes.PickTarget(sim, unchecked(sim.Galaxy.Seed * 17 + a.System * 5 + sim.Day));
+                if (t >= 0) { sim.Mech.PendingWormhole = t; detail = sim.Galaxy[t].Name; }
+                else { sim.Mech.ResearchBonus += 6; detail = "6"; }
+                break;
+            }
             case "ion_storm": sim.Credits += MathF.Round(300 * sim.Difficulty.Income); detail = MathF.Round(300 * sim.Difficulty.Income).ToString(); break;
             default:
                 sim.Mech.ResearchBonus += 4;
@@ -537,6 +546,7 @@ public static class Round8
             Anomalies.OnEnter(sim);
             Round9.OnEnter(sim);
             Exploration10.OnEnter(sim, prev);
+            Round11.OnEnter(sim);
         }
         if (sim.Mech.OutpostDay != sim.Day)
         {

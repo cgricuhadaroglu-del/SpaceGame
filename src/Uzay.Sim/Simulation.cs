@@ -329,6 +329,14 @@ public sealed class Simulation
         return path.Count - 1;
     }
 
+    /// <summary>Solucan deliği (görev 240): kapısız, zamansız geçiş; filo da gelir.</summary>
+    public void WarpTo(int target)
+    {
+        if (target < 0 || target == CurrentSystem.Id) return;
+        EnterSystem(target, -1);
+        World.Career.Add(this, "jumps");
+    }
+
     private void EnterSystem(int target, int fromSystem)
     {
         var player = PlayerShip;
@@ -564,6 +572,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Patrol) FleetAi.PatrolThink(s, this);
             else if (s.Ai == AiKind.Drone) World.Systems8.DroneThink(s, this);
         World.Stances.Apply(this); // alt filo duruşu (görev 169)
+        World.TargetPriority.Apply(this); // grup hedef önceliği (görev 229)
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
             if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva ve kule sabit
@@ -659,6 +668,7 @@ public sealed class Simulation
         World.Round8.Step(this, dt);
         World.Round9.Step(this, dt);
         World.Round10.Step(this, dt);
+        World.Round11.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);

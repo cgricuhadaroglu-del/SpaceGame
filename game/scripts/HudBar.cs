@@ -27,7 +27,8 @@ public partial class HudBar : PanelContainer
         AddChild(row);
         foreach (var k in Keys)
         {
-            var item = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+            // üzerine gelince ne olduğunu söyleyen ipucu (görev 246)
+            var item = new HBoxContainer { MouseFilter = MouseFilterEnum.Stop, TooltipText = Tr("TOPBAR_TIP_" + k.ToUpperInvariant()) };
             item.AddThemeConstantOverride("separation", 6);
             if (ShipArt.Icon("ui_" + k) is { } tex)
                 item.AddChild(new TextureRect

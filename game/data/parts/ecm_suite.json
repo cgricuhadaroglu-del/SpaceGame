@@ -1,0 +1,13 @@
+{
+  "id": "ecm_suite",
+  "category": "scanner",
+  "width": 1,
+  "height": 1,
+  "mass": 2,
+  "hp": 14,
+  "powerDraw": 4,
+  "price": 900,
+  "tags": [
+    "ecm"
+  ]
+}

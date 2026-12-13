@@ -395,6 +395,9 @@ public static class Overdrive
 public static class FormationBonus
 {
     public const float Slack = 25f;
+    /// <summary>Yayılma dizilişinde yerindeki gemi patlama/sıçrama hasarının %60'ını alır (görev 227).</summary>
+    public const float SpreadSplash = 0.6f;
+    public const int Count = 5;
 
     public static bool InPlace(Simulation sim, Ship s, Ship player) =>
         s.Order == FleetOrder.Escort && s.FleetState == FleetState.Working && s.CurrentTargetId is null
@@ -409,10 +412,13 @@ public static class FormationBonus
         {
             s.DamageBonus *= Veterans.Factor(s.Kills);
             s.ShieldBonus *= Veterans.Factor(s.Kills);
+            s.SplashTaken = 1f; s.InColumn = false;
             if (!InPlace(sim, s, p)) continue;
             n++;
             if (sim.Mech.Formation == 0) s.DamageBonus *= 1.1f;
             else if (sim.Mech.Formation == 1) s.ShieldBonus *= 1.25f;
+            else if (sim.Mech.Formation == 4) s.SplashTaken = SpreadSplash;
+            else if (sim.Mech.Formation == 3) s.InColumn = true;
         }
         sim.Mech.InFormation = n;
         if (sim.Mech.Formation == 2) p.ShieldBonus *= 1f + MathF.Min(0.3f, 0.06f * n);

@@ -179,7 +179,7 @@ public static class Criticals
                 float d = Vector2.Distance(o.Position, at) - o.Design.Radius;
                 if (d > radius) continue;
                 float k = 1f - Math.Clamp(d / radius, 0f, 1f) * 0.7f;
-                CombatModel.ApplyHit(sim, o, o.Position, -1, dmg * k * sim.Combat.DamageScale, DamageType.Explosive, "reactor_blast");
+                CombatModel.ApplyHit(sim, o, o.Position, -1, dmg * k * o.SplashTaken * sim.Combat.DamageScale, DamageType.Explosive, "reactor_blast");
             }
         }
         finally { _depth--; }
