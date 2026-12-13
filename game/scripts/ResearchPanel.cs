@@ -27,6 +27,7 @@ public partial class ResearchPanel : CanvasLayer
     private Simulation? _sim;
     private GameCatalog? _cat;
     private double _t;
+    private bool _web;
 
     public bool IsOpen => _panel.Visible;
 
@@ -45,6 +46,12 @@ public partial class ResearchPanel : CanvasLayer
         var top = new HBoxContainer();
         v.AddChild(top);
         top.AddChild(Paper.Title(Tr("RESEARCH_TITLE"), 22));
+        // sekmeler: mühendislik (parça/gövde) ve doktrin ağı (rol uzmanlığı)
+        var tabTech = Paper.Button(Tr("TW_TAB_ENGINEERING"), () => { _web = false; Refresh(); }, false);
+        var tabWeb = Paper.Button(Tr("TW_TAB_DOCTRINE"), () => { _web = true; Refresh(); }, false);
+        tabWeb.TooltipText = Tr("TW_INTRO");
+        top.AddChild(tabTech);
+        top.AddChild(tabWeb);
         top.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
         _search = new LineEdit { PlaceholderText = Tr("RESEARCH_SEARCH"), ClearButtonEnabled = true, CustomMinimumSize = new Vector2(260, 0) };
         _search.TextChanged += _ => Refresh();
@@ -117,6 +124,7 @@ public partial class ResearchPanel : CanvasLayer
             _cols.AddChild(row);
         }
 
+        if (_web) { BuildWeb(sim); return; }
         for (int e = 1; e <= Research.MaxEra; e++)
         {
             var col = new VBoxContainer { CustomMinimumSize = new Vector2(290, 0), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -197,8 +205,18 @@ public partial class ResearchPanel : CanvasLayer
             float cost = ResearchQueue.Cost(sim, t);
             if (sim.Mech.Eureka.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_EUREKA"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
             if (sim.Mech.Reversed.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_REVERSED"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
-            var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), cost), Disabled = !eraOpen || Research.Points(sim) < cost };
-            b.TooltipText = !eraOpen ? Tr("RESEARCH_WHY_ERA") : Research.Points(sim) < cost ? string.Format(Tr("RESEARCH_WHY_POINTS"), cost - Research.Points(sim)) : "";
+            string miss = Research.Missing(sim, t);
+            if (t.Gear != "")
+            {
+                var gl = new Label { Text = string.Format(Tr("RESEARCH_ROLE_LOCK"), StoryText.GearName(t.Gear)) + (miss == "" ? " ✓" : ""), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+                gl.AddThemeFontSizeOverride("font_size", 12);
+                gl.AddThemeColorOverride("font_color", miss == "" ? new Color(0.2f, 0.5f, 0.2f) : new Color(0.6f, 0.25f, 0.1f));
+                v.AddChild(gl);
+            }
+            var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), cost), Disabled = !eraOpen || miss != "" || Research.Points(sim) < cost };
+            b.TooltipText = !eraOpen ? Tr("RESEARCH_WHY_ERA") : miss.StartsWith("gear:") ? string.Format(Tr("RESEARCH_WHY_GEAR"), StoryText.GearName(t.Gear))
+                : miss.StartsWith("rep:") ? string.Format(Tr("RESEARCH_WHY_REP"), Tr("FACTION_" + t.Rep.Split(':')[0].ToUpperInvariant()), t.Rep.Split(':')[^1])
+                : Research.Points(sim) < cost ? string.Format(Tr("RESEARCH_WHY_POINTS"), cost - Research.Points(sim)) : "";
             string id = t.Id;
             var btns = new HBoxContainer();
             int qi = sim.Mech.ResearchQueue.IndexOf(id);
@@ -228,6 +246,90 @@ public partial class ResearchPanel : CanvasLayer
             v.AddChild(b);
             v.AddChild(btns);
         }
+        return panel;
+    }
+
+    /// <summary>Doktrin ağı: satır = dal (rol), sütun = kademe; düğüm kartı etki, bedel ve kapalılık nedeniyle.</summary>
+    private void BuildWeb(Simulation sim)
+    {
+        _head.Text = string.Format(Tr("RESEARCH_TREE_HEAD"), Research.Points(sim), Research.Era(sim), 0) + "\n" + Tr("TW_INTRO");
+        var roles = Fleet.Members(sim).Select(m => TechWeb.RoleOf(m.Design)).Append(sim.PlayerShip is { } pp ? TechWeb.RoleOf(pp.Design) : "")
+            .Where(r => r != "").GroupBy(r => r).Select(g => $"{Tr("TW_ROLE_" + g.Key.ToUpperInvariant())} ×{g.Count()}");
+        _head.Text += "\n" + string.Format(Tr("TW_YOUR_FLEET"), string.Join(", ", roles));
+        var grid = new GridContainer { Columns = 6 };
+        grid.AddThemeConstantOverride("h_separation", 6);
+        grid.AddThemeConstantOverride("v_separation", 6);
+        _cols.AddChild(grid);
+        foreach (var br in TechWeb.Branches)
+        {
+            var bl = new Label { Text = Tr("TW_BRANCH_" + br.ToUpperInvariant()), TooltipText = Tr("TW_BRANCH_" + br.ToUpperInvariant() + "_TEXT"),
+                CustomMinimumSize = new Vector2(150, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = Control.MouseFilterEnum.Pass };
+            bl.AddThemeFontSizeOverride("font_size", 15);
+            bl.AddThemeColorOverride("font_color", Paper.Ink);
+            grid.AddChild(bl);
+            for (int tier = 1; tier <= 5; tier++)
+            {
+                var cell = new VBoxContainer { CustomMinimumSize = new Vector2(230, 0) };
+                foreach (var n in TechWeb.Nodes.Where(x => x.Branch == br && x.Tier == tier)) cell.AddChild(WebCard(sim, n));
+                grid.AddChild(cell);
+            }
+        }
+    }
+
+    private Control WebCard(Simulation sim, WebNode n)
+    {
+        string block = TechWeb.Block(sim, n);
+        bool has = block == "owned";
+        var panel = new PanelContainer();
+        var sb = new StyleBoxFlat
+        {
+            BgColor = has ? new Color(0.85f, 0.95f, 0.8f, 0.9f) : block == "" ? new Color(1f, 0.98f, 0.92f, 0.9f) : new Color(0.8f, 0.78f, 0.74f, 0.6f),
+            BorderColor = TierColor(n.Tier).Darkened(0.2f),
+        };
+        sb.SetBorderWidthAll(2); sb.SetCornerRadiusAll(6); sb.SetContentMarginAll(5);
+        panel.AddThemeStyleboxOverride("panel", sb);
+        var v = new VBoxContainer();
+        panel.AddChild(v);
+        var name = new Label { Text = TierBadge(n.Tier) + "  " + Tr("TW_" + n.Id.ToUpperInvariant()) };
+        name.AddThemeFontSizeOverride("font_size", 14);
+        name.AddThemeColorOverride("font_color", Paper.Ink);
+        v.AddChild(name);
+        foreach (var (k, val) in n.Effects)
+        {
+            var el = new Label { Text = string.Format(Tr("TW_EFF_" + k.ToUpperInvariant()), val) };
+            el.AddThemeFontSizeOverride("font_size", 12);
+            el.AddThemeColorOverride("font_color", new Color(0.25f, 0.22f, 0.2f));
+            v.AddChild(el);
+        }
+        if (has) { v.AddChild(new Label { Text = Tr("TW_OWNED"), Modulate = new Color(0.2f, 0.5f, 0.2f) }); return panel; }
+        string why = block switch
+        {
+            "excl" => Tr("TW_BLOCK_EXCL"),
+            "prev" => Tr("TW_BLOCK_PREV"),
+            "cross" => string.Format(Tr("TW_BLOCK_CROSS"), Tr("TECH_" + n.Cross.ToUpperInvariant())),
+            "gear" => string.Format(Tr("TW_BLOCK_GEAR"), StoryText.GearName(n.Gear)),
+            "story" => Tr("TW_BLOCK_STORY"),
+            "era" => string.Format(Tr("TW_BLOCK_ERA"), n.Era),
+            _ => "",
+        };
+        if (why != "")
+        {
+            var wl = new Label { Text = why, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+            wl.AddThemeFontSizeOverride("font_size", 12);
+            wl.AddThemeColorOverride("font_color", new Color(0.6f, 0.25f, 0.1f));
+            v.AddChild(wl);
+        }
+        float cost = TechWeb.Cost(n);
+        var b = new Button { Text = string.Format(Tr("TW_LEARN"), cost), Disabled = block != "" || Research.Points(sim) < cost };
+        string id = n.Id;
+        b.Pressed += () =>
+        {
+            var r = TechWeb.Learn(sim, id);
+            _status.Text = r == TradeResult.Ok ? "" : Tr("TRADE_ERR_" + r.ToString().ToUpperInvariant());
+            AudioDirector.Ui(r == TradeResult.Ok ? "ui_confirm" : "ui_error");
+            Refresh();
+        };
+        v.AddChild(b);
         return panel;
     }
 

@@ -195,9 +195,11 @@ BASE = {1: 15, 2: 30, 3: 50, 4: 80, 5: 130}
 NODES = []
 
 
-def node(nid, branch, tier, en, tr, eff, excl="", cross=""):
+def node(nid, branch, tier, en, tr, eff, excl="", cross="", gear=""):
     S(f"TW_{nid.upper()}", en, tr)
-    NODES.append({"id": nid, "branch": branch, "tier": tier, "era": tier, "cost": BASE[tier], "effects": eff, "excl": excl, "cross": cross})
+    d = {"id": nid, "branch": branch, "tier": tier, "era": tier, "cost": BASE[tier], "effects": eff, "excl": excl, "cross": cross}
+    if gear: d["gear"] = gear  # rol eşyası: filoda bu etiketli parça olmadan açılmaz (araştırmacı/madenci/tüccar)
+    NODES.append(d)
 
 
 node("line1", "line", 1, "Heavy batteries", "Ağır bataryalar", {"dmg": 0.08})
@@ -236,17 +238,17 @@ node("sco1", "scout", 1, "Long ears", "Uzun kulak", {"ping": 0.25})
 node("sco2", "scout", 2, "Quick reading", "Hızlı okuma", {"read": 0.30, "scout_time": -0.10})
 node("sco3a", "scout", 3, "Trail hunter", "İz sürücü", {"scout_time": -0.25, "ping": 0.25}, excl="sco3")
 node("sco3b", "scout", 3, "Ghost running", "Hayalet seyir", {"thrust": 0.15, "evade": 0.08}, excl="sco3")
-node("sco4", "scout", 4, "Keeper tongues", "Kadim diller", {"read": 0.40, "lore_pts": 0.25})
+node("sco4", "scout", 4, "Keeper tongues", "Kadim diller", {"read": 0.40, "lore_pts": 0.25}, gear="archaeology")
 node("sco5a", "scout", 5, "Cartographer", "Haritacı", {"scout_time": -0.25, "ping": 0.50}, excl="sco5")
-node("sco5b", "scout", 5, "Keeper's eye", "Bekçi gözü", {"read": 0.50, "lore_pts": 0.25, "evade": 0.05}, excl="sco5")
+node("sco5b", "scout", 5, "Keeper's eye", "Bekçi gözü", {"read": 0.50, "lore_pts": 0.25, "evade": 0.05}, excl="sco5", gear="lab")
 
 node("ind1", "industry", 1, "Efficient lasers", "Verimli lazerler", {"mine": 0.15})
 node("ind2", "industry", 2, "Market sense", "Pazar bilgisi", {"sell": 0.04})
-node("ind3a", "industry", 3, "Deep cutting", "Derin kazı", {"mine": 0.30}, excl="ind3")
+node("ind3a", "industry", 3, "Deep cutting", "Derin kazı", {"mine": 0.30}, excl="ind3", gear="prospector")
 node("ind3b", "industry", 3, "Trader network", "Tüccar ağı", {"sell": 0.06, "upkeep": -0.05}, excl="ind3")
 node("ind4", "industry", 4, "Armored holds", "Zırhlı ambarlar", {"armor": 0.25, "shield": 0.10})
-node("ind5a", "industry", 5, "Planet eater", "Gezegen yiyen", {"mine": 0.50}, excl="ind5")
-node("ind5b", "industry", 5, "Trade dynasty", "Ticaret hanedanı", {"sell": 0.10}, excl="ind5")
+node("ind5a", "industry", 5, "Planet eater", "Gezegen yiyen", {"mine": 0.50}, excl="ind5", gear="drill_heavy")
+node("ind5b", "industry", 5, "Trade dynasty", "Ticaret hanedanı", {"sell": 0.10}, excl="ind5", gear="market")
 
 node("cmd1", "command", 1, "Chain of command", "Komuta zinciri", {"fleet": 1})
 node("cmd2", "command", 2, "Shared channel", "Ortak telsiz", {"dmg_all": 0.04})
@@ -267,6 +269,10 @@ for k, en, tr in [
     ("TW_BLOCK_CROSS", "Needs technology: {0}", "Teknoloji gerekir: {0}"),
     ("TW_BLOCK_ERA", "Needs era {0}", "{0}. çağ gerekir"),
     ("TW_BLOCK_STORY", "Opens with the main story", "Ana hikâyeyle açılır"),
+    ("TW_BLOCK_GEAR", "Needs a role item in your fleet: {0}", "Filoda rol eşyası gerekir: {0}"),
+    ("RESEARCH_WHY_GEAR", "Needs a role item in your fleet: {0}", "Filoda rol eşyası gerekir: {0}"),
+    ("RESEARCH_WHY_REP", "Needs standing {1} with {0}", "{0} ile {1} itibar gerekir"),
+    ("RESEARCH_ROLE_LOCK", "Role item: {0}", "Rol eşyası: {0}"),
     ("TW_YOUR_FLEET", "Your fleet: {0}", "Filon: {0}"),
     ("TW_EFF_DMG", "{0:+0%} damage", "{0:+0%} hasar"),
     ("TW_EFF_ARMOR", "{0:+0%} armor", "{0:+0%} zırh"),

@@ -3599,3 +3599,7 @@ MS_A_SHAD_7_TEXT,"As the shell wakes, the Shadow region's oldest hunger rises to
 ARC_ANC_SHADOW_TITLE,The Grey Shell,Gri Kabuk
 ARC_ANC_SHADOW_RUMOR,"In the quiet systems of the Shadow region, a voice offers a ship to anyone brave enough to answer.","Gölge bölgesinin sessiz sistemlerinde bir ses, cevap verecek kadar cesur olan herkese bir gemi teklif ediyor."
 QUESTS_ANCIENT,◈ {0}: {1} → {2},◈ {0}: {1} → {2}
+TW_BLOCK_GEAR,Needs a role item in your fleet: {0},Filoda rol eşyası gerekir: {0}
+RESEARCH_WHY_GEAR,Needs a role item in your fleet: {0},Filoda rol eşyası gerekir: {0}
+RESEARCH_WHY_REP,Needs standing {1} with {0},{0} ile {1} itibar gerekir
+RESEARCH_ROLE_LOCK,Role item: {0},Rol eşyası: {0}

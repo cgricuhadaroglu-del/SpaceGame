@@ -417,7 +417,8 @@
     "lore_pts": 0.25
    },
    "excl": "",
-   "cross": ""
+   "cross": "",
+   "gear": "archaeology"
   },
   {
    "id": "sco5a",
@@ -444,7 +445,8 @@
     "evade": 0.05
    },
    "excl": "sco5",
-   "cross": ""
+   "cross": "",
+   "gear": "lab"
   },
   {
    "id": "ind1",
@@ -480,7 +482,8 @@
     "mine": 0.3
    },
    "excl": "ind3",
-   "cross": ""
+   "cross": "",
+   "gear": "prospector"
   },
   {
    "id": "ind3b",
@@ -518,7 +521,8 @@
     "mine": 0.5
    },
    "excl": "ind5",
-   "cross": ""
+   "cross": "",
+   "gear": "drill_heavy"
   },
   {
    "id": "ind5b",
@@ -530,7 +534,8 @@
     "sell": 0.1
    },
    "excl": "ind5",
-   "cross": ""
+   "cross": "",
+   "gear": "market"
   },
   {
    "id": "cmd1",
