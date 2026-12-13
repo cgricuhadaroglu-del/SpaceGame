@@ -8,6 +8,9 @@ namespace Uzay.Sim.World;
 /// <summary>Kamp yeri: sistemde sabit duran ya da dolaşan korsan grubu (görev 727).</summary>
 public sealed record CampSite(int Index, Vector2 Pos, int Size, bool Roaming, bool Boss);
 
+/// <summary>Kamp selamı: lider adı, istenen haraç, gemi sayısı.</summary>
+public sealed record CampHail(int Index, string Leader, float Toll, int Ships);
+
 /// <summary>
 /// Düşman bölgeleri (tur 31, kullanıcı 18:59Z: "galakside düşman çok az; bölgelerine gidince savaşalım").
 /// Her sistemin tohumdan türeyen kampları vardır: sabit kamp yerinde bekler, oyuncu 120 birime girince saldırır;
@@ -18,7 +21,7 @@ public static class Camps
 {
     public const int RespawnDays = 10;
     public const float GateClear = 150f, StationClear = 130f;
-    public const float BountyPerShip = 90f;
+    public const float BountyPerShip = 45f;
 
     /// <summary>Bölge düzeyi 0-6: tehlike + başlangıçtan her 3 atlama için 1.</summary>
     public static int Level(Simulation sim, StarSystem sys)
@@ -30,27 +33,28 @@ public static class Camps
     public static List<CampSite> Sites(Simulation sim, StarSystem sys)
     {
         var list = new List<CampSite>();
-        if (sys.Id == sim.Galaxy.StartSystem) return list;
         var rng = new Random(unchecked(sim.Galaxy.Seed * 733 + sys.Id * 911));
-        bool soft = SoftStart.Protected(sim, sys.Id);
+        bool start = sys.Id == sim.Galaxy.StartSystem;
+        bool soft = start || SoftStart.Protected(sim, sys.Id);
         bool pirate = sim.Galaxy.Faction(sys.Owner).Kind == FactionKind.Pirate;
         int level = Level(sim, sys), era = Research.Era(sim);
-        int count = sys.Danger switch { 0 => rng.NextDouble() < 0.6 ? 1 : 0, 1 => 1 + rng.Next(2), 2 => 2 + rng.Next(2), _ => 3 + rng.Next(2) };
+        // oynama notu 13.12 19:27Z: "her yere atladım, hiç düşman bulamadım" → her sistemde en az bir kamp, başlangıçta bile
+        int count = sys.Danger switch { 0 => 1 + (rng.NextDouble() < 0.35 ? 1 : 0), 1 => 2 + rng.Next(2), 2 => 2 + rng.Next(3), _ => 3 + rng.Next(2) };
         if (pirate) count++;
-        if (soft) count = Math.Min(count, 1);
+        if (soft) count = Math.Min(count, start ? 1 : 2);
         for (int i = 0; i < count; i++)
         {
             Vector2 pos = default;
             for (int t = 0; t < 16; t++)
             {
-                float a = (float)(rng.NextDouble() * MathF.Tau), r = 110f + (float)rng.NextDouble() * 330f;
+                float a = (float)(rng.NextDouble() * MathF.Tau), r = (start ? 300f : 110f) + (float)rng.NextDouble() * (start ? 140f : 330f);
                 pos = sys.StarPosition + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r;
                 if (sys.Gates.All(g => Vector2.Distance(g.Position, pos) > GateClear)
                     && sys.Stations.All(s => Vector2.Distance(s.Position, pos) > StationClear)
                     && list.All(c => Vector2.Distance(c.Pos, pos) > 140f)) break;
             }
             int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0);
-            if (soft) size = 2;
+            if (soft) size = start ? 2 : 2 + i;
             size = Math.Min(size, 14);
             bool roaming = !soft && i == count - 1 && count >= 2;
             list.Add(new CampSite(i, pos, size, roaming, !soft && size >= 7));
@@ -59,6 +63,63 @@ public static class Camps
     }
 
     private static string Key(int sys, int idx) => $"{sys}:{idx}";
+
+    // ---- kimlik ve selam (kullanıcı 19:32Z: sayı değil, içine çekme): her kampın bir lideri ve yaklaşınca bir seçimi var
+    public static readonly string[] LeaderA = { "Var", "Dru", "Kes", "Mor", "Zan", "Hal", "Tor", "Ras", "Yel", "Bur", "Sar", "Kor", "Vey", "Naz", "Ulg" };
+    public static readonly string[] LeaderB = { "ga", "sk", "ek", "an", "uk", "dar", "im", "ol", "us", "ak", "en", "ya" };
+    public const float HailRange = 185f, TollPerShip = 45f, DareBonus = 1.5f;
+    public const int TruceDays = 3;
+
+    public static string Leader(Simulation sim, StarSystem sys, int idx)
+    {
+        uint h = unchecked((uint)(sim.Galaxy.Seed * 4099 + sys.Id * 257 + idx * 61));
+        h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+        return LeaderA[h % (uint)LeaderA.Length] + LeaderB[(h / 17) % (uint)LeaderB.Length];
+    }
+
+    public static float Toll(Simulation sim, StarSystem sys, CampSite c) => MathF.Round(TollPerShip * (c.Size + (c.Boss ? 2 : 0)) * (1f + Level(sim, sys) * 0.3f));
+
+    public static bool Truce(Simulation sim, StarSystem sys, int idx) => sim.Mech.CampTruce.TryGetValue(Key(sys.Id, idx), out int until) && sim.Day < until;
+
+    /// <summary>Sabit kampa ilk yaklaşmada selam açılır (ziyaret başına bir kez).</summary>
+    private static void StepHail(Simulation sim)
+    {
+        var m = sim.Mech;
+        if (m.CampHail is not null || sim.PlayerShip is not { } p || sim.Battle is not null) return;
+        foreach (var c in Active(sim, sim.CurrentSystem))
+        {
+            if (c.Roaming || m.CampHailed.Contains(c.Index) || !m.CampLive.ContainsKey(c.Index) || Truce(sim, sim.CurrentSystem, c.Index)) continue;
+            float d = Vector2.Distance(p.Position, c.Pos);
+            if (d > HailRange || d < 125f) continue;
+            m.CampHailed.Add(c.Index);
+            m.CampHail = new CampHail(c.Index, Leader(sim, sim.CurrentSystem, c.Index), Toll(sim, sim.CurrentSystem, c), c.Size + (c.Boss ? 1 : 0));
+            return;
+        }
+    }
+
+    /// <summary>Selam yanıtı: 0 haraç öde (kamp TruceDays gün dokunmaz), 1 meydan oku (hepsi saldırır, ödül ×1.5), 2 geri çekil.</summary>
+    public static bool Answer(Simulation sim, int choice)
+    {
+        var m = sim.Mech;
+        if (m.CampHail is not { } h) return false;
+        m.CampHail = null;
+        if (choice == 0)
+        {
+            if (sim.Credits < h.Toll) return false;
+            sim.Credits -= h.Toll;
+            m.CampTruce[Key(sim.CurrentSystem.Id, h.Index)] = sim.Day + TruceDays;
+            foreach (var s in sim.Ships.Where(s => s.Camp == h.Index + 1).ToList()) sim.Remove(s); // kamp çekilir
+            m.CampLive.Remove(h.Index);
+            Career.Add(sim, "tolls_paid");
+        }
+        else if (choice == 1)
+        {
+            m.CampDare = h.Index;
+            if (sim.PlayerShip is { } p) foreach (var s in sim.Ships.Where(s => s.Camp == h.Index + 1)) { s.CampPos = p.Position; s.CampCharge = true; }
+            Career.Add(sim, "camps_dared");
+        }
+        return true;
+    }
 
     public static bool Cleared(Simulation sim, StarSystem sys, int idx) =>
         sim.Mech.CampCleared.TryGetValue(Key(sys.Id, idx), out int day) && sim.Day - day < RespawnDays;
@@ -81,11 +142,12 @@ public static class Camps
     {
         var m = sim.Mech;
         m.CampSystem = sim.CurrentSystem.Id;
-        m.CampLive.Clear();
+        m.CampLive.Clear(); m.CampHailed.Clear(); m.CampHail = null; m.CampDare = -1;
         if (!sim.PiratesEnabled || sim.PirateDesign is null) return 0;
         int made = 0;
         foreach (var c in Active(sim, sim.CurrentSystem))
         {
+            if (Truce(sim, sim.CurrentSystem, c.Index)) continue; // haraç ödendi: kamp çekildi
             int band = ++m.BandSerial, n = 0, leader = 0;
             if (c.Boss && sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == (Research.Era(sim) >= 4 ? "battleship" : "heavy_cruiser")) is { } cap)
             {
@@ -113,9 +175,11 @@ public static class Camps
         var m = sim.Mech;
         if (m.CampSystem != sim.CurrentSystem.Id) { Spawn(sim); return; }
         if (m.CampLive.Count == 0) return;
+        StepHail(sim);
         foreach (var (idx, n) in m.CampLive.ToList())
         {
             if (sim.Ships.Any(s => s.Camp == idx + 1 && !s.Destroyed && !s.Disabled)) continue;
+            if (Truce(sim, sim.CurrentSystem, idx)) { m.CampLive.Remove(idx); continue; }
             m.CampLive.Remove(idx);
             OnCleared(sim, idx, n);
         }
@@ -126,7 +190,7 @@ public static class Camps
         var sys = sim.CurrentSystem;
         sim.Mech.CampCleared[Key(sys.Id, idx)] = sim.Day;
         int level = Level(sim, sys);
-        float pay = MathF.Round(BountyPerShip * ships * (1f + level * 0.25f) * sim.Difficulty.Income);
+        float pay = MathF.Round(BountyPerShip * ships * (1f + level * 0.25f) * sim.Difficulty.Income * (sim.Mech.CampDare == idx ? DareBonus : 1f));
         sim.Credits += pay;
         sim.Mech.ResearchExtra += 1 + level / 2; // kamp kayıtları araştırmaya katkı verir
         Reputation.OnPirateKilled(sim); Reputation.OnPirateKilled(sim);
@@ -156,7 +220,8 @@ public static class Camps
         if (ship.Camp == 0) return false;
         ref var c = ref ship.Control;
         var site = ship.CampPos;
-        if (ship.CampRoam)
+        if (ship.CampCharge && sim.PlayerShip is { } pl) site = pl.Position; // meydan okundu: üstüne gelirler
+        else if (ship.CampRoam)
         {
             var star = sim.CurrentSystem.StarPosition;
             var rel = site - star;
@@ -328,6 +393,8 @@ public static class Nearby
         }
         if (sim.Nest is { } nest) list.Add(new NearbyItem("nest", nest.Position, Vector2.Distance(nest.Position, p.Position), 1));
         foreach (var s in Sights.Open(sim, sys)) list.Add(new NearbyItem(s.Kind, s.Pos, Vector2.Distance(s.Pos, p.Position), 1));
+        foreach (var c in Celestials.Here(sim)) if (c.Kind != "belt") { var cp = Celestials.PosOf(sim, c); list.Add(new NearbyItem(c.Kind, cp, Vector2.Distance(cp, p.Position), 1)); }
+        foreach (var d in Derelicts.Here(sim).Where(d => !d.Done)) list.Add(new NearbyItem("derelict", new Vector2(d.X, d.Y), Vector2.Distance(new Vector2(d.X, d.Y), p.Position), 1));
         foreach (var st in sim.Stations) list.Add(new NearbyItem("station", st.Position, Vector2.Distance(st.Position, p.Position), 1));
         return list.OrderBy(i => i.Distance).Take(max).ToList();
     }

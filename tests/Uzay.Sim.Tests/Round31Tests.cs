@@ -30,12 +30,12 @@ public class CampTests
     {
         var sim = Round5Tests.NewSim();
         sim.Mech.ResearchAll = true;
-        Assert.Empty(Camps.Sites(sim, sim.Galaxy[sim.Galaxy.StartSystem]));
+        Assert.Single(Camps.Sites(sim, sim.Galaxy[sim.Galaxy.StartSystem]));
         float per(int d) { var x = Camps.Density(sim, d); _out.WriteLine($"danger {d}: {x.Systems} sys, {x.Camps} camps, {x.Ships} ships"); return x.Systems == 0 ? 0 : (float)x.Ships / x.Systems; }
         float d0 = per(0), d1 = per(1), d2 = per(2);
         Assert.True(d2 > d1 && d1 > d0, $"{d0} {d1} {d2}");
         int total = sim.Galaxy.Systems.Sum(s => Camps.Sites(sim, s).Count);
-        Assert.True(total >= sim.Galaxy.Systems.Count * 0.8f, $"toplam kamp {total}");
+        Assert.True(total >= sim.Galaxy.Systems.Count, $"toplam kamp {total}");
         foreach (var sys in sim.Galaxy.Systems)
             foreach (var c in Camps.Sites(sim, sys))
                 Assert.True(sys.Gates.All(g => Vector2.Distance(g.Position, c.Pos) > 100f), $"kamp kapıya yakın: {sys.Name}");
@@ -94,7 +94,7 @@ public class CampTests
         foreach (var sys in sim.Galaxy.Systems.Where(s => SoftStart.Protected(sim, s.Id)))
         {
             var c = Camps.Sites(sim, sys);
-            Assert.True(c.Count <= 1 && c.All(x => x.Size <= 2 && !x.Boss && !x.Roaming));
+            Assert.True(c.Count is >= 1 and <= 2 && c.All(x => x.Size <= 3 && !x.Boss && !x.Roaming));
         }
     }
 
@@ -119,6 +119,55 @@ public class CampTests
 }
 
 /// <summary>32. tur: füze sistemi, algılayıcı, ateş modları, kondansatör.</summary>
+public class CampHailTests
+{
+    [Fact]
+    public void EverySystem_HasACamp_StartIncluded()
+    {
+        var sim = Round5Tests.NewSim();
+        foreach (var sys in sim.Galaxy.Systems) Assert.NotEmpty(Camps.Sites(sim, sys));
+        var start = Camps.Sites(sim, sim.Galaxy.Systems.First(s => s.Id == sim.Galaxy.StartSystem));
+        Assert.Single(start); Assert.Equal(2, start[0].Size);
+    }
+
+    [Fact]
+    public void Leader_IsStablePerCamp()
+    {
+        var sim = Round5Tests.NewSim();
+        var sys = sim.CurrentSystem;
+        Assert.Equal(Camps.Leader(sim, sys, 0), Camps.Leader(sim, sys, 0));
+        Assert.True(Camps.Leader(sim, sys, 0).Length >= 5);
+    }
+
+    [Fact]
+    public void PayingToll_RemovesCampAndCostsCredits()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.PiratesEnabled = true; Camps.Spawn(sim);
+        var c = Camps.Active(sim, sim.CurrentSystem).First(x => !x.Roaming);
+        sim.Mech.CampHail = new CampHail(c.Index, "Varga", 100, c.Size);
+        sim.Credits = 500;
+        Assert.True(Camps.Answer(sim, 0));
+        Assert.Equal(400, sim.Credits);
+        Assert.DoesNotContain(sim.Ships, s => s.Camp == c.Index + 1);
+        Assert.True(Camps.Truce(sim, sim.CurrentSystem, c.Index));
+        sim.Credits = 0; sim.Mech.CampHail = new CampHail(c.Index, "Varga", 100, c.Size);
+        Assert.False(Camps.Answer(sim, 0));
+    }
+
+    [Fact]
+    public void Dare_MakesCampCharge()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.PiratesEnabled = true; Camps.Spawn(sim);
+        var c = Camps.Active(sim, sim.CurrentSystem).First(x => !x.Roaming);
+        sim.Mech.CampHail = new CampHail(c.Index, "Varga", 100, c.Size);
+        Assert.True(Camps.Answer(sim, 1));
+        Assert.Equal(c.Index, sim.Mech.CampDare);
+        Assert.All(sim.Ships.Where(s => s.Camp == c.Index + 1), s => Assert.True(s.CampCharge));
+    }
+}
+
 public class MissileTests
 {
     private static ShipDesign Build(params PartPlacement[] parts) =>
@@ -548,5 +597,94 @@ public class Round34Tests
         CampTests.Run(sim, 1.5);
         Assert.Equal(t.Id, s.TractorTarget);
         Assert.True(t.Velocity.Length() < free.Velocity.Length() * 0.8f);
+    }
+}
+
+/// <summary>35. tur: uzay öğeleri.</summary>
+public class CelestialTests
+{
+    private static (Simulation sim, StarSystem sys, Celestial c) With(string kind)
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Mech.ResearchAll = true;
+        foreach (var sys in sim.Galaxy.Systems)
+            if (Celestials.For(sim, sys).FirstOrDefault(c => c.Kind == kind) is { } c) return (sim, sys, c);
+        throw new Xunit.Sdk.XunitException("öğe yok: " + kind);
+    }
+
+    [Fact]
+    public void Galaxy_HasBlackHoleAndPulsar_StartIsPlain_ManySystemsHaveSomething()
+    {
+        var sim = Round5Tests.NewSim();
+        Assert.Empty(Celestials.For(sim, sim.Galaxy[sim.Galaxy.StartSystem]));
+        var all = sim.Galaxy.Systems.SelectMany(s => Celestials.For(sim, s)).ToList();
+        Assert.Contains(all, c => c.Kind == "blackhole");
+        Assert.Contains(all, c => c.Kind == "pulsar");
+        Assert.True(all.Count >= sim.Galaxy.Systems.Count / 4, $"{all.Count}");
+        Assert.All(all, c => Assert.Contains(c.Kind, Celestials.Kinds));
+    }
+
+    [Fact]
+    public void BlackHole_Pulls_AndCrushesAtHorizon()
+    {
+        var (sim, sys, c) = With("blackhole");
+        sim.DebugEnterSystem(sys.Id, c.Pos + new Vector2(120, 0));
+        var p = sim.PlayerShip!;
+        CampTests.Run(sim, 3);
+        Assert.True(p.Velocity.X < -0.5f, "kara delik çeker");
+        p.Teleport(c.Pos + new Vector2(5, 0), 0); p.Velocity = Vector2.Zero;
+        float hull = p.HullHp;
+        CampTests.Run(sim, 1);
+        Assert.True(p.HullHp < hull);
+        Assert.True(sim.Mech.HorizonWarn);
+    }
+
+    [Fact]
+    public void Pulsar_PulseDropsShields_OnSchedule()
+    {
+        var (sim, sys, c) = With("pulsar");
+        sim.DebugEnterSystem(sys.Id, c.Pos + new Vector2(150, 0));
+        var s = sim.Spawn(Round5Tests.D("heavy_cruiser"), c.Pos + new Vector2(100, 60), 0, 0, AiKind.None);
+        Assert.True(s.ShieldMax > 0);
+        sim.Update(1.0 / 60);
+        Assert.InRange(Celestials.PulseIn(sim), 0, Celestials.PulsePeriod);
+        float sh = s.Shield;
+        CampTests.Run(sim, Celestials.PulsePeriod + 0.2);
+        Assert.True(s.Shield < sh * 0.9f || s.IonTimer > 0);
+    }
+
+    [Fact]
+    public void Scan_GivesResearchOnce_CometGivesIce()
+    {
+        var (sim, sys, c) = With("comet");
+        sim.DebugEnterSystem(sys.Id, new Vector2(5000, 5000));
+        sim.Update(1.0 / 60);
+        var p = sim.PlayerShip!;
+        float extra = sim.Mech.ResearchExtra;
+        int wrecks = sys.Wrecks.Count;
+        for (int i = 0; i < 60 * 6; i++) { p.Teleport(Celestials.CometPos(sim, c) + new Vector2(8, 0), 0); p.Velocity = Vector2.Zero; sim.Update(1.0 / 60); }
+        Assert.True(sim.Mech.ResearchExtra >= extra + Celestials.Points("comet"));
+        Assert.Contains($"{sys.Id}:comet", sim.Mech.CelestialSeen);
+        Assert.True(sys.Wrecks.Count > wrecks || p.CargoOf("ice") > 0);
+        float after = sim.Mech.ResearchExtra;
+        CampTests.Run(sim, 6);
+        Assert.Equal(after, sim.Mech.ResearchExtra);
+    }
+
+    [Fact]
+    public void Belt_HidesShips_Binary_ShortensSensors()
+    {
+        var (sim, sys, c) = With("belt");
+        sim.DebugEnterSystem(sys.Id, c.Pos + new Vector2(c.Radius, 0));
+        sim.Update(1.0 / 60);
+        Assert.True(Celestials.InBelt(sim, sim.PlayerShip!.Position));
+        Assert.Equal(Celestials.BeltDetect, Celestials.DetectFactor(sim, sim.PlayerShip!));
+        var (sim2, sys2, _) = With("binary");
+        float before = Sensors.Range(sim2, sim2.PlayerShip!);
+        sim2.DebugEnterSystem(sys2.Id, new Vector2(4000, 4000));
+        sim2.Update(1.0 / 60);
+        Assert.True(Sensors.Range(sim2, sim2.PlayerShip!) < before);
+        var look = Celestials.PlanetLook(42, 3, 1, "gas");
+        Assert.InRange(look.Moons, 0, 3);
     }
 }

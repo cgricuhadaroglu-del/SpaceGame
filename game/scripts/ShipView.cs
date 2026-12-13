@@ -277,7 +277,8 @@ public partial class ShipView : Node2D
     {
         if (Ship?.CrewLog is not { } c) return;
         double t = Time.GetTicksMsec() / 1000.0;
-        foreach (var (part, phase) in Uzay.Sim.World.Logistics.Runners(Ship, t))
+        if (Ship.Agents is { } agents) DrawAgents(design, agents, (float)t);
+        else foreach (var (part, phase) in Uzay.Sim.World.Logistics.Runners(Ship, t))
         {
             if (_nearestSource(design, part) is not { } src) continue;
             var dst = PartRect(design, design.Parts[part]).GetCenter();
@@ -324,6 +325,69 @@ public partial class ShipView : Node2D
                 float ph = (float)((t * 1.5 + k * 0.25) % 1.0);
                 DrawCircle(p + new Vector2(s * (0.2f + ph * 1.6f), -s * ph * 0.8f + k * 2), 1.5f + ph * 2.5f, new Color(0.85f, 0.95f, 1f, 0.7f * (1 - ph)));
             }
+        }
+    }
+
+    /// <summary>Yakın görünümde tayfa ayrıntılı çizilir (Main kamera kademesinden ayarlar).</summary>
+    public static bool CrewDetail = true;
+    public static readonly Color[] RoleColors = { new(0.96f, 0.78f, 0.3f), new(0.38f, 0.8f, 1f), new(1f, 0.45f, 0.36f) };
+
+    /// <summary>
+    /// Tek tek tayfa (tur 33): koridordan yürüyen küçük figürler. Rol rengi gövdede, taşıdığı yük önünde
+    /// (mermi sandığı sarı, enerji hücresi camgöbeği, füze kırmızı), çalışırken kıvılcım/sprey.
+    /// </summary>
+    private void DrawAgents(ShipDesign design, System.Collections.Generic.List<Uzay.Sim.World.CrewAgent> agents, float t)
+    {
+        var outline = new Color(0.03f, 0.03f, 0.04f);
+        const float U = ShipView.U * 1.6f; // ilk ekran görüntüsünde tayfa çok küçüktü
+        foreach (var a in agents)
+        {
+            var pos = Units.ToPixels(design.CellToLocal(a.Pos));
+            var col = RoleColors[(int)a.Role];
+            if (!CrewDetail) { DrawCircle(pos, U * 0.13f, col); continue; }
+            var f = new Vector2(a.Facing.X, a.Facing.Y);
+            if (f.LengthSquared() < 0.01f) f = Vector2.Right;
+            var side = f.Orthogonal();
+            bool moving = a.Path is not null;
+            float swing = moving ? Mathf.Sin(a.Walk * 9f) : 0f;
+            // ayaklar (yürürken sırayla öne)
+            DrawCircle(pos + side * U * 0.09f + f * U * 0.1f * swing, U * 0.065f, outline);
+            DrawCircle(pos - side * U * 0.09f - f * U * 0.1f * swing, U * 0.065f, outline);
+            // gövde (omuzlar) ve baş
+            DrawCircle(pos, U * 0.19f, outline);
+            DrawLine(pos - side * U * 0.12f, pos + side * U * 0.12f, col, U * 0.2f, true);
+            DrawCircle(pos, U * 0.11f, col);
+            DrawCircle(pos + f * U * 0.03f, U * 0.075f, new Color(0.93f, 0.8f, 0.66f));
+            // yük: önde taşınır
+            if (a.Carry != 0)
+            {
+                var c = pos + f * U * 0.24f;
+                if (a.Carry == 2)
+                {
+                    DrawCircle(c, U * 0.13f, new Color(0.3f, 0.9f, 1f, 0.35f));
+                    DrawCircle(c, U * 0.08f, new Color(0.6f, 0.97f, 1f));
+                }
+                else
+                {
+                    var boxCol = a.Carry == 3 ? new Color(0.85f, 0.25f, 0.2f) : new Color(0.85f, 0.68f, 0.28f);
+                    var h1 = f * U * (a.Carry == 3 ? 0.15f : 0.09f); var h2 = side * U * 0.09f;
+                    DrawColoredPolygon(new[] { c - h1 - h2, c + h1 - h2, c + h1 + h2, c - h1 + h2 }, outline);
+                    h1 *= 0.75f; h2 *= 0.7f;
+                    DrawColoredPolygon(new[] { c - h1 - h2, c + h1 - h2, c + h1 + h2, c - h1 + h2 }, boxCol);
+                }
+            }
+            // iş başında: kaynak kıvılcımı / söndürme spreyi
+            if (a.Task == 3 && a.Wait > 0)
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    float ph = (t * 3f + k * 0.33f) % 1f;
+                    var sp = pos + f * U * (0.2f + ph * 0.35f) + side * U * 0.12f * Mathf.Sin(t * 20f + k * 2f);
+                    DrawCircle(sp, U * 0.05f * (1.2f - ph), a.Part == -2 ? new Color(0.7f, 0.9f, 1f, 1 - ph) : new Color(1f, 0.9f, 0.5f, 1 - ph));
+                }
+            }
+            // silah başında: küçük hedef halkası
+            if (a.Task == 4 && !moving) DrawArc(pos, U * 0.26f, 0, Mathf.Tau, 12, new Color(col.R, col.G, col.B, 0.5f), 1f, true);
         }
     }
 

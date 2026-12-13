@@ -256,6 +256,7 @@ public sealed class Ship
     public int Camp { get; set; }
     public System.Numerics.Vector2 CampPos { get; set; }
     public bool CampRoam { get; set; }
+    public bool CampCharge { get; set; }
     /// <summary>Fiziksel tayfa (tur 33), yoksa null. Deliveries: teslimat sayacı.</summary>
     public List<World.CrewAgent>? Agents { get; set; }
     public int Deliveries { get; set; }

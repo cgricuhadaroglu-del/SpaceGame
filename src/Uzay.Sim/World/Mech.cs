@@ -158,6 +158,15 @@ public sealed class MechState
     [JsonIgnore] public string? LastScoutReport { get; set; }
     [JsonIgnore] public string? LastSignal { get; set; }
     [JsonIgnore] public string? LastWarband { get; set; }
+    // tur 35: uzay öğeleri
+    public List<string> CelestialSeen { get; set; } = new();
+    [JsonIgnore] public List<Celestial>? CelestialCache { get; set; }
+    [JsonIgnore] public int CelestialSystem { get; set; } = -1;
+    [JsonIgnore] public float CelestialScan { get; set; }
+    [JsonIgnore] public float PulseTimer { get; set; }
+    [JsonIgnore] public bool LastPulse { get; set; }
+    [JsonIgnore] public bool HorizonWarn { get; set; }
+    [JsonIgnore] public string? LastCelestial { get; set; }
     // tur 34
     [JsonIgnore] public float FabTimer { get; set; }
     [JsonIgnore] public string? LastFab { get; set; }
@@ -186,6 +195,10 @@ public sealed class MechState
     // tur 31: kamplar ve görülecek yerler
     public Dictionary<string, int> CampCleared { get; set; } = new();
     public List<string> SightsDone { get; set; } = new();
+    public Dictionary<string, int> CampTruce { get; set; } = new();
+    [JsonIgnore] public CampHail? CampHail { get; set; }
+    [JsonIgnore] public HashSet<int> CampHailed { get; set; } = new();
+    [JsonIgnore] public int CampDare { get; set; } = -1;
     [JsonIgnore] public int CampSystem { get; set; } = -1;
     [JsonIgnore] public Dictionary<int, int> CampLive { get; set; } = new();
     [JsonIgnore] public int SightSystem { get; set; } = -1;

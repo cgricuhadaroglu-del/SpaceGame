@@ -169,16 +169,16 @@ public class EconomyTests
     {
         var (sim, p) = World();
         Run(sim, 200); // istasyonda: korsan yok
-        Assert.DoesNotContain(sim.Ships, s => s.Ai == AiKind.Pirate);
+        Assert.DoesNotContain(sim.Ships, s => s.Ai == AiKind.Pirate && s.Camp == 0);
         p.Teleport(new Vector2(110, 35), 0); // asteroit alanı
         // sürekli kalkan/gövde yenile ki oyuncu ölmesin
         for (int i = 0; i < 400; i++)
         {
             Run(sim, 1);
             if (sim.PlayerShip is { } pl) { pl.HullHp = pl.HullMax; pl.Teleport(new Vector2(110, 35), 0); }
-            Assert.True(sim.Ships.Count(s => s.Ai == AiKind.Pirate) <= sim.Economy.MaxPirates);
+            Assert.True(sim.Ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) <= sim.Economy.MaxPirates);
         }
-        Assert.True(sim.PiratesKilled + sim.Ships.Count(s => s.Ai == AiKind.Pirate) >= 2);
+        Assert.True(sim.PiratesKilled + sim.Ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) >= 2);
     }
 
     [Fact]

@@ -1378,7 +1378,7 @@ WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
 WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
 HELP_TITLE,Controls,Kontroller
 HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
-HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Shift+right click: add a waypoint. Middle mouse drag: move the camera (Home: back to ship). Minimap: left click looks there, right click sends the fleet. Ctrl+number twice: jump camera to that group. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Shift+sağ tık: ara nokta ekle. Orta tuşla sürükle: kamerayı kaydır (Home: gemiye dön). Mini harita: sol tık oraya bakar, sağ tık filoyu gönderir. Ctrl+sayı iki kez: kamera o gruba gider. Esc: menü."
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nThe most used keys sit near your left hand: Tab map, Q fire mode, E power, R repair kit, T subsystem, F interact (jump at a gate, market at a station, hold to mine), G fleet, V rally, X focus fire, 1-3 fleet abilities, 4 emergency power, 5 warhead.\nShift+R: rebuild destroyed parts with repair kits. Shift+Q: fire mode for the group or fleet. Shift+5: save missiles. Backspace: jettison the burning part.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+M: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Shift+right click: add a waypoint. Middle mouse drag: move the camera (Home: back to ship). Minimap: left click looks there, right click sends the fleet. Ctrl+number twice: jump camera to that group. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nEn çok kullanılan tuşlar sol elinin yanında: Tab harita, Q ateş modu, E güç, R onarım kiti, T alt sistem, F etkileşim (kapıda atla, istasyonda pazar, basılı tut kaz), G filo, V topla, X odak ateşi, 1-3 filo emirleri, 4 acil güç, 5 füze başlığı.\nShift+R: yok olan parçaları onarım kitiyle yeniden kur. Shift+Q: grup ya da filo ateş modu. Shift+5: füze tasarrufu. Backspace: yanan parçayı at.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+M: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Shift+sağ tık: ara nokta ekle. Orta tuş sürükle: kamerayı kaydır (Home: gemiye dön). Mini harita: sol tık oraya bakar, sağ tık filoyu yollar. Ctrl+sayı iki kez: kamerayı o gruba götür. Esc: menü."
 HELP_CLOSE,Close (F1),Kapat (F1)
 HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"
 YARD_POINTS,{0} command,{0} komuta puanı
@@ -2574,3 +2574,153 @@ LOAD_TIP_86,In the workshop press H to draw your own hull. Start from a template
 LOAD_TIP_87,"Stations with a part market refit parts in your stock: hardened, light, long-range or overcharged.","Parça pazarı olan istasyonlar ambarındaki parçaları dönüştürür: dayanıklı, hafif, uzun menzil ya da aşırı şarjlı."
 LOAD_TIP_88,Press F4 to show or hide your quests. Click a quest to plot a route to it.,"F4 görevlerini gösterir ya da gizler. Göreve tıkla, rotası çizilsin."
 LOAD_TIP_89,Later eras open only after enough days pass. The strongest (T5) weapons come at the end of a long game.,Sonraki çağlar ancak yeterince gün geçince açılır. En güçlü (T5) silahlar uzun bir oyunun sonunda gelir.
+KEY_FIRE_MODE,Fire mode (Shift: fleet or group),Ateş modu (Shift: filo ya da grup)
+KEY_MISSILE_TYPE,Missile warhead (Shift: save missiles),Füze başlığı (Shift: füze tasarrufu)
+KEY_RALLY,Rally the fleet to the flagship,Filoyu amiral gemisine topla
+KEY_CREW,Crew panel,Tayfa paneli
+KEY_JETTISON,Jettison the burning part,Yanan parçayı at
+ACT_FIRE_MODE,Fire mode,Ateş modu
+ACT_MISSILE_TYPE,Warhead,Başlık
+ACT_RALLY,Rally,Topla
+ACT_CREW,Crew,Tayfa
+TIP_FIRE_MODE,Free: shoot anything in range. Target only: shoot only the target you picked. Hold fire: guns stay silent (point defence still works). Shift applies it to the active group or the whole fleet.,Serbest: menzildeki her düşmana ateş. Yalnız hedef: sadece seçtiğin hedefe ateş. Ateşi kes: silahlar susar (nokta savunma çalışır). Shift ile etkin gruba ya da tüm filoya uygulanır.
+TIP_MISSILE_TYPE,"Switches the warhead your fleet's launchers load. HE: all-round. EMP: strips shields and jams systems. AP: pierces armour, turns slower. Shift: do not spend missiles on small targets.","Filonun fırlatıcılarına yüklenen başlığı değiştirir. HE: genel. EMP: kalkanı söker, sistemleri bozar. AP: zırh deler, ağır döner. Shift: küçük hedeflere füze harcama."
+TIP_RALLY,Every fleet ship drops its order and returns to formation around your ship.,Tüm filo gemileri emrini bırakıp geminin çevresinde düzene döner.
+TIP_CREW,"Your named crew: roles, levels and what each one has done.","Adlı tayfan: roller, seviyeler ve her birinin yaptığı iş."
+WHY_NO_LAUNCHER,No missile launcher in the fleet,Filoda füze fırlatıcı yok
+WHY_NO_FLEET,You have no fleet ships,Filo gemin yok
+FIRE_FREE,Free fire,Serbest ateş
+FIRE_TARGET,Target only,Yalnız hedef
+FIRE_HOLD,Hold fire,Ateşi kes
+FIRE_WHO_SHIP,Your ship,Gemin
+FIRE_WHO_FLEET,Whole fleet,Tüm filo
+FIRE_WHO_GROUP,Group {0},Grup {0}
+TOAST_FIRE_MODE,{0}: {1},{0}: {1}
+TOAST_MISSILE_SAVER_ON,Missile saving on: launchers ignore small ships and drones.,Füze tasarrufu açık: fırlatıcılar küçük gemilere ve dronlara atmaz.
+TOAST_MISSILE_SAVER_OFF,Missile saving off.,Füze tasarrufu kapalı.
+TOAST_MISSILE_ONLY_HE,Only the HE warhead is researched so far.,Şimdilik yalnız HE başlığı araştırıldı.
+TOAST_MISSILE_TYPE,Warhead: {0},Başlık: {0}
+MISSILE_HE,HE,HE
+MISSILE_EMP,EMP,EMP
+MISSILE_AP,AP,AP
+TOAST_RALLY,{0} ships are returning to you.,{0} gemi yanına dönüyor.
+TOAST_RALLY_WAIT,The fleet was just rallied; wait a moment.,Filo az önce toplandı; biraz bekle.
+TOAST_JETTISON_NONE,Nothing is burning.,Yanan parça yok.
+TOAST_JETTISON,{0} jettisoned: the fire will not spread.,{0} atıldı: yangın yayılmayacak.
+TOAST_REBUILD_NONE,No destroyed parts to rebuild.,Yeniden kurulacak yok olmuş parça yok.
+TOAST_REBUILD_BATTLE,Parts cannot be rebuilt during battle.,Savaş sırasında parça kurulamaz.
+TOAST_REBUILD,{0} parts rebuilt with repair kits.,{0} parça onarım kitiyle yeniden kuruldu.
+TOAST_REBUILD_KITS,Not enough repair kits: {0} needed in total.,Onarım kiti yetmiyor: toplam {0} gerekli.
+NEARBY_TITLE,NEARBY (click: show the way),YAKINDAKİLER (tıkla: yolu göster)
+NEARBY_NONE,Nothing nearby,Yakında bir şey yok
+NEAR_CAMP,Pirate camp,Korsan kampı
+NEAR_HUNTERS,Hunter fleet,Av filosu
+NEAR_NEST,Pirate nest,Korsan yuvası
+NEAR_STATION,Station,İstasyon
+NEAR_WRECKFIELD,Wreck field,Enkaz alanı
+NEAR_SKIRMISH,Skirmish,Çatışma
+NEAR_DEPOT,Abandoned depot,Terk edilmiş depo
+NEAR_DERELICT,Derelict ship,Terk edilmiş gemi
+NEAR_BLACKHOLE,Black hole,Kara delik
+NEAR_PULSAR,Pulsar,Pulsar
+NEAR_COMET,Comet,Kuyruklu yıldız
+NEAR_BINARY,Companion star,Eş yıldız
+NEAR_BELT,Asteroid belt,Asteroit kuşağı
+NEAR_TIP_CAMP,Pirates wait here. They attack when you come within 120. Clearing the camp pays a bounty and leaves their stores.,Korsanlar burada bekler. 120 birime girince saldırırlar. Kampı temizlemek ödül ve depolarını bırakır.
+NEAR_TIP_HUNTERS,A pirate fleet that circles the star looking for prey.,Yıldızın çevresinde av arayan korsan filosu.
+NEAR_TIP_NEST,Destroying the nest lowers the danger of this system.,Yuvayı yok etmek bu sistemin tehlikesini düşürür.
+NEAR_TIP_STATION,"Trade, repair, crew and shipyard.","Ticaret, onarım, tayfa ve tersane."
+NEAR_TIP_WRECKFIELD,Old wrecks with cargo. Fly over them to collect.,Yük taşıyan eski enkazlar. Üstünden geçerek topla.
+NEAR_TIP_SKIRMISH,A patrol is fighting pirates. Join in for reputation and loot.,"Bir devriye korsanlarla dövüşüyor. Katıl, itibar ve ganimet kazan."
+NEAR_TIP_DEPOT,Repair kits and fuel left behind.,Geride bırakılmış onarım kiti ve yakıt.
+NEAR_TIP_DERELICT,"Scan it, then repair it and add it to your fleet.","Tara, sonra onarıp filona kat."
+NEAR_TIP_BLACKHOLE,Pulls every ship in. Inside the horizon the hull is crushed. First visit gives research data.,Her gemiyi içine çeker. Ufkun içinde gövde ezilir. İlk ziyaret araştırma verisi verir.
+NEAR_TIP_PULSAR,Every 18 s a pulse drops shields and scrambles systems within 300.,"18 saniyede bir darbe 300 birim içinde kalkanı düşürür, sistemleri bozar."
+NEAR_TIP_COMET,Fly close to gather ice and crystal from its tail.,Yaklaşınca kuyruğundan buz ve kristal toplanır.
+NEAR_TIP_BINARY,The glare of two stars shortens sensor range here.,İki yıldızın parlaması burada algılayıcı menzilini kısar.
+NEAR_TIP_BELT,Ships inside the belt are hard to detect.,Kuşağın içindeki gemi zor görülür.
+TOAST_CAMP_CLEARED,"Camp cleared: {0} ships, bounty {1} cr. Their stores are left behind.","Kamp temizlendi: {0} gemi, ödül {1} kr. Depoları geride kaldı."
+TOAST_REGION_CLEARED,"Region cleared! {0} ships, bounty {1} cr. Pirates will be scarce here for a while.","Bölge temizlendi! {0} gemi, ödül {1} kr. Burada bir süre korsan seyrek olacak."
+TOAST_SIGHT_DONE,{0}: collected.,{0}: toplandı.
+TOAST_MISSILE_RESTOCK,Missiles restocked: {0} for {1} cr.,"Füzeler tamamlandı: {0} füze, {1} kr."
+TOAST_CREW_LEVEL,{0} reached level {1}.,{0} seviye {1} oldu.
+TOAST_CREW_LOST,Crew lost: {0}.,Tayfa kaybı: {0}.
+TOAST_CREW_JOINED,{0} new crew joined at the station.,İstasyonda {0} yeni tayfa katıldı.
+TOAST_FAB_MISSILE,Fabricator: alloy turned into missiles.,Üretici: alaşım füzeye çevrildi.
+TOAST_FAB_AMMO,Fabricator: alloy turned into rounds.,Üretici: alaşım mermiye çevrildi.
+TOAST_FAB_KIT,Fabricator: a repair kit was built.,Üretici: bir onarım kiti üretildi.
+TOAST_COMET,Comet fragments broke loose: ice and crystal to collect.,Kuyruklu yıldızdan parçalar koptu: toplanacak buz ve kristal var.
+TOAST_CELESTIAL,{0} observed: +{1} research points.,{0} gözlendi: +{1} araştırma puanı.
+TOAST_PULSE,"Pulsar pulse! Shields down, systems scrambled.","Pulsar darbesi! Kalkanlar düştü, sistemler bozuldu."
+TOAST_PULSE_WARN,Pulsar pulse in 3 seconds.,3 saniye sonra pulsar darbesi.
+TOAST_HORIZON,"Event horizon! The hull is being crushed, get out.","Olay ufku! Gövde eziliyor, çık buradan."
+TOAST_LOCK_WARN,"Missile lock on you! Use point defence, ECM or break away.","Sana füze kilidi var! Nokta savunma, ECM kullan ya da uzaklaş."
+HUD_FIRE_MODE,Fire mode: {0} [{1}],Ateş modu: {0} [{1}]
+HUD_LOCKED,LOCKED,KİLİT TAMAM
+HUD_LOCKING,locking {0:0}%,kilitleniyor %{0:0}
+HUD_MISSILES,Missiles {0}/{1} ({2}),Füze {0}/{1} ({2})
+HUD_MISSILE_SAVER,saving,tasarruf
+HUD_CAPACITOR,Capacitor {0:0}%,Kondansatör %{0:0}
+HUD_CAP_FEEDING,feeding the deficit,açığı kapatıyor
+HUD_CAMPS,Pirate camps here: {0} ({1} ships),Buradaki korsan kampı: {0} ({1} gemi)
+HUD_CREW_WORK,"Crew {0}: {1} carrying, {2} repairing [{3}]","Tayfa {0}: {1} taşıyor, {2} onarıyor [{3}]"
+HUD_PULSE_IN,Pulsar pulse in {0:0} s,Pulsar darbesine {0:0} sn
+CREW_TITLE,Crew,Tayfa
+CREW_SUMMARY,"{0} crew aboard your ship: {1} haulers, {2} engineers, {3} gunners. They walk the corridors: haulers bring ammunition and energy cells to the guns, engineers fight fires and repair, gunners speed up the gun they man. Click a role to change it.","Geminde {0} tayfa var: {1} taşıyıcı, {2} tamirci, {3} topçu. Koridorlarda yürürler: taşıyıcı silahlara mermi ve enerji hücresi getirir, tamirci yangın söndürür ve onarır, topçu başında durduğu silahı hızlandırır. Rolü değiştirmek için üstüne tıkla."
+CREW_XP_TIP,Experience {0:0} / {1:0},Deneyim {0:0} / {1:0}
+CREW_ROLE_HAULER,Hauler,Taşıyıcı
+CREW_ROLE_ENGINEER,Engineer,Tamirci
+CREW_ROLE_GUNNER,Gunner,Topçu
+CREW_ROLE_TIP_HAULER,"Carries ammunition, missiles and energy cells. Each level carries 10% more.","Mermi, füze ve enerji hücresi taşır. Her seviye %10 fazla taşır."
+CREW_ROLE_TIP_ENGINEER,"Runs to fires and hull breaches, repairs damaged parts. Each level works 12% faster.","Yangına ve yırtığa koşar, hasarlı parçayı onarır. Her seviye %12 hızlı çalışır."
+CREW_ROLE_TIP_GUNNER,Mans the biggest free gun. That gun fires 4% faster per level.,Boştaki en büyük silahın başına geçer. O silah seviye başına %4 hızlı atar.
+CREW_ROLE_CLICK,Click to change the role.,Rolü değiştirmek için tıkla.
+CREW_STATS,hauls {0} · repairs {1} · fires {2} · shots {3} · joined day {4},taşıma {0} · onarım {1} · yangın {2} · atış {3} · katıldığı gün {4}
+CREW_FALLEN,Lost:,Kaybedilenler:
+PART_ROCKET_POD,Rocket Pod,Roket Kovanı
+PART_DESC_ROCKET_POD,"Cheap first launcher. Weak guidance, 8 rockets. Needs a lock.","Ucuz ilk fırlatıcı. Zayıf güdüm, 8 roket. Kilit ister."
+PART_MISSILE_T4,Hunter Missile Rack,Avcı Füze Rampası
+PART_DESC_MISSILE_T4,"Fast, agile missiles that take two point-defence hits to stop.","Hızlı, çevik füzeler; durdurmak için iki nokta savunma isabeti gerekir."
+PART_MISSILE_MAGAZINE,Missile Magazine,Füze Deposu
+PART_DESC_MISSILE_MAGAZINE,+20 missiles for the ship. Crew fetch missiles from here.,Gemiye +20 füze. Tayfa füzeleri buradan taşır.
+PART_CAPACITOR,Capacitor,Kondansatör
+PART_DESC_CAPACITOR,"Energy buffer: charges on spare power, covers a power shortfall, feeds overload.","Enerji tamponu: fazla güçle dolar, güç açığını kapatır, aşırı yüklemeyi besler."
+PART_CAPACITOR_LARGE,Capacitor Bank,Kondansatör Bankı
+PART_DESC_CAPACITOR_LARGE,Three times the charge of a capacitor.,Bir kondansatörün üç katı şarj.
+PART_FABRICATOR,Fabricator,Üretici
+PART_DESC_FABRICATOR,"Every 12 s turns one alloy from cargo into missiles, rounds or (with electronics) a repair kit.","12 saniyede bir ambardaki bir alaşımı füzeye, mermiye ya da (elektronikle) onarım kitine çevirir."
+TECH_T_MAGAZINES,Missile magazines,Füze depoları
+TECH_T_MAGAZINES_DESC,missile magazine part; all your ships carry 50% more missiles,füze deposu parçası; tüm gemilerin %50 fazla füze taşır
+TECH_T_MISSILE_EMP,EMP warheads,EMP başlıkları
+TECH_T_MISSILE_EMP_DESC,EMP warhead: strips shields and scrambles systems,"EMP başlığı: kalkanı söker, sistemleri bozar"
+TECH_T_CAPACITORS,Capacitors,Kondansatörler
+TECH_T_CAPACITORS_DESC,capacitor part: an energy buffer for power dips and overload,kondansatör parçası: güç düşüşü ve aşırı yükleme için enerji tamponu
+TECH_T_MISSILE_AP,Armour-piercing warheads,Zırh delici başlıklar
+TECH_T_MISSILE_AP_DESC,"AP warhead: pierces armour, more damage, slower turn","AP başlığı: zırh deler, daha çok hasar, ağır dönüş"
+TECH_T_GUIDANCE,Advanced guidance,Gelişmiş güdüm
+TECH_T_GUIDANCE_DESC,"locks 40% faster, missiles turn 30% tighter and pick a new target when theirs dies","%40 hızlı kilit, füzeler %30 keskin döner ve hedefi ölünce yenisini seçer"
+TECH_T_MISSILE_T4,Hunter missiles,Avcı füzeler
+TECH_T_MISSILE_T4_DESC,hunter missile rack (T4),avcı füze rampası (T4)
+STANCE_TITLE,Combat stance,Savaş duruşu
+STANCE_NEAR,Close,Yakın
+STANCE_MID,Medium,Orta
+STANCE_FAR,Far,Uzak
+STANCE_BOW,Bow on,Burun
+STANCE_SIDE,Broadside,Borda
+STANCE_STERN,Stern (kiting),Kıç (çekilerek)
+STANCE_ORBIT,Orbit the target,Hedefin çevresinde dön
+STANCE_TIP,"How this design fights when it is in your fleet: the distance it keeps, which side it shows the enemy, and whether it circles. A direct Attack or Move order overrides it.","Bu tasarım filondayken nasıl savaşır: tuttuğu mesafe, düşmana gösterdiği yüz ve çember çizip çizmediği. Doğrudan Saldır ya da Git emri bunu geçersiz kılar."
+STANCE_SUGGEST,Suggest,Öner
+TOAST_KEYS_RESET,Keys were moved near your left hand (around WASD). See them with {0}; change them in Settings.,Tuşlar sol eline yakın yerlere taşındı (WASD çevresi). {0} ile gör; Ayarlar'dan değiştirebilirsin.
+CAMP_HAIL,"{0}'s camp hails you: ""{1} ships hold this lane. Pay {2:0} credits and pass, or turn back.""","{0} kampından çağrı: ""Bu hattı {1} gemi tutuyor. {2:0} kredi öde, geç; ya da geri dön."""
+CAMP_PAY,Pay {0:0} cr,{0:0} kr öde
+CAMP_PAY_TIP,The camp pulls back for 3 days. No bounty.,Kamp 3 gün çekilir. Ödül yok.
+CAMP_PAY_NO,Not enough credits.,Yeterli kredi yok.
+CAMP_DARE,Challenge,Meydan oku
+CAMP_DARE_TIP,They all come at you at once. Bounty x1.5 if you clear them.,"Hepsi birden üstüne gelir. Temizlersen ödül 1,5 kat."
+CAMP_BACK,Withdraw,Geri çekil
+CAMP_BACK_TIP,Nothing happens unless you enter the red ring.,Kırmızı halkaya girmedikçe bir şey olmaz.
+CAMP_OF,camp,kampı
+TOAST_CAMP_PAID,Paid {1:0} cr to {0}. The camp pulls back for 3 days.,{0} için {1:0} kr ödendi. Kamp 3 gün çekildi.
+TOAST_CAMP_DARED,{0} takes the challenge. All ships incoming!,{0} meydan okumayı kabul etti. Hepsi geliyor!
+TOAST_CAMP_BACK,{0} watches you go.,{0} gidişini izliyor.

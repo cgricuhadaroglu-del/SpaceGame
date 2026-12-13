@@ -367,5 +367,6 @@ public static class Round34
         Fabricator.Step(sim, dt);
         Rally.Step(sim, dt);
         TractorCombat.Step(sim, dt);
+        Celestials.Step(sim, dt);
     }
 }

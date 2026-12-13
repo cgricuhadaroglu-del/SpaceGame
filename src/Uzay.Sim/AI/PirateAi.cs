@@ -48,7 +48,7 @@ public static class PirateAi
         var leadTarget = lead?.Control.TargetId is int lt && sim.FindShip(lt) is { Destroyed: false, Disabled: false } ltg && Vector2.Distance(ltg.Position, ship.Position) < 160f ? ltg : null;
         var target = leadTarget ?? FocusTarget(ship, sim) ?? CombatModel.FindNearestHostile(ship, sim, 120f);
         // toz bulutsusu: içindeki gemi yarı menzilden fark edilir (görev 46)
-        if (target is not null && Vector2.Distance(target.Position, ship.Position) > 120f * World.Nebulae.DetectFactor(sim, target)) target = null;
+        if (target is not null && Vector2.Distance(target.Position, ship.Position) > 120f * World.Nebulae.DetectFactor(sim, target) * World.Celestials.DetectFactor(sim, target)) target = null;
         ref var c = ref ship.Control;
         if (target is null)
         {
