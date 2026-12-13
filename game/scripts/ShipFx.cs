@@ -82,7 +82,10 @@ public partial class ShipFx : Node2D
                         var wp = pos + back.Rotated(ang) + new Vector2(_rng.RandfRange(-1, 1), _rng.RandfRange(-1, 1));
                         // boyuta göre iz (görev 212): büyük gemide daha uzun ve kalın, küçük avcıda kısa ve sıcak
                         int cls = d.Hull.SizeClass;
-                        Spawn(new P { Kind = Kind.Trail, Pos = wp, Vel = vel * 0.15f - fwd * (30f + 6f * cls), Life = (0.55f + 0.25f * thrust) * (0.8f + 0.25f * cls), Size = p.H * U * (0.28f + 0.04f * cls), Color = cls >= 3 ? new Color(0.65f, 0.75f, 1f) : new Color(1f, 0.6f, 0.25f) });
+                        // sanat turu v0.44: iz, motorun alev imzasından renk ve boy alır (iyon ince uzun mavi, Kül geniş sis, Sayıcı izsiz)
+                        var fs = EmitView.FlameStyle(p.Def, s.Style ?? "");
+                        if (fs.Len < 0.3f) continue;
+                        Spawn(new P { Kind = Kind.Trail, Pos = wp, Vel = vel * 0.15f - fwd * (30f + 6f * cls) * fs.Len, Life = (0.55f + 0.25f * thrust) * (0.8f + 0.25f * cls) * Mathf.Lerp(0.8f, 1.5f, Mathf.Clamp(fs.Len - 0.6f, 0f, 1f)), Size = p.H * U * (0.28f + 0.04f * cls) * Mathf.Clamp(fs.Wid, 0.6f, 1.5f), Color = fs.Col.Lerp(Colors.White, 0.12f) });
                     }
                 }
                 _acc[s.Id * 3] = a;

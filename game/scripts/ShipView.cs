@@ -344,23 +344,37 @@ public partial class ShipView : Node2D
             var r = PartRect(design, design.Parts[i]);
             var ctr = r.GetCenter();
             float rad = Mathf.Max(U * 0.45f, Mathf.Min(r.Size.X, r.Size.Y) * 0.45f);
-            // yanan parça: titreyen kırmızı çerçeve + duman + alev dilleri
-            DrawRect(r.Grow(1f), new Color(1f, 0.25f, 0.05f, 0.55f + 0.35f * flick), false, 2.5f);
+            // yanan parça (sanat turu v0.44): sert çerçeve ve yıldız yerine sıcak ışık havuzu, kıpırdayan alev kümeleri,
+            // savrulan korlar ve duman; yalnız köşelerde ince uyarı parantezi kalır (hangi parça yanıyor okunur)
+            var warn = new Color(1f, 0.35f, 0.1f, 0.5f + 0.4f * flick);
+            float cl = Mathf.Min(r.Size.X, r.Size.Y) * 0.22f;
+            foreach (var (cx, cy, dx, dy) in new[] { (r.Position.X, r.Position.Y, 1, 1), (r.End.X, r.Position.Y, -1, 1), (r.End.X, r.End.Y, -1, -1), (r.Position.X, r.End.Y, 1, -1) })
+            {
+                DrawLine(new Vector2(cx, cy), new Vector2(cx + dx * cl, cy), warn, 2f);
+                DrawLine(new Vector2(cx, cy), new Vector2(cx, cy + dy * cl), warn, 2f);
+            }
             for (int k = 0; k < 3; k++)
             {
-                float ph = (float)((t * 0.8 + k / 3.0 + i * 0.13) % 1.0);
-                var sp = ctr + new Vector2((k - 1) * rad * 0.35f, -ph * rad * 1.6f);
-                DrawCircle(sp, rad * (0.35f + ph * 0.5f), new Color(0.12f, 0.1f, 0.1f, 0.45f * (1 - ph)));
+                float ph = (float)((t * 0.6 + k / 3.0 + i * 0.13) % 1.0);
+                var sp = ctr + new Vector2((k - 1) * rad * 0.4f + Mathf.Sin((float)t + k) * rad * 0.2f, -ph * rad * 2.2f);
+                DrawCircle(sp, rad * (0.3f + ph * 0.6f), new Color(0.1f, 0.09f, 0.09f, 0.4f * (1 - ph)));
             }
-            for (int k = 0; k < 5; k++)
+            Glow.Disc(this, ctr, rad * 2.1f, new Color(1f, 0.4f, 0.1f, 0.35f * flick));
+            for (int k = 0; k < 4; k++)
             {
-                float ang = k * Mathf.Tau / 5 + (float)t * 3f + i;
-                float len = rad * (0.75f + 0.35f * Mathf.Sin((float)t * 13f + k * 2.1f));
-                var dir = Vector2.FromAngle(ang);
-                var side = dir.Orthogonal() * rad * 0.28f;
-                DrawColoredPolygon(new[] { ctr + side, ctr + dir * len, ctr - side }, new Color(1f, 0.4f + 0.1f * k, 0.08f, 0.9f));
+                // alev kümesi: parça içinde gezinen, büyüyüp sönen sıcak lob
+                float ph = (float)((t * (1.3 + k * 0.23) + k * 0.31 + i * 0.17) % 1.0);
+                var off = new Vector2(Mathf.Sin(k * 2.4f + i) * rad * 0.45f, Mathf.Cos(k * 1.7f + i * 0.5f) * rad * 0.35f - ph * rad * 0.7f);
+                float fr = rad * (0.75f - 0.45f * ph);
+                Glow.Disc(this, ctr + off, fr, new Color(1f, 0.28f + 0.2f * (1 - ph), 0.05f, 0.85f * (1 - ph * 0.6f)));
+                Glow.Disc(this, ctr + off, fr * 0.3f, new Color(1f, 0.85f, 0.4f, 0.85f * (1 - ph)), Glow.Hot);
             }
-            DrawCircle(ctr, rad * 0.42f * flick, new Color(1f, 0.92f, 0.45f, 0.95f));
+            for (int k = 0; k < 4; k++)
+            {
+                float ph = (float)((t * 1.1 + k * 0.27 + i * 0.4) % 1.0);
+                var ep = ctr + new Vector2(Mathf.Sin(k * 3.3f + i + ph * 2f) * rad * 0.9f, -ph * rad * 1.9f);
+                DrawCircle(ep, 1.4f * (1.2f - ph), new Color(1f, 0.8f - 0.4f * ph, 0.3f, 1 - ph));
+            }
         }
         foreach (var h in c.Holes)
         {
@@ -583,7 +597,27 @@ public partial class EmitView : Node2D
             float recent = Mathf.Clamp(ship.ShieldRegenTimer / 3f, 0f, 1f);
             float fill = ship.Shield / ship.ShieldMax;
             float r = design.Radius * Units.PixelsPerUnit + 6f;
-            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(0.4f, 0.85f, 1f, 0.08f + 0.35f * recent * fill), 3f, true);
+            // sanat turu v0.44: kalkan düz çizgi değil balon. İç yumuşak dolgu, parlak kenar, yavaş dönen enerji yayları; renk ırka göre.
+            var sc = (ship.Style ?? "") switch
+            {
+                "orun" => new Color(0.7f, 0.55f, 1f), "kul" => new Color(1f, 0.55f, 0.75f), "korsan" => new Color(1f, 0.6f, 0.4f),
+                "orgu" => new Color(1f, 0.9f, 0.88f), _ => new Color(0.4f, 0.85f, 1f),
+            };
+            float st = Time.GetTicksMsec() * 0.001f;
+            float glowA = 0.05f + 0.3f * recent * fill;
+            if (Settings.VfxScale > 0.3f)
+            {
+                Glow.Disc(this, Vector2.Zero, r * 1.02f, new Color(sc, 0.04f + 0.1f * recent));
+                Glow.Shock(this, Vector2.Zero, r * 1.08f, new Color(sc, 0.1f + 0.5f * recent * fill));
+            }
+            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(sc, glowA), 2f, true);
+            // enerji yayları: kalkan doluluğu kadar yay görünür (zayıf kalkan seyrek ve kesik görünür)
+            int arcs = Mathf.Max(2, Mathf.RoundToInt(6 * fill));
+            for (int k = 0; k < arcs; k++)
+            {
+                float a0 = st * 0.35f + k * Mathf.Tau / 6f + ship.Id * 0.7f;
+                DrawArc(Vector2.Zero, r, a0, a0 + 0.5f, 10, new Color(sc.Lightened(0.35f), 0.16f + 0.5f * recent), 2.6f, true);
+            }
         }
 
         float thrust = Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
@@ -644,6 +678,14 @@ public partial class EmitView : Node2D
         Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.8f, new Color(col, 0.85f), Glow.Hot);
         Glow.Streak(this, head, Vector2.Right, len * 0.55f, h * 0.38f, new Color(1f, 0.97f, 0.9f, 0.95f), Glow.Hot);
         Glow.Disc(this, head, h * 0.55f, new Color(col.Lightened(0.4f), 0.7f));
+        // imza biçimi: uzun ince alevlerde (iyon, art yakıcı, sıçrama) iğne çekirdek; geniş kısa alevlerde (Kül, kristal) yanlara taşan sis lobları
+        if (fs.Len >= 1.4f) Glow.Streak(this, head, Vector2.Right, len * 1.25f, h * 0.14f, new Color(1f, 1f, 1f, 0.9f), Glow.Hot);
+        if (fs.Wid >= 1.15f)
+            for (int k = -1; k <= 1; k += 2)
+            {
+                float wob = Mathf.Sin(time * 3.1f + seed + k) * 0.15f;
+                Glow.Disc(this, head + back * len * (0.45f + wob) + Vector2.Down * k * h * 0.32f, h * 0.5f, new Color(col, 0.35f));
+            }
         // şok elmasları: tam itkide alev boyunca kayan parlak boğumlar
         if (thrust > 0.6f && ShipView.CrewDetail)
             for (int k = 0; k < 3; k++)

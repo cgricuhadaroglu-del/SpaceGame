@@ -70,6 +70,24 @@ KORSAN.jag = True
 ORUN.hullpal = dict(hull='#2c6b66', hull_d='#1c4a49', hull_l='#3f8f86', hull_ll='#59ab9f', panel='#143836')
 KUL.hullpal = dict(hull='#353034', hull_d='#211d21', hull_l='#423c41', hull_ll='#4d464b', panel='#141114', metal_d='#1a161a')
 
+# ---- ırk parça malzemesi (sanat turu v0.44, 4. bölüm): silah, motor, reaktör ve gövde parçaları ırkın metalinde ve ışığında.
+KEHRIBAR.partpal = dict(metal='#766a58', metal_d='#4f4638', metal_l='#9a8c74', metal_ll='#bdae94', accent='#f2c45a')
+MAVI.partpal = dict(metal='#93a3b6', metal_d='#67778b', metal_l='#bccad8', metal_ll='#e4ecf4', panel='#4a5c72',
+    weapon='#3f7fd0', weapon_d='#2a5a9a', weapon_l='#7fb8ff', flame='#bff0ff', ember='#4ab0ff', reactor='#3f93a8', reactor_glow='#9ff0ff',
+    armor='#c3cfdb', armor_d='#93a3b6', armor_l='#eef3f8', cargo='#5f7fa8', cargo_d='#3f5f88', cargo_l='#86a6cc', accent='#bfe6ff', soot='#1c2430')
+KORSAN.partpal = dict(metal='#4d3d34', metal_d='#2c211b', metal_l='#6b5444', metal_ll='#876c58', panel='#1c1411',
+    weapon='#a8281e', weapon_d='#6e1a14', weapon_l='#d4503c', flame='#ff9a3a', ember='#e0401a', reactor='#8a5a1a', reactor_glow='#ffb84a',
+    armor='#5d4a3e', armor_d='#3a2c25', armor_l='#7a6352', cargo='#4a3a2a', cargo_d='#2e2218', cargo_l='#665038', accent='#d9c9a8',
+    shield='#7a3a30', shield_d='#4e241e', shield_glow='#ff9a7a', window='#ffb060', window_d='#a85a20')
+ORUN.partpal = dict(metal='#2f6f68', metal_d='#1c4a49', metal_l='#3f8f86', metal_ll='#62b4a6', panel='#143836',
+    weapon='#8a5ad0', weapon_d='#5f3a9a', weapon_l='#c09aff', flame='#d8fff4', ember='#7fe0c8', reactor='#6a4a9a', reactor_glow='#d8b8ff',
+    armor='#3f8f86', armor_d='#2a6a64', armor_l='#62b4a6', cargo='#3a5a7a', cargo_d='#263e58', cargo_l='#54789c', accent='#b89aff',
+    shield='#6a4a9a', shield_d='#4a3270', shield_glow='#d8b8ff', window='#b8fff0', window_d='#3fae98', mining='#3fae98', mining_d='#2a7d6d', mining_glow='#d8fff4')
+KUL.partpal = dict(metal='#383237', metal_d='#201c20', metal_l='#4c444a', metal_ll='#62585f', panel='#141114',
+    weapon='#c05a8a', weapon_d='#8a3a62', weapon_l='#ff8ab8', flame='#ffb0c8', ember='#ff5a7a', reactor='#8a3a3a', reactor_glow='#ff8a6a',
+    armor='#423c41', armor_d='#2a252a', armor_l='#5a5158', cargo='#3a3038', cargo_d='#241c22', cargo_l='#544650', accent='#ff9ac0',
+    shield='#8a3a62', shield_d='#5a2440', shield_glow='#ffb8d8', window='#ff8ab0', window_d='#8a3a62', mining='#c05a8a', mining_d='#8a3a62', mining_glow='#ffd0e6')
+
 def jagged(outline, cx, cy, seed):
     """Korsan silueti: köşeler düzensiz kayar, kenarların ortasına çentik ya da diş eklenir (hurdadan kaynak)."""
     rnd = random.Random(seed * 13 + 5)
@@ -2068,6 +2086,7 @@ def main():
         base = '' if key == default else f'variants/{key}/'
         for hid, fn in HULLS.items():
             if '--only-hulls' in sys.argv and '--hull' in sys.argv and hid != sys.argv[sys.argv.index('--hull') + 1]: continue
+            if '--only-parts' in sys.argv: continue
             d = fn(st)
             if hid == 'hull_scout': dress(d, st, 5)
             if getattr(st, 'crystal', False) and hid in ('hull_scout', 'hull_hauler'):
@@ -2077,11 +2096,11 @@ def main():
         P.clear(); P.update(P0)
         if key == 'orgu': P.update(P_ORGU)
         if '--only-hulls' in sys.argv: continue
-        if key == 'kul': continue  # Kül gölgeleri: parçalar varsayılan çizimle (ışıksız görünür)
+        P.update(getattr(st, 'partpal', {}))
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
     P.clear(); P.update(P0)
-    if '--only-hulls' in sys.argv: print(n, 'gövde SVG yazıldı'); return
+    if '--only-hulls' in sys.argv or '--only-parts' in sys.argv: print(n, 'SVG yazıldı'); return
     write('hulls/hull_nest.svg', hull_nest()); n += 1
     for k in ('trade', 'mining', 'forge', 'farm', 'frontier', 'refinery', 'factory', 'alien'):
         write(f'stations/station_{k}.svg', station(k)); n += 1
