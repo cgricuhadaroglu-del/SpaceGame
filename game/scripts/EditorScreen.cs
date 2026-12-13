@@ -707,7 +707,13 @@ public partial class EditorScreen : Node2D
         var hullRow = new HBoxContainer();
         hullRow.AddChild(new Label { Text = Tr("EDITOR_HULL") });
         _hullPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        foreach (var h in PlayerHulls) _hullPicker.AddItem(Tr("HULL_" + h.Id.ToUpperInvariant()));
+        foreach (var h in PlayerHulls)
+        {
+            // kademe ve kilit (kariyerde araştırılmamış gövde seçilemez)
+            bool hl = _career && Session.Sim is { } hs && Research.HullLocked(hs, h.Id);
+            _hullPicker.AddItem($"{ResearchPanel.TierBadge(h.Tier)} {Tr("HULL_" + h.Id.ToUpperInvariant())}" + (hl ? "  " + Tr("TIER_LOCKED_MARK") : ""));
+            if (hl) _hullPicker.SetItemDisabled(_hullPicker.ItemCount - 1, true);
+        }
         _hullPicker.ItemSelected += idx =>
         {
             var h = PlayerHulls.ElementAt((int)idx);
@@ -866,7 +872,7 @@ public partial class EditorScreen : Node2D
             if (_search is { Text.Length: > 0 } && !Tr("PART_" + p.Id.ToUpperInvariant()).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
                 && !p.Id.Contains(_search.Text, System.StringComparison.OrdinalIgnoreCase)) continue;
             _listedParts.Add(p);
-            var icon = ShipArt.Part(p.Id)?.Lit.DiffuseTexture;
+            var icon = ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
             int idx = _partList.AddItem(PartLabel(p), icon);
             _partList.SetItemTooltip(idx, PartTooltip(p));
         }
@@ -875,7 +881,7 @@ public partial class EditorScreen : Node2D
     }
 
     private string PartLabel(PartDef p) =>
-        $"{Tr("PART_" + p.Id.ToUpperInvariant())}{(_career ? $"  ×{Mathf.Max(Available(p.Id), 0)}" : "")}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)";
+        $"{ResearchPanel.TierBadge(p.Tier)} {Tr("PART_" + p.Id.ToUpperInvariant())}{(_career ? $"  ×{Mathf.Max(Available(p.Id), 0)}" : "")}  ({p.Width}×{p.Height}, {p.Mass:0.#} t)";
 
     /// <summary>Kariyerde parça sayılarını günceller (liste yeniden kurulmaz, seçim korunur).</summary>
     private void RefreshPartCounts()
@@ -889,7 +895,11 @@ public partial class EditorScreen : Node2D
 
     private string PartTooltip(PartDef p)
     {
-        var lines = new List<string> { Tr("PART_" + p.Id.ToUpperInvariant()), Tr("PART_DESC_" + p.Category.ToString().ToUpperInvariant()) };
+        var lines = new List<string> { $"{Tr("PART_" + p.Id.ToUpperInvariant())}  ({ResearchPanel.TierBadge(p.Tier)})", Tr("PART_DESC_" + p.Category.ToString().ToUpperInvariant()) };
+        if (Tr("PART_DESC_" + p.Id.ToUpperInvariant()) is var own && own != "PART_DESC_" + p.Id.ToUpperInvariant()) lines.Add(own);
+        if (Session.Sim is { } rs && Research.PartLocked(rs, p.Id) && Research.UnlockerOf(p.Id) is { } ut)
+            lines.Add(string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era));
+        if (p.Unique) lines.Add(Tr("PART_UNIQUE"));
         // sabit / taret ayrımı (kullanıcı 13.12: önemli)
         if (p.Category == PartCategory.Weapon) lines.Add(Tr("PART_FIXED"));
         if (p.Category == PartCategory.Turret) lines.Add(string.Format(Tr("PART_TURRET_INFO"), Mathf.RadToDeg(p.TurnRate).ToString("0")));
@@ -1099,7 +1109,7 @@ public partial class EditorOverlay : Node2D
         bool ok = Editor.GhostIssue is null;
         var tint = ok ? new Color(0.45f, 1f, 0.45f, 0.75f) : new Color(1f, 0.35f, 0.35f, 0.75f);
         var grect = WorldRect(g, Editor.GhostRot, snap.Center);
-        var art = ShipArt.Part(g.Id);
+        var art = ShipArt.Part(g.Art);
         if (art is not null)
         {
             var size = new Vector2(g.Width * U, g.Height * U);

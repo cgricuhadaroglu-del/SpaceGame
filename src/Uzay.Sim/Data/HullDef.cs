@@ -8,6 +8,8 @@ namespace Uzay.Sim.Data;
 public sealed record HullDef
 {
     public required string Id { get; init; }
+    /// <summary>Teknoloji kademesi 1-5.</summary>
+    public int Tier { get; init; } = 1;
     public float Mass { get; init; }
     public float Hp { get; init; }
     /// <summary>Kütle bütçesi: gövde + parçalar bunu aşamaz (karar 65).</summary>

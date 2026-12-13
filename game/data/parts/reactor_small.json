@@ -1,6 +1,7 @@
 {
   "id": "reactor_small",
   "category": "reactor",
+  "tier": 1,
   "width": 2,
   "height": 2,
   "mass": 3,

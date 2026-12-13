@@ -1,0 +1,21 @@
+{
+  "id": "plasma_t4",
+  "category": "weapon",
+  "tier": 4,
+  "sprite": "void_lance",
+  "width": 2,
+  "height": 1,
+  "mass": 2.6,
+  "hp": 30,
+  "powerDraw": 7,
+  "tags": [
+    "energy",
+    "plasma"
+  ],
+  "damage": 34,
+  "fireRate": 1.4,
+  "projectileSpeed": 70,
+  "range": 52,
+  "damageType": "energy",
+  "price": 4200
+}

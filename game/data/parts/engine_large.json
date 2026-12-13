@@ -1,6 +1,7 @@
 {
   "id": "engine_large",
   "category": "engine",
+  "tier": 3,
   "width": 3,
   "height": 3,
   "mass": 11,

@@ -174,6 +174,10 @@ public sealed class MechState
     public List<int> Reinforced { get; set; } = new();
     public List<string> Journal { get; set; } = new();
     public int? PendingWormhole { get; set; }
+    // tier ve benzersiz olaylar (kullanıcı 11:42Z)
+    public float ResearchExtra { get; set; }
+    /// <summary>Kum havuzu / test savaşı: her şey açık.</summary>
+    public bool ResearchAll { get; set; }
     [JsonIgnore] public bool AutoRetreatDone { get; set; }
     [JsonIgnore] public float Tick11 { get; set; }
     [JsonIgnore] public string? LastProbe { get; set; }

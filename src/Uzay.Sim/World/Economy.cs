@@ -83,8 +83,10 @@ public static class Economy
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (!st.Def.SellsParts.Contains(part.Id)) return TradeResult.NoMarket;
-        if (part.Tags.Contains("orun") && Reputation.Get(sim, "orun") < Reputation.OrunPartTrust) return TradeResult.NeedsTrust; // Orun teknolojisi (görev 83)
-        if (Research.PartLocked(sim, part.Id)) return TradeResult.NeedsResearch; // 2. çağ (görev 111)
+        // Orun teknolojisi (görev 83): ya Orun güveni (tür yoluyla teknoloji, GDD) ya da araştırma
+        if (part.Tags.Contains("orun")) { if (Research.PartLocked(sim, part.Id) && Reputation.Get(sim, "orun") < Reputation.OrunPartTrust) return TradeResult.NeedsTrust; }
+        else if (Research.PartLocked(sim, part.Id)) return TradeResult.NeedsResearch; // kademe kilidi
+        if (part.Unique) return TradeResult.NoMarket;
         if (part.Price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= part.Price;
         sim.Inventory[part.Id] = sim.Inventory.GetValueOrDefault(part.Id) + 1;

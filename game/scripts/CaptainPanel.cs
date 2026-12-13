@@ -19,6 +19,7 @@ public partial class CaptainPanel : CanvasLayer
     private double _t;
 
     public bool IsOpen => _panel.Visible;
+    public Action? OpenTree;
 
     public override void _Ready()
     {
@@ -88,28 +89,10 @@ public partial class CaptainPanel : CanvasLayer
 
         // araştırma
         _box.AddChild(Head(string.Format(Tr("RESEARCH_HEADER"), Research.Points(sim), Research.Era(sim))));
-        _box.AddChild(Text(Tr("RESEARCH_HELP")));
-        foreach (var t in Research.Techs)
-        {
-            var row = new HBoxContainer();
-            bool has = Research.Has(sim, t.Id);
-            bool open = Research.Available(sim, t);
-            row.AddChild(new Label
-            {
-                Text = $"{(t.Era == 2 ? "II" : "I")}  {Tr("TECH_" + t.Id.ToUpperInvariant())} — {Tr("TECH_" + t.Id.ToUpperInvariant() + "_DESC")}",
-                CustomMinimumSize = new Vector2(760, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart,
-                Modulate = new Color(1, 1, 1, has ? 0.55f : open ? 1f : 0.4f),
-            });
-            if (has) row.AddChild(new Label { Text = Tr("RESEARCH_DONE") });
-            else
-            {
-                var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), t.Cost), Disabled = !open || Research.Points(sim) < t.Cost };
-                string id = t.Id;
-                b.Pressed += () => Do(() => Research.Learn(sim, id));
-                row.AddChild(b);
-            }
-            _box.AddChild(row);
-        }
+        _box.AddChild(Text(string.Format(Tr("RESEARCH_SUMMARY"), sim.Mech.Techs.Count, Research.Techs.Length, Keybinds.Label("research"))));
+        var open = new Button { Text = string.Format(Tr("RESEARCH_OPEN_TREE"), Keybinds.Label("research")) };
+        open.Pressed += () => OpenTree?.Invoke();
+        _box.AddChild(open);
 
         // esirler
         _box.AddChild(Head(string.Format(Tr("PRISONERS_HEADER"), sim.Mech.Prisoners)));

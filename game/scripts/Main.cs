@@ -298,6 +298,12 @@ public partial class Main : Node2D
             if (sg is not null) { sgp.Teleport(new NVec(sg.X - 60, sg.Y + 20), 0); sgp.Velocity = NVec.Zero; }
             Uzay.Sim.World.Signals.Ping(_sim);
         }
+        if (OS.GetCmdlineUserArgs().Contains("--research-demo")) // bulutta görsel kontrol: teknoloji ağacı
+        {
+            _sim.Mech.ResearchExtra = 140;
+            foreach (var t in new[] { "t_sensors", "t_kits", "t_logistics", "t_autoguns", "t_frigates" }) Uzay.Sim.World.Research.Learn(_sim, t);
+            _research.Toggle(_sim, _data.Catalog);
+        }
         if (OS.GetCmdlineUserArgs().Contains("--captain-demo")) // bulutta görsel kontrol: kaptan paneli
         {
             Uzay.Sim.World.Career.Add(_sim, "scans", 12); _sim.Mech.ResearchBonus = 30; _sim.Mech.Prisoners = 3;
@@ -1347,6 +1353,7 @@ public partial class Main : Node2D
             return;
         }
         if (_captain.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "captain"))) { _captain.Close(); return; }
+        if (_research.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "research"))) { _research.Close(); return; }
         if (_help.Visible && (key.Keycode == Key.Escape || Keybinds.Is(key, "help"))) { _help.Visible = false; return; }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
         {

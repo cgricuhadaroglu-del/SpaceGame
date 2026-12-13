@@ -242,7 +242,13 @@
         "turret_heavy",
         "hangar",
         "engine_large",
-        "reactor_large"
+        "reactor_large",
+        "cannon_t2",
+        "cannon_t3",
+        "plasma_t4",
+        "armor_nanite",
+        "reactor_fusion",
+        "turret_nova"
       ],
       "recipes": [
         {
@@ -406,7 +412,9 @@
         "turret_light",
         "ion_cannon",
         "repair_beam",
-        "scanner_long"
+        "scanner_long",
+        "research_lab",
+        "laser_t2"
       ],
       "recipes": [],
       "extraMarket": [
@@ -482,7 +490,8 @@
         "engine_large",
         "reactor_large",
         "scanner_long",
-        "ecm_suite"
+        "ecm_suite",
+        "cannon_t2"
       ],
       "extraMarket": [
         {
@@ -625,7 +634,13 @@
         "point_defense",
         "ion_cannon",
         "repair_beam",
-        "hangar"
+        "hangar",
+        "laser_t2",
+        "laser_t3",
+        "missile_t3",
+        "turret_plasma",
+        "shield_t4",
+        "void_lance"
       ],
       "recipes": [
         {
@@ -707,7 +722,10 @@
         "torpedo_launcher",
         "point_defense",
         "ion_cannon",
-        "hangar"
+        "hangar",
+        "plasma_t4",
+        "shield_t4",
+        "research_lab"
       ]
     }
   ],

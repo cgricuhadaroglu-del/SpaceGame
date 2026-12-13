@@ -1,6 +1,7 @@
 {
   "id": "hangar",
   "category": "hangar",
+  "tier": 3,
   "width": 2,
   "height": 2,
   "mass": 4,

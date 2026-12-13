@@ -1,0 +1,23 @@
+{
+  "id": "turret_nova",
+  "category": "turret",
+  "tier": 5,
+  "sprite": "turret_heavy",
+  "width": 3,
+  "height": 3,
+  "mass": 8,
+  "hp": 110,
+  "powerDraw": 12,
+  "tags": [
+    "energy",
+    "heavy",
+    "nova"
+  ],
+  "damage": 60,
+  "fireRate": 0.8,
+  "projectileSpeed": 90,
+  "range": 64,
+  "damageType": "energy",
+  "turnRate": 1.5,
+  "price": 9000
+}

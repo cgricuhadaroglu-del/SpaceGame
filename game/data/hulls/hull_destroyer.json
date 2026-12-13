@@ -1,5 +1,6 @@
 {
   "id": "hull_destroyer",
+  "tier": 2,
   "mass": 26,
   "hp": 330,
   "massLimit": 110,

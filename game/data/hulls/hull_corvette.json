@@ -1,5 +1,6 @@
 {
   "id": "hull_corvette",
+  "tier": 1,
   "mass": 12,
   "hp": 130,
   "massLimit": 50,

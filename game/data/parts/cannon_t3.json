@@ -1,0 +1,22 @@
+{
+  "id": "cannon_t3",
+  "category": "weapon",
+  "tier": 3,
+  "sprite": "cannon",
+  "width": 2,
+  "height": 1,
+  "mass": 2.6,
+  "hp": 28,
+  "powerDraw": 3,
+  "tags": [
+    "kinetic",
+    "rail"
+  ],
+  "damage": 46,
+  "fireRate": 0.9,
+  "projectileSpeed": 120,
+  "range": 62,
+  "damageType": "kinetic",
+  "magazine": 50,
+  "price": 2200
+}

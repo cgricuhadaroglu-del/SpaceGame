@@ -1,5 +1,6 @@
 {
   "id": "hull_scout",
+  "tier": 1,
   "mass": 8,
   "hp": 90,
   "massLimit": 30,

@@ -1,5 +1,6 @@
 {
   "id": "hull_hauler",
+  "tier": 1,
   "mass": 20,
   "hp": 150,
   "massLimit": 80,

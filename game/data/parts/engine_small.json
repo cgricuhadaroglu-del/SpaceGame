@@ -1,6 +1,7 @@
 {
   "id": "engine_small",
   "category": "engine",
+  "tier": 1,
   "width": 1,
   "height": 1,
   "mass": 1.5,

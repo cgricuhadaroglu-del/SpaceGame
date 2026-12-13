@@ -36,6 +36,13 @@ public sealed record PartDef
 {
     public required string Id { get; init; }
     public required PartCategory Category { get; init; }
+    /// <summary>Teknoloji kademesi 1-5 (kullanıcı 13.12: her şey teknolojiyle açılır). T1 baştan açık.</summary>
+    public int Tier { get; init; } = 1;
+    /// <summary>Çizim kimliği (yoksa Id): kademeli sürümler temel çizimi kullanır.</summary>
+    public string? Sprite { get; init; }
+    /// <summary>Benzersiz olay ödülü (dükkânda satılmaz, kilit yok).</summary>
+    public bool Unique { get; init; }
+    public string Art => Sprite ?? Id;
     public int Width { get; init; } = 1;
     public int Height { get; init; } = 1;
     public float Mass { get; init; }

@@ -1078,14 +1078,14 @@ FLEET_FOCUS_OFF,Focus fire: off ({0}),Odak ateşi: kapalı ({0})
 FORMATION_WEDGE,wedge,kama
 FORMATION_LINE,line,sıra
 FORMATION_RING,ring,halka
-TRADE_ERR_NEEDSRESEARCH,Needs research first (I: captain panel).,Önce araştırma gerekli (I: kaptan paneli).
+TRADE_ERR_NEEDSRESEARCH,Locked: research its technology first (F2: tech tree).,Kilitli: önce teknolojisini araştır (F2: teknoloji ağacı).
 CAPTAIN_TITLE,Captain,Kaptan
 CAPTAIN_LEVEL,Captain level {0} / {1},Kaptan seviyesi {0} / {1}
 CAPTAIN_BONUS,"Sell prices +{0:0}%, repairs -{1:0}%, fleet command +{2} (limit now {3}). Experience comes from trade, fights, contracts and exploration.","Satış fiyatı +%{0:0}, onarım -%{1:0}, filo komutası +{2} (sınır şu an {3}). Deneyim ticaret, savaş, sözleşme ve keşiften gelir."
 CAPTAIN_OFFICERS,Officers (experience),Subaylar (deneyim)
 CAPTAIN_KEYS,{0}: power  ·  {1}: sensor ping  ·  {2}: repair kit  ·  {3}: fleet focus  ·  {4}: ransom,{0}: enerji  ·  {1}: sensör taraması  ·  {2}: onarım kiti  ·  {3}: filo odak ateşi  ·  {4}: fidye
 RESEARCH_HEADER,Research: {0:0} points  ·  era {1},Araştırma: {0:0} puan  ·  {1}. çağ
-RESEARCH_HELP,"Points come from scans, signals, ruins, inscriptions and scout reports. Three era I technologies open era II.","Puan tarama, sinyal, kalıntı, yazıt ve keşif raporlarından gelir. 1. çağdan üç teknoloji 2. çağı açar."
+RESEARCH_HELP,"Points come from scans, signals, ruins, inscriptions, scout reports, research labs and investing credits at stations. Three technologies of an era open the next era (5 eras = tiers T1-T5). F2 opens the tech tree.","Puan tarama, sinyal, kalıntı, yazıt, keşif raporu, araştırma laboratuvarı ve istasyonda kredi yatırımından gelir. Bir çağdan üç teknoloji sonraki çağı açar (5 çağ = T1-T5 kademeleri). F2 teknoloji ağacını açar."
 RESEARCH_LEARN,Research ({0:0}),Araştır ({0:0})
 RESEARCH_DONE,known,biliniyor
 TECH_T_SENSORS,Long sensors,Uzun sensörler
@@ -1099,9 +1099,9 @@ TECH_T_TACTICS_DESC,fleet damage +10%,filo hasarı +%10
 TECH_T_SCOUT_DRIVE,Scout drives,Keşif sürücüleri
 TECH_T_SCOUT_DRIVE_DESC,"scouting 40% faster, half the risk","keşif %40 hızlı, risk yarı"
 TECH_T_FLAK,Flak,Parçacık topu
-TECH_T_FLAK_DESC,flak cannons sold in shops,dükkânlarda parçacık topu satılır
+TECH_T_FLAK_DESC,unlocks flak cannon and point defense (T2),parçacık topu ve nokta savunma (T2) açılır
 TECH_T_MISSILES,Missiles,Füzeler
-TECH_T_MISSILES_DESC,missile racks sold in shops,dükkânlarda füze rampası satılır
+TECH_T_MISSILES_DESC,unlocks the missile rack (T2),füze rampası (T2) açılır
 TECH_T_REACTIVE,Reactive armor,Reaktif zırh
 TECH_T_REACTIVE_DESC,reactive armor sold in shops,dükkânlarda reaktif zırh satılır
 TECH_T_SHIELDS,Shield tuning,Kalkan ayarı
@@ -1636,3 +1636,81 @@ HUD_MERCHANT_HERE,A wandering merchant is in this system (gold mark on minimap),
 HUD_WORMHOLE,"Wormhole: hold {0} to enter (one-way, unknown exit)","Solucan deliği: girmek için {0} basılı tut (tek yön, çıkış bilinmez)"
 HUD_CAMERA_OFF,Camera moved — {0} to return,Kamera kaydı — dönmek için {0}
 KEY_CAMERA_RESET,Camera back to ship,Kamerayı gemiye döndür
+PART_CANNON_T2,Autocannon (T2),Otomatik top (T2)
+PART_DESC_CANNON_T2,"Fixed gun. Faster fire than the basic cannon, bigger magazine.","Sabit silah. Temel toptan hızlı ateşler, şarjörü büyük."
+PART_CANNON_T3,Railgun (T3),Ray topu (T3)
+PART_DESC_CANNON_T3,"Fixed gun. Slow, very fast heavy slug with long reach.","Sabit silah. Yavaş ateşler; çok hızlı, ağır, uzun menzilli mermi."
+PART_LASER_T2,Focused laser (T2),Odaklı lazer (T2)
+PART_DESC_LASER_T2,"Fixed energy gun. More damage and reach than the basic laser, no ammo.","Sabit enerji silahı. Temel lazerden güçlü ve uzun menzilli, mermi istemez."
+PART_LASER_T3,Beam laser (T3),Işın lazeri (T3)
+PART_DESC_LASER_T3,"Fixed energy gun. Rapid hot pulses, hungry for power.","Sabit enerji silahı. Hızlı sıcak darbeler, çok güç çeker."
+PART_MISSILE_T3,Swarm rack (T3),Sürü rampası (T3)
+PART_DESC_MISSILE_T3,Fixed launcher. Fires four small homing missiles per salvo.,Sabit rampa. Her salvoda dört küçük güdümlü füze atar.
+PART_PLASMA_T4,Plasma cannon (T4),Plazma topu (T4)
+PART_DESC_PLASMA_T4,Fixed energy gun. Heavy green plasma bolts.,Sabit enerji silahı. Ağır yeşil plazma topları.
+PART_TURRET_PLASMA,Plasma turret (T4),Plazma tareti (T4)
+PART_DESC_TURRET_PLASMA,Rotating heavy turret firing plasma bolts in any direction.,"Her yöne dönen ağır taret, plazma topu atar."
+PART_TURRET_NOVA,Nova turret (T5),Nova tareti (T5)
+PART_DESC_TURRET_NOVA,Rotating capital turret. Golden nova blasts that shake big ships.,Dönen ana taret. Büyük gemileri sarsan altın nova atışları.
+PART_SHIELD_T4,Aegis shield (T4),Aegis kalkanı (T4)
+PART_DESC_SHIELD_T4,Shield generator with much more capacity and fast recharge.,"Çok daha büyük kapasiteli, hızlı dolan kalkan üreteci."
+PART_ARMOR_NANITE,Nanite armor (T4),Nanit zırh (T4)
+PART_DESC_ARMOR_NANITE,"Dense self-knitting plate, resists blasts.","Kendini ören yoğun plaka, patlamaya dayanıklı."
+PART_REACTOR_FUSION,Fusion core (T5),Füzyon çekirdeği (T5)
+PART_DESC_REACTOR_FUSION,Huge power output for capital weapons.,Ana silahlar için çok büyük güç çıkışı.
+PART_RESEARCH_LAB,Research lab,Araştırma laboratuvarı
+PART_DESC_RESEARCH_LAB,"While intact, gives 1 research point per minute.",Sağlam olduğu sürece dakikada 1 araştırma puanı verir.
+TECH_T_AUTOGUNS,Autoguns,Otomatik toplar
+TECH_T_AUTOGUNS_DESC,unlocks autocannon (T2) and turret,otomatik top (T2) ve taret açılır
+TECH_T_OPTICS,Focus optics,Odak optiği
+TECH_T_OPTICS_DESC,unlocks focused laser (T2) and ECM suite,odaklı lazer (T2) ve ECM paketi açılır
+TECH_T_FRIGATES,Frigate yards,Fırkateyn tersanesi
+TECH_T_FRIGATES_DESC,"unlocks frigate, freighter and destroyer hulls and the repair beam","fırkateyn, yük gemisi, muhrip gövdeleri ve onarım ışını açılır"
+TECH_T_RAIL,Rail drivers,Ray sürücüleri
+TECH_T_RAIL_DESC,unlocks railgun (T3) and heavy turret,ray topu (T3) ve ağır taret açılır
+TECH_T_BEAMS,Beam weapons,Işın silahları
+TECH_T_BEAMS_DESC,unlocks beam laser (T3) and ion cannon,ışın lazeri (T3) ve iyon topu açılır
+TECH_T_TORPEDO,Torpedo works,Torpido atölyesi
+TECH_T_TORPEDO_DESC,unlocks torpedo launcher and swarm rack (T3),torpido rampası ve sürü rampası (T3) açılır
+TECH_T_HEAVY_DRIVE,Heavy drives,Ağır sürücüler
+TECH_T_HEAVY_DRIVE_DESC,unlocks large engine and long-range scanner,büyük motor ve uzun menzilli tarayıcı açılır
+TECH_T_CRUISERS,Cruiser yards,Kruvazör tersanesi
+TECH_T_CRUISERS_DESC,unlocks the cruiser hull (large),kruvazör gövdesi (büyük) açılır
+TECH_T_CARRIERS,Drone bays,Dron hangarları
+TECH_T_CARRIERS_DESC,unlocks the hangar (drones),hangar (dronlar) açılır
+TECH_T_PLASMA,Plasma,Plazma
+TECH_T_PLASMA_DESC,unlocks plasma cannon and plasma turret (T4),plazma topu ve plazma tareti (T4) açılır
+TECH_T_AEGIS,Aegis fields,Aegis alanları
+TECH_T_AEGIS_DESC,unlocks the aegis shield (T4),aegis kalkanı (T4) açılır
+TECH_T_NANITE,Nanites,Nanitler
+TECH_T_NANITE_DESC,unlocks nanite armor (T4),nanit zırh (T4) açılır
+TECH_T_POWER,Power grids,Güç şebekesi
+TECH_T_POWER_DESC,unlocks the large reactor,büyük reaktör açılır
+TECH_T_CAPITAL,Capital yards,Ana gemi tersanesi
+TECH_T_CAPITAL_DESC,unlocks the carrier hull (huge),taşıyıcı gövdesi (dev) açılır
+TECH_T_VOID,Void lance,Boşluk mızrağı
+TECH_T_VOID_DESC,unlocks the void lance (T5) everywhere,boşluk mızrağı (T5) her yerde açılır
+TECH_T_NOVA,Nova guns,Nova silahları
+TECH_T_NOVA_DESC,unlocks the nova turret (T5),nova tareti (T5) açılır
+TECH_T_FUSION,Fusion,Füzyon
+TECH_T_FUSION_DESC,unlocks the fusion core (T5),füzyon çekirdeği (T5) açılır
+TECH_T_TITAN,Titan yards,Titan tersanesi
+TECH_T_TITAN_DESC,unlocks the battleship hull (colossal),zırhlı gövdesi (devasa) açılır
+RESEARCH_TITLE,Technology tree,Teknoloji ağacı
+RESEARCH_CLOSE,Close (F2),Kapat (F2)
+RESEARCH_INVEST,Invest: +{0:0} points for {1:0}¢,Yatırım: {1:0}¢ ile +{0:0} puan
+RESEARCH_INVEST_TIP,Fund station scientists. Only while docked; price grows with your era.,İstasyon bilimcilerine para ver. Yalnız yanaşıkken; fiyat çağınla artar.
+RESEARCH_TREE_HEAD,Research points: {0:0}  ·  era {1} of 5  ·  research labs on your ship: {2},Araştırma puanı: {0:0}  ·  çağ {1}/5  ·  gemindeki laboratuvar: {2}
+RESEARCH_ERA_COL,Era {0} · {1},{0}. çağ · {1}
+RESEARCH_ERA_LOCKED,Locked: learn {0} technologies of era {1},Kilitli: {1}. çağdan {0} teknoloji öğren
+RESEARCH_ERA_PROGRESS,{0}/{1} learned to open era {2},{2}. çağ için {0}/{1} öğrenildi
+RESEARCH_WHY_ERA,This era is not open yet.,Bu çağ henüz açılmadı.
+RESEARCH_WHY_POINTS,{0:0} more points needed.,{0:0} puan daha gerekli.
+RESEARCH_SUMMARY,"{0}/{1} technologies learned. Weapons, parts and hulls of tiers T2-T5 open through research. Tree: {2}.","{0}/{1} teknoloji öğrenildi. T2-T5 kademesindeki silah, parça ve gövdeler araştırmayla açılır. Ağaç: {2}."
+RESEARCH_OPEN_TREE,Open technology tree ({0}),Teknoloji ağacını aç ({0})
+ACT_RESEARCH,Research,Araştırma
+KEY_RESEARCH,Technology tree,Teknoloji ağacı
+TIER_LOCKED_MARK,(locked),(kilitli)
+TIER_NEEDS_TECH,Needs technology: {0} (era {1}),Gereken teknoloji: {0} ({1}. çağ)
+YARD_LOCKED,locked: {0},kilitli: {0}
+PART_UNIQUE,"Unique: one of a kind, cannot be bought.","Benzersiz: tek örnek, satın alınamaz."

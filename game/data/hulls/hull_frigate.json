@@ -1,5 +1,6 @@
 {
   "id": "hull_frigate",
+  "tier": 2,
   "mass": 22,
   "hp": 260,
   "massLimit": 90,

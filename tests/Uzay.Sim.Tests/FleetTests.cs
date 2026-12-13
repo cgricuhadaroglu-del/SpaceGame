@@ -19,6 +19,7 @@ public class FleetTests
     private static (Simulation sim, Ship p, Station st) World()
     {
         var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.Mech.ResearchAll = true; // kademe kilidi bu testlerin konusu değil
         sim.SetupGalaxy(GalaxyGenerator.Generate(Def, Eco, 42), Eco);
         sim.BasicDesign = D(Eco.BasicShip);
         sim.PirateDesign = D(Eco.PirateShip);

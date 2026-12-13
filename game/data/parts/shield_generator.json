@@ -1,6 +1,7 @@
 {
   "id": "shield_generator",
   "category": "shield",
+  "tier": 1,
   "width": 2,
   "height": 2,
   "mass": 3,

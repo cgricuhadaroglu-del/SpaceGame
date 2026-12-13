@@ -1,5 +1,6 @@
 {
   "id": "hull_interceptor",
+  "tier": 1,
   "mass": 4,
   "hp": 50,
   "massLimit": 22,

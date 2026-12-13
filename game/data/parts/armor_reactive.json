@@ -1,6 +1,7 @@
 {
   "id": "armor_reactive",
   "category": "armor",
+  "tier": 2,
   "width": 1,
   "height": 1,
   "mass": 1.8,

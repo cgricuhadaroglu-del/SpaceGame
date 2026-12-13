@@ -175,7 +175,7 @@ public partial class CodexScreen : CanvasLayer
                 () => ShipArt.Icon("goods_" + good), null));
         foreach (var part in _catalog.Parts.Values.OrderBy(p => p.Id))
             _cards.Add(new Card("part:" + part.Id, "part", Tr("PART_" + part.Id.ToUpperInvariant()), PartText(part),
-                () => ShipArt.Part(part.Id)?.Lit.DiffuseTexture, null));
+                () => ShipArt.Part(part.Art)?.Lit.DiffuseTexture, null));
     }
 
     private Card Site(string id, Func<Texture2D?> art) =>

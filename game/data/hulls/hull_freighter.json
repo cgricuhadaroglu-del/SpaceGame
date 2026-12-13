@@ -1,5 +1,6 @@
 {
   "id": "hull_freighter",
+  "tier": 2,
   "mass": 26,
   "hp": 220,
   "massLimit": 95,

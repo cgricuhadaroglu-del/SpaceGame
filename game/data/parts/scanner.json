@@ -1,6 +1,7 @@
 {
   "id": "scanner",
   "category": "scanner",
+  "tier": 1,
   "width": 1,
   "height": 1,
   "mass": 1,

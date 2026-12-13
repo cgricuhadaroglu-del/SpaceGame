@@ -1,5 +1,6 @@
 {
   "id": "hull_miner",
+  "tier": 1,
   "mass": 20,
   "hp": 180,
   "massLimit": 90,

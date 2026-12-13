@@ -1,6 +1,7 @@
 {
   "id": "engine_medium",
   "category": "engine",
+  "tier": 1,
   "width": 2,
   "height": 2,
   "mass": 5,

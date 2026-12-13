@@ -1,5 +1,6 @@
 {
   "id": "hull_cruiser",
+  "tier": 3,
   "mass": 80,
   "hp": 1100,
   "massLimit": 300,

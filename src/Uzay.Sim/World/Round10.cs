@@ -95,6 +95,7 @@ public static class YardOrders
         int pending = sim.Mech.YardOrders.Sum(o => Fleet.FindDesign(sim, o.Design) is { } od ? Fleet.ClassPoints[od.Hull.SizeClass] : 0);
         if (Fleet.Used(sim) + pending + Fleet.ClassPoints[design.Hull.SizeClass] > Fleet.Cap(sim)) return TradeResult.NoSpace;
         if (design.Hull.SizeClass > Shipyard.MaxClass(st)) return TradeResult.NeedsYard;
+        if (Research.DesignLocked(sim, design)) return TradeResult.NeedsResearch;
         float price = Fleet.Price(design);
         if (price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= price;

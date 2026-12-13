@@ -146,7 +146,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
-            var art = ShipArt.Part(p.Def.Id, Ship?.Style ?? "");
+            var art = ShipArt.Part(p.Def.Art, Ship?.Style ?? "");
             if (art is not null)
             {
                 Texture2D tex = hpRatio < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
@@ -328,7 +328,7 @@ public partial class EmitView : Node2D
         {
             var p = design.Parts[i];
             if (!ship.IsPartAlive(i)) continue;
-            if (ShipArt.Part(p.Def.Id, ship.Style)?.Emit is { } pe)
+            if (ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
                 DrawFlame(ShipView.PartRect(design, p), thrust);

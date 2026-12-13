@@ -193,7 +193,12 @@ public partial class TradePanel : CanvasLayer
         {
             var def = _catalog.Parts[id];
             bool sold = _station.Def.SellsParts.Contains(id);
-            _parts.AddChild(new Label { Text = Tr("PART_" + id.ToUpperInvariant()) });
+            // kademe rozeti + kilit (kullanıcı 13.12: her şey teknolojiyle açılır)
+            bool locked = Research.PartLocked(_sim, id) && !(def.Tags.Contains("orun") && Reputation.Get(_sim, "orun") >= Reputation.OrunPartTrust);
+            var nameLbl = new Label { Text = $"{ResearchPanel.TierBadge(def.Tier)}  {Tr("PART_" + id.ToUpperInvariant())}" + (locked ? "  " + Tr("TIER_LOCKED_MARK") : ""), MouseFilter = Control.MouseFilterEnum.Pass,
+                TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant()) + (locked && Research.UnlockerOf(id) is { } ut ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era) : "") };
+            nameLbl.AddThemeColorOverride("font_color", locked ? new Color(0.55f, 0.5f, 0.45f) : ResearchPanel.TierColor(def.Tier).Darkened(0.45f));
+            _parts.AddChild(nameLbl);
             _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(id)}" });
             _parts.AddChild(new Label { Text = sold ? $"{def.Price:0}" : "—" });
             _parts.AddChild(new Label { Text = $"{def.Price * _sim.Economy.PartResale:0}" });
@@ -611,13 +616,14 @@ public partial class TradePanel : CanvasLayer
             row.AddChild(new Label
             {
                 Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d))
-                    + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + "  ·  " + string.Format(Tr("YARD_POINTS"), Fleet.Points(d)) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : ""),
+                    + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + "  ·  " + string.Format(Tr("YARD_POINTS"), Fleet.Points(d)) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : "")
+                    + "  ·  " + ResearchPanel.TierBadge(DesignTier(d)) + (Research.DesignLocked(_sim, d) ? "  " + string.Format(Tr("YARD_LOCKED"), LockReason(d)) : ""),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
             // XL/XXL: sipariş, inşa süresi var (görev 200)
             float bt = YardOrders.BuildTime(d);
-            var buy = Small(bt > 0 ? string.Format(Tr("YARD_ORDER"), bt) : Tr("YARD_BUY"), () => Do((s, st) => YardOrders.Order(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!));
+            var buy = Small(bt > 0 ? string.Format(Tr("YARD_ORDER"), bt) : Tr("YARD_BUY"), () => Do((s, st) => YardOrders.Order(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!) && !Research.DesignLocked(_sim, d));
             if (bt > 0) buy.TooltipText = Tr("YARD_ORDER_TIP");
             row.AddChild(buy);
             _yard.AddChild(row);
@@ -664,6 +670,18 @@ public partial class TradePanel : CanvasLayer
         l.AddThemeFontSizeOverride("font_size", 15);
         l.Modulate = new Color(1, 1, 1, 0.65f);
         return l;
+    }
+
+    /// <summary>Tasarımın kademesi: gövde ve parçaların en yükseği.</summary>
+    public static int DesignTier(Uzay.Sim.Ships.ShipDesign d) => Math.Max(d.Hull.Tier, d.Parts.Count == 0 ? 1 : d.Parts.Max(p => p.Def.Tier));
+
+    /// <summary>Kilitli tasarım için gereken teknolojiler (adlarıyla).</summary>
+    private string LockReason(Uzay.Sim.Ships.ShipDesign d)
+    {
+        var ids = new[] { d.Hull.Id }.Concat(d.Parts.Select(p => p.Def.Id)).Distinct()
+            .Where(id => id == d.Hull.Id ? Research.HullLocked(_sim, id) : Research.PartLocked(_sim, id))
+            .Select(Research.UnlockerOf).Where(t => t is not null).Select(t => t!).Distinct().OrderBy(t => t.Era);
+        return string.Join(", ", ids.Select(t => $"{Tr("TECH_" + t.Id.ToUpperInvariant())} (T{t.Era})"));
     }
 
     private static Button Small(string text, Action onPress, bool enabled)

@@ -1,0 +1,20 @@
+{
+  "id": "laser_t2",
+  "category": "weapon",
+  "tier": 2,
+  "sprite": "laser",
+  "width": 2,
+  "height": 1,
+  "mass": 1.6,
+  "hp": 18,
+  "powerDraw": 4,
+  "tags": [
+    "energy"
+  ],
+  "damage": 8,
+  "fireRate": 6,
+  "projectileSpeed": 100,
+  "range": 38,
+  "damageType": "energy",
+  "price": 1000
+}

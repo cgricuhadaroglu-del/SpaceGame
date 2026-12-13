@@ -20,8 +20,13 @@ public partial class Main
     private int _lastGroupKey;
     private double _lastGroupTime;
 
+    private ResearchPanel _research = null!;
+
     private void SetupRound11()
     {
+        _research = new ResearchPanel();
+        AddChild(_research);
+        _captain.OpenTree = () => { _captain.Close(); _research.Toggle(_sim, _data.Catalog); };
         FleetUi.FocusShip = s => PeekAt(Units.ToPixels(s.Position), 5);
         FleetUi.FocusGroup = g => FocusGroup(g);
     }
@@ -101,6 +106,7 @@ public partial class Main
             }
             return false; // tek basış: 7. tur seçimi
         }
+        if (Keybinds.Is(key, "research")) { _research.Toggle(_sim, _data.Catalog); return true; }
         if (Keybinds.Is(key, "camera_reset")) { _camOffset = Vector2.Zero; _camHold = 0; return true; }
         // gezgin tüccar: yanındayken T
         if (Keybinds.Is(key, "trade") && Player is { } p && _sim.DockedStation(p) is null && Merchants.Near(_sim, p) is { } m)
@@ -118,6 +124,7 @@ public partial class Main
     private void Round11Toasts()
     {
         var m = _sim.Mech;
+        if ((Session.Sandbox || _testFight) && !m.ResearchAll) m.ResearchAll = true; // kum havuzu: her şey açık
         if (m.LastProbe is { } pr) { Toast(string.Format(Tr("TOAST_PROBE"), pr), true); m.LastProbe = null; }
         if (m.LastWormhole is { } wh) { Toast(string.Format(Tr("TOAST_WORMHOLE"), wh), true); AudioDirector.Ui("alert"); m.LastWormhole = null; SyncViews(); }
         if (m.LastAutoRetreat) { Toast(Tr("TOAST_AUTO_RETREAT"), true); AudioDirector.Ui("alert"); m.LastAutoRetreat = false; }

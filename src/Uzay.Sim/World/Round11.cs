@@ -300,6 +300,7 @@ public static class Round11
             Combat11.DamageControl(sim);
             Combat11.Reinforce(sim);
             Combat11.AutoResupply(sim);
+            Research.StepLabs(sim, 1f);
         }
         Journal.Collect(sim);
     }

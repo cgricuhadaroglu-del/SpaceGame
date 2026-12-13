@@ -113,6 +113,12 @@ public partial class CombatFx : Node2D
                 // iyon isabeti: mavi elektrik patlaması (zikzak arklar çizimde)
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.45f, Size = 20, Color = WeaponColor(e.WeaponId), Weapon = "ion" });
                 break;
+            case CombatEventKind.Hit when e.WeaponId is "plasma_t4" or "turret_plasma" or "turret_nova" or "cannon_t3":
+                // ağır kademe isabeti: büyük renkli patlama halkası + kıvılcım saçılması
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = e.WeaponId == "turret_nova" ? 0.6f : 0.4f, Size = e.WeaponId == "turret_nova" ? 30 : 20,
+                    Color = e.WeaponId == "cannon_t3" ? new Color(0.75f, 0.9f, 1f) : WeaponColor(e.WeaponId), Debris = Scatter(10, 110), Weapon = e.WeaponId });
+                if (Settings.VfxScale > 0.5f) AddSmoke(pos, 2, 10f, 0.6f, null, e.WeaponId != "cannon_t3");
+                break;
             case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
                 // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.55f, Size = 34, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(10, 90), Weapon = "boom" });
@@ -175,6 +181,10 @@ public partial class CombatFx : Node2D
         "void_lance" => new Color(0.55f, 0.75f, 1f),
         "ion_cannon" => new Color(0.4f, 0.75f, 1f),
         "point_defense" => new Color(1f, 0.9f, 0.5f),
+        "laser_t2" => new Color(1f, 0.55f, 0.2f),
+        "laser_t3" => new Color(1f, 0.3f, 0.75f),
+        "plasma_t4" or "turret_plasma" => new Color(0.45f, 1f, 0.45f),
+        "turret_nova" => new Color(1f, 0.82f, 0.3f),
         _ => new Color(1f, 0.32f, 0.28f),
     };
 
@@ -272,6 +282,31 @@ public partial class CombatFx : Node2D
                     DrawLine(a0, a0 + Vector2.FromAngle(time * 31f + k * 1.7f) * 8f, new Color(0.7f, 0.9f, 1f, 0.8f), 1.2f);
                 }
             }
+            else if (p.WeaponId is "plasma_t4" or "turret_plasma" or "turret_nova")
+            {
+                // plazma (T4) yeşil, nova (T5) altın: dalgalanan sıcak küre + uzun soluk kuyruk + kıvılcımlar
+                bool nova = p.WeaponId == "turret_nova";
+                var c = WeaponColor(p.WeaponId);
+                float r = (nova ? 9f : 6.5f) * (0.85f + 0.15f * Mathf.Sin(time * 30f + p.GetHashCode()));
+                DrawLine(pos - dir * (nova ? 40f : 28f), pos, new Color(c, 0.18f), r * 1.6f);
+                DrawLine(pos - dir * (nova ? 26f : 18f), pos, new Color(c, 0.45f), r * 0.8f);
+                DrawCircle(pos, r * 1.9f, new Color(c, 0.2f));
+                DrawCircle(pos, r, new Color(c, 0.85f));
+                DrawCircle(pos, r * 0.45f, new Color(1f, 1f, 0.92f));
+                for (int k = 0; k < (nova ? 4 : 2); k++)
+                {
+                    var a0 = pos + Vector2.FromAngle(time * 17f + k * 1.9f) * r;
+                    DrawLine(a0, a0 + Vector2.FromAngle(time * 23f + k * 2.3f) * r * 0.9f, new Color(c.Lightened(0.4f), 0.8f), 1.3f);
+                }
+            }
+            else if (p.WeaponId == "cannon_t3")
+            {
+                // ray topu (T3): çok uzun, ince, beyaz-mavi iz; çekirdek parlak
+                DrawLine(pos - dir * 60f, pos, new Color(0.6f, 0.8f, 1f, 0.18f), 6f);
+                DrawLine(pos - dir * 48f, pos, new Color(0.75f, 0.9f, 1f, 0.6f), 2.4f);
+                DrawLine(pos - dir * 20f, pos, new Color(1f, 1f, 1f, 0.95f), 1.4f);
+                DrawCircle(pos, 3.5f, new Color(0.85f, 0.95f, 1f));
+            }
             else if (p.WeaponId == "point_defense")
             {
                 // nokta savunma izli mermisi: ince, kısa, parlak sarı çizgi
@@ -295,7 +330,7 @@ public partial class CombatFx : Node2D
             {
                 // lazer: geniş yumuşak hale, renkli orta, beyaz çekirdek
                 var c = WeaponColor(p.WeaponId);
-                float len = p.WeaponId == "void_lance" ? 34f : 26f;
+                float len = p.WeaponId == "void_lance" ? 34f : p.WeaponId == "laser_t3" ? 40f : p.WeaponId == "laser_t2" ? 30f : 26f;
                 DrawLine(pos - dir * len, pos, new Color(c, 0.18f), 10f);
                 DrawLine(pos - dir * len, pos, new Color(c, 0.75f), 4f);
                 DrawLine(pos - dir * (len * 0.7f), pos, new Color(1f, 0.95f, 0.92f, 1f), 1.6f);

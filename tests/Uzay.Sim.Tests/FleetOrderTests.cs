@@ -17,6 +17,7 @@ public class FleetOrderTests
     private static (Simulation sim, Ship p, Station st) World()
     {
         var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.Mech.ResearchAll = true; // kademe kilidi bu testlerin konusu değil
         sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), Eco, 42), Eco);
         sim.BasicDesign = D(Eco.BasicShip);
         foreach (var id in Eco.FleetShips) sim.ShipyardDesigns.Add(D(id));

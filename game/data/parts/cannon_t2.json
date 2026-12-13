@@ -1,0 +1,21 @@
+{
+  "id": "cannon_t2",
+  "category": "weapon",
+  "tier": 2,
+  "sprite": "cannon",
+  "width": 2,
+  "height": 1,
+  "mass": 2.2,
+  "hp": 24,
+  "powerDraw": 1,
+  "tags": [
+    "kinetic"
+  ],
+  "damage": 10,
+  "fireRate": 4,
+  "projectileSpeed": 50,
+  "range": 42,
+  "damageType": "kinetic",
+  "magazine": 120,
+  "price": 900
+}

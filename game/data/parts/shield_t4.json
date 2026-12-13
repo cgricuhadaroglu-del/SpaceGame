@@ -1,0 +1,14 @@
+{
+  "id": "shield_t4",
+  "category": "shield",
+  "tier": 4,
+  "sprite": "shield_generator",
+  "width": 2,
+  "height": 2,
+  "mass": 3.5,
+  "hp": 34,
+  "powerDraw": 7,
+  "shieldCapacity": 150,
+  "shieldRegen": 18,
+  "price": 4000
+}

@@ -1,0 +1,21 @@
+{
+  "id": "laser_t3",
+  "category": "weapon",
+  "tier": 3,
+  "sprite": "laser",
+  "width": 2,
+  "height": 1,
+  "mass": 1.8,
+  "hp": 22,
+  "powerDraw": 6,
+  "tags": [
+    "energy",
+    "beam"
+  ],
+  "damage": 11,
+  "fireRate": 7,
+  "projectileSpeed": 120,
+  "range": 46,
+  "damageType": "energy",
+  "price": 2300
+}

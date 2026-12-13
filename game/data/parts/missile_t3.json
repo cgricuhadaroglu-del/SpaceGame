@@ -1,0 +1,26 @@
+{
+  "id": "missile_t3",
+  "category": "weapon",
+  "tier": 3,
+  "sprite": "missile_rack",
+  "width": 2,
+  "height": 1,
+  "mass": 2.8,
+  "hp": 22,
+  "powerDraw": 1,
+  "tags": [
+    "explosive",
+    "missile",
+    "swarm"
+  ],
+  "damage": 16,
+  "fireRate": 0.5,
+  "projectileSpeed": 26,
+  "range": 80,
+  "damageType": "explosive",
+  "homing": 1.6,
+  "pellets": 4,
+  "spread": 30,
+  "magazine": 48,
+  "price": 2400
+}

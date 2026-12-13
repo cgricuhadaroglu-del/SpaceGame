@@ -1,6 +1,7 @@
 {
   "id": "reactor_large",
   "category": "reactor",
+  "tier": 4,
   "width": 3,
   "height": 3,
   "mass": 8,

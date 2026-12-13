@@ -1,6 +1,7 @@
 {
   "id": "void_lance",
   "category": "weapon",
+  "tier": 5,
   "width": 2,
   "height": 1,
   "mass": 2,

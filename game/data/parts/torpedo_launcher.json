@@ -1,6 +1,7 @@
 {
   "id": "torpedo_launcher",
   "category": "weapon",
+  "tier": 3,
   "width": 3,
   "height": 1,
   "mass": 4,

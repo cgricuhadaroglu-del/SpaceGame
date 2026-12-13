@@ -1,6 +1,7 @@
 {
   "id": "turret_heavy",
   "category": "turret",
+  "tier": 3,
   "width": 3,
   "height": 3,
   "mass": 7,

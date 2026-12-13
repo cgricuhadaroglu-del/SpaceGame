@@ -1,5 +1,6 @@
 {
   "id": "hull_carrier",
+  "tier": 4,
   "mass": 100,
   "hp": 1300,
   "massLimit": 360,

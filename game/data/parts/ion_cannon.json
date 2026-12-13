@@ -1,6 +1,7 @@
 {
   "id": "ion_cannon",
   "category": "weapon",
+  "tier": 3,
   "width": 2,
   "height": 1,
   "mass": 2,

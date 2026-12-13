@@ -1,0 +1,23 @@
+{
+  "id": "turret_plasma",
+  "category": "turret",
+  "tier": 4,
+  "sprite": "turret_heavy",
+  "width": 3,
+  "height": 3,
+  "mass": 7.5,
+  "hp": 80,
+  "powerDraw": 8,
+  "tags": [
+    "energy",
+    "heavy",
+    "plasma"
+  ],
+  "damage": 30,
+  "fireRate": 1.2,
+  "projectileSpeed": 70,
+  "range": 54,
+  "damageType": "energy",
+  "turnRate": 1.6,
+  "price": 5200
+}

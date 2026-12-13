@@ -1,42 +1,81 @@
 namespace Uzay.Sim.World;
 
-/// <summary>Teknoloji: kimlik, çağ, bedel (araştırma puanı), açtığı parçalar.</summary>
-public sealed record TechDef(string Id, int Era, float Cost, string[] Parts);
+/// <summary>Teknoloji: kimlik, çağ (= açtığı kademe), bedel (araştırma puanı), açtığı parçalar ve gövdeler.</summary>
+public sealed record TechDef(string Id, int Era, float Cost, string[] Parts, string[]? Hulls = null)
+{
+    public string[] HullIds => Hulls ?? Array.Empty<string>();
+}
 
 /// <summary>
-/// Araştırma (görev 110-111; GDD: keşif/tür/ticaretle teknoloji, MVP 2 çağ). Puan keşiften gelir (ayrı sayaç yok):
-/// tarama 3, sinyal 4, kalıntı 10, yazıt 6, keşif raporu 3, veri önbelleği +8. Harcanan puan kayıtta.
-/// 1. çağ: açık. 2. çağ: 1. çağdan 3 teknoloji sonra. 2. çağ parçaları araştırılmadan dükkânda satılmaz
-/// (zaten sahip olunan ve tersane gemilerindeki parçalar etkilenmez).
-/// Varsayım: liste kodda (veri dosyası sonra; mod desteği gelince).
+/// Araştırma ve kademeler (görev 110-111; kullanıcı 13.12 11:42Z: silahlar tier tier, her şey teknolojiyle açılır).
+/// 5 çağ = 5 kademe (T1-T5). T1 parça/gövde baştan açık; T2+ her parça ve gövde bir teknolojiye bağlıdır,
+/// araştırılmadan dükkânda satılmaz, tersanede o gövde ya da parçayı taşıyan gemi alınmaz, editörde kilitli görünür.
+/// Bir sonraki çağ, bulunulan çağdan <see cref="EraNeeds"/> teknoloji sonra açılır.
+/// Puan keşiften gelir (tarama 3, sinyal 4, kalıntı 10, yazıt 6, keşif raporu 3, gezegen 2, bonus), ayrıca
+/// istasyonda kredi yatırımı ve araştırma laboratuvarı parçası (lab etiketi) ile.
+/// Elde edilmiş parçalar (envanter, ganimet, benzersiz ödül) kilitten etkilenmez.
 /// </summary>
 public static class Research
 {
     public static readonly TechDef[] Techs =
     {
+        // 1. çağ: destek teknolojileri
         new("t_sensors", 1, 10, Array.Empty<string>()),
         new("t_kits", 1, 10, Array.Empty<string>()),
         new("t_logistics", 1, 15, Array.Empty<string>()),
         new("t_tactics", 1, 15, Array.Empty<string>()),
         new("t_scout_drive", 1, 12, Array.Empty<string>()),
-        new("t_flak", 2, 25, new[] { "flak_cannon" }),
-        new("t_missiles", 2, 25, new[] { "missile_rack", "torpedo_launcher" }),
+        // 2. çağ: T2
+        new("t_flak", 2, 25, new[] { "flak_cannon", "point_defense" }),
+        new("t_missiles", 2, 25, new[] { "missile_rack" }),
         new("t_reactive", 2, 25, new[] { "armor_reactive" }),
         new("t_shields", 2, 30, Array.Empty<string>()),
-        new("t_command", 2, 30, new[] { "hangar" }),
+        new("t_command", 2, 30, Array.Empty<string>()),
+        new("t_autoguns", 2, 28, new[] { "cannon_t2", "turret" }),
+        new("t_optics", 2, 28, new[] { "laser_t2", "ecm_suite" }),
+        new("t_frigates", 2, 32, new[] { "repair_beam" }, new[] { "hull_frigate", "hull_freighter", "hull_destroyer" }),
+        // 3. çağ: T3
+        new("t_rail", 3, 50, new[] { "cannon_t3", "turret_heavy" }),
+        new("t_beams", 3, 50, new[] { "laser_t3", "ion_cannon" }),
+        new("t_torpedo", 3, 50, new[] { "torpedo_launcher", "missile_t3" }),
+        new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long" }),
+        new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
+        new("t_carriers", 3, 55, new[] { "hangar" }),
+        // 4. çağ: T4
+        new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma" }),
+        new("t_aegis", 4, 75, new[] { "shield_t4" }),
+        new("t_nanite", 4, 70, new[] { "armor_nanite" }),
+        new("t_power", 4, 70, new[] { "reactor_large" }),
+        new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
+        // 5. çağ: T5
+        new("t_void", 5, 120, new[] { "void_lance" }),
+        new("t_nova", 5, 130, new[] { "turret_nova" }),
+        new("t_fusion", 5, 110, new[] { "reactor_fusion" }),
+        new("t_titan", 5, 140, Array.Empty<string>(), new[] { "hull_battleship" }),
     };
 
     public const int Era2Needs = 3;
+    public const int EraNeeds = 3, MaxEra = 5;
+
+    /// <summary>Kredi yatırımı: istasyonda, çağ başına artan fiyatla 5 puan.</summary>
+    public const float InvestPoints = 5f, InvestBase = 250f;
+    /// <summary>Laboratuvar: lab etiketli sağlam parça başına dakikada 1 puan.</summary>
+    public const float LabPerMinute = 1f;
 
     public static float Earned(Simulation sim) =>
-        Career.Get(sim, "scans") * 3 + Career.Get(sim, "signals") * 4 + Career.Get(sim, "ruins") * 10
+        sim.Mech.ResearchExtra + Career.Get(sim, "scans") * 3 + Career.Get(sim, "signals") * 4 + Career.Get(sim, "ruins") * 10
         + Career.Get(sim, "inscriptions") * 6 + Career.Get(sim, "scout_reports") * 3 + Career.Get(sim, "planet_surveys") * 2 + sim.Mech.ResearchBonus;
 
     public static float Points(Simulation sim) => Earned(sim) - sim.Mech.ResearchSpent;
 
     public static bool Has(Simulation sim, string id) => sim.Mech.Techs.Contains(id);
 
-    public static int Era(Simulation sim) => sim.Mech.Techs.Count(t => Techs.FirstOrDefault(x => x.Id == t)?.Era == 1) >= Era2Needs ? 2 : 1;
+    public static int Era(Simulation sim)
+    {
+        int era = 1;
+        while (era < MaxEra && sim.Mech.Techs.Count(t => Techs.FirstOrDefault(x => x.Id == t)?.Era == era) >= EraNeeds) era++;
+        return era;
+    }
 
     public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim);
 
@@ -51,9 +90,43 @@ public static class Research
         return TradeResult.Ok;
     }
 
-    /// <summary>Parça bir 2. çağ teknolojisine bağlı ve henüz araştırılmadı mı.</summary>
+    /// <summary>Parça bir teknolojiye bağlı ve henüz araştırılmadı mı.</summary>
     public static bool PartLocked(Simulation sim, string partId) =>
-        Techs.Any(t => t.Parts.Contains(partId) && !Has(sim, t.Id));
+        !sim.Mech.ResearchAll && Techs.Any(t => t.Parts.Contains(partId) && !Has(sim, t.Id));
+
+    public static bool HullLocked(Simulation sim, string hullId) =>
+        !sim.Mech.ResearchAll && Techs.Any(t => t.HullIds.Contains(hullId) && !Has(sim, t.Id));
+
+    /// <summary>Tasarımın gövdesi ya da bir parçası kilitli mi (tersane alımı, sipariş).</summary>
+    public static bool DesignLocked(Simulation sim, Ships.ShipDesign d) =>
+        HullLocked(sim, d.Hull.Id) || d.Parts.Any(p => PartLocked(sim, p.Def.Id));
+
+    /// <summary>Parçayı ya da gövdeyi açan teknoloji (yoksa null).</summary>
+    public static TechDef? UnlockerOf(string id) => Techs.FirstOrDefault(t => t.Parts.Contains(id) || t.HullIds.Contains(id));
+
+    public static float InvestPrice(Simulation sim) => InvestBase * Era(sim);
+
+    public static TradeResult Invest(Simulation sim, Flight.Ship player)
+    {
+        if (sim.DockedStation(player) is null) return TradeResult.NotDocked;
+        float price = InvestPrice(sim);
+        if (sim.Credits < price) return TradeResult.NotEnoughCredits;
+        sim.Credits -= price;
+        sim.Mech.ResearchExtra += InvestPoints;
+        Career.Add(sim, "research_invested", price);
+        return TradeResult.Ok;
+    }
+
+    /// <summary>Saniyelik adım: laboratuvar puanı.</summary>
+    public static void StepLabs(Simulation sim, float dt)
+    {
+        if (sim.PlayerShip is not { } p) return;
+        int labs = 0;
+        for (int i = 0; i < p.PartHp.Length; i++) if (p.PartHp[i] > 0 && p.Design.Parts[i].Def.HasTag("lab")) labs++;
+        foreach (var f in Fleet.Members(sim))
+            for (int i = 0; i < f.PartHp.Length; i++) if (f.PartHp[i] > 0 && f.Design.Parts[i].Def.HasTag("lab")) labs++;
+        if (labs > 0) sim.Mech.ResearchExtra += labs * LabPerMinute / 60f * dt;
+    }
 
     // ---- etkiler
     /// <summary>t_sensors: ping menzili +%50, bekleme -%30.</summary>
