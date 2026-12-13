@@ -36,11 +36,13 @@ public static class Research
         new("t_gimbal", 2, 28, Array.Empty<string>()),
         new("t_supply", 2, 30, new[] { "supply_bay" }),
         new("t_tractor", 2, 26, new[] { "tractor_beam" }),
+        new("t_colonization", 2, 30, Array.Empty<string>()),
         new("t_frigates", 2, 32, new[] { "repair_beam" }, new[] { "hull_frigate", "hull_freighter", "hull_destroyer" }),
         // 3. çağ: T3
         new("t_rail", 3, 50, new[] { "cannon_t3", "turret_heavy", "turret_light_t3", "flak_t3" }),
         new("t_beams", 3, 50, new[] { "laser_t3", "ion_cannon", "pd_heavy" }),
         new("t_torpedo", 3, 50, new[] { "torpedo_launcher", "missile_t3" }),
+        new("t_thermal", 3, 40, new[] { "radiator_large" }),
         new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long", "engine_medium_t3" }),
         new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
         new("t_carriers", 3, 55, new[] { "hangar" }),

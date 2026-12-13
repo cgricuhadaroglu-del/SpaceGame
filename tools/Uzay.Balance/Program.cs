@@ -337,6 +337,35 @@ public static class Program
         sb.AppendLine("Yığılma örneği: Saldırı doktrini + tam ivme + yaylım ateşi = ×1,10 × 1,10 × 1,30 ≈ ×1,57 hasar.");
         sb.AppendLine();
 
+        // 12) ısı ve yerleşim (Cosmoteer C1/C4, görev 612-615)
+        sb.AppendLine("## 12. Isı ve yerleşim (görev 612)");
+        sb.AppendLine();
+        sb.AppendLine("Tam ateşte ısı üretimi / soğutma. Isınma süresi dolunca silahlar yarı hızda ateşler (ısı yarıya inene kadar). Aşırı yük: atış ×1,25, ısı ×1,8.");
+        sb.AppendLine();
+        sb.AppendLine("| Tasarım | Üretim/sn | Soğutma/sn | Oran | Isınma | Aşırı yükte | Reaktör yanı silah | Analiz |");
+        sb.AppendLine("|---|---:|---:|---:|---:|---:|---:|---|");
+        foreach (var id in eco.FleetShips.Concat(new[] { "pirate_raider", "pirate_brute" }).Distinct())
+        {
+            var d = Design(id);
+            float a = Heat.TimeToOverheat(d), b = Heat.TimeToOverheat(d, true);
+            var worst = DesignAnalysis.Analyze(d).OrderByDescending(f => f.Severity).First();
+            sb.AppendLine(string.Format(Inv, "| {0} | {1:0.0} | {2:0.0} | {3:0.00} | {4} | {5} | {6} | {7} |", id, Heat.Generation(d), Heat.Cool(d), Heat.Ratio(d),
+                float.IsInfinity(a) ? "-" : a.ToString("0", Inv) + " sn", float.IsInfinity(b) ? "-" : b.ToString("0", Inv) + " sn", Layout.For(d).ReactorLinked, worst.Key.Replace("ANALYSIS_", "").ToLowerInvariant()));
+        }
+        sb.AppendLine();
+        sb.AppendLine("## 13. Arena örnekleri (görev 620)");
+        sb.AppendLine();
+        sb.AppendLine("| A | B | Kazanan | Süre | A hasarı | B hasarı |");
+        sb.AppendLine("|---|---|---|---:|---:|---:|");
+        foreach (var (x, nx, y, ny) in new[] { ("heavy_cruiser", 1, "pirate_raider", 3), ("heavy_cruiser_mk2", 1, "heavy_cruiser", 1), ("battleship_mk2", 1, "battleship", 1), ("interceptor_mk2", 2, "strike_destroyer", 1) })
+        {
+            var asim = new Simulation(flight, combat);
+            asim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
+            var r = Arena.Fight(asim, Design(x), nx, Design(y), ny);
+            sb.AppendLine(string.Format(Inv, "| {0} ×{1} | {2} ×{3} | {4} | {5:0} sn | {6:0} | {7:0} |", x, nx, y, ny, r.Winner == 1 ? "A" : r.Winner == 2 ? "B" : "berabere", r.Time, r.DamageA, r.DamageB));
+        }
+        sb.AppendLine();
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");

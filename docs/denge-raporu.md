@@ -1,6 +1,6 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 16:05). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 17:17). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
@@ -41,33 +41,33 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 
 | Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |
 |---|---|---|---|
-| ash_shade | K10 Y0 B0 (10 sn) | K0 Y7 B3 †10 sn | K0 Y10 B0 †9 sn |
+| ash_shade | K10 Y0 B0 (9 sn) | K0 Y9 B1 †12 sn | K0 Y10 B0 †9 sn |
 | battleship | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
 | battleship_mk2 | K10 Y0 B0 (2 sn) | K10 Y0 B0 (4 sn) | K10 Y0 B0 (6 sn) |
-| bulk_freighter | K10 Y0 B0 (10 sn) | K10 Y0 B0 (24 sn) | K1 Y7 B2 (33 sn) †42 sn |
-| deep_miner | K10 Y0 B0 (10 sn) | K10 Y0 B0 (26 sn) | K0 Y10 B0 †24 sn |
-| defense_tower | K10 Y0 B0 (7 sn) | K10 Y0 B0 (14 sn) | K1 Y8 B1 (30 sn) †29 sn |
+| bulk_freighter | K10 Y0 B0 (9 sn) | K8 Y0 B2 (24 sn) | K0 Y7 B3 †36 sn |
+| deep_miner | K10 Y0 B0 (10 sn) | K10 Y0 B0 (26 sn) | K0 Y10 B0 †22 sn |
+| defense_tower | K10 Y0 B0 (7 sn) | K10 Y0 B0 (14 sn) | K0 Y10 B0 †27 sn |
 | dreadnought | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
-| drone_fighter | K0 Y0 B10 | K0 Y7 B3 †10 sn | K0 Y8 B2 †8 sn |
-| escort_carrier | K10 Y0 B0 (10 sn) | K10 Y0 B0 (23 sn) | K2 Y1 B7 (30 sn) †119 sn |
-| fleet_carrier | K10 Y0 B0 (8 sn) | K10 Y0 B0 (15 sn) | K10 Y0 B0 (21 sn) |
+| drone_fighter | K0 Y1 B9 †8 sn | K0 Y7 B3 †9 sn | K0 Y9 B1 †8 sn |
+| escort_carrier | K10 Y0 B0 (10 sn) | K10 Y0 B0 (24 sn) | K2 Y1 B7 (27 sn) †111 sn |
+| fleet_carrier | K10 Y0 B0 (8 sn) | K10 Y0 B0 (15 sn) | K10 Y0 B0 (22 sn) |
 | fleet_carrier_mk2 | K10 Y0 B0 (8 sn) | K10 Y0 B0 (15 sn) | K10 Y0 B0 (21 sn) |
 | heavy_cruiser | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (8 sn) |
-| heavy_cruiser_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
-| heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (12 sn) |
+| heavy_cruiser_mk2 | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
+| heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
 | heavy_frigate_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (9 sn) |
-| heavy_hauler | K10 Y0 B0 (7 sn) | K10 Y0 B0 (18 sn) | K3 Y3 B4 (25 sn) †23 sn |
-| interceptor | K10 Y0 B0 (8 sn) | K4 Y4 B2 (18 sn) †13 sn | K0 Y9 B1 †11 sn |
-| interceptor_mk2 | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K5 Y2 B3 (12 sn) †13 sn |
-| light_scout | K10 Y0 B0 (10 sn) | K0 Y7 B3 †12 sn | K0 Y9 B1 †10 sn |
-| mining_barge | K0 Y0 B10 | K0 Y10 B0 †27 sn | K0 Y10 B0 †19 sn |
-| patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (13 sn) | K10 Y0 B0 (20 sn) |
-| pirate_bomber | K10 Y0 B0 (15 sn) | K1 Y4 B5 (18 sn) †15 sn | K0 Y10 B0 †14 sn |
-| pirate_brute | K10 Y0 B0 (12 sn) | K0 Y7 B3 †18 sn | K0 Y10 B0 †15 sn |
-| pirate_sniper | K6 Y4 B0 (11 sn) †13 sn | K0 Y10 B0 †10 sn | K0 Y10 B0 †8 sn |
+| heavy_hauler | K10 Y0 B0 (7 sn) | K10 Y0 B0 (18 sn) | K3 Y7 B0 (24 sn) †22 sn |
+| interceptor | K10 Y0 B0 (8 sn) | K3 Y2 B5 (15 sn) †16 sn | K0 Y10 B0 †11 sn |
+| interceptor_mk2 | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K6 Y2 B2 (12 sn) †12 sn |
+| light_scout | K10 Y0 B0 (9 sn) | K0 Y10 B0 †13 sn | K0 Y9 B1 †10 sn |
+| mining_barge | K0 Y0 B10 | K0 Y10 B0 †23 sn | K0 Y10 B0 †18 sn |
+| patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (11 sn) | K10 Y0 B0 (18 sn) |
+| pirate_bomber | K8 Y0 B2 (14 sn) | K2 Y5 B3 (23 sn) †18 sn | K0 Y9 B1 †12 sn |
+| pirate_brute | K10 Y0 B0 (10 sn) | K0 Y5 B5 †17 sn | K0 Y10 B0 †14 sn |
+| pirate_sniper | K7 Y3 B0 (10 sn) †12 sn | K0 Y10 B0 †9 sn | K0 Y10 B0 †8 sn |
 | strike_destroyer | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
 | strike_destroyer_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (9 sn) |
-| supply_tender | K10 Y0 B0 (16 sn) | K1 Y8 B1 (31 sn) †50 sn | K0 Y10 B0 †24 sn |
+| supply_tender | K10 Y0 B0 (16 sn) | K1 Y9 B0 (32 sn) †35 sn | K0 Y10 B0 †22 sn |
 
 ## 3. Ticaret makası
 
@@ -114,21 +114,21 @@ Her filo karışık korsan akınına (akıncı + kaba + nişancı, sırayla) kar
 
 | Filo | Puan | Fiyat | Akın | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|---:|---:|---:|
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 8 | 4/4 | 19 sn | 5153 ¢ |
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 14 | 4/4 | 30 sn | 6870 ¢ |
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 24 | 0/4 | 107 sn | 41220 ¢ |
-| 8 önleyici | 8 | 19200 ¢ | 8 | 0/4 | 140 sn | 15000 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 8 | 4/4 | 20 sn | 6870 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 14 | 4/4 | 29 sn | 9680 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 24 | 0/4 | 106 sn | 48558 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 8 | 0/4 | 180 sn | 11400 ¢ |
 | 8 önleyici | 8 | 19200 ¢ | 14 | 0/4 | 138 sn | 15600 ¢ |
-| 8 önleyici | 8 | 19200 ¢ | 24 | 0/4 | 97 sn | 18000 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 8 | 4/4 | 16 sn | 600 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 24 sn | 0 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 47 sn | 6600 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 29 sn | 1200 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 3/4 | 77 sn | 600 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 2/4 | 155 sn | 20240 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 8 | 4/4 | 15 sn | 1800 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 14 | 4/4 | 16 sn | 3000 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 4/4 | 39 sn | 16800 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 24 | 0/4 | 15 sn | 19200 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 8 | 4/4 | 15 sn | 3600 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 27 sn | 1800 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 57 sn | 9000 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 33 sn | 3600 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 3/4 | 83 sn | 1800 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 3/4 | 146 sn | 17430 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 8 | 4/4 | 13 sn | 0 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 14 | 4/4 | 22 sn | 3600 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 4/4 | 35 sn | 10200 ¢ |
 
 ## 8. Çağ ölçeği (görev 362)
 
@@ -136,15 +136,15 @@ Korsanlar oyuncunun çağıyla güçlenir. Aynı akın (14 korsan) farklı çağ
 
 | Filo | Çağ | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|---:|
-| 2 ağır kruvazör + 4 önleyici | 1 | 4/4 | 24 sn | 0 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 24 sn | 1800 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 28 sn | 600 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 21 sn | 0 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 20 sn | 0 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 20 sn | 0 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 4/4 | 25 sn | 4123 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 4/4 | 29 sn | 20368 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 2/4 | 107 sn | 24490 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 1 | 4/4 | 27 sn | 1800 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 26 sn | 6000 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 31 sn | 7200 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 19 sn | 4800 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 18 sn | 4200 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 21 sn | 2400 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 4/4 | 24 sn | 4123 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 4/4 | 29 sn | 8245 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 3/4 | 71 sn | 20613 ¢ |
 
 ## 7. Silah kademeleri (görev 278)
 
@@ -215,10 +215,10 @@ Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun
 
 | Doktrin | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|
-| Dengeli | 6/6 | 30 sn | 2800 ¢ |
-| Saldırı | 6/6 | 26 sn | 3200 ¢ |
-| Savunma | 6/6 | 30 sn | 2800 ¢ |
-| Çevik | 6/6 | 32 sn | 3200 ¢ |
+| Dengeli | 5/6 | 59 sn | 3600 ¢ |
+| Saldırı | 6/6 | 33 sn | 7600 ¢ |
+| Savunma | 5/6 | 59 sn | 3600 ¢ |
+| Çevik | 6/6 | 31 sn | 2400 ¢ |
 
 ## 10. Savaş çarpanları özeti (görev 465)
 
@@ -237,4 +237,43 @@ Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun
 | Korsan armadası | ilk dalga 10+2×çağ, ikinci dalga 4+çağ (%40 kalınca) | 3. çağdan sonra çağ başına bir |
 
 Yığılma örneği: Saldırı doktrini + tam ivme + yaylım ateşi = ×1,10 × 1,10 × 1,30 ≈ ×1,57 hasar.
+
+## 12. Isı ve yerleşim (görev 612)
+
+Tam ateşte ısı üretimi / soğutma. Isınma süresi dolunca silahlar yarı hızda ateşler (ısı yarıya inene kadar). Aşırı yük: atış ×1,25, ısı ×1,8.
+
+| Tasarım | Üretim/sn | Soğutma/sn | Oran | Isınma | Aşırı yükte | Reaktör yanı silah | Analiz |
+|---|---:|---:|---:|---:|---:|---:|---|
+| light_scout | 1.0 | 7.5 | 0.13 | - | - | 1 | good |
+| mining_barge | 0.0 | 12.9 | 0.00 | - | - | 0 | no_weapons |
+| heavy_hauler | 1.8 | 12.9 | 0.14 | - | - | 0 | good |
+| patrol_corvette | 2.1 | 8.8 | 0.24 | - | - | 3 | good |
+| bulk_freighter | 1.1 | 13.3 | 0.08 | - | - | 0 | good |
+| heavy_frigate | 4.4 | 11.2 | 0.39 | - | - | 5 | good |
+| strike_destroyer | 5.1 | 11.8 | 0.43 | - | - | 2 | good |
+| deep_miner | 0.9 | 12.9 | 0.07 | - | - | 0 | good |
+| interceptor | 1.5 | 5.7 | 0.26 | - | - | 2 | good |
+| heavy_cruiser | 13.8 | 25.3 | 0.54 | - | 92 sn | 3 | good |
+| fleet_carrier | 2.2 | 31.9 | 0.07 | - | - | 0 | good |
+| battleship | 30.3 | 50.5 | 0.60 | - | 58 sn | 4 | good |
+| heavy_frigate_mk2 | 6.7 | 11.2 | 0.60 | - | 62 sn | 5 | good |
+| strike_destroyer_mk2 | 6.9 | 11.8 | 0.58 | - | 70 sn | 2 | good |
+| heavy_cruiser_mk2 | 22.3 | 25.3 | 0.88 | - | 21 sn | 3 | good |
+| battleship_mk2 | 74.8 | 50.5 | 1.48 | 42 sn | 9 sn | 4 | heat |
+| interceptor_mk2 | 3.1 | 5.7 | 0.55 | - | 100 sn | 2 | good |
+| fleet_carrier_mk2 | 2.2 | 31.9 | 0.07 | - | - | 0 | good |
+| supply_tender | 0.5 | 11.2 | 0.04 | - | - | 0 | good |
+| escort_carrier | 0.8 | 25.3 | 0.03 | - | - | 0 | good |
+| dreadnought | 79.3 | 79.0 | 1.00 | 5882 sn | 16 sn | 0 | heat |
+| pirate_raider | 1.0 | 7.5 | 0.13 | - | - | 1 | good |
+| pirate_brute | 1.0 | 8.8 | 0.12 | - | - | 1 | good |
+
+## 13. Arena örnekleri (görev 620)
+
+| A | B | Kazanan | Süre | A hasarı | B hasarı |
+|---|---|---|---:|---:|---:|
+| heavy_cruiser ×1 | pirate_raider ×3 | A | 10 sn | 614 | 24 |
+| heavy_cruiser_mk2 ×1 | heavy_cruiser ×1 | A | 6 sn | 826 | 217 |
+| battleship_mk2 ×1 | battleship ×1 | A | 3 sn | 1759 | 291 |
+| interceptor_mk2 ×2 | strike_destroyer ×1 | B | 9 sn | 228 | 288 |
 

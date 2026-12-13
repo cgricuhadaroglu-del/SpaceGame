@@ -46,6 +46,7 @@ public partial class Main
         AddAction("outpost", "ACT_OUTPOST", () => Player is { } p && Outposts.Buildable(_sim, p) < 0 && Outposts.NearOwn(_sim, p) < 0 ? Tr("WHY_NO_OUTPOST_SITE") : null);
         AddAction("beacon", "ACT_BEACON", () => BeaconWhy());
         AddAction("captain", "ACT_CAPTAIN", () => null);
+        AddAction("empire", "ACT_EMPIRE", () => null);
         AddAction("research", "ACT_RESEARCH", () => null);
         AddAction("codex", "ACT_CODEX", () => null);
         AddAction("help", "ACT_HELP", () => null);

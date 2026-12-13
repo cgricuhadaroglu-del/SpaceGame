@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using Uzay.Sim;
 using Uzay.Sim.Data;
 using Uzay.Sim.Flight;
 using Uzay.Sim.Ships;
@@ -739,6 +740,86 @@ public partial class EditorScreen : Node2D
         GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
     }
 
+    // ------------------------------------------------------------------ analiz + arena (Cosmoteer C2, C9, C10)
+
+    private MenuButton _arena = null!;
+    private readonly List<(string Label, Uzay.Sim.Ships.ShipDesign Design, int Count)> _arenaFoes = new();
+    public const string DuelDir = "user://duels";
+
+    /// <summary>Tasarım analizi satırları: renk önemden, değer biçimli.</summary>
+    private string AnalysisText(Uzay.Sim.Ships.ShipDesign d)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"\n[b]{Tr("ANALYSIS_HEAD")}[/b]");
+        foreach (var f in Uzay.Sim.World.DesignAnalysis.Analyze(d))
+        {
+            string col = f.Severity == 2 ? "#b03030" : f.Severity == 1 ? "#b07020" : "#2f6a7a";
+            sb.Append($"\n[color={col}]● {string.Format(Tr(f.Key), f.Value)}[/color]");
+        }
+        float tto = Uzay.Sim.World.Heat.TimeToOverheat(d), tov = Uzay.Sim.World.Heat.TimeToOverheat(d, true);
+        sb.Append($"\n[color=#6a5640]{string.Format(Tr("ANALYSIS_HEAT_LINE"), Uzay.Sim.World.Heat.Generation(d), Uzay.Sim.World.Heat.Cool(d),
+            float.IsInfinity(tto) ? Tr("ANALYSIS_NEVER") : $"{tto:0}", float.IsInfinity(tov) ? Tr("ANALYSIS_NEVER") : $"{tov:0}")}[/color]");
+        var lay = Uzay.Sim.World.Layout.For(d);
+        if (lay.ReactorLinked + lay.RadiatorLinked > 0)
+            sb.Append($"\n[color=#2f7a2f]● {string.Format(Tr("ANALYSIS_LAYOUT"), lay.ReactorLinked, lay.RadiatorLinked)}[/color]");
+        return sb.ToString();
+    }
+
+    private Uzay.Sim.Ships.ShipDesign? Stock(string id)
+    {
+        var bp = _data.Blueprints.FirstOrDefault(b => b.Id == id);
+        return bp is null ? null : ShipBuilder.Build(bp, _data.Catalog, _data.Build).Design;
+    }
+
+    private void FillArenaMenu()
+    {
+        var pop = _arena.GetPopup();
+        pop.Clear();
+        _arenaFoes.Clear();
+        void Add(string label, Uzay.Sim.Ships.ShipDesign? d, int n) { if (d is not null) _arenaFoes.Add((label, d, n)); }
+        Add(string.Format(Tr("ARENA_FOE"), Tr("SHIP_PIRATE_RAIDER"), 3), Stock("pirate_raider"), 3);
+        Add(string.Format(Tr("ARENA_FOE"), Tr("SHIP_PIRATE_BRUTE"), 2), Stock("pirate_brute"), 2);
+        Add(string.Format(Tr("ARENA_FOE"), Tr("SHIP_HEAVY_FRIGATE"), 2), Stock("heavy_frigate"), 2);
+        Add(string.Format(Tr("ARENA_FOE"), Tr("SHIP_HEAVY_CRUISER"), 1), Stock("heavy_cruiser"), 1);
+        Add(string.Format(Tr("ARENA_FOE"), Tr("SHIP_BATTLESHIP"), 1), Stock("battleship"), 1);
+        if (_build.Design is { } me) Add(Tr("ARENA_MIRROR"), me, 1);
+        // dosyadan rakipler (düello): user://duels/*.json
+        if (DirAccess.DirExistsAbsolute(DuelDir))
+            foreach (var f in DirAccess.GetFilesAt(DuelDir).Where(f => f.EndsWith(".json")))
+            {
+                using var fa = FileAccess.Open($"{DuelDir}/{f}", FileAccess.ModeFlags.Read);
+                var (d, err) = Uzay.Sim.World.Arena.LoadDuel(fa.GetAsText(), _data.Catalog);
+                if (d is not null) Add(string.Format(Tr("ARENA_DUEL"), f.TrimSuffix(".json")), d, 1);
+                else { pop.AddItem(string.Format(Tr("ARENA_DUEL_BAD"), f, Tr(err)), 1000 + pop.ItemCount); pop.SetItemDisabled(pop.ItemCount - 1, true); }
+            }
+        for (int i = 0; i < _arenaFoes.Count; i++) pop.AddItem(_arenaFoes[i].Label, i);
+    }
+
+    private void RunArena(int id)
+    {
+        if (id < 0 || id >= _arenaFoes.Count) return;
+        if (_build.Design is not { } me || !_build.IsValid) { _status.Text = Tr("EDITOR_TEST_FIGHT_INVALID"); return; }
+        var foe = _arenaFoes[id];
+        var sim = new Simulation(_data.Flight, _data.Combat);
+        sim.SetupGalaxy(GalaxyGenerator.Generate(_data.Galaxy with { SystemCount = 1 }, _data.Economy, 4242), _data.Economy);
+        var r = Uzay.Sim.World.Arena.Fight(sim, me, 1, foe.Design, foe.Count);
+        string verdict = Tr(r.Winner == 1 ? "ARENA_WIN" : r.Winner == 2 ? "ARENA_LOSS" : "ARENA_DRAW");
+        var text = string.Format(Tr("ARENA_REPORT"), foe.Label, verdict, r.Time, r.DamageA, r.DamageB, r.LostA, r.CountA, r.LostB, r.CountB, r.OverheatA);
+        AudioDirector.Ui(r.Winner == 1 ? "ui_confirm" : "ui_error");
+        var dlg = new AcceptDialog { Title = Tr("ARENA_TITLE"), DialogText = text, OkButtonText = Tr("ARENA_OK") };
+        AddChild(dlg);
+        dlg.Confirmed += dlg.QueueFree;
+        dlg.Canceled += dlg.QueueFree;
+        dlg.PopupCentered();
+    }
+
+    private void OpenDuelFolder()
+    {
+        DirAccess.MakeDirRecursiveAbsolute(DuelDir);
+        OS.ShellOpen(ProjectSettings.GlobalizePath(DuelDir));
+        _status.Text = Tr("EDITOR_DUEL_FOLDER_HINT");
+    }
+
     // ------------------------------------------------------------------ arayüz
 
     private void BuildUi()
@@ -838,6 +919,14 @@ public partial class EditorScreen : Node2D
         helpers.AddChild(Button("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_TEST_FIGHT"), TestFight, Tr("EDITOR_TEST_FIGHT_TIP")));
         rbox.AddChild(helpers);
+        // test arenası + dosyayla düello (Cosmoteer C2/C9): kaynak harcamadan anında rapor
+        var arenaRow = new HBoxContainer();
+        _arena = new MenuButton { Text = Tr("EDITOR_ARENA"), TooltipText = Tr("EDITOR_ARENA_TIP"), Flat = false };
+        _arena.AboutToPopup += FillArenaMenu;
+        _arena.GetPopup().IdPressed += id => RunArena((int)id);
+        arenaRow.AddChild(_arena);
+        arenaRow.AddChild(Button(Tr("EDITOR_DUEL_FOLDER"), OpenDuelFolder, Tr("EDITOR_DUEL_FOLDER_TIP")));
+        rbox.AddChild(arenaRow);
 
         rbox.AddChild(new HSeparator());
         rbox.AddChild(new Label { Text = Tr("STAT_MASS") });
@@ -1102,6 +1191,7 @@ public partial class EditorScreen : Node2D
             _flyBtn.TooltipText = blocked ? Tr("EDITOR_FLY_BLOCKED") : Tr("EDITOR_FLY_TIP");
             _flyBtn.Modulate = blocked ? new Color(1, 1, 1, 0.6f) : Colors.White;
         }
+        if (_build.Design is { } ad) _issues.Text += AnalysisText(ad);
         foreach (var id in Shortages())
             _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {Tr("PART_" + id.ToUpperInvariant())} ×{-Available(id)}[/color]";
 
@@ -1123,11 +1213,12 @@ public partial class EditorScreen : Node2D
         _demoTime += delta;
         if (_demoTime > 0.3 && _demoTime - delta <= 0.3)
         {
-            LoadBlueprint(_data.Blueprints.First(b => b.Id == "light_scout"));
             var args = OS.GetCmdlineUserArgs();
+            LoadBlueprint(_data.Blueprints.First(b => b.Id == (args.Contains("--editor-heavy") ? "heavy_cruiser_mk2" : "light_scout")));
             if (args.Contains("--editor-mirror")) _mirrorBtn.ButtonPressed = true;
             if (args.Contains("--editor-arcs")) _arcsBtn.ButtonPressed = true;
             if (args.Contains("--editor-guide")) ShowGuide(true);
+            if (args.Contains("--editor-arena")) { FillArenaMenu(); RunArena(0); }
             if (args.Contains("--editor-broken")) { _parts.RemoveAll(p => Def(p.Part)?.Category is PartCategory.Engine or PartCategory.Bridge); Rebuild(); }
             PickPart(Def("armor_plate")!);
             _demoMouse = new NVec(3.6f, 3.6f);

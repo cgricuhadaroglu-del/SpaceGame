@@ -19,7 +19,7 @@ public static class Keybinds
         ("debug_lines", Key.F3), ("sandbox", Key.F9), ("capture", Key.C), ("scrap", Key.X), ("fleet_retreat", Key.R), ("fleet_recall", Key.V), ("scan", Key.Z), ("photo", Key.F10), ("notifications", Key.N),
         ("power", Key.E), ("ping", Key.Q), ("repair_kit", Key.H), ("fleet_focus", Key.U), ("ransom", Key.O), ("captain", Key.I), ("overdrive", Key.Y),
         ("subsystem", Key.Tab), ("outpost", Key.Key5), ("help", Key.F1), ("camera_reset", Key.Home), ("research", Key.F2),
-        ("ability_barrage", Key.Key6), ("ability_shield_wall", Key.Key7), ("ability_evasive", Key.Key8), ("beacon", Key.Key9),
+        ("ability_barrage", Key.Key6), ("ability_shield_wall", Key.Key7), ("ability_evasive", Key.Key8), ("beacon", Key.Key9), ("empire", Key.Key0),
     };
 
     private static readonly Dictionary<string, Key> Map = Actions.ToDictionary(a => a.Action, a => a.Default);

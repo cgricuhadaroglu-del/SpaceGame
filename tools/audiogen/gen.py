@@ -183,6 +183,50 @@ def music():
     save("music", "tension_layer", tension * 0.6 + breath, 0.5)
 
 
+def sfx2():
+    """25-26. tur (karar 527-530): silah türüne göre sesler, dev patlama, uzak savaş uğultusu, tören fanfarı.
+    Ayrı tohum: eski dosyalar değişmesin diye yalnız `--round25` ile çalışır."""
+    global rng
+    rng = np.random.default_rng(2525)
+    # füze: fısıltılı kalkış + yükselen ıslık
+    n = int(SR * 0.45); tt = t(0.45)
+    save("sfx", "shot_missile", lowpass(noise(n), 4) * env(n, 0.02, 0.25, 2.5) * 0.8 + sweep(300, 1400, 0.45) * 0.25 * env(n, 0.05, 0.3, 2))
+    # ışın: sürekli vızıltı, hafif titreşim
+    n = int(SR * 0.35); tt = t(0.35)
+    save("sfx", "shot_beam", (np.sin(2 * np.pi * 520 * tt) + 0.5 * np.sin(2 * np.pi * 1043 * tt)) * (0.8 + 0.2 * np.sin(2 * np.pi * 30 * tt)) * env(n, 0.01, 0.25, 2), 0.7)
+    # ağır: top gümbürtüsü + metal çınlama
+    n = int(SR * 0.6); tt = t(0.6)
+    save("sfx", "shot_heavy", lowpass(noise(n), 12) * env(n, 0.002, 0.2, 2.5) + sweep(140, 40, 0.6) * env(n, 0.002, 0.3, 2.5) + 0.15 * np.sin(2 * np.pi * 880 * tt) * env(n, 0.001, 0.1, 4))
+    # plazma: kalın, köpüren
+    n = int(SR * 0.5); tt = t(0.5)
+    save("sfx", "shot_plasma", sweep(700, 120, 0.5, "saw") * 0.5 * env(n, 0.003, 0.25, 2.5) + lowpass(noise(n), 8) * 0.4 * env(n, 0.003, 0.2, 3))
+    # dev patlama: uzun gürleme + çatırtı + yankı
+    n = int(SR * 3.2); tt = t(3.2)
+    rumble = lowpass(noise(n), 60) * 1.4 + 0.9 * sweep(70, 22, 3.2)
+    crack = lowpass(noise(n), 4) * env(n, 0.001, 0.12, 3) * 0.7
+    echo = np.concatenate([np.zeros(int(SR * 0.35)), rumble[: n - int(SR * 0.35)]]) * 0.35
+    save("sfx", "explosion_huge", (rumble + echo) * env(n, 0.02, 1.8, 2.0) + crack)
+    # uzak savaş uğultusu (döngü): boğuk patlamalar ve gümbürtü
+    n = int(SR * 4.0); tt = t(4.0)
+    bed = lowpass(noise(n), 80) * 0.8
+    for k in range(14):
+        at = int(rng.uniform(0, n - SR * 0.6)); m = int(SR * 0.6)
+        bed[at:at + m] += lowpass(noise(m), 40) * env(m, 0.01, 0.3, 3) * rng.uniform(0.4, 1.0)
+    save("sfx", "battle_murmur", bed, 0.5)
+    # tören fanfarı: üç yükselen akor
+    n = int(SR * 2.4); tt = t(2.4)
+    x = np.zeros(n)
+    for i, (f, st) in enumerate([(392, 0.0), (494, 0.45), (587, 0.9), (784, 1.35)]):
+        seg = (tt >= st)
+        x += seg * (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.5 * tt) + 0.3 * np.sign(np.sin(2 * np.pi * f * tt))) * np.exp(-1.2 * np.maximum(0, tt - st))
+    save("sfx", "fanfare", x * env(n, 0.02, 2.0, 0.8), 0.6)
+
+
 if __name__ == "__main__":
-    sfx()
-    music()
+    import sys
+    if "--round25" in sys.argv:
+        sfx2()
+    else:
+        sfx()
+        music()
+        sfx2()

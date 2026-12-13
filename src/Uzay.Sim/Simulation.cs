@@ -269,7 +269,7 @@ public sealed class Simulation
         _prewarmTraffic = true;
     }
 
-    private float PirateInterval => (Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval) / MathF.Max(Difficulty.PirateFrequency, 0.05f);
+    private float PirateInterval => (Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval) / MathF.Max(Difficulty.PirateFrequency, 0.05f) * (World.SoftStart.Protected(this, CurrentSystem.Id) ? World.SoftStart.PirateDelay : 1f);
     private int MaxPirates => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
 
     // ------------------------------------------------------------------ kapılar (karar 28, 336)
@@ -562,8 +562,11 @@ public sealed class Simulation
         World.Power.Apply(this);
         World.Round7.Apply(this);
         _gridStale = true;
+        int lodCount = _ships.Count;
+        var lodFocus = PlayerShip?.Position ?? Vector2.Zero;
         foreach (var s in _ships)
-            if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
+            if (World.SimLod.SkipThink(this, s, tick, lodCount, lodFocus)) { } // uzak gemi: son emri sürdürür (karar 464)
+            else if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
             else if (s.Routed) World.Morale.FleeThink(s, this);
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);

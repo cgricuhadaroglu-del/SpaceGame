@@ -2221,3 +2221,228 @@ LOAD_TIP_74,Send a task group on an exploration mission: it scans the nearest un
 LOAD_TIP_75,Republic stations buy your scan data. Exploring pays.,Cumhuriyet istasyonları tarama verini satın alır. Keşif para eder.
 LOAD_TIP_76,"In the workshop, Auto fill builds a gunship, carrier, supply ship or shield wall from the parts you have.","Atölyede Otomatik doldur, elindeki parçalarla savaş gemisi, taşıyıcı, ikmal gemisi ya da kalkan duvarı kurar."
 LOAD_TIP_77,"Star colors matter: blue stars boost energy weapons, white stars slow shields, red dwarfs shorten sensors.","Yıldız rengi önemli: mavi yıldız enerji silahını güçlendirir, beyaz kalkanı yavaşlatır, kırmızı cüce algılayıcıyı kısaltır."
+EMPIRE_TITLE,Empire,İmparatorluk
+EMPIRE_TAB_BASES,Bases,Üsler
+EMPIRE_TAB_COLONIES,Colonies,Koloniler
+EMPIRE_TAB_REPUBLIC,Republic,Cumhuriyet
+EMPIRE_TAB_DIPLOMACY,Diplomacy,Diplomasi
+EMPIRE_TAB_ORDERS,Design orders,Tasarım siparişleri
+EMPIRE_SUMMARY,{0} bases · {1} colonies · yesterday's net income {2:0} cr · {3},{0} üs · {1} koloni · dünkü net getiri {2:0} kr · {3}
+EMPIRE_NO_REPUBLIC,no republic of your own,kendi cumhuriyetin yok
+EMPIRE_ALERT,"Attack alert: {0} (strength {1}). Arrive within {2:0} s to join the defense, otherwise your defenses fight alone.","Saldırı uyarısı: {0} (güç {1}). {2:0} sn içinde yetişirsen savunmaya katılırsın, yoksa savunman kendi başına çarpışır."
+BASES_BUILD_HEAD,Build a base in this system,Bu sistemde üs kur
+BASES_BUILD_INFO,Cost {0:0} cr + {1} alloy + {2} machinery. Takes {3} days. At most {4} bases per system. Pick a role:,Fiyat {0:0} kr + {1} alaşım + {2} makine. Yapım {3} gün. Sistem başına en çok {4} üs. Rolü seç:
+BASE_ROLE_TRADE,Trade,Ticaret
+BASE_ROLE_TRADE_TIP,Market and habitat earn 25% more.,Pazar ve habitat %25 fazla getirir.
+BASE_ROLE_MILITARY,Military,Askerî
+BASE_ROLE_MILITARY_TIP,"Defense modules 25% cheaper, defense ×1.5.","Savunma modülleri %25 ucuz, savunma ×1,5."
+BASE_ROLE_RESEARCH,Research,Araştırma
+BASE_ROLE_RESEARCH_TIP,Labs make 50% more research.,Laboratuvar %50 fazla araştırma üretir.
+BASE_ROLE_MINING,Mining,Madencilik
+BASE_ROLE_MINING_TIP,Refineries earn 50% more.,Rafineri %50 fazla getirir.
+BASES_WHY_NEEDSRESEARCH,Reach era 2 to build bases.,Üs kurmak için 2. çağa ulaş.
+BASES_WHY_NOTSOLD,Scan this system first (Z).,Önce bu sistemi tara (Z).
+BASES_WHY_NOSPACE,No base slots left in this system.,Bu sistemde üs yeri dolu.
+BASES_WHY_BUSY,Too close to a station; move away a little.,İstasyona çok yakınsın; biraz uzaklaş.
+BASES_WHY_NOTENOUGHCREDITS,Not enough credits.,Kredin yetmiyor.
+BASES_WHY_NOTENOUGHCARGO,Your hold lacks the alloy and machinery.,Ambarında yeterli alaşım ve makine yok.
+BASES_WHY_NOMARKET,You have no ship.,Gemin yok.
+BASES_LIST_HEAD,Your bases ({0}),Üslerin ({0})
+BASES_NONE,No bases yet.,Henüz üssün yok.
+BASE_BUILDING,"building, {0} days","yapılıyor, {0} gün"
+BASE_DAMAGED,"damaged, {0} days","hasarlı, {0} gün"
+BASE_OK,running,çalışıyor
+BASE_LINE,#{0} {1} · {2} · {3} · daily net {4:0} cr (tax {5:0}) · defense {6} · network +{7:0}% · modules: {8},#{0} {1} · {2} · {3} · günlük net {4:0} kr (vergi {5:0}) · savunma {6} · ağ +%{7:0} · modüller: {8}
+BASE_ADD_MODULE,Add module ({0}/{1}) ▾,Modül ekle ({0}/{1}) ▾
+MODULE_ITEM,{0} — {1:0} cr,{0} — {1:0} kr
+MODULE_MARKET,Market,Pazar
+MODULE_MARKET_TIP,"220 cr a day, upkeep 40.","Günde 220 kr getirir, bakım 40."
+MODULE_REFINERY,Refinery,Rafineri
+MODULE_REFINERY_TIP,"260 cr a day, upkeep 50.","Günde 260 kr getirir, bakım 50."
+MODULE_LAB,Lab,Laboratuvar
+MODULE_LAB_TIP,"3 research a day, upkeep 60.","Günde 3 araştırma puanı, bakım 60."
+MODULE_HABITAT,Habitat,Habitat
+MODULE_HABITAT_TIP,"150 cr a day, upkeep 30.","Günde 150 kr getirir, bakım 30."
+MODULE_TURRET,Defense turret,Savunma tareti
+MODULE_TURRET_TIP,"Defense +2, upkeep 30.","Savunma +2, bakım 30."
+MODULE_HANGAR,Defense hangar,Savunma hangarı
+MODULE_HANGAR_TIP,"Defense +3, upkeep 50.","Savunma +3, bakım 50."
+MODULE_SHIPYARD,Shipyard,Tersane
+MODULE_SHIPYARD_TIP,"Repairs your fleet nearby, defense +1, upkeep 80.","Yakındaki filoyu onarır, savunma +1, bakım 80."
+MODULE_DEPOT,Depot,Depo
+MODULE_DEPOT_TIP,"Refills ammo of your fleet nearby, upkeep 20.","Yakındaki filonun mermisini doldurur, bakım 20."
+BASE_GOVERNOR,Appoint governor ({0:0} cr),Vali ata ({0:0} kr)
+BASE_GOVERNOR_HIRED,Governor in office,Vali görevde
+BASE_GOVERNOR_TIP,A governor raises income by 15% and brings a small decision once a week.,Vali üssün gelirini %15 artırır ve haftada bir küçük karar getirir.
+COLONY_HEAD,Found a colony on this planet,Bu gezegende koloni kur
+COLONY_INFO,"Fly next to a scanned habitable planet (ocean, rock, desert, ice). Cost {0:0} cr + {1} food + {2} water. Needs the Colonization tech.","Taranmış, yaşanabilir bir gezegenin (okyanus, kaya, çöl, buz) yanına git. Fiyat {0:0} kr + {1} yiyecek + {2} su. Koloni teknolojisi gerekir."
+COLONY_FOUND,Found colony,Koloni kur
+COLONY_FOUND_TIP,"Population grows each day and brings credits, research and reputation.","Nüfus her gün büyür; kredi, araştırma ve itibar getirir."
+COLONY_WHY_NEEDSRESEARCH,Research Colonization (era 2).,Koloni teknolojisini araştır (2. çağ).
+COLONY_WHY_NOTDOCKED,"No scanned, habitable, empty planet nearby.","Yakında taranmış, yaşanabilir, boş gezegen yok."
+COLONY_WHY_NOTENOUGHCREDITS,Not enough credits.,Kredin yetmiyor.
+COLONY_WHY_NOTENOUGHCARGO,Your hold lacks the food and water.,Ambarında yeterli yiyecek ve su yok.
+COLONY_WHY_NOMARKET,You have no ship.,Gemin yok.
+COLONY_LIST_HEAD,Your colonies ({0}),Kolonilerin ({0})
+COLONY_NONE,No colonies yet.,Henüz kolonin yok.
+COLONY_LINE,"{0} · planet {1} · {2} · population {3:0.0}/{4:0}k · {5:0} cr, {6:0.0} research a day","{0} · gezegen {1} · {2} · nüfus {3:0.0}/{4:0} bin · günde {5:0} kr, {6:0.0} araştırma"
+COLONY_PROBLEM_DISEASE,Epidemic: population shrinks every day.,Salgın: nüfus her gün azalıyor.
+COLONY_PROBLEM_SHORTAGE,Shortage: income halved.,Kıtlık: getiri yarıya indi.
+COLONY_FIX,Send medicine and supplies ({0:0} cr),İlaç ve erzak gönder ({0:0} kr)
+REPUBLIC_FOUND_HEAD,Found your own republic,Kendi cumhuriyetini kur
+REPUBLIC_FOUND_INFO,"Once you are strong enough, a ceremony declares your own republic. Your bases stop paying tax, you pick a policy and can call a support fleet.","Yeterince güçlendiğinde bir törenle kendi cumhuriyetini ilan edersin. Üslerin vergiden kurtulur, politika seçersin ve destek filosu çağırabilirsin."
+REPUBLIC_NEED_BASES,Running bases: {0}/{1},Çalışan üs: {0}/{1}
+REPUBLIC_NEED_COLONIES,Colonies: {0}/{1},Koloni: {0}/{1}
+REPUBLIC_NEED_CREDITS,Credits: {0:0}/{1:0},Kredi: {0:0}/{1:0}
+REPUBLIC_NEED_REP,Best reputation with a republic: {0:0}/{1:0},Bir cumhuriyette en yüksek itibar: {0:0}/{1:0}
+REPUBLIC_NAME_HINT,Name of your republic,Cumhuriyetin adı
+REPUBLIC_FOUND,Start the ceremony ({0:0} cr),Töreni başlat ({0:0} kr)
+REPUBLIC_FOUND_TIP,The ceremony fee is taken from your credits.,Tören ücreti krediden düşer.
+REPUBLIC_OWN,{0},{0}
+REPUBLIC_POLICY,Policy: {0},Politika: {0}
+POLICY_TRADE,Trade,Ticaret
+POLICY_TRADE_TIP,Base and colony income +20%.,Üs ve koloni geliri %20 fazla.
+POLICY_MILITARY,Military,Askerî
+POLICY_MILITARY_TIP,"Base defense +2, support fleet twice as often.","Üs savunması +2, destek filosu iki kat sık."
+POLICY_SCIENCE,Science,Bilim
+POLICY_SCIENCE_TIP,Research +25%.,Araştırma %25 fazla.
+POLICY_CHANGE_TIP,"Changing costs {0:0} cr, at most once every {1} days.",Değiştirmek {0:0} kr; en az {1} günde bir.
+REPUBLIC_SUPPORT,Call support fleet,Destek filosu çağır
+REPUBLIC_SUPPORT_WAIT,Support fleet ready in {0} days,Destek filosu {0} gün sonra hazır
+REPUBLIC_SUPPORT_TIP,{0} ships join you. Cooldown {1:0.#} days.,{0} gemi yanına gelir. Bekleme {1:0.#} gün.
+TOAST_REPUBLIC_FOUNDED,Ceremony complete: {0} is founded!,Tören tamam: {0} kuruldu!
+CHOICE_FESTIVAL_TITLE,Harvest festival,Hasat şenliği
+CHOICE_FESTIVAL_TEXT,The base crew asks for a festival.,Üs halkı bir şenlik istiyor.
+CHOICE_FESTIVAL_A,"Pay for it (1500 cr, reputation +5)","Şenliği karşıla (1500 kr, itibar +5)"
+CHOICE_FESTIVAL_B,Not this year,Bu yıl olmaz
+CHOICE_SMUGGLERS_TITLE,Smugglers,Kaçakçılar
+CHOICE_SMUGGLERS_TEXT,A smuggler band offers money to use your base.,Bir kaçakçı grubu üssünü kullanmak için para öneriyor.
+CHOICE_SMUGGLERS_A,"Accept (+1200 cr, reputation -3)","Kabul et (+1200 kr, itibar -3)"
+CHOICE_SMUGGLERS_B,Charge the official fee (+600 cr),Resmî ücret al (+600 kr)
+CHOICE_REFUGEES_TITLE,Refugees,Mülteciler
+CHOICE_REFUGEES_TEXT,A convoy fleeing a pirate raid asks for shelter.,Korsan baskınından kaçan bir konvoy sığınak istiyor.
+CHOICE_REFUGEES_A,"Take them in (800 cr, reputation +8)","Kabul et (800 kr, itibar +8)"
+CHOICE_REFUGEES_B,Turn them away (reputation -3),Geri çevir (itibar -3)
+DIPLO_INFO,At {0:0} reputation you can propose an alliance ({2:0} cr). Below {1:0} it breaks. Patrols arrive twice as fast in allied systems and allies share their maps.,"{0:0} itibarda ittifak önerebilirsin ({2:0} kr). İtibar {1:0} altına düşerse ittifak bozulur. Müttefik sistemlerde devriye iki kat hızlı gelir, haritaları seninle paylaşılır."
+DIPLO_ALLY,Ally,Müttefik
+DIPLO_REP,Reputation {0:0} · {1},İtibar {0:0} · {1}
+DIPLO_STANCE_HOSTILE,Hostile,Düşmanca
+DIPLO_STANCE_NEUTRAL,Distant,Mesafeli
+DIPLO_STANCE_FRIENDLY,Friendly,Dostça
+DIPLO_STANCE_TRUSTED,Trusted,Güvenilir
+DIPLO_STANCE_ALLY,Ally,Müttefik
+DIPLO_LINE_HOSTILE,"Stay off our routes, captain.","Rotalarımızdan uzak dur, kaptan."
+DIPLO_LINE_NEUTRAL,We do not know you. Do some work and we will talk.,Seni tanımıyoruz. Bir iş yaparsan konuşuruz.
+DIPLO_LINE_FRIENDLY,Good work against the pirates. Our doors are open.,Korsanlara karşı iyi iş çıkardın. Kapımız açık.
+DIPLO_LINE_TRUSTED,We trust you. An alliance would serve us both.,Sana güveniyoruz. Bir ittifak ikimize de yarar.
+DIPLO_LINE_ALLY,Our patrols stand ready for our ally.,Müttefikimiz için devriyelerimiz hazır.
+DIPLO_PROPOSE,Propose alliance ({0:0} cr),İttifak öner ({0:0} kr)
+DIPLO_PROPOSE_TIP,Needs reputation 70.,70 itibar gerekir.
+DIPLO_BREAK,Break alliance,İttifakı boz
+HUD_SITE_ALERT,Attack: {0} · {1:0} s,Saldırı: {0} · {1:0} sn
+HUD_CHOICE,A decision is waiting (key {0}),Bekleyen karar var ({0} tuşu)
+HUD_NETWORK,"Network: {0} bases, {1} colonies · yesterday {2:0} cr (key {3})","Ağ: {0} üs, {1} koloni · dün {2:0} kr ({3} tuşu)"
+HUD_BASE_SERVICE,Base nearby: repair and resupply,Üs yakında: onarım ve ikmal
+HUD_HEAT,Heat {0:0}%{1},Isı %{0:0}{1}
+HUD_HEAT_OVER,OVERHEATED {0:0}%: weapons slow{1},AŞIRI ISINDI %{0:0}: silahlar yavaş{1}
+HUD_OVERLOAD, · overload (Ctrl+Y), · aşırı yük (Ctrl+Y)
+HUD_ROYALTY,Royalties: {0:0} cr a day,Telif: günde {0:0} kr
+TOAST_SITE_ALERT,Attack alert: {0}! You can get there from the map.,Saldırı uyarısı: {0}! Haritadan yetişebilirsin.
+TOAST_SITE_DEFEND,{0}: you joined the defense!,{0}: savunmaya katıldın!
+TOAST_SITE_SAVED,"{0} saved, reward paid.","{0} kurtarıldı, ödül alındı."
+TOAST_SITE_HELD,{0}: the defenses beat off the attack.,{0}: savunma saldırıyı püskürttü.
+TOAST_SITE_LOST,"{0}: the attack got through, damage taken.","{0}: saldırı başarılı, hasar var."
+TOAST_SITE_DISEASE,{0}: epidemic in the colony!,{0}: kolonide salgın!
+TOAST_SITE_SHORTAGE,{0}: shortage in the colony!,{0}: kolonide kıtlık!
+TOAST_SITE_ALLY_BROKEN,The alliance with {0} is broken.,{0} ile ittifak bozuldu.
+TOAST_OVERLOAD_ON,"Overload on: faster fire, more heat","Aşırı yük açık: hızlı atış, fazla ısı"
+TOAST_OVERLOAD_OFF,Overload off,Aşırı yük kapalı
+MAP_MODE_RELATIONS,Relations,İlişkiler
+MAP_MODE_RELATIONS_TIP,"Your standing with the republics, your bases and colonies","Cumhuriyetlerle tutumun, üslerin ve kolonilerin"
+MAP_BASE_LINE,"Base #{0}: {1}, {2} modules","Üs #{0}: {1}, {2} modül"
+MAP_COLONY_LINE,"Colony: planet {0}, population {1:0.0}k","Koloni: gezegen {0}, nüfus {1:0.0} bin"
+MAP_RELATION_LINE,Standing: {0},Tutum: {0}
+ANALYSIS_HEAD,Design analysis,Tasarım analizi
+ANALYSIS_GOOD,Looks good.,İyi görünüyor.
+ANALYSIS_NO_WEAPONS,No weapons.,Silah yok.
+ANALYSIS_POWER_SHORT,Power short by {0:0}: weapons and shields slow down.,Güç {0:0} eksik: silah ve kalkan yavaşlar.
+ANALYSIS_POWER_TIGHT,Power {0:0}% used; little spare.,Güç %{0:0} dolu; yedek az.
+ANALYSIS_NO_ENGINE,No engine.,Motor yok.
+ANALYSIS_SLOW,Heavy ship (thrust/mass {0:0.0}); cannot run.,Ağır gemi (itki/kütle {0:0.0}); kaçamaz.
+ANALYSIS_NO_ARMOR,No armor.,Zırh yok.
+ANALYSIS_NO_SHIELD,No shield.,Kalkan yok.
+ANALYSIS_HEAT_HIGH,Runs very hot: slows after {0:0} s of full fire. Add radiators.,Çok ısınır: {0:0} sn tam ateşten sonra yavaşlar. Radyatör ekle.
+ANALYSIS_HEAT,Runs hot: slows after {0:0} s of full fire.,Isınır: {0:0} sn tam ateşten sonra yavaşlar.
+ANALYSIS_NO_REACTOR_LINK,No weapon touches a reactor; touching one reloads 10% faster.,Silahlar reaktöre değmiyor; değerse %10 hızlı dolar.
+ANALYSIS_ENGINE_HOT,{0:0} weapons touch an engine: 20% more heat.,{0:0} silah motora değiyor: %20 fazla ısınır.
+ANALYSIS_LOW_AMMO,Small ammo store.,Mermi deposu küçük.
+ANALYSIS_HEAT_LINE,"Heat: {0:0.0}/s made, {1:0.0}/s cooled · overheats in {2} s, {3} s on overload","Isı: üretim {0:0.0}/sn, soğutma {1:0.0}/sn · ısınma {2} sn, aşırı yükte {3} sn"
+ANALYSIS_NEVER,never,hiç
+ANALYSIS_LAYOUT,"Layout bonus: {0} weapons by a reactor, {1} weapons by a radiator","Yerleşim bonusu: {0} silah reaktör yanında, {1} silah radyatör yanında"
+EDITOR_ARENA,Arena ▾,Arena ▾
+EDITOR_ARENA_TIP,"Instant test: pick an opponent, the fight runs in the background and you get a report. Costs nothing.","Anında test: rakip seç, savaş arka planda oynansın, rapor gelsin. Kaynak harcanmaz."
+EDITOR_DUEL_FOLDER,Duel folder,Düello klasörü
+EDITOR_DUEL_FOLDER_TIP,Put a friend's exported design file here; it shows up as an opponent in the Arena menu.,Arkadaşının dışa aktardığı tasarım dosyasını bu klasöre koy; Arena menüsünde rakip olarak çıkar.
+EDITOR_DUEL_FOLDER_HINT,Duel folder opened. Drop .json design files there.,Düello klasörü açıldı. .json tasarım dosyasını buraya koy.
+ARENA_FOE,{0} ×{1},{0} ×{1}
+ARENA_MIRROR,Your own design (mirror),Kendi tasarımın (ayna)
+ARENA_DUEL,Duel: {0},Düello: {0}
+ARENA_DUEL_BAD,{0}: {1},{0}: {1}
+DUEL_ERR_JSON,file could not be read,dosya okunamadı
+DUEL_ERR_EMPTY,empty file,boş dosya
+DUEL_ERR_HULL,unknown hull,bilinmeyen gövde
+DUEL_ERR_PART,unknown part,bilinmeyen parça
+DUEL_ERR_INVALID,invalid design,geçersiz tasarım
+ARENA_TITLE,Arena report,Arena raporu
+ARENA_OK,OK,Tamam
+ARENA_WIN,You won,Kazandın
+ARENA_LOSS,You lost,Kaybettin
+ARENA_DRAW,Draw,Berabere
+ARENA_REPORT,"Opponent: {0}\nResult: {1} ({2:0} s)\nDamage dealt: {3:0} · taken: {4:0}\nLosses: you {5}/{6}, opponent {7}/{8}\nTime overheated: {9:0} s","Rakip: {0}\nSonuç: {1} ({2:0} sn)\nVerdiğin hasar: {3:0} · aldığın hasar: {4:0}\nKayıp: sen {5}/{6}, rakip {7}/{8}\nAşırı ısınma süren: {9:0} sn"
+ORDERS_INFO,"From era {0}, republic stations order designs. Deliver one that meets the spec: reward + license. Royalties are capped at {1:0} cr per license and {2:0} cr per day in total; at most {3} licenses, {4} days each.","{0}. çağdan itibaren cumhuriyet istasyonları tasarım ister. Koşulları karşılayan tasarımını teslim et: ödül + lisans. Telif lisans başına günde en çok {1:0} kr, toplam günde en çok {2:0} kr; en çok {3} lisans, her biri {4} gün."
+ORDERS_LOCKED,Design orders open in era 3.,Tasarım siparişleri 3. çağda açılır.
+ORDERS_NONE,"No order here right now (only in republic systems, renewed every few days).","Bu sistemde şu an sipariş yok (yalnız cumhuriyet sistemlerinde, birkaç günde bir yenilenir)."
+ORDERS_DOCK,Dock at a station to deliver.,Teslim için istasyona yanaş.
+ORDER_HEAD,{0} wants: {1} · reward {2:0} cr,{0} istiyor: {1} · ödül {2:0} kr
+ORDER_SPEC,"At least {0:0} DPS, {1:0.0} acceleration, {2:0} hull; price at most {3:0} cr; power balanced.","En az {0:0} DPS, en az {1:0.0} ivme, en az {2:0} gövde; fiyat en çok {3:0} kr; güç dengeli."
+ORDER_CANDIDATE,{0}: {1:0} DPS · accel {2:0.0} · {3:0} hull · {4:0} cr,{0}: {1:0} DPS · ivme {2:0.0} · {3:0} gövde · {4:0} kr
+ORDER_DELIVER,Deliver (royalty {0:0}/day),Teslim et (telif {0:0}/gün)
+ORDER_MISS_DPS,low DPS,DPS az
+ORDER_MISS_SPEED,too slow,yavaş
+ORDER_MISS_HP,too fragile,dayanıksız
+ORDER_MISS_PRICE,too expensive,pahalı
+ORDER_MISS_POWER,power short,güç eksik
+LICENSES_HEAD,Licenses (today {0:0} cr),Lisanslar (bugün {0:0} kr)
+LICENSES_NONE,No licenses.,Lisansın yok.
+LICENSE_LINE,{0} · {1} · {2:0} cr a day · {3} days left,{0} · {1} · günde {2:0} kr · {3} gün kaldı
+KEY_EMPIRE,Empire panel,İmparatorluk paneli
+TECH_T_COLONIZATION,Colonization,Kolonileşme
+TECH_T_COLONIZATION_DESC,found colonies on scanned habitable planets,taranmış yaşanabilir gezegenlere koloni kur
+TECH_T_THERMAL,Thermal management,Isı yönetimi
+TECH_T_THERMAL_DESC,large radiator,büyük radyatör
+PART_RADIATOR,Radiator,Radyatör
+PART_RADIATOR_LARGE,Large Radiator,Büyük Radyatör
+ACH_FIRST_BASE_NAME,Groundbreaker,Temel Atan
+ACH_FIRST_BASE_DESC,Build your first base.,İlk üssünü kur.
+ACH_BASE_NETWORK_NAME,Network Builder,Ağ Kurucu
+ACH_BASE_NETWORK_DESC,Build 4 bases.,4 üs kur.
+ACH_FIRST_COLONY_NAME,Settler,Yerleşimci
+ACH_FIRST_COLONY_DESC,Found a colony.,Bir koloni kur.
+ACH_FOUNDER_NAME,Founder,Kurucu
+ACH_FOUNDER_DESC,Found your own republic.,Kendi cumhuriyetini kur.
+ACH_ALLIED_NAME,Allied,Müttefik
+ACH_ALLIED_DESC,Form an alliance with a republic.,Bir cumhuriyetle ittifak kur.
+ACH_DEFENDER_NAME,Defender,Savunucu
+ACH_DEFENDER_DESC,Defend your sites 3 times in person.,Üs ya da kolonini 3 kez bizzat savun.
+ACH_CONTRACTOR_DESIGNER_NAME,Naval Architect,Gemi Mimarı
+ACH_CONTRACTOR_DESIGNER_DESC,Deliver a design order.,Bir tasarım siparişi teslim et.
+ACH_ROYALTY_EARNER_NAME,Royalties,Telif Hakkı
+ACH_ROYALTY_EARNER_DESC,Earn 2000 cr from design royalties.,Tasarım telifinden 2000 kr kazan.
+LOAD_TIP_78,A weapon touching a reactor reloads 10% faster. A radiator beside it keeps it cool.,Reaktöre değen silah %10 hızlı dolar. Yanındaki radyatör onu serin tutar.
+LOAD_TIP_79,"Ctrl+Y puts your fleet on overload: faster fire, but watch the heat bar.","Ctrl+Y filoyu aşırı yüke alır: hızlı atış, ama ısıya dikkat."
+LOAD_TIP_80,The Arena menu in the workshop tests a design in seconds. Drop a friend's file in the duel folder to fight it.,"Atölyedeki Arena menüsü tasarımı saniyeler içinde dener. Arkadaşının dosyasını düello klasörüne koy, onunla dövüş."
+LOAD_TIP_81,"With two bases, a colony and good standing you can found your own republic.","İki üs, bir koloni ve iyi itibarla kendi cumhuriyetini kurabilirsin."
+LOAD_TIP_82,"In late game, republics order ship designs. Licenses pay royalties every day.",Geç oyunda cumhuriyetler gemi tasarımı sipariş eder. Lisanslar her gün telif öder.
+LOAD_TIP_83,"From era 2, press 0 in a scanned system to build a base. Linked bases within 3 jumps earn more.",2. çağdan itibaren taranmış bir sistemde 0'a basıp üs kur. 3 atlama içindeki bağlı üsler daha çok kazandırır.
+ACT_EMPIRE,Empire,İmparatorluk
+EMPIRE_CLOSE,Close ({0}),Kapat ({0})

@@ -14,7 +14,7 @@ namespace Uzay.Game;
 /// </summary>
 public partial class GalaxyMap : CanvasLayer
 {
-    public enum Mode { Politics, Economy, Danger }
+    public enum Mode { Politics, Economy, Danger, Relations }
 
     private Simulation _sim = null!;
     private Control _canvas = null!;
@@ -26,7 +26,7 @@ public partial class GalaxyMap : CanvasLayer
     private Button _modePolitics = null!, _modeEconomy = null!;
     private int _hover = -1, _selected = -1;
     private Mode _mode = Mode.Politics;
-    private Button _modeDanger = null!;
+    private Button _modeDanger = null!, _modeRelations = null!;
 
     /// <summary>Tehlike rengi: 0 yeşil, 1 sarı, 2 turuncu, 3 kırmızı.</summary>
     public static Color DangerColor(int d) => d switch { <= 0 => new Color(0.4f, 0.9f, 0.5f), 1 => new Color(1f, 0.85f, 0.35f), 2 => new Color(1f, 0.55f, 0.25f), _ => new Color(1f, 0.28f, 0.25f) };
@@ -70,6 +70,10 @@ public partial class GalaxyMap : CanvasLayer
         _modeDanger = new Button { Text = Tr("MAP_MODE_DANGER"), ToggleMode = true, TooltipText = Tr("MAP_MODE_DANGER_TIP") };
         _modeDanger.Pressed += () => SetMode(Mode.Danger);
         top.AddChild(_modeDanger);
+        // ilişki katmanı (karar 524, görev 610): cumhuriyetlerle tutum + kendi üs/koloni ağın
+        _modeRelations = new Button { Text = Tr("MAP_MODE_RELATIONS"), ToggleMode = true, TooltipText = Tr("MAP_MODE_RELATIONS_TIP") };
+        _modeRelations.Pressed += () => SetMode(Mode.Relations);
+        top.AddChild(_modeRelations);
         var close = new Button { Text = Tr("MAP_CLOSE") };
         close.Pressed += Close;
         top.AddChild(close);
@@ -113,6 +117,7 @@ public partial class GalaxyMap : CanvasLayer
         _modePolitics.ButtonPressed = m == Mode.Politics;
         _modeEconomy.ButtonPressed = m == Mode.Economy;
         _modeDanger.ButtonPressed = m == Mode.Danger;
+        _modeRelations.ButtonPressed = m == Mode.Relations;
         _canvas.QueueRedraw();
     }
 
@@ -132,7 +137,11 @@ public partial class GalaxyMap : CanvasLayer
         Closed?.Invoke();
     }
 
+    public static Color RelationColor(float rep, bool ally) => ally ? new Color(1f, 0.82f, 0.35f)
+        : rep < 0 ? new Color(1f, 0.3f, 0.25f) : rep < 30 ? new Color(0.7f, 0.7f, 0.75f) : rep < Round25.AllyRep ? new Color(0.45f, 0.9f, 0.5f) : new Color(0.4f, 0.85f, 1f);
+
     public void ShowEconomy() => SetMode(Mode.Economy);
+    public void ShowRelations() => SetMode(Mode.Relations);
 
     /// <summary>Otomatik deneme için: sistemi seç ve hızlı atlamayı iste.</summary>
     public void SelectAndTravel(int system)
@@ -256,6 +265,10 @@ public partial class GalaxyMap : CanvasLayer
                 _sim.Mech.Castaways.Any(c => c.System == s.Id && !c.Done) ? Tr("MAP_CASTAWAY_LINE") : "",
                 _sim.Mech.AncientCaches.Contains(s.Id) ? Tr("MAP_CACHE_TAKEN") : "",
                 _sim.Mech.Beacons.Contains(s.Id) ? Tr("MAP_BEACON_LINE") : "",
+                string.Join("\n", _sim.Mech.Bases.Where(b => b.System == s.Id).Select(b => string.Format(Tr("MAP_BASE_LINE"), b.Id, Tr("BASE_ROLE_" + b.Role.ToUpperInvariant()), b.Modules.Count))),
+                string.Join("\n", _sim.Mech.Colonies.Where(c => c.System == s.Id).Select(c => string.Format(Tr("MAP_COLONY_LINE"), c.Planet + 1, c.Pop))),
+                g.Faction(s.Owner).Kind == FactionKind.Republic && _mode == Mode.Relations
+                    ? string.Format(Tr("MAP_RELATION_LINE"), Tr("DIPLO_STANCE_" + EmpirePanel.Stance(Reputation.Get(_sim, s.Owner), _sim.Mech.Allies.Contains(s.Owner)))) : "",
                 _sim.Mech.Armada is { } am && am.System == s.Id ? string.Format(Tr("MAP_ARMADA_LINE"), (int)(am.Timer / 60)) : "",
                 string.Join("\n", _sim.Mech.Uniques.Where(u => u.Known && u.System == s.Id).Select(u => string.Format(Tr(u.Done ? "MAP_UNIQUE_DONE" : "MAP_UNIQUE"), Tr("UNIQUE_" + u.Id.ToUpperInvariant())))),
                 s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) ? Tr("MAP_ANCIENT_LINK") : "",
@@ -335,6 +348,27 @@ public partial class GalaxyMap : CanvasLayer
                 for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 18 + k * 12, new Color(c, 0.07f));
             }
 
+        if (_mode == Mode.Relations)
+        {
+            foreach (var s in g.Systems.Where(s => s.Visited || s.Known))
+            {
+                var f = g.Faction(s.Owner);
+                if (f.Kind != FactionKind.Republic) continue;
+                var c = RelationColor(Reputation.Get(_sim, s.Owner), _sim.Mech.Allies.Contains(s.Owner));
+                var p = ToScreen(s.MapPosition);
+                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 20 + k * 13, new Color(c, 0.07f));
+            }
+            // bağlı üsler arası ağ hattı (karar 469)
+            var bases = _sim.Mech.Bases;
+            for (int i = 0; i < bases.Count; i++)
+                for (int j = i + 1; j < bases.Count; j++)
+                {
+                    if (bases[i].System == bases[j].System) continue;
+                    if (g.Path(bases[i].System, bases[j].System) is not { } path || path.Count > Round25.LinkJumps) continue;
+                    _canvas.DrawDashedLine(ToScreen(g[bases[i].System].MapPosition), ToScreen(g[bases[j].System].MapPosition), new Color(1f, 0.85f, 0.45f, 0.75f), 3f, 7f, true);
+                }
+        }
+
         // kapı hatları: ziyaret edilen sistemlerin kapıları bilinir
         foreach (var s in g.Systems.Where(s => s.Visited))
             foreach (var gate in s.Gates)
@@ -385,6 +419,20 @@ public partial class GalaxyMap : CanvasLayer
                 float ap = 0.55f + 0.45f * Mathf.Sin((float)Time.GetTicksMsec() / 220f);
                 _canvas.DrawArc(p, 20, 0, Mathf.Tau, 32, new Color(1f, 0.25f, 0.2f, ap), 3f, true);
                 DrawText(font, p + new Vector2(0, -24), Tr("MAP_ARMADA"), 13, new Color(1f, 0.4f, 0.35f));
+            }
+            int nBase = _sim.Mech.Bases.Count(b => b.System == s.Id), nc = _sim.Mech.Colonies.Count(c => c.System == s.Id);
+            if (nBase > 0) // oyuncu üssü (görev 611): altın kare, saldırı altındaysa kırmızı
+            {
+                bool hit = _sim.Mech.SiteAlert is { } sa && sa.System == s.Id;
+                var bc = hit ? new Color(1f, 0.3f, 0.25f) : new Color(1f, 0.82f, 0.4f);
+                _canvas.DrawRect(new Rect2(p + new Vector2(10, -16), new Vector2(8, 8)), bc, true);
+                _canvas.DrawRect(new Rect2(p + new Vector2(10, -16), new Vector2(8, 8)), ink, false, 1.5f);
+                if (nBase > 1) _canvas.DrawRect(new Rect2(p + new Vector2(20, -16), new Vector2(8, 8)), bc, true);
+            }
+            if (nc > 0) // koloni: yeşil nokta
+            {
+                _canvas.DrawCircle(p + new Vector2(-14, -12), 4.5f, new Color(0.45f, 0.95f, 0.5f));
+                _canvas.DrawArc(p + new Vector2(-14, -12), 4.5f, 0, Mathf.Tau, 16, ink, 1.5f, true);
             }
             if (_sim.Mech.Beacons.Contains(s.Id)) // derin uzay işaretçisi (görev 447): camgöbeği elmas
             {

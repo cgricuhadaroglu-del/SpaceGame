@@ -236,4 +236,23 @@ public sealed class MechState
     public int SoldScans { get; set; }
     [JsonIgnore] public bool LastWarlord { get; set; }
     [JsonIgnore] public string? LastGroupScan { get; set; }
+    // 25-26. tur (görev 577-626): üs ağı, koloni, cumhuriyet, ittifak
+    public List<BaseState> Bases { get; set; } = new();
+    public List<ColonyState> Colonies { get; set; } = new();
+    public string? OwnRepublic { get; set; }
+    public string Policy { get; set; } = "";
+    public int PolicyDay { get; set; }
+    public int SupportReadyDay { get; set; }
+    public PendingChoice? Choice { get; set; }
+    public List<string> Allies { get; set; } = new();
+    public SiteAlert? SiteAlert { get; set; }
+    public List<int>? SiteFight { get; set; }
+    public int NetworkDay { get; set; } = -1;
+    public bool Overload { get; set; }
+    public List<string> OrdersDone { get; set; } = new();
+    public List<DesignLicense> Licenses { get; set; } = new();
+    [JsonIgnore] public float Tick25 { get; set; }
+    [JsonIgnore] public float LastNetwork { get; set; }
+    [JsonIgnore] public string? LastSite { get; set; }
+    [JsonIgnore] public bool LastCeremony { get; set; }
 }

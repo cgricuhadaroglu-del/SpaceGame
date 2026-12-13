@@ -6,6 +6,7 @@ using Godot;
 using Uzay.Sim;
 using Uzay.Sim.AI;
 using Uzay.Sim.Combat;
+using Uzay.Sim.World;
 using NVec = System.Numerics.Vector2;
 
 namespace Uzay.Game;
@@ -32,7 +33,23 @@ public partial class AudioDirector : Node
     private float _hearing = 160, _combatRange = 110;
     private float _combatMix;
     private double _now;
-    private readonly Dictionary<int, bool> _big = new();
+    private readonly Dictionary<int, bool> _special = new();
+    private readonly List<(float Dist, float Gain, CombatEvent E)> _shots = new();
+    private readonly Queue<(double T, int N)> _farShots = new();
+    private int _farSum;
+    private float _murmurMix, _murmurVol;
+    private AudioStreamPlayer? _murmur;
+    private readonly Dictionary<string, Uzay.Sim.Data.PartDef?> _weaponDefs = new();
+
+    /// <summary>Ateş olayının silah tanımı (kimliğe göre önbellekli).</summary>
+    private Uzay.Sim.Data.PartDef? WeaponDef(Simulation sim, CombatEvent e)
+    {
+        if (e.WeaponId.Length == 0) return null;
+        if (_weaponDefs.TryGetValue(e.WeaponId, out var d)) return d;
+        d = sim.FindShip(e.ShipId) is { } sh && e.PartIndex >= 0 && e.PartIndex < sh.Design.Parts.Count ? sh.Design.Parts[e.PartIndex].Def : null;
+        if (d is not null && d.Id == e.WeaponId) _weaponDefs[e.WeaponId] = d;
+        return d;
+    }
 
     public static void EnsureBuses()
     {
@@ -99,6 +116,12 @@ public partial class AudioDirector : Node
         _ambient = MusicPlayer(music.GetProperty("ambient"), out _ambientVol);
         _combat = MusicPlayer(music.GetProperty("combat"), out _combatVol);
         if (music.TryGetProperty("tension", out var tn)) _tension = MusicPlayer(tn, out _tensionVol);
+        if (_sounds.TryGetValue("battle_murmur", out var bm))
+        {
+            _murmur = new AudioStreamPlayer { Stream = Looped(bm.Stream), Bus = bm.Bus, VolumeDb = bm.Volume };
+            _murmurVol = bm.Volume;
+            AddChild(_murmur);
+        }
         if (_sounds.TryGetValue("mining_loop", out var ml))
         {
             _mining = new AudioStreamPlayer { Stream = Looped(ml.Stream), Bus = ml.Bus, VolumeDb = ml.Volume };
@@ -130,7 +153,9 @@ public partial class AudioDirector : Node
     }
 
     /// <summary>Sesi çal; gain 0..1 (uzaklık). Saniyelik sınırı aşarsa atlar.</summary>
-    public void Play(string id, float gain)
+    public void Play(string id, float gain) => Play(id, gain, 0.94f + (float)GD.RandRange(0, 0.12));
+
+    public void Play(string id, float gain, float pitch)
     {
         if (gain <= 0.02f || !_sounds.TryGetValue(id, out var s)) return;
         if (!_recent.TryGetValue(id, out var q)) _recent[id] = q = new Queue<double>();
@@ -141,7 +166,7 @@ public partial class AudioDirector : Node
         p.Stream = s.Stream;
         p.Bus = s.Bus;
         p.VolumeDb = s.Volume + Mathf.LinearToDb(gain);
-        p.PitchScale = 0.94f + (float)GD.RandRange(0, 0.12);
+        p.PitchScale = pitch;
         p.Play();
     }
 
@@ -151,6 +176,9 @@ public partial class AudioDirector : Node
         _now += delta;
         if (_ambient is not null && !_ambient.Playing) { _ambient.Play(); _combat?.Play(0); _tension?.Play(0); }
 
+        // yakın öncelik (karar 530): ateş sesleri uzaklığa göre sıralanır, en yakın birkaçı tek tek çalar, uzaktakiler uğultuya karışır
+        _shots.Clear();
+        int far = 0;
         foreach (var e in sim.Events)
         {
             float d = NVec.Distance(e.Position, listener);
@@ -159,17 +187,42 @@ public partial class AudioDirector : Node
             switch (e.Kind)
             {
                 case CombatEventKind.Fired:
-                    Play(e.Type == Uzay.Sim.Data.DamageType.Energy ? "shot_energy" : "shot_kinetic", gain); break;
+                    if (gain <= 0.02f) { if (d < _hearing * 4) far++; break; }
+                    _shots.Add((d, gain, e));
+                    break;
                 case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive: Play("explosion_small", gain * 0.7f); break;
                 case CombatEventKind.ShieldHit: Play("hit_shield", gain); break;
                 case CombatEventKind.ShieldBreak: Play("part_break", gain * 0.9f); Play("hit_shield", gain * 1.3f); break;
                 case CombatEventKind.Hit: Play("hit_hull", gain); break;
                 case CombatEventKind.PartDestroyed: Play("part_break", gain); break;
                 case CombatEventKind.ShipDestroyed:
-                    // büyük patlamalar ağır (karar 296): yuva ve büyük gövdeler
-                    bool big = _big.TryGetValue(e.ShipId, out var b) && b;
-                    Play(big ? "explosion_big" : "explosion_small", MathF.Max(gain, big ? 0.35f : 0)); break;
+                    // boyuta göre patlama (karar 529): küçük / büyük / dev; yuva, amiral gemisi ve savaş ağası özel an
+                    bool special = _special.TryGetValue(e.ShipId, out var sp) && sp;
+                    var cue = SoundPick.Explosion(e.SizeClass, e.Radius, special);
+                    Play(cue.Id, MathF.Min(1.3f, MathF.Max(gain, SoundPick.MinGain(cue.Id, special)) * cue.Gain), cue.Pitch + (float)GD.RandRange(-0.03, 0.03));
+                    break;
             }
+        }
+        _shots.Sort((a, b) => a.Dist.CompareTo(b.Dist));
+        for (int i = 0; i < _shots.Count; i++)
+        {
+            var (_, gain, e) = _shots[i];
+            if (i >= SoundPick.NearShotsPerFrame) { far++; continue; }
+            var def = WeaponDef(sim, e);
+            if (def is null) { Play(e.Type == Uzay.Sim.Data.DamageType.Energy ? "shot_energy" : "shot_kinetic", gain); continue; }
+            var c = SoundPick.Weapon(def);
+            Play(c.Id, MathF.Min(1.2f, gain * c.Gain), c.Pitch + (float)GD.RandRange(-0.04, 0.04));
+        }
+        _farShots.Enqueue((_now, far));
+        _farSum += far;
+        while (_farShots.Count > 0 && _now - _farShots.Peek().T > 1.0) _farSum -= _farShots.Dequeue().N;
+        float murmur = SoundPick.Murmur(_farSum);
+        _murmurMix = Mathf.MoveToward(_murmurMix, murmur, (float)delta * 0.6f);
+        if (_murmur is not null)
+        {
+            if (_murmurMix > 0.02f && !_murmur.Playing) _murmur.Play();
+            else if (_murmurMix <= 0.02f && _murmur.Playing) _murmur.Stop();
+            _murmur.VolumeDb = _murmurVol + Mathf.LinearToDb(MathF.Max(0.001f, _murmurMix));
         }
         if (sim.Pickups.Count > 0) Play("pickup", 1f);
 
@@ -193,7 +246,7 @@ public partial class AudioDirector : Node
         if (_ambient is not null) _ambient.VolumeDb = _ambientVol - 3 * _combatMix - 2 * _tensionMix;
 
         // bir sonraki karede yok olanların boyunu bilmek için
-        _big.Clear();
-        foreach (var s in sim.Ships) _big[s.Id] = s.Ai == AiKind.Nest || s.Design.Radius > 4.5f;
+        _special.Clear();
+        foreach (var s in sim.Ships) _special[s.Id] = s.Ai == AiKind.Nest || s.EliteTrait == 4 || s.Id == sim.PlayerShipId || (s.Elite && s.Design.Hull.SizeClass >= 2);
     }
 }

@@ -12,6 +12,7 @@ public static class CombatModel
     public static void UpdateShip(Ship ship, Simulation sim, float dt)
     {
         var cs = sim.Combat;
+        World.Heat.Cooling(ship, dt);
 
         // Kalkan yenilenmesi
         if (ship.ShieldMax > 0)
@@ -108,7 +109,8 @@ public static class CombatModel
                     Tier = def.Tier,
                 });
             }
-            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio);
+            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship));
+            World.Heat.OnShot(ship, i);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }

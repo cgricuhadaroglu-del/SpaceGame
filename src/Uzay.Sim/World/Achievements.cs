@@ -36,7 +36,7 @@ public static class Achievements
         new("ending_open", "ending_open", 1, Hidden: true), new("ash_hunter", "ash_killed", 10),
         // 11-12. tur: kademeler, benzersiz olaylar, savaş → 64
         new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 35, Hidden: true),
-        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 42),
+        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 44),
         new("ace", "aces", 1), new("wormhole_rider", "wormholes", 1, Hidden: true), new("prober", "probes", 5), new("no_one_left", "wrecks_recovered", 1),
         // 13-14. tur → 70
         new("elite_slayer", "elites", 1), new("elite_hunter", "elites", 10), new("upgrader", "upgrades", 10),
@@ -51,6 +51,10 @@ public static class Achievements
         // 21-24. tur → 85
         new("warlord_slayer", "warlords", 1), new("network_runner", "beacon_jumps", 5), new("far_explorer", "group_scans", 10),
         new("chart_seller", "charts_sold", 20), new("legend_collector", "uniques", 25),
+        // 25-26. tur → 93
+        new("first_base", "bases", 1), new("base_network", "bases", 4), new("first_colony", "colonies", 1),
+        new("founder", "republics_founded", 1), new("allied", "alliances", 1), new("defender", "sites_defended", 3),
+        new("contractor_designer", "design_orders", 1), new("royalty_earner", "royalties", 2000),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch

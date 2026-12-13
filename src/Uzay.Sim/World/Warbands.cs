@@ -38,6 +38,7 @@ public static class Warbands
             if (sim.Mech.PatrolTimer <= 0) { sim.Mech.PatrolTimer = -1; SpawnPatrol(sim); }
         }
         if (!sim.PiratesEnabled || sim.PirateDesign is null || sim.PlayerShip is null || sim.CurrentSystem.Danger < 1) return;
+        if (SoftStart.Protected(sim, sim.CurrentSystem.Id)) return; // yumuşak başlangıç (Cosmoteer C10)
         if (sim.Mech.WarbandTimer < 0) sim.Mech.WarbandTimer = MinInterval + (float)sim.EventRng.NextDouble() * (MaxInterval - MinInterval);
         sim.Mech.WarbandTimer -= dt / Round19.WarbandDelay(sim); // işaretçili sistemde akınlar seyrek (görev 446)
         if (sim.Mech.WarbandTimer > 0) return;
@@ -54,7 +55,7 @@ public static class Warbands
         var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 110f;
         int made = LaunchAt(sim, center, n);
         var kind = sim.Galaxy.Faction(sim.CurrentSystem.Owner).Kind;
-        if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay;
+        if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay * Round25.PatrolFactor(sim);
         sim.Mech.LastWarband = $"{made}|{(kind == FactionKind.Pirate ? 0 : 1)}";
         Career.Add(sim, "warbands");
         return made;

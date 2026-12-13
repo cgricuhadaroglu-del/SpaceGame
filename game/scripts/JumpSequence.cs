@@ -22,7 +22,7 @@ public partial class JumpSequence : CanvasLayer
     public bool Running => _t >= 0;
     public string Destination { get; private set; } = "";
     /// <summary>Yükleme ipuçları (karar 397): her atlamada sıradaki LOAD_TIP_n.</summary>
-    public const int TipCount = 77;
+    public const int TipCount = 83;
     private int _tip = -1;
     public string Tip { get; private set; } = "";
 

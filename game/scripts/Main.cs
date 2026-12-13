@@ -174,6 +174,7 @@ public partial class Main : Node2D
         SetupRound9();
         SetupRound10();
         SetupRound11();
+        SetupRound25();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -331,6 +332,39 @@ public partial class Main : Node2D
             Uzay.Sim.World.Fleet.Regroup(_sim, mkp.Position, 0);
             _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(1);
             Uzay.Sim.World.Warbands.Launch(_sim, 10);
+            _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--empire-demo") && Player is { } edp) // bulutta görsel kontrol: üs ağı, koloni, ittifak (25-26. tur)
+        {
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            var m = _sim.Mech;
+            int here = _sim.CurrentSystem.Id;
+            var near = _sim.CurrentSystem.Gates.Select(g => g.ToSystem).Distinct().Take(2).ToList();
+            m.Bases.Add(new Uzay.Sim.World.BaseState(1, here, edp.Position.X + 150, edp.Position.Y, "trade", new() { "market", "habitat", "depot" }, 0, true));
+            for (int i = 0; i < near.Count; i++)
+                m.Bases.Add(new Uzay.Sim.World.BaseState(2 + i, near[i], 0, 0, i == 0 ? "military" : "research", i == 0 ? new() { "turret", "turret", "hangar" } : new() { "lab", "lab" }, 0));
+            m.Colonies.Add(new Uzay.Sim.World.ColonyState(here, 0, "ocean", 4.2f));
+            if (near.Count > 0) m.Colonies.Add(new Uzay.Sim.World.ColonyState(near[0], 0, "rock", 2.1f, "disease", _sim.Day));
+            _sim.Credits += 60000;
+            foreach (var r in Uzay.Sim.World.Round25.RepublicIds(_sim)) Uzay.Sim.World.Reputation.Add(_sim, r, 75);
+            Uzay.Sim.World.Round25.Ally(_sim, Uzay.Sim.World.Round25.RepublicIds(_sim).First());
+            m.Choice = new Uzay.Sim.World.PendingChoice("refugees", 1);
+            m.LastNetwork = 812;
+            _holdStill = true;
+            if (OS.GetCmdlineUserArgs().Contains("--map-relations")) { _map.Open(_sim); _map.ShowRelations(); }
+            else _empire.Toggle(_sim, OS.GetCmdlineUserArgs().Contains("--empire-diplo") ? "diplomacy" : "bases");
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--heat-demo") && Player is { } hdp) // bulutta görsel kontrol: ısı + aşırı yük (Cosmoteer C4)
+        {
+            hdp.Teleport(hdp.Position + new NVec(0, -220), 0); hdp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var id in new[] { "battleship_mk2", "heavy_cruiser_mk2", "heavy_cruiser_mk2", "strike_destroyer_mk2" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md) Uzay.Sim.World.Fleet.Add(_sim, md, hdp.Position, hdp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, hdp.Position, 0);
+            Uzay.Sim.World.Heat.ToggleOverload(_sim);
+            hdp.Heat = Uzay.Sim.World.Heat.Cap(hdp.Design) * 0.7f;
+            _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(-1); _camera.StepZoom(-1);
+            Uzay.Sim.World.Warbands.Launch(_sim, 16);
             _sim.Mech.PatrolTimer = -1;
         }
         if (OS.GetCmdlineUserArgs().Contains("--dread-demo") && Player is { } ddp) // bulutta görsel kontrol: dretnot + savaş ağası (21-24. tur)
@@ -660,7 +694,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.34";
+    public const string Version = "0.36";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -840,7 +874,7 @@ public partial class Main : Node2D
 
         if (_autopilot && !_holdStill) Autopilot(delta);
         else if (_photo) PhotoPan(delta);
-        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen && !_empire.Typing) ReadInput();
         if (_leaving) return;
         var simWatch = System.Diagnostics.Stopwatch.StartNew();
         _sim.Update(delta * SlowFactor(delta));
@@ -999,6 +1033,7 @@ public partial class Main : Node2D
         Round17Toasts();
         Round19Toasts();
         Round21Toasts();
+        Round25Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1443,6 +1478,7 @@ public partial class Main : Node2D
             _log.Close();
             return;
         }
+        if (HandleRound25Key(key)) return;
         if (_captain.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "captain"))) { _captain.Close(); return; }
         if (_research.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "research"))) { _research.Close(); return; }
         if (_help.Visible && (key.Keycode == Key.Escape || Keybinds.Is(key, "help"))) { _help.Visible = false; return; }
@@ -1567,7 +1603,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) + Round25Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

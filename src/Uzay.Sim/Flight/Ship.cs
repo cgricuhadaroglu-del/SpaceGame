@@ -125,6 +125,11 @@ public sealed class Ship
     public float ShieldBreakTimer { get; set; }
     /// <summary>Seçkin niteliği: 0 yok, 1 zırhlı, 2 keskin, 3 hızlı.</summary>
     public int EliteTrait { get; set; }
+    /// <summary>Isı (Cosmoteer C4): atışla artar, gövde ve radyatör soğutur.</summary>
+    public float Heat { get; set; }
+    public bool Overheated { get; set; }
+    /// <summary>Aşırı yük modu: hızlı atış, fazla ısı.</summary>
+    public bool Overload { get; set; }
     private bool? _aegis;
     public bool HasAegis => _aegis ??= Design.Parts.Any(p => p.Def.HasTag("aegis"));
     /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>
