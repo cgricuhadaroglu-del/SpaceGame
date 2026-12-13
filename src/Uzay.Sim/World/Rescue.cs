@@ -3,7 +3,7 @@ using System.Numerics;
 namespace Uzay.Sim.World;
 
 /// <summary>Kayıp gemiden kalan kurtarma sinyali: kapsüle sığmayan subaylar ve tayfa burada bekler.</summary>
-public sealed record RescueBeacon(int System, float X, float Y, List<Officer> Officers, int Crew)
+public sealed record RescueBeacon(int System, float X, float Y, List<Officer> Officers, int Crew, bool Guarded = false)
 {
     [System.Text.Json.Serialization.JsonIgnore] public Vector2 Position => new(X, Y);
 }
@@ -11,7 +11,7 @@ public sealed record RescueBeacon(int System, float X, float Y, List<Officer> Of
 /// <summary>
 /// Kurtarma görevi (karar 329). Gemi kaybında her subay %50 olasılıkla kapsüle sığmaz; kaybedilen tayfanın yarısı
 /// (yukarı yuvarlanır) da onlarla sinyal kapsülünde kalır. Sinyal kayıp yerinde süresiz bekler (varsayım: süre sınırı yok,
-/// karar 360 "katı süre yok"). Oyuncu o sisteme dönüp sinyale yavaşça yaklaşınca herkes geri gelir. Rolü boş olan subay
+/// karar 360 "katı süre yok"). Ama korsanlar sinyali bulur: sisteme ilk dönüşte yanında bekçiler olur (görev 57). Oyuncu o sisteme dönüp sinyale yavaşça yaklaşınca herkes geri gelir. Rolü boş olan subay
 /// göreve döner; rol doluysa istasyon görevine geçer ve teşekkür olarak seviye başına 150 ¢ bırakır.
 /// </summary>
 public static class Rescue
@@ -20,6 +20,29 @@ public static class Rescue
     public const float PickupRange = 12f;
     public const float PickupSpeed = 4f;
     public const float ThanksPerLevel = 150f;
+    /// <summary>Görev 57: sinyali korsanlar da duyar. Oyuncu sinyalin sistemine ilk girişte bekçi korsanlar sinyalin yanında olur.</summary>
+    public const float GuardDistance = 25f;
+
+    /// <summary>Bekçi sayısı: cumhuriyet sisteminde 1, sahipsiz/korsan sisteminde 2 (+ tehlike 3 ve üstünde 1).</summary>
+    public static int GuardCount(Simulation sim, StarSystem sys) =>
+        (Reputation.RepublicOf(sim, sys) is null ? 2 : 1) + (sys.Danger >= 3 ? 1 : 0);
+
+    /// <summary>Sisteme girişte çağrılır: bu sistemde bekçisi olmayan sinyal varsa korsanları sinyalin yanına koyar (bir kez).</summary>
+    public static int OnEnterSystem(Simulation sim)
+    {
+        if (!sim.PiratesEnabled || sim.PlayerShip is null) return 0;
+        int spawned = 0;
+        for (int i = 0; i < sim.Beacons.Count; i++)
+        {
+            var b = sim.Beacons[i];
+            if (b.System != sim.CurrentSystem.Id || b.Guarded) continue;
+            sim.Beacons[i] = b with { Guarded = true };
+            int n = GuardCount(sim, sim.CurrentSystem);
+            for (int k = 0; k < n; k++) if (sim.SpawnPirateNear(b.Position, GuardDistance) is not null) spawned++;
+        }
+        if (spawned > 0) sim.BeaconAmbush = spawned;
+        return spawned;
+    }
 
     /// <summary>Kayıp anında: kalan subay/tayfayı sinyale taşır. Sinyaldeki subay sayısını döndürür.</summary>
     public static int Strand(Simulation sim, int system, Vector2 at, int crewLost)

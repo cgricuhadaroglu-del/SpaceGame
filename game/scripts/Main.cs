@@ -685,6 +685,12 @@ public partial class Main : Node2D
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
         }
+        if (_sim.BeaconAmbush > 0)
+        {
+            Toast(string.Format(Tr("TOAST_BEACON_AMBUSH"), _sim.BeaconAmbush), true);
+            AudioDirector.Ui("alert");
+            _sim.BeaconAmbush = 0;
+        }
         if (_sim.LastScanResult is { } sr)
         {
             Toast(string.Format(Tr("TOAST_SURVEY"), sr.System, sr.Revealed) + (sr.CacheFound ? "  " + Tr("TOAST_SURVEY_CACHE") : ""));

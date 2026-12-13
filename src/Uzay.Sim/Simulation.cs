@@ -82,6 +82,8 @@ public sealed class Simulation
     /// <summary>Kurtarma sinyalleri (World.Rescue).</summary>
     public List<World.RescueBeacon> Beacons { get; } = new();
     public World.RescueReport? LastRescue { get; set; }
+    /// <summary>Kurtarma sinyalinin yanında beliren bekçi korsan sayısı (arayüz bildirimi okuyup sıfırlar).</summary>
+    public int BeaconAmbush { get; set; }
     /// <summary>Süreli kapalı kapılar: kapı kimliği → kalan saniye (World.GateClosure).</summary>
     public Dictionary<string, float> ClosedGates { get; } = new();
     /// <summary>Açılmış başarımlar (World.Achievements) ve arayüzün göstereceği yeni açılanlar.</summary>
@@ -200,7 +202,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -292,6 +294,7 @@ public sealed class Simulation
         player.AngularVelocity = 0;
         player.Control = default;
         World.Fleet.Regroup(this, pos, ang);
+        World.Rescue.OnEnterSystem(this);
     }
 
     /// <summary>İstasyonu tüm galakside arar.</summary>

@@ -76,4 +76,33 @@ public class RescueTests
         Assert.Equal(20, b.Y);
         Assert.Equal("A", b.Officers[0].Name);
     }
+
+    [Fact]
+    public void EnteringBeaconSystem_SpawnsPirateGuardsOnce()
+    {
+        var sim = World();
+        var p = sim.PlayerShip!;
+        var home = sim.CurrentSystem;
+        var gate = home.Gates.First(g => !GateClosure.Blocks(sim, g));
+        var target = sim.Galaxy[gate.ToSystem];
+        sim.PirateDesign = ShipBuilder.Build(TestData.LoadBlueprint("pirate_raider"), Cat).Design!;
+        sim.Beacons.Add(new RescueBeacon(target.Id, 50, 50, new() { new Officer("A", OfficerRole.Pilot, 1, 0) }, 2));
+        sim.PiratesEnabled = true;
+        p.Teleport(gate.Position, 0); p.Velocity = System.Numerics.Vector2.Zero;
+        Assert.True(sim.Jump(gate));
+        int guards = sim.Ships.Count(s => s.Ai == Uzay.Sim.AI.AiKind.Pirate);
+        Assert.Equal(Rescue.GuardCount(sim, target), guards);
+        Assert.True(sim.Beacons[0].Guarded);
+        Assert.Equal(guards, sim.BeaconAmbush);
+        Assert.All(sim.Ships.Where(s => s.Ai == Uzay.Sim.AI.AiKind.Pirate), s => Assert.True(System.Numerics.Vector2.Distance(s.Position, new(50, 50)) < 30));
+        // geri dön ve yeniden gir: yeni bekçi yok
+        var back = target.GateTo(home.Id)!;
+        p.Teleport(back.Position, 0); p.Velocity = System.Numerics.Vector2.Zero;
+        Assert.True(sim.Jump(back));
+        sim.BeaconAmbush = 0;
+        var again = home.GateTo(target.Id)!;
+        p.Teleport(again.Position, 0); p.Velocity = System.Numerics.Vector2.Zero;
+        Assert.True(sim.Jump(again));
+        Assert.Equal(0, sim.BeaconAmbush);
+    }
 }
