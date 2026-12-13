@@ -207,6 +207,7 @@
     "deep_miner"
   ],
   "pirateShip": "pirate_raider",
+  "pirateVariants": [ "pirate_brute", "pirate_sniper" ],
   "pirateNest": "pirate_nest",
   "nestBounty": 1500,
   "nestRange": 220,

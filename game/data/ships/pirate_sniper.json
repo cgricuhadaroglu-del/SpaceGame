@@ -1,0 +1,12 @@
+{
+  "id": "pirate_sniper",
+  "nameKey": "SHIP_PIRATE_SNIPER",
+  "hull": "hull_scout",
+  "parts": [
+    { "part": "engine_small", "x": 1.5, "y": 2.5 },
+    { "part": "reactor_small", "x": 3, "y": 2 },
+    { "part": "bridge", "x": 5, "y": 2.5 },
+    { "part": "missile_rack", "x": 5, "y": 1.5 },
+    { "part": "armor_plate", "x": 2.5, "y": 3.5 }
+  ]
+}

@@ -217,6 +217,16 @@ public partial class Main : Node2D
             _sim.PiratesEnabled = true;
             if (OS.GetCmdlineUserArgs().Contains("--raid")) Uzay.Sim.World.Events.Fire(_sim, "station_raid");
         }
+        if (OS.GetCmdlineUserArgs().Contains("--pirate-mix") && Player is { } pmp && _sim.PirateDesign is { } pmd) // bulutta görsel kontrol: korsan rolleri
+        {
+            pmp.Teleport(pmp.Position + new NVec(0, -150), 0); pmp.Velocity = NVec.Zero;
+            var list = new List<Uzay.Sim.Ships.ShipDesign> { pmd }; list.AddRange(_sim.PirateVariants);
+            for (int i = 0; i < list.Count; i++)
+            {
+                var ps = _sim.Spawn(list[i], pmp.Position + new NVec(45 + i * 10, -25 + i * 25), MathF.PI, PirateFaction, AiKind.Pirate);
+                ps.Style = _sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == Uzay.Sim.Data.FactionKind.Pirate)?.ArtStyle ?? "";
+            }
+        }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
         {
             Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);
@@ -457,6 +467,7 @@ public partial class Main : Node2D
         sim.TowerDesign = Design(_data.Economy.DefenseTower);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
+        foreach (var pv in _data.Economy.PirateVariants) sim.PirateVariants.Add(Design(pv));
         foreach (var id in _data.Economy.TraderShips)
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
         foreach (var id in _data.Economy.FleetShips)

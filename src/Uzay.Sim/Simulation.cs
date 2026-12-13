@@ -448,6 +448,17 @@ public sealed class Simulation
     private Station? FindStationInSystem(int system, string id) =>
         system >= 0 && system < Galaxy.Systems.Count ? Galaxy[system].Stations.FirstOrDefault(s => s.Id == id) : null;
 
+    /// <summary>Korsan çeşitleri (görev 74): dalıcı ve nişancı. Boşsa yalnız PirateDesign.</summary>
+    public List<ShipDesign> PirateVariants { get; } = new();
+
+    /// <summary>Tehlike 1: yalnız akıncı; 2: %25 çeşit; 3+: %45 çeşit (varsayım).</summary>
+    public ShipDesign PickPirate(Random rng)
+    {
+        float share = CurrentSystem.Danger >= 3 ? 0.45f : CurrentSystem.Danger == 2 ? 0.25f : 0f;
+        if (PirateVariants.Count == 0 || rng.NextDouble() >= share) return PirateDesign!;
+        return PirateVariants[rng.Next(PirateVariants.Count)];
+    }
+
     /// <summary>Bu sistemdeki yuva gemisi (yoksa null).</summary>
     public Ship? Nest => _ships.FirstOrDefault(s => s.Ai == AiKind.Nest);
 
@@ -470,7 +481,7 @@ public sealed class Simulation
         if (_ships.Count(s => s.Ai == AiKind.Pirate) >= MaxPirates + 1) return;
         var dir = Vector2.Normalize(player.Position - nest.Position);
         var pos = nest.Position + dir * (nest.Design.Radius + 8f);
-        var pirate = Spawn(PirateDesign, pos, MathF.Atan2(dir.Y, dir.X), 1, AiKind.Pirate);
+        var pirate = Spawn(PickPirate(_rng), pos, MathF.Atan2(dir.Y, dir.X), 1, AiKind.Pirate);
         pirate.Style = nest.Style;
     }
 
@@ -491,7 +502,7 @@ public sealed class Simulation
 
         float ang = (float)(_rng.NextDouble() * MathF.Tau);
         var pos = player.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 60f;
-        var pirate = Spawn(PirateDesign, pos, ang + MathF.PI, 1, AiKind.Pirate);
+        var pirate = Spawn(PickPirate(_rng), pos, ang + MathF.PI, 1, AiKind.Pirate);
         pirate.Style = Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
     }
 

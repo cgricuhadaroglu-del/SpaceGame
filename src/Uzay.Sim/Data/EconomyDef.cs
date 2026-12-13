@@ -15,6 +15,8 @@ public sealed record EconomyDef
     public string BasicShip { get; init; } = "";
     /// <summary>Korsanların kullandığı şablon.</summary>
     public string PirateShip { get; init; } = "";
+    /// <summary>Tehlikeli sistemlerde akıncıya karışan korsan tasarımları (görev 74).</summary>
+    public List<string> PirateVariants { get; init; } = new();
     /// <summary>Korsan çıkış aralığı (sn) ve aynı anda en fazla korsan.</summary>
     public float PirateInterval { get; init; } = 90;
     public int MaxPirates { get; init; } = 2;
