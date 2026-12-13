@@ -68,12 +68,12 @@ public class AchievementTests
 public class LoadTipTests
 {
     [Fact]
-    public void EighteenLoadTips_InBothLanguages()
+    public void TwentySixLoadTips_InBothLanguages()
     {
         var rows = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv"));
-        for (int i = 1; i <= 18; i++)
+        for (int i = 1; i <= 26; i++)
             Assert.Contains(rows, r => r.StartsWith($"LOAD_TIP_{i},"));
-        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_19,"));
+        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_27,"));
     }
 }
 

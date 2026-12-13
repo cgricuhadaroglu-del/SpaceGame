@@ -1,4 +1,4 @@
-# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1-4. tur sonrası durum en altta)
+# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1-5. tur sonrası durum en altta)
 
 Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listesi (karar 462–463, onaylı). Her satır: GDD'nin MVP'de istediği → kodda şu an olan → kalan iş. Öncelik: **A** = çekirdek döngüyü ("kaz → sat → gemi al → riskli bölgeye aç", 30–60 dk) kanıtlamak için şart, **B** = demo için şart, **C** = demo öncesi cila.
 
@@ -233,3 +233,39 @@ Kodda kalan MVP işleri (öneri sırası):
 5. Kalan gövdeler ve ikinci tür; başarımlar 50'den GDD hedefi 50-80'e (yeterli, isteğe bağlı).
 6. Çizim performansı: 500 birimde Godot tarafı (MultiMesh) ölçülmeli.
 7. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
+
+## Üstlenilen görevler, 5. tur (13.12 07:00Z; kullanıcı: "Bir 20 daha"; 07:16Z oyun notu: "gemiler çabuk ölüyor, sanat basit") — HEPSİ BİTTİ (v0.15, 262 test)
+
+73. Rol tabanlı korsan YZ (karar 337): kuşatıcı, dalıcı, nişancı; odak ateşi (menzildeki en hasarlı hedef).
+74. İki yeni korsan gemisi (Korsan Balyozu, Korsan Mızrakçısı); tehlike 2'de %25, 3+'te %45 karışım.
+75. Muhrip gövdesi (12×5, 3 şekil dili) + Akın Muhribi tersanede.
+76. Orun şekil dili (kristal dikenler) ve Orun bölgesinde Orun gemileri (karar 419).
+77-80. Ana hedef zinciri (karar 350-351): Sessiz Kapı uyanınca Orun karakolu → Kül izi → kapıda karar. Üç son: mühürle (10 boşluk kırığı), Orun'a bırak (+30 Orun itibarı), aç (90 sn kapıyı tut). Son ekranı, kariyer satırı, 4 yeni başarım (54). Kül gölgeleri: uyanıştan sonra Sessiz Kapı'ya 2 atlama içindeki sistemlerde 240 sn'de bir baskın; enkaz bırakmaz, çift ödül.
+81-82. Savaş dayanıklılığı (oyuncu notu): bütün mermi hasarı ×0,35 (combat.json damageScale), kalkan dolumu da aynı katla; keşif gövdesi 60 → 90. Denge raporuna yenilgide dayanma süresi eklendi.
+83. Orun boşluk mızrağı: yalnız Orun karakolunda, Orun güveni 10 ister; güven orada ticaretle artar.
+84. Müzikte üç yoğunluk: ortam, gerilim (düşman 260 birim içinde, baskın, kapı tutma), savaş.
+85. Çizgi roman yazı logosu (Uzay + Kadim Kapılar, tools/artgen/logo.py), ana menüde.
+86-87. Steam kapsül taslakları ve altyazılı mağaza görselleri (indirmeler/steam-kapsul, indirmeler/magaza-gorselleri); --clean bayrağı.
+88. Mağaza sayfası taslağı (docs/steam/magaza.md): TR/EN açıklama, etiketler, gereksinim, YZ açıklaması.
+89. Ekran dışı kırpma + --stress=N çizim testi (docs/performans.md).
+90. Eski sürüm ve demo kaydı uyum testleri; 8 yeni yükleme ipucu (26).
+91. Sanat yükseltme planı (Claude Doc: https://claude.ai/artifact/5i2LzP4pPUNf5dPwSQk2Qq).
+
+## 5. tur: uygulama notları ve varsayımlar (v0.15)
+
+- Hasar katı 0,35 seçildi: denge aracında savaşlar ~2-3 kat uzadı (keşif 1 akıncıyı ~10 sn'de yener, 2 akıncıya ~11 sn dayanır). Elle oyunla yeniden bakılmalı; tek sayı combat.json'da.
+- Korsan rolleri tasarımdan türetilir (menzil ≥ 60 nişancı; gövde ≥ 150 ya da menzil < 30 dalıcı). Denge aracında oyuncu gemisi rol taktiği kullanmaz (kuşatıcı).
+- Olay ve baskın korsanları hâlâ yalnız akıncı; çeşitler yalnız normal korsan çıkışında ve yuvada.
+- Hikâye: Orun'un portresi yok (karar 434: kendi ifade dili, çizilecek); ObjectivePanel'de yalnız söz gösterilir. Son seçilince oyun serbest devam eder; kapı tutma kayıtta sürmez (yüklenince yeniden denenir).
+- Kül gölgeleri keşif gövdesi + Kül stili; ayrı gövde yok.
+- Mağaza görselleri bugünkü sanatla çekildi: sanat turu sonrası yeniden üretilmeli (betikler hazır). Kapsül boyutları yüklemeden önce Steamworks belgesinden doğrulanmalı.
+- Çizim performansı bulutta yazılım çiziciyle ölçüldü, temsil etmez.
+- Çeviri tuzağı düzeltildi: önceki paketlerde bazı yeni metinler ham anahtar olarak görünebiliyordu (eski .translation dosyaları); v0.14 paketi 13.12 07:05Z'de yeniden üretildi, v0.15 temiz.
+
+## Kalan işler (v0.15 sonrası)
+
+1. **Sanat turu** (oyuncu notu): plan belgesindeki 6 adım; önce arayüz sadeleştirme + başlangıç gemisi stil örneği (açık kart: şekil dili).
+2. Elle oyun notları: yeni hasar katı, korsan rolleri, hikâye zinciri.
+3. Steam: App ID, GodotSteam, Steamworks başarım/istatistik girişi, mağaza sayfası (ad kararı).
+4. Gerçek müzik/ses (karar 446 lisans kontrolü), dış sanatçı (portre, anahtar görsel).
+5. Çizim performansı gerçek ekran kartında; gerekirse MultiMesh.
