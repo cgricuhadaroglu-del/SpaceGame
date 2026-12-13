@@ -160,7 +160,9 @@ public static class Program
         {
             sim.Update(dt);
             t += (float)dt;
-            if (h.Destroyed || h.HullHp <= 0 || h.Disabled) return (false, true, t);
+            // Kahraman oyuncu gibi davranır: %25 altında etkisiz kalmaz (Prize yalnız korsanlar içindir), gövde 0'da kaybeder.
+            if (h.Disabled && !h.Destroyed && h.HullHp > 0) { h.Disabled = false; h.DisabledTimer = 0; }
+            if (h.Destroyed || h.HullHp <= 0) return (false, true, t);
             if (foes.All(f => f.Destroyed || f.HullHp <= 0 || f.Disabled)) return (true, false, t);
         }
         return (false, false, t);

@@ -1,16 +1,16 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-12 19:30). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 06:13). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
 | Tasarım | Gövde | Fiyat ¢ | Gövde can | Kalkan | DPS | Son hız | İvme | Kargo | Enerji ± | Tayfa |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | bulk_freighter | freighter | 7550 | 860 | 60 | 16.0 | 15.2 | 9.1 | 110 | +9 | 7 |
-| deep_miner | miner | 7690 | 837 | 60 | 60.0 | 16.3 | 9.8 | 50 | +2 | 11 |
+| deep_miner | miner | 7340 | 817 | 60 | 30.0 | 16.8 | 10.1 | 50 | +3 | 10 |
 | heavy_frigate | frigate | 9870 | 946 | 60 | 106.6 | 15.5 | 9.3 | 6 | +1 | 11 |
 | heavy_hauler | hauler | 6050 | 740 | 60 | 60.0 | 13.7 | 8.2 | 40 | +12 | 8 |
-| light_scout | scout | 2750 | 185 | 0 | 30.0 | 25.6 | 15.4 | 10 | +1 | 6 |
+| light_scout | scout | 2830 | 225 | 0 | 30.0 | 23.8 | 14.3 | 10 | +1 | 6 |
 | mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
 | patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
 | pirate_raider | scout | 2260 | 235 | 0 | 30.0 | 12.8 | 7.7 | 10 | +9 | 4 |
@@ -22,10 +22,10 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 | Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |
 |---|---|---|---|
 | bulk_freighter | K10 Y0 B0 (6 sn) | K9 Y1 B0 (12 sn) | K0 Y10 B0 |
-| deep_miner | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (10 sn) |
+| deep_miner | K10 Y0 B0 (4 sn) | K10 Y0 B0 (10 sn) | K5 Y4 B1 (12 sn) |
 | heavy_frigate | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
-| heavy_hauler | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K7 Y3 B0 (11 sn) |
-| light_scout | K0 Y10 B0 | K0 Y10 B0 | K0 Y10 B0 |
+| heavy_hauler | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K9 Y1 B0 (11 sn) |
+| light_scout | K7 Y3 B0 (4 sn) | K0 Y10 B0 | K0 Y10 B0 |
 | mining_barge | K0 Y10 B0 | K0 Y10 B0 | K0 Y10 B0 |
 | patrol_corvette | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
 
@@ -55,9 +55,9 @@ Kazı lazeri olan tasarımlar: dakikada kazılan birim (tam tayfa, taş yanında
 
 | Tasarım | Birim/dk | Ambar dolar (dk) | Dolu ambar ¢ (demir) |
 |---|---:|---:|---:|
-| deep_miner | 180 | 0.3 | 1009 |
-| light_scout | 90 | 0.1 | 202 |
-| mining_barge | 180 | 0.2 | 808 |
+| deep_miner | 120 | 0.4 | 1009 |
+| light_scout | 60 | 0.2 | 202 |
+| mining_barge | 120 | 0.3 | 808 |
 
 ## 5. Zorluk ön ayarları
 

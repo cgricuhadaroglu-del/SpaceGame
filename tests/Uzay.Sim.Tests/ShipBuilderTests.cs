@@ -36,7 +36,7 @@ public class ShipBuilderTests
     {
         var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 0.5f, 0.5f)), Cat); // (0,0) '.' hücre
         Assert.False(r.IsValid);
-        Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.OutsideHull && i.PartIndex == 6);
+        Assert.Contains(r.Issues, i => i.Code == BuildIssueCode.OutsideHull && i.PartIndex == 7);
     }
 
     [Fact]
@@ -95,8 +95,8 @@ public class ShipBuilderTests
     public void Stats_SumHullAndParts()
     {
         var d = ShipBuilder.Build(TestData.LoadBlueprint("light_scout"), Cat).Design!;
-        // gövde 8 + 2×1.5 motor + 3 reaktör + 2 köprü + 1.5 lazer + 2 maden lazeri
-        Assert.Equal(19.5f, d.Stats.Mass, 3);
+        // gövde 8 + 2×1.5 motor + 3 reaktör + 2 köprü + 1.5 lazer + 2 maden lazeri + 1.5 zırh (4. tur dengesi)
+        Assert.Equal(21f, d.Stats.Mass, 3);
         Assert.Equal(300f, d.Stats.MainThrust, 3);
         Assert.True(d.Stats.Inertia > 0);
     }
@@ -123,9 +123,9 @@ public class ShipBuilderTests
     [Fact]
     public void FreePlacement_OffGrid_IsValid()
     {
-        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 2.75f, 3.5f)), Cat);
+        var r = ShipBuilder.Build(Scout(new PartPlacement("armor_plate", 3.25f, 0.5f)), Cat);
         Assert.True(r.IsValid, string.Join(", ", r.Issues));
-        Assert.Equal(2.75f, r.Design!.Parts[^1].CX);
+        Assert.Equal(3.25f, r.Design!.Parts[^1].CX);
     }
 
     [Fact]
