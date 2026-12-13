@@ -103,6 +103,16 @@ public partial class CombatFx : Node2D
         if (!Cull.HasPoint(pos)) return; // ekran dışı: efekt yok
         switch (e.Kind)
         {
+            case CombatEventKind.Hit when e.WeaponId == "torpedo_launcher":
+                // torpido (görev 191): büyük, iki aşamalı patlama + kalın duman
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.9f, Size = 62, Color = new Color(1f, 0.45f, 0.25f), Debris = Scatter(18, 130), Weapon = "boom" });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Age = -0.12f, Life = 0.6f, Size = 30, Color = new Color(1f, 0.85f, 0.6f), Weapon = "boom" });
+                AddSmoke(pos, 6, 34f, 1.6f);
+                break;
+            case CombatEventKind.Hit when e.WeaponId == "ion_cannon":
+                // iyon isabeti: mavi elektrik patlaması (zikzak arklar çizimde)
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.45f, Size = 20, Color = WeaponColor(e.WeaponId), Weapon = "ion" });
+                break;
             case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
                 // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.55f, Size = 34, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(10, 90), Weapon = "boom" });
@@ -124,9 +134,23 @@ public partial class CombatFx : Node2D
                 AddSmoke(pos, 3, 20f, 1.4f);
                 break;
             case CombatEventKind.ShipDestroyed:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 1.5f, Size = 95, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(28, 150), Weapon = "boom" });
-                AddSmoke(pos, 8, 50f, 2.4f);
+            {
+                // boyuta göre patlama (görev 192): yarıçapla büyür; L ve üstü gemide gövde boyunca zincirleme ikincil patlamalar
+                float rad = e.Radius > 0 ? e.Radius * U : 40f;
+                int cls = e.Radius > 0 ? e.SizeClass : 2;
+                float size = Mathf.Clamp(rad * 1.5f, 60f, 420f);
+                int chain = cls >= 3 ? 3 + (cls - 3) * 3 : 0;
+                float delay = chain * 0.16f;
+                for (int k = 0; k < chain; k++)
+                {
+                    var off = Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(0.2f, 0.9f) * rad;
+                    _fx.Add(new Fx { Kind = e.Kind, Pos = pos + off, Age = -k * 0.16f, Life = 0.6f, Size = Mathf.Clamp(rad * 0.45f, 30f, 110f), Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(8, 90), Weapon = "boom" });
+                    if (k % 2 == 0) AddSmoke(pos + off, 2, 26f, 1.6f);
+                }
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Age = -delay, Life = 1.5f + cls * 0.15f, Size = size, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(28 + chain * 4, 150 + rad * 0.6f), Weapon = "boom" });
+                AddSmoke(pos, 8 + chain, Mathf.Max(50f, rad * 0.6f), 2.4f + cls * 0.3f);
                 break;
+            }
             case CombatEventKind.Fired:
             {
                 // namlu ateşi (görev 113): atış yönünde koni + kinetikte küçük duman
@@ -149,6 +173,8 @@ public partial class CombatFx : Node2D
     private static Color WeaponColor(string weapon) => weapon switch
     {
         "void_lance" => new Color(0.55f, 0.75f, 1f),
+        "ion_cannon" => new Color(0.4f, 0.75f, 1f),
+        "point_defense" => new Color(1f, 0.9f, 0.5f),
         _ => new Color(1f, 0.32f, 0.28f),
     };
 
@@ -220,7 +246,39 @@ public partial class CombatFx : Node2D
             var pos = Units.ToPixels(p.InterpolatedPosition(_alpha));
             if (!Cull.HasPoint(pos)) continue;
             var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
-            if (p.Type == Uzay.Sim.Data.DamageType.Explosive)
+            if (p.WeaponId == "torpedo_launcher")
+            {
+                // torpido (görev 191): kalın gövde, nabız gibi atan kırmızı-beyaz çekirdek, geniş sıcak hale
+                float pl = 0.7f + 0.3f * Mathf.Sin(time * 14f + p.GetHashCode());
+                DrawCircle(pos, 14f * pl, new Color(1f, 0.35f, 0.25f, 0.18f));
+                DrawLine(pos - dir * 14f, pos + dir * 5f, Paper.Ink, 9f);
+                DrawLine(pos - dir * 13f, pos + dir * 4f, new Color(0.55f, 0.55f, 0.6f), 6f);
+                DrawCircle(pos + dir * 5f, 4f * pl, new Color(1f, 0.4f, 0.3f));
+                DrawCircle(pos + dir * 5f, 2f, new Color(1f, 1f, 0.9f));
+                var tb = pos - dir * 14f;
+                var ts = dir.Orthogonal();
+                DrawColoredPolygon(new[] { tb + ts * 4f, tb - ts * 4f, tb - dir * 22f * pl }, new Color(1f, 0.55f, 0.25f, 0.8f));
+            }
+            else if (p.Ion || p.WeaponId == "ion_cannon")
+            {
+                // iyon: titreyen mavi küre + çevresinde küçük arklar
+                var c = WeaponColor("ion_cannon");
+                DrawLine(pos - dir * 18f, pos, new Color(c, 0.25f), 8f);
+                DrawCircle(pos, 7f, new Color(c, 0.3f));
+                DrawCircle(pos, 3.5f, new Color(0.85f, 0.95f, 1f));
+                for (int k = 0; k < 3; k++)
+                {
+                    var a0 = pos + Vector2.FromAngle(time * 20f + k * 2.1f) * 3f;
+                    DrawLine(a0, a0 + Vector2.FromAngle(time * 31f + k * 1.7f) * 8f, new Color(0.7f, 0.9f, 1f, 0.8f), 1.2f);
+                }
+            }
+            else if (p.WeaponId == "point_defense")
+            {
+                // nokta savunma izli mermisi: ince, kısa, parlak sarı çizgi
+                DrawLine(pos - dir * 12f, pos, new Color(1f, 0.9f, 0.5f, 0.9f), 1.4f);
+                DrawCircle(pos, 1.6f, new Color(1f, 1f, 0.85f));
+            }
+            else if (p.Type == Uzay.Sim.Data.DamageType.Explosive)
             {
                 // füze gövdesi + titrek alev konisi
                 float fl = 0.8f + 0.2f * Mathf.Sin(time * 50f + p.GetHashCode());
@@ -261,6 +319,7 @@ public partial class CombatFx : Node2D
 
         foreach (var f in _fx)
         {
+            if (f.Age < 0) continue; // gecikmeli (zincirleme) patlama henüz başlamadı
             float t = f.Age / f.Life;
             var c = f.Color;
             switch (f.Kind)
@@ -297,6 +356,21 @@ public partial class CombatFx : Node2D
                     DrawCircle(f.Pos, r, new Color(c, 0.25f * a));
                     DrawCircle(f.Pos, r * 0.6f, new Color(c.Lightened(0.3f), 0.45f * a));
                     DrawCircle(f.Pos, r * 0.25f, new Color(1, 1, 0.9f, 0.8f * a));
+                    if (f.Weapon == "ion")
+                    {
+                        // elektrik arkları: her karede yeniden dağılan zikzaklar
+                        for (int k = 0; k < 5; k++)
+                        {
+                            var p0 = f.Pos;
+                            float ang = _rng.RandfRange(0, Mathf.Tau);
+                            for (int j = 0; j < 4; j++)
+                            {
+                                var p1 = p0 + Vector2.FromAngle(ang + _rng.RandfRange(-0.9f, 0.9f)) * f.Size * 0.45f * (0.5f + t);
+                                DrawLine(p0, p1, new Color(0.75f, 0.9f, 1f, a), 1.6f);
+                                p0 = p1;
+                            }
+                        }
+                    }
                     if (f.Weapon == "boom")
                     {
                         float sr = f.Size * (0.3f + 1.6f * t);

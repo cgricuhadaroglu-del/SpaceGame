@@ -16,6 +16,9 @@ public static class Session
     /// <summary>Uçuştan B ile editöre gelinince açılacak şablon.</summary>
     public static Blueprint? EditBlueprint;
 
+    /// <summary>Editörden "Test savaşı" (görev 185): bu şablonla geçici bir dünyada iki korsana karşı uç. Kariyer etkilenmez.</summary>
+    public static Blueprint? TestFight;
+
     /// <summary>Süren oyun dünyası (kredi, envanter, istasyon stokları). null = yeni oyun.</summary>
     public static Simulation? Sim;
     public static GameData? Data;

@@ -107,7 +107,36 @@ public partial class WorldDecor : Node2D
         DrawLoreSites(_sim.CurrentSystem);
         DrawSignals();
         DrawAnomalies();
+        DrawDerelicts();
         DrawTierLabels();
+    }
+
+    /// <summary>Terk edilmiş dev gemiler (görev 177): soluk, karartılmış gövde çizimi + yanıp sönen işaret ışığı ve ad.</summary>
+    private void DrawDerelicts()
+    {
+        float t = Time.GetTicksMsec() / 1000f;
+        foreach (var d in Uzay.Sim.World.Derelicts.Here(_sim!))
+        {
+            if (d.Done) continue;
+            var design = Uzay.Sim.World.Fleet.FindDesign(_sim!, d.Design);
+            if (design is null) continue;
+            var c = Units.ToPixels(new System.Numerics.Vector2(d.X, d.Y));
+            float r = design.Radius * U;
+            if (ShipArt.Hull(design.Hull.Id) is { } art)
+            {
+                var sz = art.Lit.GetSize();
+                float k = r * 2.1f / Mathf.Max(sz.X, sz.Y);
+                DrawSetTransform(c, d.Angle + t * 0.01f, Vector2.One * k);
+                DrawTextureRect(art.Lit, new Rect2(-sz / 2, sz), false, new Color(0.42f, 0.42f, 0.48f, 0.9f));
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+            }
+            else DrawCircle(c, r * 0.6f, new Color(0.3f, 0.3f, 0.35f, 0.7f));
+            float blink = (Mathf.Sin(t * 2.5f) > 0.6f) ? 1f : 0.25f;
+            DrawCircle(c + new Vector2(r * 0.3f, -r * 0.2f), 4f, new Color(1f, 0.35f, 0.25f, blink));
+            DrawArc(c, r * 1.15f, t * 0.2f, t * 0.2f + Mathf.Tau, 48, new Color(0.7f, 0.75f, 0.85f, 0.25f), 2f, true);
+            DrawString(_font, c + new Vector2(-100, -r * 1.2f - 8), TranslationServer.Translate("DERELICT_LABEL") + ": " + TranslationServer.Translate(design.Blueprint.NameKey),
+                HorizontalAlignment.Center, 200, 14, new Color(0.75f, 0.8f, 0.9f));
+        }
     }
 
     /// <summary>Anomaliler (görev 149): türe göre renkli, dönen kesikli halka; taranınca soluk.</summary>
@@ -465,7 +494,7 @@ public partial class WorldDecor : Node2D
         float r = g.Def.GateRadius * U;
         var dest = g[gate.ToSystem];
         var owner = g.Faction(_sim.CurrentSystem.Owner);
-        var col = Col(owner.Color, Colors.Gray);
+        var col = Uzay.Sim.World.AncientGates.IsAncient(gate) ? new Color(0.35f, 0.95f, 1f) : Col(owner.Color, Colors.Gray); // kadim kapı turkuaz (görev 180)
         bool near = PlayerPos is { } pp && System.Numerics.Vector2.Distance(pp, gate.Position) < 60f;
         bool usable = HighlightGate == gate.Id;
         float t = (float)Time.GetTicksMsec() / 1000f;
@@ -504,7 +533,7 @@ public partial class WorldDecor : Node2D
             DrawCircle(lp, r * 0.07f, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.85f, 0.5f, near ? 1f : 0.5f));
         }
 
-        string label = "→ " + (dest.Visited ? dest.Name : "?");
+        string label = (Uzay.Sim.World.AncientGates.IsAncient(gate) ? "◈ " : "→ ") + (dest.Visited ? dest.Name : "?");
         if (Uzay.Sim.World.GateClosure.IsClosed(_sim, gate))
         {
             // kapalı kapı (görev 40): kırmızı mühür çaprazı + kalan süre

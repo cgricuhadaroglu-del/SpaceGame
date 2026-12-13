@@ -51,8 +51,8 @@ public static class FleetUi
         box.AddChild(all);
         // 6. tur: diziliş ve odak ateşi
         var tac = new HBoxContainer();
-        tac.AddChild(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % 3; changed(); }));
-        tac.AddChild(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }));
+        tac.AddChild(Tip(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % 3; changed(); }), "FLEET_FORMATION_TIP"));
+        tac.AddChild(Tip(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }), "FLEET_FOCUS_TIP"));
         var autoGroups = Btn(T("FLEET_AUTO_GROUPS"), () => { Groups.AutoByRole(sim); changed(); });
         autoGroups.TooltipText = T("FLEET_AUTO_GROUPS_TIP");
         tac.AddChild(autoGroups);
@@ -71,9 +71,9 @@ public static class FleetUi
                 Text = $"{Name(s)}{(s.Kills > 0 ? $" ({T(Veterans.RankKeys[Veterans.Rank(s.Kills)])}, {s.Kills})" : "")}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
-            row.AddChild(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group) + " " + T(Groups.NameKeys[s.Group]), () => { Groups.Cycle(s); changed(); }));
+            row.AddChild(Tip(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group) + " " + T(Groups.NameKeys[s.Group]), () => { Groups.Cycle(s); changed(); }), "FLEET_GROUP_TIP"));
             // görev: tıkla, sıradaki uygun göreve geç (keşif ayrı düğme)
-            row.AddChild(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }));
+            row.AddChild(Tip(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }), OrderKeys[(int)s.Order] + "_TIP"));
             var scout = Btn(T("FLEET_SEND_SCOUT"), () => { Scouting.Send(sim, s); changed(); });
             scout.Disabled = s.Order == FleetOrder.Scout || !Scouting.CanScout(sim, s) || Scouting.SuggestGate(sim) is null;
             scout.TooltipText = ScoutReason(sim, s) ?? T("FLEET_SEND_SCOUT_TIP");
@@ -83,17 +83,17 @@ public static class FleetUi
             auto.TooltipText = ScoutReason(sim, s) ?? T("FLEET_AUTO_SCOUT_TIP");
             row.AddChild(auto);
             if (sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null)
-                row.AddChild(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }));
-            row.AddChild(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
-                () => { s.Risk = s.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); }));
+                row.AddChild(Tip(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }), "FLEET_FLAGSHIP_TIP"));
+            row.AddChild(Tip(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
+                () => { s.Risk = s.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); }), "FLEET_RISK_TIP"));
             int ri = Array.IndexOf(RetreatSteps, s.RetreatAt);
-            row.AddChild(Btn(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"),
-                () => { s.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); }));
+            row.AddChild(Tip(Btn(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"),
+                () => { s.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); }), "FLEET_RETREAT_TIP"));
             if (s.MiningRange > 0)
             {
                 int si = Array.IndexOf(SellSteps, s.SellAt);
-                row.AddChild(Btn(string.Format(T("FLEET_SELL_AT"), s.SellAt * 100),
-                    () => { s.SellAt = SellSteps[(Math.Max(si, 0) + 1) % SellSteps.Length]; changed(); }));
+                row.AddChild(Tip(Btn(string.Format(T("FLEET_SELL_AT"), s.SellAt * 100),
+                    () => { s.SellAt = SellSteps[(Math.Max(si, 0) + 1) % SellSteps.Length]; changed(); }), "FLEET_SELL_AT_TIP"));
             }
             if (sell is not null)
                 row.AddChild(Btn(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), () => sell(s)));
@@ -114,6 +114,10 @@ public static class FleetUi
             int gg = g;
             var row = new HBoxContainer();
             row.AddChild(new Label { Text = string.Format(T("FLEET_GROUP_ROW"), g, n) });
+            // duruş (görev 169): tıklayınca serbest → saldırgan → savunma → ateş kes
+            var st = Btn(string.Format(T("FLEET_STANCE"), T(Stances.Keys[Stances.Of(sim, g)])), () => { Stances.Cycle(sim, gg); changed(); });
+            st.TooltipText = string.Format(T("FLEET_STANCE_TIP"), g);
+            row.AddChild(st);
             foreach (var mission in TaskGroups.Missions)
             {
                 var b = Btn(string.Format(T("FLEET_SEND_GROUP"), T("MISSION_" + mission.ToUpperInvariant()), dest is int d ? sim.Galaxy[d].Name : "—"),
@@ -173,6 +177,9 @@ public static class FleetUi
         l.AddThemeFontSizeOverride("font_size", size);
         return l;
     }
+
+    /// <summary>Düğmeye açıklama ipucu (görev 186).</summary>
+    private static Button Tip(Button b, string key) { b.TooltipText = T(key); return b; }
 
     private static Button Btn(string text, Action press)
     {

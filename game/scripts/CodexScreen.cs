@@ -145,6 +145,7 @@ public partial class CodexScreen : CanvasLayer
         _cards.Add(Site("radiation", () => null));
         _cards.Add(Site("storm", () => null));
         _cards.Add(Site("anomaly", () => ShipArt.Part("scanner")?.Lit.DiffuseTexture));
+        _cards.Add(Site("ancient_gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
         foreach (var s in g.StarTypes)
             _cards.Add(new Card("star:" + s.Id, "star", Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}"), Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}_TEXT"),
                 () => null, new Color(s.Color)));

@@ -12,6 +12,7 @@ namespace Uzay.Game;
 public partial class NotificationLog : CanvasLayer
 {
     public const int Max = 60;
+    private bool _importantOnly; // günlük süzgeci (görev 188)
     private readonly List<(string Time, string Text, bool Important)> _items = new();
     private PanelContainer _panel = null!;
     private VBoxContainer _list = null!;
@@ -41,6 +42,12 @@ public partial class NotificationLog : CanvasLayer
         _title = Paper.Title("", 22);
         _title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         head.AddChild(_title);
+        var only = new CheckBox { Text = TranslationServer.Translate("LOG_IMPORTANT_ONLY"), FocusMode = Control.FocusModeEnum.None };
+        only.AddThemeColorOverride("font_color", Paper.Ink);
+        only.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        only.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        only.Toggled += on => { _importantOnly = on; Rebuild(); };
+        head.AddChild(only);
         head.AddChild(Paper.Button("×", () => _panel.Visible = false, false));
         v.AddChild(head);
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
@@ -77,6 +84,7 @@ public partial class NotificationLog : CanvasLayer
         for (int i = _items.Count - 1; i >= 0; i--)
         {
             var (t, text, imp) = _items[i];
+            if (_importantOnly && !imp) continue;
             var row = new HBoxContainer();
             var bar = new ColorRect { CustomMinimumSize = new Vector2(4, 0), Color = imp ? new Color(0.85f, 0.35f, 0.2f) : new Color(Paper.Ink, 0.2f) };
             row.AddChild(bar);

@@ -32,15 +32,26 @@ public partial class BattleOverlay : Node2D
         {
             var a = Units.ToPixels(from); var b = Units.ToPixels(to);
             if (!Cull.HasPoint(a) && !Cull.HasPoint(b)) continue;
+            float bt = (float)Time.GetTicksMsec() / 1000f;
             if (kind == 2)
             {
-                DrawLine(a, b, new Color(0.4f, 1f, 0.55f, 0.25f), 5f);
-                DrawLine(a, b, new Color(0.7f, 1f, 0.75f, 0.85f), 1.5f);
+                // onarım ışını (görev 191): yumuşak yeşil ışın, hedefe akan nabızlar, hedefte artı işareti
+                DrawLine(a, b, new Color(0.4f, 1f, 0.55f, 0.22f), 6f);
+                DrawLine(a, b, new Color(0.7f, 1f, 0.75f, 0.8f), 1.5f);
+                for (int k = 0; k < 3; k++)
+                {
+                    float u = (bt * 1.4f + k / 3f) % 1f;
+                    DrawCircle(a.Lerp(b, u), 3f, new Color(0.75f, 1f, 0.8f, 0.9f * (1 - u * 0.5f)));
+                }
+                float pr = 5f + 2f * Mathf.Sin(bt * 6f);
+                DrawLine(b + new Vector2(-pr, 0), b + new Vector2(pr, 0), new Color(0.6f, 1f, 0.65f), 2f);
+                DrawLine(b + new Vector2(0, -pr), b + new Vector2(0, pr), new Color(0.6f, 1f, 0.65f), 2f);
             }
             else
             {
-                DrawLine(a, b, new Color(1f, 0.9f, 0.4f, 0.9f), 1.2f);
-                DrawCircle(b, 3f, new Color(1f, 0.85f, 0.4f, 0.7f));
+                // nokta savunma: kesik izli mermi çizgisi + hedefte küçük parlama
+                DrawDashedLine(a, b, new Color(1f, 0.9f, 0.4f, 0.9f), 1.4f, 5f);
+                DrawCircle(b, 3f + 2f * Mathf.Abs(Mathf.Sin(bt * 30f)), new Color(1f, 0.85f, 0.4f, 0.75f));
             }
         }
         bool show = sim.Battle is not null || _zoom >= 2 || sim.Beams.Count > 0;

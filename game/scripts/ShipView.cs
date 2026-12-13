@@ -53,11 +53,16 @@ public partial class ShipView : Node2D
     }
 
     /// <summary>Kontur kalınlığını yakınlaştırmaya göre ayarlar (ekranda ~2,5 px kalsın).</summary>
+    private bool _lod;
+
     public void SetZoom(float zoom)
     {
         // @2x doku pikseli → ekran pikseli = zoom × 0.5
         float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
         _material?.SetShaderParameter("outline_px", px);
+        // uzak zum ayrıntı düzeyi (görev 175): çok parçalı gemide ekranda seçilemeyen ayrıntıları atla
+        bool lod = zoom < 0.4f && Ship is { } sh && sh.Design.Parts.Count > 30;
+        if (lod != _lod) { _lod = lod; QueueRedraw(); }
     }
 
     public void Sync(float alpha) => Sync(alpha, null);
@@ -162,7 +167,7 @@ public partial class ShipView : Node2D
         for (int i = 0; i < design.Parts.Count; i++)
         {
             var p = design.Parts[i];
-            if (p.Def.Category != PartCategory.Turret || !Ship.IsPartAlive(i)) continue;
+            if (_lod || p.Def.Category != PartCategory.Turret || !Ship.IsPartAlive(i)) continue;
             var c = PartRect(design, p).GetCenter();
             var dir = Vector2.FromAngle(Ship.TurretAngle[i] - Rotation);
             DrawLine(c, c + dir * p.Def.Width * U * 0.55f, new Color(0.15f, 0.13f, 0.12f), 5f);

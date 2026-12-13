@@ -39,4 +39,4 @@ public enum CombatEventKind
 }
 
 /// <summary>Görüntü/ses katmanı için olay (kıvılcım, patlama, ses). Simülasyonu etkilemez.</summary>
-public readonly record struct CombatEvent(CombatEventKind Kind, Vector2 Position, int ShipId, int PartIndex = -1, DamageType Type = DamageType.Kinetic, string WeaponId = "");
+public readonly record struct CombatEvent(CombatEventKind Kind, Vector2 Position, int ShipId, int PartIndex = -1, DamageType Type = DamageType.Kinetic, string WeaponId = "", float Radius = 0, int SizeClass = 0);

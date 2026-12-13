@@ -135,7 +135,7 @@ public partial class Main : Node2D
         _menu = new PauseMenu();
         AddChild(_menu);
         _menu.ResumeRequested += CloseMenu;
-        _menu.SaveRequested += () => _menu.SetStatus(SaveService.Write(_sim, SaveService.Manual) ? Tr("MENU_SAVED") : Tr("MENU_SAVE_FAILED"));
+        _menu.SaveRequested += () => _menu.SetStatus(_testFight ? Tr("TEST_FIGHT_NO_SAVE") : SaveService.Write(_sim, SaveService.Manual) ? Tr("MENU_SAVED") : Tr("MENU_SAVE_FAILED"));
         _menu.LoadRequested += () => { if (LoadLatest()) CloseMenu(); };
         _menu.LoadSlotRequested += slot => { if (LoadSlot(slot)) CloseMenu(); };
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
@@ -165,6 +165,7 @@ public partial class Main : Node2D
         AddChild(_fleet);
         SetupRound6();
         SetupRound8();
+        SetupRound9();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -517,6 +518,7 @@ public partial class Main : Node2D
     private void StartOrResume()
     {
         _data = Session.Data ??= GameData.Load();
+        if (Session.TestFight is { } tf) { StartTestFight(tf); return; }
         if (Session.Sim is null)
         {
             // ilk açılış: son kayıt varsa ondan devam (otomatik denemede kayıtlar yok sayılır)
@@ -623,7 +625,7 @@ public partial class Main : Node2D
 
     private void AutoSave()
     {
-        if (_autopilot || _sim is null) return;
+        if (_autopilot || _sim is null || _testFight) return; // test savaşı kaydedilmez
         SaveService.Write(_sim, SaveService.Auto);
     }
 
@@ -732,6 +734,7 @@ public partial class Main : Node2D
         if (_sim is null || _leaving || !IsInsideTree()) return;
         if (_platform?.Platform is GodotSteamPlatform gsp) gsp.Tick();
         if (_platform is not null && (_platformTimer -= delta) <= 0) { _platformTimer = 5; _platform.Sync(_sim); }
+        UpdateBox();
         UpdateActionBar(delta);
 
         if (_toastTime > 0)
@@ -774,8 +777,14 @@ public partial class Main : Node2D
             {
                 if (ev.ShipId == hp.Id && ev.Kind is Uzay.Sim.Combat.CombatEventKind.Hit or Uzay.Sim.Combat.CombatEventKind.PartDestroyed)
                 { _camera.Shake(ev.Kind == Uzay.Sim.Combat.CombatEventKind.Hit ? 0.12f : 0.3f); _flash.Flash(0.35f); }
-                else if (ev.Kind == Uzay.Sim.Combat.CombatEventKind.ShipDestroyed && NVec.Distance(ev.Position, hp.Position) < 60)
-                    _camera.Shake(0.35f);
+                else if (ev.Kind == Uzay.Sim.Combat.CombatEventKind.ShipDestroyed)
+                {
+                    // boyuta göre sarsıntı (görev 193): dev gemi patlaması uzaktan da hissedilir
+                    int cls = ev.Radius > 0 ? ev.SizeClass : 2;
+                    float reach = 40f + 30f * cls;
+                    float dist = NVec.Distance(ev.Position, hp.Position);
+                    if (dist < reach) _camera.Shake((0.15f + 0.12f * cls) * (1f - dist / reach * 0.6f));
+                }
             }
         }
         var docked = Player is { } pl ? _sim.DockedStation(pl) : null;
@@ -887,6 +896,7 @@ public partial class Main : Node2D
         Round6Toasts();
         Round7Toasts();
         Round8Toasts();
+        Round9Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1017,7 +1027,7 @@ public partial class Main : Node2D
         player.Control.Thrust = thrust;
         player.Control.Strafe = strafe;
         player.Control.TargetAngle = toMouse.LengthSquared() > 16f * 16f ? toMouse.Angle() : null;
-        player.Control.Fire = Input.IsMouseButtonPressed(MouseButton.Left) && GetViewport().GuiGetHoveredControl() is not BaseButton;
+        player.Control.Fire = Input.IsMouseButtonPressed(MouseButton.Left) && GetViewport().GuiGetHoveredControl() is not BaseButton && _boxScreen is null && !Input.IsKeyPressed(Key.Alt);
         player.Control.AimPoint = Units.ToWorld(mouse);
         // Varsayım: madencilik F basılı tutulurken (en yakın taşa kendiliğinden kilitlenir)
         player.Control.Mine = Keybinds.Held("mine");
@@ -1039,7 +1049,7 @@ public partial class Main : Node2D
     private void OpenWorkshop()
     {
         if (Player is not { } p) return;
-        if (!Session.Sandbox && _sim.DockedStation(p) is null) return; // kariyerde yalnız istasyonda
+        if (!Session.Sandbox && !_testFight && _sim.DockedStation(p) is null) return; // kariyerde yalnız istasyonda
         Session.EditBlueprint = p.Design.Blueprint;
         AutoSave();
         _leaving = true;
@@ -1286,6 +1296,7 @@ public partial class Main : Node2D
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (HandleBoxSelect(e)) return;
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
             if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running) return;
@@ -1343,6 +1354,7 @@ public partial class Main : Node2D
             return;
         }
 
+        if (HandleRound9Key(key)) return;
         if (HandleRound8Key(key)) return;
         if (HandleRound7Key(key)) return;
         if (HandleRound6Key(key)) return;
@@ -1448,7 +1460,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

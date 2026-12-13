@@ -33,7 +33,7 @@ public partial class Main
         // (eylem, metin anahtarı, kapalıysa nedeni)
         AddAction("map", "ACT_MAP", () => null);
         AddAction("trade", "ACT_STATION", () => Player is { } p && _sim.DockedStation(p) is null ? Tr("WHY_NOT_DOCKED") : null);
-        AddAction("workshop", "ACT_WORKSHOP", () => Player is { } p && !Session.Sandbox && _sim.DockedStation(p) is null ? Tr("WHY_NOT_DOCKED") : null);
+        AddAction("workshop", "ACT_WORKSHOP", () => Player is { } p && !Session.Sandbox && !_testFight && _sim.DockedStation(p) is null ? Tr("WHY_NOT_DOCKED") : null);
         AddAction("fleet", "ACT_FLEET", () => null);
         AddAction("jump", "ACT_JUMP", () => _sim.PlayerGate() is null && _sim.Mech.Alert is null ? Tr("WHY_NO_GATE") : null);
         AddAction("scan", "ACT_SCAN", () => null, hold: true);
@@ -42,7 +42,7 @@ public partial class Main
         AddAction("overdrive", "ACT_OVERDRIVE", () => Overdrive.Ready(_sim) ? null : string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.OverdriveCooldown));
         AddAction("repair_kit", "ACT_REPAIR", () => null);
         AddAction("ping", "ACT_PING", () => _sim.Mech.PingCooldown > 0 ? string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.PingCooldown) : null);
-        AddAction("outpost", "ACT_OUTPOST", () => Player is { } p && Outposts.Buildable(_sim, p) < 0 ? Tr("WHY_NO_OUTPOST_SITE") : null);
+        AddAction("outpost", "ACT_OUTPOST", () => Player is { } p && Outposts.Buildable(_sim, p) < 0 && Outposts.NearOwn(_sim, p) < 0 ? Tr("WHY_NO_OUTPOST_SITE") : null);
         AddAction("captain", "ACT_CAPTAIN", () => null);
         AddAction("codex", "ACT_CODEX", () => null);
         AddAction("help", "ACT_HELP", () => null);
@@ -79,7 +79,7 @@ public partial class Main
         _actionRefresh -= delta;
         if (_actionRefresh > 0) return;
         _actionRefresh = 0.25;
-        bool visible = !_title.IsOpen && !_photo && !_menu.IsOpen && !_map.IsOpen && !_trade.IsOpen && !_codex.IsOpen && !_jump.Running;
+        bool visible = Settings.ActionBar && !_title.IsOpen && !_photo && !_menu.IsOpen && !_map.IsOpen && !_trade.IsOpen && !_codex.IsOpen && !_jump.Running;
         _actionBar.Visible = visible;
         if (!visible) return;
         foreach (var (b, action, why) in _actions)
@@ -153,6 +153,7 @@ public partial class Main
         {
             if (Player is not { } p) return true;
             int idx = Outposts.Buildable(_sim, p);
+            if (idx < 0 && UpgradeOutpost(p)) return true;
             if (idx < 0) { Toast(Tr("TOAST_OUTPOST_NO_SITE")); AudioDirector.Ui("ui_error"); return true; }
             var dep = Surveys.Deposit(_sim, _sim.CurrentSystem.Id, idx);
             var r = Outposts.Build(_sim, p);
@@ -172,7 +173,7 @@ public partial class Main
         if (Player is { } pl)
         {
             if (Keybinds.Is(key, "trade") && _sim.DockedStation(pl) is null) { Toast(Tr("TOAST_NEED_DOCK_TRADE")); AudioDirector.Ui("ui_error"); return true; }
-            if (Keybinds.Is(key, "workshop") && !Session.Sandbox && _sim.DockedStation(pl) is null) { Toast(Tr("TOAST_NEED_DOCK_WORKSHOP")); AudioDirector.Ui("ui_error"); return true; }
+            if (Keybinds.Is(key, "workshop") && !Session.Sandbox && !_testFight && _sim.DockedStation(pl) is null) { Toast(Tr("TOAST_NEED_DOCK_WORKSHOP")); AudioDirector.Ui("ui_error"); return true; }
             if (Keybinds.Is(key, "jump") && _sim.PlayerGate() is null && _sim.Mech.Alert is null) { Toast(Tr("TOAST_NEED_GATE")); AudioDirector.Ui("ui_error"); return true; }
             if ((Keybinds.Is(key, "capture") || Keybinds.Is(key, "scrap")) && Prize.Nearby(_sim, pl) is null) { Toast(Tr("TOAST_NEED_PRIZE")); return true; }
         }

@@ -32,6 +32,9 @@ public partial class EditorScreen : Node2D
     private SnapResult _snap;
     private BuildIssueCode? _ghostIssue;
     private int _hover = -1;
+    // çoklu seçim ve pano (görev 184): Shift+tık seç, Ctrl+A hepsi, Ctrl+C kopyala, Ctrl+V imlece yapıştır, Delete sil
+    private readonly List<PartPlacement> _sel = new();
+    private List<PartPlacement> _clip = new();
 
     private Camera2D _camera = null!;
     private ShipView _view = null!;
@@ -260,6 +263,7 @@ public partial class EditorScreen : Node2D
 
     private void Rebuild()
     {
+        _sel.RemoveAll(x => !_parts.Contains(x));
         _build = ShipBuilder.Build(CurrentBlueprint(), _data.Catalog, _data.Build);
         if (_build.Design is not null)
         {
@@ -289,6 +293,7 @@ public partial class EditorScreen : Node2D
     internal SnapResult Snap => _snap;
     internal BuildIssueCode? GhostIssue => _ghostIssue;
     internal int Hover => _hover;
+    internal IReadOnlyList<PartPlacement> Selection => _sel;
     internal bool MirrorOn => _mirror;
     internal PartDef? Def(string id) => _data.Catalog.Parts.TryGetValue(id, out var d) ? d : null;
 
@@ -355,6 +360,7 @@ public partial class EditorScreen : Node2D
             {
                 case MouseButton.WheelUp: _zoomIndex = Mathf.Max(0, _zoomIndex - 1); break;
                 case MouseButton.WheelDown: _zoomIndex = Mathf.Min(Zooms.Length - 1, _zoomIndex + 1); break;
+                case MouseButton.Left when mb.ShiftPressed && _ghost is null: ToggleSelect(); break;
                 case MouseButton.Left: LeftClick(); break;
                 case MouseButton.Right: RightClick(); break;
             }
@@ -365,7 +371,10 @@ public partial class EditorScreen : Node2D
             if (_nameEdit.HasFocus()) return;
             if (k.CtrlPressed)
             {
-                if (k.Keycode == Key.Z && !k.ShiftPressed) Undo();
+                if (k.Keycode == Key.A) { _sel.Clear(); _sel.AddRange(_parts); _status.Text = string.Format(Tr("EDITOR_SELECTED"), _sel.Count); _overlay.QueueRedraw(); }
+                else if (k.Keycode == Key.C) CopySelection();
+                else if (k.Keycode == Key.V) Paste();
+                else if (k.Keycode == Key.Z && !k.ShiftPressed) Undo();
                 else if (k.Keycode == Key.Y || (k.Keycode == Key.Z && k.ShiftPressed)) Redo();
                 return;
             }
@@ -376,9 +385,11 @@ public partial class EditorScreen : Node2D
                 case Key.F1: ShowGuide(!(_guide?.Visible ?? false)); break;
                 case Key.Q: RotateGhost(-90); break;
                 case Key.E: RotateGhost(90); break;
-                case Key.Escape: CancelGhost(); break;
+                case Key.Escape: CancelGhost(); _sel.Clear(); _overlay.QueueRedraw(); break;
+                case Key.Delete when _sel.Count > 0: DeleteSelection(); break;
                 case Key.Delete when _hover >= 0: RemoveAt(_hover); break;
                 case Key.F5: FlyTest(); break;
+                case Key.F6: TestFight(); break;
             }
         }
     }
@@ -422,6 +433,57 @@ public partial class EditorScreen : Node2D
             _parts.RemoveAt(i);
             Rebuild();
         }
+    }
+
+    private void ToggleSelect()
+    {
+        int i = PartAt(MouseCell);
+        if (i < 0) { _sel.Clear(); }
+        else if (!_sel.Remove(_parts[i])) _sel.Add(_parts[i]);
+        _status.Text = string.Format(Tr("EDITOR_SELECTED"), _sel.Count);
+        _overlay.QueueRedraw();
+    }
+
+    private void CopySelection()
+    {
+        var src = _sel.Count > 0 ? _sel.ToList() : _hover >= 0 ? new List<PartPlacement> { _parts[_hover] } : new();
+        if (src.Count == 0) { _status.Text = Tr("EDITOR_COPY_NONE"); return; }
+        _clip = src;
+        _status.Text = string.Format(Tr("EDITOR_COPIED"), _clip.Count);
+    }
+
+    /// <summary>Panodaki parçaları imlece taşı: hücre hizası korunur, sığmayan ya da envanterde olmayan atlanır.</summary>
+    private void Paste()
+    {
+        if (_clip.Count == 0) { _status.Text = Tr("EDITOR_PASTE_EMPTY"); return; }
+        if (_moving is not null) CancelGhost();
+        float cx = _clip.Average(p => p.X), cy = _clip.Average(p => p.Y);
+        var m = MouseCell;
+        float dx = Mathf.Round(m.X - cx), dy = Mathf.Round(m.Y - cy);
+        Remember();
+        int ok = 0;
+        var added = new List<PartPlacement>();
+        foreach (var c in _clip)
+        {
+            var def = Def(c.Part);
+            if (def is null || Available(c.Part) <= 0) continue;
+            var np = c with { X = Round(c.X + dx), Y = Round(c.Y + dy) };
+            if (ShipBuilder.CheckPlacement(_hull, PlacedForSnap(), def, new NVec(np.X, np.Y), np.Rot, _data.Build) is not null) continue;
+            _parts.Add(np); added.Add(np); ok++;
+        }
+        _sel.Clear(); _sel.AddRange(added);
+        _status.Text = string.Format(Tr("EDITOR_PASTED"), ok, _clip.Count);
+        Rebuild();
+    }
+
+    private void DeleteSelection()
+    {
+        Remember();
+        foreach (var x in _sel) _parts.Remove(x);
+        _status.Text = string.Format(Tr("EDITOR_DELETED"), _sel.Count);
+        _sel.Clear();
+        _hover = -1;
+        Rebuild();
     }
 
     private static float Round(float v) => Mathf.Round(v * 1000f) / 1000f;
@@ -585,6 +647,15 @@ public partial class EditorScreen : Node2D
         GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
     }
 
+    /// <summary>Test savaşı (görev 185): envanter ve kredi harcanmaz, oyun kaydı değişmez.</summary>
+    private void TestFight()
+    {
+        if (_build.Design is null || !_build.IsValid) { _status.Text = Tr("EDITOR_TEST_FIGHT_INVALID"); return; }
+        if (_moving is not null) { _parts.Add(_moving); _moving = null; }
+        Session.TestFight = CurrentBlueprint();
+        GetTree().ChangeSceneToFile("res://scenes/Main.tscn");
+    }
+
     /// <summary>Değişiklik yapmadan uçuşa dön (kariyerde envanter ve gemi aynı kalır).</summary>
     private void Back()
     {
@@ -661,6 +732,7 @@ public partial class EditorScreen : Node2D
         var helpers = new HBoxContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
         helpers.AddChild(Button("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP")));
+        helpers.AddChild(Button("⚔ " + Tr("EDITOR_TEST_FIGHT"), TestFight, Tr("EDITOR_TEST_FIGHT_TIP")));
         rbox.AddChild(helpers);
 
         rbox.AddChild(new HSeparator());
@@ -715,7 +787,7 @@ public partial class EditorScreen : Node2D
         box.AddThemeConstantOverride("separation", 10);
         _guide.AddChild(box);
         box.AddChild(Title(Tr("EDITOR_GUIDE_TITLE")));
-        for (int i = 1; i <= 6; i++)
+        for (int i = 1; i <= 7; i++)
             box.AddChild(new Label { Text = Tr("EDITOR_GUIDE_" + i), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(530, 0) });
         box.AddChild(Button(Tr("EDITOR_GUIDE_CLOSE"), () => ShowGuide(false)));
         _guide.Visible = false;
@@ -963,6 +1035,11 @@ public partial class EditorOverlay : Node2D
             }
             if (i == Editor.Hover && Editor.Ghost is null)
                 DrawRect(rect.Grow(1f), new Color(1f, 0.9f, 0.4f), false, 1f);
+            if (Editor.Selection.Contains(pl)) // seçili (görev 184): camgöbeği dolgu + kenar
+            {
+                DrawRect(rect, new Color(0.35f, 0.85f, 1f, 0.22f));
+                DrawRect(rect.Grow(1.5f), new Color(0.35f, 0.85f, 1f), false, 1.5f);
+            }
         }
 
         // Hayalet parça

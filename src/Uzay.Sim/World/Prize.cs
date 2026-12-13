@@ -123,7 +123,7 @@ public static class Prize
         {
             s.DisabledTimer -= dt;
             if (s.DisabledTimer > 0) continue;
-            sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, s.Position, s.Id)); // görsel patlama; ödül yok
+            sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, s.Position, s.Id, Radius: s.Design.Radius, SizeClass: s.Design.Hull.SizeClass)); // görsel patlama; ödül yok
             sim.Remove(s);
         }
     }

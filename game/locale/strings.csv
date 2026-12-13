@@ -1378,7 +1378,7 @@ WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
 WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
 HELP_TITLE,Controls,Kontroller
 HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
-HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Esc: menü."
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Alt+drag: box ships into a group. Alt+1-5: group stance. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Alt+sürükle: kutudaki gemileri gruba al. Alt+1-5: grup duruşu. Esc: menü."
 HELP_CLOSE,Close (F1),Kapat (F1)
 HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"
 YARD_POINTS,{0} command,{0} komuta puanı
@@ -1414,3 +1414,78 @@ LOAD_TIP_34,"Fleets are limited by command points, not ship count: an intercepto
 LOAD_TIP_35,Heavy guns hit big ships hard but often miss small fast ones. Mix light turrets into a capital ship.,Ağır silahlar büyük gemiye sert vurur ama küçük hızlılara çok ıskalar. Amiral gemisine hafif taret de karıştır.
 LOAD_TIP_36,"In the workshop, Ctrl+Z undoes, Mirror places parts symmetrically and 'Fill in missing' adds a bridge, engine and reactors.","Atölyede Ctrl+Z geri alır, Ayna parçaları simetrik koyar, 'Eksikleri tamamla' köprü, motor ve reaktör ekler."
 LOAD_TIP_37,Press F1 at any time to see every key. The buttons at the bottom of the screen do the same thing as the keys.,Tüm tuşları görmek için istediğin an F1'e bas. Ekranın altındaki düğmeler tuşlarla aynı işi yapar.
+MAP_RUMOR_INFO,Rumor: something worth seeing is said to be here.,Söylenti: burada görülmeye değer bir şey olduğu söyleniyor.
+MAP_ANCIENT_LINK,◈ An ancient gate links this system.,◈ Bu sisteme kadim bir kapı bağlanıyor.
+MAP_OUTPOST_LINE,"Outpost: {0}, level {1}","Karakol: {0}, seviye {1}"
+MAP_DERELICT_LINE,Derelict ships: {0},Terk edilmiş gemi: {0}
+SET_ACTION_BAR,Show the action bar,Eylem çubuğunu göster
+SET_ACTION_BAR_TIP,The clickable buttons at the bottom. Every button also has a key.,Alttaki tıklanabilir düğmeler. Her düğmenin bir tuşu da var.
+LOG_IMPORTANT_ONLY,Important only,Yalnız önemliler
+FLEET_STANCE,Stance: {0},Duruş: {0}
+FLEET_STANCE_TIP,"Click to change group {0}'s stance: free, aggressive, defensive, hold fire. Key: Alt+{0}.","Grup {0} duruşunu değiştir: serbest, saldırgan, savunma, ateş kes. Tuş: Alt+{0}."
+STANCE_FREE,Free,Serbest
+STANCE_AGGRESSIVE,Aggressive,Saldırgan
+STANCE_DEFENSIVE,Defensive,Savunma
+STANCE_HOLD,Hold fire,Ateş kes
+FLEET_FORMATION_TIP,How the fleet lines up around you. Formations give a small bonus.,Filonun çevrende nasıl dizileceği. Dizilişler küçük bir bonus verir.
+FLEET_FOCUS_TIP,On: every ship shoots your target. Off: each picks its own.,Açık: her gemi senin hedefine ateş eder. Kapalı: herkes kendi seçer.
+FLEET_GROUP_TIP,Click to move this ship to the next control group (Ctrl+1-5 selects a group).,Gemiyi sıradaki kontrol grubuna al (Ctrl+1-5 grubu seçer).
+FLEET_ORDER_ESCORT_TIP,Escort: stays near you and fights with you.,"Eşlik: yanında kalır, seninle savaşır."
+FLEET_ORDER_MINE_TIP,Mine: mines the nearest field and sells when full.,"Kaz: en yakın alanı kazar, dolunca satar."
+FLEET_ORDER_ATTACK_TIP,Attack: hunts enemies in the system.,Saldır: sistemdeki düşmanları avlar.
+FLEET_ORDER_GUARD_TIP,Guard: protects the nearest station.,Koru: en yakın istasyonu korur.
+FLEET_ORDER_TRADE_TIP,Trade: buys cheap and sells dear between stations.,Ticaret: istasyonlar arasında ucuz alıp pahalı satar.
+FLEET_ORDER_SCOUT_TIP,Scout: explores another system.,Keşif: başka bir sistemi keşfeder.
+FLEET_ORDER_MOVE_TIP,Move: goes to a point you chose.,Git: seçtiğin noktaya gider.
+FLEET_ORDER_GATE_TIP,Gate retreat: leaves through the nearest gate.,Kapıdan çekil: en yakın kapıdan çıkar.
+FLEET_ORDER_SALVAGE_TIP,Salvage: picks up wreck loot nearby.,Hurda topla: yakındaki enkaz ganimetini toplar.
+FLEET_FLAGSHIP_TIP,Make this ship your own ship. Only at a station.,Bu gemiyi kendi gemin yap. Yalnız istasyonda.
+FLEET_RISK_TIP,Cautious: answers only nearby threats. Bold: seeks fights.,Temkinli: yalnız yakın tehdide karşılık verir. Cesur: savaş arar.
+FLEET_RETREAT_TIP,Hull level at which the ship pulls back to repair.,Geminin onarım için geri çekildiği gövde seviyesi.
+FLEET_SELL_AT_TIP,Cargo fill at which a miner goes to sell.,Madencinin satışa gittiği ambar doluluğu.
+TOAST_BOX_ASSIGNED,{0} ships put in group {1}.,{0} gemi grup {1}'e alındı.
+TOAST_BOX_EMPTY,No fleet ship in the box.,Kutuda filo gemisi yok.
+TOAST_STANCE,Group {0} stance: {1},Grup {0} duruşu: {1}
+TOAST_OUTPOST_UPGRADED,Outpost upgraded to level {0}. Income rises.,Karakol seviye {0} oldu. Gelir arttı.
+TOAST_OUTPOST_MAX,Outpost is at its top level.,Karakol en üst seviyede.
+TOAST_DERELICT_SHIP,"Derelict restored: {0} joined your fleet (cost {1} ¢). Hull is weak, repair at a station.","Terk edilmiş gemi onarıldı: {0} filona katıldı (bedel {1} ¢). Gövdesi zayıf, istasyonda onar."
+TOAST_DERELICT_SCRAP,Derelict stripped: +{0} ¢ and parts ({1}). No room or money to restore it.,Terk edilmiş gemi söküldü: +{0} ¢ ve parça ({1}). Onarmak için yer ya da para yoktu.
+TOAST_FRONT_START,Front line! A republic fleet is fighting {0} raiders nearby. Help them.,Cephe! Yakında bir cumhuriyet filosu {0} akıncıyla çarpışıyor. Yardım et.
+TOAST_FRONT_WON,Front held: +{0} ¢ and reputation.,Cephe tutuldu: +{0} ¢ ve itibar.
+TOAST_LONGSCAN,Long scanner: {0} nearby systems marked on the map.,Uzun tarayıcı: {0} komşu sistem haritaya işlendi.
+TOAST_ANCIENT_GATE,An ancient gate woke up. It leads far: {0}.,Kadim bir kapı uyandı. Uzağa açılıyor: {0}.
+TOAST_BROWNOUT,Power shortage! Reactor gives only {0:0}%. Weapons and shields slow down. Open power (E) or remove parts.,Güç yetersiz! Reaktör yalnız %{0:0} veriyor. Silah ve kalkan yavaşlar. Güç menüsünü aç (E) ya da parça çıkar.
+R9_TIP_ANOMALY,Tip: fly into the ring and hold {0} to scan the anomaly.,"İpucu: halkaya gir ve {0} basılı tut, anomaliyi tara."
+R9_TIP_DERELICT,Tip: a derelict ship floats here. Get close and hold {0}. With room and money it joins your fleet.,İpucu: burada terk edilmiş bir gemi var. Yaklaş ve {0} basılı tut. Yerin ve paran varsa filona katılır.
+R9_TIP_FRONT,Tip: fronts are big battles. Win and the republic pays you.,İpucu: cepheler büyük savaşlardır. Kazanırsan cumhuriyet öder.
+R9_TIP_BROWNOUT,"Tip: if parts need more power than the reactor gives, everything slows. Add a reactor in the workshop.",İpucu: parçalar reaktörden fazla güç isterse her şey yavaşlar. Atölyede reaktör ekle.
+R9_TIP_OUTPOST,"Tip: near a scanned rich planet, press {1} to build an outpost. Press it again later to upgrade.",İpucu: taranmış zengin gezegenin yanında {1} ile karakol kur. Sonra yine basıp yükselt.
+R9_TIP_SUBFLEETS,"Tip: big fleet? Alt+drag a box to put ships in a group, Alt+1-5 sets the group's stance.","İpucu: filo büyüdü mü? Alt+sürükle ile gemileri gruba al, Alt+1-5 ile grubun duruşunu seç."
+R9_TIP_CAPITAL,Tip: capital ships are slow but deadly. Aim at their subsystems (Tab).,İpucu: dev gemiler yavaş ama ölümcüldür. Alt sistemlerine nişan al (Tab).
+HUD_DERELICT_SCAN,Restoring derelict: {0:0}%,Terk edilmiş gemi onarılıyor: %{0:0}
+HUD_DERELICT_HINT,Derelict {0}: hold {1} to restore it ({2} ¢).,Terk edilmiş {0}: onarmak için {1} basılı tut ({2} ¢).
+HUD_DERELICT_HINT_SCRAP,"Derelict {0}: no fleet room, hold {1} to strip it for parts.","Terk edilmiş {0}: filoda yer yok, sökmek için {1} basılı tut."
+HUD_OUTPOST_MAXED,Outpost level {0} (top),Karakol seviye {0} (en üst)
+HUD_OUTPOST_UPGRADE,[{0}] upgrade outpost to level {1}: {2} ¢,[{0}] karakolu seviye {1}'e yükselt: {2} ¢
+HUD_FRONT,⚔ Front line battle in progress,⚔ Cephe savaşı sürüyor
+HUD_BROWNOUT,⚡ Low power: {0:0}%,⚡ Düşük güç: %{0:0}
+HUD_STANCES,Stances: {0},Duruşlar: {0}
+DERELICT_LABEL,Derelict,Terk edilmiş
+CODEX_SITE_ANCIENT_GATE,Ancient gate,Kadim kapı
+CODEX_SITE_ANCIENT_GATE_TEXT,Some echoes wake a sleeping gate. It is not on any republic chart and leads three or more jumps away.,Bazı yankılar uyuyan bir kapıyı uyandırır. Hiçbir cumhuriyet haritasında yoktur ve üç ya da daha çok atlama öteye açılır.
+PART_SCANNER_LONG,Long-range scanner,Uzun menzilli tarayıcı
+PART_DESC_SCANNER_LONG,Reveals neighbor systems on entry and widens derelict reach.,"Sisteme girince komşuları gösterir, enkaz menzilini artırır."
+EDITOR_SELECTED,"{0} parts selected. Ctrl+C copy, Delete remove, Esc clear.","{0} parça seçili. Ctrl+C kopyala, Delete sil, Esc bırak."
+EDITOR_COPY_NONE,Nothing to copy. Shift+click parts to select them.,Kopyalanacak parça yok. Shift+tık ile parça seç.
+EDITOR_COPIED,{0} parts copied. Move the mouse and press Ctrl+V.,{0} parça kopyalandı. İmleci götür ve Ctrl+V bas.
+EDITOR_PASTE_EMPTY,Clipboard is empty. Select parts and press Ctrl+C.,Pano boş. Parça seç ve Ctrl+C bas.
+EDITOR_PASTED,Pasted {0} of {1} parts (the rest did not fit or are out of stock).,{1} parçanın {0} tanesi yapıştırıldı (kalanı sığmadı ya da envanterde yok).
+EDITOR_DELETED,{0} parts removed (Ctrl+Z brings them back).,{0} parça kaldırıldı (Ctrl+Z geri getirir).
+EDITOR_TEST_FIGHT,Test fight,Test savaşı
+EDITOR_TEST_FIGHT_TIP,"Fly this design against two pirates in a throwaway world (F6). Costs nothing, your game is not touched.","Bu tasarımla geçici bir dünyada iki korsana karşı uç (F6). Bedava, oyunun değişmez."
+EDITOR_TEST_FIGHT_INVALID,"Fix the red problems first, then test.","Önce kırmızı sorunları düzelt, sonra dene."
+TEST_FIGHT_START,Test fight: two pirates are coming. Press {0} to return to the workshop.,Test savaşı: iki korsan geliyor. Atölyeye dönmek için {0}.
+TEST_FIGHT_NO_SAVE,Test fights are not saved.,Test savaşı kaydedilmez.
+HUD_TEST_FIGHT,TEST FIGHT: {0} enemies left. [{1}] back to workshop,TEST SAVAŞI: {0} düşman kaldı. [{1}] atölyeye dön
+HUD_TEST_FIGHT_WON,TEST FIGHT won! [{1}] back to workshop,TEST SAVAŞI kazanıldı! [{1}] atölyeye dön
+EDITOR_GUIDE_7,"7. Shift+click selects several parts. Ctrl+C / Ctrl+V copies them, Delete removes them. 'Test fight' (F6) tries the design against pirates for free.","7. Shift+tık ile birden çok parça seç. Ctrl+C / Ctrl+V kopyalar, Delete siler. 'Test savaşı' (F6) tasarımı korsanlara karşı bedavaya dener."

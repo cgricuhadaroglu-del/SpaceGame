@@ -210,7 +210,8 @@ public partial class GalaxyMap : CanvasLayer
                 FactionKind.Pirate => "MAP_HINT_PIRATE",
                 FactionKind.Republic => "MAP_HINT_REPUBLIC",
                 _ => "MAP_HINT_NONE",
-            });
+            }) + (_sim.Mech.Rumors.Contains(s.Id) ? "\n" + Tr("MAP_RUMOR_INFO") : "")
+               + (s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) || g.Systems.Any(o => o.Visited && o.Gates.Any(x => x.ToSystem == s.Id && Uzay.Sim.World.AncientGates.IsAncient(x))) ? "\n" + Tr("MAP_ANCIENT_LINK") : "");
         }
         else
         {
@@ -227,6 +228,9 @@ public partial class GalaxyMap : CanvasLayer
                     string.Join(", ", Enumerable.Range(0, s.Planets.Count).Where(i => Surveys.Done(_sim, s.Id, i)).Select(i => Surveys.Deposit(_sim, s.Id, i)).Where(d => d.richness >= 2).Select(d => Tr("GOOD_" + d.good.ToUpperInvariant())))) : ""),
                 string.Join("\n", _sim.Mech.TaskGroups.Where(t => t.System == s.Id).Select(t => string.Format(Tr("MAP_TASKGROUP"), t.Id, t.Ships.Count, Tr("MISSION_" + t.Mission.ToUpperInvariant())))),
                 $"{Tr("MAP_FIELDS")}: {(s.Asteroids.Count > 0 ? Tr("MAP_YES") : Tr("MAP_NO"))}",
+                string.Join("\n", _sim.Mech.Outposts.Where(o => o.System == s.Id).Select(o => string.Format(Tr("MAP_OUTPOST_LINE"), Tr("GOOD_" + o.Good.ToUpperInvariant()), o.Level))),
+                _sim.Mech.Derelicts.Count(d => d.System == s.Id && !d.Done) is > 0 and var dn ? string.Format(Tr("MAP_DERELICT_LINE"), dn) : "",
+                s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) ? Tr("MAP_ANCIENT_LINK") : "",
                 "",
                 Tr("MAP_STATIONS") + ":",
             };
@@ -296,6 +300,12 @@ public partial class GalaxyMap : CanvasLayer
                     _canvas.DrawLine(m + new Vector2(-6, -6), m + new Vector2(6, 6), new Color(1f, 0.3f, 0.25f), 3f, true);
                     _canvas.DrawLine(m + new Vector2(-6, 6), m + new Vector2(6, -6), new Color(1f, 0.3f, 0.25f), 3f, true);
                 }
+                else if (Uzay.Sim.World.AncientGates.IsAncient(gate)) // kadim kapı (görev 179): turkuaz, kalın, nabızlı
+                {
+                    float ap = 0.55f + 0.35f * Mathf.Sin(t * 3f);
+                    _canvas.DrawLine(a, b, new Color(0.35f, 0.95f, 1f, 0.18f), 9f, true);
+                    _canvas.DrawDashedLine(a, b, new Color(0.45f, 0.95f, 1f, ap), 3f, 10f, true);
+                }
                 else if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
                 else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
             }
@@ -322,6 +332,8 @@ public partial class GalaxyMap : CanvasLayer
             {
                 _canvas.DrawArc(p, 9, 0, Mathf.Tau, 24, new Color(0.7f, 0.7f, 0.75f, 0.6f), 2f, true);
                 DrawText(font, p + new Vector2(0, 5), "?", 16, new Color(0.8f, 0.8f, 0.85f, 0.8f));
+                if (_sim.Mech.Rumors.Contains(s.Id)) // söylenti (görev 109/190): altın halka
+                    _canvas.DrawArc(p, 14, 0, Mathf.Tau, 24, new Color(1f, 0.85f, 0.4f, 0.8f), 2f, true);
                 if (s.Mega == "silent_gate" && Uzay.Sim.World.Lore.Found(_sim) >= Uzay.Sim.World.Lore.RevealAt)
                 {
                     // 5. parçadan sonra Sessiz Kapı'nın yeri bilinir (karar 350)
@@ -358,6 +370,23 @@ public partial class GalaxyMap : CanvasLayer
                 }
                 if (_sim.Mech.Rumors.Contains(s.Id) && !s.Visited) // söylenti (görev 109): soru işareti
                     _canvas.DrawString(ThemeDB.FallbackFont, p + new Vector2(16, 6), "?", HorizontalAlignment.Left, -1, 22, new Color(1f, 0.85f, 0.4f));
+                if (_sim.Mech.Outposts.Where(o => o.System == s.Id).ToList() is { Count: > 0 } ops) // karakol (görev 181): yeşil kare + seviye
+                {
+                    var opc = ops.Any(o => o.DamagedUntil >= _sim.Day) ? new Color(1f, 0.55f, 0.3f) : new Color(0.5f, 0.95f, 0.55f);
+                    var op = p + new Vector2(20, 14);
+                    _canvas.DrawRect(new Rect2(op - new Vector2(5, 5), new Vector2(10, 10)), opc);
+                    DrawText(font, op + new Vector2(13, 5), ops.Max(o => o.Level).ToString(), 12, opc);
+                }
+                if (_sim.Mech.Derelicts.Any(d => d.System == s.Id && !d.Done)) // terk edilmiş gemi (görev 171): soluk gemi okları
+                {
+                    var dp = p + new Vector2(-24, -14);
+                    _canvas.DrawColoredPolygon(new[] { dp + new Vector2(7, 0), dp + new Vector2(-5, -5), dp + new Vector2(-3, 0), dp + new Vector2(-5, 5) }, new Color(0.7f, 0.75f, 0.85f, 0.8f));
+                }
+                if (_sim.Mech.TaskGroups.Any(tg => tg.System == s.Id)) // uzak görev grubu (görev 181): mor elmas
+                {
+                    var gp = p + new Vector2(0, -26);
+                    _canvas.DrawColoredPolygon(new[] { gp + new Vector2(0, -6), gp + new Vector2(6, 0), gp + new Vector2(0, 6), gp + new Vector2(-6, 0) }, new Color(0.75f, 0.55f, 1f));
+                }
                 if (_sim.Mech.Scouts.Any(t => t.ToSystem == s.Id)) // keşifte gemi (görev 104)
                     _canvas.DrawArc(p, 26, 0, Mathf.Tau, 40, new Color(0.5f, 0.9f, 1f, 0.8f), 2f, true);
                 if (s.Hazard is { } hz) // tehlike bölgesi (görev 61): küçük renkli üçgen

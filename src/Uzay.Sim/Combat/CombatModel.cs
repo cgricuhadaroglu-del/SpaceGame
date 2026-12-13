@@ -262,7 +262,7 @@ public static class CombatModel
             {
                 ship.HullHp = 0;
                 ship.Destroyed = true;
-                sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id));
+                sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id, Radius: ship.Design.Radius, SizeClass: ship.Design.Hull.SizeClass));
             }
             else if (!ship.Destroyed) { World.Prize.CheckSurrender(sim, ship); World.Prize.CheckDisable(sim, ship); }
         }

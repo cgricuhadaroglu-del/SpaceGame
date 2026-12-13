@@ -191,4 +191,15 @@ public class Round9Tests
         Assert.Equal(marked.Id, drone.Control.TargetId);
         _ = near;
     }
+
+    [Fact]
+    public void ManyGuns_FirstVolleyIsStaggered()
+    {
+        var d = Round5Tests.D("battleship");
+        var ship = new Uzay.Sim.Flight.Ship(1, d, TestData.LoadFlight());
+        var cds = Enumerable.Range(0, d.Parts.Count).Where(i => d.Parts[i].Def.IsGun).Select(i => ship.Cooldown[i]).ToList();
+        Assert.True(cds.Count >= 3);
+        Assert.True(cds.Distinct().Count() > 1);
+        Assert.All(cds, c => Assert.True(c >= 0f && c <= 0.8f));
+    }
 }

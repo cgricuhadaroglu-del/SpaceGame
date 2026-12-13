@@ -26,6 +26,10 @@ public sealed class Ship
         PartHp = design.Parts.Select(p => p.Def.Hp).ToArray();
         Cooldown = new float[n];
         TurretAngle = new float[n];
+        // kademeli ilk atış (görev 194): 3+ silahlı gemide namlular aynı karede değil, dalga dalga ateşler
+        if (design.Parts.Count(p => p.Def.IsGun) >= 3)
+            for (int i = 0; i < n; i++)
+                if (design.Parts[i].Def is { IsGun: true, FireRate: > 0 } g) Cooldown[i] = (i * 0.618f % 1f) * MathF.Min(0.6f / g.FireRate, 0.8f);
         HullMax = HullHp = design.Hull.Hp;
         ShieldMax = Shield = design.Stats.ShieldCapacity;
         RefreshWeaponInfo();
