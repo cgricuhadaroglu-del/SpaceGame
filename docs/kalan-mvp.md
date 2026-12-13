@@ -395,3 +395,31 @@ Kurallar World/Round10.cs, arayüz MainRound10.cs + TradePanel/FleetUi/EditorScr
 Varsayımlar: inşa süreleri, donatım değer payı %60, kritik oranı %12, reaktör patlama hasarı (30 × parça alanı), unvan ödülleri (500 × sıra), kayıp koloni olasılığı %7.
 
 Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş yalnız hazır tasarımlarda), mini haritaya tıklayıp kamera kaydırma, dronlara ayrı hedef emri.
+
+## 11. tur (görev 227-251, v0.21, 13.12)
+- Kurallar World/Round11.cs: ECM (parça başına +%15 kaçınma, en çok %25), hedef önceliği (en yakın / en zayıf / en tehlikeli / büyük gemi / dron), "Yanında kal" koruma emri, sonda (180¢, uzak sistemi tarar), gezgin tüccar (%12, 1.6 kat fiyat, nadir parça), hasar kontrolü (%2/sn), otomatik geri çekilme (%30), takviye akını, otomatik ikmal, seyir defteri (en çok 80 kayıt, 0-3 yıldız), solucan delikleri (çekim anomalilerinin %30'u).
+- Diziliş 3 kol (+%8 kaçınma), 4 dağınık (sıçrama hasarı %60). Gemiye ad verme, savaş sayacı.
+- Arayüz MainRound11.cs: orta tuşla kaydırma, Home kamera, mini harita tık, Ctrl+sayı iki kez = odak, T ile tüccardan alım.
+
+## Tier ve teknoloji (kullanıcı 11:42Z)
+- Her silah/parça/gövde T1-T5; 28 teknoloji, 5 çağ, çağ başına 3 teknoloji gerekir. Kilitler: Fleet.Buy, YardOrders, Economy.BuyPart, editör (kariyerde). ResearchAll kum havuzu ve test savaşında kilidi kaldırır.
+- Puan: keşif/tarama + yatırım (istasyonda 250¢×çağ = 5 puan) + araştırma laboratuvarı parçası (dakikada 1 puan).
+- 12 yeni parça (cannon_t2/t3, laser_t2/t3, missile_t3, plasma_t4, turret_plasma, turret_nova, shield_t4, armor_nanite, reactor_fusion, research_lab). Gövde tierları: keşif/korvet/önleyici/taşıyıcı/madenci T1, fırkateyn/yük/muhrip T2, kruvazör T3, uçak gemisi T4, zırhlı T5.
+- Araştırma paneli F2 (5 sütun). Dükkân/tersane/editörde tier rozeti ve kilit nedeni.
+- Varsayım: Orun parçaları güven VEYA araştırmayla alınır. shield_generator T1 (madenci gemisi alınabilsin diye).
+
+## Benzersiz olaylar (kullanıcı 11:42Z)
+- World/Uniques.cs: 10 olay, her tohumda bir kez: Sessiz Leviathan, Saat İstasyonu, Kayıp Amiral, Kristal Kuyruklu Yıldız, Yıldız Yiyen, Fısıltı Kalıntısı, Korsan Hazinesi, Boşluk Balinası, Kadim Tersane, Kapı Bekçisi.
+- Her biri tara / savaş / teslim et / yolculuk adımlarından oluşan görev zinciri, sonunda unvan + benzersiz parça (8 parça, satılmaz, kilitsiz).
+- Haritada yıldız işareti, mini harita noktası, ansiklopedide "Benzersiz" kategorisi, kaptan panelinde unvanlar.
+
+## 12. tur (görev 252-276, v0.22, 13.12)
+- World/Round12.cs: yıldız rengi kalkanı etkiler (mavi 1.2, beyaz 1.1, turuncu 0.95, kırmızı 0.85), nokta savunma dronları da vurur, torpido sıçrama hasarı, asteroitler mermiyi keser, as serisi (bir savaşta 3 leş = moral +4), kayıp filo gemisinin enkazı kurtarılır (değerin %25'i + en pahalı parça), rütbe yuvaları.
+- Galaksi haritasında Tehlike kipi (renkli rotalar). Filo panelinde "Role göre diz".
+- Atölye: tekerlek tutulan parçayı döndürür (Ctrl+tekerlek yakınlaştırır), maliyet dökümü satırı.
+- 10 yeni başarım (toplam 64), ipuçları 46-51. 389 test.
+
+## Kalan işler (v0.22 sonrası)
+- Kariyer özetine yeni sayaçlar (benzersiz olay, sonda, solucan deliği, as, enkaz, araştırma yatırımı) eklenmedi.
+- Tier dengesi yalnız DPS sırasıyla kontrol edildi; T4-T5 fiyat/güç oyun testinde ayarlanmalı.
+- Benzersiz olay ödül parçaları yer tutucu sanatla (mevcut parça çizimleri yeniden kullanılıyor).
