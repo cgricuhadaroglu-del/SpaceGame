@@ -123,3 +123,68 @@ public class CrewLogisticsTests
         Assert.True(s.PartHp[part] > s.Design.Parts[part].Def.Hp * 0.5f);
     }
 }
+
+public class CustomHullTests
+{
+    private static HullDef T => Round5Tests.Cat.Hulls["hull_frigate"];
+
+    [Fact]
+    public void TemplateShape_IsValid_AndSameStats()
+    {
+        var shape = CustomHull.FromTemplate(T);
+        Assert.Null(CustomHull.Check(T, shape));
+        var h = CustomHull.Make(T, shape);
+        Assert.True(h.Custom);
+        Assert.Equal(T.Cells, h.Cells);
+        Assert.Equal(T.Hp, h.Hp, 2);
+        Assert.Equal(T.Price * CustomHull.Premium, h.Price, 1);
+    }
+
+    [Fact]
+    public void Grow_ScalesStats_AndLimitsApply()
+    {
+        var canvas = CustomHull.Padded(CustomHull.FromTemplate(T));
+        // sağa (buruna) 2 sütun ekle
+        int y0 = CustomHull.Pad, x0 = CustomHull.Pad + T.Width;
+        for (int y = y0; y < y0 + T.Height; y++) for (int x = x0; x < x0 + 2; x++) canvas = CustomHull.Set(canvas, x, y, true);
+        var (shape, _) = CustomHull.Normalize(canvas, Array.Empty<PartPlacement>());
+        Assert.Null(CustomHull.Check(T, shape));
+        var h = CustomHull.Make(T, shape);
+        Assert.True(h.Hp > T.Hp && h.Mass > T.Mass && h.MassLimit > T.MassLimit);
+        // tek kopuk hücre → bölünmüş
+        var split = CustomHull.Set(canvas, 0, 0, true);
+        Assert.Equal("SHAPE_ERR_SPLIT", CustomHull.Check(T, split));
+        // aşırı büyük → sınır
+        var big = CustomHull.Padded(Enumerable.Repeat(new string('#', CustomHull.MaxWidth(T)), CustomHull.MaxHeight(T)).ToArray());
+        Assert.Equal("SHAPE_ERR_BIG", CustomHull.Check(T, big));
+        Assert.Equal("SHAPE_ERR_SMALL", CustomHull.Check(T, new[] { "##" }));
+    }
+
+    [Fact]
+    public void Blueprint_WithShape_BuildsCustomHull_PartsShiftOnNormalize()
+    {
+        var bp = TestData.LoadBlueprint("heavy_frigate");
+        var canvas = CustomHull.Padded(CustomHull.FromTemplate(T));
+        var parts = bp.Parts.Select(p => p with { X = p.X + CustomHull.Pad, Y = p.Y + CustomHull.Pad }).ToList();
+        // burnun önüne bir sütun ekle
+        for (int y = CustomHull.Pad; y < CustomHull.Pad + T.Height; y++) canvas = CustomHull.Set(canvas, CustomHull.Pad + T.Width, y, true);
+        var (shape, back) = CustomHull.Normalize(canvas, parts);
+        Assert.Equal(bp.Parts[0].X, back[0].X, 3);
+        var r = ShipBuilder.Build(bp with { Shape = shape, Parts = back }, Round5Tests.Cat);
+        Assert.NotNull(r.Design);
+        Assert.True(r.Design!.Hull.Custom);
+        Assert.Equal(T.Width + 1, r.Design.Hull.Width);
+        Assert.DoesNotContain(r.Issues, i => i.Code == BuildIssueCode.BadShape);
+        var bad = ShipBuilder.Build(bp with { Shape = new[] { "#" } }, Round5Tests.Cat);
+        Assert.Contains(bad.Issues, i => i.Code == BuildIssueCode.BadShape);
+    }
+
+    [Fact]
+    public void Shape_SurvivesJsonRoundTrip()
+    {
+        var bp = new Blueprint { Id = "x", Hull = "hull_frigate", Shape = new[] { "##", "##" } };
+        var json = System.Text.Json.JsonSerializer.Serialize(bp);
+        var back = System.Text.Json.JsonSerializer.Deserialize<Blueprint>(json)!;
+        Assert.Equal(bp.Shape, back.Shape);
+    }
+}

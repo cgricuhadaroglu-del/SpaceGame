@@ -2457,3 +2457,18 @@ HUD_DAMAGE_CONTROL,"Damage control: {0} fires, {1} breaches","Hasar kontrol: {0}
 HUD_CREW_STARVED,{0} weapons waiting for crew to bring ammo/energy,{0} silah mürettebatın mermi/enerji getirmesini bekliyor
 ANALYSIS_CREW_SLOW,"Crew can only keep guns at {0:0}% fire rate. Add corridors from reactors/cargo to the guns, or crew quarters.",Mürettebat silahları ancak %{0:0} hızda besleyebilir. Reaktör/ambardan silahlara koridor çek ya da mürettebat odası ekle.
 ANALYSIS_CREW_TIGHT,Crew supply {0:0}%: a corridor or crew quarters would help in long fights.,Mürettebat ikmali %{0:0}: uzun savaşta koridor ya da mürettebat odası işe yarar.
+BUILD_BAD_SHAPE,The drawn hull shape breaks the rules (see hull drawing),Çizilen gövde şekli kurallara uymuyor (gövde çizimine bak)
+SHAPE_ERR_CHARS,Shape contains invalid cells.,Şekilde geçersiz hücre var.
+SHAPE_ERR_SMALL,Hull too small: at least {0} cells.,Gövde çok küçük: en az {0} hücre.
+SHAPE_ERR_BIG,Hull too large: at most {0} cells (1.5x the template).,"Gövde çok büyük: en çok {0} hücre (şablonun 1,5 katı)."
+SHAPE_ERR_SPAN,Hull too long or wide: at most {0}x{1} cells.,Gövde çok uzun ya da geniş: en çok {0}x{1} hücre.
+SHAPE_ERR_SPLIT,Hull must be one piece: every cell must touch another.,Gövde tek parça olmalı: her hücre bir başkasına değmeli.
+BUILD_BAD_SHAPE_FIX,"Open hull drawing and fix the shape: keep it one piece and within the size limits, or press Reset shape.",Gövde çizimini aç ve şekli düzelt: tek parça ve boyut sınırları içinde kalsın ya da Şekli sıfırla'ya bas.
+EDITOR_DRAW_HULL,Draw hull (H),Gövde çiz (H)
+EDITOR_DRAW_HULL_TIP,"Draw your own hull shape. Left click or drag adds cells, right click removes. Starts from the chosen hull; stats grow with cell count.","Kendi gövde şeklini çiz. Sol tık ya da sürükle hücre ekler, sağ tık siler. Seçili gövdeden başlar; değerler hücre sayısıyla büyür."
+EDITOR_RESET_SHAPE,Reset shape,Şekli sıfırla
+EDITOR_RESET_SHAPE_TIP,Return to the template hull's own shape (and sprite).,Şablon gövdenin kendi şekline (ve çizimine) dön.
+EDITOR_SHAPE_RESET,Shape reset to the template hull.,Şekil şablon gövdeye döndü.
+EDITOR_SHAPE_INFO,"Hull cells {0} (allowed {1}-{2}, max size {3}x{4})","Gövde hücresi {0} (izin {1}-{2}, en çok {3}x{4})"
+EDITOR_SHAPE_STATS,"Drawn hull: {0:0} hp, mass limit {1:0}, price {2:0} (15% custom-build fee)","Çizilmiş gövde: {0:0} can, kütle sınırı {1:0}, fiyat {2:0} (%15 ısmarlama farkı)"
+EDITOR_HINT_DRAW,Hull drawing | Left click/drag: add cell | Right click/drag: remove cell | Ctrl+Z: undo | H: back to parts,Gövde çizimi | Sol tık/sürükle: hücre ekle | Sağ tık/sürükle: hücre sil | Ctrl+Z: geri al | H: parçalara dön

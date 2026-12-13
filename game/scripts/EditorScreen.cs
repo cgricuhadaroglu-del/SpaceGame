@@ -73,7 +73,9 @@ public partial class EditorScreen : Node2D
     private bool _mirror;
     private bool _grid = true;
     private Button _undoBtn = null!, _redoBtn = null!, _flyBtn = null!;
-    private CheckButton _mirrorBtn = null!, _gridBtn = null!;
+    private CheckButton _mirrorBtn = null!, _gridBtn = null!, _drawBtn = null!;
+    private bool _drawHull;
+    private int _paint = -1; // sürükleyerek çizim: 1 ekle, 0 sil
     private PanelContainer? _guide;
     private const string GuideSeenFile = "user://editor_guide_seen";
 
@@ -285,7 +287,7 @@ public partial class EditorScreen : Node2D
     {
         if (!_data.Catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return;
         Remember();
-        _hull = hull;
+        _hull = bp.Shape is { Length: > 0 } sh ? CustomHull.Make(hull, sh) : hull;
         _parts.Clear();
         _parts.AddRange(bp.Parts);
         _name = string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey);
@@ -298,7 +300,7 @@ public partial class EditorScreen : Node2D
     private Blueprint CurrentBlueprint()
     {
         string id = MakeId(_name);
-        return new Blueprint { Id = id, NameKey = _name, Hull = _hull.Id, Parts = _parts.ToList() };
+        return new Blueprint { Id = id, NameKey = _name, Hull = _hull.Id, Parts = _parts.ToList(), Shape = _hull.Custom ? _hull.Layout : null };
     }
 
     private static string MakeId(string name)
@@ -395,6 +397,7 @@ public partial class EditorScreen : Node2D
             _ghostIssue = ShipBuilder.CheckPlacement(_hull, placed, _ghost, _snap.Center, _ghostRot, _data.Build);
             _hint.Text = _ghostIssue is { } code ? Tr(new BuildIssue(code).TextKey) : Tr("EDITOR_HINT_PLACE");
         }
+        else if (_drawHull) _hint.Text = Tr("EDITOR_HINT_DRAW");
         else
         {
             _hover = PartAt(cell);
@@ -405,6 +408,8 @@ public partial class EditorScreen : Node2D
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (_drawHull && e is InputEventMouseButton { Pressed: false }) _paint = -1;
+        if (_drawHull && _paint >= 0 && e is InputEventMouseMotion) PaintCell(_paint == 1);
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
             switch (mb.ButtonIndex)
@@ -414,6 +419,8 @@ public partial class EditorScreen : Node2D
                 case MouseButton.WheelDown when _ghost is not null && !mb.CtrlPressed: RotateGhost(90); break;
                 case MouseButton.WheelUp: _zoomIndex = Mathf.Max(0, _zoomIndex - 1); break;
                 case MouseButton.WheelDown: _zoomIndex = Mathf.Min(Zooms.Length - 1, _zoomIndex + 1); break;
+                case MouseButton.Left when _drawHull: _paint = 1; PaintCell(true); break;
+                case MouseButton.Right when _drawHull: _paint = 0; PaintCell(false); break;
                 case MouseButton.Left when mb.ShiftPressed && _ghost is null: ToggleSelect(); break;
                 case MouseButton.Left: LeftClick(); break;
                 case MouseButton.Right: RightClick(); break;
@@ -434,6 +441,7 @@ public partial class EditorScreen : Node2D
             }
             switch (k.Keycode)
             {
+                case Key.H: _drawBtn.ButtonPressed = !_drawBtn.ButtonPressed; break;
                 case Key.M: _mirrorBtn.ButtonPressed = !_mirrorBtn.ButtonPressed; break;
                 case Key.G: _gridBtn.ButtonPressed = !_gridBtn.ButtonPressed; break;
                 case Key.F1: ShowGuide(!(_guide?.Visible ?? false)); break;
@@ -908,6 +916,13 @@ public partial class EditorScreen : Node2D
         _arcsBtn.Toggled += on => { _arcs = on; _overlay.QueueRedraw(); };
         toggles.AddChild(_arcsBtn);
         rbox.AddChild(toggles);
+        // serbest gövde çizimi (Cosmoteer C13): sol tık/sürükle ekle, sağ tık sil
+        var shapeRow = new HBoxContainer();
+        _drawBtn = new CheckButton { Text = Tr("EDITOR_DRAW_HULL"), TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _drawBtn.Toggled += on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; UpdatePanel(); _overlay.QueueRedraw(); };
+        shapeRow.AddChild(_drawBtn);
+        shapeRow.AddChild(Button(Tr("EDITOR_RESET_SHAPE"), ResetShape, Tr("EDITOR_RESET_SHAPE_TIP")));
+        rbox.AddChild(shapeRow);
         var helpers = new HBoxContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_BALANCE_POWER"), BalancePower, Tr("EDITOR_BALANCE_POWER_TIP")));
@@ -1192,6 +1207,7 @@ public partial class EditorScreen : Node2D
             _flyBtn.Modulate = blocked ? new Color(1, 1, 1, 0.6f) : Colors.White;
         }
         if (_build.Design is { } ad) _issues.Text += AnalysisText(ad);
+        if (ShapeInfo() is { Length: > 0 } si) _issues.Text += $"\n[color=#2f5f8f]◈ {si.Replace("\n", "\n   ")}[/color]";
         foreach (var id in Shortages())
             _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {Tr("PART_" + id.ToUpperInvariant())} ×{-Available(id)}[/color]";
 
@@ -1203,6 +1219,69 @@ public partial class EditorScreen : Node2D
                 : Tr("HUD_SANDBOX");
         }
         if (_career) RefreshPartCounts();
+    }
+
+    // ------------------------------------------------------------------ gövde çizimi (C13)
+
+    internal bool DrawHullOn => _drawHull;
+    internal HullDef Template => _data.Catalog.Hulls.TryGetValue(_hull.Id, out var t) ? t : _hull;
+
+    /// <summary>Fare altındaki hücreyi ekler/siler; gövde sınırı dışına eklemek tuvali büyütür, parçalar kaymaz.</summary>
+    private void PaintCell(bool on)
+    {
+        var c = MouseCell;
+        int x = Mathf.FloorToInt(c.X), y = Mathf.FloorToInt(c.Y);
+        var shape = _hull.Custom ? _hull.Layout : CustomHull.FromTemplate(Template);
+        if (CustomHull.Filled(shape, x, y) == on) return;
+        if (!on && CustomHull.Cells(shape) <= 1) return;
+        var t = Template;
+        int dx = Mathf.Max(0, -x), dy = Mathf.Max(0, -y);
+        var rows = shape.Select(r => new string('.', dx) + r).ToList();
+        for (int k = 0; k < dy; k++) rows.Insert(0, "");
+        while (y + dy >= rows.Count) rows.Add("");
+        var canvas = CustomHull.Set(rows.ToArray(), x + dx, y + dy, on);
+        var (trimmed, tx, ty) = CustomHull.Trim(canvas);
+        // sert sınırlar: tıklama reddedilir ve nedeni gösterilir
+        if (on && CustomHull.Cells(trimmed) > CustomHull.MaxCells(t)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_BIG"), CustomHull.MaxCells(t))); return; }
+        if (on && (CustomHull.Width(trimmed) > CustomHull.MaxWidth(t) || trimmed.Length > CustomHull.MaxHeight(t)))
+        { ShapeRefused(string.Format(Tr("SHAPE_ERR_SPAN"), CustomHull.MaxWidth(t), CustomHull.MaxHeight(t))); return; }
+        Remember();
+        int sx = dx - tx, sy = dy - ty;
+        if (sx != 0 || sy != 0)
+            for (int i = 0; i < _parts.Count; i++) _parts[i] = _parts[i] with { X = _parts[i].X + sx, Y = _parts[i].Y + sy };
+        bool same = trimmed.Length == t.Height && trimmed.SequenceEqual(CustomHull.FromTemplate(t));
+        _hull = same ? t : CustomHull.Make(t, trimmed);
+        AudioDirector.Ui("ui_click");
+        Rebuild();
+    }
+
+    private void ShapeRefused(string why)
+    {
+        _status.Text = why;
+        if (_paint >= 0) AudioDirector.Ui("ui_error");
+        _paint = -1;
+    }
+
+    private void ResetShape()
+    {
+        if (!_hull.Custom) return;
+        Remember();
+        var t = Template;
+        // parçalar yerinde kalır; şablon gövdenin dışında kalanlar kırmızı görünür (geri al ile dönülebilir)
+        _hull = t;
+        Rebuild();
+        _status.Text = Tr("EDITOR_SHAPE_RESET");
+    }
+
+    private string ShapeInfo()
+    {
+        var t = Template;
+        if (!_hull.Custom) return _drawHull ? string.Format(Tr("EDITOR_SHAPE_INFO"), t.Cells, CustomHull.MinCells(t), CustomHull.MaxCells(t), CustomHull.MaxWidth(t), CustomHull.MaxHeight(t)) : "";
+        string? err = CustomHull.Check(t, _hull.Layout);
+        string line = string.Format(Tr("EDITOR_SHAPE_INFO"), _hull.Cells, CustomHull.MinCells(t), CustomHull.MaxCells(t), CustomHull.MaxWidth(t), CustomHull.MaxHeight(t))
+            + "\n" + string.Format(Tr("EDITOR_SHAPE_STATS"), _hull.Hp, _hull.MassLimit, _hull.Price);
+        if (err is not null) line += "\n" + string.Format(Tr(err), err == "SHAPE_ERR_SMALL" ? CustomHull.MinCells(t) : CustomHull.MaxCells(t), CustomHull.MaxHeight(t));
+        return line;
     }
 
     // ------------------------------------------------------------------ otomatik deneme
@@ -1219,10 +1298,23 @@ public partial class EditorScreen : Node2D
             if (args.Contains("--editor-arcs")) _arcsBtn.ButtonPressed = true;
             if (args.Contains("--editor-guide")) ShowGuide(true);
             if (args.Contains("--editor-arena")) { FillArenaMenu(); RunArena(0); }
+            if (args.Contains("--editor-shape"))
+            {
+                _drawBtn.ButtonPressed = true;
+                // burna kama, üst ve alta kanat: çizim fırçasını taklit et
+                int w0 = _hull.Width, h0 = _hull.Height;
+                for (int k = 0; k < 3; k++) for (int yy = k + 1; yy < h0 - k - 1; yy++) { _demoMouse = new NVec(w0 + k + 0.5f, yy + 0.5f); PaintCell(true); }
+                for (int xx = 3; xx < 11; xx++) { _demoMouse = new NVec(xx + 0.5f, h0 + 0.5f); PaintCell(true); }
+                _demoMouse = new NVec(3.5f, -0.5f); PaintCell(true);
+                for (int xx = 4; xx < 11; xx++) { _demoMouse = new NVec(xx + 0.5f, 0.5f); PaintCell(true); }
+                _demoMouse = new NVec(_hull.Width + 1.5f, 1.5f);
+                return;
+            }
             if (args.Contains("--editor-broken")) { _parts.RemoveAll(p => Def(p.Part)?.Category is PartCategory.Engine or PartCategory.Bridge); Rebuild(); }
             PickPart(Def("armor_plate")!);
             _demoMouse = new NVec(3.6f, 3.6f);
         }
+        if (_drawHull) return;
         if (_demoTime > 1.0 && _demoTime - delta <= 1.0) LeftClick();
         if (_demoTime > 1.3 && _demoTime - delta <= 1.3) { PickPart(Def("cargo_bay")!); _demoMouse = new NVec(6.9f, 2.4f); }
         if (_demoTime > 2.2 && _demoTime - delta <= 2.2) { _demoMouse = new NVec(3.2f, 0.2f); PickPart(Def("armor_plate_wide")!); RotateGhost(90); }
@@ -1249,6 +1341,22 @@ public partial class EditorOverlay : Node2D
                     var tl = Editor.CellToWorld(new NVec(x, y));
                     DrawRect(new Rect2(tl, new Vector2(U, U)), gridCol, false, 0.5f);
                 }
+
+        // Gövde çizimi (C13): çevrede çizilebilir alan ızgarası + fare altındaki hücre
+        if (Editor.DrawHullOn)
+        {
+            var faint = new Color(0.95f, 0.75f, 0.4f, 0.16f);
+            for (int y = -3; y < hull.Height + 3; y++)
+                for (int x = -3; x < hull.Width + 3; x++)
+                    if (!hull.IsMountCell(x, y))
+                        DrawRect(new Rect2(Editor.CellToWorld(new NVec(x, y)), new Vector2(U, U)), faint, false, 0.5f);
+            var mc = Editor.MouseCell;
+            int hx = Mathf.FloorToInt(mc.X), hy = Mathf.FloorToInt(mc.Y);
+            bool filled = hull.IsMountCell(hx, hy);
+            var hr = new Rect2(Editor.CellToWorld(new NVec(hx, hy)), new Vector2(U, U));
+            DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f, 0.25f) : new Color(0.4f, 1f, 0.5f, 0.3f));
+            DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f) : new Color(0.4f, 1f, 0.5f), false, 1.5f);
+        }
 
         // Ayna ekseni (görev 156)
         if (Editor.MirrorOn)

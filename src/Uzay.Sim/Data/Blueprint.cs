@@ -11,6 +11,8 @@ public sealed record Blueprint
     public string NameKey { get; init; } = "";
     public required string Hull { get; init; }
     public List<PartPlacement> Parts { get; init; } = new();
+    /// <summary>İsteğe bağlı çizilmiş gövde şekli ('#' dolu, '.' boş); null = şablon gövdenin kendi şekli (C13).</summary>
+    public string[]? Shape { get; init; }
 }
 
 /// <summary>

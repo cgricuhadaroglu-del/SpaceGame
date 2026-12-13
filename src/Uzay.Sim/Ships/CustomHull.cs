@@ -1,0 +1,135 @@
+using Uzay.Sim.Data;
+
+namespace Uzay.Sim.Ships;
+
+/// <summary>
+/// Serbest gövde çizimi (Cosmoteer kararı C13, görev 653-668). Oyuncu bir şablon gövdeden başlar ve hücre ekleyip
+/// çıkararak kendi şeklini çizer. Kurallar özgür ama sınırsız değil:
+/// hücre sayısı şablonun %40'ı ile %150'si arasında, şablondan en çok %40 (en az 6 hücre) daha geniş/uzun,
+/// tek parça (4-komşu bağlı). Değerler hücre oranıyla ölçeklenir; fiyat %15 ısmarlama farkı alır.
+/// Kademe, teknoloji kilidi ve tersane sınıfı şablon gövdeden gelir (boyut sınıfı yeni hücre sayısından).
+/// Bilinen sınır: sprite gövdeler oyma ile kesilemez; çizilmiş gövde sprite yerine karo (düz/köşe/kenar) ile çizilir.
+/// </summary>
+public static class CustomHull
+{
+    public const float MaxGrow = 1.5f, MinShrink = 0.4f, Premium = 1.15f, SpanGrow = 1.4f;
+    public const int MinSpanExtra = 6, Pad = 4;
+
+    public static int Cells(string[] shape) => shape.Sum(r => r.Count(c => c == '#'));
+    public static int Width(string[] shape) => shape.Length == 0 ? 0 : shape.Max(r => r.Length);
+
+    public static bool Filled(string[] shape, int x, int y) => y >= 0 && y < shape.Length && x >= 0 && x < shape[y].Length && shape[y][x] == '#';
+
+    public static int MaxWidth(HullDef t) => Math.Max((int)MathF.Ceiling(t.Width * SpanGrow), t.Width + MinSpanExtra);
+    public static int MaxHeight(HullDef t) => Math.Max((int)MathF.Ceiling(t.Height * SpanGrow), t.Height + MinSpanExtra);
+    public static int MaxCells(HullDef t) => (int)(t.Cells * MaxGrow);
+    public static int MinCells(HullDef t) => Math.Max(4, (int)MathF.Ceiling(t.Cells * MinShrink));
+
+    /// <summary>Kurala uymayan ilk durumun strings.csv anahtarı; uygunsa null.</summary>
+    public static string? Check(HullDef template, string[] shape)
+    {
+        if (shape.Any(r => r.Any(c => c != '#' && c != '.'))) return "SHAPE_ERR_CHARS";
+        var (t, _, _) = Trim(shape);
+        int cells = Cells(t);
+        if (cells < MinCells(template)) return "SHAPE_ERR_SMALL";
+        if (cells > MaxCells(template)) return "SHAPE_ERR_BIG";
+        if (Width(t) > MaxWidth(template) || t.Length > MaxHeight(template)) return "SHAPE_ERR_SPAN";
+        if (!Connected(t)) return "SHAPE_ERR_SPLIT";
+        return null;
+    }
+
+    public static bool Connected(string[] shape)
+    {
+        int total = Cells(shape);
+        if (total == 0) return false;
+        int sy = Array.FindIndex(shape, r => r.Contains('#'));
+        int sx = shape[sy].IndexOf('#');
+        var seen = new HashSet<(int, int)> { (sx, sy) };
+        var q = new Queue<(int, int)>();
+        q.Enqueue((sx, sy));
+        while (q.Count > 0)
+        {
+            var (x, y) = q.Dequeue();
+            foreach (var (nx, ny) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                if (Filled(shape, nx, ny) && seen.Add((nx, ny))) q.Enqueue((nx, ny));
+        }
+        return seen.Count == total;
+    }
+
+    /// <summary>Şablondan türetilmiş gövde (Id aynı kalır: kilit, kademe, sanat dışı her şey şablondan).</summary>
+    public static HullDef Make(HullDef template, string[] shape)
+    {
+        var (t, _, _) = Trim(shape);
+        int w = Width(t);
+        var layout = t.Select(r => r.PadRight(w, '.')).ToArray();
+        float r = Cells(layout) / (float)Math.Max(1, template.Cells);
+        return template with
+        {
+            Layout = layout, Custom = true,
+            Mass = template.Mass * r, Hp = template.Hp * r, MassLimit = template.MassLimit * r, Cargo = template.Cargo * r,
+            ManeuverThrust = template.ManeuverThrust * r, Torque = template.Torque * r, Price = template.Price * r * Premium,
+        };
+    }
+
+    /// <summary>Boş kenar satır/sütunlarını atar; (yeni şekil, kesilen sol sütun, kesilen üst satır).</summary>
+    public static (string[] Shape, int Dx, int Dy) Trim(string[] shape)
+    {
+        int top = Array.FindIndex(shape, r => r.Contains('#'));
+        if (top < 0) return (Array.Empty<string>(), 0, 0);
+        int bottom = Array.FindLastIndex(shape, r => r.Contains('#'));
+        int left = shape.Where(r => r.Contains('#')).Min(r => r.IndexOf('#'));
+        int right = shape.Where(r => r.Contains('#')).Max(r => r.LastIndexOf('#'));
+        var res = new string[bottom - top + 1];
+        for (int y = top; y <= bottom; y++)
+        {
+            var row = shape[y].PadRight(right + 1, '.');
+            res[y - top] = row.Substring(left, right - left + 1);
+        }
+        return (res, left, top);
+    }
+
+    /// <summary>Çizim tuvali: şekil her yandan <see cref="Pad"/> hücre boşlukla çevrilir (parçalar da kaydırılmalı).</summary>
+    public static string[] Padded(string[] shape)
+    {
+        int w = Width(shape) + Pad * 2;
+        var res = new List<string>();
+        for (int i = 0; i < Pad; i++) res.Add(new string('.', w));
+        foreach (var r in shape) res.Add(new string('.', Pad) + r.PadRight(w - Pad * 2, '.') + new string('.', Pad));
+        for (int i = 0; i < Pad; i++) res.Add(new string('.', w));
+        return res.ToArray();
+    }
+
+    /// <summary>Hücreyi aç/kapat (tuvalin içinde). Değişen yeni dizi döner.</summary>
+    public static string[] Set(string[] shape, int x, int y, bool on)
+    {
+        if (y < 0 || y >= shape.Length || x < 0) return shape;
+        var res = (string[])shape.Clone();
+        var row = res[y].PadRight(x + 1, '.').ToCharArray();
+        row[x] = on ? '#' : '.';
+        res[y] = new string(row);
+        return res;
+    }
+
+    /// <summary>
+    /// Tuvaldeki şekli ve parçaları kaydedilebilir hale getirir: boş kenarlar kesilir, parçalar aynı miktar kaydırılır.
+    /// </summary>
+    public static (string[] Shape, List<PartPlacement> Parts) Normalize(string[] canvas, IEnumerable<PartPlacement> parts)
+    {
+        var (t, dx, dy) = Trim(canvas);
+        return (t, parts.Select(p => p with { X = p.X - dx, Y = p.Y - dy }).ToList());
+    }
+
+    /// <summary>Şablonun gerçek gövdesi: geçerli çizilmiş şekil varsa ondan türetilmiş gövde, yoksa katalog gövdesi.</summary>
+    public static HullDef? Resolve(GameCatalog cat, Blueprint bp)
+    {
+        if (!cat.Hulls.TryGetValue(bp.Hull, out var hull)) return null;
+        return bp.Shape is { Length: > 0 } s && Check(hull, s) is null ? Make(hull, s) : hull;
+    }
+
+    /// <summary>Şablon gövdenin şekli (çizime başlangıç).</summary>
+    public static string[] FromTemplate(HullDef t) => t.Layout.Select(r => new string(r.Select(c => c == '.' ? '.' : '#').ToArray()).PadRight(t.Width, '.')).ToArray();
+
+    /// <summary>Karo türü (çizim): komşulara göre 0 iç, 1 kenar, 2 dış köşe. Köşe yönü için açık kenar bitleri (1 üst, 2 sağ, 4 alt, 8 sol).</summary>
+    public static int OpenEdges(string[] shape, int x, int y) =>
+        (Filled(shape, x, y - 1) ? 0 : 1) | (Filled(shape, x + 1, y) ? 0 : 2) | (Filled(shape, x, y + 1) ? 0 : 4) | (Filled(shape, x - 1, y) ? 0 : 8);
+}

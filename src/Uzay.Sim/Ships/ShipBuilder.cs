@@ -15,6 +15,7 @@ public enum BuildIssueCode
     OverMassLimit,
     NoEngine,
     NoBridge,
+    BadShape,
 }
 
 /// <param name="PartIndex">Şablondaki parça sırası; gemi geneli sorunlarda -1.</param>
@@ -33,6 +34,7 @@ public sealed record BuildIssue(BuildIssueCode Code, int PartIndex = -1)
         BuildIssueCode.OverMassLimit => "OVER_MASS",
         BuildIssueCode.NoEngine => "NO_ENGINE",
         BuildIssueCode.NoBridge => "NO_BRIDGE",
+        BuildIssueCode.BadShape => "BAD_SHAPE",
         _ => "UNKNOWN",
     };
 }
@@ -57,6 +59,12 @@ public static class ShipBuilder
         {
             issues.Add(new BuildIssue(BuildIssueCode.UnknownHull));
             return new BuildResult(null, issues);
+        }
+        if (bp.Shape is { Length: > 0 } shape)
+        {
+            // geçersiz şekil de çizilir (editör gösterebilsin) ama tasarım geçerli sayılmaz
+            if (CustomHull.Check(hull, shape) is not null) issues.Add(new BuildIssue(BuildIssueCode.BadShape));
+            if (CustomHull.Cells(shape) > 0) hull = CustomHull.Make(hull, shape);
         }
 
         var placed = new List<PlacedPart>();

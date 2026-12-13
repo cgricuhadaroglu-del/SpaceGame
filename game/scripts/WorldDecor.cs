@@ -190,7 +190,7 @@ public partial class WorldDecor : Node2D
             if (design is null) continue;
             var c = Units.ToPixels(new System.Numerics.Vector2(d.X, d.Y));
             float r = design.Radius * U;
-            if (ShipArt.Hull(design.Hull.Id) is { } art)
+            if (!design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is { } art)
             {
                 var sz = art.Lit.GetSize();
                 float k = r * 2.1f / Mathf.Max(sz.X, sz.Y);

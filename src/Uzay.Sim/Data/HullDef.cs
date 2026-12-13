@@ -22,6 +22,8 @@ public sealed record HullDef
     /// <summary>Yalnız NPC gövdesi (ör. korsan yuvası): atölyede seçilemez.</summary>
     public bool NpcOnly { get; init; }
     public required string[] Layout { get; init; }
+    /// <summary>Oyuncunun çizdiği gövde (Cosmoteer C13): şablon gövdeden türetilir, sprite yerine karo ile çizilir.</summary>
+    public bool Custom { get; init; }
 
     public int Width => Layout.Length == 0 ? 0 : Layout.Max(r => r.Length);
     public int Height => Layout.Length;

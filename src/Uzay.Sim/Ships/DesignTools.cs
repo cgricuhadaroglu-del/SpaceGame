@@ -84,7 +84,7 @@ public static class DesignTools
         settings ??= BuildSettings.Default;
         var parts = bp.Parts.ToList();
         var added = new List<string>();
-        if (!catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return (parts, added);
+        if (CustomHull.Resolve(catalog, bp) is not { } hull) return (parts, added);
 
         bool Has(PartCategory c) => parts.Any(p => catalog.Parts.TryGetValue(p.Part, out var d) && d.Category == c);
         // aday sırası: en iyi puanlı önce; sığmazsa sıradaki (küçük gövdeye büyük reaktör sığmaz)
@@ -128,7 +128,7 @@ public static class DesignTools
     {
         settings ??= BuildSettings.Default;
         var (parts, added) = Complete(bp, catalog, settings, available);
-        if (!catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return (parts, added);
+        if (CustomHull.Resolve(catalog, bp) is not { } hull) return (parts, added);
         bool Ok(PartDef d) => !d.Unique && (available?.Invoke(d.Id) ?? true);
         float Dps(PartDef d) => d.Damage * d.FireRate * Math.Max(1, d.Pellets);
         PartDef? Best(Func<PartDef, bool> f, Func<PartDef, float> score) => catalog.Parts.Values.Where(d => Ok(d) && f(d)).OrderByDescending(score).ThenBy(d => d.Id).FirstOrDefault();

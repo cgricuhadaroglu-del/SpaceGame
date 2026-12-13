@@ -123,7 +123,8 @@ public partial class ShipView : Node2D
 
         // Gövde
         var hullArt = ShipArt.Hull(hull.Id, Ship.Style);
-        if (hullArt is not null)
+        if (hull.Custom) DrawTileHull(this, design, Paint);
+        else if (hullArt is not null)
         {
             DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false, Paint is { } paint ? Colors.White.Lerp(paint, 0.45f) : Colors.White);
         }
@@ -178,6 +179,53 @@ public partial class ShipView : Node2D
         if (!_lod) DrawCrew(design);
         if (ShowDebug) DrawDebug();
         DrawLivery(design);
+    }
+
+    /// <summary>
+    /// Çizilmiş gövde (C13) karo ile: iç karo düz, açık kenarlar turuncu şerit, dış köşeler pahlı.
+    /// Hücre başına bir çokgen; kenar ve köşe türü <see cref="Uzay.Sim.Ships.CustomHull.OpenEdges"/>'den.
+    /// </summary>
+    internal static void DrawTileHull(CanvasItem target, ShipDesign design, Color? paint)
+    {
+        var hull = design.Hull;
+        var shape = hull.Layout;
+        var fill = new Color(0.42f, 0.39f, 0.36f);
+        var plate = new Color(0.36f, 0.33f, 0.31f);
+        var trim = paint is { } pc ? pc : new Color(0.92f, 0.52f, 0.16f);
+        var dark = new Color(0.1f, 0.09f, 0.09f);
+        float ch = U * 0.38f;
+        for (int y = 0; y < hull.Height; y++)
+            for (int x = 0; x < hull.Width; x++)
+            {
+                if (!Uzay.Sim.Ships.CustomHull.Filled(shape, x, y)) continue;
+                int open = Uzay.Sim.Ships.CustomHull.OpenEdges(shape, x, y);
+                var r = CellRect(design, x, y, 1, 1);
+                var p0 = r.Position; var p1 = r.Position + new Vector2(r.Size.X, 0); var p2 = r.End; var p3 = r.Position + new Vector2(0, r.Size.Y);
+                var pts = new System.Collections.Generic.List<Vector2>();
+                // köşe sırası: sol üst (üst+sol açık), sağ üst (üst+sağ), sağ alt (alt+sağ), sol alt (alt+sol)
+                void Corner(Vector2 c, Vector2 a, Vector2 b, bool cut) { if (cut) { pts.Add(c + (a - c).Normalized() * ch); pts.Add(c + (b - c).Normalized() * ch); } else pts.Add(c); }
+                Corner(p0, p3, p1, (open & 9) == 9);
+                Corner(p1, p0, p2, (open & 3) == 3);
+                Corner(p2, p1, p3, (open & 6) == 6);
+                Corner(p3, p2, p0, (open & 12) == 12);
+                var poly = pts.ToArray();
+                target.DrawColoredPolygon(poly, ((x + y) & 1) == 0 ? fill : plate);
+                // açık kenarlar: koyu dış çizgi + iç turuncu şerit
+                for (int k = 0; k < poly.Length; k++)
+                {
+                    var a = poly[k]; var b = poly[(k + 1) % poly.Length];
+                    var mid = (a + b) / 2f;
+                    bool edge = (open & 1) != 0 && Mathf.IsEqualApprox(mid.Y, p0.Y) || (open & 4) != 0 && Mathf.IsEqualApprox(mid.Y, p2.Y)
+                        || (open & 8) != 0 && Mathf.IsEqualApprox(mid.X, p0.X) || (open & 2) != 0 && Mathf.IsEqualApprox(mid.X, p2.X)
+                        || !Mathf.IsEqualApprox(a.X, b.X) && !Mathf.IsEqualApprox(a.Y, b.Y); // pah
+                    if (!edge) continue;
+                    target.DrawLine(a, b, dark, 3f, true);
+                    var inward = (r.GetCenter() - mid).Normalized() * 2.5f;
+                    target.DrawLine(a + inward, b + inward, trim, 2f, true);
+                }
+                // iç perçin
+                if (open == 0) target.DrawCircle(r.GetCenter(), 1.2f, new Color(0.3f, 0.28f, 0.26f));
+            }
     }
 
     /// <summary>Koridor ve yaşam odası kendi çizimiyle (C11): koridor açık zemin şeridi, oda ranzalı kutu.</summary>
@@ -411,7 +459,7 @@ public partial class EmitView : Node2D
         if (ship is null) return;
         var design = ship.Design;
 
-        var hullArt = ShipArt.Hull(design.Hull.Id, ship.Style);
+        var hullArt = design.Hull.Custom ? null : ShipArt.Hull(design.Hull.Id, ship.Style);
         if (hullArt?.Emit is { } he)
             DrawTextureRect(he, ShipView.HullRect(design).Grow(ShipArt.PadPx), false);
 
