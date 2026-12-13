@@ -57,6 +57,15 @@ public partial class EditorScreen : Node2D
     private HullDef? _origHull;
     private Label _careerLabel = null!;
 
+    // 8. tur kolaylıkları (görev 155-161)
+    private readonly EditHistory<(HullDef Hull, List<PartPlacement> Parts)> _history = new();
+    private bool _mirror;
+    private bool _grid = true;
+    private Button _undoBtn = null!, _redoBtn = null!, _flyBtn = null!;
+    private CheckButton _mirrorBtn = null!, _gridBtn = null!;
+    private PanelContainer? _guide;
+    private const string GuideSeenFile = "user://editor_guide_seen";
+
     private bool _demo;
     private double _demoTime;
     private NVec? _demoMouse;
@@ -90,6 +99,82 @@ public partial class EditorScreen : Node2D
         Session.EditBlueprint = null;
         if (start is not null) LoadBlueprint(start);
         else NewDesign(PlayerHulls.First());
+        _history.Clear();
+        UpdateUndoButtons();
+        if (!_demo && !FileAccess.FileExists(GuideSeenFile)) ShowGuide(true);
+    }
+
+    // ------------------------------------------------------------------ geri al / yinele (görev 155)
+
+    private (HullDef, List<PartPlacement>) Snapshot() => (_hull, _parts.ToList());
+
+    /// <summary>Değişiklikten hemen önce çağrılır.</summary>
+    private void Remember()
+    {
+        if (_hull is null) return;
+        _history.Push(Snapshot());
+        UpdateUndoButtons();
+    }
+
+    private void Restore((HullDef Hull, List<PartPlacement> Parts) st)
+    {
+        _moving = null;
+        _ghost = null;
+        _partList.DeselectAll();
+        _hull = st.Hull;
+        _parts.Clear();
+        _parts.AddRange(st.Parts);
+        SelectHullInPicker();
+        Rebuild();
+        UpdateUndoButtons();
+    }
+
+    private void Undo()
+    {
+        if (_moving is not null) CancelGhost();
+        if (!_history.CanUndo) { _status.Text = Tr("EDITOR_NOTHING_UNDO"); return; }
+        Restore(_history.Undo(Snapshot()));
+    }
+
+    private void Redo()
+    {
+        if (!_history.CanRedo) return;
+        Restore(_history.Redo(Snapshot()));
+    }
+
+    private void UpdateUndoButtons()
+    {
+        if (_undoBtn is null) return;
+        _undoBtn.Disabled = !_history.CanUndo;
+        _redoBtn.Disabled = !_history.CanRedo;
+    }
+
+    // ------------------------------------------------------------------ eksikleri tamamla (görev 161)
+
+    private void CompleteMissing()
+    {
+        CancelGhost();
+        var (parts, added) = DesignTools.Complete(CurrentBlueprint(), _data.Catalog, _data.Build,
+            id => Available(id) > 0);
+        if (added.Count == 0) { _status.Text = Tr("EDITOR_COMPLETE_NONE"); return; }
+        Remember();
+        _parts.Clear();
+        _parts.AddRange(parts);
+        Rebuild();
+        _status.Text = string.Format(Tr("EDITOR_COMPLETED"),
+            string.Join(", ", added.Select(id => Tr("PART_" + id.ToUpperInvariant()))));
+    }
+
+    // ------------------------------------------------------------------ rehber (görev 160)
+
+    private void ShowGuide(bool show)
+    {
+        if (_guide is not null) _guide.Visible = show;
+        if (!show)
+        {
+            using var f = FileAccess.Open(GuideSeenFile, FileAccess.ModeFlags.Write);
+            f?.StoreString("1");
+        }
     }
 
     // ------------------------------------------------------------------ kariyer envanteri
@@ -133,6 +218,7 @@ public partial class EditorScreen : Node2D
 
     private void NewDesign(HullDef hull)
     {
+        Remember();
         _hull = hull;
         _parts.Clear();
         _name = Tr("EDITOR_NEW_NAME");
@@ -145,6 +231,7 @@ public partial class EditorScreen : Node2D
     private void LoadBlueprint(Blueprint bp)
     {
         if (!_data.Catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return;
+        Remember();
         _hull = hull;
         _parts.Clear();
         _parts.AddRange(bp.Parts);
@@ -201,6 +288,7 @@ public partial class EditorScreen : Node2D
     internal SnapResult Snap => _snap;
     internal BuildIssueCode? GhostIssue => _ghostIssue;
     internal int Hover => _hover;
+    internal bool MirrorOn => _mirror;
     internal PartDef? Def(string id) => _data.Catalog.Parts.TryGetValue(id, out var d) ? d : null;
 
     private List<PlacedPart> PlacedForSnap()
@@ -242,6 +330,7 @@ public partial class EditorScreen : Node2D
         if (_ghost is not null)
         {
             bool magnet = !Input.IsKeyPressed(Key.Alt);
+            if (_grid && magnet) cell = new NVec(Mathf.Round(cell.X * 2f) / 2f, Mathf.Round(cell.Y * 2f) / 2f);
             var placed = PlacedForSnap();
             _snap = magnet
                 ? PlacementSnapper.Snap(_hull, placed, _ghost, _ghostRot, cell, _data.Build)
@@ -272,8 +361,18 @@ public partial class EditorScreen : Node2D
         }
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
+            if (_nameEdit.HasFocus()) return;
+            if (k.CtrlPressed)
+            {
+                if (k.Keycode == Key.Z && !k.ShiftPressed) Undo();
+                else if (k.Keycode == Key.Y || (k.Keycode == Key.Z && k.ShiftPressed)) Redo();
+                return;
+            }
             switch (k.Keycode)
             {
+                case Key.M: _mirrorBtn.ButtonPressed = !_mirrorBtn.ButtonPressed; break;
+                case Key.G: _gridBtn.ButtonPressed = !_gridBtn.ButtonPressed; break;
+                case Key.F1: ShowGuide(!(_guide?.Visible ?? false)); break;
                 case Key.Q: RotateGhost(-90); break;
                 case Key.E: RotateGhost(90); break;
                 case Key.Escape: CancelGhost(); break;
@@ -288,7 +387,15 @@ public partial class EditorScreen : Node2D
         if (_ghost is not null)
         {
             if (_ghostIssue is not null) return; // kırmızıyken konmaz (karar 456)
-            _parts.Add(new PartPlacement(_ghost.Id, Round(_snap.Center.X), Round(_snap.Center.Y), _ghostRot));
+            if (_moving is null) Remember(); // taşımada kayıt parça alınırken yapıldı
+            var placed = new PartPlacement(_ghost.Id, Round(_snap.Center.X), Round(_snap.Center.Y), _ghostRot);
+            _parts.Add(placed);
+            if (_mirror && _moving is null && !DesignTools.OnAxis(placed, _hull) && Available(_ghost.Id) > 0)
+            {
+                var m = DesignTools.Mirror(placed, _hull);
+                if (ShipBuilder.CheckPlacement(_hull, PlacedForSnap(), _ghost, new NVec(m.X, m.Y), m.Rot, _data.Build) is null)
+                    _parts.Add(m);
+            }
             if (_moving is not null)
             {
                 _moving = null;
@@ -307,6 +414,7 @@ public partial class EditorScreen : Node2D
         if (i >= 0)
         {
             // parçayı al ve taşı
+            Remember();
             _moving = _parts[i];
             _ghost = Def(_moving.Part);
             _ghostRot = _moving.Rot;
@@ -326,7 +434,16 @@ public partial class EditorScreen : Node2D
 
     private void RemoveAt(int i)
     {
+        Remember();
+        var removed = _parts[i];
         _parts.RemoveAt(i);
+        if (_mirror && !DesignTools.OnAxis(removed, _hull))
+        {
+            // aynadaki eşini de kaldır
+            var m = DesignTools.Mirror(removed, _hull);
+            int j = _parts.FindIndex(p => p.Part == m.Part && Mathf.Abs(p.X - m.X) < 0.05f && Mathf.Abs(p.Y - m.Y) < 0.05f && p.Rot == m.Rot);
+            if (j >= 0) _parts.RemoveAt(j);
+        }
         _hover = -1;
         Rebuild();
     }
@@ -509,18 +626,38 @@ public partial class EditorScreen : Node2D
         _hullPicker.ItemSelected += idx =>
         {
             var h = PlayerHulls.ElementAt((int)idx);
-            if (h != _hull) { _hull = h; Rebuild(); }
+            if (h != _hull) { Remember(); _hull = h; Rebuild(); }
         };
         hullRow.AddChild(_hullPicker);
         rbox.AddChild(hullRow);
 
         var loadRow = new HBoxContainer();
-        loadRow.AddChild(new Label { Text = Tr("EDITOR_LOAD") });
-        _loadPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        loadRow.AddChild(new Label { Text = Tr("EDITOR_TEMPLATE") });
+        _loadPicker = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = Tr("EDITOR_TEMPLATE_TIP") };
         _loadPicker.ItemSelected += idx => { if (idx > 0) LoadBlueprint(_data.Blueprints[(int)idx - 1]); };
         loadRow.AddChild(_loadPicker);
         rbox.AddChild(loadRow);
         FillLoadPicker();
+
+        // araç satırı: geri al / yinele / ayna / ızgara
+        var tools = new HBoxContainer();
+        _undoBtn = Button("↶ " + Tr("EDITOR_UNDO"), Undo, Tr("EDITOR_UNDO_TIP"));
+        _redoBtn = Button("↷ " + Tr("EDITOR_REDO"), Redo, Tr("EDITOR_REDO_TIP"));
+        tools.AddChild(_undoBtn);
+        tools.AddChild(_redoBtn);
+        rbox.AddChild(tools);
+        var toggles = new HBoxContainer();
+        _mirrorBtn = new CheckButton { Text = Tr("EDITOR_MIRROR"), TooltipText = Tr("EDITOR_MIRROR_TIP"), ButtonPressed = _mirror, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _mirrorBtn.Toggled += on => { _mirror = on; _overlay.QueueRedraw(); };
+        _gridBtn = new CheckButton { Text = Tr("EDITOR_GRID"), TooltipText = Tr("EDITOR_GRID_TIP"), ButtonPressed = _grid, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _gridBtn.Toggled += on => _grid = on;
+        toggles.AddChild(_mirrorBtn);
+        toggles.AddChild(_gridBtn);
+        rbox.AddChild(toggles);
+        var helpers = new HBoxContainer();
+        helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
+        helpers.AddChild(Button("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP")));
+        rbox.AddChild(helpers);
 
         rbox.AddChild(new HSeparator());
         rbox.AddChild(new Label { Text = Tr("STAT_MASS") });
@@ -530,19 +667,20 @@ public partial class EditorScreen : Node2D
         _statsLabel = new Label();
         rbox.AddChild(_statsLabel);
         rbox.AddChild(new HSeparator());
-        _issues = new RichTextLabel { BbcodeEnabled = true, FitContent = true, CustomMinimumSize = new Vector2(0, 90) };
+        _issues = new RichTextLabel { BbcodeEnabled = true, FitContent = true, CustomMinimumSize = new Vector2(0, 90), ScrollActive = false };
         rbox.AddChild(_issues);
 
         var buttons = new HBoxContainer();
-        buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull)));
-        buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save));
-        buttons.AddChild(Button(Tr(_career ? "EDITOR_APPLY" : "EDITOR_FLY"), FlyTest));
+        buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull), Tr("EDITOR_NEW_TIP")));
+        buttons.AddChild(Button(Tr("EDITOR_SAVE"), Save, Tr("EDITOR_SAVE_TIP")));
+        _flyBtn = Button(Tr(_career ? "EDITOR_APPLY" : "EDITOR_FLY"), FlyTest, Tr("EDITOR_FLY_TIP"));
+        buttons.AddChild(_flyBtn);
         rbox.AddChild(buttons);
         var share = new HBoxContainer();
-        share.AddChild(Button(Tr("EDITOR_EXPORT"), () => _ = Export()));
-        share.AddChild(Button(Tr("EDITOR_IMPORT"), OpenImport));
+        share.AddChild(Button(Tr("EDITOR_EXPORT"), () => _ = Export(), Tr("EDITOR_EXPORT_TIP")));
+        share.AddChild(Button(Tr("EDITOR_IMPORT"), OpenImport, Tr("EDITOR_IMPORT_TIP")));
         rbox.AddChild(share);
-        rbox.AddChild(Button(Tr("EDITOR_BACK"), Back));
+        rbox.AddChild(Button(Tr("EDITOR_BACK"), Back, Tr("EDITOR_BACK_TIP")));
         _careerLabel = new Label();
         rbox.AddChild(_careerLabel);
         _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f) };
@@ -559,6 +697,24 @@ public partial class EditorScreen : Node2D
         _hint.AddThemeConstantOverride("outline_size", 6);
         _hint.AddThemeFontSizeOverride("font_size", 18);
         ui.AddChild(_hint);
+
+        BuildGuide(ui);
+    }
+
+    /// <summary>Yeni oyuncu rehberi (görev 160): ilk açılışta kendiliğinden, sonra F1 / Rehber.</summary>
+    private void BuildGuide(CanvasLayer ui)
+    {
+        _guide = Panel(ui, new Vector2(0, 0), new Vector2(560, 0));
+        _guide.AnchorLeft = 0.5f; _guide.AnchorRight = 0.5f; _guide.AnchorTop = 0.5f; _guide.AnchorBottom = 0.5f;
+        _guide.OffsetLeft = -290; _guide.OffsetRight = 290; _guide.OffsetTop = -230; _guide.OffsetBottom = 230;
+        var box = new VBoxContainer();
+        box.AddThemeConstantOverride("separation", 10);
+        _guide.AddChild(box);
+        box.AddChild(Title(Tr("EDITOR_GUIDE_TITLE")));
+        for (int i = 1; i <= 6; i++)
+            box.AddChild(new Label { Text = Tr("EDITOR_GUIDE_" + i), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(530, 0) });
+        box.AddChild(Button(Tr("EDITOR_GUIDE_CLOSE"), () => ShowGuide(false)));
+        _guide.Visible = false;
     }
 
     private static PanelContainer Panel(CanvasLayer ui, Vector2 pos, Vector2 size, bool anchorRight = false, bool anchorBottom = false)
@@ -601,9 +757,9 @@ public partial class EditorScreen : Node2D
         return b;
     }
 
-    private static Button Button(string text, System.Action onPress)
+    private static Button Button(string text, System.Action onPress, string tip = "")
     {
-        var b = new Button { Text = text, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var b = new Button { Text = text, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = tip };
         b.Pressed += onPress;
         return b;
     }
@@ -640,7 +796,21 @@ public partial class EditorScreen : Node2D
 
     private string PartTooltip(PartDef p)
     {
-        var lines = new List<string> { $"{Tr("STAT_MASS")}: {p.Mass:0.#}" };
+        var lines = new List<string> { Tr("PART_" + p.Id.ToUpperInvariant()), Tr("PART_DESC_" + p.Category.ToString().ToUpperInvariant()) };
+        // sabit / taret ayrımı (kullanıcı 13.12: önemli)
+        if (p.Category == PartCategory.Weapon) lines.Add(Tr("PART_FIXED"));
+        if (p.Category == PartCategory.Turret) lines.Add(string.Format(Tr("PART_TURRET_INFO"), Mathf.RadToDeg(p.TurnRate).ToString("0")));
+        if (p.IsGun && !p.HasTag("pd")) lines.Add(Tr("PART_SIZE_" + p.WeaponSize));
+        if (p.HasTag("pd")) lines.Add(Tr("PART_TIP_PD"));
+        if (p.HasTag("ion")) lines.Add(Tr("PART_TIP_ION"));
+        if (p.Homing > 0) lines.Add(Tr("PART_TIP_HOMING"));
+        if (p.Magazine > 0) lines.Add(string.Format(Tr("PART_TIP_MAG"), p.Magazine));
+        if (p.RepairRate > 0) lines.Add(string.Format(Tr("PART_TIP_REPAIR"), p.RepairRate.ToString("0.#")));
+        if (p.Drones > 0) lines.Add(string.Format(Tr("PART_TIP_DRONES"), p.Drones));
+        if (p.MineRate > 0) lines.Add(string.Format(Tr("PART_TIP_MINE"), p.MineRate.ToString("0.#")));
+        lines.Add("");
+        lines.Add(string.Format(Tr("PART_TIP_SIZE"), p.Width, p.Height));
+        lines.Add($"{Tr("STAT_MASS")}: {p.Mass:0.#}");
         if (p.PowerOutput > 0) lines.Add($"{Tr("STAT_POWER")}: +{p.PowerOutput:0.#}");
         if (p.PowerDraw > 0) lines.Add($"{Tr("STAT_POWER")}: -{p.PowerDraw:0.#}");
         if (p.Thrust > 0) lines.Add($"{Tr("EDITOR_THRUST")}: {p.Thrust:0}");
@@ -655,8 +825,13 @@ public partial class EditorScreen : Node2D
     {
         _loadPicker.Clear();
         _loadPicker.AddItem("—");
+        // hazır şablonlar rol etiketiyle (görev 157)
         foreach (var bp in _data.Blueprints)
-            _loadPicker.AddItem(string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey));
+        {
+            var d = ShipBuilder.Build(bp, _data.Catalog, _data.Build).Design;
+            string role = d is null ? "" : $"[{Tr("DESIGN_ROLE_" + DesignTools.Role(d))}] ";
+            _loadPicker.AddItem(role + (string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey)));
+        }
     }
 
     private void SelectHullInPicker()
@@ -691,8 +866,19 @@ public partial class EditorScreen : Node2D
         if (_build.IsValid)
             _issues.Text = $"[color=#2f7a2f]● {Tr("BUILD_VALID")}[/color]";
         else
+        {
+            // her sorun + nasıl düzeltilir (görev 158); aynı tür sorunun ipucu bir kez
+            var seen = new HashSet<BuildIssueCode>();
             _issues.Text = string.Join("\n", _build.Issues.Select(i =>
-                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + Tr("PART_" + _parts[i.PartIndex].Part.ToUpperInvariant()) : "")}[/color]"));
+                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + Tr("PART_" + _parts[i.PartIndex].Part.ToUpperInvariant()) : "")}[/color]" +
+                (seen.Add(i.Code) ? $"\n   [color=#6a5640][i]→ {Tr(DesignTools.FixKey(i))}[/i][/color]" : "")));
+        }
+        if (_flyBtn is not null)
+        {
+            bool blocked = _career && (!_build.IsValid || Shortages().Count > 0);
+            _flyBtn.TooltipText = blocked ? Tr("EDITOR_FLY_BLOCKED") : Tr("EDITOR_FLY_TIP");
+            _flyBtn.Modulate = blocked ? new Color(1, 1, 1, 0.6f) : Colors.White;
+        }
         foreach (var id in Shortages())
             _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {Tr("PART_" + id.ToUpperInvariant())} ×{-Available(id)}[/color]";
 
@@ -745,6 +931,14 @@ public partial class EditorOverlay : Node2D
                     DrawRect(new Rect2(tl, new Vector2(U, U)), gridCol, false, 0.5f);
                 }
 
+        // Ayna ekseni (görev 156)
+        if (Editor.MirrorOn)
+        {
+            var a = Editor.CellToWorld(new NVec(0, hull.Height / 2f));
+            var b = Editor.CellToWorld(new NVec(hull.Width, hull.Height / 2f));
+            DrawDashedLine(a, b, new Color(0.3f, 0.75f, 1f, 0.8f), 1f, 4f);
+        }
+
         // Sorunlu ve üzerine gelinen parçalar
         for (int i = 0; i < Editor.Placements.Count; i++)
         {
@@ -778,6 +972,12 @@ public partial class EditorOverlay : Node2D
         }
         else DrawRect(grect, tint);
         DrawRect(grect, ok ? new Color(0.3f, 1f, 0.3f) : new Color(1f, 0.25f, 0.25f), false, 1.2f);
+        if (Editor.MirrorOn)
+        {
+            var m = DesignTools.Mirror(new PartPlacement(g.Id, snap.Center.X, snap.Center.Y, Editor.GhostRot), hull);
+            if (!DesignTools.OnAxis(m, hull))
+                DrawRect(WorldRect(g, m.Rot, new NVec(m.X, m.Y)), new Color(0.4f, 0.8f, 1f, 0.9f), false, 1f);
+        }
 
         // Soket parıltısı (karar 247)
         if (snap.Socket is NVec s)

@@ -1220,3 +1220,80 @@ PART_ION_CANNON,Ion cannon,İyon topu
 PART_TORPEDO_LAUNCHER,Torpedo launcher,Torpido kovanı
 PART_REPAIR_BEAM,Repair beam,Onarım ışını
 PART_HANGAR,Drone hangar,Dron hangarı
+CAT_HANGAR,Hangars,Hangarlar
+CAT_UTILITY,Utility,Yardımcı
+BUILD_UNKNOWN_HULL_FIX,Pick a hull from the list on the right.,Sağdaki listeden bir gövde seç.
+BUILD_UNKNOWN_PART_FIX,This part is not in the game anymore; remove it (right click).,Bu parça artık oyunda yok; sağ tıkla kaldır.
+BUILD_INVALID_ROTATION_FIX,Pick the part up and rotate it with Q/E.,"Parçayı al, Q/E ile döndür."
+BUILD_OUTSIDE_HULL_FIX,Move the part onto the hull (at least 60% must sit on it).,Parçayı gövdenin üstüne taşı (en az %60'ı oturmalı).
+BUILD_OVERLAP_FIX,Move one of the parts; the magnet snaps them edge to edge.,Parçalardan birini kaydır; mıknatıs kenar kenara yapıştırır.
+BUILD_ENGINE_FACING_FIX,Engines only push forward: rotate it back to 0° (Q/E).,Motor yalnız ileri iter: Q/E ile 0°'ye çevir.
+BUILD_POWER_DEFICIT_FIX,Add a reactor or remove a power-hungry part (try 'Fill in missing').,Reaktör ekle ya da çok enerji çeken bir parçayı çıkar ('Eksikleri tamamla' deneyebilirsin).
+BUILD_OVER_MASS_FIX,"Remove heavy parts (armor, big weapons) or pick a bigger hull.","Ağır parçaları (zırh, büyük silah) çıkar ya da daha büyük gövde seç."
+BUILD_NO_ENGINE_FIX,Every ship needs an engine at the back. Use 'Fill in missing'.,Her geminin arkada bir motoru olmalı. 'Eksikleri tamamla'ya bas.
+BUILD_NO_BRIDGE_FIX,Every ship needs a bridge. Use 'Fill in missing'.,Her geminin bir köprüsü olmalı. 'Eksikleri tamamla'ya bas.
+BUILD_UNKNOWN_FIX,Try undo (Ctrl+Z).,Geri almayı dene (Ctrl+Z).
+EDITOR_UNDO,Undo,Geri al
+EDITOR_REDO,Redo,Yinele
+EDITOR_UNDO_TIP,Undo the last change (Ctrl+Z),Son değişikliği geri al (Ctrl+Z)
+EDITOR_REDO_TIP,Redo what you undid (Ctrl+Y),Geri alınanı yinele (Ctrl+Y)
+EDITOR_NOTHING_UNDO,Nothing to undo,Geri alınacak bir şey yok
+EDITOR_MIRROR,Mirror,Ayna
+EDITOR_MIRROR_TIP,Symmetric placement: every part is also placed on the other side (M),Simetrik yerleşim: her parça karşı tarafa da konur (M)
+EDITOR_GRID,Grid,Izgara
+EDITOR_GRID_TIP,Snap to half cells so parts line up neatly (G),Parçalar düzgün hizalansın diye yarım hücreye yapıştır (G)
+EDITOR_COMPLETE,Fill in missing,Eksikleri tamamla
+EDITOR_COMPLETE_TIP,"Adds a bridge, an engine and reactors if needed, where they fit","Gerekirse köprü, motor ve reaktörü sığdığı yere ekler"
+EDITOR_COMPLETED,Added: {0},Eklendi: {0}
+EDITOR_COMPLETE_NONE,"Nothing is missing, or there is no room",Eksik yok ya da yer kalmadı
+EDITOR_GUIDE,Guide,Rehber
+EDITOR_GUIDE_TIP,Step-by-step help for your first ship (F1),İlk gemin için adım adım yardım (F1)
+EDITOR_GUIDE_TITLE,Building a ship,Gemi yapımı
+EDITOR_GUIDE_1,"1. Pick a hull on the right, or start from a ready template.",1. Sağdan bir gövde seç ya da hazır bir şablonla başla.
+EDITOR_GUIDE_2,"2. Click a part on the left, then click on the hull to place it. Q/E rotates. Green means OK, red means it cannot go there.","2. Soldan bir parçaya tıkla, sonra gövdeye tıklayıp koy. Q/E döndürür. Yeşil uygun, kırmızı konamaz demek."
+EDITOR_GUIDE_3,"3. Every ship needs a bridge, an engine at the back and enough reactor power. 'Fill in missing' adds them for you.","3. Her geminin köprüsü, arkada motoru ve yeterli reaktör enerjisi olmalı. 'Eksikleri tamamla' bunları senin için ekler."
+EDITOR_GUIDE_4,4. Fixed weapons fire where the ship points (±12°). Turrets turn on their own. Hover a part to read what it does.,4. Sabit silahlar geminin baktığı yöne ateş eder (±12°). Taretler kendi döner. Parçanın ne yaptığını görmek için üstüne gel.
+EDITOR_GUIDE_5,5. Watch the mass and power bars and the list on the right. Each red item says how to fix it.,5. Sağdaki kütle ve enerji çubuklarına ve listeye bak. Her kırmızı madde nasıl düzeltileceğini söyler.
+EDITOR_GUIDE_6,"6. Mistake? Ctrl+Z undoes. Mirror places symmetric parts. When the list is green, press Fly (F5).",6. Hata mı? Ctrl+Z geri alır. Ayna simetrik koyar. Liste yeşil olunca Uç'a (F5) bas.
+EDITOR_GUIDE_CLOSE,Got it,Anladım
+EDITOR_TEMPLATE,Template,Şablon
+EDITOR_TEMPLATE_TIP,Start from a ready design; templates are grouped by role,Hazır bir tasarımla başla; şablonlar role göre gruplu
+DESIGN_ROLE_SUPPORT,Support,Destek
+DESIGN_ROLE_MINING,Mining,Madenci
+DESIGN_ROLE_CARGO,Cargo,Kargo
+DESIGN_ROLE_COMBAT,Combat,Savaş
+DESIGN_ROLE_SCOUT,Scout,Keşif
+DESIGN_ROLE_GENERAL,General,Genel
+EDITOR_NEW_TIP,Remove all parts and start over (undo works),"Tüm parçaları kaldır, baştan başla (geri alınabilir)"
+EDITOR_SAVE_TIP,Save this design to your library,Bu tasarımı kitaplığına kaydet
+EDITOR_FLY_TIP,Leave the workshop and fly this ship (F5),Atölyeden çık ve bu gemiyle uç (F5)
+EDITOR_FLY_BLOCKED,Fix the red items in the list first,Önce listedeki kırmızı maddeleri düzelt
+EDITOR_EXPORT_TIP,Write a shareable file and a ship card image,Paylaşılabilir dosya ve gemi kartı resmi yaz
+EDITOR_IMPORT_TIP,Load a design file someone shared,Birinin paylaştığı tasarım dosyasını yükle
+EDITOR_BACK_TIP,"Return to the game, keeping your old ship",Eski gemini koruyarak oyuna dön
+PART_FIXED,Fixed weapon: fires where the ship points (±12°). Turn the ship to aim.,Sabit silah: geminin baktığı yöne ateş eder (±12°). Nişan için gemiyi çevir.
+PART_TURRET_INFO,Turret: turns on its own and fires in any direction. Turn speed {0}°/s.,"Taret: kendi döner, her yöne ateş eder. Dönüş hızı {0}°/sn."
+PART_SIZE_0,"Light weapon: good against small, fast ships","Hafif silah: küçük, hızlı gemilere karşı iyi"
+PART_SIZE_1,Medium weapon,Orta silah
+PART_SIZE_2,"Heavy weapon: strong against big ships, often misses small fast ones","Ağır silah: büyük gemilere karşı güçlü, küçük hızlılara çok ıskalar"
+PART_TIP_PD,Point defense: shoots down incoming missiles and torpedoes,Nokta savunma: gelen füze ve torpidoları vurur
+PART_TIP_ION,Ion: drains shields and slows engines,"İyon: kalkanı boşaltır, motoru yavaşlatır"
+PART_TIP_HOMING,Homing,Güdümlü
+PART_TIP_MAG,Magazine: {0} shots,Şarjör: {0} atış
+PART_TIP_REPAIR,Repairs the most damaged ally nearby: {0} hp/s,Yakındaki en hasarlı dostu onarır: {0} can/sn
+PART_TIP_DRONES,"Carries {0} fighter drones, launched when enemies come near","{0} avcı dronu taşır, düşman yaklaşınca fırlatır"
+PART_TIP_MINE,Mining: {0}/s,Kazı: {0}/sn
+PART_TIP_SCAN,Scans planets and anomalies,Gezegen ve anomali tarar
+PART_TIP_SIZE,Size {0}×{1} cells,Boyut {0}×{1} hücre
+PART_DESC_REACTOR,Makes power for every other part.,Diğer tüm parçalar için enerji üretir.
+PART_DESC_ENGINE,"Pushes the ship forward. Place at the back, facing back.","Gemiyi ileri iter. Arkaya, geriye bakacak şekilde koy."
+PART_DESC_WEAPON,Fixed gun.,Sabit silah.
+PART_DESC_TURRET,Rotating gun.,Döner silah.
+PART_DESC_SHIELD,Absorbs damage first and recharges.,"Hasarı önce o emer, sonra dolar."
+PART_DESC_ARMOR,Extra hit points and toughness.,Ek can ve dayanıklılık.
+PART_DESC_CARGO,Room for ore and goods.,Maden ve mal için yer.
+PART_DESC_MININGLASER,Mines asteroids.,Asteroit kazar.
+PART_DESC_BRIDGE,The command center. Every ship needs one.,Komuta merkezi. Her gemide bir tane olmalı.
+PART_DESC_SCANNER,Scans planets and anomalies.,Gezegen ve anomali tarar.
+PART_DESC_HANGAR,Launches fighter drones.,Avcı dronu fırlatır.
+PART_DESC_UTILITY,Support equipment.,Destek donanımı.
