@@ -636,6 +636,132 @@ def part_void_lance(st):
     damage(d, 67, [(4, 6, 28, 20)], holes=0)
     return d
 
+
+# ---------------------------------------------------------------- 8. tur parçaları (görev 137-143)
+def part_turret_light(st):
+    """Hafif taret 1×1: küçük döner kafa, tek ince namlu."""
+    d = Doc(C, C)
+    base = plate_d(2, 2, C - 4, C - 4, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.2))
+    d.add(circ(14, 16, 9, P['metal_d'], sw=1.6))
+    d.add(rect(16, 14, 14, 4, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1, sw=1.5))
+    d.add(circ(14, 16, 6.5, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=1.8))
+    d.add(circ(12, 16, 1.5, INK, sw=0))
+    d.emit.append(circ(12, 16, 1.3, '#ffe08a', sw=0))
+    damage(d, 83, [(4, 4, C - 8, C - 8)], holes=0)
+    return d
+
+def part_turret_heavy(st):
+    """Ağır taret 3×3: geniş sekizgen taban, büyük kafa, ikiz kalın namlu."""
+    W = 3 * C
+    d = Doc(W, W)
+    c = W / 2
+    base = plate_d(4, 4, W - 8, W - 8, st, 22)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=3))
+    rivets(d, [(12, 12), (W - 12, 12), (12, W - 12), (W - 12, W - 12), (c, 9), (c, W - 9)], r=1.8)
+    d.add(circ(c, c, 34, P['metal_d'], sw=2.6))
+    for a in range(0, 360, 20):
+        r0, r1 = 30, 34
+        d.add(line(c + math.cos(math.radians(a)) * r0, c + math.sin(math.radians(a)) * r0,
+                   c + math.cos(math.radians(a)) * r1, c + math.sin(math.radians(a)) * r1, INK, 1.4, .8))
+    for y in (c - 11, c + 11):
+        d.add(rect(c + 8, y - 6, 44, 12, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2, sw=2.4))
+        d.add(rect(c + 30, y - 7, 5, 14, P['metal_d'], sw=1.4))
+        d.add(rect(W - 10, y - 8, 8, 16, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=2, sw=2))
+    if st.rounded:
+        d.add(circ(c, c, 25, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=3))
+    else:
+        d.add(poly([(c - 22, c - 16), (c, c - 26), (c + 18, c - 18), (c + 22, c), (c + 18, c + 18), (c, c + 26), (c - 22, c + 16), (c - 26, c)],
+                   d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=3))
+    d.add(rect(c - 14, c - 6, 20, 12, st.p1, rx=3, sw=1.8))
+    d.add(circ(c - 8, c, 3, INK, sw=0))
+    d.emit.append(circ(c - 8, c, 2.6, '#ffe08a', sw=0)); d.emit.append(circ(c - 8, c, 8, d.glow('#ffb347', .6), sw=0))
+    damage(d, 87, [(10, 10, W - 20, W - 20)], holes=2)
+    return d
+
+def part_point_defense(st):
+    """Nokta savunma 1×1: radar kulakçığı + kısa çok namlulu döner kafa."""
+    d = Doc(C, C)
+    base = plate_d(2, 2, C - 4, C - 4, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.2))
+    d.add(circ(16, 16, 8.5, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=1.8))
+    for y in (13, 16, 19):
+        d.add(rect(20, y - 1.2, 9, 2.4, P['metal_d'], sw=0.9))
+    d.add(circ(14, 16, 4, '#e0c060', sw=1.4))
+    d.add(path('M5,8 A6,6 0 0 1 11,4', 'none', sw=1.6))
+    d.emit.append(circ(14, 16, 2.4, '#fff2b0', sw=0)); d.emit.append(circ(14, 16, 7, d.glow('#ffd060', .5), sw=0))
+    damage(d, 89, [(4, 4, C - 8, C - 8)], holes=0)
+    return d
+
+def part_ion_cannon(st):
+    """İyon topu 2×1: mavi bobinli namlu, uçta camgöbeği parıltı."""
+    d = Doc(2 * C, C)
+    base = plate_d(2, 5, 26, 22, st, 7)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(circ(14, 16, 7, d.cel('#3a78b8', '#6aa8e8', '#24507e'), sw=1.8))
+    d.add(rect(22, 10, 30, 12, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=4 if st.rounded else 1, sw=2.2))
+    for x in range(26, 50, 5):
+        d.add(rect(x, 9, 3, 14, '#3a78b8', sw=1))
+        d.emit.append(rect(x + .5, 11, 2, 10, '#9ad8ff', sw=0, extra='opacity="0.6"'))
+    d.add(poly([(52, 9), (61, 12), (61, 20), (52, 23)], d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2))
+    d.emit.append(circ(58, 16, 3, '#e0f6ff', sw=0)); d.emit.append(circ(58, 16, 10, d.glow('#5ac8ff', .9), sw=0))
+    d.emit.append(circ(14, 16, 5, d.glow('#6ab8ff', .7), sw=0))
+    damage(d, 93, [(4, 6, 50, 20)], holes=0)
+    return d
+
+def part_torpedo_launcher(st):
+    """Torpido kovanı 3×1: iki uzun tüp, kalın kırmızı başlıklı torpidolar."""
+    W = 3 * C
+    d = Doc(W, C)
+    base = plate_d(2, 2, W - 4, C - 4, st, 9)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.6))
+    d.add(rect(5, 6, 12, 20, st.p1, rx=3 if st.rounded else 0, sw=1.6))
+    for y in (10, 22):
+        d.add(rect(18, y - 4.5, 62, 9, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=4.5 if st.rounded else 1, sw=2))
+        if st.rounded:
+            d.add(path(f'M80,{y-4.5} C88,{y-4.5} 92,{y} 92,{y} C92,{y} 88,{y+4.5} 80,{y+4.5} Z', '#c8402a', sw=1.8))
+        else:
+            d.add(poly([(80, y - 4.5), (92, y), (80, y + 4.5)], '#c8402a', sw=1.8))
+        for x in (34, 50, 66):
+            d.add(line(x, y - 4.5, x, y + 4.5, P['metal_d'], 1.4))
+        d.emit.append(circ(15, y, 1.8, '#ffd27a', sw=0))
+    rivets(d, [(24, 16), (44, 16), (64, 16)], r=1.3)
+    damage(d, 97, [(6, 4, W - 12, C - 8)], holes=1)
+    return d
+
+def part_repair_beam(st):
+    """Onarım ışını 2×1: yeşil yayıcı çanak, gövdede beyaz artı işareti."""
+    d = Doc(2 * C, C)
+    base = plate_d(2, 4, 30, 24, st, 8)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(rect(8, 10, 12, 12, '#e8e2d4', rx=2, sw=1.4))
+    d.add(rect(12, 11.5, 4, 9, '#3aa860', sw=0)); d.add(rect(9.5, 14, 9, 4, '#3aa860', sw=0))
+    d.add(rect(30, 12, 14, 8, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2, sw=2))
+    d.add(path('M44,6 C56,8 60,12 60,16 C60,20 56,24 44,26 C48,20 48,12 44,6 Z', d.cel('#4ab870', '#8ae8a8', '#2a7a48'), sw=2))
+    d.emit.append(circ(52, 16, 3, '#eaffef', sw=0)); d.emit.append(circ(52, 16, 10, d.glow('#6af090', .8), sw=0))
+    damage(d, 99, [(4, 6, 40, 20)], holes=0)
+    return d
+
+def part_hangar(st):
+    """Dron hangarı 2×2: çerçeve, açılır kapak şeritleri, fırlatma rayı, içerde küçük dron."""
+    W = 2 * C
+    d = Doc(W, W)
+    frame = plate_d(2, 2, W - 4, W - 4, st, 10)
+    d.add(path(frame, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.6))
+    bay = plate_d(9, 12, 46, 40, st, 6)
+    d.add(path(bay, '#2a2624', sw=2))
+    cid = d.clip(f'<path d="{bay}"/>')
+    d.add(f'<g clip-path="url(#{cid})">' + ''.join(line(9 + i * 8, 12, 9 + i * 8 + 10, 52, st.p1, 3, .55) for i in range(-2, 7)) + '</g>')
+    d.add(line(14, 32, 56, 32, P['metal_l'], 2))
+    d.add(poly([(24, 26), (40, 32), (24, 38), (28, 32)], d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=1.6))
+    d.add(rect(9, 4, 46, 6, st.p2, rx=2, sw=1.5))
+    for x in (16, 32, 48):
+        d.emit.append(circ(x, 7, 1.6, '#9fe8ff', sw=0))
+    d.emit.append(rect(54, 30, 4, 4, '#ffd27a', sw=0))
+    rivets(d, [(6, 58), (58, 58)], r=1.3)
+    damage(d, 101, [(6, 6, W - 12, W - 12)], holes=1)
+    return d
+
 PARTS = {
     'scanner': part_scanner,
     'armor_plate': lambda st: part_armor(st, 1),
@@ -646,6 +772,8 @@ PARTS = {
     'reactor_small': part_reactor, 'shield_generator': part_shield,
     'missile_rack': part_missile_rack, 'flak_cannon': part_flak, 'armor_reactive': part_armor_reactive,
     'void_lance': part_void_lance,
+    'turret_light': part_turret_light, 'turret_heavy': part_turret_heavy, 'point_defense': part_point_defense,
+    'ion_cannon': part_ion_cannon, 'torpedo_launcher': part_torpedo_launcher, 'repair_beam': part_repair_beam, 'hangar': part_hangar,
 }
 
 def smooth_d(points):

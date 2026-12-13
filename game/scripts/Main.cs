@@ -164,6 +164,7 @@ public partial class Main : Node2D
         _fleet = new FleetPanel();
         AddChild(_fleet);
         SetupRound6();
+        SetupRound8();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -718,6 +719,7 @@ public partial class Main : Node2D
         if (_sim is null || _leaving || !IsInsideTree()) return;
         if (_platform?.Platform is GodotSteamPlatform gsp) gsp.Tick();
         if (_platform is not null && (_platformTimer -= delta) <= 0) { _platformTimer = 5; _platform.Sync(_sim); }
+        UpdateActionBar(delta);
 
         if (_toastTime > 0)
         {
@@ -871,6 +873,7 @@ public partial class Main : Node2D
         }
         Round6Toasts();
         Round7Toasts();
+        Round8Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1001,11 +1004,11 @@ public partial class Main : Node2D
         player.Control.Thrust = thrust;
         player.Control.Strafe = strafe;
         player.Control.TargetAngle = toMouse.LengthSquared() > 16f * 16f ? toMouse.Angle() : null;
-        player.Control.Fire = Input.IsMouseButtonPressed(MouseButton.Left);
+        player.Control.Fire = Input.IsMouseButtonPressed(MouseButton.Left) && GetViewport().GuiGetHoveredControl() is not BaseButton;
         player.Control.AimPoint = Units.ToWorld(mouse);
         // Varsayım: madencilik F basılı tutulurken (en yakın taşa kendiliğinden kilitlenir)
         player.Control.Mine = Keybinds.Held("mine");
-        player.Control.Scan = Keybinds.Held("scan");
+        player.Control.Scan = Keybinds.Held("scan") || _heldAction == "scan";
     }
 
     // ------------------------------------------------------------------ istasyon / atölye
@@ -1314,6 +1317,7 @@ public partial class Main : Node2D
             return;
         }
         if (_captain.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "captain"))) { _captain.Close(); return; }
+        if (_help.Visible && (key.Keycode == Key.Escape || Keybinds.Is(key, "help"))) { _help.Visible = false; return; }
         if (key.Keycode == Key.Escape && !_trade.IsOpen)
         {
             OpenMenu();
@@ -1326,6 +1330,7 @@ public partial class Main : Node2D
             return;
         }
 
+        if (HandleRound8Key(key)) return;
         if (HandleRound7Key(key)) return;
         if (HandleRound6Key(key)) return;
         if (Keybinds.Is(key, "photo")) TogglePhoto();
@@ -1380,7 +1385,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SPEED")}: {c.Speed}x" +
             (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
             $"{Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}\n" +
-            Tr("HUD_HELP") + "\n" + Tr("HUD_HELP_COMBAT") + "\n" + Tr("HUD_HELP_ECONOMY");
+            string.Format(Tr("HUD_HELP_SHORT"), Keybinds.Label("help"));
 
         if (Player is not { } player)
         {
@@ -1430,7 +1435,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

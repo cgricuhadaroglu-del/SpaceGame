@@ -11,7 +11,7 @@ namespace Uzay.Game;
 /// <summary>Filo satırları (karar 319 MVP: liste + basit toplu işlem). İstasyonun Tersane sekmesi ve G paneli ortak kullanır.</summary>
 public static class FleetUi
 {
-    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT", "FLEET_ORDER_MOVE", "FLEET_ORDER_GATE" };
+    public static readonly string[] OrderKeys = { "FLEET_ORDER_ESCORT", "FLEET_ORDER_MINE", "FLEET_ORDER_ATTACK", "FLEET_ORDER_GUARD", "FLEET_ORDER_TRADE", "FLEET_ORDER_SCOUT", "FLEET_ORDER_MOVE", "FLEET_ORDER_GATE", "FLEET_ORDER_SALVAGE" };
     public static readonly float[] RetreatSteps = { 0f, 0.3f, 0.6f };
     public static readonly float[] SellSteps = { 1f, 0.75f, 0.5f };
 
@@ -73,7 +73,12 @@ public static class FleetUi
             row.AddChild(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }));
             var scout = Btn(T("FLEET_SEND_SCOUT"), () => { Scouting.Send(sim, s); changed(); });
             scout.Disabled = s.Order == FleetOrder.Scout || !Scouting.CanScout(sim, s) || Scouting.SuggestGate(sim) is null;
+            scout.TooltipText = ScoutReason(sim, s) ?? T("FLEET_SEND_SCOUT_TIP");
             row.AddChild(scout);
+            var auto = Btn(T("FLEET_AUTO_SCOUT"), () => { Scouting.Send(sim, s, true); changed(); });
+            auto.Disabled = scout.Disabled;
+            auto.TooltipText = ScoutReason(sim, s) ?? T("FLEET_AUTO_SCOUT_TIP");
+            row.AddChild(auto);
             if (sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null)
                 row.AddChild(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }));
             row.AddChild(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
@@ -133,13 +138,24 @@ public static class FleetUi
             box.AddChild(Label(T("FLEET_GROUP_HELP"), 13, 0.65f));
     }
 
-    /// <summary>Eşlik → kaz → saldır → koru → ticaret → eşlik; gemiye uymayanlar atlanır.</summary>
+    /// <summary>Düğme neden kapalı (görev 163); açıksa null.</summary>
+    private static string T(string k) => TranslationServer.Translate(k);
+
+    private static string? ScoutReason(Simulation sim, Ship s) =>
+        s.Order == FleetOrder.Scout ? T("FLEET_WHY_SCOUTING")
+        : Scouting.SuggestGate(sim) is null ? T("FLEET_WHY_NO_GATE")
+        : !Scouting.CanScout(sim, s) ? T("FLEET_WHY_CANT_SCOUT") : null;
+
+    private static readonly FleetOrder[] Cycle = { FleetOrder.Escort, FleetOrder.Mine, FleetOrder.Attack, FleetOrder.Guard, FleetOrder.Trade, FleetOrder.Salvage };
+
+    /// <summary>Eşlik → kaz → saldır → koru → ticaret → hurda topla → eşlik; gemiye uymayanlar atlanır.</summary>
     public static FleetOrder NextOrder(Ship s)
     {
-        int o = (int)s.Order;
-        for (int i = 1; i <= 5; i++)
+        int o = Math.Max(0, Array.IndexOf(Cycle, s.Order));
+        for (int i = 1; i <= Cycle.Length; i++)
         {
-            var n = (FleetOrder)((o + i) % 5);
+            var n = Cycle[(o + i) % Cycle.Length];
+            if (n == FleetOrder.Salvage && s.CargoCapacity < 5) continue;
             if (n == FleetOrder.Mine && s.MiningRange <= 0) continue;
             if ((n == FleetOrder.Attack || n == FleetOrder.Guard) && s.MaxWeaponRange <= 0) continue;
             if (n == FleetOrder.Trade && s.CargoCapacity < 5) continue;

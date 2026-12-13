@@ -106,7 +106,37 @@ public partial class WorldDecor : Node2D
         foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);
         DrawLoreSites(_sim.CurrentSystem);
         DrawSignals();
+        DrawAnomalies();
         DrawTierLabels();
+    }
+
+    /// <summary>Anomaliler (görev 149): türe göre renkli, dönen kesikli halka; taranınca soluk.</summary>
+    private void DrawAnomalies()
+    {
+        float t = Time.GetTicksMsec() / 1000f;
+        foreach (var a in Uzay.Sim.World.Anomalies.Here(_sim!))
+        {
+            var c = Units.ToPixels(new System.Numerics.Vector2(a.X, a.Y));
+            float r = Uzay.Sim.World.Anomalies.Radius * U;
+            var col = a.Kind switch
+            {
+                "gravity" => new Color(0.75f, 0.5f, 1f),
+                "ion_storm" => new Color(0.4f, 0.85f, 1f),
+                _ => new Color(0.6f, 1f, 0.7f),
+            };
+            if (a.Scanned) col.A = 0.25f;
+            DrawCircle(c, r, new Color(col.R, col.G, col.B, a.Scanned ? 0.03f : 0.07f));
+            for (int i = 0; i < 3; i++)
+            {
+                float rr = r * (0.35f + 0.3f * i) + Mathf.Sin(t * 1.5f + i) * 4f;
+                float rot = t * (0.3f + 0.15f * i) * (i % 2 == 0 ? 1 : -1);
+                for (int k = 0; k < 8; k++)
+                    DrawArc(c, rr, rot + k * Mathf.Tau / 8, rot + k * Mathf.Tau / 8 + 0.45f, 6, col, 2f, true);
+            }
+            if (!a.Scanned)
+                DrawString(_font, c + new Vector2(-60, -r - 8), TranslationServer.Translate("ANOMALY_" + a.Kind.ToUpperInvariant()),
+                    HorizontalAlignment.Center, 120, 14, col);
+        }
     }
 
     private int _pingSeen;

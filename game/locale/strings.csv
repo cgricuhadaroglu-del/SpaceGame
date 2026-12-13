@@ -1297,3 +1297,87 @@ PART_DESC_BRIDGE,The command center. Every ship needs one.,Komuta merkezi. Her g
 PART_DESC_SCANNER,Scans planets and anomalies.,Gezegen ve anomali tarar.
 PART_DESC_HANGAR,Launches fighter drones.,Avcı dronu fırlatır.
 PART_DESC_UTILITY,Support equipment.,Destek donanımı.
+CODEX_SITE_ANOMALY,Space anomaly,Uzay anomalisi
+CODEX_SITE_ANOMALY_TEXT,"Strange spots that appear for a while when you enter a system. Gravity wells pull ships in, ion storms stop shields from recharging, echoes hide old signals. Hold the scan key next to one to study it for research, credits or a lead to an unknown system.","Bir sisteme girince bir süre beliren tuhaf noktalar. Çekim kuyuları gemileri içe çeker, iyon fırtınaları kalkanın dolmasını durdurur, yankılar eski sinyaller saklar. Yanında tarama tuşunu basılı tutarak incele: araştırma, kredi ya da bilinmeyen bir sisteme ipucu verir."
+KEY_SUBSYSTEM,Aim at subsystem,Alt sisteme nişan
+KEY_OUTPOST,Build outpost,Karakol kur
+KEY_HELP,Help (all keys),Yardım (tüm tuşlar)
+SUBSYS_ANY,anywhere,her yere
+SUBSYS_WEAPONS,weapons,silahlara
+SUBSYS_ENGINES,engines,motorlara
+TOAST_SUBSYSTEM,Aiming: {0},Nişan: {0}
+HUD_SUBSYSTEM,Aiming at {0} [{1}],Nişan: {0} [{1}]
+HUD_BATTLE_POWER,Our strength: {0:0}% ({1}),Gücümüz: %{0:0} ({1})
+HUD_ODDS_GOOD,upper hand,üstünüz
+HUD_ODDS_EVEN,even,denk
+HUD_ODDS_BAD,outmatched,zayıfız
+HUD_NEMESIS,Nemesis: {0} (level {1}),Ezeli düşman: {0} (seviye {1})
+HUD_ANOMALY_SCAN,Studying anomaly: {0:0}%,Anomali inceleniyor: %{0:0}
+HUD_ANOMALY_HINT,{0} nearby: hold {1} to study,Yakında {0}: incelemek için {1} basılı tut
+HUD_OUTPOST_HINT,Surveyed deposit: press {0} to build an outpost ({1:0} ¢),Taranmış maden: karakol kurmak için {0} ({1:0} ¢)
+HUD_OUTPOSTS,Outposts: {0} (+{1:0} ¢/day),Karakollar: {0} (+{1:0} ¢/gün)
+HUD_DISCOVERED,Explored: {0:0}%,Keşfedilen: %{0:0}
+ANOMALY_GRAVITY,Gravity well,Çekim kuyusu
+ANOMALY_ION_STORM,Ion storm,İyon fırtınası
+ANOMALY_ECHO,Signal echo,Sinyal yankısı
+TOAST_ANOMALY_GRAVITY,Gravity well studied: +{0} research,Çekim kuyusu incelendi: +{0} araştırma
+TOAST_ANOMALY_ION_STORM,Ion storm data sold: +{0} ¢,İyon fırtınası verisi satıldı: +{0} ¢
+TOAST_ANOMALY_ECHO,Echo decoded: a lead to {0},Yankı çözüldü: {0} hakkında ipucu
+TOAST_NEMESIS_APPEAR,A pirate captain leads this raid: {0} (level {1}). Beat them before they escape!,Bu akını bir korsan kaptan yönetiyor: {0} (seviye {1}). Kaçmadan yen!
+TOAST_NEMESIS_ESCAPE,{0} escaped and will return stronger (level {1}),"{0} kaçtı, daha güçlü dönecek (seviye {1})"
+TOAST_NEMESIS_DEAD,Nemesis {0} is finished! Bounty: {1} ¢,Ezeli düşman {0} bitti! Ödül: {1} ¢
+TOAST_DISCOVERY,New system: {0}. Survey bonus {1} ¢ (explored {2}%),Yeni sistem: {0}. Keşif primi {1} ¢ (keşfedilen %{2})
+TOAST_OUTPOST_RAID,Pirates hit your outpost in {0}; no income for 2 days,Korsanlar {0} karakoluna saldırdı; 2 gün gelir yok
+TOAST_OUTPOST_BUILT,Outpost built on the {0} deposit: +{1:0} ¢ a day,{0} madenine karakol kuruldu: günde +{1:0} ¢
+TOAST_OUTPOST_COST,Not enough credits: an outpost here costs {0:0} ¢,Kredi yetmiyor: burada karakol {0:0} ¢
+TOAST_OUTPOST_NO_SITE,"No site: survey a planet first (hold Z next to it), then come back","Uygun yer yok: önce bir gezegeni tara (yanında Z basılı tut), sonra gel"
+TOAST_NEED_DOCK_TRADE,Dock at a station first (fly slowly into its ring),Önce bir istasyona yanaş (halkasına yavaşça gir)
+TOAST_NEED_DOCK_WORKSHOP,The workshop is at stations: dock first,Atölye istasyonlarda: önce yanaş
+TOAST_NEED_GATE,Fly into a jump gate ring to jump (M opens the map),Atlamak için bir kapı halkasına gir (M haritayı açar)
+TOAST_NEED_PRIZE,No disabled ship nearby to capture or scrap,Yakında ele geçirilecek ya da sökülecek etkisiz gemi yok
+FLEET_ORDER_SALVAGE,Salvage,Hurda topla
+FLEET_AUTO_SCOUT,Auto explore,Otomatik keşif
+FLEET_AUTO_SCOUT_TIP,"Explores up to 5 unknown systems one after another, then returns","Art arda 5 bilinmeyen sisteme kadar keşfeder, sonra döner"
+FLEET_SEND_SCOUT_TIP,Sends this ship through the nearest gate to look around and come back,"Bu gemiyi en yakın kapıdan gönderir, bakıp döner"
+FLEET_WHY_SCOUTING,Already scouting,Zaten keşifte
+FLEET_WHY_NO_GATE,No gate leads to an unknown system from here,Buradan bilinmeyen sisteme giden kapı yok
+FLEET_WHY_CANT_SCOUT,This ship type cannot travel alone,Bu gemi türü tek başına yolculuk edemez
+ACT_MAP,Map,Harita
+ACT_STATION,Station,İstasyon
+ACT_WORKSHOP,Workshop,Atölye
+ACT_FLEET,Fleet,Filo
+ACT_JUMP,Jump,Atla
+ACT_SCAN,Scan,Tara
+ACT_POWER,Power,Güç
+ACT_SUBSYSTEM,Aim,Nişan
+ACT_OVERDRIVE,Overdrive,Acil güç
+ACT_REPAIR,Repair kit,Tamir kiti
+ACT_PING,Ping,Sinyal
+ACT_OUTPOST,Outpost,Karakol
+ACT_CAPTAIN,Captain,Kaptan
+ACT_CODEX,Codex,Ansiklopedi
+ACT_HELP,Help,Yardım
+TIP_MAP,"Galaxy map: plan routes, see gates and fleets","Galaksi haritası: rota çiz, kapıları ve filoları gör"
+TIP_TRADE,"Trade, repair, shipyard and contracts at a docked station","Yanaşılan istasyonda ticaret, onarım, tersane ve görevler"
+TIP_WORKSHOP,Ship workshop: change parts and design ships,"Gemi atölyesi: parça değiştir, gemi tasarla"
+TIP_FLEET,"Fleet list: orders, groups, scouting","Filo listesi: emirler, gruplar, keşif"
+TIP_JUMP,Jump through the gate you are in,İçinde olduğun kapıdan atla
+TIP_SCAN,"Hold to scan the system, a planet or an anomaly","Sistemi, gezegeni ya da anomaliyi taramak için basılı tut"
+TIP_POWER,"Shift power between weapons, shields and engines","Gücü silah, kalkan ve motor arasında kaydır"
+TIP_SUBSYSTEM,"Choose what your shots try to hit: anywhere, weapons or engines","Atışların neyi hedeflesin: her yer, silahlar ya da motorlar"
+TIP_OVERDRIVE,Short burst of extra speed and fire rate; overheats after,Kısa süre ek hız ve atış; sonra ısınır
+TIP_REPAIR_KIT,Use a field repair kit from cargo,Ambardan bir saha tamir kiti kullan
+TIP_PING,Sensor ping: reveals nearby signals,Sensör sinyali: yakındaki sinyalleri ortaya çıkarır
+TIP_OUTPOST,Build a mining outpost on a surveyed planet for daily income,Taranmış gezegene günlük gelir veren maden karakolu kur
+TIP_CAPTAIN,"Captain level, officers and research","Kaptan seviyesi, subaylar ve araştırma"
+TIP_CODEX,Everything you have discovered,Keşfettiğin her şey
+TIP_HELP,All keys and what they do,Tüm tuşlar ve ne işe yaradıkları
+WHY_NOT_DOCKED,Dock at a station first,Önce bir istasyona yanaş
+WHY_NO_GATE,Fly into a gate ring first,Önce bir kapı halkasına gir
+WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
+WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
+HELP_TITLE,Controls,Kontroller
+HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-3: select group. Ctrl+Shift+1-3: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-3: grup seç. Ctrl+Shift+1-3: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Esc: menü."
+HELP_CLOSE,Close (F1),Kapat (F1)
+HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"

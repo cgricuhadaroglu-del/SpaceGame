@@ -738,6 +738,8 @@ public partial class EditorScreen : Node2D
         var theme = new Theme();
         theme.SetColor("font_color", "Label", new Color(0.12f, 0.1f, 0.09f));
         theme.SetColor("default_color", "RichTextLabel", new Color(0.12f, 0.1f, 0.09f));
+        foreach (var c in new[] { "font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color" })
+            theme.SetColor(c, "CheckButton", new Color(0.12f, 0.1f, 0.09f));
         p.Theme = theme;
         ui.AddChild(p);
         return p;
@@ -901,6 +903,10 @@ public partial class EditorScreen : Node2D
         if (_demoTime > 0.3 && _demoTime - delta <= 0.3)
         {
             LoadBlueprint(_data.Blueprints.First(b => b.Id == "light_scout"));
+            var args = OS.GetCmdlineUserArgs();
+            if (args.Contains("--editor-mirror")) _mirrorBtn.ButtonPressed = true;
+            if (args.Contains("--editor-guide")) ShowGuide(true);
+            if (args.Contains("--editor-broken")) { _parts.RemoveAll(p => Def(p.Part)?.Category is PartCategory.Engine or PartCategory.Bridge); Rebuild(); }
             PickPart(Def("armor_plate")!);
             _demoMouse = new NVec(3.6f, 3.6f);
         }

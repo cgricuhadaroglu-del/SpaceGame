@@ -27,7 +27,23 @@ public partial class BattleOverlay : Node2D
     public override void _Draw()
     {
         if (_sim is not { } sim) return;
-        bool show = sim.Battle is not null || _zoom >= 2;
+        // 8. tur ışınları: nokta savunma (1) kısa sarı çizgi, onarım (2) yeşil ışın
+        foreach (var (from, to, kind) in sim.Beams)
+        {
+            var a = Units.ToPixels(from); var b = Units.ToPixels(to);
+            if (!Cull.HasPoint(a) && !Cull.HasPoint(b)) continue;
+            if (kind == 2)
+            {
+                DrawLine(a, b, new Color(0.4f, 1f, 0.55f, 0.25f), 5f);
+                DrawLine(a, b, new Color(0.7f, 1f, 0.75f, 0.85f), 1.5f);
+            }
+            else
+            {
+                DrawLine(a, b, new Color(1f, 0.9f, 0.4f, 0.9f), 1.2f);
+                DrawCircle(b, 3f, new Color(1f, 0.85f, 0.4f, 0.7f));
+            }
+        }
+        bool show = sim.Battle is not null || _zoom >= 2 || sim.Beams.Count > 0;
         if (!show) return;
         float scale = _zoom >= 3 ? 2.2f : _zoom >= 2 ? 1.5f : 1f;
         var player = sim.PlayerShip;
@@ -50,6 +66,11 @@ public partial class BattleOverlay : Node2D
             if (s.ShieldMax > 0 && s.Shield > 0)
                 DrawRect(new Rect2(at + new Vector2(0, -h * 0.8f), new Vector2(w * s.Shield / s.ShieldMax, h * 0.6f)), new Color(0.45f, 0.9f, 1f, 0.9f));
             // akın lideri (görev 132) altın halka; kaçan korsan soluk
+            if (s.Nemesis && sim.Mech.Nemesis is { } nm)
+            {
+                DrawArc(pos, r + 9f * scale, 0, Mathf.Tau, 40, new Color(0.85f, 0.25f, 1f, 0.9f), 2.5f * scale, true);
+                DrawString(ThemeDB.FallbackFont, at + new Vector2(0, -8f * scale), $"☠ {nm.Name} ({nm.Level + 1})", HorizontalAlignment.Left, -1, (int)(12 * scale), new Color(0.95f, 0.6f, 1f));
+            }
             if (s.Leader && !s.Destroyed) DrawArc(pos, r + 6f * scale, 0, Mathf.Tau, 32, new Color(1f, 0.8f, 0.25f, 0.8f), 2f * scale, true);
             if (s.Group > 0 && s.Ai == AiKind.Wingman) DrawString(ThemeDB.FallbackFont, at + new Vector2(w + 4, h + 2), s.Group.ToString(), HorizontalAlignment.Left, -1, (int)(11 * scale), new Color(0.6f, 1f, 0.65f));
             if (focus is int fid && s.Ai == AiKind.Wingman && s.Control.TargetId == fid && sim.FindShip(fid) is { } tgt)
