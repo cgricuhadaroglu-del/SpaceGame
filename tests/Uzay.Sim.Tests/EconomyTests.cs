@@ -118,7 +118,7 @@ public class EconomyTests
         float a0 = rock.Amount;
         p.Control.Mine = true;
         Run(sim, 2);
-        Assert.True(p.CargoUsed > 3f, $"kargo {p.CargoUsed}");
+        Assert.True(p.CargoUsed > 1.5f, $"kargo {p.CargoUsed}");
         Assert.True(sim.Asteroids.Sum(a => a.Amount) < sim.Asteroids.Sum(a => a.StartAmount));
         Run(sim, 30);
         Assert.True(p.CargoUsed <= p.CargoCapacity + 0.001f);

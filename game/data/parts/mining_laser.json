@@ -7,6 +7,6 @@
   "hp": 15,
   "powerDraw": 3,
   "price": 300,
-  "mineRate": 1.5,
+  "mineRate": 1.0,
   "range": 10
 }
