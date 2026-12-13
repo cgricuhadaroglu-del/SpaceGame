@@ -479,6 +479,10 @@ public partial class Main : Node2D
         var scen = Uzay.Sim.World.Scenarios.Find(sim, opt?.Scenario ?? OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--scenario="))?["--scenario=".Length..]);
         if (scen is not null) Uzay.Sim.World.Scenarios.Apply(sim, scen, Design(scen.Ship));
         // rehberli açılış (karar 400): senaryo isterse; bulut otomatik pilotunda yalnız istenirse
+        // miras (görev 65, karar 352): önceki kariyerlerden; bulut otomatik pilotunda kapalı (belirlenimci denemeler)
+        sim.CareerId = Guid.NewGuid().ToString("N")[..12];
+        if ((opt?.UseLegacy ?? true) && !_autopilot && Uzay.Sim.World.Legacy.BonusFor(LegacyStore.Load()) is { } legacy)
+            Uzay.Sim.World.Legacy.Apply(sim, legacy);
         if ((scen?.Tutorial ?? true) && (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tutorial-demo"))) Uzay.Sim.World.Tutorial.Start(sim);
         Session.Sim = _sim = sim;
         ResetViews();

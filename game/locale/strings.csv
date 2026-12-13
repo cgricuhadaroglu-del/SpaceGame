@@ -846,3 +846,5 @@ TOAST_SPY_CAUGHT,Your agent was caught by {0}. Reputation with them -{1:0}.,Ajan
 TOAST_SPY_INFO,Agent report from {0}: {1} systems and their prices are now on your map and price book.,{0} ajan raporu: {1} sistem ve fiyatları haritana ve fiyat defterine eklendi.
 TOAST_SPY_NOTHING,Your agent in {0} found nothing worth breaking.,{0} içindeki ajanın bozacak bir şey bulamadı.
 TOAST_SPY_SABOTAGE,Sabotage done: {1} stock at {0} has collapsed. The price there will be high for a while.,Sabotaj tamam: {0} istasyonunda {1} stoğu çöktü. Orada fiyat bir süre yüksek olacak.
+NEW_LEGACY,"Use legacy: {0} earlier careers, best rank {1}. Start with +{2:0} ¢ and +{3:0} reputation with every power.","Mirası kullan: önceki {0} kariyer, en iyi unvan {1}. +{2:0} ¢ ve her güçle +{3:0} itibarla başla."
+CAREER_LEGACY,Heir of a {0} (legacy of {1} earlier careers). Your saved ship designs carry over too.,{0} unvanlı bir kaptanın varisi ({1} önceki kariyerin mirası). Kayıtlı gemi tasarımların da seninle.

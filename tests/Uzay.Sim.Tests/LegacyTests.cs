@@ -1,0 +1,67 @@
+using System.Collections.Generic;
+using System.Linq;
+using Uzay.Sim.Data;
+using Uzay.Sim.Ships;
+using Uzay.Sim.World;
+using Xunit;
+
+namespace Uzay.Sim.Tests;
+
+public class LegacyTests
+{
+    private static readonly GameCatalog Cat = TestData.LoadCatalog();
+    private static readonly EconomyDef Eco = TestData.LoadEconomy();
+
+    private static Simulation World()
+    {
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), Eco, 42), Eco);
+        sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
+        sim.BasicDesign = ShipBuilder.Build(TestData.LoadBlueprint(Eco.BasicShip), Cat).Design!;
+        sim.PlayerShipId = sim.Spawn(sim.BasicDesign, sim.Stations[0].Position).Id;
+        sim.Update(1.0 / 60);
+        return sim;
+    }
+
+    [Fact]
+    public void Record_KeepsBestScorePerCareer()
+    {
+        var sim = World();
+        sim.CareerId = "a";
+        sim.PiratesKilled = 10; // 100 puan
+        var d = Legacy.Record(null, sim);
+        Assert.Equal(Career.Score(sim), d.Scores["a"], 2);
+        sim.PiratesKilled = 2;
+        d = Legacy.Record(d, sim);
+        Assert.True(d.Scores["a"] >= 100);
+        Assert.Single(d.Scores);
+    }
+
+    [Fact]
+    public void Bonus_FromOtherCareers_Capped_AndApplied()
+    {
+        Assert.Null(Legacy.BonusFor(null));
+        var data = new LegacyData(new Dictionary<string, float> { ["a"] = 300, ["b"] = 5000, ["me"] = 9999 });
+        var b = Legacy.BonusFor(data, "me")!;
+        Assert.Equal(2, b.Careers);
+        Assert.Equal(5000, b.BestScore);
+        Assert.Equal(Legacy.MaxCredits, b.Credits);
+        Assert.Equal(Legacy.MaxRep, b.Reputation);
+        Assert.Equal(Career.Ranks[^1].Key, b.RankKey);
+        var small = Legacy.BonusFor(new LegacyData(new() { ["x"] = 250 }))!;
+        Assert.Equal(500, small.Credits);
+        Assert.Equal(2, small.Reputation);
+
+        var sim = World();
+        float cr = sim.Credits;
+        var f = Reputation.Republics(sim).First();
+        float rep = Reputation.Get(sim, f);
+        Legacy.Apply(sim, small);
+        Assert.Equal(cr + 500, sim.Credits, 1);
+        Assert.Equal(rep + 2, Reputation.Get(sim, f), 2);
+        var json = SaveSystem.ToJson(SaveSystem.Capture(sim));
+        var sim2 = World();
+        SaveSystem.Restore(sim2, SaveSystem.FromJson(json)!, Cat);
+        Assert.Equal(small, sim2.Legacy);
+    }
+}

@@ -65,6 +65,7 @@ public static class SaveService
                 f.StoreString(SaveSystem.ToJson(save));
             }
             DirAccess.RenameAbsolute(tmp, PathOf(slot));
+            LegacyStore.Update(sim); // miras (görev 65)
             return true;
         }
         catch (Exception e)

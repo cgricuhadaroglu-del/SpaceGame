@@ -5,7 +5,7 @@ using Godot;
 namespace Uzay.Game;
 
 /// <summary>Yeni oyun seçenekleri (karar 354): seed + galaksi boyutu + yıldız yoğunluğu.</summary>
-public sealed record NewGameOptions(int Seed, int SystemCount, float Density, Uzay.Sim.World.DifficultyData? Difficulty = null, string? Scenario = null);
+public sealed record NewGameOptions(int Seed, int SystemCount, float Density, Uzay.Sim.World.DifficultyData? Difficulty = null, string? Scenario = null, bool UseLegacy = true);
 
 /// <summary>Esc menüsü: devam, kaydet, yükle, yeni oyun, ayarlar, çık. Kâğıt panel (karar 423).</summary>
 public partial class PauseMenu : CanvasLayer
@@ -28,6 +28,15 @@ public partial class PauseMenu : CanvasLayer
     public static readonly int[] Sizes = { 16, 24, 40 };
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
+    private CheckBox _legacy = null!;
+
+    /// <summary>Miras kutusunun metni: önceki kariyerler varsa ne kazanılacağı, yoksa gizli.</summary>
+    private void RefreshLegacy()
+    {
+        var b = Uzay.Sim.World.Legacy.BonusFor(LegacyStore.Load(), SimSource?.Invoke()?.CareerId);
+        _legacy.Visible = b is not null;
+        if (b is not null) _legacy.Text = string.Format(Tr("NEW_LEGACY"), b.Careers, Tr(b.RankKey), b.Credits, b.Reputation);
+    }
     private VBoxContainer _career = null!, _backups = null!, _achievements = null!, _feedback = null!;
     public event System.Action<string>? LoadSlotRequested;
     /// <summary>Kariyer ekranı için güncel dünya (Main verir).</summary>
@@ -65,7 +74,7 @@ public partial class PauseMenu : CanvasLayer
         _loadButton = Paper.Button(Tr("MENU_LOAD"), () => LoadRequested?.Invoke());
         _main.AddChild(_loadButton);
         _main.AddChild(Paper.Button(Tr("MENU_BACKUPS"), OpenBackups));
-        _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => Show(_newGame)));
+        _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => { RefreshLegacy(); Show(_newGame); }));
         _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
         _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
         _main.AddChild(Paper.Button(Tr("MENU_LORE"), OpenLore));
@@ -225,6 +234,12 @@ public partial class PauseMenu : CanvasLayer
         }
         _newGame.AddChild(_customDiff);
         _difficulty.ItemSelected += idx => _customDiff.Visible = idx == Uzay.Sim.World.Difficulty.Presets.Length;
+        // miras (görev 65, karar 352)
+        _legacy = new CheckBox { ButtonPressed = true, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _legacy.AddThemeColorOverride("font_color", Paper.Ink);
+        _legacy.AddThemeColorOverride("font_pressed_color", Paper.Ink);
+        _legacy.AddThemeColorOverride("font_hover_color", Paper.Ink);
+        _newGame.AddChild(_legacy);
         _newGame.AddChild(new Label { Text = Tr("NEW_WARNING"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
         _newGame.AddChild(Paper.Button(Tr("NEW_START"), StartNew));
         _newGame.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
@@ -391,6 +406,12 @@ public partial class PauseMenu : CanvasLayer
         {
             var rank = Paper.Title(string.Format(Tr("CAREER_RANK"), Tr(Uzay.Sim.World.Career.RankKey(sim))), 20);
             _career.AddChild(rank);
+            if (sim.Legacy is { } lg)
+            {
+                var ll = new Label { Text = string.Format(Tr("CAREER_LEGACY"), Tr(lg.RankKey), lg.Careers), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+                ll.AddThemeColorOverride("font_color", new Color(0.45f, 0.3f, 0.1f));
+                _career.AddChild(ll);
+            }
             var grid = new GridContainer { Columns = 2 };
             grid.AddThemeConstantOverride("h_separation", 18);
             foreach (var l in Uzay.Sim.World.Career.Lines(sim))
@@ -419,7 +440,7 @@ public partial class PauseMenu : CanvasLayer
             ? Uzay.Sim.World.Difficulty.Presets[_difficulty.Selected].Data
             : new Uzay.Sim.World.DifficultyData((float)_diffSpins[0].Value, (float)_diffSpins[1].Value, (float)_diffSpins[2].Value, (float)_diffSpins[3].Value, (float)_diffSpins[4].Value);
         string? scen = _scenario.Selected >= 0 && _scenario.Selected < _scenarioIds.Length ? _scenarioIds[_scenario.Selected] : null;
-        NewGameRequested?.Invoke(new NewGameOptions(seed, Sizes[_size.Selected], Densities[_density.Selected], diff, scen));
+        NewGameRequested?.Invoke(new NewGameOptions(seed, Sizes[_size.Selected], Densities[_density.Selected], diff, scen, _legacy.Visible && _legacy.ButtonPressed));
     }
 
     private void Show(Control panel)
@@ -502,6 +523,7 @@ public partial class PauseMenu : CanvasLayer
     public void OpenNewGame()
     {
         Open();
+        RefreshLegacy();
         Show(_newGame);
     }
 
