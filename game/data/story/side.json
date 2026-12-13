@@ -828,6 +828,1061 @@
      "nearStation": true
     }
    ]
+  },
+  {
+   "id": "anc_forge",
+   "kind": "ancient",
+   "where": {
+    "house": "forge",
+    "minEra": 3
+   },
+   "steps": [
+    {
+     "id": "a_forge_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_FORGE_1_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_FORGE_1_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 20
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 6,
+       "gear": "archaeology"
+      }
+     ]
+    },
+    {
+     "id": "a_forge_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 2
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "probes",
+       "count": 6,
+       "gear": "probe"
+      }
+     ]
+    },
+    {
+     "id": "a_forge_3",
+     "act": 0,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "grin",
+       "key": "MS_A_FORGE_3_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "alloy",
+       "amount": 30,
+       "station": "none"
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 200
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 6000,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "a_forge_4",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_A_FORGE_4_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "house_site",
+       "faction": "ash",
+       "count": 10
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "house_site",
+       "good": "void_shard",
+       "amount": 10,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 6,
+      "system": "house_site",
+      "power": 1.8
+     }
+    },
+    {
+     "id": "a_forge_5",
+     "act": 0,
+     "choice": [
+      {
+       "id": "slow",
+       "flag": "forge_slow",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_FORGE_5_L1"
+        }
+       ]
+      },
+      {
+       "id": "stoke",
+       "credits": -2000,
+       "requires": "credits:2000",
+       "flag": "forge_stoked",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_FORGE_5_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "a_forge_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "ice",
+       "amount": 15,
+       "station": "none"
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "scout_reports",
+       "count": 4
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 12
+      }
+     ]
+    },
+    {
+     "id": "a_forge_7",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "hunger",
+       "key": "MS_A_FORGE_7_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_FORGE_7_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 12
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 25,
+       "station": "none"
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 60,
+       "gear": "xeno"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 9,
+      "system": "anchor",
+      "boss": true,
+      "power": 3.2
+     },
+     "reward": {
+      "ship": "unique_kor",
+      "part": "kor_cannon",
+      "title": "ember_keeper",
+      "research": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "anc_passage",
+   "kind": "ancient",
+   "where": {
+    "house": "passage",
+    "minEra": 3,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "a_pass_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_PASS_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "a_pass_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "discoveries",
+       "count": 5
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "probes",
+       "count": 4,
+       "gear": "probe"
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "scout_reports",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "id": "a_pass_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "id": "a_pass_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "house_site",
+       "good": "fuel",
+       "amount": 25,
+       "station": "none"
+      },
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 120
+      }
+     ]
+    },
+    {
+     "id": "a_pass_5",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "keeper",
+       "key": "MS_A_PASS_5_L1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "see",
+       "flag": "passage_see",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "keeper",
+         "key": "MS_A_PASS_5_L2"
+        }
+       ]
+      },
+      {
+       "id": "protect",
+       "flag": "passage_protect",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "keeper",
+         "key": "MS_A_PASS_5_L3"
+        }
+       ]
+      }
+     ],
+     "site": "anchor",
+     "nearStation": true
+    },
+    {
+     "id": "a_pass_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_far",
+       "faction": "ash",
+       "count": 10
+      },
+      {
+       "type": "career",
+       "role": "escape",
+       "key": "beacon_jumps",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "wormholes",
+       "count": 2
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 6,
+      "system": "anchor_far",
+      "power": 2.0
+     }
+    },
+    {
+     "id": "a_pass_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_PASS_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 12
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 50,
+       "gear": "xeno"
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 20,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 8,
+      "system": "anchor",
+      "boss": true,
+      "power": 3.0
+     },
+     "reward": {
+      "ship": "unique_yolcu",
+      "part": "skip_drive",
+      "title": "wayfarer",
+      "research": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "anc_garden",
+   "kind": "ancient",
+   "where": {
+    "house": "garden",
+    "minEra": 3
+   },
+   "steps": [
+    {
+     "id": "a_gard_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_GARD_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 20
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 6,
+       "gear": "archaeology"
+      }
+     ]
+    },
+    {
+     "id": "a_gard_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "water",
+       "amount": 20,
+       "station": "none"
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "planet_surveys",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "id": "a_gard_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "id": "a_gard_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "house_site",
+       "faction": "ash",
+       "count": 10
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "house_site",
+       "good": "medicine",
+       "amount": 15,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 6,
+      "system": "house_site",
+      "power": 1.8
+     }
+    },
+    {
+     "id": "a_gard_5",
+     "act": 0,
+     "choice": [
+      {
+       "id": "thorn",
+       "flag": "garden_thorn",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_GARD_5_L1"
+        }
+       ]
+      },
+      {
+       "id": "bloom",
+       "flag": "garden_bloom",
+       "rep": {
+        "orun": 10
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_GARD_5_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "a_gard_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 150
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "crystal",
+       "amount": 15,
+       "station": "none"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 5000,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "a_gard_7",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "hunger",
+       "key": "MS_A_GARD_7_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_GARD_7_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 12
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 50,
+       "gear": "xeno"
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 20,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 8,
+      "system": "anchor",
+      "boss": true,
+      "power": 3.0
+     },
+     "reward": {
+      "ship": "unique_filiz",
+      "part": "living_hull",
+      "title": "gardener",
+      "research": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "anc_wall",
+   "kind": "ancient",
+   "where": {
+    "house": "wall",
+    "minEra": 4
+   },
+   "steps": [
+    {
+     "id": "a_wall_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_WALL_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 25
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 8,
+       "gear": "archaeology"
+      }
+     ]
+    },
+    {
+     "id": "a_wall_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "id": "a_wall_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "trade",
+       "system": "anchor",
+       "good": "electronics",
+       "amount": 20,
+       "station": "none"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 8000,
+       "station": "none"
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "fabricated",
+       "count": 6
+      }
+     ]
+    },
+    {
+     "id": "a_wall_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "house_site",
+       "faction": "ash",
+       "count": 14
+      },
+      {
+       "type": "fleet",
+       "role": "fleet",
+       "count": 5
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 8,
+      "system": "house_site",
+      "power": 2.2
+     }
+    },
+    {
+     "id": "a_wall_5",
+     "act": 0,
+     "choice": [
+      {
+       "id": "keep",
+       "flag": "wall_shut",
+       "rep": {
+        "republic_a": 10
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_WALL_5_L1"
+        }
+       ]
+      },
+      {
+       "id": "let",
+       "flag": "wall_let",
+       "research": 60,
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "warm",
+         "key": "MS_A_WALL_5_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "a_wall_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "alloy",
+       "amount": 25,
+       "station": "none"
+      },
+      {
+       "type": "tech",
+       "role": "any",
+       "count": 4,
+       "amount": 4
+      }
+     ]
+    },
+    {
+     "id": "a_wall_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_WALL_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 14
+      },
+      {
+       "type": "fleet",
+       "role": "fleet",
+       "count": 8
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 25,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 10,
+      "system": "anchor",
+      "boss": true,
+      "power": 3.4
+     },
+     "reward": {
+      "ship": "unique_sur",
+      "part": "shield_projector",
+      "title": "rampart",
+      "research": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "anc_shadow",
+   "kind": "ancient",
+   "where": {
+    "house": "shadow",
+    "minEra": 4,
+    "minDanger": 1
+   },
+   "steps": [
+    {
+     "id": "a_shad_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_A_SHAD_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 30
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 10,
+       "gear": "xeno"
+      }
+     ]
+    },
+    {
+     "id": "a_shad_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "id": "a_shad_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor_near",
+       "good": "fuel",
+       "amount": 20,
+       "station": "none"
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 15
+      }
+     ]
+    },
+    {
+     "id": "a_shad_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "house_site",
+       "faction": "ash",
+       "count": 12
+      },
+      {
+       "type": "site",
+       "role": "escape",
+       "system": "house_site",
+       "time": 45
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 8,
+      "system": "house_site",
+      "power": 2.4
+     }
+    },
+    {
+     "id": "a_shad_5",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "warm",
+       "key": "MS_A_SHAD_5_L1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "memory",
+       "flag": "shadow_memory",
+       "morale": -15,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_A_SHAD_5_L2"
+        }
+       ]
+      },
+      {
+       "id": "standing",
+       "flag": "shadow_name",
+       "rep": {
+        "republic_a": -15,
+        "republic_b": -15
+       },
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "warm",
+         "key": "MS_A_SHAD_5_L3"
+        }
+       ]
+      },
+      {
+       "id": "refuse",
+       "flag": "shadow_refused",
+       "rep": {
+        "orun": 20
+       },
+       "goto": "end",
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "static",
+         "key": "MS_A_SHAD_5_L4"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "a_shad_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 20,
+       "station": "none"
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "alloy",
+       "amount": 30,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "a_shad_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_A_SHAD_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 15
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 60,
+       "gear": "xeno"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 10,
+      "system": "anchor",
+      "boss": true,
+      "power": 3.6
+     },
+     "reward": {
+      "ship": "unique_gri_kabuk",
+      "part": "dust_cloak",
+      "title": "grey_pact",
+      "research": 50
+     }
+    }
+   ]
   }
  ]
 }

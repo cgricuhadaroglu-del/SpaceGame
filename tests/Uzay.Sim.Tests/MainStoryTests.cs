@@ -291,4 +291,53 @@ public class MainStoryTests
             Assert.NotEmpty(t.Parts);
         }
     }
+
+    [Fact]
+    public void AncientChains_AreLongHard_AndGiveUniqueShips()
+    {
+        var anc = StoryBook.Arcs.Where(a => a.Kind == "ancient").ToList();
+        Assert.Equal(5, anc.Count);
+        var ships = new HashSet<string>();
+        foreach (var a in anc)
+        {
+            Assert.True(a.Steps.Count >= 7, a.Id);
+            Assert.True((a.Where?.MinEra ?? 1) >= 3, a.Id + " erken açılmamalı");
+            Assert.False(string.IsNullOrEmpty(a.Where?.House), a.Id + " bir Hane bölgesine bağlı");
+            var last = a.Steps[^1];
+            Assert.True(last.Spawn is { Boss: true } sp && sp.Power >= 3f, a.Id + " finali güçlü boss");
+            Assert.Contains(last.Alts!, x => x.Role != "combat"); // savaşmayan da bitirebilir
+            Assert.StartsWith("unique_", last.Reward!.Ship);
+            ships.Add(last.Reward.Ship);
+            Assert.Contains(a.Steps, st => st.Alts?.Any(x => !string.IsNullOrEmpty(x.Gear)) == true); // rol eşyası kısa yol açar
+        }
+        Assert.Equal(5, ships.Count);
+    }
+
+    [Fact]
+    public void StoryReward_UnlocksRaceHistoryCard()
+    {
+        var sim = Sim();
+        var s = Main(sim);
+        Assert.False(Codex.IsUnlocked(sim, "lore:race_pirates"));
+        s.Step = StoryBook.Main!.Steps.FindIndex(x => x.Id == "m1_crows");
+        s.Progress.Clear();
+        Dock(sim); // kaçış yolu: istasyona yanaş
+        Tick(sim, 3);
+        Assert.True(Codex.IsUnlocked(sim, "lore:race_pirates"));
+    }
+
+    [Fact]
+    public void HouseAlt_CountsOnlyTheArcsOwnRegion()
+    {
+        var sim = Sim();
+        var arc = sim.MainStory.Arcs.First(a => a.Id == "anc_forge");
+        Assert.True(arc.Anchor >= 0);
+        int h = MainStory.HouseOf(sim, arc);
+        Assert.Equal("forge", KeeperHouses.Ids[h]);
+        var other = sim.Galaxy.Systems.First(x => KeeperHouses.Of(sim.Galaxy, x) != h);
+        KeeperHouses.OnRead(sim, other);
+        Assert.Equal(0, KeeperHouses.Read(sim, h));
+        KeeperHouses.OnRead(sim, sim.Galaxy[arc.Anchor]);
+        Assert.Equal(1, KeeperHouses.Read(sim, h));
+    }
 }

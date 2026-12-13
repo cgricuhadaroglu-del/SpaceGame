@@ -36,7 +36,7 @@ public sealed record StorySpawn(string Kind, int Count, string System = "", bool
 
 /// <summary>Adım ödülü.</summary>
 public sealed record StoryReward(float Credits = 0, bool Fragment = false, int Era = 0, Dictionary<string, float>? Rep = null,
-    string Flag = "", float Research = 0, string Part = "", string Title = "", string Ship = "");
+    string Flag = "", float Research = 0, string Part = "", string Title = "", string Ship = "", string Codex = "");
 
 public sealed record StoryStep(string Id, int Act = 0, List<StoryLine>? Say = null, List<StoryLine>? Done = null,
     List<StoryAlt>? Alts = null, List<StoryOption>? Choice = null, StorySpawn? Spawn = null, StoryReward? Reward = null,
@@ -381,6 +381,7 @@ public static class MainStory
         if (!string.IsNullOrEmpty(r.Part)) sim.Inventory[r.Part] = sim.Inventory.GetValueOrDefault(r.Part) + 1;
         if (!string.IsNullOrEmpty(r.Title) && !sim.Mech.Titles.Contains(r.Title)) sim.Mech.Titles.Add(r.Title);
         if (!string.IsNullOrEmpty(r.Ship)) { st.Owed.Add(r.Ship); PayOwed(sim); }
+        if (!string.IsNullOrEmpty(r.Codex)) foreach (var c in r.Codex.Split(',')) World.Codex.Unlock(sim, c.Trim());
         if (r.Fragment)
         {
             st.Fragments++;
@@ -431,6 +432,10 @@ public static class MainStory
             }
         }
     }
+
+    /// <summary>Yayın Hane bölgesi: çapa sisteminin Hanesi (çapa yoksa bulunulan sistem).</summary>
+    public static int HouseOf(Simulation sim, ArcState s) =>
+        KeeperHouses.Of(sim.Galaxy, s.Anchor >= 0 ? sim.Galaxy[s.Anchor] : sim.CurrentSystem);
 
     /// <summary>Ana hikâye açıksa Sessiz Kapı kararı yalnız son adıma (m4_choice) gelince verilebilir; Son Bekçi önce aşılır.</summary>
     public static bool FinalReady(Simulation sim)
@@ -483,6 +488,7 @@ public static class MainStory
                 return Counter(sim, a) - s.Base[i] >= (a.Count > 0 ? a.Count : a.Amount);
             case "lore": return Lore.Found(sim) >= a.Count;
             case "chronicle": return KeeperHouses.Total(sim) >= a.Count;
+            case "house": return KeeperHouses.Read(sim, HouseOf(sim, s)) >= a.Count;
             case "tech": return TechCount(sim, (int)a.Amount) >= a.Count;
             case "day": return sim.Day >= a.Count;
             case "flag": return FlagMatch(sim, a.Key);
@@ -726,14 +732,15 @@ public static class MainStory
             if (CurrentStep(sim, s) is not { } step) continue;
             int sys = TargetSystem(sim, s);
             var arc = StoryBook.Get(s.Id)!;
-            yield return new QuestEntry(s.Id == MainId ? "main" : "side", s.Id + "|" + step.Id, sys, J(sys), s.Step + 1, arc.Steps.Count, 0);
+            yield return new QuestEntry(s.Id == MainId ? "main" : arc.Kind == "ancient" ? "ancient" : "side", s.Id + "|" + step.Id, sys, J(sys), s.Step + 1, arc.Steps.Count, 0);
         }
         // söylenti: komşu sistemde bilinmeyen bölge yayı (elle yazılmış ipucu)
         int rumors = 0, max = Math.Clamp(st.Era, 1, 3);
         foreach (var s in st.Arcs.Where(a => !a.Known && !a.Done && a.Anchor >= 0 && (StoryBook.Get(a.Id)?.Where?.MinEra ?? 1) <= Research.Era(sim)).OrderBy(a => J(a.Anchor)))
         {
             int d = J(s.Anchor);
-            if (d is < 1 or > 2 || rumors >= max) continue;
+            bool ancient = StoryBook.Get(s.Id)?.Kind == "ancient"; // kadim zincir söylentisi uzaktan da duyulur (uzun hedef)
+            if ((!ancient && d is < 1 or > 2) || d < 1 || rumors >= max + 1) continue;
             rumors++;
             yield return new QuestEntry("rumor", s.Id, s.Anchor, d, 0, 0, 0);
         }
@@ -756,6 +763,7 @@ public static class MainStory
                 "career" or "sold" or "lore_read" => (Counter(sim, a) - b, a.Count > 0 ? a.Count : a.Amount),
                 "lore" => (Lore.Found(sim), a.Count),
                 "chronicle" => (KeeperHouses.Total(sim), a.Count),
+                "house" => (KeeperHouses.Read(sim, HouseOf(sim, s)), a.Count),
                 "fleet" => (Fleet.Count(sim), a.Count),
                 "credits" => (sim.Credits, a.Amount),
                 "cargo" or "deliver" => (sim.PlayerShip?.CargoOf(a.Good) ?? 0, a.Amount),

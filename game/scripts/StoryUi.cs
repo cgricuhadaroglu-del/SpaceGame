@@ -108,6 +108,9 @@ public partial class StoryUi : CanvasLayer
         string key = ending.ToUpperInvariant();
         _endTitle.Text = Tr("ENDING_" + key + "_TITLE");
         _endText.Text = Tr("ENDING_" + key + "_TEXT");
+        // ana hikâye son sözleri: oyuncunun seçimlerine göre (MainStory.EpilogueKeys)
+        var epi = MainStory.EpilogueKeys(sim);
+        if (epi.Count > 0) _endText.Text += "\n\n" + string.Join("\n\n", epi.Select(k => Tr(k)));
         _endStats.Text = string.Format(Tr("ENDING_STATS"), sim.Day + 1, sim.PiratesKilled, sim.Galaxy.Systems.Count(s => s.Visited),
             Career.Score(sim), Tr(Career.RankKey(sim)));
         _ending.Visible = true;

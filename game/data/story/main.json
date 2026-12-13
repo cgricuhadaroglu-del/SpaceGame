@@ -89,7 +89,8 @@
       "system": "start"
      },
      "reward": {
-      "credits": 100
+      "credits": 100,
+      "codex": "lore:race_pirates"
      },
      "nearStation": true
     },
@@ -152,7 +153,8 @@
       }
      ],
      "reward": {
-      "fragment": true
+      "fragment": true,
+      "codex": "lore:race_amber,lore:race_azure"
      },
      "site": "start",
      "nearStation": true
@@ -197,7 +199,8 @@
       "credits": 250,
       "rep": {
        "republic_b": 5
-      }
+      },
+      "codex": "lore:race_amber"
      },
      "next": "m1_dust",
      "ifFlag": "told_amber"
@@ -242,7 +245,8 @@
       "credits": 200,
       "rep": {
        "republic_a": 5
-      }
+      },
+      "codex": "lore:race_azure"
      },
      "next": "m1_dust",
      "ifFlag": "told_azure"
@@ -561,7 +565,8 @@
       "system": "origin"
      },
      "reward": {
-      "credits": 150
+      "credits": 150,
+      "codex": "lore:race_ash"
      }
     },
     {
@@ -917,7 +922,8 @@
       "credits": 200,
       "rep": {
        "orun": 10
-      }
+      },
+      "codex": "lore:race_orun"
      }
     },
     {
@@ -1050,7 +1056,8 @@
      "reward": {
       "fragment": true,
       "research": 30,
-      "credits": 300
+      "credits": 300,
+      "codex": "lore:race_ennari"
      }
     },
     {
@@ -1769,7 +1776,7 @@
       {
        "type": "chronicle",
        "role": "explore",
-       "count": 16
+       "count": 10
       },
       {
        "type": "deliver",

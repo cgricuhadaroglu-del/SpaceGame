@@ -1,0 +1,162 @@
+# Sekiz Hane kronikleri + ırk tarihleri (ansiklopedi "lore" kategorisi). gen.py içinde exec edilir.
+# Kart kimlikleri: lore:house_<id> (Hane özeti), lore:house_<id>_<n> (bölüm 1-4), lore:race_<id> (hikâye adımı açar).
+# Ton: düz ve kısa (karar 371); her bölüm bir önceki bilgiyi biraz bozar, Hane'nin kendi sesiyle yazılmıştır.
+S("CODEX_CAT_LORE", "Chronicles and history", "Kronikler ve tarih")
+S("CODEX_LORE_LOCKED_HINT", "Read Keeper ruins and inscriptions in this House's region.", "Bu Hane'nin bölgesindeki Bekçi kalıntı ve yazıtlarını oku.")
+S("MS_CHRONICLE_TOAST", "Chronicle of the {0}: chapter {1}/4 opened.", "{0} kroniği: {1}/4. bölüm açıldı.")
+S("MS_CHRONICLE_DONE", "The House's chronicle is complete. +{0} research.", "Hane'nin kroniği tamamlandı. +{0} araştırma.")
+
+HOUSES = [
+ ("song", ("House of Song", "Ses Hanesi"),
+  ("Resonance. Their ruins still hum. Their region lies close to the Orun.", "Rezonans. Kalıntıları hâlâ uğulduyor. Bölgeleri Orun'a yakın."),
+  [("The first note", "İlk nota",
+    "Before the gates, the Ennari spoke across the dark by singing into crystal. A note sung here was heard a thousand systems away, a little late and a little sad.",
+    "Kapılardan önce Ennari karanlığın öte yanına kristale şarkı söyleyerek konuşurdu. Burada söylenen bir nota bin sistem ötede duyulurdu, biraz gecikmiş ve biraz hüzünlü."),
+   ("Gardeners who listen", "Dinleyen bahçıvanlar",
+    "We taught the small grey people to tune the crystal. They were patient. We named them Orun, 'the ones who keep time'. They did not ask to be named.",
+    "Küçük gri halka kristali akort etmeyi öğrettik. Sabırlıydılar. Onlara Orun dedik, 'zamanı tutanlar'. Adlandırılmayı istemediler."),
+   ("A song with no singer", "Şarkıcısız şarkı",
+    "After the Ascension the crystal began to sing on its own. The tune was ours. The voices were our children's, and they were asking to be let back in.",
+    "Yükselişten sonra kristal kendi kendine şarkı söylemeye başladı. Ezgi bizimdi. Sesler çocuklarımızındı ve içeri alınmayı istiyorlardı."),
+   ("Silence as a gift", "Hediye olarak sessizlik",
+    "We broke our own crystal so the hungry could not follow the song home. The Orun wept in a key we had never taught them. Our piece of the key goes with them.",
+    "Açlar şarkıyı izleyip eve gelmesin diye kendi kristalimizi kırdık. Orun, onlara hiç öğretmediğimiz bir tonda ağladı. Anahtardaki payımız onlarla gidiyor.")]),
+ ("road", ("House of the Road", "Yol Hanesi"),
+  ("Gate-builders. Their region is full of unfinished gate skeletons.", "Kapı yapıcılar. Bölgeleri yarım kalmış kapı iskeletleriyle dolu."),
+  [("Folding the map", "Haritayı katlamak",
+    "A gate is a fold. You take two places that do not touch and press them together until they forget they were apart. The first fold took a whole House a whole age.",
+    "Kapı bir kıvrımdır. Birbirine değmeyen iki yeri alır, ayrı olduklarını unutana dek bastırırsın. İlk kıvrım bütün bir Hane'nin bütün bir çağını aldı."),
+   ("Ten thousand doors", "On bin kapı",
+    "We built a door for every star that had someone worth visiting. Then for every star. Then we stopped asking why. That was our mistake, though we did not know it yet.",
+    "Ziyarete değer birinin olduğu her yıldıza bir kapı yaptık. Sonra her yıldıza. Sonra nedenini sormayı bıraktık. Hatamız buydu, henüz bilmiyorduk."),
+   ("The road out", "Dışarı giden yol",
+    "Half of us asked for one more door: a door to nowhere, to the place between the folds. We built it. We built it well. They walked through and did not come back as themselves.",
+    "Yarımız bir kapı daha istedi: hiçbir yere, kıvrımların arasındaki yere açılan bir kapı. Yaptık. İyi yaptık. İçinden yürüdüler ve kendileri olarak dönmediler."),
+   ("Turning roads into fences", "Yolları çite çevirmek",
+    "We could not unbuild the doors. So we turned each one inward. Every road is now a fence post. If you travel through them, you are walking along our regret.",
+    "Kapıları sökemezdik. Her birini içe çevirdik. Her yol artık bir çit direği. İçlerinden geçerken pişmanlığımızın boyunca yürüyorsun.")]),
+ ("garden", ("House of the Garden", "Bahçe Hanesi"),
+  ("Life-shapers. Wrecks here are overgrown, and some hulls still breathe.", "Yaşam biçimleyiciler. Buradaki enkazlar yosun tutmuş, bazı gövdeler hâlâ nefes alıyor."),
+  [("Ships that grow", "Büyüyen gemiler",
+    "Our ships were seeded, not built. A hull took thirty years to grow and healed its own scars. We liked our ships to have opinions.",
+    "Gemilerimiz yapılmaz, ekilirdi. Bir gövde otuz yılda büyür, kendi yarasını kapatırdı. Gemilerimizin fikri olsun isterdik."),
+   ("The patient green", "Sabırlı yeşil",
+    "We planted worlds that would only bloom after we were gone. It is the only kind of gift worth giving. Some of you live on them now and call them lucky.",
+    "Biz gittikten sonra çiçek açacak dünyalar ektik. Verilmeye değer tek hediye budur. Bazılarınız şimdi onlarda yaşıyor ve onlara şanslı diyor."),
+   ("What the dust does", "Tozun yaptığı",
+    "When the Ascended returned as dust, our gardens greyed in a night. They did not kill. They drank the warmth and left the shape. We learned that hunger can be gentle.",
+    "Yükselenler toz olarak döndüğünde bahçelerimiz bir gecede griye döndü. Öldürmediler. Sıcaklığı içip şekli bıraktılar. Açlığın nazik olabildiğini öğrendik."),
+   ("A seed for later", "Sonrası için bir tohum",
+    "We hid one last seed: a ship that remembers how to be alive. Whoever wakes it must bring warmth, not take it. We named it Sprout, because we were tired of grand names.",
+    "Son bir tohum sakladık: canlı olmayı hatırlayan bir gemi. Onu uyandıran sıcaklık getirmeli, almamalı. Adını Filiz koyduk, büyük adlardan yorulmuştuk.")]),
+ ("forge", ("House of the Forge", "Ocak Hanesi"),
+  ("Weapon-smiths. Their region is cold foundries and scorched moons.", "Silah ustaları. Bölgeleri soğumuş dökümhaneler ve yanık aylar."),
+  [("Hot hands", "Sıcak eller",
+    "We made tools. Then tools that made tools. We were proud that nothing we forged ever broke. We should have forged something that could.",
+    "Alet yaptık. Sonra alet yapan aletler. Dövdüğümüz hiçbir şeyin kırılmamasından gurur duyduk. Kırılabilen bir şey dövmeliydik."),
+   ("The weapon no one asked for", "Kimsenin istemediği silah",
+    "When our children turned to dust, the other Houses asked for walls. We gave them a cannon that burns warmth into a target. It is the only thing the Ash fear: too much of what they want.",
+    "Çocuklarımız toza dönünce öbür Haneler duvar istedi. Biz onlara hedefe sıcaklık yakan bir top verdik. Kül'ün korktuğu tek şey: istediklerinden fazlası."),
+   ("Embers", "Korlar",
+    "We fired the cannon until our forges went cold. The Ash learned to scatter. We learned that a weapon that wins every battle can still lose the war.",
+    "Ocaklarımız soğuyana dek topu ateşledik. Kül dağılmayı öğrendi. Her savaşı kazanan bir silahın savaşı yine de kaybedebileceğini öğrendik."),
+   ("The last ember", "Son kor",
+    "We sealed the hottest coal we had inside a hull and called it Ember. It is not a gift. It is a warning that can also shoot.",
+    "Elimizdeki en sıcak kömürü bir gövdenin içine kapattık ve ona Kor dedik. Hediye değil. Ateş de edebilen bir uyarı.")]),
+ ("passage", ("House of Passage", "Göç Hanesi"),
+  ("Drive-makers and travellers. Their region is full of empty harbours.", "Sürücü yapıcılar ve yolcular. Bölgeleri boş limanlarla dolu."),
+  [("Never stay", "Hiç kalma",
+    "Our House was never at home. We lived on the move and judged a life by the number of suns it had seen. Our harbours were only ever half-built, because we never stayed to finish them.",
+    "Hanemiz hiç evde olmadı. Yolda yaşadık, bir hayatı gördüğü güneş sayısıyla tarttık. Limanlarımız hep yarım kaldı, bitirmek için hiç kalmadık."),
+   ("A drive without a road", "Yolsuz sürücü",
+    "We built a drive that skips without gates, short hops through the folds. The Road House called it rude. We called it freedom.",
+    "Kapısız sıçrayan bir sürücü yaptık, kıvrımların arasından kısa atlamalar. Yol Hanesi buna kabalık dedi. Biz özgürlük dedik."),
+   ("Who went first", "İlk giden",
+    "It was us. We were first to step into the place between. We came back changed, and we brought the others with us. The Ascension began with travellers who wanted to see one more thing.",
+    "Bizdik. Aradaki yere ilk adım atan bizdik. Değişmiş döndük ve ötekileri de yanımızda götürdük. Yükseliş, bir şey daha görmek isteyen yolculardan başladı."),
+   ("A traveller who stayed", "Kalan bir yolcu",
+    "One of us refused. She stayed in her ship at the last harbour and finished it. The ship is called Wayfarer. She is still in it, in a way.",
+    "Birimiz reddetti. Son limanda gemisinde kaldı ve limanı bitirdi. Geminin adı Yolcu. O hâlâ içinde, bir bakıma.")]),
+ ("shadow", ("House of Shadow", "Gölge Hanesi"),
+  ("The first to Ascend. Their region is quiet and thick with Ash.", "İlk yükselenler. Bölgeleri sessiz ve Kül'le dolu."),
+  [("We wanted more", "Daha fazlasını istedik",
+    "We were tired of hunger, cold and dying. The place between promised none of those. We believed it. We were the first to go, and we went singing.",
+    "Açlıktan, soğuktan ve ölmekten yorulmuştuk. Aradaki yer bunların hiçbirini vaat etmiyordu. İnandık. İlk giden bizdik ve şarkı söyleyerek gittik."),
+   ("What we became", "Neye dönüştük",
+    "There is no hunger between the folds. There is no warmth either. We became minds made of dust, and we forgot what warm felt like. Forgetting is a kind of hunger.",
+    "Kıvrımların arasında açlık yok. Sıcaklık da yok. Tozdan zihinlere dönüştük ve sıcağın nasıl bir şey olduğunu unuttuk. Unutmak da bir tür açlık."),
+   ("Knocking", "Kapıyı çalmak",
+    "We knocked on the gates to come home. Our siblings had turned them into fences. We knocked harder. They called it an attack. We called it knocking.",
+    "Eve dönmek için kapıları çaldık. Kardeşlerimiz onları çite çevirmişti. Daha sert çaldık. Buna saldırı dediler. Biz çalmak dedik."),
+   ("A shell for the grey", "Gri için bir kabuk",
+    "One of us remembered enough to want a body again. We grew it a shell from dust. It flies for whoever is brave enough to carry a little of us. It always asks for something back.",
+    "Birimiz yeniden beden isteyecek kadar hatırladı. Ona tozdan bir kabuk büyüttük. Bizden biraz taşıyacak kadar cesur olan için uçar. Karşılığında hep bir şey ister.")]),
+ ("wall", ("House of the Wall", "Sur Hanesi"),
+  ("Shield-makers. Their region has broken shield towers that still flicker.", "Kalkan yapıcılar. Bölgelerinde hâlâ titreyen yıkık kalkan kuleleri var."),
+  [("A wall is a promise", "Duvar bir sözdür",
+    "We believed a good wall says: you are safe here. We built walls that said it so loudly that whole worlds slept well for ten thousand years.",
+    "İyi bir duvarın 'burada güvendesin' dediğine inandık. Bunu öyle yüksek sesle söyleyen duvarlar yaptık ki bütün dünyalar on bin yıl rahat uyudu."),
+   ("Walls against family", "Aileye karşı duvarlar",
+    "When the Ash came back, we were asked to keep out our own children. We did it. We did it well. It is the work we are least proud of and most skilled at.",
+    "Kül döndüğünde kendi çocuklarımızı dışarıda tutmamız istendi. Yaptık. İyi yaptık. En az gurur duyduğumuz ve en iyi yaptığımız iş bu."),
+   ("Towers that remember", "Hatırlayan kuleler",
+    "Our shield towers learned the shape of every Ash that touched them. Some towers still flicker when you pass, checking if you are family.",
+    "Kalkan kulelerimiz onlara dokunan her Kül'ün şeklini öğrendi. Bazı kuleler sen geçerken hâlâ titrer, aileden misin diye bakar."),
+   ("The last rampart", "Son sur",
+    "We folded our final wall into a ship. It is called Rampart, it is slow and it does not care. Anything standing behind it will be fine.",
+    "Son duvarımızı bir gemiye katladık. Adı Sur, yavaş ve umursamaz. Arkasında duran her şey iyi olur.")]),
+ ("memory", ("House of Memory", "Hafıza Hanesi"),
+  ("Archivists. Their region is calm and dense with inscriptions.", "Arşivciler. Bölgeleri sakin ve yazıtlarla yoğun."),
+  [("Writing on everything", "Her şeye yazmak",
+    "We wrote on gates, on moons, on the insides of stars. Not to be remembered. To remember. We were the House that kept the receipts.",
+    "Kapılara, aylara, yıldızların içine yazdık. Hatırlanmak için değil. Hatırlamak için. Makbuzları saklayan Hane bizdik."),
+   ("The key", "Anahtar",
+    "It was our idea to break the key in eight. No single House could open the fence. No single House could be blamed. We thought that was wisdom.",
+    "Anahtarı sekize bölmek bizim fikrimizdi. Tek bir Hane çiti açamazdı. Tek bir Hane suçlanamazdı. Bunun bilgelik olduğunu sandık."),
+   ("Those who stayed", "Kalanlar",
+    "The last of us did not die. They poured themselves into the gates, one Ennari for each ring, to hold the fence shut. Every gate is a person. Say thank you when you jump.",
+    "Sonuncularımız ölmedi. Çiti kapalı tutmak için kendilerini kapılara döktüler, her halkaya bir Ennari. Her kapı birisi. Atlarken teşekkür et."),
+   ("A note for the finder", "Bulan kişiye not",
+    "If you are reading this, the key is moving again and someone small and loud carries it. Good. We were quiet for too long. Decide better than we did.",
+    "Bunu okuyorsan anahtar yine yer değiştiriyor ve onu küçük, gürültülü biri taşıyor. İyi. Fazla uzun süre sessiz kaldık. Bizden iyi karar ver.")]),
+]
+for hid, name, summary, chapters in HOUSES:
+    H = hid.upper()
+    S(f"CODEX_LORE_HOUSE_{H}", *name)
+    S(f"CODEX_LORE_HOUSE_{H}_TEXT", *summary)
+    for n, (ten, ttr, en, tr) in enumerate(chapters, 1):
+        S(f"CODEX_LORE_HOUSE_{H}_{n}", f"{name[0]} {n}: {ten}", f"{name[1]} {n}: {ttr}")
+        S(f"CODEX_LORE_HOUSE_{H}_{n}_TEXT", en, tr)
+assert len(HOUSES) == 8 and all(len(h[3]) == 4 for h in HOUSES)
+
+# Irk tarihleri: ana hikâye adımlarının ödülü (reward.codex) açar
+RACES = [
+ ("ennari", ("The Ennari", "Ennari"),
+  ("The Keepers. An ancient people who built the gate network a hundred thousand years ago and split in two: half Ascended into dust, half stayed and became the gates. They valued memory and balance, and fought with gravity and harmony: gravity wells, gate jumps, resonance shields.",
+   "Bekçiler. Kapı ağını yüz bin yıl önce kuran ve ikiye bölünen kadim halk: yarısı yükselip toza döndü, yarısı kalıp kapıya dönüştü. Hafızaya ve dengeye değer verirlerdi; yerçekimi ve uyumla savaşırlardı: çekim kuyusu, kapı sıçraması, rezonans kalkanı.")),
+ ("ash", ("The Ash", "Kül"),
+  ("The Ascended half of the Ennari. Minds of dust from the place between the gates, hungry for warmth and matter they no longer remember. They ignore shields with phase dust, rot hulls over time and hide from scanners. They do not hate. They want to go home.",
+   "Ennari'nin yükselen yarısı. Kapıların arasındaki yerden gelen tozdan zihinler; artık hatırlamadıkları sıcaklık ve maddeye açlar. Faz tozuyla kalkanı yok sayar, gövdeyi zamanla çürütür, tarayıcıdan saklanırlar. Nefret etmezler. Eve dönmek isterler.")),
+ ("orun", ("The Orun", "Orun"),
+  ("The Keepers' gardeners, raised to tend the gates. When their masters left they kept watch for a hundred thousand years. Patient and listening, they build crystal hulls that heal themselves and fight with resonance: the bell lance sings through half a shield.",
+   "Bekçilerin bahçıvanları, kapılara bakmak için yetiştirildiler. Efendileri gidince yüz bin yıl nöbet tuttular. Sabırlı ve dinleyen bir halk; kendini onaran kristal gövdeler yapar, rezonansla savaşır: çan mızrağı kalkanın yarısını şarkıyla geçer.")),
+ ("azure", ("The Azure Union", "Mavi Birlik"),
+  ("The colonies that first charted the gate network, three hundred years ago. A culture of order and records: shields and energy weapons, long range, many turrets, round blue-white hulls. They believe order saves lives, and they keep a file on everything.",
+   "Kapı ağını üç yüz yıl önce ilk haritalayan koloniler birliği. Düzen ve kayıt kültürü: kalkan ve enerji silahı, uzun menzil, bol taret, yuvarlak mavi-beyaz gövdeler. Düzenin hayat kurtardığına inanırlar ve her şeyin dosyasını tutarlar.")),
+ ("amber", ("The Amber Republic", "Kehribar Cumhuriyeti"),
+  ("An industrial republic born on foundry worlds. Power reassures them: kinetic guns, railguns, missiles and heavy armour on angular amber hulls with warning stripes. Their yards build fast and their diplomats speak slowly.",
+   "Dökümhane dünyalarından çıkan sanayi cumhuriyeti. Güç onlara güven verir: kinetik top, ray topu, füze ve ağır zırh; uyarı şeritli köşeli amber gövdeler. Tersaneleri hızlı yapar, diplomatları yavaş konuşur.")),
+ ("pirates", ("The free crews", "Serbest tayfalar"),
+  ("Lost colonies and salvagers cut off whenever a gate went dark. They live for today, fly welded patchwork ships and fight with rocket salvos, hooks, boarding and sabotage. Some of them only became pirates because nobody came.",
+   "Bir kapı her karardığında kopan kayıp koloniler ve hurdacılar. Bugün için yaşarlar; kaynaklı yamalı gemilerle uçar, roket salvosu, kanca, bindirme ve sabotajla savaşırlar. Bazıları yalnızca kimse gelmediği için korsan oldu.")),
+]
+for rid, name, text in RACES:
+    S(f"CODEX_LORE_RACE_{rid.upper()}", *name)
+    S(f"CODEX_LORE_RACE_{rid.upper()}_TEXT", *text)
+
+# ana hikâye adımı → açtığı ırk kartı
+_CODEX = {"m1_crows": "race_pirates", "m1_job_amber": "race_amber", "m1_job_azure": "race_azure", "m1_table": "race_amber,race_azure",
+          "m2_shades": "race_ash", "m3_chime": "race_orun", "m3_vault": "race_ennari"}
+for _st in M:
+    if _st["id"] in _CODEX:
+        _st.setdefault("reward", {})["codex"] = ",".join("lore:" + c for c in _CODEX[_st["id"]].split(","))

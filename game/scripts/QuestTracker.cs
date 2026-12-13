@@ -19,9 +19,13 @@ public partial class QuestTracker : CanvasLayer
     private float _timer;
     private string _last = "";
 
+    private MainStoryUi _storyUi = null!;
+
     public override void _Ready()
     {
         Layer = 6;
+        _storyUi = new MainStoryUi(); // ana hikâye diyalog/seçim kartı (aynı katmanda, Bind ile bağlanır)
+        AddChild(_storyUi);
         _panel = new PanelContainer { OffsetLeft = 16, OffsetTop = 172, CustomMinimumSize = new Vector2(400, 0), MouseFilter = Control.MouseFilterEnum.Pass };
         var style = new StyleBoxFlat { BgColor = new Color(0.05f, 0.06f, 0.08f, 0.72f), BorderColor = new Color(0.9f, 0.6f, 0.25f, 0.6f),
             ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 4, ContentMarginBottom = 6 };
@@ -41,7 +45,7 @@ public partial class QuestTracker : CanvasLayer
         v.AddChild(_box);
     }
 
-    public void Bind(Simulation sim) { if (_sim != sim) { _sim = sim; _last = ""; } }
+    public void Bind(Simulation sim) { if (_sim != sim) { _sim = sim; _last = ""; } _storyUi.Bind(sim); }
 
     public void Toggle() { _collapsed = !_collapsed; _last = ""; }
 
@@ -65,7 +69,8 @@ public partial class QuestTracker : CanvasLayer
             var b = new Button { Text = lines[i], Flat = true, Alignment = HorizontalAlignment.Left, TooltipText = Tr("QUESTS_ROUTE_TIP"),
                 FocusMode = Control.FocusModeEnum.None };
             b.AddThemeFontSizeOverride("font_size", 15);
-            b.AddThemeColorOverride("font_color", e.Kind == "alert" ? new Color(1f, 0.45f, 0.35f) : e.Kind == "unique" ? new Color(1f, 0.6f, 0.95f)
+            b.AddThemeColorOverride("font_color", e.Kind == "main" ? new Color(1f, 0.85f, 0.4f) : e.Kind == "ancient" ? new Color(0.95f, 0.8f, 0.45f)
+                : e.Kind == "side" ? new Color(0.6f, 0.9f, 1f) : e.Kind == "rumor" ? new Color(0.7f, 0.7f, 0.75f) : e.Kind == "alert" ? new Color(1f, 0.45f, 0.35f) : e.Kind == "unique" ? new Color(1f, 0.6f, 0.95f)
                 : e.Kind.EndsWith("_return") ? new Color(0.55f, 1f, 0.6f) : new Color(0.88f, 0.9f, 0.95f));
             int sys = e.System;
             b.Pressed += () =>
@@ -74,6 +79,7 @@ public partial class QuestTracker : CanvasLayer
                 bool ok = sys == _sim.CurrentSystem.Id || Route.Set(_sim, sys);
                 AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
             };
+            if (e.Kind is "main" or "side" or "ancient") b.TooltipText = StoryText.StepTip(_sim!, e.Id) + "\n\n" + Tr("QUESTS_ROUTE_TIP");
             _box.AddChild(b);
         }
         if (entries.Count > 8) _box.AddChild(new Label { Text = string.Format(Tr("QUESTS_MORE"), entries.Count - 8) });
@@ -90,6 +96,10 @@ public partial class QuestTracker : CanvasLayer
             "bounty" => string.Format(Tr("QUESTS_BOUNTY"), e.Done, e.Need, where, e.Reward),
             "survey" => string.Format(Tr("QUESTS_SURVEY"), e.Done, e.Need, where, e.Reward),
             "bounty_return" or "survey_return" => string.Format(Tr("QUESTS_RETURN"), where, e.Reward),
+            "main" => string.Format(Tr("QUESTS_MAIN"), StoryText.StepTitle(e.Id), where),
+            "side" => string.Format(Tr("QUESTS_SIDE"), Tr("ARC_" + e.Id.Split('|')[0].ToUpperInvariant() + "_TITLE"), StoryText.StepTitle(e.Id), where),
+            "ancient" => string.Format(Tr("QUESTS_ANCIENT"), Tr("ARC_" + e.Id.Split('|')[0].ToUpperInvariant() + "_TITLE"), StoryText.StepTitle(e.Id), where),
+            "rumor" => string.Format(Tr("QUESTS_RUMOR"), Tr("ARC_" + e.Id.ToUpperInvariant() + "_RUMOR"), where),
             "unique" => string.Format(Tr("QUESTS_UNIQUE"), Tr("UNIQUE_" + e.Id.ToUpperInvariant()), e.Done + 1, e.Need, Tr("QUESTS_STEP_" + e.Good.ToUpperInvariant()), where),
             _ => e.Kind,
         };

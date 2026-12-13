@@ -656,7 +656,7 @@ M.append(step("m4_lastkeeper", 4,
                "...Yeter. Gürültülüsün ama dinledin. Seç ufaklık. Artık onlar adına seçemeyecek kadar yorgunum."),
           line("usta", "calm", "MS_M4_LASTKEEPER_DONE2", "Captain. Whatever you choose, come home after. The coffee's on.",
                "Kaptan. Ne seçersen seç, sonra eve gel. Kahve ocakta.")],
-    alts=[alt("kill", "combat", system="silent", faction="ash", count=8), alt("chronicle", "explore", count=16),
+    alts=[alt("kill", "combat", system="silent", faction="ash", count=8), alt("chronicle", "explore", count=10),
           alt("deliver", "industry", system="silent", good="void_shard", amount=20, station="none")],
     spawn={"kind": "ash", "count": 7, "system": "silent", "boss": True, "power": 3.0},
     reward={"research": 50, "title": "keeper_heard"}))

@@ -376,6 +376,8 @@ public static class Anomalies
                 break;
         }
         Career.Add(sim, "anomalies");
+        // araştırmacı eşyası: arkeoloji kiti ya da ksenodeşifre ile anomaliden de Hane kroniği okunur (rol eşyası fark yaratır)
+        if (MainStory.HasGear(sim, "archaeology") || MainStory.HasGear(sim, "xeno")) KeeperHouses.OnRead(sim, sim.Galaxy[a.System]);
         PartRefit.OnAnomaly(sim, a); // kalıntı parça (C7)
         if ((int)Career.Get(sim, "anomalies") % 4 == 0) ResearchQueue.Eureka(sim); // her dördüncü anomali ilham verir (görev 286; 19:27Z kısıldı)
         Codex.Unlock(sim, "site:anomaly");

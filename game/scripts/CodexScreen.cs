@@ -151,6 +151,17 @@ public partial class CodexScreen : CanvasLayer
                 + (u.Part is { } up ? "\n\n" + string.Format(Tr("UNIQUE_REWARD_PART"), PartNames.Name(up)) : "")
                 + (u.Title is { } ut ? "\n" + string.Format(Tr("UNIQUE_REWARD_TITLE"), Tr("TITLE_" + ut.ToUpperInvariant())) : ""),
                 () => u.Part is { } pp && _catalog.Parts.TryGetValue(pp, out var pd) ? ShipArt.Part(pd.Art)?.Lit.DiffuseTexture : null, new Color(1f, 0.45f, 0.85f)));
+        // kronikler ve ırk tarihleri (ana hikâye): Hane bölgesindeki kalıntı/yazıt okununca, ırk kartları hikâye adımıyla açılır
+        foreach (var rid in new[] { "ennari", "ash", "orun", "azure", "amber", "pirates" })
+            _cards.Add(new Card("lore:race_" + rid, "lore", Tr("CODEX_LORE_RACE_" + rid.ToUpperInvariant()), Tr("CODEX_LORE_RACE_" + rid.ToUpperInvariant() + "_TEXT"),
+                () => null, new Color(0.85f, 0.7f, 0.35f)));
+        foreach (var hid in KeeperHouses.Ids)
+        {
+            string H = "CODEX_LORE_HOUSE_" + hid.ToUpperInvariant();
+            _cards.Add(new Card("lore:house_" + hid, "lore", Tr(H), Tr(H + "_TEXT") + "\n\n" + Tr("CODEX_LORE_LOCKED_HINT"), () => null, new Color(0.95f, 0.8f, 0.4f)));
+            for (int n = 1; n <= KeeperHouses.Chapters; n++)
+                _cards.Add(new Card($"lore:house_{hid}_{n}", "lore", Tr($"{H}_{n}"), Tr($"{H}_{n}_TEXT"), () => null, new Color(0.95f, 0.8f, 0.4f)));
+        }
         _cards.Add(Site("ancient_gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
         foreach (var s in g.StarTypes)
             _cards.Add(new Card("star:" + s.Id, "star", Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}"), Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}_TEXT"),

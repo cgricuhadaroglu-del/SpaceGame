@@ -1,0 +1,447 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>Hikâye metin yardımcıları: anahtar → yay, {0} yer tutucusu, adım başlığı ve yol ipucu.</summary>
+public static class StoryText
+{
+    private static Dictionary<string, string>? _arcOfKey;
+
+    /// <summary>Satır anahtarının ait olduğu yay (metindeki {0} o yayın hedef sistemiyle doldurulur).</summary>
+    public static string ArcOf(string key)
+    {
+        if (_arcOfKey is null)
+        {
+            _arcOfKey = new();
+            foreach (var a in StoryBook.Arcs)
+                foreach (var st in a.Steps)
+                {
+                    _arcOfKey["MS_" + st.Id.ToUpperInvariant() + "_TEXT"] = a.Id;
+                    foreach (var l in (st.Say ?? new()).Concat(st.Done ?? new()).Concat(st.Choice?.SelectMany(o => o.Then ?? new()) ?? Enumerable.Empty<StoryLine>()))
+                        _arcOfKey.TryAdd(l.Key, a.Id);
+                }
+        }
+        return _arcOfKey.TryGetValue(key, out var id) ? id : MainStory.MainId;
+    }
+
+    public static string Fill(Simulation sim, string key)
+    {
+        string text = TranslationServer.Translate(key);
+        if (!text.Contains("{0}")) return text;
+        var s = MainStory.State(sim, ArcOf(key));
+        int sys = MainStory.TargetSystem(sim, s);
+        string name = sys >= 0 ? sim.Galaxy[sys].Name : "?";
+        return text.Replace("{0}", name);
+    }
+
+    public static string StepTitle(string entryId)
+    {
+        var parts = entryId.Split('|');
+        return parts.Length < 2 ? "" : TranslationServer.Translate("MS_" + parts[1].ToUpperInvariant() + "_TITLE");
+    }
+
+    /// <summary>İpucu: adım metni + bitirme yolları (rol, ilerleme, eksik rol eşyası).</summary>
+    public static string StepTip(Simulation sim, string entryId)
+    {
+        var parts = entryId.Split('|');
+        if (parts.Length < 2) return "";
+        string arcId = parts[0];
+        var lines = new List<string> { Fill(sim, "MS_" + parts[1].ToUpperInvariant() + "_TEXT"), "", TranslationServer.Translate("MS_WAYS") };
+        var s = MainStory.State(sim, arcId);
+        foreach (var (alt, done, need, _) in MainStory.AltStatus(sim, arcId))
+            lines.Add("• " + AltLine(sim, s, alt, done, need));
+        return string.Join("\n", lines);
+    }
+
+    public static string AltLine(Simulation sim, ArcState? s, StoryAlt a, float done, float need)
+    {
+        string T(string k) => TranslationServer.Translate(k);
+        int sys = s is null ? -1 : MainStory.Resolve(sim, s, a.System);
+        string sysName = sys >= 0 ? sim.Galaxy[sys].Name : "";
+        string good = string.IsNullOrEmpty(a.Good) ? "" : T("GOOD_" + a.Good.ToUpperInvariant());
+        string key = a.Type switch
+        {
+            "kill" when a.Faction == "ash" => string.IsNullOrEmpty(a.System) ? "MS_ALT_KILL_ASH" : "MS_ALT_KILL_ASH_IN",
+            "kill" => string.IsNullOrEmpty(a.System) ? "MS_ALT_KILL_ANY" : "MS_ALT_KILL",
+            "dock" when a.Station == "alien" => "MS_ALT_DOCK_ALIEN",
+            "career" => "MS_ALT_CAREER_" + a.Key.ToUpperInvariant(),
+            "tech" => "MS_ALT_TECH_" + Math.Clamp((int)a.Amount, 1, 5),
+            _ => "MS_ALT_" + a.Type.ToUpperInvariant(),
+        };
+        string text;
+        try { text = string.Format(T(key), done, need, good, sysName); } catch (FormatException) { text = T(key); }
+        string role = a.Role is "any" or "" ? "" : "[" + T("MS_ROLE_" + a.Role.ToUpperInvariant()) + "] ";
+        string gear = string.IsNullOrEmpty(a.Gear) ? "" : "  (" + string.Format(T("MS_ALT_GEAR"), GearName(a.Gear)) + (MainStory.HasGear(sim, a.Gear) ? " ✓" : "") + ")";
+        return role + text + gear;
+    }
+
+    /// <summary>Rol eşyası etiketinin okunur adı: o etiketi taşıyan temel parçanın adı.</summary>
+    public static string GearName(string tag)
+    {
+        string id = tag switch
+        {
+            "archaeology" => "archaeology_kit", "xeno" => "xeno_decoder", "probe" => "probe_launcher", "market" => "market_link",
+            "survey" => "survey_scanner", "lab" => "analysis_lab", "smuggler" => "smuggler_hold", _ => tag,
+        };
+        return PartNames.Name(id);
+    }
+}
+
+/// <summary>
+/// Ana hikâye arayüzü (kullanıcı 13.12 19:27Z: oyun ana hikâyeye yönlendirsin; "hikâye çok canlı olmalı").
+/// Alt ortada diyalog kartı: konuşanın koddan çizilmiş yer tutucu portresi (karar 430'a dek), adı, metni, Devam (Enter).
+/// Seçim adımında seçim kartı (seçenekler ipucunda sonuçlarıyla; şartı tutmayan gri ve nedenli).
+/// Ödeme yolu varsa "N kr öde" düğmesi. Adım/kronik bildirimi üstte kısa yazı. Oyun durmaz (gerçek zaman + duraklat).
+/// </summary>
+public partial class MainStoryUi : Control
+{
+    private Simulation? _sim;
+    private readonly Queue<StoryLine> _queue = new();
+    private PanelContainer _card = null!;
+    private StoryPortrait _portrait = null!;
+    private Label _name = null!;
+    private RichTextLabel _text = null!;
+    private Button _next = null!;
+    private Label _act = null!;
+    private float _actTime;
+    private PanelContainer _choice = null!;
+    private VBoxContainer _choiceBox = null!;
+    private string _choiceSig = "";
+    private HBoxContainer _pay = null!;
+    private string _paySig = "";
+    private Label _toast = null!;
+    private float _toastTime;
+    private float _poll;
+
+    public override void _Ready()
+    {
+        SetAnchorsPreset(LayoutPreset.FullRect);
+        MouseFilter = MouseFilterEnum.Ignore;
+
+        _act = new Label { HorizontalAlignment = HorizontalAlignment.Center, Visible = false, MouseFilter = MouseFilterEnum.Ignore };
+        _act.SetAnchorsPreset(LayoutPreset.CenterTop);
+        _act.OffsetTop = 120; _act.OffsetLeft = -400; _act.OffsetRight = 400;
+        _act.AddThemeFontSizeOverride("font_size", 34);
+        _act.AddThemeColorOverride("font_color", new Color(1f, 0.82f, 0.45f));
+        _act.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.8f));
+        _act.AddThemeConstantOverride("outline_size", 6);
+        AddChild(_act);
+
+        _toast = new Label { HorizontalAlignment = HorizontalAlignment.Center, Visible = false, MouseFilter = MouseFilterEnum.Ignore };
+        _toast.SetAnchorsPreset(LayoutPreset.CenterTop);
+        _toast.OffsetTop = 74; _toast.OffsetLeft = -360; _toast.OffsetRight = 360;
+        _toast.AddThemeFontSizeOverride("font_size", 18);
+        _toast.AddThemeColorOverride("font_color", new Color(1f, 0.9f, 0.6f));
+        _toast.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.8f));
+        _toast.AddThemeConstantOverride("outline_size", 4);
+        AddChild(_toast);
+
+        _card = Panel(new Color(0.95f, 0.72f, 0.35f, 0.8f));
+        _card.SetAnchorsPreset(LayoutPreset.CenterBottom);
+        _card.GrowHorizontal = GrowDirection.Both; _card.GrowVertical = GrowDirection.Begin;
+        _card.OffsetLeft = -380; _card.OffsetRight = 380; _card.OffsetBottom = -96;
+        _card.Visible = false;
+        AddChild(_card);
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 12);
+        _card.AddChild(row);
+        _portrait = new StoryPortrait { CustomMinimumSize = new Vector2(104, 120) };
+        row.AddChild(_portrait);
+        var col = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        row.AddChild(col);
+        _name = new Label();
+        _name.AddThemeFontSizeOverride("font_size", 17);
+        _name.AddThemeColorOverride("font_color", new Color(1f, 0.8f, 0.45f));
+        col.AddChild(_name);
+        _text = new RichTextLabel { FitContent = true, ScrollActive = false, CustomMinimumSize = new Vector2(560, 64), SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        _text.AddThemeFontSizeOverride("normal_font_size", 17);
+        col.AddChild(_text);
+        _next = new Button { Text = Tr("MS_CONTINUE"), SizeFlagsHorizontal = SizeFlags.ShrinkEnd, FocusMode = FocusModeEnum.None };
+        _next.Pressed += Advance;
+        col.AddChild(_next);
+
+        _choice = Panel(new Color(1f, 0.6f, 0.3f, 0.9f));
+        _choice.SetAnchorsPreset(LayoutPreset.Center);
+        _choice.GrowHorizontal = GrowDirection.Both; _choice.GrowVertical = GrowDirection.Both;
+        _choice.OffsetLeft = -340; _choice.OffsetRight = 340;
+        _choice.Visible = false;
+        AddChild(_choice);
+        _choiceBox = new VBoxContainer();
+        _choiceBox.AddThemeConstantOverride("separation", 6);
+        _choice.AddChild(_choiceBox);
+
+        _pay = new HBoxContainer { MouseFilter = MouseFilterEnum.Pass };
+        _pay.SetAnchorsPreset(LayoutPreset.CenterBottom);
+        _pay.GrowHorizontal = GrowDirection.Both; _pay.GrowVertical = GrowDirection.Begin;
+        _pay.OffsetBottom = -60; _pay.OffsetLeft = -300; _pay.OffsetRight = 300;
+        _pay.Alignment = BoxContainer.AlignmentMode.Center;
+        AddChild(_pay);
+    }
+
+    private static PanelContainer Panel(Color border)
+    {
+        var p = new PanelContainer { MouseFilter = MouseFilterEnum.Stop };
+        var st = new StyleBoxFlat { BgColor = new Color(0.06f, 0.06f, 0.08f, 0.93f), BorderColor = border,
+            ContentMarginLeft = 12, ContentMarginRight = 12, ContentMarginTop = 10, ContentMarginBottom = 10 };
+        st.SetBorderWidthAll(2);
+        st.SetCornerRadiusAll(6);
+        p.AddThemeStyleboxOverride("panel", st);
+        return p;
+    }
+
+    public void Bind(Simulation sim)
+    {
+        if (_sim == sim) return;
+        _sim = sim;
+        _queue.Clear();
+        _card.Visible = false;
+        _choiceSig = _paySig = "";
+    }
+
+    public override void _UnhandledKeyInput(InputEvent e)
+    {
+        if (e is InputEventKey { Pressed: true, Echo: false } k && k.Keycode is Key.Enter or Key.KpEnter && _card.Visible)
+        {
+            Advance();
+            GetViewport().SetInputAsHandled();
+        }
+    }
+
+    public override void _Process(double delta)
+    {
+        float dt = (float)delta;
+        if (_actTime > 0 && (_actTime -= dt) <= 0) _act.Visible = false;
+        if (_toastTime > 0 && (_toastTime -= dt) <= 0) _toast.Visible = false;
+        if (_sim is null || !_sim.MainStory.On) { _card.Visible = _choice.Visible = false; return; }
+        var st = _sim.MainStory;
+        if (st.Lines.Count > 0)
+        {
+            foreach (var l in st.Lines) _queue.Enqueue(l);
+            st.Lines.Clear();
+            if (!_card.Visible) Advance();
+        }
+        if (st.LastDone is { } done)
+        {
+            st.LastDone = null;
+            Toast(string.Format(Tr("MS_STEP_DONE"), StoryText.StepTitle(done)));
+            AudioDirector.Ui("ui_confirm");
+        }
+        if (st.LastChronicle is { } ch)
+        {
+            st.LastChronicle = null;
+            var p = ch.Split('|');
+            Toast(string.Format(Tr("MS_CHRONICLE_TOAST"), Tr("CODEX_LORE_HOUSE_" + p[0].ToUpperInvariant()), p.Length > 1 ? p[1] : "?"));
+        }
+        if ((_poll -= dt) > 0) return;
+        _poll = 0.25f;
+        UpdateChoice();
+        UpdatePay();
+    }
+
+    private void Toast(string text)
+    {
+        _toast.Text = text;
+        _toast.Visible = true;
+        _toastTime = 4f;
+    }
+
+    private void Advance()
+    {
+        if (_sim is null) return;
+        while (_queue.Count > 0)
+        {
+            var l = _queue.Dequeue();
+            if (l.Who == "narrator" && l.Expr is "act" && l.Key.StartsWith("MS_ACT_"))
+            {
+                _act.Text = Tr(l.Key);
+                _act.Visible = true;
+                _actTime = 4f;
+                AudioDirector.Ui("fanfare");
+                continue;
+            }
+            if (l.Expr is "era" or "ship")
+            {
+                Toast(Tr(l.Key));
+                AudioDirector.Ui("fanfare");
+                continue;
+            }
+            _name.Text = l.Who == "narrator" ? "" : Tr("MS_WHO_" + l.Who.ToUpperInvariant());
+            _text.Text = StoryText.Fill(_sim, l.Key);
+            _portrait.Set(l.Who, l.Expr);
+            _portrait.Visible = l.Who != "narrator";
+            _next.Text = Tr("MS_CONTINUE") + (_queue.Count > 0 ? $"  ({_queue.Count})" : "") + "  [Enter]";
+            _card.Visible = true;
+            AudioDirector.Ui("ui_click");
+            return;
+        }
+        _card.Visible = false;
+    }
+
+    private void UpdateChoice()
+    {
+        var pending = MainStory.PendingChoice(_sim!);
+        if (pending is not { } pc || _card.Visible)
+        {
+            _choice.Visible = false;
+            _choiceSig = "";
+            return;
+        }
+        string sig = pc.Arc.Id + "|" + pc.Step.Id + "|" + string.Join(",", pc.Step.Choice!.Select(o => MainStory.CanChoose(_sim!, o)));
+        _choice.Visible = true;
+        if (sig == _choiceSig) return;
+        _choiceSig = sig;
+        foreach (var c in _choiceBox.GetChildren()) c.QueueFree();
+        var head = new Label { Text = Tr("MS_CHOICE_HEAD") + ": " + Tr("MS_" + pc.Step.Id.ToUpperInvariant() + "_TITLE") };
+        head.AddThemeFontSizeOverride("font_size", 20);
+        head.AddThemeColorOverride("font_color", new Color(1f, 0.8f, 0.45f));
+        _choiceBox.AddChild(head);
+        var body = new Label { Text = StoryText.Fill(_sim!, "MS_" + pc.Step.Id.ToUpperInvariant() + "_TEXT"), AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            CustomMinimumSize = new Vector2(640, 0) };
+        _choiceBox.AddChild(body);
+        string P = "MS_" + pc.Step.Id.ToUpperInvariant() + "_OPT_";
+        foreach (var o in pc.Step.Choice!)
+        {
+            bool can = MainStory.CanChoose(_sim!, o);
+            string res = Tr(P + o.Id.ToUpperInvariant() + "_TEXT");
+            var b = new Button { Text = Tr(P + o.Id.ToUpperInvariant()), Disabled = !can, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None,
+                TooltipText = res + (can ? "" : "\n" + string.Format(Tr("MS_CHOICE_LOCKED"), RequireText(o.Requires))) };
+            b.AddThemeFontSizeOverride("font_size", 17);
+            var sub = new Label { Text = "   " + res, AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(640, 0), Modulate = new Color(1, 1, 1, can ? 0.8f : 0.45f) };
+            sub.AddThemeFontSizeOverride("font_size", 14);
+            string arc = pc.Arc.Id, id = o.Id;
+            b.Pressed += () =>
+            {
+                bool ok = _sim is not null && MainStory.Choose(_sim, arc, id);
+                AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
+                _choiceSig = "";
+            };
+            _choiceBox.AddChild(b);
+            _choiceBox.AddChild(sub);
+        }
+    }
+
+    private string RequireText(string req)
+    {
+        if (req.StartsWith("credits:")) return string.Format(Tr("MS_REQ_CREDITS"), req[8..]);
+        if (req.StartsWith("rep_both:")) return string.Format(Tr("MS_REQ_REP_BOTH"), req[9..]);
+        if (req.StartsWith("flag:")) return Tr("MS_REQ_FLAG");
+        return req;
+    }
+
+    /// <summary>Ödeme yolu yerinde ve kredi yetiyorsa düğme.</summary>
+    private void UpdatePay()
+    {
+        var items = new List<(string Arc, int Alt, float Price)>();
+        foreach (var s in _sim!.MainStory.Arcs.Where(a => a.Known && !a.Done))
+            for (int i = 0; i < (MainStory.CurrentStep(_sim, s)?.Alts?.Count ?? 0); i++)
+                if (MainStory.CanPay(_sim, s.Id, i, out float price)) items.Add((s.Id, i, price));
+        string sig = string.Join(",", items.Select(x => x.Arc + x.Alt + x.Price));
+        if (sig == _paySig) return;
+        _paySig = sig;
+        foreach (var c in _pay.GetChildren()) c.QueueFree();
+        foreach (var (arc, alt, price) in items)
+        {
+            var b = new Button { Text = string.Format(Tr("MS_PAY"), price), FocusMode = FocusModeEnum.None,
+                TooltipText = arc == MainStory.MainId ? Tr("MS_MAIN_HEAD") : Tr("ARC_" + arc.ToUpperInvariant() + "_TITLE") };
+            b.Pressed += () =>
+            {
+                bool ok = _sim is not null && MainStory.Pay(_sim, arc, alt);
+                AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
+                _paySig = "";
+            };
+            _pay.AddChild(b);
+        }
+    }
+}
+
+/// <summary>
+/// Hikâye karakteri yer tutucu portresi (karar 430: dış sanatçı portreleri gelene dek). Her konuşanın kendi silueti,
+/// rengi ve 2-3 ifadesi (ağız/kaş) koddan çizilir. Fısıltı: gri toz bulutu; Dört Çan: Orun kristal başı; Bekçi: ışık halkası.
+/// </summary>
+public partial class StoryPortrait : Control
+{
+    private string _who = "usta", _expr = "calm";
+
+    public void Set(string who, string expr) { _who = who; _expr = expr; QueueRedraw(); }
+
+    private static readonly Color Ink = new(0.12f, 0.1f, 0.09f);
+
+    public override void _Draw()
+    {
+        var s = Size; float w = s.X, h = s.Y;
+        var (bg, skin, hair, coat) = _who switch
+        {
+            "usta" => (new Color(0.32f, 0.24f, 0.16f), new Color(0.86f, 0.68f, 0.52f), new Color(0.8f, 0.8f, 0.82f), new Color(0.45f, 0.36f, 0.25f)),
+            "vela" => (new Color(0.38f, 0.24f, 0.08f), new Color(0.93f, 0.78f, 0.64f), new Color(0.18f, 0.12f, 0.1f), new Color(0.85f, 0.55f, 0.15f)),
+            "noor" => (new Color(0.1f, 0.2f, 0.36f), new Color(0.62f, 0.44f, 0.3f), new Color(0.12f, 0.12f, 0.14f), new Color(0.22f, 0.42f, 0.75f)),
+            "kuzgun" => (new Color(0.3f, 0.08f, 0.08f), new Color(0.9f, 0.74f, 0.6f), new Color(0.08f, 0.08f, 0.1f), new Color(0.55f, 0.12f, 0.12f)),
+            "dort_can" => (new Color(0.06f, 0.24f, 0.26f), new Color(0.55f, 0.85f, 0.85f), new Color(0.3f, 0.95f, 0.9f), new Color(0.2f, 0.5f, 0.55f)),
+            _ => (new Color(0.12f, 0.12f, 0.14f), new Color(0.6f, 0.6f, 0.62f), new Color(0.45f, 0.45f, 0.48f), new Color(0.3f, 0.3f, 0.32f)),
+        };
+        DrawRect(new Rect2(Vector2.Zero, s), bg);
+        var c = new Vector2(w / 2, h * 0.42f);
+        float r = w * 0.24f;
+        if (_who == "whisper")
+        {
+            // gri toz: dağılan noktalar, iki soluk göz
+            var rng = new Random(_expr.Length * 31 + (int)(Time.GetTicksMsec() / 400));
+            for (int i = 0; i < 70; i++)
+            {
+                float a = (float)(rng.NextDouble() * Math.Tau), d = (float)Math.Sqrt(rng.NextDouble()) * r * 1.5f;
+                DrawCircle(c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * d, 1.5f + (float)rng.NextDouble() * 2f, new Color(0.7f, 0.7f, 0.72f, 0.25f + (float)rng.NextDouble() * 0.4f));
+            }
+            var eye = _expr is "hunger" ? new Color(1f, 0.5f, 0.3f, 0.9f) : _expr is "keeper" ? new Color(1f, 0.85f, 0.4f, 0.95f) : new Color(0.85f, 0.9f, 1f, 0.8f);
+            if (_expr == "keeper") for (int i = 0; i < 8; i++) { float a = i * MathF.Tau / 8; DrawCircle(c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r * 1.35f, 3f, eye); }
+            DrawCircle(c + new Vector2(-r * 0.35f, 0), 3.5f, eye);
+            DrawCircle(c + new Vector2(r * 0.35f, 0), 3.5f, eye);
+            DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
+            QueueRedraw(); // toz kımıldar
+            return;
+        }
+        // gövde/omuz
+        DrawRect(new Rect2(w * 0.14f, h * 0.7f, w * 0.72f, h * 0.3f), coat);
+        DrawRect(new Rect2(w * 0.14f, h * 0.7f, w * 0.72f, h * 0.3f), Ink, false, 2);
+        if (_who == "dort_can")
+        {
+            // Orun: uzun kristal baş, dört çan
+            var pts = new[] { c + new Vector2(0, -r * 1.5f), c + new Vector2(r * 0.8f, 0), c + new Vector2(0, r * 1.1f), c + new Vector2(-r * 0.8f, 0) };
+            DrawColoredPolygon(pts, skin);
+            DrawPolyline(pts.Append(pts[0]).ToArray(), Ink, 2);
+            for (int i = 0; i < 4; i++) DrawCircle(c + new Vector2(-r * 0.75f + i * r * 0.5f, -r * 1.25f + (i % 2) * 6), 4, hair);
+            var glow = _expr is "bright" ? new Color(1f, 1f, 0.8f) : _expr is "dim" ? new Color(0.3f, 0.55f, 0.55f) : new Color(0.8f, 1f, 1f);
+            DrawCircle(c + new Vector2(0, -r * 0.2f), r * 0.22f, glow);
+            DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
+            return;
+        }
+        DrawCircle(c, r, skin);
+        DrawArc(c, r, 0, MathF.Tau, 32, Ink, 2);
+        // saç: kişiye göre
+        switch (_who)
+        {
+            case "usta": DrawArc(c, r * 1.02f, MathF.PI * 1.1f, MathF.PI * 1.9f, 12, hair, 5); DrawLine(c + new Vector2(-r * 0.5f, r * 0.45f), c + new Vector2(r * 0.5f, r * 0.45f), hair, 4); break;
+            case "vela": DrawRect(new Rect2(c.X - r, c.Y - r * 1.05f, r * 2, r * 0.6f), hair); break;
+            case "noor": DrawRect(new Rect2(c.X - r * 0.9f, c.Y - r * 1.05f, r * 1.8f, r * 0.35f), hair); DrawRect(new Rect2(c.X - r * 1.05f, c.Y - r * 1.2f, r * 2.1f, r * 0.2f), coat); break;
+            case "kuzgun": DrawColoredPolygon(new[] { c + new Vector2(-r, -r * 0.2f), c + new Vector2(0, -r * 1.3f), c + new Vector2(r, -r * 0.2f), c + new Vector2(r * 0.2f, -r * 0.6f) }, hair); break;
+        }
+        // ifade: kaşlar ve ağız
+        float ey = c.Y - r * 0.1f;
+        DrawCircle(new Vector2(c.X - r * 0.38f, ey), 3, Ink);
+        DrawCircle(new Vector2(c.X + r * 0.38f, ey), 3, Ink);
+        float brow = _expr is "furious" or "cold" or "stern" ? 5f : _expr is "worried" or "tired" or "alarmed" ? -5f : 0f;
+        DrawLine(new Vector2(c.X - r * 0.55f, ey - 9 - brow), new Vector2(c.X - r * 0.2f, ey - 9 + brow), Ink, 2);
+        DrawLine(new Vector2(c.X + r * 0.2f, ey - 9 + brow), new Vector2(c.X + r * 0.55f, ey - 9 - brow), Ink, 2);
+        var m = new Vector2(c.X, c.Y + r * 0.45f);
+        if (_expr is "grin" or "laugh" or "smug" or "approving" or "polite")
+            DrawArc(m - new Vector2(0, r * 0.15f), r * 0.3f, 0.2f, MathF.PI - 0.2f, 10, Ink, 2);
+        else if (_expr is "worried" or "furious" or "tired" or "alarmed")
+            DrawArc(m + new Vector2(0, r * 0.2f), r * 0.25f, MathF.PI + 0.3f, MathF.Tau - 0.3f, 10, Ink, 2);
+        else
+            DrawLine(m - new Vector2(r * 0.22f, 0), m + new Vector2(r * 0.22f, 0), Ink, 2);
+        DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
+    }
+}
