@@ -1,6 +1,6 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 12:22). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 12:27). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
@@ -130,14 +130,14 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | missile_t3 | T3 | Explosive | 2×1 sabit | 2400 | 44.8 | 26.9 | 62.7 | 1 | 18.7 |
 | torpedo_launcher | T3 | Explosive | 3×1 sabit | 1500 | 17.1 | 10.3 | 23.9 | 1 | 11.4 |
 | plasma_t4 | T4 | Energy | 2×1 sabit | 4200 | 96.0 | 144.0 | 57.6 | 7 | 22.9 |
-| leviathan_maw (benzersiz) | T5 | Energy | 2×1 sabit | 8000 | 57.6 | 86.4 | 34.6 | 6 | 7.2 |
+| leviathan_maw (benzersiz) | T5 | Energy | 2×1 sabit | 8000 | 124.8 | 187.2 | 74.9 | 6 | 15.6 |
 | void_lance | T5 | Energy | 2×1 sabit | 7500 | 115.2 | 172.8 | 69.1 | 4 | 15.4 |
-| warden_lance (benzersiz) | T5 | Energy | 2×1 sabit | 9000 | 45.0 | 67.5 | 27.0 | 5 | 5.0 |
+| warden_lance (benzersiz) | T5 | Energy | 2×1 sabit | 9000 | 128.0 | 192.0 | 76.8 | 5 | 14.2 |
 | turret_light | T1 | Kinetic | 1×1 taret | 320 | 15.0 | 7.5 | 15.0 | 1 | 46.9 |
 | turret | T2 | Kinetic | 2×2 taret | 550 | 16.0 | 8.0 | 16.0 | 2 | 29.1 |
 | turret_heavy | T3 | Kinetic | 3×3 taret | 1400 | 25.2 | 12.6 | 25.2 | 4 | 18.0 |
-| hoard_cannon (benzersiz) | T4 | Kinetic | 2×2 taret | 6000 | 48.4 | 24.2 | 48.4 | 3 | 8.1 |
-| storm_turret (benzersiz) | T4 | Energy | 2×2 taret | 6500 | 43.2 | 64.8 | 25.9 | 5 | 6.6 |
+| hoard_cannon (benzersiz) | T4 | Kinetic | 2×2 taret | 6000 | 72.0 | 36.0 | 72.0 | 3 | 12.0 |
+| storm_turret (benzersiz) | T4 | Energy | 2×2 taret | 6500 | 61.6 | 92.4 | 37.0 | 5 | 9.5 |
 | turret_plasma | T4 | Energy | 3×3 taret | 5200 | 64.0 | 96.0 | 38.4 | 8 | 12.3 |
 | turret_nova | T5 | Energy | 3×3 taret | 9000 | 91.0 | 136.5 | 54.6 | 12 | 10.1 |
 
