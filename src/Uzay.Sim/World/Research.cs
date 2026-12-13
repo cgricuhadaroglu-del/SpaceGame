@@ -105,7 +105,7 @@ public static class Research
     /// <summary>Çağdan çıkmak için o çağdan gereken teknoloji sayısı (dizin = çağ).</summary>
     public static readonly int[] NeedsToLeave = { 0, 3, 5, 6, 6, 0 };
     /// <summary>Çağın teknolojilerinin açılabileceği en erken oyun günü (1 gün = 5 dk). Hileler ve ResearchAll hariç.</summary>
-    public static readonly int[] EraMinDay = { 0, 0, 30, 84, 144, 200 }; // 13.12 19:42Z: açılış ~20 saate yayılır (gün 5 dk: 2,5/7/12/16,7 sa)
+    public static readonly int[] EraMinDay = { 0, 0, 36, 108, 192, 270 }; // 13.12 20:24Z: ana hikâye ~30 saate yayılır (gün 5 dk: 3/9/16/22,5 sa)
     /// <summary>Teknoloji maliyet çarpanı (dizin = çağ).</summary>
     public static readonly float[] EraCost = { 1, 1, 1, 1.6f, 2.5f, 4f };
     public static int Needs(int era) => NeedsToLeave[Math.Clamp(era, 0, MaxEra)];

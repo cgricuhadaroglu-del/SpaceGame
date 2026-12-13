@@ -1883,6 +1883,909 @@
      }
     }
    ]
+  },
+  {
+   "id": "al_choir",
+   "kind": "alien",
+   "where": {
+    "minEra": 2,
+    "minDanger": 0
+   },
+   "steps": [
+    {
+     "id": "al_choir_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "choir",
+       "expr": "light",
+       "key": "MS_AL_CHOIR_1_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_AL_CHOIR_1_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor",
+       "time": 30
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 15
+      }
+     ]
+    },
+    {
+     "id": "al_choir_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "planet_surveys",
+       "count": 4
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "probes",
+       "count": 3,
+       "gear": "probe"
+      }
+     ]
+    },
+    {
+     "id": "al_choir_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 6
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "ice",
+       "amount": 15,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 5,
+      "system": "anchor",
+      "power": 1.4
+     }
+    },
+    {
+     "id": "al_choir_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "pay",
+       "role": "trade",
+       "amount": 2500
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "wrecks_recovered",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "derelicts",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "id": "al_choir_5",
+     "act": 0,
+     "choice": [
+      {
+       "id": "sky",
+       "research": 40,
+       "flag": "choir_sky",
+       "then": [
+        {
+         "who": "choir",
+         "expr": "light",
+         "key": "MS_AL_CHOIR_5_L1"
+        }
+       ]
+      },
+      {
+       "id": "self",
+       "rep": {
+        "orun": 10
+       },
+       "flag": "choir_self",
+       "part": "shield_t4",
+       "then": [
+        {
+         "who": "choir",
+         "expr": "light",
+         "key": "MS_AL_CHOIR_5_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "al_choir_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 2
+      },
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "id": "al_choir_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "choir",
+       "expr": "light",
+       "key": "MS_AL_CHOIR_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor",
+       "time": 60
+      }
+     ],
+     "reward": {
+      "research": 50,
+      "title": "choir_heard",
+      "codex": "lore:race_choir",
+      "credits": 500
+     }
+    }
+   ],
+   "mood": "alien",
+   "atmos": [
+    "ARC_AL_CHOIR_ATMO_1",
+    "ARC_AL_CHOIR_ATMO_2",
+    "ARC_AL_CHOIR_ATMO_3"
+   ]
+  },
+  {
+   "id": "al_debt",
+   "kind": "alien",
+   "where": {
+    "minEra": 2,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "al_debt_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "debt",
+       "expr": "many",
+       "key": "MS_AL_DEBT_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "al_debt_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 40
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "contracts",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "id": "al_debt_3",
+     "act": 0,
+     "say": [
+      {
+       "who": "debt",
+       "expr": "many",
+       "key": "MS_AL_DEBT_3_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor_near",
+       "good": "food",
+       "amount": 10,
+       "station": "none"
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_near",
+       "count": 5
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 4,
+      "system": "anchor_near"
+     }
+    },
+    {
+     "id": "al_debt_4",
+     "act": 0,
+     "choice": [
+      {
+       "id": "ship",
+       "credits": -1500,
+       "requires": "credits:1500",
+       "flag": "debt_trust",
+       "then": [
+        {
+         "who": "debt",
+         "expr": "many",
+         "key": "MS_AL_DEBT_4_L1"
+        }
+       ]
+      },
+      {
+       "id": "name",
+       "rep": {
+        "republic_a": -5,
+        "republic_b": -5
+       },
+       "flag": "debt_name",
+       "then": [
+        {
+         "who": "debt",
+         "expr": "many",
+         "key": "MS_AL_DEBT_4_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor",
+     "nearStation": true
+    },
+    {
+     "id": "al_debt_5",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "trade",
+       "system": "anchor_far",
+       "good": "electronics",
+       "amount": 20,
+       "station": "none"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 4000
+      }
+     ]
+    },
+    {
+     "id": "al_debt_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 8
+      },
+      {
+       "type": "credits",
+       "role": "trade",
+       "amount": 12000
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 7,
+      "system": "anchor",
+      "boss": true,
+      "power": 2.0
+     }
+    },
+    {
+     "id": "al_debt_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "debt",
+       "expr": "many",
+       "key": "MS_AL_DEBT_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 3
+      }
+     ],
+     "reward": {
+      "credits": 3000,
+      "title": "debtor",
+      "codex": "lore:race_debt",
+      "part": "armor_nanite"
+     }
+    }
+   ],
+   "mood": "warm",
+   "atmos": [
+    "ARC_AL_DEBT_ATMO_1",
+    "ARC_AL_DEBT_ATMO_2",
+    "ARC_AL_DEBT_ATMO_3"
+   ]
+  },
+  {
+   "id": "al_slow",
+   "kind": "alien",
+   "where": {
+    "minEra": 3
+   },
+   "steps": [
+    {
+     "id": "al_slow_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "slow",
+       "expr": "deep",
+       "key": "MS_AL_SLOW_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor",
+       "time": 60
+      }
+     ]
+    },
+    {
+     "id": "al_slow_2",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_AL_SLOW_2_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "id": "al_slow_3",
+     "act": 0,
+     "done": [
+      {
+       "who": "slow",
+       "expr": "deep",
+       "key": "MS_AL_SLOW_3_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor",
+       "time": 45
+      }
+     ]
+    },
+    {
+     "id": "al_slow_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 6
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 5000,
+       "station": "none"
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "mined",
+       "count": 150
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 5,
+      "system": "anchor",
+      "power": 1.6
+     }
+    },
+    {
+     "id": "al_slow_5",
+     "act": 0,
+     "done": [
+      {
+       "who": "slow",
+       "expr": "deep",
+       "key": "MS_AL_SLOW_5_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "id": "al_slow_6",
+     "act": 0,
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 90
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 25,
+       "gear": "lab"
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 25,
+       "gear": "xeno"
+      }
+     ]
+    },
+    {
+     "id": "al_slow_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_AL_SLOW_7_L1"
+      },
+      {
+       "who": "slow",
+       "expr": "deep",
+       "key": "MS_AL_SLOW_7_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor",
+       "time": 90
+      }
+     ],
+     "reward": {
+      "research": 80,
+      "title": "slow_friend",
+      "codex": "lore:race_slow"
+     }
+    }
+   ],
+   "mood": "cold",
+   "atmos": [
+    "ARC_AL_SLOW_ATMO_1",
+    "ARC_AL_SLOW_ATMO_2",
+    "ARC_AL_SLOW_ATMO_3"
+   ]
+  },
+  {
+   "id": "al_carriers",
+   "kind": "alien",
+   "where": {
+    "minEra": 3,
+    "minDanger": 1
+   },
+   "steps": [
+    {
+     "id": "al_carr_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "carrier",
+       "expr": "hood",
+       "key": "MS_AL_CARR_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "diplomacy",
+       "system": "anchor",
+       "time": 40
+      }
+     ]
+    },
+    {
+     "id": "al_carr_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "wrecks_recovered",
+       "count": 4
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_near",
+       "count": 6
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 5,
+      "system": "anchor_near"
+     }
+    },
+    {
+     "id": "al_carr_3",
+     "act": 0,
+     "done": [
+      {
+       "who": "carrier",
+       "expr": "hood",
+       "key": "MS_AL_CARR_3_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "anchor_far"
+      }
+     ]
+    },
+    {
+     "id": "al_carr_4",
+     "act": 0,
+     "choice": [
+      {
+       "id": "crew",
+       "morale": 10,
+       "flag": "carry_crew",
+       "then": [
+        {
+         "who": "carrier",
+         "expr": "hood",
+         "key": "MS_AL_CARR_4_L1"
+        }
+       ]
+      },
+      {
+       "id": "nobody",
+       "research": 30,
+       "flag": "carry_nobody",
+       "then": [
+        {
+         "who": "carrier",
+         "expr": "hood",
+         "key": "MS_AL_CARR_4_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "al_carr_5",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "faction": "ash",
+       "count": 10
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "scout_reports",
+       "count": 3
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 7,
+      "system": "anchor",
+      "power": 2.2
+     }
+    },
+    {
+     "id": "al_carr_6",
+     "act": 0,
+     "done": [
+      {
+       "who": "carrier",
+       "expr": "hood",
+       "key": "MS_AL_CARR_6_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 120
+      }
+     ],
+     "reward": {
+      "research": 50,
+      "title": "mourner",
+      "codex": "lore:race_carriers",
+      "part": "scanner_long"
+     }
+    }
+   ],
+   "mood": "grief",
+   "atmos": [
+    "ARC_AL_CARRIERS_ATMO_1",
+    "ARC_AL_CARRIERS_ATMO_2",
+    "ARC_AL_CARRIERS_ATMO_3"
+   ]
+  },
+  {
+   "id": "al_tally",
+   "kind": "alien",
+   "where": {
+    "minEra": 3,
+    "station": false
+   },
+   "steps": [
+    {
+     "id": "al_tally_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "tally",
+       "expr": "count",
+       "key": "MS_AL_TALLY_1_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 20
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 8,
+       "gear": "probe"
+      }
+     ]
+    },
+    {
+     "id": "al_tally_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_near",
+       "time": 25
+      },
+      {
+       "type": "career",
+       "role": "industry",
+       "key": "wrecks_recovered",
+       "count": 3
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 4,
+      "system": "anchor_near",
+      "power": 1.5
+     }
+    },
+    {
+     "id": "al_tally_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "number",
+       "research": 40,
+       "flag": "tally_number",
+       "then": [
+        {
+         "who": "tally",
+         "expr": "count",
+         "key": "MS_AL_TALLY_3_L1"
+        }
+       ]
+      },
+      {
+       "id": "none",
+       "flag": "tally_none",
+       "then": [
+        {
+         "who": "tally",
+         "expr": "count",
+         "key": "MS_AL_TALLY_3_L2"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    },
+    {
+     "id": "al_tally_4",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 8
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "planet_surveys",
+       "count": 6
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "scout_reports",
+       "count": 3
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 6,
+      "system": "anchor",
+      "boss": true,
+      "power": 1.8
+     }
+    },
+    {
+     "id": "al_tally_5",
+     "act": 0,
+     "alts": [
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 1
+      },
+      {
+       "type": "house",
+       "role": "explore",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "id": "al_tally_6",
+     "act": 0,
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_AL_TALLY_6_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "anchor_far",
+       "time": 60
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 5,
+      "system": "anchor_far",
+      "power": 2.0
+     }
+    },
+    {
+     "id": "al_tally_7",
+     "act": 0,
+     "done": [
+      {
+       "who": "tally",
+       "expr": "count",
+       "key": "MS_AL_TALLY_7_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 15
+      }
+     ],
+     "reward": {
+      "research": 60,
+      "title": "co_counter",
+      "part": "missile_t4",
+      "credits": 1000
+     }
+    }
+   ],
+   "mood": "machine",
+   "atmos": [
+    "ARC_AL_TALLY_ATMO_1",
+    "ARC_AL_TALLY_ATMO_2",
+    "ARC_AL_TALLY_ATMO_3"
+   ]
   }
  ]
 }

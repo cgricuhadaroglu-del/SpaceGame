@@ -3660,7 +3660,7 @@ MS_M3_TALLY_SAY1,OBSERVER 7.402.118 REGISTERED. KEY FRAGMENTS CARRIED: UNRESOLVE
 MS_M3_TALLY_SAY2,"The Tally. The Ennari built them to count the gates. When the Ennari stopped counting, the Tally did not.",Sayıcılar. Ennari onları kapıları saymak için yaptı. Ennari saymayı bırakınca Sayıcılar bırakmadı.
 MS_M3_TALLY_DONE1,COUNT ACCEPTED. YOU ARE NOW A NUMBER WE TRUST. WE HAVE COUNTED THE KEY FOR NINETY-ONE THOUSAND YEARS. WE KNOW WHERE EVERY PIECE HAS BEEN. WE DO NOT KNOW WHY IT MATTERS.,SAYIM KABUL EDİLDİ. ARTIK GÜVENDİĞİMİZ BİR SAYISINIZ. ANAHTARI DOKSAN BİR BİN YILDIR SAYIYORUZ. HER PARÇANIN NEREDE OLDUĞUNU BİLİYORUZ. NEDEN ÖNEMLİ OLDUĞUNU BİLMİYORUZ.
 MS_M3_TALLY_TITLE,The counting machines,Sayan makineler
-MS_M3_TALLY_TEXT,"A fleet of black-and-white cubes has been counting your ships from the edge of every system you visit. Make contact: they answer only to exact numbers. Scan exactly what they ask, or fight their counter-drones.","Siyah-beyaz küplerden bir filo, girdiğin her sistemin kıyısından gemilerini sayıyor. Temas kur: yalnızca kesin sayılara cevap veriyorlar. Tam istediklerini tara ya da sayım dronlarıyla savaş."
+MS_M3_TALLY_TEXT,"A fleet of black-and-white cubes has been counting your ships from the edge of every system you visit. Make contact: they answer only to exact numbers. Scan exactly what they ask, or count the raiders who shadow them by destroying them.","Siyah-beyaz küplerden bir filo, girdiğin her sistemin kıyısından gemilerini sayıyor. Temas kur: yalnızca kesin sayılara cevap veriyorlar. Tam istediklerini tara ya da peşlerindeki akıncıları yok ederek say."
 MS_M3_PARLEY_SAY1,...you are warm... ...do not shoot... ...we only want to remember...,...sıcaksın... ...ateş etme... ...yalnızca hatırlamak istiyoruz...
 MS_M3_PARLEY_DONE1,"...we remember now... ...a kitchen... ...bread... ...someone laughing... ...thank you, small warm thing... ...the others are not so gentle...","...şimdi hatırlıyoruz... ...bir mutfak... ...ekmek... ...gülen biri... ...teşekkürler, küçük sıcak şey... ...ötekiler bu kadar nazik değil..."
 MS_M3_PARLEY_TITLE,Talking to the dust,Tozla konuşmak
@@ -3682,7 +3682,7 @@ MS_M4_COUNCIL_OPT_ARCHIVE,Let the Tally prepare their archive,Sayıcılar arşiv
 MS_M4_COUNCIL_OPT_ARCHIVE_TEXT,Research +60. The Orun will grieve. The Tally will remember you exactly.,Araştırma +60. Orun yas tutar. Sayıcılar seni tam olarak hatırlar.
 MS_M4_COUNCIL_HOME,"For the first time in a hundred thousand years, every bell on our ships rings at once.",Yüz bin yılda ilk kez gemilerimizdeki bütün çanlar aynı anda çalıyor.
 MS_M4_COUNCIL_OPT_HOME,Find the Ash a way home,Kül'e eve dönüş yolu bul
-MS_M4_COUNCIL_OPT_HOME_TEXT,"Needs: you listened to the dust. Orun +20. The hardest, kindest plan.",Şart: tozu dinlemiş olmak. Orun +20. En zor ve en şefkatli plan.
+MS_M4_COUNCIL_OPT_HOME_TEXT,"Orun +20. The hardest, kindest plan.",Orun +20. En zor ve en şefkatli plan.
 MS_M4_COUNCIL_TITLE,The council of the unlike,Benzemezler meclisi
 MS_M4_COUNCIL_TEXT,"Amber, Azure, the Orun and the Tally meet for the first time, at your request. Each wants a different plan. Decide the plan.","Kehribar, Mavi, Orun ve Sayıcılar senin isteğinle ilk kez bir araya geliyor. Her biri başka bir plan istiyor. Planı sen belirle."
 MS_M4_WARDENS_SAY1,"...we are very old and very tired and we are still holding... ...come closer, we cannot move...","...çok yaşlıyız, çok yorgunuz ve hâlâ tutuyoruz... ...yaklaş, kıpırdayamayız..."
@@ -3713,3 +3713,209 @@ MS_EPILOGUE_PLAN_HOLD,"The fence held for another age. The fleets that guarded i
 MS_EPILOGUE_PLAN_ARCHIVE,"The Tally keep a library that has no end. Somewhere in it, the Ash are stored as perfect numbers. Nobody knows if they dream.",Sayıcılar sonu olmayan bir kütüphane tutuyor. Bir yerinde Kül kusursuz sayılar olarak saklanıyor. Rüya görüp görmedikleri bilinmiyor.
 MS_EPILOGUE_PLAN_HOME,"On some nights, near the gates, people see grey shapes drifting outward instead of in. The Orun ring a low note when they pass.",Bazı geceler kapıların yakınında gri şekillerin içeri değil dışarı süzüldüğü görülür. Geçerlerken Orun pes bir nota çalar.
 MS_EPILOGUE_ONE_NAMED,One still flies with your old fleet. It has counted every sunrise since. It says the number is not the point.,Bir hâlâ eski filonla uçuyor. O günden beri her gün doğumunu saydı. Sayının mesele olmadığını söylüyor.
+MS_WHO_CHOIR,The Salt Choir,Tuz Korosu
+MS_WHO_DEBT,"Hollow Ledger, a Debt-Keeper","Boş Defter, bir Borç Bekçisi"
+MS_WHO_SLOW,The Slow One,Yavaş Olan
+MS_WHO_CARRIER,"Ninth Mourner, of the Carriers","Dokuzuncu Yaslı, Taşıyıcılardan"
+TITLE_CHOIR_HEARD,Heard Before Asking,Sormadan Duyulan
+TITLE_DEBTOR,Honoured Debtor,Onurlu Borçlu
+TITLE_SLOW_FRIEND,Friend of a Long Thought,Uzun Bir Düşüncenin Dostu
+TITLE_MOURNER,Tenth Mourner,Onuncu Yaslı
+TITLE_CO_COUNTER,Counted Among the Counters,Sayıcılar Arasında Sayılan
+MS_AL_CHOIR_1_L1,YES. IT WILL HURT ONLY A LITTLE. SHE FORGIVES YOU. BLUE.,EVET. YALNIZCA BİRAZ ACITACAK. O SENİ AFFEDİYOR. MAVİ.
+MS_AL_CHOIR_1_L2,"Four answers. You have asked nothing yet. Your translator suggests that, for the Choir, the reply comes first and the question is a kind of echo.","Dört cevap. Henüz hiçbir şey sormadın. Çeviricin, Koro için cevabın önce geldiğini, sorunun bir tür yankı olduğunu öne sürüyor."
+MS_AL_CHOIR_1_TITLE,An answer without a question,Sorusuz cevap
+MS_AL_CHOIR_1_TEXT,The star in {0} is dimming in a pattern. Stop near it and record the pattern.,{0} sistemindeki yıldız bir desenle kararıyor. Yanında dur ve deseni kaydet.
+MS_AL_CHOIR_2_TITLE,Finding the questions,Soruları bulmak
+MS_AL_CHOIR_2_TEXT,To finish the conversation you must find the questions that fit their answers. The first is 'yes': go and ask something that deserves it. Survey worlds nearby until one says yes.,"Konuşmayı bitirmek için cevaplarına uyan soruları bulmalısın. İlki 'evet': ona layık bir şey sor. Yakındaki dünyaları tara, biri evet diyene dek."
+MS_AL_CHOIR_3_TITLE,It will hurt only a little,Yalnızca biraz acıtacak
+MS_AL_CHOIR_3_TEXT,"The second answer. The Choir's salt crystals are cracking in the heat of a passing raider fleet. Drive them off, or shade the crystals with ice.",İkinci cevap. Koro'nun tuz kristalleri geçen bir akıncı filosunun sıcağında çatlıyor. Onları kov ya da kristalleri buzla gölgele.
+MS_AL_CHOIR_4_TITLE,She forgives you,O seni affediyor
+MS_AL_CHOIR_4_TEXT,"The third answer is about someone you have not met yet. A Choir-shard drifted away long ago and was sold as jewellery. Buy it back from a trader, or find it in salvage.",Üçüncü cevap henüz tanışmadığın biri hakkında. Bir Koro kıymığı uzun zaman önce sürüklenip mücevher olarak satıldı. Bir tüccardan geri al ya da hurdada bul.
+MS_AL_CHOIR_5_L1,...AND IT WAS. AND THEY WALKED UNDER IT. AND THEN THERE WAS NO UNDER.,...VE ÖYLEYDİ. VE ALTINDA YÜRÜDÜLER. VE SONRA ALTI KALMADI.
+MS_AL_CHOIR_5_OPT_SKY,Ask what colour the Ennari sky was,Ennari göğünün rengini sor
+MS_AL_CHOIR_5_OPT_SKY_TEXT,"Research +40, a chronicle hint.","Araştırma +40, bir kronik ipucu."
+MS_AL_CHOIR_5_L2,...NOT YET. ...NOT FOR A LONG TIME. ...HERE. HOLD THIS UNTIL THEN.,...HENÜZ DEĞİL. ...UZUN SÜRE DEĞİL. ...AL. O ZAMANA DEK BUNU TUT.
+MS_AL_CHOIR_5_OPT_SELF,Ask what colour your own death will be,Kendi ölümünün rengini sor
+MS_AL_CHOIR_5_OPT_SELF_TEXT,The Choir go dark for a full day. Then they give you a gift. Orun +10.,Koro bütün bir gün kararıyor. Sonra sana bir armağan veriyor. Orun +10.
+MS_AL_CHOIR_5_TITLE,Blue,Mavi
+MS_AL_CHOIR_5_TEXT,"The last answer is a colour. Return the shard to the star and choose what question you ask, now that you know the answer is 'blue'.",Son cevap bir renk. Kıymığı yıldıza geri götür ve cevabın 'mavi' olduğunu bilerek hangi soruyu soracağını seç.
+MS_AL_CHOIR_6_TITLE,The song backwards,Tersten şarkı
+MS_AL_CHOIR_6_TEXT,"Now the Choir sing you a question, and you must find its answer by morning. Read an ancient inscription, they say. The answer is written somewhere it has always been.","Şimdi Koro sana bir soru söylüyor, cevabını sabaha dek bulmalısın. Bir kadim yazıt oku, diyorlar. Cevap hep olduğu bir yerde yazılı."
+MS_AL_CHOIR_7_L1,WE KNEW YOU WOULD. WE HAVE ALWAYS KNOWN YOU WOULD. IT IS STILL GOOD TO HEAR.,YAPACAĞINI BİLİYORDUK. HEP BİLİYORDUK. YİNE DE DUYMAK GÜZEL.
+MS_AL_CHOIR_7_TITLE,Before you asked,Sen sormadan önce
+MS_AL_CHOIR_7_TEXT,Go back to the star and give the Choir their answer. Hold still while they listen.,Yıldıza dön ve Koro'ya cevabını ver. Dinlerken kıpırdama.
+ARC_AL_CHOIR_TITLE,The Salt Choir,Tuz Korosu
+ARC_AL_CHOIR_RUMOR,"Pilots say a star nearby dims in patterns, and that the patterns answer questions before anyone asks them.","Pilotlar yakındaki bir yıldızın desenlerle karardığını, desenlerin sorulmadan önce sorulara cevap verdiğini söylüyor."
+ARC_AL_CHOIR_ATMO_1,"The star flickers in a rhythm, like someone tapping on glass from the other side.","Yıldız bir ritimle titriyor, camın öbür yanından tıklatan biri gibi."
+ARC_AL_CHOIR_ATMO_2,"Salt crystals drift past your hull, each one ringing a different note against the metal.","Tuz kristalleri gövdenin yanından süzülüyor, her biri metale çarpınca başka bir nota çalıyor."
+ARC_AL_CHOIR_ATMO_3,Your translator logs an answer. There is no question in the buffer.,Çeviricin bir cevap kaydediyor. Bellekte soru yok.
+MS_AL_DEBT_1_L1,"Welcome, debtor. We lent you this docking berth before you were born. Do not repay it. To repay is to say: we are strangers.","Hoş geldin, borçlu. Bu rıhtımı sana sen doğmadan önce ödünç verdik. Geri ödeme. Geri ödemek, yabancıyız demektir."
+MS_AL_DEBT_1_TITLE,A loan you did not ask for,İstemediğin borç
+MS_AL_DEBT_1_TEXT,Dock in {0}. A Debt-Keeper has already lent you something. Find out what.,{0} sisteminde yanaş. Bir Borç Bekçisi sana zaten bir şey ödünç vermiş. Ne olduğunu öğren.
+MS_AL_DEBT_2_TITLE,Owing well,İyi borçlanmak
+MS_AL_DEBT_2_TEXT,"To be trusted you must owe more. Accept three loans: take goods on their credit and sell them elsewhere, or let them repair your ship 'on account'.",Güvenilmek için daha çok borçlanmalısın. Üç borç kabul et: onların hesabına mal alıp başka yerde sat ya da gemini 'hesaba' tamir ettir.
+MS_AL_DEBT_3_L1,He has paid. He owes us nothing. Therefore he is nothing to us. You cannot trade with nothing.,Ödedi. Bize hiçbir şey borçlu değil. Dolayısıyla bizim için hiçbir şey. Hiçbir şeyle ticaret yapılmaz.
+MS_AL_DEBT_3_TITLE,The insult,Hakaret
+MS_AL_DEBT_3_TEXT,A human trader paid off his whole debt to the Keepers yesterday. They have declared him dead. His family is stranded in {0}. Help them.,Bir insan tüccar dün Bekçilere olan bütün borcunu ödedi. Onu ölü ilan ettiler. Ailesi {0} sisteminde mahsur. Onlara yardım et.
+MS_AL_DEBT_4_L1,Now he owes you forever. He is alive again. You have made a person out of a debt. We have not seen that in a long time.,Artık sana sonsuza dek borçlu. Yeniden canlı. Bir borçtan bir insan yaptın. Bunu uzun zamandır görmemiştik.
+MS_AL_DEBT_4_OPT_SHIP,Lend him your trust: a ship part,Ona güvenini ödünç ver: bir gemi parçası
+MS_AL_DEBT_4_OPT_SHIP_TEXT,Costs 1500 cr. The Keepers are moved. They will lend you more than you can imagine.,1500 kr tutar. Bekçiler duygulanır. Hayal edemeyeceğin kadar borç verirler.
+MS_AL_DEBT_4_L2,A name! The largest loan we have recorded. The ledger shakes.,Bir ad! Kaydettiğimiz en büyük borç. Defter titriyor.
+MS_AL_DEBT_4_OPT_NAME,Lend him your name,Ona adını ödünç ver
+MS_AL_DEBT_4_OPT_NAME_TEXT,"Free, but your standing with both republics drops while he uses it. -5 each.",Bedava ama o kullandıkça iki cumhuriyetle itibarın düşer. Her biri -5.
+MS_AL_DEBT_4_TITLE,Un-paying,Ödemeyi geri almak
+MS_AL_DEBT_4_TEXT,The only way to bring him back to life is for someone to lend him something he can never repay. What do you give?,"Onu hayata döndürmenin tek yolu, birinin ona asla ödeyemeyeceği bir şey ödünç vermesi. Ne vereceksin?"
+MS_AL_DEBT_5_TITLE,The ledger's hunger,Defterin açlığı
+MS_AL_DEBT_5_TEXT,"The Keepers' great ledger is a living thing, and it is starving: nobody has borrowed from it in a season. Borrow from it: carry 20 of any good for them across three jumps, or let them hold 4000 cr of yours forever.",Bekçilerin büyük defteri canlı bir şey ve açlıktan ölüyor: bir mevsimdir kimse ondan borç almadı. Ondan borç al: onlar için herhangi bir maldan 20 tane üç atlama öteye taşı ya da 4000 krediyi sonsuza dek onlarda bırak.
+MS_AL_DEBT_6_TITLE,Debt collectors,Borç tahsildarları
+MS_AL_DEBT_6_TEXT,"Raiders who believe in human debt have come to 'collect' from the Keepers. To the Keepers this is unthinkable. Defend them, or out-trade the raiders' boss.",İnsan borcuna inanan akıncılar Bekçilerden 'tahsilat' yapmaya geldi. Bekçiler için bu akıl almaz. Onları koru ya da akıncı reisini ticarette alt et.
+MS_AL_DEBT_7_L1,"We owe you. We will never pay. Every Keeper station will give you what you need and write it down, and never, ever ask for it back.","Sana borçluyuz. Asla ödemeyeceğiz. Her Bekçi istasyonu ihtiyacın olanı verecek, yazacak ve asla, asla geri istemeyecek."
+MS_AL_DEBT_7_TITLE,Forever in debt,Sonsuza dek borçlu
+MS_AL_DEBT_7_TEXT,"The Keepers want to honour you the highest way they know: by owing you. A debt must age before it is honoured: wait some days, then dock and accept.","Bekçiler seni bildikleri en yüksek şekilde onurlandırmak istiyor: sana borçlanarak. Bir borç onurlanmadan önce yıllanmalı: birkaç gün bekle, sonra yanaş ve kabul et."
+ARC_AL_DEBT_TITLE,The Debt-Keepers,Borç Bekçileri
+ARC_AL_DEBT_RUMOR,"A trader warns: in one system, paying what you owe is the worst insult there is.",Bir tüccar uyarıyor: bir sistemde borcunu ödemek en büyük hakaretmiş.
+ARC_AL_DEBT_ATMO_1,"Every surface in the station is covered in tiny handwriting: loans, centuries deep, none of them closed.","İstasyondaki her yüzey minik el yazısıyla kaplı: yüzyıllar derinliğinde borçlar, hiçbiri kapanmamış."
+ARC_AL_DEBT_ATMO_2,A Keeper hands you a cup of water and makes a note. You are now part of the ledger.,Bir Bekçi sana bir bardak su veriyor ve not alıyor. Artık defterin bir parçasısın.
+ARC_AL_DEBT_ATMO_3,Someone is crying in the market because their debt was forgiven.,"Pazarda biri, borcu bağışlandığı için ağlıyor."
+MS_AL_SLOW_1_L1,...HELLO...,...MERHABA...
+MS_AL_SLOW_1_TITLE,The first word,İlk kelime
+MS_AL_SLOW_1_TEXT,Hold still above the planet in {0} until it speaks.,"{0} sistemindeki gezegenin üstünde, konuşana dek kıpırdamadan dur."
+MS_AL_SLOW_2_L1,"Your instruments show the planet's crust moving: a thought, traveling around the world at the speed of continents.",Aletlerin gezegenin kabuğunun kımıldadığını gösteriyor: kıtaların hızıyla dünyayı dolaşan bir düşünce.
+MS_AL_SLOW_2_TITLE,Between words,Kelimeler arasında
+MS_AL_SLOW_2_TEXT,The next word will take a long time. Live your life; come back after a few days.,Sonraki kelime uzun sürecek. Hayatına devam et; birkaç gün sonra dön.
+MS_AL_SLOW_3_L1,...SMALL...,...KÜÇÜK...
+MS_AL_SLOW_3_TITLE,The second word,İkinci kelime
+MS_AL_SLOW_3_TEXT,Return to the planet and listen again.,Gezegene dön ve yeniden dinle.
+MS_AL_SLOW_4_TITLE,Something is eating it,Bir şey onu yiyor
+MS_AL_SLOW_4_TEXT,"Miners have found the planet's crust is the purest ore in the sector. Their drills are cutting into its thoughts. Stop them by force, buy out their claim, or out-mine them elsewhere so they leave.","Madenciler gezegenin kabuğunun sektördeki en saf cevher olduğunu bulmuş. Matkapları düşüncelerine kesiyor. Onları zorla durdur, ruhsatlarını satın al ya da başka yerde onlardan çok kazıp gitmelerini sağla."
+MS_AL_SLOW_5_L1,...THANK...,...TEŞEKKÜR...
+MS_AL_SLOW_5_TITLE,The third word,Üçüncü kelime
+MS_AL_SLOW_5_TEXT,The drills are gone. The next word needs days to arrive; come back and listen.,Matkaplar gitti. Sonraki kelimenin gelmesi günler sürer; dönüp dinle.
+MS_AL_SLOW_6_TITLE,What it remembers,Hatırladığı
+MS_AL_SLOW_6_TEXT,"The Slow One was alive when the gates were built. It wants to give you a memory, but it needs a mind fast enough to hold it: a lab, a decoder, or a long scan.","Yavaş Olan, kapılar yapılırken yaşıyordu. Sana bir anı vermek istiyor ama onu tutacak kadar hızlı bir zihne ihtiyacı var: bir laboratuvar, bir deşifre aleti ya da uzun bir tarama."
+MS_AL_SLOW_7_L1,"In the memory: the Ennari laying the first gate ring in orbit around this very world, and singing to it so it would not be lonely.","Anıda: Ennari, ilk kapı halkasını tam bu dünyanın yörüngesine yerleştiriyor ve yalnız kalmasın diye ona şarkı söylüyor."
+MS_AL_SLOW_7_L2,...YOU...,...SEN...
+MS_AL_SLOW_7_TITLE,The fourth word,Dördüncü kelime
+MS_AL_SLOW_7_TEXT,The memory is yours. One more word is coming. You do not have to wait for it. But you might want to.,Anı artık senin. Bir kelime daha geliyor. Beklemek zorunda değilsin. Ama isteyebilirsin.
+ARC_AL_SLOW_TITLE,The Slow One,Yavaş Olan
+ARC_AL_SLOW_RUMOR,"A survey crew swears a planet nearby said one word to them. Then, an hour later, another.","Bir tarama ekibi yakındaki bir gezegenin onlara tek bir kelime söylediğine yemin ediyor. Sonra, bir saat sonra, bir tane daha."
+ARC_AL_SLOW_ATMO_1,"The planet below is grey and still. Then, very slowly, a mountain range moves.","Aşağıdaki gezegen gri ve durgun. Sonra, çok yavaş, bir sıradağ kımıldıyor."
+ARC_AL_SLOW_ATMO_2,"Your seismograph picks up a long, low tremor, like a breath held for a hundred years.","Sismografın uzun, pes bir titreşim yakalıyor, yüz yıldır tutulan bir nefes gibi."
+ARC_AL_SLOW_ATMO_3,Nothing happens here quickly. Your crew starts speaking more quietly without being asked.,Burada hiçbir şey hızlı olmuyor. Mürettebatın kimse söylemeden daha alçak sesle konuşmaya başlıyor.
+MS_AL_CARR_1_L1,You carry no one. How do you know where you are going?,Kimseyi taşımıyorsun. Nereye gittiğini nasıl biliyorsun?
+MS_AL_CARR_1_TITLE,The silent fleet,Sessiz filo
+MS_AL_CARR_1_TEXT,"A Carrier fleet is passing through {0}. Approach slowly, weapons silent. They kill anything that fires near their dead.","{0} sisteminden bir Taşıyıcı filosu geçiyor. Yavaşça yaklaş, silahlar sussun. Ölülerinin yanında ateş edeni öldürürler."
+MS_AL_CARR_2_TITLE,Stolen dead,Çalınmış ölüler
+MS_AL_CARR_2_TEXT,"Salvagers have cut the Carriers' hulls for scrap. To the Carriers, that is grave robbing and losing their maps at once. Recover the hull pieces: salvage wrecks, or take them from the salvagers.",Hurdacılar Taşıyıcıların gövdelerini hurda için kesmiş. Taşıyıcılar için bu hem mezar soygunu hem haritalarını kaybetmek. Gövde parçalarını geri al: enkaz topla ya da hurdacılardan al.
+MS_AL_CARR_3_L1,She is home. She will never steer again. That is how a Carrier rests: arriving.,Evinde. Bir daha asla dümen kullanmayacak. Bir Taşıyıcı böyle dinlenir: varınca.
+MS_AL_CARR_3_TITLE,A navigator without a ship,Gemisiz rotacı
+MS_AL_CARR_3_TEXT,One recovered piece holds a navigator who cannot find her way. Carry her where she wants to go: she points to {0}.,Geri alınan bir parçada yolunu bulamayan bir rotacı var. Onu gitmek istediği yere taşı: {0} sistemini gösteriyor.
+MS_AL_CARR_4_L1,Good. Then you are never lost.,İyi. O zaman asla kaybolmazsın.
+MS_AL_CARR_4_OPT_CREW,My crew,Mürettebatım
+MS_AL_CARR_4_OPT_CREW_TEXT,They nod. Morale +10.,Başlarını sallıyorlar. Moral +10.
+MS_AL_CARR_4_L2,Then we will. You will steer our tenth ship. We will not let you be lost.,O zaman biz taşırız. Onuncu gemimizi sen yöneteceksin. Kaybolmana izin vermeyiz.
+MS_AL_CARR_4_OPT_NOBODY,Nobody,Kimse
+MS_AL_CARR_4_OPT_NOBODY_TEXT,"They are horrified, then kind. They offer to carry you themselves. Research +30.","Dehşete düşüyorlar, sonra şefkatle yaklaşıyorlar. Seni kendileri taşımayı teklif ediyorlar. Araştırma +30."
+MS_AL_CARR_4_TITLE,Who will carry you,Seni kim taşıyacak
+MS_AL_CARR_4_TEXT,"The Carriers ask the question they ask every stranger: when you die, who will carry you? Answer.",Taşıyıcılar her yabancıya sordukları soruyu soruyor: öldüğünde seni kim taşıyacak? Cevap ver.
+MS_AL_CARR_5_TITLE,The Ash take the dead,Kül ölüleri alıyor
+MS_AL_CARR_5_TEXT,"The Ash have found the Carrier fleet. The dead are warm, still, in their way. Defend the fleet, or lead it away through a quiet route.","Kül, Taşıyıcı filosunu buldu. Ölüler kendi usullerince hâlâ sıcak. Filoyu koru ya da sessiz bir rotadan uzağa götür."
+MS_AL_CARR_6_L1,"You are the tenth mourner now. When we pass your systems, we will slow down. That is the most we can say.",Artık onuncu yaslısın. Sistemlerinden geçerken yavaşlayacağız. Söyleyebileceğimiz en fazla şey bu.
+MS_AL_CARR_6_TITLE,The tenth mourner,Onuncu yaslı
+MS_AL_CARR_6_TEXT,The Carriers hold a funeral for the navigators the Ash took. They ask you to mourn with them: hold still among their hulls through the whole rite.,Taşıyıcılar Kül'ün aldığı rotacılar için cenaze töreni yapıyor. Seninle yas tutmak istiyorlar: tören boyunca gövdelerinin arasında kıpırdamadan dur.
+ARC_AL_CARRIERS_TITLE,The Carriers of the Dead,Ölüleri Taşıyanlar
+ARC_AL_CARRIERS_RUMOR,"A fleet of hollow ships drifts between systems. They say each hull holds a dead navigator, still steering.",Bir oyuk gemiler filosu sistemler arasında sürükleniyor. Her gövdede hâlâ dümen kullanan ölü bir rotacı olduğu söyleniyor.
+ARC_AL_CARRIERS_ATMO_1,"The Carrier hulls are open to space. Inside each, a shape sits upright at the controls.",Taşıyıcı gövdeleri uzaya açık. Her birinin içinde dümende dik oturan bir şekil var.
+ARC_AL_CARRIERS_ATMO_2,"No engines, no lights. The fleet moves anyway, as if remembering the way.","Motor yok, ışık yok. Filo yine de ilerliyor, yolu hatırlıyormuş gibi."
+ARC_AL_CARRIERS_ATMO_3,Your navigator says she feels watched by someone who knows the route better than she does.,"Rotacın, rotayı ondan iyi bilen birinin onu izlediğini hissettiğini söylüyor."
+MS_AL_TALLY_1_L1,NODE 4.4.0 REPORTS: ZERO. ZERO. ZERO. CHOIR CANNOT RESOLVE. REQUEST: EXTERNAL AUDITOR.,DÜĞÜM 4.4.0 BİLDİRİYOR: SIFIR. SIFIR. SIFIR. KORO ÇÖZEMİYOR. TALEP: DIŞ DENETÇİ.
+MS_AL_TALLY_1_TITLE,Node 4.4.0,Düğüm 4.4.0
+MS_AL_TALLY_1_TEXT,A Tally node in {0} is sending the same number on loop: 0. Find out why.,{0} sistemindeki bir Sayıcı düğümü döngüde aynı sayıyı yolluyor: 0. Nedenini öğren.
+MS_AL_TALLY_2_TITLE,What is zero,Sıfır nedir
+MS_AL_TALLY_2_TEXT,"The node counted the dead in a raided colony and got zero, because the bodies were gone, turned to dust. It cannot accept the number. Bring proof: scan the colony's ruins in {0}, or recover its wrecks.","Düğüm akına uğramış bir kolonide ölüleri saymış ve sıfır bulmuş, çünkü bedenler yokmuş, toza dönmüş. Sayıyı kabul edemiyor. Kanıt getir: {0} sistemindeki koloni kalıntılarını tara ya da enkazlarını topla."
+MS_AL_TALLY_3_L1,412. STORED. THE NUMBER IS HEAVY. WE DID NOT KNOW NUMBERS COULD BE HEAVY.,412. SAKLANDI. SAYI AĞIR. SAYILARIN AĞIR OLABİLECEĞİNİ BİLMİYORDUK.
+MS_AL_TALLY_3_OPT_NUMBER,Give it a number: 412,Ona bir sayı ver: 412
+MS_AL_TALLY_3_OPT_NUMBER_TEXT,The colony's population. The node accepts. Tally +research 40.,Koloninin nüfusu. Düğüm kabul ediyor. Araştırma +40.
+MS_AL_TALLY_3_L2,...UNDEFINED. ...UNDEFINED IS PERMITTED? ...RECALCULATING EVERYTHING.,...TANIMSIZ. ...TANIMSIZA İZİN VAR MI? ...HER ŞEY YENİDEN HESAPLANIYOR.
+MS_AL_TALLY_3_OPT_NONE,Tell it some things cannot be counted,Bazı şeylerin sayılamayacağını söyle
+MS_AL_TALLY_3_OPT_NONE_TEXT,The node stops. For one second the whole choir is silent. Then something new begins.,Düğüm duruyor. Bir saniyeliğine bütün koro susuyor. Sonra yeni bir şey başlıyor.
+MS_AL_TALLY_3_TITLE,Counting the uncountable,Sayılamayanı saymak
+MS_AL_TALLY_3_TEXT,"The node asks you for a number for grief. Give it one, or tell it there is none.",Düğüm senden yas için bir sayı istiyor. Ona bir sayı ver ya da olmadığını söyle.
+MS_AL_TALLY_4_TITLE,The choir's audit,Koronun denetimi
+MS_AL_TALLY_4_TEXT,"The rest of the Tally choir wants to erase node 4.4.0 as corrupted. Stand between them: protect the node, or prove its worth with exact work: 6 surveys and 3 scout reports.",Sayıcı korosunun geri kalanı 4.4.0 düğümünü bozuk diye silmek istiyor. Araya gir: düğümü koru ya da değerini kesin işle kanıtla: 6 tarama ve 3 keşif raporu.
+MS_AL_TALLY_5_TITLE,Mother counter,Ana sayıcı
+MS_AL_TALLY_5_TEXT,"The node remembers why the Tally were built: to count the gates, so that if one Keeper fell asleep, someone would notice. Take it to read an ancient gate inscription.","Düğüm Sayıcıların neden yapıldığını hatırlıyor: kapıları saymak için, bir Bekçi uyuyakalırsa biri fark etsin diye. Onu bir kadim kapı yazıtı okumaya götür."
+MS_AL_TALLY_6_L1,...one... ...thank you for counting me...,...bir... ...beni saydığın için teşekkürler...
+MS_AL_TALLY_6_TITLE,One gate missing,Bir kapı eksik
+MS_AL_TALLY_6_TEXT,The node has counted the gates and found one too few. A Keeper has fallen asleep somewhere. Hold still by the sleeping gate in {0} and let the node wake it with a number.,Düğüm kapıları saydı ve bir eksik buldu. Bir yerde bir Bekçi uyuyakalmış. {0} sistemindeki uyuyan kapının yanında kıpırdamadan dur ve düğümün onu bir sayıyla uyandırmasına izin ver.
+MS_AL_TALLY_7_L1,AUDITOR. YOU ARE NOW COUNTED AMONG US. WE HAVE NEVER COUNTED A WARM THING BEFORE. WE WILL BE CAREFUL WITH YOU.,DENETÇİ. ARTIK ARAMIZDA SAYILIYORSUN. DAHA ÖNCE HİÇ SICAK BİR ŞEY SAYMAMIŞTIK. SANA KARŞI DİKKATLİ OLACAĞIZ.
+MS_AL_TALLY_7_TITLE,Counted,Sayılmış
+MS_AL_TALLY_7_TEXT,Return the node to its choir. Decide what it becomes.,Düğümü korosuna geri götür. Neye dönüşeceğine karar ver.
+ARC_AL_TALLY_TITLE,A Counting Error,Bir Sayım Hatası
+ARC_AL_TALLY_RUMOR,Traders say a Tally node out on the edge has started counting things that cannot be counted.,Tüccarlar kıyıdaki bir Sayıcı düğümünün sayılamayan şeyleri saymaya başladığını söylüyor.
+ARC_AL_TALLY_ATMO_1,"The node's cubes turn in perfect silence. Every few seconds, all of them face you at once.",Düğümün küpleri kusursuz bir sessizlikte dönüyor. Birkaç saniyede bir hepsi aynı anda sana dönüyor.
+ARC_AL_TALLY_ATMO_2,Your sensors register being scanned 7.402.118 times per second. Then 7.402.119.,Sensörlerin saniyede 7.402.118 kez tarandığını kaydediyor. Sonra 7.402.119.
+ARC_AL_TALLY_ATMO_3,"Red lines of light trace your hull, measuring. Nothing here is ever approximate.",Kırmızı ışık çizgileri gövdeni dolaşıp ölçüyor. Burada hiçbir şey yaklaşık değil.
+MS_ALT_DAYS,Let time pass: {0:0}/{1:0} days (do anything else meanwhile),Zaman geçsin: {0:0}/{1:0} gün (bu arada başka şey yap)
+CODEX_LORE_RACE_TALLY,The Tally,Sayıcılar
+CODEX_LORE_RACE_TALLY_TEXT,"Machines the Ennari built to count the gates, so that if one Keeper fell asleep someone would notice. When the Ennari split, the Tally kept counting for ninety-one thousand years. They are a single choir of black-and-white cubes that think in exact numbers and trade only in proofs. They do not lie, because a lie is a counting error. They see organic memory as lossy and want to archive everything, the Ash included. Their ships are modular cubes that reconfigure mid-battle; they fight with precision railguns, drone swarms, nanite repair and code that silences enemy systems.","Ennari'nin kapıları saymak için yaptığı makineler: bir Bekçi uyuyakalırsa biri fark etsin diye. Ennari bölününce Sayıcılar doksan bir bin yıl saymayı sürdürdü. Kesin sayılarla düşünen, yalnızca kanıtla takas yapan siyah-beyaz küplerden tek bir koro. Yalan söylemezler, çünkü yalan bir sayım hatasıdır. Canlı hafızayı kayıplı bulur, Kül dahil her şeyi arşivlemek isterler. Gemileri savaşta yeniden dizilen modüler küplerdir; hassas ray topu, dron sürüsü, nanit onarım ve düşman sistemlerini susturan kodla savaşırlar."
+CODEX_LORE_RACE_CHOIR,The Salt Choir,Tuz Korosu
+CODEX_LORE_RACE_CHOIR_TEXT,"Crystalline minds living in a star's corona. They experience time from the far end, so their answers arrive before the questions. They speak by dimming their star. To them a conversation is a puzzle solved backwards.",Bir yıldızın taç katmanında yaşayan kristal zihinler. Zamanı uzak ucundan yaşarlar; cevapları sorulardan önce gelir. Yıldızlarını karartarak konuşurlar. Onlar için konuşma tersten çözülen bir bilmecedir.
+CODEX_LORE_RACE_DEBT,The Debt-Keepers,Borç Bekçileri
+CODEX_LORE_RACE_DEBT_TEXT,A merchant people for whom owing is honour and repaying is the worst insult: a paid debt means 'we are strangers'. Their great ledger is a living thing that starves if nobody borrows. They declare those who owe nothing to be dead.,"Borçlu olmanın onur, ödemenin en büyük hakaret olduğu tüccar bir halk: ödenmiş borç 'yabancıyız' demektir. Büyük defterleri kimse borç almazsa açlıktan ölen canlı bir şeydir. Hiçbir şey borçlu olmayanı ölü ilan ederler."
+CODEX_LORE_RACE_SLOW,The Slow One,Yavaş Olan
+CODEX_LORE_RACE_SLOW_TEXT,"A planet-sized mind whose thoughts travel through its crust at the speed of continents. It says about one word a week. It was alive when the first gate was built, and the Ennari sang to it so it would not be lonely.",Düşünceleri kabuğunda kıtaların hızıyla dolaşan gezegen büyüklüğünde bir zihin. Haftada bir kelime kadar konuşur. İlk kapı yapılırken yaşıyordu; Ennari yalnız kalmasın diye ona şarkı söyledi.
+CODEX_LORE_RACE_CARRIERS,The Carriers of the Dead,Ölüleri Taşıyanlar
+CODEX_LORE_RACE_CARRIERS_TEXT,"Nomads who keep their dead aboard as navigators. A Carrier's memory of a route lives on in their body, so the dead steer the fleet. Firing near the dead is the gravest crime. A Carrier rests only by arriving.",Ölülerini rotacı olarak gemide tutan göçebeler. Bir Taşıyıcının rota hafızası bedeninde yaşar; filoyu ölüler yönetir. Ölülerin yanında ateş etmek en ağır suçtur. Bir Taşıyıcı ancak varınca dinlenir.
+INTENT_1,Attacking,Saldırıyor
+INTENT_2,Holding position,Mevzide bekliyor
+INTENT_3,Falling back,Geri çekiliyor
+INTENT_4,Fleeing,Kaçıyor
+TACTIC_ENEMY,The enemy,Düşman
+TOAST_TACTIC_ATTACK,{0} regrouped and is attacking.,"{0} toparlandı, saldırıyor."
+TOAST_TACTIC_HOLD,{0} is holding position. They will not chase you.,{0} mevzide bekliyor. Peşine düşmeyecek.
+TOAST_TACTIC_WITHDRAW,"{0} is falling back: the wounded go first, the rest cover them.","{0} geri çekiliyor: yaralılar önden, sağlamlar örtüyor."
+TOAST_TACTIC_FLEE,{0} judged you too strong: {1} ships are fleeing.,{0} seni fazla güçlü buldu: {1} gemi kaçıyor.
+TOAST_TACTIC_FLEE_TO,{0} judged you too strong: {1} ships are fleeing to the {2} gate. Ships that escape pay less bounty.,{0} seni fazla güçlü buldu: {1} gemi {2} kapısına kaçıyor. Kaçan gemi daha az ödül bırakır.
+TOAST_ESCAPED_HERE,{0} ships that fled from you have joined the camp here.,Senden kaçan {0} gemi buradaki kampa katılmış.
+TOAST_NET_BROKEN,Node destroyed: the Weave swarm is stunned for a moment.,Düğüm yok edildi: Örgü sürüsü bir an sersemledi.
+TOAST_TACTIC_HELP,The camp called for help: another pack is coming for you.,Kamp yardım çağırdı: öbür sürü üstüne geliyor.
+PART_ORGU_PULSE,Weave pulse emitter,Örgü darbe yayıcı
+PART_DESC_ORGU_PULSE,"Tiny, fast and cold. Weak alone, deadly in a swarm.","Küçük, hızlı, soğuk. Tek başına zayıf, sürüde ölümcül."
+PART_ORGU_LANCE,Weave lance,Örgü mızrağı
+PART_DESC_ORGU_LANCE,The node's long-range turret.,Düğümün uzun menzilli tareti.
+PART_ENGINE_ORGU,Weave ring drive,Örgü halka motoru
+PART_DESC_ENGINE_ORGU,A silent white ring of thrust.,"Sessiz, beyaz bir itki halkası."
+SHIP_ORGU_IGNE,Needle,İğne
+SHIP_ORGU_DUGUM,Node,Düğüm
+SHIP_ORGU_CEKIRDEK,Core,Çekirdek
+MS_WHO_LEM,"Archivist Lem Sarıcı, Azure Union","Arşivci Lem Sarıcı, Mavi Birlik"
+MS_M3_BROKER_SAY1,"If you are right, captain, then I have been signing the orders that paid for this. Find the name. Then give it to me before you give it to anyone else.","Haklıysanız kaptan, buna para ödeyen emirleri ben imzalamışım demektir. Adı bulun. Sonra herkesten önce bana verin."
+MS_M3_BROKER_DONE1,"Lem Sarıcı. Thirty years in the archive. I have read every death in the Union, captain. Every one. The Ash offered me a way out of the list. Wouldn't you take it?",Lem Sarıcı. Arşivde otuz yıl. Birlik'teki her ölümü okudum kaptan. Her birini. Kül bana listeden çıkış teklif etti. Siz almaz mıydınız?
+MS_M3_BROKER_DONE2,He taught my daughter to read. ...Put him in irons. Gently.,Kızıma okumayı o öğretti. ...Zincire vurun. Nazikçe.
+MS_M3_BROKER_TITLE,The grey hand,Gri el
+MS_M3_BROKER_TEXT,"The grey credits lead into the Azure Union's own archive in {0}. Someone inside has been buying the key for the Ash. Find them: read the archive's sealed records, bribe a clerk, or break the guards who protect the buyer.","Gri krediler Mavi Birlik'in kendi arşivine, {0} sistemine çıkıyor. İçeriden biri anahtarı Kül için satın alıyor. Onu bul: arşivin mühürlü kayıtlarını oku, bir kâtibe rüşvet ver ya da alıcıyı koruyan muhafızları dağıt."
+MS_M4_BROKER_SAY1,"I will not live long in a cell, captain, and I do not want to die at all. Out there, nobody dies. Nobody remembers either. I have decided that is a fair trade.","Bir hücrede uzun yaşamam kaptan, ölmeyi de hiç istemiyorum. Orada kimse ölmüyor. Kimse hatırlamıyor da. Bunun adil bir takas olduğuna karar verdim."
+MS_M4_BROKER_RELEASE,"He walks into the gate's light without looking back. For a moment his outline stays, made of dust, still holding his reading glasses. Then it is only dust.","Arkasına bakmadan kapının ışığına yürüyor. Bir an silueti kalıyor, tozdan, hâlâ okuma gözlüğünü tutarak. Sonra yalnızca toz."
+MS_M4_BROKER_OPT_RELEASE,Let him go to the Ash,Kül'e gitmesine izin ver
+MS_M4_BROKER_OPT_RELEASE_TEXT,He tells you everything. Research +40. Noor will never fully trust you again. Azure -15.,Sana her şeyi anlatır. Araştırma +40. Noor sana bir daha tam güvenmez. Mavi -15.
+MS_M4_BROKER_TRIAL,He will be judged by the law he helped me write. That is the only mercy I have left.,Yazmama yardım ettiği yasayla yargılanacak. Elimde kalan tek merhamet bu.
+MS_M4_BROKER_OPT_TRIAL,Hand him to Noor for trial,Yargılanması için Noor'a teslim et
+MS_M4_BROKER_OPT_TRIAL_TEXT,Azure +15. He says nothing more. The first strike will come as a surprise.,Mavi +15. Bir şey daha söylemez. İlk saldırı sürpriz olur.
+MS_M4_BROKER_SILENCE,"The guards say he spent his last weeks reading the death lists aloud, every name, as if someone might be listening.","Gardiyanlar son haftalarını ölüm listelerini yüksek sesle okuyarak geçirdiğini söylüyor, her adı, biri dinliyormuş gibi."
+MS_M4_BROKER_OPT_SILENCE,"Leave him in the cell, unanswered","Onu hücresinde, cevapsız bırak"
+MS_M4_BROKER_OPT_SILENCE_TEXT,"Nothing gained, nothing given. He dies of grey cough in the spring.",Ne kazanç ne bedel. İlkbaharda gri öksürükten ölür.
+MS_M4_BROKER_TITLE,The archivist's last request,Arşivcinin son isteği
+MS_M4_BROKER_TEXT,"Lem asks to see you before the end. He says he knows where the Ash will strike first, and he wants one thing in return: to be let go, through the gate, to them.","Lem sondan önce seni görmek istiyor. Kül'ün önce nereye vuracağını bildiğini söylüyor ve karşılığında tek bir şey istiyor: kapıdan, onlara bırakılmak."
+MS_M3_REVEAL_DONE3,Usta coughs into his sleeve and folds it away quickly. Not quickly enough. The cloth is grey.,Usta koluna öksürüyor ve hemen katlayıp saklıyor. Yeterince hızlı değil. Bez gri.
+MS_M3_DREAM_DONE3,"...and behind the place between, further out, something older listens to all of us... ...we call it the Hollow Mother... ...pray it stays asleep...","...ve aradaki yerin ardında, daha uzakta, hepimizi dinleyen daha eski bir şey var... ...ona Boş Ana diyoruz... ...uyanmaması için dua et..."
+MS_M4_LASTKEEPER_DONE3,"...one more thing, small one. The fence did not only keep our children out. It kept us quiet. Something beyond them was listening for noise.",...bir şey daha ufaklık. Çit yalnızca çocuklarımızı dışarıda tutmadı. Bizi de sessiz tuttu. Onların ötesinde bir şey gürültü dinliyordu.
+MS_M4_STORM_DONE2,I'm fine. It's just dust in the lungs. Every old salvager has some. ...Don't look at me like that. Go.,"İyiyim. Ciğerde biraz toz, o kadar. Her yaşlı hurdacıda vardır. ...Bana öyle bakma. Git."
+MS_EPILOGUE_LEM_RELEASED,Some say that on quiet nights the archive's dust settles into the shape of a man reading.,Bazıları sessiz gecelerde arşivin tozunun okuyan bir adam şekline büründüğünü söyler.
+MS_EPILOGUE_LEM_TRIED,Lem Sarıcı's trial lasted one day. His defence was a list of names. The court read all of them before passing sentence.,Lem Sarıcı'nın davası bir gün sürdü. Savunması bir isim listesiydi. Mahkeme hükmü vermeden önce hepsini okudu.
+MS_EPILOGUE_HOLLOW,"Far beyond the gates, the Tally recorded a single signal the night the choice was made. They have not stopped counting it. It has not stopped repeating.","Kapıların çok ötesinde Sayıcılar, kararın verildiği gece tek bir sinyal kaydetti. Onu saymayı bırakmadılar. O da tekrarlamayı bırakmadı."
+MS_EPI_1,"""For forty years the gates never fell silent. So we forgot how to listen to them."" — from the dock log of Tamay Ersoy","""Kırk yıl boyunca kapılar hiç susmadı. Biz de onları dinlemeyi unuttuk."" — Tamay Ersoy'un iskele defterinden"
+MS_EPI_2,"""Dust does not come through the gate. It comes in the pocket of whoever left the gate open."" — Azure Union quarantine order, article one","""Toz kapıdan girmez. Toz, kapıyı açık bırakanın cebinde gelir."" — Mavi Birlik karantina yönergesi, birinci madde"
+MS_EPI_3,"""We were gardeners. What does a gardener do while the garden burns? Keeps watering."" — Orun bell inscription, untranslated for nine centuries","""Biz bahçıvandık. Bahçe yanarken bahçıvan ne yapar? Sulamaya devam eder."" — Orun çan yazıtı, dokuz yüzyıl çevrilmeden kaldı"
+MS_EPI_4,"""Every gate is someone. Every crossing is a weight. No one is left who has not paid."" — House of Memory, last entry","""Her kapı birisi. Her geçiş bir yük. Ödemeyen kimse kalmadı."" — Hafıza Hanesi, son kayıt"

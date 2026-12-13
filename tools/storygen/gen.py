@@ -138,6 +138,7 @@ for k, en, tr in [
     ("MS_ALT_CAREER_BEACON_JUMPS", "Jump via beacons or ancient gates ({0:0}/{1:0})", "İşaretçi ya da kadim kapıyla atla ({0:0}/{1:0})"),
     ("MS_ALT_CAREER_WORMHOLES", "Travel through wormholes ({0:0}/{1:0})", "Solucan deliğinden geç ({0:0}/{1:0})"),
     ("MS_ALT_CAREER_FABRICATED", "Fabricate parts aboard ({0:0}/{1:0})", "Gemide parça üret ({0:0}/{1:0})"),
+    ("MS_ALT_DAYS", "Let time pass: {0:0}/{1:0} days (do anything else meanwhile)", "Zaman geçsin: {0:0}/{1:0} gün (bu arada başka şey yap)"),
     ("MS_ALT_STILL", "Hold still, weapons silent ({0:0}/{1:0} s)", "Kıpırdama, silahlar sussun ({0:0}/{1:0} sn)"),
     ("MS_ALT_CHRONICLE", "Read chapters of the Eight Houses' chronicle ({0:0}/{1:0})", "Sekiz Hane kroniğinden bölüm oku ({0:0}/{1:0})"),
     ("MS_ALT_DAY", "Wait until day {1:0} (day {0:0})", "{1:0}. güne kadar bekle ({0:0}. gün)"),
@@ -170,7 +171,7 @@ def arc(aid, where, title, rumor, steps, kind="side", mood="", atmos=None):
 
 M = []
 HERE = os.path.dirname(os.path.abspath(__file__))
-for _part in ("main_arc.py", "main_arc2.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "lore.py"):
+for _part in ("main_arc.py", "main_arc2.py", "main_arc3.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "lore.py"):
     _p = os.path.join(HERE, _part)
     if os.path.exists(_p):
         exec(compile(open(_p, encoding="utf-8").read(), _p, "exec"), globals())

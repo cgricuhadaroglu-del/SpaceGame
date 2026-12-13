@@ -340,6 +340,7 @@ public static class MainStory
         "career" => Career.Get(sim, a.Key),
         "sold" => sim.GoodsSold,
         "lore_read" => Career.Get(sim, "ruins") + Career.Get(sim, "inscriptions"),
+        "days" => sim.Day,
         _ => 0,
     };
 
@@ -493,7 +494,7 @@ public static class MainStory
                 s.Base[i] = now;
                 return s.Progress[i] >= a.Count;
             }
-            case "career" or "sold" or "lore_read":
+            case "career" or "sold" or "lore_read" or "days":
                 return Counter(sim, a) - s.Base[i] >= (a.Count > 0 ? a.Count : a.Amount);
             case "lore": return Lore.Found(sim) >= a.Count;
             case "chronicle": return KeeperHouses.Total(sim) >= a.Count;
@@ -785,7 +786,7 @@ public static class MainStory
             {
                 "kill" => (p, a.Count),
                 "site" or "still" => (p, a.Time),
-                "career" or "sold" or "lore_read" => (Counter(sim, a) - b, a.Count > 0 ? a.Count : a.Amount),
+                "career" or "sold" or "lore_read" or "days" => (Counter(sim, a) - b, a.Count > 0 ? a.Count : a.Amount),
                 "lore" => (Lore.Found(sim), a.Count),
                 "chronicle" => (KeeperHouses.Total(sim), a.Count),
                 "house" => (KeeperHouses.Read(sim, HouseOf(sim, s)), a.Count),
@@ -808,10 +809,11 @@ public static class MainStory
     {
         var keys = new List<string>();
         if (!sim.MainStory.On) return keys;
-        foreach (var f in new[] { "told_amber", "told_azure", "kept_secret", "kuzgun_spared", "kuzgun_jailed", "gave_vela", "warned_noor", "united" })
+        foreach (var f in new[] { "told_amber", "told_azure", "kept_secret", "kuzgun_spared", "kuzgun_jailed", "gave_vela", "warned_noor", "united", "plan_hold", "plan_archive", "plan_home", "one_named", "lem_released", "lem_tried" })
             if (HasFlag(sim, f)) keys.Add("MS_EPILOGUE_" + f.ToUpperInvariant());
         int side = sim.MainStory.Arcs.Count(a => a.Done && a.Id != MainId);
         if (side >= 5) keys.Add("MS_EPILOGUE_WANDERER");
+        keys.Add("MS_EPILOGUE_HOLLOW"); // anılan ama görülmeyen tehdit: serbest oyuna kapı
         keys.Add("MS_EPILOGUE_USTA");
         return keys;
     }

@@ -116,12 +116,29 @@ public partial class MainStoryUi : Control
     private string _paySig = "";
     private Label _toast = null!;
     private float _toastTime;
+    private Label _atmo = null!;
+    private float _atmoTime;
+    private ColorRect _tint = null!;
+    private string _mood = "";
     private float _poll;
 
     public override void _Ready()
     {
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Ignore;
+
+        // bölge havası: uzaylı bölgede ekranın hafif renk tonu (Mood) ve üstte ortam satırı (atmo)
+        _tint = new ColorRect { MouseFilter = MouseFilterEnum.Ignore, Color = new Color(0, 0, 0, 0) };
+        _tint.SetAnchorsPreset(LayoutPreset.FullRect);
+        AddChild(_tint);
+        _atmo = new Label { HorizontalAlignment = HorizontalAlignment.Center, Visible = false, MouseFilter = MouseFilterEnum.Ignore,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _atmo.SetAnchorsPreset(LayoutPreset.CenterTop);
+        _atmo.OffsetTop = 172; _atmo.OffsetLeft = -420; _atmo.OffsetRight = 420;
+        _atmo.AddThemeFontSizeOverride("font_size", 18);
+        _atmo.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
+        _atmo.AddThemeConstantOverride("outline_size", 5);
+        AddChild(_atmo);
 
         _act = new Label { HorizontalAlignment = HorizontalAlignment.Center, Visible = false, MouseFilter = MouseFilterEnum.Ignore };
         _act.SetAnchorsPreset(LayoutPreset.CenterTop);
@@ -217,6 +234,14 @@ public partial class MainStoryUi : Control
         float dt = (float)delta;
         if (_actTime > 0 && (_actTime -= dt) <= 0) _act.Visible = false;
         if (_toastTime > 0 && (_toastTime -= dt) <= 0) _toast.Visible = false;
+        if (_atmoTime > 0)
+        {
+            _atmoTime -= dt;
+            _atmo.Modulate = new Color(1, 1, 1, Mathf.Clamp(Mathf.Min(_atmoTime, 8f - _atmoTime), 0f, 1f));
+            if (_atmoTime <= 0) _atmo.Visible = false;
+        }
+        var target = MoodColor(_mood);
+        _tint.Color = _tint.Color.Lerp(target, Mathf.Clamp(dt * 1.5f, 0, 1));
         if (_sim is null || !_sim.MainStory.On) { _card.Visible = _choice.Visible = false; return; }
         var st = _sim.MainStory;
         if (st.Lines.Count > 0)
@@ -239,9 +264,22 @@ public partial class MainStoryUi : Control
         }
         if ((_poll -= dt) > 0) return;
         _poll = 0.25f;
+        _mood = MainStory.MoodHere(_sim);
         UpdateChoice();
         UpdatePay();
     }
+
+    /// <summary>Bölge havasının ekran tonu (çok hafif; oyun okunur kalır).</summary>
+    public static Color MoodColor(string mood) => mood switch
+    {
+        "alien" => new Color(0.35f, 0.15f, 0.55f, 0.09f),
+        "warm" => new Color(0.65f, 0.4f, 0.1f, 0.07f),
+        "cold" => new Color(0.3f, 0.45f, 0.6f, 0.09f),
+        "grief" => new Color(0.25f, 0.22f, 0.3f, 0.12f),
+        "machine" => new Color(0.5f, 0.05f, 0.08f, 0.07f),
+        "eerie" => new Color(0.15f, 0.45f, 0.3f, 0.08f),
+        _ => new Color(0, 0, 0, 0),
+    };
 
     private void Toast(string text)
     {
@@ -262,6 +300,14 @@ public partial class MainStoryUi : Control
                 _act.Visible = true;
                 _actTime = 4f;
                 AudioDirector.Ui("fanfare");
+                continue;
+            }
+            if (l.Expr == "atmo")
+            {
+                _atmo.Text = StoryText.Fill(_sim, l.Key);
+                _atmo.AddThemeColorOverride("font_color", (MoodColor(_mood) with { A = 1f }).Lightened(0.55f));
+                _atmo.Visible = true;
+                _atmoTime = 8f;
                 continue;
             }
             if (l.Expr is "era" or "ship")
@@ -386,6 +432,7 @@ public partial class StoryPortrait : Control
         DrawRect(new Rect2(Vector2.Zero, s), bg);
         var c = new Vector2(w / 2, h * 0.42f);
         float r = w * 0.24f;
+        if (DrawAlien(c, r, w, h)) { DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2); return; }
         if (_who == "whisper")
         {
             // gri toz: dağılan noktalar, iki soluk göz
@@ -403,7 +450,7 @@ public partial class StoryPortrait : Control
             QueueRedraw(); // toz kımıldar
             return;
         }
-        // gövde/omuz
+        // gövde/omuz (insan ve Orun)
         DrawRect(new Rect2(w * 0.14f, h * 0.7f, w * 0.72f, h * 0.3f), coat);
         DrawRect(new Rect2(w * 0.14f, h * 0.7f, w * 0.72f, h * 0.3f), Ink, false, 2);
         if (_who == "dort_can")
@@ -443,5 +490,94 @@ public partial class StoryPortrait : Control
         else
             DrawLine(m - new Vector2(r * 0.22f, 0), m + new Vector2(r * 0.22f, 0), Ink, 2);
         DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
+    }
+
+    /// <summary>Uzaylı konuşanlar: insan yüzü yok, kendi biçim dili (Sayıcılar küp + kırmızı çizgi, Koro tuz kristali,
+    /// Borç Bekçisi göz kümesi + defter çizgileri, Yavaş Olan gezegen kabuğu, Taşıyıcı içi boş başlık + tek yıldız).</summary>
+    private bool DrawAlien(Vector2 c, float r, float w, float h)
+    {
+        float t = (float)(Time.GetTicksMsec() / 1000.0);
+        switch (_who)
+        {
+            case "tally":
+            case "one":
+            {
+                DrawRect(new Rect2(0, 0, w, h), new Color(0.05f, 0.05f, 0.06f));
+                int n = _who == "one" ? 1 : 3;
+                for (int i = 0; i < n; i++)
+                {
+                    float sz = _who == "one" ? r * 1.6f : r * 0.8f;
+                    var o = _who == "one" ? c : c + new Vector2((i - 1) * r * 0.95f, (i % 2) * r * 0.5f - r * 0.2f);
+                    var rect = new Rect2(o - new Vector2(sz, sz) / 2, new Vector2(sz, sz));
+                    DrawRect(rect, new Color(0.92f, 0.92f, 0.9f));
+                    DrawRect(new Rect2(rect.Position, new Vector2(sz / 2, sz / 2)), new Color(0.1f, 0.1f, 0.12f));
+                    DrawRect(new Rect2(rect.Position + new Vector2(sz / 2, sz / 2), new Vector2(sz / 2, sz / 2)), new Color(0.1f, 0.1f, 0.12f));
+                    DrawRect(rect, Ink, false, 2);
+                    float scan = (t * 0.8f + i * 0.33f) % 1f;
+                    DrawLine(new Vector2(rect.Position.X, rect.Position.Y + sz * scan), new Vector2(rect.End.X, rect.Position.Y + sz * scan), new Color(1f, 0.15f, 0.15f, 0.9f), 2);
+                }
+                if (_who == "one" && _expr == "warm") DrawCircle(c, 4, new Color(1f, 0.75f, 0.35f));
+                QueueRedraw();
+                return true;
+            }
+            case "choir":
+            {
+                DrawRect(new Rect2(0, 0, w, h), new Color(0.25f, 0.12f, 0.02f));
+                float glow = 0.6f + 0.4f * MathF.Sin(t * 2.3f);
+                DrawCircle(c, r * 1.4f, new Color(1f, 0.8f, 0.4f, 0.25f * glow));
+                for (int i = 0; i < 7; i++)
+                {
+                    float a = i * MathF.Tau / 7 + 0.3f, len = r * (0.9f + (i % 3) * 0.25f);
+                    var tip = c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * len;
+                    var side = new Vector2(-MathF.Sin(a), MathF.Cos(a)) * r * 0.16f;
+                    DrawColoredPolygon(new[] { c + side, tip, c - side }, new Color(0.95f, 0.93f, 0.88f, 0.85f));
+                }
+                DrawCircle(c, r * 0.25f, new Color(1f, 0.95f, 0.7f, glow));
+                QueueRedraw();
+                return true;
+            }
+            case "debt":
+            {
+                DrawRect(new Rect2(0, 0, w, h), new Color(0.2f, 0.14f, 0.08f));
+                for (int y = 0; y < 10; y++) DrawLine(new Vector2(6, 8 + y * h / 10f), new Vector2(w - 6, 8 + y * h / 10f), new Color(0.55f, 0.45f, 0.3f, 0.35f), 1);
+                DrawColoredPolygon(new[] { c + new Vector2(-r * 1.2f, r * 1.8f), c + new Vector2(0, -r * 1.3f), c + new Vector2(r * 1.2f, r * 1.8f) }, new Color(0.45f, 0.3f, 0.2f));
+                var rng = new Random(9);
+                for (int i = 0; i < 9; i++)
+                {
+                    var e = c + new Vector2((float)(rng.NextDouble() - 0.5) * r * 1.1f, (float)(rng.NextDouble() - 0.3) * r * 1.1f);
+                    bool blink = ((int)(t * 1.7f) + i) % 11 == 0;
+                    DrawCircle(e, 4.5f, new Color(0.95f, 0.9f, 0.7f));
+                    if (!blink) DrawCircle(e, 2f, Ink);
+                }
+                QueueRedraw();
+                return true;
+            }
+            case "slow":
+            {
+                DrawRect(new Rect2(0, 0, w, h), new Color(0.04f, 0.05f, 0.08f));
+                var pc = new Vector2(w / 2, h * 1.25f);
+                DrawCircle(pc, h * 0.95f, new Color(0.42f, 0.42f, 0.45f));
+                for (int i = 0; i < 6; i++)
+                {
+                    float a = -MathF.PI / 2 + (i - 2.5f) * 0.22f + MathF.Sin(t * 0.05f + i) * 0.01f;
+                    DrawArc(pc, h * (0.75f + i * 0.03f), a - 0.15f, a + 0.15f, 8, new Color(0.25f, 0.25f, 0.28f), 2);
+                }
+                DrawArc(pc, h * 0.95f, MathF.PI * 1.2f, MathF.PI * 1.8f, 24, new Color(0.7f, 0.8f, 1f, 0.4f), 3);
+                QueueRedraw();
+                return true;
+            }
+            case "carrier":
+            {
+                DrawRect(new Rect2(0, 0, w, h), new Color(0.08f, 0.07f, 0.1f));
+                DrawColoredPolygon(new[] { c + new Vector2(-r * 1.3f, r * 2f), c + new Vector2(-r * 0.9f, -r * 0.6f), c + new Vector2(0, -r * 1.4f),
+                    c + new Vector2(r * 0.9f, -r * 0.6f), c + new Vector2(r * 1.3f, r * 2f) }, new Color(0.22f, 0.2f, 0.26f));
+                DrawCircle(c, r * 0.7f, new Color(0.02f, 0.02f, 0.03f));
+                float tw = 0.5f + 0.5f * MathF.Sin(t * 1.1f);
+                DrawCircle(c + new Vector2(0, -r * 0.1f), 2.5f + tw, new Color(0.85f, 0.9f, 1f, 0.6f + 0.4f * tw));
+                QueueRedraw();
+                return true;
+            }
+        }
+        return false;
     }
 }

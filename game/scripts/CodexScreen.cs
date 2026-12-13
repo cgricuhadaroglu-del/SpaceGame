@@ -152,7 +152,7 @@ public partial class CodexScreen : CanvasLayer
                 + (u.Title is { } ut ? "\n" + string.Format(Tr("UNIQUE_REWARD_TITLE"), Tr("TITLE_" + ut.ToUpperInvariant())) : ""),
                 () => u.Part is { } pp && _catalog.Parts.TryGetValue(pp, out var pd) ? ShipArt.Part(pd.Art)?.Lit.DiffuseTexture : null, new Color(1f, 0.45f, 0.85f)));
         // kronikler ve ırk tarihleri (ana hikâye): Hane bölgesindeki kalıntı/yazıt okununca, ırk kartları hikâye adımıyla açılır
-        foreach (var rid in new[] { "ennari", "ash", "orun", "azure", "amber", "pirates" })
+        foreach (var rid in new[] { "ennari", "ash", "orun", "tally", "azure", "amber", "pirates", "choir", "debt", "slow", "carriers" })
             _cards.Add(new Card("lore:race_" + rid, "lore", Tr("CODEX_LORE_RACE_" + rid.ToUpperInvariant()), Tr("CODEX_LORE_RACE_" + rid.ToUpperInvariant() + "_TEXT"),
                 () => null, new Color(0.85f, 0.7f, 0.35f)));
         foreach (var hid in KeeperHouses.Ids)

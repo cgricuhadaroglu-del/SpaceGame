@@ -14,6 +14,11 @@
        "key": "MS_ACT_1"
       },
       {
+       "who": "narrator",
+       "expr": "epi",
+       "key": "MS_EPI_1"
+      },
+      {
        "who": "usta",
        "expr": "worried",
        "key": "MS_M1_SIGNAL_SAY1"
@@ -510,6 +515,11 @@
        "who": "narrator",
        "expr": "act",
        "key": "MS_ACT_2"
+      },
+      {
+       "who": "narrator",
+       "expr": "epi",
+       "key": "MS_EPI_2"
       },
       {
        "who": "usta",
@@ -1044,6 +1054,11 @@
        "who": "narrator",
        "expr": "act",
        "key": "MS_ACT_3"
+      },
+      {
+       "who": "narrator",
+       "expr": "epi",
+       "key": "MS_EPI_3"
       },
       {
        "who": "usta",
@@ -1860,6 +1875,11 @@
        "who": "whisper",
        "expr": "keeper",
        "key": "MS_M3_DREAM_DONE2"
+      },
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M3_DREAM_DONE3"
       }
      ],
      "alts": [
@@ -1907,6 +1927,11 @@
        "who": "usta",
        "expr": "calm",
        "key": "MS_M3_REVEAL_DONE2"
+      },
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_REVEAL_DONE3"
       }
      ],
      "alts": [
@@ -1918,6 +1943,58 @@
      ],
      "reward": {
       "credits": 200
+     }
+    },
+    {
+     "id": "m3_broker",
+     "act": 3,
+     "say": [
+      {
+       "who": "noor",
+       "expr": "stern",
+       "key": "MS_M3_BROKER_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "lem",
+       "expr": "calm",
+       "key": "MS_M3_BROKER_DONE1"
+      },
+      {
+       "who": "noor",
+       "expr": "tired",
+       "key": "MS_M3_BROKER_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 2
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "port:republic_a",
+       "amount": 4000
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "port:republic_a",
+       "count": 6
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 5,
+      "system": "port:republic_a"
+     },
+     "reward": {
+      "fragment": false,
+      "research": 20,
+      "flag": "broker_found"
      }
     },
     {
@@ -1949,6 +2026,11 @@
        "who": "narrator",
        "expr": "act",
        "key": "MS_ACT_4"
+      },
+      {
+       "who": "narrator",
+       "expr": "epi",
+       "key": "MS_EPI_4"
       },
       {
        "who": "usta",
@@ -2069,7 +2151,6 @@
        "rep": {
         "orun": 20
        },
-       "requires": "flag:ash_listened",
        "then": [
         {
          "who": "dort_can",
@@ -2198,6 +2279,60 @@
      }
     },
     {
+     "id": "m4_broker",
+     "act": 4,
+     "say": [
+      {
+       "who": "lem",
+       "expr": "calm",
+       "key": "MS_M4_BROKER_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "release",
+       "research": 40,
+       "rep": {
+        "republic_a": -15
+       },
+       "flag": "lem_released",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M4_BROKER_RELEASE"
+        }
+       ]
+      },
+      {
+       "id": "trial",
+       "rep": {
+        "republic_a": 15
+       },
+       "flag": "lem_tried",
+       "then": [
+        {
+         "who": "noor",
+         "expr": "stern",
+         "key": "MS_M4_BROKER_TRIAL"
+        }
+       ]
+      },
+      {
+       "id": "silence",
+       "flag": "lem_left",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M4_BROKER_SILENCE"
+        }
+       ]
+      }
+     ],
+     "site": "port:republic_a"
+    },
+    {
      "id": "m4_tally_one",
      "act": 4,
      "say": [
@@ -2255,6 +2390,11 @@
        "who": "narrator",
        "expr": "act",
        "key": "MS_M4_STORM_DONE1"
+      },
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M4_STORM_DONE2"
       }
      ],
      "alts": [
@@ -2395,6 +2535,11 @@
        "who": "usta",
        "expr": "calm",
        "key": "MS_M4_LASTKEEPER_DONE2"
+      },
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M4_LASTKEEPER_DONE3"
       }
      ],
      "alts": [

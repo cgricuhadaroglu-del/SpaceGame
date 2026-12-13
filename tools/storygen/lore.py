@@ -149,6 +149,21 @@ RACES = [
  ("pirates", ("The free crews", "Serbest tayfalar"),
   ("Lost colonies and salvagers cut off whenever a gate went dark. They live for today, fly welded patchwork ships and fight with rocket salvos, hooks, boarding and sabotage. Some of them only became pirates because nobody came.",
    "Bir kapı her karardığında kopan kayıp koloniler ve hurdacılar. Bugün için yaşarlar; kaynaklı yamalı gemilerle uçar, roket salvosu, kanca, bindirme ve sabotajla savaşırlar. Bazıları yalnızca kimse gelmediği için korsan oldu.")),
+ ("tally", ("The Tally", "Sayıcılar"),
+  ("Machines the Ennari built to count the gates, so that if one Keeper fell asleep someone would notice. When the Ennari split, the Tally kept counting for ninety-one thousand years. They are a single choir of black-and-white cubes that think in exact numbers and trade only in proofs. They do not lie, because a lie is a counting error. They see organic memory as lossy and want to archive everything, the Ash included. Their ships are modular cubes that reconfigure mid-battle; they fight with precision railguns, drone swarms, nanite repair and code that silences enemy systems.",
+   "Ennari'nin kapıları saymak için yaptığı makineler: bir Bekçi uyuyakalırsa biri fark etsin diye. Ennari bölününce Sayıcılar doksan bir bin yıl saymayı sürdürdü. Kesin sayılarla düşünen, yalnızca kanıtla takas yapan siyah-beyaz küplerden tek bir koro. Yalan söylemezler, çünkü yalan bir sayım hatasıdır. Canlı hafızayı kayıplı bulur, Kül dahil her şeyi arşivlemek isterler. Gemileri savaşta yeniden dizilen modüler küplerdir; hassas ray topu, dron sürüsü, nanit onarım ve düşman sistemlerini susturan kodla savaşırlar.")),
+ ("choir", ("The Salt Choir", "Tuz Korosu"),
+  ("Crystalline minds living in a star's corona. They experience time from the far end, so their answers arrive before the questions. They speak by dimming their star. To them a conversation is a puzzle solved backwards.",
+   "Bir yıldızın taç katmanında yaşayan kristal zihinler. Zamanı uzak ucundan yaşarlar; cevapları sorulardan önce gelir. Yıldızlarını karartarak konuşurlar. Onlar için konuşma tersten çözülen bir bilmecedir.")),
+ ("debt", ("The Debt-Keepers", "Borç Bekçileri"),
+  ("A merchant people for whom owing is honour and repaying is the worst insult: a paid debt means 'we are strangers'. Their great ledger is a living thing that starves if nobody borrows. They declare those who owe nothing to be dead.",
+   "Borçlu olmanın onur, ödemenin en büyük hakaret olduğu tüccar bir halk: ödenmiş borç 'yabancıyız' demektir. Büyük defterleri kimse borç almazsa açlıktan ölen canlı bir şeydir. Hiçbir şey borçlu olmayanı ölü ilan ederler.")),
+ ("slow", ("The Slow One", "Yavaş Olan"),
+  ("A planet-sized mind whose thoughts travel through its crust at the speed of continents. It says about one word a week. It was alive when the first gate was built, and the Ennari sang to it so it would not be lonely.",
+   "Düşünceleri kabuğunda kıtaların hızıyla dolaşan gezegen büyüklüğünde bir zihin. Haftada bir kelime kadar konuşur. İlk kapı yapılırken yaşıyordu; Ennari yalnız kalmasın diye ona şarkı söyledi.")),
+ ("carriers", ("The Carriers of the Dead", "Ölüleri Taşıyanlar"),
+  ("Nomads who keep their dead aboard as navigators. A Carrier's memory of a route lives on in their body, so the dead steer the fleet. Firing near the dead is the gravest crime. A Carrier rests only by arriving.",
+   "Ölülerini rotacı olarak gemide tutan göçebeler. Bir Taşıyıcının rota hafızası bedeninde yaşar; filoyu ölüler yönetir. Ölülerin yanında ateş etmek en ağır suçtur. Bir Taşıyıcı ancak varınca dinlenir.")),
 ]
 for rid, name, text in RACES:
     S(f"CODEX_LORE_RACE_{rid.upper()}", *name)

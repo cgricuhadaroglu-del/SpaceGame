@@ -340,4 +340,51 @@ public class MainStoryTests
         KeeperHouses.OnRead(sim, sim.Galaxy[arc.Anchor]);
         Assert.Equal(1, KeeperHouses.Read(sim, h));
     }
+
+    [Fact]
+    public void AlienChains_HaveAtmosphere_AndAlienWaysToFinish()
+    {
+        var al = StoryBook.Arcs.Where(a => a.Kind == "alien").ToList();
+        Assert.Equal(5, al.Count); // Tuz Korosu, Borç Bekçileri, Yavaş Olan, Taşıyıcılar, Sayıcılar (yapay zekâ)
+        foreach (var a in al)
+        {
+            Assert.False(string.IsNullOrEmpty(a.Mood), a.Id);
+            Assert.True(a.Atmos is { Count: >= 3 }, a.Id + " ortam satırları");
+            Assert.True(a.Steps.Count >= 6, a.Id);
+            Assert.Contains(a.Steps, st => st.Alts?.Any(x => x.Type is "still" or "days") == true); // insan mantığına benzemeyen yol
+            Assert.False(string.IsNullOrEmpty(a.Steps[^1].Reward?.Title), a.Id + " unvan ödülü");
+        }
+        Assert.True(StoryBook.Main!.Steps.Count >= 55, "ana hikâye ~30 saat");
+    }
+
+    [Fact]
+    public void StillAlt_NeedsStillnessAndSilence()
+    {
+        var sim = Sim();
+        var s = Main(sim);
+        s.Step = StoryBook.Main!.Steps.FindIndex(x => x.Id == "m1_watcher");
+        s.Progress.Clear();
+        var p = sim.PlayerShip!;
+        p.Velocity = Vector2.Zero;
+        for (int i = 0; i < 60 * 10; i++) { p.Velocity = Vector2.Zero; Tick(sim); }
+        Assert.Equal("m1_watcher", Cur(sim).Id); // 20 sn dolmadı
+        p.Control.Fire = true; p.Velocity = Vector2.Zero; Tick(sim);
+        Assert.Equal(0f, s.Progress[0]); // ateş etmek sayacı sıfırlar
+        p.Control.Fire = false;
+        for (int i = 0; i < 60 * 21 && Cur(sim).Id == "m1_watcher"; i++) { p.Velocity = Vector2.Zero; p.Control.Fire = false; Tick(sim); }
+        Assert.NotEqual("m1_watcher", Cur(sim).Id);
+    }
+
+    [Fact]
+    public void EnteringAlienAnchor_ShowsAtmosphereLine_AndMood()
+    {
+        var sim = Sim();
+        var st = sim.MainStory.Arcs.First(a => a.Id == "al_choir");
+        st.Known = true;
+        sim.MainStory.Lines.Clear();
+        sim.DebugEnterSystem(st.Anchor, Vector2.Zero);
+        MainStory.OnEnter(sim);
+        Assert.Contains(sim.MainStory.Lines, l => l.Expr == "atmo" && l.Key.StartsWith("ARC_AL_CHOIR_ATMO_"));
+        Assert.Equal("alien", MainStory.MoodHere(sim));
+    }
 }
