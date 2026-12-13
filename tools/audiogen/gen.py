@@ -166,6 +166,21 @@ def music():
         seg = tt[s0:s1] - tt[s0]
         bass[s0:s1] = np.sign(np.sin(2 * np.pi * f * seg)) * 0.4 * (0.6 + 0.4 * np.sin(2 * np.pi * seg / beat) ** 2)
     save("music", "combat_layer", drums + lowpass(bass, 20), 0.6)
+    # gerilim katmanı (görev 84, karar 445: üç yoğunluk): alçak nabız + seyrek metal tık + yükselen nefes; aynı uzunluk
+    tension = np.zeros(n)
+    for b in range(bars):
+        f = chords[b % 4][0] / 4
+        s0, s1 = b * bar_len, min(n, (b + 1) * bar_len)
+        seg = tt[s0:s1] - tt[s0]
+        tension[s0:s1] += np.sin(2 * np.pi * f * seg) * (0.55 + 0.45 * np.sin(2 * np.pi * seg / (beat * 2)) ** 2)
+    tick_len = int(SR * 0.04)
+    tick = sweep(2400, 1800, 0.04) * env(tick_len, 0.001, 0.015, 3) * 0.25
+    quarter = int(SR * beat)
+    for k in range(0, n - tick_len, quarter):
+        if (k // quarter) % 4 == 3:
+            tension[k:k + tick_len] += tick
+    breath = lowpass(noise(n), 60) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / (bar_len / SR * 2))) * 0.25
+    save("music", "tension_layer", tension * 0.6 + breath, 0.5)
 
 
 if __name__ == "__main__":

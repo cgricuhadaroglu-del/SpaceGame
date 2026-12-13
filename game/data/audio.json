@@ -18,7 +18,8 @@
   },
   "music": {
     "ambient": { "file": "music/ambient.wav", "volume": -8 },
-    "combat": { "file": "music/combat_layer.wav", "volume": -8 }
+    "combat": { "file": "music/combat_layer.wav", "volume": -8 },
+    "tension": { "file": "music/tension_layer.wav", "volume": -10 }
   },
   "hearingRange": 160,
   "combatRange": 110

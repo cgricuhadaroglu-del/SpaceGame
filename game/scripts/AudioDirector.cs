@@ -26,8 +26,9 @@ public partial class AudioDirector : Node
     private readonly Dictionary<string, Sound> _sounds = new();
     private readonly Dictionary<string, Queue<double>> _recent = new();
     private readonly List<AudioStreamPlayer> _pool = new();
-    private AudioStreamPlayer? _ambient, _combat, _mining;
-    private float _ambientVol, _combatVol;
+    private AudioStreamPlayer? _ambient, _combat, _mining, _tension;
+    private float _ambientVol, _combatVol, _tensionVol, _tensionMix;
+    private float _tensionRange = 260;
     private float _hearing = 160, _combatRange = 110;
     private float _combatMix;
     private double _now;
@@ -97,6 +98,7 @@ public partial class AudioDirector : Node
         var music = root.GetProperty("music");
         _ambient = MusicPlayer(music.GetProperty("ambient"), out _ambientVol);
         _combat = MusicPlayer(music.GetProperty("combat"), out _combatVol);
+        if (music.TryGetProperty("tension", out var tn)) _tension = MusicPlayer(tn, out _tensionVol);
         if (_sounds.TryGetValue("mining_loop", out var ml))
         {
             _mining = new AudioStreamPlayer { Stream = Looped(ml.Stream), Bus = ml.Bus, VolumeDb = ml.Volume };
@@ -147,7 +149,7 @@ public partial class AudioDirector : Node
     public void Sync(Simulation sim, NVec listener, double delta)
     {
         _now += delta;
-        if (_ambient is not null && !_ambient.Playing) { _ambient.Play(); _combat?.Play(0); }
+        if (_ambient is not null && !_ambient.Playing) { _ambient.Play(); _combat?.Play(0); _tension?.Play(0); }
 
         foreach (var e in sim.Events)
         {
@@ -182,7 +184,12 @@ public partial class AudioDirector : Node
         bool combat = sim.PlayerShip is { } p && CombatModel.FindNearestHostile(p, sim, _combatRange) is not null;
         _combatMix = Mathf.MoveToward(_combatMix, combat ? 1f : 0f, (float)delta * (combat ? 0.8f : 0.25f));
         if (_combat is not null) _combat.VolumeDb = _combatMix <= 0.01f ? -80 : _combatVol + Mathf.LinearToDb(_combatMix);
-        if (_ambient is not null) _ambient.VolumeDb = _ambientVol - 3 * _combatMix;
+        // gerilim (görev 84): düşman yakında ama savaş menzilinde değil, ya da baskın / Kül / kapı tutma sürüyor
+        bool tense = !combat && (sim.Raid is not null || sim.GateHold is not null
+            || (sim.PlayerShip is { } tp && CombatModel.FindNearestHostile(tp, sim, _tensionRange) is not null));
+        _tensionMix = Mathf.MoveToward(_tensionMix, tense || combat ? 1f : 0f, (float)delta * 0.4f);
+        if (_tension is not null) _tension.VolumeDb = _tensionMix <= 0.01f ? -80 : _tensionVol + Mathf.LinearToDb(_tensionMix * (combat ? 0.5f : 1f));
+        if (_ambient is not null) _ambient.VolumeDb = _ambientVol - 3 * _combatMix - 2 * _tensionMix;
 
         // bir sonraki karede yok olanların boyunu bilmek için
         _big.Clear();
