@@ -1,4 +1,4 @@
-# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1. ve 2. tur sonrası durum en altta)
+# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1-4. tur sonrası durum en altta)
 
 Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listesi (karar 462–463, onaylı). Her satır: GDD'nin MVP'de istediği → kodda şu an olan → kalan iş. Öncelik: **A** = çekirdek döngüyü ("kaz → sat → gemi al → riskli bölgeye aç", 30–60 dk) kanıtlamak için şart, **B** = demo için şart, **C** = demo öncesi cila.
 
@@ -189,4 +189,47 @@ Kodda kalan MVP işleri (öneri sırası):
 4. Gerçek müzik/ses (YZ lisans kontrolü, karar 446-447) ve dış sanatçıdan portre/anahtar görsel (karar 431/461).
 5. Kalan gövdeler (GDD 6-8 MVP; şu an 6 oyuncu gövdesi) ve ikinci tür.
 6. Kurtarma için korsanların sinyali bulması / süre (şu an süresiz, güvenli).
+7. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
+
+## Üstlenilen görevler, 4. tur (13.12 06:06Z; kullanıcı: "Bir 20 görev daha devam edelim") — HEPSİ BİTTİ (v0.14, 247 test)
+
+53. Denge: Hafif Kaşif'e zırh plakası (artık 1 akıncıyı 10'da 7 yeniyor, 2 akıncıya yeniliyor). Denge aracında oyuncu gemisi %25'te etkisiz kalmıyordu → düzeltildi.
+54. Denge: Derin Madenci'nin topu kaldırıldı (DPS 60 → 30; 3 akıncıya 10'da 5).
+55. Denge: madencilik lazeri 1,5 → 1,0 birim/sn.
+56. Efekt kalitesi ayarı (düşük/orta/yüksek; parçacık oranı ve üst sınır) (karar 398).
+57. Kurtarma sinyali korunuyor: sisteme girince sinyalin yanında 1-3 korsan (bir kez).
+58-60. Kadim parçalar: 5 yazıtlı kapı + kalıntılar, 8 parçalık dizi, "Sessiz Kapı" (5. parçada haritada görünür, 8'de uyanır), 2 mega yapı (Kırık Halka: kazı ×1,5; Güneş Kafesi: kalkan dolumu ×1,5), "Kadim parçalar" sayfası (kararlar 350, 356, 357).
+61. Tehlike bölgeleri: radyasyon (kalkan, sonra gövde aşınır; %15 altına indirmez), manyetik fırtına (dönen itme) (karar 314/366).
+62-63. Savunma kuleleri (istasyon başına en çok 3) ve istasyon baskınları: yakındaysan savunursun (120 sn), uzaktaysan kule sayısına göre otomatik sonuç (kararlar 320, 369).
+64. Casusluk: bilgi (sistemi aç + fiyatlar) ve sabotaj (bir malın stoğu %10'a); yakalanırsa itibar −15 (kararlar 358-359).
+65. Miras: her kariyerin en iyi puanı user://legacy.json'da; yeni oyunda isteğe bağlı başlangıç kredisi + itibar (karar 352).
+66. Takvim (yıl 412'den, 100 günlük yıl) ve sözleşmelerde acele teslim primi +%25 (karar 360).
+67. Başarımlar 25 → 50 (karar 332).
+68. Ansiklopedi: gövde ve tayfa kartları (84 kart) (karar 335).
+69. Eğitim rehberi: portreli liman şefi Derya Tan (karar 298).
+70. İstasyon seviyeleri: ticaretle büyür (4 seviye), üretim hızlanır, görünümü değişir (halka, iskele kolları, fener) (karar 322).
+71. Platform katmanı: IPlatform + NullPlatform + GodotSteam bağdaştırıcısı; başarım/istatistik eşitleme; docs/steam/ tabloları (karar 353, 394).
+72. 500 birim performans ölçümü + uzamsal ızgara (docs/performans.md).
+
+## 4. tur: uygulama notları ve varsayımlar (v0.14)
+
+- Denge değişiklikleri (53-55) makul varsayımla yapıldı; denge-raporu.md yeniden üretildi. Kullanıcı elle oynayınca yeniden bakılmalı.
+- Kadim parçalar: sayılar (okuma 4 sn, menzil 16, kalıntı ödülü 500 × gelir çarpanı, kalıntı olasılığı %18) varsayım. Ana hedefin tam açıklaması (karar 350) hâlâ yazılmadı; "uyanmış kapı" şimdilik yalnız başarım ve görsel.
+- Tehlikeler: sistemlerin %25'inde; uyarı yok (karar 314), yalnız HUD satırı. Radyasyon gövdeyi %15'in altına indirmez (öldürücü değil, varsayım).
+- Kuleler: fiyat 1500 × (n+1); otomatik savunma şansı 0,3 + 0,2 × kule (en çok 0,9); kayıp baskında stoğun %30'u gider. Kule kurulum/yıkım görseli basit.
+- Casusluk: bilgi 600 ¢ (%15 yakalanma), sabotaj 1200 ¢ (%35); bir gün (300 sn) sürer; aynı anda 2 görev. Ajan kaybı ayrı birim değil (varsayım).
+- Miras: kredi = 2 × en iyi puan (en çok 2000), itibar = puan/100 (en çok 10). Unvan/tasarım aktarımı yok.
+- Takvim: 1 gün = 300 sn gerçek zaman (hız çarpanıyla). Geç teslim yine ödenir, yalnız prim kaçar (karar 360: katı süre yok).
+- İstasyon seviyeleri: eşikler 150/500/1200 birim ticaret; seviye başına üretim +%25. Seviyeler küçülmez. Uzak sistemlerin özet adımında büyüme yok (yalnız oyuncu ticareti büyütür).
+- Steam: GodotSteam eklentisi depoya eklenmedi (App ID yok). Eklenti kurulunca "Steam" tekili bulunur ve otomatik bağlanır. Steam Cloud için kod yok: Steamworks'te Auto-Cloud, kök "WinAppDataRoaming", yol "Godot/app_userdata/Uzay/saves" ve legacy.json olarak ayarlanacak. Başarım/istatistik adları docs/steam/*.csv.
+- Performans: ölçüm yalnız simülasyon; çizim (Godot) ölçülmedi. 500 gemi ≈ 0,8 ms/kare.
+
+## Kalan işler (v0.14 sonrası)
+
+1. **Elle oynama:** hâlâ hiçbir şey Windows'ta elle denenmedi. Bu turdaki denge değişiklikleri dahil her şey ilk oyun notlarını bekliyor.
+2. Steam: App ID, GodotSteam eklentisinin kurulması, Steamworks'e başarım/istatistik girişi, Auto-Cloud ayarı, mağaza sayfası (oyun adı kararı gerekli, karar 232/405).
+3. Ana hedefin ve 2-3 sonun içeriği (kararlar 350-351): kadim parçalar zemini hazır, hikâye metni yok.
+4. Gerçek müzik/ses ve dış sanatçıdan portre/anahtar görsel (kararlar 431, 446, 461).
+5. Kalan gövdeler ve ikinci tür; başarımlar 50'den GDD hedefi 50-80'e (yeterli, isteğe bağlı).
+6. Çizim performansı: 500 birimde Godot tarafı (MultiMesh) ölçülmeli.
 7. Oyuncu başlangıç gemisinin şekil dili kararı (açık kart: Kehribar önerildi).
