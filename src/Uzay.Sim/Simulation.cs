@@ -474,6 +474,7 @@ public sealed class Simulation
             if (s.Ai == AiKind.Nest) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva sabit
         foreach (var s in _ships) CombatModel.UpdateShip(s, this, dt);
         foreach (var s in _ships) Mining.Step(this, s, dt);
+        World.Hazards.Step(this, dt);
         CombatModel.StepProjectiles(this, dt);
         World.Economy.StepStations(this, dt);
         // uzak sistemler: saniyede bir özet adım (karar 355)

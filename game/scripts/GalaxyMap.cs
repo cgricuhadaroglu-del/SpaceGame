@@ -347,6 +347,12 @@ public partial class GalaxyMap : CanvasLayer
                     bool hunt = _sim.Contracts.Any(c => c.ToSystem == s.Id && c.IsBounty);
                     if (ShipArt.Icon(hunt ? "ui_danger" : "ui_cargo") is { } ci) _canvas.DrawTextureRect(ci, new Rect2(p + new Vector2(-30, -30), new Vector2(20, 20)), false);
                 }
+                if (s.Hazard is { } hz) // tehlike bölgesi (görev 61): küçük renkli üçgen
+                {
+                    var hc = hz.Kind == "radiation" ? new Color(0.78f, 0.95f, 0.25f) : new Color(0.7f, 0.45f, 1f);
+                    var hp0 = p + new Vector2(-22, 14);
+                    _canvas.DrawColoredPolygon(new[] { hp0 + new Vector2(0, -6), hp0 + new Vector2(6, 5), hp0 + new Vector2(-6, 5) }, hc);
+                }
                 if (s.Mega is { } mega) // megayapı (görev 60): sistemin altında küçük simge + ad
                 {
                     var mc = mega == "silent_gate" ? new Color(0.45f, 0.95f, 1f) : new Color(1f, 0.74f, 0.32f);

@@ -204,6 +204,8 @@ public partial class Main : Node2D
             _camera.StepZoom(int.Parse(zd["--zoom=".Length..]) - _camera.ZoomIndex);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--nebula-demo=")) is { } nbd && Player is { } nbp) // bulutta görsel kontrol: bulutsu
             _sim.CurrentSystem.Nebula = new Uzay.Sim.World.Nebula(nbd.Split('=')[1], nbp.Position + new NVec(40, 10), 60);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--hazard-demo=")) is { } hzd && Player is { } hzp) // bulutta görsel kontrol: tehlike bölgesi
+            _sim.CurrentSystem.Hazard = new Uzay.Sim.World.Hazard(hzd.Split('=')[1], hzp.Position + new NVec(20, 5), 40);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-n=")) is { } lnd) // bulutta görsel kontrol: bulunmuş parçalar
             for (int i = 0; i < int.Parse(lnd["--lore-n=".Length..]); i++) _sim.Lore.Add("gate:demo" + i);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-demo=")) is { } ld) // bulutta görsel kontrol: kadim yerler
@@ -1248,6 +1250,7 @@ public partial class Main : Node2D
             (Uzay.Sim.World.Nebulae.KindAt(_sim.CurrentSystem, player.Position) is { } nbk ? Tr(nbk == "ion" ? "HUD_NEBULA_ION" : "HUD_NEBULA_DUST") + "\n" : "") +
             (Uzay.Sim.World.Lore.Near(_sim) is { } lsite
                 ? (_sim.LoreProgress > 0 ? string.Format(Tr("HUD_LORE_READING"), _sim.LoreProgress * 100) : Tr("HUD_LORE_NEAR_" + lsite.Kind.ToUpperInvariant())) + "\n" : "") +
+            (Uzay.Sim.World.Hazards.KindAt(_sim.CurrentSystem, player.Position) is { } hzk ? Tr(hzk == "radiation" ? "HUD_HAZARD_RADIATION" : "HUD_HAZARD_STORM") + "\n" : "") +
             (_sim.CurrentSystem.Mega is "broken_ring" or "sun_cage" ? Tr("HUD_MEGA_" + _sim.CurrentSystem.Mega.ToUpperInvariant()) + "\n" : "") +
             (_sim.Beacons.Count > 0 ? string.Format(Tr("HUD_RESCUE"), string.Join(", ", _sim.Beacons.Select(b => _sim.Galaxy[b.System].Name).Distinct())) + "\n" : "") +
             (_sim.RouteTarget is { } rtt && Uzay.Sim.World.Route.NextGate(_sim) is { } rng

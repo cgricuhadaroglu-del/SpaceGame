@@ -14,6 +14,52 @@ public partial class WorldDecor
     private static readonly Color LoreCyan = new(0.45f, 0.95f, 1f);
     private static readonly Color LoreStone = new(0.42f, 0.38f, 0.36f);
 
+    /// <summary>
+    /// Tehlike bölgesi (görev 61, karar 314): türe göre renk + hareketli doku. Radyasyon: sarı-yeşil, içe doğru akan
+    /// kesik halkalar ve çapraz tarama; fırtına: mor, itiş yönünde akan çizgiler ve dönen sarmallar.
+    /// </summary>
+    private void DrawHazard(Hazard h)
+    {
+        var c = Units.ToPixels(h.Center);
+        float r = h.Radius * U;
+        float t = (float)Time.GetTicksMsec() / 1000f;
+        bool rad = h.Kind == "radiation";
+        var col = rad ? new Color(0.78f, 0.95f, 0.25f) : new Color(0.7f, 0.45f, 1f);
+        for (int k = 4; k >= 1; k--) DrawCircle(c, r * (0.55f + k * 0.11f), new Color(col, 0.035f));
+        if (rad)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                float k = 1f - (t * 0.25f + i / 4f) % 1f;
+                DrawArc(c, r * k, t * 0.3f + i, t * 0.3f + i + Mathf.Tau * 0.7f, 48, new Color(col, 0.35f * k), 2.5f, true);
+            }
+            var rng = new RandomNumberGenerator { Seed = (ulong)(int)(t * 8) };
+            for (int i = 0; i < 6; i++) // çıtırtı
+            {
+                var p = c + Vector2.FromAngle(rng.Randf() * Mathf.Tau) * r * Mathf.Sqrt(rng.Randf());
+                DrawLine(p, p + Vector2.FromAngle(rng.Randf() * Mathf.Tau) * 1.2f * U, new Color(col, 0.8f), 2f);
+            }
+        }
+        else
+        {
+            var dir = new Vector2((float)System.Math.Cos(_sim!.Clock.Tick * Uzay.Sim.SimClock.StepSeconds * Hazards.StormTurn),
+                                  (float)System.Math.Sin(_sim.Clock.Tick * Uzay.Sim.SimClock.StepSeconds * Hazards.StormTurn));
+            var side = dir.Orthogonal();
+            for (int i = 0; i < 14; i++)
+            {
+                float lane = (i / 13f - 0.5f) * 1.8f;
+                float along = ((t * 0.35f + i * 0.37f) % 1f - 0.5f) * 2f;
+                var p = c + side * lane * r + dir * along * r;
+                if ((p - c).Length() > r) continue;
+                DrawLine(p, p + dir * 5f * U, new Color(col, 0.55f), 2f, true);
+            }
+            for (int i = 0; i < 3; i++)
+                DrawArc(c, r * (0.35f + 0.2f * i), -t * (0.6f + 0.2f * i), -t * (0.6f + 0.2f * i) + 2.2f, 24, new Color(col, 0.3f), 2f, true);
+        }
+        DrawArc(c, r, 0, Mathf.Tau, 96, new Color(col, 0.45f), 2f, true);
+        WorldLabel(c + new Vector2(0, -r - 12), Tr(rad ? "HAZARD_RADIATION" : "HAZARD_STORM"), new Color(col.Lightened(0.3f), 0.9f), 20);
+    }
+
     /// <summary>Yıldızın çevresindeki megayapılar (Kırık Halka, Güneş Kafesi): gezegenlerin üstüne, kapıların altına.</summary>
     private void DrawMegaBack(StarSystem sys)
     {

@@ -72,6 +72,7 @@ public partial class WorldDecor : Node2D
             DrawLine(new Vector2(-ext, v), new Vector2(ext, v), grid);
         }
         if (_sim?.CurrentSystem.Nebula is { } neb) DrawNebula(neb);
+        if (_sim?.CurrentSystem.Hazard is { } hz) DrawHazard(hz);
         if (_sim is null) return;
 
         DrawStarAndPlanets(_sim.CurrentSystem);

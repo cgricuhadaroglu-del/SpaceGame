@@ -816,3 +816,11 @@ CODEX_SITE_BROKEN_RING,Broken Ring,Kırık Halka
 CODEX_SITE_BROKEN_RING_TEXT,Pieces of a ring that once went around the whole star. The loose rock in this system is rich; mining is faster here.,Bir zamanlar yıldızın çevresini saran bir halkanın parçaları. Bu sistemin gevşek kayası zengin; burada kazı daha hızlı.
 CODEX_SITE_SUN_CAGE,Sun Cage,Güneş Kafesi
 CODEX_SITE_SUN_CAGE_TEXT,"A lattice close around the star, still collecting light. Shields recharge faster anywhere in this system.",Yıldızın hemen çevresinde hâlâ ışık toplayan bir kafes. Bu sistemin her yerinde kalkanlar daha hızlı dolar.
+HAZARD_RADIATION,Radiation zone,Radyasyon bölgesi
+HAZARD_STORM,Magnetic storm,Manyetik fırtına
+HUD_HAZARD_RADIATION,"Radiation: shield and hull wear","Radyasyon: kalkan ve gövde aşınıyor"
+HUD_HAZARD_STORM,Magnetic storm: you are being pushed off course,Manyetik fırtına: rotadan itiliyorsun
+CODEX_SITE_RADIATION,Radiation zone,Radyasyon bölgesi
+CODEX_SITE_RADIATION_TEXT,"A pocket of hard radiation. Shields drain first, then the hull wears down. It will not finish a ship, but it leaves it weak.","Sert radyasyonlu bir cep. Önce kalkan boşalır, sonra gövde aşınır. Gemiyi bitirmez ama zayıf bırakır."
+CODEX_SITE_STORM,Magnetic storm,Manyetik fırtına
+CODEX_SITE_STORM_TEXT,"A slow storm of charged dust. Everything inside is pushed in one direction, and the direction turns over time.",Yüklü tozdan yavaş bir fırtına. İçindeki her şey tek bir yöne itilir; yön zamanla döner.

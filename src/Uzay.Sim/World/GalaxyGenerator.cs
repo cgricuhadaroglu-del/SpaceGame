@@ -89,6 +89,7 @@ public static class GalaxyGenerator
         PlaceRareZone(galaxy, adj, seed);
         Nebulae.Place(galaxy, seed);
         Lore.Place(galaxy, seed);
+        Hazards.Place(galaxy, seed);
         return galaxy;
     }
 

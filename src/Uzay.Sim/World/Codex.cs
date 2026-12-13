@@ -25,6 +25,7 @@ public static class Codex
         if (sys.Gates.Count > 0) Unlock(sim, "site:gate");
         if (sys.HasNest) Unlock(sim, "site:nest");
         if (sys.Asteroids.Count > 0) Unlock(sim, "site:asteroids");
+        if (sys.Hazard is { } hz) Unlock(sim, "site:" + hz.Kind);
     }
 
     /// <summary>Saniyede bir: ambardaki mallar, gemideki ve depodaki parçalar.</summary>
