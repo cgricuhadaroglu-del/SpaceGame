@@ -55,6 +55,7 @@ public partial class Main : Node2D
     private TipCard _tips = null!;
     // fotoğraf modu (karar 333): arayüz gizli, oyun duraklı, serbest kamera, ekran görüntüsü
     private bool _photo, _photoPausedBefore;
+    private readonly bool _cleanShot = OS.GetCmdlineUserArgs().Contains("--clean");
     private Vector2 _photoPos;
     private CanvasLayer _photoLayer = null!;
     private Label _photoHint = null!;
@@ -735,8 +736,10 @@ public partial class Main : Node2D
             AudioDirector.Ui("alert");
             _sim.LastScan = null;
         }
-        GetNode<CanvasLayer>("Hud").Visible = _objective.Visible = !_title.IsOpen && !_photo; // ana menüde ve fotoğrafta arayüz gizli
-        _eventCard.Visible = _battleCard.Visible = _tips.Visible = _fleet.Visible = !_photo;
+        bool clean = _photo || _cleanShot; // --clean: mağaza görselleri için arayüzsüz kare (görev 86)
+        GetNode<CanvasLayer>("Hud").Visible = _objective.Visible = !_title.IsOpen && !clean; // ana menüde ve fotoğrafta arayüz gizli
+        _eventCard.Visible = _battleCard.Visible = _tips.Visible = _fleet.Visible = !clean;
+        if (_cleanShot) _toast.Visible = false;
         _objective.Sync(_sim);
         if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tips-demo")) _tips.Sync(_sim, GetProcessDeltaTime());
         if (_sim.TutorialJustDone >= 0)
