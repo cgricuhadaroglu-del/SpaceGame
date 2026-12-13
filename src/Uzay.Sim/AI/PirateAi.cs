@@ -20,10 +20,10 @@ public static class PirateAi
     public const float BrawlerHull = 150f;
     public const float FocusRange = 70f;
 
-    public static PirateRole RoleOf(Ship ship) =>
+    public static PirateRole RoleOf(Ship ship) => ship.AiRole ?? (
         ship.MaxWeaponRange >= SniperRange ? PirateRole.Sniper
         : ship.HullMax >= BrawlerHull || (ship.MaxWeaponRange > 0 && ship.MaxWeaponRange < 30f) ? PirateRole.Brawler
-        : PirateRole.Flanker;
+        : PirateRole.Flanker);
 
     /// <summary>Menzildeki (FocusRange) en düşük gövde oranlı düşman; yoksa null.</summary>
     public static Ship? FocusTarget(Ship ship, Simulation sim)

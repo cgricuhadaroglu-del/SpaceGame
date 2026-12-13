@@ -161,6 +161,7 @@ public static class Program
         sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
         var origin = new Vector2(500, 500);
         var h = sim.Spawn(hero, origin, 0, 0, AiKind.Pirate);
+        h.AiRole = PirateRole.Flanker; // oyuncu gibi: rol taktiği yok (görev 73'ten beri)
         var rng = new Random(seed);
         var foes = new List<Ship>();
         for (int i = 0; i < n; i++)

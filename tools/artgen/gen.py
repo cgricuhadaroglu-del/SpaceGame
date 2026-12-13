@@ -729,8 +729,19 @@ def hull_tower(st):
     d.emit.append(circ(c, c, 4, '#ffe7a8', sw=0)); d.emit.append(circ(c, c, 12, d.glow('#ffcf6a', .6), sw=0))
     return d
 
+def hull_destroyer(st):
+    """Muhrip (görev 75): uzun ok gövde, önde mızrak burun, iki yanda kanatçık, sırtta füze yuvaları."""
+    W, H = 12 * C, 5 * C; cy = H / 2
+    outline = [(8, 46), (44, 20), (70, 4), (300, 4), (340, 24), (382, cy), (340, 136), (300, 156), (70, 156), (44, 140), (8, 114)]
+    d = generic_hull(st, W, H, outline, 149, 236, [(cy - 46, 38), (cy + 8, 38)], [70, 110, 150, 190, 230, 270], [(300, 12, '#ff5a4a'), (300, 148, '#6aff8a'), (368, cy, '#ffd27a'), (80, 12, '#ffd27a'), (80, 148, '#ffd27a')])
+    # sırt omurgası + kanatçıklar
+    d.add(rect(110, cy - 5, 200, 10, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=5 if st.rounded else 1, sw=2))
+    for y0, y1 in ((4, -10), (H - 4, H + 10)):
+        d.add(poly([(150, y0), (190, y1 if y1 > 0 else 0), (230, y0)], d.cel(st.p1, st.p1l, st.p1d), sw=2))
+    return d
+
 HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
-         'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower}
+         'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower, 'hull_destroyer': hull_destroyer}
 
 # ================================================================ İSTASYONLAR (256 px, yukarıdan)
 def station_base(d, st, R=128):

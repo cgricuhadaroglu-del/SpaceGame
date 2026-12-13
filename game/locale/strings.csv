@@ -952,3 +952,7 @@ STATION_LEVEL_MAX,· level {0}/{1},· seviye {0}/{1}
 TOAST_STATION_LEVEL,{0} grew to level {1}: it produces faster and has new modules.,"{0} {1}. seviyeye büyüdü: daha hızlı üretiyor, yeni modülleri var."
 SHIP_PIRATE_BRUTE,Pirate Brute,Korsan Balyozu
 SHIP_PIRATE_SNIPER,Pirate Lancer,Korsan Mızrakçısı
+SHIP_STRIKE_DESTROYER,Strike Destroyer,Akın Muhribi
+HULL_HULL_DESTROYER,Destroyer hull (12×5),Muhrip gövdesi (12×5)
+CODEX_HULL_DESTROYER,Destroyer hull,Muhrip gövdesi
+CODEX_HULL_DESTROYER_TEXT,"A long, narrow warship built to strike first. Faster than a frigate, thinner in the middle.","Önce vurmak için yapılmış uzun, dar bir savaş gemisi. Fırkateynden hızlı, ortası daha ince."

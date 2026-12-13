@@ -1,6 +1,6 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 06:13). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 07:07). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
@@ -8,12 +8,16 @@
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | bulk_freighter | freighter | 7550 | 860 | 60 | 16.0 | 15.2 | 9.1 | 110 | +9 | 7 |
 | deep_miner | miner | 7340 | 817 | 60 | 30.0 | 16.8 | 10.1 | 50 | +3 | 10 |
+| defense_tower | tower | 2750 | 535 | 60 | 32.0 | 4.5 | 2.7 | 0 | +2 | 6 |
 | heavy_frigate | frigate | 9870 | 946 | 60 | 106.6 | 15.5 | 9.3 | 6 | +1 | 11 |
 | heavy_hauler | hauler | 6050 | 740 | 60 | 60.0 | 13.7 | 8.2 | 40 | +12 | 8 |
 | light_scout | scout | 2830 | 225 | 0 | 30.0 | 23.8 | 14.3 | 10 | +1 | 6 |
 | mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
 | patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
+| pirate_brute | corvette | 4280 | 382 | 0 | 5.2 | 17.0 | 10.2 | 8 | +6 | 4 |
 | pirate_raider | scout | 2260 | 235 | 0 | 30.0 | 12.8 | 7.7 | 10 | +9 | 4 |
+| pirate_sniper | scout | 2450 | 193 | 0 | 15.3 | 13.5 | 8.1 | 10 | +9 | 4 |
+| strike_destroyer | destroyer | 11240 | 991 | 60 | 136.6 | 14.5 | 8.7 | 6 | 0 | 13 |
 
 ## 2. Korsana karşı düello
 
@@ -21,13 +25,17 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 
 | Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |
 |---|---|---|---|
-| bulk_freighter | K10 Y0 B0 (6 sn) | K9 Y1 B0 (12 sn) | K0 Y10 B0 |
-| deep_miner | K10 Y0 B0 (4 sn) | K10 Y0 B0 (10 sn) | K5 Y4 B1 (12 sn) |
-| heavy_frigate | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
-| heavy_hauler | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K9 Y1 B0 (11 sn) |
-| light_scout | K7 Y3 B0 (4 sn) | K0 Y10 B0 | K0 Y10 B0 |
+| bulk_freighter | K10 Y0 B0 (6 sn) | K6 Y4 B0 (14 sn) | K0 Y10 B0 |
+| deep_miner | K10 Y0 B0 (4 sn) | K10 Y0 B0 (11 sn) | K1 Y8 B1 (12 sn) |
+| defense_tower | K10 Y0 B0 (5 sn) | K2 Y3 B5 (9 sn) | K0 Y10 B0 |
+| heavy_frigate | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
+| heavy_hauler | K10 Y0 B0 (3 sn) | K10 Y0 B0 (9 sn) | K4 Y5 B1 (10 sn) |
+| light_scout | K9 Y1 B0 (4 sn) | K0 Y9 B1 | K0 Y9 B1 |
 | mining_barge | K0 Y10 B0 | K0 Y10 B0 | K0 Y10 B0 |
-| patrol_corvette | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
+| patrol_corvette | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K9 Y1 B0 (7 sn) |
+| pirate_brute | K10 Y0 B0 (4 sn) | K2 Y8 B0 (9 sn) | K0 Y10 B0 |
+| pirate_sniper | K10 Y0 B0 (4 sn) | K0 Y10 B0 | K0 Y10 B0 |
+| strike_destroyer | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
 
 ## 3. Ticaret makası
 

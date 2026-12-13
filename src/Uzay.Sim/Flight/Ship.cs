@@ -38,6 +38,8 @@ public sealed class Ship
     /// <summary>0 = oyuncu tarafı, 1 = korsan. Farklı taraflar birbirine düşmandır (dilim).</summary>
     public int Faction { get; }
     public AiKind Ai { get; set; } = AiKind.None;
+    /// <summary>Korsan YZ rolünü zorla (null: tasarımdan türet). Denge aracı oyuncu gemisini kuşatıcı oynatır.</summary>
+    public PirateRole? AiRole { get; set; }
     /// <summary>Görsel şekil dili (karar 418): "" varsayılan, "mavi", "kehribar", "korsan". Simülasyonu etkilemez.</summary>
     public string Style { get; set; } = "";
     /// <summary>NPC tüccar görevi (yalnız Ai = Trader).</summary>

@@ -204,6 +204,7 @@
     "patrol_corvette",
     "bulk_freighter",
     "heavy_frigate",
+    "strike_destroyer",
     "deep_miner"
   ],
   "pirateShip": "pirate_raider",
