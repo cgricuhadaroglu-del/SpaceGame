@@ -27,7 +27,10 @@ public sealed record NemesisInfo(string Name, int Level, int Escapes, bool Met, 
 public sealed record Anomaly(int System, float X, float Y, string Kind, float Life, bool Scanned);
 
 /// <summary>Maden karakolu (görev 152).</summary>
-public sealed record Outpost(int System, int Planet, string Good, int Richness, int DamagedUntil);
+public sealed record Outpost(int System, int Planet, string Good, int Richness, int DamagedUntil, int Level = 1);
+
+/// <summary>Dev gemi enkazı (görev 177).</summary>
+public sealed record Derelict(int System, float X, float Y, string Design, float Angle, bool Done);
 
 /// <summary>Korsan akın filosu (görev 132-133).</summary>
 public sealed record BandInfo(int Id, int Size, int LeaderId, bool Broken);
@@ -89,6 +92,24 @@ public sealed class MechState
     public List<int> Discovered { get; set; } = new();
     public List<Outpost> Outposts { get; set; } = new();
     public int OutpostDay { get; set; } = -1;
+    // ---- 9. tur (görev 167-196)
+    /// <summary>Alt filo duruşları, grup numarasına göre (0 kullanılmaz).</summary>
+    public List<int> GroupStances { get; set; } = new();
+    public List<Derelict> Derelicts { get; set; } = new();
+    /// <summary>Açılmış kadim kapılar "a|b".</summary>
+    public List<string> AncientGates { get; set; } = new();
+    /// <summary>Gösterilmiş ilk kez ipuçları.</summary>
+    public List<string> Tips { get; set; } = new();
+    [JsonIgnore] public int FrontBand { get; set; }
+    [JsonIgnore] public float SupplyTimer { get; set; }
+    [JsonIgnore] public bool Brownout { get; set; }
+    [JsonIgnore] public float DerelictProgress { get; set; }
+    [JsonIgnore] public string? LastDerelict { get; set; }
+    [JsonIgnore] public int LastLongScan { get; set; }
+    [JsonIgnore] public string? LastFront { get; set; }
+    [JsonIgnore] public float? LastBrownout { get; set; }
+    [JsonIgnore] public string? LastTip { get; set; }
+    [JsonIgnore] public string? LastAncient { get; set; }
     [JsonIgnore] public int LastSystem { get; set; } = -1;
     [JsonIgnore] public float AnomalyProgress { get; set; }
     [JsonIgnore] public string? LastNemesis { get; set; }

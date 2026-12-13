@@ -405,7 +405,8 @@
         "scanner",
         "turret_light",
         "ion_cannon",
-        "repair_beam"
+        "repair_beam",
+        "scanner_long"
       ],
       "recipes": [],
       "extraMarket": [
@@ -479,7 +480,8 @@
         "turret_heavy",
         "repair_beam",
         "engine_large",
-        "reactor_large"
+        "reactor_large",
+        "scanner_long"
       ],
       "extraMarket": [
         {

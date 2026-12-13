@@ -563,6 +563,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
             else if (s.Ai == AiKind.Patrol) FleetAi.PatrolThink(s, this);
             else if (s.Ai == AiKind.Drone) World.Systems8.DroneThink(s, this);
+        World.Stances.Apply(this); // alt filo duruşu (görev 169)
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
             if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva ve kule sabit
@@ -656,6 +657,7 @@ public sealed class Simulation
         World.Round6.Step(this, dt);
         World.Round7.Step(this, dt);
         World.Round8.Step(this, dt);
+        World.Round9.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);

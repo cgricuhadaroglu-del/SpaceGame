@@ -1,0 +1,13 @@
+{
+  "id": "scanner_long",
+  "category": "scanner",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 16,
+  "powerDraw": 3,
+  "price": 1200,
+  "tags": [
+    "longscan"
+  ]
+}

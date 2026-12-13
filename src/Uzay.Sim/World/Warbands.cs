@@ -52,7 +52,28 @@ public static class Warbands
         int n = count ?? Size(sim, sim.CurrentSystem);
         float ang = (float)(sim.EventRng.NextDouble() * MathF.Tau);
         var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 110f;
+        int made = LaunchAt(sim, center, n);
+        var kind = sim.Galaxy.Faction(sim.CurrentSystem.Owner).Kind;
+        if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay;
+        sim.Mech.LastWarband = $"{made}|{(kind == FactionKind.Pirate ? 0 : 1)}";
+        Career.Add(sim, "warbands");
+        return made;
+    }
+
+    /// <summary>Verilen noktada akın filosu kurar (lider, ezeli düşman, tehlike 3+ ise bazen korsan kruvazörü). Döner: gemi sayısı.</summary>
+    public static int LaunchAt(Simulation sim, Vector2 center, int n)
+    {
+        if (sim.PlayerShip is not { } p) return 0;
+        var toP = p.Position - center;
+        float ang = MathF.Atan2(toP.Y, toP.X) + MathF.PI;
         int made = 0, band = ++sim.Mech.BandSerial, leader = 0;
+        if (PirateCapitals.Pick(sim, sim.EventRng) is { } cap)
+        {
+            var s = sim.Spawn(cap, center - Vector2.Normalize(toP + new Vector2(0.01f, 0)) * 20f, ang + MathF.PI, 1, AI.AiKind.Pirate);
+            s.Style = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+            s.Band = band; s.Leader = true; leader = s.Id; made++;
+            Nemesis.OnWarband(sim, s);
+        }
         for (int i = 0; i < n; i++)
         {
             var off = new Vector2((i % 4 - 1.5f) * 9f, (i / 4) * 9f);
@@ -65,10 +86,6 @@ public static class Warbands
             }
         }
         if (made > 0) sim.Mech.Bands.Add(new BandInfo(band, made, leader, false));
-        var kind = sim.Galaxy.Faction(sim.CurrentSystem.Owner).Kind;
-        if (kind != FactionKind.Pirate) sim.Mech.PatrolTimer = PatrolDelay;
-        sim.Mech.LastWarband = $"{made}|{(kind == FactionKind.Pirate ? 0 : 1)}";
-        Career.Add(sim, "warbands");
         return made;
     }
 
@@ -76,7 +93,7 @@ public static class Warbands
     public static int SpawnPatrol(Simulation sim)
     {
         if (sim.PlayerShip is not { } p) return 0;
-        var armed = sim.ShipyardDesigns.Where(d => d.Parts.Any(x => x.Def.IsGun)).ToList();
+        var armed = sim.ShipyardDesigns.Where(d => d.Parts.Any(x => x.Def.IsGun) && d.Hull.SizeClass <= 2).ToList();
         if (armed.Count == 0) return 0;
         var owner = sim.Galaxy.Faction(sim.CurrentSystem.Owner);
         int n = owner.Kind == FactionKind.Republic ? 3 + (sim.CurrentSystem.Danger <= 1 ? 1 : 0) : 2;

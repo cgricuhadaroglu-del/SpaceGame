@@ -116,6 +116,8 @@ public sealed class Ship
     public float MaxWeaponRange { get; private set; }
     public float MainProjectileSpeed { get; private set; } = 40f;
     public bool PowerOk => CurrentStats.PowerBalance >= 0;
+    /// <summary>Kademeli güç (görev 171): üretim / tüketim, 0-1. Reaktör kaybında silahlar yavaşlar, hemen susmaz.</summary>
+    public float PowerRatio => CurrentStats.PowerDraw <= 0 ? 1f : Math.Clamp(CurrentStats.PowerOutput / CurrentStats.PowerDraw, 0f, 1f);
 
     public bool IsPartAlive(int i) => PartHp[i] > 0;
 
@@ -224,6 +226,8 @@ public sealed class Ship
         OnPartDestroyed(-1); // istatistikleri yeniden hesapla
         Shield = ShieldMax;
     }
+
+    public void RecomputeStats() => OnPartDestroyed(-1);
 
     /// <summary>Parça yok olunca itki, tork, enerji ve kalkan yeniden hesaplanır (kapanan sistemler).</summary>
     internal void OnPartDestroyed(int index)

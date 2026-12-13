@@ -783,6 +783,23 @@ def part_reactor_large(st):
     damage(d, 113, [(14, 14, W - 28, W - 28)], holes=1)
     return d
 
+
+def part_scanner_long(st):
+    """Uzun menzilli tarayıcı 2×1: iki çanak + uzun anten direği."""
+    d = Doc(2 * C, C)
+    base = plate_d(2, 4, 60, 24, st, 8)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(rect(10, 14, 44, 4, P['metal_d'], sw=1.2))
+    for x in (16, 44):
+        d.add(circ(x, 16, 9, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2))
+        d.add(path(f'M{x-7},16 A7,7 0 0 1 {x+7},16', 'none', sw=1.5))
+        d.add(circ(x + 5, 10, 2.2, '#7ae0c8', sw=1.1))
+        d.emit.append(circ(x + 5, 10, 6, d.glow('#5ad8b8', .8), sw=0))
+    d.add(line(30, 16, 60, 16, P['metal_l'], 2))
+    d.emit.append(circ(60, 16, 3, '#e8fff8', sw=0)); d.emit.append(circ(60, 16, 9, d.glow('#5ad8b8', .7), sw=0))
+    damage(d, 117, [(4, 6, 56, 20)], holes=0)
+    return d
+
 PARTS = {
     'scanner': part_scanner,
     'armor_plate': lambda st: part_armor(st, 1),
@@ -796,6 +813,7 @@ PARTS = {
     'turret_light': part_turret_light, 'turret_heavy': part_turret_heavy, 'point_defense': part_point_defense,
     'ion_cannon': part_ion_cannon, 'torpedo_launcher': part_torpedo_launcher, 'repair_beam': part_repair_beam, 'hangar': part_hangar,
     'engine_large': lambda st: part_engine(st, 3), 'reactor_large': part_reactor_large,
+    'scanner_long': part_scanner_long,
 }
 
 def smooth_d(points):

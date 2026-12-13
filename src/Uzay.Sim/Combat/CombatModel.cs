@@ -17,8 +17,8 @@ public static class CombatModel
         if (ship.ShieldMax > 0)
         {
             ship.ShieldRegenTimer -= dt;
-            if (ship.ShieldRegenTimer <= 0 && ship.PowerOk)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * sim.Combat.DamageScale * dt);
+            if (ship.ShieldRegenTimer <= 0 && ship.PowerRatio > 0.05f)
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * sim.Combat.DamageScale * ship.PowerRatio * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
@@ -74,7 +74,7 @@ public static class CombatModel
                 }
             }
 
-            if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || !ship.PowerOk || def.FireRate <= 0) continue;
+            if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || ship.PowerRatio <= 0.05f || def.FireRate <= 0) continue;
             bool needsAmmo = def.Magazine > 0 && ship.UsesAmmo;
             if (needsAmmo && ship.Ammo <= 0) continue; // mermi bitti: yalnız enerji silahları ateşler
 
@@ -103,7 +103,7 @@ public static class CombatModel
                     Ion = def.HasTag("ion"),
                 });
             }
-            ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor);
+            ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor * ship.PowerRatio);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }

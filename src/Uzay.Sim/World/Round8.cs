@@ -166,7 +166,11 @@ public static class Systems8
     {
         var owner = sim.FindShip(d.DroneOwner);
         if (owner is null) return;
-        var foe = CombatModel.FindNearestHostile(owner, sim, DroneLeash);
+        // dron kanadı (görev 167): önce sahibinin hedefine saldırır
+        Ship? foe = null;
+        if ((owner.Control.TargetId ?? owner.CurrentTargetId) is int tid && sim.FindShip(tid) is { Destroyed: false } t && t.Faction != owner.Faction
+            && Vector2.Distance(t.Position, owner.Position) < DroneLeash * 1.5f) foe = t;
+        foe ??= CombatModel.FindNearestHostile(owner, sim, DroneLeash);
         if (foe is not null) { FleetAi.Fight(d, foe); return; }
         ref var c = ref d.Control;
         c.Fire = false; c.TargetId = null;
@@ -331,6 +335,14 @@ public static class Anomalies
             case "ion_storm": sim.Credits += MathF.Round(300 * sim.Difficulty.Income); detail = MathF.Round(300 * sim.Difficulty.Income).ToString(); break;
             default:
                 sim.Mech.ResearchBonus += 4;
+                // yankı bazen kadim bir kapıyı uyandırır (görev 180)
+                if (new Random(unchecked(sim.Galaxy.Seed * 7 + a.System * 31 + sim.Day)).NextDouble() < 0.5
+                    && AncientGates.Open(sim, unchecked(sim.Galaxy.Seed + a.System * 13 + sim.Day)) is var ag and >= 0)
+                {
+                    detail = sim.Galaxy[ag].Name;
+                    sim.Mech.LastAncient = detail;
+                    break;
+                }
                 var unknown = sim.Galaxy.Systems.Where(s => !s.Known).ToList();
                 if (unknown.Count > 0)
                 {
@@ -407,7 +419,39 @@ public static class Outposts
         return TradeResult.Ok;
     }
 
-    public static float Daily(Simulation sim) => sim.Mech.Outposts.Where(o => o.DamagedUntil < sim.Day).Sum(o => Income(o.Richness));
+    public static float Daily(Simulation sim) => sim.Mech.Outposts.Where(o => o.DamagedUntil < sim.Day).Sum(o => Income(o.Richness) * LevelFactor(o.Level));
+
+    /// <summary>Karakol seviyesi (görev 182): seviye başına gelir +%60, baskın olasılığı -%25; en çok 3.</summary>
+    public const int MaxLevel = 3;
+    public static float LevelFactor(int level) => 1f + 0.6f * (level - 1);
+    public static float UpgradeCost(Outpost o) => MathF.Round(Cost(o.Richness) * 0.8f * o.Level);
+
+    /// <summary>Oyuncunun yanındaki kendi karakolu (liste sırası) ya da -1.</summary>
+    public static int NearOwn(Simulation sim, Ship p)
+    {
+        var sys = sim.CurrentSystem;
+        for (int i = 0; i < sim.Mech.Outposts.Count; i++)
+        {
+            var o = sim.Mech.Outposts[i];
+            if (o.System != sys.Id || o.Planet >= sys.Planets.Count) continue;
+            var pl = sys.Planets[o.Planet];
+            if (Vector2.Distance(Surveys.PlanetPos(sys, pl), p.Position) < pl.Size + Surveys.Reach) return i;
+        }
+        return -1;
+    }
+
+    public static TradeResult Upgrade(Simulation sim, Ship p)
+    {
+        int i = NearOwn(sim, p);
+        if (i < 0) return TradeResult.NotDocked;
+        var o = sim.Mech.Outposts[i];
+        if (o.Level >= MaxLevel) return TradeResult.NoSpace;
+        float cost = UpgradeCost(o);
+        if (sim.Credits < cost) return TradeResult.NotEnoughCredits;
+        sim.Credits -= cost;
+        sim.Mech.Outposts[i] = o with { Level = o.Level + 1, DamagedUntil = -1 };
+        return TradeResult.Ok;
+    }
 
     public static void OnNewDay(Simulation sim)
     {
@@ -420,7 +464,7 @@ public static class Outposts
             int danger = sim.Galaxy[o.System].Danger;
             if (danger < 1 || o.DamagedUntil >= sim.Day) continue;
             double roll = new Random(unchecked(sim.Galaxy.Seed * 29 + o.System * 131 + o.Planet * 17 + sim.Day * 7)).NextDouble();
-            if (roll >= RaidPerDanger * danger) continue;
+            if (roll >= RaidPerDanger * danger * (1f - 0.25f * (o.Level - 1))) continue;
             list[i] = o with { DamagedUntil = sim.Day + RaidDays };
             sim.Mech.LastOutpost = $"raid|{sim.Galaxy[o.System].Name}";
         }
@@ -486,6 +530,7 @@ public static class Round8
             sim.Mech.LastSystem = sim.CurrentSystem.Id;
             Discovery.OnEnter(sim);
             Anomalies.OnEnter(sim);
+            Round9.OnEnter(sim);
         }
         if (sim.Mech.OutpostDay != sim.Day)
         {

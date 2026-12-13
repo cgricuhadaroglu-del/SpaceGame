@@ -229,7 +229,7 @@ public static class SaveSystem
         sim.Spies.Clear(); sim.Spies.AddRange(save.Spies ?? new());
         sim.CareerId = string.IsNullOrEmpty(save.CareerId) ? $"{save.Seed}-{save.SavedAt}" : save.CareerId; // eski kayıtlara kimlik
         sim.Legacy = save.Legacy;
-        sim.Mech = save.Mech?.Clone() ?? new MechState(); sim.StoryStage = save.StoryStage; sim.Ending = save.Ending; sim.AshTimer = save.AshTimer; // kapı tutma kayıtta sürmez
+        sim.Mech = save.Mech?.Clone() ?? new MechState(); World.AncientGates.Apply(sim); sim.StoryStage = save.StoryStage; sim.Ending = save.Ending; sim.AshTimer = save.AshTimer; // kapı tutma kayıtta sürmez
         sim.StationTrade.Clear(); foreach (var (k, v) in save.StationTrade ?? new()) sim.StationTrade[k] = v;
         StationGrowth.Sync(sim);
         if (World.Lore.Found(sim) >= World.Lore.RevealAt && World.Lore.SilentSystem(sim.Galaxy) is { } silentSys) silentSys.Known = true;

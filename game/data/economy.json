@@ -112,7 +112,8 @@
         "cargo_bay",
         "armor_plate",
         "scanner",
-        "repair_beam"
+        "repair_beam",
+        "scanner_long"
       ]
     },
     {
