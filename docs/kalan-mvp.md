@@ -1,4 +1,4 @@
-# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1-5. tur sonrası durum en altta)
+# Kalan MVP işleri (v0.10 itibarıyla yazıldı, 12.12; 1-6. tur sonrası durum en altta)
 
 Kaynak: GDD "Kapsam riski" tablosu ve "Tur sonu süzmesi → MVP ve demo" listesi (karar 462–463, onaylı). Her satır: GDD'nin MVP'de istediği → kodda şu an olan → kalan iş. Öncelik: **A** = çekirdek döngüyü ("kaz → sat → gemi al → riskli bölgeye aç", 30–60 dk) kanıtlamak için şart, **B** = demo için şart, **C** = demo öncesi cila.
 
@@ -269,3 +269,47 @@ Kodda kalan MVP işleri (öneri sırası):
 3. Steam: App ID, GodotSteam, Steamworks başarım/istatistik girişi, mağaza sayfası (ad kararı).
 4. Gerçek müzik/ses (karar 446 lisans kontrolü), dış sanatçı (portre, anahtar görsel).
 5. Çizim performansı gerçek ekran kartında; gerekirse MultiMesh.
+
+## Üstlenilen görevler, 6. tur (13.12 08:21Z; kullanıcı: "mekaniklerle ilgili 20 madde daha"; sanat bekliyor, yalnız silah efektleri; keşif, filo ve keyifli büyük savaş öncelikli) — HEPSİ BİTTİ (v0.16, 281 test)
+
+93. Güç dağılımı (E): dengeli / silah / kalkan / motor (GDD: basit savaş enerji dağılımı).
+94. Korsan teslim olması (gövde %45 altı, bir kez zar), fidye (O), esirler: cumhuriyete teslim, tayfaya katma, serbest bırakma (I paneli).
+95. Filo odak ateşi (U): filo oyuncunun hedefine saldırır.
+96. Sahada onarım kiti (H, "repair_kit" malı; fabrika üretir, başlangıçta 2).
+97. Korsan akın filoları (tehlike 1+ sistemde 6-10 dk'da bir, 4 + 2 × tehlike gemi) ve cumhuriyet devriyeleri (AiKind.Patrol, dost).
+98. Kaptan seviyesi (kariyerden türetilir; satış +%1, onarım -%2 / seviye; 3. ve 6. seviyede filo sınırı +1).
+99. Subay deneyimi: pilot uçarak, topçu isabetle, mühendis kalkan dolumu ve kitle yükselir (400 / 1200).
+100. Filo dizilişleri: kama, sıra, halka (filo paneli).
+101. Filo görevi: ticaret rotası (sistem içi en kârlı alış-satış, kredinin en çok %40'ı).
+102. Filo görevi: istasyonu koru (110 birim).
+103. Filo komutanı subayı: filo sınırı 1 + seviye, filo hasarı/kalkanı subay bonusu kadar.
+104. Keşif emri: filo gemisi gezilmemiş komşuya gider, 90 sn + tehlike × 30 sn sonra rapor getirir (tehlike 2+ sistemde kayıp riski).
+105. Kayıp filo gemisi haritada kırmızı çarpı (10 gün).
+106. Amiral gemisini değiştir (istasyonda, filo paneli); özel tasarım kayıtta korunur.
+107-108. Sensör taraması (Q, 30 sn): gizli sinyaller (depo, veri önbelleği, terk edilmiş gemi, pusu).
+109. İstasyonda yıldız haritası (350 ¢) ve söylenti (90 ¢, haritada "?").
+110-111. Araştırma: puan keşiften; 10 teknoloji, 2 çağ (I: kaptan paneli). Parçacık topu, füze, reaktif zırh 2. çağda.
+112. Konvoy koruma sözleşmesi (aynı sistemde, pusulu).
+113-115. Silah efektleri: namlu ateşi, lazer halesi, kinetik iz, füze alevi + kıvrımlı iz + kalıcı duman, kalkan dalgası (isabet tarafı), şok halkası, kıvılcım çizgileri.
+116. Büyük savaş okunabilirliği: taraf renkli can/kalkan çubukları, odak ateşi çizgileri, HUD'da dost/düşman sayısı; efektlerde ekran dışı kırpma.
+
+## 6. tur: uygulama notları ve varsayımlar (v0.16)
+
+- Sanat yükseltmesi kullanıcı kararıyla bekliyor (08:21Z); yalnız silah efektleri yapıldı (08:23Z: "mermi, lazer, roket iyi görünmeli, gemi hep 2. sırada").
+- Teslim olma: dalıcı (Brawler) hiç, diğerleri %30, yalnız kalmışsa +%35. Fidye gemi değerinin %20'si. Esir başına 60 ¢ ödül, tayfaya katınca kişi başı moral -3.
+- Akın filoları yalnız tehlike 1+ sistemde; korsan sisteminde devriye gelmez. Devriyenin düşürdüğü korsanın ödülü de oyuncuya yazılır (varsayım).
+- Filo sınırı artık değişken: 5 + kaptan (en çok 2) + araştırma (en çok 2) + komutan (2-4). En çok ~13 gemi; büyük filo savaşları için. Denge elle oynanınca bakılmalı.
+- Ticaret görevi yalnız bulunulan sistemde çalışır (filo sistemler arası ayrı yaşamaz).
+- Keşif gemisi oyuncu sistemi değiştirse de oyuncunun yanına döner. Keşfe yalnız tersane/korsan tasarımları çıkar (özel tasarım kayıtta adla kurulamaz).
+- Araştırma listesi kodda (World/Research.cs); mod desteği gelince veri dosyasına taşınmalı. 2. çağ parçaları yalnız dükkân satışında kilitli; tersane gemilerindekiler etkilenmez.
+- Yıldız haritası yalnız cumhuriyet istasyonlarında; istasyonun cumhuriyetine ait 2 kapı içindeki sistemleri "gezilmiş" yapar.
+- Galaksi üreticisi: onarım kiti `extraMarket` ile eklendi, rastgele akış değişmedi (eski seed'ler aynı galaksiyi üretir).
+- Yeni tuşlar: E güç, Q sensör, H onarım kiti, U odak ateşi, O fidye, I kaptan paneli (hepsi yeniden atanabilir).
+
+## Kalan işler (v0.16 sonrası)
+
+1. **Elle oynama:** yeni savaş ve filo mekanikleri (akın sıklığı, teslim olasılığı, filo sınırı, odak ateşi) oyuncu notu bekliyor.
+2. Filonun sistemler arası yaşaması (ayrı görev gruplarının başka sistemde çalışması) ve filo komutanının ayrı filo yönetmesi (GDD: subay filo komutanları).
+3. Sanat turu (bekliyor; plan belgesi hazır), gerçek müzik/ses, dış sanatçı.
+4. Steam: App ID, GodotSteam, mağaza sayfası (ad kararı).
+5. Çizim performansı gerçek ekran kartında.

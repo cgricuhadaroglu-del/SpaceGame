@@ -33,7 +33,7 @@ public partial class CaptainPanel : CanvasLayer
         v.AddChild(head);
         head.AddChild(Paper.Title(Tr("CAPTAIN_TITLE"), 22));
         head.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
-        head.AddChild(Paper.Button(Tr("FLEET_CLOSE"), Close, expand: false));
+        head.AddChild(Paper.Button(Tr("CAPTAIN_CLOSE"), Close, expand: false));
         _status = new Label { Modulate = new Color(0.8f, 0.3f, 0.2f) };
         v.AddChild(_status);
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };

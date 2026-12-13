@@ -20,7 +20,16 @@ public partial class CombatFx : Node2D
         public float Age, Life, Size;
         public Color Color;
         public Vector2[] Debris;
+        public Vector2 Dir;
+        public string Weapon;
     }
+
+    /// <summary>Füze dumanı (görev 114): yerinde kalır, genişler, söner.</summary>
+    private struct Puff { public Vector2 Pos, Vel; public float Age, Life, Size; public bool Fire; }
+    private readonly List<Puff> _puffs = new();
+    /// <summary>Füzelerin geçmiş konumları: kıvrımlı iz (görev 114).</summary>
+    private readonly Dictionary<Projectile, List<Vector2>> _trails = new();
+    private float _puffTimer;
 
     private readonly List<Fx> _fx = new();
     private readonly RandomNumberGenerator _rng = new() { Seed = 99 };
@@ -28,6 +37,8 @@ public partial class CombatFx : Node2D
     private float _alpha;
 
     public int? MarkedTargetId { get; set; }
+    /// <summary>Ekran dikdörtgeni (piksel, pay ile): dışındaki mermi, efekt ve duman çizilmez/üretilmez (görev 116).</summary>
+    public Rect2 Cull { get; set; } = new(-1e6f, -1e6f, 2e6f, 2e6f);
 
     public override void _Ready()
     {
@@ -37,6 +48,27 @@ public partial class CombatFx : Node2D
             LightMode = CanvasItemMaterial.LightModeEnum.Unshaded,
         };
         ZIndex = 10;
+        _smoke = new SmokeLayer { Owner2 = this, ZIndex = -1, ZAsRelative = true };
+        AddChild(_smoke);
+    }
+
+    private SmokeLayer _smoke = null!;
+
+    /// <summary>Duman normal karışımla (toplamalı değil) çizilir: koyu, yumuşak, yerinde kalan bulut.</summary>
+    private partial class SmokeLayer : Node2D
+    {
+        public CombatFx Owner2 = null!;
+        public override void _Ready() => Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
+        public override void _Draw()
+        {
+            foreach (var q in Owner2._puffs)
+            {
+                float t = q.Age / q.Life;
+                float r = q.Size * (0.5f + t);
+                DrawCircle(q.Pos, r, new Color(0.42f, 0.4f, 0.39f, 0.22f * (1 - t)));
+                DrawCircle(q.Pos, r * 0.6f, new Color(0.5f, 0.48f, 0.46f, 0.12f * (1 - t)));
+            }
+        }
     }
 
     public void Sync(Simulation sim, float alpha, double delta)
@@ -54,33 +86,107 @@ public partial class CombatFx : Node2D
             if (f.Age >= f.Life) _fx.RemoveAt(i);
             else _fx[i] = f;
         }
+        for (int i = _puffs.Count - 1; i >= 0; i--)
+        {
+            var q = _puffs[i];
+            q.Age += dt; q.Pos += q.Vel * dt; q.Vel *= 1f - Mathf.Min(1f, dt * 1.5f);
+            if (q.Age >= q.Life) _puffs.RemoveAt(i); else _puffs[i] = q;
+        }
+        UpdateTrails(sim, dt);
         QueueRedraw();
+        _smoke.QueueRedraw();
     }
 
     private void Spawn(CombatEvent e)
     {
         var pos = Units.ToPixels(e.Position);
+        if (!Cull.HasPoint(pos)) return; // ekran dışı: efekt yok
         switch (e.Kind)
         {
             case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.5f, Size = 30, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(8, 60) });
+                // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.55f, Size = 34, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(10, 90), Weapon = "boom" });
+                AddSmoke(pos, 4, 26f, 1.1f);
                 break;
             case CombatEventKind.Hit:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.25f, Size = 10, Color = new Color(1f, 0.75f, 0.35f), Debris = Scatter(5, 40) });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.28f, Size = 11, Color = e.Type == Uzay.Sim.Data.DamageType.Energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.75f, 0.35f), Debris = Scatter(6, 70), Weapon = e.WeaponId });
                 break;
             case CombatEventKind.ShieldHit:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.3f, Size = 14, Color = new Color(0.45f, 0.9f, 1f) });
+            {
+                var dir = Vector2.Zero;
+                if (_sim?.FindShip(e.ShipId) is { } sh) dir = (pos - Units.ToPixels(sh.Position)).Normalized();
+                float rad = _sim?.FindShip(e.ShipId) is { } s2 ? s2.Design.Radius * U + 6f : 30f;
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.38f, Size = rad, Color = new Color(0.45f, 0.9f, 1f), Dir = dir });
                 break;
+            }
             case CombatEventKind.PartDestroyed:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.6f, Size = 26, Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(10, 70) });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.7f, Size = 28, Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(12, 90), Weapon = "boom" });
+                AddSmoke(pos, 3, 20f, 1.4f);
                 break;
             case CombatEventKind.ShipDestroyed:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 1.4f, Size = 90, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(24, 120) });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 1.5f, Size = 95, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(28, 150), Weapon = "boom" });
+                AddSmoke(pos, 8, 50f, 2.4f);
                 break;
             case CombatEventKind.Fired:
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.08f, Size = 6, Color = e.Type == Uzay.Sim.Data.DamageType.Energy ? new Color(1f, 0.5f, 0.45f) : new Color(1f, 0.85f, 0.5f) });
+            {
+                // namlu ateşi (görev 113): atış yönünde koni + kinetikte küçük duman
+                var dir = Vector2.Right;
+                if (_sim?.FindShip(e.ShipId) is { } sh && e.PartIndex >= 0 && e.PartIndex < sh.Design.Parts.Count)
+                {
+                    var def = sh.Design.Parts[e.PartIndex].Def;
+                    float ang = def.Category == Uzay.Sim.Data.PartCategory.Turret ? sh.TurretAngle[e.PartIndex] : sh.Angle + Mathf.DegToRad(sh.Design.Parts[e.PartIndex].Rot);
+                    dir = Vector2.FromAngle(ang);
+                }
+                bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.1f : 0.09f, Size = energy ? 8 : 10, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
+                if (e.Type == Uzay.Sim.Data.DamageType.Kinetic && Settings.VfxScale > 0.5f) AddSmoke(pos + dir * 6f, 1, 6f, 0.5f, dir * 30f);
                 break;
+            }
         }
+    }
+
+    /// <summary>Silaha göre renk (karar 308: tür başına renk): lazer kırmızı, Orun mızrağı mor-camgöbeği.</summary>
+    private static Color WeaponColor(string weapon) => weapon switch
+    {
+        "void_lance" => new Color(0.55f, 0.75f, 1f),
+        _ => new Color(1f, 0.32f, 0.28f),
+    };
+
+    private void AddSmoke(Vector2 at, int n, float size, float life, Vector2? push = null, bool fire = false)
+    {
+        n = Mathf.Max(1, Mathf.RoundToInt(n * Settings.VfxScale));
+        if (_puffs.Count > 900) return;
+        for (int i = 0; i < n; i++)
+            _puffs.Add(new Puff
+            {
+                Pos = at + Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(0, size * 0.4f),
+                Vel = (push ?? Vector2.Zero) + Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(4, 18),
+                Life = life * _rng.RandfRange(0.7f, 1.2f), Size = size * _rng.RandfRange(0.5f, 1f), Fire = fire,
+            });
+    }
+
+    private void UpdateTrails(Simulation sim, float dt)
+    {
+        var alive = new HashSet<Projectile>();
+        _puffTimer += dt;
+        bool emit = _puffTimer > 0.04f;
+        if (emit) _puffTimer = 0;
+        foreach (var p in sim.Projectiles)
+        {
+            if (p.Type != Uzay.Sim.Data.DamageType.Explosive) continue;
+            var px = Units.ToPixels(p.Position);
+            if (!Cull.HasPoint(px)) continue;
+            alive.Add(p);
+            if (!_trails.TryGetValue(p, out var list)) _trails[p] = list = new List<Vector2>();
+            if (dt > 0 && (list.Count == 0 || list[^1].DistanceTo(px) > 4f)) list.Add(px);
+            if (list.Count > 26) list.RemoveAt(0);
+            if (emit && dt > 0)
+            {
+                var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
+                AddSmoke(px - dir * 10f, 1, 9f, 1.3f, -dir * 6f);
+            }
+        }
+        foreach (var k in new List<Projectile>(_trails.Keys)) if (!alive.Contains(k)) _trails.Remove(k);
     }
 
     private Vector2[] Scatter(int n, float speed)
@@ -95,30 +201,61 @@ public partial class CombatFx : Node2D
     {
         if (_sim is null) return;
 
-        // Mermiler: kinetik = kısa sıcak çekirdek + iz, enerji = uzun ince ışın
+
+        // Füze izleri: kıvrımlı, uca doğru sıcaklaşan şerit (görev 114)
+        foreach (var (pr, list) in _trails)
+        {
+            if (list.Count < 2) continue;
+            for (int i = 1; i < list.Count; i++)
+            {
+                float k = i / (float)list.Count;
+                DrawLine(list[i - 1], list[i], new Color(1f, 0.55f + 0.3f * k, 0.25f, 0.08f + 0.35f * k), 2f + 4f * k);
+            }
+        }
+
+        // Mermiler (görev 113): parlak çekirdek + yumuşak hale + iz
+        float time = (float)Time.GetTicksMsec() / 1000f;
         foreach (var p in _sim.Projectiles)
         {
             var pos = Units.ToPixels(p.InterpolatedPosition(_alpha));
+            if (!Cull.HasPoint(pos)) continue;
             var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
             if (p.Type == Uzay.Sim.Data.DamageType.Explosive)
             {
-                // füze: duman izi + gövde + alev ucu
-                for (int k = 1; k <= 5; k++)
-                    DrawCircle(pos - dir * (6f + k * 6f), 2.5f + k * 0.9f, new Color(0.75f, 0.72f, 0.7f, 0.32f - k * 0.05f));
+                // füze gövdesi + titrek alev konisi
+                float fl = 0.8f + 0.2f * Mathf.Sin(time * 50f + p.GetHashCode());
+                var back = pos - dir * 9f;
+                var side = dir.Orthogonal();
+                DrawColoredPolygon(new[] { back + side * 3.5f, back - side * 3.5f, back - dir * 16f * fl }, new Color(1f, 0.6f, 0.2f, 0.85f));
+                DrawColoredPolygon(new[] { back + side * 2f, back - side * 2f, back - dir * 9f * fl }, new Color(1f, 0.95f, 0.7f, 0.95f));
+                DrawCircle(back, 9f, new Color(1f, 0.5f, 0.2f, 0.18f));
                 DrawLine(pos - dir * 9f, pos + dir * 3f, Paper.Ink, 6f);
                 DrawLine(pos - dir * 8f, pos + dir * 2f, new Color(0.85f, 0.85f, 0.8f), 3.6f);
                 DrawCircle(pos + dir * 3f, 2f, new Color(0.85f, 0.35f, 0.23f));
-                DrawCircle(pos - dir * 10f, 3f, new Color(1f, 0.8f, 0.4f, 0.9f));
             }
             else if (p.Type == Uzay.Sim.Data.DamageType.Energy)
             {
-                DrawLine(pos - dir * 22f, pos, new Color(1f, 0.35f, 0.3f, 0.9f), 3f);
-                DrawLine(pos - dir * 14f, pos, new Color(1f, 0.9f, 0.85f, 1f), 1.2f);
+                // lazer: geniş yumuşak hale, renkli orta, beyaz çekirdek
+                var c = WeaponColor(p.WeaponId);
+                float len = p.WeaponId == "void_lance" ? 34f : 26f;
+                DrawLine(pos - dir * len, pos, new Color(c, 0.18f), 10f);
+                DrawLine(pos - dir * len, pos, new Color(c, 0.75f), 4f);
+                DrawLine(pos - dir * (len * 0.7f), pos, new Color(1f, 0.95f, 0.92f, 1f), 1.6f);
+                DrawCircle(pos, 4.5f, new Color(c, 0.5f));
+                DrawCircle(pos, 2f, new Color(1, 1, 1, 0.95f));
             }
             else
             {
-                DrawLine(pos - dir * 16f, pos, new Color(1f, 0.6f, 0.2f, 0.5f), 3f);
-                DrawCircle(pos, 2.6f, new Color(1f, 0.92f, 0.6f));
+                // kinetik: sıcak iz (sönen üç parça) + parlak çekirdek + hale
+                bool flak = p.WeaponId == "flak_cannon";
+                float len = flak ? 9f : 20f;
+                for (int k = 0; k < 3; k++)
+                {
+                    float a0 = k / 3f, a1 = (k + 1) / 3f;
+                    DrawLine(pos - dir * len * a1, pos - dir * len * a0, new Color(1f, 0.55f + 0.15f * (1 - a0), 0.2f, 0.65f * (1 - a0)), 3.2f - k * 0.7f);
+                }
+                DrawCircle(pos, flak ? 4f : 6f, new Color(1f, 0.7f, 0.3f, 0.25f));
+                DrawCircle(pos, flak ? 1.8f : 2.8f, new Color(1f, 0.95f, 0.7f));
             }
         }
 
@@ -129,22 +266,51 @@ public partial class CombatFx : Node2D
             switch (f.Kind)
             {
                 case CombatEventKind.ShieldHit:
-                    DrawArc(f.Pos, f.Size * (0.6f + t), 0, Mathf.Tau, 24, new Color(c, 0.9f * (1 - t)), 2.5f, true);
+                {
+                    // kalkan dalgası (görev 115): gemi çevresinde isabet tarafında parlayan yay + yerinde halka
+                    float a = 1 - t;
+                    if (f.Dir != Vector2.Zero)
+                    {
+                        var center = f.Pos - f.Dir * f.Size;
+                        float ang = f.Dir.Angle();
+                        float spread = 0.5f + 0.6f * t;
+                        DrawArc(center, f.Size, ang - spread, ang + spread, 20, new Color(c, 0.85f * a), 4f - 2f * t, true);
+                        DrawArc(center, f.Size + 3f, ang - spread * 0.7f, ang + spread * 0.7f, 16, new Color(c, 0.35f * a), 7f, true);
+                    }
+                    DrawCircle(f.Pos, 7f * a, new Color(0.85f, 1f, 1f, 0.7f * a));
                     break;
+                }
                 case CombatEventKind.Fired:
-                    DrawCircle(f.Pos, f.Size * (1 - t), new Color(c, 0.9f));
+                {
+                    float a = 1 - t;
+                    var side = f.Dir.Orthogonal();
+                    float L = f.Size * 2.2f;
+                    DrawColoredPolygon(new[] { f.Pos + side * f.Size * 0.45f, f.Pos - side * f.Size * 0.45f, f.Pos + f.Dir * L }, new Color(c, 0.85f * a));
+                    DrawCircle(f.Pos, f.Size * 0.7f * a, new Color(1, 1, 0.9f, 0.9f * a));
                     break;
+                }
                 default:
-                    // Boyalı yumuşak parıltı: iç içe saydam daireler
+                {
+                    // ateş topu + şok halkası + kıvılcım çizgileri
                     float r = f.Size * (0.4f + 0.8f * Mathf.Sqrt(t));
                     float a = 1 - t;
                     DrawCircle(f.Pos, r, new Color(c, 0.25f * a));
                     DrawCircle(f.Pos, r * 0.6f, new Color(c.Lightened(0.3f), 0.45f * a));
                     DrawCircle(f.Pos, r * 0.25f, new Color(1, 1, 0.9f, 0.8f * a));
+                    if (f.Weapon == "boom")
+                    {
+                        float sr = f.Size * (0.3f + 1.6f * t);
+                        DrawArc(f.Pos, sr, 0, Mathf.Tau, 48, new Color(1f, 0.85f, 0.6f, 0.55f * a * a), 2f + 4f * a, true);
+                        if (t < 0.12f) DrawCircle(f.Pos, f.Size * 0.7f, new Color(1, 1, 0.95f, 0.35f * (1 - t / 0.12f)));
+                    }
                     if (f.Debris is not null)
                         foreach (var d in f.Debris)
-                            DrawCircle(f.Pos + d * f.Age, 1.8f, new Color(1f, 0.8f, 0.4f, a));
+                        {
+                            var p0 = f.Pos + d * f.Age;
+                            DrawLine(p0, p0 - d * 0.06f, new Color(1f, 0.85f, 0.45f, a), 1.8f);
+                        }
                     break;
+                }
             }
         }
 

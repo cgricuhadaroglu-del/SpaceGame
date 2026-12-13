@@ -81,6 +81,8 @@ public partial class Main : Node2D
     /// asteroide gider, kazar, istasyona döner, satar; yolda korsanla dövüşür. Normal oyunda kapalı.
     /// </summary>
     private bool _autopilot;
+    /// <summary>Görsel kontrol demolarında otomatik pilot gemiyi oynatmasın.</summary>
+    private bool _holdStill;
     private double _autoTime;
     private int _autoStage;
     private double _autoStageStart;
@@ -261,6 +263,29 @@ public partial class Main : Node2D
                 var sdsg = i % 2 == 0 ? spd : _sim.BasicDesign!;
                 _sim.Spawn(sdsg, pos, (float)rnd.NextDouble() * MathF.Tau, i % 2 == 0 ? PirateFaction : 0, AiKind.Pirate);
             }
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--warband-demo") && Player is { } wbp) // bulutta görsel kontrol: büyük çatışma (görev 97)
+        {
+            wbp.Teleport(wbp.Position + new NVec(0, -160), 0); wbp.Velocity = NVec.Zero;
+            foreach (var id in new[] { "strike_destroyer", "patrol_corvette", "heavy_frigate", "patrol_corvette" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } wd && Uzay.Sim.World.Fleet.Count(_sim) < Uzay.Sim.World.Fleet.Cap(_sim)) Uzay.Sim.World.Fleet.Add(_sim, wd, wbp.Position, wbp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, wbp.Position, 0);
+            _sim.Mech.FocusFire = true; _holdStill = true; if (!OS.GetCmdlineUserArgs().Contains("--close")) _camera.StepZoom(1);
+            Uzay.Sim.World.Warbands.Launch(_sim, 8);
+            Uzay.Sim.World.Warbands.SpawnPatrol(_sim);
+            _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--signal-demo") && Player is { } sgp) // bulutta görsel kontrol: sinyaller (görev 107)
+        {
+            var sg = Uzay.Sim.World.Signals.Of(_sim, _sim.CurrentSystem).FirstOrDefault();
+            if (sg is not null) { sgp.Teleport(new NVec(sg.X - 60, sg.Y + 20), 0); sgp.Velocity = NVec.Zero; }
+            Uzay.Sim.World.Signals.Ping(_sim);
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--captain-demo")) // bulutta görsel kontrol: kaptan paneli
+        {
+            Uzay.Sim.World.Career.Add(_sim, "scans", 12); _sim.Mech.ResearchBonus = 30; _sim.Mech.Prisoners = 3;
+            Uzay.Sim.World.Research.Learn(_sim, "t_sensors");
+            _captain.Toggle(_sim);
         }
         if (OS.GetCmdlineUserArgs().Contains("--pirate-mix") && Player is { } pmp && _sim.PirateDesign is { } pmd) // bulutta görsel kontrol: korsan rolleri
         {
@@ -524,7 +549,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.15";
+    public const string Version = "0.16";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -699,7 +724,7 @@ public partial class Main : Node2D
             _toast.Modulate = new Color(1, 1, 1, Mathf.Clamp((float)_toastTime, 0, 1));
         }
 
-        if (_autopilot) Autopilot(delta);
+        if (_autopilot && !_holdStill) Autopilot(delta);
         else if (_photo) PhotoPan(delta);
         else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen) ReadInput();
         if (_leaving) return;
@@ -721,7 +746,10 @@ public partial class Main : Node2D
         if (_stressFps && (_fpsTimer -= delta) <= 0) { _fpsTimer = 2; GD.Print($"[stres] gemi={_sim.Ships.Count} görünen={_views.Values.Count(v => v.Visible)} fps={Engine.GetFramesPerSecond()} sim_ms={_lastSimMs:0.00}"); }
         _fx.MarkedTargetId = Player?.CurrentTargetId;
         _fx.Sync(_sim, alpha, delta);
+        _overlay.Sync(_sim, alpha, _camera.ZoomIndex);
         _shipFx.Cull = cull;
+        _fx.Cull = cull;
+        _overlay.Cull = cull;
         _shipFx.Step(_sim, alpha, (float)delta);
         _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
         if (Player is { } hp)

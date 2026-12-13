@@ -1010,7 +1010,7 @@ LOAD_TIP_23,Stations grow as you trade with them. A bigger station produces fast
 LOAD_TIP_24,Pirate lancers shoot from far away and back off when you close in. Brawlers do the opposite.,"Korsan mızrakçılar uzaktan vurur, yaklaşınca geri çekilir. Balyozlar tersini yapar."
 LOAD_TIP_25,The Orun trust traders. Trade at their outpost before asking for their weapons.,Orun tüccarlara güvenir. Silahlarını istemeden önce karakollarında ticaret yap.
 LOAD_TIP_26,"Ash shades leave no wreck. They appear only near the Silent Gate, after it wakes.","Kül gölgeleri enkaz bırakmaz. Yalnız Sessiz Kapı uyandıktan sonra, ona yakın yerlerde görünür."
-KEY_POWER,Power distribution,Enerji dağılımı
+KEY_POWER,Power split,Güç dağılımı
 KEY_PING,Sensor ping,Sensör taraması (ping)
 KEY_REPAIR_KIT,Use repair kit,Onarım kiti kullan
 KEY_FLEET_FOCUS,Fleet focus fire,Filo odak ateşi
@@ -1020,8 +1020,8 @@ POWER_BALANCED,balanced,dengeli
 POWER_WEAPONS,weapons,silah
 POWER_SHIELDS,shields,kalkan
 POWER_ENGINES,engines,motor
-HUD_POWER,Power: {0}  ({1} to change),Enerji: {0}  (değiştir: {1})
-TOAST_POWER,Power to {0}.,Enerji: {0}.
+HUD_POWER,Power split: {0}  ({1} to change),Güç dağılımı: {0}  (değiştir: {1})
+TOAST_POWER,Power split: {0}.,Güç dağılımı: {0}.
 HUD_CAPTAIN,Captain level {0}  ({1}: captain),Kaptan seviyesi {0}  ({1}: kaptan)
 HUD_KITS,Repair kits: {0:0} ({1}),Onarım kiti: {0:0} ({1})
 HUD_KIT_ACTIVE,Repairing...,Onarılıyor...
@@ -1128,3 +1128,5 @@ LOAD_TIP_27,"Press Q to ping your sensors. Hidden signals can be caches, data, o
 LOAD_TIP_28,Send a fleet ship to scout an unknown system from the fleet panel (G).,Bilinmeyen bir sistemi keşfetmek için filo panelinden (G) bir gemi gönder.
 LOAD_TIP_29,"E shifts power between weapons, shields and engines.","E, enerjiyi silah, kalkan ve motor arasında kaydırır."
 LOAD_TIP_30,"A beaten pirate may surrender. Ransom, take or scrap it.","Yenilen korsan teslim olabilir. Fidye al, ele geçir ya da sök."
+HUD_BATTLE_FORCES,Battle: {0} allies vs {1} enemies,"Savaş: {0} dost, {1} düşman"
+CAPTAIN_CLOSE,Close (I),Kapat (I)

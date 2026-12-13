@@ -11,11 +11,14 @@ namespace Uzay.Game;
 public partial class Main
 {
     private CaptainPanel _captain = null!;
+    private BattleOverlay _overlay = null!;
 
     private void SetupRound6()
     {
         _captain = new CaptainPanel();
         AddChild(_captain);
+        _overlay = new BattleOverlay();
+        AddChild(_overlay);
     }
 
     /// <summary>Oyun tuşları; işlendiyse true.</summary>
@@ -129,6 +132,12 @@ public partial class Main
         if (m.PingCooldown > 0) sb.Append(string.Format(Tr("HUD_PING_WAIT"), m.PingCooldown)).Append('\n');
         if (Prize.Nearby(_sim, player) is { Surrendered: true } sp)
             sb.Append(string.Format(Tr("HUD_SURRENDER"), Keybinds.Label("ransom"), Prize.RansomValue(sp) * _sim.Difficulty.Income)).Append('\n');
+        if (_sim.Battle is not null)
+        {
+            int allies = _sim.Ships.Count(s => s.Faction == 0 && !s.Destroyed && s.Ai is AiKind.None or AiKind.Wingman or AiKind.Patrol);
+            int foes = _sim.Ships.Count(s => s.Faction != 0 && !s.Destroyed && !s.Disabled && s.Ai is AiKind.Pirate);
+            sb.Append(string.Format(Tr("HUD_BATTLE_FORCES"), allies, foes)).Append('\n');
+        }
         int patrols = _sim.Ships.Count(s => s.Ai == AiKind.Patrol);
         if (patrols > 0) sb.Append(string.Format(Tr("HUD_PATROL"), patrols)).Append('\n');
         foreach (var c in _sim.Contracts.Where(c => c.IsEscort))

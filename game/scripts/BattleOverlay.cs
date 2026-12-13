@@ -1,0 +1,56 @@
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.AI;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Büyük savaş okunabilirliği (görev 116; kullanıcı: savaş büyük ölçekte eğlenceli olmalı). Savaş sürerken ya da uzak
+/// yakınlıkta: her savaş gemisinin üstünde taraf renkli can çubuğu (kendi filon yeşil, devriye mavi, düşman kırmızı,
+/// teslim olan sarı) ve odak ateşi açıkken filodan hedefe ince çizgiler. Uzak yakınlıkta çubuklar büyür.
+/// </summary>
+public partial class BattleOverlay : Node2D
+{
+    private Simulation? _sim;
+    private float _alpha;
+    private int _zoom;
+    public Rect2 Cull { get; set; } = new(-1e6f, -1e6f, 2e6f, 2e6f);
+
+    public override void _Ready() => ZIndex = 20;
+
+    public void Sync(Simulation sim, float alpha, int zoomIndex)
+    {
+        _sim = sim; _alpha = alpha; _zoom = zoomIndex;
+        QueueRedraw();
+    }
+
+    public override void _Draw()
+    {
+        if (_sim is not { } sim) return;
+        bool show = sim.Battle is not null || _zoom >= 2;
+        if (!show) return;
+        float scale = _zoom >= 3 ? 2.2f : _zoom >= 2 ? 1.5f : 1f;
+        var player = sim.PlayerShip;
+        int? focus = sim.Mech.FocusFire && player is not null ? (player.Control.TargetId ?? player.CurrentTargetId) : null;
+        foreach (var s in sim.Ships)
+        {
+            if (s.Destroyed || s.Ai is AiKind.Trader or AiKind.Nest or AiKind.Tower || s == player) continue;
+            var pos = Units.ToPixels(s.InterpolatedPosition(_alpha));
+            if (!Cull.HasPoint(pos)) continue;
+            float r = s.Design.Radius * Units.PixelsPerUnit;
+            var col = s.Surrendered ? new Color(1f, 0.85f, 0.3f)
+                : s.Ai == AiKind.Patrol ? new Color(0.4f, 0.7f, 1f)
+                : s.Faction == 0 ? new Color(0.45f, 0.95f, 0.5f)
+                : new Color(1f, 0.35f, 0.3f);
+            float w = Mathf.Max(28f, r * 1.4f) * scale, h = 4f * scale;
+            var at = pos + new Vector2(-w / 2, -r - 10f * scale);
+            float hp = Mathf.Clamp(s.HullHp / Mathf.Max(1, s.HullMax), 0, 1);
+            DrawRect(new Rect2(at - new Vector2(1, 1), new Vector2(w + 2, h + 2)), new Color(0, 0, 0, 0.6f));
+            DrawRect(new Rect2(at, new Vector2(w * hp, h)), col);
+            if (s.ShieldMax > 0 && s.Shield > 0)
+                DrawRect(new Rect2(at + new Vector2(0, -h * 0.8f), new Vector2(w * s.Shield / s.ShieldMax, h * 0.6f)), new Color(0.45f, 0.9f, 1f, 0.9f));
+            if (focus is int fid && s.Ai == AiKind.Wingman && s.Control.TargetId == fid && sim.FindShip(fid) is { } tgt)
+                DrawLine(pos, Units.ToPixels(tgt.InterpolatedPosition(_alpha)), new Color(1f, 0.45f, 0.35f, 0.25f), 1.5f * scale);
+        }
+    }
+}
