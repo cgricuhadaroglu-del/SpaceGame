@@ -947,3 +947,6 @@ TUTORIAL_2_GUIDE,"Bring it to me. I buy cheap, but I buy today.",Bana getir. Ucu
 TUTORIAL_3_GUIDE,Contracts pay better than rocks. The board is in the station panel.,Sözleşme kayadan iyi öder. Pano istasyon panelinde.
 TUTORIAL_4_GUIDE,The gates are older than any of us. Nobody knows who built them. Use them anyway.,Kapılar hepimizden eski. Kimin yaptığını bilen yok. Yine de kullan.
 TUTORIAL_5_GUIDE,"Out past the lanes, pirates wait. Show them this ring has a captain now.",Yolların ötesinde korsanlar bekler. Bu halkanın artık bir kaptanı olduğunu göster.
+STATION_LEVEL_NEXT,· level {0}/{1} (grows after {2:0} more units of trade),· seviye {0}/{1} ({2:0} birim daha ticaretle büyür)
+STATION_LEVEL_MAX,· level {0}/{1},· seviye {0}/{1}
+TOAST_STATION_LEVEL,{0} grew to level {1}: it produces faster and has new modules.,"{0} {1}. seviyeye büyüdü: daha hızlı üretiyor, yeni modülleri var."

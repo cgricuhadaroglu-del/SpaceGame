@@ -139,7 +139,9 @@ public partial class TradePanel : CanvasLayer
     public void Refresh()
     {
         if (_station is null || Player is not { } ship) return;
-        _title.Text = WorldDecor.StationName(_station);
+        _title.Text = WorldDecor.StationName(_station) + "  " + (StationGrowth.ToNext(_sim, _station) > 0
+            ? string.Format(Tr("STATION_LEVEL_NEXT"), _station.Level, StationGrowth.MaxLevel, StationGrowth.ToNext(_sim, _station))
+            : string.Format(Tr("STATION_LEVEL_MAX"), _station.Level, StationGrowth.MaxLevel));
         _summary.Text =
             $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}";
 

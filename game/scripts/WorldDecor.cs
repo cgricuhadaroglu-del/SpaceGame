@@ -282,6 +282,7 @@ public partial class WorldDecor : Node2D
 
         var art = ShipArt.World("stations", "station_" + StationArtKind(st));
         float t = (float)Time.GetTicksMsec() / 1000f;
+        DrawStationLevel(st, c, r, t, ink, metal); // seviye görünümü (görev 70), sprite'ın altında
         if (art is not null)
         {
             // istasyon sprite'ı (256 px @2x = 128 dünya px) yarıçapa ölçeklenir, yavaşça döner
@@ -300,7 +301,42 @@ public partial class WorldDecor : Node2D
             DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
         }
 
-        WorldLabel(c + new Vector2(0, -r - 12), StationName(st), hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
+        WorldLabel(c + new Vector2(0, -r - 12), StationName(st) + (st.Level > 1 ? "  " + new string('◆', st.Level - 1) : ""), hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
+        if (st.Level >= 4) // fener: tepede yanıp sönen ışık
+        {
+            var top = c + new Vector2(0, -r * 1.02f);
+            DrawCircle(top, U * 0.6f, ink);
+            DrawCircle(top, U * 0.42f, new Color(1f, 0.85f, 0.4f, 0.6f + 0.4f * Mathf.Sin(t * 3f)));
+            DrawCircle(top, U * 1.6f, new Color(1f, 0.85f, 0.4f, 0.12f));
+        }
+    }
+
+    /// <summary>
+    /// İstasyon seviyesi (karar 322): 2. seviye dış yaşam halkası, 3. seviye dört iskele kolu ve ışıkları,
+    /// 4. seviye ikinci halka ve fener. Sprite'ın altına çizilir, istasyon büyümüş görünür.
+    /// </summary>
+    private void DrawStationLevel(Station st, Vector2 c, float r, float t, Color ink, Color metal)
+    {
+        if (st.Level < 2) return;
+        float spin = -t * 0.03f + st.Id.Length;
+        float hr = r * 0.88f;
+        for (int i = 0; i < 6; i++)
+        {
+            float a0 = spin + Mathf.Tau * i / 6f;
+            DrawArc(c, hr, a0, a0 + Mathf.Tau / 6f * 0.78f, 16, ink, U * 1.5f, true);
+            DrawArc(c, hr, a0, a0 + Mathf.Tau / 6f * 0.78f, 16, metal, U * 1.05f, true);
+            DrawCircle(c + Vector2.FromAngle(a0 + 0.3f) * hr, U * 0.18f, new Color(1f, 0.85f, 0.55f, 0.8f));
+        }
+        if (st.Level >= 3)
+            for (int i = 0; i < 4; i++)
+            {
+                var dir = Vector2.FromAngle(spin * 0.5f + Mathf.Pi / 4 + i * Mathf.Pi / 2);
+                var a = c + dir * r * 0.55f; var b = c + dir * r * 1.12f;
+                DrawLine(a, b, ink, U * 0.9f); DrawLine(a, b, metal.Lightened(0.1f), U * 0.55f);
+                DrawCircle(b, U * 0.55f, ink); DrawCircle(b, U * 0.38f, new Color(0.45f, 1f, 0.6f, 0.6f + 0.4f * Mathf.Sin(t * 2 + i)));
+            }
+        if (st.Level >= 4)
+            DrawArc(c, r * 1.12f, 0, Mathf.Tau, 64, new Color(metal, 0.7f), U * 0.4f, true);
     }
 
     /// <summary>Çizim türü: arketip (galaksi istasyonları) ya da başlangıç istasyonları için kimlikten.</summary>

@@ -73,6 +73,7 @@ public sealed record SaveGame
     public List<SpyMission>? Spies { get; init; }
     public string CareerId { get; init; } = "";
     public LegacyBonus? Legacy { get; init; }
+    public Dictionary<string, float>? StationTrade { get; init; }
     public Dictionary<string, float>? ClosedGates { get; init; }
     public List<string>? Achievements { get; init; }
     /// <summary>Kayıt demo sürümünde başladı (bilgi; tam sürüm sınırları kaldırır).</summary>
@@ -153,7 +154,7 @@ public static class SaveSystem
             Credits = sim.Credits,
             Inventory = sim.Inventory.Where(kv => kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value),
             PiratesKilled = sim.PiratesKilled,
-            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), Lore = sim.Lore.ToList(), Towers = new Dictionary<string, int>(sim.Towers), Spies = sim.Spies.ToList(), CareerId = sim.CareerId, Legacy = sim.Legacy, ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Achievements = sim.Achievements.ToList(), Demo = sim.DemoMode, Prices = sim.Prices.Values.ToList(), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
+            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), Lore = sim.Lore.ToList(), Towers = new Dictionary<string, int>(sim.Towers), Spies = sim.Spies.ToList(), CareerId = sim.CareerId, Legacy = sim.Legacy, StationTrade = new Dictionary<string, float>(sim.StationTrade), ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Achievements = sim.Achievements.ToList(), Demo = sim.DemoMode, Prices = sim.Prices.Values.ToList(), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
             Player = player,
             Stations = g.Systems.SelectMany(x => x.Stations)
                 .Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
@@ -223,6 +224,8 @@ public static class SaveSystem
         sim.Spies.Clear(); sim.Spies.AddRange(save.Spies ?? new());
         sim.CareerId = string.IsNullOrEmpty(save.CareerId) ? $"{save.Seed}-{save.SavedAt}" : save.CareerId; // eski kayıtlara kimlik
         sim.Legacy = save.Legacy;
+        sim.StationTrade.Clear(); foreach (var (k, v) in save.StationTrade ?? new()) sim.StationTrade[k] = v;
+        StationGrowth.Sync(sim);
         if (World.Lore.Found(sim) >= World.Lore.RevealAt && World.Lore.SilentSystem(sim.Galaxy) is { } silentSys) silentSys.Known = true;
         sim.Prices.Clear(); foreach (var q in save.Prices ?? new()) sim.Prices[q.StationId + "|" + q.Good] = q;
         sim.Achievements.Clear(); foreach (var a in save.Achievements ?? new()) sim.Achievements.Add(a);

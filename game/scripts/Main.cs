@@ -212,6 +212,11 @@ public partial class Main : Node2D
             _sim.PiratesEnabled = true;
             if (OS.GetCmdlineUserArgs().Contains("--raid")) Uzay.Sim.World.Events.Fire(_sim, "station_raid");
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
+        {
+            Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);
+            if (Player is { } slp) { slp.Teleport(slst.Position + new NVec(slst.Def.Radius + 25, 0), MathF.PI); slp.Velocity = NVec.Zero; }
+        }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--hazard-demo=")) is { } hzd && Player is { } hzp) // bulutta görsel kontrol: tehlike bölgesi
             _sim.CurrentSystem.Hazard = new Uzay.Sim.World.Hazard(hzd.Split('=')[1], hzp.Position + new NVec(20, 5), 40);
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--lore-n=")) is { } lnd) // bulutta görsel kontrol: bulunmuş parçalar
@@ -730,6 +735,12 @@ public partial class Main : Node2D
                 + (rsc.Thanks > 0 ? "  " + string.Format(Tr("TOAST_RESCUE_THANKS"), rsc.Thanks) : ""), true);
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
+        }
+        if (_sim.LastStationLevel is { } slv)
+        {
+            Toast(string.Format(Tr("TOAST_STATION_LEVEL"), string.Format(Tr(slv.StationKey), slv.StationArg ?? ""), slv.Level), true);
+            AudioDirector.Ui("ui_confirm");
+            _sim.LastStationLevel = null;
         }
         if (_sim.LastRushBonus > 0)
         {

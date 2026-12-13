@@ -92,3 +92,52 @@ public class CalendarTests
         Assert.Equal(0, Calendar.RushBonus(sim, c)); // damgasız
     }
 }
+
+public class StationGrowthTests
+{
+    [Fact]
+    public void Levels_FromTrade_SpeedUpProduction_AndSurviveSave()
+    {
+        Assert.Equal(1, StationGrowth.LevelFor(0));
+        Assert.Equal(2, StationGrowth.LevelFor(150));
+        Assert.Equal(4, StationGrowth.LevelFor(5000));
+        var eco = TestData.LoadEconomy();
+        var cat = TestData.LoadCatalog();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        sim.BasicDesign = ShipBuilder.Build(TestData.LoadBlueprint(eco.BasicShip), cat).Design!;
+        var st = sim.Stations.First(s => s.Market.Count > 0);
+        sim.PlayerShipId = sim.Spawn(sim.BasicDesign, st.Position).Id;
+        sim.Update(1.0 / 60);
+        StationGrowth.OnTrade(sim, st, 520);
+        Assert.Equal(3, st.Level);
+        Assert.Equal(3, sim.LastStationLevel!.Level);
+        Assert.Equal(1.5f, StationGrowth.RateFactor(st), 3);
+        Assert.Equal(1200 - 520, StationGrowth.ToNext(sim, st), 1);
+        var json = SaveSystem.ToJson(SaveSystem.Capture(sim));
+        var sim2 = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim2.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        sim2.BasicDesign = sim.BasicDesign;
+        SaveSystem.Restore(sim2, SaveSystem.FromJson(json)!, cat);
+        Assert.Equal(3, sim2.FindStationAnywhere(st.Id)!.Value.Station.Level);
+    }
+
+    [Fact]
+    public void SellingAtStation_CountsTrade()
+    {
+        var eco = TestData.LoadEconomy();
+        var cat = TestData.LoadCatalog();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
+        sim.BasicDesign = ShipBuilder.Build(TestData.LoadBlueprint(eco.BasicShip), cat).Design!;
+        var st = sim.Stations.First(s => s.Market.Count > 0);
+        var p = sim.Spawn(sim.BasicDesign, st.Position);
+        sim.PlayerShipId = p.Id;
+        sim.Update(1.0 / 60);
+        var good = st.Market[0].Good;
+        p.AddCargo(good, 5);
+        Assert.Equal(TradeResult.Ok, Economy.Sell(sim, p, st, good, 5));
+        Assert.Equal(5, StationGrowth.Trade(sim, st.Id), 2);
+    }
+}

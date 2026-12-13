@@ -53,6 +53,7 @@ public static class Economy
         sim.Credits -= cost;
         ship.AddCargo(good, amount);
         Reputation.OnTrade(sim, cost);
+        StationGrowth.OnTrade(sim, st, amount);
         return TradeResult.Ok;
     }
 
@@ -73,6 +74,7 @@ public static class Economy
         sim.GoodsSold += amount;
         Career.Add(sim, "trade_income", income);
         Reputation.OnTrade(sim, income);
+        StationGrowth.OnTrade(sim, st, amount);
         ship.AddCargo(good, -amount);
         return TradeResult.Ok;
     }
@@ -105,11 +107,11 @@ public static class Economy
         {
             foreach (var m in st.Market)
             {
-                m.Stock += m.RatePerMinute * dt / 60f;
+                m.Stock += m.RatePerMinute * StationGrowth.RateFactor(st) * dt / 60f;
                 // stok sonsuza gitmesin: hedefin 0..4 katı
                 m.Stock = Math.Clamp(m.Stock, 0, m.Target * 4);
             }
-            foreach (var r in st.Def.Recipes) RunRecipe(st, r, dt);
+            foreach (var r in st.Def.Recipes) RunRecipe(st, r, dt * StationGrowth.RateFactor(st));
         }
     }
 

@@ -24,6 +24,8 @@ public sealed class Station
     public string Id => Def.Id;
     public Vector2 Position { get; }
     public List<MarketEntry> Market { get; }
+    /// <summary>Seviye 1-4 (World.StationGrowth); oyuncunun ticaretiyle büyür.</summary>
+    public int Level { get; set; } = 1;
 
     public MarketEntry? Entry(string good) => Market.FirstOrDefault(m => m.Good == good);
 }
