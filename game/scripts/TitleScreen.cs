@@ -6,13 +6,14 @@ namespace Uzay.Game;
 
 /// <summary>
 /// Ana menü (karar 361/459): arkada son kaydın dünyası ve oyuncunun son gemisi (duraklatılmış), solda logo ve düğmeler.
-/// Logo yer tutucu: elle çizilmiş çizgi roman yazı logosu (karar 450) dış sanatçıdan gelene kadar yazı tipiyle.
+/// Logo: el çizimi görünümlü çizgi roman yazı logosu (karar 450, görev 85; tools/artgen/logo.py).
 /// </summary>
 public partial class TitleScreen : CanvasLayer
 {
     public event Action? ContinueRequested, NewGameRequested, SettingsRequested, QuitRequested;
     private Control _root = null!;
-    private Label _logo = null!, _last = null!;
+    private Control _logo = null!;
+    private Label _last = null!;
 
     public bool IsOpen => _root.Visible;
 
@@ -30,14 +31,21 @@ public partial class TitleScreen : CanvasLayer
         var v = new VBoxContainer { Position = new Vector2(90, 150) };
         v.AddThemeConstantOverride("separation", 12);
         _root.AddChild(v);
-        _logo = new Label { Text = "UZAY" };
-        _logo.AddThemeFontSizeOverride("font_size", 150);
-        _logo.AddThemeColorOverride("font_color", new Color(0.98f, 0.78f, 0.36f));
-        _logo.AddThemeColorOverride("font_outline_color", Paper.Ink);
-        _logo.AddThemeConstantOverride("outline_size", 18);
-        _logo.AddThemeColorOverride("font_shadow_color", new Color(0.85f, 0.35f, 0.23f));
-        _logo.AddThemeConstantOverride("shadow_offset_x", 6);
-        _logo.AddThemeConstantOverride("shadow_offset_y", 6);
+        // el çizimi çizgi roman logosu (görev 85): art/source/logo → assets/sprites/ui/logo_uzay.png; yoksa yazı tipi
+        if (ResourceLoader.Exists("res://assets/sprites/ui/logo_uzay.png"))
+        {
+            var tex = GD.Load<Texture2D>("res://assets/sprites/ui/logo_uzay.png");
+            _logo = new TextureRect { Texture = tex, CustomMinimumSize = new Vector2(600, 210), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspect, PivotOffset = new Vector2(300, 105) };
+        }
+        else
+        {
+            var l = new Label { Text = "UZAY" };
+            l.AddThemeFontSizeOverride("font_size", 150);
+            l.AddThemeColorOverride("font_color", new Color(0.98f, 0.78f, 0.36f));
+            l.AddThemeColorOverride("font_outline_color", Paper.Ink);
+            l.AddThemeConstantOverride("outline_size", 18);
+            _logo = l;
+        }
         v.AddChild(_logo);
         var sub = new Label { Text = TranslationServer.Translate("TITLE_SUBTITLE") + (Session.Demo ? "   ·   " + TranslationServer.Translate("TITLE_DEMO") : ""), Modulate = new Color(1, 1, 1, 0.75f) };
         sub.AddThemeFontSizeOverride("font_size", 18);
