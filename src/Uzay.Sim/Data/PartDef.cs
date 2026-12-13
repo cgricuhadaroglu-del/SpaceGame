@@ -21,6 +21,10 @@ public enum PartCategory
     Bridge,
     /// <summary>Tarayıcı (karar 364): sistem taraması.</summary>
     Scanner,
+    /// <summary>Hangar (görev 142): avcı dronu taşır ve fırlatır.</summary>
+    Hangar,
+    /// <summary>Yardımcı donanım (görev 143): onarım ışını vb.</summary>
+    Utility,
 }
 
 /// <summary>
@@ -81,6 +85,13 @@ public sealed record PartDef
     public float ExplosiveResist { get; init; } = 1f;
 
     public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
+    /// <summary>Onarım ışını: saniyede gövde puanı (görev 143).</summary>
+    public float RepairRate { get; init; }
+    /// <summary>Hangardaki dron sayısı (görev 142).</summary>
+    public int Drones { get; init; }
+    public bool HasTag(string t) => Array.IndexOf(Tags, t) >= 0;
+    /// <summary>Silah boyutu 0 küçük, 1 orta, 2 büyük (görev 137): hücre alanından; "heavy" etiketi büyük yapar.</summary>
+    public int WeaponSize => HasTag("heavy") ? 2 : Width * Height <= 2 ? 0 : Width * Height <= 4 ? 1 : 2;
 
     public string[] Tags { get; init; } = Array.Empty<string>();
 }

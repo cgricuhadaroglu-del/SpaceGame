@@ -537,6 +537,7 @@ public partial class Main : Node2D
         sim.TowerDesign = Design(_data.Economy.DefenseTower);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
+        sim.DroneDesign = Design("drone_fighter"); // hangar dronu (görev 142)
         foreach (var pv in _data.Economy.PirateVariants) sim.PirateVariants.Add(Design(pv));
         sim.AshDesign = Design(_data.Economy.AshShip);
         foreach (var id in _data.Economy.TraderShips)

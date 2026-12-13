@@ -1,0 +1,496 @@
+using System.Numerics;
+using Uzay.Sim.AI;
+using Uzay.Sim.Combat;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+
+namespace Uzay.Sim.World;
+
+/// <summary>
+/// Atış kuralları (görev 137-139, 144). Gemi boyutu sabit değil: hedef sınıfı gövde ızgarasından (docs/gemi-olcegi.md kural 8).
+/// </summary>
+public static class Gunnery
+{
+    /// <summary>Hedef boyutu 0 küçük (S), 1 orta (M), 2 büyük (L ve üstü).</summary>
+    public static int TargetSize(Ship s) => Math.Min(2, s.Design.Hull.SizeClass);
+
+    /// <summary>Büyük silah küçük hedefe zor işler (fark başına -%15), küçük silah büyük zırha az (fark başına -%5).</summary>
+    public static float SizeFactor(int weapon, Ship target)
+    {
+        int d = weapon - TargetSize(target);
+        return d > 0 ? 1f - 0.15f * d : d < 0 ? 1f + 0.05f * d : 1f;
+    }
+
+    /// <summary>Sıyırma olasılığı: hız/40 × (küçük %30, orta %12, büyük %0); büyük silah küçük hedefe +%10.</summary>
+    public static float EvadeChance(Ship s, int weaponSize)
+    {
+        float baseC = TargetSize(s) switch { 0 => 0.3f, 1 => 0.12f, _ => 0f };
+        if (baseC <= 0) return 0;
+        float speed = Math.Clamp(s.Velocity.Length() / 40f, 0f, 1f);
+        return MathF.Min(0.5f, speed * baseC + (weaponSize > TargetSize(s) ? 0.1f * speed : 0f));
+    }
+
+    public static bool Evades(Simulation sim, Ship s, Projectile p) =>
+        !s.Disabled && sim.CombatRng.NextDouble() < EvadeChance(s, p.Size);
+
+    /// <summary>İyon (görev 139): kalkana ek hasar kadar sök, motorları 1,2 sn zayıflat.</summary>
+    public static void IonHit(Ship s, float dmg)
+    {
+        s.Shield = MathF.Max(0, s.Shield - dmg);
+        s.IonTimer = MathF.Max(s.IonTimer, 1.2f);
+    }
+
+    public static readonly string[] SubsystemKeys = { "SUBSYS_ANY", "SUBSYS_WEAPONS", "SUBSYS_ENGINES" };
+
+    /// <summary>Hedefli ateş (görev 144): oyuncunun (ve odak ateşindeki filonun) hedefine isabetlerin yarısı seçilen parçaya gider.</summary>
+    public static int AimedPart(Simulation sim, Ship target, Projectile p, int part, Vector2 pt)
+    {
+        int mode = sim.Mech.Subsystem;
+        if (mode == 0 || sim.PlayerShip is not { } pl) return part;
+        int? tid = pl.Control.TargetId ?? pl.CurrentTargetId;
+        if (tid != target.Id) return part;
+        bool mine = p.OwnerId == pl.Id || (sim.Mech.FocusFire && sim.FindShip(p.OwnerId)?.Ai == AiKind.Wingman);
+        if (!mine || sim.CombatRng.NextDouble() >= 0.5) return part;
+        int best = -1; float bestD = float.MaxValue;
+        var local = FlightModel.Rotate(pt - target.Position, -target.Angle);
+        for (int i = 0; i < target.Design.Parts.Count; i++)
+        {
+            var def = target.Design.Parts[i].Def;
+            bool want = mode == 1 ? def.IsGun : def.Category == PartCategory.Engine;
+            if (!want || !target.IsPartAlive(i)) continue;
+            float d = Vector2.DistanceSquared(target.Design.PartCenterLocal(i), local);
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        return best >= 0 ? best : part;
+    }
+}
+
+/// <summary>Nokta savunma, onarım ışını ve dronlar (görev 140, 142, 143).</summary>
+public static class Systems8
+{
+    public const float DroneRelaunch = 12f;
+    public const float DroneLeash = 90f;
+    public const float DroneIdle = 20f;
+
+    public static void Step(Simulation sim, float dt)
+    {
+        sim.Beams.Clear();
+        var list = sim.ProjectileList;
+        foreach (var s in sim.Ships.ToList())
+        {
+            if (s.IonTimer > 0) s.IonTimer = MathF.Max(0, s.IonTimer - dt);
+            if (s.Destroyed || s.Disabled) continue;
+            var parts = s.Design.Parts;
+            int hangarDrones = 0;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (!s.IsPartAlive(i)) continue;
+                var def = parts[i].Def;
+                if (def.HasTag("pd") && s.PowerOk)
+                {
+                    s.Cooldown[i] = MathF.Max(0, s.Cooldown[i] - dt);
+                    if (s.Cooldown[i] > 0) continue;
+                    // en yakın düşman güdümlü mermi
+                    int hit = -1; float bd = def.Range * def.Range;
+                    for (int k = 0; k < list.Count; k++)
+                    {
+                        var p = list[k];
+                        if (p.Faction == s.Faction || p.Homing <= 0) continue;
+                        float d = Vector2.DistanceSquared(p.Position, s.Position);
+                        if (d < bd) { bd = d; hit = k; }
+                    }
+                    if (hit < 0) continue;
+                    var pos = list[hit].Position;
+                    list.RemoveAt(hit);
+                    s.Cooldown[i] = 1f / MathF.Max(0.1f, def.FireRate * s.CrewFactor);
+                    var muzzle = s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle);
+                    sim.Emit(new CombatEvent(CombatEventKind.Fired, muzzle, s.Id, i, DamageType.Energy, def.Id));
+                    sim.Emit(new CombatEvent(CombatEventKind.Hit, pos, 0, -1, DamageType.Energy, def.Id));
+                    sim.Beams.Add((muzzle, pos, 1));
+                    Career.Add(sim, "pd_kills");
+                }
+                else if (def.RepairRate > 0 && s.PowerOk) Repair(sim, s, i, def, dt);
+                else if (def.Category == PartCategory.Hangar) hangarDrones += Math.Max(1, def.Drones);
+            }
+            if (hangarDrones > 0 && s.Ai != AiKind.Drone) Hangar(sim, s, hangarDrones, dt);
+        }
+        // sahipsiz ya da boşta kalan dronlar hangara döner (kaybolur)
+        foreach (var d in sim.Ships.Where(x => x.Ai == AiKind.Drone).ToList())
+        {
+            var owner = sim.FindShip(d.DroneOwner);
+            if (owner is null || owner.Destroyed) { sim.Remove(d); continue; }
+            if (CombatModel.FindNearestHostile(owner, sim, DroneLeash * 1.5f) is null)
+            {
+                d.DroneTimer += dt;
+                if (d.DroneTimer > DroneIdle && Vector2.Distance(d.Position, owner.Position) < owner.Design.Radius + 8) sim.Remove(d);
+            }
+            else d.DroneTimer = 0;
+        }
+    }
+
+    private static void Repair(Simulation sim, Ship s, int i, PartDef def, float dt)
+    {
+        Ship? best = null; float bestF = 0.98f;
+        foreach (var o in sim.Ships)
+        {
+            if (o == s || o.Destroyed || o.Faction != s.Faction || o.Ai is AiKind.Drone or AiKind.Trader) continue;
+            if (Vector2.Distance(o.Position, s.Position) > def.Range + o.Design.Radius) continue;
+            float f = o.HullHp / MathF.Max(1, o.HullMax);
+            if (f < bestF) { bestF = f; best = o; }
+        }
+        if (best is null) return;
+        best.HullHp = MathF.Min(best.HullMax, best.HullHp + def.RepairRate * dt);
+        sim.Beams.Add((s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle), best.Position, 2));
+        Career.Add(sim, "repair_beam", def.RepairRate * dt);
+    }
+
+    private static void Hangar(Simulation sim, Ship s, int capacity, float dt)
+    {
+        if (sim.DroneDesign is null) return;
+        s.DroneTimer = MathF.Max(0, s.DroneTimer - dt);
+        if (s.DroneTimer > 0) return;
+        if (CombatModel.FindNearestHostile(s, sim, DroneLeash) is null) return;
+        int have = sim.Ships.Count(x => x.Ai == AiKind.Drone && x.DroneOwner == s.Id);
+        if (have >= capacity) return;
+        var d = sim.Spawn(sim.DroneDesign, s.Position + FlightModel.Rotate(new Vector2(-s.Design.Radius - 2, have % 2 == 0 ? 3 : -3), s.Angle), s.Angle, s.Faction, AiKind.Drone);
+        d.DroneOwner = s.Id;
+        d.Style = s.Style;
+        d.Velocity = s.Velocity;
+        s.DroneTimer = DroneRelaunch / Math.Max(1, capacity);
+        Career.Add(sim, "drones_launched");
+    }
+
+    /// <summary>Dron pilotu: sahibinin çevresindeki düşmana saldırır, yoksa yanında süzülür.</summary>
+    public static void DroneThink(Ship d, Simulation sim)
+    {
+        var owner = sim.FindShip(d.DroneOwner);
+        if (owner is null) return;
+        var foe = CombatModel.FindNearestHostile(owner, sim, DroneLeash);
+        if (foe is not null) { FleetAi.Fight(d, foe); return; }
+        ref var c = ref d.Control;
+        c.Fire = false; c.TargetId = null;
+        var spot = owner.Position + FlightModel.Rotate(new Vector2(-owner.Design.Radius - 4, (d.Id % 2 == 0 ? 1 : -1) * (owner.Design.Radius + 3)), owner.Angle);
+        var to = spot - d.Position;
+        c.TargetAngle = MathF.Atan2(to.Y, to.X);
+        c.Thrust = to.Length() > 3 ? Math.Clamp(to.Length() / 15f, 0.2f, 1f) : 0;
+        c.Strafe = 0;
+    }
+}
+
+/// <summary>Rol bazlı hedef (görev 154): büyük silahlı gemi büyük hedefe, küçük silahlı hızlı gemi küçük hedefe yönelir; hasarlıya hafif öncelik.</summary>
+public static class TargetPicker
+{
+    public static int MainWeaponSize(Ship s)
+    {
+        var guns = s.Design.Parts.Where(p => p.Def.IsGun && !p.Def.HasTag("pd")).ToList();
+        if (guns.Count == 0) return 0;
+        return (int)MathF.Round((float)guns.Average(p => p.Def.WeaponSize));
+    }
+
+    public static Ship? Pick(Ship ship, Simulation sim, float range)
+    {
+        Ship? best = null; float bestScore = float.MaxValue;
+        var cand = sim.QueryBuffer; cand.Clear();
+        sim.Grid.Query(ship.Position, range, cand);
+        int ws = MainWeaponSize(ship);
+        foreach (var o in cand)
+        {
+            if (o == ship || o.Destroyed || o.Disabled || o.Faction == ship.Faction) continue;
+            float d = Vector2.Distance(o.Position, ship.Position);
+            if (d > range) continue;
+            float pref = 1f + 0.35f * Math.Abs(ws - Gunnery.TargetSize(o));
+            float hp = o.HullHp / MathF.Max(1, o.HullMax);
+            float score = (d + 10f) * pref * (0.7f + 0.3f * hp);
+            if (score < bestScore) { bestScore = score; best = o; }
+        }
+        return best;
+    }
+}
+
+/// <summary>Adlı korsan kaptan (görev 147): akınları zaman zaman o yönetir; %25 canda kaçar ve güçlenip döner; iki kaçıştan sonra savaşır.</summary>
+public static class Nemesis
+{
+    public static readonly string[] Names = { "Kızıl Vargen", "Demir Sela", "Kör Tamar", "Yarım Ay Ruk", "Kül Dişli Oza", "Sessiz Merk" };
+    public const float Chance = 0.4f;
+    public const int MaxEscapes = 2;
+    public const float Bounty = 1500f;
+
+    public static void OnWarband(Simulation sim, Ship leader)
+    {
+        var n = sim.Mech.Nemesis;
+        if (n is { Dead: true }) return;
+        if (n is null)
+        {
+            var rng = new Random(unchecked(sim.Galaxy.Seed * 61 + 7));
+            sim.Mech.Nemesis = n = new NemesisInfo(Names[rng.Next(Names.Length)], 0, 0, false, false);
+        }
+        bool leads = !n.Met || sim.EventRng.NextDouble() < Chance;
+        if (!leads) return;
+        leader.Nemesis = true;
+        sim.Mech.Nemesis = n with { Met = true };
+        sim.Mech.LastNemesis = $"appear|{n.Name}|{n.Level}";
+    }
+
+    public static float DamageBonus(Simulation sim) => 1.25f + 0.1f * (sim.Mech.Nemesis?.Level ?? 0);
+
+    /// <summary>Simulation'ın yok olma döngüsünden.</summary>
+    public static void OnDestroyed(Simulation sim, Ship s)
+    {
+        if (!s.Nemesis || sim.Mech.Nemesis is not { Dead: false } n) return;
+        sim.Mech.Nemesis = n with { Dead = true };
+        sim.Credits += Bounty * sim.Difficulty.Income;
+        Career.Add(sim, "nemesis_down");
+        sim.Mech.LastNemesis = $"dead|{n.Name}|{Bounty * sim.Difficulty.Income}";
+    }
+
+    public static void Step(Simulation sim)
+    {
+        if (sim.Mech.Nemesis is not { Dead: false } n) return;
+        foreach (var s in sim.Ships.Where(s => s.Nemesis && !s.Destroyed).ToList())
+        {
+            if (n.Escapes < MaxEscapes && s.HullHp < s.HullMax * 0.25f)
+            {
+                sim.Remove(s);
+                sim.Mech.Nemesis = n with { Escapes = n.Escapes + 1, Level = n.Level + 1 };
+                sim.Mech.LastNemesis = $"escape|{n.Name}|{n.Level + 1}";
+                Career.Add(sim, "nemesis_escapes");
+                return;
+            }
+        }
+    }
+}
+
+/// <summary>
+/// Anomaliler (görev 149): sisteme girişte %35 olasılıkla geçici (10 dk) bir anomali belirir. Yanında yavaşça tarama
+/// basılı tutulunca 6 sn'de taranır. Çekim kuyusu gemileri içine çeker (taraması araştırma +6), iyon fırtınası içindeki
+/// kalkanların dolmasını durdurur (taraması 300 ¢), yankı bir söylenti sistemi açar (+4 araştırma).
+/// </summary>
+public static class Anomalies
+{
+    public static readonly string[] Kinds = { "gravity", "ion_storm", "echo" };
+    public const float Chance = 0.35f, Life = 600f, Radius = 60f, ScanTime = 6f, Reach = 25f;
+
+    public static void OnEnter(Simulation sim)
+    {
+        var sys = sim.CurrentSystem;
+        sim.Mech.Anomalies.RemoveAll(a => a.System == sys.Id);
+        var rng = new Random(unchecked(sim.Galaxy.Seed * 113 + sys.Id * 977 + sim.Day * 31));
+        if (rng.NextDouble() >= Chance) return;
+        float ang = (float)(rng.NextDouble() * MathF.Tau), r = 160 + (float)rng.NextDouble() * 220;
+        var pos = sys.StarPosition + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * r;
+        sim.Mech.Anomalies.Add(new Anomaly(sys.Id, pos.X, pos.Y, Kinds[rng.Next(Kinds.Length)], Life, false));
+    }
+
+    public static IEnumerable<Anomaly> Here(Simulation sim) => sim.Mech.Anomalies.Where(a => a.System == sim.CurrentSystem.Id);
+
+    public static Anomaly? Near(Simulation sim, Ship p) =>
+        Here(sim).FirstOrDefault(a => !a.Scanned && Vector2.Distance(new Vector2(a.X, a.Y), p.Position) < Reach + Radius * 0.3f);
+
+    public static void Effects(Simulation sim, float dt)
+    {
+        var list = sim.Mech.Anomalies;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            var a = list[i];
+            float life = a.Life - dt;
+            if (life <= 0) { list.RemoveAt(i); continue; }
+            list[i] = a with { Life = life };
+            if (a.System != sim.CurrentSystem.Id) continue;
+            var c = new Vector2(a.X, a.Y);
+            foreach (var s in sim.Ships)
+            {
+                if (s.Destroyed || s.Ai is AiKind.Nest or AiKind.Tower) continue;
+                var to = c - s.Position;
+                float d = to.Length();
+                if (d > Radius || d < 0.5f) continue;
+                if (a.Kind == "gravity") s.Velocity += to / d * 5f * (1 - d / Radius) * dt;
+                else if (a.Kind == "ion_storm") s.ShieldRegenTimer = MathF.Max(s.ShieldRegenTimer, 0.5f);
+            }
+        }
+    }
+
+    /// <summary>Tarama adımı; anomali taranıyorsa true.</summary>
+    public static bool Step(Simulation sim, float dt)
+    {
+        if (sim.PlayerShip is not { } p || !p.Control.Scan || Near(sim, p) is not { } a) { sim.Mech.AnomalyProgress = 0; return false; }
+        sim.Mech.AnomalyProgress += dt * p.CrewFactor;
+        if (sim.Mech.AnomalyProgress >= ScanTime) Complete(sim, a);
+        return true;
+    }
+
+    public static void Complete(Simulation sim, Anomaly a)
+    {
+        sim.Mech.AnomalyProgress = 0;
+        int i = sim.Mech.Anomalies.IndexOf(a);
+        if (i >= 0) sim.Mech.Anomalies[i] = a with { Scanned = true };
+        string detail = "";
+        switch (a.Kind)
+        {
+            case "gravity": sim.Mech.ResearchBonus += 6; detail = "6"; break;
+            case "ion_storm": sim.Credits += MathF.Round(300 * sim.Difficulty.Income); detail = MathF.Round(300 * sim.Difficulty.Income).ToString(); break;
+            default:
+                sim.Mech.ResearchBonus += 4;
+                var unknown = sim.Galaxy.Systems.Where(s => !s.Known).ToList();
+                if (unknown.Count > 0)
+                {
+                    var t = unknown[new Random(unchecked(sim.Galaxy.Seed + a.System * 7 + sim.Day)).Next(unknown.Count)];
+                    t.Known = true;
+                    if (!sim.Mech.Rumors.Contains(t.Id)) sim.Mech.Rumors.Add(t.Id);
+                    detail = t.Name;
+                }
+                break;
+        }
+        Career.Add(sim, "anomalies");
+        Codex.Unlock(sim, "site:anomaly");
+        sim.Mech.LastAnomaly = $"{a.Kind}|{detail}";
+    }
+}
+
+/// <summary>Keşif primi ve keşif yüzdesi (görev 150): ilk kez girilen her sistem 50 + 40 × tehlike ¢.</summary>
+public static class Discovery
+{
+    public static float Bonus(StarSystem s) => 50f + 40f * s.Danger;
+
+    public static float Percent(Simulation sim) => 100f * sim.Galaxy.Systems.Count(s => s.Visited) / Math.Max(1, sim.Galaxy.Systems.Count);
+
+    public static void OnEnter(Simulation sim)
+    {
+        var sys = sim.CurrentSystem;
+        if (sim.Mech.Discovered.Contains(sys.Id)) return;
+        bool first = sim.Mech.Discovered.Count == 0;
+        sim.Mech.Discovered.Add(sys.Id);
+        if (first) return; // başlangıç sistemi
+        float pay = MathF.Round(Bonus(sys) * sim.Difficulty.Income);
+        sim.Credits += pay;
+        Career.Add(sim, "discoveries");
+        sim.Mech.LastDiscovery = $"{sys.Name}|{pay}|{Percent(sim):0}";
+    }
+}
+
+/// <summary>
+/// Maden karakolu (görev 152): taranmış, zenginliği 1+ olan gezegenin yanında kurulur (900 + 300 × zenginlik ¢).
+/// Her gün 30 + 50 × zenginlik ¢ getirir. Tehlikeli sistemde günlük %8 × tehlike olasılıkla baskın: 2 gün gelir yok.
+/// </summary>
+public static class Outposts
+{
+    public static float Cost(int rich) => 900f + 300f * rich;
+    public static float Income(int rich) => 30f + 50f * rich;
+    public const float RaidPerDanger = 0.08f;
+    public const int RaidDays = 2;
+
+    /// <summary>Yanındaki karakol kurulabilir gezegen (sıra), yoksa -1.</summary>
+    public static int Buildable(Simulation sim, Ship p)
+    {
+        var sys = sim.CurrentSystem;
+        for (int i = 0; i < sys.Planets.Count; i++)
+        {
+            if (!Surveys.Done(sim, sys.Id, i) || Has(sim, sys.Id, i)) continue;
+            if (Vector2.Distance(Surveys.PlanetPos(sys, sys.Planets[i]), p.Position) > sys.Planets[i].Size + Surveys.Reach) continue;
+            if (Surveys.Deposit(sim, sys.Id, i).richness >= 1) return i;
+        }
+        return -1;
+    }
+
+    public static bool Has(Simulation sim, int sys, int idx) => sim.Mech.Outposts.Any(o => o.System == sys && o.Planet == idx);
+
+    public static TradeResult Build(Simulation sim, Ship p)
+    {
+        int idx = Buildable(sim, p);
+        if (idx < 0) return TradeResult.NotDocked;
+        var dep = Surveys.Deposit(sim, sim.CurrentSystem.Id, idx);
+        float cost = Cost(dep.richness);
+        if (sim.Credits < cost) return TradeResult.NotEnoughCredits;
+        sim.Credits -= cost;
+        sim.Mech.Outposts.Add(new Outpost(sim.CurrentSystem.Id, idx, dep.good, dep.richness, -1));
+        Career.Add(sim, "outposts");
+        return TradeResult.Ok;
+    }
+
+    public static float Daily(Simulation sim) => sim.Mech.Outposts.Where(o => o.DamagedUntil < sim.Day).Sum(o => Income(o.Richness));
+
+    public static void OnNewDay(Simulation sim)
+    {
+        float pay = MathF.Round(Daily(sim) * sim.Difficulty.Income);
+        if (pay > 0) { sim.Credits += pay; Career.Add(sim, "outpost_income", pay); }
+        var list = sim.Mech.Outposts;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var o = list[i];
+            int danger = sim.Galaxy[o.System].Danger;
+            if (danger < 1 || o.DamagedUntil >= sim.Day) continue;
+            double roll = new Random(unchecked(sim.Galaxy.Seed * 29 + o.System * 131 + o.Planet * 17 + sim.Day * 7)).NextDouble();
+            if (roll >= RaidPerDanger * danger) continue;
+            list[i] = o with { DamagedUntil = sim.Day + RaidDays };
+            sim.Mech.LastOutpost = $"raid|{sim.Galaxy[o.System].Name}";
+        }
+    }
+}
+
+/// <summary>Savaş gücü (görev 153): taraf gücü ≈ √(toplam can × toplam ateş gücü). Oran 0-1 (bizim payımız).</summary>
+public static class BattlePower
+{
+    public static float Of(IEnumerable<Ship> ships)
+    {
+        float hp = 0, dps = 0;
+        foreach (var s in ships) { hp += s.HullHp + s.Shield; dps += TaskGroups.Dps(s.Design) * s.DamageBonus; }
+        return MathF.Sqrt(MathF.Max(0, hp * dps));
+    }
+
+    public static float Share(Simulation sim, float range = 200f)
+    {
+        if (sim.PlayerShip is not { } p) return 0.5f;
+        var near = sim.Ships.Where(s => !s.Destroyed && !s.Disabled && !s.Routed && Vector2.Distance(s.Position, p.Position) < range && s.Ai != AiKind.Trader).ToList();
+        float us = Of(near.Where(s => s.Faction == 0)), them = Of(near.Where(s => s.Faction != 0 && s.Ai != AiKind.Tower));
+        return us + them <= 0 ? 0.5f : us / (us + them);
+    }
+}
+
+/// <summary>Enkaz toplama emri (görev 148): filo gemisi sistemdeki enkazlara gider, kargoyu alır, dolunca satar.</summary>
+public static class SalvageOrder
+{
+    public const float Pickup = 6f;
+
+    public static Wreck? Next(Simulation sim, Ship s) =>
+        sim.CurrentSystem.Wrecks.Where(w => w.Total > 0.01f).OrderBy(w => Vector2.DistanceSquared(w.Position, s.Position)).FirstOrDefault();
+
+    /// <summary>Toplar; dönen: hedef enkaz (yoksa null, gemi satışa gider ya da bekler).</summary>
+    public static Wreck? Collect(Simulation sim, Ship s)
+    {
+        var w = Next(sim, s);
+        if (w is null) return null;
+        if (Vector2.Distance(w.Position, s.Position) > Pickup + s.Design.Radius) return w;
+        foreach (var g in w.Cargo.Keys.ToList())
+        {
+            float n = MathF.Min(w.Cargo[g], s.CargoFree);
+            if (n <= 0.001f) break;
+            s.AddCargo(g, n);
+            w.Cargo[g] -= n;
+            if (w.Cargo[g] <= 0.001f) w.Cargo.Remove(g);
+            Career.Add(sim, "fleet_salvage", n);
+        }
+        return w;
+    }
+}
+
+/// <summary>8. tur adımları ve etkileri.</summary>
+public static class Round8
+{
+    public static void Step(Simulation sim, float dt)
+    {
+        Systems8.Step(sim, dt);
+        Nemesis.Step(sim);
+        Anomalies.Effects(sim, dt);
+        if (sim.Mech.LastSystem != sim.CurrentSystem.Id)
+        {
+            sim.Mech.LastSystem = sim.CurrentSystem.Id;
+            Discovery.OnEnter(sim);
+            Anomalies.OnEnter(sim);
+        }
+        if (sim.Mech.OutpostDay != sim.Day)
+        {
+            if (sim.Mech.OutpostDay >= 0) Outposts.OnNewDay(sim);
+            sim.Mech.OutpostDay = sim.Day;
+        }
+    }
+}

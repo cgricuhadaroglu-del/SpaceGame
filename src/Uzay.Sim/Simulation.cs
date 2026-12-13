@@ -184,6 +184,12 @@ public sealed class Simulation
     public World.EventRecord? NewEvent { get; set; }
     public bool EventsEnabled { get; set; } = true;
     internal Random EventRng = new(99);
+    /// <summary>Atış zarları (görev 138, 144): belirlenimci.</summary>
+    internal Random CombatRng = new(4711);
+    /// <summary>Hangar dronu tasarımı (görev 142).</summary>
+    public ShipDesign? DroneDesign { get; set; }
+    /// <summary>Bu adımdaki ışınlar (nokta savunma 1, onarım 2): yalnız çizim.</summary>
+    public List<(Vector2 From, Vector2 To, int Kind)> Beams { get; } = new();
     /// <summary>Kabul edilmiş teslimat sözleşmeleri.</summary>
     public List<Contract> Contracts { get; } = new();
     /// <summary>İstasyon teklifleri ("sistem/istasyon" → liste). Kaydedilmez: yüklemede yeniden üretilir.</summary>
@@ -556,6 +562,7 @@ public sealed class Simulation
             else if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) NestThink(s);
             else if (s.Ai == AiKind.Wingman) FleetAi.Think(s, this);
             else if (s.Ai == AiKind.Patrol) FleetAi.PatrolThink(s, this);
+            else if (s.Ai == AiKind.Drone) World.Systems8.DroneThink(s, this);
         foreach (var s in _ships) FlightModel.Step(s, Flight, dt);
         foreach (var s in _ships)
             if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) { s.Velocity = Vector2.Zero; s.AngularVelocity = 0; } // yuva ve kule sabit
@@ -580,6 +587,8 @@ public sealed class Simulation
         {
             if (!s.Destroyed) continue;
             World.Veterans.OnDestroyed(this, s);
+            World.Nemesis.OnDestroyed(this, s);
+            if (s.Ai == AiKind.Drone) continue; // dron enkaz ve ödül bırakmaz
             if (s.Id != PlayerShipId && s.Ai != AiKind.Nest && s.Ai != AiKind.Tower && s.Ai != AiKind.Patrol && s.Faction != World.Story.AshFaction) World.Salvage.Drop(this, s, false, _lootRng);
             if (s.Id == PlayerShipId)
             {
@@ -646,6 +655,7 @@ public sealed class Simulation
         World.Route.Step(this);
         World.Round6.Step(this, dt);
         World.Round7.Step(this, dt);
+        World.Round8.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);

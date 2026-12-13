@@ -1,0 +1,23 @@
+{
+  "id": "torpedo_launcher",
+  "category": "weapon",
+  "width": 3,
+  "height": 1,
+  "mass": 4,
+  "hp": 24,
+  "powerDraw": 1,
+  "tags": [
+    "explosive",
+    "missile",
+    "heavy",
+    "torpedo"
+  ],
+  "damage": 95,
+  "fireRate": 0.18,
+  "projectileSpeed": 15,
+  "range": 95,
+  "damageType": "explosive",
+  "homing": 1.1,
+  "magazine": 6,
+  "price": 1500
+}

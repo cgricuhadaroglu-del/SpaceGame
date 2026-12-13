@@ -71,6 +71,7 @@ public class LoreTests
     {
         var sim = World();
         var sys = sim.Galaxy.Systems.First(s => s.Ruin is not null);
+        sim.Mech.Discovered.Add(sim.CurrentSystem.Id); sim.Mech.Discovered.Add(sys.Id); // keşif primi karışmasın (görev 150)
         float cr = sim.Credits;
         Hold(sim, sys, sys.Ruin!.Value + new Vector2(4, 0), Lore.ReadTime + 0.5f);
         Assert.Equal(cr + Lore.RuinCredits, sim.Credits, 1);

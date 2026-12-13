@@ -21,8 +21,11 @@ public static class Scouting
         sim.CurrentSystem.Gates.FirstOrDefault(g => !sim.Galaxy[g.ToSystem].Visited && !sim.Mech.Scouts.Any(s => s.ToSystem == g.ToSystem))
         ?? null;
 
-    public static bool Send(Simulation sim, Ship ship)
+    public const int AutoHops = 5;
+
+    public static bool Send(Simulation sim, Ship ship, bool auto = false)
     {
+        ship.ScoutAuto = auto;
         if (ship.Ai != AiKind.Wingman || !CanScout(sim, ship) || SuggestGate(sim) is not { } gate) return false;
         ship.Order = FleetOrder.Scout;
         ship.ScoutGate = gate.Id;
@@ -38,7 +41,7 @@ public static class Scouting
     {
         var to = sim.Galaxy[gate.ToSystem];
         float time = (BaseTime + PerDanger * to.Danger) * Research.ScoutTime(sim);
-        sim.Mech.Scouts.Add(new ScoutTrip(ship.Design.Blueprint.Id, ship.HullHp, ship.FleetSlot, sim.CurrentSystem.Id, to.Id, time, ship.Style));
+        sim.Mech.Scouts.Add(new ScoutTrip(ship.Design.Blueprint.Id, ship.HullHp, ship.FleetSlot, sim.CurrentSystem.Id, to.Id, time, ship.Style, ship.ScoutAuto, 0));
         sim.Remove(ship);
     }
 
@@ -70,6 +73,18 @@ public static class Scouting
                 sim.Mech.LostMarkers.Add(new LostMarker(sys.Id, 0, 0, sim.Day, t.Design));
                 Career.Add(sim, "fleet_lost");
                 continue;
+            }
+            // otomatik keşif (görev 151): gezilmemiş komşu varsa dönmeden devam eder
+            if (t.Auto && t.Hops + 1 < AutoHops)
+            {
+                var next = sim.Galaxy.Neighbors(sys.Id).Select(n => sim.Galaxy[n])
+                    .FirstOrDefault(n => !n.Visited && !sim.Mech.Scouts.Any(x => x.ToSystem == n.Id));
+                if (next is not null)
+                {
+                    float time = (BaseTime + PerDanger * next.Danger) * Research.ScoutTime(sim);
+                    sim.Mech.Scouts.Add(t with { FromSystem = sys.Id, ToSystem = next.Id, Timer = time, Hops = t.Hops + 1 });
+                    continue;
+                }
             }
             var design = sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == t.Design)
                 ?? (sim.PirateDesign?.Blueprint.Id == t.Design ? sim.PirateDesign : null)

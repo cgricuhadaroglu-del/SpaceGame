@@ -203,6 +203,19 @@ public sealed class Ship
     /// <summary>Morali kırıldı, kaçıyor (görev 133).</summary>
     public bool Routed { get; set; }
 
+    // ---- 8. tur (görev 137-154)
+    /// <summary>İyon vuruşu: motorlar bu süre zayıf (görev 139).</summary>
+    public float IonTimer { get; set; }
+    /// <summary>Dron ise sahibi (görev 142).</summary>
+    public int DroneOwner { get; set; }
+    public float DroneTimer { get; set; }
+    /// <summary>Kaçan korsan dostlarına katılıp toparlandı (görev 145): artık kaçmaz.</summary>
+    public bool Regrouped { get; set; }
+    /// <summary>Adlı korsan kaptan (görev 147).</summary>
+    public bool Nemesis { get; set; }
+    /// <summary>Otomatik keşif (görev 151): dönmeden zincirle gezer.</summary>
+    public bool ScoutAuto { get; set; }
+
     /// <summary>Tüm parçaları ve gövdeyi tam cana döndürür (istasyon onarımı).</summary>
     public void RepairAll()
     {

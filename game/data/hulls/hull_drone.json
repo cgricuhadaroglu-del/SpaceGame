@@ -1,0 +1,16 @@
+{
+  "id": "hull_drone",
+  "mass": 2,
+  "hp": 22,
+  "massLimit": 16,
+  "maneuverThrust": 90,
+  "torque": 260,
+  "layout": [
+    "####",
+    "####",
+    "#..."
+  ],
+  "cargo": 0,
+  "price": 0,
+  "npcOnly": true
+}

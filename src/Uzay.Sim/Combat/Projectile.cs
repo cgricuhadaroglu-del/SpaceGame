@@ -20,6 +20,11 @@ public sealed class Projectile
     /// <summary>Güdümlü: hedef gemi ve dönüş hızı (radyan/sn).</summary>
     public int? HomingTargetId { get; init; }
     public float Homing { get; init; }
+    /// <summary>Silah boyutu (görev 137) ve iyon (görev 139).</summary>
+    public int Size { get; init; }
+    public bool Ion { get; init; }
+    /// <summary>Kaçırdığı (sıyırıp geçtiği) gemi (görev 138).</summary>
+    public int Ignore { get; set; }
 
     public Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PrevPosition, Position, alpha);
 }

@@ -1,0 +1,20 @@
+{
+  "id": "point_defense",
+  "category": "turret",
+  "width": 1,
+  "height": 1,
+  "mass": 1,
+  "hp": 12,
+  "powerDraw": 2,
+  "tags": [
+    "pd",
+    "energy"
+  ],
+  "damage": 0,
+  "fireRate": 2.5,
+  "projectileSpeed": 0,
+  "range": 28,
+  "damageType": "energy",
+  "turnRate": 8.0,
+  "price": 600
+}

@@ -13,7 +13,7 @@ public static class FlightModel
         // --- Doğrusal hareket ---
         float thrust = Math.Clamp(c.Thrust, -1f, 1f);
         float strafe = Math.Clamp(c.Strafe, -1f, 1f);
-        float tb = ship.ThrustBonus;
+        float tb = ship.ThrustBonus * (ship.IonTimer > 0 ? 0.35f : 1f); // iyon (görev 139)
         float fwdAccel = (thrust >= 0 ? thrust * perf.ForwardAccel : thrust * perf.ManeuverAccel) * tb;
         var local = new Vector2(fwdAccel, strafe * perf.ManeuverAccel * tb);
         var accel = Rotate(local, ship.Angle);

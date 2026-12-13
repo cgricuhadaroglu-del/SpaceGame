@@ -411,7 +411,7 @@ public static class Morale
         {
             bool leader = sim.FindShip(b.LeaderId) is { Destroyed: false, Disabled: false };
             foreach (var s in sim.Ships)
-                if (s.Band == b.Id && !s.Destroyed) s.DamageBonus = s.Leader ? 1.25f : leader && !b.Broken ? 1.1f : 1f;
+                if (s.Band == b.Id && !s.Destroyed) s.DamageBonus = s.Nemesis ? Nemesis.DamageBonus(sim) : s.Leader ? 1.25f : leader && !b.Broken ? 1.1f : 1f;
         }
     }
 

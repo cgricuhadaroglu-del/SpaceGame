@@ -6,7 +6,7 @@ namespace Uzay.Sim.World;
 public sealed record LostMarker(int System, float X, float Y, int Day, string NameKey);
 
 /// <summary>Filodan komşu sisteme gönderilen keşif gemisi (görev 104).</summary>
-public sealed record ScoutTrip(string Design, float HullHp, int Slot, int FromSystem, int ToSystem, float Timer, string Style);
+public sealed record ScoutTrip(string Design, float HullHp, int Slot, int FromSystem, int ToSystem, float Timer, string Style, bool Auto = false, int Hops = 0);
 
 /// <summary>Sistemde aktif taramayla bulunan gizli sinyal (görev 107-108).</summary>
 public sealed record Signal(int System, int Index, string Kind, float X, float Y, bool Found, bool Done);
@@ -19,6 +19,15 @@ public sealed record TaskGroup(int Id, int System, string Mission, float Travel,
 
 /// <summary>Uzak savaş uyarısı (görev 121-122).</summary>
 public sealed record RemoteAlert(int GroupId, int System, int Enemies, float Timer);
+
+/// <summary>Adlı korsan kaptan (görev 147).</summary>
+public sealed record NemesisInfo(string Name, int Level, int Escapes, bool Met, bool Dead);
+
+/// <summary>Geçici anomali (görev 149).</summary>
+public sealed record Anomaly(int System, float X, float Y, string Kind, float Life, bool Scanned);
+
+/// <summary>Maden karakolu (görev 152).</summary>
+public sealed record Outpost(int System, int Planet, string Good, int Richness, int DamagedUntil);
 
 /// <summary>Korsan akın filosu (görev 132-133).</summary>
 public sealed record BandInfo(int Id, int Size, int LeaderId, bool Broken);
@@ -72,6 +81,20 @@ public sealed class MechState
     public List<string> Surveyed { get; set; } = new();
     /// <summary>Satılmamış gezegen verileri: her biri yatak zenginliği 0-3 (görev 128).</summary>
     public List<int> PlanetData { get; set; } = new();
+    // ---- 8. tur (görev 137-154)
+    /// <summary>Hedefli ateş: 0 herhangi, 1 silahlar, 2 motorlar (görev 144).</summary>
+    public int Subsystem { get; set; }
+    public NemesisInfo? Nemesis { get; set; }
+    public List<Anomaly> Anomalies { get; set; } = new();
+    public List<int> Discovered { get; set; } = new();
+    public List<Outpost> Outposts { get; set; } = new();
+    public int OutpostDay { get; set; } = -1;
+    [JsonIgnore] public int LastSystem { get; set; } = -1;
+    [JsonIgnore] public float AnomalyProgress { get; set; }
+    [JsonIgnore] public string? LastNemesis { get; set; }
+    [JsonIgnore] public string? LastAnomaly { get; set; }
+    [JsonIgnore] public string? LastDiscovery { get; set; }
+    [JsonIgnore] public string? LastOutpost { get; set; }
     [JsonIgnore] public float SurveyProgress { get; set; }
     [JsonIgnore] public string? LastSurvey { get; set; }
     [JsonIgnore] public string? LastRemote { get; set; }

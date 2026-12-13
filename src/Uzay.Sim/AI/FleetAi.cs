@@ -6,7 +6,7 @@ using Uzay.Sim.World;
 namespace Uzay.Sim.AI;
 
 /// <summary>Filo görevi (karar 323: kaz, eşlik, saldır; 6. tur: istasyonu koru, ticaret rotası, keşif).</summary>
-public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout, Move, GateRetreat }
+public enum FleetOrder { Escort, Mine, Attack, Guard, Trade, Scout, Move, GateRetreat, Salvage }
 
 /// <summary>Risk politikası: temkinli yalnız yakına gelen düşmana karşılık verir, cesur arar.</summary>
 public enum FleetRisk { Cautious, Bold }
@@ -83,12 +83,13 @@ public static class FleetAi
             return;
         }
         if (ship.Order == FleetOrder.Trade) { TradeStep(ship, sim); return; }
+        if (ship.Order == FleetOrder.Salvage) { SalvageStep(ship, sim); return; }
         if (ship.Order == FleetOrder.Guard) { GuardStep(ship, sim); return; }
 
         float engage = ship.Risk == FleetRisk.Bold ? BoldRange : CautiousRange;
         if (ship.Order == FleetOrder.Attack) engage = AttackRange;
         bool armed = ship.MaxWeaponRange > 0;
-        var threat = armed ? CombatModel.FindNearestHostile(ship, sim, engage) : null;
+        var threat = armed ? TargetPicker.Pick(ship, sim, engage) : null; // rol bazlı (görev 154)
         // eskort: oyuncuya yaklaşan düşmana da karşılık verir
         if (armed && threat is null && ship.Order == FleetOrder.Escort && player is not null)
             threat = CombatModel.FindNearestHostile(player, sim, engage);
@@ -283,6 +284,27 @@ public static class FleetAi
         Stop(ship);
         c.TargetAngle = MathF.Atan2(to.Y, to.X);
         c.Mine = true;
+    }
+
+    /// <summary>Enkaz toplama (görev 148): tehlikede istasyona kaçar; dolunca ya da enkaz bitince malı satar.</summary>
+    private static void SalvageStep(Ship ship, Simulation sim)
+    {
+        var danger = CombatModel.FindNearestHostile(ship, sim, CautiousRange);
+        if (danger is not null)
+        {
+            if (ship.MaxWeaponRange > 0 && ship.Risk == FleetRisk.Bold) { Fight(ship, danger); return; }
+            var st = sim.NearestStation(ship.Position);
+            if (st is not null) Arrive(ship, st.Position, 0, fast: true);
+            return;
+        }
+        if (ship.FleetState != FleetState.ToStation && ship.CargoFree >= 0.5f)
+        {
+            var w = SalvageOrder.Collect(sim, ship);
+            if (w is not null) { Arrive(ship, w.Position, 0); return; }
+        }
+        if (ship.CargoUsed < 0.01f) { ship.FleetState = FleetState.Working; Stop(ship); return; }
+        ship.FleetState = FleetState.ToStation;
+        MineStep(ship, sim); // satış yolu madenciyle aynı
     }
 
     /// <summary>Korsan pilotuyla aynı savaş davranışı: tercih edilen mesafede dön, hizalanınca ateş.</summary>

@@ -1,0 +1,21 @@
+{
+  "id": "turret_heavy",
+  "category": "turret",
+  "width": 3,
+  "height": 3,
+  "mass": 7,
+  "hp": 60,
+  "powerDraw": 4,
+  "tags": [
+    "kinetic",
+    "heavy"
+  ],
+  "damage": 28,
+  "fireRate": 0.9,
+  "projectileSpeed": 38,
+  "range": 48,
+  "damageType": "kinetic",
+  "magazine": 60,
+  "turnRate": 1.4,
+  "price": 1400
+}

@@ -1,0 +1,27 @@
+{
+  "id": "drone_fighter",
+  "nameKey": "SHIP_DRONE",
+  "hull": "hull_drone",
+  "parts": [
+    {
+      "part": "reactor_small",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 2.5
+    },
+    {
+      "part": "bridge",
+      "x": 3,
+      "y": 0.5
+    },
+    {
+      "part": "laser",
+      "x": 3,
+      "y": 1.5
+    }
+  ]
+}

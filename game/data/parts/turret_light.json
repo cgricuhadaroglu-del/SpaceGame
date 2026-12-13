@@ -1,0 +1,21 @@
+{
+  "id": "turret_light",
+  "category": "turret",
+  "width": 1,
+  "height": 1,
+  "mass": 1.2,
+  "hp": 14,
+  "powerDraw": 1,
+  "tags": [
+    "kinetic",
+    "light"
+  ],
+  "damage": 5,
+  "fireRate": 3,
+  "projectileSpeed": 48,
+  "range": 32,
+  "damageType": "kinetic",
+  "magazine": 150,
+  "turnRate": 5.0,
+  "price": 320
+}

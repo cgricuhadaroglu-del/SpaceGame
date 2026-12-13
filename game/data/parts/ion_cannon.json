@@ -1,0 +1,19 @@
+{
+  "id": "ion_cannon",
+  "category": "weapon",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 18,
+  "powerDraw": 3,
+  "tags": [
+    "ion",
+    "energy"
+  ],
+  "damage": 7,
+  "fireRate": 1.6,
+  "projectileSpeed": 42,
+  "range": 38,
+  "damageType": "energy",
+  "price": 700
+}

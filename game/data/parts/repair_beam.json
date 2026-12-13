@@ -1,0 +1,15 @@
+{
+  "id": "repair_beam",
+  "category": "utility",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 16,
+  "powerDraw": 3,
+  "tags": [
+    "repair"
+  ],
+  "range": 35,
+  "repairRate": 4,
+  "price": 900
+}

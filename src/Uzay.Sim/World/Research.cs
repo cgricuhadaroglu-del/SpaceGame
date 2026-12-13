@@ -20,10 +20,10 @@ public static class Research
         new("t_tactics", 1, 15, Array.Empty<string>()),
         new("t_scout_drive", 1, 12, Array.Empty<string>()),
         new("t_flak", 2, 25, new[] { "flak_cannon" }),
-        new("t_missiles", 2, 25, new[] { "missile_rack" }),
+        new("t_missiles", 2, 25, new[] { "missile_rack", "torpedo_launcher" }),
         new("t_reactive", 2, 25, new[] { "armor_reactive" }),
         new("t_shields", 2, 30, Array.Empty<string>()),
-        new("t_command", 2, 30, Array.Empty<string>()),
+        new("t_command", 2, 30, new[] { "hangar" }),
     };
 
     public const int Era2Needs = 3;

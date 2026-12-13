@@ -22,6 +22,9 @@ public static class Warbands
 
     public static int Size(StarSystem sys) => Math.Min(10, 4 + 2 * sys.Danger);
 
+    /// <summary>Akın gücü filoya göre (görev 146): her 2 filo gemisine +1 korsan, en çok 14.</summary>
+    public static int Size(Simulation sim, StarSystem sys) => Math.Min(14, Size(sys) + Fleet.Count(sim) / 2);
+
     public static void Step(Simulation sim, float dt)
     {
         foreach (var s in sim.Ships.Where(s => s.Ai == AiKind.Patrol && !s.Destroyed).ToList())
@@ -46,7 +49,7 @@ public static class Warbands
     public static int Launch(Simulation sim, int? count = null)
     {
         if (sim.PlayerShip is not { } p) return 0;
-        int n = count ?? Size(sim.CurrentSystem);
+        int n = count ?? Size(sim, sim.CurrentSystem);
         float ang = (float)(sim.EventRng.NextDouble() * MathF.Tau);
         var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 110f;
         int made = 0, band = ++sim.Mech.BandSerial, leader = 0;
@@ -58,7 +61,7 @@ public static class Warbands
                 made++;
                 s.Band = band;
                 // akın lideri (görev 132): ilk gemi
-                if (leader == 0) { s.Leader = true; leader = s.Id; }
+                if (leader == 0) { s.Leader = true; leader = s.Id; Nemesis.OnWarband(sim, s); }
             }
         }
         if (made > 0) sim.Mech.Bands.Add(new BandInfo(band, made, leader, false));

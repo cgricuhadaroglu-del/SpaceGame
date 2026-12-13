@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.AI;
 
-public enum AiKind { None, Pirate, Trader, Nest, Wingman, Tower, Patrol }
+public enum AiKind { None, Pirate, Trader, Nest, Wingman, Tower, Patrol, Drone }
 
 /// <summary>Korsan rolü (karar 337: rol tabanlı akıllı YZ, türe özgü taktik yok). Tasarımdan türetilir.</summary>
 public enum PirateRole { Flanker, Brawler, Sniper }
@@ -43,7 +43,10 @@ public static class PirateAi
 
     public static void Think(Ship ship, Simulation sim)
     {
-        var target = FocusTarget(ship, sim) ?? CombatModel.FindNearestHostile(ship, sim, 120f);
+        // akın lideri hedef gösterir (görev 145): akın aynı hedefe yüklenir
+        Ship? lead = ship.Band != 0 && !ship.Leader ? sim.Ships.FirstOrDefault(s => s.Band == ship.Band && s.Leader && !s.Destroyed && !s.Disabled) : null;
+        var leadTarget = lead?.Control.TargetId is int lt && sim.FindShip(lt) is { Destroyed: false, Disabled: false } ltg && Vector2.Distance(ltg.Position, ship.Position) < 160f ? ltg : null;
+        var target = leadTarget ?? FocusTarget(ship, sim) ?? CombatModel.FindNearestHostile(ship, sim, 120f);
         // toz bulutsusu: içindeki gemi yarı menzilden fark edilir (görev 46)
         if (target is not null && Vector2.Distance(target.Position, ship.Position) > 120f * World.Nebulae.DetectFactor(sim, target)) target = null;
         ref var c = ref ship.Control;
@@ -62,11 +65,28 @@ public static class PirateAi
         float aim = CombatModel.LeadAngle(ship.Position, ship.Velocity, target, ship.MainProjectileSpeed);
 
         float fleeAt = role switch { PirateRole.Brawler => 0.1f, PirateRole.Sniper => 0.3f, _ => 0.2f };
-        if (ship.HullHp < ship.HullMax * fleeAt)
+        if (ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped)
         {
-            c.TargetAngle = MathF.Atan2(-toTarget.Y, -toTarget.X);
-            c.Thrust = 1; c.Strafe = 0; c.Fire = false;
-            return;
+            // yeniden toplanma (görev 145): kaçmayan en yakın dosta git; yanına varınca savaşa döner
+            var mate = sim.Ships.Where(o => o != ship && o.Faction == ship.Faction && o.Ai == AiKind.Pirate && !o.Destroyed && !o.Disabled && o.HullHp >= o.HullMax * 0.4f)
+                .OrderBy(o => Vector2.DistanceSquared(o.Position, ship.Position)).FirstOrDefault();
+            if (mate is not null && Vector2.Distance(mate.Position, ship.Position) < 300f)
+            {
+                var toMate = mate.Position - ship.Position;
+                if (toMate.Length() < 20f + mate.Design.Radius) { ship.Regrouped = true; }
+                else
+                {
+                    c.TargetAngle = MathF.Atan2(toMate.Y, toMate.X);
+                    c.Thrust = 1; c.Strafe = 0; c.Fire = false;
+                    return;
+                }
+            }
+            else
+            {
+                c.TargetAngle = MathF.Atan2(-toTarget.Y, -toTarget.X);
+                c.Thrust = 1; c.Strafe = 0; c.Fire = false;
+                return;
+            }
         }
 
         c.TargetAngle = aim;

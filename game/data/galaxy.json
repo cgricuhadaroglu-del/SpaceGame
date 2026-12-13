@@ -238,7 +238,9 @@
         "reactor_small",
         "engine_medium",
         "flak_cannon",
-        "armor_reactive"
+        "armor_reactive",
+        "turret_heavy",
+        "hangar"
       ],
       "recipes": [
         {
@@ -296,7 +298,8 @@
       "sellsParts": [
         "bridge",
         "cargo_bay",
-        "reactor_small"
+        "reactor_small",
+        "repair_beam"
       ],
       "recipes": [
         {
@@ -397,7 +400,10 @@
         "engine_medium",
         "cargo_bay",
         "bridge",
-        "scanner"
+        "scanner",
+        "turret_light",
+        "ion_cannon",
+        "repair_beam"
       ],
       "recipes": [],
       "extraMarket": [
@@ -466,7 +472,10 @@
         "armor_plate",
         "turret",
         "flak_cannon",
-        "scanner"
+        "scanner",
+        "turret_light",
+        "turret_heavy",
+        "repair_beam"
       ],
       "extraMarket": [
         {
@@ -603,7 +612,13 @@
         "reactor_small",
         "bridge",
         "missile_rack",
-        "armor_reactive"
+        "armor_reactive",
+        "turret_light",
+        "torpedo_launcher",
+        "point_defense",
+        "ion_cannon",
+        "repair_beam",
+        "hangar"
       ],
       "recipes": [
         {
@@ -681,7 +696,11 @@
         "armor_reactive",
         "shield_generator",
         "missile_rack",
-        "void_lance"
+        "void_lance",
+        "torpedo_launcher",
+        "point_defense",
+        "ion_cannon",
+        "hangar"
       ]
     }
   ],

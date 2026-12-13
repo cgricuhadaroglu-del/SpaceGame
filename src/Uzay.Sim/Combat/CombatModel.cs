@@ -34,7 +34,7 @@ public static class CombatModel
         for (int i = 0; i < parts.Count; i++)
         {
             var def = parts[i].Def;
-            if (!def.IsGun || !ship.IsPartAlive(i)) continue;
+            if (!def.IsGun || !ship.IsPartAlive(i) || def.HasTag("pd")) continue; // nokta savunma ayrı (görev 140)
 
             ship.Cooldown[i] = MathF.Max(0, ship.Cooldown[i] - dt);
             float mountAngle = ship.Angle + Deg(parts[i].Rot);
@@ -99,6 +99,8 @@ public static class CombatModel
                     Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
                     HomingTargetId = def.Homing > 0 ? target?.Id : null,
                     Homing = def.Homing,
+                    Size = def.WeaponSize,
+                    Ion = def.HasTag("ion"),
                 });
             }
             ship.Cooldown[i] = 1f / (def.FireRate * ship.CrewFactor);
@@ -179,7 +181,7 @@ public static class CombatModel
         sim.Grid.Query(from, sim.Grid.MaxRadius + segLen, cand);
         foreach (var ship in cand)
         {
-            if (ship.Destroyed || ship.Faction == p.Faction) continue;
+            if (ship.Destroyed || ship.Faction == p.Faction || ship.Id == p.Ignore) continue;
             // kaba test: parçanın yarıçapı
             float r = ship.Design.Radius + segLen;
             if (Vector2.DistanceSquared(ship.Position, from) > r * r) continue;
@@ -189,9 +191,14 @@ public static class CombatModel
                 var pt = Vector2.Lerp(from, to, k / (float)samples);
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
                 if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
+                // hıza göre sıyırma (görev 138): küçük ve hızlı gemi güdümsüz mermiden kaçabilir
+                if (p.Homing <= 0 && World.Gunnery.Evades(sim, ship, p)) { p.Ignore = ship.Id; break; }
+                part = World.Gunnery.AimedPart(sim, ship, p, part, pt); // hedefli ateş (görev 144)
+                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship);
                 ship.LastHitBy = p.OwnerId;
-                if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, p.Damage * sim.Combat.DamageScale);
-                ApplyHit(sim, ship, pt, part, p.Damage * sim.Combat.DamageScale, p.Type, p.WeaponId);
+                if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
+                if (p.Ion) World.Gunnery.IonHit(ship, dmg);
+                ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
                 p.Position = pt;
                 return true;

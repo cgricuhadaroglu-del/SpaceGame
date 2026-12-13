@@ -111,7 +111,8 @@
         "mining_laser",
         "cargo_bay",
         "armor_plate",
-        "scanner"
+        "scanner",
+        "repair_beam"
       ]
     },
     {
@@ -163,7 +164,13 @@
         "reactor_small",
         "flak_cannon",
         "missile_rack",
-        "armor_reactive"
+        "armor_reactive",
+        "turret_light",
+        "torpedo_launcher",
+        "point_defense",
+        "ion_cannon",
+        "turret_heavy",
+        "hangar"
       ]
     }
   ],

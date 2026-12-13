@@ -1,0 +1,14 @@
+{
+  "id": "hangar",
+  "category": "hangar",
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 40,
+  "powerDraw": 2,
+  "tags": [
+    "hangar"
+  ],
+  "drones": 2,
+  "price": 1600
+}

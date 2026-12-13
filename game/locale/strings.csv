@@ -1212,3 +1212,11 @@ TRADE_ERR_NEEDSYARD,This shipyard is too small for that hull,Bu tersane o gövde
 LOAD_TIP_31,"Select a fleet group with Ctrl+1-3, then right click to move or attack.","Ctrl+1-3 ile filo grubu seç, sonra sağ tıkla git ya da saldır."
 LOAD_TIP_32,Warband leaders have a gold ring. Down the leader and the rest may flee or surrender.,Akın liderinin altın halkası vardır. Lideri düşürürsen kalanlar kaçabilir ya da teslim olabilir.
 LOAD_TIP_33,Stop next to a planet and hold scan to find its deposit. Republics pay best for planet data.,"Bir gezegenin yanında durup taramayı basılı tut, yatağını bul. Gezegen verisine en iyi cumhuriyetler öder."
+SHIP_DRONE,Drone,Dron
+PART_TURRET_LIGHT,Light turret,Hafif taret
+PART_TURRET_HEAVY,Heavy turret,Ağır taret
+PART_POINT_DEFENSE,Point defense,Nokta savunma
+PART_ION_CANNON,Ion cannon,İyon topu
+PART_TORPEDO_LAUNCHER,Torpedo launcher,Torpido kovanı
+PART_REPAIR_BEAM,Repair beam,Onarım ışını
+PART_HANGAR,Drone hangar,Dron hangarı
