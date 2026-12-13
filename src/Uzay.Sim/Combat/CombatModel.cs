@@ -13,6 +13,7 @@ public static class CombatModel
     {
         var cs = sim.Combat;
         World.Heat.Cooling(ship, dt);
+        if (ship.CrewLog is not null || ship.Design.Parts.Count > 0 && World.Logistics.Physical(sim, ship)) { World.Logistics.State(ship); World.DamageControl.Step(sim, ship, dt); }
 
         // Kalkan yenilenmesi
         if (ship.ShieldMax > 0)
@@ -76,6 +77,7 @@ public static class CombatModel
             }
 
             if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || ship.PowerRatio <= 0.05f || def.FireRate <= 0) continue;
+            if (!World.Logistics.CanFire(sim, ship, i)) continue; // mürettebat henüz mermi/enerji getirmedi (C11)
             bool needsAmmo = def.Magazine > 0 && ship.UsesAmmo;
             if (needsAmmo && ship.Ammo <= 0) continue; // mermi bitti: yalnız enerji silahları ateşler
 
@@ -109,8 +111,9 @@ public static class CombatModel
                     Tier = def.Tier,
                 });
             }
-            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship));
+            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship) * World.Logistics.FireFactor(sim, ship));
             World.Heat.OnShot(ship, i);
+            World.Logistics.OnShot(sim, ship, i);
             if (needsAmmo) ship.Ammo--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }
@@ -249,7 +252,7 @@ public static class CombatModel
         sim.Emit(new CombatEvent(CombatEventKind.Hit, worldPoint, ship.Id, partIndex, type, weaponId));
 
         // 2) Parça (zırh plakası ya da başka parça)
-        float hullDamage = 0;
+        float hullDamage = 0, partDealt = 0;
         if (partIndex >= 0 && ship.IsPartAlive(partIndex))
         {
             var def = ship.Design.Parts[partIndex].Def;
@@ -257,6 +260,7 @@ public static class CombatModel
             float mul = cs.Multiplier(type, layer);
             if (type == DamageType.Explosive && layer == DamageLayer.Armor) mul *= def.ExplosiveResist; // reaktif zırh
             float dealt = damage * mul;
+            partDealt = dealt;
             float before = ship.PartHp[partIndex];
             ship.PartHp[partIndex] = before - dealt;
             if (ship.PartHp[partIndex] <= 0)
@@ -273,6 +277,8 @@ public static class CombatModel
         {
             hullDamage = damage; // boş gövde hücresi ya da zaten yok olmuş parça
         }
+
+        World.DamageControl.OnHit(sim, ship, partIndex, partDealt, hullDamage * cs.Multiplier(type, DamageLayer.Hull), type); // yangın / yırtılma (C12)
 
         // 3) Gövde
         if (hullDamage > 0)

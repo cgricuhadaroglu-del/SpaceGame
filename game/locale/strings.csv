@@ -2446,3 +2446,14 @@ LOAD_TIP_82,"In late game, republics order ship designs. Licenses pay royalties 
 LOAD_TIP_83,"From era 2, press 0 in a scanned system to build a base. Linked bases within 3 jumps earn more.",2. çağdan itibaren taranmış bir sistemde 0'a basıp üs kur. 3 atlama içindeki bağlı üsler daha çok kazandırır.
 ACT_EMPIRE,Empire,İmparatorluk
 EMPIRE_CLOSE,Close ({0}),Kapat ({0})
+PART_CORRIDOR,Corridor,Koridor
+PART_QUARTERS,Crew Quarters,Mürettebat Odası
+EMPIRE_ROUTE_TO_ALERT,Plot route to the base under attack,Saldırı altındaki üsse rota çiz
+EMPIRE_ROUTE_SET,Route set: follow the gate markers,Rota çizildi: kapı işaretlerini izle
+TOAST_ROUTE_TO_ALERT,Route plotted to {0}.,{0} sistemine rota çizildi.
+TOAST_FIRE,Fire on board! The crew is fighting it.,Gemide yangın! Mürettebat söndürüyor.
+TOAST_BREACH,"Hull breach! Air is leaking, the crew is patching it.","Gövde yırtıldı! Hava kaçıyor, mürettebat yamıyor."
+HUD_DAMAGE_CONTROL,"Damage control: {0} fires, {1} breaches","Hasar kontrol: {0} yangın, {1} yırtık"
+HUD_CREW_STARVED,{0} weapons waiting for crew to bring ammo/energy,{0} silah mürettebatın mermi/enerji getirmesini bekliyor
+ANALYSIS_CREW_SLOW,"Crew can only keep guns at {0:0}% fire rate. Add corridors from reactors/cargo to the guns, or crew quarters.",Mürettebat silahları ancak %{0:0} hızda besleyebilir. Reaktör/ambardan silahlara koridor çek ya da mürettebat odası ekle.
+ANALYSIS_CREW_TIGHT,Crew supply {0:0}%: a corridor or crew quarters would help in long fights.,Mürettebat ikmali %{0:0}: uzun savaşta koridor ya da mürettebat odası işe yarar.

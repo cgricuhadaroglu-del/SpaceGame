@@ -166,6 +166,12 @@ public static class DesignAnalysis
         if (guns.Count > 0 && lay.ReactorLinked == 0 && d.Parts.Any(p => p.Def.Category == PartCategory.Reactor)) f.Add(new("ANALYSIS_NO_REACTOR_LINK", 0));
         if (lay.EngineHot > 0) f.Add(new("ANALYSIS_ENGINE_HOT", 0, lay.EngineHot));
         if (guns.Any(p => p.Def.Magazine > 0) && d.Parts.Sum(p => p.Def.Magazine) < 20) f.Add(new("ANALYSIS_LOW_AMMO", 0));
+        if (guns.Any(p => Logistics.IsSupplied(p.Def)))
+        {
+            var lg = Logistics.For(d);
+            if (lg.Factor < 0.7f) f.Add(new("ANALYSIS_CREW_SLOW", 1, lg.Factor * 100));
+            else if (lg.Factor < 0.95f) f.Add(new("ANALYSIS_CREW_TIGHT", 0, lg.Factor * 100));
+        }
         if (f.Count == 0 || f.All(x => x.Severity == 0)) f.Insert(0, new("ANALYSIS_GOOD", 0));
         return f;
     }

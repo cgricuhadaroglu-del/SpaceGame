@@ -1048,7 +1048,7 @@ public partial class EditorScreen : Node2D
             if (_search is { Text.Length: > 0 } && !Tr("PART_" + p.Id.ToUpperInvariant()).Contains(_search.Text, System.StringComparison.CurrentCultureIgnoreCase)
                 && !p.Id.Contains(_search.Text, System.StringComparison.OrdinalIgnoreCase)) continue;
             _listedParts.Add(p);
-            var icon = ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
+            var icon = Uzay.Sim.World.Logistics.IsCorridor(p) || Uzay.Sim.World.Logistics.IsQuarters(p) ? null : ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
             int idx = _partList.AddItem(PartLabel(p), icon);
             _partList.SetItemTooltip(idx, PartTooltip(p));
         }
@@ -1313,7 +1313,7 @@ public partial class EditorOverlay : Node2D
         bool ok = Editor.GhostIssue is null;
         var tint = ok ? new Color(0.45f, 1f, 0.45f, 0.75f) : new Color(1f, 0.35f, 0.35f, 0.75f);
         var grect = WorldRect(g, Editor.GhostRot, snap.Center);
-        var art = ShipArt.Part(g.Art);
+        var art = Uzay.Sim.World.Logistics.IsCorridor(g) || Uzay.Sim.World.Logistics.IsQuarters(g) ? null : ShipArt.Part(g.Art);
         if (art is not null)
         {
             var size = new Vector2(g.Width * U, g.Height * U);

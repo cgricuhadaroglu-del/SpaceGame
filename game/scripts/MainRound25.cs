@@ -53,6 +53,8 @@ public partial class Main
             bool good = a[0] is "saved" or "held";
             Toast(string.Format(Tr("TOAST_SITE_" + a[0].ToUpperInvariant()), arg), good || a[0] == "alert");
             AudioDirector.Ui(good ? "ui_confirm" : "ui_error");
+            if (a[0] == "alert" && Round27.AutoRoute(_sim) && _sim.Mech.SiteAlert is { } al)
+                Toast(string.Format(Tr("TOAST_ROUTE_TO_ALERT"), _sim.Galaxy[al.System].Name), false);
         }
     }
 

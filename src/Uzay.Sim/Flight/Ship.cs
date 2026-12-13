@@ -130,6 +130,13 @@ public sealed class Ship
     public bool Overheated { get; set; }
     /// <summary>Aşırı yük modu: hızlı atış, fazla ısı.</summary>
     public bool Overload { get; set; }
+    /// <summary>Mürettebat lojistiği + yangın/yırtılma durumu (C11/C12); yakın simde tembel kurulur.</summary>
+    public World.CrewState? CrewLog { get; set; }
+    /// <summary>Arayüz bayrakları (bir kare): yangın başladı, gövde yırtıldı. Sayaçlar başarımlar için.</summary>
+    public bool FireStarted { get; set; }
+    public bool BreachOpened { get; set; }
+    public int FiresOut { get; set; }
+    public int BreachesFixed { get; set; }
     private bool? _aegis;
     public bool HasAegis => _aegis ??= Design.Parts.Any(p => p.Def.HasTag("aegis"));
     /// <summary>Bulutsu etkileri (World.Nebulae.Apply).</summary>

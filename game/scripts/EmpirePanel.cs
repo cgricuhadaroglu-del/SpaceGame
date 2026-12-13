@@ -84,7 +84,12 @@ public partial class EmpirePanel : CanvasLayer
         _box.AddChild(Text(string.Format(Tr("EMPIRE_SUMMARY"), sim.Mech.Bases.Count, sim.Mech.Colonies.Count, sim.Mech.LastNetwork,
             sim.Mech.OwnRepublic ?? Tr("EMPIRE_NO_REPUBLIC"))));
         if (sim.Mech.SiteAlert is { } a)
+        {
             _box.AddChild(Warn(string.Format(Tr("EMPIRE_ALERT"), sim.Galaxy[a.System].Name, a.Strength, a.Timer)));
+            if (a.System != sim.CurrentSystem.Id)
+                _box.AddChild(Btn(sim.RouteTarget == a.System ? Tr("EMPIRE_ROUTE_SET") : Tr("EMPIRE_ROUTE_TO_ALERT"),
+                    () => Do(() => Round27.RouteToAlert(sim) ? TradeResult.Ok : TradeResult.Busy), true));
+        }
         if (sim.Mech.Choice is { } ch) ChoiceRows(sim, ch);
         switch (_tab)
         {

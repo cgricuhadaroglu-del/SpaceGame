@@ -146,6 +146,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
+            if (DrawCrewPart(design, p, hpRatio)) continue;
             var art = ShipArt.Part(p.Def.Art, Ship?.Style ?? "");
             if (art is not null)
             {
@@ -174,8 +175,108 @@ public partial class ShipView : Node2D
             DrawCircle(c, p.Def.Width * U * 0.22f, new Color(0.6f, 0.2f, 0.18f));
         }
 
+        if (!_lod) DrawCrew(design);
         if (ShowDebug) DrawDebug();
         DrawLivery(design);
+    }
+
+    /// <summary>Koridor ve yaşam odası kendi çizimiyle (C11): koridor açık zemin şeridi, oda ranzalı kutu.</summary>
+    internal bool DrawCrewPart(ShipDesign design, PlacedPart p, float hpRatio, CanvasItem? target = null)
+    {
+        target ??= this;
+        bool corr = Uzay.Sim.World.Logistics.IsCorridor(p.Def), quarters = Uzay.Sim.World.Logistics.IsQuarters(p.Def);
+        if (!corr && !quarters) return false;
+        var rect = PartRect(design, p);
+        float dim = hpRatio <= 0f ? 0.4f : 1f;
+        if (corr)
+        {
+            target.DrawRect(rect.Grow(-1f), new Color(0.22f * dim, 0.24f * dim, 0.27f * dim));
+            var inner = rect.Grow(-U * 0.28f);
+            target.DrawRect(inner, new Color(0.55f * dim, 0.5f * dim, 0.36f * dim));
+            target.DrawRect(rect.Grow(-1f), new Color(0.08f, 0.08f, 0.1f), false, 1.5f);
+        }
+        else
+        {
+            target.DrawRect(rect.Grow(-2f), new Color(0.32f * dim, 0.36f * dim, 0.42f * dim));
+            for (int k = 0; k < 3; k++)
+            {
+                float y = rect.Position.Y + rect.Size.Y * (0.22f + k * 0.28f);
+                target.DrawRect(new Rect2(rect.Position.X + U * 0.25f, y, rect.Size.X - U * 0.5f, U * 0.22f), new Color(0.7f * dim, 0.62f * dim, 0.45f * dim));
+            }
+            target.DrawRect(rect.Grow(-2f), new Color(0.05f, 0.05f, 0.07f), false, 2f);
+        }
+        return true;
+    }
+
+    private static Vector2? _nearestSource(ShipDesign d, int gun)
+    {
+        bool energy = d.Parts[gun].Def.DamageType == Uzay.Sim.Data.DamageType.Energy;
+        var g = PartRect(d, d.Parts[gun]).GetCenter();
+        Vector2? best = null; float bd = float.MaxValue;
+        foreach (var p in d.Parts)
+        {
+            bool ok = energy ? p.Def.Category == PartCategory.Reactor : Uzay.Sim.World.Logistics.IsAmmoSource(p.Def);
+            if (!ok) continue;
+            var c = PartRect(d, p).GetCenter();
+            float dist = c.DistanceSquaredTo(g);
+            if (dist < bd) { bd = dist; best = c; }
+        }
+        return best;
+    }
+
+    /// <summary>Mürettebat koşucuları (mermi/enerji taşıyan noktalar), yangınlar ve gövde yırtıkları (C11/C12).</summary>
+    private void DrawCrew(ShipDesign design)
+    {
+        if (Ship?.CrewLog is not { } c) return;
+        double t = Time.GetTicksMsec() / 1000.0;
+        foreach (var (part, phase) in Uzay.Sim.World.Logistics.Runners(Ship, t))
+        {
+            if (_nearestSource(design, part) is not { } src) continue;
+            var dst = PartRect(design, design.Parts[part]).GetCenter();
+            var pos = src.Lerp(dst, phase);
+            bool energy = design.Parts[part].Def.DamageType == Uzay.Sim.Data.DamageType.Energy;
+            DrawCircle(pos, U * 0.2f, new Color(0.02f, 0.02f, 0.03f));
+            DrawCircle(pos, U * 0.14f, energy ? new Color(0.45f, 0.85f, 1f) : new Color(1f, 0.82f, 0.35f));
+        }
+        float flick = 0.75f + 0.25f * Mathf.Sin((float)t * 17f);
+        for (int i = 0; i < c.Fire.Length && i < design.Parts.Count; i++)
+        {
+            if (c.Fire[i] <= 0) continue;
+            var r = PartRect(design, design.Parts[i]);
+            var ctr = r.GetCenter();
+            float rad = Mathf.Max(U * 0.45f, Mathf.Min(r.Size.X, r.Size.Y) * 0.45f);
+            // yanan parça: titreyen kırmızı çerçeve + duman + alev dilleri
+            DrawRect(r.Grow(1f), new Color(1f, 0.25f, 0.05f, 0.55f + 0.35f * flick), false, 2.5f);
+            for (int k = 0; k < 3; k++)
+            {
+                float ph = (float)((t * 0.8 + k / 3.0 + i * 0.13) % 1.0);
+                var sp = ctr + new Vector2((k - 1) * rad * 0.35f, -ph * rad * 1.6f);
+                DrawCircle(sp, rad * (0.35f + ph * 0.5f), new Color(0.12f, 0.1f, 0.1f, 0.45f * (1 - ph)));
+            }
+            for (int k = 0; k < 5; k++)
+            {
+                float ang = k * Mathf.Tau / 5 + (float)t * 3f + i;
+                float len = rad * (0.75f + 0.35f * Mathf.Sin((float)t * 13f + k * 2.1f));
+                var dir = Vector2.FromAngle(ang);
+                var side = dir.Orthogonal() * rad * 0.28f;
+                DrawColoredPolygon(new[] { ctr + side, ctr + dir * len, ctr - side }, new Color(1f, 0.4f + 0.1f * k, 0.08f, 0.9f));
+            }
+            DrawCircle(ctr, rad * 0.42f * flick, new Color(1f, 0.92f, 0.45f, 0.95f));
+        }
+        foreach (var h in c.Holes)
+        {
+            var p = Units.ToPixels(design.CellToLocal(new System.Numerics.Vector2(h.X, h.Y)));
+            float s = U * 0.9f;
+            var pts = new[] { p + new Vector2(-s, -s * 0.3f), p + new Vector2(-s * 0.2f, s * 0.2f), p + new Vector2(s * 0.1f, -s * 0.5f), p + new Vector2(s * 0.6f, s * 0.4f) };
+            DrawPolyline(pts, new Color(0.02f, 0.02f, 0.03f), 7f, true);
+            DrawPolyline(pts, new Color(0.55f, 0.85f, 1f, 0.6f + 0.4f * Mathf.Sin((float)t * 9f + h.X)), 2f, true);
+            // kaçan hava: yırtıktan dışarı uçuşan beyaz zerreler
+            for (int k = 0; k < 4; k++)
+            {
+                float ph = (float)((t * 1.5 + k * 0.25) % 1.0);
+                DrawCircle(p + new Vector2(s * (0.2f + ph * 1.6f), -s * ph * 0.8f + k * 2), 1.5f + ph * 2.5f, new Color(0.85f, 0.95f, 1f, 0.7f * (1 - ph)));
+            }
+        }
     }
 
     /// <summary>Parça dokusunu döndürmesiyle birlikte çizer (doku döndürülmemiş haliyle çizilmiştir).</summary>

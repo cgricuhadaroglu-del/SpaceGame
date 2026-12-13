@@ -367,6 +367,28 @@ public partial class Main : Node2D
             Uzay.Sim.World.Warbands.Launch(_sim, 16);
             _sim.Mech.PatrolTimer = -1;
         }
+        if (OS.GetCmdlineUserArgs().Contains("--crew-demo") && Player is { } cwp) // bulutta görsel kontrol: mürettebat, yangın, yırtılma (C11/C12)
+        {
+            cwp.Teleport(cwp.Position + new NVec(0, -220), 0); cwp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            if ((_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == "battleship_mk3") ?? _sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == "battleship_mk2")) is { } bd)
+            {
+                Uzay.Sim.World.Fleet.Add(_sim, bd, cwp.Position + new NVec(0, 30), cwp.Style);
+                if (_sim.Ships.LastOrDefault(s => s.Design == bd) is { } np)
+                {
+                    np.Teleport(cwp.Position + new NVec(0, 13), 0); np.Velocity = NVec.Zero;
+                    var c = Uzay.Sim.World.Logistics.State(np);
+                    for (int i = 0; i < c.Buffer.Length; i += 2) c.Buffer[i] = 0.5f;
+                    for (int i = 1; i < c.Fire.Length; i += 6) if (np.Design.Parts[i].Def.Category != Uzay.Sim.Data.PartCategory.Armor) c.Fire[i] = 30f;
+                    Uzay.Sim.World.DamageControl.OnHit(_sim, np, -1, 0, np.HullMax * 0.2f, Uzay.Sim.Data.DamageType.Kinetic);
+                    Uzay.Sim.World.DamageControl.OnHit(_sim, np, -1, 0, np.HullMax * 0.2f, Uzay.Sim.Data.DamageType.Kinetic);
+                    c.BreachWork = 60f;
+                    np.Order = Uzay.Sim.AI.FleetOrder.Escort;
+                }
+            }
+            _holdStill = true; _camera.StepZoom(-3);
+            _sim.Mech.PatrolTimer = -1;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--dread-demo") && Player is { } ddp) // bulutta görsel kontrol: dretnot + savaş ağası (21-24. tur)
         {
             ddp.Teleport(ddp.Position + new NVec(0, -260), 0); ddp.Velocity = NVec.Zero;
@@ -1034,6 +1056,7 @@ public partial class Main : Node2D
         Round19Toasts();
         Round21Toasts();
         Round25Toasts();
+        Round27Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1603,7 +1626,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) + Round25Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) + Round25Hud(player) + Round27Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

@@ -1,0 +1,15 @@
+{
+  "id": "quarters",
+  "category": "utility",
+  "tier": 1,
+  "sprite": "cargo_bay",
+  "width": 2,
+  "height": 2,
+  "mass": 2,
+  "hp": 40,
+  "powerDraw": 0.5,
+  "tags": [
+    "quarters"
+  ],
+  "price": 800
+}
