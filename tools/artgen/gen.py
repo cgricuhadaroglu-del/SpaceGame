@@ -602,8 +602,8 @@ def part_engine(st, n):
     # iç ağız (koyu) + emit parıltı
     mouth = f'M{f(S(6))},{f(S(12))} Q{f(S(2))},{f(S(32))} {f(S(6))},{f(S(52))} L{f(S(14))},{f(S(46))} Q{f(S(10))},{f(S(32))} {f(S(14))},{f(S(18))} Z'
     d.add(path(mouth, '#1a1412', sw=1.2))
-    d.emit.append(path(mouth, '#ffb347', sw=0, extra='opacity="0.9"'))
-    d.emit.append(f'<ellipse cx="{f(S(8))}" cy="{f(S(32))}" rx="{f(S(9))}" ry="{f(S(22))}" fill="{d.glow("#ff9a3a", .7)}"/>')
+    d.emit.append(path(mouth, P['flame'], sw=0, extra='opacity="0.9"'))
+    d.emit.append(f'<ellipse cx="{f(S(8))}" cy="{f(S(32))}" rx="{f(S(9))}" ry="{f(S(22))}" fill="{d.glow(P['ember'], .8)}"/>')
     for yy in (S(20), S(44)):
         d.add(rect(S(26), yy - S(3), S(10), S(6), P['metal_d'], sw=1.4))
     rivets(d, [(S(30), S(12)), (S(30), S(52)), (S(58), S(12)), (S(58), S(52))], r=1.1 if n == 1 else 1.5)

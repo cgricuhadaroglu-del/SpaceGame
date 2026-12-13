@@ -403,25 +403,34 @@ public partial class ShipView : Node2D
     private void DrawAgents(ShipDesign design, System.Collections.Generic.List<Uzay.Sim.World.CrewAgent> agents, float t)
     {
         var outline = new Color(0.03f, 0.03f, 0.04f);
-        const float U = ShipView.U * 1.6f; // ilk ekran görüntüsünde tayfa çok küçüktü
+        const float U = ShipView.U * 2.5f; // sanat turu v0.44 (5. bölüm): yakın görünümde tayfa net okunmalı (önce 1.6 idi, hâlâ küçüktü)
         foreach (var a in agents)
         {
             var pos = Units.ToPixels(design.CellToLocal(a.Pos));
             var col = RoleColors[(int)a.Role];
-            if (!CrewDetail) { DrawCircle(pos, U * 0.13f, col); continue; }
+            if (!CrewDetail) { DrawCircle(pos, U * 0.12f, outline); DrawCircle(pos, U * 0.085f, col); continue; }
             var f = new Vector2(a.Facing.X, a.Facing.Y);
             if (f.LengthSquared() < 0.01f) f = Vector2.Right;
             var side = f.Orthogonal();
             bool moving = a.Path is not null;
             float swing = moving ? Mathf.Sin(a.Walk * 9f) : 0f;
+            // zemin gölgesi + rol renginde soluk hale: koyu güvertede de açık kaplamada da figür ayrışır
+            DrawCircle(pos + new Vector2(U * 0.04f, U * 0.06f), U * 0.22f, new Color(0f, 0f, 0f, 0.35f));
+            // kollar: yük taşırken öne uzanır, yürürken ayakların tersine sallanır
+            float reach = a.Carry != 0 ? 0.2f : 0.06f;
+            DrawLine(pos + side * U * 0.13f, pos + side * U * 0.1f + f * U * (reach - 0.08f * swing * (a.Carry != 0 ? 0 : 1)), outline, U * 0.085f, true);
+            DrawLine(pos - side * U * 0.13f, pos - side * U * 0.1f + f * U * (reach + 0.08f * swing * (a.Carry != 0 ? 0 : 1)), outline, U * 0.085f, true);
             // ayaklar (yürürken sırayla öne)
             DrawCircle(pos + side * U * 0.09f + f * U * 0.1f * swing, U * 0.065f, outline);
             DrawCircle(pos - side * U * 0.09f - f * U * 0.1f * swing, U * 0.065f, outline);
             // gövde (omuzlar) ve baş
-            DrawCircle(pos, U * 0.19f, outline);
-            DrawLine(pos - side * U * 0.12f, pos + side * U * 0.12f, col, U * 0.2f, true);
-            DrawCircle(pos, U * 0.11f, col);
-            DrawCircle(pos + f * U * 0.03f, U * 0.075f, new Color(0.93f, 0.8f, 0.66f));
+            // üstten görünüm: omuzlar yana uzanan ince kapsül (tulum, rol rengi), sırtta koyu çanta, ortada baş (saç + alın)
+            DrawLine(pos - side * U * 0.15f, pos + side * U * 0.15f, outline, U * 0.19f, true);
+            DrawLine(pos - side * U * 0.15f, pos + side * U * 0.15f, col, U * 0.13f, true);
+            DrawLine(pos - f * U * 0.07f - side * U * 0.06f, pos - f * U * 0.07f + side * U * 0.06f, col.Darkened(0.45f), U * 0.07f, true);
+            DrawCircle(pos + f * U * 0.02f, U * 0.095f, outline);
+            DrawCircle(pos + f * U * 0.02f, U * 0.075f, new Color(0.3f, 0.22f, 0.16f));
+            DrawCircle(pos + f * U * 0.055f, U * 0.05f, new Color(0.95f, 0.8f, 0.66f));
             // yük: önde taşınır
             if (a.Carry != 0)
             {

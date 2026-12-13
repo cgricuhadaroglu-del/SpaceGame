@@ -558,7 +558,7 @@ public partial class Main
                         {
                             float rr = r * (1.5f + k * 0.2f);
                             var col = new Color(1f, 0.6f + k * 0.018f, 0.22f + k * 0.04f, 0.5f - k * 0.026f);
-                            DrawArc(Vector2.Zero, rr, b0, b0 + Mathf.Pi, 40, col, r * 0.22f, true);
+                            DrawArc(Vector2.Zero, rr, b0, b0 + Mathf.Pi, 48, new Color(1f, 0.46f + k * 0.022f, 0.12f + k * 0.03f, 0.62f - k * 0.034f), r * 0.205f, false); // üst üste binen geniş şeritler: plak çizgisi yerine yumuşak geçiş
                             // diskte dönen parlak düğümler
                             float a0 = t * (1.8f - k * 0.09f) + k * 1.7f;
                             float am = Mathf.PosMod(a0, Mathf.Tau);
@@ -568,6 +568,21 @@ public partial class Main
                     }
                     Disk(true);
                     // merceklenme: ufkun üstünden ve altından dolanan ışık yayı
+                    // ışık bükülmesi (sanat turu v0.44, 5. bölüm): diskin arka yarısı ufkun üstünden ve altından kıvrılıp görünür
+                    for (int k = 0; k < 7; k++)
+                    {
+                        float lr = r * (1.16f + k * 0.085f);
+                        float la = 0.62f - k * 0.08f;
+                        DrawArc(p, lr, Mathf.Pi * 1.03f, Mathf.Pi * 1.97f, 48, new Color(1f, 0.62f + k * 0.03f, 0.22f + k * 0.04f, la), r * 0.088f, false);
+                        if (k < 3) DrawArc(p, lr, Mathf.Pi * 0.12f, Mathf.Pi * 0.88f, 32, new Color(1f, 0.6f, 0.25f, la * 0.5f), r * 0.088f, false);
+                    }
+                    // çevredeki yıldız ışığı da bükülür: ufuk çevresinde yavaş dönen kısa yaylar
+                    for (int k = 0; k < 9; k++)
+                    {
+                        float a0 = k * 0.7f + t * 0.07f * (k % 2 == 0 ? 1 : -1);
+                        float lr = r * (2.1f + (k % 3) * 0.28f);
+                        DrawArc(p, lr, a0, a0 + 0.22f + (k % 3) * 0.08f, 8, new Color(0.85f, 0.9f, 1f, 0.28f), 1.4f, true);
+                    }
                     Glow.Shock(this, p, r * 1.75f, new Color(1f, 0.8f, 0.55f, 0.75f));
                     Glow.Disc(this, p, r * 1.5f, new Color(1f, 0.85f, 0.6f, 0.9f), Glow.Hot);
                     DrawCircle(p, r, new Color(0.004f, 0.004f, 0.008f));
