@@ -50,6 +50,9 @@ public partial class ShipFx : Node2D
 
     public int Count => _ps.Count;
 
+    /// <summary>Bu alanın dışındaki gemiler parçacık üretmez (görev 89; Main her kare ayarlar).</summary>
+    public Rect2? Cull { get; set; }
+
     public void Step(Simulation sim, float alpha, float dt)
     {
         if (dt <= 0 || sim.Clock.Paused) { Redraw(); return; }
@@ -57,6 +60,7 @@ public partial class ShipFx : Node2D
         {
             if (s.Destroyed) continue;
             var pos = Units.ToPixels(s.InterpolatedPosition(alpha));
+            if (Cull is { } cr && !cr.HasPoint(pos)) continue;
             float ang = s.InterpolatedAngle(alpha);
             var fwd = Vector2.FromAngle(ang);
             var vel = new Vector2(s.Velocity.X, s.Velocity.Y) * U;

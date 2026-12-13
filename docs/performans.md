@@ -20,3 +20,9 @@ Görev 72'de iki karesel (n²) döngü kaldırıldı: en yakın düşman aramas�
 | 1000 | 5,00 | 2,19 |
 
 Sonuç: 500 birim simülasyonu bir karenin ~%5'ini kullanıyor; darboğaz artık çizim tarafında olacak (MultiMesh'e geçiş, gerektiğinde). Ölçüm bulut makinesinde; oyuncu bilgisayarında değişir.
+
+## Çizim tarafı (görev 89)
+
+- Ekran dışı kırpma: görünür alan + 240 px payın dışındaki gemiler gizlenir, yeniden çizilmez ve motor izi/duman parçacığı üretmez (Main → ShipView.Sync(alpha, cull), ShipFx.Cull).
+- Stres testi: `-- --autopilot --stress=N` (N gemi, ikiye bölünmüş, birbirine saldıran). Konsola 2 sn'de bir `[stres] gemi, görünen, fps, sim_ms` yazar.
+- Bulut ölçümü (xvfb + yazılım OpenGL/llvmpipe, ekran kartı yok; gerçek bilgisayarı temsil etmez): 5 gemi 55-60 fps, 100 gemi 40-48 fps, 500 gemi 27-37 fps. 500 gemide oyun kodunun kare başı payı: simülasyon ~2 ms, gemi görünümü eşitleme ~0,07 ms, efekt ~0,01 ms, ses ~0,08 ms. Kalan süre motorun kendi işi (yazılım çizici). Gerçek ekran kartında Windows'ta ölçülmeli; düşükse sıradaki adım mermi ve parçacıkları MultiMesh'e taşımak.

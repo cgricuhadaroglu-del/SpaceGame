@@ -56,6 +56,8 @@ public partial class Main : Node2D
     // fotoğraf modu (karar 333): arayüz gizli, oyun duraklı, serbest kamera, ekran görüntüsü
     private bool _photo, _photoPausedBefore;
     private readonly bool _cleanShot = OS.GetCmdlineUserArgs().Contains("--clean");
+    private readonly bool _stressFps = OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--stress="));
+    private double _fpsTimer, _lastSimMs;
     private Vector2 _photoPos;
     private CanvasLayer _photoLayer = null!;
     private Label _photoHint = null!;
@@ -246,6 +248,18 @@ public partial class Main : Node2D
             if (what == "ash") { _sim.AshTimer = 0.01f; }
             if (what.StartsWith("end-")) { _sim.Ending = what[4..]; _sim.LastStory = new Uzay.Sim.World.StoryReport("ending", 4, what[4..]); }
             if (what == "hold") { if (Player is { } hp) hp.Teleport(ss.MegaPosition + new NVec(12, 0), 0); _sim.GateHold = 70; _sim.AshTimer = 0.01f; _storyDismissed = true; }
+        }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--stress=")) is { } std && Player is { } stp && _sim.PirateDesign is { } spd) // bulutta: çizim stres testi (görev 89)
+        {
+            int count = int.Parse(std.Split('=')[1]);
+            var rnd = new System.Random(3);
+            _sim.PiratesEnabled = false;
+            for (int i = 0; i < count; i++)
+            {
+                var pos = stp.Position + new NVec((float)rnd.NextDouble() * 1600 - 800, (float)rnd.NextDouble() * 1600 - 800);
+                var sdsg = i % 2 == 0 ? spd : _sim.BasicDesign!;
+                _sim.Spawn(sdsg, pos, (float)rnd.NextDouble() * MathF.Tau, i % 2 == 0 ? PirateFaction : 0, AiKind.Pirate);
+            }
         }
         if (OS.GetCmdlineUserArgs().Contains("--pirate-mix") && Player is { } pmp && _sim.PirateDesign is { } pmd) // bulutta görsel kontrol: korsan rolleri
         {
@@ -688,17 +702,25 @@ public partial class Main : Node2D
         else if (_photo) PhotoPan(delta);
         else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen) ReadInput();
         if (_leaving) return;
+        var simWatch = System.Diagnostics.Stopwatch.StartNew();
         _sim.Update(delta);
+        _lastSimMs = simWatch.Elapsed.TotalMilliseconds;
         SyncViews();
 
         float alpha = (float)_sim.Clock.Alpha;
+        // ekran dışı kırpma (görev 89): görünür alan + pay dışında kalan gemiler çizilmez
+        var vp = GetViewport().GetVisibleRect();
+        var inv = GetViewport().GetCanvasTransform().AffineInverse();
+        var cull = new Rect2(inv * vp.Position, Vector2.Zero).Expand(inv * (vp.Position + vp.Size)).Grow(240);
         foreach (var v in _views.Values)
         {
-            v.Sync(alpha);
+            v.Sync(alpha, cull);
             v.SetZoom(_camera.Zoom.X);
         }
+        if (_stressFps && (_fpsTimer -= delta) <= 0) { _fpsTimer = 2; GD.Print($"[stres] gemi={_sim.Ships.Count} görünen={_views.Values.Count(v => v.Visible)} fps={Engine.GetFramesPerSecond()} sim_ms={_lastSimMs:0.00}"); }
         _fx.MarkedTargetId = Player?.CurrentTargetId;
         _fx.Sync(_sim, alpha, delta);
+        _shipFx.Cull = cull;
         _shipFx.Step(_sim, alpha, (float)delta);
         _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
         if (Player is { } hp)
