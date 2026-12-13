@@ -151,3 +151,40 @@ public class OrunPartTests
         Assert.Equal(TradeResult.Ok, Economy.BuyPart(sim, p, os, lance));
     }
 }
+
+public class SaveCompatTests
+{
+    /// <summary>v0.13 kaydı: 4. ve 5. turda eklenen alanlar yok. Yükleme bozulmamalı, alanlar varsayılana dönmeli.</summary>
+    [Fact]
+    public void OldSave_WithoutNewFields_Loads()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Credits = 1234;
+        var node = System.Text.Json.Nodes.JsonNode.Parse(SaveSystem.ToJson(SaveSystem.Capture(sim)))!.AsObject();
+        foreach (var k in new[] { "lore", "towers", "spies", "careerId", "legacy", "stationTrade", "storyStage", "ending", "ashTimer" })
+            node.Remove(k);
+        var old = SaveSystem.FromJson(node.ToJsonString())!;
+        var sim2 = Round5Tests.NewSim(player: false);
+        SaveSystem.Restore(sim2, old, Round5Tests.Cat);
+        Assert.Equal(1234, sim2.Credits, 1);
+        Assert.Equal(0, sim2.StoryStage);
+        Assert.Null(sim2.Ending);
+        Assert.Empty(sim2.Lore);
+        Assert.NotNull(sim2.PlayerShip);
+    }
+
+    /// <summary>Karar 376: demo kaydı tam sürümde devam eder, demo sınırları kalkar.</summary>
+    [Fact]
+    public void DemoSave_ContinuesInFullVersion()
+    {
+        var demo = Round5Tests.NewSim();
+        DemoMode.Apply(demo);
+        Assert.True(demo.DemoMode);
+        var save = SaveSystem.FromJson(SaveSystem.ToJson(SaveSystem.Capture(demo)))!;
+        Assert.True(save.Demo);
+        var full = Round5Tests.NewSim(player: false);
+        SaveSystem.Restore(full, save, Round5Tests.Cat);
+        Assert.False(full.DemoMode);
+        Assert.True(DemoMode.AllowsHull(full, "hull_destroyer"));
+    }
+}

@@ -1002,3 +1002,11 @@ PART_VOID_LANCE,Void lance,Boşluk mızrağı
 PART_VOID_LANCE_DESC,"Orun weapon. Slow, long-range energy bolt. Sold only by the Orun, to those they trust.","Orun silahı. Yavaş, uzun menzilli enerji atışı. Yalnız Orun satar, güvendiklerine."
 TRADE_ERR_NEEDSTRUST,The Orun do not trust you enough yet (trade with them first).,Orun sana henüz yeterince güvenmiyor (önce onlarla ticaret yap).
 SERVICE_ORUN_TRUST,Orun trust: {0:0}/{1:0} (trade here to raise it; the void lance needs {1:0}).,Orun güveni: {0:0}/{1:0} (burada ticaret yaptıkça artar; boşluk mızrağı {1:0} ister).
+LOAD_TIP_19,Some gate rings carry inscriptions. Slow down next to one and stop to read it.,Bazı kapı halkalarında yazıt var. Yanında yavaşla ve okumak için dur.
+LOAD_TIP_20,"Radiation wears down shields first, then the hull. Magnetic storms push you around.","Radyasyon önce kalkanı, sonra gövdeyi aşındırır. Manyetik fırtına gemiyi iter."
+LOAD_TIP_21,Defense towers (Services tab) help a station hold a raid even when you are away.,"Savunma kuleleri (Hizmetler sekmesi), sen uzaktayken de istasyonun baskına dayanmasına yardım eder."
+LOAD_TIP_22,A spy who is caught costs you reputation. Sabotage is caught more often than gathering information.,"Yakalanan casus itibar kaybettirir. Sabotaj, bilgi toplamaktan daha sık yakalanır."
+LOAD_TIP_23,Stations grow as you trade with them. A bigger station produces faster.,İstasyonlar ticaret yaptıkça büyür. Büyük istasyon daha hızlı üretir.
+LOAD_TIP_24,Pirate lancers shoot from far away and back off when you close in. Brawlers do the opposite.,"Korsan mızrakçılar uzaktan vurur, yaklaşınca geri çekilir. Balyozlar tersini yapar."
+LOAD_TIP_25,The Orun trust traders. Trade at their outpost before asking for their weapons.,Orun tüccarlara güvenir. Silahlarını istemeden önce karakollarında ticaret yap.
+LOAD_TIP_26,"Ash shades leave no wreck. They appear only near the Silent Gate, after it wakes.","Kül gölgeleri enkaz bırakmaz. Yalnız Sessiz Kapı uyandıktan sonra, ona yakın yerlerde görünür."
