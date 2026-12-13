@@ -340,7 +340,10 @@ public class TechCurveTests
     {
         var sim = Round5Tests.NewSim();
         sim.Mech.ResearchExtra = 1_000_000;
-        foreach (var t in Research.Techs.Where(t => t.Era <= 2)) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
+        foreach (var t in Research.Techs.Where(t => t.Era == 1)) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
+        Assert.Equal(TradeResult.NoMarket, Research.Learn(sim, "t_missiles")); // 2. çağ da takvimli (19:42Z, 20 saat eğrisi)
+        sim.Day = Research.EraMinDay[2];
+        foreach (var t in Research.Techs.Where(t => t.Era == 2)) Assert.Equal(TradeResult.Ok, Research.Learn(sim, t.Id));
         Assert.Equal(3, Research.Era(sim));
         // 3. çağ teknolojileri 20. günden önce açılmaz
         Assert.Equal(TradeResult.NoMarket, Research.Learn(sim, "t_rail"));

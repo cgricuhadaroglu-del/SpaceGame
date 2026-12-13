@@ -19,7 +19,7 @@ public static class KeeperHouses
     public static int Of(Galaxy g, StarSystem sys)
     {
         var c = Center(g);
-        var d = sys.Position - c;
+        var d = sys.MapPosition - c;
         float a = MathF.Atan2(d.Y, d.X) + (g.Seed % 360) * MathF.PI / 180f;
         a = (a % MathF.Tau + MathF.Tau) % MathF.Tau;
         return Math.Clamp((int)(a / MathF.Tau * Ids.Length), 0, Ids.Length - 1);
@@ -29,7 +29,7 @@ public static class KeeperHouses
     {
         if (g.Systems.Count == 0) return Vector2.Zero;
         var sum = Vector2.Zero;
-        foreach (var s in g.Systems) sum += s.Position;
+        foreach (var s in g.Systems) sum += s.MapPosition;
         return sum / g.Systems.Count;
     }
 

@@ -25,18 +25,18 @@ public sealed record StoryLine(string Who, string Expr, string Key);
 /// credits, cargo, deliver, pay, awake, stage, ending. Role: arayüzde gösterilen yol etiketi (combat, trade, explore,
 /// industry, diplomacy, escape, any).</summary>
 public sealed record StoryAlt(string Type, string Role = "any", string System = "", float Time = 0, int Count = 0,
-    string Faction = "", string Good = "", float Amount = 0, string Key = "", string Station = "");
+    string Faction = "", string Good = "", float Amount = 0, string Key = "", string Station = "", string Gear = "");
 
 /// <summary>Seçim seçeneği: sonuçları (kredi, itibar, bayrak, araştırma puanı, ek satırlar).</summary>
 public sealed record StoryOption(string Id, float Credits = 0, Dictionary<string, float>? Rep = null, string Flag = "",
     float Research = 0, float Morale = 0, string Requires = "", List<StoryLine>? Then = null, string Goto = "", string Part = "");
 
 /// <summary>Adım başında doğacak düşmanlar: pirates ya da ash; System'e girince (ya da oradaysa hemen) doğar.</summary>
-public sealed record StorySpawn(string Kind, int Count, string System = "", bool Boss = false);
+public sealed record StorySpawn(string Kind, int Count, string System = "", bool Boss = false, float Power = 1f);
 
 /// <summary>Adım ödülü.</summary>
 public sealed record StoryReward(float Credits = 0, bool Fragment = false, int Era = 0, Dictionary<string, float>? Rep = null,
-    string Flag = "", float Research = 0, string Part = "", string Title = "");
+    string Flag = "", float Research = 0, string Part = "", string Title = "", string Ship = "");
 
 public sealed record StoryStep(string Id, int Act = 0, List<StoryLine>? Say = null, List<StoryLine>? Done = null,
     List<StoryAlt>? Alts = null, List<StoryOption>? Choice = null, StorySpawn? Spawn = null, StoryReward? Reward = null,
@@ -46,7 +46,7 @@ public sealed record StoryStep(string Id, int Act = 0, List<StoryLine>? Say = nu
 }
 
 /// <summary>Bölge yayının yeri: sahip taraf, tehlike aralığı, istasyon gereği.</summary>
-public sealed record StoryWhere(string Owner = "", int MinDanger = 0, int MaxDanger = 9, bool Station = false, string Near = "", int MinEra = 1);
+public sealed record StoryWhere(string Owner = "", int MinDanger = 0, int MaxDanger = 9, bool Station = false, string Near = "", int MinEra = 1, string House = "");
 
 public sealed record StoryArc(string Id, string Kind, List<StoryStep> Steps, StoryWhere? Where = null);
 
@@ -88,6 +88,12 @@ public sealed class MainStoryState
     /// <summary>Son tamamlanan adım (bildirim için; arayüz sıfırlar). "arc|step".</summary>
     public string? LastDone { get; set; }
     public int Fragments { get; set; }
+    /// <summary>Ödül anında tasarımı bulunamayan benzersiz gemiler (sonra verilir).</summary>
+    public List<string> Owed { get; set; } = new();
+    /// <summary>Hane vakayinamesi: hane kimliği → açılan bölüm (KeeperHouses).</summary>
+    public Dictionary<string, int> Chronicle { get; set; } = new();
+    /// <summary>Son açılan vakayiname bölümü (bildirim; arayüz sıfırlar) "hane|n".</summary>
+    public string? LastChronicle { get; set; }
 
     public MainStoryState Clone() => System.Text.Json.JsonSerializer.Deserialize<MainStoryState>(System.Text.Json.JsonSerializer.Serialize(this))!;
 }
@@ -196,7 +202,7 @@ public static class MainStory
             case "orun": return Species.RareSystem(sim)?.Id ?? -1;
             case "silent": return Lore.SilentSystem(sim.Galaxy)?.Id ?? -1;
         }
-        string key = reference == "anchor_near" ? "anchor_near:" + arc.Id : reference;
+        string key = reference is "anchor_near" or "anchor_far" or "house_site" ? reference + ":" + arc.Id : reference;
         if (st.Refs.TryGetValue(key, out int id)) return id;
         id = Pick(sim, arc, reference);
         st.Refs[key] = id;
@@ -236,6 +242,17 @@ public static class MainStory
                     && g.Neighbors(s.Id).Any(n => Reputation.RepublicOf(sim, g[n]) is { } r2 && r2 != r)).ToList();
                 return Best(pool.Count > 0 ? pool : all, s => -Hops(sim, sim.CurrentSystem.Id, s.Id) + (s.Stations.Count > 0 ? 5 : 0));
             }
+            case "anchor_far": // çapadan 3-6 atlama, aynı Hane bölgesinde değilse de olur
+            {
+                int a = arc.Anchor < 0 ? start : arc.Anchor;
+                return Best(all.Where(s => s.Id != a && Hops(sim, a, s.Id) is >= 3 and <= 6), s => (float)rng.NextDouble());
+            }
+            case "house_site": // çapanın Hane bölgesinde ikinci bir yer
+            {
+                int a = arc.Anchor < 0 ? start : arc.Anchor;
+                int h = KeeperHouses.Of(g, g[a]);
+                return Best(all.Where(s => s.Id != a && KeeperHouses.Of(g, s) == h), s => (float)rng.NextDouble());
+            }
             case "anchor_near":
             {
                 int a = arc.Anchor < 0 ? start : arc.Anchor;
@@ -265,7 +282,8 @@ public static class MainStory
                 && (!w.Station || !strict || sys.Stations.Count > 0)
                 && (!strict || string.IsNullOrEmpty(w.Owner) || sys.Owner == w.Owner)
                 && (!strict || sys.Danger >= w.MinDanger && sys.Danger <= w.MaxDanger)
-                && (!strict || w.Near != "orun" || Species.RareSystem(sim) is { } rs && g.Neighbors(rs.Id).Contains(sys.Id));
+                && (!strict || w.Near != "orun" || Species.RareSystem(sim) is { } rs && g.Neighbors(rs.Id).Contains(sys.Id))
+                && (string.IsNullOrEmpty(w.House) || KeeperHouses.Ids[KeeperHouses.Of(g, sys)] == w.House);
             var pool = g.Systems.Where(x => Fits(x, true)).ToList();
             if (pool.Count == 0) pool = g.Systems.Where(x => Fits(x, false)).ToList();
             if (pool.Count == 0) continue;
@@ -350,6 +368,7 @@ public static class MainStory
         if (r.Era > st.Era) { st.Era = Math.Min(Research.MaxEra, r.Era); st.Lines.Add(new StoryLine("narrator", "era", "MS_ERA_OPEN_" + st.Era)); }
         if (!string.IsNullOrEmpty(r.Part)) sim.Inventory[r.Part] = sim.Inventory.GetValueOrDefault(r.Part) + 1;
         if (!string.IsNullOrEmpty(r.Title) && !sim.Mech.Titles.Contains(r.Title)) sim.Mech.Titles.Add(r.Title);
+        if (!string.IsNullOrEmpty(r.Ship)) { st.Owed.Add(r.Ship); PayOwed(sim); }
         if (r.Fragment)
         {
             st.Fragments++;
@@ -359,12 +378,29 @@ public static class MainStory
         }
     }
 
+    /// <summary>Benzersiz gemi ödülü: tasarım varsa filoya katılır (filo yeri yoksa da katılır, ödül gemisi sınır dışı).</summary>
+    public static void PayOwed(Simulation sim)
+    {
+        var st = sim.MainStory;
+        if (st.Owed.Count == 0 || sim.PlayerShip is not { } p) return;
+        for (int i = st.Owed.Count - 1; i >= 0; i--)
+        {
+            if (!sim.UniqueDesigns.TryGetValue(st.Owed[i], out var d)) continue;
+            var ship = Fleet.Add(sim, d, p.Position + new Vector2(-60, 40), p.Style);
+            ship.CustomName = "";
+            st.Lines.Add(new StoryLine("narrator", "ship", "MS_SHIP_" + st.Owed[i].ToUpperInvariant()));
+            Career.Add(sim, "unique_ships");
+            st.Owed.RemoveAt(i);
+        }
+    }
+
     // ------------------------------------------------------------------ adım
 
     public static void Step(Simulation sim, float dt)
     {
         var st = sim.MainStory;
         if (!st.On || sim.PlayerShip is not { } p) return;
+        if (st.Owed.Count > 0) PayOwed(sim);
         foreach (var s in st.Arcs)
         {
             if (s.Done || !s.Known) continue;
@@ -388,6 +424,7 @@ public static class MainStory
     private static bool Check(Simulation sim, ArcState s, StoryStep step, int i, Ship p, float dt)
     {
         var a = step.Alts![i];
+        if (!string.IsNullOrEmpty(a.Gear) && !HasGear(sim, a.Gear)) { if (i < s.Progress.Count && a.Type == "site") s.Progress[i] = 0; return false; }
         int sys = Resolve(sim, s, a.System);
         bool inSys = sys < 0 || sys == sim.CurrentSystem.Id;
         switch (a.Type)
@@ -452,6 +489,13 @@ public static class MainStory
             case "ending": return sim.Ending is not null;
         }
         return false;
+    }
+
+    /// <summary>Oyuncu gemisinde (ya da filoda) bu etiketli sağlam parça var mı (rol eşyası kilidi).</summary>
+    public static bool HasGear(Simulation sim, string tag)
+    {
+        if (sim.PlayerShip is { } p && TechWeb.CountTag(p, tag) > 0) return true;
+        return Fleet.Members(sim).Any(s => TechWeb.CountTag(s, tag) > 0);
     }
 
     /// <summary>Kademesi en az <paramref name="era"/> olan öğrenilmiş teknoloji + doktrin sayısı.</summary>
@@ -578,6 +622,7 @@ public static class MainStory
                 ship.Threat *= Round13.EliteDamage;
                 ship.Toughness *= Round13.EliteTough;
             }
+            if (sp.Power > 1f) { ship.Threat *= sp.Power; ship.Toughness *= sp.Power * (sp.Boss && i == 0 ? 2f : 1f); }
         }
     }
 

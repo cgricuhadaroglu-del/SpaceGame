@@ -8,7 +8,7 @@ namespace Uzay.Sim.World;
 /// </summary>
 public static class Codex
 {
-    public static readonly string[] Categories = { "faction", "species", "unique", "site", "star", "planet", "station", "hull", "crew", "good", "part" };
+    public static readonly string[] Categories = { "faction", "species", "lore", "unique", "site", "star", "planet", "station", "hull", "crew", "good", "part" };
 
     public static bool Unlock(Simulation sim, string id) => sim.CodexUnlocked.Add(id);
 

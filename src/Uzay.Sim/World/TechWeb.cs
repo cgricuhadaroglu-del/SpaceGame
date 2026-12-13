@@ -9,7 +9,7 @@ namespace Uzay.Sim.World;
 
 /// <summary>Rol ağı düğümü: dal, kademe (1-5), çağ, bedel, dışlayıcı grup, bağlı mühendislik teknolojisi, etkiler.</summary>
 public sealed record WebNode(string Id, string Branch, int Tier, int Era, float Cost, Dictionary<string, float> Effects,
-    string Excl = "", string Cross = "");
+    string Excl = "", string Cross = "", string Gear = "");
 
 public sealed record WebFile(List<string> Branches, List<WebNode> Nodes);
 
@@ -81,6 +81,7 @@ public static class TechWeb
         if (!string.IsNullOrEmpty(n.Excl) && _nodes.Any(o => o.Id != n.Id && o.Excl == n.Excl && Has(sim, o.Id))) return "excl";
         if (n.Tier > 1 && !_nodes.Any(o => o.Branch == n.Branch && o.Tier == n.Tier - 1 && Has(sim, o.Id))) return "prev";
         if (!string.IsNullOrEmpty(n.Cross) && !Research.Has(sim, n.Cross) && !sim.Mech.ResearchAll) return "cross";
+        if (!string.IsNullOrEmpty(n.Gear) && !MainStory.HasGear(sim, n.Gear) && !sim.Mech.ResearchAll) return "gear"; // rol eşyası kilidi (19:52Z)
         if (sim.Mech.ResearchAll) return "";
         if (n.Era > Research.Era(sim)) return n.Era <= Research.RawEra(sim) || Research.StoryLocked(sim) ? "story" : "era";
         if (Research.TimeLocked(sim, n.Era)) return "era";
@@ -160,14 +161,28 @@ public static class TechWeb
     /// <summary>Hangar başına ek dron (Round8 hangar sayımı).</summary>
     public static int ExtraDrones(Simulation sim, Ship s) => s.Faction == 0 ? (int)MathF.Round(Sum(sim, "carrier", "drones")) : 0;
 
-    public static float MineFactor(Simulation sim, Ship s) => s.Faction == 0 ? 1f + Sum(sim, RoleOf(s.Design), "mine") : 1f;
-    public static float SellFactor(Simulation sim) => 1f + Sum(sim, "industry", "sell");
+    /// <summary>Gemide bu etiketli sağlam parça sayısı (rol eşyaları: prospector, refinery, archaeology, survey, market, xeno...).</summary>
+    public static int CountTag(Ship s, string tag)
+    {
+        int n = 0;
+        var parts = s.Design.Parts;
+        for (int i = 0; i < parts.Count; i++) if (parts[i].Def.HasTag(tag) && s.IsPartAlive(i)) n++;
+        return n;
+    }
+
+    private static float PlayerTag(Simulation sim, string tag) => sim.PlayerShip is { } p ? Math.Min(2, CountTag(p, tag)) : 0;
+
+    /// <summary>Kazı: rol dalı + gemideki "prospector" (+%25) ve "drill_heavy" (+%50) parçaları.</summary>
+    public static float MineFactor(Simulation sim, Ship s) => s.Faction == 0
+        ? 1f + Sum(sim, RoleOf(s.Design), "mine") + 0.25f * Math.Min(2, CountTag(s, "prospector")) + 0.5f * Math.Min(1, CountTag(s, "drill_heavy")) : 1f;
+    /// <summary>Satış: dal + amiral gemisindeki "market" parçası (+%3).</summary>
+    public static float SellFactor(Simulation sim) => 1f + Sum(sim, "industry", "sell") + 0.03f * Math.Min(1, PlayerTag(sim, "market"));
     public static float UpkeepFactor(Simulation sim) => MathF.Max(0.4f, 1f + Sum(sim, "support", "upkeep") + Sum(sim, "industry", "upkeep"));
     public static float RepairFactor(Simulation sim) => 1f + Sum(sim, "support", "repair");
     public static float PingFactor(Simulation sim) => 1f + Sum(sim, "scout", "ping");
     public static float ScoutTimeFactor(Simulation sim) => MathF.Max(0.3f, 1f + Sum(sim, "scout", "scout_time"));
     /// <summary>Kadim yer / hikâye yeri okuma hızı.</summary>
-    public static float ReadFactor(Simulation sim) => 1f + Sum(sim, "scout", "read");
+    public static float ReadFactor(Simulation sim) => 1f + Sum(sim, "scout", "read") + 0.5f * Math.Min(1, PlayerTag(sim, "archaeology"));
     public static float LorePointFactor(Simulation sim) => 1f + Sum(sim, "scout", "lore_pts");
     public static int FleetPoints(Simulation sim) => (int)MathF.Round(Sum(sim, "command", "fleet"));
 }

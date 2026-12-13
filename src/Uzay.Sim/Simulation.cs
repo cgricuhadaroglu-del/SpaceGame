@@ -84,6 +84,8 @@ public sealed class Simulation
     public World.MainStoryState MainStory { get; set; } = new();
     /// <summary>Öğrenilmiş doktrin ağı düğümleri (World.TechWeb).</summary>
     public List<string> TechWeb { get; set; } = new();
+    /// <summary>Benzersiz gemi tasarımları ("unique_*" şablonları; tersanede satılmaz, hikâye ödülü). Oyun doldurur.</summary>
+    public Dictionary<string, ShipDesign> UniqueDesigns { get; } = new();
     /// <summary>Ağ değişince artar (önbellek).</summary>
     public int TechWebVersion { get; set; }
     /// <summary>Son varan konvoyun kimliği ve son konvoy sonucu (arayüz gösterince null'lar).</summary>

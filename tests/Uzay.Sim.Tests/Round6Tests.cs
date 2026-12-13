@@ -285,6 +285,7 @@ public class Round6Tests
         Assert.Equal(TradeResult.Ok, Research.Learn(sim, "t_kits"));
         Assert.Equal(TradeResult.Ok, Research.Learn(sim, "t_logistics"));
         Assert.Equal(2, Research.Era(sim));
+        sim.Day = Research.EraMinDay[2]; // 2. çağ takvimi (19:42Z)
         Assert.Equal(TradeResult.Ok, Research.Learn(sim, "t_missiles"));
         Assert.False(Research.PartLocked(sim, "missile_rack"));
         Assert.Equal(200 - 10 - 10 - 15 - 25, Research.Points(sim));

@@ -160,6 +160,7 @@ public static class Lore
             Career.Add(sim, "ruins");
         }
         if (site.Kind == "inscription") Career.Add(sim, "inscriptions");
+        if (site.Kind is "ruin" or "inscription") KeeperHouses.OnRead(sim, sim.CurrentSystem); // Hane vakayinamesi (19:47Z)
         if (site.Kind == "awake") Story.OnAwake(sim); // ana hedef zinciri başlar (görev 77)
         if (after >= RevealAt && SilentSystem(sim.Galaxy) is { } ss) ss.Known = true;
         Codex.Unlock(sim, "site:" + (site.Kind == "silent" || site.Kind == "awake" ? "silent_gate" : site.Kind));
