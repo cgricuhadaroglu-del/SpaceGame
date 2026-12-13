@@ -940,3 +940,10 @@ CODEX_SITE_TOWER,Defense tower,Savunma kulesi
 CODEX_SITE_TOWER_TEXT,Up to three towers can stand at a friendly station. They fight raiders while you are near and make a raid more likely to fail while you are away.,"Dost bir istasyonda en çok üç kule durabilir. Sen yakındayken akıncılarla dövüşür, uzaktayken baskının başarısız olma ihtimalini artırır."
 CODEX_SITE_BEACON,Rescue beacon,Kurtarma sinyali
 CODEX_SITE_BEACON_TEXT,"A pod left where a ship was lost, with the officers and crew who did not fit in the escape pod. It waits. Pirates listen to the same signal.",Geminin kaybolduğu yerde kalan bir kapsül; kaçış kapsülüne sığmayan subaylar ve tayfa içinde. Bekler. Korsanlar da aynı sinyali dinler.
+TUTORIAL_GUIDE_NAME,"Derya Tan, dock chief","Derya Tan, liman şefi"
+TUTORIAL_0_GUIDE,"New ship, new captain. Take her out slowly, the ring has seen enough scratches.","Yeni gemi, yeni kaptan. Yavaş çık, halka yeterince çizik gördü."
+TUTORIAL_1_GUIDE,Nobody here pays for a pretty flight. They pay for ore. That rock will do.,Burada kimse güzel uçuşa para vermez. Cevhere verir. Şu kaya iş görür.
+TUTORIAL_2_GUIDE,"Bring it to me. I buy cheap, but I buy today.",Bana getir. Ucuza alırım ama bugün alırım.
+TUTORIAL_3_GUIDE,Contracts pay better than rocks. The board is in the station panel.,Sözleşme kayadan iyi öder. Pano istasyon panelinde.
+TUTORIAL_4_GUIDE,The gates are older than any of us. Nobody knows who built them. Use them anyway.,Kapılar hepimizden eski. Kimin yaptığını bilen yok. Yine de kullan.
+TUTORIAL_5_GUIDE,"Out past the lanes, pirates wait. Show them this ring has a captain now.",Yolların ötesinde korsanlar bekler. Bu halkanın artık bir kaptanı olduğunu göster.

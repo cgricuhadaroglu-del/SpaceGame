@@ -12,7 +12,9 @@ public partial class ObjectivePanel : CanvasLayer
 {
     private Simulation? _sim;
     private PanelContainer _panel = null!;
-    private Label _title = null!, _text = null!;
+    private Label _title = null!, _text = null!, _guide = null!;
+    /// <summary>Rehber karakter (karar 298: hikâyeye gömülü, portreli NPC rehber): liman şefi, koddan çizilen portre.</summary>
+    private static readonly Officer Guide = new("Derya Tan", OfficerRole.Pilot, 3, 7);
     private Marker _marker = null!;
 
     public override void _Ready()
@@ -28,6 +30,22 @@ public partial class ObjectivePanel : CanvasLayer
         _panel.AddChild(v);
         _title = Paper.Title("", 18);
         v.AddChild(_title);
+        // rehber: portre + adı + kısa söz (görev 69)
+        var who = new HBoxContainer();
+        who.AddThemeConstantOverride("separation", 10);
+        who.AddChild(new PortraitView { Officer = Guide, CustomMinimumSize = new Vector2(72, 72) });
+        var words = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var name = new Label { Text = TranslationServer.Translate("TUTORIAL_GUIDE_NAME") };
+        name.AddThemeColorOverride("font_color", new Color(0.45f, 0.3f, 0.1f));
+        name.AddThemeFontSizeOverride("font_size", 13);
+        words.AddChild(name);
+        _guide = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(250, 0) };
+        _guide.AddThemeColorOverride("font_color", Paper.Ink);
+        _guide.AddThemeFontSizeOverride("font_size", 14);
+        words.AddChild(_guide);
+        who.AddChild(words);
+        v.AddChild(who);
+        v.AddChild(new HSeparator());
         _text = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(340, 0) };
         _text.AddThemeColorOverride("font_color", Paper.Ink);
         v.AddChild(_text);
@@ -47,6 +65,7 @@ public partial class ObjectivePanel : CanvasLayer
         if (!on) return;
         int n = sim.TutorialStep;
         _title.Text = string.Format(TranslationServer.Translate("TUTORIAL_HEADER"), n + 1, Tutorial.Count) + "  " + TranslationServer.Translate($"TUTORIAL_{n}_TITLE");
+        _guide.Text = "“" + TranslationServer.Translate($"TUTORIAL_{n}_GUIDE") + "”";
         _text.Text = string.Format(TranslationServer.Translate($"TUTORIAL_{n}_TEXT"), Keybinds.Label("mine"), Keybinds.Label("trade"), Keybinds.Label("map"), Keybinds.Label("jump"), Keybinds.Label("capture"));
     }
 
