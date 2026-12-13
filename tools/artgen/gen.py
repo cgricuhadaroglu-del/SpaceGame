@@ -49,7 +49,18 @@ ORUN.crystal = ('#6a4a9a', '#9a7ad0', '#4a3270', '#b89aff', '#7fe0c8', '#d8fff4'
 # Kül (görev 79): gizem türü; kül grisi kabuk, kırmızımsı-pembe kor kristaller. Yalnız gövdeler kullanılır.
 KUL = Style('kul', 'Kül', '#4a4448', '#2e2a2d', '#6a6268', '#c05a8a', '#8a3a62', '#e8b8cf', True)
 KUL.crystal = ('#3a3038', '#5a4a56', '#241c22', '#ff6aa8', '#c05a8a', '#ffd0e6', '#8a3a62')
-STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN, 'orun': ORUN, 'kul': KUL}
+# Örgü (v0.44, yapay zekâ ağı): grafit gövde, soğuk beyaz-camgöbeği ışık, köşeli ve simetrik. Parçalar için genel palet de değişir (P_ORGU).
+ORGU = Style('orgu', 'Sayıcılar', '#e6e6e0', '#a8a8a2', '#ffffff', '#16171a', '#0c0d0f', '#e03a2e', False)
+P_ORGU = dict(
+    hull='#e0e0da', hull_d='#a8a8a2', hull_l='#f4f4f0', hull_ll='#ffffff', panel='#141518',
+    metal='#24262a', metal_d='#141518', metal_l='#3c4046', metal_ll='#5a6068',
+    reactor='#8a2a24', reactor_glow='#ff6a58', weapon='#d8d8d2', weapon_d='#9a9a94', weapon_l='#ffffff',
+    shield='#b8b8b4', shield_d='#7c7c78', shield_glow='#ffe0dc',
+    armor='#e0e0da', armor_d='#a8a8a2', armor_l='#f8f8f4', cargo='#2c2e33', cargo_d='#1a1c20', cargo_l='#44484e',
+    mining='#b03a30', mining_d='#7a2620', mining_glow='#ffb0a8',
+    window='#ff6a58', window_d='#a02a22', flame='#ffffff', ember='#ff6a58', accent='#e03a2e', cream='#f0f0ec',
+)
+STYLES = {'kehribar': KEHRIBAR, 'mavi': MAVI, 'korsan': KORSAN, 'orun': ORUN, 'kul': KUL, 'orgu': ORGU}
 
 # ---------------------------------------------------------------- SVG yardımcıları
 def f(v):
@@ -1914,6 +1925,10 @@ PARTS.update({
     'mavi_beam': variant(part_laser, 3, R_BLUE, also=[('metal', ('#c8ccd4', '#9aa0aa', '#e8ecf2'))]),
     'orun_chime': variant(part_void_lance, 4, R_TEAL, 'mining', also=[('weapon', R_TEAL)]),
     'kul_dust': variant(part_flak, 4, R_ASH, also=[('metal', ('#5a5258', '#3a3438', '#8a8088'))]),
+    # Örgü (robot ağı): grafit gövde, soğuk beyaz ışık
+    'orgu_pulse': variant(part_cannon, 2, R_WHITE, size=(1, 1), also=[('metal', ('#24262a', '#141518', '#3c4046'))]),
+    'orgu_lance': variant(part_turret, 4, R_WHITE, also=[('metal', ('#24262a', '#141518', '#3c4046'))]),
+    'engine_orgu': E1(wc=1, hc=1, ramp=('#e0e0da', '#a8a8a2', '#ffffff'), glow='#ff6a58', kind='ring', tier=3, seed=401),
     'hive_hangar': variant(part_hangar, 5, R_ORANGE, unique=True), 'swarm_bay': variant(part_hangar, 5, R_TEAL, unique=True),
 })
 
@@ -1931,7 +1946,10 @@ def main():
     if '--default' in sys.argv:
         default = sys.argv[sys.argv.index('--default') + 1]
     n = 0
+    P0 = dict(P)
     for key, st in STYLES.items():
+        P.clear(); P.update(P0)
+        if key == 'orgu': P.update(P_ORGU)
         base = '' if key == default else f'variants/{key}/'
         for hid, fn in HULLS.items():
             d = fn(st)
@@ -1942,6 +1960,7 @@ def main():
         if key == 'kul': continue  # Kül gölgeleri: parçalar varsayılan çizimle (ışıksız görünür)
         for pid, fn in PARTS.items():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
+    P.clear(); P.update(P0)
     write('hulls/hull_nest.svg', hull_nest()); n += 1
     for k in ('trade', 'mining', 'forge', 'farm', 'frontier', 'refinery', 'factory', 'alien'):
         write(f'stations/station_{k}.svg', station(k)); n += 1

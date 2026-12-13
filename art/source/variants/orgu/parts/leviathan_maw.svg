@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32">
+<defs><linearGradient id="g41596138" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4046"/><stop offset="0.24" stop-color="#3c4046"/><stop offset="0.24" stop-color="#24262a"/><stop offset="0.74" stop-color="#24262a"/><stop offset="0.74" stop-color="#141518"/><stop offset="1" stop-color="#141518"/></linearGradient><linearGradient id="g4179741" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0c8"/><stop offset="0.24" stop-color="#7fe0c8"/><stop offset="0.24" stop-color="#3fae98"/><stop offset="0.74" stop-color="#3fae98"/><stop offset="0.74" stop-color="#2a7d6d"/><stop offset="1" stop-color="#2a7d6d"/></linearGradient><radialGradient id="e1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fe0c8" stop-opacity="0.8"/><stop offset="0.45" stop-color="#7fe0c8" stop-opacity="0.48"/><stop offset="1" stop-color="#7fe0c8" stop-opacity="0"/></radialGradient><linearGradient id="g52787830" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7ad0"/><stop offset="0.24" stop-color="#9a7ad0"/><stop offset="0.24" stop-color="#6a4a9a"/><stop offset="0.74" stop-color="#6a4a9a"/><stop offset="0.74" stop-color="#4a3270"/><stop offset="1" stop-color="#4a3270"/></linearGradient><radialGradient id="e2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#b89aff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#b89aff" stop-opacity="0.27"/><stop offset="1" stop-color="#b89aff" stop-opacity="0"/></radialGradient><radialGradient id="e3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#b89aff" stop-opacity="0.8"/><stop offset="0.45" stop-color="#b89aff" stop-opacity="0.48"/><stop offset="1" stop-color="#b89aff" stop-opacity="0"/></radialGradient><radialGradient id="s4"><stop offset="0" stop-color="#2a2420" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2a2420" stop-opacity="0.6"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient><radialGradient id="e5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd45a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ffd45a" stop-opacity="0.36"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient><radialGradient id="e6" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd45a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ffd45a" stop-opacity="0.36"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient><radialGradient id="e7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd45a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ffd45a" stop-opacity="0.36"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient><radialGradient id="e8" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd45a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ffd45a" stop-opacity="0.36"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient><radialGradient id="e9" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd45a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ffd45a" stop-opacity="0.36"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient></defs>
+<g id="art">
+<path d="M9.2,6 H20.8 L28,13.2 V18.8 L20.8,26 H9.2 L2,18.8 V13.2 Z" fill="url(#g41596138)" stroke="#1e1a17" stroke-width="2.5" stroke-linejoin="round" />
+<circle cx="14" cy="16" r="7" fill="url(#g4179741)" stroke="#1e1a17" stroke-width="1.8" />
+<polygon points="24,11 50,13 62,16 50,19 24,21" fill="url(#g52787830)" stroke="#1e1a17" stroke-width="2" stroke-linejoin="round" />
+<line x1="26" y1="16" x2="58" y2="16" stroke="#d8c8ff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+<circle cx="59" cy="27.8" r="1.9" fill="#1e1a17" />
+<circle cx="59" cy="27.8" r="1.2" fill="#ffd45a" />
+<circle cx="54.8" cy="27.8" r="1.9" fill="#1e1a17" />
+<circle cx="54.8" cy="27.8" r="1.2" fill="#ffd45a" />
+<circle cx="50.6" cy="27.8" r="1.9" fill="#1e1a17" />
+<circle cx="50.6" cy="27.8" r="1.2" fill="#ffd45a" />
+<circle cx="46.4" cy="27.8" r="1.9" fill="#1e1a17" />
+<circle cx="46.4" cy="27.8" r="1.2" fill="#ffd45a" />
+<circle cx="42.2" cy="27.8" r="1.9" fill="#1e1a17" />
+<circle cx="42.2" cy="27.8" r="1.2" fill="#ffd45a" />
+<rect x="3.2" y="3.2" width="57.6" height="25.6" rx="3" fill="none" stroke="#ffd45a" stroke-width="1.1" stroke-linejoin="round" opacity="0.55"/>
+<path d="M9,2 L2,2 L2,9" fill="none" stroke="#1e1a17" stroke-width="3.4" stroke-linejoin="round" />
+<path d="M9,2 L2,2 L2,9" fill="none" stroke="#ffd45a" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M55,2 L62,2 L62,9" fill="none" stroke="#1e1a17" stroke-width="3.4" stroke-linejoin="round" />
+<path d="M55,2 L62,2 L62,9" fill="none" stroke="#ffd45a" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M9,30 L2,30 L2,23" fill="none" stroke="#1e1a17" stroke-width="3.4" stroke-linejoin="round" />
+<path d="M9,30 L2,30 L2,23" fill="none" stroke="#ffd45a" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M55,30 L62,30 L62,23" fill="none" stroke="#1e1a17" stroke-width="3.4" stroke-linejoin="round" />
+<path d="M55,30 L62,30 L62,23" fill="none" stroke="#ffd45a" stroke-width="1.8" stroke-linejoin="round" />
+</g>
+<g id="emit">
+<circle cx="14" cy="16" r="5" fill="url(#e1)" />
+<polygon points="24,11 50,13 62,16 50,19 24,21" fill="url(#e2)" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" />
+<circle cx="60" cy="16" r="4" fill="#f0e8ff" />
+<circle cx="60" cy="16" r="10" fill="url(#e3)" />
+<circle cx="59" cy="27.8" r="1.1" fill="#ffd45a" />
+<circle cx="59" cy="27.8" r="3.2" fill="url(#e5)" />
+<circle cx="54.8" cy="27.8" r="1.1" fill="#ffd45a" />
+<circle cx="54.8" cy="27.8" r="3.2" fill="url(#e6)" />
+<circle cx="50.6" cy="27.8" r="1.1" fill="#ffd45a" />
+<circle cx="50.6" cy="27.8" r="3.2" fill="url(#e7)" />
+<circle cx="46.4" cy="27.8" r="1.1" fill="#ffd45a" />
+<circle cx="46.4" cy="27.8" r="3.2" fill="url(#e8)" />
+<circle cx="42.2" cy="27.8" r="1.1" fill="#ffd45a" />
+<circle cx="42.2" cy="27.8" r="3.2" fill="url(#e9)" />
+<path d="M9,2 L2,2 L2,9" fill="none" stroke="#ffd45a" stroke-width="1.4" stroke-linejoin="round" opacity="0.8"/>
+<path d="M55,2 L62,2 L62,9" fill="none" stroke="#ffd45a" stroke-width="1.4" stroke-linejoin="round" opacity="0.8"/>
+<path d="M9,30 L2,30 L2,23" fill="none" stroke="#ffd45a" stroke-width="1.4" stroke-linejoin="round" opacity="0.8"/>
+<path d="M55,30 L62,30 L62,23" fill="none" stroke="#ffd45a" stroke-width="1.4" stroke-linejoin="round" opacity="0.8"/>
+</g>
+<g id="dmg">
+<ellipse cx="13.2" cy="18.1" rx="11.1" ry="7.9" fill="url(#s4)"/>
+<polyline points="13.2,18.1 9.5,20.8 5.3,22.9 0.7,22.8" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="13.2,18.1 14.9,20.3 17.5,21.1 20.2,21.9" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="13.2,18.1 15.7,19.6 18.3,20.8 20.1,23" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="5.5" cy="20.5" r="1.3" fill="#ffffff" />
+<circle cx="16.9" cy="12.7" r="0.9" fill="#ffffff" />
+</g>
+</svg>

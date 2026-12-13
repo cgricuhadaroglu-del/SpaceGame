@@ -196,6 +196,7 @@ public partial class ShipView : Node2D
         "yolcu" => (new(0.8f, 0.84f, 0.9f), new(0.7f, 0.75f, 0.83f), new(0.9f, 0.93f, 0.97f), new(0.3f, 0.8f, 0.95f)),
         "filiz" => (new(0.3f, 0.46f, 0.26f), new(0.24f, 0.38f, 0.22f), new(0.42f, 0.58f, 0.34f), new(0.75f, 1f, 0.5f)),
         "sur" => (new(0.62f, 0.55f, 0.42f), new(0.54f, 0.47f, 0.36f), new(0.72f, 0.65f, 0.5f), new(1f, 0.82f, 0.35f)),
+        "orgu" => (new(0.88f, 0.88f, 0.85f), new(0.1f, 0.1f, 0.12f), new(0.2f, 0.21f, 0.23f), new(0.88f, 0.23f, 0.18f)),
         "gri" => (new(0.34f, 0.34f, 0.37f), new(0.27f, 0.27f, 0.3f), new(0.44f, 0.43f, 0.46f), new(0.75f, 0.62f, 0.72f)),
         _ => (new(0.42f, 0.39f, 0.36f), new(0.36f, 0.33f, 0.31f), new(0.5f, 0.47f, 0.43f), new(0.92f, 0.52f, 0.16f)),
     };
@@ -593,6 +594,7 @@ public partial class EmitView : Node2D
     public static (Color Col, float Len, float Wid) FlameStyle(PartDef def, string style)
     {
         bool T(string t) => System.Array.IndexOf(def.Tags, t) >= 0;
+        if (T("silent")) return (new Color(1f, 0.45f, 0.4f), 0.22f, 1.1f); // Sayıcılar: alev yok, yalnız soluk kırmızı parıltı
         if (T("ion")) return (new Color(0.5f, 0.82f, 1f), 1.7f, 0.5f);
         if (T("afterburner")) return (new Color(1f, 0.62f, 0.22f), 1.6f, 0.95f);
         if (T("antimatter")) return (new Color(1f, 0.6f, 0.85f), 1.25f, 1f);

@@ -1,0 +1,81 @@
+{
+  "id": "orgu_dugum",
+  "nameKey": "SHIP_ORGU_DUGUM",
+  "hull": "hull_frigate",
+  "parts": [
+    {
+      "part": "orgu_lance",
+      "x": 5,
+      "y": 5
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 10.5,
+      "y": 5.5
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 10.5,
+      "y": 4.5
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 10.5,
+      "y": 6.5
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 9.5,
+      "y": 5.5
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 5.5
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 4.5
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 6.5
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 4.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "part": "reactor_small",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "part": "shield_t3",
+      "x": 3,
+      "y": 5
+    }
+  ],
+  "shape": [
+    "....###....",
+    "....###....",
+    "..#######..",
+    "..#######..",
+    "###########",
+    "###########",
+    "###########",
+    "..#######..",
+    "..#######..",
+    "....###....",
+    "....###...."
+  ],
+  "look": "orgu"
+}

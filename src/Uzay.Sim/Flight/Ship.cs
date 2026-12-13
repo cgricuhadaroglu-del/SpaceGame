@@ -273,6 +273,10 @@ public sealed class Ship
     public float CapFeed { get; set; }
     /// <summary>Morali kırıldı, kaçıyor (görev 133).</summary>
     public bool Routed { get; set; }
+    /// <summary>Taktik niyet (v0.44, World.Tactics), kaçış süresi ve kaçış hedefi (kapı).</summary>
+    public World.Intent Intent { get; set; }
+    public float RoutedFor { get; set; }
+    public System.Numerics.Vector2? FleeTo { get; set; }
 
     // ---- 8. tur (görev 137-154)
     /// <summary>İyon vuruşu: motorlar bu süre zayıf (görev 139).</summary>

@@ -460,10 +460,12 @@ public static class Morale
             var alive = sim.Ships.Where(s => s.Band == b.Id && !s.Destroyed && !s.Disabled && !s.Routed).ToList();
             if (alive.Count == 0 && !sim.Ships.Any(s => s.Band == b.Id && !s.Destroyed)) { bands.RemoveAt(i); continue; }
             if (b.Broken) continue;
+            if (Tactics.Unbreakable(sim, b.Id)) { if (sim.FindShip(b.LeaderId) is not { Destroyed: false } && !b.Broken) { bands[i] = b with { Broken = true }; foreach (var s in alive) if (s.Style == "orgu") s.IonTimer = MathF.Max(s.IonTimer, 6f); sim.Mech.LastTactic = "9|" + alive.Count + "|"; } continue; }
             bool leaderGone = sim.FindShip(b.LeaderId) is not { Destroyed: false, Disabled: false };
             bool losses = alive.Count <= b.Size * (1 - BreakLoss);
             if (!leaderGone && !losses) continue;
             bands[i] = b with { Broken = true };
+            if (alive.Count == 0) continue; // hepsi zaten kaçıyor (taktik kaçış): ayrıca kırılma bildirimi yok
             Break(sim, alive, leaderGone);
         }
         // kaçanlar uzaklaşınca sistemden çıkar
@@ -479,7 +481,7 @@ public static class Morale
         {
             double roll = new Random(unchecked(sim.Galaxy.Seed * 97 + s.Id * 4243)).NextDouble();
             if (roll < SurrenderShare && PirateAi.RoleOf(s) != PirateRole.Brawler) { Prize.ForceSurrender(sim, s); surrendered++; }
-            else { s.Routed = true; fled++; }
+            else { s.Routed = true; s.RoutedFor = 0; s.FleeTo = sim.CurrentSystem.Gates.OrderBy(g => Vector2.DistanceSquared(g.Position, s.Position)).FirstOrDefault()?.Position; fled++; if (s.Camp != 0) sim.Mech.CampFled[s.Camp - 1] = sim.Mech.CampFled.GetValueOrDefault(s.Camp - 1) + 1; }
         }
         Career.Add(sim, "routs");
         sim.Mech.LastMorale = $"{(leader ? 1 : 0)}|{surrendered}|{fled}";
@@ -645,6 +647,7 @@ public static class Round7
         Round12.Apply(sim);
         Abilities.ApplyAll(sim);
         Morale.Apply(sim);
+        Tactics.Apply(sim);
         if (sim.PlayerShip is { } p)
         {
             if (Overdrive.On(sim)) { p.DamageBonus *= 1.4f; p.ThrustBonus *= 1.3f; p.ShieldBonus *= 1.3f; }
@@ -658,5 +661,6 @@ public static class Round7
         TaskGroups.Step(sim, dt);
         Groups.StepRetreat(sim);
         Morale.Step(sim);
+        Tactics.Step(sim, dt);
     }
 }

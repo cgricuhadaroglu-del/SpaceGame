@@ -751,6 +751,9 @@ public partial class Main : Node2D
         // beş Hane'nin benzersiz gemileri: tersanede satılmaz, kadim görev zincirlerinin ödülüdür (MainStory)
         foreach (var uid in new[] { "unique_kor", "unique_yolcu", "unique_filiz", "unique_sur", "unique_gri_kabuk" })
             if (Design(uid) is { } ud) sim.UniqueDesigns[uid] = ud;
+        // Örgü (robot ağı) gemileri: yalnız NPC
+        foreach (var nid in new[] { "orgu_igne", "orgu_dugum", "orgu_cekirdek" })
+            if (Design(nid) is { } nd) sim.NpcDesigns[nid] = nd;
         if (Session.Demo) Uzay.Sim.World.DemoMode.Apply(sim);
         return sim;
     }
@@ -761,11 +764,18 @@ public partial class Main : Node2D
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
+    /// <summary>Seçeneksiz açılışta sistem sayısı: --systems=N (bulutta kontrol), otopilotta veri varsayılanı (24), oyuncuda orta boy (100).</summary>
+    private int SystemsArg()
+    {
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--systems=")) is { } a && int.TryParse(a[10..], out int n)) return Math.Clamp(n, 8, 200);
+        return _autopilot ? 0 : PauseMenu.Sizes[1];
+    }
+
     private void NewWorld(NewGameOptions? opt = null)
     {
         // yeni oyun (karar 354): seçenekler yeni oyun ekranından; ilk açılışta galaxy.json varsayılanları
         int seed = opt?.Seed ?? (_autopilot ? 42 : RandomSeed());
-        var sim = CreateWorld(seed, Session.Demo ? Uzay.Sim.World.DemoMode.SystemCount : opt?.SystemCount ?? 0, opt?.Density ?? 0);
+        var sim = CreateWorld(seed, Session.Demo ? Uzay.Sim.World.DemoMode.SystemCount : opt?.SystemCount ?? SystemsArg(), opt?.Density ?? 0);
         var st = sim.FindStation(_data.Economy.StartStation) ?? sim.Stations.FirstOrDefault();
         if (sim.BasicDesign is null || st is null)
         {

@@ -1,0 +1,22 @@
+{
+  "id": "orgu_pulse",
+  "category": "weapon",
+  "tier": 2,
+  "unique": true,
+  "width": 1,
+  "height": 1,
+  "mass": 0.8,
+  "hp": 12,
+  "powerDraw": 1.5,
+  "tags": [
+    "kinetic",
+    "orgu",
+    "rail"
+  ],
+  "damage": 9,
+  "fireRate": 1.3,
+  "projectileSpeed": 170,
+  "range": 42,
+  "damageType": "kinetic",
+  "price": 1800
+}

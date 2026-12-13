@@ -160,6 +160,29 @@ public partial class Main
     {
         var args = OS.GetCmdlineUserArgs();
         if (Player is not { } p) return;
+        if (args.Contains("--orgu-demo") && _sim.NpcDesigns.TryGetValue("orgu_igne", out var ig))
+        {
+            _sim.Mech.ResearchAll = true;
+            p.Teleport(p.Position + new NVec(0, -400), 0); p.Velocity = NVec.Zero;
+            int band = ++_sim.Mech.BandSerial; int n = 0, lead = 0;
+            var ctr = p.Position + new NVec(46, 0);
+            foreach (var hid in new[] { "orgu_cekirdek", "orgu_dugum" })
+                if (_sim.NpcDesigns.TryGetValue(hid, out var hd))
+                {
+                    var h = _sim.Spawn(hd, ctr + new NVec(n * 26, n * 18 - 8), Mathf.Pi, 1, Uzay.Sim.AI.AiKind.Pirate);
+                    h.Style = "orgu"; h.Band = band; if (lead == 0) { h.Leader = true; lead = h.Id; } n++;
+                }
+            for (int i = 0; i < 9; i++)
+            {
+                var s2 = _sim.Spawn(ig, ctr + new NVec(-14 + (i % 3) * 7, -18 + (i / 3) * 18), Mathf.Pi, 1, Uzay.Sim.AI.AiKind.Pirate);
+                s2.Style = "orgu"; s2.Band = band; n++;
+            }
+            _sim.Mech.Bands.Add(new BandInfo(band, n, lead, false));
+            foreach (var id in new[] { "heavy_cruiser", "destroyer" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md2) Uzay.Sim.World.Fleet.Add(_sim, md2, p.Position, p.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, p.Position, 0);
+            _sim.Mech.God = true;
+        }
         if (args.Contains("--camp-demo"))
         {
             _sim.Mech.ResearchAll = true;
@@ -224,6 +247,26 @@ public partial class Main
             Toast(string.Format(Tr(a[2] == "1" ? "TOAST_REGION_CLEARED" : "TOAST_CAMP_CLEARED"), a[0], a[1]), true);
             AudioDirector.Ui("fanfare");
         }
+        if (m.LastTactic is { } tac)
+        {
+            m.LastTactic = null;
+            var a = tac.Split('|');
+            string who = a.Length > 2 && a[2].Length > 0 ? a[2] : Tr("TACTIC_ENEMY");
+            switch (a[0])
+            {
+                case "1": Toast(string.Format(Tr("TOAST_TACTIC_ATTACK"), who), true); break;
+                case "2": Toast(string.Format(Tr("TOAST_TACTIC_HOLD"), who)); break;
+                case "3": Toast(string.Format(Tr("TOAST_TACTIC_WITHDRAW"), who)); break;
+                case "4":
+                    string to = a.Length > 3 && int.TryParse(a[3], out int ts) && ts >= 0 ? _sim.Galaxy.Systems[ts].Name : "";
+                    Toast(to.Length > 0 ? string.Format(Tr("TOAST_TACTIC_FLEE_TO"), who, a[1], to) : string.Format(Tr("TOAST_TACTIC_FLEE"), who, a[1]), true);
+                    AudioDirector.Ui("ui_tick");
+                    break;
+                case "8": Toast(string.Format(Tr("TOAST_ESCAPED_HERE"), a[1]), true); break;
+                case "9": Toast(Tr("TOAST_NET_BROKEN"), true); break;
+            }
+        }
+        if (m.LastTacticHelp) { m.LastTacticHelp = false; Toast(Tr("TOAST_TACTIC_HELP"), true); AudioDirector.Ui("ui_error"); }
         if (m.LastSight is { } sight) { m.LastSight = null; Toast(string.Format(Tr("TOAST_SIGHT_DONE"), SightName(sight))); }
         if (m.LastRestock is { } rs) { m.LastRestock = null; var a = rs.Split('|'); Toast(string.Format(Tr("TOAST_MISSILE_RESTOCK"), a[0], a[1])); }
         if (m.LastCrewLevel is { } lv) { m.LastCrewLevel = null; var a = lv.Split('|'); Toast(string.Format(Tr("TOAST_CREW_LEVEL"), a[0], a[1])); }
@@ -359,6 +402,33 @@ public partial class Main
                     string label = site.Roaming ? $"{TranslationServer.Translate("NEAR_HUNTERS")} ({ships.Count})" : $"{Camps.Leader(sim, sim.CurrentSystem, site.Index)} {TranslationServer.Translate("CAMP_OF")} ({ships.Count})";
                     DrawString(_font, p + new Vector2(-220, -36 * U * 0.2f - 30), label, HorizontalAlignment.Center, 440, 26, col);
                 }
+                // niyet göstergesi (v0.44): grup ne yapıyor, oyuncu okuyabilsin
+                var intent = ships[0].Routed ? Intent.Flee : ships.Max(s => s.Intent);
+                if (intent != Intent.None)
+                {
+                    var icol = intent switch { Intent.Attack => new Color(1f, 0.4f, 0.3f), Intent.Hold => new Color(1f, 0.8f, 0.35f), Intent.Withdraw => new Color(0.6f, 0.85f, 1f), _ => new Color(0.85f, 0.85f, 0.9f) };
+                    var ip = p + new Vector2(0, -36 * U * 0.2f - 62);
+                    float pulse = 0.75f + 0.25f * Mathf.Sin(t * 5f);
+                    var pts = intent switch
+                    {
+                        Intent.Attack => new[] { ip + new Vector2(-9, 7), ip + new Vector2(0, -9), ip + new Vector2(9, 7) },
+                        Intent.Hold => new[] { ip + new Vector2(-8, -8), ip + new Vector2(8, -8), ip + new Vector2(8, 8), ip + new Vector2(-8, 8) },
+                        Intent.Withdraw => new[] { ip + new Vector2(-9, -7), ip + new Vector2(0, 9), ip + new Vector2(9, -7) },
+                        _ => new[] { ip + new Vector2(-10, 0), ip + new Vector2(0, -6), ip + new Vector2(10, 0), ip + new Vector2(0, 6) },
+                    };
+                    DrawColoredPolygon(pts, new Color(icol, pulse));
+                    DrawString(_font, ip + new Vector2(16, 8), TranslationServer.Translate("INTENT_" + (int)intent), HorizontalAlignment.Left, 300, 20, icol);
+                }
+            }
+            // kaçan gemiler: kapıya giden kesik iz
+            foreach (var fs in sim.Ships)
+            {
+                if (!fs.Routed || fs.Destroyed || fs.FleeTo is not { } ft) continue;
+                var a = Units.ToPixels(fs.Position); var b = Units.ToPixels(ft);
+                DrawDashedLine(a, b, new Color(0.85f, 0.85f, 0.9f, 0.35f), 2f, 14f);
+                DrawArc(a, 26f, 0, Mathf.Tau, 20, new Color(0.9f, 0.9f, 1f, 0.5f + 0.3f * Mathf.Sin(t * 6f)), 2f, true);
+            }
+            {
             }
             // görülecek yerler
             foreach (var s in Sights.Open(sim, sys))

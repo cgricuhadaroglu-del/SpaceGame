@@ -65,8 +65,10 @@ public static class PirateAi
         float preferred = role switch { PirateRole.Brawler => range * 0.4f, PirateRole.Sniper => range * 0.85f, _ => range * 0.6f };
         float aim = CombatModel.LeadAngle(ship.Position, ship.Velocity, target, ship.MainProjectileSpeed);
 
+        if (ship.Intent is World.Intent.Hold or World.Intent.Withdraw && World.Tactics.Think(ship, sim, target, dist, range, aim)) return;
+
         float fleeAt = role switch { PirateRole.Brawler => 0.1f, PirateRole.Sniper => 0.3f, _ => 0.2f };
-        if (ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped)
+        if (ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped && ship.Style != "orgu" && ship.Style != "kul")
         {
             // yeniden toplanma (görev 145): kaçmayan en yakın dosta git; yanına varınca savaşa döner
             var mate = sim.Ships.Where(o => o != ship && o.Faction == ship.Faction && o.Ai == AiKind.Pirate && !o.Destroyed && !o.Disabled && o.HullHp >= o.HullMax * 0.4f)

@@ -1,0 +1,38 @@
+{
+  "id": "orgu_igne",
+  "nameKey": "SHIP_ORGU_IGNE",
+  "hull": "hull_interceptor",
+  "parts": [
+    {
+      "part": "orgu_pulse",
+      "x": 6.5,
+      "y": 1.5
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 5.5,
+      "y": 1.5
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 1.5
+    },
+    {
+      "part": "bridge",
+      "x": 4,
+      "y": 1.5
+    },
+    {
+      "part": "reactor_small",
+      "x": 2,
+      "y": 1
+    }
+  ],
+  "shape": [
+    "####...",
+    "#######",
+    "####..."
+  ],
+  "look": "orgu"
+}

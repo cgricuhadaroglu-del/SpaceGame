@@ -89,6 +89,8 @@ public sealed class Simulation
     public List<string> TechWeb { get; set; } = new();
     /// <summary>Benzersiz gemi tasarımları ("unique_*" şablonları; tersanede satılmaz, hikâye ödülü). Oyun doldurur.</summary>
     public Dictionary<string, ShipDesign> UniqueDesigns { get; } = new();
+    /// <summary>Yalnız NPC'lerin kullandığı tasarımlar (v0.44: Örgü robot gemileri orgu_*).</summary>
+    public Dictionary<string, ShipDesign> NpcDesigns { get; } = new();
     /// <summary>Ağ değişince artar (önbellek).</summary>
     public int TechWebVersion { get; set; }
     /// <summary>Son varan konvoyun kimliği ve son konvoy sonucu (arayüz gösterince null'lar).</summary>
@@ -581,7 +583,7 @@ public sealed class Simulation
         foreach (var s in _ships)
             if (World.SimLod.SkipThink(this, s, tick, lodCount, lodFocus)) { } // uzak gemi: son emri sürdürür (karar 464)
             else if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
-            else if (s.Routed) World.Morale.FleeThink(s, this);
+            else if (s.Routed) World.Tactics.FleeThink(s, this);
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
             else if (s.Ai == AiKind.Trader) TraderAi.Think(s, this);
             else if (s.Ai == AiKind.Nest || s.Ai == AiKind.Tower) NestThink(s);

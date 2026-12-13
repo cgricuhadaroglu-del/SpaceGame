@@ -25,7 +25,7 @@ public partial class PauseMenu : CanvasLayer
     public event Action<NewGameOptions>? NewGameRequested;
 
     /// <summary>Seçenek değerleri: boyut (sistem sayısı) ve yoğunluk.</summary>
-    public static readonly int[] Sizes = { 16, 24, 40 };
+    public static readonly int[] Sizes = { 40, 100, 200 }; // kullanıcı kararı 13.12 20:40Z: en çok 200 sistem
     public static readonly float[] Densities = { 0.75f, 1f, 1.4f };
     private VBoxContainer _newGame = null!;
     private CheckBox _legacy = null!;

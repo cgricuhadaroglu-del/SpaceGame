@@ -142,9 +142,11 @@ public static class Camps
     {
         var m = sim.Mech;
         m.CampSystem = sim.CurrentSystem.Id;
-        m.CampLive.Clear(); m.CampHailed.Clear(); m.CampHail = null; m.CampDare = -1;
+        m.CampLive.Clear(); m.CampFled.Clear(); m.Tactic.Clear(); m.CampHailed.Clear(); m.CampHail = null; m.CampDare = -1;
         if (!sim.PiratesEnabled || sim.PirateDesign is null) return 0;
         int made = 0;
+        int escaped = Tactics.TakeEscaped(sim);
+        if (escaped > 0) m.LastTactic = "8|" + escaped + "|";
         foreach (var c in Active(sim, sim.CurrentSystem))
         {
             if (Truce(sim, sim.CurrentSystem, c.Index)) continue; // haraç ödendi: kamp çekildi
@@ -155,11 +157,29 @@ public static class Camps
                 b.Style = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
                 b.Camp = c.Index + 1; b.CampPos = c.Pos; b.CampRoam = c.Roaming; b.Band = band; b.Leader = true; leader = b.Id; n++;
             }
-            for (int i = 0; i < c.Size; i++)
+            bool machine = Tactics.MachineSystem(sim, sim.CurrentSystem);
+            int size = c.Size + (made == 0 ? escaped : 0);
+            if (machine)
+            {
+                // Örgü düğümü: bir düğüm gemisi (ağın merkezi) + kalabalık iğne sürüsü; büyük kampta çekirdek
+                foreach (var old in sim.Ships.Where(x => x.Band == band).ToList()) sim.Remove(old);
+                n = 0; leader = 0;
+                string hubId = c.Boss && sim.NpcDesigns.ContainsKey("orgu_cekirdek") ? "orgu_cekirdek" : "orgu_dugum";
+                if (sim.NpcDesigns.TryGetValue(hubId, out var hubD))
+                {
+                    var h = sim.Spawn(hubD, c.Pos, 0, 1, AiKind.Pirate);
+                    h.Style = "orgu"; h.Camp = c.Index + 1; h.CampPos = c.Pos; h.CampRoam = c.Roaming; h.Band = band; h.Leader = true; leader = h.Id; n++;
+                }
+                size = c.Size * 2 + 1;
+            }
+            for (int i = 0; i < size; i++)
             {
                 float a = i * 2.4f, r = 10f + 5f * MathF.Sqrt(i);
                 var pos = c.Pos + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r;
-                if (sim.SpawnPirateAt(pos, a) is not { } s) continue;
+                Ship? s;
+                if (machine) { s = sim.Spawn(sim.NpcDesigns["orgu_igne"], pos, a, 1, AiKind.Pirate); s.Style = "orgu"; }
+                else s = sim.SpawnPirateAt(pos, a);
+                if (s is null) continue;
                 s.Camp = c.Index + 1; s.CampPos = pos; s.Band = band; s.CampRoam = c.Roaming;
                 if (leader == 0) { s.Leader = true; leader = s.Id; }
                 n++;
@@ -190,7 +210,8 @@ public static class Camps
         var sys = sim.CurrentSystem;
         sim.Mech.CampCleared[Key(sys.Id, idx)] = sim.Day;
         int level = Level(sim, sys);
-        float pay = MathF.Round(BountyPerShip * ships * (1f + level * 0.25f) * sim.Difficulty.Income * (sim.Mech.CampDare == idx ? DareBonus : 1f));
+        int fled = Math.Min(ships, sim.Mech.CampFled.GetValueOrDefault(idx));
+        float pay = MathF.Round(BountyPerShip * (ships - fled + fled * Tactics.FledShare) * (1f + level * 0.25f) * sim.Difficulty.Income * (sim.Mech.CampDare == idx ? DareBonus : 1f));
         sim.Credits += pay;
         sim.Mech.ResearchExtra += 1 + level / 2; // kamp kayıtları araştırmaya katkı verir
         Reputation.OnPirateKilled(sim); Reputation.OnPirateKilled(sim);

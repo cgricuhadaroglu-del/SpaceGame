@@ -150,6 +150,14 @@ public sealed class MechState
     [JsonIgnore] public string? LastSurvey { get; set; }
     [JsonIgnore] public string? LastRemote { get; set; }
     [JsonIgnore] public string? LastMorale { get; set; }
+    // v0.44 taktik katmanı (Tactics): grup niyeti, saat, bildirim; Escaped kayda girer (sistem → oraya kaçan gemi sayısı)
+    [JsonIgnore] public Dictionary<int, TacticState> Tactic { get; set; } = new();
+    [JsonIgnore] public float TacticClock { get; set; }
+    [JsonIgnore] public float TacticTime { get; set; }
+    [JsonIgnore] public string? LastTactic { get; set; }
+    [JsonIgnore] public bool LastTacticHelp { get; set; }
+    [JsonIgnore] public Dictionary<int, int> CampFled { get; set; } = new();
+    public Dictionary<int, int> Escaped { get; set; } = new();
     [JsonIgnore] public string? LastVeteran { get; set; }
     [JsonIgnore] public int InFormation { get; set; }
 

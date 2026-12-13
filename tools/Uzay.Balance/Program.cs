@@ -104,6 +104,10 @@ public static class Program
                 // Sur (Sur Hanesi): mazgallı kale duvarı
                 ("unique_sur", "hull_carrier", "carrier", "sur", Shape(26, 16, (u, v) => MathF.Abs(v) < 0.72f || (((int)(u * 13)) % 2 == 0 && u > 0.1f && u < 0.9f)), new[] { ("shield_projector", 2, 0) }),
                 // Gri Kabuk (Gölge): hilal
+                // Örgü (robot ağı): iğne (sürü), düğüm (artı biçimli ağ merkezi), çekirdek (altıgen halka)
+                ("orgu_igne", "hull_interceptor", "gunship", "orgu", Shape(7, 3, (u, v) => MathF.Abs(v) < 1.15f - u * 0.9f || u < 0.3f), new[] { ("orgu_pulse", 2, 1), ("engine_orgu", 1, -1) }),
+                ("orgu_dugum", "hull_frigate", "gunship", "orgu", Shape(11, 11, (u, v) => MathF.Abs(v) < 0.3f || MathF.Abs(u - 0.5f) < 0.15f || (MathF.Abs(v) < 0.62f && MathF.Abs(u - 0.5f) < 0.31f)), new[] { ("orgu_lance", 1, 0), ("orgu_pulse", 4, 1), ("engine_orgu", 3, -1) }),
+                ("orgu_cekirdek", "hull_cruiser", "gunship", "orgu", Shape(18, 16, (u, v) => { float dx = (u - 0.5f) * 2f, r = MathF.Abs(dx) * 0.8660254f + MathF.Abs(v) * 0.5f; float hx = MathF.Max(r, MathF.Abs(v)); return hx < 0.98f && (!(hx < 0.36f && hx > 0.2f) || MathF.Abs(v) < 0.09f || MathF.Abs(dx) < 0.09f); }), new[] { ("orgu_lance", 4, 0), ("orgu_pulse", 6, 1), ("engine_orgu", 6, -1) }),
                 ("unique_gri_kabuk", "hull_destroyer", "gunship", "gri", Shape(13, 9, (u, v) => { float dx = u - 0.45f, r2 = dx * dx * 4f + v * v; float ex = u - 0.95f; return r2 < 1f && !(ex * ex * 5f + v * v < 0.35f); }), new[] { ("dust_cloak", 1, 0), ("engine_kul", 2, -1) }),
             };
             foreach (var u in defs)
@@ -114,7 +118,7 @@ public static class Program
                 string? shapeErr = Uzay.Sim.Ships.CustomHull.Check(cat.Hulls[u.Hull], u.Shape);
                 var seedParts = new List<PartPlacement>();
                 foreach (var (part, n, prefer) in u.Seed) for (int k = 0; k < n; k++) DesignTools.PlaceOne(bp0, cat, seedParts, part, prefer);
-                var (parts, added) = DesignTools.AutoFill(bp0 with { Parts = seedParts }, cat, u.Role, maxParts: 140);
+                var (parts, added) = DesignTools.AutoFill(bp0 with { Parts = seedParts }, cat, u.Role, available: u.Look == "orgu" ? id => cat.Parts[id] is { } pd && !pd.IsGun && pd.Tier <= 3 && pd.Category != PartCategory.Armor : null, maxParts: 140);
                 var bp = bp0 with { Parts = parts };
                 var built = ShipBuilder.Build(bp, cat);
                 Console.WriteLine($"{u.Id}: şekil {shapeErr ?? "tamam"} {Uzay.Sim.Ships.CustomHull.Cells(u.Shape)} kare, {parts.Count} parça, geçerli {built.IsValid} {string.Join(",", built.Issues.Select(i => i.Code))}, DPS {(built.Design is { } bd ? TaskGroups.Dps(bd) : 0):0}");

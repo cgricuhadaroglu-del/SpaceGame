@@ -1,0 +1,18 @@
+{
+  "id": "engine_orgu",
+  "category": "engine",
+  "tier": 3,
+  "unique": true,
+  "width": 1,
+  "height": 1,
+  "mass": 0.9,
+  "hp": 18,
+  "powerDraw": 2,
+  "thrust": 260,
+  "maneuverThrust": 22,
+  "price": 2400,
+  "tags": [
+    "orgu",
+    "silent"
+  ]
+}

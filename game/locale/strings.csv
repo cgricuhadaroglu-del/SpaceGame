@@ -192,9 +192,9 @@ NEW_TITLE,New game,Yeni oyun
 NEW_SEED,Seed (same seed = same galaxy),Seed (aynı seed = aynı galaksi)
 NEW_RANDOM,Random,Rastgele
 NEW_SIZE,Galaxy size,Galaksi boyutu
-NEW_SIZE_0,Small (16 systems),Küçük (16 sistem)
-NEW_SIZE_1,Medium (24 systems),Orta (24 sistem)
-NEW_SIZE_2,Large (40 systems),Büyük (40 sistem)
+NEW_SIZE_0,Small (40 systems),Küçük (40 sistem)
+NEW_SIZE_1,Medium (100 systems),Orta (100 sistem)
+NEW_SIZE_2,Large (200 systems),Büyük (200 sistem)
 NEW_DENSITY,Star density,Yıldız yoğunluğu
 NEW_DENSITY_0,Sparse (longer routes),Seyrek (uzun rotalar)
 NEW_DENSITY_1,Normal,Olağan
@@ -3879,14 +3879,14 @@ TOAST_TACTIC_WITHDRAW,"{0} is falling back: the wounded go first, the rest cover
 TOAST_TACTIC_FLEE,{0} judged you too strong: {1} ships are fleeing.,{0} seni fazla güçlü buldu: {1} gemi kaçıyor.
 TOAST_TACTIC_FLEE_TO,{0} judged you too strong: {1} ships are fleeing to the {2} gate. Ships that escape pay less bounty.,{0} seni fazla güçlü buldu: {1} gemi {2} kapısına kaçıyor. Kaçan gemi daha az ödül bırakır.
 TOAST_ESCAPED_HERE,{0} ships that fled from you have joined the camp here.,Senden kaçan {0} gemi buradaki kampa katılmış.
-TOAST_NET_BROKEN,Node destroyed: the Weave swarm is stunned for a moment.,Düğüm yok edildi: Örgü sürüsü bir an sersemledi.
+TOAST_NET_BROKEN,Node destroyed: the Tally swarm lost count for a moment.,Düğüm yok edildi: Sayıcı sürüsü bir an sayıyı şaşırdı.
 TOAST_TACTIC_HELP,The camp called for help: another pack is coming for you.,Kamp yardım çağırdı: öbür sürü üstüne geliyor.
-PART_ORGU_PULSE,Weave pulse emitter,Örgü darbe yayıcı
-PART_DESC_ORGU_PULSE,"Tiny, fast and cold. Weak alone, deadly in a swarm.","Küçük, hızlı, soğuk. Tek başına zayıf, sürüde ölümcül."
-PART_ORGU_LANCE,Weave lance,Örgü mızrağı
-PART_DESC_ORGU_LANCE,The node's long-range turret.,Düğümün uzun menzilli tareti.
-PART_ENGINE_ORGU,Weave ring drive,Örgü halka motoru
-PART_DESC_ENGINE_ORGU,A silent white ring of thrust.,"Sessiz, beyaz bir itki halkası."
+PART_ORGU_PULSE,Tally rail needle,Sayıcı ray iğnesi
+PART_DESC_ORGU_PULSE,"A small, exact rail gun. Weak alone, deadly when a swarm counts you down.","Küçük, şaşmaz bir ray topu. Tek başına zayıf, sürü seni sayarken ölümcül."
+PART_ORGU_LANCE,Tally rail turret,Sayıcı ray tareti
+PART_DESC_ORGU_LANCE,The node's long-range rail turret. It does not miss twice.,Düğümün uzun menzilli ray tareti. İki kez ıskalamaz.
+PART_ENGINE_ORGU,Tally silent drive,Sayıcı sessiz sürücü
+PART_DESC_ENGINE_ORGU,"No flame, no sound. Only acceleration.","Alev yok, ses yok. Yalnız ivme."
 SHIP_ORGU_IGNE,Needle,İğne
 SHIP_ORGU_DUGUM,Node,Düğüm
 SHIP_ORGU_CEKIRDEK,Core,Çekirdek
