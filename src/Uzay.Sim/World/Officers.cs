@@ -17,7 +17,7 @@ public sealed record Officer(string Name, OfficerRole Role, int Level, int Portr
 public static class Officers
 {
     public const float HirePerLevel = 500f;
-    public const float WagePerLevel = 8f;
+    public const float WagePerLevel = 12f;
     public const float BonusPerLevel = 0.06f;
     public const int PortraitCount = 12;
     public const int CandidatesPerStation = 2;

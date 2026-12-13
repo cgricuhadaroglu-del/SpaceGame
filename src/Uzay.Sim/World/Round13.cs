@@ -200,7 +200,7 @@ public static class Abilities
     }
 
     /// <summary>Doktrin ve yetenek birlikte: Round7.Apply çağırır.</summary>
-    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); Round19.Apply(sim); Round21.Apply(sim); }
+    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); Round19.Apply(sim); Round21.Apply(sim); TechWeb.Apply(sim); }
 }
 
 /// <summary>
@@ -262,6 +262,7 @@ public static class Round13
         k *= Round17.DroneFactor(sim, p, ship);
         k *= Round21.StarHit(sim, p);
         k *= Round21.DefenseFactor(ship);
+        k *= TechWeb.HitFactor(sim, p, ship); // doktrin ağı: rol zırhı, dron hasarı
         if (p.Rail && part >= 0 && part < ship.Design.Parts.Count && ship.Design.Parts[part].Def.Category == PartCategory.Armor) k *= RailArmor;
         return k;
     }

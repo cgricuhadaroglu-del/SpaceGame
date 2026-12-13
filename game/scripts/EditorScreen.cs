@@ -78,6 +78,9 @@ public partial class EditorScreen : Node2D
     private CheckButton _mirrorBtn = null!, _gridBtn = null!, _drawBtn = null!;
     private bool _drawHull;
     private int _paint = -1; // sürükleyerek çizim: 1 ekle, 0 sil
+    private int _brush = 1; // fırça boyu (1-3)
+    private (int X, int Y)? _rectStart; // Shift+sürükle: dikdörtgen
+    private bool _rectOn;
     private PanelContainer? _guide;
     private const string GuideSeenFile = "user://editor_guide_seen";
 
@@ -427,7 +430,11 @@ public partial class EditorScreen : Node2D
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_drawHull && e is InputEventMouseButton { Pressed: false }) _paint = -1;
+        if (_drawHull && e is InputEventMouseButton { Pressed: false })
+        {
+            if (_rectStart is { } rs) { PaintCells(BrushCells(rs.X, rs.Y), _rectOn); _rectStart = null; _overlay.QueueRedraw(); }
+            _paint = -1;
+        }
         if (_drawHull && _paint >= 0 && e is InputEventMouseMotion) PaintCell(_paint == 1);
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
@@ -438,6 +445,8 @@ public partial class EditorScreen : Node2D
                 case MouseButton.WheelDown when _ghost is not null && !mb.CtrlPressed: RotateGhost(90); break;
                 case MouseButton.WheelUp: _zoomIndex = Mathf.Max(0, _zoomIndex - 1); break;
                 case MouseButton.WheelDown: _zoomIndex = Mathf.Min(Zooms.Length - 1, _zoomIndex + 1); break;
+                case MouseButton.Left or MouseButton.Right when _drawHull && mb.ShiftPressed:
+                    _rectStart = (Mathf.FloorToInt(MouseCell.X), Mathf.FloorToInt(MouseCell.Y)); _rectOn = mb.ButtonIndex == MouseButton.Left; break;
                 case MouseButton.Left when _drawHull: _paint = 1; PaintCell(true); break;
                 case MouseButton.Right when _drawHull: _paint = 0; PaintCell(false); break;
                 case MouseButton.Left when mb.ShiftPressed && _ghost is null: ToggleSelect(); break;
@@ -950,6 +959,11 @@ public partial class EditorScreen : Node2D
         _drawBtn = new CheckButton { Text = Tr("EDITOR_DRAW_HULL"), TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _drawBtn.Toggled += on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; UpdatePanel(); _overlay.QueueRedraw(); };
         shapeRow.AddChild(_drawBtn);
+        var brush = new OptionButton { TooltipText = Tr("EDITOR_BRUSH_TIP") };
+        for (int bi = 1; bi <= 3; bi++) brush.AddItem(string.Format(Tr("EDITOR_BRUSH"), bi, bi));
+        brush.ItemSelected += i => { _brush = (int)i + 1; _overlay.QueueRedraw(); };
+        shapeRow.AddChild(brush);
+        shapeRow.AddChild(Button(Tr("EDITOR_BLANK"), BlankHull, Tr("EDITOR_BLANK_TIP")));
         shapeRow.AddChild(Button(Tr("EDITOR_RESET_SHAPE"), ResetShape, Tr("EDITOR_RESET_SHAPE_TIP")));
         rbox.AddChild(shapeRow);
         var helpers = new HFlowContainer();
@@ -1270,20 +1284,49 @@ public partial class EditorScreen : Node2D
     internal bool DrawHullOn => _drawHull;
     internal HullDef Template => _data.Catalog.Hulls.TryGetValue(_hull.Id, out var t) ? t : _hull;
 
-    /// <summary>Fare altındaki hücreyi ekler/siler; gövde sınırı dışına eklemek tuvali büyütür, parçalar kaymaz.</summary>
-    private void PaintCell(bool on)
+    internal int Brush => _brush;
+    internal (int X, int Y)? RectStart => _rectStart;
+
+    /// <summary>Fırça altındaki hücreler (fırça boyu N×N; ayna açıksa karşı yarıda da).</summary>
+    internal List<(int X, int Y)> BrushCells(int? fromX = null, int? fromY = null)
     {
         var c = MouseCell;
-        int x = Mathf.FloorToInt(c.X), y = Mathf.FloorToInt(c.Y);
+        int mx = Mathf.FloorToInt(c.X), my = Mathf.FloorToInt(c.Y);
+        var list = new List<(int, int)>();
+        if (fromX is { } fx && fromY is { } fy)
+        {
+            for (int y = Mathf.Min(fy, my); y <= Mathf.Max(fy, my); y++)
+                for (int x = Mathf.Min(fx, mx); x <= Mathf.Max(fx, mx); x++) list.Add((x, y));
+        }
+        else
+        {
+            int o = (_brush - 1) / 2;
+            for (int y = 0; y < _brush; y++) for (int x = 0; x < _brush; x++) list.Add((mx - o + x, my - o + y));
+        }
+        if (_mirror)
+        {
+            int h = _hull.Height;
+            foreach (var (x, y) in list.ToList()) { var m = (x, h - 1 - y); if (!list.Contains(m)) list.Add(m); }
+        }
+        return list;
+    }
+
+    /// <summary>Kare kare gövde: fırça altındaki hücreleri ekler/siler; sınır dışına eklemek tuvali büyütür, parçalar kaymaz.</summary>
+    private void PaintCell(bool on) => PaintCells(BrushCells(), on);
+
+    private void PaintCells(List<(int X, int Y)> cells, bool on)
+    {
         var shape = _hull.Custom ? _hull.Layout : CustomHull.FromTemplate(Template);
-        if (CustomHull.Filled(shape, x, y) == on) return;
-        if (!on && CustomHull.Cells(shape) <= 1) return;
+        cells = cells.Where(c => CustomHull.Filled(shape, c.X, c.Y) != on).ToList();
+        if (cells.Count == 0) return;
+        if (!on && CustomHull.Cells(shape) - cells.Count < 1) return;
         var t = Template;
-        int dx = Mathf.Max(0, -x), dy = Mathf.Max(0, -y);
+        int dx = Mathf.Max(0, -cells.Min(c => c.X)), dy = Mathf.Max(0, -cells.Min(c => c.Y));
         var rows = shape.Select(r => new string('.', dx) + r).ToList();
         for (int k = 0; k < dy; k++) rows.Insert(0, "");
-        while (y + dy >= rows.Count) rows.Add("");
-        var canvas = CustomHull.Set(rows.ToArray(), x + dx, y + dy, on);
+        while (cells.Max(c => c.Y) + dy >= rows.Count) rows.Add("");
+        var canvas = rows.ToArray();
+        foreach (var (x, y) in cells) canvas = CustomHull.Set(canvas, x + dx, y + dy, on);
         var (trimmed, tx, ty) = CustomHull.Trim(canvas);
         // sert sınırlar: tıklama reddedilir ve nedeni gösterilir
         if (on && CustomHull.Cells(trimmed) > CustomHull.MaxCells(t)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_BIG"), CustomHull.MaxCells(t))); return; }
@@ -1297,6 +1340,19 @@ public partial class EditorScreen : Node2D
         _hull = same ? t : CustomHull.Make(t, trimmed);
         AudioDirector.Ui("ui_click");
         Rebuild();
+    }
+
+    /// <summary>Sıfırdan çiz: gövde küçük bir çekirdeğe iner, parçalar kalkar, çizim modu açılır (geri al ile dönülür).</summary>
+    private void BlankHull()
+    {
+        Remember();
+        var t = Template;
+        int w = Mathf.Max(2, Mathf.CeilToInt(Mathf.Sqrt(CustomHull.MinCells(t)))), h = Mathf.CeilToInt(CustomHull.MinCells(t) / (float)w);
+        _parts.Clear();
+        _hull = CustomHull.Make(t, Enumerable.Repeat(new string('#', w), h).ToArray());
+        _drawBtn.ButtonPressed = true;
+        Rebuild();
+        _status.Text = Tr("EDITOR_BLANK_DONE");
     }
 
     private void ShapeRefused(string why)
@@ -1390,16 +1446,20 @@ public partial class EditorOverlay : Node2D
         if (Editor.DrawHullOn)
         {
             var faint = new Color(0.95f, 0.75f, 0.4f, 0.16f);
-            for (int y = -3; y < hull.Height + 3; y++)
-                for (int x = -3; x < hull.Width + 3; x++)
+            var tpl = Editor.Template;
+            int gx = Mathf.Max(3, (CustomHull.MaxWidth(tpl) - hull.Width + 1) / 2), gy = Mathf.Max(3, (CustomHull.MaxHeight(tpl) - hull.Height + 1) / 2);
+            for (int y = -gy; y < hull.Height + gy; y++)
+                for (int x = -gx; x < hull.Width + gx; x++)
                     if (!hull.IsMountCell(x, y))
                         DrawRect(new Rect2(Editor.CellToWorld(new NVec(x, y)), new Vector2(U, U)), faint, false, 0.5f);
-            var mc = Editor.MouseCell;
-            int hx = Mathf.FloorToInt(mc.X), hy = Mathf.FloorToInt(mc.Y);
-            bool filled = hull.IsMountCell(hx, hy);
-            var hr = new Rect2(Editor.CellToWorld(new NVec(hx, hy)), new Vector2(U, U));
-            DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f, 0.25f) : new Color(0.4f, 1f, 0.5f, 0.3f));
-            DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f) : new Color(0.4f, 1f, 0.5f), false, 1.5f);
+            var rs = Editor.RectStart;
+            foreach (var (hx, hy) in rs is { } r0 ? Editor.BrushCells(r0.X, r0.Y) : Editor.BrushCells())
+            {
+                bool filled = hull.IsMountCell(hx, hy);
+                var hr = new Rect2(Editor.CellToWorld(new NVec(hx, hy)), new Vector2(U, U));
+                DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f, 0.25f) : new Color(0.4f, 1f, 0.5f, 0.3f));
+                DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f) : new Color(0.4f, 1f, 0.5f), false, 1.5f);
+            }
         }
 
         // Ayna ekseni (görev 156)

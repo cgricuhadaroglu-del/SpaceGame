@@ -2460,12 +2460,12 @@ ANALYSIS_CREW_TIGHT,Crew supply {0:0}%: a corridor or crew quarters would help i
 BUILD_BAD_SHAPE,The drawn hull shape breaks the rules (see hull drawing),Çizilen gövde şekli kurallara uymuyor (gövde çizimine bak)
 SHAPE_ERR_CHARS,Shape contains invalid cells.,Şekilde geçersiz hücre var.
 SHAPE_ERR_SMALL,Hull too small: at least {0} cells.,Gövde çok küçük: en az {0} hücre.
-SHAPE_ERR_BIG,Hull too large: at most {0} cells (1.5x the template).,"Gövde çok büyük: en çok {0} hücre (şablonun 1,5 katı)."
+SHAPE_ERR_BIG,Hull too large: at most {0} cells (3x the template).,Gövde çok büyük: en çok {0} hücre (şablonun 3 katı).
 SHAPE_ERR_SPAN,Hull too long or wide: at most {0}x{1} cells.,Gövde çok uzun ya da geniş: en çok {0}x{1} hücre.
 SHAPE_ERR_SPLIT,Hull must be one piece: every cell must touch another.,Gövde tek parça olmalı: her hücre bir başkasına değmeli.
 BUILD_BAD_SHAPE_FIX,"Open hull drawing and fix the shape: keep it one piece and within the size limits, or press Reset shape.",Gövde çizimini aç ve şekli düzelt: tek parça ve boyut sınırları içinde kalsın ya da Şekli sıfırla'ya bas.
-EDITOR_DRAW_HULL,Draw hull (H),Gövde çiz (H)
-EDITOR_DRAW_HULL_TIP,"Draw your own hull shape. Left click or drag adds cells, right click removes. Starts from the chosen hull; stats grow with cell count.","Kendi gövde şeklini çiz. Sol tık ya da sürükle hücre ekler, sağ tık siler. Seçili gövdeden başlar; değerler hücre sayısıyla büyür."
+EDITOR_DRAW_HULL,Draw hull tile by tile (H),Kare kare gövde çiz (H)
+EDITOR_DRAW_HULL_TIP,"Build your hull one tile at a time. Left click or drag adds tiles, right click removes. Shift+drag fills a rectangle. Mirror works here too. Stats and price grow with tile count.","Gövdeni kare kare kur. Sol tık ya da sürükle kare ekler, sağ tık siler. Shift+sürükle dikdörtgen doldurur. Ayna burada da çalışır. Değerler ve fiyat kare sayısıyla büyür."
 EDITOR_RESET_SHAPE,Reset shape,Şekli sıfırla
 EDITOR_RESET_SHAPE_TIP,Return to the template hull's own shape (and sprite).,Şablon gövdenin kendi şekline (ve çizimine) dön.
 EDITOR_SHAPE_RESET,Shape reset to the template hull.,Şekil şablon gövdeye döndü.
@@ -2724,3 +2724,8 @@ CAMP_OF,camp,kampı
 TOAST_CAMP_PAID,Paid {1:0} cr to {0}. The camp pulls back for 3 days.,{0} için {1:0} kr ödendi. Kamp 3 gün çekildi.
 TOAST_CAMP_DARED,{0} takes the challenge. All ships incoming!,{0} meydan okumayı kabul etti. Hepsi geliyor!
 TOAST_CAMP_BACK,{0} watches you go.,{0} gidişini izliyor.
+EDITOR_BRUSH,Brush {0}x{1},Fırça {0}x{1}
+EDITOR_BRUSH_TIP,How many tiles one click paints.,Bir tıklamanın kaç kare boyadığı.
+EDITOR_BLANK,Start from scratch,Sıfırdan çiz
+EDITOR_BLANK_TIP,"Shrinks the hull to a small core and removes the parts, so you can draw the whole ship tile by tile. Undo brings it back.",Gövdeyi küçük bir çekirdeğe indirir ve parçaları kaldırır; bütün gemiyi kare kare çizersin. Geri al eski hâline döndürür.
+EDITOR_BLANK_DONE,"Blank core ready. Left drag to add tiles, right drag to remove, Shift+drag for a rectangle.","Boş çekirdek hazır. Sol sürükle kare ekler, sağ sürükle siler, Shift+sürükle dikdörtgen."

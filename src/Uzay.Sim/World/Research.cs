@@ -100,19 +100,26 @@ public static class Research
     public const float LabPerMinute = 1f;
 
     public static float Earned(Simulation sim) =>
-        sim.Mech.ResearchExtra + Career.Get(sim, "scans") * 3 + Career.Get(sim, "signals") * 4 + Career.Get(sim, "ruins") * 10
-        + Career.Get(sim, "inscriptions") * 6 + Career.Get(sim, "scout_reports") * 3 + Career.Get(sim, "planet_surveys") * 2 + sim.Mech.ResearchBonus;
+        sim.Mech.ResearchExtra + Career.Get(sim, "scans") * 3 + Career.Get(sim, "signals") * 4 + Career.Get(sim, "ruins") * 10 * TechWeb.LorePointFactor(sim)
+        + Career.Get(sim, "inscriptions") * 6 * TechWeb.LorePointFactor(sim) + Career.Get(sim, "scout_reports") * 3 + Career.Get(sim, "planet_surveys") * 2 + sim.Mech.ResearchBonus;
 
     public static float Points(Simulation sim) => Earned(sim) - sim.Mech.ResearchSpent;
 
     public static bool Has(Simulation sim, string id) => sim.Mech.Techs.Contains(id);
 
-    public static int Era(Simulation sim)
+    /// <summary>Bulunulan çağ: teknoloji sayısı, ana hikâyenin açtığı tavanı aşamaz (kullanıcı 13.12 19:27Z: hemen gelişmemeli).</summary>
+    public static int Era(Simulation sim) => Math.Min(RawEra(sim), MainStory.EraCap(sim));
+
+    /// <summary>Hikâye tavanı olmadan, yalnız teknoloji sayısına göre çağ.</summary>
+    public static int RawEra(Simulation sim)
     {
         int era = 1;
         while (era < MaxEra && sim.Mech.Techs.Count(t => Techs.FirstOrDefault(x => x.Id == t)?.Era == era) >= Needs(era)) era++;
         return era;
     }
+
+    /// <summary>Bir sonraki çağ ana hikâye yüzünden mi kapalı (arayüz nedeni gösterir).</summary>
+    public static bool StoryLocked(Simulation sim) => RawEra(sim) > Era(sim) || (Era(sim) < MaxEra && Era(sim) >= MainStory.EraCap(sim));
 
     public static bool Available(Simulation sim, TechDef t) => !Has(sim, t.Id) && t.Era <= Era(sim) && !TimeLocked(sim, t.Era);
 
@@ -179,7 +186,7 @@ public static class Research
 
     // ---- etkiler
     /// <summary>t_sensors: ping menzili +%50, bekleme -%30.</summary>
-    public static float PingRange(Simulation sim) => Has(sim, "t_sensors") ? 1.5f : 1f;
+    public static float PingRange(Simulation sim) => (Has(sim, "t_sensors") ? 1.5f : 1f) * TechWeb.PingFactor(sim);
     public static float PingCooldown(Simulation sim) => Has(sim, "t_sensors") ? 0.7f : 1f;
     /// <summary>t_kits: onarım kiti gövdenin %45'ini doldurur.</summary>
     public static float KitShare(Simulation sim) => Has(sim, "t_kits") ? 0.45f : FieldRepair.HullShare;
@@ -190,6 +197,6 @@ public static class Research
     /// <summary>t_shields: oyuncu kalkan dolumu +%15.</summary>
     public static float ShieldRegen(Simulation sim) => Has(sim, "t_shields") ? 1.15f : 1f;
     /// <summary>t_scout_drive: keşif süresi -%40, kayıp olasılığı yarı.</summary>
-    public static float ScoutTime(Simulation sim) => Has(sim, "t_scout_drive") ? 0.6f : 1f;
+    public static float ScoutTime(Simulation sim) => (Has(sim, "t_scout_drive") ? 0.6f : 1f) * TechWeb.ScoutTimeFactor(sim);
     public static float ScoutLoss(Simulation sim) => Has(sim, "t_scout_drive") ? 0.5f : 1f;
 }

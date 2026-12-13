@@ -14,6 +14,7 @@ public static class QuestLog
         var list = new List<QuestEntry>();
         int here = sim.CurrentSystem.Id;
         int J(int to) => to < 0 ? -1 : to == here ? 0 : sim.Galaxy.Path(here, to)?.Count ?? -1;
+        list.AddRange(MainStory.Entries(sim).Where(e => e.Kind == "main")); // ana görev hep en üstte (oynama notu 19:27Z)
         if (sim.Mech.SiteAlert is { } a)
             list.Add(new QuestEntry("alert", a.Kind, a.System, J(a.System), 0, 0, 0));
         foreach (var c in sim.Contracts)
@@ -30,6 +31,7 @@ public static class QuestLog
             var def = Uniques.Def(u.Id);
             list.Add(new QuestEntry("unique", u.Id, u.System, J(u.System), u.Step, def.Steps.Length, def.Credits, def.Steps[Math.Min(u.Step, def.Steps.Length - 1)].Kind));
         }
+        list.AddRange(MainStory.Entries(sim).Where(e => e.Kind != "main")); // bölge hikâyeleri ve söylentiler
         return list;
     }
 }

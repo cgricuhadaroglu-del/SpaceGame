@@ -280,7 +280,7 @@ public partial class TradePanel : CanvasLayer
             _contracts.AddChild(row);
         }
         _contracts.AddChild(new HSeparator());
-        _contracts.AddChild(Header(string.Format(Tr("CONTRACT_ACTIVE"), _sim.Contracts.Count, Contracts.MaxActive)));
+        _contracts.AddChild(Header(string.Format(Tr("CONTRACT_ACTIVE"), _sim.Contracts.Count, Contracts.ActiveLimit(_sim))));
         if (_sim.Contracts.Count == 0) _contracts.AddChild(new Label { Text = "—" });
         foreach (var c in _sim.Contracts.ToList())
         {

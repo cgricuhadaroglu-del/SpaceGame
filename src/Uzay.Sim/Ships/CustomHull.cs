@@ -5,15 +5,15 @@ namespace Uzay.Sim.Ships;
 /// <summary>
 /// Serbest gövde çizimi (Cosmoteer kararı C13, görev 653-668). Oyuncu bir şablon gövdeden başlar ve hücre ekleyip
 /// çıkararak kendi şeklini çizer. Kurallar özgür ama sınırsız değil:
-/// hücre sayısı şablonun %40'ı ile %150'si arasında, şablondan en çok %40 (en az 6 hücre) daha geniş/uzun,
+/// hücre sayısı şablonun %15'i ile %300'ü arasında (13.12 19:27Z oynama notu: kare kare gemi), şablondan en çok %120 (en az 10 hücre) daha geniş/uzun,
 /// tek parça (4-komşu bağlı). Değerler hücre oranıyla ölçeklenir; fiyat %15 ısmarlama farkı alır.
 /// Kademe, teknoloji kilidi ve tersane sınıfı şablon gövdeden gelir (boyut sınıfı yeni hücre sayısından).
 /// Bilinen sınır: sprite gövdeler oyma ile kesilemez; çizilmiş gövde sprite yerine karo (düz/köşe/kenar) ile çizilir.
 /// </summary>
 public static class CustomHull
 {
-    public const float MaxGrow = 1.5f, MinShrink = 0.4f, Premium = 1.15f, SpanGrow = 1.4f;
-    public const int MinSpanExtra = 6, Pad = 4;
+    public const float MaxGrow = 3f, MinShrink = 0.15f, Premium = 1.15f, SpanGrow = 2.2f;
+    public const int MinSpanExtra = 10, Pad = 4;
 
     public static int Cells(string[] shape) => shape.Sum(r => r.Count(c => c == '#'));
     public static int Width(string[] shape) => shape.Length == 0 ? 0 : shape.Max(r => r.Length);

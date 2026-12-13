@@ -33,7 +33,7 @@ public static class Fleet
 
     /// <summary>Filo sınırı, komuta puanı (görev 103 + 13.12): 12 + kaptan seviyesi ve araştırma başına 4 + filo komutanı (4 + 2 × seviye).</summary>
     public static int Cap(Simulation sim) =>
-        BasePoints + LevelPoints * (Captain.FleetBonus(sim) + Research.FleetBonus(sim)) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? CommanderPoints(c.Level) : 0);
+        BasePoints + LevelPoints * (Captain.FleetBonus(sim) + Research.FleetBonus(sim) + TechWeb.FleetPoints(sim)) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? CommanderPoints(c.Level) : 0);
 
     private static int PointsOf(Simulation sim, string designId) =>
         FindDesign(sim, designId) is { } d ? Points(d) : 2;

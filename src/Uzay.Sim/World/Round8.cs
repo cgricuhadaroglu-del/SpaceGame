@@ -117,7 +117,7 @@ public static class Systems8
                     Career.Add(sim, "pd_kills");
                 }
                 else if (def.RepairRate > 0 && s.PowerOk) Repair(sim, s, i, def, dt);
-                else if (def.Category == PartCategory.Hangar) hangarDrones += Math.Max(1, def.Drones) + Round19.HangarBonus(sim, s, 1); // dron kanadı (görev 430)
+                else if (def.Category == PartCategory.Hangar) hangarDrones += Math.Max(1, def.Drones) + Round19.HangarBonus(sim, s, 1) + TechWeb.ExtraDrones(sim, s); // dron kanadı (görev 430)
             }
             if (hangarDrones > 0 && s.Ai != AiKind.Drone) Hangar(sim, s, hangarDrones, dt);
         }
@@ -345,17 +345,17 @@ public static class Anomalies
         string detail = "";
         switch (a.Kind)
         {
-            case "gravity": sim.Mech.ResearchBonus += 6; detail = "6"; break;
+            case "gravity": sim.Mech.ResearchBonus += 3; detail = "3"; break; // 19:27Z oynama notu: anomali puanı yarıya
             case "wormhole": // solucan deliği (görev 240): bir sonraki adımda uzak gezilmemiş sisteme fırlatır
             {
                 int t = Wormholes.PickTarget(sim, unchecked(sim.Galaxy.Seed * 17 + a.System * 5 + sim.Day));
                 if (t >= 0) { sim.Mech.PendingWormhole = t; detail = sim.Galaxy[t].Name; }
-                else { sim.Mech.ResearchBonus += 6; detail = "6"; }
+                else { sim.Mech.ResearchBonus += 3; detail = "3"; }
                 break;
             }
             case "ion_storm": sim.Credits += MathF.Round(300 * sim.Difficulty.Income); detail = MathF.Round(300 * sim.Difficulty.Income).ToString(); break;
             default:
-                sim.Mech.ResearchBonus += 4;
+                sim.Mech.ResearchBonus += 2;
                 Exploration10.OnEcho(sim); // yankı zinciri (görev 215)
                 // yankı bazen kadim bir kapıyı uyandırır (görev 180)
                 if (new Random(unchecked(sim.Galaxy.Seed * 7 + a.System * 31 + sim.Day)).NextDouble() < 0.5
@@ -377,7 +377,7 @@ public static class Anomalies
         }
         Career.Add(sim, "anomalies");
         PartRefit.OnAnomaly(sim, a); // kalıntı parça (C7)
-        if ((int)Career.Get(sim, "anomalies") % 2 == 0) ResearchQueue.Eureka(sim); // her ikinci anomali ilham verir (görev 286)
+        if ((int)Career.Get(sim, "anomalies") % 4 == 0) ResearchQueue.Eureka(sim); // her dördüncü anomali ilham verir (görev 286; 19:27Z kısıldı)
         Codex.Unlock(sim, "site:anomaly");
         sim.Mech.LastAnomaly = $"{a.Kind}|{detail}";
     }

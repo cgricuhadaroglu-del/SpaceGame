@@ -12,9 +12,9 @@ public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughSt
 /// </summary>
 public static class Economy
 {
-    public const float Elasticity = 0.6f;
-    public const float MinFactor = 0.35f;
-    public const float MaxFactor = 2.8f;
+    public const float Elasticity = 0.45f;
+    public const float MinFactor = 0.6f;
+    public const float MaxFactor = 1.9f;
 
     public static float MidPrice(GoodDef good, MarketEntry m)
     {
@@ -28,7 +28,7 @@ public static class Economy
 
     /// <summary>Oyuncunun aldığı (istasyonun ödediği) birim fiyat.</summary>
     public static float SellPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * Captain.SellFactor(sim) : float.NaN;
+        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * Captain.SellFactor(sim) * TechWeb.SellFactor(sim) : float.NaN;
 
     public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
     {
@@ -184,6 +184,8 @@ public static class Repair
 
 public static class Mining
 {
+    public const float Yield = 0.4f;
+
     public static void Step(Simulation sim, Ship ship, float dt)
     {
         ship.MiningTargetId = null;
@@ -199,7 +201,7 @@ public static class Mining
             if (parts[i].Def.Range > range) { range = parts[i].Def.Range; laserLocal = ship.Design.PartCenterLocal(i); }
         }
         if (rate <= 0) return;
-        rate *= Lore.MineFactor(sim); // Kırık Halka (görev 60)
+        rate *= Lore.MineFactor(sim) * Yield * TechWeb.MineFactor(sim, ship); // sıkı ekonomi (oynama notu 13.12 19:27Z: para kolay) // Kırık Halka (görev 60)
 
         var origin = ship.Position + FlightModel.Rotate(laserLocal, ship.Angle);
         Asteroid? best = null;

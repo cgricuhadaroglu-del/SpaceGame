@@ -620,8 +620,8 @@ public static class Maintenance
 /// <summary>Filo gideri (görev 136): her gün gemi başına fiyatının %0,4'ü (en az 4 ¢); tayfa maaşıyla aynı faturaya girer.</summary>
 public static class Upkeep
 {
-    public const float Share = 0.004f;
-    public const float Min = 4f;
+    public const float Share = 0.007f;
+    public const float Min = 6f;
 
     public static float PerShip(ShipDesign d) => MathF.Max(Min, MathF.Round(Fleet.Price(d) * Share));
 
@@ -632,7 +632,7 @@ public static class Upkeep
             foreach (var r in g.Ships)
                 sum += TaskGroups.DesignOf(sim, r.Design) is { } d ? PerShip(d) : Min;
         foreach (var t in sim.Mech.Scouts) sum += TaskGroups.DesignOf(sim, t.Design) is { } d ? PerShip(d) : Min;
-        return sum;
+        return sum * TechWeb.UpkeepFactor(sim);
     }
 }
 

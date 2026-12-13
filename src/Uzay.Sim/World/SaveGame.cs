@@ -75,6 +75,10 @@ public sealed record SaveGame
     public LegacyBonus? Legacy { get; init; }
     public Dictionary<string, float>? StationTrade { get; init; }
     public int StoryStage { get; init; }
+    /// <summary>Ana hikâye (yoksa eski kayıt: hikâye yüklemede başlar, çağ geri düşmez).</summary>
+    public MainStoryState? MainStory { get; init; }
+    /// <summary>Doktrin ağı düğümleri.</summary>
+    public List<string>? Web { get; init; }
     /// <summary>6. tur durumu; eski kayıtta null.</summary>
     public MechState? Mech { get; init; }
     public string? Ending { get; init; }
@@ -159,7 +163,7 @@ public static class SaveSystem
             Credits = sim.Credits,
             Inventory = sim.Inventory.Where(kv => kv.Value > 0).ToDictionary(kv => kv.Key, kv => kv.Value),
             PiratesKilled = sim.PiratesKilled,
-            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), Lore = sim.Lore.ToList(), Towers = new Dictionary<string, int>(sim.Towers), Spies = sim.Spies.ToList(), CareerId = sim.CareerId, Legacy = sim.Legacy, StationTrade = new Dictionary<string, float>(sim.StationTrade), StoryStage = sim.StoryStage, Mech = sim.Mech.Clone(), Ending = sim.Ending, AshTimer = sim.AshTimer, ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Achievements = sim.Achievements.ToList(), Demo = sim.DemoMode, Prices = sim.Prices.Values.ToList(), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
+            Career = new Dictionary<string, float>(sim.CareerStats), RouteTarget = sim.RouteTarget, Livery = sim.Livery, Officers = sim.Officers.ToList(), OfficersTaken = sim.OfficersTaken.ToList(), Day = sim.Day, Beacons = sim.Beacons.ToList(), Lore = sim.Lore.ToList(), Towers = new Dictionary<string, int>(sim.Towers), Spies = sim.Spies.ToList(), CareerId = sim.CareerId, Legacy = sim.Legacy, StationTrade = new Dictionary<string, float>(sim.StationTrade), StoryStage = sim.StoryStage, MainStory = sim.MainStory.Clone(), Web = sim.TechWeb.ToList(), Mech = sim.Mech.Clone(), Ending = sim.Ending, AshTimer = sim.AshTimer, ClosedGates = new Dictionary<string, float>(sim.ClosedGates), Achievements = sim.Achievements.ToList(), Demo = sim.DemoMode, Prices = sim.Prices.Values.ToList(), Difficulty = sim.Difficulty, ScenarioId = sim.ScenarioId,
             Player = player,
             Stations = g.Systems.SelectMany(x => x.Stations)
                 .Select(s => new StationSave(s.Id, s.Market.ToDictionary(m => m.Good, m => m.Stock))).ToList(),
@@ -230,6 +234,9 @@ public static class SaveSystem
         sim.CareerId = string.IsNullOrEmpty(save.CareerId) ? $"{save.Seed}-{save.SavedAt}" : save.CareerId; // eski kayıtlara kimlik
         sim.Legacy = save.Legacy;
         sim.Mech = save.Mech?.Clone() ?? new MechState(); World.AncientGates.Apply(sim); sim.StoryStage = save.StoryStage; sim.Ending = save.Ending; sim.AshTimer = save.AshTimer; // kapı tutma kayıtta sürmez
+        sim.MainStory = save.MainStory?.Clone() ?? new MainStoryState();
+        sim.TechWeb = save.Web?.ToList() ?? new List<string>(); sim.TechWebVersion++;
+        if (save.MainStory is null) World.MainStory.Start(sim, oldSave: true); else World.MainStory.Ensure(sim);
         sim.StationTrade.Clear(); foreach (var (k, v) in save.StationTrade ?? new()) sim.StationTrade[k] = v;
         StationGrowth.Sync(sim);
         if (World.Lore.Found(sim) >= World.Lore.RevealAt && World.Lore.SilentSystem(sim.Galaxy) is { } silentSys) silentSys.Known = true;

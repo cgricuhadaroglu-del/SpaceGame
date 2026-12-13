@@ -46,18 +46,21 @@ public static class Contracts
 {
     public const int MaxActive = 3;
     public const int OffersPerStation = 2;
-    public const float RewardPerJump = 90f;
-    public const float RewardPerUnitValue = 0.35f;
+    /// <summary>Oyun ilerledikçe her yer görevle dolar (oynama notu 13.12 19:27Z): çağ ve itibarla teklif ve eşzamanlı iş sayısı artar.</summary>
+    public static int OfferCount(Simulation sim) => OffersPerStation + Math.Min(3, Research.Era(sim) - 1) + (sim.Reputation.Values.DefaultIfEmpty(0f).Max() >= 20 ? 1 : 0);
+    public static int ActiveLimit(Simulation sim) => MaxActive + Math.Min(3, Research.Era(sim) - 1);
+    public const float RewardPerJump = 55f;
+    public const float RewardPerUnitValue = 0.22f;
     public const int MaxJumps = 3;
     public const string Bounty = "bounty";
     public const string Escort = "escort";
     public const string Survey = "survey";
-    public const float SurveyReward = 240f;
-    public const float SurveyPerJump = 90f;
-    public const float EscortReward = 420f;
-    public const float EscortPerDanger = 160f;
-    public const float BountyRewardPerKill = 160f;
-    public const float BountyRewardPerJump = 80f;
+    public const float SurveyReward = 150f;
+    public const float SurveyPerJump = 55f;
+    public const float EscortReward = 260f;
+    public const float EscortPerDanger = 100f;
+    public const float BountyRewardPerKill = 95f;
+    public const float BountyRewardPerJump = 50f;
     public const int BountyMaxJumps = 2;
 
     /// <summary>Bu istasyonun teklifleri; yoksa ekonomiye göre üretir (aynı istasyonda aynı teklif kalır).</summary>
@@ -98,7 +101,7 @@ public static class Contracts
         var ordered = candidates.OrderByDescending(c => (c.m.Target - c.m.Stock) + rng.NextDouble() * 30).ToList();
         foreach (var c in ordered)
         {
-            if (result.Count(r => !r.IsBounty) >= OffersPerStation) break;
+            if (result.Count(r => !r.IsBounty) >= OfferCount(sim)) break;
             if (result.Any(r => r.ToStation == c.t.Id && r.ToSystem == c.s.Id)) continue;
             int amount = Math.Min(10, Math.Max(3, (int)(c.src.Stock / 4)));
             float value = sim.Good(c.m.Good).BasePrice * amount;
@@ -155,7 +158,7 @@ public static class Contracts
         var targets = new List<(StarSystem s, int jumps)>();
         foreach (var other in g.Systems)
         {
-            if (other.Danger < 1) continue;
+            if (Camps.Sites(sim, other).Count == 0) continue; // artık her sistemde kamp var: av işi ilk limandan itibaren çıkar
             var path = g.Path(sys.Id, other.Id);
             if (path is null || path.Count - 1 > BountyMaxJumps) continue;
             targets.Add((other, path.Count - 1));
@@ -196,7 +199,7 @@ public static class Contracts
     public static ContractResult AcceptEscort(Simulation sim, Ship ship, Station st, Contract c)
     {
         if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
-        if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
+        if (sim.Contracts.Count >= ActiveLimit(sim)) return ContractResult.TooMany;
         var to = sim.FindStation(c.ToStation);
         if (to is null || sim.TraderDesigns.Count == 0) return ContractResult.Unknown;
         if (!sim.ContractOffers.TryGetValue(sim.CurrentSystem.Id + "/" + st.Id, out var offers) || !offers.Remove(c)) return ContractResult.Unknown;
@@ -255,13 +258,13 @@ public static class Contracts
         if (c.IsTask)
         {
             if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
-            if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
+            if (sim.Contracts.Count >= ActiveLimit(sim)) return ContractResult.TooMany;
             if (!sim.ContractOffers.TryGetValue(sim.CurrentSystem.Id + "/" + st.Id, out var bo) || !bo.Remove(c)) return ContractResult.Unknown;
             sim.Contracts.Add(c);
             return ContractResult.Ok;
         }
         if (sim.DockedStation(ship) != st || c.FromStation != st.Id || c.FromSystem != sim.CurrentSystem.Id) return ContractResult.NotDocked;
-        if (sim.Contracts.Count >= MaxActive) return ContractResult.TooMany;
+        if (sim.Contracts.Count >= ActiveLimit(sim)) return ContractResult.TooMany;
         if (ship.CargoFree < c.Amount - 0.001f) return ContractResult.NotEnoughSpace;
         if (sim.Credits < c.Deposit) return ContractResult.NotEnoughCredits;
         if (!sim.ContractOffers.TryGetValue(sim.CurrentSystem.Id + "/" + st.Id, out var offers) || !offers.Remove(c)) return ContractResult.Unknown;

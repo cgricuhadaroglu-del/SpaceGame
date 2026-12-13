@@ -139,7 +139,7 @@ public static class Lore
             return;
         }
         if (sim.LoreReading != site.Key) { sim.LoreReading = site.Key; sim.LoreProgress = 0; }
-        sim.LoreProgress += dt / ReadTime;
+        sim.LoreProgress += dt / ReadTime * TechWeb.ReadFactor(sim);
         if (sim.LoreProgress < 1f) return;
         sim.LoreProgress = 0;
         Complete(sim, site);

@@ -14,7 +14,7 @@ namespace Uzay.Sim.World;
 public static class Crew
 {
     public const float DaySeconds = 300f;
-    public const float Wage = 4f;
+    public const float Wage = 7f;
     public const float HireCost = 60f;
     public const float DesertMorale = 30f;
     public const int PoolMax = 8;

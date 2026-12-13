@@ -22,7 +22,7 @@ public static class Round19
     /// <summary>Hangar kapasitesi: t_drone_wings ile bizim gemilerde +1 dron (hangar başına).</summary>
     public static int HangarBonus(Simulation sim, Ship s, int hangars) => s.Faction == 0 && Research.Has(sim, "t_drone_wings") ? hangars : 0;
 
-    public static float RepairFactor(Simulation sim, Ship s) => s.Faction == 0 && Research.Has(sim, "t_rapid_repair") ? RapidRepair : 1f;
+    public static float RepairFactor(Simulation sim, Ship s) => s.Faction == 0 ? (Research.Has(sim, "t_rapid_repair") ? RapidRepair : 1f) * TechWeb.RepairFactor(sim) : 1f;
 
     public static bool HasAlive(Ship s, string tag)
     {

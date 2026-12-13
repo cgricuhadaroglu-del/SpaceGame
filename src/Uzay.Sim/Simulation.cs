@@ -80,6 +80,12 @@ public sealed class Simulation
     public List<World.Officer> Officers { get; } = new();
     /// <summary>6. tur durumu (World/Mech.cs).</summary>
     public World.MechState Mech { get; set; } = new();
+    /// <summary>Ana hikâye ve bölge yayları (World.MainStory).</summary>
+    public World.MainStoryState MainStory { get; set; } = new();
+    /// <summary>Öğrenilmiş doktrin ağı düğümleri (World.TechWeb).</summary>
+    public List<string> TechWeb { get; set; } = new();
+    /// <summary>Ağ değişince artar (önbellek).</summary>
+    public int TechWebVersion { get; set; }
     /// <summary>Son varan konvoyun kimliği ve son konvoy sonucu (arayüz gösterince null'lar).</summary>
     public int LastEscortArrived { get; set; }
     public (float Reward, bool Ok)? LastEscortResult { get; set; }
@@ -235,7 +241,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; StoryStage = 0; Ending = null; GateHold = null; TraceProgress = 0; AshTimer = 0; LastStory = null; _lostDesign = null; _respawnTimer = -1; Mech = new World.MechState();
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; Legacy = null; StationTrade.Clear(); LastStationLevel = null; StoryStage = 0; Ending = null; GateHold = null; TraceProgress = 0; AshTimer = 0; LastStory = null; _lostDesign = null; _respawnTimer = -1; Mech = new World.MechState(); MainStory = new World.MainStoryState(); TechWeb = new List<string>(); TechWebVersion++;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -357,6 +363,7 @@ public sealed class Simulation
         player.Control = default;
         World.Fleet.Regroup(this, pos, ang);
         World.Rescue.OnEnterSystem(this);
+        World.MainStory.OnEnter(this);
     }
 
     /// <summary>İstasyonu tüm galakside arar.</summary>
@@ -656,6 +663,7 @@ public sealed class Simulation
         World.Rescue.Step(this);
         World.Lore.Step(this, dt);
         World.Story.Step(this, dt);
+        World.MainStory.Step(this, dt);
         World.Defense.Step(this, dt);
         World.Espionage.Step(this, dt);
         World.GateClosure.Step(this, dt);
