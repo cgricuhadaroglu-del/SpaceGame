@@ -65,8 +65,8 @@ public partial class CombatFx : Node2D
             {
                 float t = q.Age / q.Life;
                 float r = q.Size * (0.5f + t);
-                DrawCircle(q.Pos, r, new Color(0.42f, 0.4f, 0.39f, 0.22f * (1 - t)));
-                DrawCircle(q.Pos, r * 0.6f, new Color(0.5f, 0.48f, 0.46f, 0.12f * (1 - t)));
+                Glow.Disc(this, q.Pos, r * 1.5f, new Color(0.3f, 0.28f, 0.27f, 0.55f * (1 - t)));
+                if (q.Fire && t < 0.4f) Glow.Disc(this, q.Pos, r * 0.9f, new Color(1f, 0.55f, 0.2f, 0.5f * (1 - t / 0.4f)));
             }
         }
     }
@@ -274,6 +274,8 @@ public partial class CombatFx : Node2D
             var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
             // kademe görseli (görev 327-328): T1 = 1, her kademe %18 daha iri; T3+ kademe renginde dış hale, T4+ kıvılcım kuyruğu
             float tk = 1f + 0.18f * (Mathf.Clamp(p.Tier, 1, 5) - 1);
+            var wc = p.Type == Uzay.Sim.Data.DamageType.Energy || p.Ion || p.Plasma || p.Nova ? WeaponColor(p.WeaponId) : p.Type == Uzay.Sim.Data.DamageType.Explosive ? new Color(1f, 0.5f, 0.2f) : new Color(1f, 0.7f, 0.3f);
+            if (Settings.VfxScale > 0.3f) Glow.Disc(this, pos, 15f * tk, new Color(wc, 0.3f));
             if (p.Tier >= 3 && Settings.VfxScale > 0.3f)
             {
                 var tc = ResearchPanel.TierColor(p.Tier);
@@ -289,7 +291,8 @@ public partial class CombatFx : Node2D
             {
                 // torpido (görev 191): kalın gövde, nabız gibi atan kırmızı-beyaz çekirdek, geniş sıcak hale
                 float pl = 0.7f + 0.3f * Mathf.Sin(time * 14f + p.GetHashCode());
-                DrawCircle(pos, 14f * pl, new Color(1f, 0.35f, 0.25f, 0.18f));
+                Glow.Disc(this, pos, 26f * pl, new Color(1f, 0.35f, 0.25f, 0.55f));
+                Glow.Streak(this, pos - dir * 14f, dir, 60f * pl, 16f, new Color(1f, 0.6f, 0.3f, 0.7f), Glow.Hot);
                 DrawLine(pos - dir * 14f, pos + dir * 5f, Paper.Ink, 9f);
                 DrawLine(pos - dir * 13f, pos + dir * 4f, new Color(0.55f, 0.55f, 0.6f), 6f);
                 DrawCircle(pos + dir * 5f, 4f * pl, new Color(1f, 0.4f, 0.3f));
@@ -303,7 +306,7 @@ public partial class CombatFx : Node2D
                 // iyon: titreyen mavi küre + çevresinde küçük arklar
                 var c = WeaponColor("ion_cannon");
                 DrawLine(pos - dir * 18f, pos, new Color(c, 0.25f), 8f);
-                DrawCircle(pos, 7f, new Color(c, 0.3f));
+                Glow.Disc(this, pos, 14f, new Color(c, 0.6f));
                 DrawCircle(pos, 3.5f, new Color(0.85f, 0.95f, 1f));
                 for (int k = 0; k < 3; k++)
                 {
@@ -319,7 +322,8 @@ public partial class CombatFx : Node2D
                 float r = (nova ? 9f : 6.5f) * (0.85f + 0.1f * (p.Tier - 4)) * (0.85f + 0.15f * Mathf.Sin(time * 30f + p.GetHashCode()));
                 DrawLine(pos - dir * (nova ? 40f : 28f), pos, new Color(c, 0.18f), r * 1.6f);
                 DrawLine(pos - dir * (nova ? 26f : 18f), pos, new Color(c, 0.45f), r * 0.8f);
-                DrawCircle(pos, r * 1.9f, new Color(c, 0.2f));
+                Glow.Disc(this, pos, r * 3.2f, new Color(c, 0.55f));
+                Glow.Streak(this, pos, dir, (nova ? 70f : 48f), r * 2.6f, new Color(c, 0.4f));
                 DrawCircle(pos, r, new Color(c, 0.85f));
                 DrawCircle(pos, r * 0.45f, new Color(1f, 1f, 0.92f));
                 for (int k = 0; k < (nova ? 4 : 2); k++)
@@ -331,7 +335,7 @@ public partial class CombatFx : Node2D
             else if (p.Rail)
             {
                 // ray topu (T3): çok uzun, ince, beyaz-mavi iz; çekirdek parlak
-                DrawLine(pos - dir * 60f, pos, new Color(0.6f, 0.8f, 1f, 0.18f), 6f);
+                Glow.Streak(this, pos + dir * 6f, dir, 110f, 16f, new Color(0.55f, 0.8f, 1f, 0.5f));
                 DrawLine(pos - dir * 48f, pos, new Color(0.75f, 0.9f, 1f, 0.6f), 2.4f);
                 DrawLine(pos - dir * 20f, pos, new Color(1f, 1f, 1f, 0.95f), 1.4f);
                 DrawCircle(pos, 3.5f, new Color(0.85f, 0.95f, 1f));
@@ -350,7 +354,8 @@ public partial class CombatFx : Node2D
                 var side = dir.Orthogonal();
                 DrawColoredPolygon(new[] { back + side * 3.5f * tk, back - side * 3.5f * tk, back - dir * 16f * fl * tk }, new Color(1f, 0.6f, 0.2f, 0.85f));
                 DrawColoredPolygon(new[] { back + side * 2f, back - side * 2f, back - dir * 9f * fl }, new Color(1f, 0.95f, 0.7f, 0.95f));
-                DrawCircle(back, 9f, new Color(1f, 0.5f, 0.2f, 0.18f));
+                Glow.Disc(this, back - dir * 4f, 16f * tk, new Color(1f, 0.55f, 0.2f, 0.6f));
+                Glow.Streak(this, back, dir, 34f * fl * tk, 10f * tk, new Color(1f, 0.8f, 0.45f, 0.8f), Glow.Hot);
                 DrawLine(pos - dir * 9f, pos + dir * 3f, Paper.Ink, 6f);
                 DrawLine(pos - dir * 8f, pos + dir * 2f, new Color(0.85f, 0.85f, 0.8f), 3.6f);
                 DrawCircle(pos + dir * 3f, 2f, new Color(0.85f, 0.35f, 0.23f));
@@ -360,8 +365,8 @@ public partial class CombatFx : Node2D
                 // lazer: geniş yumuşak hale, renkli orta, beyaz çekirdek
                 var c = WeaponColor(p.WeaponId);
                 float len = (p.WeaponId == "void_lance" ? 34f : p.WeaponId == "laser_t3" ? 40f : p.WeaponId == "laser_t2" ? 30f : 26f) * (0.8f + 0.2f * tk);
-                DrawLine(pos - dir * len, pos, new Color(c, 0.18f), 10f * tk);
-                DrawLine(pos - dir * len, pos, new Color(c, 0.75f), 4f * tk);
+                Glow.Streak(this, pos + dir * 4f, dir, len * 1.7f, 22f * tk, new Color(c, 0.45f));
+                Glow.Streak(this, pos + dir * 2f, dir, len * 1.15f, 9f * tk, new Color(c, 0.95f), Glow.Hot);
                 DrawLine(pos - dir * (len * 0.7f), pos, new Color(1f, 0.95f, 0.92f, 1f), 1.6f * tk);
                 DrawCircle(pos, 4.5f * tk, new Color(c, 0.5f));
                 DrawCircle(pos, 2f * tk, new Color(1, 1, 1, 0.95f));
@@ -376,7 +381,7 @@ public partial class CombatFx : Node2D
                     float a0 = k / 3f, a1 = (k + 1) / 3f;
                     DrawLine(pos - dir * len * a1, pos - dir * len * a0, new Color(1f, 0.55f + 0.15f * (1 - a0), 0.2f, 0.65f * (1 - a0)), (3.2f - k * 0.7f) * tk);
                 }
-                DrawCircle(pos, (flak ? 4f : 6f) * tk, new Color(1f, 0.7f, 0.3f, 0.25f));
+                Glow.Streak(this, pos + dir * 3f, dir, len * 1.8f, 9f * tk, new Color(1f, 0.6f, 0.25f, 0.55f));
                 DrawCircle(pos, (flak ? 1.8f : 2.8f) * tk, new Color(1f, 0.95f, 0.7f));
             }
         }
@@ -412,7 +417,7 @@ public partial class CombatFx : Node2D
                         DrawArc(center, f.Size, ang - spread, ang + spread, 20, new Color(c, 0.85f * a), 4f - 2f * t, true);
                         DrawArc(center, f.Size + 3f, ang - spread * 0.7f, ang + spread * 0.7f, 16, new Color(c, 0.35f * a), 7f, true);
                     }
-                    DrawCircle(f.Pos, 7f * a, new Color(0.85f, 1f, 1f, 0.7f * a));
+                    Glow.Disc(this, f.Pos, 18f * a, new Color(0.6f, 0.95f, 1f, 0.9f * a));
                     break;
                 }
                 case CombatEventKind.Fired:
@@ -421,7 +426,10 @@ public partial class CombatFx : Node2D
                     var side = f.Dir.Orthogonal();
                     float L = f.Size * 2.2f;
                     DrawColoredPolygon(new[] { f.Pos + side * f.Size * 0.45f, f.Pos - side * f.Size * 0.45f, f.Pos + f.Dir * L }, new Color(c, 0.85f * a));
-                    DrawCircle(f.Pos, f.Size * 0.7f * a, new Color(1, 1, 0.9f, 0.9f * a));
+                    Glow.Disc(this, f.Pos, f.Size * 2.2f * a, new Color(c, 0.7f * a));
+                    Glow.Streak(this, f.Pos + f.Dir * L * 1.3f, f.Dir, L * 1.6f, f.Size * 1.1f, new Color(c.Lightened(0.3f), 0.8f * a), Glow.Hot);
+                    Glow.Streak(this, f.Pos + side * f.Size, side, f.Size * 2f, f.Size * 0.35f, new Color(1, 1, 0.9f, 0.6f * a), Glow.Hot);
+                    DrawCircle(f.Pos, f.Size * 0.45f * a, new Color(1, 1, 0.9f, 0.9f * a));
                     break;
                 }
                 default:
@@ -429,9 +437,15 @@ public partial class CombatFx : Node2D
                     // ateş topu + şok halkası + kıvılcım çizgileri
                     float r = f.Size * (0.4f + 0.8f * Mathf.Sqrt(t));
                     float a = 1 - t;
-                    DrawCircle(f.Pos, r, new Color(c, 0.25f * a));
-                    DrawCircle(f.Pos, r * 0.6f, new Color(c.Lightened(0.3f), 0.45f * a));
-                    DrawCircle(f.Pos, r * 0.25f, new Color(1, 1, 0.9f, 0.8f * a));
+                    // katmanlı ateş topu: geniş soluk ışık, renkli gövde (dalgalı loblar), sıcak çekirdek
+                    Glow.Disc(this, f.Pos, r * 2.4f, new Color(c, 0.35f * a));
+                    Glow.Disc(this, f.Pos, r * 1.25f, new Color(c, 0.8f * a), Glow.Hot);
+                    for (int lb = 0; lb < 5 && f.Size > 18f; lb++)
+                    {
+                        float la = lb * 1.257f + f.Pos.X * 0.01f;
+                        Glow.Disc(this, f.Pos + Vector2.FromAngle(la) * r * 0.55f, r * (0.55f + 0.12f * Mathf.Sin(la * 3f)), new Color(c.Lightened(0.15f), 0.5f * a), Glow.Hot);
+                    }
+                    Glow.Disc(this, f.Pos, r * 0.55f * (1f - 0.5f * t), new Color(1f, 1f, 0.9f, 0.95f * a), Glow.Hot);
                     if (f.Weapon == "ion")
                     {
                         // elektrik arkları: her karede yeniden dağılan zikzaklar
@@ -450,14 +464,15 @@ public partial class CombatFx : Node2D
                     if (f.Weapon == "boom")
                     {
                         float sr = f.Size * (0.3f + 1.6f * t);
-                        DrawArc(f.Pos, sr, 0, Mathf.Tau, 48, new Color(1f, 0.85f, 0.6f, 0.55f * a * a), 2f + 4f * a, true);
-                        if (t < 0.12f) DrawCircle(f.Pos, f.Size * 0.7f, new Color(1, 1, 0.95f, 0.35f * (1 - t / 0.12f)));
+                        Glow.Shock(this, f.Pos, sr * 1.15f, new Color(1f, 0.85f, 0.6f, 0.8f * a * a));
+                        if (t < 0.15f) Glow.Disc(this, f.Pos, f.Size * 2.6f, new Color(1, 1, 0.95f, 0.85f * (1 - t / 0.15f)));
                     }
                     if (f.Debris is not null)
                         foreach (var d in f.Debris)
                         {
                             var p0 = f.Pos + d * f.Age;
-                            DrawLine(p0, p0 - d * 0.06f, new Color(1f, 0.85f, 0.45f, a), 1.8f);
+                            DrawLine(p0, p0 - d * 0.09f, new Color(1f, 0.85f, 0.45f, a), 1.8f);
+                            Glow.Disc(this, p0, 5f, new Color(1f, 0.7f, 0.3f, 0.7f * a));
                         }
                     break;
                 }

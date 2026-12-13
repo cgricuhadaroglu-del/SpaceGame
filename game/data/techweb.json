@@ -1,0 +1,621 @@
+{
+ "branches": [
+  "line",
+  "escort",
+  "carrier",
+  "support",
+  "scout",
+  "industry",
+  "command"
+ ],
+ "nodes": [
+  {
+   "id": "line1",
+   "branch": "line",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "dmg": 0.08
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "line2",
+   "branch": "line",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "armor": 0.1
+   },
+   "excl": "",
+   "cross": "t_reactive"
+  },
+  {
+   "id": "line3a",
+   "branch": "line",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "dmg": 0.15
+   },
+   "excl": "line3",
+   "cross": ""
+  },
+  {
+   "id": "line3b",
+   "branch": "line",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "armor": 0.15,
+    "shield": 0.1
+   },
+   "excl": "line3",
+   "cross": ""
+  },
+  {
+   "id": "line4",
+   "branch": "line",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "dmg": 0.1,
+    "armor": 0.05
+   },
+   "excl": "",
+   "cross": "t_targeting"
+  },
+  {
+   "id": "line5a",
+   "branch": "line",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "dmg": 0.25
+   },
+   "excl": "line5",
+   "cross": ""
+  },
+  {
+   "id": "line5b",
+   "branch": "line",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "armor": 0.3,
+    "shield": 0.15
+   },
+   "excl": "line5",
+   "cross": ""
+  },
+  {
+   "id": "esc1",
+   "branch": "escort",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "thrust": 0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "esc2",
+   "branch": "escort",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "evade": 0.05
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "esc3a",
+   "branch": "escort",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "dmg": 0.15
+   },
+   "excl": "esc3",
+   "cross": ""
+  },
+  {
+   "id": "esc3b",
+   "branch": "escort",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "shield": 0.2,
+    "armor": 0.05
+   },
+   "excl": "esc3",
+   "cross": ""
+  },
+  {
+   "id": "esc4",
+   "branch": "escort",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "thrust": 0.15,
+    "evade": 0.03
+   },
+   "excl": "",
+   "cross": "t_gimbal"
+  },
+  {
+   "id": "esc5a",
+   "branch": "escort",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "evade": 0.08,
+    "dmg": 0.15
+   },
+   "excl": "esc5",
+   "cross": ""
+  },
+  {
+   "id": "esc5b",
+   "branch": "escort",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "shield": 0.3,
+    "armor": 0.1
+   },
+   "excl": "esc5",
+   "cross": ""
+  },
+  {
+   "id": "car1",
+   "branch": "carrier",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "drone_dmg": 0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "car2",
+   "branch": "carrier",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "armor": 0.1,
+    "shield": 0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "car3a",
+   "branch": "carrier",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "drones": 1
+   },
+   "excl": "car3",
+   "cross": "t_carriers"
+  },
+  {
+   "id": "car3b",
+   "branch": "carrier",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "drone_dmg": 0.25
+   },
+   "excl": "car3",
+   "cross": "t_carriers"
+  },
+  {
+   "id": "car4",
+   "branch": "carrier",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "armor": 0.2
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "car5a",
+   "branch": "carrier",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "drones": 1,
+    "drone_dmg": 0.1
+   },
+   "excl": "car5",
+   "cross": ""
+  },
+  {
+   "id": "car5b",
+   "branch": "carrier",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "drone_dmg": 0.35
+   },
+   "excl": "car5",
+   "cross": ""
+  },
+  {
+   "id": "sup1",
+   "branch": "support",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "repair": 0.15
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "sup2",
+   "branch": "support",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "upkeep": -0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "sup3a",
+   "branch": "support",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "shield_all": 0.1
+   },
+   "excl": "sup3",
+   "cross": ""
+  },
+  {
+   "id": "sup3b",
+   "branch": "support",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "repair": 0.3
+   },
+   "excl": "sup3",
+   "cross": ""
+  },
+  {
+   "id": "sup4",
+   "branch": "support",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "upkeep": -0.1,
+    "armor": 0.15
+   },
+   "excl": "",
+   "cross": "t_supply"
+  },
+  {
+   "id": "sup5a",
+   "branch": "support",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "shield_all": 0.15
+   },
+   "excl": "sup5",
+   "cross": ""
+  },
+  {
+   "id": "sup5b",
+   "branch": "support",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "repair": 0.5
+   },
+   "excl": "sup5",
+   "cross": ""
+  },
+  {
+   "id": "sco1",
+   "branch": "scout",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "ping": 0.25
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "sco2",
+   "branch": "scout",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "read": 0.3,
+    "scout_time": -0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "sco3a",
+   "branch": "scout",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "scout_time": -0.25,
+    "ping": 0.25
+   },
+   "excl": "sco3",
+   "cross": ""
+  },
+  {
+   "id": "sco3b",
+   "branch": "scout",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "thrust": 0.15,
+    "evade": 0.08
+   },
+   "excl": "sco3",
+   "cross": ""
+  },
+  {
+   "id": "sco4",
+   "branch": "scout",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "read": 0.4,
+    "lore_pts": 0.25
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "sco5a",
+   "branch": "scout",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "scout_time": -0.25,
+    "ping": 0.5
+   },
+   "excl": "sco5",
+   "cross": ""
+  },
+  {
+   "id": "sco5b",
+   "branch": "scout",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "read": 0.5,
+    "lore_pts": 0.25,
+    "evade": 0.05
+   },
+   "excl": "sco5",
+   "cross": ""
+  },
+  {
+   "id": "ind1",
+   "branch": "industry",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "mine": 0.15
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "ind2",
+   "branch": "industry",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "sell": 0.04
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "ind3a",
+   "branch": "industry",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "mine": 0.3
+   },
+   "excl": "ind3",
+   "cross": ""
+  },
+  {
+   "id": "ind3b",
+   "branch": "industry",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "sell": 0.06,
+    "upkeep": -0.05
+   },
+   "excl": "ind3",
+   "cross": ""
+  },
+  {
+   "id": "ind4",
+   "branch": "industry",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "armor": 0.25,
+    "shield": 0.1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "ind5a",
+   "branch": "industry",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "mine": 0.5
+   },
+   "excl": "ind5",
+   "cross": ""
+  },
+  {
+   "id": "ind5b",
+   "branch": "industry",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "sell": 0.1
+   },
+   "excl": "ind5",
+   "cross": ""
+  },
+  {
+   "id": "cmd1",
+   "branch": "command",
+   "tier": 1,
+   "era": 1,
+   "cost": 15,
+   "effects": {
+    "fleet": 1
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "cmd2",
+   "branch": "command",
+   "tier": 2,
+   "era": 2,
+   "cost": 30,
+   "effects": {
+    "dmg_all": 0.04
+   },
+   "excl": "",
+   "cross": ""
+  },
+  {
+   "id": "cmd3a",
+   "branch": "command",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "dmg_all": 0.06
+   },
+   "excl": "cmd3",
+   "cross": ""
+  },
+  {
+   "id": "cmd3b",
+   "branch": "command",
+   "tier": 3,
+   "era": 3,
+   "cost": 50,
+   "effects": {
+    "armor_all": 0.06
+   },
+   "excl": "cmd3",
+   "cross": ""
+  },
+  {
+   "id": "cmd4",
+   "branch": "command",
+   "tier": 4,
+   "era": 4,
+   "cost": 80,
+   "effects": {
+    "fleet": 1
+   },
+   "excl": "",
+   "cross": "t_command"
+  },
+  {
+   "id": "cmd5a",
+   "branch": "command",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "fleet": 2
+   },
+   "excl": "cmd5",
+   "cross": ""
+  },
+  {
+   "id": "cmd5b",
+   "branch": "command",
+   "tier": 5,
+   "era": 5,
+   "cost": 130,
+   "effects": {
+    "armor_all": 0.1,
+    "shield_all": 0.1
+   },
+   "excl": "cmd5",
+   "cross": ""
+  }
+ ]
+}

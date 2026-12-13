@@ -230,7 +230,7 @@ public class Round8Tests
         Run(sim, Anomalies.ScanTime + 0.5f);
         p.Control.Scan = false;
         Assert.True(sim.Mech.Anomalies.Single().Scanned);
-        Assert.Equal(r0 + 6, sim.Mech.ResearchBonus);
+        Assert.Equal(r0 + 3, sim.Mech.ResearchBonus); // 19:27Z: anomali puanı yarıya
         Assert.NotNull(sim.Mech.LastAnomaly);
     }
 

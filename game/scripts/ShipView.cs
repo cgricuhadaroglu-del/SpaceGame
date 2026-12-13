@@ -544,21 +544,42 @@ public partial class EmitView : Node2D
             if (ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe)
                 Source.DrawPartTexture(design, p, pe, this);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
-                DrawFlame(ShipView.PartRect(design, p), thrust);
+                DrawFlame(ShipView.PartRect(design, p), thrust, FlameColor(p.Def.Tier, ship.Style ?? ""));
         }
     }
 
-    private void DrawFlame(Rect2 engineRect, float thrust)
+    /// <summary>Motor alevi rengi: kademe (T1 turuncu → T5 beyaz-altın) ve ırk stili (Mavi Birlik mavi, Orun yeşil, Kül mor, korsan kirli kırmızı).</summary>
+    public static Color FlameColor(int tier, string style) => style switch
     {
-        float flicker = 0.9f + 0.1f * Mathf.Sin(Time.GetTicksMsec() * 0.05f);
-        float len = engineRect.Size.Y * (0.8f + 1.6f * thrust) * flicker;
+        "mavi" => new Color(0.35f, 0.7f, 1f),
+        "orun" => new Color(0.4f, 1f, 0.6f),
+        "kul" => new Color(0.8f, 0.45f, 1f),
+        "korsan" => new Color(1f, 0.35f, 0.22f),
+        _ => tier switch { <= 1 => new Color(1f, 0.55f, 0.2f), 2 => new Color(1f, 0.75f, 0.3f), 3 => new Color(0.4f, 0.85f, 1f), 4 => new Color(0.65f, 0.55f, 1f), _ => new Color(1f, 0.92f, 0.6f) },
+    };
+
+    private void DrawFlame(Rect2 engineRect, float thrust, Color col)
+    {
+        float time = Time.GetTicksMsec() * 0.001f;
+        float seed = engineRect.Position.X * 0.37f + engineRect.Position.Y * 0.11f;
+        float flicker = 0.88f + 0.08f * Mathf.Sin(time * 47f + seed) + 0.04f * Mathf.Sin(time * 113f + seed * 2f);
+        float h = engineRect.Size.Y;
+        float len = h * (0.9f + 2.2f * thrust) * flicker;
         float x0 = engineRect.Position.X + 1f;
-        float yTop = engineRect.Position.Y + engineRect.Size.Y * 0.22f;
-        float yBot = engineRect.End.Y - engineRect.Size.Y * 0.22f;
-        float yMid = (yTop + yBot) / 2f;
-        DrawColoredPolygon(new[] { new Vector2(x0, yTop), new Vector2(x0 - len, yMid), new Vector2(x0, yBot) },
-            new Color(1f, 0.55f, 0.2f, 0.8f));
-        DrawColoredPolygon(new[] { new Vector2(x0, yMid - 2f), new Vector2(x0 - len * 0.55f, yMid), new Vector2(x0, yMid + 2f) },
-            new Color(1f, 0.9f, 0.7f, 0.9f));
+        float yMid = engineRect.Position.Y + h * 0.5f;
+        var head = new Vector2(x0, yMid);
+        var back = Vector2.Left;
+        // geniş soluk hale, renkli gövde, sıcak beyaz çekirdek (yumuşak dokular, toplamalı)
+        Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.5f, h * 1.5f, new Color(col, 0.28f * thrust + 0.1f));
+        Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.8f, new Color(col, 0.85f), Glow.Hot);
+        Glow.Streak(this, head, Vector2.Right, len * 0.55f, h * 0.38f, new Color(1f, 0.97f, 0.9f, 0.95f), Glow.Hot);
+        Glow.Disc(this, head, h * 0.55f, new Color(col.Lightened(0.4f), 0.7f));
+        // şok elmasları: tam itkide alev boyunca kayan parlak boğumlar
+        if (thrust > 0.6f && ShipView.CrewDetail)
+            for (int k = 0; k < 3; k++)
+            {
+                float u = ((time * 2.2f + k / 3f + seed) % 1f + 1f) % 1f;
+                Glow.Disc(this, head + back * len * (0.15f + 0.55f * u), h * 0.22f * (1f - u), new Color(1f, 1f, 0.95f, 0.8f * (1f - u)), Glow.Hot);
+            }
     }
 }

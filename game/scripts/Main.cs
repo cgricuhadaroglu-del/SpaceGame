@@ -101,6 +101,19 @@ public partial class Main : Node2D
         AddChild(_shipFx);
         _info = GetNode<Label>("Hud/Info");
         _stats = GetNode<Label>("Hud/Stats");
+        // sanat turu v0.44: sağ bilgi sütunu küçük yazılı, çerçeveli, dar bir panel (metin duvarı yerine)
+        foreach (var (lab, right) in new[] { (_stats, true), (_info, false) })
+        {
+            var sb = new StyleBoxFlat { BgColor = new Color(0.04f, 0.05f, 0.07f, 0.62f), BorderColor = new Color(0.9f, 0.7f, 0.35f, 0.35f) };
+            sb.SetBorderWidthAll(1); sb.SetCornerRadiusAll(6); sb.SetContentMarginAll(8);
+            lab.AddThemeStyleboxOverride("normal", sb);
+            lab.AddThemeFontSizeOverride("font_size", 14);
+            lab.AddThemeConstantOverride("outline_size", 3);
+            lab.AddThemeConstantOverride("line_spacing", 1);
+            lab.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            if (right) { lab.OffsetLeft = -330; lab.OffsetRight = -12; lab.OffsetTop = 52; lab.OffsetBottom = 60; lab.GrowHorizontal = Control.GrowDirection.Begin; }
+            else { lab.OffsetLeft = 12; lab.OffsetTop = 12; lab.OffsetRight = 400; lab.OffsetBottom = 20; }
+        }
         _shipLayer = GetNode<Node2D>("Ships");
         _prompt = new Label
         {
@@ -1590,12 +1603,9 @@ public partial class Main : Node2D
     {
         var c = _sim.Clock;
         _info.Text =
-            $"{Tr("GAME_TITLE")}  v{Version} {Tr("CHANNEL_" + (Session.Data?.Changelog.Channel ?? "test").ToUpperInvariant())} (MVP-1: galaksi, filo, ekonomi, keşif)" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
+            $"{Tr("GAME_TITLE")}  v{Version} {Tr("CHANNEL_" + (Session.Data?.Changelog.Channel ?? "test").ToUpperInvariant())}" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
-            $"{Tr("HUD_SPEED")}: {c.Speed}x" +
-            (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + "\n" +
-            $"{Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}\n" +
-            string.Format(Tr("HUD_HELP_SHORT"), Keybinds.Label("help"));
+            $"{Tr("HUD_SPEED")}: {c.Speed}x" + (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + $"   {Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}   {Keybinds.Label("help")}: {Tr("ACT_HELP")}";
 
         if (Player is not { } player)
         {
@@ -1638,11 +1648,8 @@ public partial class Main : Node2D
         string cargo = string.Join("\n", player.Cargo.Where(kv => kv.Value > 0.05f)
             .Select(kv => $"  {Tr("GOOD_" + kv.Key.ToUpperInvariant())}: {kv.Value:0.#}"));
         _stats.Text =
-            $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢\n" +
-            $"{Tr("STAT_CARGO")}: {player.CargoUsed:0.#} / {player.CargoCapacity:0}\n" +
+            $"{Tr("HUD_SHIP")}: {Tr(player.Design.Blueprint.NameKey)}\n" +
             (cargo.Length > 0 ? cargo + "\n" : "") +
-            $"\n{Tr("HUD_SHIP")}: {Tr(player.Design.Blueprint.NameKey)}\n" +
-            $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
             Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) + Round21Hud(player) + Round25Hud(player) + Round27Hud(player) + Round31Hud(player) +
