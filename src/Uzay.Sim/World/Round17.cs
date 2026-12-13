@@ -7,7 +7,7 @@ using Uzay.Sim.Flight;
 namespace Uzay.Sim.World;
 
 /// <summary>Korsan armadası (görev 394-397): kayıtta. Kalan süre saniye; Ships savaş başlayınca dolar.</summary>
-public sealed record ArmadaState(int System, float Timer, int Era, bool Engaged = false, List<int>? Ships = null);
+public sealed record ArmadaState(int System, float Timer, int Era, bool Engaged = false, List<int>? Ships = null, bool Wave2 = false);
 
 /// <summary>
 /// 17-18. tur (görev 377-426): sabit silah gimbal teknolojisi, taret servoları, filo doktrinleri, dron kipi,
@@ -149,7 +149,8 @@ public static class Round17
             if (a.System != sim.CurrentSystem.Id) { sim.Mech.Armada = a with { Engaged = false, Ships = null }; return; } // kaçtı: armada yerinde bekler
             if (a.Ships is { } ids && ids.All(id => sim.FindShip(id) is not { Destroyed: false, Disabled: false }))
             {
-                float pay = MathF.Round(2000 * a.Era * sim.Difficulty.Income);
+                float pay = MathF.Round(2000 * a.Era * (a.Wave2 ? 1.5f : 1f) * sim.Difficulty.Income);
+                Round19.Gift(sim, a.Era); // cumhuriyet armağanı (görev 442)
                 sim.Credits += pay;
                 sim.Mech.ResearchExtra += 30;
                 if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Add(sim, r, 15);

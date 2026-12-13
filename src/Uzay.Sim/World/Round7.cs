@@ -358,6 +358,7 @@ public static class Veterans
         }
         Round12.OnKill(sim, killer);
         Round13.OnKill(sim, dead);
+        Round19.OnKill(sim, dead);
         if (killer.Ai != AiKind.Wingman) return;
         int before = Rank(killer.Kills);
         killer.Kills++;

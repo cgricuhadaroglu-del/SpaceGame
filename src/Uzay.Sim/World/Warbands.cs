@@ -39,7 +39,7 @@ public static class Warbands
         }
         if (!sim.PiratesEnabled || sim.PirateDesign is null || sim.PlayerShip is null || sim.CurrentSystem.Danger < 1) return;
         if (sim.Mech.WarbandTimer < 0) sim.Mech.WarbandTimer = MinInterval + (float)sim.EventRng.NextDouble() * (MaxInterval - MinInterval);
-        sim.Mech.WarbandTimer -= dt;
+        sim.Mech.WarbandTimer -= dt / Round19.WarbandDelay(sim); // işaretçili sistemde akınlar seyrek (görev 446)
         if (sim.Mech.WarbandTimer > 0) return;
         sim.Mech.WarbandTimer = -1;
         Launch(sim);

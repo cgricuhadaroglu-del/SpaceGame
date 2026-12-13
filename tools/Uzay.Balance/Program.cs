@@ -276,6 +276,26 @@ public static class Program
         sb.AppendLine("Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun karşılığı her yöne ateş edebilmesidir.");
         sb.AppendLine();
 
+        // 10) savaş çarpanları özeti (görev 465): 17-20. tur kuralları tek tabloda
+        sb.AppendLine("## 10. Savaş çarpanları özeti (görev 465)");
+        sb.AppendLine();
+        sb.AppendLine("| Kural | Etki | Koşul |");
+        sb.AppendLine("|---|---|---|");
+        sb.AppendLine("| Doktrin: Saldırı | hasar ×1,10, kalkan ×0,90 | limanda seçilir |");
+        sb.AppendLine("| Doktrin: Savunma | kalkan ×1,20, hasar ×0,95 | limanda seçilir |");
+        sb.AppendLine("| Doktrin: Çevik | sıyırma +0,08, hasar ×0,95 | limanda seçilir |");
+        sb.AppendLine(string.Format(Inv, "| Dron avcı | küçüklere ×{0:0.00} | hangar |", Round17.FighterSmall));
+        sb.AppendLine(string.Format(Inv, "| Dron bombacı | orta+ ×{0:0.00}, küçük ×{1:0.00} | hangar |", Round17.BomberBig, Round17.BomberSmall));
+        sb.AppendLine(string.Format(Inv, "| Savaş ivmesi | leş başına +%{0:0}, en çok {1} | 10 sn içinde yeni leş |", Round19.MomentumStep * 100, Round19.MomentumMax));
+        sb.AppendLine(string.Format(Inv, "| t_gimbal | sabit silah ±{0:0}° | 2. çağ |", Round17.GimbalTech));
+        sb.AppendLine(string.Format(Inv, "| t_servos | taret dönüşü ×{0:0.0} | 3. çağ |", Round17.ServoFactor));
+        sb.AppendLine("| t_drone_wings | hangar başına +1 dron | 3. çağ |");
+        sb.AppendLine(string.Format(Inv, "| t_rapid_repair | onarım ışını ×{0:0.0} (kalkana yarısı) | 4. çağ |", Round19.RapidRepair));
+        sb.AppendLine(string.Format(Inv, "| Korsan armadası | ilk dalga 10+2×çağ, ikinci dalga 4+çağ (%{0:0} kalınca) | 3. çağdan sonra çağ başına bir |", Round19.SecondWaveAt * 100));
+        sb.AppendLine();
+        sb.AppendLine("Yığılma örneği: Saldırı doktrini + tam ivme + yaylım ateşi = ×1,10 × 1,10 × 1,30 ≈ ×1,57 hasar.");
+        sb.AppendLine();
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");

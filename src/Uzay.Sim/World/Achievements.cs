@@ -35,8 +35,8 @@ public static class Achievements
         new("ending_seal", "ending_seal", 1, Hidden: true), new("ending_orun", "ending_orun", 1, Hidden: true),
         new("ending_open", "ending_open", 1, Hidden: true), new("ash_hunter", "ash_killed", 10),
         // 11-12. tur: kademeler, benzersiz olaylar, savaş → 64
-        new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 25, Hidden: true),
-        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 34),
+        new("one_of_a_kind", "uniques", 1), new("legend_hunter", "uniques", 5), new("all_legends", "uniques", 30, Hidden: true),
+        new("new_era", "era", 3), new("final_era", "era", 5), new("polymath", "techs", 38),
         new("ace", "aces", 1), new("wormhole_rider", "wormholes", 1, Hidden: true), new("prober", "probes", 5), new("no_one_left", "wrecks_recovered", 1),
         // 13-14. tur → 70
         new("elite_slayer", "elites", 1), new("elite_hunter", "elites", 10), new("upgrader", "upgrades", 10),
@@ -46,6 +46,8 @@ public static class Achievements
         // 17-18. tur → 77
         new("armada_breaker", "armadas", 1), new("half_charted", "map_milestones", 2), new("full_map", "map_milestones", 4, Hidden: true),
         new("legend_master", "uniques", 20),
+        // 19-20. tur → 80
+        new("beacon_keeper", "beacons", 5), new("unstoppable", "momentum_max", 1), new("quartermaster", "supplied", 300),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch

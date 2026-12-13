@@ -1,0 +1,16 @@
+{
+  "id": "vault_plating",
+  "category": "armor",
+  "tier": 4,
+  "unique": true,
+  "sprite": "armor_reactive",
+  "width": 1,
+  "height": 1,
+  "mass": 1.2,
+  "hp": 110,
+  "explosiveResist": 0.7,
+  "tags": [
+    "nanite"
+  ],
+  "price": 1500
+}

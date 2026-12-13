@@ -54,6 +54,12 @@ public static class Uniques
         new("colony_ark", new[] { new UniqueStep("scan", 6), new UniqueStep("deliver", Good: "food", Amount: 12), new UniqueStep("travel") }, Part: "ark_reactor", Credits: 3000, Title: "ark_keeper"),
         new("twin_pulsar", new[] { new UniqueStep("scan", 10), new UniqueStep("travel"), new UniqueStep("scan", 6) }, Part: "pulsar_lance", Research: 50),
         new("corsair_king", new[] { new UniqueStep("fight", Guards: Pirates, Count: 7), new UniqueStep("scan", 5) }, Part: "corsair_engine", Credits: 5000, Title: "king_breaker", MinDanger: 2),
+        // 20. tur (görev 452-456): beş yeni olay → 30
+        new("ice_cathedral", new[] { new UniqueStep("scan", 8), new UniqueStep("fight", Guards: Pirates, Count: 5) }, Part: "frost_lance", MinDanger: 1),
+        new("drone_graveyard", new[] { new UniqueStep("scan", 6), new UniqueStep("deliver", Good: "electronics", Amount: 8), new UniqueStep("fight", Guards: Ash, Count: 4) }, Part: "swarm_bay"),
+        new("smuggler_vault", new[] { new UniqueStep("travel"), new UniqueStep("deliver", Good: "contraband", Amount: 4), new UniqueStep("scan", 5) }, Part: "vault_plating", Credits: 4000),
+        new("dead_titan", new[] { new UniqueStep("scan", 10), new UniqueStep("fight", Guards: Ash, Count: 6) }, Part: "titan_reactor", Research: 40, MinDanger: 2),
+        new("star_choir", new[] { new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 8), new UniqueStep("travel"), new UniqueStep("scan", 8) }, Part: "choir_array", Research: 60, Title: "choir_listener"),
     };
 
     public static UniqueDef Def(string id) => Defs.First(d => d.Id == id);

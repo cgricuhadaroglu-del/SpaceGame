@@ -1790,7 +1790,7 @@ ACH_ONE_OF_A_KIND_DESC,Finish a unique event.,Bir benzersiz olayı tamamla.
 ACH_LEGEND_HUNTER_NAME,Legend Hunter,Efsane Avcısı
 ACH_LEGEND_HUNTER_DESC,Finish 5 unique events.,5 benzersiz olayı tamamla.
 ACH_ALL_LEGENDS_NAME,Every Legend,Bütün Efsaneler
-ACH_ALL_LEGENDS_DESC,Finish all 25 unique events in one galaxy.,Bir galakside 25 benzersiz olayın hepsini tamamla.
+ACH_ALL_LEGENDS_DESC,Finish all 30 unique events in one galaxy.,Bir galakside 30 benzersiz olayın hepsini tamamla.
 ACH_NEW_ERA_NAME,New Era,Yeni Çağ
 ACH_NEW_ERA_DESC,Reach era 3 (tier T3).,3. çağa ulaş (T3 kademesi).
 ACH_FINAL_ERA_NAME,Final Era,Son Çağ
@@ -2077,3 +2077,64 @@ BATTLE_BOUNTIES,bounties: {0},ödül: {0}
 BATTLE_RESEARCH,Research gained: +{0:0},Kazanılan araştırma: +{0:0}
 ACH_HALF_CHARTED_NAME,Half Charted,Yarısı Haritada
 ACH_HALF_CHARTED_DESC,Scan half of the galaxy.,Galaksinin yarısını tara.
+TECH_T_SUPPLY,Field supply bays,Saha ikmal bölmeleri
+TECH_T_SUPPLY_DESC,supply bay: refills nearby allies' ammo during battle,ikmal bölmesi: savaşta yakındaki dostların mermisini doldurur
+TECH_T_TRACTOR,Tractor beams,Çekici ışınlar
+TECH_T_TRACTOR_DESC,tractor beam: picks up loot from 10 times farther,çekici ışın: ganimeti 10 kat uzaktan toplar
+TECH_T_DRONE_WINGS,Drone wings,Dron kanatları
+TECH_T_DRONE_WINGS_DESC,every hangar on our ships launches one more drone,gemilerimizdeki her hangar bir dron fazla çıkarır
+TECH_T_RAPID_REPAIR,Rapid repair,Hızlı onarım
+TECH_T_RAPID_REPAIR_DESC,our repair beams work 50% faster,onarım ışınlarımız %50 hızlı çalışır
+PART_SUPPLY_BAY,Supply Bay,İkmal Bölmesi
+PART_DESC_SUPPLY_BAY,Every 2 s gives 3 ammo to each nearby ally that is short.,"2 saniyede bir, mermisi eksik her yakın dosta 3 mermi verir."
+PART_TRACTOR_BEAM,Tractor Beam,Çekici Işın
+PART_DESC_TRACTOR_BEAM,Pulls in loot and wreck cargo from 30 units away.,Ganimeti ve enkaz yükünü 30 birim öteden çeker.
+PART_FROST_LANCE,Frost Lance (unique),Ayaz Mızrağı (benzersiz)
+PART_DESC_FROST_LANCE,Fixed rail gun with long reach that pierces armor.,"Zırh delen, uzun menzilli sabit ray topu."
+PART_SWARM_BAY,Swarm Bay (unique),Sürü Hangarı (benzersiz)
+PART_DESC_SWARM_BAY,Hangar that launches six drones.,Altı dron çıkaran hangar.
+PART_VAULT_PLATING,Vault Plating (unique),Kasa Kaplaması (benzersiz)
+PART_DESC_VAULT_PLATING,Light armor tile as strong as three plates.,Üç levha kadar sağlam hafif zırh.
+PART_TITAN_REACTOR,Titan Reactor (unique),Titan Reaktörü (benzersiz)
+PART_DESC_TITAN_REACTOR,The strongest reactor in the galaxy.,Galaksinin en güçlü reaktörü.
+PART_CHOIR_ARRAY,Choir Array (unique),Koro Dizisi (benzersiz)
+PART_DESC_CHOIR_ARRAY,Jams enemy aim and paints targets for the fleet.,"Düşman nişanını bozar, filo için hedef işaretler."
+UNIQUE_ICE_CATHEDRAL,The Ice Cathedral,Buz Katedrali
+UNIQUE_ICE_CATHEDRAL_TEXT,A frozen spire with a weapon locked in its heart. Pirates are cutting their way in.,Kalbinde bir silah donmuş buzdan bir kule. Korsanlar içeri yol açıyor.
+UNIQUE_DRONE_GRAVEYARD,The Drone Graveyard,Dron Mezarlığı
+UNIQUE_DRONE_GRAVEYARD_TEXT,Thousands of dead drones circling a silent carrier. Wake its brain and something wakes with it.,"Sessiz bir taşıyıcının çevresinde dönen binlerce ölü dron. Beynini uyandır, onunla bir şey daha uyanır."
+UNIQUE_SMUGGLER_VAULT,The Smuggler's Vault,Kaçakçı Mahzeni
+UNIQUE_SMUGGLER_VAULT_TEXT,A hidden vault that only opens for the right cargo.,Yalnız doğru yük için açılan gizli bir mahzen.
+UNIQUE_DEAD_TITAN,The Dead Titan,Ölü Titan
+UNIQUE_DEAD_TITAN_TEXT,"A capital ship larger than any station, still guarded by the Ash.",Her istasyondan büyük bir amiral gemisi; Kül hâlâ onu bekliyor.
+UNIQUE_STAR_CHOIR,The Star Choir,Yıldız Korosu
+UNIQUE_STAR_CHOIR_TEXT,Three stars sing to each other. Record every voice to hear the song.,Üç yıldız birbirine şarkı söylüyor. Şarkıyı duymak için her sesi kaydet.
+TITLE_CHOIR_LISTENER,Choir Listener,Koro Dinleyicisi
+KEY_BEACON,Build deep space beacon,Derin uzay işaretçisi kur
+ACT_BEACON,Beacon,İşaretçi
+TIP_BEACON,"Build a beacon in a scanned system (1500 cr): reveals systems 2 jumps away, slows raids, gives research","Taranmış sisteme işaretçi kur (1500 kr): 2 atlama ötesini gösterir, akınları seyreltir, araştırma verir"
+WHY_BEACON_HERE,A beacon already stands in this system.,Bu sistemde zaten işaretçi var.
+WHY_BEACON_MAX,You can have at most {0} beacons.,En fazla {0} işaretçi kurabilirsin.
+WHY_BEACON_SCAN,Scan this system first (hold Z).,Önce bu sistemi tara (Z basılı tut).
+WHY_BEACON_CREDITS,A beacon costs {0:0} cr.,İşaretçi {0:0} kr tutar.
+TOAST_BEACON,Deep space beacon built at {0}. Nearby systems are now on the map.,{0} sistemine derin uzay işaretçisi kuruldu. Yakın sistemler artık haritada.
+TOAST_GIFT,The republic sends a gift: {0},Cumhuriyetten armağan: {0}
+TOAST_ARMADA_WAVE2,Second armada wave: {0} more ships!,Armadanın ikinci dalgası: {0} gemi daha!
+HUD_MOMENTUM,Momentum x{0}: damage +{1:0}% ({2:0} s),İvme x{0}: hasar +%{1:0} ({2:0} sn)
+HUD_BEACON_HERE,Beacon in this system: raids are rarer,Bu sistemde işaretçi var: akınlar seyrek
+HUD_TRACTOR,Tractor beam: loot is pulled from afar,Çekici ışın: ganimet uzaktan çekilir
+MAP_BEACON_LINE,Deep space beacon,Derin uzay işaretçisi
+EDITOR_ARC_COVERAGE,Firing arc coverage: {0}% ({1}),Atış açısı kapsaması: %{0} ({1})
+EDITOR_ARC_TURRET,turrets cover every side,taretler her yönü görür
+EDITOR_ARC_FIXED,fixed guns only: the ship must turn,yalnız sabit silah: gemi dönmeli
+ACH_BEACON_KEEPER_NAME,Beacon Keeper,İşaretçi Bekçisi
+ACH_BEACON_KEEPER_DESC,Build 5 deep space beacons.,5 derin uzay işaretçisi kur.
+ACH_UNSTOPPABLE_NAME,Unstoppable,Durdurulamaz
+ACH_UNSTOPPABLE_DESC,Reach full battle momentum.,Savaş ivmesini doruğa çıkar.
+ACH_QUARTERMASTER_NAME,Quartermaster,Levazımcı
+ACH_QUARTERMASTER_DESC,Hand out 300 rounds from supply bays.,İkmal bölmelerinden 300 mermi dağıt.
+LOAD_TIP_67,"Chain kills to build battle momentum: each kill within 10 seconds adds 2% damage, up to five.","Leşleri art arda getir: 10 saniye içindeki her leş hasara %2 ekler, beşe kadar."
+LOAD_TIP_68,A supply bay keeps your gunships firing: it refills nearby allies' ammo during battle.,İkmal bölmesi topçularını ateşte tutar: savaşta yakın dostların mermisini doldurur.
+LOAD_TIP_69,Deep space beacons (9) reveal the map around them and make raids rarer in that system.,Derin uzay işaretçileri (9) çevrelerindeki haritayı açar ve o sistemde akınları seyreltir.
+LOAD_TIP_70,Break a pirate armada and the republic sends you a part as thanks. Watch for the second wave.,Bir korsan armadasını dağıtırsan cumhuriyet teşekkür olarak parça gönderir. İkinci dalgaya dikkat.
+LOAD_TIP_71,"The workshop shows firing arc coverage. Fixed guns hit hardest, turrets cover every side.","Atölye atış açısı kapsamasını gösterir. Sabit silah en sert vurur, taret her yönü görür."

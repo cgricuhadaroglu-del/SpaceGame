@@ -250,6 +250,7 @@ public partial class GalaxyMap : CanvasLayer
                 _sim.Mech.Derelicts.Count(d => d.System == s.Id && !d.Done) is > 0 and var dn ? string.Format(Tr("MAP_DERELICT_LINE"), dn) : "",
                 _sim.Mech.Castaways.Any(c => c.System == s.Id && !c.Done) ? Tr("MAP_CASTAWAY_LINE") : "",
                 _sim.Mech.AncientCaches.Contains(s.Id) ? Tr("MAP_CACHE_TAKEN") : "",
+                _sim.Mech.Beacons.Contains(s.Id) ? Tr("MAP_BEACON_LINE") : "",
                 _sim.Mech.Armada is { } am && am.System == s.Id ? string.Format(Tr("MAP_ARMADA_LINE"), (int)(am.Timer / 60)) : "",
                 string.Join("\n", _sim.Mech.Uniques.Where(u => u.Known && u.System == s.Id).Select(u => string.Format(Tr(u.Done ? "MAP_UNIQUE_DONE" : "MAP_UNIQUE"), Tr("UNIQUE_" + u.Id.ToUpperInvariant())))),
                 s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) ? Tr("MAP_ANCIENT_LINK") : "",
@@ -369,6 +370,11 @@ public partial class GalaxyMap : CanvasLayer
                 float ap = 0.55f + 0.45f * Mathf.Sin((float)Time.GetTicksMsec() / 220f);
                 _canvas.DrawArc(p, 20, 0, Mathf.Tau, 32, new Color(1f, 0.25f, 0.2f, ap), 3f, true);
                 DrawText(font, p + new Vector2(0, -24), Tr("MAP_ARMADA"), 13, new Color(1f, 0.4f, 0.35f));
+            }
+            if (_sim.Mech.Beacons.Contains(s.Id)) // derin uzay işaretçisi (görev 447): camgöbeği elmas
+            {
+                var bc = new Color(0.4f, 0.95f, 0.9f, 0.9f);
+                _canvas.DrawPolyline(new[] { p + new Vector2(0, -15), p + new Vector2(6, -9), p + new Vector2(0, -3), p + new Vector2(-6, -9), p + new Vector2(0, -15) }, bc, 2f, true);
             }
             if (!s.Visited)
             {

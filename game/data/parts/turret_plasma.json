@@ -13,8 +13,8 @@
     "heavy",
     "plasma"
   ],
-  "damage": 40,
-  "fireRate": 1.6,
+  "damage": 80,
+  "fireRate": 2.5,
   "projectileSpeed": 70,
   "range": 54,
   "damageType": "energy",

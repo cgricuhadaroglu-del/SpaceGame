@@ -327,6 +327,17 @@ public partial class Main : Node2D
             Uzay.Sim.World.Warbands.Launch(_sim, 10);
             _sim.Mech.PatrolTimer = -1;
         }
+        if (OS.GetCmdlineUserArgs().Contains("--carrier-demo") && Player is { } cdp) // bulutta görsel kontrol: dron kanadı + bombacı kipi + ivme (19-20. tur)
+        {
+            cdp.Teleport(cdp.Position + new NVec(0, -200), 0); cdp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var id in new[] { "fleet_carrier_mk2", "fleet_carrier_mk2", "heavy_cruiser_mk2", "interceptor_mk2", "interceptor_mk2" })
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } md) Uzay.Sim.World.Fleet.Add(_sim, md, cdp.Position, cdp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, cdp.Position, 0);
+            _sim.Mech.DroneBomber = true; _sim.Mech.FocusFire = true; _holdStill = true;
+            Uzay.Sim.World.Warbands.Launch(_sim, 12);
+            _sim.Mech.PatrolTimer = -1;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--armada-demo") && Player is { } adp) // bulutta görsel kontrol: korsan armadası (17-18. tur)
         {
             adp.Teleport(adp.Position + new NVec(0, -200), 0); adp.Velocity = NVec.Zero;
@@ -631,7 +642,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.28";
+    public const string Version = "0.30";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -968,6 +979,7 @@ public partial class Main : Node2D
         Round12Toasts();
         Round13Toasts();
         Round17Toasts();
+        Round19Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1428,6 +1440,7 @@ public partial class Main : Node2D
         }
 
         if (HandleRound13Key(key)) return;
+        if (HandleRound19Key(key)) return;
         if (HandleRound11Key(key)) return;
         if (HandleRound9Key(key)) return;
         if (HandleRound8Key(key)) return;
@@ -1535,7 +1548,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) + Round13Hud(player) + Round17Hud(player) + Round19Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

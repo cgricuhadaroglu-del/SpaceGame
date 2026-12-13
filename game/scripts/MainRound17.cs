@@ -20,6 +20,7 @@ public partial class Main
                 case "warn": Toast(string.Format(Tr("TOAST_ARMADA_WARN"), f[1]), true); AudioDirector.Ui("alert"); break;
                 case "engaged": Toast(string.Format(Tr("TOAST_ARMADA_ENGAGED"), f[1]), true); AudioDirector.Ui("alert"); break;
                 case "won": Toast(string.Format(Tr("TOAST_ARMADA_WON"), float.Parse(f[1], System.Globalization.CultureInfo.InvariantCulture)), true); AudioDirector.Ui("ui_confirm"); break;
+                case "wave2": Toast(string.Format(Tr("TOAST_ARMADA_WAVE2"), f[1]), true); AudioDirector.Ui("alert"); break;
                 case "raided": Toast(string.Format(Tr("TOAST_ARMADA_RAIDED"), f[1]), true); break;
             }
             m.LastArmada = null;

@@ -1,0 +1,17 @@
+{
+  "id": "swarm_bay",
+  "category": "hangar",
+  "tier": 5,
+  "unique": true,
+  "sprite": "hangar",
+  "width": 2,
+  "height": 2,
+  "mass": 4,
+  "hp": 90,
+  "powerDraw": 3,
+  "tags": [
+    "hangar"
+  ],
+  "drones": 6,
+  "price": 9000
+}

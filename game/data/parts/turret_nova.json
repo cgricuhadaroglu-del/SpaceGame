@@ -13,8 +13,8 @@
     "heavy",
     "nova"
   ],
-  "damage": 70,
-  "fireRate": 1.3,
+  "damage": 105,
+  "fireRate": 3,
   "projectileSpeed": 90,
   "range": 64,
   "damageType": "energy",

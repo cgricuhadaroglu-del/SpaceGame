@@ -68,7 +68,7 @@ public static class Salvage
             if (w.FromPlayer && sim.Ships.Any(s => s.Ai == AiKind.Pirate && Vector2.Distance(s.Position, w.Position) < PirateLootRange))
                 Take(w, PirateLootRate * dt);
             if (player is null || player.Destroyed) continue;
-            if (Vector2.Distance(player.Position, w.Position) > PickupRange + player.Design.Radius) continue;
+            if (Vector2.Distance(player.Position, w.Position) > Round19.PickupRange(player) + player.Design.Radius) continue; // çekici ışın (görev 433)
             foreach (var g in w.Cargo.Keys.ToList())
             {
                 float n = MathF.Min(w.Cargo[g], player.CargoFree);

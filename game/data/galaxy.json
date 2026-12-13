@@ -178,7 +178,7 @@
         "mining_laser",
         "cargo_bay",
         "engine_small",
-        "armor_plate"
+        "armor_plate", "supply_bay"
       ],
       "recipes": [],
       "extraMarket": [
@@ -307,7 +307,7 @@
         "bridge",
         "cargo_bay",
         "reactor_small",
-        "repair_beam"
+        "repair_beam", "supply_bay", "tractor_beam"
       ],
       "recipes": [
         {
@@ -415,7 +415,8 @@
         "scanner_long",
         "research_lab",
         "laser_t2"
-      , "turret_light_t3", "shield_t2"],
+      , "turret_light_t3", "shield_t2", "supply_bay", "tractor_beam"
+      ],
       "recipes": [],
       "extraMarket": [
         {
@@ -492,7 +493,8 @@
         "scanner_long",
         "ecm_suite",
         "cannon_t2"
-      , "turret_light_t3", "flak_t3"],
+      , "turret_light_t3", "flak_t3", "tractor_beam"
+      ],
       "extraMarket": [
         {
           "good": "repair_kit",
@@ -546,7 +548,7 @@
       "sellsParts": [
         "engine_small",
         "reactor_small",
-        "cargo_bay"
+        "cargo_bay", "supply_bay"
       ],
       "recipes": [
         {
@@ -640,7 +642,7 @@
         "missile_t3",
         "turret_plasma",
         "shield_t4",
-        "void_lance", "pd_heavy", "shield_t2", "turret_t4"
+        "void_lance", "pd_heavy", "shield_t2", "turret_t4", "tractor_beam"
       ],
       "recipes": [
         {

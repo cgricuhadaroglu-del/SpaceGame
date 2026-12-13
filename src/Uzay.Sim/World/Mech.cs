@@ -225,4 +225,10 @@ public sealed class MechState
     [JsonIgnore] public string? LastStarType { get; set; }
     [JsonIgnore] public string? LastArmada { get; set; }
     [JsonIgnore] public int LastEliteCall { get; set; }
+    // ---- 19-20. tur (görev 427-476)
+    public List<int> Beacons { get; set; } = new();
+    [JsonIgnore] public int Momentum { get; set; }
+    [JsonIgnore] public float MomentumTimer { get; set; }
+    [JsonIgnore] public float Tick19 { get; set; }
+    [JsonIgnore] public string? LastGift { get; set; }
 }

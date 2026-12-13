@@ -200,7 +200,7 @@ public static class Abilities
     }
 
     /// <summary>Doktrin ve yetenek birlikte: Round7.Apply çağırır.</summary>
-    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); }
+    public static void ApplyAll(Simulation sim) { Apply(sim); Round17.Apply(sim); Round19.Apply(sim); }
 }
 
 /// <summary>
@@ -335,6 +335,7 @@ public static class Round13
         Abilities.Step(sim, dt);
         Round15.Step(sim, dt);
         Round17.Step(sim, dt);
+        Round19.Step(sim, dt);
         sim.Mech.Tick13 += dt;
         if (sim.Mech.Tick13 < 0.5f) return;
         float tick = sim.Mech.Tick13;

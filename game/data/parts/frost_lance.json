@@ -1,0 +1,23 @@
+{
+  "id": "frost_lance",
+  "category": "weapon",
+  "tier": 4,
+  "unique": true,
+  "sprite": "cannon",
+  "width": 2,
+  "height": 1,
+  "mass": 2.2,
+  "hp": 40,
+  "powerDraw": 4,
+  "tags": [
+    "kinetic",
+    "rail"
+  ],
+  "damage": 55,
+  "fireRate": 1.6,
+  "projectileSpeed": 140,
+  "range": 66,
+  "damageType": "kinetic",
+  "magazine": 60,
+  "price": 7500
+}

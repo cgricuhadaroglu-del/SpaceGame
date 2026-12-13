@@ -117,7 +117,7 @@ public static class Systems8
                     Career.Add(sim, "pd_kills");
                 }
                 else if (def.RepairRate > 0 && s.PowerOk) Repair(sim, s, i, def, dt);
-                else if (def.Category == PartCategory.Hangar) hangarDrones += Math.Max(1, def.Drones);
+                else if (def.Category == PartCategory.Hangar) hangarDrones += Math.Max(1, def.Drones) + Round19.HangarBonus(sim, s, 1); // dron kanadı (görev 430)
             }
             if (hangarDrones > 0 && s.Ai != AiKind.Drone) Hangar(sim, s, hangarDrones, dt);
         }
@@ -149,8 +149,9 @@ public static class Systems8
             if (f < bestF) { bestF = f; best = o; }
         }
         if (best is null) return;
-        best.HullHp = MathF.Min(best.HullMax, best.HullHp + def.RepairRate * dt);
-        Round17.BeamShield(best, def.RepairRate * 0.5f, dt);
+        float rate = def.RepairRate * Round19.RepairFactor(sim, s); // hızlı onarım (görev 435)
+        best.HullHp = MathF.Min(best.HullMax, best.HullHp + rate * dt);
+        Round17.BeamShield(best, rate * 0.5f, dt);
         sim.Beams.Add((s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle), best.Position, 2));
         Career.Add(sim, "repair_beam", def.RepairRate * dt);
     }

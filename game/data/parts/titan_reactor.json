@@ -1,0 +1,13 @@
+{
+  "id": "titan_reactor",
+  "category": "reactor",
+  "tier": 5,
+  "unique": true,
+  "sprite": "reactor_large",
+  "width": 3,
+  "height": 3,
+  "mass": 7,
+  "hp": 160,
+  "powerOutput": 90,
+  "price": 12000
+}

@@ -461,3 +461,16 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Mk II (409-410): interceptor_mk2, fleet_carrier_mk2 (diğer Mk II'ler yeni zincirlerle yeniden üretildi).
 - Denge raporu bölüm 9 (421): taret/sabit hücre başına DPS. BULGU: T2, T4, T5 taretler sabitin ~%20'si; sonraki turda taret dengesi.
 - Başarım 77 (armada_breaker, half_charted, full_map, legend_master), ipucu 66, demo `--armada-demo`, testler 424, perf 500 birim 1,12 ms.
+
+## Tur 19-20 (görev 427-476) — v0.30
+
+- Taret dengesi (427-429): turret 12×3, turret_heavy 50×2,2, turret_t4 26×4, turret_plasma 80×2,5, turret_nova 105×3. Hücre başına taret/sabit oranı artık 0,50-0,94 (önce 0,18-0,24).
+- Yeni teknolojiler (430-436), toplam 38: t_supply (supply_bay: 2 sn'de bir yakın dostlara 3 mermi), t_tractor (tractor_beam: ganimet 30 birimden), t_drone_wings (hangar başına +1 dron), t_rapid_repair (onarım ışını ×1,5).
+- Savaş ivmesi (437-439): bizim leşimiz başına +%2 hasar, en çok 5, 10 sn leşsiz kalınca sıfırlanır; HUD satırı.
+- Armada (440-443): ilk dalganın %60'ı düşünce ikinci dalga (4+çağ); iki dalgalı zaferde ödül ×1,5; cumhuriyet armağanı (çağa uygun açık parça envantere).
+- Derin uzay işaretçisi (444-448): tuş 9 / eylem çubuğu; taranmış sistemde 1500 kr, en çok 10; 2 atlama ötesi haritada belirir, o sistemde akınlar 1,5 kat seyrek, işaretçi başına dakikada 0,5 araştırma; haritada camgöbeği elmas.
+- 5 yeni benzersiz olay (452-456), toplam 30: ice_cathedral→frost_lance, drone_graveyard→swarm_bay, smuggler_vault→vault_plating (kaçak yük teslimi), dead_titan→titan_reactor, star_choir→choir_array (+unvan).
+- Editör (457): atış açısı kapsaması (%; taret var mı, yalnız sabit mi).
+- Denge raporu bölüm 10 (465): savaş çarpanları özeti. Bölüm 8: Mk II kruvazör filosu 5. çağda da kayıpsız kazanıyor; fırkateyn/muhrip Mk II 5. çağda 3/4.
+- Başarım 80 (beacon_keeper, unstoppable, quartermaster), ipucu 71, demo `--carrier-demo`, testler 432, perf 500 birim 1,28 ms.
+- Kalan: doktrinin filo sınamasında ölçülmesi (Balance düzeneği oyuncu filosu yerine korsan AI kullanıyor), işaretçiler arası hızlı yolculuk, ikmal gemisi hazır tasarımı.

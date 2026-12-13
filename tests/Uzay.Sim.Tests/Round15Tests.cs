@@ -90,7 +90,7 @@ public class Round15Tests
     public void NewTechs_HaveEffects()
     {
         var sim = Sim();
-        Assert.Equal(34, Research.Techs.Length);
+        Assert.Equal(38, Research.Techs.Length);
         var p = sim.PlayerShip!;
         Assert.Equal(1f, Round15.HardenedFactor(sim, p));
         sim.Mech.Techs.Add("t_hardened");

@@ -11,8 +11,8 @@
     "kinetic",
     "heavy"
   ],
-  "damage": 28,
-  "fireRate": 0.9,
+  "damage": 50,
+  "fireRate": 2.2,
   "projectileSpeed": 38,
   "range": 48,
   "damageType": "kinetic",

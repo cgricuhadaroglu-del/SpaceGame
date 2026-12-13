@@ -1043,6 +1043,15 @@ public partial class EditorScreen : Node2D
             var fixedG = guns.Where(p => p.Def.Category != PartCategory.Turret).ToList();
             var turrets = guns.Where(p => p.Def.Category == PartCategory.Turret).ToList();
             _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_GUN_SUMMARY"), fixedG.Count, Dps(fixedG), turrets.Count, Dps(turrets));
+            // atış açısı kapsaması (görev 457): 10°'lik dilimlerden kaçına en az bir silah dönebiliyor
+            float gim = Session.Sim is { } gs && Uzay.Sim.World.Research.Has(gs, "t_gimbal") ? Uzay.Sim.World.Round17.GimbalTech : _data.Combat.GimbalDegrees;
+            int covered = 0;
+            for (int b = 0; b < 36; b++)
+            {
+                float dir = b * 10f + 5f;
+                if (turrets.Count > 0 || fixedG.Any(g => Mathf.Abs(Mathf.Wrap(dir - g.Rot, -180f, 180f)) <= gim + 5f)) covered++;
+            }
+            _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_ARC_COVERAGE"), covered * 100 / 36, turrets.Count > 0 ? Tr("EDITOR_ARC_TURRET") : Tr("EDITOR_ARC_FIXED"));
         }
         // maliyet dökümü (görev 268): gövde + kategoriye göre parçalar, en yüksek kademe
         if (_build.Design is { } bd)

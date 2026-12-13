@@ -1,0 +1,15 @@
+{
+  "id": "supply_bay",
+  "category": "utility",
+  "tier": 2,
+  "sprite": "cargo_bay",
+  "width": 1,
+  "height": 1,
+  "mass": 1.5,
+  "hp": 24,
+  "powerDraw": 1,
+  "tags": [
+    "supply"
+  ],
+  "price": 1200
+}

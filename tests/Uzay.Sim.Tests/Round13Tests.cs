@@ -149,7 +149,7 @@ public class Round13Tests
     public void NewUniques_AddedToOldSaves_WithoutMovingOld()
     {
         var sim = Sim();
-        Assert.Equal(25, Uniques.Defs.Length);
+        Assert.Equal(30, Uniques.Defs.Length);
         Uniques.Ensure(sim);
         int n = sim.Mech.Uniques.Count;
         Assert.True(n >= 10);

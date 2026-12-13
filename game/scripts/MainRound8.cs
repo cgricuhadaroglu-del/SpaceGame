@@ -44,6 +44,7 @@ public partial class Main
         AddAction("repair_kit", "ACT_REPAIR", () => null);
         AddAction("ping", "ACT_PING", () => _sim.Mech.PingCooldown > 0 ? string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.PingCooldown) : null);
         AddAction("outpost", "ACT_OUTPOST", () => Player is { } p && Outposts.Buildable(_sim, p) < 0 && Outposts.NearOwn(_sim, p) < 0 ? Tr("WHY_NO_OUTPOST_SITE") : null);
+        AddAction("beacon", "ACT_BEACON", () => BeaconWhy());
         AddAction("captain", "ACT_CAPTAIN", () => null);
         AddAction("research", "ACT_RESEARCH", () => null);
         AddAction("codex", "ACT_CODEX", () => null);

@@ -34,6 +34,8 @@ public static class Research
         new("t_autoguns", 2, 28, new[] { "cannon_t2", "turret" }),
         new("t_optics", 2, 28, new[] { "laser_t2", "ecm_suite" }),
         new("t_gimbal", 2, 28, Array.Empty<string>()),
+        new("t_supply", 2, 30, new[] { "supply_bay" }),
+        new("t_tractor", 2, 26, new[] { "tractor_beam" }),
         new("t_frigates", 2, 32, new[] { "repair_beam" }, new[] { "hull_frigate", "hull_freighter", "hull_destroyer" }),
         // 3. çağ: T3
         new("t_rail", 3, 50, new[] { "cannon_t3", "turret_heavy", "turret_light_t3", "flak_t3" }),
@@ -44,6 +46,7 @@ public static class Research
         new("t_carriers", 3, 55, new[] { "hangar" }),
         new("t_damage_control", 3, 45, Array.Empty<string>()),
         new("t_servos", 3, 45, Array.Empty<string>()),
+        new("t_drone_wings", 3, 50, Array.Empty<string>()),
         // 4. çağ: T4
         new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma", "turret_t4" }),
         new("t_aegis", 4, 75, new[] { "shield_t4" }),
@@ -52,6 +55,7 @@ public static class Research
         new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
         new("t_hardened", 4, 70, Array.Empty<string>()),
         new("t_targeting", 4, 75, Array.Empty<string>()),
+        new("t_rapid_repair", 4, 70, Array.Empty<string>()),
         // 5. çağ: T5
         new("t_void", 5, 120, new[] { "void_lance" }),
         new("t_nova", 5, 130, new[] { "turret_nova" }),
