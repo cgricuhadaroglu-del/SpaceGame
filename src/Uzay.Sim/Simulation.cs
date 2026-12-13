@@ -719,6 +719,7 @@ public sealed class Simulation
 
     private string TraderStyle()
     {
+        if (CurrentSystem.RareZone) return World.Species.OrunStyle; // Orun bölgesinde Orun gemileri (görev 76)
         var owner = Galaxy.Faction(CurrentSystem.Owner);
         if (owner.Kind == FactionKind.Republic) return owner.ArtStyle;
         var reps = Galaxy.Def.Factions.Where(f => f.Kind == FactionKind.Republic).ToList();

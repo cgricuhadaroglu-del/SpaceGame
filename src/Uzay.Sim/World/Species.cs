@@ -9,6 +9,8 @@ namespace Uzay.Sim.World;
 public static class Species
 {
     public const string RareGood = "void_shard";
+    /// <summary>Orun şekil dili (görev 76): assets/sprites/variants/orun.</summary>
+    public const string OrunStyle = "orun";
 
     public static StarSystem? RareSystem(Simulation sim) => sim.Galaxy.Systems.FirstOrDefault(s => s.RareZone);
 
