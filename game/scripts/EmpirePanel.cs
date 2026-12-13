@@ -135,9 +135,28 @@ public partial class EmpirePanel : CanvasLayer
             var d = Round25.Daily(sim, b);
             string state = !Round25.Ready(sim, b) ? string.Format(Tr("BASE_BUILDING"), b.ReadyDay - sim.Day)
                 : b.DamagedUntil >= sim.Day ? string.Format(Tr("BASE_DAMAGED"), b.DamagedUntil - sim.Day + 1) : Tr("BASE_OK");
-            _box.AddChild(Text(string.Format(Tr("BASE_LINE"), b.Id, sim.Galaxy[b.System].Name, Tr("BASE_ROLE_" + b.Role.ToUpperInvariant()), state,
-                d.Gross - d.Upkeep - d.Tax, d.Tax, Round25.Defense(sim, b), (Round25.LinkFactor(sim, b) - 1) * 100,
-                b.Modules.Count == 0 ? "-" : string.Join(", ", b.Modules.Select(m => Tr("MODULE_" + m.ToUpperInvariant()))))));
+            // üs kartı (sanat turu v0.44): başlık + rol, durum, gelir, savunma rozetleri + modül çipleri
+            float net = d.Gross - d.Upkeep - d.Tax;
+            var roleCol = b.Role switch { "trade" => Paper.Warn, "military" => Paper.Bad, "research" => Paper.Info, _ => new Color(0.5f, 0.4f, 0.65f) };
+            var card = Paper.Card(_box, roleCol);
+            var top = new HFlowContainer();
+            top.AddThemeConstantOverride("h_separation", 8);
+            var nameL = new Label { Text = $"#{b.Id}  {sim.Galaxy[b.System].Name}" };
+            nameL.AddThemeFontSizeOverride("font_size", 17);
+            top.AddChild(nameL);
+            top.AddChild(Paper.Badge(Tr("BASE_ROLE_" + b.Role.ToUpperInvariant()), roleCol));
+            top.AddChild(Paper.Badge(state, !Round25.Ready(sim, b) ? Paper.Dim : b.DamagedUntil >= sim.Day ? Paper.Bad : Paper.Good));
+            top.AddChild(Paper.Badge(string.Format(Tr("BASE_BADGE_NET"), net), net >= 0 ? Paper.Good : Paper.Bad));
+            top.AddChild(Paper.Badge(string.Format(Tr("BASE_BADGE_DEF"), Round25.Defense(sim, b)), Paper.Dim));
+            top.AddChild(Paper.Badge(string.Format(Tr("BASE_BADGE_LINK"), (Round25.LinkFactor(sim, b) - 1) * 100), Paper.Info));
+            if (b.Governor) top.AddChild(Paper.Badge(Tr("BASE_BADGE_GOV"), new Color(0.55f, 0.45f, 0.8f)));
+            card.AddChild(top);
+            var chips = new HFlowContainer();
+            chips.AddThemeConstantOverride("h_separation", 6);
+            chips.AddChild(new Label { Text = Tr("BASE_MODULES_LABEL"), Modulate = new Color(1, 1, 1, 0.65f) });
+            if (b.Modules.Count == 0) chips.AddChild(new Label { Text = "-", Modulate = new Color(1, 1, 1, 0.5f) });
+            foreach (var mid in b.Modules) chips.AddChild(Paper.Badge(Tr("MODULE_" + mid.ToUpperInvariant()), new Color(0.42f, 0.36f, 0.3f)));
+            card.AddChild(chips);
             var mrow = new HBoxContainer();
             var add = new MenuButton { Text = string.Format(Tr("BASE_ADD_MODULE"), b.Modules.Count, Round25.MaxModules), Disabled = b.Modules.Count >= Round25.MaxModules, Flat = false };
             var pop = add.GetPopup();
@@ -153,7 +172,7 @@ public partial class EmpirePanel : CanvasLayer
             var gov = Btn(b.Governor ? Tr("BASE_GOVERNOR_HIRED") : string.Format(Tr("BASE_GOVERNOR"), Round25.GovernorCost), () => Do(() => Round25.HireGovernor(sim, id)), !b.Governor);
             gov.TooltipText = Tr("BASE_GOVERNOR_TIP");
             mrow.AddChild(gov);
-            _box.AddChild(mrow);
+            card.AddChild(mrow);
         }
     }
 
@@ -315,12 +334,7 @@ public partial class EmpirePanel : CanvasLayer
 
     public static string Stance(float rep, bool ally) => ally ? "ALLY" : rep < 0 ? "HOSTILE" : rep < 30 ? "NEUTRAL" : rep < Round25.AllyRep ? "FRIENDLY" : "TRUSTED";
 
-    private static Label Head(string t)
-    {
-        var l = new Label { Text = t };
-        l.AddThemeFontSizeOverride("font_size", 17);
-        return l;
-    }
+    private static Control Head(string t) => Paper.Head(t);
 
     private static Label Text(string t) => new() { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) };
     private static Label Warn(string t) => new() { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(0.95f, 0.55f, 0.3f) };

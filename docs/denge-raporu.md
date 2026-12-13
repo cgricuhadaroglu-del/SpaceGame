@@ -1,6 +1,6 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 18:09). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 20:55). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
@@ -29,6 +29,9 @@
 | interceptor_mk2 | interceptor | 5090 | 199 | 0 | 94.0 | 16.2 | 9.7 | 2 | +3 | 5 |
 | light_scout | scout | 2830 | 255 | 0 | 30.0 | 23.8 | 14.3 | 10 | +1 | 6 |
 | mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
+| orgu_cekirdek | cruiser | 86751 | 2369 | 360 | 190.2 | 14.7 | 8.8 | 24 | +6 | 25 |
+| orgu_dugum | frigate | 30446 | 653 | 120 | 76.8 | 24.4 | 14.6 | 9 | +3 | 12 |
+| orgu_igne | interceptor | 7641 | 165 | 0 | 23.4 | 33.5 | 20.1 | 3 | +8 | 5 |
 | patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
 | pirate_bomber | corvette | 6440 | 310 | 0 | 34.2 | 16.8 | 10.1 | 8 | +5 | 5 |
 | pirate_brute | corvette | 4280 | 382 | 0 | 5.2 | 17.0 | 10.2 | 8 | +6 | 4 |
@@ -37,6 +40,11 @@
 | strike_destroyer | destroyer | 11240 | 991 | 60 | 156.6 | 14.5 | 8.7 | 6 | 0 | 13 |
 | strike_destroyer_mk2 | destroyer | 16000 | 974 | 60 | 148.4 | 16.7 | 10.0 | 6 | 0 | 13 |
 | supply_tender | frigate | 9890 | 657 | 95 | 15.0 | 15.8 | 9.5 | 6 | +10 | 8 |
+| unique_filiz | frigate | 119341 | 2473 | 150 | 315.0 | 14.2 | 8.5 | 10 | +26 | 8 |
+| unique_gri_kabuk | destroyer | 76437 | 1634 | 150 | 545.4 | 25.4 | 15.2 | 9 | +20 | 11 |
+| unique_kor | cruiser | 152876 | 4443 | 300 | 1005.4 | 15.8 | 9.5 | 21 | +39 | 17 |
+| unique_sur | carrier | 216624 | 7277 | 1440 | 1260.0 | 19.7 | 11.8 | 57 | +36 | 19 |
+| unique_yolcu | corvette | 45331 | 717 | 150 | 230.4 | 42.2 | 25.3 | 10 | +47 | 6 |
 
 ## 2. Korsana karşı düello
 
@@ -60,20 +68,28 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 | heavy_cruiser | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (8 sn) |
 | heavy_cruiser_mk2 | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
 | heavy_cruiser_mk3 | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
-| heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
-| heavy_frigate_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (9 sn) |
+| heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (13 sn) |
+| heavy_frigate_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
 | heavy_hauler | K10 Y0 B0 (7 sn) | K10 Y0 B0 (19 sn) | K3 Y7 B0 (24 sn) †22 sn |
 | interceptor | K6 Y0 B4 (8 sn) | K1 Y7 B2 (15 sn) †12 sn | K0 Y10 B0 †11 sn |
 | interceptor_mk2 | K10 Y0 B0 (4 sn) | K10 Y0 B0 (9 sn) | K2 Y8 B0 (10 sn) †13 sn |
 | light_scout | K10 Y0 B0 (9 sn) | K0 Y10 B0 †13 sn | K0 Y9 B1 †10 sn |
 | mining_barge | K0 Y0 B10 | K0 Y10 B0 †23 sn | K0 Y10 B0 †18 sn |
-| patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (11 sn) | K10 Y0 B0 (18 sn) |
-| pirate_bomber | K8 Y0 B2 (14 sn) | K2 Y4 B4 (22 sn) †14 sn | K0 Y9 B1 †12 sn |
+| orgu_cekirdek | K10 Y0 B0 (2 sn) | K10 Y0 B0 (4 sn) | K10 Y0 B0 (6 sn) |
+| orgu_dugum | K10 Y0 B0 (4 sn) | K10 Y0 B0 (9 sn) | K10 Y0 B0 (13 sn) |
+| orgu_igne | K10 Y0 B0 (21 sn) | K0 Y5 B5 †19 sn | K0 Y6 B4 †12 sn |
+| patrol_corvette | K10 Y0 B0 (6 sn) | K10 Y0 B0 (13 sn) | K9 Y0 B1 (21 sn) |
+| pirate_bomber | K10 Y0 B0 (9 sn) | K4 Y2 B4 (23 sn) †20 sn | K0 Y10 B0 †15 sn |
 | pirate_brute | K10 Y0 B0 (10 sn) | K0 Y5 B5 †17 sn | K0 Y10 B0 †14 sn |
-| pirate_sniper | K8 Y2 B0 (10 sn) †12 sn | K0 Y10 B0 †9 sn | K0 Y10 B0 †8 sn |
-| strike_destroyer | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
-| strike_destroyer_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (9 sn) |
+| pirate_sniper | K3 Y7 B0 (10 sn) †12 sn | K0 Y10 B0 †10 sn | K0 Y10 B0 †7 sn |
+| strike_destroyer | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (12 sn) |
+| strike_destroyer_mk2 | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (10 sn) |
 | supply_tender | K10 Y0 B0 (16 sn) | K1 Y9 B0 (32 sn) †35 sn | K0 Y10 B0 †22 sn |
+| unique_filiz | K10 Y0 B0 (3 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (8 sn) |
+| unique_gri_kabuk | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (6 sn) |
+| unique_kor | K10 Y0 B0 (2 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
+| unique_sur | K10 Y0 B0 (3 sn) | K10 Y0 B0 (5 sn) | K10 Y0 B0 (7 sn) |
+| unique_yolcu | K10 Y0 B0 (2 sn) | K10 Y0 B0 (6 sn) | K10 Y0 B0 (8 sn) |
 
 ## 3. Ticaret makası
 
@@ -81,20 +97,20 @@ Galaksi: 24 sistem. Her mal için başlangıç stoklarıyla orta fiyat (itibar i
 
 | Mal | En ucuz | ¢ | En pahalı | ¢ | Atlama | 20 birim kâr ¢ |
 |---|---|---:|---|---:|---:|---:|
-| iron_ore | Fenra (s6_1) | 11 | Belia (s19_2) | 32 | 2 | 418 |
-| crystal | Zenul (s20_1) | 27 | Doron (s5_1) | 84 | 1 | 1142 |
-| food | Iraum (s18_1) | 14 | Akan (s16_0) | 56 | 5 | 847 |
-| alloy | Morar (station_forge) | 28 | Zenon (s7_1) | 118 | 1 | 1811 |
-| copper_ore | Doron (s5_0) | 22 | Fenra (s6_2) | 44 | 2 | 439 |
-| ice | Fenra (s6_0) | 11 | Elvaul (s1_1) | 16 | 5 | 112 |
-| gas | Elvaul (s1_1) | 16 | Selra (s12_0) | 22 | 3 | 111 |
-| water | Orul (s3_alien) | 11 | Orul (s3_1) | 31 | 0 | 399 |
-| fuel | Zenul (s20_1) | 31 | Iraeya (s23_0) | 62 | 3 | 609 |
-| electronics | Nesia (s2_0) | 80 | Orul (s3_alien) | 165 | 4 | 1702 |
-| machinery | Zenul (s20_1) | 150 | Yaris (s13_0) | 394 | 2 | 4880 |
-| medicine | Fenra (s6_1) | 62 | Doron (s5_1) | 179 | 2 | 2341 |
-| contraband | Yaris (s13_0) | 74 | Fenra (s6_1) | 308 | 3 | 4686 |
-| repair_kit | Nesia (s2_0) | 95 | Orul (s3_1) | 113 | 4 | 359 |
+| iron_ore | Fenra (s6_1) | 11 | Elvaul (s1_0) | 23 | 5 | 237 |
+| crystal | Zenul (s20_1) | 28 | Doron (s5_1) | 57 | 1 | 587 |
+| food | Iraum (s18_1) | 15 | Akan (s16_0) | 38 | 5 | 459 |
+| alloy | Morar (station_forge) | 31 | Orul (s3_0) | 86 | 3 | 1085 |
+| copper_ore | Doron (s5_0) | 20 | Fenra (s6_2) | 30 | 2 | 205 |
+| ice | Fenra (s6_0) | 10 | Elvaul (s1_1) | 14 | 5 | 74 |
+| gas | Elvaul (s1_1) | 14 | Selra (s12_0) | 18 | 3 | 71 |
+| water | Orul (s3_alien) | 12 | Orul (s3_1) | 25 | 0 | 274 |
+| fuel | Zenul (s20_1) | 31 | Iraeya (s23_0) | 51 | 3 | 404 |
+| electronics | Nesia (s2_0) | 78 | Orul (s3_alien) | 134 | 4 | 1124 |
+| machinery | Zenul (s20_1) | 150 | Yaris (s13_0) | 285 | 2 | 2700 |
+| medicine | Fenra (s6_1) | 63 | Orul (s3_1) | 122 | 3 | 1180 |
+| contraband | Yaris (s13_0) | 81 | Fenra (s6_1) | 209 | 3 | 2551 |
+| repair_kit | Nesia (s2_0) | 83 | Orul (s3_1) | 95 | 4 | 230 |
 
 ## 4. Kazı geliri
 
@@ -102,9 +118,9 @@ Kazı lazeri olan tasarımlar: dakikada kazılan birim (tam tayfa, taş yanında
 
 | Tasarım | Birim/dk | Ambar dolar (dk) | Dolu ambar ¢ (demir) |
 |---|---:|---:|---:|
-| deep_miner | 120 | 0.4 | 1009 |
-| light_scout | 60 | 0.2 | 202 |
-| mining_barge | 120 | 0.3 | 808 |
+| deep_miner | 120 | 0.4 | 871 |
+| light_scout | 60 | 0.2 | 174 |
+| mining_barge | 120 | 0.3 | 697 |
 
 ## 5. Zorluk ön ayarları
 
@@ -120,21 +136,21 @@ Her filo karışık korsan akınına (akıncı + kaba + nişancı, sırayla) kar
 
 | Filo | Puan | Fiyat | Akın | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|---:|---:|---:|
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 8 | 4/4 | 20 sn | 5153 ¢ |
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 14 | 4/4 | 29 sn | 6870 ¢ |
-| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 24 | 0/4 | 142 sn | 48215 ¢ |
-| 8 önleyici | 8 | 19200 ¢ | 8 | 0/4 | 180 sn | 10800 ¢ |
-| 8 önleyici | 8 | 19200 ¢ | 14 | 0/4 | 95 sn | 17400 ¢ |
-| 8 önleyici | 8 | 19200 ¢ | 24 | 0/4 | 14 sn | 19200 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 8 | 4/4 | 15 sn | 3600 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 31 sn | 1800 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 46 sn | 7200 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 33 sn | 3600 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 3/4 | 81 sn | 3600 ¢ |
-| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 4/4 | 96 sn | 18440 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 8 | 4/4 | 13 sn | 0 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 14 | 4/4 | 21 sn | 5400 ¢ |
-| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 3/4 | 72 sn | 12000 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 8 | 4/4 | 19 sn | 6870 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 14 | 4/4 | 38 sn | 8588 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 24 | 0/4 | 66 sn | 54243 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 8 | 0/4 | 180 sn | 13800 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 14 | 0/4 | 98 sn | 18000 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 24 | 0/4 | 180 sn | 16200 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 8 | 4/4 | 15 sn | 3000 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 26 sn | 4800 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 49 sn | 7800 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 32 sn | 0 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 2/4 | 120 sn | 7420 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 4/4 | 129 sn | 15030 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 8 | 4/4 | 11 sn | 1800 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 14 | 4/4 | 17 sn | 5400 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 167240 ¢ | 24 | 4/4 | 36 sn | 9600 ¢ |
 
 ## 8. Çağ ölçeği (görev 362)
 
@@ -142,15 +158,15 @@ Korsanlar oyuncunun çağıyla güçlenir. Aynı akın (14 korsan) farklı çağ
 
 | Filo | Çağ | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|---:|
-| 2 ağır kruvazör + 4 önleyici | 1 | 4/4 | 31 sn | 1800 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 29 sn | 3000 ¢ |
-| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 30 sn | 3000 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 19 sn | 4800 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 19 sn | 4800 ¢ |
-| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 21 sn | 600 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 4/4 | 25 sn | 12368 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 4/4 | 30 sn | 12368 ¢ |
-| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 2/4 | 111 sn | 28490 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 1 | 4/4 | 26 sn | 4800 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 3 | 4/4 | 29 sn | 4200 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 5 | 4/4 | 38 sn | 5400 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 1 | 4/4 | 17 sn | 1200 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 3 | 4/4 | 19 sn | 600 ¢ |
+| 2 ağır kruvazör Mk II + 4 önleyici | 5 | 4/4 | 21 sn | 1800 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 1 | 3/4 | 72 sn | 28368 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 3 | 1/4 | 143 sn | 44735 ¢ |
+| 2 fırkateyn Mk II + 2 muhrip Mk II | 5 | 0/4 | 180 sn | 36368 ¢ |
 
 ## 7. Silah kademeleri (görev 278)
 
@@ -170,6 +186,12 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | laser@longrange | T1 | Energy | 2×1 sabit | 585 | 27.0 | 40.5 | 16.2 | 3 | 46.2 |
 | laser@overcharged | T1 | Energy | 2×1 sabit | 630 | 37.5 | 56.3 | 22.5 | 4 | 59.5 |
 | laser@relic | T1 | Energy | 2×1 sabit | 1350 | 39.0 | 58.5 | 23.4 | 3 | 28.9 |
+| rocket_pod | T1 | Explosive | 1×1 sabit | 260 | 10.0 | 6.0 | 14.0 | 1 | 38.5 |
+| rocket_pod@hardened | T1 | Explosive | 1×1 sabit | 338 | 10.0 | 6.0 | 14.0 | 1 | 29.6 |
+| rocket_pod@light | T1 | Explosive | 1×1 sabit | 312 | 10.0 | 6.0 | 14.0 | 1 | 32.1 |
+| rocket_pod@longrange | T1 | Explosive | 1×1 sabit | 338 | 9.0 | 5.4 | 12.6 | 1 | 26.6 |
+| rocket_pod@overcharged | T1 | Explosive | 1×1 sabit | 364 | 12.5 | 7.5 | 17.5 | 1 | 34.3 |
+| rocket_pod@relic | T1 | Explosive | 1×1 sabit | 780 | 13.0 | 7.8 | 18.2 | 1 | 16.7 |
 | cannon_t2 | T2 | Kinetic | 2×1 sabit | 900 | 40.0 | 20.0 | 40.0 | 1 | 44.4 |
 | cannon_t2@hardened | T2 | Kinetic | 2×1 sabit | 1170 | 40.0 | 20.0 | 40.0 | 1 | 34.2 |
 | cannon_t2@light | T2 | Kinetic | 2×1 sabit | 1080 | 40.0 | 20.0 | 40.0 | 1 | 37.0 |
@@ -194,6 +216,7 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | missile_rack@longrange | T2 | Explosive | 2×1 sabit | 806 | 13.8 | 8.3 | 19.3 | 1 | 17.1 |
 | missile_rack@overcharged | T2 | Explosive | 2×1 sabit | 868 | 19.1 | 11.5 | 26.8 | 1 | 22.0 |
 | missile_rack@relic | T2 | Explosive | 2×1 sabit | 1860 | 19.9 | 11.9 | 27.8 | 1 | 10.7 |
+| orgu_pulse (benzersiz) | T2 | Kinetic | 1×1 sabit | 1800 | 11.7 | 5.9 | 11.7 | 2 | 6.5 |
 | cannon_t3 | T3 | Kinetic | 2×1 sabit | 2200 | 60.0 | 30.0 | 60.0 | 3 | 27.3 |
 | cannon_t3@hardened | T3 | Kinetic | 2×1 sabit | 2860 | 60.0 | 30.0 | 60.0 | 3 | 21.0 |
 | cannon_t3@light | T3 | Kinetic | 2×1 sabit | 2640 | 60.0 | 30.0 | 60.0 | 3 | 22.7 |
@@ -218,6 +241,12 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | laser_t3@longrange | T3 | Energy | 2×1 sabit | 2990 | 59.4 | 89.1 | 35.6 | 6 | 19.9 |
 | laser_t3@overcharged | T3 | Energy | 2×1 sabit | 3220 | 82.5 | 123.8 | 49.5 | 8 | 25.6 |
 | laser_t3@relic | T3 | Energy | 2×1 sabit | 6900 | 85.8 | 128.7 | 51.5 | 6 | 12.4 |
+| mavi_beam | T3 | Energy | 2×1 sabit | 1200 | 45.0 | 67.5 | 27.0 | 2 | 37.5 |
+| mavi_beam@hardened | T3 | Energy | 2×1 sabit | 1560 | 45.0 | 67.5 | 27.0 | 2 | 28.8 |
+| mavi_beam@light | T3 | Energy | 2×1 sabit | 1440 | 45.0 | 67.5 | 27.0 | 2 | 31.3 |
+| mavi_beam@longrange | T3 | Energy | 2×1 sabit | 1560 | 40.5 | 60.8 | 24.3 | 2 | 26.0 |
+| mavi_beam@overcharged | T3 | Energy | 2×1 sabit | 1680 | 56.3 | 84.4 | 33.8 | 2 | 33.5 |
+| mavi_beam@relic | T3 | Energy | 2×1 sabit | 3600 | 58.5 | 87.8 | 35.1 | 2 | 16.3 |
 | missile_t3 | T3 | Explosive | 2×1 sabit | 2400 | 44.8 | 26.9 | 62.7 | 1 | 18.7 |
 | missile_t3@hardened | T3 | Explosive | 2×1 sabit | 3120 | 44.8 | 26.9 | 62.7 | 1 | 14.4 |
 | missile_t3@light | T3 | Explosive | 2×1 sabit | 2880 | 44.8 | 26.9 | 62.7 | 1 | 15.6 |
@@ -231,17 +260,33 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | torpedo_launcher@overcharged | T3 | Explosive | 3×1 sabit | 2100 | 21.4 | 12.8 | 29.9 | 1 | 10.2 |
 | torpedo_launcher@relic | T3 | Explosive | 3×1 sabit | 4500 | 22.2 | 13.3 | 31.1 | 1 | 4.9 |
 | frost_lance (benzersiz) | T4 | Kinetic | 2×1 sabit | 7500 | 88.0 | 44.0 | 88.0 | 4 | 11.7 |
+| kul_dust | T4 | Energy | 2×1 sabit | 2600 | 77.0 | 115.5 | 46.2 | 2 | 29.6 |
+| kul_dust@hardened | T4 | Energy | 2×1 sabit | 3380 | 77.0 | 115.5 | 46.2 | 2 | 22.8 |
+| kul_dust@light | T4 | Energy | 2×1 sabit | 3120 | 77.0 | 115.5 | 46.2 | 2 | 24.7 |
+| kul_dust@longrange | T4 | Energy | 2×1 sabit | 3380 | 69.3 | 104.0 | 41.6 | 2 | 20.5 |
+| kul_dust@overcharged | T4 | Energy | 2×1 sabit | 3640 | 96.3 | 144.4 | 57.8 | 3 | 26.4 |
 | laser_t4 | T4 | Energy | 2×1 sabit | 4200 | 97.5 | 146.3 | 58.5 | 7 | 23.2 |
 | laser_t4@hardened | T4 | Energy | 2×1 sabit | 5460 | 97.5 | 146.3 | 58.5 | 7 | 17.9 |
 | laser_t4@light | T4 | Energy | 2×1 sabit | 5040 | 97.5 | 146.3 | 58.5 | 7 | 19.3 |
 | laser_t4@longrange | T4 | Energy | 2×1 sabit | 5460 | 87.8 | 131.6 | 52.7 | 7 | 16.1 |
 | laser_t4@overcharged | T4 | Energy | 2×1 sabit | 5880 | 121.9 | 182.8 | 73.1 | 10 | 20.7 |
+| missile_t4 | T4 | Explosive | 2×1 sabit | 3600 | 31.0 | 18.6 | 43.4 | 2 | 8.6 |
+| missile_t4@hardened | T4 | Explosive | 2×1 sabit | 4680 | 31.0 | 18.6 | 43.4 | 2 | 6.6 |
+| missile_t4@light | T4 | Explosive | 2×1 sabit | 4320 | 31.0 | 18.6 | 43.4 | 2 | 7.2 |
+| missile_t4@longrange | T4 | Explosive | 2×1 sabit | 4680 | 27.9 | 16.7 | 39.1 | 2 | 6.0 |
+| missile_t4@overcharged | T4 | Explosive | 2×1 sabit | 5040 | 38.8 | 23.3 | 54.3 | 3 | 7.7 |
+| orun_chime | T4 | Energy | 2×1 sabit | 2800 | 48.0 | 72.0 | 28.8 | 2 | 17.1 |
+| orun_chime@hardened | T4 | Energy | 2×1 sabit | 3640 | 48.0 | 72.0 | 28.8 | 2 | 13.2 |
+| orun_chime@light | T4 | Energy | 2×1 sabit | 3360 | 48.0 | 72.0 | 28.8 | 2 | 14.3 |
+| orun_chime@longrange | T4 | Energy | 2×1 sabit | 3640 | 43.2 | 64.8 | 25.9 | 2 | 11.9 |
+| orun_chime@overcharged | T4 | Energy | 2×1 sabit | 3920 | 60.0 | 90.0 | 36.0 | 3 | 15.3 |
 | plasma_t4 | T4 | Energy | 2×1 sabit | 4200 | 96.0 | 144.0 | 57.6 | 7 | 22.9 |
 | plasma_t4@hardened | T4 | Energy | 2×1 sabit | 5460 | 96.0 | 144.0 | 57.6 | 7 | 17.6 |
 | plasma_t4@light | T4 | Energy | 2×1 sabit | 5040 | 96.0 | 144.0 | 57.6 | 7 | 19.0 |
 | plasma_t4@longrange | T4 | Energy | 2×1 sabit | 5460 | 86.4 | 129.6 | 51.8 | 7 | 15.8 |
 | plasma_t4@overcharged | T4 | Energy | 2×1 sabit | 5880 | 120.0 | 180.0 | 72.0 | 10 | 20.4 |
 | graviton_cannon (benzersiz) | T5 | Kinetic | 2×1 sabit | 9500 | 117.0 | 58.5 | 117.0 | 4 | 12.3 |
+| kor_cannon (benzersiz) | T5 | Explosive | 3×2 sabit | 15000 | 57.2 | 34.3 | 80.1 | 10 | 3.8 |
 | leviathan_maw (benzersiz) | T5 | Energy | 2×1 sabit | 8000 | 124.8 | 187.2 | 74.9 | 6 | 15.6 |
 | missile_t5 | T5 | Explosive | 2×1 sabit | 6800 | 88.0 | 52.8 | 123.2 | 2 | 12.9 |
 | pulsar_lance (benzersiz) | T5 | Energy | 3×1 sabit | 9500 | 102.0 | 153.0 | 61.2 | 9 | 10.7 |
@@ -273,6 +318,7 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 | turret_light_t3@overcharged | T3 | Kinetic | 1×1 taret | 1540 | 35.0 | 17.5 | 35.0 | 1 | 22.7 |
 | turret_light_t3@relic | T3 | Kinetic | 1×1 taret | 3300 | 36.4 | 18.2 | 36.4 | 1 | 11.0 |
 | hoard_cannon (benzersiz) | T4 | Kinetic | 2×2 taret | 6000 | 72.0 | 36.0 | 72.0 | 3 | 12.0 |
+| orgu_lance (benzersiz) | T4 | Kinetic | 2×2 taret | 6400 | 30.0 | 15.0 | 30.0 | 6 | 4.7 |
 | reef_turret (benzersiz) | T4 | Kinetic | 2×2 taret | 6500 | 70.0 | 35.0 | 70.0 | 3 | 10.8 |
 | storm_turret (benzersiz) | T4 | Energy | 2×2 taret | 6500 | 61.6 | 92.4 | 37.0 | 5 | 9.5 |
 | turret_plasma | T4 | Energy | 3×3 taret | 5200 | 200.0 | 300.0 | 120.0 | 8 | 38.5 |
@@ -289,10 +335,10 @@ Ham DPS = hasar × atış hızı × saçma (damageScale ve isabet öncesi). Kalk
 
 Kademe ortalamaları (benzersizler hariç):
 
-- T1: 18 silah, ortalama ham DPS 26.9, ortalama fiyat 572 ¢
+- T1: 24 silah, ortalama ham DPS 22.8, ortalama fiyat 529 ¢
 - T2: 30 silah, ortalama ham DPS 36.7, ortalama fiyat 1070 ¢
-- T3: 48 silah, ortalama ham DPS 53.8, ortalama fiyat 2473 ¢
-- T4: 20 silah, ortalama ham DPS 128.1, ortalama fiyat 5208 ¢
+- T3: 54 silah, ortalama ham DPS 53.2, ortalama fiyat 2402 ¢
+- T4: 35 silah, ortalama ham DPS 96.2, ortalama fiyat 4570 ¢
 - T5: 3 silah, ortalama ham DPS 172.7, ortalama fiyat 7767 ¢
 
 Çağ ölçeği: korsan hasarı çağ başına +%10, dayanıklılığı +%15; seçkin korsan ayrıca ×1,25 hasar, ×1,4 dayanıklılık (Round13).
@@ -303,10 +349,10 @@ Sabit silah gemiyle döner (±12°, t_gimbal ile ±20°); taret kendi döner (t_
 
 | Kademe | Sabit: sayı | Sabit DPS/hücre | Sabit DPS/güç | Taret: sayı | Taret DPS/hücre | Taret DPS/güç | Taret/Sabit (hücre) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| T1 | 12 | 16.1 | 20.3 | 6 | 16.1 | 15.2 | 1.00 |
+| T1 | 18 | 14.3 | 17.1 | 6 | 16.1 | 15.2 | 1.13 |
 | T2 | 24 | 18.1 | 25.0 | 6 | 9.7 | 18.3 | 0.54 |
-| T3 | 36 | 23.0 | 27.0 | 12 | 21.6 | 28.2 | 0.94 |
-| T4 | 10 | 49.8 | 13.2 | 10 | 24.8 | 22.0 | 0.50 |
+| T3 | 42 | 23.1 | 27.5 | 12 | 21.6 | 28.2 | 0.93 |
+| T4 | 25 | 36.0 | 20.3 | 10 | 24.8 | 22.0 | 0.69 |
 | T5 | 2 | 50.8 | 36.4 | 1 | 35.0 | 26.3 | 0.69 |
 
 Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun karşılığı her yöne ateş edebilmesidir.
@@ -317,10 +363,10 @@ Okuma: oran 1'in altındaysa taret aynı alana daha az hasar sığdırır; bunun
 
 | Doktrin | Kazanma | Ort. süre | Ort. kayıp |
 |---|---:|---:|---:|
-| Dengeli | 6/6 | 34 sn | 5200 ¢ |
-| Saldırı | 6/6 | 33 sn | 5600 ¢ |
-| Savunma | 6/6 | 34 sn | 5200 ¢ |
-| Çevik | 6/6 | 31 sn | 3200 ¢ |
+| Dengeli | 5/6 | 58 sn | 3200 ¢ |
+| Saldırı | 6/6 | 31 sn | 5200 ¢ |
+| Savunma | 5/6 | 56 sn | 4400 ¢ |
+| Çevik | 6/6 | 31 sn | 4000 ¢ |
 
 ## 10. Savaş çarpanları özeti (görev 465)
 
@@ -377,10 +423,10 @@ Tam ateşte ısı üretimi / soğutma. Isınma süresi dolunca silahlar yarı h�
 
 | A | B | Kazanan | Süre | A hasarı | B hasarı |
 |---|---|---|---:|---:|---:|
-| heavy_cruiser ×1 | pirate_raider ×3 | A | 10 sn | 614 | 24 |
+| heavy_cruiser ×1 | pirate_raider ×3 | A | 10 sn | 614 | 22 |
 | heavy_cruiser_mk2 ×1 | heavy_cruiser ×1 | A | 6 sn | 826 | 217 |
 | battleship_mk2 ×1 | battleship ×1 | A | 3 sn | 1759 | 291 |
-| interceptor_mk2 ×2 | strike_destroyer ×1 | B | 9 sn | 225 | 290 |
+| interceptor_mk2 ×2 | strike_destroyer ×1 | B | 9 sn | 259 | 209 |
 
 ## 14. Teknoloji eğrisi ve T5'e ulaşma süresi
 
@@ -389,16 +435,41 @@ Kural: çağdan çıkmak için gereken teknoloji sayısı, çağ başına maliye
 | Çağ | Çıkmak için | Maliyet ×| En erken gün | En erken saat | En ucuz yol (puan) |
 |---:|---:|---:|---:|---:|---:|
 | 1 | 3 | 1 | 0 | 0 | 32 (toplam 32) |
-| 2 | 5 | 1 | 0 | 0 | 129 (toplam 161) |
-| 3 | 6 | 1.6 | 20 | 1.7 | 429 (toplam 590) |
-| 4 | 6 | 2.5 | 60 | 5 | 1076 (toplam 1666) |
-| 5 | — | 4 | 140 | 11.7 | 480 (toplam 2146) |
+| 2 | 5 | 1 | 36 | 3 | 122 (toplam 154) |
+| 3 | 6 | 1.6 | 108 | 9 | 419 (toplam 573) |
+| 4 | 6 | 2.5 | 192 | 16 | 1050 (toplam 1623) |
+| 5 | — | 4 | 270 | 22.5 | 480 (toplam 2103) |
 
 İlk T5 silahına (Boşluk Mızrağı) en ucuz yol ve tahmini süre. Puan geliri ölçülmedi; üç oyuncu temposu VARSAYIMDIR (tarama, sinyal, harabe, anomali, laboratuvar, yatırım toplamı):
 
 | Tempo (puan/saat) | Puanla süre | Takvim tabanı | T5 tahmini |
 |---|---:|---:|---:|
-| yavaş keşif (60) | 35.8 sa | 11.7 sa | 35.8 sa |
-| orta (120) | 17.9 sa | 11.7 sa | 17.9 sa |
-| yoğun araştırma (200) | 10.7 sa | 11.7 sa | 11.7 sa |
+| yavaş keşif (60) | 35.1 sa | 22.5 sa | 35.1 sa |
+| orta (120) | 17.5 sa | 22.5 sa | 22.5 sa |
+| yoğun araştırma (200) | 10.5 sa | 22.5 sa | 22.5 sa |
+
+## 15. Silah ve motor açılış takvimi
+
+Her çağda araştırmayla açılan silah ve motorlar ile o çağın en erken açıldığı oyun saati (1 gün = 5 dk). Benzersiz ve yalnız NPC parçaları sayılmaz. Saat, takvim kilidinin tabanıdır; araştırma puanı yetmezse daha geç olur.
+
+| Çağ | En erken saat | Yeni silah | Yeni motor | Silahlar | Motorlar |
+|---:|---:|---:|---:|---|---|
+| başlangıç | 0 | 4 | 2 | cannon, laser, rocket_pod, turret_light | engine_medium, engine_small |
+| 1 | 0 | 0 | 0 |  |  |
+| 2 | 3 | 5 | 3 | cannon_t2, flak_cannon, laser_t2, missile_rack, turret | engine_heavy, engine_ion, engine_vector |
+| 3 | 9 | 9 | 5 | cannon_t3, flak_t3, ion_cannon, laser_t3, mavi_beam, missile_t3, torpedo_launcher, turret_heavy, turret_light_t3 | engine_afterburner, engine_large, engine_mavi, engine_medium_t3, engine_small_t3 |
+| 4 | 16 | 7 | 4 | kul_dust, laser_t4, missile_t4, orun_chime, plasma_t4, turret_plasma, turret_t4 | engine_fusion, engine_kul, engine_orun, engine_plasma |
+| 5 | 22.5 | 3 | 2 | missile_t5, turret_nova, void_lance | engine_antimatter, engine_titan |
+
+Toplam: 28 silah, 16 motor. Son çağın takvim tabanı 22.5 saat.
+
+## 16. Galaksi boyutuna göre içerik yoğunluğu
+
+Seed 42, oyun başı durumu. Kamp: sabit kamp + av filosu sayısı; kamp gemisi: başlangıçtaki toplam düşman gemisi; görülecek yer: enkaz alanı, çatışma, depo; uzay öğesi: kara delik, pulsar, kuyruklu yıldız vb. Sayıcı sistemi: robot ağının elindeki sistem. Üretim süresi tek çekirdekte ölçüldü.
+
+| Sistem | Üretim ms | İstasyon | Kamp | Sistem başına kamp | Kamp gemisi | Görülecek yer | Uzay öğesi | Benzersiz olay | Sayıcı sistemi | Kampsız sistem |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 40 | 1 | 67 | 70 | 1.8 | 367 | 63 | 19 | 35 | 5 | 0 |
+| 100 | 5 | 157 | 192 | 1.9 | 1068 | 165 | 45 | 35 | 19 | 0 |
+| 200 | 19 | 323 | 342 | 1.7 | 2565 | 323 | 92 | 35 | 43 | 0 |
 

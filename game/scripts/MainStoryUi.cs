@@ -436,19 +436,59 @@ public partial class StoryPortrait : Control
         if (DrawAlien(c, r, w, h)) { DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2); return; }
         if (_who == "whisper")
         {
-            // gri toz: dağılan noktalar, iki soluk göz
-            var rng = new Random(_expr.Length * 31 + (int)(Time.GetTicksMsec() / 400));
-            for (int i = 0; i < 70; i++)
+            // Kül (sanat turu v0.44): tozdan bir yüz. Baş ve omuz silueti binlerce zerreden, sağ alta doğru dağılır;
+            // göz çukurları boş kalır, içlerinde tek soluk ışık. Zerreler yavaşça süzülür, titremez.
+            r *= 1.4f; c.Y += r * 0.12f;
+            float tt = Time.GetTicksMsec() / 1000f;
+            DrawRect(new Rect2(Vector2.Zero, s), new Color(0.09f, 0.085f, 0.1f));
+            for (int i = 6; i >= 1; i--) DrawCircle(c + new Vector2(0, -r * 0.1f), r * (0.5f + i * 0.28f), new Color(0.55f, 0.5f, 0.48f, 0.035f));
+            var eye = _expr is "hunger" ? new Color(1f, 0.5f, 0.3f) : _expr is "keeper" ? new Color(1f, 0.85f, 0.4f) : new Color(0.8f, 0.9f, 1f);
+            var rng = new Random(4217);
+            var eL = c + new Vector2(-r * 0.36f, -r * 0.22f); var eR = c + new Vector2(r * 0.36f, -r * 0.22f);
+            float mouthOpen = _expr is "hunger" ? 0.2f : 0.07f;
+            for (int i = 0; i < 520; i++)
             {
-                float a = (float)(rng.NextDouble() * Math.Tau), d = (float)Math.Sqrt(rng.NextDouble()) * r * 1.5f;
-                DrawCircle(c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * d, 1.5f + (float)rng.NextDouble() * 2f, new Color(0.7f, 0.7f, 0.72f, 0.25f + (float)rng.NextDouble() * 0.4f));
+                // baş (oval) ya da omuzlar (yay) içinde örnekle
+                bool head = i < 330;
+                float u = (float)rng.NextDouble(), v = (float)rng.NextDouble(), q = (float)rng.NextDouble();
+                Vector2 pnt;
+                if (head)
+                {
+                    float a = u * MathF.Tau, d = MathF.Sqrt(v);
+                    pnt = c + new Vector2(MathF.Cos(a) * r * 0.82f * d, -r * 0.2f + MathF.Sin(a) * r * 1.02f * d);
+                    // çene daralır
+                    if (pnt.Y > c.Y + r * 0.2f) pnt.X = c.X + (pnt.X - c.X) * (1f - (pnt.Y - c.Y - r * 0.2f) / (r * 1.1f));
+                }
+                else
+                {
+                    float x = (u * 2 - 1) * r * 1.7f;
+                    float top = c.Y + r * 0.95f + MathF.Abs(x) / (r * 1.7f) * r * 0.45f;
+                    pnt = new Vector2(c.X + x, top + v * (s.Y - top));
+                }
+                // göz çukurları ve ağız boş
+                if (pnt.DistanceTo(eL) < r * 0.2f || pnt.DistanceTo(eR) < r * 0.2f) continue;
+                if (MathF.Abs(pnt.X - c.X) < r * 0.3f && MathF.Abs(pnt.Y - (c.Y + r * 0.42f)) < r * mouthOpen) continue;
+                // sağ alta doğru dağılma: zerre uzaklaşır ve solar
+                float fray = Mathf.Clamp(((pnt.X - c.X) / r + (pnt.Y - c.Y) / r - 0.5f) * 0.6f, 0, 1);
+                float ph = q * MathF.Tau;
+                var drift = new Vector2(MathF.Cos(tt * 0.5f + ph), MathF.Sin(tt * 0.37f + ph * 1.7f)) * (1.2f + fray * 7f);
+                drift += new Vector2(1, 0.55f) * fray * (10f + 14f * ((tt * 0.12f + q) % 1f));
+                // ışık sol üstten: sol üst zerreler açık, sağ alt koyu
+                float lit = Mathf.Clamp(0.62f - (pnt.X - c.X) / r * 0.2f - (pnt.Y - c.Y) / r * 0.16f, 0.3f, 0.9f);
+                float alpha = (0.5f + q * 0.45f) * (1f - fray * 0.75f);
+                DrawCircle(pnt + drift, 1.1f + q * 1.9f * (1f - fray * 0.4f), new Color(lit, lit * 0.97f, lit * 0.95f, alpha));
             }
-            var eye = _expr is "hunger" ? new Color(1f, 0.5f, 0.3f, 0.9f) : _expr is "keeper" ? new Color(1f, 0.85f, 0.4f, 0.95f) : new Color(0.85f, 0.9f, 1f, 0.8f);
-            if (_expr == "keeper") for (int i = 0; i < 8; i++) { float a = i * MathF.Tau / 8; DrawCircle(c + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r * 1.35f, 3f, eye); }
-            DrawCircle(c + new Vector2(-r * 0.35f, 0), 3.5f, eye);
-            DrawCircle(c + new Vector2(r * 0.35f, 0), 3.5f, eye);
+            // göz ışıkları: çukurun dibinde tek nokta + hale; nefes gibi açılıp kısılır
+            float pulse = 0.75f + 0.25f * MathF.Sin(tt * 1.3f);
+            foreach (var e in new[] { eL, eR })
+            {
+                DrawCircle(e, r * 0.19f, new Color(0.03f, 0.03f, 0.04f, 0.85f));
+                for (int i = 3; i >= 1; i--) DrawCircle(e, r * 0.05f * i, new Color(eye, 0.12f * pulse));
+                DrawCircle(e, r * 0.045f, new Color(eye, 0.95f * pulse));
+            }
+            if (_expr == "keeper") for (int i = 0; i < 8; i++) { float a = i * MathF.Tau / 8 + tt * 0.15f; DrawCircle(c + new Vector2(MathF.Cos(a), MathF.Sin(a) - 0.15f) * r * 1.45f, 2.6f, new Color(eye, 0.85f)); }
             DrawRect(new Rect2(Vector2.Zero, s), Ink, false, 2);
-            QueueRedraw(); // toz kımıldar
+            QueueRedraw(); // toz süzülür
             return;
         }
         if (_who is "usta" or "vela" or "noor" or "kuzgun")

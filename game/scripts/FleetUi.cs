@@ -47,7 +47,7 @@ public static class FleetUi
         box.AddChild(Label(string.Format(T("FLEET_COSTS"), value, Upkeep.Daily(sim), Name(dear), Upkeep.PerShip(dear.Design), bySize), 13, 0.8f));
 
         // toplu emir
-        var all = new HBoxContainer();
+        var all = new HFlowContainer();
         all.AddChild(new Label { Text = T("FLEET_ALL") });
         for (int o = 0; o < 4; o++)
         {
@@ -70,7 +70,7 @@ public static class FleetUi
         all.AddChild(Btn(string.Format(T("FLEET_GATE_RETREAT"), Keybinds.Label("fleet_retreat")), () => { Groups.GateRetreat(sim); changed(); }));
         box.AddChild(all);
         // 6. tur: diziliş ve odak ateşi
-        var tac = new HBoxContainer();
+        var tac = new HFlowContainer();
         tac.AddChild(Tip(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % FormationBonus.Count; changed(); }), "FLEET_FORMATION_TIP"));
         tac.AddChild(Tip(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }), "FLEET_FOCUS_TIP"));
         var autoGroups = Btn(T("FLEET_AUTO_GROUPS"), () => { Groups.AutoByRole(sim); changed(); });
@@ -103,22 +103,43 @@ public static class FleetUi
 
         foreach (var s in members)
         {
-            var row = new HBoxContainer();
-            row.AddThemeConstantOverride("separation", 6);
+            var card = Paper.Card(box, s.HullHp < s.HullMax * 0.3f ? Paper.Bad : s.MiningRange > 0 ? Paper.Warn : s.MaxWeaponRange > 0 ? Paper.Info : Paper.Dim);
+            var line = new HBoxContainer();
+            line.AddThemeConstantOverride("separation", 8);
+            card.AddChild(line);
+            var row = new HFlowContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            row.AddThemeConstantOverride("h_separation", 5);
+            row.AddThemeConstantOverride("v_separation", 3);
             string state = s.HoldAtStation ? T("FLEET_STATE_HOLD")
                 : s.FleetState == FleetState.Retreating ? T("FLEET_STATE_RETREAT")
                 : s.FleetState == FleetState.ToStation ? T("FLEET_STATE_SELLING") : "";
             var ship0 = s;
             var focus = new Button { Text = "◎", TooltipText = T("FLEET_FOCUS_SHIP_TIP"), FocusMode = Control.FocusModeEnum.None };
             focus.Pressed += () => FocusShip?.Invoke(ship0);
-            row.AddChild(focus);
-            row.AddChild(new Label
+            line.AddChild(focus);
             {
-                TooltipText = string.Format(T("FLEET_SHIP_HISTORY"), s.Battles, s.Kills, T(s.Design.Blueprint.NameKey)),
-                MouseFilter = Control.MouseFilterEnum.Pass,
-                Text = $"{ResearchPanel.TierBadge(TradePanel.DesignTier(s.Design))} {Name(s)}{(s.Kills > 0 ? $" ({T(Veterans.RankKeys[Veterans.Rank(s.Kills)])}, {s.Kills})" : "")}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
-                CustomMinimumSize = new Vector2(420, 0),
-            });
+                // gemi kimliği (sanat turu v0.44): ad + kademe, altında gövde çubuğu, ambar ve durum rozeti
+                var idBox = new VBoxContainer { CustomMinimumSize = new Vector2(330, 0), TooltipText = string.Format(T("FLEET_SHIP_HISTORY"), s.Battles, s.Kills, T(s.Design.Blueprint.NameKey)), MouseFilter = Control.MouseFilterEnum.Pass };
+                idBox.AddThemeConstantOverride("separation", 1);
+                var nameRow = new HBoxContainer();
+                nameRow.AddThemeConstantOverride("separation", 6);
+                nameRow.AddChild(new Label { Text = $"{ResearchPanel.TierBadge(TradePanel.DesignTier(s.Design))} {Name(s)}" });
+                if (s.Kills > 0) nameRow.AddChild(Paper.Badge($"{T(Veterans.RankKeys[Veterans.Rank(s.Kills)])} {s.Kills}", Paper.Warn));
+                if (state.Length > 0) nameRow.AddChild(Paper.Badge(state, Paper.Info));
+                idBox.AddChild(nameRow);
+                var statRow = new HBoxContainer();
+                statRow.AddThemeConstantOverride("separation", 8);
+                float hf = s.HullHp / MathF.Max(1, s.HullMax);
+                var hb = new ProgressBar { MinValue = 0, MaxValue = 1, Value = hf, ShowPercentage = false, CustomMinimumSize = new Vector2(150, 12), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter };
+                var hfill = new StyleBoxFlat { BgColor = hf > 0.6f ? Paper.Good : hf > 0.3f ? Paper.Warn : Paper.Bad }; hfill.SetCornerRadiusAll(4);
+                hb.AddThemeStyleboxOverride("fill", hfill);
+                statRow.AddChild(hb);
+                var small = new Label { Text = $"{T("HUD_HULL")} {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")} {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")} {s.Ammo}/{s.AmmoMax}" : "")}", Modulate = new Color(1, 1, 1, 0.75f) };
+                small.AddThemeFontSizeOverride("font_size", 13);
+                statRow.AddChild(small);
+                idBox.AddChild(statRow);
+                line.AddChild(idBox);
+            }
             row.AddChild(Tip(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group) + " " + T(Groups.NameKeys[s.Group]), () => { Groups.Cycle(s); changed(); }), "FLEET_GROUP_TIP"));
             // görev: tıkla, sıradaki uygun göreve geç (keşif ayrı düğme)
             row.AddChild(Tip(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }), OrderKeys[(int)s.Order] + "_TIP"));
@@ -167,7 +188,7 @@ public static class FleetUi
                 pop.IdPressed += id => { refit(ship, opts[(int)id]); };
                 row.AddChild(mb);
             }
-            box.AddChild(row);
+            line.AddChild(row);
         }
         box.AddChild(Label(T("FLEET_HELP"), 13, 0.65f));
     }
@@ -296,7 +317,7 @@ public partial class FleetPanel : CanvasLayer
     {
         Layer = 24;
         _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 1, AnchorBottom = 1,
-            OffsetLeft = -560, OffsetRight = 560, OffsetTop = -380, OffsetBottom = -16, Visible = false };
+            OffsetLeft = -560, OffsetRight = 560, OffsetTop = -440, OffsetBottom = -16, Visible = false };
         Paper.Apply(_panel);
         AddChild(_panel);
         var v = new VBoxContainer();
@@ -306,9 +327,11 @@ public partial class FleetPanel : CanvasLayer
         head.AddChild(Paper.Title(Tr("FLEET_TITLE"), 22));
         head.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
         head.AddChild(Paper.Button(Tr("FLEET_CLOSE"), Close, expand: false));
-        _box = new VBoxContainer();
+        _box = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _box.AddThemeConstantOverride("separation", 6);
-        v.AddChild(_box);
+        var sc = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        sc.AddChild(_box);
+        v.AddChild(sc);
     }
 
     public void Toggle(Simulation sim)

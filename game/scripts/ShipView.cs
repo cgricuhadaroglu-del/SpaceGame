@@ -196,7 +196,7 @@ public partial class ShipView : Node2D
         "yolcu" => (new(0.8f, 0.84f, 0.9f), new(0.7f, 0.75f, 0.83f), new(0.9f, 0.93f, 0.97f), new(0.3f, 0.8f, 0.95f)),
         "filiz" => (new(0.3f, 0.46f, 0.26f), new(0.24f, 0.38f, 0.22f), new(0.42f, 0.58f, 0.34f), new(0.75f, 1f, 0.5f)),
         "sur" => (new(0.62f, 0.55f, 0.42f), new(0.54f, 0.47f, 0.36f), new(0.72f, 0.65f, 0.5f), new(1f, 0.82f, 0.35f)),
-        "orgu" => (new(0.88f, 0.88f, 0.85f), new(0.1f, 0.1f, 0.12f), new(0.2f, 0.21f, 0.23f), new(0.88f, 0.23f, 0.18f)),
+        "orgu" => (new(0.88f, 0.88f, 0.85f), new(0.1f, 0.1f, 0.12f), new(0.065f, 0.068f, 0.08f), new(0.88f, 0.23f, 0.18f)),
         "gri" => (new(0.34f, 0.34f, 0.37f), new(0.27f, 0.27f, 0.3f), new(0.44f, 0.43f, 0.46f), new(0.75f, 0.62f, 0.72f)),
         _ => (new(0.42f, 0.39f, 0.36f), new(0.36f, 0.33f, 0.31f), new(0.5f, 0.47f, 0.43f), new(0.92f, 0.52f, 0.16f)),
     };
@@ -215,6 +215,7 @@ public partial class ShipView : Node2D
         var dark = new Color(0.1f, 0.09f, 0.09f);
         var lite = new Color(1f, 1f, 1f, 0.16f); var shade = new Color(0f, 0f, 0f, 0.22f);
         float ch = U * 0.38f;
+        bool machine = (design.Blueprint.Look ?? style) == "orgu";
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
             {
@@ -236,8 +237,18 @@ public partial class ShipView : Node2D
                 {
                     // iç güverte: ızgara zemin (tayfanın yürüdüğü yer), ince derz ve köşe cıvataları
                     target.DrawRect(r.Grow(-0.5f), new Color(0f, 0f, 0f, 0.28f), false, 1f);
+                    if (machine)
+                    {
+                        // Sayıcılar: siyah cam güverte, hücreler arası kırmızı veri izi ve düğüm noktası (tayfa yok, devre var)
+                        var cc = r.GetCenter(); var tr = new Color(pal.Trim, 0.5f);
+                        if (((x + y) & 1) == 0) { target.DrawLine(new Vector2(p0.X, cc.Y), new Vector2(p1.X, cc.Y), tr, 1f); target.DrawRect(new Rect2(cc - new Vector2(1.5f, 1.5f), new Vector2(3, 3)), pal.Trim); }
+                        else target.DrawLine(new Vector2(cc.X, p0.Y), new Vector2(cc.X, p3.Y), tr, 1f);
+                    }
+                    else
+                    {
                     target.DrawLine(p0 + new Vector2(2, 2), p1 + new Vector2(-2, 2), lite, 1f);
                     target.DrawLine(p0 + new Vector2(2, 2), p3 + new Vector2(2, -2), lite, 1f);
+                    }
                     float q = U * 0.2f;
                     target.DrawCircle(p0 + new Vector2(q, q), 1f, shade); target.DrawCircle(p2 - new Vector2(q, q), 1f, shade);
                 }

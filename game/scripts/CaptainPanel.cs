@@ -205,25 +205,9 @@ public partial class CaptainPanel : CanvasLayer
         return string.Format(Tr("JOURNAL_LINE"), day, text);
     }
 
-    /// <summary>Rozet: renkli zemin üstünde kısa etiket (seviye, rol, sayaç).</summary>
-    public static Control Badge(string text, Color col)
-    {
-        var pc = new PanelContainer();
-        var sb = new StyleBoxFlat { BgColor = col.Darkened(0.15f), BorderColor = col.Lightened(0.35f), ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 2, ContentMarginBottom = 2 };
-        sb.SetBorderWidthAll(1); sb.SetCornerRadiusAll(9);
-        pc.AddThemeStyleboxOverride("panel", sb);
-        var l = new Label { Text = text };
-        l.AddThemeFontSizeOverride("font_size", 13); l.AddThemeColorOverride("font_color", new Color(1f, 0.98f, 0.92f));
-        pc.AddChild(l);
-        return pc;
-    }
+    public static Control Badge(string text, Color col) => Paper.Badge(text, col);
 
-    private static Label Head(string t)
-    {
-        var l = new Label { Text = t };
-        l.AddThemeFontSizeOverride("font_size", 17);
-        return l;
-    }
+    private static Control Head(string t) => Paper.Head(t);
 
     private static Label Text(string t) => new() { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) };
 

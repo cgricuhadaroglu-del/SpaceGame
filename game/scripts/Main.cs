@@ -768,7 +768,7 @@ public partial class Main : Node2D
     private int SystemsArg()
     {
         if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--systems=")) is { } a && int.TryParse(a[10..], out int n)) return Math.Clamp(n, 8, 200);
-        return _autopilot ? 0 : PauseMenu.Sizes[1];
+        return _autopilot ? 0 : PauseMenu.Sizes[2]; // varsayılan 200 sistem (kullanıcı kararı 13.12 20:40Z)
     }
 
     private void NewWorld(NewGameOptions? opt = null)

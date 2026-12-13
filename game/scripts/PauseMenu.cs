@@ -216,7 +216,7 @@ public partial class PauseMenu : CanvasLayer
         _newGame.AddChild(new Label { Text = Tr("NEW_SIZE") });
         _size = new OptionButton();
         for (int i = 0; i < Sizes.Length; i++) _size.AddItem(Tr("NEW_SIZE_" + i));
-        _size.Select(1);
+        _size.Select(2);
         if (Session.Demo) { _size.Clear(); _size.AddItem(Tr("DEMO_SIZE")); _size.Select(0); _size.Disabled = true; }
         _newGame.AddChild(_size);
         _newGame.AddChild(new Label { Text = Tr("NEW_DENSITY") });

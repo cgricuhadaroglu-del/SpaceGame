@@ -3925,3 +3925,8 @@ BADGE_SYSTEMS,Explored {0}/{1},Keşif {0}/{1}
 BADGE_KILLS,Pirates destroyed {0:0},Yok edilen korsan {0:0}
 BADGE_CAMPS,Camps cleared {0:0},Temizlenen kamp {0:0}
 BADGE_FLEET,Fleet {0}/{1},Filo {0}/{1}
+BASE_BADGE_NET,Net {0:+0;-0} cr/day,Net {0:+0;-0} kr/gün
+BASE_BADGE_DEF,Defense {0:0},Savunma {0:0}
+BASE_BADGE_LINK,Network +{0:0}%,Ağ +%{0:0}
+BASE_BADGE_GOV,Governor,Vali
+BASE_MODULES_LABEL,Modules:,Modüller:

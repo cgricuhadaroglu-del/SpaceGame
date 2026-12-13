@@ -264,7 +264,29 @@ public partial class CodexScreen : CanvasLayer
 
         var c = size / 2;
         var tint = _shownLocked ? new Color(0, 0, 0, 0.92f) : Colors.White;
-        if (_shown.Disc is { } col)
+        if (!_shownLocked && _shown.Id.StartsWith("faction:") && _sim.Galaxy.Def.Factions.FirstOrDefault(x => "faction:" + x.Id == _shown.Id) is { } fac)
+        {
+            // taraf kartı (sanat turu v0.44): taraf renginde bulut + o tarafın gemilerinden kama düzeni
+            var fc = new Color(fac.Color);
+            for (int i = 7; i >= 1; i--) _art.DrawCircle(c + new Vector2(60, -10), 40 + i * 34, new Color(fc, 0.035f));
+            for (int i = 5; i >= 1; i--) _art.DrawCircle(c + new Vector2(-180, 70), 30 + i * 26, new Color(fc.Lerp(Colors.White, 0.3f), 0.025f));
+            string st = fac.ArtStyle ?? "";
+            bool pir = fac.Kind == FactionKind.Pirate;
+            (string hull, Vector2 off, float k)[] wing = pir
+                ? new[] { ("hull_scout", new Vector2(-230, -95), 0.55f), ("hull_scout", new Vector2(-250, 85), 0.55f), ("hull_corvette", new Vector2(-90, 0), 0.7f), ("hull_destroyer", new Vector2(150, -5), 0.85f) }
+                : new[] { ("hull_scout", new Vector2(-250, -100), 0.5f), ("hull_hauler", new Vector2(-240, 80), 0.5f), ("hull_frigate", new Vector2(-70, -75), 0.6f), ("hull_destroyer", new Vector2(-60, 85), 0.6f), ("hull_cruiser", new Vector2(160, 0), 0.72f) };
+            foreach (var (hull, off, k) in wing)
+            {
+                if (ShipArt.Hull(hull, st)?.Lit.DiffuseTexture is not { } ht) continue;
+                var d2 = ht.GetSize() * k;
+                var at = c + off;
+                // motor izi
+                for (int i = 0; i < 10; i++) _art.DrawCircle(at - new Vector2(d2.X / 2 + i * 9, 0), Mathf.Max(1, d2.Y * 0.09f - i * 0.6f), new Color(fc.Lerp(Colors.White, 0.5f), 0.22f - i * 0.02f));
+                _art.DrawTextureRect(ht, new Rect2(at - d2 / 2, d2), false);
+            }
+            _art.DrawRect(new Rect2(0, size.Y - 8, size.X, 8), fc);
+        }
+        else if (_shown.Disc is { } col)
         {
             // yıldız: parlama halkaları + disk
             var dc = _shownLocked ? new Color(0.15f, 0.15f, 0.18f) : col;
