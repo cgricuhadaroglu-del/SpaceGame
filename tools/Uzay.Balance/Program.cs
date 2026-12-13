@@ -49,6 +49,10 @@ public static class Program
         var gdef = Load<GalaxyDef>("galaxy.json");
         ShipDesign Design(string id) => ShipBuilder.Build(GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(data, "ships", id + ".json")), id), cat).Design!;
 
+        if (args.Length > 0 && args[0] == "--perf") // görev 72: 500 birim performans ölçümü
+            return Perf(flight, combat, gdef, eco, Design(eco.PirateShip), Design("light_scout"), args.Length > 1 ? int.Parse(args[1], Inv) : 500,
+                Path.Combine(root, "docs", "performans.md"));
+
         var ids = Directory.GetFiles(Path.Combine(data, "ships"), "*.json").Select(Path.GetFileNameWithoutExtension).Where(i => i != eco.PirateNest).OrderBy(i => i).ToList();
         var sb = new StringBuilder();
         sb.AppendLine("# Uzay: denge raporu");
@@ -176,6 +180,51 @@ public static class Program
             if (foes.All(f => f.Destroyed || f.HullHp <= 0 || f.Disabled)) return (true, false, t);
         }
         return (false, false, t);
+    }
+
+    /// <summary>
+    /// n gemi (yarısı iki taraf, hepsi savaşan YZ) 1600 birimlik alanda; 20 sn simülasyon (60 Hz).
+    /// Kare başına ortalama/95. yüzdelik/en kötü süreyi ve mermi sayısını docs/performans.md'ye yazar.
+    /// </summary>
+    public static int Perf(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, ShipDesign a, ShipDesign b, int n, string output)
+    {
+        var sb = new StringBuilder("# Uzay: performans ölçümü (görev 72)\n\n");
+        sb.AppendLine($"Üreten: `dotnet run -c Release --project tools/Uzay.Balance -- --perf [n]` ({DateTime.Now:yyyy-MM-dd HH:mm}, {Environment.ProcessorCount} çekirdekli bulut makinesi, tek iş parçacığı). Yalnız simülasyon; çizim ölçülmez.");
+        sb.AppendLine();
+        sb.AppendLine("| Gemi | Ort. ms/kare | %95 ms | En kötü ms | En çok mermi | Hayatta kalan |");
+        sb.AppendLine("|---:|---:|---:|---:|---:|---:|");
+        foreach (int count in new[] { 100, 250, n }.Distinct())
+        {
+            var sim = new Simulation(flight, combat);
+            sim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, 7), eco);
+            sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
+            var rng = new Random(7);
+            for (int i = 0; i < count; i++)
+            {
+                int side = i % 2;
+                var pos = new Vector2(side == 0 ? -300 : 300, 0) + new Vector2((float)rng.NextDouble() * 1000 - 500, (float)rng.NextDouble() * 1600 - 800);
+                sim.Spawn(side == 0 ? b : a, pos, side == 0 ? 0 : MathF.PI, side, AiKind.Pirate);
+            }
+            var times = new List<double>();
+            int maxProj = 0;
+            var sw = new System.Diagnostics.Stopwatch();
+            for (int f = 0; f < 60 * 20; f++)
+            {
+                sw.Restart();
+                sim.Update(1.0 / 60);
+                sw.Stop();
+                if (f >= 30) times.Add(sw.Elapsed.TotalMilliseconds); // ısınma (JIT) sayılmaz
+                maxProj = Math.Max(maxProj, sim.Projectiles.Count);
+            }
+            times.Sort();
+            int alive = sim.Ships.Count(s => !s.Destroyed);
+            sb.AppendLine(string.Format(Inv, "| {0} | {1:0.00} | {2:0.00} | {3:0.00} | {4} | {5} |", count, times.Average(), times[(int)(times.Count * 0.95)], times[^1], maxProj, alive));
+            Console.WriteLine($"{count}: ort {times.Average():0.00} ms, %95 {times[(int)(times.Count * 0.95)]:0.00}, max {times[^1]:0.00}, mermi {maxProj}");
+        }
+        sb.AppendLine();
+        sb.AppendLine("Hedef: 60 FPS'te bir kare 16,7 ms; simülasyona en çok ~4 ms ayrılır (gerisi çizim, arayüz). Karar: motor belgesindeki ~500 etkin birim hedefi.");
+        File.WriteAllText(output, sb.ToString());
+        return 0;
     }
 
     private static string FindRoot()

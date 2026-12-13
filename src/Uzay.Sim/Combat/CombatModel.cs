@@ -111,7 +111,10 @@ public static class CombatModel
     {
         Ship? best = null;
         float bestD = range * range;
-        foreach (var other in sim.Ships)
+        var cand = sim.QueryBuffer;
+        cand.Clear();
+        sim.Grid.Query(ship.Position, range, cand);
+        foreach (var other in cand)
         {
             if (other == ship || other.Destroyed || other.Disabled || other.Faction == ship.Faction) continue;
             float d = Vector2.DistanceSquared(other.Position, ship.Position);
@@ -171,7 +174,10 @@ public static class CombatModel
     {
         float segLen = Vector2.Distance(from, to);
         int samples = Math.Max(1, (int)MathF.Ceiling(segLen / 0.4f));
-        foreach (var ship in sim.Ships)
+        var cand = sim.QueryBuffer;
+        cand.Clear();
+        sim.Grid.Query(from, sim.Grid.MaxRadius + segLen, cand);
+        foreach (var ship in cand)
         {
             if (ship.Destroyed || ship.Faction == p.Faction) continue;
             // kaba test: parçanın yarıçapı

@@ -177,3 +177,34 @@ public class PlatformTests
         Assert.All(names, n => Assert.True(n.Length <= 64));
     }
 }
+
+public class SpatialGridTests
+{
+    [Fact]
+    public void NearestHostile_MatchesBruteForce_AndFindShipUsesIds()
+    {
+        var eco = TestData.LoadEconomy();
+        var cat = TestData.LoadCatalog();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        var d = ShipBuilder.Build(TestData.LoadBlueprint(eco.BasicShip), cat).Design!;
+        var rng = new Random(3);
+        for (int i = 0; i < 300; i++)
+            sim.Spawn(d, new System.Numerics.Vector2((float)rng.NextDouble() * 800 - 400, (float)rng.NextDouble() * 800 - 400), 0, i % 3);
+        foreach (var s in sim.Ships.Take(60))
+        {
+            var brute = sim.Ships.Where(o => o != s && !o.Destroyed && !o.Disabled && o.Faction != s.Faction)
+                .Select(o => (o, d2: System.Numerics.Vector2.DistanceSquared(o.Position, s.Position)))
+                .Where(x => x.d2 <= 120f * 120f).OrderBy(x => x.d2).Select(x => x.o).FirstOrDefault();
+            var got = Uzay.Sim.Combat.CombatModel.FindNearestHostile(s, sim, 120f);
+            Assert.Equal(brute is null ? -1f : System.Numerics.Vector2.Distance(brute.Position, s.Position),
+                got is null ? -1f : System.Numerics.Vector2.Distance(got.Position, s.Position), 3);
+        }
+        foreach (var s in sim.Ships) Assert.Same(s, sim.FindShip(s.Id));
+        Assert.Null(sim.FindShip(99999));
+        // yeni doğan gemi bir sonraki sorguda görünür
+        var lone = sim.Spawn(d, new System.Numerics.Vector2(5000, 5000), 0, 0);
+        var foe = sim.Spawn(d, new System.Numerics.Vector2(5030, 5000), 0, 1);
+        Assert.Same(foe, Uzay.Sim.Combat.CombatModel.FindNearestHostile(lone, sim, 120f));
+    }
+}

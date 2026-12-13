@@ -217,7 +217,7 @@ public sealed class Simulation
         NextWreckId = 1;
         _goods.Clear();
         foreach (var g in eco.Goods) _goods[g.Id] = g;
-        _ships.Clear();
+        _ships.Clear(); _gridStale = true;
         _projectiles.Clear();
         Credits = eco.StartCredits;
         CrewTotal = eco.StartCrew; Morale = 70; WagesOwed = 0; CrewDayTimer = 0; CrewDeserted = 0; CrewPools.Clear();
@@ -236,7 +236,7 @@ public sealed class Simulation
     /// <summary>Kayıt yüklerken: oyuncuyu doğrudan bir sisteme koyar (gemiler temizlenir).</summary>
     internal void RestoreSystem(int id)
     {
-        _ships.Clear();
+        _ships.Clear(); _gridStale = true;
         _projectiles.Clear();
         SetCurrentSystem(id);
     }
@@ -304,7 +304,7 @@ public sealed class Simulation
     private void EnterSystem(int target, int fromSystem)
     {
         var player = PlayerShip;
-        _ships.RemoveAll(s => s != player && s.Ai != AiKind.Wingman);
+        _ships.RemoveAll(s => s != player && s.Ai != AiKind.Wingman); _gridStale = true;
         _projectiles.Clear();
         SetCurrentSystem(target);
         if (player is null) return;
@@ -375,16 +375,37 @@ public sealed class Simulation
         var ship = new Ship(_nextId++, design, Flight, faction) { Ai = ai };
         ship.Teleport(position, angle);
         _ships.Add(ship);
+        _gridStale = true;
         return ship;
     }
 
-    public bool Remove(Ship ship) => _ships.Remove(ship);
+    public bool Remove(Ship ship) { _gridStale = true; return _ships.Remove(ship); }
 
+    /// <summary>Kimlikler artan sırada eklenir (Spawn), liste sıralı kalır: ikili arama (görev 72).</summary>
     public Ship? FindShip(int id)
     {
-        foreach (var s in _ships) if (s.Id == id) return s;
+        int lo = 0, hi = _ships.Count - 1;
+        while (lo <= hi)
+        {
+            int mid = (lo + hi) >> 1;
+            int v = _ships[mid].Id;
+            if (v == id) return _ships[mid];
+            if (v < id) lo = mid + 1; else hi = mid - 1;
+        }
         return null;
     }
+
+    /// <summary>Gemi ızgarası; Update içinde YZ'den ve mermilerden önce yeniden kurulur.</summary>
+    public World.SpatialGrid Grid
+    {
+        get { if (_gridStale) { _grid.Rebuild(_ships); _gridStale = false; } return _grid; }
+    }
+    private readonly World.SpatialGrid _grid = new();
+    private bool _gridStale = true;
+    /// <summary>Gemiler eklendi/çıkarıldı/ışınlandı: ızgara bir sonraki sorguda yeniden kurulur.</summary>
+    public void InvalidateGrid() => _gridStale = true;
+    /// <summary>Izgara sorguları için paylaşılan tampon (tek iş parçacığı).</summary>
+    internal List<Ship> QueryBuffer { get; } = new();
 
     internal void AddProjectile(Projectile p) => _projectiles.Add(p);
     internal void Emit(CombatEvent e) => _events.Add(e);
@@ -412,7 +433,7 @@ public sealed class Simulation
         var (sysId, st) = World.ShipLoss.Destination(this, _lostAt);
         if (sysId != CurrentSystem.Id)
         {
-            _ships.RemoveAll(s => s.Ai != AiKind.Wingman);
+            _ships.RemoveAll(s => s.Ai != AiKind.Wingman); _gridStale = true;
             _projectiles.Clear();
             SetCurrentSystem(sysId);
         }
@@ -481,6 +502,7 @@ public sealed class Simulation
         World.Officers.Apply(this); // subay ve bulutsu etkileri uçuş/savaştan önce
         World.Nebulae.Apply(this);
         World.Lore.Apply(this);
+        _gridStale = true;
         foreach (var s in _ships)
             if (s.Disabled) s.Control = new ShipControl(); // etkisiz: sürüklenir
             else if (s.Ai == AiKind.Pirate) PirateAi.Think(s, this);
@@ -493,9 +515,11 @@ public sealed class Simulation
         foreach (var s in _ships) CombatModel.UpdateShip(s, this, dt);
         foreach (var s in _ships) Mining.Step(this, s, dt);
         World.Hazards.Step(this, dt);
+        _gridStale = true;
         CombatModel.StepProjectiles(this, dt);
         World.Economy.StepStations(this, dt);
         // uzak sistemler: saniyede bir özet adım (karar 355)
+        _gridStale = true; // adım sonu: dışarıdan (arayüz) sorgu taze konumlarla kurar
         _summaryTimer += dt;
         if (_summaryTimer >= 1f)
         {
@@ -545,7 +569,7 @@ public sealed class Simulation
                 World.Contracts.OnPirateKilled(this);
             }
         }
-        _ships.RemoveAll(s => s.Destroyed);
+        _ships.RemoveAll(s => s.Destroyed); _gridStale = true;
 
         World.Salvage.Step(this, dt);
         World.Crew.Step(this, dt);
@@ -597,7 +621,7 @@ public sealed class Simulation
             s.Trade = null; // kaldırılacak
             TradeRunsCompleted++;
         }
-        _ships.RemoveAll(s => s.Ai == AiKind.Trader && s.Trade is null);
+        _ships.RemoveAll(s => s.Ai == AiKind.Trader && s.Trade is null); _gridStale = true;
 
         if (!TrafficEnabled || TraderDesigns.Count == 0) return;
         int max = MaxTradersHere;
@@ -696,7 +720,7 @@ public sealed class Simulation
     public void DebugEnterSystem(int id, Vector2 pos)
     {
         var p = PlayerShip;
-        _ships.RemoveAll(s => s != p && s.Ai != AiKind.Wingman);
+        _ships.RemoveAll(s => s != p && s.Ai != AiKind.Wingman); _gridStale = true;
         _projectiles.Clear();
         SetCurrentSystem(id);
         p?.Teleport(pos, 0);
