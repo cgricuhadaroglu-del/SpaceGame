@@ -1,0 +1,234 @@
+using System.Numerics;
+using Uzay.Sim.World;
+using Xunit;
+
+namespace Uzay.Sim.Tests;
+
+/// <summary>
+/// Ana hikâye + bölge hikâyeleri + doktrin ağı (kullanıcı 13.12 19:27-19:47Z): oyuncu ana zincire yönlendirilir, çağlar
+/// hikâyeyle açılır, her adımın savaşsız bir yolu vardır, bölge hikâyeleri bir kez ve yere özgüdür, rol ağı rolüne etki eder.
+/// </summary>
+public class MainStoryTests
+{
+    static MainStoryTests() => TestData.LoadStory();
+
+    internal static Simulation Sim()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Update(1.0 / 60);
+        MainStory.Start(sim);
+        return sim;
+    }
+
+    private static ArcState Main(Simulation sim) => MainStory.State(sim, MainStory.MainId)!;
+    private static StoryStep Cur(Simulation sim) => MainStory.CurrentStep(sim, Main(sim))!;
+
+    private static void Tick(Simulation sim, int frames = 1)
+    {
+        for (int i = 0; i < frames; i++) sim.Update(1.0 / 60);
+    }
+
+    private static void DoSite(Simulation sim)
+    {
+        var p = sim.PlayerShip!;
+        var pos = MainStory.SitePosition(sim, Main(sim), Cur(sim))!.Value;
+        for (int i = 0; i < 60 * 15 && Cur(sim).Alts?.Any(a => a.Type == "site") == true; i++)
+        {
+            p.Teleport(pos, 0); p.Velocity = Vector2.Zero;
+            Tick(sim);
+        }
+    }
+
+    private static void Dock(Simulation sim)
+    {
+        var p = sim.PlayerShip!;
+        var st = sim.Stations[0];
+        p.Teleport(st.Position, 0); p.Velocity = Vector2.Zero;
+        Tick(sim, 2);
+    }
+
+    [Fact]
+    public void Start_PutsMainStoryFirst_AndCapsEra()
+    {
+        var sim = Sim();
+        Assert.True(sim.MainStory.On);
+        Assert.Equal("m1_signal", Cur(sim).Id);
+        Assert.Equal("main", QuestLog.Entries(sim)[0].Kind);
+        Assert.NotEmpty(sim.MainStory.Lines); // açılış diyaloğu
+        // tüm 1. çağ teknolojileri öğrenilse bile hikâye 2. çağı açmadan çağ 1 kalır
+        foreach (var t in Research.Techs.Where(t => t.Era == 1)) sim.Mech.Techs.Add(t.Id);
+        Assert.True(Research.RawEra(sim) >= 2);
+        Assert.Equal(1, Research.Era(sim));
+        Assert.True(Research.StoryLocked(sim));
+    }
+
+    [Fact]
+    public void FirstHour_Chain_SiteFightOrEscape_Choice_Fragment()
+    {
+        var sim = Sim();
+        float c0 = sim.Credits;
+        DoSite(sim);
+        Assert.Equal("m1_crows", Cur(sim).Id);
+        Assert.True(sim.Credits > c0);
+        Assert.True(sim.Ships.Count(s => s.Faction == 1) >= 2); // Kuzgun'un izcileri doğdu
+        Dock(sim); // kaçış yolu: istasyona yanaş
+        Assert.Equal("m1_table", Cur(sim).Id);
+        var pending = MainStory.PendingChoice(sim);
+        Assert.NotNull(pending);
+        Assert.True(MainStory.Choose(sim, "main", "amber"));
+        Assert.True(MainStory.HasFlag(sim, "told_amber"));
+        Assert.True(Reputation.Get(sim, "republic_b") >= 10);
+        Assert.Contains("story:1", sim.Lore);
+        Assert.Equal(1, Lore.Found(sim));
+    }
+
+    [Fact]
+    public void ActOne_End_OpensEraTwo_ByTrade()
+    {
+        var sim = Sim();
+        var main = Main(sim);
+        int net = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_net");
+        main.Step = net;
+        MainStory.State(sim, "main")!.Progress.Clear();
+        Tick(sim);
+        foreach (var t in Research.Techs.Where(t => t.Era == 1)) sim.Mech.Techs.Add(t.Id);
+        Assert.Equal(1, Research.Era(sim));
+        sim.GoodsSold += 25; // tüccar yolu
+        Tick(sim);
+        Assert.NotEqual("m1_net", Cur(sim).Id);
+        Assert.True(sim.MainStory.Era >= 2);
+        Assert.Equal(2, Research.Era(sim));
+    }
+
+    [Fact]
+    public void EveryMainStep_HasANonCombatWay()
+    {
+        TestData.LoadStory();
+        foreach (var step in StoryBook.Main!.Steps)
+        {
+            if (step.IsChoice) continue;
+            Assert.NotNull(step.Alts);
+            Assert.Contains(step.Alts!, a => a.Role != "combat");
+        }
+    }
+
+    [Fact]
+    public void SideArcs_AreOncePerSeed_Distinct_AndOpenOnArrival()
+    {
+        var a = Sim(); var b = Sim();
+        var sa = a.MainStory.Arcs.Where(x => x.Id != "main").ToList();
+        Assert.True(sa.Count >= 10);
+        Assert.Equal(sa.Select(x => x.Anchor), b.MainStory.Arcs.Where(x => x.Id != "main").Select(x => x.Anchor));
+        var placed = sa.Where(x => x.Anchor >= 0).ToList();
+        Assert.Equal(placed.Count, placed.Select(x => x.Anchor).Distinct().Count());
+        Assert.DoesNotContain(placed, x => x.Anchor == a.Galaxy.StartSystem);
+        var open = placed.First(x => (StoryBook.Get(x.Id)!.Where?.MinEra ?? 1) <= 1);
+        a.DebugEnterSystem(open.Anchor, Vector2.Zero);
+        MainStory.OnEnter(a);
+        Assert.True(MainStory.State(a, open.Id)!.Known);
+        Assert.Contains(QuestLog.Entries(a), e => e.Kind == "side" && e.Id.StartsWith(open.Id + "|"));
+    }
+
+    [Fact]
+    public void Save_RoundTrips_Story_And_Web()
+    {
+        var sim = Sim();
+        DoSite(sim);
+        sim.Mech.ResearchExtra += 500;
+        Assert.Equal(TradeResult.Ok, TechWeb.Learn(sim, "line1"));
+        var json = SaveSystem.ToJson(SaveSystem.Capture(sim));
+        var back = Round5Tests.NewSim();
+        SaveSystem.Restore(back, SaveSystem.FromJson(json), Round5Tests.Cat);
+        Assert.Equal("m1_crows", MainStory.CurrentStep(back, MainStory.State(back, "main")!)!.Id);
+        Assert.Contains("line1", back.TechWeb);
+    }
+
+    [Fact]
+    public void OldSave_WithoutStory_StartsStory_WithoutEraLoss()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Update(1.0 / 60);
+        foreach (var t in Research.Techs.Where(t => t.Era <= 2)) sim.Mech.Techs.Add(t.Id);
+        int era = Research.RawEra(sim);
+        var json = SaveSystem.ToJson(SaveSystem.Capture(sim)).Replace("\"mainStory\"", "\"oldMainStory\"");
+        var back = Round5Tests.NewSim();
+        SaveSystem.Restore(back, SaveSystem.FromJson(json), Round5Tests.Cat);
+        Assert.True(back.MainStory.On);
+        Assert.Equal(era, Research.Era(back));
+    }
+
+    [Fact]
+    public void Branching_GotoAndIfFlag_Work()
+    {
+        var sim = Sim();
+        int table = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_table");
+        Main(sim).Step = table;
+        Dock(sim);
+        Assert.True(MainStory.Choose(sim, "main", "secret"));
+        // gizli yol kendi dalına gider ya da ortak gövdeye; her durumda Kehribar/Mavi'ye özel dal atlanır
+        var cur = Cur(sim);
+        Assert.True(string.IsNullOrEmpty(cur.IfFlag) || MainStory.FlagMatch(sim, cur.IfFlag));
+    }
+
+    [Fact]
+    public void AllStoryKeys_HaveBothLanguages()
+    {
+        var keys = File.ReadAllLines(Path.Combine(TestData.DataDir, "..", "locale", "strings.csv")).Skip(1)
+            .Select(l => l.Split(',')[0]).ToHashSet();
+        foreach (var arc in StoryBook.Arcs)
+            foreach (var step in arc.Steps)
+            {
+                Assert.Contains($"MS_{step.Id.ToUpperInvariant()}_TITLE", keys);
+                foreach (var l in (step.Say ?? new()).Concat(step.Done ?? new()).Concat(step.Choice?.SelectMany(o => o.Then ?? new()) ?? Enumerable.Empty<StoryLine>()))
+                    Assert.Contains(l.Key, keys);
+            }
+        foreach (var n in TechWeb.Nodes) Assert.Contains("TW_" + n.Id.ToUpperInvariant(), keys);
+    }
+
+    // ------------------------------------------------------------------ doktrin ağı
+
+    [Fact]
+    public void TechWeb_PrereqExclusive_AndCost()
+    {
+        var sim = Sim();
+        sim.Mech.ResearchAll = true; // çağ ve teknoloji kilidi yok, yalnız ağ kuralı
+        sim.Mech.ResearchExtra += 5000;
+        Assert.Equal("prev", TechWeb.Block(sim, TechWeb.Node("line2")!));
+        Assert.Equal(TradeResult.Ok, TechWeb.Learn(sim, "line1"));
+        Assert.Equal(TradeResult.Ok, TechWeb.Learn(sim, "line2"));
+        Assert.Equal(TradeResult.Ok, TechWeb.Learn(sim, "line3a"));
+        Assert.Equal("excl", TechWeb.Block(sim, TechWeb.Node("line3b")!));
+        Assert.True(TechWeb.Cost(TechWeb.Node("line5a")!) > TechWeb.Cost(TechWeb.Node("line1")!) * 10);
+    }
+
+    [Fact]
+    public void TechWeb_EraNodes_WaitForStory()
+    {
+        var sim = Sim();
+        sim.Mech.ResearchExtra += 5000;
+        Assert.Equal(TradeResult.Ok, TechWeb.Learn(sim, "esc1"));
+        Assert.NotEqual("", TechWeb.Block(sim, TechWeb.Node("esc2")!)); // 2. çağ: hikâye açmadan olmaz
+    }
+
+    [Fact]
+    public void TechWeb_RoleEffects_OnlyHitThatRole()
+    {
+        var sim = Sim();
+        sim.Mech.ResearchAll = true;
+        sim.Mech.ResearchExtra += 5000;
+        var p = sim.PlayerShip!;
+        string role = TechWeb.RoleOf(p.Design);
+        string other = role == "industry" ? "line" : "industry";
+        Tick(sim);
+        float d0 = p.DamageBonus;
+        TechWeb.Learn(sim, other == "line" ? "line1" : "ind1");
+        Tick(sim);
+        Assert.Equal(d0, p.DamageBonus, 3);
+        string first = role switch { "line" => "line1", "escort" => "esc1", "carrier" => "car1", "support" => "sup1", "scout" => "sco1", _ => "ind1" };
+        TechWeb.Learn(sim, first);
+        TechWeb.Learn(sim, "cmd1");
+        TechWeb.Learn(sim, "cmd2"); // tüm filo +%4 hasar
+        Tick(sim);
+        Assert.True(p.DamageBonus > d0);
+    }
+}

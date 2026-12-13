@@ -1,0 +1,833 @@
+{
+ "arcs": [
+  {
+   "id": "strike",
+   "kind": "side",
+   "where": {
+    "owner": "republic_b",
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "s_strike_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_STRIKE_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "s_strike_2",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_STRIKE_SAY2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "food",
+       "amount": 8
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 500,
+       "station": "dock"
+      }
+     ]
+    },
+    {
+     "id": "s_strike_3",
+     "act": 0,
+     "say": [
+      {
+       "who": "vela",
+       "expr": "polite",
+       "key": "S_STRIKE_SAY3"
+      }
+     ],
+     "choice": [
+      {
+       "id": "workers",
+       "rep": {
+        "minor_league": 10,
+        "minor_guild": 10,
+        "republic_b": -5
+       },
+       "flag": "strike_workers",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_STRIKE_W"
+        }
+       ]
+      },
+      {
+       "id": "list",
+       "credits": 900,
+       "rep": {
+        "republic_b": 8
+       },
+       "flag": "strike_list",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_STRIKE_L"
+        }
+       ]
+      }
+     ],
+     "site": "anchor",
+     "nearStation": true
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "kind": "side",
+   "where": {
+    "owner": "minor_league"
+   },
+   "steps": [
+    {
+     "id": "s_school_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_SCHOOL_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "anchor_near"
+      }
+     ]
+    },
+    {
+     "id": "s_school_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_SCHOOL_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_near",
+       "time": 4
+      }
+     ]
+    },
+    {
+     "id": "s_school_3",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_near",
+       "count": 3
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor_near",
+       "good": "fuel",
+       "amount": 5,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 3,
+      "system": "anchor_near"
+     }
+    },
+    {
+     "id": "s_school_4",
+     "act": 0,
+     "choice": [
+      {
+       "id": "home",
+       "rep": {
+        "minor_league": 15
+       },
+       "flag": "school_home",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_SCHOOL_H"
+        }
+       ]
+      },
+      {
+       "id": "azure",
+       "rep": {
+        "republic_a": 10
+       },
+       "credits": 400,
+       "then": [
+        {
+         "who": "noor",
+         "expr": "approving",
+         "key": "S_SCHOOL_A"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deepwell",
+   "kind": "side",
+   "where": {
+    "owner": "minor_guild"
+   },
+   "steps": [
+    {
+     "id": "s_deep_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_DEEP_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "S_DEEP_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 8
+      }
+     ]
+    },
+    {
+     "id": "s_deep_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "faction": "ash",
+       "count": 3
+      },
+      {
+       "type": "leave",
+       "role": "escape"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 3,
+      "system": "anchor"
+     }
+    },
+    {
+     "id": "s_deep_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "seal",
+       "rep": {
+        "minor_guild": -5,
+        "orun": 10
+       },
+       "flag": "deep_sealed",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_DEEP_S"
+        }
+       ]
+      },
+      {
+       "id": "mine",
+       "rep": {
+        "minor_guild": 10
+       },
+       "credits": 1000,
+       "morale": -5,
+       "flag": "deep_mined",
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "static",
+         "key": "S_DEEP_M"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    }
+   ]
+  },
+  {
+   "id": "deserter",
+   "kind": "side",
+   "where": {
+    "owner": "republic_a"
+   },
+   "steps": [
+    {
+     "id": "s_desert_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_DESERT_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 4
+      }
+     ]
+    },
+    {
+     "id": "s_desert_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "hide",
+       "rep": {
+        "republic_a": -10
+       },
+       "morale": 10,
+       "flag": "deserter_hidden",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_DESERT_H"
+        }
+       ]
+      },
+      {
+       "id": "report",
+       "rep": {
+        "republic_a": 12
+       },
+       "credits": 300,
+       "then": [
+        {
+         "who": "noor",
+         "expr": "tired",
+         "key": "S_DESERT_R"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    }
+   ]
+  },
+  {
+   "id": "lighthouse",
+   "kind": "side",
+   "where": {
+    "maxDanger": 1
+   },
+   "steps": [
+    {
+     "id": "s_light_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_LIGHT_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 5
+      }
+     ]
+    },
+    {
+     "id": "s_light_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_LIGHT_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_near",
+       "time": 6
+      }
+     ]
+    },
+    {
+     "id": "s_light_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "broadcast",
+       "rep": {
+        "minor_league": 10,
+        "orun": 5,
+        "republic_a": -5,
+        "republic_b": -5
+       },
+       "research": 10,
+       "flag": "kestrel_truth",
+       "then": [
+        {
+         "who": "usta",
+         "expr": "calm",
+         "key": "S_LIGHT_B"
+        }
+       ]
+      },
+      {
+       "id": "salvage",
+       "credits": 1200,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_LIGHT_S"
+        }
+       ]
+      }
+     ],
+     "site": "anchor_near"
+    }
+   ]
+  },
+  {
+   "id": "oya",
+   "kind": "side",
+   "where": {
+    "minDanger": 1
+   },
+   "steps": [
+    {
+     "id": "s_oya_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_OYA_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 3
+      }
+     ]
+    },
+    {
+     "id": "s_oya_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 4
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 900
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 4,
+      "system": "anchor"
+     }
+    },
+    {
+     "id": "s_oya_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "free",
+       "flag": "oya_free",
+       "morale": 5,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_OYA_F"
+        }
+       ]
+      },
+      {
+       "id": "bounty",
+       "credits": 1400,
+       "rep": {
+        "republic_a": 5,
+        "republic_b": 5
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_OYA_B"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    }
+   ]
+  },
+  {
+   "id": "bell",
+   "kind": "side",
+   "where": {
+    "near": "orun"
+   },
+   "steps": [
+    {
+     "id": "s_bell_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "dort_can",
+       "expr": "dim",
+       "key": "S_BELL_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 5
+      }
+     ]
+    },
+    {
+     "id": "s_bell_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "return",
+       "rep": {
+        "orun": 15
+       },
+       "flag": "bell_returned",
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "bright",
+         "key": "S_BELL_R"
+        }
+       ]
+      },
+      {
+       "id": "keep",
+       "research": 25,
+       "rep": {
+        "orun": -10
+       },
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "static",
+         "key": "S_BELL_K"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customs",
+   "kind": "side",
+   "where": {
+    "station": true,
+    "minDanger": 0,
+    "maxDanger": 1
+   },
+   "steps": [
+    {
+     "id": "s_customs_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_CUSTOMS_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "s_customs_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "amber",
+       "rep": {
+        "republic_b": 10,
+        "republic_a": -5
+       }
+      },
+      {
+       "id": "azure",
+       "rep": {
+        "republic_a": 10,
+        "republic_b": -5
+       }
+      },
+      {
+       "id": "pay",
+       "credits": -600,
+       "requires": "credits:600",
+       "rep": {
+        "republic_a": 5,
+        "republic_b": 5,
+        "minor_league": 10
+       },
+       "flag": "customs_paid",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_CUSTOMS_P"
+        }
+       ]
+      }
+     ],
+     "site": "anchor",
+     "nearStation": true
+    }
+   ]
+  },
+  {
+   "id": "chanters",
+   "kind": "side",
+   "where": {
+    "minDanger": 2
+   },
+   "steps": [
+    {
+     "id": "s_chant_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_CHANT_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "S_CHANT_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 6
+      }
+     ]
+    },
+    {
+     "id": "s_chant_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "faction": "ash",
+       "count": 3
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "void_shard",
+       "amount": 3,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 3,
+      "system": "anchor"
+     }
+    },
+    {
+     "id": "s_chant_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "join",
+       "research": 20,
+       "morale": -5,
+       "flag": "chant_joined",
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "static",
+         "key": "S_CHANT_J"
+        }
+       ]
+      },
+      {
+       "id": "break",
+       "rep": {
+        "republic_a": 5,
+        "republic_b": 5
+       },
+       "flag": "chant_broken",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_CHANT_B"
+        }
+       ]
+      }
+     ],
+     "site": "anchor"
+    }
+   ]
+  },
+  {
+   "id": "lastcargo",
+   "kind": "side",
+   "where": {
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "s_cargo_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "S_CARGO_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "s_cargo_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "trade",
+       "system": "anchor_near",
+       "good": "crystal",
+       "amount": 6
+      }
+     ]
+    },
+    {
+     "id": "s_cargo_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "tell",
+       "flag": "cargo_told",
+       "morale": 8,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_CARGO_T"
+        }
+       ]
+      },
+      {
+       "id": "paid",
+       "credits": 700,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "S_CARGO_P"
+        }
+       ]
+      }
+     ],
+     "site": "anchor_near",
+     "nearStation": true
+    }
+   ]
+  }
+ ]
+}

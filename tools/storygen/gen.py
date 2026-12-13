@@ -70,7 +70,7 @@ def step(sid, act, title, text, say=None, done=None, alts=None, choice=None, spa
 for who, en, tr in [("USTA", "Usta (Tamay Ersoy)", "Usta (Tamay Ersoy)"), ("VELA", "Vela Kor, Amber Watch", "Vela Kor, Kehribar Gözcü Dairesi"),
                     ("NOOR", "Admiral İdris Noor", "Amiral İdris Noor"), ("KUZGUN", "Raven (Sela Brann)", "Kuzgun (Sela Brann)"),
                     ("DORT_CAN", "Four Chimes, Orun envoy", "Dört Çan, Orun elçisi"), ("WHISPER", "??? (comms static)", "??? (telsiz paraziti)"),
-                    ("NARRATOR", "", "")]:
+]:
     S("MS_WHO_" + who, en, tr)
 for k, en, tr in [
     ("MS_CONTINUE", "Continue", "Devam"),
@@ -91,7 +91,7 @@ for k, en, tr in [
     ("QUESTS_RUMOR", "? Rumor: {0} → {1}", "? Söylenti: {0} → {1}"),
     ("MS_ROLE_COMBAT", "Fight", "Savaş"), ("MS_ROLE_TRADE", "Trade", "Ticaret"), ("MS_ROLE_EXPLORE", "Explore", "Keşif"),
     ("MS_ROLE_INDUSTRY", "Industry", "Sanayi"), ("MS_ROLE_DIPLOMACY", "Diplomacy", "Diplomasi"), ("MS_ROLE_ESCAPE", "Escape", "Kaçış"),
-    ("MS_ROLE_ANY", "", ""), ("MS_ROLE_FLEET", "Admiral", "Amiral"),
+    ("MS_ROLE_FLEET", "Admiral", "Amiral"),
     # yol açıklamaları: {0} ilerleme, {1} gerekli, {2} mal, {3} sistem
     ("MS_ALT_SITE", "Slow down at the marked spot and scan ({0:0}/{1:0} s)", "İşaretli yerde yavaşla ve tara ({0:0}/{1:0} sn)"),
     ("MS_ALT_DOCK", "Dock at a station in {3}", "{3} sistemindeki istasyona yanaş"),
@@ -119,6 +119,8 @@ for k, en, tr in [
     ("MS_ALT_ENDING", "Decide at the Silent Gate", "Sessiz Kapı'da karar ver"),
 ]:
     S(k, en, tr)
+for n in range(2, 6):
+    S(f"MS_ERA_OPEN_{n}", f"A new era opens: tier {n} parts and doctrines can now be researched.", f"Yeni çağ açıldı: {n}. kademe parçalar ve doktrinler artık araştırılabilir.")
 for n, en, tr in [(1, "Act 1: The Blinking Gate", "Perde 1: Kırpışan Kapı"), (2, "Act 2: Ash Dust", "Perde 2: Kül Tozu"),
                   (3, "Act 3: Servants of the Keepers", "Perde 3: Bekçilerin Hizmetkârları"), (4, "Act 4: The Silent Gate", "Perde 4: Sessiz Kapı")]:
     S(f"MS_ACT_{n}", en, tr)

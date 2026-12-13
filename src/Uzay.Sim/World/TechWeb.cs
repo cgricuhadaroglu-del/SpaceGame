@@ -81,6 +81,7 @@ public static class TechWeb
         if (!string.IsNullOrEmpty(n.Excl) && _nodes.Any(o => o.Id != n.Id && o.Excl == n.Excl && Has(sim, o.Id))) return "excl";
         if (n.Tier > 1 && !_nodes.Any(o => o.Branch == n.Branch && o.Tier == n.Tier - 1 && Has(sim, o.Id))) return "prev";
         if (!string.IsNullOrEmpty(n.Cross) && !Research.Has(sim, n.Cross) && !sim.Mech.ResearchAll) return "cross";
+        if (sim.Mech.ResearchAll) return "";
         if (n.Era > Research.Era(sim)) return n.Era <= Research.RawEra(sim) || Research.StoryLocked(sim) ? "story" : "era";
         if (Research.TimeLocked(sim, n.Era)) return "era";
         return "";

@@ -27,6 +27,13 @@ public static class TestData
         return cat;
     }
 
+    /// <summary>Ana hikâye, bölge hikâyeleri ve doktrin ağı verisi (statik tanımlar; aynı dosyalardan, her çağrı aynı sonuç).</summary>
+    public static void LoadStory()
+    {
+        World.StoryBook.Load(File.ReadAllText(Path.Combine(DataDir, "story", "main.json")), File.ReadAllText(Path.Combine(DataDir, "story", "side.json")));
+        World.TechWeb.Load(File.ReadAllText(Path.Combine(DataDir, "techweb.json")));
+    }
+
     public static Blueprint LoadBlueprint(string id) =>
         GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(DataDir, "ships", id + ".json")), id);
 

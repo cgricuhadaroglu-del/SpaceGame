@@ -2735,7 +2735,6 @@ MS_WHO_NOOR,Admiral İdris Noor,Amiral İdris Noor
 MS_WHO_KUZGUN,Raven (Sela Brann),Kuzgun (Sela Brann)
 MS_WHO_DORT_CAN,"Four Chimes, Orun envoy","Dört Çan, Orun elçisi"
 MS_WHO_WHISPER,??? (comms static),??? (telsiz paraziti)
-MS_WHO_NARRATOR,,
 MS_CONTINUE,Continue,Devam
 MS_CHOICE_HEAD,Decision,Karar
 MS_CHOICE_LOCKED,Not available: {0},Şu an yok: {0}
@@ -2758,7 +2757,6 @@ MS_ROLE_EXPLORE,Explore,Keşif
 MS_ROLE_INDUSTRY,Industry,Sanayi
 MS_ROLE_DIPLOMACY,Diplomacy,Diplomasi
 MS_ROLE_ESCAPE,Escape,Kaçış
-MS_ROLE_ANY,,
 MS_ROLE_FLEET,Admiral,Amiral
 MS_ALT_SITE,Slow down at the marked spot and scan ({0:0}/{1:0} s),İşaretli yerde yavaşla ve tara ({0:0}/{1:0} sn)
 MS_ALT_DOCK,Dock at a station in {3},{3} sistemindeki istasyona yanaş
@@ -3166,3 +3164,7 @@ TW_ROLE_SCOUT,scout,keşif
 TW_ROLE_INDUSTRY,industry,sanayi
 TW_TAB_ENGINEERING,Engineering,Mühendislik
 TW_TAB_DOCTRINE,Doctrines,Doktrinler
+MS_ERA_OPEN_2,A new era opens: tier 2 parts and doctrines can now be researched.,Yeni çağ açıldı: 2. kademe parçalar ve doktrinler artık araştırılabilir.
+MS_ERA_OPEN_3,A new era opens: tier 3 parts and doctrines can now be researched.,Yeni çağ açıldı: 3. kademe parçalar ve doktrinler artık araştırılabilir.
+MS_ERA_OPEN_4,A new era opens: tier 4 parts and doctrines can now be researched.,Yeni çağ açıldı: 4. kademe parçalar ve doktrinler artık araştırılabilir.
+MS_ERA_OPEN_5,A new era opens: tier 5 parts and doctrines can now be researched.,Yeni çağ açıldı: 5. kademe parçalar ve doktrinler artık araştırılabilir.
