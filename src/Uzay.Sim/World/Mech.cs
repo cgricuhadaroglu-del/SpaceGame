@@ -245,6 +245,10 @@ public sealed class MechState
     public int SupportReadyDay { get; set; }
     public PendingChoice? Choice { get; set; }
     public List<string> Allies { get; set; } = new();
+    /// <summary>Bu kayıtta hile kullanıldı (karar 205: başarımlar kapanır).</summary>
+    public bool Cheated { get; set; }
+    /// <summary>Hile: oyuncu gemisi hasar almaz.</summary>
+    public bool God { get; set; }
     /// <summary>Son düşen kalıntı parça (bildirim için).</summary>
     [System.Text.Json.Serialization.JsonIgnore] public string? LastRelic { get; set; }
     public SiteAlert? SiteAlert { get; set; }

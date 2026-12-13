@@ -175,6 +175,7 @@ public partial class Main : Node2D
         SetupRound10();
         SetupRound11();
         SetupRound25();
+        SetupRound27();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -366,6 +367,18 @@ public partial class Main : Node2D
             _sim.Mech.FocusFire = true; _holdStill = true; _camera.StepZoom(-1); _camera.StepZoom(-1);
             Uzay.Sim.World.Warbands.Launch(_sim, 16);
             _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--quests-demo")) // bulutta görsel kontrol: görev izleyici + hile konsolu (oynama notu)
+        {
+            var others = _sim.Galaxy.Systems.Where(s => s.Id != _sim.CurrentSystem.Id).Take(3).ToList();
+            if (others.Count >= 2)
+            {
+                _sim.Contracts.Add(new Uzay.Sim.World.Contract { Id = "qd1", FromStation = "x", ToStation = "y", ToSystem = others[0].Id, Good = _sim.Economy.Goods[0].Id, Amount = 8, Reward = 1400 });
+                _sim.Contracts.Add(new Uzay.Sim.World.Contract { Id = "qd2", Kind = Uzay.Sim.World.Contracts.Bounty, FromSystem = _sim.CurrentSystem.Id, FromStation = "x", ToStation = "y", ToSystem = others[1].Id, Good = "", Kills = 4, Progress = 1, Reward = 2200 });
+            }
+            if (_sim.Mech.Uniques.Count > 0) _sim.Mech.Uniques[0] = _sim.Mech.Uniques[0] with { Known = true };
+            if (OS.GetCmdlineUserArgs().Contains("--cheats")) { OpenCheats(); RunCheat("kredi 50000"); }
+            _holdStill = true;
         }
         if (OS.GetCmdlineUserArgs().Contains("--crew-demo") && Player is { } cwp) // bulutta görsel kontrol: mürettebat, yangın, yırtılma (C11/C12)
         {
@@ -896,7 +909,7 @@ public partial class Main : Node2D
 
         if (_autopilot && !_holdStill) Autopilot(delta);
         else if (_photo) PhotoPan(delta);
-        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen && !_empire.Typing) ReadInput();
+        else if (!_trade.IsOpen && !_menu.IsOpen && !_map.IsOpen && !_jump.Running && !_title.IsOpen && !_story.IsOpen && !_empire.Typing && !(_cheats?.Visible ?? false)) ReadInput();
         if (_leaving) return;
         var simWatch = System.Diagnostics.Stopwatch.StartNew();
         _sim.Update(delta * SlowFactor(delta));
@@ -1502,6 +1515,7 @@ public partial class Main : Node2D
             return;
         }
         if (HandleRound25Key(key)) return;
+        if (HandleRound27Key(key)) return;
         if (_captain.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "captain"))) { _captain.Close(); return; }
         if (_research.IsOpen && (key.Keycode == Key.Escape || Keybinds.Is(key, "research"))) { _research.Close(); return; }
         if (_help.Visible && (key.Keycode == Key.Escape || Keybinds.Is(key, "help"))) { _help.Visible = false; return; }

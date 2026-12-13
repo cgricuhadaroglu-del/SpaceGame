@@ -2498,7 +2498,57 @@ CHANGELOG_TITLE,What's new,Neler yeni
 CHANGELOG_CHANNEL,Version {0} · {1},Sürüm {0} · {1}
 CHANNEL_TEST,test build,test sürümü
 CHANNEL_DEMO,demo,demo
-CHANNEL_RELEASE,,
+CHANNEL_RELEASE,release,sürüm
 CHANNEL_TEST_NOTE,Test builds go to the Discord test channel first. Saves may break between test builds; please send notes from Feedback.,Test sürümleri önce Discord test kanalına çıkar. Test sürümleri arasında kayıtlar bozulabilir; notlarını Geri bildirim'den gönder.
 CHANNEL_DEMO_NOTE,Free demo: your save carries over to the full game.,Ücretsiz demo: kaydın tam sürüme taşınır.
 CHANNEL_RELEASE_NOTE,Thanks for playing.,Oynadığın için teşekkürler.
+QUESTS_HEAD,Quests ({0})  [{1}: hide],Görevler ({0})  [{1}: gizle]
+QUESTS_HEAD_CLOSED,Quests ({0})  [{1}: show],Görevler ({0})  [{1}: göster]
+QUESTS_HEAD_TIP,Accepted quests. Click a line to plot a route.,"Alınan görevler. Satıra tıkla, rota çizilsin."
+QUESTS_ROUTE_TIP,Click: plot route to this target,Tıkla: bu hedefe rota çiz
+QUESTS_MORE,+{0} more (trade panel),+{0} görev daha (ticaret paneli)
+QUESTS_HERE,here,bu sistemde
+QUESTS_AWAY,"{0}, {1} jumps","{0}, {1} atlama"
+QUESTS_ALERT,◈ Base under attack: {0},◈ Üs saldırı altında: {0}
+QUESTS_DELIVERY,Deliver {0} {1} → {2}  ({3:0} ¢),{0} {1} teslim et → {2}  ({3:0} ¢)
+QUESTS_ESCORT,Escort → {0}  ({1:0} ¢),Eskort → {0}  ({1:0} ¢)
+QUESTS_BOUNTY,Pirate hunt {0}/{1} → {2}  ({3:0} ¢),Korsan avı {0}/{1} → {2}  ({3:0} ¢)
+QUESTS_SURVEY,Survey {0}/{1} planets → {2}  ({3:0} ¢),Tarama {0}/{1} gezegen → {2}  ({3:0} ¢)
+QUESTS_RETURN,Done! Return for the reward → {0}  ({1:0} ¢),Bitti! Ödül için dön → {0}  ({1:0} ¢)
+QUESTS_UNIQUE,◈ {0} {1}/{2}: {3} → {4},◈ {0} {1}/{2}: {3} → {4}
+QUESTS_STEP_SCAN,scan,tara
+QUESTS_STEP_FIGHT,defeat the guards,muhafızları yen
+QUESTS_STEP_TRAVEL,follow the trail,izi sür
+QUESTS_STEP_DELIVER,bring goods,mal getir
+KEY_QUESTS,Quest tracker,Görev izleyici
+KEY_CHEATS,Cheat console,Hile konsolu
+CHEAT_TITLE,Cheat console (for testing),Hile konsolu (deneme için)
+CHEAT_WARN,Using any cheat marks this save as cheated: achievements (and Steam achievements) are turned off for it.,Herhangi bir hile bu kaydı hileli işaretler: bu kayıtta başarımlar (Steam başarımları dahil) kapanır.
+CHEAT_PLACEHOLDER,"Type a command and press Enter, e.g. kredi 50000","Komut yaz ve Enter'a bas, ör. kredi 50000"
+CHEAT_HELP,Commands: kredi N · mal <good> N · parca <id> N · teknoloji <era> · filo [design] [n] · savas [n] · onar · tanri · harita · itibar N,Komutlar: kredi N · mal <mal> N · parca <kimlik> N · teknoloji <çağ> · filo [tasarım] [adet] · savas [adet] · onar · tanri · harita · itibar N
+CHEAT_FIRST,This save is not cheated yet.,Bu kayıt henüz hileli değil.
+CHEAT_CLOSE,Close ({0}),Kapat ({0})
+CHEAT_TOAST,Cheat:,Hile:
+CHEAT_EMPTY,Type a command.,Bir komut yaz.
+CHEAT_UNKNOWN,Unknown: {0},Bilinmiyor: {0}
+CHEAT_NO_SHIP,No player ship.,Oyuncu gemisi yok.
+CHEAT_CREDITS,+{0:0} credits,+{0:0} kredi
+CHEAT_CARGO,+{0:0} {1} in cargo,Ambara +{0:0} {1}
+CHEAT_PART,+{0} {1} in stock,Depoya +{0} {1}
+CHEAT_TECH,{0} techs learned (up to era {1}),{0} teknoloji öğrenildi ({1}. çağa kadar)
+CHEAT_FLEET,{0} x {1} joined the fleet,{0} x {1} filoya katıldı
+CHEAT_FIGHT,A pirate warband of {0} ships is coming,{0} gemilik korsan akını geliyor
+CHEAT_REPAIR,{0} ships repaired,{0} gemi onarıldı
+CHEAT_GOD_ON,God mode on: your ship takes no damage,Tanrı kipi açık: gemin hasar almaz
+CHEAT_GOD_OFF,God mode off,Tanrı kipi kapalı
+CHEAT_MAP,Map revealed ({0} systems),Harita açıldı ({0} sistem)
+CHEAT_REP,All reputations set to {0:0},Tüm itibarlar {0:0} yapıldı
+CHEAT_Q_CREDITS,+100k credits,+100 bin kredi
+CHEAT_Q_TECH,All tech,Tüm teknoloji
+CHEAT_Q_FLEET,Add best ship,En iyi gemiyi ekle
+CHEAT_Q_FIGHT,Start a fight,Savaş başlat
+CHEAT_Q_REPAIR,Repair all,Hepsini onar
+CHEAT_Q_GOD,God mode,Tanrı kipi
+CHEAT_Q_MAP,Reveal map,Haritayı aç
+CHEAT_Q_REP,Reputation 80,İtibar 80
+HUD_CHEATED,[cheated save: no achievements],[hileli kayıt: başarım yok]

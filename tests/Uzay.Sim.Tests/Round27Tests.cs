@@ -268,3 +268,67 @@ public class ChangelogTests
         Assert.Same(f.Latest!.Tr, ChangelogFile.Lines(f.Latest, "tr_TR"));
     }
 }
+
+public class QuestLogTests
+{
+    [Fact]
+    public void QuestLog_ListsContracts_Uniques_AndAlert()
+    {
+        var sim = Round5Tests.NewSim();
+        Assert.DoesNotContain(QuestLog.Entries(sim), e => e.Kind == "delivery");
+        int far = sim.Galaxy.Systems.First(s => s.Id != sim.CurrentSystem.Id).Id;
+        sim.Contracts.Add(new Contract { Id = "c1", FromStation = "x", ToStation = "y", ToSystem = far, Good = "food", Amount = 5, Reward = 900 });
+        sim.Contracts.Add(new Contract { Id = "c2", Kind = Contracts.Bounty, FromSystem = sim.CurrentSystem.Id, FromStation = "x", ToStation = "y", ToSystem = far, Good = "", Kills = 3, Progress = 3, Reward = 500 });
+        var e = QuestLog.Entries(sim);
+        var d = Assert.Single(e, x => x.Id == "c1");
+        Assert.Equal("delivery", d.Kind);
+        Assert.Equal(5, d.Need);
+        Assert.True(d.Jumps >= 1);
+        var b = Assert.Single(e, x => x.Id == "c2");
+        Assert.Equal("bounty_return", b.Kind);
+        Assert.Equal(0, b.Jumps);
+        if (sim.Mech.Uniques.Count > 0)
+        {
+            sim.Mech.Uniques[0] = sim.Mech.Uniques[0] with { Known = true };
+            Assert.Contains(QuestLog.Entries(sim), x => x.Kind == "unique" && x.Id == sim.Mech.Uniques[0].Id);
+        }
+        sim.Mech.SiteAlert = new SiteAlert("raid", 0, far, 3, 100);
+        Assert.Equal("alert", QuestLog.Entries(sim)[0].Kind);
+    }
+}
+
+public class CheatTests
+{
+    [Fact]
+    public void Cheats_Work_AndDisableAchievements()
+    {
+        var sim = Round5Tests.NewSim();
+        float c0 = sim.Credits;
+        Assert.False(Cheats.Run(sim, "nonsense").Ok);
+        Assert.False(sim.Mech.Cheated);
+        Assert.True(Cheats.Run(sim, "kredi 5000").Ok);
+        Assert.Equal(c0 + 5000, sim.Credits, 1);
+        Assert.True(sim.Mech.Cheated);
+        Assert.Empty(Achievements.Check(sim));
+        Assert.True(Cheats.Run(sim, "teknoloji 2").Ok);
+        Assert.Contains("t_variants", sim.Mech.Techs);
+        Assert.DoesNotContain("t_overcharge", sim.Mech.Techs);
+        if (!sim.ShipyardDesigns.Any(d => d.Blueprint.Id == "heavy_cruiser")) sim.ShipyardDesigns.Add(Round5Tests.D("heavy_cruiser"));
+        int before = Fleet.Members(sim).Count();
+        Assert.True(Cheats.Run(sim, "filo heavy_cruiser 2").Ok);
+        Assert.Equal(before + 2, Fleet.Members(sim).Count());
+        Assert.True(Cheats.Run(sim, "harita").Ok);
+        Assert.All(sim.Galaxy.Systems, s => Assert.True(s.Known));
+        Assert.True(Cheats.Run(sim, "parca laser@hardened 2", Round5Tests.Cat).Ok);
+        Assert.Equal(2, sim.Inventory["laser@hardened"]);
+        Assert.False(Cheats.Run(sim, "parca nope", Round5Tests.Cat).Ok);
+        Assert.True(Cheats.Run(sim, "tanri").Ok);
+        var p = sim.PlayerShip!;
+        float hp = p.HullHp;
+        Uzay.Sim.Combat.CombatModel.ApplyHit(sim, p, p.Position, -1, 1000, DamageType.Kinetic);
+        Assert.Equal(hp, p.HullHp);
+        Assert.True(Cheats.Run(sim, "savas 3").Ok);
+        // kayıttan geçer
+        Assert.True(sim.Mech.Clone().Cheated);
+    }
+}

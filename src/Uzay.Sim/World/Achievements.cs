@@ -97,6 +97,7 @@ public static class Achievements
     public static List<AchievementDef> Check(Simulation sim)
     {
         var fresh = new List<AchievementDef>();
+        if (sim.Mech.Cheated) return fresh; // hileli kayıt (karar 205)
         foreach (var a in All)
         {
             if (sim.Achievements.Contains(a.Id) || Value(sim, a.Stat) < a.Threshold) continue;

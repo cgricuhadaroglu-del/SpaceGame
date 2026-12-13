@@ -1,0 +1,97 @@
+using System.Linq;
+using Godot;
+using Uzay.Sim;
+using Uzay.Sim.World;
+
+namespace Uzay.Game;
+
+/// <summary>
+/// Görev izleyicisi (oynama notu 13.12: "alınan görevler gözüksün"). Sol kenarda küçük panel: alınan sözleşmeler,
+/// benzersiz olayların sıradaki adımı, üs saldırısı. Satıra tıklayınca rota çizilir. N tuşu daraltır/açar.
+/// </summary>
+public partial class QuestTracker : CanvasLayer
+{
+    private PanelContainer _panel = null!;
+    private VBoxContainer _box = null!;
+    private Button _head = null!;
+    private Simulation? _sim;
+    private bool _collapsed;
+    private float _timer;
+    private string _last = "";
+
+    public override void _Ready()
+    {
+        Layer = 6;
+        _panel = new PanelContainer { OffsetLeft = 16, OffsetTop = 172, CustomMinimumSize = new Vector2(400, 0), MouseFilter = Control.MouseFilterEnum.Pass };
+        var style = new StyleBoxFlat { BgColor = new Color(0.05f, 0.06f, 0.08f, 0.72f), BorderColor = new Color(0.9f, 0.6f, 0.25f, 0.6f),
+            ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 4, ContentMarginBottom = 6 };
+        style.SetBorderWidthAll(1);
+        style.SetCornerRadiusAll(4);
+        _panel.AddThemeStyleboxOverride("panel", style);
+        AddChild(_panel);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 0);
+        _panel.AddChild(v);
+        _head = new Button { Flat = true, Alignment = HorizontalAlignment.Left, TooltipText = Tr("QUESTS_HEAD_TIP") };
+        _head.AddThemeColorOverride("font_color", new Color(1f, 0.8f, 0.45f));
+        _head.Pressed += Toggle;
+        v.AddChild(_head);
+        _box = new VBoxContainer();
+        _box.AddThemeConstantOverride("separation", 0);
+        v.AddChild(_box);
+    }
+
+    public void Bind(Simulation sim) { if (_sim != sim) { _sim = sim; _last = ""; } }
+
+    public void Toggle() { _collapsed = !_collapsed; _last = ""; }
+
+    public override void _Process(double delta)
+    {
+        _timer -= (float)delta;
+        if (_timer > 0 || _sim is null) return;
+        _timer = 0.5f;
+        var entries = QuestLog.Entries(_sim);
+        _panel.Visible = entries.Count > 0;
+        var lines = entries.Select(Line).ToList();
+        string sig = _collapsed + "|" + string.Join("\n", lines);
+        if (sig == _last) return;
+        _last = sig;
+        _head.Text = string.Format(Tr(_collapsed ? "QUESTS_HEAD_CLOSED" : "QUESTS_HEAD"), entries.Count, Keybinds.Label("quests"));
+        foreach (var c in _box.GetChildren()) c.QueueFree();
+        if (_collapsed) return;
+        for (int i = 0; i < entries.Count && i < 8; i++)
+        {
+            var e = entries[i];
+            var b = new Button { Text = lines[i], Flat = true, Alignment = HorizontalAlignment.Left, TooltipText = Tr("QUESTS_ROUTE_TIP"),
+                FocusMode = Control.FocusModeEnum.None };
+            b.AddThemeFontSizeOverride("font_size", 15);
+            b.AddThemeColorOverride("font_color", e.Kind == "alert" ? new Color(1f, 0.45f, 0.35f) : e.Kind == "unique" ? new Color(1f, 0.6f, 0.95f)
+                : e.Kind.EndsWith("_return") ? new Color(0.55f, 1f, 0.6f) : new Color(0.88f, 0.9f, 0.95f));
+            int sys = e.System;
+            b.Pressed += () =>
+            {
+                if (_sim is null || sys < 0) return;
+                bool ok = sys == _sim.CurrentSystem.Id || Route.Set(_sim, sys);
+                AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
+            };
+            _box.AddChild(b);
+        }
+        if (entries.Count > 8) _box.AddChild(new Label { Text = string.Format(Tr("QUESTS_MORE"), entries.Count - 8) });
+    }
+
+    private string Line(QuestEntry e)
+    {
+        string where = e.System < 0 ? "" : e.Jumps == 0 ? Tr("QUESTS_HERE") : string.Format(Tr("QUESTS_AWAY"), _sim!.Galaxy[e.System].Name, e.Jumps < 0 ? "?" : e.Jumps.ToString());
+        return e.Kind switch
+        {
+            "alert" => string.Format(Tr("QUESTS_ALERT"), where),
+            "delivery" => string.Format(Tr("QUESTS_DELIVERY"), e.Need, Tr("GOOD_" + e.Good.ToUpperInvariant()), where, e.Reward),
+            "escort" => string.Format(Tr("QUESTS_ESCORT"), where, e.Reward),
+            "bounty" => string.Format(Tr("QUESTS_BOUNTY"), e.Done, e.Need, where, e.Reward),
+            "survey" => string.Format(Tr("QUESTS_SURVEY"), e.Done, e.Need, where, e.Reward),
+            "bounty_return" or "survey_return" => string.Format(Tr("QUESTS_RETURN"), where, e.Reward),
+            "unique" => string.Format(Tr("QUESTS_UNIQUE"), Tr("UNIQUE_" + e.Id.ToUpperInvariant()), e.Done + 1, e.Need, Tr("QUESTS_STEP_" + e.Good.ToUpperInvariant()), where),
+            _ => e.Kind,
+        };
+    }
+}

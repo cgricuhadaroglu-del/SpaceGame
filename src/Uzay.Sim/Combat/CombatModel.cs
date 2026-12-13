@@ -234,6 +234,7 @@ public static class CombatModel
     public static void ApplyHit(Simulation sim, Ship ship, Vector2 worldPoint, int partIndex, float damage, DamageType type, string weaponId = "")
     {
         var cs = sim.Combat;
+        if (sim.Mech.God && ship == sim.PlayerShip) return; // hile: tanrı kipi
         ship.ShieldRegenTimer = cs.ShieldRegenDelay * World.Round15.RegenDelay(ship);
 
         // 1) Kalkan

@@ -12,7 +12,7 @@ namespace Uzay.Game;
 /// </summary>
 public partial class Main
 {
-    private HBoxContainer _actionBar = null!;
+    private HFlowContainer _actionBar = null!;
     private readonly List<(Button Button, string Action, System.Func<string?> Why)> _actions = new();
     private PanelContainer _help = null!;
     private double _actionRefresh;
@@ -21,13 +21,16 @@ public partial class Main
     private void SetupRound8()
     {
         var hud = GetNode("Hud");
-        _actionBar = new HBoxContainer
+        // dar ekranda iki satıra sarar (oynama notu 13.12: paneller ekrana sığsın); sağdaki mini harita ve hız düğmelerine değmez
+        float half = Mathf.Min(620f, (GetViewport().GetVisibleRect().Size.X - 400f) / 2f);
+        _actionBar = new HFlowContainer
         {
             AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 1, AnchorBottom = 1,
-            OffsetLeft = -620, OffsetRight = 620, OffsetTop = -46, OffsetBottom = -10,
-            Alignment = BoxContainer.AlignmentMode.Center,
+            OffsetLeft = -half - 60, OffsetRight = half - 60, OffsetTop = -46, OffsetBottom = -10,
+            Alignment = FlowContainer.AlignmentMode.Center, GrowVertical = Control.GrowDirection.Begin,
         };
-        _actionBar.AddThemeConstantOverride("separation", 4);
+        _actionBar.AddThemeConstantOverride("h_separation", 4);
+        _actionBar.AddThemeConstantOverride("v_separation", 3);
         hud.AddChild(_actionBar);
 
         // (eylem, metin anahtarı, kapalıysa nedeni)
