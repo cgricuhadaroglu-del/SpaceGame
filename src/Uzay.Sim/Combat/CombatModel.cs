@@ -194,7 +194,8 @@ public static class CombatModel
                 // hıza göre sıyırma (görev 138): küçük ve hızlı gemi güdümsüz mermiden kaçabilir
                 if (p.Homing <= 0 && World.Gunnery.Evades(sim, ship, p)) { p.Ignore = ship.Id; break; }
                 part = World.Gunnery.AimedPart(sim, ship, p, part, pt); // hedefli ateş (görev 144)
-                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship);
+                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship) * World.Criticals.Roll(sim, p, ship);
+                if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { Faction: 0 }) World.Battle.OnHitType(sim, ship, p.Type, dmg);
                 ship.LastHitBy = p.OwnerId;
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
                 if (p.Ion) World.Gunnery.IonHit(ship, dmg);
@@ -247,6 +248,7 @@ public static class CombatModel
                 hullDamage = overflow * cs.OverflowToHull;
                 ship.OnPartDestroyed(partIndex);
                 sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, worldPoint, ship.Id, partIndex, type, weaponId));
+                World.Criticals.ReactorBlast(sim, ship, worldPoint, def); // reaktör ikincil patlaması (görev 204)
             }
         }
         else

@@ -66,6 +66,7 @@ public static class Scouting
             sys.Visited = true; sys.Known = true;
             foreach (var n in sim.Galaxy.Neighbors(sys.Id)) sim.Galaxy[n].Known = true;
             Codex.OnEnterSystem(sim, sys);
+            Exploration10.OnScout(sim, sys);
             Career.Add(sim, "scout_reports");
             sim.Mech.LastScoutReport = $"{(lost ? "lost" : "ok")}|{sys.Name}|{sys.Danger}|{sys.Stations.Count}|{(sys.NestAlive ? 1 : 0)}|{(sys.Ruin is not null || sys.Mega is not null || sys.InscribedGate is not null ? 1 : 0)}";
             if (lost)

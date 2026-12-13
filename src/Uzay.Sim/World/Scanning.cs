@@ -32,6 +32,7 @@ public static class Scanning
     {
         if (sim.PlayerShip is not { } p) return;
         if (Anomalies.Step(sim, dt)) { sim.ScanProgress = 0; return; } // anomali (görev 149)
+        if (Exploration10.StepRescue(sim, dt)) { sim.ScanProgress = 0; return; } // kayıp koloni gemisi (görev 216)
         if (Derelicts.Step(sim, dt)) { sim.ScanProgress = 0; return; } // dev gemi enkazı (görev 177)
         if (Surveys.Step(sim, dt)) { sim.ScanProgress = 0; return; } // gezegen yanında: gezegen taraması (görev 127)
         if (!p.Control.Scan || !CanScan(sim, p)) { sim.ScanProgress = 0; return; }

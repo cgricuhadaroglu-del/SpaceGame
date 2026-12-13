@@ -81,10 +81,13 @@ public static class Derelicts
     public const float Reach = 30f, ScanTime = 8f, ClaimShare = 0.25f, SalvageShare = 0.12f, StartHull = 0.35f;
     public static readonly string[] Designs = { "heavy_cruiser", "fleet_carrier", "battleship" };
 
-    public static void OnEnter(Simulation sim)
+    public static void OnEnter(Simulation sim) => Generate(sim, sim.CurrentSystem);
+
+    /// <summary>Sistemin enkazını (varsa) bir kez üret: oyuncu girince ya da keşif gemisi varınca (görev 218).</summary>
+    public static void Generate(Simulation sim, StarSystem sys)
     {
-        var sys = sim.CurrentSystem;
-        if (sys.Danger < 1 || sim.Mech.Derelicts.Any(d => d.System == sys.Id)) return;
+        if (sys.Danger < 1 || sim.Mech.Derelicts.Any(d => d.System == sys.Id) || sim.Mech.DerelictChecked.Contains(sys.Id)) return;
+        sim.Mech.DerelictChecked.Add(sys.Id);
         var rng = new Random(unchecked(sim.Galaxy.Seed * 197 + sys.Id * 613));
         if (rng.NextDouble() >= 0.08 + 0.05 * sys.Danger) return;
         var pool = Designs.Where(id => id != "battleship" || sys.Danger >= 3).ToList();

@@ -658,6 +658,7 @@ public sealed class Simulation
         World.Round7.Step(this, dt);
         World.Round8.Step(this, dt);
         World.Round9.Step(this, dt);
+        World.Round10.Step(this, dt);
         World.Career.Add(this, "play_time", dt);
         StepRespawn(dt);
         StepPirates(dt);

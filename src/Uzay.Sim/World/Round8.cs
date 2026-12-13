@@ -120,6 +120,7 @@ public static class Systems8
         {
             var owner = sim.FindShip(d.DroneOwner);
             if (owner is null || owner.Destroyed) { sim.Remove(d); continue; }
+            if (owner.Faction == 0 && sim.Mech.DronesRecalled && Vector2.Distance(d.Position, owner.Position) < owner.Design.Radius + 6) { sim.Remove(d); continue; }
             if (CombatModel.FindNearestHostile(owner, sim, DroneLeash * 1.5f) is null)
             {
                 d.DroneTimer += dt;
@@ -147,7 +148,7 @@ public static class Systems8
 
     private static void Hangar(Simulation sim, Ship s, int capacity, float dt)
     {
-        if (sim.DroneDesign is null) return;
+        if (sim.DroneDesign is null || (s.Faction == 0 && sim.Mech.DronesRecalled)) return;
         s.DroneTimer = MathF.Max(0, s.DroneTimer - dt);
         if (s.DroneTimer > 0) return;
         if (CombatModel.FindNearestHostile(s, sim, DroneLeash) is null) return;
@@ -171,10 +172,12 @@ public static class Systems8
         if ((owner.Control.TargetId ?? owner.CurrentTargetId) is int tid && sim.FindShip(tid) is { Destroyed: false } t && t.Faction != owner.Faction
             && Vector2.Distance(t.Position, owner.Position) < DroneLeash * 1.5f) foe = t;
         foe ??= CombatModel.FindNearestHostile(owner, sim, DroneLeash);
-        if (foe is not null) { FleetAi.Fight(d, foe); return; }
+        bool recalled = owner.Faction == 0 && sim.Mech.DronesRecalled; // kanat geri çağrıldı (görev 213): hangara dön
+        if (foe is not null && !recalled) { FleetAi.Fight(d, foe); return; }
         ref var c = ref d.Control;
         c.Fire = false; c.TargetId = null;
-        var spot = owner.Position + FlightModel.Rotate(new Vector2(-owner.Design.Radius - 4, (d.Id % 2 == 0 ? 1 : -1) * (owner.Design.Radius + 3)), owner.Angle);
+        if (recalled && Vector2.Distance(d.Position, owner.Position) < owner.Design.Radius + 6) { d.DroneTimer = DroneIdle + 1; }
+        var spot = recalled ? owner.Position : owner.Position + FlightModel.Rotate(new Vector2(-owner.Design.Radius - 4, (d.Id % 2 == 0 ? 1 : -1) * (owner.Design.Radius + 3)), owner.Angle);
         var to = spot - d.Position;
         c.TargetAngle = MathF.Atan2(to.Y, to.X);
         c.Thrust = to.Length() > 3 ? Math.Clamp(to.Length() / 15f, 0.2f, 1f) : 0;
@@ -335,6 +338,7 @@ public static class Anomalies
             case "ion_storm": sim.Credits += MathF.Round(300 * sim.Difficulty.Income); detail = MathF.Round(300 * sim.Difficulty.Income).ToString(); break;
             default:
                 sim.Mech.ResearchBonus += 4;
+                Exploration10.OnEcho(sim); // yankı zinciri (görev 215)
                 // yankı bazen kadim bir kapıyı uyandırır (görev 180)
                 if (new Random(unchecked(sim.Galaxy.Seed * 7 + a.System * 31 + sim.Day)).NextDouble() < 0.5
                     && AncientGates.Open(sim, unchecked(sim.Galaxy.Seed + a.System * 13 + sim.Day)) is var ag and >= 0)
@@ -527,10 +531,12 @@ public static class Round8
         Anomalies.Effects(sim, dt);
         if (sim.Mech.LastSystem != sim.CurrentSystem.Id)
         {
+            int prev = sim.Mech.LastSystem;
             sim.Mech.LastSystem = sim.CurrentSystem.Id;
             Discovery.OnEnter(sim);
             Anomalies.OnEnter(sim);
             Round9.OnEnter(sim);
+            Exploration10.OnEnter(sim, prev);
         }
         if (sim.Mech.OutpostDay != sim.Day)
         {

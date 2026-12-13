@@ -32,6 +32,15 @@ public sealed record Outpost(int System, int Planet, string Good, int Richness, 
 /// <summary>Dev gemi enkazı (görev 177).</summary>
 public sealed record Derelict(int System, float X, float Y, string Design, float Angle, bool Done);
 
+/// <summary>Grup ara noktası (görev 197).</summary>
+public sealed record Waypoint(int Ship, float X, float Y);
+
+/// <summary>Tersane siparişi (görev 200): Left saniye sonra hazır.</summary>
+public sealed record YardOrder(string Station, int System, string Design, float Left);
+
+/// <summary>Kayıp koloni gemisi (görev 216).</summary>
+public sealed record Castaway(int System, float X, float Y, bool Done);
+
 /// <summary>Korsan akın filosu (görev 132-133).</summary>
 public sealed record BandInfo(int Id, int Size, int LeaderId, bool Broken);
 
@@ -100,6 +109,24 @@ public sealed class MechState
     public List<string> AncientGates { get; set; } = new();
     /// <summary>Gösterilmiş ilk kez ipuçları.</summary>
     public List<string> Tips { get; set; } = new();
+    // ---- 10. tur (görev 197-226)
+    public List<Waypoint> Waypoints { get; set; } = new();
+    public bool DronesRecalled { get; set; }
+    public List<YardOrder> YardOrders { get; set; } = new();
+    public int EchoScans { get; set; }
+    public List<Castaway> Castaways { get; set; } = new();
+    public List<int> AncientCaches { get; set; } = new();
+    public int CartoRank { get; set; }
+    /// <summary>Enkaz zarı atılmış sistemler (keşif raporu ile oyuncu girişi aynı sonucu versin).</summary>
+    public List<int> DerelictChecked { get; set; } = new();
+    [JsonIgnore] public int Crits { get; set; }
+    [JsonIgnore] public float RescueProgress { get; set; }
+    [JsonIgnore] public float Tick10 { get; set; }
+    [JsonIgnore] public HashSet<int> Critical { get; } = new();
+    [JsonIgnore] public string? LastYard { get; set; }
+    [JsonIgnore] public string? LastTreasure { get; set; }
+    [JsonIgnore] public string? LastCarto { get; set; }
+    [JsonIgnore] public string? LastCritical { get; set; }
     [JsonIgnore] public int FrontBand { get; set; }
     [JsonIgnore] public float SupplyTimer { get; set; }
     [JsonIgnore] public bool Brownout { get; set; }

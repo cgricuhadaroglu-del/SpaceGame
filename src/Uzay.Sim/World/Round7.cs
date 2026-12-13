@@ -293,6 +293,7 @@ public static class Groups
             float spacing = 4f + s.Design.Radius * 2f;
             var off = new Vector2((i % 3 - 1) * spacing, (i / 3) * spacing);
             s.Order = FleetOrder.Move; s.MoveTarget = at + off; s.OrderTarget = 0; s.HoldAtStation = false;
+            Waypoints.Clear(sim, s);
             s.FleetState = FleetState.Working;
             i++;
         }
