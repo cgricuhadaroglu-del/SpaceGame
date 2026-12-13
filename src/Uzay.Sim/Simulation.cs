@@ -136,6 +136,8 @@ public sealed class Simulation
     public World.SpyReport? LastSpy { get; set; }
     /// <summary>Bu kariyerin kimliği (miras dosyasında anahtar) ve başta uygulanan miras.</summary>
     public string CareerId { get; set; } = "";
+    /// <summary>Son teslimatın hızlı teslim primi (arayüz okuyup sıfırlar).</summary>
+    public float LastRushBonus { get; set; }
     public World.LegacyBonus? Legacy { get; set; }
     public int NestsDestroyed { get; internal set; }
     /// <summary>Taraf kimliği → itibar (-100..100).</summary>

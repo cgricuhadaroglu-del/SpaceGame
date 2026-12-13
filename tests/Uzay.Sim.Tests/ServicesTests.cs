@@ -98,10 +98,13 @@ public class ServicesTests
         sim.DebugEnterSystem(c.ToSystem, sim.Galaxy[c.ToSystem].Stations.First(s => s.Id == c.ToStation).Position);
         var dest = sim.FindStation(c.ToStation)!;
         float stock = dest.Entry(c.Good)!.Stock;
-        Assert.True(Contracts.CanDeliver(sim, p, c));
+        var active = sim.Contracts[0]; // kabulde hızlı teslim günü damgalanır (görev 66)
+        Assert.True(Contracts.CanDeliver(sim, p, active));
         float before = sim.Credits;
-        Assert.Equal(ContractResult.Ok, Contracts.Deliver(sim, p, c));
-        Assert.Equal(before + c.Deposit + c.Reward, sim.Credits, 1);
+        float rush = Calendar.RushBonus(sim, active);
+        Assert.True(rush > 0);
+        Assert.Equal(ContractResult.Ok, Contracts.Deliver(sim, p, active));
+        Assert.Equal(before + c.Deposit + c.Reward + rush, sim.Credits, 1);
         Assert.Equal(stock + c.Amount, dest.Entry(c.Good)!.Stock, 2);
         Assert.Empty(sim.Contracts);
         Assert.Equal(1, sim.ContractsCompleted);

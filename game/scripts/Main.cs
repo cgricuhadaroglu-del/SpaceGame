@@ -731,6 +731,11 @@ public partial class Main : Node2D
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
         }
+        if (_sim.LastRushBonus > 0)
+        {
+            Toast(string.Format(Tr("TOAST_RUSH_BONUS"), _sim.LastRushBonus));
+            _sim.LastRushBonus = 0;
+        }
         if (_sim.LastSpy is { } spy)
         {
             string fac = Tr(_sim.Galaxy.Faction(spy.Target).NameKey);
@@ -1257,6 +1262,7 @@ public partial class Main : Node2D
         _bar.Set("power", $"{s.PowerOutput:0.#}/{s.PowerDraw:0.#}", s.PowerDraw > s.PowerOutput ? warn : null);
         int danger = _sim.CurrentSystem.Danger;
         _bar.Set("danger", Tr("MAP_DANGER_" + danger), danger >= 2 ? warn : danger == 1 ? new Color(1f, 0.85f, 0.5f) : null);
+        _bar.Set("date", string.Format(Tr("CAL_SHORT"), Calendar.DayOfYear(_sim.Day), Calendar.Year(_sim.Day))); // takvim (görev 66)
         int lost = player.PartHp.Count(hp => hp <= 0);
         var target = player.CurrentTargetId is int tid ? _sim.FindShip(tid) : null;
         Crew.Assign(_sim); // duraklatılmışken de güncel kadro

@@ -848,3 +848,8 @@ TOAST_SPY_NOTHING,Your agent in {0} found nothing worth breaking.,{0} içindeki 
 TOAST_SPY_SABOTAGE,Sabotage done: {1} stock at {0} has collapsed. The price there will be high for a while.,Sabotaj tamam: {0} istasyonunda {1} stoğu çöktü. Orada fiyat bir süre yüksek olacak.
 NEW_LEGACY,"Use legacy: {0} earlier careers, best rank {1}. Start with +{2:0} ¢ and +{3:0} reputation with every power.","Mirası kullan: önceki {0} kariyer, en iyi unvan {1}. +{2:0} ¢ ve her güçle +{3:0} itibarla başla."
 CAREER_LEGACY,Heir of a {0} (legacy of {1} earlier careers). Your saved ship designs carry over too.,{0} unvanlı bir kaptanın varisi ({1} önceki kariyerin mirası). Kayıtlı gemi tasarımların da seninle.
+CAL_SHORT,"Day {0}, year {1}","{1}. yıl, {0}. gün"
+TOAST_RUSH_BONUS,Fast delivery bonus: +{0:0} ¢,Hızlı teslim primi: +{0:0} ¢
+CONTRACT_RUSH_OFFER,| fast delivery within {0} days: +{1:0}%,| {0} gün içinde teslimde +%{1:0}
+CONTRACT_RUSH_ACTIVE,| fast delivery until day {0}: +{1:0} ¢,| {0}. güne kadar teslimde +{1:0} ¢
+CONTRACT_RUSH_LATE,| fast delivery bonus missed (still pays),| hızlı teslim primi kaçtı (ödeme sürer)

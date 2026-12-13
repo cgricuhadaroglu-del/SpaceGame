@@ -65,3 +65,30 @@ public class LegacyTests
         Assert.Equal(small, sim2.Legacy);
     }
 }
+
+public class CalendarTests
+{
+    [Fact]
+    public void YearAndDay()
+    {
+        Assert.Equal(Calendar.StartYear, Calendar.Year(0));
+        Assert.Equal(1, Calendar.DayOfYear(0));
+        Assert.Equal(Calendar.StartYear + 1, Calendar.Year(Calendar.YearLength));
+        Assert.Equal(37, Calendar.DayOfYear(36));
+    }
+
+    [Fact]
+    public void RushBonus_OnlyUntilBonusDay_NoStrictDeadline()
+    {
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        var c = new Contract { Id = "c", FromStation = "a", ToStation = "b", Good = "food", Amount = 5, Reward = 400, Jumps = 2 };
+        var s = Calendar.Stamp(sim, c);
+        Assert.Equal(3, s.BonusDay);
+        Assert.Equal(100, Calendar.RushBonus(sim, s));
+        sim.Day = 3;
+        Assert.Equal(100, Calendar.RushBonus(sim, s));
+        sim.Day = 4;
+        Assert.Equal(0, Calendar.RushBonus(sim, s));
+        Assert.Equal(0, Calendar.RushBonus(sim, c)); // damgasız
+    }
+}

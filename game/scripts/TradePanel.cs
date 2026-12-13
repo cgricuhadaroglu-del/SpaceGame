@@ -221,7 +221,10 @@ public partial class TradePanel : CanvasLayer
     private string ContractLine(Contract c) => c.IsBounty
         ? string.Format(Tr("CONTRACT_BOUNTY_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
         : string.Format(Tr("CONTRACT_LINE"),
-        c.Amount, Tr("GOOD_" + c.Good.ToUpperInvariant()), StationLabel(c.ToSystem, c.ToStation), c.Jumps, c.Deposit, c.Reward);
+        c.Amount, Tr("GOOD_" + c.Good.ToUpperInvariant()), StationLabel(c.ToSystem, c.ToStation), c.Jumps, c.Deposit, c.Reward)
+        + (c.BonusDay < 0 ? "  " + string.Format(Tr("CONTRACT_RUSH_OFFER"), Calendar.RushDays(c), Calendar.RushShare * 100)
+           : Calendar.InRush(_sim, c) ? "  " + string.Format(Tr("CONTRACT_RUSH_ACTIVE"), Calendar.DayOfYear(c.BonusDay), Calendar.RushBonus(_sim, c))
+           : "  " + Tr("CONTRACT_RUSH_LATE"));
 
     private void RefreshContracts(Ship ship)
     {

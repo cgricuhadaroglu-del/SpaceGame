@@ -25,6 +25,8 @@ public sealed record Contract
     /// <summary>Korsan avı: hedef sistemde gereken korsan sayısı ve şu ana kadarki.</summary>
     public int Kills { get; init; }
     public int Progress { get; init; }
+    /// <summary>Hızlı teslim primi bu güne kadar (Calendar); -1 yok.</summary>
+    public int BonusDay { get; init; } = -1;
 
     public bool IsBounty => Kind == Contracts.Bounty;
     public bool BountyDone => IsBounty && Progress >= Kills;
@@ -157,7 +159,7 @@ public static class Contracts
         sim.Credits -= c.Deposit;
         if (st.Entry(c.Good) is { } m) m.Stock = MathF.Max(0, m.Stock - c.Amount);
         ship.AddCargo(c.Good, c.Amount);
-        sim.Contracts.Add(c);
+        sim.Contracts.Add(Calendar.Stamp(sim, c));
         return ContractResult.Ok;
     }
 
@@ -184,7 +186,9 @@ public static class Contracts
         if (ship.CargoOf(c.Good) < c.Amount - 0.001f) return ContractResult.NotEnoughCargo;
         ship.AddCargo(c.Good, -c.Amount);
         if (st.Entry(c.Good) is { } m) m.Stock += c.Amount;
-        sim.Credits += c.Deposit + c.Reward;
+        float rush = Calendar.RushBonus(sim, c);
+        sim.Credits += c.Deposit + c.Reward + rush;
+        sim.LastRushBonus = rush;
         sim.Contracts.Remove(c);
         sim.ContractsCompleted++;
         if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Help(sim, r, 3 + c.Jumps);
