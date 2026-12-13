@@ -19,6 +19,12 @@ public static class Settings
     public static float VolMaster = 0.8f, VolMusic = 0.6f, VolSfx = 0.8f, VolUi = 0.7f;
     // erişilebilirlik (karar 305, 395, 428)
     public static bool ScreenShake = true;
+    /// <summary>Görsel efekt kalitesi (karar 398): 0 düşük, 1 orta, 2 yüksek. Parçacık sıklığı ve üst sınırı buna bağlı.</summary>
+    public static int VfxQuality = 2;
+    public static readonly float[] VfxScales = { 0.35f, 0.65f, 1f };
+    public static readonly int[] VfxCaps = { 400, 900, 1600 };
+    public static float VfxScale => VfxScales[Mathf.Clamp(VfxQuality, 0, 2)];
+    public static int VfxCap => VfxCaps[Mathf.Clamp(VfxQuality, 0, 2)];
     /// <summary>0 = normal, 1 = renk körü dostu işaretler, 2 = yüksek kontrast.</summary>
     public static int AccessMode;
     /// <summary>Bağlamsal ipuçları (karar 392) ve görülenler.</summary>
@@ -39,6 +45,7 @@ public static class Settings
             {
                 Fullscreen = (bool)cfg.GetValue("display", "fullscreen", false);
                 UiScaleIndex = Mathf.Clamp((int)cfg.GetValue("display", "ui_scale", 0), 0, UiScales.Length - 1);
+                VfxQuality = Mathf.Clamp((int)cfg.GetValue("display", "vfx", 2), 0, 2);
                 Locale = (string)cfg.GetValue("game", "locale", "");
                 VolMaster = (float)cfg.GetValue("audio", "master", VolMaster);
                 VolMusic = (float)cfg.GetValue("audio", "music", VolMusic);
@@ -72,6 +79,7 @@ public static class Settings
         var cfg = new ConfigFile();
         cfg.SetValue("display", "fullscreen", Fullscreen);
         cfg.SetValue("display", "ui_scale", UiScaleIndex);
+        cfg.SetValue("display", "vfx", VfxQuality);
         cfg.SetValue("game", "locale", Locale);
         cfg.SetValue("audio", "master", VolMaster);
         cfg.SetValue("audio", "music", VolMusic);

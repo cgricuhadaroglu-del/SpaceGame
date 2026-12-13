@@ -93,6 +93,13 @@ public partial class PauseMenu : CanvasLayer
         scale.ItemSelected += i => { Settings.UiScaleIndex = (int)i; Changed(); };
         _settings.AddChild(scale);
 
+        _settings.AddChild(new Label { Text = Tr("SET_VFX") });
+        var vfx = new OptionButton();
+        for (int i = 0; i < 3; i++) vfx.AddItem(Tr("SET_VFX_" + i));
+        vfx.Select(Settings.VfxQuality);
+        vfx.ItemSelected += i => { Settings.VfxQuality = (int)i; Changed(); };
+        _settings.AddChild(vfx);
+
         _settings.AddChild(new Label { Text = Tr("SET_LANGUAGE") });
         var lang = new OptionButton();
         lang.AddItem("Türkçe");

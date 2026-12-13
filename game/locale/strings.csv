@@ -770,3 +770,7 @@ PRICES_MARGIN,Margin,Kâr payı
 PRICES_SEEN,Seen,Görülme
 PRICES_AGE,{0:0} min ago,{0:0} dk önce
 PRICES_EMPTY,No prices yet. Prices are noted at every station you dock at.,Henüz fiyat yok. Kenetlendiğin her istasyonun fiyatları buraya yazılır.
+SET_VFX,Visual effects quality,Görsel efekt kalitesi
+SET_VFX_0,Low (fewer particles),Düşük (az parçacık)
+SET_VFX_1,Medium,Orta
+SET_VFX_2,High,Yüksek

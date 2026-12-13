@@ -10,7 +10,7 @@ namespace Uzay.Game;
 /// Gemi parçacıkları: motor izi (karar 454: sönen parçacık izi) ve hasara göre duman/kıvılcım (karar 455).
 /// İz dünyada kalır (gemi ilerledikçe arkasında sönen çizgi), gemiyle birlikte dönmez. Duman normal karışımla,
 /// iz ve kıvılcım toplamalı (additive) ışıkla çizilir. Gövde %65'in altına inince duman, %35'in altında kıvılcım başlar;
-/// kopmuş her parça kendi yerinden tüter. Toplam parçacık sınırı: Max (VFX kalitesi ayarı gelince ölçeklenecek).
+/// kopmuş her parça kendi yerinden tüter. Sıklık ve üst sınır VFX kalitesi ayarına bağlı (Settings.VfxScale / VfxCap; karar 398).
 /// </summary>
 public partial class ShipFx : Node2D
 {
@@ -65,7 +65,7 @@ public partial class ShipFx : Node2D
             // --- motor izi
             if (thrust > 0.05f)
             {
-                float a = _acc.GetValueOrDefault(s.Id * 3) + dt * 40f * thrust;
+                float a = _acc.GetValueOrDefault(s.Id * 3) + dt * 40f * thrust * Settings.VfxScale;
                 while (a >= 1f)
                 {
                     a -= 1f;
@@ -87,7 +87,7 @@ public partial class ShipFx : Node2D
             for (int i = 0; i < d.Parts.Count; i++) if (!s.IsPartAlive(i)) lost++;
             float smokeRate = (hull < 0.65f ? (0.65f - hull) * 14f : 0f) + lost * 1.5f;
             float sparkRate = (hull < 0.35f ? 2.5f : 0f) + lost * 0.6f;
-            float sa = _acc.GetValueOrDefault(s.Id * 3 + 1) + dt * smokeRate;
+            float sa = _acc.GetValueOrDefault(s.Id * 3 + 1) + dt * smokeRate * Settings.VfxScale;
             while (sa >= 1f)
             {
                 sa -= 1f;
@@ -95,7 +95,7 @@ public partial class ShipFx : Node2D
                 Spawn(new P { Kind = Kind.Smoke, Pos = pos + at.Rotated(ang), Vel = vel * 0.4f + new Vector2(_rng.RandfRange(-12, 12), _rng.RandfRange(-12, 12)), Life = 1.8f, Size = U * 0.55f, Color = new Color(0.55f, 0.52f, 0.5f) });
             }
             _acc[s.Id * 3 + 1] = sa;
-            float ka = _acc.GetValueOrDefault(s.Id * 3 + 2) + dt * sparkRate;
+            float ka = _acc.GetValueOrDefault(s.Id * 3 + 2) + dt * sparkRate * Settings.VfxScale;
             while (ka >= 1f)
             {
                 ka -= 1f;
@@ -134,7 +134,7 @@ public partial class ShipFx : Node2D
 
     private void Spawn(P p)
     {
-        if (_ps.Count >= Max) _ps.RemoveAt(0);
+        while (_ps.Count >= Settings.VfxCap) _ps.RemoveAt(0);
         _ps.Add(p);
     }
 

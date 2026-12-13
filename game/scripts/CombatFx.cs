@@ -85,6 +85,7 @@ public partial class CombatFx : Node2D
 
     private Vector2[] Scatter(int n, float speed)
     {
+        n = Mathf.Max(2, Mathf.RoundToInt(n * Settings.VfxScale)); // VFX kalitesi (karar 398)
         var v = new Vector2[n];
         for (int i = 0; i < n; i++) v[i] = Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(speed * 0.3f, speed);
         return v;
