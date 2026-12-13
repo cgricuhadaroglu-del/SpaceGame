@@ -298,6 +298,15 @@ public partial class Main : Node2D
             if (sg is not null) { sgp.Teleport(new NVec(sg.X - 60, sg.Y + 20), 0); sgp.Velocity = NVec.Zero; }
             Uzay.Sim.World.Signals.Ping(_sim);
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--unique-demo")) is { } udArg) // bulutta görsel kontrol: benzersiz olay
+        {
+            Uzay.Sim.World.Uniques.Ensure(_sim);
+            string uid = udArg.Contains('=') ? udArg[(udArg.IndexOf('=') + 1)..] : "silent_leviathan";
+            var un = _sim.Mech.Uniques.First(x => x.Id == uid);
+            var site = new System.Numerics.Vector2(un.X, un.Y);
+            _sim.DebugEnterSystem(un.System, site + new System.Numerics.Vector2(-25, 12)); _holdStill = true;
+            ResetViews();
+        }
         if (OS.GetCmdlineUserArgs().Contains("--research-demo")) // bulutta görsel kontrol: teknoloji ağacı
         {
             _sim.Mech.ResearchExtra = 140;
@@ -908,6 +917,7 @@ public partial class Main : Node2D
         Round9Toasts();
         Round10Toasts();
         Round11Toasts();
+        Round12Toasts();
         if (_sim.LastStory is { } story) // ana hedef (görev 77-79)
         {
             switch (story.Kind)
@@ -1474,7 +1484,7 @@ public partial class Main : Node2D
             $"{Tr("HUD_SHIELD")}: {player.Shield:0}/{player.ShieldMax:0}   {Tr("HUD_HULL")}: {player.HullHp:0}/{player.HullMax:0}\n" +
             (lost > 0 ? $"{Tr("HUD_PARTS_LOST")}: {lost}\n" : "") +
             (player.AmmoMax > 0 ? $"{Tr("HUD_AMMO")}: {player.Ammo}/{player.AmmoMax}{(player.Ammo == 0 ? "  " + Tr("HUD_AMMO_EMPTY") : "")}\n" : "") +
-            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) +
+            Round6Hud(player) + Round7Hud(player) + Round8Hud(player) + Round9Hud(player) + Round10Hud(player) + Round11Hud(player) + Round12Hud(player) +
             $"{Tr("HUD_CREW")}: {Math.Max(0, player.Crew)}/{Crew.Needed(player)}  {Tr("HUD_MORALE")}: {_sim.Morale:0}{(_sim.WagesOwed > 0 ? "  " + Tr("HUD_WAGES_OWED") : "")}\n" +
             (Reputation.RepublicOf(_sim, _sim.CurrentSystem) is { } hr && Law.WantedOf(_sim, hr) > 0 ? $"{Tr("HUD_WANTED")}: {Law.WantedOf(_sim, hr):0}{(Law.Refused(_sim) ? "  " + Tr("HUD_REFUSED") : "")}\n" : "") +
             (Law.ContrabandAmount(_sim, player) > 0 && Reputation.RepublicOf(_sim, _sim.CurrentSystem) is not null ? Tr("HUD_CONTRABAND_RISK") + "\n" : "") +

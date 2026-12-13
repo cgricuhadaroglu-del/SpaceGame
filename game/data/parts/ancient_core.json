@@ -1,0 +1,13 @@
+{
+  "id": "ancient_core",
+  "category": "reactor",
+  "tier": 5,
+  "unique": true,
+  "sprite": "reactor_small",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 70,
+  "powerOutput": 55,
+  "price": 9000
+}

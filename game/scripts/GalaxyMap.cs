@@ -241,6 +241,7 @@ public partial class GalaxyMap : CanvasLayer
                 _sim.Mech.Derelicts.Count(d => d.System == s.Id && !d.Done) is > 0 and var dn ? string.Format(Tr("MAP_DERELICT_LINE"), dn) : "",
                 _sim.Mech.Castaways.Any(c => c.System == s.Id && !c.Done) ? Tr("MAP_CASTAWAY_LINE") : "",
                 _sim.Mech.AncientCaches.Contains(s.Id) ? Tr("MAP_CACHE_TAKEN") : "",
+                string.Join("\n", _sim.Mech.Uniques.Where(u => u.Known && u.System == s.Id).Select(u => string.Format(Tr(u.Done ? "MAP_UNIQUE_DONE" : "MAP_UNIQUE"), Tr("UNIQUE_" + u.Id.ToUpperInvariant())))),
                 s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) ? Tr("MAP_ANCIENT_LINK") : "",
                 "",
                 Tr("MAP_STATIONS") + ":",
@@ -431,6 +432,14 @@ public partial class GalaxyMap : CanvasLayer
                 if (s.HasNest && ShipArt.Icon("ui_danger") is { } nestIcon)
                     _canvas.DrawTextureRect(nestIcon, new Rect2(p + new Vector2(10, -30), new Vector2(20, 20)), false,
                         s.NestDestroyed ? new Color(1, 1, 1, 0.3f) : Colors.White);
+                if (_sim.Mech.Uniques.Any(u => u.Known && !u.Done && u.System == s.Id))
+                {
+                    // benzersiz olay (kullanıcı 13.12): pembe dönen yıldız
+                    float ut = (float)Time.GetTicksMsec() / 1000f;
+                    var pts = new Vector2[10];
+                    for (int q = 0; q < 10; q++) pts[q] = p + new Vector2(-24, -24) + Vector2.FromAngle(ut + q * Mathf.Pi / 5) * (q % 2 == 0 ? 9f : 4f);
+                    _canvas.DrawColoredPolygon(pts, new Color(1f, 0.45f, 0.85f));
+                }
                 if (s.Visited)
                 {
                     // keşif yıldızları (görev 238): gezildi, gezegenler tarandı, bekleyen keşif kalmadı

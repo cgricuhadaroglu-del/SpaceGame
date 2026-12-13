@@ -110,7 +110,34 @@ public partial class WorldDecor : Node2D
         DrawDerelicts();
         DrawCastaways();
         DrawMerchant();
+        DrawUniques();
         DrawTierLabels();
+    }
+
+    /// <summary>Benzersiz olay yeri: dönen çift halka, pembe-beyaz sekiz köşeli yıldız, ad ve adım ipucu.</summary>
+    private void DrawUniques()
+    {
+        float t = Time.GetTicksMsec() / 1000f;
+        foreach (var u in Uzay.Sim.World.Uniques.Here(_sim!))
+        {
+            var p = Units.ToPixels(new System.Numerics.Vector2(u.X, u.Y));
+            var c = new Color(1f, 0.45f, 0.85f);
+            float r = Uzay.Sim.World.Uniques.Reach * U;
+            DrawCircle(p, r, new Color(c, 0.05f));
+            for (int k = 0; k < 2; k++)
+            {
+                float rot = t * (k == 0 ? 0.4f : -0.25f);
+                float rr = r * (k == 0 ? 0.55f : 0.85f);
+                for (int q = 0; q < 6; q++) DrawArc(p, rr, rot + q * Mathf.Tau / 6, rot + q * Mathf.Tau / 6 + 0.6f, 8, new Color(c, 0.7f - 0.25f * k), 2.5f, true);
+            }
+            var pts = new Vector2[16];
+            float pulse = 1f + 0.12f * Mathf.Sin(t * 3f);
+            for (int q = 0; q < 16; q++) pts[q] = p + Vector2.FromAngle(t * 0.2f + q * Mathf.Pi / 8) * (q % 2 == 0 ? 44f : 16f) * pulse;
+            DrawColoredPolygon(pts, new Color(1f, 0.8f, 0.95f, 0.9f));
+            DrawCircle(p, 9f, Colors.White);
+            string name = TranslationServer.Translate("UNIQUE_" + u.Id.ToUpperInvariant());
+            DrawString(_font, p + new Vector2(-250, -r - 16), name, HorizontalAlignment.Center, 500, 30, c);
+        }
     }
 
     /// <summary>Gezgin tüccar (görev 239): yavaş dönen kargo gemisi, altın halka ve ad.</summary>

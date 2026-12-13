@@ -178,6 +178,11 @@ public sealed class MechState
     public float ResearchExtra { get; set; }
     /// <summary>Kum havuzu / test savaşı: her şey açık.</summary>
     public bool ResearchAll { get; set; }
+    public List<UniqueState> Uniques { get; set; } = new();
+    public List<string> Titles { get; set; } = new();
+    [JsonIgnore] public List<int> UniqueGuards { get; set; } = new();
+    [JsonIgnore] public float UniqueProgress { get; set; }
+    [JsonIgnore] public string? LastUnique { get; set; }
     [JsonIgnore] public bool AutoRetreatDone { get; set; }
     [JsonIgnore] public float Tick11 { get; set; }
     [JsonIgnore] public string? LastProbe { get; set; }

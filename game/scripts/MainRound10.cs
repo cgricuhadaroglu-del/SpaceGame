@@ -326,6 +326,7 @@ public partial class Main
                 DrawCircle(mp, s.Id == p.Id ? 3f : 1.5f + 0.5f * s.Design.Hull.SizeClass, c);
             }
             foreach (var d in Derelicts.Here(sim).Where(d => !d.Done)) DrawCircle(M(new NVec(d.X, d.Y)), 2f, new Color(0.7f, 0.75f, 0.9f));
+            foreach (var un in Uniques.Here(sim)) DrawCircle(M(new NVec(un.X, un.Y)), 3f, new Color(1f, 0.45f, 0.85f));
             if (sim.Mech.Merchant is { } mc && mc.System == sys.Id && mc.Sold < 2) DrawCircle(M(new NVec(mc.X, mc.Y)), 2.5f, new Color(1f, 0.82f, 0.35f));
             // kamera görüş alanı
             var inv = xf.AffineInverse();

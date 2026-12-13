@@ -1,0 +1,15 @@
+{
+  "id": "eater_shield",
+  "category": "shield",
+  "tier": 5,
+  "unique": true,
+  "sprite": "shield_generator",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 40,
+  "powerDraw": 6,
+  "shieldCapacity": 220,
+  "shieldRegen": 26,
+  "price": 7000
+}

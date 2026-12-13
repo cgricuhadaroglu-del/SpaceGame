@@ -145,6 +145,12 @@ public partial class CodexScreen : CanvasLayer
         _cards.Add(Site("radiation", () => null));
         _cards.Add(Site("storm", () => null));
         _cards.Add(Site("anomaly", () => ShipArt.Part("scanner")?.Lit.DiffuseTexture));
+        // benzersiz olaylar (kullanıcı 13.12): bulununca açılır
+        foreach (var u in Uniques.Defs)
+            _cards.Add(new Card("unique:" + u.Id, "unique", Tr("UNIQUE_" + u.Id.ToUpperInvariant()), Tr("UNIQUE_" + u.Id.ToUpperInvariant() + "_TEXT")
+                + (u.Part is { } up ? "\n\n" + string.Format(Tr("UNIQUE_REWARD_PART"), Tr("PART_" + up.ToUpperInvariant())) : "")
+                + (u.Title is { } ut ? "\n" + string.Format(Tr("UNIQUE_REWARD_TITLE"), Tr("TITLE_" + ut.ToUpperInvariant())) : ""),
+                () => u.Part is { } pp && _catalog.Parts.TryGetValue(pp, out var pd) ? ShipArt.Part(pd.Art)?.Lit.DiffuseTexture : null, new Color(1f, 0.45f, 0.85f)));
         _cards.Add(Site("ancient_gate", () => ShipArt.World("gates", "gate_ring")?.Lit.DiffuseTexture));
         foreach (var s in g.StarTypes)
             _cards.Add(new Card("star:" + s.Id, "star", Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}"), Tr($"CODEX_STAR_{s.Id.ToUpperInvariant()}_TEXT"),

@@ -124,6 +124,14 @@ public partial class CaptainPanel : CanvasLayer
             _box.AddChild(row);
         }
         else _box.AddChild(Text(Tr("CHARTS_DOCK")));
+        // unvanlar (benzersiz olaylardan)
+        if (sim.Mech.Titles.Count > 0)
+        {
+            _box.AddChild(Head(Tr("TITLES_HEADER")));
+            _box.AddChild(Text(string.Join("  ·  ", sim.Mech.Titles.Select(t => Tr("TITLE_" + t.ToUpperInvariant())))));
+        }
+        int uk = sim.Mech.Uniques.Count(u => u.Known), ud = sim.Mech.Uniques.Count(u => u.Done);
+        _box.AddChild(Text(string.Format(Tr("UNIQUES_LINE"), ud, uk, Uniques.Defs.Length)));
         // keşif günlüğü (görev 237): en yeni 14 kayıt
         _box.AddChild(Head(string.Format(Tr("JOURNAL_HEADER"), sim.Mech.Journal.Count)));
         if (sim.Mech.Journal.Count == 0) _box.AddChild(Text(Tr("JOURNAL_EMPTY")));
@@ -147,6 +155,7 @@ public partial class CaptainPanel : CanvasLayer
             "treasure" => string.Format(Tr("JOURNAL_TREASURE_" + P(0).ToUpperInvariant()), P(1), PartName(P(2))),
             "carto" => string.Format(Tr("JOURNAL_CARTO"), Tr("CARTO_RANK_" + P(0)), P(1)),
             "front" => string.Format(Tr("JOURNAL_FRONT"), P(1)),
+            "unique_found" or "unique_done" => string.Format(Tr("JOURNAL_" + kind.ToUpperInvariant()), Tr("UNIQUE_" + P(0).ToUpperInvariant())),
             _ => string.Format(Tr("JOURNAL_" + kind.ToUpperInvariant()), P(0)),
         };
         return string.Format(Tr("JOURNAL_LINE"), day, text);

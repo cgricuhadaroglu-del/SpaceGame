@@ -281,7 +281,7 @@ public static class Wormholes
 /// <summary>11. tur adımları.</summary>
 public static class Round11
 {
-    public static void OnEnter(Simulation sim) => Merchants.OnEnter(sim);
+    public static void OnEnter(Simulation sim) { Merchants.OnEnter(sim); Uniques.OnEnter(sim); }
 
     public static void Step(Simulation sim, float dt)
     {
@@ -293,6 +293,7 @@ public static class Round11
             Career.Add(sim, "wormholes");
         }
         Combat11.AutoRetreat(sim);
+        Uniques.Step(sim, dt);
         sim.Mech.Tick11 += dt;
         if (sim.Mech.Tick11 >= 1f)
         {

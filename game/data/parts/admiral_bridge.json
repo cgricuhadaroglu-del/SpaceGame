@@ -1,0 +1,14 @@
+{
+  "id": "admiral_bridge",
+  "category": "bridge",
+  "tier": 4,
+  "unique": true,
+  "sprite": "bridge",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 90,
+  "powerDraw": 1,
+  "torque": 400,
+  "price": 5000
+}

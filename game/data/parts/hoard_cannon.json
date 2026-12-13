@@ -1,0 +1,23 @@
+{
+  "id": "hoard_cannon",
+  "category": "turret",
+  "tier": 4,
+  "unique": true,
+  "sprite": "turret",
+  "width": 2,
+  "height": 2,
+  "mass": 3.5,
+  "hp": 60,
+  "powerDraw": 3,
+  "tags": [
+    "kinetic"
+  ],
+  "damage": 22,
+  "fireRate": 2.2,
+  "projectileSpeed": 55,
+  "range": 50,
+  "damageType": "kinetic",
+  "magazine": 160,
+  "turnRate": 3.2,
+  "price": 6000
+}

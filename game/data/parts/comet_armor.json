@@ -1,0 +1,13 @@
+{
+  "id": "comet_armor",
+  "category": "armor",
+  "tier": 4,
+  "unique": true,
+  "sprite": "armor_plate",
+  "width": 1,
+  "height": 1,
+  "mass": 1.2,
+  "hp": 130,
+  "explosiveResist": 0.7,
+  "price": 2500
+}

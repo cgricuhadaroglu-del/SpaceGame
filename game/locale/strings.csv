@@ -1714,3 +1714,65 @@ TIER_LOCKED_MARK,(locked),(kilitli)
 TIER_NEEDS_TECH,Needs technology: {0} (era {1}),Gereken teknoloji: {0} ({1}. çağ)
 YARD_LOCKED,locked: {0},kilitli: {0}
 PART_UNIQUE,"Unique: one of a kind, cannot be bought.","Benzersiz: tek örnek, satın alınamaz."
+UNIQUE_SILENT_LEVIATHAN,The Silent Leviathan,Sessiz Leviathan
+UNIQUE_SILENT_LEVIATHAN_TEXT,"A dead alien ship as long as a station, drifting with its lights still on. Something in the Ash guards its heart.","Bir istasyon boyunda ölü bir yabancı gemi, ışıkları hâlâ yanarak sürükleniyor. Kalbini Kül'den bir şey koruyor."
+UNIQUE_CLOCK_STATION,The Clock Station,Saat Kulesi İstasyonu
+UNIQUE_CLOCK_STATION_TEXT,An abandoned station where every clock shows the same second. Its crystal regulators are empty.,Bütün saatlerin aynı saniyeyi gösterdiği terk edilmiş bir istasyon. Kristal düzenleyicileri boş.
+UNIQUE_LOST_ADMIRAL,The Lost Admiral,Kayıp Amiral
+UNIQUE_LOST_ADMIRAL_TEXT,A decades-old distress call from a famous admiral. The trail leads to pirates who never let her go.,"Ünlü bir amiralden onlarca yıllık bir yardım çağrısı. İz, onu hiç bırakmayan korsanlara gider."
+UNIQUE_CRYSTAL_COMET,The Crystal Comet,Kristal Kuyruklu Yıldız
+UNIQUE_CRYSTAL_COMET_TEXT,A comet made of glass-like ice. Its core rings when scanned.,Cam gibi buzdan bir kuyruklu yıldız. Tarandığında çekirdeği çınlar.
+UNIQUE_STAR_EATER,The Star Eater,Yıldız Yiyen
+UNIQUE_STAR_EATER_TEXT,A dark knot near the star swallows its light. Ash ships gather around it like moths.,Yıldızın yanındaki karanlık bir düğüm ışığını yutuyor. Kül gemileri pervane gibi etrafında toplanıyor.
+UNIQUE_WHISPER_RELIC,The Whispering Relic,Fısıldayan Kalıntı
+UNIQUE_WHISPER_RELIC_TEXT,"Three pieces of one old machine, each whispering where the next one is.",Eski bir makinenin üç parçası; her biri bir sonrakinin yerini fısıldıyor.
+UNIQUE_PIRATE_HOARD,The Red Hoard,Kızıl Hazine
+UNIQUE_PIRATE_HOARD_TEXT,A pirate gang guards a map to the hoard of a dead pirate king.,"Bir korsan çetesi, ölmüş bir korsan kralın hazinesine giden haritayı koruyor."
+UNIQUE_VOID_WHALE,The Void Whale,Boşluk Balinası
+UNIQUE_VOID_WHALE_TEXT,"A living creature larger than any ship, singing in radio waves. Do not shoot it; listen.","Her gemiden büyük, radyo dalgalarıyla şarkı söyleyen canlı bir yaratık. Ateş etme; dinle."
+UNIQUE_ANCIENT_YARD,The Ancient Shipyard,Kadim Tersane
+UNIQUE_ANCIENT_YARD_TEXT,"A shipyard of the gate builders, half asleep. Feed it iron and it builds one last thing.",Kapı yapıcılarının yarı uykudaki tersanesi. Demir verirsen son bir şey daha yapar.
+UNIQUE_GATE_WARDEN,The Gate Warden,Kapı Muhafızı
+UNIQUE_GATE_WARDEN_TEXT,A pirate fleet camps around a broken guardian machine. Break them and the warden opens its vault.,Bir korsan filosu kırık bir bekçi makinesinin çevresinde kamp kurmuş. Onları dağıtırsan muhafız kasasını açar.
+UNIQUE_REWARD_PART,Reward: {0} (one of a kind),Ödül: {0} (tek örnek)
+UNIQUE_REWARD_TITLE,Title: {0},Unvan: {0}
+TITLE_TIME_KEEPER,Keeper of Time,Zaman Bekçisi
+TITLE_RESCUER,Rescuer of the Admiral,Amiralin Kurtarıcısı
+TITLE_WHALE_FRIEND,Friend of Whales,Balina Dostu
+TITLE_GATE_WARDEN,Gate Warden,Kapı Muhafızı
+TITLES_HEADER,Titles,Unvanlar
+UNIQUES_LINE,"Unique events: {0} finished, {1} found, {2} in the galaxy","Benzersiz olaylar: {0} bitti, {1} bulundu, galakside {2}"
+CODEX_CAT_UNIQUE,Unique events,Benzersiz olaylar
+MAP_UNIQUE,Unique event: {0},Benzersiz olay: {0}
+MAP_UNIQUE_DONE,Finished: {0},Bitti: {0}
+JOURNAL_UNIQUE_FOUND,found the unique event {0},benzersiz olay bulundu: {0}
+JOURNAL_UNIQUE_DONE,finished {0},tamamlandı: {0}
+TOAST_UNIQUE_FOUND,Unique event found: {0}! (only one in the galaxy),Benzersiz olay bulundu: {0}! (galakside tek)
+TOAST_UNIQUE_STEP,{0}: next step,{0}: sonraki adım
+TOAST_UNIQUE_TRAIL,{0}: the trail leads to {1},{0}: iz {1} sistemine gidiyor
+TOAST_UNIQUE_GUARDS,{0}: guardians attack!,{0}: bekçiler saldırıyor!
+TOAST_UNIQUE_DONE,{0} finished! Reward: {1},{0} tamamlandı! Ödül: {1}
+REWARD_RESEARCH,+{0:0} research,+{0:0} araştırma
+HUD_UNIQUE,{0} ({1}/{2}): {3}  [{4:0} m],{0} ({1}/{2}): {3}  [{4:0} m]
+HUD_UNIQUE_SCAN,go to the pink mark and hold {0},pembe işarete git ve {0} basılı tut
+HUD_UNIQUE_SCANNING,scanning %{0:0},taranıyor %{0:0}
+HUD_UNIQUE_DELIVER,bring {0} {1} (you have {2:0}),{0} {1} getir (sende {2:0})
+HUD_UNIQUE_FIGHT,approach: guardians will wake,yaklaş: bekçiler uyanacak
+HUD_UNIQUE_FIGHT_ON,defeat the guardians ({0} left),bekçileri yen ({0} kaldı)
+HUD_UNIQUE_ELSEWHERE,Trail: {0} → {1},İz: {0} → {1}
+PART_LEVIATHAN_MAW,Leviathan Maw (unique),Leviathan Ağzı (benzersiz)
+PART_DESC_LEVIATHAN_MAW,Fixed gun torn from the Silent Leviathan. Heavy alien plasma.,Sessiz Leviathan'dan sökülmüş sabit silah. Ağır yabancı plazma.
+PART_ADMIRAL_BRIDGE,Admiral's Bridge (unique),Amiral Köprüsü (benzersiz)
+PART_DESC_ADMIRAL_BRIDGE,Very tough bridge with extra turning gyros.,"Çok dayanıklı köprü, ek dönüş jiroskopları."
+PART_COMET_ARMOR,Comet Glass Armor (unique),Kuyruklu Yıldız Camı Zırh (benzersiz)
+PART_DESC_COMET_ARMOR,"Light, extremely hard plate from the comet core.","Kuyruklu yıldız çekirdeğinden hafif, çok sert plaka."
+PART_EATER_SHIELD,Star Eater Shield (unique),Yıldız Yiyen Kalkanı (benzersiz)
+PART_DESC_EATER_SHIELD,A shield that drinks light. Huge capacity.,Işığı içen kalkan. Çok büyük kapasite.
+PART_WHISPER_ARRAY,Whisper Array (unique),Fısıltı Dizisi (benzersiz)
+PART_DESC_WHISPER_ARRAY,Long-range scanner that also jams enemy aim.,Uzun menzilli tarayıcı; düşman nişanını da bozar.
+PART_HOARD_CANNON,Pirate King's Turret (unique),Korsan Kralın Tareti (benzersiz)
+PART_DESC_HOARD_CANNON,Fast rotating turret with a huge magazine.,"Hızlı dönen, şarjörü çok büyük taret."
+PART_ANCIENT_CORE,Ancient Core (unique),Kadim Çekirdek (benzersiz)
+PART_DESC_ANCIENT_CORE,Small reactor with the power of a giant one.,Dev bir reaktörün gücünde küçük çekirdek.
+PART_WARDEN_LANCE,Warden Lance (unique),Muhafız Mızrağı (benzersiz)
+PART_DESC_WARDEN_LANCE,Fixed energy lance with very long reach.,Çok uzun menzilli sabit enerji mızrağı.
