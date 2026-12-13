@@ -639,7 +639,8 @@
       "sellsParts": [
         "armor_reactive",
         "shield_generator",
-        "missile_rack"
+        "missile_rack",
+        "void_lance"
       ]
     }
   ],

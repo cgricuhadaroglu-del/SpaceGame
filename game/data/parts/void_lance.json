@@ -1,0 +1,19 @@
+{
+  "id": "void_lance",
+  "category": "weapon",
+  "width": 2,
+  "height": 1,
+  "mass": 2,
+  "hp": 22,
+  "powerDraw": 4,
+  "tags": [
+    "energy",
+    "orun"
+  ],
+  "damage": 18,
+  "fireRate": 1.2,
+  "projectileSpeed": 110,
+  "range": 55,
+  "damageType": "energy",
+  "price": 2400
+}

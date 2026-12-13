@@ -131,3 +131,23 @@ public class StoryTests
         Assert.False(Story.NearSilent(sim) && Story.Active(sim));
     }
 }
+
+public class OrunPartTests
+{
+    [Fact]
+    public void VoidLance_NeedsOrunTrust_EarnedByTradingThere()
+    {
+        var sim = Round5Tests.NewSim();
+        var rare = sim.Galaxy.Systems.First(s => s.RareZone);
+        var os = Story.OrunStation(sim)!;
+        sim.DebugEnterSystem(rare.Id, os.Position);
+        var p = sim.PlayerShip!; p.Teleport(os.Position, 0); p.Velocity = Vector2.Zero;
+        sim.Update(1.0 / 60);
+        sim.Credits = 100000;
+        var lance = Round5Tests.Cat.Parts["void_lance"];
+        Assert.Equal(TradeResult.NeedsTrust, Economy.BuyPart(sim, p, os, lance));
+        for (int i = 0; i < 6; i++) Reputation.OnTrade(sim, 1200);
+        Assert.True(Reputation.Get(sim, "orun") >= Reputation.OrunPartTrust);
+        Assert.Equal(TradeResult.Ok, Economy.BuyPart(sim, p, os, lance));
+    }
+}

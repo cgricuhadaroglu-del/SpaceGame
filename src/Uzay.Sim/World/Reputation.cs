@@ -68,8 +68,13 @@ public static class Reputation
     }
 
     /// <summary>Ticaret: işlem değerinin 1/400'ü kadar (işlem başına en çok 3).</summary>
+    /// <summary>Orun parçasını (boşluk mızrağı) satın almak için gereken Orun güveni (görev 83, varsayım).</summary>
+    public const float OrunPartTrust = 10f;
+
     public static void OnTrade(Simulation sim, float value)
     {
+        // Orun karakolunda ticaret Orun güvenini artırır (400 ¢ başına 1, işlem başına en çok 3)
+        if (sim.CurrentSystem.RareZone) { Add(sim, "orun", MathF.Min(3f, value / 400f)); return; }
         if (RepublicOf(sim, sim.CurrentSystem) is { } r) Help(sim, r, MathF.Min(3f, value / 400f));
     }
 

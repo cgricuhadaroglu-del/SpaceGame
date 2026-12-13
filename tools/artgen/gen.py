@@ -620,6 +620,22 @@ def part_scanner(st):
     damage(d, 91, [(4, 4, C - 8, C - 8)], holes=0)
     return d
 
+def part_void_lance(st):
+    """Orun boşluk mızrağı (görev 83): yuvarlak taban, mor kristal namlu, deniz yeşili çekirdek."""
+    W, H = 2 * C, C
+    d = Doc(W, H)
+    base = plate_d(2, 6, 26, 20, st, 9)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
+    d.add(circ(14, 16, 7, d.cel('#3fae98', '#7fe0c8', '#2a7d6d'), sw=1.8))
+    d.emit.append(circ(14, 16, 5, d.glow('#7fe0c8', .8), sw=0))
+    lance = [(24, 11), (50, 13), (62, 16), (50, 19), (24, 21)]
+    d.add(poly(lance, d.cel('#6a4a9a', '#9a7ad0', '#4a3270'), sw=2))
+    d.add(line(26, 16, 58, 16, '#d8c8ff', 1.2, .8))
+    d.emit.append(poly(lance, d.glow('#b89aff', .45), sw=0))
+    d.emit.append(circ(60, 16, 4, '#f0e8ff', sw=0)); d.emit.append(circ(60, 16, 10, d.glow('#b89aff', .8), sw=0))
+    damage(d, 67, [(4, 6, 28, 20)], holes=0)
+    return d
+
 PARTS = {
     'scanner': part_scanner,
     'armor_plate': lambda st: part_armor(st, 1),
@@ -629,6 +645,7 @@ PARTS = {
     'engine_small': lambda st: part_engine(st, 1), 'engine_medium': lambda st: part_engine(st, 2),
     'reactor_small': part_reactor, 'shield_generator': part_shield,
     'missile_rack': part_missile_rack, 'flak_cannon': part_flak, 'armor_reactive': part_armor_reactive,
+    'void_lance': part_void_lance,
 }
 
 def smooth_d(points):

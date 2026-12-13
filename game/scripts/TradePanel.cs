@@ -362,6 +362,8 @@ public partial class TradePanel : CanvasLayer
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         });
         _services.AddChild(new Label { Text = Tr("SERVICE_REP_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        if (_sim.CurrentSystem.RareZone) // Orun güveni (görev 83)
+            _services.AddChild(new Label { Text = string.Format(Tr("SERVICE_ORUN_TRUST"), Reputation.Get(_sim, "orun"), Reputation.OrunPartTrust), AutowrapMode = TextServer.AutowrapMode.WordSmart });
         _services.AddChild(new HSeparator());
         AddLiverySection();
     }

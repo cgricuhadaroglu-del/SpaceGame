@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
@@ -83,6 +83,7 @@ public static class Economy
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (!st.Def.SellsParts.Contains(part.Id)) return TradeResult.NoMarket;
+        if (part.Tags.Contains("orun") && Reputation.Get(sim, "orun") < Reputation.OrunPartTrust) return TradeResult.NeedsTrust; // Orun teknolojisi (görev 83)
         if (part.Price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= part.Price;
         sim.Inventory[part.Id] = sim.Inventory.GetValueOrDefault(part.Id) + 1;
