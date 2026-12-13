@@ -55,6 +55,9 @@ public static class Achievements
         new("first_base", "bases", 1), new("base_network", "bases", 4), new("first_colony", "colonies", 1),
         new("founder", "republics_founded", 1), new("allied", "alliances", 1), new("defender", "sites_defended", 3),
         new("contractor_designer", "design_orders", 1), new("royalty_earner", "royalties", 2000),
+        // 27-30. tur → 98
+        new("fire_fighter", "fires_out", 10), new("damage_control", "breaches_fixed", 10), new("refitter", "refits", 5),
+        new("relic_finder", "relics", 1), new("relic_hoarder", "relics", 5, Hidden: true),
     };
 
     public static float Value(Simulation sim, string stat) => stat switch

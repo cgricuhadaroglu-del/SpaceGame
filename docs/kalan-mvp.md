@@ -509,3 +509,20 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Cosmoteer C5 / karar 464 (623-624): 120 gemi üstünde oyuncudan 450 birim ötedeki gemiler 3 karede bir düşünür (son emri sürdürür). 220 gemi testi; perf 500 birim 0,84 ms (önce 1,09).
 - Başarım 93, ipucu 83, 44 teknoloji, demo `--empire-demo [--map-relations|--empire-diplo]`, `--heat-demo`, editör `--editor-heavy --editor-arena`. Denge raporu bölüm 12 (ısı) ve 13 (arena). Testler 489.
 - Kalan: üs ve koloni için haritadan "yetiş" düğmesi (şimdilik rota elle), C3 kategori hedefleme zaten Tab ile var (alt sistem), C7 veri tabanlı parça varyantları ve C8 topluluk işleri bu turda yok; battleship_mk2 ve dretnot ısı uyarısı veriyor (radyatörlü Mk III tasarımları sonraki tur).
+
+
+## Tur 27-30 (görev 627-726) — v0.40, 13.12.2026
+
+Kaynak: Cosmoteer kararları C7, C8, C11, C12, C13 + açık kalanlar + kullanıcının ilk elle oynama notları (17:56Z, 18:03Z).
+
+- **C11 mürettebat lojistiği** (World/Round27.cs `Logistics`): silahın mermisi/enerjisi kaynaktan mürettebatla taşınır. Yol gemi ızgarasında (koridor 0,4, boş 1, dolu 1,6). Koşucu = hücre/6 + köprü 2 + oda 6. Yakın gemide 4 atışlık tampon tam simüle; uzak/kalabalık (SimLod) gemide tasarım başına önbellekli soyut çarpan. Yeni parçalar `corridor` (1x1) ve `quarters` (2x2).
+- **C12 hasar derinliği** (`DamageControl`): yangın (türe göre şans, komşuya sıçrar, parçayı yakar), gövde yırtılması (hava kaçar, ekip yamar), 5 sn sessizlikte onarım. Görseller ShipView `DrawCrew` (alev, duman, yırtık, koşucu noktaları). Bildirim + HUD.
+- 500 gemi: 0,82 ms/kare (önce 0,84).
+- **C13 serbest gövde** (Ships/CustomHull.cs): şablondan başla, H ile çiz; hücre %40-150, en çok %40 (≥6 hücre) daha geniş/uzun, tek parça. Değerler hücre oranıyla, fiyat +%15. Blueprint.Shape kayda girer. Karo çizim (düz/köşe pahlı/kenar). SINIR: sprite gövdeler oyulamaz, çizilmiş gövde karo ile çizilir.
+- **C7 varyantlar** (Data/Variants.cs + game/data/variants.json): hardened, light, longrange, overcharged (+relic). `<temel>@<varyant>` kimlik. t_variants (çağ 2), t_overcharge (çağ 3). İstasyonda dönüşüm (PartRefit), anomaliden %30 kalıntı. Editörde varyant süzgeci.
+- **C8** sürüm kanalı + Neler yeni (changelog.json), plan docs/steam/topluluk-plani.md.
+- Açık kalanlar: saldırı altındaki üse otomatik rota + panel düğmesi; radyatörlü Mk III (heavy_cruiser_mk3, battleship_mk3, dreadnought_mk3).
+- **Oynama notları**: atölye sağ paneli ekran dışına taşıyordu → kaydırmalı, sarmalı, ekrana göre genişlik, otomatik zum; eylem çubuğu dar ekranda iki satır (1366x768 ve 1920x1080 denendi). Görev izleyici (F4, tıkla rota). Hile konsolu (F8; kredi, mal, parça, teknoloji, filo, savaş, onar, tanrı, harita, itibar; kayıt hileli → başarım yok). Teknoloji eğrisi: çağ 3/4/5 en erken 20/60/140. gün (1,7/5/11,7 saat), maliyet ×1,6/×2,5/×4, çağdan çıkmak 3/5/6/6 teknoloji, yatırım günde 3 ve fiyatı çağın karesi. Denge raporu bölüm 14: T5'e tahmini 12-36 saat (puan geliri varsayım).
+- 46 teknoloji, 98 başarım, 89 ipucu, 516 test.
+
+Kalan / sıradaki: Cosmoteer GAP MVP 7 işi (ateş modları, tasarıma kayıtlı savaş duruşu, kondansatör, algılayıcı menzili, parça yeniden kurma, terk edilmiş gemi, bütçeli arena), sonra GAP 1.0 listesi. Araştırma puanı gelirini oynanışta ölç (rapordaki tempo varsayım).

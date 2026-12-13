@@ -2555,3 +2555,22 @@ HUD_CHEATED,[cheated save: no achievements],[hileli kayıt: başarım yok]
 RESEARCH_ERA_DAY,"Opens on day {0} (in {1} days, about {2:0.#} h of play)","{0}. günde açılır ({1} gün sonra, yaklaşık {2:0.#} saat oyun)"
 RESEARCH_ERA_COST,Research costs ×{0:0.#} in this era,Bu çağda araştırma ×{0:0.#} pahalı
 RESEARCH_INVEST_CAP,You can invest at most {0} times a day. Come back tomorrow.,Günde en çok {0} kez yatırım yapılabilir. Yarın tekrar gel.
+SHIP_BATTLESHIP_MK3,Battleship Mk III,Zırhlı savaş gemisi Mk III
+SHIP_HEAVY_CRUISER_MK3,Heavy cruiser Mk III,Ağır kruvazör Mk III
+SHIP_DREADNOUGHT_MK3,Dreadnought Mk III,Dretnot Mk III
+ACH_FIRE_FIGHTER_NAME,Fire Brigade,İtfaiye
+ACH_FIRE_FIGHTER_DESC,Your crews put out 10 fires.,Mürettebatın 10 yangın söndürsün.
+ACH_DAMAGE_CONTROL_NAME,Damage Control,Hasar Kontrol
+ACH_DAMAGE_CONTROL_DESC,Patch 10 hull breaches.,10 gövde yırtığı yama.
+ACH_REFITTER_NAME,Refitter,Dönüşümcü
+ACH_REFITTER_DESC,Refit 5 parts into variants.,5 parçayı varyanta dönüştür.
+ACH_RELIC_FINDER_NAME,Relic Finder,Kalıntı Avcısı
+ACH_RELIC_FINDER_DESC,Find a relic part in an anomaly.,Bir anomalide kalıntı parça bul.
+ACH_RELIC_HOARDER_NAME,Relic Hoarder,Kalıntı Koleksiyoncusu
+ACH_RELIC_HOARDER_DESC,Find 5 relic parts.,5 kalıntı parça bul.
+LOAD_TIP_84,"Crew carry ammo and energy to the guns. Corridors from reactors and cargo bays, and crew quarters, keep big guns firing.","Mürettebat mermi ve enerjiyi silahlara taşır. Reaktör ve ambardan silahlara koridor ile mürettebat odası, büyük silahları susturmaz."
+LOAD_TIP_85,Fires spread to touching parts. After 5 quiet seconds the crew repairs damaged parts by itself.,Yangın değen parçalara sıçrar. 5 saniye isabet almazsan mürettebat hasarlı parçaları kendisi onarır.
+LOAD_TIP_86,In the workshop press H to draw your own hull. Start from a template and add or remove cells.,"Atölyede H'ye basıp kendi gövdeni çiz. Şablondan başla, hücre ekle ya da sil."
+LOAD_TIP_87,"Stations with a part market refit parts in your stock: hardened, light, long-range or overcharged.","Parça pazarı olan istasyonlar ambarındaki parçaları dönüştürür: dayanıklı, hafif, uzun menzil ya da aşırı şarjlı."
+LOAD_TIP_88,Press F4 to show or hide your quests. Click a quest to plot a route to it.,"F4 görevlerini gösterir ya da gizler. Göreve tıkla, rotası çizilsin."
+LOAD_TIP_89,Later eras open only after enough days pass. The strongest (T5) weapons come at the end of a long game.,Sonraki çağlar ancak yeterince gün geçince açılır. En güçlü (T5) silahlar uzun bir oyunun sonunda gelir.

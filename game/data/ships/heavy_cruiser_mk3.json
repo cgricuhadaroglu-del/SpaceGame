@@ -1,0 +1,212 @@
+{
+  "id": "heavy_cruiser_mk3",
+  "nameKey": "SHIP_HEAVY_CRUISER_MK3",
+  "hull": "hull_cruiser",
+  "parts": [
+    {
+      "part": "engine_large",
+      "x": 1.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_large",
+      "x": 4.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 8.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 11.5,
+      "y": 3.5
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 5.5
+    },
+    {
+      "part": "shield_generator",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "part": "shield_t4",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "part": "turret_heavy",
+      "x": 14.5,
+      "y": 3.5
+    },
+    {
+      "part": "turret_heavy",
+      "x": 17.5,
+      "y": 3.5
+    },
+    {
+      "part": "turret_t4",
+      "x": 11,
+      "y": 1
+    },
+    {
+      "part": "turret_t4",
+      "x": 11,
+      "y": 7
+    },
+    {
+      "part": "turret_t4",
+      "x": 13,
+      "y": 1
+    },
+    {
+      "part": "turret_t4",
+      "x": 13,
+      "y": 7
+    },
+    {
+      "part": "pd_heavy",
+      "x": 7.5,
+      "y": 0.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 14.5,
+      "y": 0.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 7.5,
+      "y": 7.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 14.5,
+      "y": 7.5
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 18.5,
+      "y": 5.5
+    },
+    {
+      "part": "cannon",
+      "x": 18,
+      "y": 1.5
+    },
+    {
+      "part": "cannon",
+      "x": 18,
+      "y": 6.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 6,
+      "y": 0.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 16,
+      "y": 0.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 6,
+      "y": 7.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 16,
+      "y": 7.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 7,
+      "y": 1.5
+    },
+    {
+      "part": "armor_wide_t4",
+      "x": 15,
+      "y": 1.5
+    },
+    {
+      "part": "armor_nanite",
+      "x": 19.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_nanite",
+      "x": 19.5,
+      "y": 4.5
+    },
+    {
+      "part": "armor_nanite",
+      "x": 19.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_nanite",
+      "x": 17.5,
+      "y": 0.5
+    },
+    {
+      "part": "quarters",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "part": "radiator",
+      "x": 7.5,
+      "y": 6.5
+    },
+    {
+      "part": "radiator",
+      "x": 10.5,
+      "y": 5.5
+    },
+    {
+      "part": "radiator",
+      "x": 11.5,
+      "y": 5.5
+    },
+    {
+      "part": "radiator",
+      "x": 12.5,
+      "y": 5.5
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 2.5
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 3.5
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 4.5
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 5.5
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 5.5
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 5.5
+    }
+  ]
+}

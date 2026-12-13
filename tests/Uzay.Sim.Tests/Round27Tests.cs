@@ -387,3 +387,20 @@ public class TechCurveTests
         Assert.Equal(TradeResult.Ok, Research.Invest(sim, p));
     }
 }
+
+public class Mk3DesignTests
+{
+    [Theory]
+    [InlineData("heavy_cruiser_mk3", "heavy_cruiser_mk2")]
+    [InlineData("battleship_mk3", "battleship_mk2")]
+    [InlineData("dreadnought_mk3", "dreadnought")]
+    public void Mk3_IsValid_CoolerAndBetterSupplied(string mk3, string baseId)
+    {
+        var r = ShipBuilder.Build(TestData.LoadBlueprint(mk3), Round5Tests.Cat);
+        Assert.True(r.IsValid, string.Join(",", r.Issues.Select(i => i.Code)));
+        var b = Round5Tests.D(baseId);
+        Assert.True(Heat.Ratio(r.Design!) < Heat.Ratio(b));
+        Assert.True(Logistics.For(r.Design!).Factor >= Logistics.For(b).Factor);
+        Assert.Contains(r.Design!.Parts, p => p.Def.Id == "quarters");
+    }
+}
