@@ -331,6 +331,7 @@ public partial class TradePanel : CanvasLayer
         AddOfficerSection();
         _services.AddChild(new HSeparator());
         AddDefenseSection();
+        AddSpySection();
         // itibar
         _services.AddChild(Header(Tr("SERVICE_REPUTATION")));
         foreach (var f in Reputation.Republics(_sim))
@@ -418,6 +419,31 @@ public partial class TradePanel : CanvasLayer
                 () => Do((s, st) => Defense.BuildTower(_sim, s, st)), _sim.Credits >= Defense.TowerCost(_sim, _station.Id)));
         _services.AddChild(row);
         _services.AddChild(new Label { Text = Tr("SERVICE_DEFENSE_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        _services.AddChild(new HSeparator());
+    }
+
+    /// <summary>Casusluk (görev 64, karar 358/359): başka bir güce bilgi ya da sabotaj görevi.</summary>
+    private void AddSpySection()
+    {
+        var targets = Espionage.Targets(_sim).ToList();
+        if (_station is null || targets.Count == 0) return;
+        _services.AddChild(Header(Tr("SERVICE_SPY")));
+        foreach (var m in _sim.Spies)
+            _services.AddChild(new Label { Text = string.Format(Tr("SPY_ACTIVE"), Tr(_sim.Galaxy.Faction(m.Target).NameKey), Tr("SPY_KIND_" + m.Kind.ToString().ToUpperInvariant()), m.Remaining / 60f) });
+        bool room = _sim.Spies.Count < Espionage.MaxActive;
+        foreach (var f in targets)
+        {
+            var row = new HBoxContainer();
+            row.AddChild(new Label { Text = Tr(_sim.Galaxy.Faction(f).NameKey), CustomMinimumSize = new Vector2(300, 0), VerticalAlignment = VerticalAlignment.Center });
+            foreach (var k in new[] { SpyKind.Info, SpyKind.Sabotage })
+            {
+                var kind = k; var target = f;
+                row.AddChild(Small(string.Format(Tr("SPY_SEND_" + k.ToString().ToUpperInvariant()), Espionage.Cost(k), Espionage.CatchChance(k) * 100),
+                    () => Do((s, st) => Espionage.Send(_sim, s, st, target, kind)), room && _sim.Credits >= Espionage.Cost(k)));
+            }
+            _services.AddChild(row);
+        }
+        _services.AddChild(new Label { Text = Tr("SPY_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
         _services.AddChild(new HSeparator());
     }
 

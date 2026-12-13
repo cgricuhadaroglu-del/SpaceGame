@@ -727,6 +727,16 @@ public partial class Main : Node2D
             AudioDirector.Ui("ui_confirm");
             _sim.LastRescue = null;
         }
+        if (_sim.LastSpy is { } spy)
+        {
+            string fac = Tr(_sim.Galaxy.Faction(spy.Target).NameKey);
+            Toast(spy.Caught ? string.Format(Tr("TOAST_SPY_CAUGHT"), fac, Uzay.Sim.World.Espionage.CaughtRep)
+                : spy.Kind == Uzay.Sim.World.SpyKind.Info ? string.Format(Tr("TOAST_SPY_INFO"), fac, spy.Systems)
+                : spy.StationKey is null ? string.Format(Tr("TOAST_SPY_NOTHING"), fac)
+                : string.Format(Tr("TOAST_SPY_SABOTAGE"), string.Format(Tr(spy.StationKey), spy.StationArg ?? ""), Tr("GOOD_" + spy.Good!.ToUpperInvariant())), true);
+            AudioDirector.Ui(spy.Caught ? "ui_error" : "ui_confirm");
+            _sim.LastSpy = null;
+        }
         if (_sim.LastRaid is { } rr)
         {
             string stn = string.Format(Tr(rr.StationKey), rr.StationArg ?? "");

@@ -131,6 +131,9 @@ public sealed class Simulation
     public Dictionary<string, int> Towers { get; } = new();
     public World.Raid? Raid { get; set; }
     public World.RaidReport? LastRaid { get; set; }
+    /// <summary>Süren casus görevleri (World.Espionage).</summary>
+    public List<World.SpyMission> Spies { get; } = new();
+    public World.SpyReport? LastSpy { get; set; }
     public int NestsDestroyed { get; internal set; }
     /// <summary>Taraf kimliği → itibar (-100..100).</summary>
     public Dictionary<string, float> Reputation { get; } = new();
@@ -213,7 +216,7 @@ public sealed class Simulation
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
         LawRng = new Random(galaxy.Seed ^ 0x1a77);
         EventRng = new Random(galaxy.Seed ^ 0x3e17); EventTimer = -1; EventLog.Clear(); NewEvent = null; CrackdownTimer = 0;
-        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; _lostDesign = null; _respawnTimer = -1;
+        GoodsSold = 0; TutorialStep = -1; TutorialJustDone = -1; ContactMade = SignalHeard = AshSeen = false; ScanProgress = 0; SurveyData = 0; LastScanResult = null; CareerStats.Clear(); Livery = World.Livery.Default; RouteTarget = null; RouteArrived = false; Battle = null; LastBattle = null; LastLoss = null; Officers.Clear(); OfficersTaken.Clear(); Beacons.Clear(); ClosedGates.Clear(); Achievements.Clear(); NewAchievements.Clear(); Prices.Clear(); Day = 0; LastRescue = null; BeaconAmbush = 0; Lore.Clear(); LoreProgress = 0; LoreReading = null; LastLore = null; Towers.Clear(); Raid = null; LastRaid = null; Spies.Clear(); LastSpy = null; _lostDesign = null; _respawnTimer = -1;
         World.Law.InitRelations(this);
         Contracts.Clear();
         CodexUnlocked.Clear();
@@ -541,6 +544,7 @@ public sealed class Simulation
         World.Rescue.Step(this);
         World.Lore.Step(this, dt);
         World.Defense.Step(this, dt);
+        World.Espionage.Step(this, dt);
         World.GateClosure.Step(this, dt);
         World.Achievements.Step(this, dt);
         World.PriceBook.Step(this, dt);

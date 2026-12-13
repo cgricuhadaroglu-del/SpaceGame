@@ -14,9 +14,11 @@ public static class PriceBook
 
     private static string Key(string station, string good) => station + "|" + good;
 
-    public static void Record(Simulation sim, Station st)
+    public static void Record(Simulation sim, Station st) => Record(sim, st, sim.CurrentSystem.Id);
+
+    /// <summary>Başka sistemdeki istasyonu da yazar (casus raporu, görev 64).</summary>
+    public static void Record(Simulation sim, Station st, int sys)
     {
-        int sys = sim.CurrentSystem.Id;
         float now = Career.Get(sim, "play_time");
         foreach (var m in st.Market)
             sim.Prices[Key(st.Id, m.Good)] = new PriceQuote(st.Id, sys, m.Good, Economy.BuyPrice(sim, st, m.Good), Economy.SellPrice(sim, st, m.Good), now);

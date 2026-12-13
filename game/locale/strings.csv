@@ -835,3 +835,14 @@ TOAST_RAID_HELD,{0} held off a pirate raid on its own.,{0} korsan baskınını k
 TOAST_RAID_LOOTED,Pirates looted {0}: {1:0} units of stock are gone.,Korsanlar {0} istasyonunu yağmaladı: {1:0} birim stok gitti.
 EVENT_STATION_RAID_TITLE,Station raid,İstasyon baskını
 EVENT_STATION_RAID_TEXT,"Pirates are attacking {2}. If you are close, drive them off before they loot it. If not, the station is on its own.",Korsanlar {2} istasyonuna saldırıyor. Yakınsan yağmalamadan önce kov. Değilsen istasyon kendi başının çaresine bakar.
+SERVICE_SPY,Agents,Ajanlar
+SPY_KIND_INFO,information,bilgi
+SPY_KIND_SABOTAGE,sabotage,sabotaj
+SPY_ACTIVE,Agent in {0} ({1}): report in {2:0.0} min,{0} içinde ajan ({1}): rapor {2:0.0} dk sonra
+SPY_SEND_INFO,"Gather info ({0:0} ¢, {1:0}% risk)","Bilgi topla ({0:0} ¢, risk %{1:0})"
+SPY_SEND_SABOTAGE,"Sabotage ({0:0} ¢, {1:0}% risk)","Sabotaj ({0:0} ¢, risk %{1:0})"
+SPY_HELP,"An agent reports after one day. Info opens all of that power's systems on the map and their station prices. Sabotage crashes one good at one of its stations, which pushes the price up. A caught agent is lost and that power trusts you less. It never starts a war. At most two agents at a time.","Ajan bir gün sonra rapor verir. Bilgi, o gücün bütün sistemlerini ve istasyon fiyatlarını açar. Sabotaj, istasyonlarından birinde bir malın stoğunu çökertir, fiyat yükselir. Yakalanan ajan kaybolur ve o güç sana daha az güvenir. Savaş çıkmaz. Aynı anda en çok iki ajan."
+TOAST_SPY_CAUGHT,Your agent was caught by {0}. Reputation with them -{1:0}.,Ajanın {0} tarafından yakalandı. Onlarla itibar -{1:0}.
+TOAST_SPY_INFO,Agent report from {0}: {1} systems and their prices are now on your map and price book.,{0} ajan raporu: {1} sistem ve fiyatları haritana ve fiyat defterine eklendi.
+TOAST_SPY_NOTHING,Your agent in {0} found nothing worth breaking.,{0} içindeki ajanın bozacak bir şey bulamadı.
+TOAST_SPY_SABOTAGE,Sabotage done: {1} stock at {0} has collapsed. The price there will be high for a while.,Sabotaj tamam: {0} istasyonunda {1} stoğu çöktü. Orada fiyat bir süre yüksek olacak.
