@@ -9,5 +9,6 @@
   "gimbalDegrees": 12,
   "turretAimToleranceDegrees": 4,
   "autoTargetRangeFactor": 1.2,
-  "overflowToHull": 1.0
+  "overflowToHull": 1.0,
+  "damageScale": 0.35
 }

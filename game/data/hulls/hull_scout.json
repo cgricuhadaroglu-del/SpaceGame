@@ -1,7 +1,7 @@
 {
   "id": "hull_scout",
   "mass": 8,
-  "hp": 60,
+  "hp": 90,
   "massLimit": 30,
   "maneuverThrust": 120,
   "torque": 450,

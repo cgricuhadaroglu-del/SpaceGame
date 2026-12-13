@@ -18,7 +18,7 @@ public static class CombatModel
         {
             ship.ShieldRegenTimer -= dt;
             if (ship.ShieldRegenTimer <= 0 && ship.PowerOk)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * dt);
+                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * sim.Combat.DamageScale * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
@@ -189,7 +189,7 @@ public static class CombatModel
                 var pt = Vector2.Lerp(from, to, k / (float)samples);
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
                 if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
-                ApplyHit(sim, ship, pt, part, p.Damage, p.Type, p.WeaponId);
+                ApplyHit(sim, ship, pt, part, p.Damage * sim.Combat.DamageScale, p.Type, p.WeaponId);
                 p.Position = pt;
                 return true;
             }

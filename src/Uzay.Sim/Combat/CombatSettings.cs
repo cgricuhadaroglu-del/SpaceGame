@@ -30,6 +30,11 @@ public sealed record CombatSettings
     public float AutoTargetRangeFactor { get; init; } = 1.2f;
     /// <summary>Parça yok olunca taşan hasarın gövdeye geçen oranı.</summary>
     public float OverflowToHull { get; init; } = 1.0f;
+    /// <summary>
+    /// Bütün mermi hasarının katı (görev 81, oyuncu notu 13.12: "gemiler çabuk ölüyor"). Oranları bozmadan savaşları uzatır;
+    /// kalkan dolumu da aynı katla çarpılır (yoksa kalkan göreli olarak güçlenirdi). Tehlike bölgeleri etkilenmez.
+    /// </summary>
+    public float DamageScale { get; init; } = 1.0f;
 
     public static CombatSettings Default { get; } = new();
 

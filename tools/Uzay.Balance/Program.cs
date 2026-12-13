@@ -77,7 +77,7 @@ public static class Program
         // 2) düello
         sb.AppendLine("## 2. Korsana karşı düello");
         sb.AppendLine();
-        sb.AppendLine($"Her tasarım {eco.PirateShip} akıncılarına karşı, açık uzayda, 120 sn sınırla 10 kez dövüşür (iki taraf da korsan yapay zekâsıyla uçar). K: kazandı, Y: yenildi, B: 120 sn içinde sonuç yok; parantezde kazanılan dövüşlerin ortalama süresi:");
+        sb.AppendLine($"Her tasarım {eco.PirateShip} akıncılarına karşı, açık uzayda, 120 sn sınırla 10 kez dövüşür (iki taraf da korsan yapay zekâsıyla uçar). K: kazandı, Y: yenildi, B: 120 sn içinde sonuç yok; parantezde kazanılan dövüşlerin ortalama süresi, † ile yenilgide ortalama dayanma süresi. Mermi hasarı katı (combat.json damageScale): {combat.DamageScale:0.##}.");
         sb.AppendLine();
         sb.AppendLine("| Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |");
         sb.AppendLine("|---|---|---|---|");
@@ -88,14 +88,14 @@ public static class Program
             var cells = new List<string>();
             for (int n = 1; n <= 3; n++)
             {
-                int wins = 0, losses = 0; float time = 0;
+                int wins = 0, losses = 0; float time = 0, lostTime = 0;
                 for (int rep = 0; rep < 10; rep++)
                 {
                     var (won, lost, t) = Duel(flight, combat, gdef, eco, seed + rep, d, pirate, n);
                     if (won) { wins++; time += t; }
-                    if (lost) losses++;
+                    if (lost) { losses++; lostTime += t; }
                 }
-                cells.Add(string.Format(Inv, "K{0} Y{1} B{2}{3}", wins, losses, 10 - wins - losses, wins > 0 ? $" ({time / wins:0} sn)" : ""));
+                cells.Add(string.Format(Inv, "K{0} Y{1} B{2}{3}", wins, losses, 10 - wins - losses, (wins > 0 ? $" ({time / wins:0} sn)" : "") + (losses > 0 ? $" †{lostTime / losses:0} sn" : "")));
             }
             sb.AppendLine($"| {id} | {string.Join(" | ", cells)} |");
         }
