@@ -91,6 +91,9 @@ public sealed record PartDef
     /// <summary>Zırh: patlayıcı hasar çarpanı (reaktif zırh &lt; 1).</summary>
     public float ExplosiveResist { get; init; } = 1f;
 
+    /// <summary>Kondansatör sığası (enerji tamponu, tur 32).</summary>
+    public float Capacity { get; init; }
+
     public bool IsGun => Category is PartCategory.Weapon or PartCategory.Turret;
     /// <summary>Onarım ışını: saniyede gövde puanı (görev 143).</summary>
     public float RepairRate { get; init; }

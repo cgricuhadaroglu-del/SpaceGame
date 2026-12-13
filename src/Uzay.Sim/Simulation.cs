@@ -270,6 +270,8 @@ public sealed class Simulation
     }
 
     private float PirateInterval => (Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval) / MathF.Max(Difficulty.PirateFrequency, 0.05f) * (World.SoftStart.Protected(this, CurrentSystem.Id) ? World.SoftStart.PirateDelay : 1f);
+    /// <summary>Görülecek yerler (tur 31) kurulsun mu; testlerde kapalı.</summary>
+    public bool SightsEnabled { get; set; }
     private int MaxPirates => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
 
     // ------------------------------------------------------------------ kapılar (karar 28, 336)
@@ -524,7 +526,7 @@ public sealed class Simulation
         _nestTimer -= dt;
         if (_nestTimer > 0) return;
         _nestTimer = Economy.NestLaunchInterval;
-        if (_ships.Count(s => s.Ai == AiKind.Pirate) >= MaxPirates + 1) return;
+        if (_ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) >= MaxPirates + 1) return;
         var dir = Vector2.Normalize(player.Position - nest.Position);
         var pos = nest.Position + dir * (nest.Design.Radius + 8f);
         var pirate = Spawn(PickPirate(_rng), pos, MathF.Atan2(dir.Y, dir.X), 1, AiKind.Pirate);
@@ -540,9 +542,9 @@ public sealed class Simulation
         if (player is null) return;
         _pirateTimer -= dt;
         if (_pirateTimer > 0) return;
-        _pirateTimer = PirateInterval;
+        _pirateTimer = PirateInterval * World.Camps.CalmFactor(this);
 
-        int pirates = _ships.Count(s => s.Ai == AiKind.Pirate);
+        int pirates = _ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0);
         if (pirates >= MaxPirates) return;
         if (Stations.Any(st => Vector2.Distance(st.Position, player.Position) < st.Def.Radius * 4)) return; // istasyon güvenli
 

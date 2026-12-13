@@ -30,6 +30,10 @@ public static class CombatModel
         if (target is null || target.Destroyed)
             target = FindNearestHostile(ship, sim, ship.MaxWeaponRange * cs.AutoTargetRangeFactor);
         ship.CurrentTargetId = target?.Id;
+        World.Capacitors.Step(ship, dt);
+        World.Missiles.StepLock(sim, ship, target, dt);
+        bool fireOk = ship.Faction != 0 || World.FireModes.Allows(sim, ship, target);
+        bool seen = target is null || ship.MaxWeaponRange <= World.Sensors.Base || World.Sensors.Sees(sim, ship, target);
 
         var parts = ship.Design.Parts;
         if (ship.Disabled) return;
@@ -77,8 +81,12 @@ public static class CombatModel
             }
 
             if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || ship.PowerRatio <= 0.05f || def.FireRate <= 0) continue;
+            if (!fireOk || (!seen && def.Range > World.Sensors.Base)) continue; // ateş modu, algılayıcı menzili (GAP 1, 5)
+            bool launcher = World.Missiles.IsLauncher(def);
+            if (launcher && !World.Missiles.CanLaunch(sim, ship, target)) continue; // stok ve kilit
             if (!World.Logistics.CanFire(sim, ship, i)) continue; // mürettebat henüz mermi/enerji getirmedi (C11)
-            bool needsAmmo = def.Magazine > 0 && ship.UsesAmmo;
+            var mt = launcher ? World.Missiles.TypeOf(sim, ship) : World.MissileType.He;
+            bool needsAmmo = !launcher && def.Magazine > 0 && ship.UsesAmmo;
             if (needsAmmo && ship.Ammo <= 0) continue; // mermi bitti: yalnız enerji silahları ateşler
 
             int pellets = Math.Max(1, def.Pellets);
@@ -93,18 +101,20 @@ public static class CombatModel
                 {
                     OwnerId = ship.Id,
                     Faction = ship.Faction,
-                    Damage = (ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage) * ship.DamageBonus * ship.Threat,
+                    Damage = (ship.Faction == 1 ? def.Damage * sim.Difficulty.EnemyDamage : def.Damage) * ship.DamageBonus * ship.Threat * World.Missiles.DamageFactor(mt),
                     Type = def.DamageType,
                     WeaponId = def.Id,
                     Position = start,
                     PrevPosition = start,
-                    Velocity = pd * def.ProjectileSpeed + ship.Velocity,
+                    Velocity = pd * def.ProjectileSpeed * (launcher ? World.Missiles.StartSpeed : 1f) + ship.Velocity,
+                    Missile = launcher, Hp = launcher ? World.Missiles.HpOf(def) : 1, Payload = (int)mt,
+                    BoostTo = launcher ? def.ProjectileSpeed * World.Missiles.BoostMax : 0,
                     Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
                     HomingTargetId = def.Homing > 0 ? target?.Id : null,
-                    Homing = def.Homing,
+                    Homing = def.Homing * (launcher ? World.Missiles.TurnFactor(sim, ship, mt) : 1f),
                     Size = def.WeaponSize,
-                    Ion = def.HasTag("ion"),
-                    Rail = def.HasTag("rail"),
+                    Ion = def.HasTag("ion") || (launcher && mt == World.MissileType.Emp),
+                    Rail = def.HasTag("rail") || (launcher && mt == World.MissileType.Ap),
                     Plasma = def.HasTag("plasma"),
                     Nova = def.HasTag("nova"),
                     Smart = def.HasTag("swarm"),
@@ -115,6 +125,7 @@ public static class CombatModel
             World.Heat.OnShot(ship, i);
             World.Logistics.OnShot(sim, ship, i);
             if (needsAmmo) ship.Ammo--;
+            if (launcher) ship.Missiles--;
             sim.Emit(new CombatEvent(CombatEventKind.Fired, start, ship.Id, i, def.DamageType, def.Id));
         }
     }
@@ -158,6 +169,7 @@ public static class CombatModel
         {
             var p = list[pi];
             if (p.Smart) World.Round13.Retarget(sim, p); // akıllı füze (görev 293)
+            if (p.Missile) World.Missiles.Guide(sim, p, dt);
             if (p.Homing > 0 && p.HomingTargetId is int ht && sim.FindShip(ht) is { Destroyed: false } tgt)
             {
                 // güdüm: hızın yönünü hedefe doğru sınırlı döndür, büyüklük aynı

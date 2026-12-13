@@ -1,0 +1,15 @@
+{
+  "id": "capacitor",
+  "category": "utility",
+  "tier": 2,
+  "sprite": "reactor_small",
+  "width": 1,
+  "height": 2,
+  "mass": 1.5,
+  "hp": 14,
+  "tags": [
+    "capacitor"
+  ],
+  "capacity": 60,
+  "price": 480
+}

@@ -1,0 +1,23 @@
+{
+  "id": "missile_t4",
+  "category": "weapon",
+  "tier": 4,
+  "sprite": "missile_rack",
+  "width": 2,
+  "height": 1,
+  "mass": 3,
+  "hp": 26,
+  "powerDraw": 2,
+  "tags": [
+    "explosive",
+    "missile"
+  ],
+  "damage": 62,
+  "fireRate": 0.5,
+  "projectileSpeed": 28,
+  "range": 95,
+  "damageType": "explosive",
+  "homing": 2.8,
+  "magazine": 16,
+  "price": 3600
+}

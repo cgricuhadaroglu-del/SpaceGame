@@ -32,6 +32,12 @@ public sealed class Projectile
     public int Tier { get; init; } = 1;
     /// <summary>Kaçırdığı (sıyırıp geçtiği) gemi (görev 138).</summary>
     public int Ignore { get; set; }
+    /// <summary>Füze (tur 32): nokta savunma canı, hızlanma hedefi, başlık, karıştırıldı mı.</summary>
+    public bool Missile { get; init; }
+    public int Hp { get; set; } = 1;
+    public float BoostTo { get; init; }
+    public int Payload { get; init; }
+    public bool Jammed { get; set; }
 
     public Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PrevPosition, Position, alpha);
 }

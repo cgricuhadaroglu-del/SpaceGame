@@ -37,12 +37,18 @@ public static class Research
         new("t_supply", 2, 30, new[] { "supply_bay" }),
         new("t_tractor", 2, 26, new[] { "tractor_beam" }),
         new("t_colonization", 2, 30, Array.Empty<string>()),
+        // tur 32: füze sistemi ve kondansatör
+        new("t_magazines", 2, 26, new[] { "missile_magazine" }),
+        new("t_missile_emp", 2, 28, Array.Empty<string>()),
+        new("t_capacitors", 2, 28, new[] { "capacitor" }),
         new("t_frigates", 2, 32, new[] { "repair_beam" }, new[] { "hull_frigate", "hull_freighter", "hull_destroyer" }),
         // 3. çağ: T3
         new("t_rail", 3, 50, new[] { "cannon_t3", "turret_heavy", "turret_light_t3", "flak_t3" }),
         new("t_beams", 3, 50, new[] { "laser_t3", "ion_cannon", "pd_heavy" }),
         new("t_torpedo", 3, 50, new[] { "torpedo_launcher", "missile_t3" }),
         new("t_thermal", 3, 40, new[] { "radiator_large" }),
+        new("t_missile_ap", 3, 48, Array.Empty<string>()),
+        new("t_guidance", 3, 45, Array.Empty<string>()),
         // 27-30. tur (C7): parça varyantları; parçaları veriden üretilir, teknoloji yalnız kilidi açar
         new("t_variants", 2, 30, Array.Empty<string>()),
         new("t_overcharge", 3, 45, Array.Empty<string>()),
@@ -57,7 +63,8 @@ public static class Research
         new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma", "turret_t4" }),
         new("t_aegis", 4, 75, new[] { "shield_t4" }),
         new("t_nanite", 4, 70, new[] { "armor_nanite", "armor_wide_t4" }),
-        new("t_power", 4, 70, new[] { "reactor_large" }),
+        new("t_power", 4, 70, new[] { "reactor_large", "capacitor_large" }),
+        new("t_missile_t4", 4, 78, new[] { "missile_t4" }),
         new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
         new("t_hardened", 4, 70, Array.Empty<string>()),
         new("t_targeting", 4, 75, Array.Empty<string>()),

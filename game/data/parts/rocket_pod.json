@@ -1,0 +1,23 @@
+{
+  "id": "rocket_pod",
+  "category": "weapon",
+  "tier": 1,
+  "sprite": "missile_rack",
+  "width": 1,
+  "height": 1,
+  "mass": 1.2,
+  "hp": 12,
+  "powerDraw": 0.5,
+  "tags": [
+    "explosive",
+    "missile"
+  ],
+  "damage": 20,
+  "fireRate": 0.5,
+  "projectileSpeed": 22,
+  "range": 55,
+  "damageType": "explosive",
+  "homing": 1.0,
+  "magazine": 8,
+  "price": 260
+}

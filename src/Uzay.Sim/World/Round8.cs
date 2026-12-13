@@ -97,7 +97,7 @@ public static class Systems8
                     for (int k = 0; k < list.Count; k++)
                     {
                         var p = list[k];
-                        if (p.Faction == s.Faction || p.Homing <= 0) continue;
+                        if (p.Faction == s.Faction || (p.Homing <= 0 && !p.Missile)) continue;
                         float d = Vector2.DistanceSquared(p.Position, s.Position);
                         if (d < bd) { bd = d; hit = k; }
                     }
@@ -108,7 +108,7 @@ public static class Systems8
                         if (Round12.PdShootDrone(sim, s, def) is not { } dp) continue;
                         pos = dp;
                     }
-                    else { pos = list[hit].Position; list.RemoveAt(hit); }
+                    else { pos = list[hit].Position; if (Missiles.PdHit(sim, list[hit])) list.RemoveAt(hit); }
                     s.Cooldown[i] = 1f / MathF.Max(0.1f, def.FireRate * s.CrewFactor);
                     var muzzle = s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(i), s.Angle);
                     sim.Emit(new CombatEvent(CombatEventKind.Fired, muzzle, s.Id, i, DamageType.Energy, def.Id));

@@ -70,6 +70,7 @@ public static class FieldSupply
             if (s.AmmoMax > 0 && s.Ammo < s.AmmoMax
                 && (outpost || suppliers.Any(x => x != s && Vector2.Distance(x.Position, s.Position) < Range + x.Design.Radius)))
                 s.Ammo = Math.Min(s.AmmoMax, s.Ammo + Math.Max(1, (int)MathF.Ceiling(s.AmmoMax * 0.1f)));
+                if (s.MissileMax > 0) s.Missiles = Math.Min(Missiles.Max(sim, s), s.Missiles + Math.Max(1, s.MissileMax / 10));
             if (outpost && s.HullHp < s.HullMax) s.HullHp = MathF.Min(s.HullMax, s.HullHp + s.HullMax * OutpostRepair);
         }
     }

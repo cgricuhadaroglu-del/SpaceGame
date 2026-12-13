@@ -15,8 +15,8 @@ namespace Uzay.Sim.World;
 /// </summary>
 public static class Warbands
 {
-    public const float MinInterval = 360f;
-    public const float MaxInterval = 600f;
+    public const float MinInterval = 240f;
+    public const float MaxInterval = 420f;
     public const float PatrolDelay = 8f;
     public const float PatrolLife = 150f;
 

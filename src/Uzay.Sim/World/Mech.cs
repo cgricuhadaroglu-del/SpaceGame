@@ -158,6 +158,25 @@ public sealed class MechState
     [JsonIgnore] public string? LastScoutReport { get; set; }
     [JsonIgnore] public string? LastSignal { get; set; }
     [JsonIgnore] public string? LastWarband { get; set; }
+    // tur 32: füzeler, ateş modları
+    public int MissileType { get; set; }
+    public bool MissileSaver { get; set; }
+    public int PlayerMissiles { get; set; } = -1;
+    public int FireMode { get; set; }
+    public Dictionary<int, int> GroupFire { get; set; } = new();
+    public int MissilesJammed { get; set; }
+    [JsonIgnore] public int MissilePlayer { get; set; } = -1;
+    [JsonIgnore] public bool MissileDocked { get; set; }
+    [JsonIgnore] public string? LastRestock { get; set; }
+    // tur 31: kamplar ve görülecek yerler
+    public Dictionary<string, int> CampCleared { get; set; } = new();
+    public List<string> SightsDone { get; set; } = new();
+    [JsonIgnore] public int CampSystem { get; set; } = -1;
+    [JsonIgnore] public Dictionary<int, int> CampLive { get; set; } = new();
+    [JsonIgnore] public int SightSystem { get; set; } = -1;
+    [JsonIgnore] public Dictionary<int, List<int>> SightWrecks { get; set; } = new();
+    [JsonIgnore] public string? LastCamp { get; set; }
+    [JsonIgnore] public string? LastSight { get; set; }
     [JsonIgnore] public int PingFlash { get; set; }
     /// <summary>Çözülmekte olan sinyal ve ilerleme (0-1).</summary>
     [JsonIgnore] public Signal? Resolving { get; set; }

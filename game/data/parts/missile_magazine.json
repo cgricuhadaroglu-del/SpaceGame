@@ -1,0 +1,16 @@
+{
+  "id": "missile_magazine",
+  "category": "cargo",
+  "tier": 2,
+  "sprite": "cargo_bay",
+  "width": 2,
+  "height": 2,
+  "mass": 3,
+  "hp": 22,
+  "tags": [
+    "missile_store",
+    "ammo"
+  ],
+  "magazine": 20,
+  "price": 520
+}

@@ -107,11 +107,11 @@ public static class Heat
         return g <= 0 ? float.PositiveInfinity : Cap(d) / g;
     }
 
-    public static float FireFactor(Ship s) => (s.Overheated ? SlowFire : 1f) * (s.Overload ? OverloadFire : 1f);
+    public static float FireFactor(Ship s) => (s.Overheated ? SlowFire : 1f) * (s.Overload ? OverloadFire : 1f) * (Capacitors.Feeding(s) ? Capacitors.OverloadFire : 1f);
 
     public static void OnShot(Ship s, int part)
     {
-        s.Heat += ShotHeat(s.Design, part) * (s.Overload ? OverloadHeat : 1f);
+        s.Heat += ShotHeat(s.Design, part) * (s.Overload ? OverloadHeat : 1f) * (Capacitors.Feeding(s) ? Capacitors.OverloadHeat : 1f);
         if (s.Heat >= Cap(s.Design)) { s.Heat = Cap(s.Design); s.Overheated = true; }
     }
 

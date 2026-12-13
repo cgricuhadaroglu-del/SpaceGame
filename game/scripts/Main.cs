@@ -706,6 +706,7 @@ public partial class Main : Node2D
     private Simulation CreateWorld(int seed, int systemCount = 0, float density = 0)
     {
         var sim = new Simulation(_data.Flight, _data.Combat);
+        sim.SightsEnabled = true; // görülecek yerler (tur 31)
         var def = _data.Galaxy with
         {
             SystemCount = systemCount > 0 ? systemCount : _data.Galaxy.SystemCount,

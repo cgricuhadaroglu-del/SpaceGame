@@ -65,8 +65,9 @@ public class WeaponTests
         var shooter = sim.Spawn(Armed("missile_rack"), new Vector2(0, -400));
         var target = sim.Spawn(Armed("laser"), new Vector2(50, -400), 0, 1, AiKind.None);
         target.Shield = 0; target.ShieldMax.ToString();
-        shooter.Control.Fire = true;
         shooter.Control.TargetId = target.Id;
+        shooter.LockId = target.Id; shooter.LockProgress = 1f; // kilit hazır (tur 32)
+        shooter.Control.Fire = true;
         sim.Update(1.0 / 60);
         shooter.Control.Fire = false;
         Assert.Single(sim.Projectiles);

@@ -52,6 +52,7 @@ public static class PirateAi
         ref var c = ref ship.Control;
         if (target is null)
         {
+            if (World.Camps.Idle(ship, sim)) return;
             c.Thrust = 0; c.Strafe = 0; c.Fire = false; c.TargetAngle = null; c.TargetId = null;
             return;
         }

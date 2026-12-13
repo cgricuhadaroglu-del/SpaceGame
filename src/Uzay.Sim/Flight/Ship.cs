@@ -35,6 +35,10 @@ public sealed class Ship
         RefreshWeaponInfo();
         AmmoMax = design.Parts.Sum(p => p.Def.Magazine);
         Ammo = AmmoMax;
+        MissileMax = World.Missiles.Stock(design);
+        Missiles = MissileMax;
+        HasCapacitor = design.Parts.Any(p => p.Def.Capacity > 0);
+        Charge = design.Parts.Sum(p => p.Def.Capacity);
     }
 
     public int Id { get; }
@@ -160,7 +164,7 @@ public sealed class Ship
     public float MainProjectileSpeed { get; private set; } = 40f;
     public bool PowerOk => CurrentStats.PowerBalance >= 0;
     /// <summary>Kademeli güç (görev 171): üretim / tüketim, 0-1. Reaktör kaybında silahlar yavaşlar, hemen susmaz.</summary>
-    public float PowerRatio => CurrentStats.PowerDraw <= 0 ? 1f : Math.Clamp(CurrentStats.PowerOutput / CurrentStats.PowerDraw, 0f, 1f);
+    public float PowerRatio => CurrentStats.PowerDraw <= 0 ? 1f : Math.Clamp((CurrentStats.PowerOutput + CapFeed) / CurrentStats.PowerDraw, 0f, 1f);
 
     public bool IsPartAlive(int i) => PartHp[i] > 0;
 
@@ -247,6 +251,18 @@ public sealed class Ship
     public bool Leader { get; set; }
     /// <summary>Seçkin takviye çağrısını kullandı (görev 390).</summary>
     public bool Called { get; set; }
+    /// <summary>Kamp gemisi (tur 31): kamp sırası + 1, 0 = kamp dışı. CampPos yeri, CampRoam dolaşan av filosu.</summary>
+    public int Camp { get; set; }
+    public System.Numerics.Vector2 CampPos { get; set; }
+    public bool CampRoam { get; set; }
+    // tur 32: füze stoğu ve kilit, ateş modu, kondansatör
+    public int Missiles { get; set; }
+    public int MissileMax { get; }
+    public int LockId { get; set; }
+    public float LockProgress { get; set; }
+    public bool HasCapacitor { get; }
+    public float Charge { get; set; }
+    public float CapFeed { get; set; }
     /// <summary>Morali kırıldı, kaçıyor (görev 133).</summary>
     public bool Routed { get; set; }
 

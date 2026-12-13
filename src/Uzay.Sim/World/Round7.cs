@@ -608,6 +608,7 @@ public static class Maintenance
         {
             s.RepairAll();
             s.Ammo = s.AmmoMax;
+            s.Missiles = Missiles.Max(sim, s);
             s.FleetState = FleetState.Working;
             s.HoldAtStation = false;
         }

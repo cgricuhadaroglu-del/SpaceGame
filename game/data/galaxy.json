@@ -816,18 +816,18 @@
   "danger": [
     {
       "level": 0,
-      "pirateInterval": 150,
-      "maxPirates": 1
-    },
-    {
-      "level": 1,
-      "pirateInterval": 90,
+      "pirateInterval": 100,
       "maxPirates": 2
     },
     {
+      "level": 1,
+      "pirateInterval": 60,
+      "maxPirates": 4
+    },
+    {
       "level": 2,
-      "pirateInterval": 50,
-      "maxPirates": 3
+      "pirateInterval": 35,
+      "maxPirates": 6
     }
   ],
   "nameStarts": [
