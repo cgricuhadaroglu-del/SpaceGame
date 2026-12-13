@@ -1911,6 +1911,9 @@ PARTS.update({
     'leviathan_maw': variant(part_void_lance, 5, R_RED, 'mining', unique=True), 'warden_lance': variant(part_void_lance, 5, R_GOLD, 'mining', unique=True),
     'pulsar_lance': variant(part_laser, 5, R_CYAN, unique=True, size=(3, 1)),
     'nanite_beam': variant(part_repair_beam, 5, R_GREEN, unique=True),
+    'mavi_beam': variant(part_laser, 3, R_BLUE, also=[('metal', ('#c8ccd4', '#9aa0aa', '#e8ecf2'))]),
+    'orun_chime': variant(part_void_lance, 4, R_TEAL, 'mining', also=[('weapon', R_TEAL)]),
+    'kul_dust': variant(part_flak, 4, R_ASH, also=[('metal', ('#5a5258', '#3a3438', '#8a8088'))]),
     'hive_hangar': variant(part_hangar, 5, R_ORANGE, unique=True), 'swarm_bay': variant(part_hangar, 5, R_TEAL, unique=True),
 })
 

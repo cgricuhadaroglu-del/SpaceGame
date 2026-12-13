@@ -1,0 +1,60 @@
+{
+  "id": "unique_yolcu",
+  "nameKey": "SHIP_UNIQUE_YOLCU",
+  "hull": "hull_corvette",
+  "parts": [
+    {
+      "part": "skip_drive",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "part": "bridge",
+      "x": 11,
+      "y": 2.5
+    },
+    {
+      "part": "reactor_fusion",
+      "x": 5.5,
+      "y": 2.5
+    },
+    {
+      "part": "void_lance",
+      "x": 9,
+      "y": 2.5
+    },
+    {
+      "part": "void_lance",
+      "x": 8,
+      "y": 1.5
+    },
+    {
+      "part": "shield_t4",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 3.5
+    }
+  ],
+  "shape": [
+    "####........",
+    "#########...",
+    "############",
+    "#########...",
+    "####........"
+  ],
+  "look": "yolcu"
+}

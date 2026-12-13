@@ -60,6 +60,9 @@ public sealed class Simulation
     public int NextWreckId { get; set; } = 1;
     /// <summary>Tersanede satılan tasarımlar (Main doldurur; kayıttan filo kurarken de kullanılır).</summary>
     public List<ShipDesign> ShipyardDesigns { get; } = new();
+    /// <summary>Parça kataloğu (oyunda Main verir; testlerde boş olabilir): ırk donanımı için.</summary>
+    public Data.GameCatalog? Catalog { get; set; }
+    public Dictionary<string, ShipDesign> RaceDesigns { get; } = new();
     /// <summary>Demo sınırları açık (World.DemoMode).</summary>
     public bool DemoMode { get; set; }
     /// <summary>Bilinen fiyatlar (World.PriceBook): "istasyon|mal" → son görülen.</summary>

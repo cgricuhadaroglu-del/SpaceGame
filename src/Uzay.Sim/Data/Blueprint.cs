@@ -15,6 +15,8 @@ public sealed record Blueprint
     public string[]? Shape { get; init; }
     /// <summary>Savaş duruşu (tur 34, Cosmoteer GAP 2); null = varsayılan (orta mesafe, burun, yörüngesiz).</summary>
     public StanceDef? Stance { get; init; }
+    /// <summary>Karo gövde görünümü (v0.44): benzersiz gemilerin kendi paleti (kor, yolcu, filiz, sur, gri); null = sahibinin stili.</summary>
+    public string? Look { get; init; }
 }
 
 /// <summary>Mesafe 0 yakın / 1 orta / 2 uzak; yön 0 burun / 1 yan / 2 kıç; yörünge.</summary>

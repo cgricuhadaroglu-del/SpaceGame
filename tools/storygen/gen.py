@@ -138,6 +138,7 @@ for k, en, tr in [
     ("MS_ALT_CAREER_BEACON_JUMPS", "Jump via beacons or ancient gates ({0:0}/{1:0})", "İşaretçi ya da kadim kapıyla atla ({0:0}/{1:0})"),
     ("MS_ALT_CAREER_WORMHOLES", "Travel through wormholes ({0:0}/{1:0})", "Solucan deliğinden geç ({0:0}/{1:0})"),
     ("MS_ALT_CAREER_FABRICATED", "Fabricate parts aboard ({0:0}/{1:0})", "Gemide parça üret ({0:0}/{1:0})"),
+    ("MS_ALT_STILL", "Hold still, weapons silent ({0:0}/{1:0} s)", "Kıpırdama, silahlar sussun ({0:0}/{1:0} sn)"),
     ("MS_ALT_CHRONICLE", "Read chapters of the Eight Houses' chronicle ({0:0}/{1:0})", "Sekiz Hane kroniğinden bölüm oku ({0:0}/{1:0})"),
     ("MS_ALT_DAY", "Wait until day {1:0} (day {0:0})", "{1:0}. güne kadar bekle ({0:0}. gün)"),
     ("MS_ALT_FLAG", "Finish the earlier story step", "Önceki hikâye adımını bitir"),
@@ -157,15 +158,19 @@ for n, en, tr in [(1, "Act 1: The Blinking Gate", "Perde 1: Kırpışan Kapı"),
 SIDE = []
 
 
-def arc(aid, where, title, rumor, steps):
+def arc(aid, where, title, rumor, steps, kind="side", mood="", atmos=None):
     S(f"ARC_{aid.upper()}_TITLE", *title)
     S(f"ARC_{aid.upper()}_RUMOR", *rumor)
-    SIDE.append({"id": aid, "kind": "side", "where": where, "steps": steps})
+    d = {"id": aid, "kind": kind, "where": where, "steps": steps}
+    if mood: d["mood"] = mood
+    if atmos:
+        d["atmos"] = [S(f"ARC_{aid.upper()}_ATMO_{i}", en, tr) for i, (en, tr) in enumerate(atmos, 1)]
+    SIDE.append(d)
 
 
 M = []
 HERE = os.path.dirname(os.path.abspath(__file__))
-for _part in ("main_arc.py", "side_arcs.py", "ancient_arcs.py", "lore.py"):
+for _part in ("main_arc.py", "main_arc2.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "lore.py"):
     _p = os.path.join(HERE, _part)
     if os.path.exists(_p):
         exec(compile(open(_p, encoding="utf-8").read(), _p, "exec"), globals())

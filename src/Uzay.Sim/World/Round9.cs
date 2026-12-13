@@ -253,7 +253,7 @@ public static class Fronts
         for (int i = 0; i < n && armed.Count > 0; i++)
         {
             var d = armed[(i + sys.Id) % armed.Count];
-            var s = sim.Spawn(d, center - dir * 70f + side * ((i - n / 2f) * 12f), MathF.Atan2(dir.Y, dir.X), 0, AiKind.Patrol);
+            var s = sim.Spawn(RaceKit.For(sim, d, owner.ArtStyle), center - dir * 70f + side * ((i - n / 2f) * 12f), MathF.Atan2(dir.Y, dir.X), 0, AiKind.Patrol);
             s.Style = owner.ArtStyle; s.PatrolLife = 300f;
         }
         if (sys.Danger >= 2 && sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == "heavy_cruiser") is { } cr)

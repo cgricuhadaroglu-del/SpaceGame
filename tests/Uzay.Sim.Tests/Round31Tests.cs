@@ -726,3 +726,36 @@ public class RoleGearTests
         Assert.Equal(0, RoleGear.DrillBonus(s, small));
     }
 }
+
+public class RaceKitTests
+{
+    [Fact]
+    public void RaceKit_SwapsSignatureWeapons_AndKeepsDesignValid()
+    {
+        var sim = Round5Tests.NewSim();
+        sim.Catalog = Round5Tests.Cat;
+        var bp = TestData.LoadBlueprint("patrol_corvette");
+        var d = ShipBuilder.Build(bp, Round5Tests.Cat).Design!;
+        var mavi = RaceKit.For(sim, d, "mavi");
+        var orun = RaceKit.For(sim, d, "orun");
+        Assert.Same(mavi, RaceKit.For(sim, d, "mavi"));
+        Assert.Equal(d.Parts.Count, mavi.Parts.Count);
+        if (d.Parts.Any(p => p.Def.Id == "cannon"))
+        {
+            Assert.Contains(mavi.Parts, p => p.Def.Id == "mavi_beam");
+            Assert.Contains(orun.Parts, p => p.Def.Id == "orun_chime");
+        }
+        Assert.Same(d, RaceKit.For(sim, d, ""));
+    }
+
+    [Fact]
+    public void UniqueShips_AreValidDesigns()
+    {
+        foreach (var id in new[] { "unique_kor", "unique_yolcu", "unique_filiz", "unique_sur", "unique_gri_kabuk" })
+        {
+            var r = ShipBuilder.Build(TestData.LoadBlueprint(id), Round5Tests.Cat);
+            Assert.True(r.IsValid, id + ": " + string.Join(",", r.Issues.Select(i => i.Code)));
+            Assert.NotNull(r.Design!.Blueprint.Look);
+        }
+    }
+}

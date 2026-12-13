@@ -123,7 +123,7 @@ public partial class ShipView : Node2D
 
         // Gövde
         var hullArt = ShipArt.Hull(hull.Id, Ship.Style);
-        if (hull.Custom) DrawTileHull(this, design, Paint);
+        if (hull.Custom) DrawTileHull(this, design, Paint, Ship?.Style ?? "");
         else if (hullArt is not null)
         {
             DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false, Paint is { } paint ? Colors.White.Lerp(paint, 0.45f) : Colors.White);
@@ -185,14 +185,34 @@ public partial class ShipView : Node2D
     /// Çizilmiş gövde (C13) karo ile: iç karo düz, açık kenarlar turuncu şerit, dış köşeler pahlı.
     /// Hücre başına bir çokgen; kenar ve köşe türü <see cref="Uzay.Sim.Ships.CustomHull.OpenEdges"/>'den.
     /// </summary>
-    internal static void DrawTileHull(CanvasItem target, ShipDesign design, Color? paint)
+    /// <summary>Karo gövde paleti: (dış kaplama, ikinci kaplama, iç güverte, şerit). Irk stili ya da benzersiz gemi görünümü.</summary>
+    public static (Color Fill, Color Plate, Color Deck, Color Trim) TilePalette(string look) => look switch
+    {
+        "mavi" => (new(0.74f, 0.75f, 0.76f), new(0.66f, 0.68f, 0.7f), new(0.84f, 0.86f, 0.88f), new(0.29f, 0.56f, 0.85f)),
+        "korsan" => (new(0.27f, 0.23f, 0.21f), new(0.21f, 0.18f, 0.17f), new(0.36f, 0.3f, 0.27f), new(0.78f, 0.24f, 0.18f)),
+        "orun" => (new(0.2f, 0.46f, 0.42f), new(0.16f, 0.38f, 0.36f), new(0.3f, 0.58f, 0.52f), new(0.6f, 0.45f, 0.85f)),
+        "kul" => (new(0.29f, 0.27f, 0.29f), new(0.22f, 0.2f, 0.22f), new(0.38f, 0.35f, 0.38f), new(0.85f, 0.4f, 0.6f)),
+        "kor" => (new(0.22f, 0.18f, 0.16f), new(0.17f, 0.14f, 0.13f), new(0.33f, 0.26f, 0.2f), new(1f, 0.6f, 0.16f)),
+        "yolcu" => (new(0.8f, 0.84f, 0.9f), new(0.7f, 0.75f, 0.83f), new(0.9f, 0.93f, 0.97f), new(0.3f, 0.8f, 0.95f)),
+        "filiz" => (new(0.3f, 0.46f, 0.26f), new(0.24f, 0.38f, 0.22f), new(0.42f, 0.58f, 0.34f), new(0.75f, 1f, 0.5f)),
+        "sur" => (new(0.62f, 0.55f, 0.42f), new(0.54f, 0.47f, 0.36f), new(0.72f, 0.65f, 0.5f), new(1f, 0.82f, 0.35f)),
+        "gri" => (new(0.34f, 0.34f, 0.37f), new(0.27f, 0.27f, 0.3f), new(0.44f, 0.43f, 0.46f), new(0.75f, 0.62f, 0.72f)),
+        _ => (new(0.42f, 0.39f, 0.36f), new(0.36f, 0.33f, 0.31f), new(0.5f, 0.47f, 0.43f), new(0.92f, 0.52f, 0.16f)),
+    };
+
+    /// <summary>
+    /// Karo gövde (kare kare çizilen gemiler; sanat turu v0.44): dış kaplama + iç güverte zemini, üstten ışık (açık üst/sol kenar,
+    /// gölgeli alt/sağ), panel derzleri, perçinler ve dış kenarda stil şeridi. Cosmoteer gibi modüler, kendi stilimizde.
+    /// </summary>
+    internal static void DrawTileHull(CanvasItem target, ShipDesign design, Color? paint, string style = "")
     {
         var hull = design.Hull;
         var shape = hull.Layout;
-        var fill = new Color(0.42f, 0.39f, 0.36f);
-        var plate = new Color(0.36f, 0.33f, 0.31f);
-        var trim = paint is { } pc ? pc : new Color(0.92f, 0.52f, 0.16f);
+        var pal = TilePalette(design.Blueprint.Look ?? style);
+        var fill = pal.Fill; var plate = pal.Plate;
+        var trim = design.Blueprint.Look is null && paint is { } pc ? pc : pal.Trim;
         var dark = new Color(0.1f, 0.09f, 0.09f);
+        var lite = new Color(1f, 1f, 1f, 0.16f); var shade = new Color(0f, 0f, 0f, 0.22f);
         float ch = U * 0.38f;
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
@@ -209,8 +229,27 @@ public partial class ShipView : Node2D
                 Corner(p2, p1, p3, (open & 6) == 6);
                 Corner(p3, p2, p0, (open & 12) == 12);
                 var poly = pts.ToArray();
-                target.DrawColoredPolygon(poly, ((x + y) & 1) == 0 ? fill : plate);
-                // açık kenarlar: koyu dış çizgi + iç turuncu şerit
+                bool inner = open == 0;
+                target.DrawColoredPolygon(poly, inner ? pal.Deck.Darkened(((x + y) & 1) * 0.06f) : ((x + y) & 1) == 0 ? fill : plate);
+                if (inner)
+                {
+                    // iç güverte: ızgara zemin (tayfanın yürüdüğü yer), ince derz ve köşe cıvataları
+                    target.DrawRect(r.Grow(-0.5f), new Color(0f, 0f, 0f, 0.28f), false, 1f);
+                    target.DrawLine(p0 + new Vector2(2, 2), p1 + new Vector2(-2, 2), lite, 1f);
+                    target.DrawLine(p0 + new Vector2(2, 2), p3 + new Vector2(2, -2), lite, 1f);
+                    float q = U * 0.2f;
+                    target.DrawCircle(p0 + new Vector2(q, q), 1f, shade); target.DrawCircle(p2 - new Vector2(q, q), 1f, shade);
+                }
+                else
+                {
+                    // kaplama: üstten ışık + panel derzi
+                    var c = r.GetCenter();
+                    target.DrawLine(new Vector2(p0.X + 3, c.Y), new Vector2(p1.X - 3, c.Y), new Color(0f, 0f, 0f, 0.18f), 1f);
+                    target.DrawRect(new Rect2(p0 + new Vector2(2, 2), new Vector2(r.Size.X - 4, r.Size.Y * 0.22f)), lite);
+                    target.DrawRect(new Rect2(new Vector2(p0.X + 2, p2.Y - r.Size.Y * 0.2f - 2), new Vector2(r.Size.X - 4, r.Size.Y * 0.2f)), shade);
+                    target.DrawCircle(p0 + new Vector2(4, 4), 1.1f, new Color(0f, 0f, 0f, 0.4f)); target.DrawCircle(p1 + new Vector2(-4, 4), 1.1f, new Color(0f, 0f, 0f, 0.4f));
+                }
+                // açık kenarlar: koyu dış çizgi + iç stil şeridi
                 for (int k = 0; k < poly.Length; k++)
                 {
                     var a = poly[k]; var b = poly[(k + 1) % poly.Length];
@@ -219,12 +258,11 @@ public partial class ShipView : Node2D
                         || (open & 8) != 0 && Mathf.IsEqualApprox(mid.X, p0.X) || (open & 2) != 0 && Mathf.IsEqualApprox(mid.X, p2.X)
                         || !Mathf.IsEqualApprox(a.X, b.X) && !Mathf.IsEqualApprox(a.Y, b.Y); // pah
                     if (!edge) continue;
-                    target.DrawLine(a, b, dark, 3f, true);
-                    var inward = (r.GetCenter() - mid).Normalized() * 2.5f;
-                    target.DrawLine(a + inward, b + inward, trim, 2f, true);
+                    target.DrawLine(a, b, dark, 3.4f, true);
+                    var inward = (r.GetCenter() - mid).Normalized() * 2.8f;
+                    target.DrawLine(a + inward, b + inward, trim, 2.2f, true);
+                    target.DrawLine(a + inward * 1.9f, b + inward * 1.9f, new Color(0f, 0f, 0f, 0.3f), 1f, true);
                 }
-                // iç perçin
-                if (open == 0) target.DrawCircle(r.GetCenter(), 1.2f, new Color(0.3f, 0.28f, 0.26f));
             }
     }
 

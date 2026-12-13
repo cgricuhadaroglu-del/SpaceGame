@@ -662,15 +662,6 @@ M.append(step("m4_lastkeeper", 4,
     reward={"research": 50, "title": "keeper_heard"}))
 
 
-# ---- sıralama: ekler tek listede doğru yerine dizilir
-ORDER = """m1_signal m1_crows m1_table m1_job_amber m1_job_azure m1_job_secret m1_dust m1_read m1_ready m1_net
-m2_route m2_convoy m2_shades m2_empty m2_outfit m2_den m2_refugees m2_rescue m2_raven m2_ledger
-m3_chime m3_trust m3_voyage m3_vault m3_split m3_border m3_spark m3_after_vela m3_after_noor m3_after_unite m3_night m3_herald m3_reveal m3_pieces
-m4_muster m4_forge m4_raven_spared m4_raven_jailed m4_storm m4_wake m4_orun m4_trace m4_lastkeeper m4_choice""".split()
-_by = {d["id"]: d for d in M}
-assert set(ORDER) == set(_by), set(ORDER) ^ set(_by)
-M[:] = [_by[i] for i in ORDER]
-
 # =====================================================================================================================
 # Son sözler (son ekranına eklenir)
 # =====================================================================================================================

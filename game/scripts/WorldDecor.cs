@@ -93,11 +93,31 @@ public partial class WorldDecor : Node2D
             poly[^1] = poly[0];
 
             var ore = GoodColor(a.Good);
-            var baseCol = new Color(0.36f, 0.33f, 0.31f).Lerp(ore, 0.25f);
-            DrawColoredPolygon(poly[..^1], baseCol);
-            // maden damarları: renkli lekeler
+            var baseCol = new Color(0.33f, 0.3f, 0.28f).Lerp(ore, 0.14f);
+            // sanat turu v0.44: yıldızdan gelen ışık (aydınlık yüz, gölgeli yüz), kraterler, parlayan cevher kristalleri
+            var light = (Units.ToPixels(_sim.CurrentSystem.StarPosition) - center).Normalized();
+            DrawColoredPolygon(poly[..^1], baseCol.Darkened(0.35f));
+            var lit = new Vector2[unit.Length];
+            for (int i = 0; i < unit.Length; i++) lit[i] = center + light * r * 0.16f + unit[i] * r * 0.8f;
+            DrawColoredPolygon(lit, baseCol);
+            for (int i = 0; i < unit.Length; i++) lit[i] = center + light * r * 0.36f + unit[i] * r * 0.48f;
+            DrawColoredPolygon(lit, baseCol.Lightened(0.14f));
+            for (int i = 0; i < 2 + a.Variant % 2; i++)
+            {
+                var cp = center + unit[(i * 4 + a.Variant + 1) % unit.Length] * r * 0.38f;
+                float cr = r * (0.1f + 0.04f * i);
+                DrawCircle(cp, cr, baseCol.Darkened(0.3f));
+                DrawArc(cp, cr, light.Angle() + Mathf.Pi - 1.2f, light.Angle() + Mathf.Pi + 1.2f, 8, baseCol.Lightened(0.25f), 1.2f, true);
+            }
             for (int i = 0; i < 3; i++)
-                DrawCircle(center + unit[(i * 3 + a.Variant) % unit.Length] * r * 0.45f, r * 0.18f, ore.Darkened(0.1f));
+            {
+                var op = center + unit[(i * 3 + a.Variant) % unit.Length] * r * 0.5f;
+                float os = r * (0.13f + 0.03f * i);
+                var dir = unit[(i * 3 + a.Variant) % unit.Length].Normalized(); var sd = dir.Orthogonal();
+                DrawColoredPolygon(new[] { op + dir * os * 1.5f, op + sd * os * 0.7f, op - dir * os * 0.8f, op - sd * os * 0.7f }, ore);
+                DrawColoredPolygon(new[] { op + dir * os * 1.5f, op + sd * os * 0.7f, op }, ore.Lightened(0.35f));
+                Glow.Disc(this, op, os * 2.4f, new Color(ore.Lightened(0.2f), 0.3f + 0.12f * Mathf.Sin((float)Time.GetTicksMsec() / 600f + a.Id + i)));
+            }
             DrawPolyline(poly, outline, 2.5f, true);
         }
 
@@ -325,9 +345,9 @@ public partial class WorldDecor : Node2D
         for (int i = 0; i < unit.Length; i++)
         {
             float br = 1f + 0.06f * Mathf.Sin(t * 0.7f + i + a.Id);
-            DrawCircle(c + unit[i] * r * 0.75f, r * 0.62f * br, new Color(col, 0.10f));
+            Glow.Disc(this, c + unit[i] * r * 0.75f, r * 0.9f * br, new Color(col, 0.22f));
         }
-        DrawCircle(c, r * 0.7f, new Color(col.Lightened(0.2f), 0.14f));
+        Glow.Disc(this, c, r * 1.1f, new Color(col.Lightened(0.3f), 0.35f));
         DrawArc(c, r * 1.2f, 0, Mathf.Tau, 40, new Color(col, 0.12f), 2f, true);
     }
 
@@ -350,7 +370,7 @@ public partial class WorldDecor : Node2D
             float d = Mathf.Sqrt(rng.Randf()) * r * 0.8f;
             float br = r * rng.RandfRange(0.25f, 0.5f);
             var p = c + Vector2.FromAngle(a) * d;
-            for (int k = 3; k >= 1; k--) DrawCircle(p, br * (0.5f + k * 0.2f), new Color(col, 0.014f * (4 - k)));
+            Glow.Disc(this, p, br * 1.5f, new Color(i % 4 == 0 ? col.Lightened(0.25f) : col, 0.09f));
         }
         for (int i = 0; i < 40; i++)
         {
@@ -522,11 +542,24 @@ public partial class WorldDecor : Node2D
         {
             DrawArc(c, p.Orbit * U, 0, Mathf.Tau, 128, new Color(1, 1, 1, 0.05f), 2f, true);
         }
-        for (int k = 6; k >= 1; k--)
-            DrawCircle(c, sr * (1 + k * 0.35f), new Color(sc, 0.035f));
-        DrawCircle(c, sr * 1.08f + Mathf.Sin(t * 1.3f) * 3f, new Color(sc.Lightened(0.2f), 0.5f));
+        // sanat turu v0.44: taç (geniş yumuşak ışık), dönen ışınlar, yüzey lekeleri, kenar parlaması
+        Glow.Disc(this, c, sr * 6f, new Color(sc, 0.16f));
+        Glow.Disc(this, c, sr * 3.2f, new Color(sc, 0.3f));
+        for (int k = 0; k < 10; k++)
+        {
+            float ra = k * Mathf.Tau / 10 + t * 0.03f + Mathf.Sin(k * 2.1f) * 0.2f;
+            float rl = sr * (2.2f + 0.7f * Mathf.Sin(t * 0.5f + k * 1.7f));
+            var rd = Vector2.FromAngle(ra);
+            Glow.Streak(this, c + rd * (sr * 0.8f + rl), rd, rl, sr * 0.5f, new Color(sc.Lightened(0.2f), 0.2f));
+        }
+        Glow.Disc(this, c, sr * 1.5f + Mathf.Sin(t * 1.3f) * 3f, new Color(sc.Lightened(0.25f), 0.75f), Glow.Hot);
         DrawCircle(c, sr, sc);
-        DrawCircle(c, sr * 0.7f, sc.Lightened(0.45f));
+        for (int k = 0; k < 7; k++)
+        {
+            float ga = k * 0.9f + t * 0.02f; float gd = sr * (0.25f + 0.08f * (k % 4));
+            Glow.Disc(this, c + Vector2.FromAngle(ga) * gd, sr * (0.3f + 0.05f * (k % 3)), new Color(k % 3 == 0 ? sc.Darkened(0.18f) : sc.Lightened(0.35f), 0.5f));
+        }
+        Glow.Disc(this, c, sr * 0.75f, new Color(sc.Lightened(0.6f), 0.85f), Glow.Hot);
 
         foreach (var p in sys.Planets)
         {
@@ -536,6 +569,12 @@ public partial class WorldDecor : Node2D
             float r = p.Size * U;
             var toStar = (c - pos).Normalized();
             var pArt = ShipArt.World("planets", "planet_" + p.Type);
+            int pIndex = sys.Planets.IndexOf(p);
+            var look = Uzay.Sim.World.Celestials.PlanetLook(g.Seed, sys.Id, pIndex, p.Type);
+            // atmosfer ışıması + halkanın arka yarısı
+            Glow.Disc(this, pos, r * 1.45f, new Color(pc.Lightened(0.3f), 0.35f));
+            float ringTilt = 0.32f + 0.1f * (pIndex % 3), ringRot = 0.4f + pIndex * 0.7f;
+            if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
             if (pArt is not null)
             {
                 // çizimin ışıklı yüzü +X: yıldıza döndür (176 px disk / 192 px kare)
@@ -545,13 +584,44 @@ public partial class WorldDecor : Node2D
                 DrawTextureRect(pArt.Lit, rect, false);
                 if (pArt.Emit is not null) DrawTextureRect(pArt.Emit, rect, false);
                 DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
                 continue;
             }
             DrawCircle(pos, r, pc.Darkened(0.35f));
             DrawCircle(pos + toStar * r * 0.22f, r * 0.78f, pc);
             DrawArc(pos, r, 0, Mathf.Tau, 48, new Color(0.08f, 0.07f, 0.08f), 3f, true);
-            if (p.Type == "gas")
-                DrawArc(pos, r * 1.45f, -0.4f, Mathf.Pi - 0.4f, 32, new Color(pc.Lightened(0.3f), 0.6f), 3f, true);
+            PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
+        }
+    }
+
+    /// <summary>Halka: eğik elips, iki bant; arka yarı gezegenden önce, ön yarı sonra çizilir.</summary>
+    private void DrawRing(Vector2 pos, float r, float rot, float tilt, Color pc, bool back)
+    {
+        DrawSetTransform(pos, rot, new Vector2(1f, tilt));
+        float a0 = back ? Mathf.Pi : 0f, a1 = back ? Mathf.Tau : Mathf.Pi;
+        DrawArc(Vector2.Zero, r * 1.55f, a0, a1, 40, new Color(pc.Lightened(0.45f), 0.75f), r * 0.16f, true);
+        DrawArc(Vector2.Zero, r * 1.82f, a0, a1, 40, new Color(pc.Lightened(0.2f), 0.5f), r * 0.09f, true);
+        DrawArc(Vector2.Zero, r * 1.98f, a0, a1, 40, new Color(pc.Lightened(0.55f), 0.3f), r * 0.04f, true);
+        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
+    /// <summary>Gece yüzü gölgesi, kenar ışığı, halkanın ön yarısı ve yörüngedeki aylar.</summary>
+    private void PlanetExtras(Vector2 pos, float r, Vector2 toStar, Color pc, bool ring, int moons, float ringRot, float ringTilt, int index, float t)
+    {
+        // yıldıza bakan kenarda ince ışık yayı
+        DrawArc(pos, r * 0.985f, toStar.Angle() - 1.1f, toStar.Angle() + 1.1f, 24, new Color(1f, 1f, 1f, 0.22f), 2f, true);
+        if (ring) DrawRing(pos, r, ringRot, ringTilt, pc, false);
+        for (int m = 0; m < moons; m++)
+        {
+            float mo = r * (1.9f + 0.7f * m) + (ring ? r * 0.5f : 0f);
+            float ma = t * (0.05f / (1 + m)) + index * 1.3f + m * 2.4f;
+            var mp = pos + Vector2.FromAngle(ma) * mo;
+            float mr = Mathf.Max(3f, r * (0.14f - 0.03f * m));
+            DrawArc(pos, mo, 0, Mathf.Tau, 48, new Color(1, 1, 1, 0.035f), 1f, true);
+            DrawCircle(mp, mr, new Color(0.3f, 0.3f, 0.33f));
+            DrawCircle(mp + toStar * mr * 0.25f, mr * 0.72f, new Color(0.68f, 0.67f, 0.7f));
+            DrawCircle(mp - toStar.Orthogonal() * mr * 0.3f, mr * 0.18f, new Color(0.45f, 0.45f, 0.48f));
+            DrawArc(mp, mr, 0, Mathf.Tau, 20, new Color(0.08f, 0.07f, 0.08f), 1.5f, true);
         }
     }
 

@@ -1,0 +1,148 @@
+{
+  "id": "unique_filiz",
+  "nameKey": "SHIP_UNIQUE_FILIZ",
+  "hull": "hull_frigate",
+  "parts": [
+    {
+      "part": "living_hull",
+      "x": 12,
+      "y": 3.5
+    },
+    {
+      "part": "living_hull",
+      "x": 12,
+      "y": 4.5
+    },
+    {
+      "part": "living_hull",
+      "x": 11,
+      "y": 2.5
+    },
+    {
+      "part": "living_hull",
+      "x": 11,
+      "y": 5.5
+    },
+    {
+      "part": "living_hull",
+      "x": 10,
+      "y": 3.5
+    },
+    {
+      "part": "living_hull",
+      "x": 10,
+      "y": 4.5
+    },
+    {
+      "part": "nanite_beam",
+      "x": 10,
+      "y": 1.5
+    },
+    {
+      "part": "repair_beam",
+      "x": 10,
+      "y": 6.5
+    },
+    {
+      "part": "repair_beam",
+      "x": 9,
+      "y": 2.5
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 5.5
+    },
+    {
+      "part": "engine_small",
+      "x": 0.5,
+      "y": 3.5
+    },
+    {
+      "part": "reactor_fusion",
+      "x": 6.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_small_t3",
+      "x": 0.5,
+      "y": 4.5
+    },
+    {
+      "part": "engine_small_t3",
+      "x": 1.5,
+      "y": 3.5
+    },
+    {
+      "part": "engine_small_t3",
+      "x": 1.5,
+      "y": 4.5
+    },
+    {
+      "part": "supply_bay",
+      "x": 6.5,
+      "y": 5.5
+    },
+    {
+      "part": "supply_bay",
+      "x": 4.5,
+      "y": 3.5
+    },
+    {
+      "part": "shield_t4",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "part": "turret_nova",
+      "x": 4.5,
+      "y": 6.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 4.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 1.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 6.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 0.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 7.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 5.5
+    }
+  ],
+  "shape": [
+    "....#####....",
+    "..#########..",
+    ".###########.",
+    "#############",
+    "#############",
+    ".###########.",
+    "..#########..",
+    "....#####...."
+  ],
+  "look": "filiz"
+}

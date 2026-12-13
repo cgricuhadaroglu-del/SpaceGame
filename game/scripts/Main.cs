@@ -417,6 +417,14 @@ public partial class Main : Node2D
             _sim.Mech.PatrolTimer = -1;
         }
         Round31Demo();
+        if (OS.GetCmdlineUserArgs().Contains("--unique-demo") && Player is { } uqp) // bulutta görsel kontrol: beş benzersiz gemi
+        {
+            uqp.Teleport(uqp.Position + new NVec(0, -300), 0); uqp.Velocity = NVec.Zero;
+            foreach (var t in Uzay.Sim.World.Research.Techs) _sim.Mech.Techs.Add(t.Id);
+            foreach (var ud in _sim.UniqueDesigns.Values) Uzay.Sim.World.Fleet.Add(_sim, ud, uqp.Position, uqp.Style);
+            Uzay.Sim.World.Fleet.Regroup(_sim, uqp.Position, 0);
+            _holdStill = true; _camera.StepZoom(-1); _camera.StepZoom(-1); _camera.StepZoom(-1);
+        }
         if (OS.GetCmdlineUserArgs().Contains("--dread-demo") && Player is { } ddp) // bulutta görsel kontrol: dretnot + savaş ağası (21-24. tur)
         {
             ddp.Teleport(ddp.Position + new NVec(0, -260), 0); ddp.Velocity = NVec.Zero;
@@ -729,6 +737,7 @@ public partial class Main : Node2D
         };
         sim.SetupGalaxy(GalaxyGenerator.Generate(def, _data.Economy, seed), _data.Economy);
         sim.NestDesign = Design(_data.Economy.PirateNest);
+        sim.Catalog = _data.Catalog;
         sim.TowerDesign = Design(_data.Economy.DefenseTower);
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
@@ -739,6 +748,9 @@ public partial class Main : Node2D
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
         foreach (var id in _data.Economy.FleetShips)
             if (Design(id) is { } fd) sim.ShipyardDesigns.Add(fd);
+        // beş Hane'nin benzersiz gemileri: tersanede satılmaz, kadim görev zincirlerinin ödülüdür (MainStory)
+        foreach (var uid in new[] { "unique_kor", "unique_yolcu", "unique_filiz", "unique_sur", "unique_gri_kabuk" })
+            if (Design(uid) is { } ud) sim.UniqueDesigns[uid] = ud;
         if (Session.Demo) Uzay.Sim.World.DemoMode.Apply(sim);
         return sim;
     }

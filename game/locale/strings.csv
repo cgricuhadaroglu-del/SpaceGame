@@ -3603,3 +3603,113 @@ TW_BLOCK_GEAR,Needs a role item in your fleet: {0},Filoda rol eşyası gerekir: 
 RESEARCH_WHY_GEAR,Needs a role item in your fleet: {0},Filoda rol eşyası gerekir: {0}
 RESEARCH_WHY_REP,Needs standing {1} with {0},{0} ile {1} itibar gerekir
 RESEARCH_ROLE_LOCK,Role item: {0},Rol eşyası: {0}
+SHIP_UNIQUE_KOR,Ember (Hearth House),Kor (Ocak Hanesi)
+SHIP_UNIQUE_YOLCU,Wanderer (House of Passage),Yolcu (Göç Hanesi)
+SHIP_UNIQUE_FILIZ,Sprout (Garden House),Filiz (Bahçe Hanesi)
+SHIP_UNIQUE_SUR,Rampart (Wall House),Sur (Sur Hanesi)
+SHIP_UNIQUE_GRI_KABUK,Grey Shell (Shadow House),Gri Kabuk (Gölge Hanesi)
+PART_MAVI_BEAM,Union beam,Birlik ışını
+PART_DESC_MAVI_BEAM,"Blue Union signature: a clean, long-reaching beam that sips power.","Mavi Birlik imzası: temiz, uzun menzilli, az enerji yiyen ışın."
+PART_ORUN_CHIME,Chime lance,Çan mızrağı
+PART_DESC_ORUN_CHIME,Orun resonance weapon: slow turquoise pulses that ring through shields.,Orun rezonans silahı: kalkanın içinden çınlayarak geçen yavaş turkuaz darbeler.
+PART_KUL_DUST,Dust caster,Toz saçan
+PART_DESC_KUL_DUST,Ash weapon: a short-range cloud of corrosive dust.,"Kül silahı: kısa menzilli, aşındırıcı toz bulutu."
+MS_ALT_STILL,"Hold still, weapons silent ({0:0}/{1:0} s)","Kıpırdama, silahlar sussun ({0:0}/{1:0} sn)"
+MS_WHO_TALLY,The Tally (choir of machines),Sayıcılar (makine korosu)
+MS_WHO_ONE,"One, a Tally unit","Bir, Sayıcı birimi"
+MS_M1_WATCHER_SAY1,"That's Orun glass. They never come this close. If it wanted to hurt you, you'd know. Don't twitch.",Bu Orun camı. Bu kadar yaklaşmazlar. Sana zarar vermek isteseydi anlardın. Kıpırdama.
+MS_M1_WATCHER_DONE1,"The probe chimes once, a note so low you feel it in your teeth. It leaves a sliver of crystal floating where it was, and goes. Nobody taught it to say goodbye.","Sonda bir kez çalıyor, dişlerinde hissettiğin kadar pes bir nota. Durduğu yerde yüzen bir kristal kıymığı bırakıp gidiyor. Kimse ona hoşça kal demeyi öğretmemiş."
+MS_M1_WATCHER_TITLE,The watcher,Gözcü
+MS_M1_WATCHER_TEXT,"A small crystal probe has parked off your bow. It does not answer hails. Hold still, weapons silent, and let it look.","Küçük bir kristal sonda burnunun önünde durdu. Çağrılara cevap vermiyor. Kıpırdama, silahların sussun ve bakmasına izin ver."
+MS_M2_SHARDRAIN_SAY1,"Rocks don't fall out of empty space. And they don't hum. Somebody tore a hole somewhere, and this is what's leaking.",Taşlar boş uzaydan düşmez. Mırıldanmaz da. Biri bir yerde delik açtı ve sızan bu.
+MS_M2_SHARDRAIN_DONE1,"Held together in your hold, the shards hum in a chord. Pulled apart, each hums one note of a song nobody here knows.",Ambarda bir aradayken kırıklar bir akor mırıldanıyor. Ayırınca her biri burada kimsenin bilmediği bir şarkının tek notasını mırıldanıyor.
+MS_M2_SHARDRAIN_TITLE,Shard rain,Kırık yağmuru
+MS_M2_SHARDRAIN_TEXT,"Void shards are falling out of nowhere in {0}, singing as they cool. Mine them, scan the rain, or haul what others mined.","{0} sisteminde boşluk kırıkları hiçlikten yağıyor, soğurken şarkı söylüyorlar. Kaz, yağmuru tara ya da başkalarının kazdığını taşı."
+MS_M2_ECHO_SAY1,"""Who are you?"" ...Who are you? ""Who is the one carrying the warm stone?"" ...Who is the one carrying the cold stone?","""Sen kimsin?"" ...Sen kimsin? ""Sıcak taşı taşıyan kim?"" ...Soğuk taşı taşıyan kim?"
+MS_M2_ECHO_DONE1,"""The stone is cold where you were not. Go where it is warm. We will be listening."" The skiff leaves without a sound, which you realise is the loudest thing an Orun can do.","""Taş, senin olmadığın yerde soğuk. Sıcak olduğu yere git. Dinliyor olacağız."" Tekne ses çıkarmadan gidiyor; bunun bir Orun'un yapabileceği en gürültülü şey olduğunu sonradan anlıyorsun."
+MS_M2_ECHO_TITLE,The echo envoy,Yankı elçi
+MS_M2_ECHO_TEXT,"An Orun skiff waits at the start station. It speaks only by repeating your words back, a little changed. Dock and talk to it.",Başlangıç istasyonunda bir Orun teknesi bekliyor. Yalnızca sözlerini biraz değiştirerek geri tekrarlayarak konuşuyor. Yanaş ve onunla konuş.
+MS_M2_ANSWER_SILENCE,"You switch off your comms for a whole day. On the second morning, a crystal sliver is stuck to your hatch.",Telsizini bütün gün kapalı tutuyorsun. İkinci sabah kapağına yapışmış bir kristal kıymığı buluyorsun.
+MS_M2_ANSWER_OPT_SILENCE,Answer with silence,Sessizlikle cevap ver
+MS_M2_ANSWER_OPT_SILENCE_TEXT,"The Orun respect patience. Orun +10. Later, their trial will be shorter.",Orun sabra saygı duyar. Orun +10. İleride sınavları daha kısa sürer.
+MS_M2_ANSWER_SONG,...Your song ends. Why does it end? We will think about this for a long time.,...Şarkın bitiyor. Neden bitiyor? Bunu uzun süre düşüneceğiz.
+MS_M2_ANSWER_OPT_SONG,Play them a human song,Onlara bir insan şarkısı çal
+MS_M2_ANSWER_OPT_SONG_TEXT,"Strange to them, but honest. Research +15.",Onlar için tuhaf ama dürüst. Araştırma +15.
+MS_M2_ANSWER_GIFT,"The crystal comes back a week later, recut, with one more facet than before.","Kristal bir hafta sonra geri geliyor, yeniden kesilmiş, öncekinden bir yüzü fazla."
+MS_M2_ANSWER_OPT_GIFT,Send them the crystal back,Kristali onlara geri gönder
+MS_M2_ANSWER_OPT_GIFT_TEXT,"Returning a gift is how the Orun say 'we are equals'. Orun +5, they will trust your trade.","Bir armağanı geri vermek Orun dilinde 'eşitiz' demektir. Orun +5, ticaretine güvenirler."
+MS_M2_ANSWER_TITLE,How to answer,Nasıl cevap verilir
+MS_M2_ANSWER_TEXT,"The Orun asked a question in chimes. Usta says they judge the shape of an answer, not its words. Choose how you answer.","Orun çanlarla bir soru sordu. Usta, cevabın sözüne değil şekline baktıklarını söylüyor. Nasıl cevap vereceğini seç."
+MS_M3_LISTEN_SAY1,"You talk while you think. We think while we listen. Sit with us. When you stop waiting for it to end, it will end.",Siz düşünürken konuşuyorsunuz. Biz dinlerken düşünürüz. Bizimle otur. Bitmesini beklemeyi bırakınca biter.
+MS_M3_LISTEN_DONE1,"Good. Now you heard the gate breathing. Every ring breathes, slowly. That is one of them, still alive.","İyi. Artık kapının nefesini duydun. Her halka yavaşça nefes alır. O, onlardan biri, hâlâ yaşıyor."
+MS_M3_LISTEN_TITLE,The listening trial,Dinleme sınavı
+MS_M3_LISTEN_TEXT,"Before the Orun share the vault's meaning, you must listen the Orun way: in their system, engines idle, weapons silent, for a long time.","Orun kasanın anlamını paylaşmadan önce Orun usulü dinlemelisin: onların sisteminde, motor rölantide, silahlar susmuş, uzun süre."
+MS_M3_GIFT_SAY1,"Whatever you do, don't say thank you back. Last guy who did it waited thirty years for a trade license.","Ne yaparsan yap, karşılık olarak teşekkür etme. En son eden ticaret izni için otuz yıl bekledi."
+MS_M3_GIFT_DONE1,"We take it and say nothing, so that it stays a gift and never becomes a trade. Now there is a small silence between us that belongs to you. That is worth more than thanks.","Alıyoruz ve bir şey demiyoruz ki armağan olarak kalsın, ticarete dönmesin. Artık aramızda sana ait küçük bir sessizlik var. Bu teşekkürden değerlidir."
+MS_M3_GIFT_TITLE,A gift with no thanks,Teşekkürsüz armağan
+MS_M3_GIFT_TEXT,"The Orun choir has lost crystal to the Ash. Bring 12 crystal to their outpost. Do not expect thanks: to them, thanking a gift is an insult.",Orun korosu Kül'e kristal kaybetti. Karakollarına 12 kristal getir. Teşekkür bekleme: onlar için armağana teşekkür etmek hakarettir.
+MS_M3_TUNING_HIGH,The high choir rings so bright the station windows sing back. The low choir goes quiet for a season.,Tiz koro öyle parlak çalıyor ki istasyon pencereleri karşılık veriyor. Pes koro bir mevsim susuyor.
+MS_M3_TUNING_OPT_HIGH,Tune it high: to cut,Tiz akort: kessin
+MS_M3_TUNING_OPT_HIGH_TEXT,The Orun will fight beside you harder. Ash shades fall faster near Orun ships.,Orun yanında daha sert savaşır. Orun gemileri yakınında Kül gölgeleri daha çabuk düşer.
+MS_M3_TUNING_LOW,"The low note goes out across the system like a hand on a shoulder. Somewhere, something grey stops moving to listen.",Pes nota sistemin içine omza konan bir el gibi yayılıyor. Bir yerlerde gri bir şey dinlemek için duruyor.
+MS_M3_TUNING_OPT_LOW,Tune it low: to calm,Pes akort: yatıştırsın
+MS_M3_TUNING_OPT_LOW_TEXT,The Ash may hesitate before attacking. A gentler ending becomes easier.,Kül saldırmadan önce duraksayabilir. Daha yumuşak bir son kolaylaşır.
+MS_M3_TUNING_TITLE,Two choirs,İki koro
+MS_M3_TUNING_TEXT,"Two Orun choirs disagree on how to tune the bell lance. The high choir wants it to cut; the low choir wants it to calm. They ask an outsider to choose, because an outsider cannot be in tune with either.","İki Orun korosu çan mızrağının nasıl akort edileceğinde anlaşamıyor. Tiz koro kessin istiyor, pes koro yatıştırsın. Seçmesini bir yabancıdan istiyorlar, çünkü yabancı ikisiyle de akortlu olamaz."
+MS_M3_TALLY_SAY1,OBSERVER 7.402.118 REGISTERED. KEY FRAGMENTS CARRIED: UNRESOLVED. PLEASE PRODUCE: THREE SURVEYS. ERROR TOLERANCE: ZERO.,GÖZLEMCİ 7.402.118 KAYDEDİLDİ. TAŞINAN ANAHTAR PARÇASI: ÇÖZÜLMEDİ. LÜTFEN ÜRETİN: ÜÇ TARAMA. HATA PAYI: SIFIR.
+MS_M3_TALLY_SAY2,"The Tally. The Ennari built them to count the gates. When the Ennari stopped counting, the Tally did not.",Sayıcılar. Ennari onları kapıları saymak için yaptı. Ennari saymayı bırakınca Sayıcılar bırakmadı.
+MS_M3_TALLY_DONE1,COUNT ACCEPTED. YOU ARE NOW A NUMBER WE TRUST. WE HAVE COUNTED THE KEY FOR NINETY-ONE THOUSAND YEARS. WE KNOW WHERE EVERY PIECE HAS BEEN. WE DO NOT KNOW WHY IT MATTERS.,SAYIM KABUL EDİLDİ. ARTIK GÜVENDİĞİMİZ BİR SAYISINIZ. ANAHTARI DOKSAN BİR BİN YILDIR SAYIYORUZ. HER PARÇANIN NEREDE OLDUĞUNU BİLİYORUZ. NEDEN ÖNEMLİ OLDUĞUNU BİLMİYORUZ.
+MS_M3_TALLY_TITLE,The counting machines,Sayan makineler
+MS_M3_TALLY_TEXT,"A fleet of black-and-white cubes has been counting your ships from the edge of every system you visit. Make contact: they answer only to exact numbers. Scan exactly what they ask, or fight their counter-drones.","Siyah-beyaz küplerden bir filo, girdiğin her sistemin kıyısından gemilerini sayıyor. Temas kur: yalnızca kesin sayılara cevap veriyorlar. Tam istediklerini tara ya da sayım dronlarıyla savaş."
+MS_M3_PARLEY_SAY1,...you are warm... ...do not shoot... ...we only want to remember...,...sıcaksın... ...ateş etme... ...yalnızca hatırlamak istiyoruz...
+MS_M3_PARLEY_DONE1,"...we remember now... ...a kitchen... ...bread... ...someone laughing... ...thank you, small warm thing... ...the others are not so gentle...","...şimdi hatırlıyoruz... ...bir mutfak... ...ekmek... ...gülen biri... ...teşekkürler, küçük sıcak şey... ...ötekiler bu kadar nazik değil..."
+MS_M3_PARLEY_TITLE,Talking to the dust,Tozla konuşmak
+MS_M3_PARLEY_TEXT,"A lone Ash shade drifts in {0} without attacking. Approach and hold still with weapons silent. Or, if you cannot trust it, destroy it.","{0} sisteminde tek bir Kül gölgesi saldırmadan sürükleniyor. Yaklaş, kıpırdama ve silahlarını sustur. Ya da ona güvenemiyorsan yok et."
+MS_M3_WARMTH_DONE1,"A girl writes your ship's name on the dome glass with her breath. It stays there longer than breath should, because inside, for once, it is warm.","Bir kız geminin adını kubbe camına nefesiyle yazıyor. Nefesin kalmaması gereken kadar uzun kalıyor, çünkü içerisi bir kez olsun sıcak."
+MS_M3_WARMTH_TITLE,The warm market,Sıcak pazar
+MS_M3_WARMTH_TEXT,"On a dusted moon in {0}, the survivors trade in warmth: a litre of fuel buys a night, a reactor hour buys a name. Bring them 15 fuel, or heat their domes with your own reactor (wait there).","{0} sistemindeki tozlanmış bir ayda hayatta kalanlar sıcaklıkla takas yapıyor: bir litre yakıt bir gece alır, bir reaktör saati bir isim. Onlara 15 yakıt getir ya da kubbelerini kendi reaktörünle ısıt (orada bekle)."
+MS_M3_DREAM_DONE1,"You dream of a city with no floors, people made of light walking on music. Half of them turn grey and drift up through the ceiling like smoke. The other half hold hands and become a ring.","Zemini olmayan bir şehir görüyorsun, müzik üstünde yürüyen ışıktan insanlar. Yarısı griye dönüp duman gibi tavandan süzülüyor. Öbür yarısı el ele tutuşup bir halkaya dönüşüyor."
+MS_M3_DREAM_DONE2,...we did not choose wrong. we chose twice...,...yanlış seçmedik. iki kez seçtik...
+MS_M3_DREAM_TITLE,The vault dreams,Kasa rüya görüyor
+MS_M3_DREAM_TEXT,Return to the Keeper vault in {0}. It wants to show you something while you sleep. Hold still beside it.,{0} sistemindeki Bekçi kasasına dön. Sen uyurken sana bir şey göstermek istiyor. Yanında kıpırdamadan dur.
+MS_M4_COUNCIL_SAY1,"PROPOSAL: ARCHIVE THE ASH. COMPRESS. STORE. NO LOSS OF DATA. LOSS OF SELF: UNDEFINED, THEREFORE ACCEPTABLE.","ÖNERİ: KÜL'Ü ARŞİVLE. SIKIŞTIR. SAKLA. VERİ KAYBI YOK. BENLİK KAYBI: TANIMSIZ, DOLAYISIYLA KABUL EDİLEBİLİR."
+MS_M4_COUNCIL_SAY2,They are children who forgot their way home. You do not archive children.,Onlar eve dönüş yolunu unutmuş çocuklar. Çocuk arşivlenmez.
+MS_M4_COUNCIL_HOLD,"Finally, a plan with a supply schedule. I'll take it.",Sonunda ikmal takvimi olan bir plan. Kabul.
+MS_M4_COUNCIL_OPT_HOLD,Hold the fence,Çiti tut
+MS_M4_COUNCIL_OPT_HOLD_TEXT,"Fleets guard the gates. Republics +10. The Ash stay outside, for now.",Filolar kapıları korur. Cumhuriyetler +10. Kül şimdilik dışarıda kalır.
+MS_M4_COUNCIL_ARCHIVE,ACKNOWLEDGED. STORAGE ALLOCATED: 1.0 GALAXY.,"ONAYLANDI. AYRILAN DEPOLAMA: 1,0 GALAKSİ."
+MS_M4_COUNCIL_OPT_ARCHIVE,Let the Tally prepare their archive,Sayıcılar arşivini hazırlasın
+MS_M4_COUNCIL_OPT_ARCHIVE_TEXT,Research +60. The Orun will grieve. The Tally will remember you exactly.,Araştırma +60. Orun yas tutar. Sayıcılar seni tam olarak hatırlar.
+MS_M4_COUNCIL_HOME,"For the first time in a hundred thousand years, every bell on our ships rings at once.",Yüz bin yılda ilk kez gemilerimizdeki bütün çanlar aynı anda çalıyor.
+MS_M4_COUNCIL_OPT_HOME,Find the Ash a way home,Kül'e eve dönüş yolu bul
+MS_M4_COUNCIL_OPT_HOME_TEXT,"Needs: you listened to the dust. Orun +20. The hardest, kindest plan.",Şart: tozu dinlemiş olmak. Orun +20. En zor ve en şefkatli plan.
+MS_M4_COUNCIL_TITLE,The council of the unlike,Benzemezler meclisi
+MS_M4_COUNCIL_TEXT,"Amber, Azure, the Orun and the Tally meet for the first time, at your request. Each wants a different plan. Decide the plan.","Kehribar, Mavi, Orun ve Sayıcılar senin isteğinle ilk kez bir araya geliyor. Her biri başka bir plan istiyor. Planı sen belirle."
+MS_M4_WARDENS_SAY1,"...we are very old and very tired and we are still holding... ...come closer, we cannot move...","...çok yaşlıyız, çok yorgunuz ve hâlâ tutuyoruz... ...yaklaş, kıpırdayamayız..."
+MS_M4_WARDENS_DONE1,"...you came to the door instead of through it... ...no one has done that in an age... ...we will hold a little longer, for you...","...kapının içinden değil, kapıya geldin... ...bir çağdır kimse bunu yapmadı... ...senin için biraz daha tutarız..."
+MS_M4_WARDENS_TITLE,The three wardens,Üç muhafız
+MS_M4_WARDENS_TEXT,"Each gate warden is a Keeper who became a gate. Three of them are close enough to hear you. Visit the gates at {0} and hold still in their light, or scan their rings.",Her kapı muhafızı kapıya dönüşmüş bir Bekçi. Üçü seni duyacak kadar yakın. {0} sistemindeki kapılara git ve ışıklarında kıpırdamadan dur ya da halkalarını tara.
+MS_M4_TALLY_ONE_SAY1,I counted your crew laughing. Twenty-two times. The number is correct but it is not the answer. Explain.,Mürettebatının gülmesini saydım. Yirmi iki kez. Sayı doğru ama cevap bu değil. Açıkla.
+MS_M4_TALLY_ONE_NAME,One. I will count it as the first thing I own.,Bir. Bunu sahip olduğum ilk şey olarak sayacağım.
+MS_M4_TALLY_ONE_OPT_NAME,Give it a name,Ona bir ad ver
+MS_M4_TALLY_ONE_OPT_NAME_TEXT,It stays with your fleet as an advisor. The Tally call it an error. One calls it a gift.,Danışman olarak filonda kalır. Sayıcılar buna hata der. Bir ise armağan der.
+MS_M4_TALLY_ONE_RETURN,UNIT RESTORED. ANOMALY CORRECTED. ...ANOMALY PERSISTS IN 0.0001 PERCENT OF CHOIR.,"BİRİM GERİ ALINDI. ANOMALİ DÜZELTİLDİ. ...ANOMALİ KORONUN YÜZDE 0,0001'İNDE SÜRÜYOR."
+MS_M4_TALLY_ONE_OPT_RETURN,Send it back to the choir,Onu koroya geri gönder
+MS_M4_TALLY_ONE_OPT_RETURN_TEXT,The Tally reward you for returning a lost unit. 1500 cr.,Sayıcılar kayıp birimi geri verdiğin için ödüllendirir. 1500 kr.
+MS_M4_TALLY_ONE_TITLE,A unit called One,Bir adlı birim
+MS_M4_TALLY_ONE_TEXT,A single Tally cube has broken formation and follows only you. It says it has started counting things that are not numbers. Meet it in {0}.,Tek bir Sayıcı küpü sıradan çıktı ve yalnızca seni izliyor. Sayı olmayan şeyleri saymaya başladığını söylüyor. Onunla {0} sisteminde buluş.
+MS_M4_LASTNIGHT_USTA,Second cup's yours. I bought it the day you brought me that stone. Don't break it.,İkinci fincan senin. O taşı getirdiğin gün almıştım. Kırma.
+MS_M4_LASTNIGHT_OPT_USTA,At Usta's table,Usta'nın masasında
+MS_M4_LASTNIGHT_OPT_USTA_TEXT,Morale +10.,Moral +10.
+MS_M4_LASTNIGHT_ORUN,Tonight we ring nothing. Silence is the last gift we have left to give.,Bu gece hiçbir şey çalmayacağız. Sessizlik verecek son armağanımız.
+MS_M4_LASTNIGHT_OPT_ORUN,Listening with the Orun,Orun'la dinleyerek
+MS_M4_LASTNIGHT_OPT_ORUN_TEXT,Orun +10. You sleep better than you have in years.,Orun +10. Yıllardır olmadığı kadar iyi uyursun.
+MS_M4_LASTNIGHT_ALONE,...we are counting too... ...one more night...,...biz de sayıyoruz... ...bir gece daha...
+MS_M4_LASTNIGHT_OPT_ALONE,"Alone, on the bridge","Yalnız, köprüde"
+MS_M4_LASTNIGHT_OPT_ALONE_TEXT,Research +20. The stone is warm in your hand all night.,Araştırma +20. Taş bütün gece elinde sıcak.
+MS_M4_LASTNIGHT_TITLE,The last quiet night,Son sakin gece
+MS_M4_LASTNIGHT_TEXT,The fleets are ready. Tomorrow you go to the Silent Gate. Dock at home and decide where you spend the last quiet night.,Filolar hazır. Yarın Sessiz Kapı'ya gidiyorsun. Evde yanaş ve son sakin geceyi nerede geçireceğine karar ver.
+MS_EPILOGUE_PLAN_HOLD,"The fence held for another age. The fleets that guarded it took turns, Amber and Azure, and grew old together.","Çit bir çağ daha dayandı. Onu koruyan filolar sırayla nöbet tuttu, Kehribar ve Mavi, ve birlikte yaşlandı."
+MS_EPILOGUE_PLAN_ARCHIVE,"The Tally keep a library that has no end. Somewhere in it, the Ash are stored as perfect numbers. Nobody knows if they dream.",Sayıcılar sonu olmayan bir kütüphane tutuyor. Bir yerinde Kül kusursuz sayılar olarak saklanıyor. Rüya görüp görmedikleri bilinmiyor.
+MS_EPILOGUE_PLAN_HOME,"On some nights, near the gates, people see grey shapes drifting outward instead of in. The Orun ring a low note when they pass.",Bazı geceler kapıların yakınında gri şekillerin içeri değil dışarı süzüldüğü görülür. Geçerlerken Orun pes bir nota çalar.
+MS_EPILOGUE_ONE_NAMED,One still flies with your old fleet. It has counted every sunrise since. It says the number is not the point.,Bir hâlâ eski filonla uçuyor. O günden beri her gün doğumunu saydı. Sayının mesele olmadığını söylüyor.

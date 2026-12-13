@@ -319,7 +319,7 @@ public static class Sights
                 string style = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Republic)?.ArtStyle ?? "";
                 for (int i = 0; i < Math.Min(3, armed.Count == 0 ? 0 : 3); i++)
                 {
-                    var g = sim.Spawn(armed[(i + sys.Id) % armed.Count], s.Pos + new Vector2(-25, i * 9 - 9), 0, 0, AiKind.Patrol);
+                    var g = sim.Spawn(RaceKit.For(sim, armed[(i + sys.Id) % armed.Count], style), s.Pos + new Vector2(-25, i * 9 - 9), 0, 0, AiKind.Patrol);
                     g.Style = style; g.PatrolLife = 240f;
                 }
                 for (int i = 0; i < 3 + Math.Min(3, sys.Danger); i++) sim.SpawnPirateAt(s.Pos + new Vector2(25, i * 8 - 12), MathF.PI);

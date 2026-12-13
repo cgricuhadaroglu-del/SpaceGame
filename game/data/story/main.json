@@ -333,6 +333,41 @@
      "nearStation": true
     },
     {
+     "id": "m1_watcher",
+     "act": 1,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_M1_WATCHER_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M1_WATCHER_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "time": 20
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "start",
+       "time": 8
+      }
+     ],
+     "reward": {
+      "research": 6
+     },
+     "nearStation": true
+    },
+    {
      "id": "m1_read",
      "act": 1,
      "say": [
@@ -593,6 +628,83 @@
      ]
     },
     {
+     "id": "m2_echo",
+     "act": 2,
+     "say": [
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M2_ECHO_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M2_ECHO_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "start"
+      }
+     ],
+     "reward": {
+      "rep": {
+       "orun": 5
+      }
+     }
+    },
+    {
+     "id": "m2_answer",
+     "act": 2,
+     "choice": [
+      {
+       "id": "silence",
+       "rep": {
+        "orun": 10
+       },
+       "flag": "orun_silence",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M2_ANSWER_SILENCE"
+        }
+       ]
+      },
+      {
+       "id": "song",
+       "research": 15,
+       "flag": "orun_song",
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "bright",
+         "key": "MS_M2_ANSWER_SONG"
+        }
+       ]
+      },
+      {
+       "id": "gift",
+       "rep": {
+        "orun": 5
+       },
+       "flag": "orun_gift",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_M2_ANSWER_GIFT"
+        }
+       ]
+      }
+     ],
+     "site": "start"
+    },
+    {
      "id": "m2_outfit",
      "act": 2,
      "say": [
@@ -624,6 +736,47 @@
      ],
      "reward": {
       "credits": 150
+     }
+    },
+    {
+     "id": "m2_shardrain",
+     "act": 2,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "calm",
+       "key": "MS_M2_SHARDRAIN_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M2_SHARDRAIN_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "cargo",
+       "role": "industry",
+       "good": "void_shard",
+       "amount": 4
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "origin",
+       "time": 12
+      },
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 30
+      }
+     ],
+     "reward": {
+      "credits": 200,
+      "research": 10
      }
     },
     {
@@ -972,6 +1125,45 @@
      }
     },
     {
+     "id": "m3_listen",
+     "act": 3,
+     "say": [
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M3_LISTEN_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "dort_can",
+       "expr": "bright",
+       "key": "MS_M3_LISTEN_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "orun",
+       "time": 90
+      },
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "orun",
+       "time": 45,
+       "gear": "xeno"
+      }
+     ],
+     "reward": {
+      "rep": {
+       "orun": 10
+      },
+      "research": 25
+     }
+    },
+    {
      "id": "m3_voyage",
      "act": 3,
      "say": [
@@ -1095,6 +1287,131 @@
        "orun": 10
       },
       "research": 20
+     }
+    },
+    {
+     "id": "m3_gift",
+     "act": 3,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "grin",
+       "key": "MS_M3_GIFT_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "dort_can",
+       "expr": "still",
+       "key": "MS_M3_GIFT_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "orun",
+       "good": "crystal",
+       "amount": 12,
+       "station": "alien"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "orun",
+       "amount": 2500,
+       "station": "alien"
+      }
+     ],
+     "reward": {
+      "rep": {
+       "orun": 15
+      }
+     }
+    },
+    {
+     "id": "m3_tuning",
+     "act": 3,
+     "choice": [
+      {
+       "id": "high",
+       "flag": "tuned_high",
+       "research": 20,
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "bright",
+         "key": "MS_M3_TUNING_HIGH"
+        }
+       ]
+      },
+      {
+       "id": "low",
+       "flag": "tuned_low",
+       "rep": {
+        "orun": 10
+       },
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "dim",
+         "key": "MS_M3_TUNING_LOW"
+        }
+       ]
+      }
+     ],
+     "site": "orun"
+    },
+    {
+     "id": "m3_tally",
+     "act": 3,
+     "say": [
+      {
+       "who": "tally",
+       "expr": "count",
+       "key": "MS_M3_TALLY_SAY1"
+      },
+      {
+       "who": "dort_can",
+       "expr": "dim",
+       "key": "MS_M3_TALLY_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "tally",
+       "expr": "count",
+       "key": "MS_M3_TALLY_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "planet_surveys",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "probes",
+       "count": 3,
+       "gear": "probe"
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 6
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 3,
+      "system": "here"
+     },
+     "reward": {
+      "research": 30,
+      "codex": "lore:race_tally"
      }
     },
     {
@@ -1390,6 +1707,49 @@
      }
     },
     {
+     "id": "m3_parley",
+     "act": 3,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "static",
+       "key": "MS_M3_PARLEY_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "warm",
+       "key": "MS_M3_PARLEY_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "diplomacy",
+       "system": "ash_nest",
+       "time": 40
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "ash_nest",
+       "faction": "ash",
+       "count": 1
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 1,
+      "system": "ash_nest",
+      "power": 0.4
+     },
+     "reward": {
+      "research": 20,
+      "flag": "ash_listened"
+     }
+    },
+    {
      "id": "m3_herald",
      "act": 3,
      "say": [
@@ -1443,6 +1803,87 @@
      "reward": {
       "fragment": true,
       "credits": 600,
+      "research": 30
+     }
+    },
+    {
+     "id": "m3_warmth",
+     "act": 3,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_WARMTH_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "origin",
+       "good": "fuel",
+       "amount": 15,
+       "station": "none"
+      },
+      {
+       "type": "still",
+       "role": "any",
+       "system": "origin",
+       "time": 60
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "origin",
+       "amount": 3000,
+       "station": "none"
+      }
+     ],
+     "reward": {
+      "credits": 200,
+      "rep": {
+       "republic_a": 5,
+       "republic_b": 5
+      }
+     }
+    },
+    {
+     "id": "m3_dream",
+     "act": 3,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_M3_DREAM_DONE1"
+      },
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M3_DREAM_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "vault",
+       "time": 30
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "vault",
+       "time": 10,
+       "gear": "archaeology"
+      },
+      {
+       "type": "still",
+       "role": "any",
+       "system": "vault",
+       "time": 60
+      }
+     ],
+     "reward": {
       "research": 30
      }
     },
@@ -1577,6 +2018,70 @@
      }
     },
     {
+     "id": "m4_council",
+     "act": 4,
+     "say": [
+      {
+       "who": "tally",
+       "expr": "count",
+       "key": "MS_M4_COUNCIL_SAY1"
+      },
+      {
+       "who": "dort_can",
+       "expr": "dim",
+       "key": "MS_M4_COUNCIL_SAY2"
+      }
+     ],
+     "choice": [
+      {
+       "id": "hold",
+       "flag": "plan_hold",
+       "rep": {
+        "republic_a": 10,
+        "republic_b": 10
+       },
+       "then": [
+        {
+         "who": "noor",
+         "expr": "approving",
+         "key": "MS_M4_COUNCIL_HOLD"
+        }
+       ]
+      },
+      {
+       "id": "archive",
+       "flag": "plan_archive",
+       "research": 60,
+       "rep": {
+        "orun": -15
+       },
+       "then": [
+        {
+         "who": "tally",
+         "expr": "count",
+         "key": "MS_M4_COUNCIL_ARCHIVE"
+        }
+       ]
+      },
+      {
+       "id": "home",
+       "flag": "plan_home",
+       "rep": {
+        "orun": 20
+       },
+       "requires": "flag:ash_listened",
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "bright",
+         "key": "MS_M4_COUNCIL_HOME"
+        }
+       ]
+      }
+     ],
+     "site": "border"
+    },
+    {
      "id": "m4_raven_spared",
      "act": 4,
      "say": [
@@ -1650,6 +2155,87 @@
      "ifFlag": "kuzgun_jailed"
     },
     {
+     "id": "m4_wardens",
+     "act": 4,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M4_WARDENS_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "whisper",
+       "expr": "keeper",
+       "key": "MS_M4_WARDENS_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "explore",
+       "system": "border",
+       "time": 45
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "border",
+       "time": 20
+      },
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 3
+      }
+     ],
+     "reward": {
+      "research": 40,
+      "rep": {
+       "orun": 5
+      }
+     }
+    },
+    {
+     "id": "m4_tally_one",
+     "act": 4,
+     "say": [
+      {
+       "who": "one",
+       "expr": "count",
+       "key": "MS_M4_TALLY_ONE_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "name",
+       "flag": "one_named",
+       "research": 30,
+       "then": [
+        {
+         "who": "one",
+         "expr": "warm",
+         "key": "MS_M4_TALLY_ONE_NAME"
+        }
+       ]
+      },
+      {
+       "id": "return",
+       "flag": "one_returned",
+       "credits": 1500,
+       "then": [
+        {
+         "who": "tally",
+         "expr": "count",
+         "key": "MS_M4_TALLY_ONE_RETURN"
+        }
+       ]
+      }
+     ],
+     "site": "border"
+    },
+    {
      "id": "m4_storm",
      "act": 4,
      "say": [
@@ -1705,6 +2291,52 @@
        "republic_b": 5
       }
      }
+    },
+    {
+     "id": "m4_lastnight",
+     "act": 4,
+     "choice": [
+      {
+       "id": "usta",
+       "morale": 10,
+       "flag": "night_usta",
+       "then": [
+        {
+         "who": "usta",
+         "expr": "calm",
+         "key": "MS_M4_LASTNIGHT_USTA"
+        }
+       ]
+      },
+      {
+       "id": "orun",
+       "rep": {
+        "orun": 10
+       },
+       "flag": "night_orun",
+       "then": [
+        {
+         "who": "dort_can",
+         "expr": "still",
+         "key": "MS_M4_LASTNIGHT_ORUN"
+        }
+       ]
+      },
+      {
+       "id": "alone",
+       "research": 20,
+       "flag": "night_alone",
+       "then": [
+        {
+         "who": "whisper",
+         "expr": "warm",
+         "key": "MS_M4_LASTNIGHT_ALONE"
+        }
+       ]
+      }
+     ],
+     "site": "start",
+     "nearStation": true
     },
     {
      "id": "m4_wake",

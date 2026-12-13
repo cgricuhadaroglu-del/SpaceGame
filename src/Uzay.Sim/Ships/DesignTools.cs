@@ -186,6 +186,16 @@ public static class DesignTools
         return (parts, added);
     }
 
+    /// <summary>Tek parçayı ilk uygun yere koyar (benzersiz gemi üretimi; prefer -1 kıç, 0 orta, 1 burun). Yer yoksa false.</summary>
+    public static bool PlaceOne(Blueprint bp, GameCatalog catalog, List<PartPlacement> parts, string partId, int prefer)
+    {
+        if (CustomHull.Resolve(catalog, bp) is not { } hull || !catalog.Parts.TryGetValue(partId, out var def)) return false;
+        var spot = FindSpot(hull, Placed(parts, catalog), def, prefer, BuildSettings.Default);
+        if (spot is null) return false;
+        parts.Add(new PartPlacement(def.Id, spot.Value.X, spot.Value.Y, 0));
+        return true;
+    }
+
     private static List<PlacedPart> Placed(List<PartPlacement> parts, GameCatalog catalog)
     {
         var list = new List<PlacedPart>();

@@ -105,7 +105,7 @@ public static class Warbands
         for (int i = 0; i < n; i++)
         {
             var d = armed[(i + sim.Day) % armed.Count];
-            var s = sim.Spawn(d, from + dir * 15f + new Vector2(i * 8f, (i % 2) * 8f), MathF.Atan2(dir.Y, dir.X), 0, AiKind.Patrol);
+            var s = sim.Spawn(RaceKit.For(sim, d, style), from + dir * 15f + new Vector2(i * 8f, (i % 2) * 8f), MathF.Atan2(dir.Y, dir.X), 0, AiKind.Patrol);
             s.Style = style;
             s.PatrolLife = PatrolLife;
         }

@@ -66,7 +66,7 @@ public static class Research
         new("t_drone_wings", 3, 50, Array.Empty<string>()),
         new("t_shield_matrix", 3, 48, new[] { "shield_t3" }),
         new("t_afterburners", 3, 45, new[] { "engine_afterburner", "engine_small_t3" }),
-        new("t_union_drive", 3, 45, new[] { "engine_mavi" }, Rep: "republic_a:30"),
+        new("t_union_drive", 3, 45, new[] { "engine_mavi", "mavi_beam" }, Rep: "republic_a:30"),
         new("t_deep_mining", 3, 45, new[] { "drill_heavy", "refinery" }, Gear: "prospector"),
         new("t_xenology", 3, 48, new[] { "probe_launcher", "xeno_decoder" }, Gear: "archaeology"),
         new("t_bulk_freight", 3, 42, new[] { "cargo_bay_t3", "smuggler_hold" }),
@@ -83,8 +83,8 @@ public static class Research
         new("t_lances", 4, 75, new[] { "laser_t4" }),
         // 13.12 20:00Z: rol ve ırk parçaları (rol eşyası olmadan açılmayan dallar: kullanıcı "araştırmacıya açılan item ile bazı şeyler araştırılsın")
         new("t_fusion_drive", 4, 75, new[] { "engine_fusion", "engine_plasma" }),
-        new("t_orun_drive", 4, 70, new[] { "engine_orun" }, Rep: "orun:30"),
-        new("t_ash_drive", 4, 80, new[] { "engine_kul" }, Gear: "xeno"),
+        new("t_orun_drive", 4, 70, new[] { "engine_orun", "orun_chime" }, Rep: "orun:30"),
+        new("t_ash_drive", 4, 80, new[] { "engine_kul", "kul_dust" }, Gear: "xeno"),
         new("t_core_mining", 4, 70, new[] { "mining_laser_t4" }, Gear: "drill_heavy"),
         new("t_keeper_science", 4, 75, new[] { "analysis_lab" }, Gear: "archaeology"),
         // 5. çağ: T5

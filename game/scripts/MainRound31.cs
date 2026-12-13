@@ -445,18 +445,31 @@ public partial class Main
                         float ph = (t * 0.12f + k / 5f) % 1f;
                         DrawArc(p, r * (1f + (1f - ph) * (Celestials.PullRange / c.Radius - 1f)), 0, Mathf.Tau, 96, new Color(0.6f, 0.45f, 1f, 0.07f * ph), 2f, true);
                     }
-                    // birikim diski: dönen parlak yaylar (sıcak iç, soğuk dış)
-                    for (int k = 0; k < 14; k++)
+                    // birikim diski (sanat turu v0.44): eğik, yumuşak ışıklı disk; önce arka yarı, sonra olay ufku, sonra ön yarı
+                    Glow.Disc(this, p, r * 6.5f, new Color(1f, 0.55f, 0.25f, 0.22f));
+                    void Disk(bool back)
                     {
-                        float rr = r * (1.25f + k * 0.16f);
-                        float a0 = t * (1.6f - k * 0.09f) + k * 1.7f;
-                        var col = new Color(1f, 0.55f + k * 0.02f, 0.2f + k * 0.045f, 0.55f - k * 0.03f);
-                        DrawArc(p, rr, a0, a0 + 2.6f, 32, col, r * 0.14f, true);
-                        DrawArc(p, rr, a0 + Mathf.Pi, a0 + Mathf.Pi + 1.9f, 24, new Color(col, col.A * 0.7f), r * 0.1f, true);
+                        DrawSetTransform(p, 0.35f, new Vector2(1f, 0.34f));
+                        float b0 = back ? Mathf.Pi : 0f;
+                        for (int k = 0; k < 16; k++)
+                        {
+                            float rr = r * (1.5f + k * 0.2f);
+                            var col = new Color(1f, 0.6f + k * 0.018f, 0.22f + k * 0.04f, 0.5f - k * 0.026f);
+                            DrawArc(Vector2.Zero, rr, b0, b0 + Mathf.Pi, 40, col, r * 0.22f, true);
+                            // diskte dönen parlak düğümler
+                            float a0 = t * (1.8f - k * 0.09f) + k * 1.7f;
+                            float am = Mathf.PosMod(a0, Mathf.Tau);
+                            if ((am > Mathf.Pi) == back) Glow.Disc(this, Vector2.FromAngle(am) * rr, r * 0.5f, new Color(1f, 0.9f, 0.7f, 0.55f - k * 0.025f), Glow.Hot);
+                        }
+                        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
                     }
-                    DrawCircle(p, r * 1.12f, new Color(1f, 0.8f, 0.5f, 0.55f)); // foton halkası
-                    DrawCircle(p, r, new Color(0.005f, 0.005f, 0.01f));
-                    DrawArc(p, r * 1.04f, 0, Mathf.Tau, 48, new Color(1f, 0.92f, 0.75f, 0.9f), 2.5f, true);
+                    Disk(true);
+                    // merceklenme: ufkun üstünden ve altından dolanan ışık yayı
+                    Glow.Shock(this, p, r * 1.75f, new Color(1f, 0.8f, 0.55f, 0.75f));
+                    Glow.Disc(this, p, r * 1.5f, new Color(1f, 0.85f, 0.6f, 0.9f), Glow.Hot);
+                    DrawCircle(p, r, new Color(0.004f, 0.004f, 0.008f));
+                    DrawArc(p, r * 1.03f, 0, Mathf.Tau, 64, new Color(1f, 0.94f, 0.8f, 0.95f), 2.5f, true);
+                    Disk(false);
                     break;
                 }
                 case "pulsar":
@@ -468,10 +481,11 @@ public partial class Main
                         var d = Vector2.FromAngle(spin + k * Mathf.Pi);
                         var side = d.Orthogonal();
                         float len = 150 * U;
-                        DrawColoredPolygon(new[] { p + side * r * 0.3f, p + d * len + side * r * 2.2f, p + d * len - side * r * 2.2f, p - side * r * 0.3f }, new Color(0.5f, 0.9f, 1f, 0.10f));
-                        DrawLine(p, p + d * len, new Color(0.8f, 0.98f, 1f, 0.35f), 3f, true);
+                        Glow.Streak(this, p + d * len, d, len, r * 5f, new Color(0.5f, 0.9f, 1f, 0.3f));
+                        Glow.Streak(this, p + d * len * 0.8f, d, len * 0.8f, r * 1.4f, new Color(0.85f, 0.98f, 1f, 0.75f), Glow.Hot);
                     }
-                    for (int k = 4; k >= 1; k--) DrawCircle(p, r * (1 + k * 0.6f), new Color(0.5f, 0.85f, 1f, 0.06f));
+                    Glow.Disc(this, p, r * 7f, new Color(0.5f, 0.85f, 1f, 0.35f));
+                    Glow.Disc(this, p, r * 2.6f, new Color(0.7f, 0.95f, 1f, 0.9f), Glow.Hot);
                     DrawCircle(p, r, new Color(0.75f, 0.95f, 1f));
                     DrawCircle(p, r * 0.6f, Colors.White);
                     // darbe dalgası ve yaklaşan darbe uyarısı
@@ -494,7 +508,9 @@ public partial class Main
                         float ph = (t * 0.5f + k * 0.1f) % 1f;
                         DrawCircle(p + d * r * (1f + ph * 13f) + side * r * Mathf.Sin(k * 2.3f) * (0.4f + ph * 2f), 2f + 3f * (1 - ph), new Color(0.85f, 0.97f, 1f, 0.5f * (1 - ph)));
                     }
-                    DrawCircle(p, r * 1.6f, new Color(0.7f, 0.95f, 1f, 0.25f));
+                    Glow.Streak(this, p - d * r * 2f, -d, r * 22f, r * 7f, new Color(0.6f, 0.9f, 1f, 0.3f));
+                    Glow.Streak(this, p - d * r, -d, r * 13f, r * 3f, new Color(0.85f, 0.97f, 1f, 0.5f), Glow.Hot);
+                    Glow.Disc(this, p, r * 3.2f, new Color(0.7f, 0.95f, 1f, 0.6f));
                     DrawCircle(p, r, new Color(0.82f, 0.9f, 0.95f));
                     DrawCircle(p - d * r * 0.25f, r * 0.6f, new Color(0.97f, 1f, 1f));
                     break;
@@ -503,8 +519,8 @@ public partial class Main
                 {
                     float r = c.Radius * U;
                     var col = new Color(1f, 0.62f, 0.38f);
-                    for (int k = 6; k >= 1; k--) DrawCircle(p, r * (1 + k * 0.35f), new Color(col, 0.035f));
-                    DrawCircle(p, r * 1.08f + Mathf.Sin(t * 1.7f) * 2f, new Color(col.Lightened(0.2f), 0.5f));
+                    Glow.Disc(this, p, r * 5f, new Color(col, 0.2f));
+                    Glow.Disc(this, p, r * 1.5f + Mathf.Sin(t * 1.7f) * 2f, new Color(col.Lightened(0.25f), 0.75f), Glow.Hot);
                     DrawCircle(p, r, col);
                     DrawCircle(p, r * 0.68f, col.Lightened(0.4f));
                     // iki yıldız arasında madde köprüsü

@@ -48,7 +48,9 @@ public sealed record StoryStep(string Id, int Act = 0, List<StoryLine>? Say = nu
 /// <summary>Bölge yayının yeri: sahip taraf, tehlike aralığı, istasyon gereği.</summary>
 public sealed record StoryWhere(string Owner = "", int MinDanger = 0, int MaxDanger = 9, bool Station = false, string Near = "", int MinEra = 1, string House = "");
 
-public sealed record StoryArc(string Id, string Kind, List<StoryStep> Steps, StoryWhere? Where = null);
+/// <summary>Mood: bölgenin havası (arayüz renk tonu ve kart kenarı: alien, eerie, grief, warm, cold). Atmos: o sisteme her girişte
+/// sırayla gösterilen kısa ortam satırları (kullanıcı 13.12 20:24Z: uzaylı bölgelerin atmosferi hissedilsin).</summary>
+public sealed record StoryArc(string Id, string Kind, List<StoryStep> Steps, StoryWhere? Where = null, string Mood = "", List<string>? Atmos = null);
 
 public sealed record StoryBookFile(List<StoryArc> Arcs);
 
@@ -57,6 +59,7 @@ public sealed class ArcState
 {
     public string Id { get; set; } = "";
     public int Step { get; set; }
+    public int AtmoIndex { get; set; }
     public bool Known { get; set; }
     public bool Done { get; set; }
     /// <summary>Bölge yayının çapa sistemi (-1 = yerleşmedi).</summary>
@@ -466,6 +469,12 @@ public static class MainStory
                 s.Progress[i] = 0;
                 return false;
             }
+            case "still": // uzaylı usulü: sistemde kıpırdamadan ve ateş etmeden bekle (Orun dinler, Yavaşlar düşünür)
+            {
+                if (!inSys || p.Velocity.Length() >= SiteSpeed || p.Control.Fire) { s.Progress[i] = 0; return false; }
+                s.Progress[i] += dt;
+                return s.Progress[i] >= MathF.Max(0.1f, a.Time);
+            }
             case "dock":
             {
                 if (sim.DockedStation(p) is not { } d || !inSys) return false;
@@ -621,6 +630,22 @@ public static class MainStory
             }
             if (s.Known && CurrentStep(sim, s) is { } step && !s.Spawned) TrySpawn(sim, s, step);
         }
+        // ortam satırı: bilinen ve bitmemiş yayın çapa sistemine girince (her girişte sıradaki satır)
+        foreach (var s in st.Arcs.Where(a => a.Known && !a.Done && a.Anchor == sim.CurrentSystem.Id))
+            if (StoryBook.Get(s.Id) is { Atmos: { Count: > 0 } at })
+            {
+                st.Lines.Add(new StoryLine("narrator", "atmo", at[s.AtmoIndex % at.Count]));
+                s.AtmoIndex++;
+            }
+    }
+
+    /// <summary>Bulunulan sistemin havası (arayüz tonu): bitmemiş bilinen yayın çapasıysa onun Mood'u.</summary>
+    public static string MoodHere(Simulation sim)
+    {
+        if (!sim.MainStory.On) return "";
+        foreach (var s in sim.MainStory.Arcs)
+            if (s.Known && !s.Done && s.Anchor == sim.CurrentSystem.Id && StoryBook.Get(s.Id) is { Mood: { Length: > 0 } m }) return m;
+        return "";
     }
 
     private static void TrySpawn(Simulation sim, ArcState s, StoryStep step)
@@ -759,7 +784,7 @@ public static class MainStory
             (float done, float need) = a.Type switch
             {
                 "kill" => (p, a.Count),
-                "site" => (p, a.Time),
+                "site" or "still" => (p, a.Time),
                 "career" or "sold" or "lore_read" => (Counter(sim, a) - b, a.Count > 0 ? a.Count : a.Amount),
                 "lore" => (Lore.Found(sim), a.Count),
                 "chronicle" => (KeeperHouses.Total(sim), a.Count),

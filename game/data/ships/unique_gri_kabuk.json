@@ -1,0 +1,109 @@
+{
+  "id": "unique_gri_kabuk",
+  "nameKey": "SHIP_UNIQUE_GRI_KABUK",
+  "hull": "hull_destroyer",
+  "parts": [
+    {
+      "part": "dust_cloak",
+      "x": 5.5,
+      "y": 4.5
+    },
+    {
+      "part": "engine_kul",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "part": "engine_kul",
+      "x": 1,
+      "y": 6
+    },
+    {
+      "part": "bridge",
+      "x": 10,
+      "y": 1.5
+    },
+    {
+      "part": "reactor_fusion",
+      "x": 3.5,
+      "y": 4.5
+    },
+    {
+      "part": "void_lance",
+      "x": 10,
+      "y": 7.5
+    },
+    {
+      "part": "void_lance",
+      "x": 9,
+      "y": 2.5
+    },
+    {
+      "part": "turret_nova",
+      "x": 8.5,
+      "y": 4.5
+    },
+    {
+      "part": "shield_t4",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "part": "pd_heavy",
+      "x": 9.5,
+      "y": 6.5
+    },
+    {
+      "part": "pd_heavy",
+      "x": 8.5,
+      "y": 6.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 1.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 7.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 0.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 8.5,
+      "y": 8.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 6.5
+    },
+    {
+      "part": "armor_t5",
+      "x": 7.5,
+      "y": 1.5
+    }
+  ],
+  "shape": [
+    "...######....",
+    ".##########..",
+    "##########...",
+    "#########....",
+    "#########....",
+    "#########....",
+    "##########...",
+    ".##########..",
+    "...######...."
+  ],
+  "look": "gri"
+}

@@ -85,6 +85,46 @@ public static class Program
             }
             return 0;
         }
+        if (args.Length > 0 && args[0] == "--unique-designs") // v0.44: beş Hane'nin benzersiz gemileri (kare kare gövde + benzersiz parça + otomatik donatım)
+        {
+            static string[] Shape(int w, int h, Func<float, float, bool> f)
+            {
+                var rows = new string[h];
+                for (int y = 0; y < h; y++) { var c = new char[w]; for (int x = 0; x < w; x++) c[x] = f((x + 0.5f) / w, (y + 0.5f) / h * 2f - 1f) ? '#' : '.'; rows[y] = new string(c); }
+                return rows;
+            }
+            var defs = new (string Id, string Hull, string Role, string Look, string[] Shape, (string Part, int N, int Prefer)[] Seed)[]
+            {
+                // Kor (Ocak): ağır örs; kıçta geniş, burunda çatal namlu yuvası
+                ("unique_kor", "hull_cruiser", "gunship", "kor", Shape(24, 12, (u, v) => MathF.Abs(v) < (u < 0.7f ? 0.55f + 0.4f * u : 1f - (u - 0.7f) * 1.2f) && !(u > 0.8f && MathF.Abs(v) < 0.14f)), new[] { ("kor_cannon", 2, 1), ("engine_fusion", 2, -1) }),
+                // Yolcu (Göç): uzun ince ok
+                ("unique_yolcu", "hull_corvette", "gunship", "yolcu", Shape(12, 5, (u, v) => MathF.Abs(v) < (u < 0.25f ? 0.95f : 1.05f - u) + 0.12f), new[] { ("skip_drive", 1, -1) }),
+                // Filiz (Bahçe): yaprak
+                ("unique_filiz", "hull_frigate", "supply", "filiz", Shape(13, 8, (u, v) => MathF.Abs(v) < MathF.Sin(u * MathF.PI) * 0.95f + 0.1f), new[] { ("living_hull", 6, 1), ("nanite_beam", 1, 1), ("repair_beam", 2, 1) }),
+                // Sur (Sur Hanesi): mazgallı kale duvarı
+                ("unique_sur", "hull_carrier", "carrier", "sur", Shape(26, 16, (u, v) => MathF.Abs(v) < 0.72f || (((int)(u * 13)) % 2 == 0 && u > 0.1f && u < 0.9f)), new[] { ("shield_projector", 2, 0) }),
+                // Gri Kabuk (Gölge): hilal
+                ("unique_gri_kabuk", "hull_destroyer", "gunship", "gri", Shape(13, 9, (u, v) => { float dx = u - 0.45f, r2 = dx * dx * 4f + v * v; float ex = u - 0.95f; return r2 < 1f && !(ex * ex * 5f + v * v < 0.35f); }), new[] { ("dust_cloak", 1, 0), ("engine_kul", 2, -1) }),
+            };
+            foreach (var u in defs)
+            {
+                var sim = new Simulation(flight, combat) { };
+                sim.Mech.ResearchAll = true;
+                var bp0 = new Blueprint { Id = u.Id, Hull = u.Hull, NameKey = "SHIP_" + u.Id.ToUpperInvariant(), Shape = u.Shape, Look = u.Look };
+                string? shapeErr = Uzay.Sim.Ships.CustomHull.Check(cat.Hulls[u.Hull], u.Shape);
+                var seedParts = new List<PartPlacement>();
+                foreach (var (part, n, prefer) in u.Seed) for (int k = 0; k < n; k++) DesignTools.PlaceOne(bp0, cat, seedParts, part, prefer);
+                var (parts, added) = DesignTools.AutoFill(bp0 with { Parts = seedParts }, cat, u.Role, maxParts: 140);
+                var bp = bp0 with { Parts = parts };
+                var built = ShipBuilder.Build(bp, cat);
+                Console.WriteLine($"{u.Id}: şekil {shapeErr ?? "tamam"} {Uzay.Sim.Ships.CustomHull.Cells(u.Shape)} kare, {parts.Count} parça, geçerli {built.IsValid} {string.Join(",", built.Issues.Select(i => i.Code))}, DPS {(built.Design is { } bd ? TaskGroups.Dps(bd) : 0):0}");
+                foreach (var r in u.Shape) Console.WriteLine("   " + r);
+                if (!built.IsValid) continue;
+                var opts = new System.Text.Json.JsonSerializerOptions(GameCatalog.JsonOptions) { WriteIndented = true, DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault };
+                File.WriteAllText(Path.Combine(data, "ships", u.Id + ".json"), System.Text.Json.JsonSerializer.Serialize(bp, opts) + "\n");
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--perf") // görev 72: 500 birim performans ölçümü
             return Perf(flight, combat, gdef, eco, Design(eco.PirateShip), Design("light_scout"), args.Length > 1 ? int.Parse(args[1], Inv) : 500,
                 Path.Combine(root, "docs", "performans.md"));
