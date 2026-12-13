@@ -8,7 +8,7 @@ namespace Uzay.Sim.World;
 /// </summary>
 public static class Codex
 {
-    public static readonly string[] Categories = { "faction", "species", "site", "star", "planet", "station", "good", "part" };
+    public static readonly string[] Categories = { "faction", "species", "site", "star", "planet", "station", "hull", "crew", "good", "part" };
 
     public static bool Unlock(Simulation sim, string id) => sim.CodexUnlocked.Add(id);
 
@@ -26,6 +26,7 @@ public static class Codex
         if (sys.HasNest) Unlock(sim, "site:nest");
         if (sys.Asteroids.Count > 0) Unlock(sim, "site:asteroids");
         if (sys.Hazard is { } hz) Unlock(sim, "site:" + hz.Kind);
+        if (sys.Nebula is { } nb) Unlock(sim, "site:nebula_" + nb.Kind);
     }
 
     /// <summary>Saniyede bir: ambardaki mallar, gemideki ve depodaki parçalar.</summary>
@@ -37,6 +38,13 @@ public static class Codex
             foreach (var part in p.Design.Parts) Unlock(sim, "part:" + part.Def.Id);
         }
         foreach (var (id, n) in sim.Inventory) if (n > 0) Unlock(sim, "part:" + id);
+        // görev 68: gövdeler (görülen her gemi), mürettebat rolleri, ajanlar, kule, kurtarma sinyali
+        foreach (var s in sim.Ships) Unlock(sim, "hull:" + s.Design.Hull.Id);
+        if (sim.CrewTotal > 0) Unlock(sim, "crew:crew");
+        foreach (var o in sim.Officers) Unlock(sim, "crew:" + o.Role.ToString().ToLowerInvariant());
+        if (Career.Get(sim, "spy_missions") > 0) Unlock(sim, "crew:agents");
+        if (sim.Towers.Count > 0) Unlock(sim, "site:tower");
+        if (sim.Beacons.Count > 0) Unlock(sim, "site:beacon");
         if (sim.PiratesKilled > 0) Unlock(sim, "faction:pirates");
     }
 

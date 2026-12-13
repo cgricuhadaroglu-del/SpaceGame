@@ -903,3 +903,40 @@ ACH_WAR_HARDENED_NAME,War-hardened,Savaş görmüş
 ACH_WAR_HARDENED_DESC,Fight 100 battles.,100 savaşa gir.
 ACH_MAGNATE_NAME,Magnate,Kodaman
 ACH_MAGNATE_DESC,"Hold 200,000 credits.",200.000 krediye sahip ol.
+CODEX_CAT_HULL,Hulls,Gövdeler
+CODEX_CAT_CREW,Crew and agents,Tayfa ve ajanlar
+CODEX_HULL_STATS,Hull {0:0} · cargo {1:0} · price {2:0} ¢ · {3},Gövde {0:0} · kargo {1:0} · fiyat {2:0} ¢ · {3}
+CODEX_HULL_NPC,not sold,satılmaz
+CODEX_HULL_YARD,sold at shipyards,tersanelerde satılır
+CODEX_HULL_SCOUT,Scout hull,Kaşif gövdesi
+CODEX_HULL_SCOUT_TEXT,"Small, light and quick. Room for a gun, a mining laser and not much else. Most captains start here, and so do most pirates.","Küçük, hafif, çevik. Bir silaha, bir kazı lazerine yer var, fazlasına pek yok. Kaptanların çoğu buradan başlar, korsanların da."
+CODEX_HULL_HAULER,Hauler hull,Taşıyıcı gövdesi
+CODEX_HULL_HAULER_TEXT,"A plain working hull with a wide middle. Carries ore or goods and takes a hit, but turns slowly.","Ortası geniş, sade bir iş gövdesi. Cevher ya da mal taşır, darbeye dayanır, ama yavaş döner."
+CODEX_HULL_CORVETTE,Corvette hull,Korvet gövdesi
+CODEX_HULL_CORVETTE_TEXT,"The republics' patrol hull. Built around guns and shields, with little cargo space.","Cumhuriyetlerin devriye gövdesi. Silah ve kalkan için yapılmış, kargo yeri az."
+CODEX_HULL_FREIGHTER,Freighter hull,Yük gemisi gövdesi
+CODEX_HULL_FREIGHTER_TEXT,Long and heavy. Most of it is cargo bay. Needs escorts in pirate space.,"Uzun ve ağır, çoğu ambar. Korsan bölgesinde refakatçi ister."
+CODEX_HULL_FRIGATE,Frigate hull,Fırkateyn gövdesi
+CODEX_HULL_FRIGATE_TEXT,A heavy warship with a pointed nose and thick shoulders. Expensive to build and to crew.,"Sivri burunlu, kalın omuzlu ağır bir savaş gemisi. Yapması da tayfası da pahalı."
+CODEX_HULL_MINER,Deep miner hull,Derin madenci gövdesi
+CODEX_HULL_MINER_TEXT,A wide box with mining forks at the front and ore crates on the sides. Built to stay in a belt for a long time.,"Önünde kazı çatalları, yanlarında cevher kasaları olan geniş bir kutu. Bir kuşakta uzun kalmak için yapılmış."
+CODEX_HULL_TOWER,Defense tower,Savunma kulesi
+CODEX_HULL_TOWER_TEXT,"A fixed platform with two turrets, built next to a station with your money. It does not move and does not leave.","İki taretli sabit bir platform; senin paranla bir istasyonun yanına kurulur. Kıpırdamaz, yerinden ayrılmaz."
+CODEX_CREW_CREW,Crew,Tayfa
+CODEX_CREW_CREW_TEXT,"Every part needs hands. With too few, the ship works at half strength. Crew are hired at stations and paid each day; unpaid crew lose heart and leave.","Her parça el ister. Eksik tayfayla gemi yarı güçte çalışır. Tayfa istasyonlarda tutulur, her gün ödenir; parası ödenmeyen tayfanın morali düşer, gider."
+CODEX_CREW_PILOT,Pilot,Pilot
+CODEX_CREW_PILOT_TEXT,Gets more thrust and faster turns out of the same engines.,Aynı motorlardan daha çok itki ve daha hızlı dönüş çıkarır.
+CODEX_CREW_GUNNER,Gunner,Topçu
+CODEX_CREW_GUNNER_TEXT,Makes every weapon on the ship hit harder.,Gemideki her silahın vuruşunu güçlendirir.
+CODEX_CREW_ENGINEER,Engineer,Mühendis
+CODEX_CREW_ENGINEER_TEXT,Keeps the shields charging faster and makes repairs cheaper.,"Kalkanları daha hızlı doldurur, onarımı ucuzlatır."
+CODEX_CREW_AGENTS,Agents,Ajanlar
+CODEX_CREW_AGENTS_TEXT,Hired at a friendly station and sent into another power. They come back with information or leave a shortage behind. Some do not come back.,"Dost bir istasyonda tutulur, başka bir güce gönderilir. Bilgiyle döner ya da arkalarında bir kıtlık bırakırlar. Bazıları dönmez."
+CODEX_SITE_NEBULA_ION,Ion nebula,İyon bulutsusu
+CODEX_SITE_NEBULA_ION_TEXT,A blue cloud of charged gas. Shields do not recharge inside it.,Yüklü gazdan mavi bir bulut. İçinde kalkanlar dolmaz.
+CODEX_SITE_NEBULA_DUST,Dust nebula,Toz bulutsusu
+CODEX_SITE_NEBULA_DUST_TEXT,An amber haze of fine dust. Ships inside are slower and harder to spot; a good place to hide.,İnce tozdan kehribar bir sis. İçindeki gemiler yavaşlar ve zor fark edilir; saklanmak için iyi yer.
+CODEX_SITE_TOWER,Defense tower,Savunma kulesi
+CODEX_SITE_TOWER_TEXT,Up to three towers can stand at a friendly station. They fight raiders while you are near and make a raid more likely to fail while you are away.,"Dost bir istasyonda en çok üç kule durabilir. Sen yakındayken akıncılarla dövüşür, uzaktayken baskının başarısız olma ihtimalini artırır."
+CODEX_SITE_BEACON,Rescue beacon,Kurtarma sinyali
+CODEX_SITE_BEACON_TEXT,"A pod left where a ship was lost, with the officers and crew who did not fit in the escape pod. It waits. Pirates listen to the same signal.",Geminin kaybolduğu yerde kalan bir kapsül; kaçış kapsülüne sığmayan subaylar ve tayfa içinde. Bekler. Korsanlar da aynı sinyali dinler.

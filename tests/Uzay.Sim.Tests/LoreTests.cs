@@ -124,3 +124,21 @@ public class LoreTests
         Assert.True(Lore.SilentSystem(sim2.Galaxy)!.Known);
     }
 }
+
+public class CodexRound4Tests
+{
+    [Fact]
+    public void SeenHulls_AndOfficers_UnlockCards()
+    {
+        var eco = TestData.LoadEconomy();
+        var cat = TestData.LoadCatalog();
+        var sim = new Simulation(TestData.LoadFlight(), TestData.LoadCombat());
+        sim.SetupGalaxy(GalaxyGenerator.Generate(TestData.LoadGalaxy(), eco, 42), eco);
+        sim.Spawn(ShipBuilder.Build(TestData.LoadBlueprint("heavy_frigate"), cat).Design!, Vector2.Zero, 0, 1);
+        sim.Officers.Add(new Officer("A", OfficerRole.Gunner, 1, 0));
+        Codex.OnTick(sim);
+        Assert.Contains("hull:hull_frigate", sim.CodexUnlocked);
+        Assert.Contains("crew:gunner", sim.CodexUnlocked);
+        Assert.Contains("hull", Codex.Categories);
+    }
+}

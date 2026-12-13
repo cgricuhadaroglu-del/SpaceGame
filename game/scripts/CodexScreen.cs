@@ -153,6 +153,21 @@ public partial class CodexScreen : CanvasLayer
         foreach (var a in g.Archetypes)
             _cards.Add(new Card("station:" + a.Id, "station", Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}"), Tr($"CODEX_STATION_{a.Id.ToUpperInvariant()}_TEXT"),
                 () => ShipArt.World("stations", "station_" + a.Id)?.Lit.DiffuseTexture, null));
+        foreach (var h in _catalog.Hulls.Values.Where(h => h.Id != "hull_nest").OrderBy(h => h.Price))
+        {
+            string key = h.Id.Replace("hull_", "").ToUpperInvariant();
+            _cards.Add(new Card("hull:" + h.Id, "hull", Tr("CODEX_HULL_" + key), Tr("CODEX_HULL_" + key + "_TEXT") + "\n\n" +
+                string.Format(Tr("CODEX_HULL_STATS"), h.Hp, h.Cargo, h.Price, Tr(h.NpcOnly ? "CODEX_HULL_NPC" : "CODEX_HULL_YARD")),
+                () => ShipArt.Hull(h.Id, h.Id == "hull_tower" ? "mavi" : "")?.Lit.DiffuseTexture, null));
+        }
+        _cards.Add(new Card("crew:crew", "crew", Tr("CODEX_CREW_CREW"), Tr("CODEX_CREW_CREW_TEXT"), () => ShipArt.Icon("ui_cargo"), null));
+        foreach (var role in new[] { "pilot", "gunner", "engineer" })
+            _cards.Add(new Card("crew:" + role, "crew", Tr("CODEX_CREW_" + role.ToUpperInvariant()), Tr("CODEX_CREW_" + role.ToUpperInvariant() + "_TEXT"), () => null, null));
+        _cards.Add(new Card("crew:agents", "crew", Tr("CODEX_CREW_AGENTS"), Tr("CODEX_CREW_AGENTS_TEXT"), () => null, null));
+        _cards.Add(Site("nebula_ion", () => null));
+        _cards.Add(Site("nebula_dust", () => null));
+        _cards.Add(Site("tower", () => ShipArt.Hull("hull_tower", "mavi")?.Lit.DiffuseTexture));
+        _cards.Add(Site("beacon", () => null));
         foreach (var good in _sim.Economy.Goods.Select(x => x.Id))
             _cards.Add(new Card("good:" + good, "good", Tr("GOOD_" + good.ToUpperInvariant()), Tr($"CODEX_GOOD_{good.ToUpperInvariant()}_TEXT"),
                 () => ShipArt.Icon("goods_" + good), null));
