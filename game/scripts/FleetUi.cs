@@ -22,7 +22,7 @@ public static class FleetUi
     {
         string T(string k) => TranslationServer.Translate(k);
         var members = Fleet.Members(sim).OrderBy(s => s.FleetSlot).ToList();
-        box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome), 15, 0.7f));
+        box.AddChild(Label(string.Format(T("FLEET_HEADER"), members.Count, Fleet.Cap(sim), sim.FleetIncome, Fleet.Used(sim)), 15, 0.7f));
         TaskGroupRows(box, sim, changed);
         if (members.Count == 0) { box.AddChild(Label(T("FLEET_EMPTY"), 14, 0.8f)); return; }
 
@@ -53,6 +53,9 @@ public static class FleetUi
         var tac = new HBoxContainer();
         tac.AddChild(Btn(string.Format(T("FLEET_FORMATION"), T(Main.FormationKeys[sim.Mech.Formation])), () => { sim.Mech.Formation = (sim.Mech.Formation + 1) % 3; changed(); }));
         tac.AddChild(Btn(string.Format(T(sim.Mech.FocusFire ? "FLEET_FOCUS_ON" : "FLEET_FOCUS_OFF"), Keybinds.Label("fleet_focus")), () => { sim.Mech.FocusFire = !sim.Mech.FocusFire; changed(); }));
+        var autoGroups = Btn(T("FLEET_AUTO_GROUPS"), () => { Groups.AutoByRole(sim); changed(); });
+        autoGroups.TooltipText = T("FLEET_AUTO_GROUPS_TIP");
+        tac.AddChild(autoGroups);
         if (sim.Mech.Scouts.Count > 0) tac.AddChild(new Label { Text = string.Format(T("HUD_SCOUTS"), sim.Mech.Scouts.Count, sim.Mech.Scouts.Min(x => x.Timer)) });
         box.AddChild(tac);
 
@@ -68,7 +71,7 @@ public static class FleetUi
                 Text = $"{Name(s)}{(s.Kills > 0 ? $" ({T(Veterans.RankKeys[Veterans.Rank(s.Kills)])}, {s.Kills})" : "")}   {T("HUD_HULL")}: {s.HullHp:0}/{s.HullMax:0}   {T("FLEET_CARGO")}: {s.CargoUsed:0}/{s.CargoCapacity:0}{(s.AmmoMax > 0 ? $"   {T("HUD_AMMO")}: {s.Ammo}/{s.AmmoMax}" : "")}  {state}",
                 CustomMinimumSize = new Vector2(420, 0),
             });
-            row.AddChild(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group), () => { Groups.Cycle(s); changed(); }));
+            row.AddChild(Btn(s.Group == 0 ? T("FLEET_GROUP_NONE") : string.Format(T("FLEET_GROUP"), s.Group) + " " + T(Groups.NameKeys[s.Group]), () => { Groups.Cycle(s); changed(); }));
             // görev: tıkla, sıradaki uygun göreve geç (keşif ayrı düğme)
             row.AddChild(Btn(string.Format(T("FLEET_ORDER_CYCLE"), T(OrderKeys[(int)s.Order])), () => { s.Order = NextOrder(s); if (s.Order == FleetOrder.Guard) s.GuardStation = sim.NearestStation(s.Position)?.Id; s.Trade = null; changed(); }));
             var scout = Btn(T("FLEET_SEND_SCOUT"), () => { Scouting.Send(sim, s); changed(); });
@@ -134,7 +137,7 @@ public static class FleetUi
             }
             box.AddChild(row);
         }
-        if (Groups.Count(sim, 1) + Groups.Count(sim, 2) + Groups.Count(sim, 3) > 0 || sim.Mech.TaskGroups.Count > 0)
+        if (Enumerable.Range(1, Groups.Max).Sum(g => Groups.Count(sim, g)) > 0 || sim.Mech.TaskGroups.Count > 0)
             box.AddChild(Label(T("FLEET_GROUP_HELP"), 13, 0.65f));
     }
 

@@ -1,0 +1,10 @@
+{
+  "id": "reactor_large",
+  "category": "reactor",
+  "width": 3,
+  "height": 3,
+  "mass": 8,
+  "hp": 80,
+  "powerOutput": 40,
+  "price": 1300
+}

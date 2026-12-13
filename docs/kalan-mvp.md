@@ -333,3 +333,24 @@ Yapılanlar (kurallar World/Round7.cs, durum MechState'te, arayüz MainRound7.cs
 Varsayımlar (oynayınca ayarlanmalı): görev grubu gelir katsayıları (kazı 22 ¢/birim/dk, devriye 40 ¢/gemi/dk), uzak saldırı sıklığı 4-7 dk, kıdem bonusu, gider oranı, moral eşikleri.
 
 Kalan: görev grubu haritada çizim (şimdilik bilgi satırı), seçim kutusuyla grup atama, XL/XXL gövde içeriği (henüz yok), taşıyıcı + avcı kanatları (gemi-olcegi.md açık soru).
+
+## 8. tur (görev 137-166, v0.18, 13.12)
+
+Kullanıcı yönü: 30 görev, mekanik ağırlıklı; gemi yapımı ve oyun içi düğmeler çok kullanıcı dostu olmalı; sabit silah / taret ayrımı önemli; gemiler Warhammer evrenindeki gibi devasa da çok küçük de olabilmeli, büyük filo kurulabilmeli (docs/gemi-olcegi.md v0.18 bölümü).
+
+Kurallar World/Round8.cs, editör araçları Ships/DesignTools.cs, arayüz MainRound8.cs + EditorScreen/FleetUi/BattleOverlay/WorldDecor.
+- 137-138 Atış: silah boyutu (hafif/orta/ağır) × hedef boyutu hasar çarpanı; küçük hızlı gemi büyük silahtan kaçabilir (en çok %50). Alt sisteme nişan (Tab: her yer / silahlar / motorlar).
+- 139-143 Yeni parçalar: hafif ve ağır taret, nokta savunma (füze/torpido vurur), iyon topu (kalkan boşaltır, motoru yavaşlatır), torpido kovanı, onarım ışını, dron hangarı (dronlar filo sınırına sayılmaz).
+- 144-146 Korsan YZ: hedef seçimi silah boyutuna göre, grup lideri hedefini paylaşır, kaçan korsan sağlam arkadaşına toplanır.
+- 147-148 Ezeli düşman: ilk akını kaptan yönetir, %25 canda kaçar ve seviye atlayarak döner (en çok 2 kez), ölünce 1500 ¢.
+- 149 Anomaliler (çekim kuyusu, iyon fırtınası, sinyal yankısı): Z ile incele; araştırma, kredi ya da bilinmeyen sistem ipucu.
+- 150 Keşif primi (ilk girişte 50 + 40 × tehlike ¢) ve keşif yüzdesi. 151 Maden karakolu (5: taranmış gezegende kur, günlük gelir, korsan baskını).
+- 152-154 Savaş gücü göstergesi, hurda toplama filo emri, otomatik keşif (5 sisteme kadar zincir).
+- 155-161 Editör: geri al/yinele (Ctrl+Z/Y + düğme), ayna yerleşimi (M), yarım hücre ızgarası (G), rol etiketli hazır şablonlar, her hatanın altında nasıl düzeltileceği, parça ipucunda sabit/taret ve silah boyutu, ilk açılışta rehber (F1), "Eksikleri tamamla".
+- 162-165 Oyun içi: altta tıklanabilir eylem çubuğu (tuş etiketli, ipuçlu, gri düğmede nedeni yazar), net hata bildirimleri (yanaşmadan ticaret, kapı dışında atlama vb.), F1 tüm tuşlar ekranı, sol üstteki uzun yardım satırları tek satıra indi.
+- Gemi ölçeği önceliği (coordinator 10:05Z): avcı, ağır kruvazör, filo taşıyıcısı, zırhlı; büyük motor/reaktör; komuta puanı; 5 alt filo + rollere göre grupla; yarıçapa göre diziliş; tersane sınıfı atölyede de.
+- 166 v0.18 paket.
+
+Varsayımlar: komuta puanları (S1/M2/L3/XL5/XXL8, başlangıç 12), dev gemi fiyatları (kruvazör 14.000, taşıyıcı 18.000, zırhlı 36.000 ¢ gövde), anomali ödülleri, karakol gelirleri, ezeli düşman bonusu.
+
+Kalan: dev gemide uzak yakınlıkta tek sprite (LOD), dronlara ayrı hedef emri, seçim kutusuyla grup atama, büyük gemi parçalarının kopması (MVP kapalı).

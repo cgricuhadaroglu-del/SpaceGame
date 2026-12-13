@@ -4,6 +4,7 @@ using Godot;
 using Uzay.Sim.Data;
 using Uzay.Sim.Flight;
 using Uzay.Sim.Ships;
+using Uzay.Sim.World;
 using NVec = System.Numerics.Vector2;
 
 namespace Uzay.Game;
@@ -566,6 +567,9 @@ public partial class EditorScreen : Node2D
         if (_career && Session.Sim is { } sim)
         {
             if (!_build.IsValid || Shortages().Count > 0) { _status.Text = Tr("EDITOR_CANT_APPLY"); return; }
+            // büyük gövde (XL/XXL) yalnız büyümüş istasyonun tersanesinde (docs/gemi-olcegi.md)
+            if (_origHull?.Id != _hull.Id && sim.PlayerShip is { } ps && sim.DockedStation(ps) is { } yard && _hull.SizeClass > Shipyard.MaxClass(yard))
+            { _status.Text = Tr("EDITOR_YARD_TOO_SMALL"); return; }
             float cost = HullCost;
             if (cost > sim.Credits) { _status.Text = Tr("TRADE_ERR_NOTENOUGHCREDITS"); return; }
             if (_moving is not null) { _parts.Add(_moving); _moving = null; }

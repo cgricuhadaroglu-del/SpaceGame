@@ -144,7 +144,7 @@ public static class Prize
     public static TradeResult TakeIntoFleet(Simulation sim, Ship player, Ship prize, string style)
     {
         if (!prize.Disabled || Nearby(sim, player) != prize) return TradeResult.NotDocked;
-        if (Fleet.Count(sim) >= Fleet.Cap(sim)) return TradeResult.NoSpace;
+        if (!Fleet.HasRoom(sim, prize.Design)) return TradeResult.NoSpace;
         var ship = Fleet.Add(sim, prize.Design, prize.Position, style);
         ship.HullHp = MathF.Max(1, prize.HullHp);
         ship.Ammo = Math.Min(prize.Ammo, ship.AmmoMax);

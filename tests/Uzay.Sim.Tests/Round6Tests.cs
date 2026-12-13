@@ -132,7 +132,7 @@ public class Round6Tests
         int cap = Fleet.Cap(sim);
         Career.Add(sim, "scans", 20); // 400 xp
         Assert.Equal(3, Captain.Level(sim));
-        Assert.Equal(cap + 1, Fleet.Cap(sim));
+        Assert.Equal(cap + Fleet.LevelPoints, Fleet.Cap(sim));
         sim.Update(1.0 / 60);
         Assert.Equal(3, sim.Mech.NewCaptainLevel);
     }
@@ -146,7 +146,7 @@ public class Round6Tests
         Assert.Equal(2, Officers.Get(sim, OfficerRole.Gunner)!.Level);
         int cap = Fleet.Cap(sim);
         sim.Officers.Add(new Officer("Tuna Sarı", OfficerRole.Commander, 2, 1));
-        Assert.Equal(cap + 3, Fleet.Cap(sim));
+        Assert.Equal(cap + Fleet.CommanderPoints(2), Fleet.Cap(sim));
     }
 
     [Fact]

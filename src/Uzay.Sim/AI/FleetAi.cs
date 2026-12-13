@@ -123,24 +123,26 @@ public static class FleetAi
     {
         var back = player.Velocity.Length() > 1f ? -Vector2.Normalize(player.Velocity) : -new Vector2(MathF.Cos(player.Angle), MathF.Sin(player.Angle));
         var side = new Vector2(-back.Y, back.X);
-        float baseD = 10f + player.Design.Radius;
+        // aralık en büyük filo gemisinin yarıçapından (docs/gemi-olcegi.md kural 3): zırhlı filoda dizi açılır
+        float unit = Fleet.Spacing(sim);
+        float baseD = 3f + unit + player.Design.Radius;
         switch (sim.Mech.Formation)
         {
             case 1:
             {
-                float off = (slot % 2 == 0 ? 1 : -1) * ((slot + 1) / 2) * 9f;
+                float off = (slot % 2 == 0 ? 1 : -1) * ((slot + 1) / 2) * unit * 1.3f;
                 return player.Position + back * baseD + side * off;
             }
             case 2:
             {
                 int n = Math.Max(1, Fleet.Count(sim));
                 float a = MathF.Tau * slot / Math.Max(n, 3) + MathF.Atan2(back.Y, back.X);
-                return player.Position + new Vector2(MathF.Cos(a), MathF.Sin(a)) * (baseD + 4f);
+                return player.Position + new Vector2(MathF.Cos(a), MathF.Sin(a)) * (baseD + 4f + unit * n / 8f);
             }
             default:
             {
-                float spread = (slot % 2 == 0 ? 1 : -1) * (1 + slot / 2) * 7f;
-                return player.Position + back * (baseD + (slot / 2) * 4f) + side * spread;
+                float spread = (slot % 2 == 0 ? 1 : -1) * (1 + slot / 2) * unit;
+                return player.Position + back * (baseD + (slot / 2) * unit * 0.6f) + side * spread;
             }
         }
     }

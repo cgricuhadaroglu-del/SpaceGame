@@ -170,7 +170,9 @@
         "point_defense",
         "ion_cannon",
         "turret_heavy",
-        "hangar"
+        "hangar",
+        "engine_large",
+        "reactor_large"
       ]
     }
   ],
@@ -223,7 +225,11 @@
     "bulk_freighter",
     "heavy_frigate",
     "strike_destroyer",
-    "deep_miner"
+    "deep_miner",
+    "interceptor",
+    "heavy_cruiser",
+    "fleet_carrier",
+    "battleship"
   ],
   "pirateShip": "pirate_raider",
   "pirateVariants": [

@@ -1,0 +1,322 @@
+{
+  "id": "battleship",
+  "nameKey": "SHIP_BATTLESHIP",
+  "hull": "hull_battleship",
+  "parts": [
+    {
+      "part": "engine_large",
+      "x": 1.5,
+      "y": 5.5
+    },
+    {
+      "part": "engine_large",
+      "x": 3.5,
+      "y": 8.5
+    },
+    {
+      "part": "engine_large",
+      "x": 4.5,
+      "y": 5.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 13.5,
+      "y": 5.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 13.5,
+      "y": 8.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 10.5,
+      "y": 5.5
+    },
+    {
+      "part": "reactor_large",
+      "x": 16.5,
+      "y": 5.5
+    },
+    {
+      "part": "bridge",
+      "x": 13,
+      "y": 3.5
+    },
+    {
+      "part": "bridge",
+      "x": 11,
+      "y": 7.5
+    },
+    {
+      "part": "shield_generator",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "part": "shield_generator",
+      "x": 15,
+      "y": 3
+    },
+    {
+      "part": "shield_generator",
+      "x": 13,
+      "y": 2
+    },
+    {
+      "part": "shield_generator",
+      "x": 8,
+      "y": 6
+    },
+    {
+      "part": "turret_heavy",
+      "x": 19.5,
+      "y": 5.5
+    },
+    {
+      "part": "turret_heavy",
+      "x": 22.5,
+      "y": 5.5
+    },
+    {
+      "part": "turret_heavy",
+      "x": 25.5,
+      "y": 5.5
+    },
+    {
+      "part": "turret_heavy",
+      "x": 28.5,
+      "y": 5.5
+    },
+    {
+      "part": "turret",
+      "x": 16,
+      "y": 1
+    },
+    {
+      "part": "turret",
+      "x": 16,
+      "y": 11
+    },
+    {
+      "part": "turret",
+      "x": 18,
+      "y": 1
+    },
+    {
+      "part": "turret",
+      "x": 18,
+      "y": 11
+    },
+    {
+      "part": "turret",
+      "x": 14,
+      "y": 11
+    },
+    {
+      "part": "turret",
+      "x": 20,
+      "y": 1
+    },
+    {
+      "part": "turret",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "part": "turret",
+      "x": 12,
+      "y": 11
+    },
+    {
+      "part": "point_defense",
+      "x": 14.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 13.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 12.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 11.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 21.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 21.5,
+      "y": 11.5
+    },
+    {
+      "part": "point_defense",
+      "x": 10.5,
+      "y": 0.5
+    },
+    {
+      "part": "point_defense",
+      "x": 10.5,
+      "y": 11.5
+    },
+    {
+      "part": "turret_light",
+      "x": 9.5,
+      "y": 0.5
+    },
+    {
+      "part": "turret_light",
+      "x": 9.5,
+      "y": 11.5
+    },
+    {
+      "part": "turret_light",
+      "x": 8.5,
+      "y": 0.5
+    },
+    {
+      "part": "turret_light",
+      "x": 8.5,
+      "y": 11.5
+    },
+    {
+      "part": "turret_light",
+      "x": 7.5,
+      "y": 0.5
+    },
+    {
+      "part": "turret_light",
+      "x": 7.5,
+      "y": 11.5
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 28.5,
+      "y": 7.5
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 28.5,
+      "y": 3.5
+    },
+    {
+      "part": "void_lance",
+      "x": 29,
+      "y": 8.5
+    },
+    {
+      "part": "ion_cannon",
+      "x": 28,
+      "y": 2.5
+    },
+    {
+      "part": "ion_cannon",
+      "x": 28,
+      "y": 9.5
+    },
+    {
+      "part": "hangar",
+      "x": 18,
+      "y": 8
+    },
+    {
+      "part": "hangar",
+      "x": 20,
+      "y": 8
+    },
+    {
+      "part": "repair_beam",
+      "x": 9,
+      "y": 7.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 11,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 22,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 22,
+      "y": 10.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 10,
+      "y": 10.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 9,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 24,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 24,
+      "y": 10.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 8,
+      "y": 10.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 7,
+      "y": 1.5
+    },
+    {
+      "part": "armor_plate_wide",
+      "x": 6,
+      "y": 10.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 27.5,
+      "y": 8.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 26.5,
+      "y": 7.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 26.5,
+      "y": 3.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 26.5,
+      "y": 8.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 26.5,
+      "y": 2.5
+    },
+    {
+      "part": "armor_plate",
+      "x": 26.5,
+      "y": 9.5
+    }
+  ]
+}

@@ -13,7 +13,7 @@ public partial class Main
     /// <summary>Oyun tuşları; işlendiyse true. Ctrl+1-3 grup seç, Ctrl+Shift+1-3 imlecin yanındaki gemileri gruba ata.</summary>
     private bool HandleRound7Key(InputEventKey key)
     {
-        if (key.CtrlPressed && key.Keycode is Key.Key1 or Key.Key2 or Key.Key3)
+        if (key.CtrlPressed && key.Keycode is >= Key.Key1 and <= Key.Key5)
         {
             int g = (int)(key.Keycode - Key.Key1) + 1;
             if (key.ShiftPressed)

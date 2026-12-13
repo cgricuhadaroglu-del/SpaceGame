@@ -124,7 +124,7 @@ public partial class Main
         sb.Append('\n');
         if (m.Prisoners > 0) sb.Append(string.Format(Tr("HUD_PRISONERS"), m.Prisoners)).Append('\n');
         if (Fleet.Count(_sim) > 0 || m.Scouts.Count > 0)
-            sb.Append(string.Format(Tr("HUD_FLEET_LINE"), Fleet.Count(_sim), Fleet.Cap(_sim), Tr(m.FocusFire ? "HUD_FOCUS_ON" : "HUD_FOCUS_OFF"), Keybinds.Label("fleet_focus"), Tr(FormationKeys[m.Formation])))
+            sb.Append(string.Format(Tr("HUD_FLEET_LINE"), Fleet.Used(_sim), Fleet.Cap(_sim), Tr(m.FocusFire ? "HUD_FOCUS_ON" : "HUD_FOCUS_OFF"), Keybinds.Label("fleet_focus"), Tr(FormationKeys[m.Formation])))
               .Append(m.Scouts.Count > 0 ? "  " + string.Format(Tr("HUD_SCOUTS"), m.Scouts.Count, m.Scouts.Min(s => s.Timer)) : "").Append('\n');
         int sigs = Signals.Visible(_sim).Count();
         if (m.Resolving is not null) sb.Append(string.Format(Tr("HUD_SIGNAL_RESOLVING"), m.SignalProgress * 100)).Append('\n');

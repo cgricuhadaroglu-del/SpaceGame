@@ -61,7 +61,9 @@ public static class DesignTools
     public static string Role(ShipDesign d)
     {
         var parts = d.Parts;
-        if (parts.Any(p => p.Def.Drones > 0 || p.Def.RepairRate > 0)) return "SUPPORT";
+        int support = parts.Count(p => p.Def.Drones > 0 || p.Def.RepairRate > 0);
+        int guns = parts.Count(p => p.Def.IsGun && !p.Def.HasTag("pd"));
+        if (support > 0 && support * 2 >= guns) return "SUPPORT";
         if (parts.Any(p => p.Def.MineRate > 0)) return "MINING";
         var s = d.Stats;
         if (parts.Count(p => p.Def.Category == PartCategory.Cargo) >= 3 || (s.Cargo >= 40 && s.Dps < 15)) return "CARGO";
@@ -85,18 +87,22 @@ public static class DesignTools
         if (!catalog.Hulls.TryGetValue(bp.Hull, out var hull)) return (parts, added);
 
         bool Has(PartCategory c) => parts.Any(p => catalog.Parts.TryGetValue(p.Part, out var d) && d.Category == c);
-        PartDef? Pick(PartCategory c, Func<PartDef, float> score) => catalog.Parts.Values
+        // aday sırası: en iyi puanlı önce; sığmazsa sıradaki (küçük gövdeye büyük reaktör sığmaz)
+        List<PartDef> Pick(PartCategory c, Func<PartDef, float> score) => catalog.Parts.Values
             .Where(d => d.Category == c && (available?.Invoke(d.Id) ?? true))
-            .OrderBy(score).ThenBy(d => d.Id).FirstOrDefault();
+            .OrderBy(score).ThenBy(d => d.Id).ToList();
 
-        bool TryAdd(PartDef? def, int prefer)
+        bool TryAdd(List<PartDef> defs, int prefer)
         {
-            if (def is null) return false;
-            var spot = FindSpot(hull, Placed(parts, catalog), def, prefer, settings);
-            if (spot is null) return false;
-            parts.Add(new PartPlacement(def.Id, spot.Value.X, spot.Value.Y, 0));
-            added.Add(def.Id);
-            return true;
+            foreach (var def in defs)
+            {
+                var spot = FindSpot(hull, Placed(parts, catalog), def, prefer, settings);
+                if (spot is null) continue;
+                parts.Add(new PartPlacement(def.Id, spot.Value.X, spot.Value.Y, 0));
+                added.Add(def.Id);
+                return true;
+            }
+            return false;
         }
 
         if (!Has(PartCategory.Bridge)) TryAdd(Pick(PartCategory.Bridge, d => d.Mass), +1);
@@ -131,7 +137,9 @@ public static class DesignTools
             for (float x = w / 2f; x <= hull.Width - w / 2f + 0.01f; x += 0.5f)
                 spots.Add(new Vector2(x, y));
         float cy = hull.Height / 2f, cx = hull.Width / 2f;
-        foreach (var s in spots.OrderBy(s => prefer switch
+        // önce hücreye oturan konumlar (yarım hücre kaymaları yer israf eder), sonra yarım adımlar
+        bool Aligned(Vector2 s) => MathF.Abs((s.X - w / 2f) % 1f) < 0.01f && MathF.Abs((s.Y - h / 2f) % 1f) < 0.01f;
+        foreach (var s in spots.OrderBy(s => Aligned(s) ? 0 : 1).ThenBy(s => prefer switch
                  {
                      < 0 => s.X * 10 + MathF.Abs(s.Y - cy),
                      > 0 => -s.X * 10 + MathF.Abs(s.Y - cy),

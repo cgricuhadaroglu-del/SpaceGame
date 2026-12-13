@@ -71,9 +71,9 @@ public class LoadTipTests
     public void ThirtyLoadTips_InBothLanguages()
     {
         var rows = System.IO.File.ReadAllLines(System.IO.Path.Combine(TestData.DataDir, "..", "locale", "strings.csv"));
-        for (int i = 1; i <= 33; i++)
+        for (int i = 1; i <= 37; i++)
             Assert.Contains(rows, r => r.StartsWith($"LOAD_TIP_{i},"));
-        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_34,"));
+        Assert.DoesNotContain(rows, r => r.StartsWith("LOAD_TIP_38,"));
     }
 }
 

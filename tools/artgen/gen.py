@@ -762,6 +762,27 @@ def part_hangar(st):
     damage(d, 101, [(6, 6, W - 12, W - 12)], holes=1)
     return d
 
+
+def part_reactor_large(st):
+    """Büyük reaktör 3×3: iki halkalı çekirdek, sekiz soğutma kanadı."""
+    W = 3 * C; c = W / 2
+    d = Doc(W, W)
+    base = plate_d(4, 4, W - 8, W - 8, st, 20)
+    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.8))
+    for a in range(0, 360, 45):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        q = [(c + ca * 30 - sa * 6, c + sa * 30 + ca * 6), (c + ca * 30 + sa * 6, c + sa * 30 - ca * 6),
+             (c + ca * 42 + sa * 4, c + sa * 42 - ca * 4), (c + ca * 42 - sa * 4, c + sa * 42 + ca * 4)]
+        d.add(poly(q, P['metal_d'], sw=1.8))
+    d.add(circ(c, c, 29, d.cel(st.p1, st.p1l, st.p1d), sw=2.6))
+    d.add(circ(c, c, 20, d.cel(P['reactor'], '#a5c25a', '#5d7228'), sw=2.4))
+    d.add(circ(c, c, 10, P['reactor_glow'], sw=1.8))
+    gloss(d, c - 12, c - 14, 12, 8, .5)
+    d.emit.append(circ(c, c, 10, '#f4ffd0', sw=0)); d.emit.append(circ(c, c, 28, d.glow('#b8ff4a', .8), sw=0))
+    rivets(d, [(12, 12), (W - 12, 12), (12, W - 12), (W - 12, W - 12)], r=1.6)
+    damage(d, 113, [(14, 14, W - 28, W - 28)], holes=1)
+    return d
+
 PARTS = {
     'scanner': part_scanner,
     'armor_plate': lambda st: part_armor(st, 1),
@@ -774,6 +795,7 @@ PARTS = {
     'void_lance': part_void_lance,
     'turret_light': part_turret_light, 'turret_heavy': part_turret_heavy, 'point_defense': part_point_defense,
     'ion_cannon': part_ion_cannon, 'torpedo_launcher': part_torpedo_launcher, 'repair_beam': part_repair_beam, 'hangar': part_hangar,
+    'engine_large': lambda st: part_engine(st, 3), 'reactor_large': part_reactor_large,
 }
 
 def smooth_d(points):
@@ -909,8 +931,52 @@ def hull_destroyer(st):
         d.add(poly([(150, y0), (190, y1 if y1 > 0 else 0), (230, y0)], d.cel(st.p1, st.p1l, st.p1d), sw=2))
     return d
 
+
+# ---------------------------------------------------------------- gemi ölçeği (13.12: çok küçükten devasaya)
+def hull_interceptor(st):
+    """Avcı (S, 5×3): sivri ok, tek pilot."""
+    W, H = 5 * C, 3 * C; cy = H / 2
+    outline = [(6, 34), (30, 6), (112, 10), (156, cy), (112, 86), (30, 90), (6, 62)]
+    return generic_hull(st, W, H, outline, 211, 92, [(cy - 14, 28)], [50, 80], [(140, cy, '#ffd27a'), (40, 12, '#ff5a4a'), (40, 84, '#6aff8a')])
+
+def hull_cruiser(st):
+    """Ağır kruvazör (XL, 20×8): uzun zırhlı gövde, sırtta taret yatakları."""
+    W, H = 20 * C, 8 * C; cy = H / 2
+    outline = [(4, 72), (64, 32), (128, 4), (576, 4), (608, 32), (636, 100), (636, 156), (608, 224), (576, 252), (128, 252), (64, 224), (4, 184)]
+    d = generic_hull(st, W, H, outline, 223, 470, [(cy - 58, 50), (cy + 8, 50)], list(range(100, 560, 46)),
+                     [(600, 40, '#ff5a4a'), (600, 216, '#6aff8a'), (620, cy, '#ffd27a'), (140, 14, '#ffd27a'), (140, 242, '#ffd27a')])
+    d.add(rect(150, cy - 8, 380, 16, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=8 if st.rounded else 2, sw=2.2))
+    for x in (210, 330, 450):
+        d.add(circ(x, cy, 22, 'none', sw=2, stroke=P['panel']))
+    return d
+
+def hull_carrier(st):
+    """Filo taşıyıcısı (XL, 22×9): geniş uçuş güvertesi, iniş şeritleri."""
+    W, H = 22 * C, 9 * C; cy = H / 2
+    outline = [(4, 40), (36, 4), (668, 4), (700, 40), (700, 248), (668, 284), (36, 284), (4, 248)]
+    d = generic_hull(st, W, H, outline, 227, 560, [(cy - 70, 56), (cy + 14, 56)], list(range(90, 640, 50)),
+                     [(690, 30, '#ff5a4a'), (690, 258, '#6aff8a'), (100, 12, '#ffd27a'), (100, 276, '#ffd27a')])
+    for y in (60, H - 60):
+        d.add(line(120, y, 640, y, '#e8d8a0', 3, .5))
+        for x in range(140, 640, 40):
+            d.add(line(x, y - 8, x + 16, y - 8, '#e8d8a0', 2, .4))
+    return d
+
+def hull_battleship(st):
+    """Zırhlı (XXL, 30×12): devasa amiral gemisi, kat kat zırh kuşakları, köprü kulesi."""
+    W, H = 30 * C, 12 * C; cy = H / 2
+    outline = [(4, 100), (70, 68), (132, 36), (196, 4), (680, 4), (800, 36), (900, 68), (956, 150), (956, 234), (900, 316), (800, 348), (680, 380),
+               (196, 380), (132, 348), (70, 316), (4, 284)]
+    d = generic_hull(st, W, H, outline, 239, 720, [(cy - 90, 56), (cy - 28, 56), (cy + 34, 56)], list(range(120, 900, 52)),
+                     [(930, 160, '#ff5a4a'), (930, 224, '#6aff8a'), (950, cy, '#ffd27a'), (210, 14, '#ffd27a'), (210, 370, '#ffd27a'), (660, 14, '#ffd27a'), (660, 370, '#ffd27a')])
+    for y in (cy - 70, cy + 70):
+        d.add(rect(180, y - 6, 620, 12, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=6 if st.rounded else 1, sw=2))
+    d.add(rect(150, cy - 12, 700, 24, d.cel(st.p1, st.p1l, st.p1d), rx=12 if st.rounded else 2, sw=2.4))
+    return d
+
 HULLS = {'hull_scout': hull_scout, 'hull_hauler': hull_hauler, 'hull_corvette': hull_corvette, 'hull_freighter': hull_freighter,
-         'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower, 'hull_destroyer': hull_destroyer}
+         'hull_frigate': hull_frigate, 'hull_miner': hull_miner, 'hull_tower': hull_tower, 'hull_destroyer': hull_destroyer,
+         'hull_interceptor': hull_interceptor, 'hull_cruiser': hull_cruiser, 'hull_carrier': hull_carrier, 'hull_battleship': hull_battleship}
 
 # ================================================================ İSTASYONLAR (256 px, yukarıdan)
 def station_base(d, st, R=128):

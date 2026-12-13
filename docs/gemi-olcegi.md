@@ -1,4 +1,4 @@
-# Gemi ölçeği: çok küçükten çok büyüğe (not, 13.12 v0.17)
+# Gemi ölçeği: çok küçükten çok büyüğe (13.12, v0.17 not → v0.18 koda girdi)
 
 Kullanıcı notu (13.12 09:01Z): "Gemi boyutları çok büyük de olabilir çok küçük de, ilerisi için not alalım."
 Bu belge, oyunun sabit bir gemi boyutu varsaymadan büyümesi için kuralları toplar. Yeni işlerde bu kurallara uyulur.
@@ -28,6 +28,18 @@ Varsayım: bugünkü tüm gövdeler S-L, her tersanede satılır. XL/XXL yalnız
 7. **Çok küçük gemiler (drone, avcı, füze botu):** taşıyıcıdan çıkan küçük gemiler için ayrı "kanat" birimi düşünülmeli; bunlar filo sınırına sayılmamalı (taşıyıcının hangarına bağlı), çizimde MultiMesh adayı.
 8. **Savaş dengesi:** büyük gemiye küçük silah az işler, küçük gemiye büyük silah zor isabet eder: ileride silah boyutu (karar 307: küçük/orta/büyük) ile hedef boyutu arasında isabet/hasar çarpanı eklenecek.
 
+## v0.18 (13.12, kullanıcı: "Warhammer evreni gemileri gibi büyük olabilecek ama çok da küçük; insanlar filo kurabilsin")
+- **Yeni gövdeler:** avcı (S, 5×3, 11 hücre), ağır kruvazör (XL, 20×8, 142), filo taşıyıcısı (XL, 22×9, 186), zırhlı (XXL, 30×12, 310). En küçük ile en büyük arasında ~28 kat hücre, ~50 kat can farkı.
+- **Hazır tasarımlar:** Önleyici avcı (6 parça), Ağır kruvazör (30 parça: 2 ağır taret, 4 taret, 4 nokta savunma, torpido), Filo taşıyıcısı (32 parça: 6 hangar, 2 onarım ışını), Zırhlı (63 parça: taret dizileri, 4 ağır taret, torpidolar, boşluk mızrağı, hangarlar).
+- **Büyük parçalar:** büyük motor (3×3, itki 800) ve büyük reaktör (3×3, 40 enerji). Büyük gemiler yavaştır (itki/kütle avcıda ~10, zırhlıda ~6) ve geç döner.
+- **Komuta puanı (filo sınırı):** S 1, M 2, L 3, XL 5, XXL 8. Başlangıç 12 puan; kaptan seviyesi ve araştırma basamağı başına +4, filo komutanı 4 + 2 × seviye. Mutlak üst sınır 64 gemi. Dronlar sayılmaz.
+- **Alt filolar:** 5 kontrol grubu (Ctrl+1-5) ve filo panelinde "Rollere göre grupla": 1 hat (L+ savaş), 2 eskort/avcı, 3 destek (hangar/onarım), 4 ekonomi, 5 serbest.
+- **Diziliş:** aralık en büyük filo gemisinin yarıçapıyla açılır (en az 7 birim).
+- **Tersane:** XL seviye 3, XXL seviye 4 istasyonda; atölyede büyük gövdeye geçiş de aynı sınıra bağlı. Terk edilmiş gemi sinyalinden yalnız S-M gemi çıkar.
+- **Hasar:** parça başına (büyük gemide 60+ parça ayrı ayrı kırılır); silah boyutu × hedef boyutu çarpanı (8. tur) devrede.
+- **Performans (bulut, yazılım çizici):** 45 gemilik karma filo savaşı (zırhlı, 2 kruvazör, taşıyıcı, 14 avcı + akın) 29-31 fps, simülasyon 0,5 ms/kare; 100 gemi + dev gemiler simülasyon ~1,2 ms. Gerçek ekran kartında ölçülmeli. Sıradaki adım: uzak yakınlıkta dev gemiyi tek sprite çizmek (LOD).
+
 ## Açık sorular (sonra kullanıcıya)
 - XXL gemi oyuncunun kendi gemisi olabilir mi, yoksa yalnız filo/amiral gemisi mi?
-- Taşıyıcı ve avcı kanatları MVP'ye mi 1.0'a mı?
+- Taşıyıcı ve avcı kanatları: v0.18'de hangar dronlarıyla var; ayrı "kanat" komutu (dronlara hedef gösterme) sonra.
+- Daha da büyük (istasyon boyu, 500+ hücre) gemiler: kural aynı, sanatta 3. dışa aktarım boyu gerekir.

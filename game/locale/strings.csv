@@ -312,7 +312,7 @@ YARD_BUY,Buy,Satın al
 TRADE_ERR_NOSPACE,Your fleet is full (5 ships),Filon dolu (5 gemi)
 FLEET_TITLE,Fleet,Filo
 FLEET_CLOSE,Close (G),Kapat (G)
-"FLEET_HEADER","Fleet {0}/{1}  ·  earned by miners: {2:0} ¢","Filo {0}/{1}  ·  madencilerin kazancı: {2:0} ¢"
+"FLEET_HEADER","Fleet {0} ships  ·  command {3}/{1}  ·  earned by miners: {2:0} ¢","Filo {0} gemi  ·  komuta {3}/{1}  ·  madencilerin kazancı: {2:0} ¢"
 FLEET_EMPTY,No fleet ships yet. Buy one at a station's Shipyard tab.,Henüz filo gemin yok. Bir istasyonun Tersane sekmesinden al.
 FLEET_ALL,All:,Hepsi:
 FLEET_ORDER_ESCORT,Escort,Koru
@@ -1032,7 +1032,7 @@ GOOD_REPAIR_KIT,Repair kit,Onarım kiti
 HUD_PRISONERS,Prisoners aboard: {0} (I: captain panel),Gemideki esir: {0} (I: kaptan paneli)
 HUD_SURRENDER,PIRATE SURRENDERED · {0}: ransom ({1:0} ¢) · C: take · X: scrap,KORSAN TESLİM OLDU · {0}: fidye ({1:0} ¢) · C: al · X: sök
 TOAST_RANSOM,Ransom paid: +{0:0} ¢. The pirate leaves.,Fidye ödendi: +{0:0} ¢. Korsan çekildi.
-HUD_FLEET_LINE,Fleet {0}/{1} · focus {2} ({3}) · {4},Filo {0}/{1} · odak {2} ({3}) · {4}
+HUD_FLEET_LINE,Fleet command {0}/{1} · focus {2} ({3}) · {4},Filo komutası {0}/{1} · odak {2} ({3}) · {4}
 HUD_FOCUS_ON,on,açık
 HUD_FOCUS_OFF,off,kapalı
 TOAST_FOCUS_ON,Fleet focus fire: the fleet attacks your target.,Filo odak ateşi: filo senin hedefine saldırır.
@@ -1081,7 +1081,7 @@ FORMATION_RING,ring,halka
 TRADE_ERR_NEEDSRESEARCH,Needs research first (I: captain panel).,Önce araştırma gerekli (I: kaptan paneli).
 CAPTAIN_TITLE,Captain,Kaptan
 CAPTAIN_LEVEL,Captain level {0} / {1},Kaptan seviyesi {0} / {1}
-CAPTAIN_BONUS,"Sell prices +{0:0}%, repairs -{1:0}%, fleet size +{2} (fleet limit now {3}). Experience comes from trade, fights, contracts and exploration.","Satış fiyatı +%{0:0}, onarım -%{1:0}, filo sınırı +{2} (şu an {3}). Deneyim ticaret, savaş, sözleşme ve keşiften gelir."
+CAPTAIN_BONUS,"Sell prices +{0:0}%, repairs -{1:0}%, fleet command +{2} (limit now {3}). Experience comes from trade, fights, contracts and exploration.","Satış fiyatı +%{0:0}, onarım -%{1:0}, filo komutası +{2} (sınır şu an {3}). Deneyim ticaret, savaş, sözleşme ve keşiften gelir."
 CAPTAIN_OFFICERS,Officers (experience),Subaylar (deneyim)
 CAPTAIN_KEYS,{0}: power  ·  {1}: sensor ping  ·  {2}: repair kit  ·  {3}: fleet focus  ·  {4}: ransom,{0}: enerji  ·  {1}: sensör taraması  ·  {2}: onarım kiti  ·  {3}: filo odak ateşi  ·  {4}: fidye
 RESEARCH_HEADER,Research: {0:0} points  ·  era {1},Araştırma: {0:0} puan  ·  {1}. çağ
@@ -1186,7 +1186,7 @@ FLEET_SEND_GROUP,Send to {1}: {0},{1} sistemine gönder: {0}
 FLEET_TASKGROUPS,Task groups away,Uzaktaki görev grupları
 FLEET_MISSION_CYCLE,Change mission,Görevi değiştir
 FLEET_GROUP_RECALL,Recall,Geri çağır
-FLEET_GROUP_HELP,"Ctrl+1-3 selects a group, Ctrl+Shift+1-3 adds ships near the cursor. Set a route target on the map (M) to send a group there.","Ctrl+1-3 grubu seçer, Ctrl+Shift+1-3 imlecin yanındaki gemileri ekler. Grubu göndermek için haritada (M) rota hedefi seç."
+FLEET_GROUP_HELP,"Ctrl+1-5 selects a group, Ctrl+Shift+1-5 adds ships near the cursor. Set a route target on the map (M) to send a group there.","Ctrl+1-5 grubu seçer, Ctrl+Shift+1-5 imlecin yanındaki gemileri ekler. Grubu göndermek için haritada (M) rota hedefi seç."
 SERVICE_PLANET_DATA,Planet survey data,Gezegen tarama verisi
 SERVICE_PLANET_DATA_STATE,"{0} planet(s), worth {1:0} ¢ here ({2})","{0} gezegen, burada değeri {1:0} ¢ ({2})"
 SERVICE_PLANET_DATA_FULL,republic pays full price,cumhuriyet tam fiyat öder
@@ -1209,7 +1209,7 @@ MAP_SURVEY,survey {0}/{1},keşif {0}/{1}
 MAP_SURVEYED,(surveyed {0}; rich: {1}),(taranan {0}; zengin: {1})
 MAP_TASKGROUP,"Your task group {0}: {1} ships, {2}","Görev grubun {0}: {1} gemi, {2}"
 TRADE_ERR_NEEDSYARD,This shipyard is too small for that hull,Bu tersane o gövde için küçük
-LOAD_TIP_31,"Select a fleet group with Ctrl+1-3, then right click to move or attack.","Ctrl+1-3 ile filo grubu seç, sonra sağ tıkla git ya da saldır."
+LOAD_TIP_31,"Select a fleet group with Ctrl+1-5, then right click to move or attack.","Ctrl+1-5 ile filo grubu seç, sonra sağ tıkla git ya da saldır."
 LOAD_TIP_32,Warband leaders have a gold ring. Down the leader and the rest may flee or surrender.,Akın liderinin altın halkası vardır. Lideri düşürürsen kalanlar kaçabilir ya da teslim olabilir.
 LOAD_TIP_33,Stop next to a planet and hold scan to find its deposit. Republics pay best for planet data.,"Bir gezegenin yanında durup taramayı basılı tut, yatağını bul. Gezegen verisine en iyi cumhuriyetler öder."
 SHIP_DRONE,Drone,Dron
@@ -1378,6 +1378,39 @@ WHY_COOLDOWN,Ready in {0:0} s,{0:0} sn sonra hazır
 WHY_NO_OUTPOST_SITE,Needs a surveyed planet with a deposit nearby,"Yakında taranmış, madenli bir gezegen gerekir"
 HELP_TITLE,Controls,Kontroller
 HELP_INTRO,Every key can be changed in Settings. The buttons at the bottom of the screen do the same as the keys; hover them to see what they do and why one is grey.,Tüm tuşlar Ayarlar'dan değiştirilebilir. Ekranın altındaki düğmeler tuşlarla aynı işi yapar; üstüne gelince ne yaptığını ve neden gri olduğunu gösterir.
-HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-3: select group. Ctrl+Shift+1-3: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-3: grup seç. Ctrl+Shift+1-3: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Esc: menü."
+HELP_EXTRA,"Mouse: ship turns toward the cursor, left click fires, right click picks a target (or gives the active group an order), wheel zooms.\nCtrl+1-5: select group. Ctrl+Shift+1-5: put ships near the cursor in a group. Shift+R: fleet retreats through the nearest gate. Esc: menu.","Fare: gemi imlece döner, sol tık ateş eder, sağ tık hedef seçer (ya da etkin gruba emir verir), tekerlek yakınlaştırır.\nCtrl+1-5: grup seç. Ctrl+Shift+1-5: imlecin yanındaki gemileri gruba ata. Shift+R: filo en yakın kapıdan çekilir. Esc: menü."
 HELP_CLOSE,Close (F1),Kapat (F1)
 HUD_HELP_SHORT,"W/S: thrust | A/D: strafe | mouse: aim, left click: fire | {0}: all keys | buttons below are clickable","W/S: itki | A/D: yana kay | fare: yön, sol tık: ateş | {0}: tüm tuşlar | alttaki düğmeler tıklanabilir"
+YARD_POINTS,{0} command,{0} komuta puanı
+SHIP_INTERCEPTOR,Interceptor,Önleyici avcı
+SHIP_HEAVY_CRUISER,Heavy cruiser,Ağır kruvazör
+SHIP_FLEET_CARRIER,Fleet carrier,Filo taşıyıcısı
+SHIP_BATTLESHIP,Battleship,Zırhlı savaş gemisi
+HULL_HULL_INTERCEPTOR,Interceptor hull (5×3),Avcı gövdesi (5×3)
+HULL_HULL_CRUISER,Cruiser hull (20×8),Kruvazör gövdesi (20×8)
+HULL_HULL_CARRIER,Carrier hull (22×9),Taşıyıcı gövdesi (22×9)
+HULL_HULL_BATTLESHIP,Battleship hull (30×12),Zırhlı gövdesi (30×12)
+PART_ENGINE_LARGE,Large engine,Büyük motor
+PART_REACTOR_LARGE,Large reactor,Büyük reaktör
+CODEX_HULL_DRONE,Drone frame,Dron gövdesi
+CODEX_HULL_DRONE_TEXT,A tiny unmanned fighter launched from carrier hangars. It does not count against the fleet limit and returns to its carrier when the fight is over.,"Taşıyıcı hangarlarından fırlatılan minik insansız avcı. Filo sınırına sayılmaz, savaş bitince taşıyıcısına döner."
+CODEX_HULL_INTERCEPTOR,Interceptor hull,Avcı gövdesi
+CODEX_HULL_INTERCEPTOR_TEXT,"The smallest crewed hull: one pilot, one gun, a lot of engine. Cheap and costs only 1 command point, so captains field them in swarms. Big guns struggle to hit it.","En küçük insanlı gövde: bir pilot, bir silah, bolca motor. Ucuzdur ve yalnız 1 komuta puanı tutar, kaptanlar sürü hâlinde kullanır. Büyük silahlar zor vurur."
+CODEX_HULL_CRUISER,Cruiser hull,Kruvazör gövdesi
+CODEX_HULL_CRUISER_TEXT,A heavy line ship with room for heavy turret batteries and large reactors. Sold only at grown stations (level 3+). Costs 5 command points.,Ağır taret dizilerine ve büyük reaktörlere yer açan ağır hat gemisi. Yalnız büyümüş istasyonlarda (seviye 3+) satılır. 5 komuta puanı tutar.
+CODEX_HULL_CARRIER,Carrier hull,Taşıyıcı gövdesi
+CODEX_HULL_CARRIER_TEXT,"A broad, flat deck made to carry drone hangars and repair beams. It fights through its fighter wings and keeps the fleet alive. Level 3+ stations, 5 command points.","Dron hangarları ve onarım ışınları taşımak için geniş, yassı bir güverte. Avcı kanatlarıyla savaşır, filoyu ayakta tutar. Seviye 3+ istasyon, 5 komuta puanı."
+CODEX_HULL_BATTLESHIP,Battleship hull,Zırhlı gövdesi
+CODEX_HULL_BATTLESHIP_TEXT,"A slow, enormous capital ship: rows of turrets, torpedoes, hangars and a hull thick enough to shrug off small guns. Only the biggest stations (level 4) can build it. 8 command points.","Yavaş, devasa bir amiral gemisi: sıra sıra taretler, torpidolar, hangarlar ve küçük silahları umursamayan kalın bir gövde. Yalnız en büyük istasyonlar (seviye 4) yapabilir. 8 komuta puanı."
+GROUP_LINE,(line),(hat)
+GROUP_ESCORT,(escort),(eskort)
+GROUP_SUPPORT,(support),(destek)
+GROUP_ECONOMY,(economy),(ekonomi)
+GROUP_FREE,(free),(serbest)
+FLEET_AUTO_GROUPS,Group by role,Rollere göre grupla
+FLEET_AUTO_GROUPS_TIP,"Splits the fleet into squadrons: 1 line ships, 2 escorts and fighters, 3 support, 4 miners and cargo. Ctrl+1-5 then selects a squadron.","Filoyu filolara böler: 1 hat gemileri, 2 eskort ve avcılar, 3 destek, 4 madenci ve kargo. Sonra Ctrl+1-5 bir filoyu seçer."
+EDITOR_YARD_TOO_SMALL,"This station's shipyard is too small for this hull: find a bigger station (level 3 for XL, level 4 for XXL)","Bu istasyonun tersanesi bu gövde için küçük: daha büyük bir istasyon bul (XL için seviye 3, XXL için seviye 4)"
+LOAD_TIP_34,"Fleets are limited by command points, not ship count: an interceptor costs 1, a battleship 8. Swarms of small ships are a real option.","Filo sınırı gemi sayısı değil komuta puanıdır: avcı 1, zırhlı 8 tutar. Küçük gemi sürüleri gerçek bir seçenek."
+LOAD_TIP_35,Heavy guns hit big ships hard but often miss small fast ones. Mix light turrets into a capital ship.,Ağır silahlar büyük gemiye sert vurur ama küçük hızlılara çok ıskalar. Amiral gemisine hafif taret de karıştır.
+LOAD_TIP_36,"In the workshop, Ctrl+Z undoes, Mirror places parts symmetrically and 'Fill in missing' adds a bridge, engine and reactors.","Atölyede Ctrl+Z geri alır, Ayna parçaları simetrik koyar, 'Eksikleri tamamla' köprü, motor ve reaktör ekler."
+LOAD_TIP_37,Press F1 at any time to see every key. The buttons at the bottom of the screen do the same thing as the keys.,Tüm tuşları görmek için istediğin an F1'e bas. Ekranın altındaki düğmeler tuşlarla aynı işi yapar.

@@ -241,7 +241,31 @@ public static class TaskGroups
 /// <summary>Kontrol grupları ve grup emirleri (görev 123-124, karar 346: kendi gemin + grup seçimi/emirleri).</summary>
 public static class Groups
 {
-    public const int Max = 3;
+    public const int Max = 5;
+
+    /// <summary>
+    /// Rollere göre alt filolar (13.12 büyük filo): 1 hat gemileri (L+ savaş), 2 avcı/eskort (S-M savaş),
+    /// 3 destek (hangar, onarım), 4 ekonomi (madenci, kargo). 5. grup elle kullanım için boş kalır. Dönen: atanan gemi.
+    /// </summary>
+    public static int AutoByRole(Simulation sim)
+    {
+        int n = 0;
+        foreach (var s in Fleet.Members(sim))
+        {
+            s.Group = RoleGroup(s.Design);
+            n++;
+        }
+        return n;
+    }
+
+    public static int RoleGroup(ShipDesign d) => DesignTools.Role(d) switch
+    {
+        "SUPPORT" => 3,
+        "MINING" or "CARGO" => 4,
+        _ => d.Hull.SizeClass >= 2 ? 1 : 2,
+    };
+
+    public static readonly string[] NameKeys = { "", "GROUP_LINE", "GROUP_ESCORT", "GROUP_SUPPORT", "GROUP_ECONOMY", "GROUP_FREE" };
 
     public static void Cycle(Ship s) => s.Group = (s.Group + 1) % (Max + 1);
 

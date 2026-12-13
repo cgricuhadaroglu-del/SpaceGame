@@ -38,7 +38,9 @@ public class Round7Tests
     {
         var sim = Sim();
         var hulls = sim.ShipyardDesigns.Select(d => d.Hull).ToList();
-        Assert.All(hulls, h => Assert.InRange(h.SizeClass, 0, 2)); // bugünkü tüm gövdeler S-L
+        Assert.All(hulls, h => Assert.InRange(h.SizeClass, 0, 4));
+        Assert.Contains(hulls, h => h.SizeClass == 0); // 13.12: avcıdan zırhlıya tüm aralık
+        Assert.Contains(hulls, h => h.SizeClass == 4);
         var big = new HullDef { Id = "x", Layout = Enumerable.Repeat(new string('#', 12), 10).ToArray() }; // 120 hücre
         Assert.Equal(3, big.SizeClass);
         var huge = big with { Layout = Enumerable.Repeat(new string('#', 20), 12).ToArray() };

@@ -76,7 +76,7 @@ public partial class CaptainPanel : CanvasLayer
         _box.AddChild(Head(string.Format(Tr("CAPTAIN_LEVEL"), lvl, Captain.MaxLevel)));
         _box.AddChild(Bar(lvl >= Captain.MaxLevel ? 1 : (xp - Captain.Needed(lvl)) / (Captain.Needed(lvl + 1) - Captain.Needed(lvl)),
             lvl >= Captain.MaxLevel ? $"{xp:0}" : $"{xp:0} / {Captain.Needed(lvl + 1):0}"));
-        _box.AddChild(Text(string.Format(Tr("CAPTAIN_BONUS"), (Captain.SellFactor(sim) - 1) * 100, (1 - Captain.RepairFactor(sim)) * 100, Captain.FleetBonus(sim), Fleet.Cap(sim))));
+        _box.AddChild(Text(string.Format(Tr("CAPTAIN_BONUS"), (Captain.SellFactor(sim) - 1) * 100, (1 - Captain.RepairFactor(sim)) * 100, Captain.FleetBonus(sim) * Fleet.LevelPoints, Fleet.Cap(sim))));
 
         // subaylar
         if (sim.Officers.Count > 0)

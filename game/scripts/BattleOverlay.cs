@@ -58,7 +58,7 @@ public partial class BattleOverlay : Node2D
                 : s.Ai == AiKind.Patrol ? new Color(0.4f, 0.7f, 1f)
                 : s.Faction == 0 ? new Color(0.45f, 0.95f, 0.5f)
                 : new Color(1f, 0.35f, 0.3f);
-            float w = Mathf.Max(28f, r * 1.4f) * scale, h = 4f * scale;
+            float w = Mathf.Clamp(r * 1.1f, 24f, 72f) * scale, h = (r > 60f ? 5f : 4f) * scale; // dev gemide çubuk sınırlı (gemi ölçeği)
             var at = pos + new Vector2(-w / 2, -r - 10f * scale);
             float hp = Mathf.Clamp(s.HullHp / Mathf.Max(1, s.HullMax), 0, 1);
             DrawRect(new Rect2(at - new Vector2(1, 1), new Vector2(w + 2, h + 2)), new Color(0, 0, 0, 0.6f));

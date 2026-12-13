@@ -115,10 +115,10 @@ public static class Signals
             }
             case "derelict":
             {
-                var designs = sim.ShipyardDesigns;
+                var designs = sim.ShipyardDesigns.Where(x => x.Hull.SizeClass <= 1).ToList(); // terk edilmiş gemi küçük/orta olur
                 if (designs.Count == 0 || p is null) { sim.Credits += 400; detail = "scrap"; break; }
                 var d = designs[rng.Next(designs.Count)];
-                if (Fleet.Count(sim) < Fleet.Cap(sim))
+                if (Fleet.HasRoom(sim, d))
                 {
                     var ship = Fleet.Add(sim, d, pos, p.Style);
                     ship.HullHp = ship.HullMax * 0.5f;

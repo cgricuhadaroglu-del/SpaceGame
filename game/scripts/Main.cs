@@ -269,11 +269,24 @@ public partial class Main : Node2D
         {
             wbp.Teleport(wbp.Position + new NVec(0, -160), 0); wbp.Velocity = NVec.Zero;
             foreach (var id in new[] { "strike_destroyer", "patrol_corvette", "heavy_frigate", "patrol_corvette" })
-                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } wd && Uzay.Sim.World.Fleet.Count(_sim) < Uzay.Sim.World.Fleet.Cap(_sim)) Uzay.Sim.World.Fleet.Add(_sim, wd, wbp.Position, wbp.Style);
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } wd && Uzay.Sim.World.Fleet.HasRoom(_sim, wd)) Uzay.Sim.World.Fleet.Add(_sim, wd, wbp.Position, wbp.Style);
             Uzay.Sim.World.Fleet.Regroup(_sim, wbp.Position, 0);
             _sim.Mech.FocusFire = true; _holdStill = true; if (!OS.GetCmdlineUserArgs().Contains("--close")) _camera.StepZoom(1);
             Uzay.Sim.World.Warbands.Launch(_sim, 8);
             Uzay.Sim.World.Warbands.SpawnPatrol(_sim);
+            _sim.Mech.PatrolTimer = -1;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--scale-demo") && Player is { } scp) // bulutta görsel kontrol: avcıdan zırhlıya büyük filo (13.12)
+        {
+            scp.Teleport(scp.Position + new NVec(0, -220), 0); scp.Velocity = NVec.Zero;
+            var ids = new List<string> { "battleship", "heavy_cruiser", "heavy_cruiser", "fleet_carrier" };
+            for (int i = 0; i < 14; i++) ids.Add("interceptor");
+            foreach (var id in ids)
+                if (_sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id) is { } scd) Uzay.Sim.World.Fleet.Add(_sim, scd, scp.Position, scp.Style);
+            Uzay.Sim.World.Groups.AutoByRole(_sim);
+            Uzay.Sim.World.Fleet.Regroup(_sim, scp.Position, 0);
+            _holdStill = true; _camera.StepZoom(1);
+            Uzay.Sim.World.Warbands.Launch(_sim, 14);
             _sim.Mech.PatrolTimer = -1;
         }
         if (OS.GetCmdlineUserArgs().Contains("--signal-demo") && Player is { } sgp) // bulutta görsel kontrol: sinyaller (görev 107)
@@ -551,7 +564,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.17";
+    public const string Version = "0.18";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

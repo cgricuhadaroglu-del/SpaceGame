@@ -60,13 +60,14 @@ public class FleetTests
         Assert.Equal(c0 - Fleet.Price(barge), sim.Credits, 1);
         var m = Assert.Single(Fleet.Members(sim));
         Assert.Equal(FleetOrder.Mine, m.Order); // silahsız madenci varsayılan olarak kazar
-        for (int i = 0; i < 4; i++) Assert.Equal(TradeResult.Ok, Fleet.Buy(sim, p, st, barge));
+        int fit = Fleet.Cap(sim) / Fleet.Points(barge); // komuta puanı sınırı
+        for (int i = 1; i < fit; i++) Assert.Equal(TradeResult.Ok, Fleet.Buy(sim, p, st, barge));
         Assert.Equal(TradeResult.NoSpace, Fleet.Buy(sim, p, st, barge));
-        Assert.Equal(5, Fleet.Members(sim).Select(s => s.FleetSlot).Distinct().Count());
+        Assert.Equal(fit, Fleet.Members(sim).Select(s => s.FleetSlot).Distinct().Count());
         float c1 = sim.Credits;
         Assert.Equal(TradeResult.Ok, Fleet.Sell(sim, p, m));
         Assert.True(sim.Credits > c1);
-        Assert.Equal(4, Fleet.Count(sim));
+        Assert.Equal(fit - 1, Fleet.Count(sim));
     }
 
     [Fact]

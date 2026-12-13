@@ -582,11 +582,11 @@ public partial class TradePanel : CanvasLayer
             row.AddChild(new Label
             {
                 Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d))
-                    + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : ""),
+                    + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + "  ·  " + string.Format(Tr("YARD_POINTS"), Fleet.Points(d)) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : ""),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
-            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.Total(_sim) < Fleet.Cap(_sim) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!)));
+            row.AddChild(Small(Tr("YARD_BUY"), () => Do((s, st) => Fleet.Buy(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!)));
             _yard.AddChild(row);
         }
         // filo bakımı (görev 135)

@@ -240,7 +240,9 @@
         "flak_cannon",
         "armor_reactive",
         "turret_heavy",
-        "hangar"
+        "hangar",
+        "engine_large",
+        "reactor_large"
       ],
       "recipes": [
         {
@@ -475,7 +477,9 @@
         "scanner",
         "turret_light",
         "turret_heavy",
-        "repair_beam"
+        "repair_beam",
+        "engine_large",
+        "reactor_large"
       ],
       "extraMarket": [
         {

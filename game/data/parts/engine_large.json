@@ -1,0 +1,15 @@
+{
+  "id": "engine_large",
+  "category": "engine",
+  "width": 3,
+  "height": 3,
+  "mass": 11,
+  "hp": 110,
+  "powerDraw": 12,
+  "thrust": 800,
+  "maneuverThrust": 30,
+  "price": 1500,
+  "tags": [
+    "heavy"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "hull_interceptor",
+  "mass": 4,
+  "hp": 50,
+  "massLimit": 22,
+  "maneuverThrust": 110,
+  "torque": 420,
+  "layout": [
+    ".###.",
+    "#####",
+    ".###."
+  ],
+  "cargo": 2,
+  "price": 600
+}

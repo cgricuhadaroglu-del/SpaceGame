@@ -15,12 +15,42 @@ public sealed record FleetSave(string Design, float HullHp, FleetOrder Order, Fl
 public static class Fleet
 {
     public const int MaxShips = 5;
-    /// <summary>Kayıttan geri yüklerken mutlak üst sınır.</summary>
-    public const int HardCap = 16;
+    /// <summary>Kayıttan geri yüklerken mutlak üst sınır (gemi sayısı; büyük filo, 13.12 kullanıcı: "insanlar filo kurabilsin").</summary>
+    public const int HardCap = 64;
 
-    /// <summary>Filo sınırı (görev 103): 5 + kaptan seviyesi (3: +1, 6: +2) + filo komutanı (1 + seviye).</summary>
+    /// <summary>
+    /// Komuta puanı (13.12 gemi ölçeği): filo sınırı gemi sayısı değil, boyuta göre puandır.
+    /// S 1, M 2, L 3, XL 5, XXL 8: on avcı bir zırhlıya denk düşer, küçük gemilerle kalabalık filo kurulabilir.
+    /// </summary>
+    public static readonly int[] ClassPoints = { 1, 2, 3, 5, 8 };
+    public const int BasePoints = 12;
+    public const int LevelPoints = 4;
+
+    public static int Points(ShipDesign d) => ClassPoints[Math.Clamp(d.Hull.SizeClass, 0, ClassPoints.Length - 1)];
+
+    /// <summary>Komutan subayın verdiği puan.</summary>
+    public static int CommanderPoints(int level) => 4 + 2 * level;
+
+    /// <summary>Filo sınırı, komuta puanı (görev 103 + 13.12): 12 + kaptan seviyesi ve araştırma başına 4 + filo komutanı (4 + 2 × seviye).</summary>
     public static int Cap(Simulation sim) =>
-        MaxShips + Captain.FleetBonus(sim) + Research.FleetBonus(sim) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? 1 + c.Level : 0);
+        BasePoints + LevelPoints * (Captain.FleetBonus(sim) + Research.FleetBonus(sim)) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? CommanderPoints(c.Level) : 0);
+
+    private static int PointsOf(Simulation sim, string designId) =>
+        FindDesign(sim, designId) is { } d ? Points(d) : 2;
+
+    public static ShipDesign? FindDesign(Simulation sim, string id) =>
+        sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id)
+        ?? (sim.PirateDesign?.Blueprint.Id == id ? sim.PirateDesign : null)
+        ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == id);
+
+    /// <summary>Kullanılan komuta puanı: burada + görev gruplarında + keşifte.</summary>
+    public static int Used(Simulation sim) =>
+        Members(sim).Sum(s => Points(s.Design))
+        + sim.Mech.TaskGroups.Sum(g => g.Ships.Sum(r => PointsOf(sim, r.Design)))
+        + sim.Mech.Scouts.Sum(t => PointsOf(sim, t.Design));
+
+    /// <summary>Bu tasarım filoya sığar mı (puan + mutlak gemi sınırı).</summary>
+    public static bool HasRoom(Simulation sim, ShipDesign d) => Used(sim) + Points(d) <= Cap(sim) && Total(sim) < HardCap;
 
     public static IEnumerable<Ship> Members(Simulation sim) => sim.Ships.Where(s => s.Ai == AiKind.Wingman && !s.Destroyed);
 
@@ -39,7 +69,7 @@ public static class Fleet
     public static TradeResult Buy(Simulation sim, Ship player, Station st, ShipDesign design)
     {
         if (sim.DockedStation(player) != st) return TradeResult.NotDocked;
-        if (Total(sim) >= Cap(sim)) return TradeResult.NoSpace;
+        if (!HasRoom(sim, design)) return TradeResult.NoSpace;
         if (design.Hull.SizeClass > Shipyard.MaxClass(st)) return TradeResult.NeedsYard;
         float price = Price(design);
         if (price > sim.Credits) return TradeResult.NotEnoughCredits;
@@ -100,12 +130,21 @@ public static class Fleet
         return TradeResult.Ok;
     }
 
+    /// <summary>Diziliş birimi: en az 7, en büyük filo gemisinin yarıçapıyla büyür.</summary>
+    public static float Spacing(Simulation sim)
+    {
+        float r = 0;
+        foreach (var s in Members(sim)) r = MathF.Max(r, s.Design.Radius);
+        return MathF.Max(7f, r * 1.25f);
+    }
+
     /// <summary>Oyuncu sistem değiştirince filo yanında belirir.</summary>
     public static void Regroup(Simulation sim, Vector2 around, float angle)
     {
         foreach (var s in Members(sim))
         {
-            var off = new Vector2(-8 - s.FleetSlot / 2 * 5, (s.FleetSlot % 2 == 0 ? 1 : -1) * (5 + s.FleetSlot / 2 * 5));
+            float u = Spacing(sim) / 7f * 5f;
+            var off = new Vector2(-8 - s.FleetSlot / 2 * u, (s.FleetSlot % 2 == 0 ? 1 : -1) * (u + s.FleetSlot / 2 * u));
             var rot = new Vector2(off.X * MathF.Cos(angle) - off.Y * MathF.Sin(angle), off.X * MathF.Sin(angle) + off.Y * MathF.Cos(angle));
             s.Teleport(around + rot, angle);
             s.Velocity = Vector2.Zero;
