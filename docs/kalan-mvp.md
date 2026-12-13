@@ -423,3 +423,16 @@ Kalan: sipariş edilen kendi tasarımın XL/XXL olanı anında teslim (sipariş 
 - Kariyer özetine yeni sayaçlar (benzersiz olay, sonda, solucan deliği, as, enkaz, araştırma yatırımı) eklenmedi.
 - Tier dengesi yalnız DPS sırasıyla kontrol edildi; T4-T5 fiyat/güç oyun testinde ayarlanmalı.
 - Benzersiz olay ödül parçaları yer tutucu sanatla (mevcut parça çizimleri yeniden kullanılıyor).
+
+## 13-14. tur (görev 277-326, v0.24, 13.12)
+- Kurallar World/Round13.cs:
+  - Upgrades: aynı biçim/türde bir üst kademeye yükseltme zincirleri (top, lazer, füze, ağır taret, reaktör, kalkan, zırh); bedel fiyat farkı + %15. Tersanede tek gemi ya da "Hepsini yükselt".
+  - ResearchQueue: araştırma sırası (puan yetince otomatik), ilham (benzersiz olay ve her ikinci anomali bir teknolojiyi %30 ucuzlatır), tersine mühendislik (araştırılmamış parçayı sök, %25 indirim), dost cumhuriyetten (itibar ≥ 40) krediyle teknoloji alımı, "alınabilir" bildirimi.
+  - Korsanlar çağla güçlenir (çağ başına +%10 hasar, +%15 dayanıklılık); seçkin korsan (turuncu halka, ×1.25 hasar, ×1.4 dayanıklılık) üst kademe parça düşürür. Akınlar çağla büyür. Düşman düşürmek araştırma puanı verir.
+  - Savaş: arkadan vuruş +%15, baskı (ağır ateş altındaki gemi yavaş ateş eder), ray topu zırha +%30, plazma yanığı (kalkan inikken gövdeye), nova zinciri (ikinci hedefe %35), akıllı sürü füzesi hedef değiştirir.
+  - Abilities: filo emirleri 6 yaylım (+%30 hasar, 8 sn, t_tactics), 7 kalkan duvarı (+%50 kalkan, t_shields), 8 kaçınma (+%15 sıyırma, t_command).
+  - Üst kademe parça onarımı kademe başına %10 pahalı.
+- 5 yeni benzersiz olay (toplam 15): Donmuş Filo, Siren Bulutu, Fırtına Ocağı, Sürüklenen Dev, Zaman Yarığı. Eski kayıtlarda eksik olaylar eski yerleri bozmadan yerleşir.
+- Denge: cannon_t3 60×1.0, laser_t3 6/sn, plasma_t4 48×2, void_lance 36×3.2 (7500¢), missile_t3 0.7/sn, turret_plasma 40×1.6, turret_nova 70×1.3; benzersiz silahlar mağaza T5'in altında kalmasın diye güçlendirildi. Rapor bölüm 7 kademe tablosu.
+- Arayüz: araştırma kartlarında sıra/satın al/inceleme/ilham ve filo emri, tersanede yükseltme, eylem çubuğunda 6/7/8, seçkin ve yanık işaretleri, nova şimşeği, editörde kademe süzgeci + "yalnız kullanılabilir", dükkânda kıyas ipucu, kariyer özetinde 12 yeni sayaç. 70 başarım, 56 ipucu. Demo: --tier-demo. 399 test.
+- Yapılmadı: mermi görselinin kademeye göre büyümesi; yükseltme sonrası güç açığı yalnız ipucunda uyarılıyor.
