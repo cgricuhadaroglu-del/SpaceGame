@@ -1,17 +1,22 @@
 # Uzay: denge raporu
 
-Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 07:19). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
+Üreten: tools/Uzay.Balance (seed 42, 2026-12-13 10:51). Sayılar oyunun verisinden ve kurallarından hesaplanır; tahmin değil, ama düellolar basit yapay zekâyla oynanır (oyuncu daha iyi ya da kötü uçabilir).
 
 ## 1. Gemiler
 
 | Tasarım | Gövde | Fiyat ¢ | Gövde can | Kalkan | DPS | Son hız | İvme | Kargo | Enerji ± | Tayfa |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | ash_shade | scout | 2610 | 280 | 0 | 30.0 | 24.4 | 14.6 | 10 | +4 | 5 |
+| battleship | battleship | 78700 | 5292 | 240 | 397.0 | 10.2 | 6.1 | 25 | +33 | 44 |
 | bulk_freighter | freighter | 7550 | 860 | 60 | 16.0 | 15.2 | 9.1 | 110 | +9 | 7 |
 | deep_miner | miner | 7340 | 817 | 60 | 30.0 | 16.8 | 10.1 | 50 | +3 | 10 |
 | defense_tower | tower | 2750 | 535 | 60 | 32.0 | 4.5 | 2.7 | 0 | +2 | 6 |
+| drone_fighter | drone | 1400 | 112 | 0 | 30.0 | 25.0 | 15.0 | 0 | +7 | 4 |
+| fleet_carrier | carrier | 43300 | 2729 | 120 | 32.0 | 15.0 | 9.0 | 70 | +7 | 16 |
+| heavy_cruiser | cruiser | 32120 | 2542 | 120 | 191.5 | 14.2 | 8.5 | 15 | +20 | 20 |
 | heavy_frigate | frigate | 9870 | 946 | 60 | 106.6 | 15.5 | 9.3 | 6 | +1 | 11 |
 | heavy_hauler | hauler | 6050 | 740 | 60 | 60.0 | 13.7 | 8.2 | 40 | +12 | 8 |
+| interceptor | interceptor | 2400 | 194 | 0 | 45.0 | 17.0 | 10.2 | 2 | +6 | 5 |
 | light_scout | scout | 2830 | 255 | 0 | 30.0 | 23.8 | 14.3 | 10 | +1 | 6 |
 | mining_barge | hauler | 5950 | 730 | 60 | 0.0 | 13.7 | 8.2 | 40 | +8 | 8 |
 | patrol_corvette | corvette | 6870 | 483 | 60 | 35.8 | 17.8 | 10.7 | 8 | +11 | 9 |
@@ -26,18 +31,23 @@ Her tasarım pirate_raider akıncılarına karşı, açık uzayda, 120 sn sını
 
 | Tasarım | 1 akıncı | 2 akıncı | 3 akıncı |
 |---|---|---|---|
-| ash_shade | K2 Y8 B0 (9 sn) †11 sn | K0 Y8 B2 †9 sn | K0 Y10 B0 †9 sn |
-| bulk_freighter | K10 Y0 B0 (15 sn) | K0 Y1 B9 †37 sn | K0 Y10 B0 †26 sn |
-| deep_miner | K10 Y0 B0 (10 sn) | K10 Y0 B0 (23 sn) | K0 Y8 B2 †30 sn |
-| defense_tower | K10 Y0 B0 (10 sn) | K3 Y4 B3 (24 sn) †49 sn | K0 Y10 B0 †28 sn |
+| ash_shade | K8 Y2 B0 (9 sn) †11 sn | K0 Y8 B2 †11 sn | K0 Y9 B1 †9 sn |
+| battleship | K10 Y0 B0 (3 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (9 sn) |
+| bulk_freighter | K10 Y0 B0 (18 sn) | K0 Y2 B8 †48 sn | K0 Y10 B0 †28 sn |
+| deep_miner | K10 Y0 B0 (9 sn) | K10 Y0 B0 (23 sn) | K1 Y7 B2 (27 sn) †32 sn |
+| defense_tower | K10 Y0 B0 (10 sn) | K3 Y7 B0 (27 sn) †49 sn | K0 Y10 B0 †27 sn |
+| drone_fighter | K0 Y0 B10 | K0 Y7 B3 †11 sn | K0 Y8 B2 †9 sn |
+| fleet_carrier | K10 Y0 B0 (12 sn) | K10 Y0 B0 (24 sn) | K10 Y0 B0 (34 sn) |
+| heavy_cruiser | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (11 sn) |
 | heavy_frigate | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (12 sn) |
-| heavy_hauler | K10 Y0 B0 (7 sn) | K10 Y0 B0 (17 sn) | K3 Y3 B4 (23 sn) †21 sn |
-| light_scout | K10 Y0 B0 (10 sn) | K0 Y9 B1 †11 sn | K0 Y10 B0 †9 sn |
-| mining_barge | K0 Y0 B10 | K0 Y10 B0 †24 sn | K0 Y10 B0 †19 sn |
-| patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (12 sn) | K10 Y0 B0 (18 sn) |
-| pirate_brute | K10 Y0 B0 (11 sn) | K0 Y7 B3 †13 sn | K0 Y10 B0 †18 sn |
-| pirate_sniper | K5 Y5 B0 (11 sn) †11 sn | K0 Y10 B0 †9 sn | K0 Y10 B0 †8 sn |
-| strike_destroyer | K10 Y0 B0 (4 sn) | K10 Y0 B0 (7 sn) | K10 Y0 B0 (11 sn) |
+| heavy_hauler | K10 Y0 B0 (6 sn) | K10 Y0 B0 (16 sn) | K5 Y2 B3 (24 sn) †23 sn |
+| interceptor | K10 Y0 B0 (8 sn) | K2 Y2 B6 (15 sn) †20 sn | K0 Y10 B0 †13 sn |
+| light_scout | K10 Y0 B0 (9 sn) | K0 Y8 B2 †12 sn | K0 Y9 B1 †10 sn |
+| mining_barge | K0 Y0 B10 | K0 Y10 B0 †29 sn | K0 Y10 B0 †20 sn |
+| patrol_corvette | K10 Y0 B0 (5 sn) | K10 Y0 B0 (11 sn) | K10 Y0 B0 (17 sn) |
+| pirate_brute | K10 Y0 B0 (10 sn) | K0 Y6 B4 †17 sn | K0 Y10 B0 †19 sn |
+| pirate_sniper | K7 Y3 B0 (10 sn) †11 sn | K0 Y10 B0 †9 sn | K0 Y10 B0 †8 sn |
+| strike_destroyer | K10 Y0 B0 (4 sn) | K10 Y0 B0 (8 sn) | K10 Y0 B0 (11 sn) |
 
 ## 3. Ticaret makası
 
@@ -58,6 +68,7 @@ Galaksi: 24 sistem. Her mal için başlangıç stoklarıyla orta fiyat (itibar i
 | machinery | Zenul (s20_1) | 150 | Yaris (s13_0) | 394 | 2 | 4880 |
 | medicine | Fenra (s6_1) | 62 | Doron (s5_1) | 179 | 2 | 2341 |
 | contraband | Yaris (s13_0) | 74 | Fenra (s6_1) | 308 | 3 | 4686 |
+| repair_kit | Nesia (s2_0) | 95 | Orul (s3_1) | 113 | 4 | 359 |
 
 ## 4. Kazı geliri
 
@@ -76,4 +87,26 @@ Kazı lazeri olan tasarımlar: dakikada kazılan birim (tam tayfa, taş yanında
 | DIFF_EASY | ×0.7 | ×0.7 | ×1.25 | %30 | 800 ¢ |
 | DIFF_NORMAL | ×1 | ×1 | ×1 | %50 | 400 ¢ |
 | DIFF_HARD | ×1.3 | ×1.35 | ×0.85 | %75 | 200 ¢ |
+
+## 6. Filo savaşları (görev 195)
+
+Her filo karışık korsan akınına (akıncı + kaba + nişancı, sırayla) karşı, 4 tekrar, en çok 180 sn. Filo puanı = komuta puanı (S1 M2 L3 XL5 XXL8). Kayıp = batan gemilerin fiyatı (ortalama).
+
+| Filo | Puan | Fiyat | Akın | Kazanma | Ort. süre | Ort. kayıp |
+|---|---:|---:|---:|---:|---:|---:|
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 8 | 4/4 | 17 sn | 0 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 14 | 4/4 | 28 sn | 0 ¢ |
+| 6 hafif (2 korvet, 2 fırkateyn, 2 muhrip) | 12 | 55960 ¢ | 24 | 2/4 | 112 sn | 9338 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 8 | 4/4 | 28 sn | 600 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 14 | 0/4 | 180 sn | 15600 ¢ |
+| 8 önleyici | 8 | 19200 ¢ | 24 | 0/4 | 139 sn | 17400 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 8 | 4/4 | 20 sn | 0 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 14 | 4/4 | 36 sn | 3600 ¢ |
+| 2 ağır kruvazör + 4 önleyici | 14 | 73840 ¢ | 24 | 4/4 | 66 sn | 7800 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 8 | 4/4 | 23 sn | 0 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 14 | 4/4 | 37 sn | 0 ¢ |
+| taşıyıcı + 2 muhrip + 4 önleyici | 13 | 75380 ¢ | 24 | 0/4 | 180 sn | 6600 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 162140 ¢ | 8 | 4/4 | 12 sn | 0 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 162140 ¢ | 14 | 4/4 | 24 sn | 0 ¢ |
+| zırhlı + 2 kruvazör + 8 önleyici | 26 | 162140 ¢ | 24 | 4/4 | 36 sn | 3600 ¢ |
 

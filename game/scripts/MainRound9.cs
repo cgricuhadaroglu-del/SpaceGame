@@ -148,7 +148,7 @@ public partial class Main
         if (m.LastBrownout is { } bo) { Toast(string.Format(Tr("TOAST_BROWNOUT"), bo * 100), true); AudioDirector.Ui("ui_error"); m.LastBrownout = null; }
         if (m.LastTip is { } tip)
         {
-            if (Settings.Tips) Toast("💡 " + string.Format(Tr("R9_TIP_" + tip.ToUpperInvariant()), Keybinds.Label("scan"), Keybinds.Label("outpost")));
+            if (Settings.Tips) Toast(string.Format(Tr("R9_TIP_" + tip.ToUpperInvariant()), Keybinds.Label("scan"), Keybinds.Label("outpost")));
             m.LastTip = null;
         }
     }

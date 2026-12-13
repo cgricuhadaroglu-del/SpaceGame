@@ -354,3 +354,25 @@ Kurallar World/Round8.cs, editör araçları Ships/DesignTools.cs, arayüz MainR
 Varsayımlar: komuta puanları (S1/M2/L3/XL5/XXL8, başlangıç 12), dev gemi fiyatları (kruvazör 14.000, taşıyıcı 18.000, zırhlı 36.000 ¢ gövde), anomali ödülleri, karakol gelirleri, ezeli düşman bonusu.
 
 Kalan: dev gemide uzak yakınlıkta tek sprite (LOD), dronlara ayrı hedef emri, seçim kutusuyla grup atama, büyük gemi parçalarının kopması (MVP kapalı).
+
+## 9. tur (görev 167-196, v0.19, 13.12)
+
+Kullanıcı yönü: 30 görev daha; mekanik ağırlıklı (keşif, filo, eğlenceli büyük savaş, kullanım kolaylığı), sanat az.
+
+Kurallar World/Round9.cs (+ Round8 karakol seviyesi, Warbands.LaunchAt), arayüz MainRound9.cs + GalaxyMap/FleetUi/WorldDecor/EditorScreen/CombatFx/BattleOverlay.
+- 167-170 Filo komutu: Alt+sürükle kutu seçimi (etkin gruba, yoksa 5. gruba), grup duruşu (serbest / saldırgan / savunma / ateş kes; Alt+1-5 ya da filo paneli), duruş HUD satırı.
+- 171-173 Terk edilmiş dev gemiler (tehlikeli sistemlerde; yanında taramayı basılı tut: yer ve para varsa fiyatın %25'ine %35 gövdeyle filoya katılır, yoksa kredi + 2 silah parçası). Korsan başkenti: tehlike 3+ akınlarını bazen ağır kruvazör yönetir.
+- 174, 183 Saha ikmali: büyük ambarlı dost gemi (taşıyıcı, yük gemisi) 30 birimde cephane doldurur; kendi karakolunun yanında cephane + gövde onarımı.
+- 175 Uzak zumda 30+ parçalı gemide ayrıntı (taret namluları) çizilmez.
+- 176 Karakol seviyesi (5 kendi karakolunun yanında: seviye 2-3, gelir +%60/seviye, baskın şansı düşer).
+- 177-181 Keşif: uzun menzilli tarayıcı parçası (komşu sistemleri haritaya işler, enkaz menzili ×1.6), kadim kapılar (yankı anomalisi bazen 3+ atlama öteye gizli kapı açar; turkuaz hat, kodeks kartı), harita işaretleri (karakol + seviye, enkaz, görev grubu, söylenti halkası) ve bilgi paneli satırları.
+- 182 Cepheler: cumhuriyet sistemlerinde akın ile cumhuriyet filosu çarpışır; akın kırılınca 450 ¢ + itibar.
+- 184-189 Kullanım: atölyede Shift+tık çoklu seçim, Ctrl+A/C/V, Delete; "Test savaşı" (F6, geçici dünya, kayıt yok); filo paneli düğme ipuçları; günlük "yalnız önemliler" süzgeci; ayarlarda eylem çubuğunu gizle; ilk kez ipuçları (7 konu).
+- 190 Güç kesintisi: reaktör yetmezse silah ve kalkan oranla yavaşlar (eskiden sessiz kalıyordu); uyarı + HUD.
+- 191-194 Savaş hissi: iyon (mavi küre + elektrik arkı), torpido (kalın gövde, iki aşamalı patlama), nokta savunma izli mermi, onarım ışınında akan nabız; patlama boyutu gemi yarıçapına göre, XL/XXL'de zincirleme ikincil patlamalar; sarsıntı boyuta göre; 3+ silahlı gemide ilk yaylım kademeli.
+- 195 Denge raporu bölüm 6: karma filo × akın tablosu (docs/denge-raporu.md).
+- 196 v0.19 paket, 4 yeni yükleme ipucu (toplam 41).
+
+Varsayımlar: enkaz olasılığı (%8 + %5 × tehlike), onarım payı %25, cephe şansı %18 ve ödülü, ikmal hızı (%10/sn), karakol seviye çarpanı, kadim kapı şansı (yankının %50'si).
+
+Kalan: kutu seçiminde sürükleme sırasında gemi vurgusu, dronlara ayrı hedef emri, büyük gemi parçalarının kopması (MVP kapalı), kariyer ekranına enkaz/cephe sayaçları.

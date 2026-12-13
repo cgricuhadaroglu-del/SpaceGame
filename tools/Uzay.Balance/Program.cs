@@ -147,10 +147,76 @@ public static class Program
             sb.AppendLine(string.Format(Inv, "| {0} | ×{1:0.##} | ×{2:0.##} | ×{3:0.##} | %{4:0} | {5:0} ¢ |", key, dd.EnemyDamage, dd.PirateFrequency, dd.Income, dd.RebuildShare * 100, eco.StartCredits * dd.StartCredits));
         sb.AppendLine();
 
+        // 6) büyük filo savaşları (görev 195): karma filo, karışık korsan akınına karşı
+        sb.AppendLine("## 6. Filo savaşları (görev 195)");
+        sb.AppendLine();
+        sb.AppendLine("Her filo karışık korsan akınına (akıncı + kaba + nişancı, sırayla) karşı, 4 tekrar, en çok 180 sn. Filo puanı = komuta puanı (S1 M2 L3 XL5 XXL8). Kayıp = batan gemilerin fiyatı (ortalama).");
+        sb.AppendLine();
+        var pirates = new[] { eco.PirateShip }.Concat(eco.PirateVariants).Select(Design).ToList();
+        var fleets = new (string Name, string[] Ships)[]
+        {
+            ("6 hafif (2 korvet, 2 fırkateyn, 2 muhrip)", new[] { "patrol_corvette", "patrol_corvette", "heavy_frigate", "heavy_frigate", "strike_destroyer", "strike_destroyer" }),
+            ("8 önleyici", Enumerable.Repeat("interceptor", 8).ToArray()),
+            ("2 ağır kruvazör + 4 önleyici", new[] { "heavy_cruiser", "heavy_cruiser", "interceptor", "interceptor", "interceptor", "interceptor" }),
+            ("taşıyıcı + 2 muhrip + 4 önleyici", new[] { "fleet_carrier", "strike_destroyer", "strike_destroyer", "interceptor", "interceptor", "interceptor", "interceptor" }),
+            ("zırhlı + 2 kruvazör + 8 önleyici", new[] { "battleship", "heavy_cruiser", "heavy_cruiser" }.Concat(Enumerable.Repeat("interceptor", 8)).ToArray()),
+        };
+        sb.AppendLine("| Filo | Puan | Fiyat | Akın | Kazanma | Ort. süre | Ort. kayıp |");
+        sb.AppendLine("|---|---:|---:|---:|---:|---:|---:|");
+        foreach (var (name, shipIds) in fleets)
+        {
+            var ds = shipIds.Select(Design).ToList();
+            int pts = ds.Sum(d => Fleet.ClassPoints[d.Hull.SizeClass]);
+            float price = ds.Sum(d => Fleet.Price(d));
+            foreach (int n in new[] { 8, 14, 24 })
+            {
+                int wins = 0; float tt = 0, lost = 0;
+                for (int rep = 0; rep < 4; rep++)
+                {
+                    var (won, t, l) = FleetBattle(flight, combat, gdef, eco, seed + rep * 7, ds, pirates, n);
+                    if (won) wins++;
+                    tt += t; lost += l;
+                }
+                sb.AppendLine(string.Format(Inv, "| {0} | {1} | {2:0} ¢ | {3} | {4}/4 | {5:0} sn | {6:0} ¢ |", name, pts, price, n, wins, tt / 4, lost / 4));
+            }
+        }
+        sb.AppendLine();
+
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         File.WriteAllText(output, sb.ToString());
         Console.WriteLine($"Yazıldı: {output}");
         return 0;
+    }
+
+    /// <summary>Filo (taraf 0) n korsana (taraf 1). Dönen: kazandı mı, süre, batan gemilerin fiyatı.</summary>
+    public static (bool Won, float Time, float Lost) FleetBattle(FlightSettings flight, CombatSettings combat, GalaxyDef gdef, EconomyDef eco, int seed, List<ShipDesign> fleet, List<ShipDesign> pirates, int n)
+    {
+        var sim = new Simulation(flight, combat);
+        sim.SetupGalaxy(GalaxyGenerator.Generate(gdef with { SystemCount = 1 }, eco, seed), eco);
+        sim.PiratesEnabled = false; sim.TrafficEnabled = false; sim.EventsEnabled = false;
+        var origin = new Vector2(500, 500);
+        var ours = new List<Ship>();
+        for (int i = 0; i < fleet.Count; i++)
+        {
+            var s = sim.Spawn(fleet[i], origin + new Vector2(-25 - (i % 4) * 12, ((i / 4) - 1) * 26 + (i % 2) * 9), 0, 0, AiKind.Pirate);
+            s.AiRole = PirateRole.Flanker;
+            ours.Add(s);
+        }
+        var foes = new List<Ship>();
+        for (int i = 0; i < n; i++)
+            foes.Add(sim.Spawn(pirates[i % pirates.Count], origin + new Vector2(40 + (i % 5) * 10, ((i / 5) - 2) * 18), MathF.PI, 1, AiKind.Pirate));
+        const double dt = 1.0 / 60;
+        float t = 0;
+        while (t < 180)
+        {
+            sim.Update(dt);
+            t += (float)dt;
+            if (ours.All(f => f.Destroyed || f.HullHp <= 0)) break;
+            if (foes.All(f => f.Destroyed || f.HullHp <= 0 || f.Disabled)) break;
+        }
+        bool won = foes.All(f => f.Destroyed || f.HullHp <= 0 || f.Disabled);
+        float lost = ours.Where(f => f.Destroyed || f.HullHp <= 0).Sum(f => Fleet.Price(f.Design));
+        return (won, t, lost);
     }
 
     /// <summary>Tasarım (taraf 0) n akıncıya (taraf 1) karşı. Dönen: kazandı mı, yenildi mi, süre.</summary>

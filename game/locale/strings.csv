@@ -1467,8 +1467,8 @@ HUD_DERELICT_HINT,Derelict {0}: hold {1} to restore it ({2} ¢).,Terk edilmiş {
 HUD_DERELICT_HINT_SCRAP,"Derelict {0}: no fleet room, hold {1} to strip it for parts.","Terk edilmiş {0}: filoda yer yok, sökmek için {1} basılı tut."
 HUD_OUTPOST_MAXED,Outpost level {0} (top),Karakol seviye {0} (en üst)
 HUD_OUTPOST_UPGRADE,[{0}] upgrade outpost to level {1}: {2} ¢,[{0}] karakolu seviye {1}'e yükselt: {2} ¢
-HUD_FRONT,⚔ Front line battle in progress,⚔ Cephe savaşı sürüyor
-HUD_BROWNOUT,⚡ Low power: {0:0}%,⚡ Düşük güç: %{0:0}
+HUD_FRONT,Front line battle in progress,Cephe savaşı sürüyor
+HUD_BROWNOUT,Low power: {0:0}%,Düşük güç: %{0:0}
 HUD_STANCES,Stances: {0},Duruşlar: {0}
 DERELICT_LABEL,Derelict,Terk edilmiş
 CODEX_SITE_ANCIENT_GATE,Ancient gate,Kadim kapı
@@ -1489,3 +1489,7 @@ TEST_FIGHT_NO_SAVE,Test fights are not saved.,Test savaşı kaydedilmez.
 HUD_TEST_FIGHT,TEST FIGHT: {0} enemies left. [{1}] back to workshop,TEST SAVAŞI: {0} düşman kaldı. [{1}] atölyeye dön
 HUD_TEST_FIGHT_WON,TEST FIGHT won! [{1}] back to workshop,TEST SAVAŞI kazanıldı! [{1}] atölyeye dön
 EDITOR_GUIDE_7,"7. Shift+click selects several parts. Ctrl+C / Ctrl+V copies them, Delete removes them. 'Test fight' (F6) tries the design against pirates for free.","7. Shift+tık ile birden çok parça seç. Ctrl+C / Ctrl+V kopyalar, Delete siler. 'Test savaşı' (F6) tasarımı korsanlara karşı bedavaya dener."
+LOAD_TIP_38,Alt+drag a box around fleet ships to put them in a group. Alt+1-5 changes that group's stance.,"Filo gemilerinin etrafına Alt+sürükle ile kutu çiz, gruba al. Alt+1-5 o grubun duruşunu değiştirir."
+LOAD_TIP_39,Derelict capital ships drift in dangerous systems. Hold scan next to one to restore it for a quarter of its price.,"Tehlikeli sistemlerde terk edilmiş dev gemiler sürüklenir. Yanında taramayı basılı tut, fiyatının dörtte birine onar."
+LOAD_TIP_40,"In the workshop, 'Test fight' (F6) tries your design against two pirates. It costs nothing and is never saved.","Atölyede 'Test savaşı' (F6) tasarımını iki korsana karşı dener. Bedavadır, hiç kaydedilmez."
+LOAD_TIP_41,A freighter or carrier in the fleet refills nearby ships' ammo. Your own outposts repair hulls too.,Filodaki yük gemisi ya da taşıyıcı yakındaki gemilerin cephanesini doldurur. Kendi karakolun gövde de onarır.
