@@ -32,16 +32,18 @@ public partial class EditorOverlay : Node2D
                     DrawRect(new Rect2(tl, new Vector2(U, U)), gridCol, false, 0.5f);
                 }
 
-        // Gövde çizimi (C13): çevrede çizilebilir alan ızgarası + fare altındaki hücre
-        if (Editor.DrawHullOn)
+        // Kare kare gemi: gövdenin çevresinde kurulabilir kareler (gövde aracı ya da elde parça varken)
+        if (Editor.DrawHullOn || Editor.Carry.Count > 0)
         {
-            var faint = new Color(0.95f, 0.75f, 0.4f, 0.16f);
-            var tpl = Editor.Template;
-            int gx = Mathf.Max(3, (CustomHull.MaxWidth(tpl) - hull.Width + 1) / 2), gy = Mathf.Max(3, (CustomHull.MaxHeight(tpl) - hull.Height + 1) / 2);
+            var faint = new Color(0.95f, 0.75f, 0.4f, Editor.DrawHullOn ? 0.16f : 0.09f);
+            const int gx = 8, gy = 8;
             for (int y = -gy; y < hull.Height + gy; y++)
                 for (int x = -gx; x < hull.Width + gx; x++)
                     if (!hull.IsMountCell(x, y))
                         DrawRect(new Rect2(Editor.CellToWorld(new NVec(x, y)), new Vector2(U, U)), faint, false, 0.5f);
+        }
+        if (Editor.DrawHullOn)
+        {
             var rs = Editor.RectStart;
             foreach (var (hx, hy) in rs is { } r0 ? Editor.BrushCells(r0.X, r0.Y) : Editor.BrushCells())
             {
@@ -185,6 +187,13 @@ public partial class EditorOverlay : Node2D
         foreach (var it in Editor.Carry)
         {
             bool ok = it.Issue is null;
+            if (it.Grow is { Count: > 0 } grow) // konunca açılacak gövde kareleri
+                foreach (var (gx2, gy2) in grow)
+                {
+                    var gr = new Rect2(Editor.CellToWorld(new NVec(gx2, gy2)), new Vector2(U, U));
+                    DrawRect(gr, new Color(0.95f, 0.75f, 0.4f, 0.35f));
+                    DrawRect(gr, new Color(1f, 0.85f, 0.5f), false, 1.2f);
+                }
             var tint = ok ? new Color(0.45f, 1f, 0.45f, 0.75f) : new Color(1f, 0.35f, 0.35f, 0.75f);
             var grect = WorldRect(it.Def, it.Rot, it.Pos);
             var art = Logistics.IsCorridor(it.Def) || Logistics.IsQuarters(it.Def) ? null : ShipArt.Part(it.Def.Art);

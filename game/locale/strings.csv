@@ -53,8 +53,8 @@ EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
 EDITOR_THRUST,Thrust,İtki
 EDITOR_DPS,Damage/s,Hasar/sn
 EDITOR_RANGE,range,menzil
-EDITOR_HINT,Pick a part on the left (1-9 categories) | Drag a part to move it | Drag on empty space: box select | Right drag: remove | R: rotate | Ctrl+C/V: copy/paste | Alt+click: pick same part | Middle drag: pan,Soldan parça seç (1-9 kategoriler) | Parçayı tutup sürükle: taşı | Boşluktan sürükle: alan seç | Sağ sürükle: sök | R: döndür | Ctrl+C/V: kopyala/yapıştır | Alt+tık: aynısını al | Orta tuşla sürükle: kaydır
-EDITOR_HINT_PLACE,Click: place | Hold and drag: paint a row | R / wheel: rotate | hold Alt: no magnet | Right click / Esc: drop,Tık: yerleştir | Basılı sürükle: art arda koy | R / tekerlek: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
+EDITOR_HINT,Pick a part on the left (1-9) and click anywhere: the hull grows under it | H: hull tiles | Drag a part: move | Drag on empty space: box select | Right drag: remove parts (on bare hull: remove tiles) | R: rotate | Ctrl+C/V | Alt+click: pick same part | Middle drag: pan,Soldan parça seç (1-9) ve istediğin yere tıkla: gövde altına uzar | H: gövde karesi | Parçayı sürükle: taşı | Boşluktan sürükle: alan seç | Sağ sürükle: parça sök (boş gövdede: kare sök) | R: döndür | Ctrl+C/V | Alt+tık: aynısını al | Orta tuş: kaydır
+EDITOR_HINT_PLACE,Click: place (outside the hull it adds tiles) | Hold and drag: paint a row | R / wheel: rotate | G: free placement | Right click / Esc: drop,Tık: yerleştir (gövde dışında altına kare açar) | Basılı sürükle: art arda koy | R / tekerlek: döndür | G: serbest yerleşim | Sağ tık / Esc: bırak
 CAT_ALL,All,Hepsi
 CAT_REACTOR,Reactors,Reaktörler
 CAT_ENGINE,Engines,Motorlar
@@ -1240,8 +1240,8 @@ EDITOR_REDO_TIP,Redo what you undid (Ctrl+Y),Geri alınanı yinele (Ctrl+Y)
 EDITOR_NOTHING_UNDO,Nothing to undo,Geri alınacak bir şey yok
 EDITOR_MIRROR,Mirror,Ayna
 EDITOR_MIRROR_TIP,"Symmetry: parts you place, remove or draw are repeated across the axis (M cycles)","Simetri: koyduğun, söktüğün ve çizdiğin her şey eksenin karşısında da yapılır (M ile değişir)"
-EDITOR_GRID,Grid,Izgara
-EDITOR_GRID_TIP,Snap to half cells so parts line up neatly (G),Parçalar düzgün hizalansın diye yarım hücreye yapıştır (G)
+EDITOR_GRID,Tile snap,Kare hizası
+EDITOR_GRID_TIP,On: parts sit exactly on tiles and the hull grows under them. Off: free placement with magnet (G),Açık: parçalar tam karelere oturur ve gövde altlarına uzar. Kapalı: mıknatıslı serbest yerleşim (G)
 EDITOR_COMPLETE,Fill in missing,Eksikleri tamamla
 EDITOR_COMPLETE_TIP,"Adds a bridge, an engine and reactors if needed, where they fit","Gerekirse köprü, motor ve reaktörü sığdığı yere ekler"
 EDITOR_COMPLETED,Added: {0},Eklendi: {0}
@@ -1249,7 +1249,7 @@ EDITOR_COMPLETE_NONE,"Nothing is missing, or there is no room",Eksik yok ya da y
 EDITOR_GUIDE,Guide,Rehber
 EDITOR_GUIDE_TIP,Step-by-step help for your first ship (F1),İlk gemin için adım adım yardım (F1)
 EDITOR_GUIDE_TITLE,Building a ship,Gemi yapımı
-EDITOR_GUIDE_1,"1. This is a shipyard. Open any ship, your first one included, and change everything: parts, layout, even the hull shape (H).","1. Burası bir tersane. İlk gemin dahil her gemiyi aç ve her şeyini değiştir: parçalar, yerleşim, hatta gövdenin biçimi (H)."
+EDITOR_GUIDE_1,"1. Ships are built tile by tile and every tile is yours. Ready hulls are only a starting shape: add tiles (H), remove them, or just place a part outside the hull and it grows.","1. Gemiler kare kare kurulur ve her kare senin. Hazır gövde yalnız başlangıç biçimi: kare ekle (H), sök ya da parçayı gövdenin dışına koy, gövde oraya uzasın."
 EDITOR_GUIDE_2,"2. Pick a part on the left (tabs or keys 1-9) and click on the hull. Hold the button and drag to lay a row. R rotates. Green fits, red does not.","2. Soldan bir parça seç (sekmeler ya da 1-9 tuşları) ve gövdeye tıkla. Tuşu basılı tutup sürüklersen art arda koyar. R döndürür. Yeşil sığar, kırmızı sığmaz."
 EDITOR_GUIDE_3,"3. Drag a part to move it. Drag on empty space to box-select, then drag, rotate (R), flip (F), copy (Ctrl+C / Ctrl+V) or remove the whole group.","3. Parçayı tutup sürükleyerek taşı. Boşluktan sürükleyip alan seç; sonra grubu taşı, döndür (R), çevir (F), kopyala (Ctrl+C / Ctrl+V) ya da sök."
 EDITOR_GUIDE_4,4. Right click removes; right drag sweeps parts away. Removed parts go back to storage. Ctrl+Z undoes anything.,4. Sağ tık söker; sağ tuşla sürüklersen geçtiğin parçalar sökülür. Sökülen parça depoya döner. Ctrl+Z her şeyi geri alır.
@@ -2460,12 +2460,12 @@ ANALYSIS_CREW_TIGHT,Crew supply {0:0}%: a corridor or crew quarters would help i
 BUILD_BAD_SHAPE,The drawn hull shape breaks the rules (see hull drawing),Çizilen gövde şekli kurallara uymuyor (gövde çizimine bak)
 SHAPE_ERR_CHARS,Shape contains invalid cells.,Şekilde geçersiz hücre var.
 SHAPE_ERR_SMALL,Hull too small: at least {0} cells.,Gövde çok küçük: en az {0} hücre.
-SHAPE_ERR_BIG,Hull too large: at most {0} cells (3x the template).,Gövde çok büyük: en çok {0} hücre (şablonun 3 katı).
+SHAPE_ERR_BIG,Hull too large: at most {0} tiles.,Gövde çok büyük: en çok {0} kare.
 SHAPE_ERR_SPAN,Hull too long or wide: at most {0}x{1} cells.,Gövde çok uzun ya da geniş: en çok {0}x{1} hücre.
-SHAPE_ERR_SPLIT,Hull must be one piece: every cell must touch another.,Gövde tek parça olmalı: her hücre bir başkasına değmeli.
+SHAPE_ERR_SPLIT,The hull must stay one piece: every tile must touch another.,Gövde tek parça kalmalı: her kare bir başkasına değmeli.
 BUILD_BAD_SHAPE_FIX,"Open hull drawing and fix the shape: keep it one piece and within the size limits, or press Reset shape.",Gövde çizimini aç ve şekli düzelt: tek parça ve boyut sınırları içinde kalsın ya da Şekli sıfırla'ya bas.
 EDITOR_DRAW_HULL,Draw hull tile by tile (H),Kare kare gövde çiz (H)
-EDITOR_DRAW_HULL_TIP,"Build your hull one tile at a time. Left click or drag adds tiles, right click removes. Shift+drag fills a rectangle. Mirror works here too. Stats and price grow with tile count.","Gövdeni kare kare kur. Sol tık ya da sürükle kare ekler, sağ tık siler. Shift+sürükle dikdörtgen doldurur. Ayna burada da çalışır. Değerler ve fiyat kare sayısıyla büyür."
+EDITOR_DRAW_HULL_TIP,"Build your hull one tile at a time. Left click or drag adds tiles, right click or drag removes them. Shift+drag fills a rectangle. Mirror works here too. Parts placed outside the hull add tiles under themselves. Stats and price grow with tile count.","Gövdeni kare kare kur. Sol tık ya da sürükleme kare ekler, sağ tık ya da sürükleme söker. Shift+sürükle dikdörtgen doldurur. Ayna burada da çalışır. Gövdenin dışına koyduğun parça altına kare açar. Değerler ve fiyat kare sayısıyla büyür."
 EDITOR_RESET_SHAPE,Reset shape,Şekli sıfırla
 EDITOR_RESET_SHAPE_TIP,Return to the template hull's own shape (and sprite).,Şablon gövdenin kendi şekline (ve çizimine) dön.
 EDITOR_SHAPE_RESET,Shape reset to the template hull.,Şekil şablon gövdeye döndü.
@@ -4754,3 +4754,4 @@ EDITOR_MORE_ITEMS,and {0} more items,ve {0} kalem daha
 EDITOR_TO_STORAGE,{0} removed parts go back to storage,Sökülen {0} parça depoya dönecek
 EDITOR_FLY_BROKE,Not enough credits for this refit,Bu değişikliğe kredin yetmiyor
 EDITOR_HULL_LOCKED,This hull is not researched yet,Bu gövde henüz araştırılmadı
+EDITOR_HULL_TILE,▦ Hull tile (H) · {0:0} ¢,▦ Gövde karesi (H) · {0:0} ¢

@@ -20,6 +20,7 @@ public partial class EditorScreen
     private GridContainer _tileGrid = null!;
     private readonly List<(PartDef Def, Button Btn)> _tiles = new();
     private Button? _clipBtn;
+    private Button _hullTile = null!;
 
     private void BuildUi()
     {
@@ -216,7 +217,7 @@ public partial class EditorScreen
         _gridBtn = Toggle(Tr("EDITOR_GRID"), Tr("EDITOR_GRID_TIP"), _grid, on => _grid = on);
         row.AddChild(new VSeparator());
         // serbest gövde çizimi (Cosmoteer C13): sol tık/sürükle ekle, sağ tık sil
-        _drawBtn = Toggle(Tr("EDITOR_DRAW_HULL"), Tr("EDITOR_DRAW_HULL_TIP"), false, on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; UpdatePanel(); });
+        _drawBtn = Toggle(Tr("EDITOR_DRAW_HULL"), Tr("EDITOR_DRAW_HULL_TIP"), false, on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; _hullTile.SetPressedNoSignal(on); UpdatePanel(); });
         var brush = new OptionButton { TooltipText = Tr("EDITOR_BRUSH_TIP"), FocusMode = Control.FocusModeEnum.None };
         for (int bi = 1; bi <= 3; bi++) brush.AddItem(string.Format(Tr("EDITOR_BRUSH"), bi, bi));
         brush.ItemSelected += i => { _brush = (int)i + 1; _overlay.QueueRedraw(); };
@@ -254,6 +255,11 @@ public partial class EditorScreen
         var lbox = new VBoxContainer();
         left.AddChild(lbox);
         lbox.AddChild(Title(Tr("EDITOR_PARTS")));
+
+        // kare kare gemi: gövde karesi paletin ilk aracı
+        _hullTile = new Button { ToggleMode = true, FocusMode = Control.FocusModeEnum.None, TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), CustomMinimumSize = new Vector2(0, 44), ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
+        _hullTile.Pressed += () => _drawBtn.ButtonPressed = _hullTile.ButtonPressed;
+        lbox.AddChild(_hullTile);
 
         var cats = new HFlowContainer();
         cats.AddThemeConstantOverride("h_separation", 4);
@@ -369,6 +375,7 @@ public partial class EditorScreen
             else b.RemoveThemeColorOverride("font_color");
         }
         if (_clipBtn is not null) _clipBtn.Disabled = _clip.Count == 0;
+        if (_hull is not null) _hullTile.Text = string.Format(Tr("EDITOR_HULL_TILE"), CustomHull.CellPrice(Template), _hull.Cells);
     }
 
     private void DeselectPalette()

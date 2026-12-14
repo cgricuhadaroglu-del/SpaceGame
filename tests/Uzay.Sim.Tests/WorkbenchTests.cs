@@ -111,4 +111,38 @@ public class WorkbenchTests
         Assert.Equal(1f, flip[1].Y, 3);
         Assert.Equal(270, flip[1].Rot);
     }
+
+    /// <summary>Kare kare gemi (14.12): gövde sınırı şablona bağlı değil; her kare vuruş testinde ve değerlerde tek tek sayılır.</summary>
+    [Fact]
+    public void TileHull_AnyShapeFromAnyTemplate_HitsAndStatsFollowTiles()
+    {
+        var t = Cat.Hulls["hull_scout"];
+        // şablonun 3 katından büyük, L biçimli gövde: 20×8 + 4×4 kuyruk
+        var rows = Enumerable.Repeat(new string('#', 20), 8).Concat(Enumerable.Repeat(new string('#', 4), 4)).ToArray();
+        Assert.True(CustomHull.Cells(rows) > t.Cells * 3);
+        Assert.Null(CustomHull.Check(t, rows));
+        Assert.Null(CustomHull.Check(t, new[] { "##", "##" }));               // en küçük gemi: 4 kare
+        Assert.Equal("SHAPE_ERR_SMALL", CustomHull.Check(t, new[] { "###" }));
+        Assert.Equal("SHAPE_ERR_SPLIT", CustomHull.Check(t, new[] { "##.##", "##.##" }));
+
+        var bp = new Blueprint { Id = "x", Hull = t.Id, Shape = rows };
+        var d = ShipBuilder.Build(bp, Cat).Design!;
+        Assert.True(d.Hull.Custom);
+        Assert.Equal(176, d.Hull.Cells);
+        Assert.Equal(t.Hp * 176 / t.Cells, d.Hull.Hp, 1);
+        Assert.Equal(CustomHull.CellPrice(t) * 176, d.Hull.Price, 1);
+        Assert.True(d.TryHit(d.CellToLocal(new Vector2(19.5f, 0.5f)), out _));  // eklenen kare vurulur
+        Assert.True(d.TryHit(d.CellToLocal(new Vector2(2.5f, 10.5f)), out _));  // kuyruk karesi
+        Assert.False(d.TryHit(d.CellToLocal(new Vector2(10.5f, 10.5f)), out _)); // boş kare vurulmaz
+
+        // tek kare sökülünce o kare artık vurulmaz, kalan gövde geçerli
+        var cut = CustomHull.Set(rows, 19, 0, false);
+        var d2 = ShipBuilder.Build(bp with { Shape = cut }, Cat).Design!;
+        Assert.Equal(175, d2.Hull.Cells);
+        Assert.False(d2.TryHit(d2.CellToLocal(new Vector2(19.5f, 0.5f)), out _));
+
+        // kayıt: çizilmiş gövde kareleriyle birlikte döner
+        var back = BlueprintShare.Import(BlueprintShare.Export(bp with { Shape = cut }), Cat, Array.Empty<string>()).Blueprint!;
+        Assert.Equal(cut.Select(r => r.TrimEnd('.')), back.Shape!.Select(r => r.TrimEnd('.')));
+    }
 }

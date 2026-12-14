@@ -15,6 +15,8 @@ public sealed class CarryItem
     public int Rot;
     public NVec Pos;
     public BuildIssueCode? Issue;
+    /// <summary>Konunca altına açılacak gövde kareleri (parça gövdenin dışına taşıyorsa).</summary>
+    public List<(int X, int Y)>? Grow;
 }
 
 /// <summary>
@@ -30,6 +32,7 @@ public partial class EditorScreen
     private NVec? _boxStart;      // alan seçimi
     private bool _boxAdd;
     private bool _stroke;         // boyama/silme sürüklemesi tek geri-al adımı
+    private bool _rmbCells;       // sağ sürükleme boş gövde karesinde başladı: kare söker
     private Vector2 _pan;
 
     private static NVec CellCenter(NVec c) => new(Mathf.Floor(c.X) + 0.5f, Mathf.Floor(c.Y) + 0.5f);
@@ -78,11 +81,19 @@ public partial class EditorScreen
         if (_carry.Count == 1)
         {
             var it = _carry[0];
-            if (_grid && magnet) cell = new NVec(Mathf.Round(cell.X * 2f) / 2f, Mathf.Round(cell.Y * 2f) / 2f);
-            var snap = magnet ? PlacementSnapper.Snap(_hull, placed, it.Def, it.Rot, cell, _data.Build) : new SnapResult(cell, false, null);
-            it.Pos = snap.Center;
-            _socket = snap.Socket;
-            it.Issue = ShipBuilder.CheckPlacement(_hull, placed, it.Def, it.Pos, it.Rot, _data.Build);
+            if (_grid && magnet)
+            {
+                // kare kare: parça tam karelere oturur
+                var (w, h) = PlacedPart.Footprint(it.Def, it.Rot);
+                it.Pos = new NVec(Mathf.Round(cell.X - w / 2f) + w / 2f, Mathf.Round(cell.Y - h / 2f) + h / 2f);
+            }
+            else
+            {
+                var snap = magnet ? PlacementSnapper.Snap(_hull, placed, it.Def, it.Rot, cell, _data.Build) : new SnapResult(cell, false, null);
+                it.Pos = snap.Center;
+                _socket = snap.Socket;
+            }
+            Validate(it, placed);
         }
         else
         {
@@ -90,18 +101,41 @@ public partial class EditorScreen
             foreach (var it in _carry)
             {
                 it.Pos = anchor + it.Off;
-                it.Issue = ShipBuilder.CheckPlacement(_hull, placed, it.Def, it.Pos, it.Rot, _data.Build);
-                if (it.Issue is null)
-                {
-                    var (w, h) = PlacedPart.Footprint(it.Def, it.Rot);
-                    placed.Add(new PlacedPart(it.Def, it.Pos.X, it.Pos.Y, it.Rot, w, h));
-                }
+                Validate(it, placed);
             }
         }
         int bad = _carry.Count(c => c.Issue is not null);
         if (bad > 0 && _carry.Count == 1) _hint.Text = Tr(new BuildIssue(_carry[0].Issue!.Value).TextKey);
         else if (bad > 0) _hint.Text = string.Format(Tr("EDITOR_HINT_GROUP_BAD"), bad, _carry.Count);
         else _hint.Text = Tr(_carry.Count == 1 ? "EDITOR_HINT_PLACE" : "EDITOR_HINT_GROUP");
+    }
+
+    /// <summary>
+    /// Parçanın uygunluğu. Kare hizasındaki parça gövdenin dışına taşıyorsa hata sayılmaz: konunca altına gövde karesi açılır
+    /// (kare kare gemi: gövde, parçanın gittiği yere uzar). Uygunsa sonraki parçalar onunla çakışmasın diye listeye eklenir.
+    /// </summary>
+    private void Validate(CarryItem it, List<PlacedPart> placed)
+    {
+        it.Grow = null;
+        it.Issue = ShipBuilder.CheckPlacement(_hull, placed, it.Def, it.Pos, it.Rot, _data.Build);
+        var (w, h) = PlacedPart.Footprint(it.Def, it.Rot);
+        var rect = RectF.FromCenter(it.Pos, w, h);
+        if (it.Issue == BuildIssueCode.OutsideHull && _grid && Mathf.Abs(rect.X - Mathf.Round(rect.X)) < 0.01f && Mathf.Abs(rect.Y - Mathf.Round(rect.Y)) < 0.01f)
+        {
+            if (placed.Any(o => rect.OverlapArea(o.Rect) > _data.Build.OverlapTolerance)) it.Issue = BuildIssueCode.Overlap;
+            else
+            {
+                it.Issue = null;
+                it.Grow = new List<(int X, int Y)>();
+                for (int y = 0; y < Mathf.RoundToInt(h); y++)
+                    for (int x = 0; x < Mathf.RoundToInt(w); x++)
+                    {
+                        var c = (Mathf.RoundToInt(rect.X) + x, Mathf.RoundToInt(rect.Y) + y);
+                        if (!_hull.IsMountCell(c.Item1, c.Item2)) it.Grow.Add(c);
+                    }
+            }
+        }
+        if (it.Issue is null) placed.Add(new PlacedPart(it.Def, it.Pos.X, it.Pos.Y, it.Rot, w, h));
     }
 
     // ------------------------------------------------------------------ fare
@@ -122,10 +156,10 @@ public partial class EditorScreen
             _dragCarry = true;
         }
         if (_lmb && l && Holding && _carryRepeat && !_dragCarry && !_drawHull) { UpdateCarry(); TryPlace(quiet: true); } // sürükleyerek boya
-        if (_rmb && r && !Holding && !_drawHull) EraseAt(MouseCell);
+        if (_rmb && r && !Holding && !_drawHull) { if (_rmbCells) EraseCell(MouseCell); else EraseAt(MouseCell); }
 
         if (_lmb && !l) PollRelease();
-        if (_rmb && !r) _stroke = false;
+        if (_rmb && !r) { _stroke = false; _rmbCells = false; }
         if (!_demo) { _lmb = l; _rmb = r; }
     }
 
@@ -242,7 +276,26 @@ public partial class EditorScreen
     {
         if (Holding) { CancelGhost(); _rmb = false; return; }
         _stroke = false;
-        EraseAt(MouseCell);
+        // boş gövde karesinde başlayan sağ sürükleme kare söker; parçada başlayan parça söker
+        var c = MouseCell;
+        _rmbCells = PartAt(c) < 0 && _hull.IsMountCell(Mathf.FloorToInt(c.X), Mathf.FloorToInt(c.Y));
+        if (_rmbCells) EraseCell(c); else EraseAt(c);
+    }
+
+    /// <summary>Üstünde parça olmayan gövde karesini söker (tek geri-al adımı sürükleme boyunca).</summary>
+    private void EraseCell(NVec cell)
+    {
+        int x = Mathf.FloorToInt(cell.X), y = Mathf.FloorToInt(cell.Y);
+        if (!_hull.IsMountCell(x, y)) return;
+        var one = new RectF(x, y, 1, 1);
+        foreach (var p in _parts)
+        {
+            if (Def(p.Part) is not { } d) continue;
+            var (w, h) = PlacedPart.Footprint(d, p.Rot);
+            if (RectF.FromCenter(new NVec(p.X, p.Y), w, h).OverlapArea(one) > 0.02f) return;
+        }
+        bool first = !_stroke;
+        if (PaintCells(MirrorCells(new List<(int X, int Y)> { (x, y) }), false, remember: first)) _stroke = true;
     }
 
     /// <summary>Eski tek tık davranışı (demo ve testler): eldekini koy.</summary>
@@ -297,6 +350,16 @@ public partial class EditorScreen
     {
         if (!Holding) return false;
         bool move = _carryOrigin is not null;
+        // gövdenin dışına taşan parçaların altına kare aç (ayna açıksa karşı tarafa da)
+        var need = _carry.Where(c => c.Issue is null && c.Grow is { Count: > 0 }).SelectMany(c => c.Grow!).Distinct().ToList();
+        if (need.Count > 0 && (!move || _carry.All(c => c.Issue is null)))
+        {
+            if (!move) { need = MirrorCells(need); StrokeRemember(); }
+            if (!PaintCells(need, true, remember: false)) { if (!quiet) AudioDirector.Ui("ui_error"); return false; }
+            var placedNow = PlacedForSnap();
+            foreach (var c in _carry) { c.Pos += _lastShift; Validate(c, placedNow); }
+            if (_carry.Any(c => c.Grow is { Count: > 0 })) return false;
+        }
         var ok = _carry.Where(c => c.Issue is null).ToList();
         if (ok.Count == 0 || (move && ok.Count < _carry.Count))
         {

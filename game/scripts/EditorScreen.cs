@@ -546,7 +546,7 @@ public partial class EditorScreen : Node2D
             if (!_build.IsValid || Shortages().Count > 0) { _status.Text = Tr("EDITOR_CANT_APPLY"); return; }
             if (_origHull?.Id != _hull.Id && Research.HullLocked(sim, _hull.Id)) { _status.Text = Tr("EDITOR_HULL_LOCKED"); AudioDirector.Ui("ui_error"); return; }
             // büyük gövde (XL/XXL) yalnız büyümüş istasyonun tersanesinde (docs/gemi-olcegi.md)
-            if (_origHull?.Id != _hull.Id && sim.PlayerShip is { } ps && sim.DockedStation(ps) is { } yard && _hull.SizeClass > Shipyard.MaxClass(yard))
+            if ((_origHull is null || _origHull.Id != _hull.Id || _hull.SizeClass > _origHull.SizeClass) && sim.PlayerShip is { } ps && sim.DockedStation(ps) is { } yard && _hull.SizeClass > Shipyard.MaxClass(yard))
             { _status.Text = Tr("EDITOR_YARD_TOO_SMALL"); return; }
             CancelGhost();
             var q = CurrentQuote();
@@ -837,28 +837,35 @@ public partial class EditorScreen : Node2D
             int o = (_brush - 1) / 2;
             for (int y = 0; y < _brush; y++) for (int x = 0; x < _brush; x++) list.Add((mx - o + x, my - o + y));
         }
-        if (_mirrorMode is 1 or 3)
-        {
-            int h = _hull.Height;
-            foreach (var (x, y) in list.ToList()) { var m = (x, h - 1 - y); if (!list.Contains(m)) list.Add(m); }
-        }
-        if (_mirrorMode is 2 or 3)
-        {
-            int w = _hull.Width;
-            foreach (var (x, y) in list.ToList()) { var m = (w - 1 - x, y); if (!list.Contains(m)) list.Add(m); }
-        }
+        list = MirrorCells(list);
         return list;
     }
 
     /// <summary>Kare kare gövde: fırça altındaki hücreleri ekler/siler; sınır dışına eklemek tuvali büyütür, parçalar kaymaz.</summary>
     private void PaintCell(bool on) => PaintCells(BrushCells(), on);
 
-    private void PaintCells(List<(int X, int Y)> cells, bool on)
+    /// <summary>Son gövde değişiminde ızgaranın kaydığı hücre sayısı (sola/üste kare eklenince parçalar ve elde taşınanlar kayar).</summary>
+    private NVec _lastShift;
+
+    /// <summary>Ayna kipine göre hücrelerin karşı taraftaki eşlerini ekler.</summary>
+    private List<(int X, int Y)> MirrorCells(List<(int X, int Y)> list)
     {
+        list = list.ToList();
+        if (_mirrorMode is 1 or 3)
+            foreach (var (x, y) in list.ToList()) { var m = (x, _hull.Height - 1 - y); if (!list.Contains(m)) list.Add(m); }
+        if (_mirrorMode is 2 or 3)
+            foreach (var (x, y) in list.ToList()) { var m = (_hull.Width - 1 - x, y); if (!list.Contains(m)) list.Add(m); }
+        return list;
+    }
+
+    /// <returns>Gövde değişti mi (sınıra takılırsa ya da gövdeyi bölerse false ve nedeni durum satırında).</returns>
+    private bool PaintCells(List<(int X, int Y)> cells, bool on, bool remember = true)
+    {
+        _lastShift = NVec.Zero;
         var shape = _hull.Custom ? _hull.Layout : CustomHull.FromTemplate(Template);
         cells = cells.Where(c => CustomHull.Filled(shape, c.X, c.Y) != on).ToList();
-        if (cells.Count == 0) return;
-        if (!on && CustomHull.Cells(shape) - cells.Count < 1) return;
+        if (cells.Count == 0) return false;
+        if (!on && CustomHull.Cells(shape) - cells.Count < CustomHull.MinCells(Template)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_SMALL"), CustomHull.MinCells(Template))); return false; }
         var t = Template;
         int dx = Mathf.Max(0, -cells.Min(c => c.X)), dy = Mathf.Max(0, -cells.Min(c => c.Y));
         var rows = shape.Select(r => new string('.', dx) + r).ToList();
@@ -868,17 +875,26 @@ public partial class EditorScreen : Node2D
         foreach (var (x, y) in cells) canvas = CustomHull.Set(canvas, x + dx, y + dy, on);
         var (trimmed, tx, ty) = CustomHull.Trim(canvas);
         // sert sınırlar: tıklama reddedilir ve nedeni gösterilir
-        if (on && CustomHull.Cells(trimmed) > CustomHull.MaxCells(t)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_BIG"), CustomHull.MaxCells(t))); return; }
+        if (on && CustomHull.Cells(trimmed) > CustomHull.MaxCells(t)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_BIG"), CustomHull.MaxCells(t))); return false; }
         if (on && (CustomHull.Width(trimmed) > CustomHull.MaxWidth(t) || trimmed.Length > CustomHull.MaxHeight(t)))
-        { ShapeRefused(string.Format(Tr("SHAPE_ERR_SPAN"), CustomHull.MaxWidth(t), CustomHull.MaxHeight(t))); return; }
-        Remember();
+        { ShapeRefused(string.Format(Tr("SHAPE_ERR_SPAN"), CustomHull.MaxWidth(t), CustomHull.MaxHeight(t))); return false; }
+        // her kare bir başkasına değmeli: kopuk kare eklenmez, gövdeyi ikiye bölen kare sökülmez
+        if (CustomHull.Connected(shape) && !CustomHull.Connected(trimmed)) { ShapeRefused(Tr("SHAPE_ERR_SPLIT")); return false; }
+        if (remember) Remember();
+        var half0 = HullHalf;
         int sx = dx - tx, sy = dy - ty;
         if (sx != 0 || sy != 0)
             for (int i = 0; i < _parts.Count; i++) _parts[i] = _parts[i] with { X = _parts[i].X + sx, Y = _parts[i].Y + sy };
         bool same = trimmed.Length == t.Height && trimmed.SequenceEqual(CustomHull.FromTemplate(t));
         _hull = same ? t : CustomHull.Make(t, trimmed);
+        // aynı kare ekranda aynı yerde kalsın: ızgara kayması ve gövde merkezinin yer değiştirmesi kameraya eklenir
+        _lastShift = new NVec(sx, sy);
+        _camera.Position += Units.ToPixels(_lastShift - (HullHalf - half0));
+        _camera.ForceUpdateScroll();
+        if (_demoMouse is { } dm) _demoMouse = dm + _lastShift;
         AudioDirector.Ui("ui_click");
         Rebuild();
+        return true;
     }
 
     /// <summary>Sıfırdan çiz: gövde küçük bir çekirdeğe iner, parçalar kalkar, çizim modu açılır (geri al ile dönülür).</summary>
@@ -932,7 +948,7 @@ public partial class EditorScreen : Node2D
     private void SelfTest(double delta)
     {
         bool At(double t) => _demoTime > t && _demoTime - delta <= t;
-        void Log(string what) => GD.Print($"SELFTEST {what}: parts={_parts.Count} sel={_sel.Count} carry={_carry.Count} cost={(_career ? CurrentQuote().Cost : 0):0} valid={_build.IsValid} status='{_status.Text}'");
+        void Log(string what) => GD.Print($"SELFTEST {what}: cells={_hull.Cells} parts={_parts.Count} sel={_sel.Count} carry={_carry.Count} cost={(_career ? CurrentQuote().Cost : 0):0} valid={_build.IsValid} status='{_status.Text}'");
         if (At(0.5)) { Log("start"); _lmb = true; LeftPress(false, false); Log("place+mirror"); }
         if (At(0.6)) _demoMouse = new NVec(3.5f, 0.5f);
         if (At(0.7)) _demoMouse = new NVec(4.5f, 0.5f);
@@ -948,6 +964,18 @@ public partial class EditorScreen : Node2D
         if (At(1.7)) { var p0 = _parts[0]; _demoMouse = new NVec(p0.X, p0.Y); _stroke = false; EraseAt(MouseCell); Log("erase one"); Undo(); Log("undo erase"); }
         if (At(1.8)) { _sel.Clear(); _sel.Add(_parts[^1]); CopySelection(); Paste(); Log("copy+paste in hand"); _demoMouse = new NVec(5.5f, 0.5f); }
         if (At(1.9)) { Flip(); RotateCarry(1); CancelGhost(); LoadBlueprint(_data.Blueprints.First(b => b.Id == "heavy_frigate")); Log("load other template in career"); _demoStill = true; }
+        if (At(2.0))
+        {
+            // kare kare: gövdenin soluna parça koy, gövde altına uzasın; sonra parçayı ve kareyi sök
+            int row = Enumerable.Range(0, _hull.Height).First(y => _hull.IsMountCell(0, y));
+            PickPart(Def("armor_plate")!); _demoMouse = new NVec(-0.5f, row + 0.5f);
+            UpdateCarry(); int before = _hull.Cells; _stroke = false; TryPlace(false);
+            Log($"auto-grow hull {before}->{_hull.Cells} custom={_hull.Custom} mouse={_demoMouse}");
+            CancelGhost(); _stroke = false; EraseAt(new NVec(0.5f, row + 0.5f)); _stroke = false; EraseCell(new NVec(0.5f, row + 0.5f));
+            Log($"erase part then tile -> cells={_hull.Cells} custom={_hull.Custom}");
+            PickPart(Def("armor_plate")!); _demoMouse = new NVec(-3.5f, row + 0.5f); UpdateCarry(); bool far = TryPlace(false);
+            Log($"detached tile refused={!far}"); _demoMouse = new NVec(-0.5f, row + 0.5f);
+        }
     }
 
     private void DemoStep(double delta)

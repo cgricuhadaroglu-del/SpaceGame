@@ -5,25 +5,29 @@ namespace Uzay.Sim.Ships;
 /// <summary>
 /// Serbest gövde çizimi (Cosmoteer kararı C13, görev 653-668). Oyuncu bir şablon gövdeden başlar ve hücre ekleyip
 /// çıkararak kendi şeklini çizer. Kurallar özgür ama sınırsız değil:
-/// hücre sayısı şablonun %15'i ile %300'ü arasında (13.12 19:27Z oynama notu: kare kare gemi), şablondan en çok %120 (en az 10 hücre) daha geniş/uzun,
+/// hücre sayısı 4 ile 520 arasında, en çok 56×40 (14.12: sınırlar şablondan ayrıldı),
 /// tek parça (4-komşu bağlı). Değerler hücre oranıyla ölçeklenir; fiyat %15 ısmarlama farkı alır.
 /// Kademe, teknoloji kilidi ve tersane sınıfı şablon gövdeden gelir (boyut sınıfı yeni hücre sayısından).
 /// Bilinen sınır: sprite gövdeler oyma ile kesilemez; çizilmiş gövde sprite yerine karo (düz/köşe/kenar) ile çizilir.
 /// </summary>
 public static class CustomHull
 {
-    public const float MaxGrow = 3f, MinShrink = 0.15f, Premium = 1.15f, SpanGrow = 2.2f;
-    public const int MinSpanExtra = 10, Pad = 4;
+    public const float Premium = 1.15f;
+    /// <summary>Kare kare gemi (kullanıcı 14.12 19:02Z: "her bir kare kullanıcı kontrolünde"): sınırlar şablona bağlı değil.
+    /// Şablon yalnız başlangıç biçimi ve hücre başına değerleri (can, kütle bütçesi, fiyat) verir; büyüklüğü para ve tersane sınıfı sınırlar.</summary>
+    public const int MaxCellCount = 520, MinCellCount = 4, MaxSpanW = 56, MaxSpanH = 40, Pad = 4;
 
     public static int Cells(string[] shape) => shape.Sum(r => r.Count(c => c == '#'));
     public static int Width(string[] shape) => shape.Length == 0 ? 0 : shape.Max(r => r.Length);
 
     public static bool Filled(string[] shape, int x, int y) => y >= 0 && y < shape.Length && x >= 0 && x < shape[y].Length && shape[y][x] == '#';
 
-    public static int MaxWidth(HullDef t) => Math.Max((int)MathF.Ceiling(t.Width * SpanGrow), t.Width + MinSpanExtra);
-    public static int MaxHeight(HullDef t) => Math.Max((int)MathF.Ceiling(t.Height * SpanGrow), t.Height + MinSpanExtra);
-    public static int MaxCells(HullDef t) => (int)(t.Cells * MaxGrow);
-    public static int MinCells(HullDef t) => Math.Max(4, (int)MathF.Ceiling(t.Cells * MinShrink));
+    public static int MaxWidth(HullDef t) => Math.Max(MaxSpanW, t.Width);
+    public static int MaxHeight(HullDef t) => Math.Max(MaxSpanH, t.Height);
+    public static int MaxCells(HullDef t) => Math.Max(MaxCellCount, t.Cells);
+    public static int MinCells(HullDef t) => MinCellCount;
+    /// <summary>Bir karenin fiyatı (şablonun hücre başı fiyatı + ısmarlama farkı).</summary>
+    public static float CellPrice(HullDef t) => t.Price * Premium / Math.Max(1, t.Cells);
 
     /// <summary>Kurala uymayan ilk durumun strings.csv anahtarı; uygunsa null.</summary>
     public static string? Check(HullDef template, string[] shape)

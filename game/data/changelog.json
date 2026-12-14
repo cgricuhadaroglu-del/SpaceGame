@@ -3,6 +3,25 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.47", "date": "2026-12-14",
+      "tr": [
+        "Gemiler kare kare kurulur ve her kare senin. Hazır gövde yalnız başlangıç biçimi: sınırlar artık şablona bağlı değil (4 ile 520 kare arası, tek parça).",
+        "Gövde karesi paletin ilk aracı (H): sol sürükle kare ekler, sağ sürükle söker. Karesinin fiyatı palette yazar.",
+        "Parçayı gövdenin dışına koyarsan gövde altına uzar; ayna açıksa karşı tarafa da. Kopuk kare eklenmez, gövdeyi ikiye bölen kare sökülmez.",
+        "Boş gövde karesinde başlayan sağ sürükleme kareleri söker; parçada başlayan parçaları söker.",
+        "Parçalar artık tam karelere oturur (Kare hizası, G ile kapatınca eski serbest yerleşim). Gövde büyürken ekran kaymaz.",
+        "Büyüyen gövde tersane sınıfına takılır: boyut sınıfı artıyorsa istasyonun tersanesi yetmeli."
+      ],
+      "en": [
+        "Ships are built tile by tile and every tile is yours. Ready hulls are only a starting shape: limits no longer depend on the template (4 to 520 tiles, one piece).",
+        "The hull tile is the first tool in the palette (H): left drag adds tiles, right drag removes them. The price per tile is shown in the palette.",
+        "Place a part outside the hull and the hull grows under it; with mirror on, on the other side too. Detached tiles are refused and a tile that would split the hull cannot be removed.",
+        "A right drag that starts on bare hull removes tiles; one that starts on a part removes parts.",
+        "Parts now sit exactly on tiles (Tile snap; turn it off with G for the old free placement). The view no longer jumps while the hull grows.",
+        "A growing hull is checked against the shipyard class: if the size class goes up, the station yard must be big enough."
+      ]
+    },
+    {
       "version": "0.46", "date": "2026-12-14",
       "tr": [
         "Atölye artık bir tersane: yanaşıkken araştırması açık her parçayı doğrudan gemiye koyarsın, bedeli Onayla'da ödenir. Önce depodaki parçalar kullanılır, sökülen parça depoya döner. İlk gemin dahil her gemi baştan kurulabilir.",

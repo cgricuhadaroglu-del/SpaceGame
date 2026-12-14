@@ -61,3 +61,20 @@ Hepsi uygulandı. 655 test geçiyor (6 yeni: `WorkbenchTests`). Bulutta doğrula
 - Atölye kariyerde yalnız yanaşıkken açılır.
 - Windows'ta fareyle elle denenmedi; akışlar bulutta betikle oynatıldı.
 - Ticaret panelindeki parça sekmesi duruyor (depoya parça alıp satmak için); artık zorunlu değil.
+
+## Kare kare gemi (v0.47, 14.12 19:02Z)
+Kullanıcı: "Gemiler kare kare yapılsın istiyorum. Her bir kare kullanıcı kontrolünde olmalı."
+- Gövde = kareler. Hazır gövde yalnız başlangıç biçimi ve kare başına değerleri (can, kütle bütçesi, fiyat) verir.
+  Sınırlar şablondan ayrıldı (`CustomHull`): 4-520 kare, en çok 56×40, tek parça. Büyüklüğü para ve tersane sınıfı sınırlar
+  (boyut sınıfı artıyorsa `Shipyard.MaxClass` yetmeli). Kare fiyatı `CustomHull.CellPrice` = şablon fiyatı / şablon karesi × 1,15.
+- Gövde karesi paletin ilk aracı (H): sol sürükle ekler, sağ sürükle söker, Shift+sürükle dikdörtgen, ayna kipleri geçerli.
+- Parça gövdenin dışına konursa altına kare açılır (`EditorTools.Validate` → `CarryItem.Grow`, `TryPlace` → `PaintCells`).
+  Kopuk kare eklenmez; gövdeyi bölen ya da 4 karenin altına düşüren söküm reddedilir.
+- Boş gövde karesinde başlayan sağ sürükleme kare söker (`EraseCell`), parçada başlayan parça söker.
+- Kare hizası (eski "Izgara", G): açıkken parçalar tam kareye oturur; kapalıyken eski mıknatıslı serbest yerleşim (karar 20) durur.
+- Gövde sola/üste büyüyünce ızgara kayar; kamera aynı kareyi ekranda aynı yerde tutar (`PaintCells` içinde).
+- Sim/hasar/kayıt: vuruş testi kare bazında (`ShipDesign.TryHit` → `Hull.IsMountCell`), gövde canı ve kütle bütçesi kare sayısıyla
+  ölçeklenir, şekil şablonda (`Blueprint.Shape`) kayıtla ve dışa aktarmayla taşınır. Test: `WorkbenchTests.TileHull_...`.
+- Bilinen sınırlar: gövde canı gemi geneli tek havuz (kare kare ayrı can ve savaşta tek karenin kopması YOK; parçalar tek tek kırılır).
+  Bir karesi değişen hazır gövde resimli gövde yerine karo çizimiyle görünür. Küçük gövde şablonundan büyük gemi kurmak
+  teknoloji kilidini dolanır ama kare başına can ve kütle bütçesi düşüktür (bilerek bırakıldı, denge notu).
