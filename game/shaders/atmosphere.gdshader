@@ -17,7 +17,7 @@ void fragment() {
 	float lit = smoothstep(-0.35, 0.6, facing);            // alacakaranlık gece tarafına biraz sarkar
 	float inner = smoothstep(1.0 - thickness * 2.2, 1.0, d) * step(d, 1.0);   // disk içinde kenar şeridi
 	float outer = exp(-max(d - 1.0, 0.0) / thickness) * step(1.0, d);         // dışa sönen hale
-	float a = (inner * 0.9 + outer) * lit;
+	float a = (inner * 0.9 + outer * smoothstep(quad_k, quad_k * 0.8, d)) * lit; // dörtgen kenarında sıfıra in (kesik kenar olmasın)
 	// kenarda gün batımı tonu (sıcak), merkeze doğru soğuk mavi
 	vec3 c = mix(tint.rgb, vec3(1.0, 0.62, 0.35), smoothstep(0.35, -0.2, facing) * 0.6);
 	COLOR = vec4(c * a * strength, 1.0);

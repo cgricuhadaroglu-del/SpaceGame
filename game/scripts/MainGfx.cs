@@ -18,6 +18,8 @@ public partial class Main
     private readonly System.Collections.Generic.HashSet<int> _seenShips = new();
     private int _seenSystem = -1;
     private double _fireTick;
+    private readonly System.Collections.Generic.Dictionary<int, (string Hull, string Style, float Angle, float Radius)> _looks = new();
+    private int _hulkSystem = -1;
 
     private void InitGfx()
     {
@@ -34,6 +36,7 @@ public partial class Main
         if (_gfx is null || _sim is null) return;
         _gfx.Lights.Cull = cull.Grow(200);
         _gpu.Cull = cull.Grow(120);
+        _decor.View = cull;
         var cam = _camera.GlobalPosition;
 
         // yıldız ışığı (madde 7): ışık yıldızdan kameraya doğru gelir, rengi yıldız türünden. Uzak sistemde zayıflar.
@@ -72,6 +75,13 @@ public partial class Main
             "kul" => new Color(1.04f, 0.92f, 1.0f, 0.25f),
             _ => new Color(sc.Lerp(Colors.White, 0.8f), 0.2f),
         });
+
+        // enkaz için son görünüm (gemi silinmeden önce): yalnız görünen gemiler
+        foreach (var v in _views.Values)
+            if (v.Visible && v.Ship is { } vs && !vs.Design.Hull.Custom)
+                _looks[vs.Id] = (vs.Design.Hull.Id, vs.Style ?? "", vs.Angle, vs.Design.Radius);
+        if (_looks.Count > 600) _looks.Clear();
+        if (_sim.CurrentSystem.Id != _hulkSystem) { if (_hulkSystem >= 0) _decor.ClearHulks(); _hulkSystem = _sim.CurrentSystem.Id; }
 
         // savaş olayları → ışık ve ısı dalgası
         foreach (var e in _sim.Events)
@@ -113,6 +123,9 @@ public partial class Main
                     _gpu.Explosion(pos, rad, e.SizeClass);
                     _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 3.2f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + e.SizeClass * 0.15f);
                     _gfx.Post.Shock(pos, Mathf.Clamp(rad * 4f, 140f, 900f), 1f, 0.7f + e.SizeClass * 0.08f);
+                    // 14.12 eleştiri 4: kargosuz ölen gemi kısa ömürlü kırık gövde bırakır (kargolu olanı Wreck çizer)
+                    if (_looks.TryGetValue(e.ShipId, out var lk) && !_sim.CurrentSystem.Wrecks.Any(w => w.Hull != null && System.Numerics.Vector2.Distance(w.Position, e.Position) < 1.5f))
+                        _decor.AddHulk(lk.Hull, lk.Style, pos, lk.Angle, lk.Radius, (uint)(e.ShipId * 7919 + 3));
                     break;
                 }
             }
@@ -188,8 +201,98 @@ public partial class Main
 
         // hız/atlama bulanıklığı: atlama sırasında güçlü, art yakıcıda hafif
         float speed = 0f;
-        if (_jump.Running) speed = 1f;
+        if (_jump.Running) speed = 0f;
         else if (Player is { } ps) speed = Mathf.Clamp((ps.Velocity.Length() - 55f) / 40f, 0f, 0.25f);
         _gfx.Post.Speed = speed;
+        UpdateJumpFx();
+    }
+    // ------------------------------------------------------------------ 14.12 eleştiri 2: kapı atlaması dünya içi efektleri
+    private Uzay.Sim.World.Gate? _jumpGate;
+    private int _jumpFrom = -1;
+    private bool _arrivalFired, _chargeFlashFired;
+
+    /// <summary>StartJump çağırır: hangi kapıdan, hangi sistemden çıkıldığı.</summary>
+    private void BeginJumpFx(Uzay.Sim.World.Gate? gate)
+    {
+        _jumpGate = gate; _jumpFrom = _sim.CurrentSystem.Id; _arrivalFired = false; _chargeFlashFired = false;
+    }
+
+    private void UpdateJumpFx()
+    {
+        var pv = _playerView;
+        if (!_jump.Running)
+        {
+            if (pv is not null && (pv.WarpStretch > 0 || pv.WarpAlpha < 1 || pv.WarpOffset != Vector2.Zero || pv.WarpAngle.HasValue))
+            { pv.WarpStretch = 0; pv.WarpAlpha = 1; pv.WarpOffset = Vector2.Zero; pv.WarpAngle = null; }
+            _decor.Charge = 0; _decor.ChargeGate = null;
+            if (_decor.Pulse > 0) _decor.Pulse = Mathf.Max(0, _decor.Pulse - (float)GetProcessDeltaTime() * 0.9f);
+            _jumpGate = null;
+            return;
+        }
+        float t = _jump.T;
+        if (pv is null || Player is not { } p) return;
+        var shipPx = Units.ToPixels(p.Position);
+        if (!_jump.Switched)
+        {
+            // yükleme: gemi kapı merkezine çekilir, burnu kapıya döner, boyuna gerilir, parlar
+            float k = Mathf.Clamp(t / JumpSequence.ChargeEnd, 0, 1);
+            if (_jumpGate is { } g)
+            {
+                var gp = Units.ToPixels(g.Position);
+                _decor.ChargeGate = g.Id; _decor.Charge = k;
+                var to = gp - shipPx;
+                pv.WarpAngle = Mathf.LerpAngle(p.Angle, to.Angle(), Mathf.SmoothStep(0, 0.5f, k));
+                pv.WarpOffset = to * Mathf.Pow(k, 3f);
+                _gfx.Lights.Flash(gp, new Color(0.6f, 0.95f, 1f), 0.6f + 2.4f * k * k, 220 + 380 * k, 0.05f);
+                if (k > 0.98f && !_chargeFlashFired)
+                {
+                    _chargeFlashFired = true;
+                    _gpu.Burst(GpuFx.Kind.Flash, gp, 3f, new Color(0.7f, 0.95f, 1f));
+                    _gpu.Burst(GpuFx.Kind.Sparks, gp, 2.5f, new Color(0.6f, 0.9f, 1f));
+                    _gfx.Post.Shock(gp, 900, 1.2f, 0.6f);
+                }
+            }
+            pv.WarpStretch = 2.6f * Mathf.Pow(k, 2.5f);
+            pv.WarpAlpha = t > JumpSequence.FlashIn ? 0f : 1f;
+            _gfx.Post.Speed = Mathf.Max(_gfx.Post.Speed, k * k);
+            if (k > 0.3f) _camera.Shake(0.02f * k);
+        }
+        else if (t < JumpSequence.ArriveStart)
+        {
+            _decor.ChargeGate = null; _decor.Charge = 0;
+            pv.WarpAlpha = 0f; pv.WarpStretch = 3f;
+        }
+        else
+        {
+            // varış: çıkış kapısından ışık hızında fırlar, geri yaylanır, titreşir; kapı halkası dalga verir
+            float k = Mathf.Clamp((t - JumpSequence.ArriveStart) / (JumpSequence.Duration - JumpSequence.ArriveStart), 0, 1);
+            var exitGate = _sim.CurrentSystem.Gates.FirstOrDefault(x => x.ToSystem == _jumpFrom)
+                           ?? _sim.CurrentSystem.Gates.OrderBy(x => System.Numerics.Vector2.Distance(x.Position, p.Position)).FirstOrDefault();
+            var fwd = Vector2.FromAngle(p.Angle);
+            if (exitGate is not null)
+            {
+                var gp = Units.ToPixels(exitGate.Position);
+                if ((shipPx - gp).LengthSquared() > 1) fwd = (shipPx - gp).Normalized();
+                _decor.PulseGate = exitGate.Id;
+                if (!_arrivalFired) _decor.Pulse = 1f;
+            }
+            float e = 1 - k;
+            pv.WarpAngle = Mathf.LerpAngle(fwd.Angle(), p.Angle, Mathf.SmoothStep(0.5f, 1f, k));
+            pv.WarpStretch = 3.2f * e * e * e;
+            pv.WarpOffset = -fwd * 140f * e * e * e + fwd * 10f * Mathf.Sin(k * Mathf.Pi) ; // fırlar, hafif ileri taşar, oturur
+            pv.WarpAlpha = Mathf.Clamp(k * 6f, 0, 1);
+            _gfx.Post.Speed = Mathf.Max(_gfx.Post.Speed, e * e);
+            if (!_arrivalFired)
+            {
+                _arrivalFired = true;
+                _gpu.Burst(GpuFx.Kind.Flash, shipPx, 2.6f, new Color(0.75f, 0.95f, 1f));
+                _gpu.Burst(GpuFx.Kind.Sparks, shipPx, 2.2f, new Color(0.6f, 0.9f, 1f), -fwd, 0.8f);
+                _gpu.Burst(GpuFx.Kind.Embers, shipPx, 1.6f, new Color(0.55f, 0.85f, 1f));
+                _gfx.Lights.Flash(shipPx, new Color(0.65f, 0.95f, 1f), 3.5f, 700, 0.9f);
+                _gfx.Post.Shock(shipPx, 1100, 1.6f, 0.75f);
+                _camera.Shake(0.45f);
+                _camera.Zoom *= 1.12f; // kısa zum vuruşu; kamera hedef zuma geri yumuşar
+            }
+        }
     }
 }

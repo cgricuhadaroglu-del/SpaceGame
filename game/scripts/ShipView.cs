@@ -37,6 +37,11 @@ public partial class ShipView : Node2D
 
     /// <summary>İsabet titreşimi (0..1); MainGfx olaylardan verir, kendiliğinden söner.</summary>
     public float Jolt;
+    /// <summary>14.12 kapı atlaması: dünya içi giriş/çıkış efekti. Ofset (px, dünya), boyuna gerilme (0 = yok), görünürlük.</summary>
+    public Vector2 WarpOffset;
+    public float WarpStretch;
+    public float WarpAlpha = 1f;
+    public float? WarpAngle;
 
     public override void _Ready()
     {
@@ -144,9 +149,19 @@ public partial class ShipView : Node2D
         }
         if (cull is { } c && !c.HasPoint(Position)) { Visible = false; return; }
         Visible = true;
+        EnsureRaceForm();   // 14.12 eleştiri 6: ırk biçim eklentileri
+        AnimateRaceForm();
         Rotation = Ship.InterpolatedAngle(alpha);
         // etkisiz gemi (karar 408): soluk + yavaş yanıp sönen
         Modulate = Ship.Disabled ? new Color(0.55f, 0.55f, 0.6f, 0.75f + 0.25f * Mathf.Sin(Time.GetTicksMsec() / 250f)) : Colors.White;
+        if (WarpStretch > 0.001f || WarpAlpha < 0.999f || WarpOffset != Vector2.Zero || WarpAngle.HasValue)
+        {
+            Position += WarpOffset;
+            if (WarpAngle is { } wa) Rotation = wa;
+            Scale = new Vector2(1f + WarpStretch, 1f / (1f + WarpStretch * 0.35f));
+            Modulate = new Color(1f + WarpStretch * 0.6f, 1f + WarpStretch * 0.8f, 1f + WarpStretch, WarpAlpha);
+        }
+        else if (Scale != Vector2.One) Scale = Vector2.One;
         long sig = Signature();
         if (sig != _sig) { _sig = sig; QueueRedraw(); _lamps?.QueueRedraw(); }
         if (_live is not null && HasLive()) _live.QueueRedraw();
@@ -154,7 +169,7 @@ public partial class ShipView : Node2D
         {
             _marks.Rotation = -Rotation; // işaretler ekranda sabit durur, dönüşle yeniden çizilmez
             float z = GetViewport().GetCamera2D()?.Zoom.X ?? 1f;
-            long ms = (IsPlayer ? 1 : 0) + (IsWingman ? 2 : 0) + (IsHostile ? 4 : 0) + Settings.AccessMode * 8 + (long)(z * 100) * 64 + (NameLabel?.GetHashCode() ?? 0) * 7919L + (Paint?.ToRgba32() ?? 0);
+            long ms = (IsPlayer ? 1 : 0) + (IsWingman ? 2 : 0) + (IsHostile ? 4 : 0) + (Ship.Leader ? 16 : 0) + (Ship.Elite ? 32 : 0) + Settings.AccessMode * 64 + (long)(z * 100) * 256 + (NameLabel?.GetHashCode() ?? 0) * 7919L + (Paint?.ToRgba32() ?? 0);
             if (ms != _marksSig) { _marksSig = ms; _marks.QueueRedraw(); }
         }
         _emit?.QueueRedraw(); // motor alevi girdiye göre değişir
@@ -219,8 +234,10 @@ public partial class ShipView : Node2D
         }
 
         if (!_lod) DrawScorch(design);
+        if (!_lod) DrawRoleMarks(design);
         if (!_lod && _roof < 1f) DrawWalls(design);
         if (_roof > 0f) DrawRoof(design, _roof);
+        if (_roof > 0.3f && !_lod) DrawSpineMotif(design, _roof);
         if (_roof > 0.3f && !_lod) DrawSuperstructure(design, _roof);
         if (Emblem >= 0) DrawLivery(design);
     }
@@ -302,6 +319,34 @@ public partial class ShipView : Node2D
             }
         }
 
+        // madde 13: uzak zumda takım rengi halkası (yakında gemi kendini anlatır, uzakta renk anlatır)
+        float cz = GetViewport().GetCamera2D()?.Zoom.X ?? 1f;
+        if (cz < 0.7f && !IsPlayer && Ship.Ai is not (Uzay.Sim.AI.AiKind.Nest or Uzay.Sim.AI.AiKind.Tower))
+        {
+            float r = Mathf.Max(hull.Width, hull.Height) * U * 0.58f + 3f / cz;
+            var team = IsHostile ? (mode == 1 ? new Color(1f, 0.6f, 0.1f) : new Color(1f, 0.3f, 0.25f))
+                : IsWingman ? (mode == 1 ? new Color(0.3f, 0.6f, 1f) : new Color(0.45f, 0.95f, 0.5f))
+                : new Color(0.8f, 0.82f, 0.85f);
+            float k = Mathf.Clamp((0.7f - cz) / 0.3f, 0f, 1f);
+            _t.DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 40, new Color(team, (IsHostile || IsWingman ? 0.55f : 0.25f) * k), 1.5f / cz, true);
+        }
+        // rütbe işareti (madde 5): akın lideri iki köşeli, seçkin yıldız; gemiyle dönmez, gövdenin üstünde
+        if (Ship.Leader || Ship.Elite)
+        {
+            float r = Mathf.Max(hull.Width, hull.Height) * U * 0.5f;
+            float sc = Mathf.Clamp(1f / cz, 1f, 3f);
+            var rc = IsHostile ? new Color(1f, 0.75f, 0.3f) : new Color(0.75f, 1f, 0.8f);
+            var top = new Vector2(0, -r - 22f * sc);
+            int n = Ship.Leader ? 2 : 1;
+            for (int k = 0; k < n; k++)
+            {
+                var o = top + new Vector2(0, k * 5f * sc);
+                var pts = new[] { o + new Vector2(-6, 0) * sc, o + new Vector2(0, -4) * sc, o + new Vector2(6, 0) * sc };
+                _t.DrawPolyline(pts, Colors.Black, 4.5f * sc, true);
+                _t.DrawPolyline(pts, rc, 2f * sc, true);
+            }
+            if (Ship.Elite) _t.DrawCircle(top + new Vector2(0, -8f * sc), 2.6f * sc, rc);
+        }
         DrawNameLabel(design);
         _t = this;
     }
@@ -514,6 +559,66 @@ public partial class ShipView : Node2D
     }
 
     /// <summary>
+    /// Irk şekil dili omurgada (madde 1): büyük gemide çatının orta hattı boyunca ırk imzası. Kehribar ileri bakan köşeli şeritler,
+    /// Mavi Birlik uzun yuvarlak ışık şeridi, korsan çapraz tehlike bantları, Orun dalgalı damar, Kül kor çatlağı, Sayıcı kırmızı tarama.
+    /// Küçük gemide çizilmez (orada siluet sprite'tan okunur).
+    /// </summary>
+    private void DrawSpineMotif(ShipDesign design, float a)
+    {
+        if (design.Hull.SizeClass < 2 || Ship is null) return;
+        string look = design.Blueprint.Look ?? Ship.Style ?? "";
+        var pal = TilePalette(look);
+        var hr = HullRect(design);
+        float y = hr.GetCenter().Y, x0 = hr.Position.X + hr.Size.X * 0.12f, x1 = hr.End.X - hr.Size.X * 0.1f;
+        float w = Mathf.Clamp(hr.Size.Y * 0.05f, 2f, 7f);
+        var trim = new Color(pal.Trim, 0.85f * a);
+        var ink = new Color(0.05f, 0.05f, 0.06f, 0.7f * a);
+        switch (look)
+        {
+            case "mavi":
+                DrawLine(new Vector2(x0, y), new Vector2(x1, y), ink, w * 1.6f, true);
+                DrawLine(new Vector2(x0, y), new Vector2(x1, y), new Color(pal.Trim.Lightened(0.25f), 0.75f * a), w * 0.8f, true);
+                break;
+            case "korsan":
+                for (float x = x0; x < x1; x += w * 7f)
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float xx = x + k * w * 1.6f;
+                        DrawLine(new Vector2(xx, y - w * 1.4f), new Vector2(xx + w * 1.4f, y + w * 1.4f), k % 2 == 0 ? new Color(0.95f, 0.75f, 0.2f, 0.7f * a) : ink, w * 0.7f);
+                    }
+                break;
+            case "orun":
+            {
+                var pts = new Vector2[24];
+                for (int i = 0; i < pts.Length; i++) { float u = i / (pts.Length - 1f); pts[i] = new Vector2(Mathf.Lerp(x0, x1, u), y + Mathf.Sin(u * 14f) * w * 1.3f); }
+                DrawPolyline(pts, ink, w * 1.2f, true);
+                DrawPolyline(pts, trim, w * 0.5f, true);
+                break;
+            }
+            case "kul":
+            {
+                var pts = new System.Collections.Generic.List<Vector2>();
+                uint h = (uint)Ship.Id * 2654435761u;
+                for (float x = x0; x <= x1; x += w * 2.5f) { h ^= h >> 13; h *= 0x5bd1e995; pts.Add(new Vector2(x, y + ((h & 255) / 255f - 0.5f) * w * 3f)); }
+                if (pts.Count > 1) { DrawPolyline(pts.ToArray(), ink, w * 1.1f, true); DrawPolyline(pts.ToArray(), new Color(1f, 0.45f, 0.25f, 0.8f * a), w * 0.4f, true); }
+                break;
+            }
+            case "orgu":
+                DrawRect(new Rect2(x0, y - w * 0.5f, x1 - x0, w), ink);
+                DrawRect(new Rect2(x0, y - w * 0.18f, x1 - x0, w * 0.36f), new Color(0.95f, 0.22f, 0.18f, 0.85f * a));
+                break;
+            default: // Kehribar: ileri bakan köşeli şeritler (ok başı), ırkın açılı şekil dili
+                for (float x = x0 + w * 4f; x < x1; x += w * 6f)
+                {
+                    var tip = new Vector2(x + w * 2.2f, y);
+                    DrawPolyline(new[] { new Vector2(x, y - w * 2f), tip, new Vector2(x, y + w * 2f) }, ink, w * 1.3f, true);
+                    DrawPolyline(new[] { new Vector2(x, y - w * 2f), tip, new Vector2(x, y + w * 2f) }, trim, w * 0.6f, true);
+                }
+                break;
+        }
+    }
+
+    /// <summary>
     /// Ölçek hissi (madde 6): büyük gemide (L ve üstü) çatının üstünde kademeli köprü kulesi, sensör direkleri ve anten.
     /// Kule katları yukarı çıktıkça açılır (üstten ışık), dibinde yönsüz gölge; böylece düz çatı yükseklik kazanır.
     /// </summary>
@@ -635,6 +740,26 @@ public partial class ShipView : Node2D
         }
     }
 
+    /// <summary>Rol ek işaretleri (madde 5): maden lazerinin çevresinde sarı-siyah tehlike çerçevesi (madencilik gemisi uzaktan okunur).</summary>
+    private void DrawRoleMarks(ShipDesign design)
+    {
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (p.Def.Category != PartCategory.MiningLaser || !Ship!.IsPartAlive(i)) continue;
+            var r = PartRect(design, p).Grow(1.5f);
+            float st = Mathf.Max(3f, U * 0.22f);
+            DrawRect(r, new Color(0.08f, 0.07f, 0.05f), false, st);
+            int n = Mathf.Max(4, (int)((r.Size.X + r.Size.Y) * 2f / (st * 2.2f)));
+            var per = new[] { r.Position, new Vector2(r.End.X, r.Position.Y), r.End, new Vector2(r.Position.X, r.End.Y), r.Position };
+            for (int e = 0; e < 4; e++)
+            {
+                var a0 = per[e]; var a1 = per[e + 1]; int m = Mathf.Max(2, (int)(a0.DistanceTo(a1) / (st * 2.2f)));
+                for (int k = 0; k < m; k += 2) DrawLine(a0.Lerp(a1, k / (float)m), a0.Lerp(a1, (k + 1) / (float)m), new Color(0.95f, 0.78f, 0.15f), st * 0.7f);
+            }
+        }
+    }
+
     /// <summary>
     /// Hasar hikâyesi (madde 3, önbellekli): yarı canın altındaki parçanın çevresinde is lekesi, yok olan parçada yanık delik,
     /// kenarları kıvrılmış kopuk levha parçaları ve içeride sönmekte olan kor. Biçim parça sırasından türetilir (her gemide aynı kalır).
@@ -729,6 +854,14 @@ public partial class ShipView : Node2D
             var r = PartRect(design, p);
             var c = r.GetCenter(); float m = Mathf.Min(r.Size.X, r.Size.Y);
             var baseCol = (((int)p.CX + (int)p.CY) & 1) == 0 ? pal.Fill : pal.Plate;
+            if (hull.SizeClass >= 2)
+            {
+                // madde 1: büyük gemide ana kütle okunsun. Omurga (orta şerit) açık ve yüksek, yan gövde koyu ve geride: değer hiyerarşisi
+                var hrr = HullRect(design);
+                float v = Mathf.Abs(c.Y - hrr.GetCenter().Y) / (hrr.Size.Y * 0.5f);
+                float spine = 1f - Mathf.SmoothStep(0.18f, 0.6f, v);
+                baseCol = baseCol.Lightened(0.1f * spine).Darkened(0.14f * (1f - spine));
+            }
             if (!alive) baseCol = baseCol.Darkened(0.55f);
             DrawRect(r, new Color(baseCol, a));
             // levha: üst ışık, alt gölge, derz, köşe cıvataları
@@ -764,7 +897,26 @@ public partial class ShipView : Node2D
                     DrawCircle(c, m * 0.1f, new Color(0.85f, 0.95f, 1f, a));
                     break;
                 case PartCategory.Cargo:
-                    // ambar kapağı: çift kanat + çapraz bağ
+                {
+                    // madde 5: nakliye rolü uzaktan okunsun. Çatıda renkli yük konteynerleri (pas kırmızı, mavi, sarı, yeşil)
+                    var box = r.Grow(-m * 0.12f);
+                    bool horiz = box.Size.X >= box.Size.Y;
+                    int nbox = Mathf.Clamp((int)((horiz ? box.Size.X : box.Size.Y) / (m * 0.42f)), 1, 6);
+                    var cols = new[] { new Color(0.62f, 0.27f, 0.18f), new Color(0.22f, 0.38f, 0.58f), new Color(0.78f, 0.6f, 0.18f), new Color(0.3f, 0.48f, 0.3f) };
+                    for (int k = 0; k < nbox; k++)
+                    {
+                        var cb = horiz ? new Rect2(box.Position.X + box.Size.X * k / nbox, box.Position.Y, box.Size.X / nbox, box.Size.Y)
+                                       : new Rect2(box.Position.X, box.Position.Y + box.Size.Y * k / nbox, box.Size.X, box.Size.Y / nbox);
+                        cb = cb.Grow(-1.2f);
+                        var cc = cols[(int)((uint)(i * 7 + k * 13) % 4)];
+                        DrawRect(cb, new Color(cc, a));
+                        DrawRect(new Rect2(cb.Position, new Vector2(cb.Size.X, cb.Size.Y * 0.25f)), new Color(1, 1, 1, 0.14f * a));
+                        for (int g = 1; g < 4; g++) { float gx = horiz ? cb.Position.X + cb.Size.X * g / 4f : 0; if (horiz) DrawLine(new Vector2(gx, cb.Position.Y + 1), new Vector2(gx, cb.End.Y - 1), new Color(0, 0, 0, 0.25f * a), 1f); }
+                        DrawRect(cb, new Color(0, 0, 0, 0.5f * a), false, 1f);
+                    }
+                    break;
+                }
+                case (PartCategory)(-1):
                     var hatch = r.Grow(-m * 0.2f);
                     DrawRect(hatch, new Color(0f, 0f, 0f, 0.16f * a));
                     DrawRect(hatch, seam, false, 1.5f);

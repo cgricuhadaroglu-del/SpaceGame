@@ -27,6 +27,12 @@ public partial class WorldDecor : Node2D
     public System.Numerics.Vector2? PlayerPos { get; set; }
     /// <summary>Kamera yakınlık kademesi (0 yakın … 3 taktik). Etiketler kademeye göre seçilir (karar 452).</summary>
     public int ZoomTier { get; set; } = 1;
+    /// <summary>14.12 atlama: yüklenen kapı ve yükleme oranı 0..1 (girdap hızlanır, halka alevlenir).</summary>
+    public string? ChargeGate { get; set; }
+    public float Charge { get; set; }
+    /// <summary>Varış kapısı tepkisi: halka dalgası 1 → 0 söner.</summary>
+    public string? PulseGate { get; set; }
+    public float Pulse { get; set; }
 
     public override void _Ready()
     {
@@ -140,6 +146,7 @@ public partial class WorldDecor : Node2D
 
         AsteroidsEnd();
         foreach (var st in _sim.Stations) DrawStation(st);
+        DrawHulks((float)Time.GetTicksMsec() / 1000f);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
         foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);
         DrawLoreSites(_sim.CurrentSystem);
@@ -228,7 +235,9 @@ public partial class WorldDecor : Node2D
             if (design is null) continue;
             var c = Units.ToPixels(new System.Numerics.Vector2(d.X, d.Y));
             float r = design.Radius * U;
-            if (!design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is { } art)
+            if (!design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is not null)
+                DrawHulkArt(design.Hull.Id, "", c, r, d.Angle + t * 0.01f, (uint)(d.X * 13 + d.Y * 7), 999f, 1f, false, 2, 0.12f, 0f); // terk edilmiş: soğuk, hafif çatlak
+            else if (false && !design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is { } art)
             {
                 var sz = art.Lit.GetSize();
                 float k = r * 2.1f / Mathf.Max(sz.X, sz.Y);
@@ -422,6 +431,28 @@ public partial class WorldDecor : Node2D
         var c = Units.ToPixels(w.Position);
         float t = (float)Time.GetTicksMsec() / 1000f;
         if (w.Fragment) { DrawFragment(w, c, t); return; }
+        {
+            // 14.12 eleştiri 4: gerçek gemi parçalarından enkaz (WorldDecor.Wrecks.cs)
+            uint seed = (uint)(w.Id * 7919 + 13);
+            string hull = w.Hull ?? WreckHulls[seed % WreckHulls.Length];
+            string style = w.Style ?? (w.Cargo.ContainsKey("iron_ore") ? "korsan" : "");
+            float rad = (w.Radius > 0 ? w.Radius : 3.2f + seed % 3) * U;
+            float age = (w.FromPlayer ? Uzay.Sim.World.Salvage.PlayerWreckLife : Uzay.Sim.World.Salvage.LootLife) - w.Life;
+            if (ShipArt.Hull(hull, style) is not null || ShipArt.Hull(hull) is not null)
+            {
+                DrawHulkArt(hull, style, c, rad, w.Angle + seed % 7, seed, Mathf.Max(0, age), 1f, true, rad > 6 * U ? 3 : 2);
+                var good0 = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
+                if (ShipArt.Icon("goods_" + good0) is { } icon0)
+                {
+                    float bob = Mathf.Sin(t * 2f + w.Id) * 3f;
+                    var ip = c + new Vector2(-12, -rad * 1.5f - 30 + bob);
+                    DrawCircle(ip + new Vector2(12, 12), 16, new Color(0.03f, 0.05f, 0.08f, 0.65f));
+                    DrawArc(ip + new Vector2(12, 12), 16, 0, Mathf.Tau, 24, w.FromPlayer ? new Color(1f, 0.7f, 0.25f, 0.8f) : new Color(0.6f, 0.9f, 1f, 0.8f), 1.5f, true);
+                    DrawTextureRect(icon0, new Rect2(ip, new Vector2(24, 24)), false);
+                }
+                return;
+            }
+        }
         var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 7919 + 13) };
         var ink = new Color(0.08f, 0.07f, 0.08f);
         for (int i = 0; i < 4; i++)
@@ -471,34 +502,30 @@ public partial class WorldDecor : Node2D
 
         // kenetlenme halkası (kesikli)
         bool hi = HighlightStation == st.Id;
-        var ringCol = hi ? new Color(0.5f, 1f, 0.6f, 0.9f) : new Color(1f, 1f, 1f, 0.18f);
+        var ringCol = hi ? new Color(0.5f, 1f, 0.6f, 0.9f) : new Color(1f, 1f, 1f, 0.1f);
         int seg = 48;
         for (int i = 0; i < seg; i += 2)
             DrawArc(c, r, Mathf.Tau * i / seg, Mathf.Tau * (i + 1) / seg, 4, ringCol, hi ? 3f : 2f, true);
 
-        var art = ShipArt.World("stations", "station_" + StationArtKind(st));
         float t = (float)Time.GetTicksMsec() / 1000f;
-        DrawStationLevel(st, c, r, t, ink, metal); // seviye görünümü (görev 70), sprite'ın altında
-        if (art is not null)
-        {
-            // istasyon sprite'ı (256 px @2x = 128 dünya px) yarıçapa ölçeklenir, yavaşça döner
-            float sz = r * 1.9f;
-            DrawSetTransform(c, t * 0.05f + st.Id.Length * 0.9f, Vector2.One);
-            var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
-            DrawTextureRect(art.Lit, rect, false);
-            if (art.Emit is not null) DrawTextureRect(art.Emit, rect, false, new Color(1, 1, 1, 0.9f));
-            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-        }
+        if (Gfx.Q >= 1 || ZoomTier <= 1) DrawStationRich(st, c, r, t); // 14.12: ayrıntılı katmanlı istasyon
         else
         {
-            float hub = r * 0.32f;
-            DrawCircle(c, hub, metal);
-            DrawCircle(c, hub * 0.55f, warm.Lightened(0.2f));
-            DrawArc(c, hub, 0, Mathf.Tau, 32, ink, 3f, true);
+            var art = ShipArt.World("stations", "station_" + StationArtKind(st));
+            DrawStationLevel(st, c, r, t, ink, metal);
+            if (art is not null)
+            {
+                float sz = r * 1.9f;
+                DrawSetTransform(c, t * 0.05f + st.Id.Length * 0.9f, Vector2.One);
+                var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
+                DrawTextureRect(art.Lit, rect, false);
+                if (art.Emit is not null) DrawTextureRect(art.Emit, rect, false, new Color(1, 1, 1, 0.9f));
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+            }
         }
 
         WorldLabel(c + new Vector2(0, -r - 12), StationName(st) + (st.Level > 1 ? "  " + new string('◆', st.Level - 1) : ""), hi ? new Color(0.6f, 1f, 0.7f) : new Color(1f, 0.92f, 0.8f));
-        if (st.Level >= 4) // fener: tepede yanıp sönen ışık
+        if (st.Level >= 4 && Gfx.Q < 1) // fener: tepede yanıp sönen ışık
         {
             var top = c + new Vector2(0, -r * 1.02f);
             DrawCircle(top, U * 0.6f, ink);
@@ -654,6 +681,7 @@ public partial class WorldDecor : Node2D
             if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
             DrawMoons(pIndex, pos, r, toStar, ringRot, ringTilt, back: true);
             // 14.12 gerçekçi yüzey (PlanetArt): hazırsa eski çizimin yerine; gaz devinin bantları halka düzlemine paralel
+            _wxAxis = p.Type == "gas" ? ringRot - Mathf.Pi / 2f : 0f; _wxSeed = (g.Seed * 131 + sys.Id * 31 + pIndex) % 997;
             var real = PlanetArt.Get(p.Type, g.Seed * 131 + sys.Id * 31 + pIndex, r > 120f ? 512 : 256, ref _moonBudget);
             if (real is not null)
             {
@@ -697,7 +725,10 @@ public partial class WorldDecor : Node2D
     {
         if (Settings.VfxScale <= 0.3f) return;
         bool gas = type == "gas";
-        int bands = gas ? 6 : type is "ocean" or "rock" or "desert" ? 4 : type == "ice" ? 3 : 0;
+        // 14.12 eleştiri 3: gölgelendirici hava katmanı (bulut, fırtına, şimşek, aurora, kum/kül) eski çizimlerin yerine
+        bool wx = ShaderFx && type != "rock";
+        if (wx) PlanetClouds(pos, r, toStar, pc, type, index, t);
+        int bands = wx ? 0 : gas ? 6 : type is "ocean" or "rock" or "desert" ? 4 : type == "ice" ? 3 : 0;
         // 14.12 gerçekçi yüzey: bantlar dokuda; havasız kayalık gezegende bulut yok
         if (_realSurface && (gas || type == "rock")) bands = 0;
         if (_realSurface && type is "desert" or "ice") bands = 1;
@@ -719,7 +750,8 @@ public partial class WorldDecor : Node2D
                 Glow.Streak(this, pos + new Vector2(x + l * 0.5f, lat * r), Vector2.Right, l, r * (gas ? 0.13f : 0.09f), new Color(cloud, (gas ? 0.22f : 0.3f) * fade));
             }
         }
-        if (gas)
+        if (wx) { }
+        else if (gas)
         {
             float u = Mathf.PosMod(t * 0.02f + index * 0.3f, 1f);
             Glow.Disc(this, pos + new Vector2((u * 2f - 1f) * r * 0.6f, r * 0.28f), r * 0.2f, new Color(pc.Darkened(0.3f), 0.55f * Mathf.Sin(u * Mathf.Pi)));
@@ -738,10 +770,10 @@ public partial class WorldDecor : Node2D
                 DrawArc(pos, r * (0.86f - 0.1f * k), -Mathf.Pi / 2 - 0.7f + 0.2f * Mathf.Sin(t * 0.4f + k), -Mathf.Pi / 2 + 0.7f + 0.2f * Mathf.Cos(t * 0.3f + k), 14,
                     new Color(0.4f, 1f, 0.75f, 0.2f + 0.12f * Mathf.Sin(t * 0.9f + k * 2f)), r * 0.06f, true);
         }
-        else if (type == "ocean")
+        if (type == "ocean")
             Glow.Disc(this, pos + toStar * r * 0.45f, r * 0.22f, new Color(1f, 1f, 0.95f, 0.3f + 0.08f * Mathf.Sin(t * 1.7f)), Glow.Hot);
         // kullanıcı 14.12: bazı gezegenler kendi ekseninde dönsün. Yüzey lekeleri bir yönde kayar, kenara yaklaşınca daralıp arkaya geçer (küre hissi).
-        if (index % 3 != 2 && !(_realSurface && type == "rock"))
+        if (!wx && index % 3 != 2 && !(_realSurface && type == "rock"))
         {
             float rotSpeed = (gas ? 0.11f : 0.05f) * (index % 2 == 0 ? 1f : -1f) * (1f + 0.3f * (index % 4));
             var spot = type switch { "gas" => pc.Darkened(0.28f), "lava" => new Color(0.12f, 0.06f, 0.05f), "ice" => new Color(0.75f, 0.9f, 1f), "ocean" => new Color(0.25f, 0.55f, 0.3f), "desert" => pc.Darkened(0.3f), _ => pc.Darkened(0.35f) };
@@ -761,7 +793,8 @@ public partial class WorldDecor : Node2D
             }
         }
         // atmosfer olayları: siklon (dönen sarmal), gece yüzünde şimşek, lav püskürmesi, toz fırtınası
-        if (type is "ocean" or "gas" or "desert" || type == "rock" && !_realSurface)
+        if (wx && type != "lava") { }
+        else if (type is "ocean" or "gas" or "desert" || type == "rock" && !_realSurface)
         {
             float cu = Mathf.PosMod(t * 0.012f + index * 0.37f, 1f);
             var cp = pos + new Vector2((cu * 2f - 1f) * r * 0.55f, -r * 0.3f + r * 0.12f * Mathf.Sin(index * 1.7f));
@@ -841,7 +874,10 @@ public partial class WorldDecor : Node2D
         bool near = PlayerPos is { } pp && System.Numerics.Vector2.Distance(pp, gate.Position) < 60f;
         bool usable = HighlightGate == gate.Id;
         float t = (float)Time.GetTicksMsec() / 1000f;
-        float spin = t * (usable ? 2.4f : near ? 1.0f : 0.25f);
+        float ch = ChargeGate == gate.Id ? Charge : 0f;
+        float pu = PulseGate == gate.Id ? Pulse : 0f;
+        if (ch > 0 || pu > 0) { usable = true; near = true; }
+        float spin = t * (usable ? 2.4f : near ? 1.0f : 0.25f) + ch * ch * t * 6f;
         var ink = new Color(0.08f, 0.07f, 0.08f);
 
         // iç alan
@@ -850,7 +886,7 @@ public partial class WorldDecor : Node2D
         {
             // girdap: içeri doğru kıvrılan ışık kolları + nabız; yaklaşınca hızlanır ve parlar
             var vcol = usable ? new Color(0.6f, 1f, 1f) : col.Lightened(0.35f);
-            float power = usable ? 1f : near ? 0.6f : 0.28f;
+            float power = (usable ? 1f : near ? 0.6f : 0.28f) + ch * 1.6f + pu * 1.2f;
             Glow.Disc(this, c, r * (0.75f + 0.05f * Mathf.Sin(t * 2f)), new Color(vcol, 0.22f * power));
             if (ShaderFx) GateVortex(c, r, vcol, power, spin * 1.6f);
             else for (int arm = 0; arm < 3; arm++)
@@ -900,6 +936,7 @@ public partial class WorldDecor : Node2D
             DrawCircle(lp, r * 0.07f, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.85f, 0.5f, near ? 1f : 0.5f));
         }
 
+        if (ch > 0 || pu > 0) DrawGateSurge(c, r, ch, pu, t);
         string label = (Uzay.Sim.World.AncientGates.IsAncient(gate) ? "◈ " : "→ ") + (dest.Visited ? dest.Name : "?");
         if (Uzay.Sim.World.GateClosure.IsClosed(_sim, gate))
         {

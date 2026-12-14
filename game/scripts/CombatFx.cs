@@ -628,8 +628,8 @@ public partial class CombatFx : Node2D
 
             Glow.Streak(this, to, dir, from.DistanceTo(to), 16f, new Color(0.3f, 1f, 0.75f, 0.28f * flick));
             DrawLine(from, to, new Color(0.75f, 1f, 0.9f, 0.9f), 2f);
-            Glow.Disc(this, to, 16f * flick, new Color(1f, 0.55f, 0.2f, 0.55f), Glow.Hot);       // eriyen kaya
-            Glow.Disc(this, to, 7f * flick, new Color(1f, 0.95f, 0.8f, 0.9f), Glow.Hot);
+            Glow.Disc(this, to, 10f * flick, new Color(1f, 0.55f, 0.2f, 0.45f), Glow.Hot);       // eriyen kaya
+            Glow.Disc(this, to, 4f * flick, new Color(1f, 0.95f, 0.8f, 0.8f), Glow.Hot);
             var rockCol = new Color(0.42f, 0.38f, 0.34f);
             for (int k = 0; k < 9; k++)
             {
@@ -642,15 +642,105 @@ public partial class CombatFx : Node2D
             }
             Glow.Disc(this, to - dir * 10f, 22f, new Color(0.6f, 0.55f, 0.5f, 0.12f + 0.05f * Mathf.Sin(time * 3f)));   // toz bulutu
 
-            // taştan gemiye akan maden zerreleri
             var ore = Color.FromString(_sim.Good(rock.Good).Color, Colors.White);
             bool full = ship.CargoFree <= 0.001f;
-            for (int k = 0; k < 6 && !full; k++)
+            MiningExtras(ship, pos, ang, from, to, dir, rockPx, ore, full, time);
+        }
+    }
+
+    private double _mineBurst;
+
+    /// <summary>
+    /// 14.12 sanat eleştirisi 5: madencilikte parçacık. Lazer değdiği yerde kırılma (GPU kırıntı + cevher renkli kıvılcım, gerçek ışık),
+    /// taştan ambara manyetik toplama akışı (sarmal çekim ışını boyunca hızlanan dönen cevher parçaları), ambara girişte parıltı,
+    /// rafineri parçası varsa işleme ışığı + kıvılcım + buhar. Renk cevher türünden.
+    /// </summary>
+    private void MiningExtras(Uzay.Sim.Flight.Ship ship, System.Numerics.Vector2 pos, float ang, Vector2 from, Vector2 to, Vector2 dir, Vector2 rockPx, Color ore, bool full, float time)
+    {
+        if (!Cull.HasPoint(to) && !Cull.HasPoint(from)) return;
+        var parts = ship.Design.Parts;
+        int cargo = -1, refinery = -1;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (!ship.IsPartAlive(i)) continue;
+            if (cargo < 0 && parts[i].Def.Category == Uzay.Sim.Data.PartCategory.Cargo) cargo = i;
+            if (refinery < 0 && parts[i].Def.HasTag("refinery")) refinery = i;
+        }
+        Vector2 PartPx(int i) => Units.ToPixels(pos + Uzay.Sim.Flight.FlightModel.Rotate(ship.Design.PartCenterLocal(i), ang));
+        var hold = cargo >= 0 ? PartPx(cargo) : Units.ToPixels(pos);
+        var hot = Gfx.Hot(ore.Lerp(Colors.White, 0.35f), 1.8f);
+
+        // kırılma: GPU parçacık patlamaları (her ~0,12 sn), temas noktasında gerçek ışık
+        if (ship.Id == (_sim!.PlayerShip?.Id ?? -1) || Cull.HasPoint(to))
+        {
+            Gfx.Director?.Lights.Steady(to, new Color(1f, 0.6f, 0.3f), 0.45f, 120f);
+            double now = Time.GetTicksMsec() / 1000.0;
+            if (now >= _mineBurst || ship.Id != (_sim.PlayerShip?.Id ?? -1))
             {
-                float t = Mathf.PosMod(time * 1.6f + k / 6f, 1f);
-                var side = dir.Orthogonal() * Mathf.Sin(k * 2.3f + time * 3f) * 6f;
-                DrawCircle(to.Lerp(from, t) + side * (1 - t), 2.6f, new Color(ore, 1f - t * 0.6f));
+                if (ship.Id == (_sim.PlayerShip?.Id ?? -1)) _mineBurst = now + 0.12;
+                if (GpuFx.Instance is { } gx && (ship.Id == (_sim.PlayerShip?.Id ?? -1) || GD.Randf() < 0.08f))
+                {
+                    gx.Burst(GpuFx.Kind.Debris, to, 0.55f, new Color(0.45f, 0.4f, 0.36f), -dir, 70f);
+                    gx.Burst(GpuFx.Kind.Sparks, to, 0.45f, ore.Lerp(new Color(1f, 0.7f, 0.35f), 0.5f), -dir, 55f);
+                }
             }
+        }
+        if (full) return;
+
+        // manyetik toplama: taştan ambara sarmal çekim ışını
+        var a = to - dir * 4f;
+        float L = a.DistanceTo(hold);
+        if (L < 4f) return;
+        var d2 = (hold - a) / L; var n2 = d2.Orthogonal();
+        int seg = 18;
+        var beamA = new Vector2[seg + 1]; var beamB = new Vector2[seg + 1];
+        for (int k = 0; k <= seg; k++)
+        {
+            float u = k / (float)seg;
+            float amp = 5f * Mathf.Sin(u * Mathf.Pi);
+            var c0 = a + d2 * L * u;
+            beamA[k] = c0 + n2 * amp * Mathf.Sin(u * 12f - time * 9f);
+            beamB[k] = c0 - n2 * amp * Mathf.Sin(u * 12f - time * 9f);
+        }
+        DrawPolyline(beamA, new Color(ore.Lerp(new Color(0.5f, 0.9f, 1f), 0.5f), 0.35f), 1.4f, true);
+        DrawPolyline(beamB, new Color(ore.Lerp(new Color(0.5f, 0.9f, 1f), 0.5f), 0.22f), 1.1f, true);
+        // dönen cevher parçaları: yavaş başlar, ambara doğru hızlanır (ease-in), küçülür
+        for (int k = 0; k < 7; k++)
+        {
+            float ph = Mathf.PosMod(time * 0.9f + k / 7f, 1f);
+            float u = ph * ph;
+            var cp = a + d2 * L * u + n2 * Mathf.Sin(u * 12f - time * 9f + k) * 4f * Mathf.Sin(u * Mathf.Pi);
+            float sz = 3.2f * (1f - 0.55f * u);
+            float r0 = time * 5f + k * 1.7f;
+            var tri = new[] { cp + Vector2.FromAngle(r0) * sz, cp + Vector2.FromAngle(r0 + 2.2f) * sz * 0.8f, cp + Vector2.FromAngle(r0 + 4.2f) * sz * 0.7f };
+            DrawColoredPolygon(tri, ore.Darkened(0.15f));
+            DrawPolyline(new[] { tri[0], tri[1], tri[2], tri[0] }, new Color(0, 0, 0, 0.6f), 1f, true);
+            Glow.Disc(this, cp, sz * 2.4f, new Color(ore, 0.35f), Glow.Hot);
+        }
+        // ambara giriş parıltısı (parça vardıkça nabız)
+        float arrive = Mathf.PosMod(time * 0.9f * 7f, 1f);
+        Glow.Disc(this, hold, 9f + 6f * (1f - arrive), new Color(hot, 0.45f * (1f - arrive)), Glow.Hot);
+        DrawArc(hold, 6f + 10f * arrive, 0, Mathf.Tau, 20, new Color(ore.Lerp(Colors.White, 0.4f), 0.6f * (1f - arrive)), 1.5f, true);
+
+        // rafineri: işleme ışığı, kıvılcım, buhar
+        if (refinery >= 0)
+        {
+            var rp = PartPx(refinery);
+            float pul = 0.6f + 0.4f * Mathf.Sin(time * 6f);
+            Glow.Disc(this, rp, 14f * pul, Gfx.Hot(new Color(1f, 0.55f, 0.2f, 0.6f), 1.8f), Glow.Hot);
+            Glow.Disc(this, rp, 6f, Gfx.Hot(new Color(ore.Lerp(Colors.White, 0.5f), 0.9f), 2.2f), Glow.Hot);
+            for (int k = 0; k < 6; k++)
+            {
+                float ph = Mathf.PosMod(time * 1.7f + k / 6f, 1f);
+                var sp = rp + Vector2.FromAngle(k * 1.05f + time * 2f) * (4f + 16f * ph);
+                DrawCircle(sp, 1.4f * (1f - ph), Gfx.Hot(new Color(1f, 0.8f, 0.4f, 1f - ph), 2.5f));
+            }
+            for (int k = 0; k < 3; k++)
+            {
+                float ph = Mathf.PosMod(time * 0.5f + k / 3f, 1f);
+                Glow.Disc(this, rp + new Vector2(0, -1).Rotated(ang + 0.5f * k) * (6f + 22f * ph), 6f + 12f * ph, new Color(0.8f, 0.82f, 0.85f, 0.25f * (1f - ph)));
+            }
+            Gfx.Director?.Lights.Steady(rp, new Color(1f, 0.6f, 0.3f), 0.5f * pul, 90f);
         }
     }
 }

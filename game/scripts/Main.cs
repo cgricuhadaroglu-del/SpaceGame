@@ -524,7 +524,7 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
         {
             Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);
-            if (Player is { } slp) { slp.Teleport(slst.Position + new NVec(slst.Def.Radius + 25, 0), MathF.PI); slp.Velocity = NVec.Zero; }
+            if (Player is { } slp) { slp.Teleport(slst.Position + (OS.GetCmdlineUserArgs().Contains("--station-close") ? new NVec(slst.Def.Radius * 0.75f, slst.Def.Radius * 1.25f) : new NVec(slst.Def.Radius + 25, 0)), MathF.PI); slp.Velocity = NVec.Zero; _holdStill = true; }
         }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--hazard-demo=")) is { } hzd && Player is { } hzp) // bulutta görsel kontrol: tehlike bölgesi
             _sim.CurrentSystem.Hazard = new Uzay.Sim.World.Hazard(hzd.Split('=')[1], hzp.Position + new NVec(20, 5), 40);
@@ -566,7 +566,7 @@ public partial class Main : Node2D
         }
         if (OS.GetCmdlineUserArgs().Contains("--feedback-demo")) { OpenMenu(); _menu.OpenFeedback(); }
         if (OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
-            GetTree().CreateTimer(0.5).Timeout += () => StartJump(jg);
+            { if (Player is { } jp) { jp.Teleport(jg.Position + new NVec(34, 10), 0); jp.Velocity = NVec.Zero; } GetTree().CreateTimer(1.0).Timeout += () => StartJump(jg); }
         if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
         {
             dmp.DestroyPart(1); dmp.DestroyPart(3); dmp.HullHp = dmp.HullMax * 0.25f;
@@ -664,8 +664,16 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--wreck-demo") && Player is { } wp)
         {
             // bulutta görsel kontrol: oyuncu enkazı + korsan ganimeti
-            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 900, Position = wp.Position + new NVec(-14, -6), Cargo = new() { ["crystal"] = 4 }, Life = 600, FromPlayer = true });
-            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 901, Position = wp.Position + new NVec(12, 8), Cargo = new() { ["iron_ore"] = 3 }, Life = 600 });
+            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 900, Position = wp.Position + new NVec(-12, -7), Cargo = new() { ["crystal"] = 4 }, Life = 880, FromPlayer = true, Hull = wp.Design.Hull.Custom ? null : wp.Design.Hull.Id, Style = wp.Style, Radius = wp.Design.Radius, Angle = 0.6f });
+            _sim.CurrentSystem.Wrecks.Add(new Uzay.Sim.World.Wreck { Id = 901, Position = wp.Position + new NVec(12, 8), Cargo = new() { ["iron_ore"] = 3 }, Life = 150 });
+            // süs enkazları: taze (kızgın) ve eski (ayrılmış), farklı ırklar
+            if (OS.GetCmdlineUserArgs().Contains("--hulk-demo"))
+            {
+                var hp0 = Units.ToPixels(wp.Position);
+                _decor.AddHulk("hull_destroyer", "korsan", hp0 + new Vector2(260, -170), 2.2f, 9f, 11, 2f);
+                _decor.AddHulk("hull_frigate", "orun", hp0 + new Vector2(-300, 170), -0.4f, 6f, 23, 30f);
+                _decor.AddHulk("hull_corvette", "kul", hp0 + new Vector2(120, 230), 1.1f, 4.5f, 37, 12f);
+            }
         }
         if (OS.GetCmdlineUserArgs().Contains("--fleet-demo") && Player is { } fp && _sim.DockedStation(fp) is { } fst)
         {
@@ -1331,6 +1339,7 @@ public partial class Main : Node2D
             AudioDirector.Ui("ui_error");
             return;
         }
+        BeginJumpFx(gate);
         StartSequence(dest.Visited ? dest.Name : Tr("MAP_UNKNOWN"), () => _sim.Jump(gate));
     }
 

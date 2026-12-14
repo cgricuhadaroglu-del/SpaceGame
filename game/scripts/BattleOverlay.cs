@@ -107,10 +107,19 @@ public partial class BattleOverlay : Node2D
             float w = Mathf.Clamp(r * 1.1f, 24f, 72f) * scale, h = (r > 60f ? 5f : 4f) * scale; // dev gemide çubuk sınırlı (gemi ölçeği)
             var at = pos + new Vector2(-w / 2, -r - 10f * scale);
             float hp = Mathf.Clamp(s.HullHp / Mathf.Max(1, s.HullMax), 0, 1);
-            DrawRect(new Rect2(at - new Vector2(1, 1), new Vector2(w + 2, h + 2)), new Color(0, 0, 0, 0.6f));
-            DrawRect(new Rect2(at, new Vector2(w * hp, h)), col);
-            if (s.ShieldMax > 0 && s.Shield > 0)
-                DrawRect(new Rect2(at + new Vector2(0, -h * 0.8f), new Vector2(w * s.Shield / s.ShieldMax, h * 0.6f)), new Color(0.45f, 0.9f, 1f, 0.9f));
+            // 14.12 okunabilirlik (madde 13): sağlam gemide çubuk yok (büyük savaşta kalabalık), hasar alınca belirir.
+            // Çubuk gemiden sönük (değer hiyerarşisi), %25 çentikli; renk körü kipinde düşman turuncu.
+            if (Settings.AccessMode == 1 && s.Faction != 0 && !s.Surrendered) col = new Color(1f, 0.6f, 0.1f);
+            bool hurt = hp < 0.999f || s.ShieldMax > 0 && s.Shield < s.ShieldMax * 0.999f;
+            if (hurt || s.Id == focus || s.Id == player?.CurrentTargetId)
+            {
+                DrawRect(new Rect2(at - new Vector2(1, 1), new Vector2(w + 2, h + 2)), new Color(0, 0, 0, 0.55f));
+                DrawRect(new Rect2(at, new Vector2(w, h)), new Color(col.Darkened(0.7f), 0.5f));
+                DrawRect(new Rect2(at, new Vector2(w * hp, h)), new Color(col, hp < 0.3f ? 0.75f + 0.25f * Mathf.Sin(Time.GetTicksMsec() * 0.012f) : 0.75f));
+                for (int q = 1; q < 4; q++) DrawLine(at + new Vector2(w * q / 4f, 0), at + new Vector2(w * q / 4f, h), new Color(0, 0, 0, 0.5f), 1f);
+                if (s.ShieldMax > 0 && s.Shield > 0)
+                    DrawRect(new Rect2(at + new Vector2(0, -h * 0.8f), new Vector2(w * s.Shield / s.ShieldMax, h * 0.6f)), new Color(0.45f, 0.9f, 1f, 0.75f));
+            }
             // akın lideri (görev 132) altın halka; kaçan korsan soluk
             if (s.Nemesis && sim.Mech.Nemesis is { } nm)
             {

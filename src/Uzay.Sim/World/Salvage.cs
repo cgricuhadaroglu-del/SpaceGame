@@ -17,6 +17,11 @@ public sealed class Wreck
     /// <summary>Kazıda kopan zengin parça (karar 365): küçük, kısa ömürlü, yanından geçince toplanır.</summary>
     public bool Fragment { get; init; }
     public float Total => Cargo.Values.Sum();
+    /// <summary>Görsel (14.12 enkaz): enkazın kaldığı geminin gövdesi, ırk stili, açısı ve yarıçapı. Kayda yazılmaz; boşsa çizim tohumdan seçer.</summary>
+    public string? Hull { get; init; }
+    public string? Style { get; init; }
+    public float Angle { get; init; }
+    public float Radius { get; init; }
 }
 
 /// <summary>
@@ -51,6 +56,7 @@ public static class Salvage
         {
             Id = sim.NextWreckId++, Position = ship.Position, Cargo = cargo,
             Life = isPlayer ? PlayerWreckLife : LootLife, FromPlayer = isPlayer,
+            Hull = ship.Design.Hull.Custom ? null : ship.Design.Hull.Id, Style = ship.Style, Angle = ship.Angle, Radius = ship.Design.Radius,
         };
         sim.CurrentSystem.Wrecks.Add(w);
         return w;

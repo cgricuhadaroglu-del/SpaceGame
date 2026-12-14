@@ -159,6 +159,25 @@ public partial class Main
     {
         var args = OS.GetCmdlineUserArgs();
         if (Player is not { } p) return;
+        if (args.Contains("--race-lineup"))
+        {
+            // bulutta görsel kontrol (14.12 eleştiri 6): aynı tasarımlar her ırk stilinde yan yana, dünya duraklatılmış
+            _holdStill = true;
+            GetTree().CreateTimer(0.4).Timeout += () =>
+            {
+                if (Player is not { } lp) return;
+                var ids = new[] { "heavy_frigate", "strike_destroyer", "heavy_cruiser" };
+                var styles = new[] { "", "orun", "kul", "orgu", "korsan" };
+                for (int si = 0; si < styles.Length; si++)
+                    for (int di = 0; di < ids.Length; di++)
+                        if (Design(ids[di]) is { } rd)
+                        {
+                            var rs = _sim.Spawn(rd, lp.Position + new NVec(-40 + si * 20, -40 + di * 17), 0f, 0, Uzay.Sim.AI.AiKind.None);
+                            rs.Style = styles[si];
+                        }
+                _sim.Clock.Paused = true;
+            };
+        }
         if (args.Contains("--orgu-demo") && _sim.NpcDesigns.TryGetValue("orgu_igne", out var ig))
         {
             _sim.Mech.ResearchAll = true;
@@ -191,7 +210,7 @@ public partial class Main
             var psys = cand.s ?? _sim.CurrentSystem;
             var pl = cand.x ?? psys.Planets.First();
             var pp = psys.StarPosition + new NVec(Mathf.Cos(pl.Angle), Mathf.Sin(pl.Angle)) * pl.Orbit;
-            _sim.DebugEnterSystem(psys.Id, pp + new NVec(pl.Size + 22, 6)); _holdStill = true; ResetViews();
+            _sim.DebugEnterSystem(psys.Id, pp + (args.Contains("--planet-close") ? new NVec(pl.Size * 0.2f, pl.Size * 1.15f) : new NVec(pl.Size + 22, 6))); _holdStill = true; ResetViews();
         }
         if (args.Contains("--gate-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } gd)
         { p.Teleport(gd.Position + new NVec(34, 8), 0); p.Velocity = NVec.Zero; _holdStill = true; }

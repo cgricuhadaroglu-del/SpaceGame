@@ -78,7 +78,7 @@ public partial class WorldDecor
         m.SetShaderParameter("tint", tint);
         m.SetShaderParameter("quad_k", k);
         m.SetShaderParameter("thickness", type == "gas" ? 0.16f : 0.1f);
-        m.SetShaderParameter("strength", type == "gas" ? 0.9f : 1.2f);
+        m.SetShaderParameter("strength", type switch { "gas" => 0.6f, "desert" => 0.75f, _ => 1.1f });
     }
 
     private void GateVortex(Vector2 c, float r, Color col, float power, float spin)
@@ -102,5 +102,67 @@ public partial class WorldDecor
         m.SetShaderParameter("density", 0.75f);
         m.SetShaderParameter("brightness", 0.55f);
         m.SetShaderParameter("octaves", Gfx.Q >= 2 ? 5 : 4);
+    }
+    /// <summary>14.12 atlama: kapı yüklenirken halka alevlenir, ışık kolları içe çöker, enerji zerreleri merkeze akar;
+    /// varışta halka dışa doğru dalga verir.</summary>
+    private void DrawGateSurge(Vector2 c, float r, float ch, float pu, float t)
+    {
+        var hot = new Color(0.65f, 0.95f, 1f);
+        if (ch > 0)
+        {
+            // halka alevi + içe çöken halkalar
+            Glow.Shock(this, c, r * (1.5f - 0.2f * ch), Gfx.Hot(new Color(hot, 0.5f * ch), 1.5f + ch));
+            for (int k = 0; k < 4; k++)
+            {
+                float u = 1f - Mathf.PosMod(t * (1.2f + 2f * ch) + k * 0.25f, 1f);
+                DrawArc(c, r * (0.2f + 1.4f * u), 0, Mathf.Tau, 64, Gfx.Hot(new Color(hot, ch * (1 - u) * 0.8f), 2f), 2f + 3f * ch, true);
+            }
+            // enerji zerreleri: dışarıdan spiral çizerek merkeze
+            int n = 18 + (int)(30 * ch * Gfx.Particles);
+            for (int k = 0; k < n; k++)
+            {
+                float u = Mathf.PosMod(t * (0.6f + 1.8f * ch) + k * 0.137f, 1f);
+                float rr = r * 2.2f * (1 - u);
+                var p = c + Vector2.FromAngle(k * 2.39f + u * 3f) * rr;
+                var p2 = c + Vector2.FromAngle(k * 2.39f + (u - 0.04f) * 3f) * (rr + r * 0.12f);
+                DrawLine(p2, p, Gfx.Hot(new Color(hot, u * ch), 2.2f), 1.5f + u * 1.5f);
+            }
+            Glow.Disc(this, c, r * (0.35f + 0.6f * ch * ch), Gfx.Hot(new Color(1f, 1f, 1f, 0.7f * ch), 2.5f), Glow.Hot);
+        }
+        if (pu > 0)
+        {
+            // varış: dışa yayılan çift halka + sönen merkez
+            float u = 1 - pu;
+            DrawArc(c, r * (1f + 2.2f * u), 0, Mathf.Tau, 96, Gfx.Hot(new Color(hot, pu * 0.9f), 2.5f), 3f + 6f * pu, true);
+            DrawArc(c, r * (1f + 1.3f * u), 0, Mathf.Tau, 96, Gfx.Hot(new Color(1f, 1f, 1f, pu * 0.6f), 2f), 2f, true);
+            Glow.Disc(this, c, r * (0.8f + u), Gfx.Hot(new Color(hot, 0.5f * pu), 2f), Glow.Hot);
+        }
+    }
+    private float _wxAxis; private int _wxSeed;
+
+    /// <summary>14.12 eleştiri 3: gezegen hava katmanı (planet_weather.gdshader). Yakın zumda daha çok ayrıntı (oktav), uzakta sade.</summary>
+    private void PlanetClouds(Vector2 pos, float r, Vector2 toStar, Color pc, string type, int index, float t)
+    {
+        if (!View.Grow(r * 1.2f).HasPoint(pos)) return;
+        int kind = type switch { "ice" => 1, "gas" => 2, "lava" => 4, "desert" => 5, _ => 3 };
+        float screenR = r * (GetViewport()?.GetCamera2D()?.Zoom.X ?? 1f);
+        if (screenR < 6f) return;
+        const float k = 1.06f;
+        var m = Quad("planet_weather", pos, r * k);
+        m.SetShaderParameter("quad_k", k);
+        m.SetShaderParameter("light_dir", toStar);
+        m.SetShaderParameter("kind", kind);
+        m.SetShaderParameter("seed", (float)(_wxSeed % 97) * 0.37f);
+        // dönüş: küçük gezegen daha hızlı görünür; tek/çift dizinde yön değişir
+        m.SetShaderParameter("spin", (kind == 2 ? 0.035f : 0.018f) * (index % 2 == 0 ? 1f : -1f));
+        m.SetShaderParameter("axis_rot", _wxAxis);
+        m.SetShaderParameter("cloud_col", kind switch { 2 => pc.Lightened(0.12f), 5 => new Color(0.95f, 0.88f, 0.75f), 1 => new Color(0.9f, 0.96f, 1f), _ => new Color(1f, 1f, 1f) });
+        m.SetShaderParameter("aurora_col", kind == 2 ? new Color(0.45f, 0.7f, 1f) : new Color(0.3f, 1f, 0.6f));
+        m.SetShaderParameter("cover", kind switch { 1 => 0.45f, 2 => 0.55f, 4 => 0.6f, 5 => 0.3f, _ => 0.52f });
+        m.SetShaderParameter("octaves", screenR < 60f ? 3 : screenR < 180f ? 4 : Gfx.Q >= 2 ? 6 : 5);
+        m.SetShaderParameter("storms", kind is 3 or 2 ? 1f : kind == 5 ? 0.6f : 0.3f);
+        m.SetShaderParameter("lightning", kind is 3 or 2 or 4 ? 1f : 0f);
+        m.SetShaderParameter("aurora", kind is 1 or 2 or 3 ? 1f : 0f);
+        m.SetShaderParameter("hdr", Gfx.Bloom ? 1.6f : 1f);
     }
 }
