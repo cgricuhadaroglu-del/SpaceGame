@@ -92,3 +92,17 @@ Kullanıcı notu: parça çizimleri kötü, tayfa yaşam odasına göre dağılm
   jetonlarından). Arka plan `WorkshopTable` koyu tersane zemini. Tayfa yolları katmanı varsayılan kapalı. Küçük gemi daha yakın açılır.
 - Tayfa: `Roster.HomeOf(ship, sıra, sayı)` yatakları kapasite payıyla dağıtır (`Roster.Berths`); test `CrewTests.CrewHomes_...`.
 - Kütle: parça kütlesi ×0,8 (zırh kategorisi ×0,7, 0,05 t adım), gövde `massLimit` ×1,2. Uçuş formülü aynı.
+
+## Görünüm ve koridor turu (v0.49, 14.12)
+
+Kullanıcı notu: gemi hâlâ güzel değil, gerçek koridor, parçalar canlı ve animasyonlu, tayfa sade ama güzel, kadim kalıntılar basit,
+atölye ve uçuş ekranında UI/UX iyi uygulamaları.
+
+- Koridor: `ShipView.DrawCrewPart` koridoru komşularına göre çizer (`Deck(design)`: koridor ve oda hücreleri). Komşu koridora kaynar,
+  dış kenarda duvar, oda komşusunda sürgülü kapı. `Doors()` artık yalnız koridorsuz geçişleri verir. Atölyede `_corrTile` düğmesi ve K.
+  Kural aynı: `Logistics.CorridorCost` 0,4 (2,5 kat hız), yol bulma koridoru yeğler.
+- Parça canlılığı: `ShipView.DrawPartLife` (canlı katman). Parça çizimlerindeki hacim yönsüz (`polish.py`), yönlü ışık normal haritasından.
+- Tayfa: `DrawAgents` sade figür. Kalıntı: `WorldDecorLore.DrawRuin` (kontrol `-- --autopilot --lore-demo=ruin`).
+- Atölye UX: `SetHint` (tuş kapaklı ipucu şeridi), `UpdateToast` (durum bildirimi), `_flyWhy`, sorun işaretleri ✓ ✕ ▲ ◈.
+- Uçuş: `MainHud` bağlam istemi (`_ctxPrompt`, `PromptActions`), gösterge ölçüleri; `gui/timers/tooltip_delay_sec` 0,3.
+- Dayanak: Game Accessibility Guidelines (temel), Xbox Accessibility Guidelines 101/102/103, Unity "Video game UX and UI basics".

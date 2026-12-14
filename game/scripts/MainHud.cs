@@ -94,6 +94,10 @@ public partial class Main
     /// <summary>Sade modda yalnız o an kullanılabilirken görünenler (kenetli, kapıda, hazır, filo var...).</summary>
     private static readonly HashSet<string> ContextActions = new() { "trade", "workshop", "jump", "overdrive", "missile_type", "rally", "outpost" };
 
+    /// <summary>Bağlam istemi (v0.49): yanaş/ticaret, atölye, kapıdan atla gibi yalnız o an yapılabilen eylem, bakılan yerde (göstergenin üstünde) tuşuyla yazar.</summary>
+    private static readonly string[] PromptActions = { "jump", "trade", "workshop" };
+    private (string Label, string Key)? _ctxPrompt;
+
     private bool ActionShown(string action, bool enabled)
     {
         if (!Sade || _actionsAll) return true;
@@ -153,7 +157,7 @@ public partial class Main
             { Label = label; Value = value; Fill = fill; Color = color; State = state; Alarm = alarm; Fill2 = fill2; NoBar = noBar; }
         }
 
-        private const float CellW = 150, SmallW = 100, Gap = 16, Pad = 14, H = 58;
+        private const float CellW = 160, SmallW = 104, Gap = 18, Pad = 16, H = 64;
 
         private static readonly System.Globalization.CultureInfo TrCulture = new("tr-TR");
         private static System.Globalization.CultureInfo Up => TranslationServer.GetLocale().StartsWith("tr") ? TrCulture : System.Globalization.CultureInfo.InvariantCulture;
@@ -183,13 +187,14 @@ public partial class Main
                 headCol = share >= 0.6f ? UiTheme.Good : share >= 0.4f ? UiTheme.Warn : UiTheme.Bad;
             }
             else if (sim.Clock.Paused) { head = string.Format(Main.Tr("GAUGE_PAUSED"), Keybinds.Label("pause")); headCol = UiTheme.Accent; }
+            else if (Main._ctxPrompt is { } pr) { head = $"[{pr.Key}]  {pr.Label}"; headCol = UiTheme.Accent; }
             if (head.Length > 0)
             {
                 var hf = UiTheme.HeadFont;
-                var hs = hf.GetStringSize(head, HorizontalAlignment.Left, -1, 14);
-                var hr = new Rect2(Mathf.Round(vp.X / 2f - hs.X / 2f - 12), y0 - 26, hs.X + 24, 22);
-                DrawStyleBox(UiTheme.Box(new Color(UiTheme.Panel, 0.85f), 11, new Color(headCol, 0.7f), 1), hr);
-                DrawString(hf, new Vector2(hr.Position.X + 12, hr.Position.Y + 16), head, HorizontalAlignment.Left, -1, 14, headCol);
+                var hs = hf.GetStringSize(head, HorizontalAlignment.Left, -1, 16);
+                var hr = new Rect2(Mathf.Round(vp.X / 2f - hs.X / 2f - 14), y0 - 32, hs.X + 28, 26);
+                DrawStyleBox(UiTheme.Box(new Color(UiTheme.Panel, 0.9f), 13, new Color(headCol, 0.7f), 1), hr);
+                DrawString(hf, new Vector2(hr.Position.X + 14, hr.Position.Y + 19), head, HorizontalAlignment.Left, -1, 16, headCol);
             }
 
             float x = x0 + Pad;
@@ -200,14 +205,14 @@ public partial class Main
                 bool pulse = c.Alarm == 2 && Math.Sin(t * 7) > 0;
                 var labCol = c.Alarm > 0 ? (c.Alarm == 2 ? UiTheme.Bad : UiTheme.Warn) : UiTheme.TextDim;
                 string lab = c.Label.ToUpper(Up) + (c.State.Length > 0 ? "  " + c.State : "");
-                DrawString(small, new Vector2(x, y0 + 19), lab, HorizontalAlignment.Left, cw, 12, labCol);
+                DrawString(small, new Vector2(x, y0 + 21), lab, HorizontalAlignment.Left, cw, 13, labCol);
                 if (!c.NoBar)
-                    DrawString(font, new Vector2(x, y0 + 19), c.Value, HorizontalAlignment.Right, cw, 15, c.Alarm == 2 ? UiTheme.Bad : UiTheme.TextStrong);
+                    DrawString(font, new Vector2(x, y0 + 21), c.Value, HorizontalAlignment.Right, cw, 16, c.Alarm == 2 ? UiTheme.Bad : UiTheme.TextStrong);
                 else
-                    DrawString(UiTheme.HeadFont, new Vector2(x, y0 + 46), c.Value, HorizontalAlignment.Left, cw, 22, c.Alarm > 0 ? labCol : UiTheme.TextStrong);
+                    DrawString(UiTheme.HeadFont, new Vector2(x, y0 + 50), c.Value, HorizontalAlignment.Left, cw, 22, c.Alarm > 0 ? labCol : UiTheme.TextStrong);
                 if (!c.NoBar)
                 {
-                    var bar = new Rect2(x, y0 + 28, cw, 12);
+                    var bar = new Rect2(x, y0 + 30, cw, 14);
                     DrawRect(bar, new Color(0, 0, 0, 0.45f));
                     float f = Mathf.Clamp(c.Fill, 0, 1);
                     var col = pulse ? c.Color.Lightened(0.35f) : c.Color;
@@ -217,7 +222,7 @@ public partial class Main
                     DrawRect(bar, new Color(1, 1, 1, 0.1f), false, 1);
                     if (c.Fill2 >= 0) // kondansatör şarjı: enerjinin altında ince çizgi
                     {
-                        var b2 = new Rect2(x, y0 + 43, cw, 4);
+                        var b2 = new Rect2(x, y0 + 47, cw, 4);
                         DrawRect(b2, new Color(0, 0, 0, 0.45f));
                         DrawRect(new Rect2(b2.Position, new Vector2(b2.Size.X * Mathf.Clamp(c.Fill2, 0, 1), 4)), UiTheme.Info);
                     }

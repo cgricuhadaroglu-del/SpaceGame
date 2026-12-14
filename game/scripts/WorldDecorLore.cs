@@ -147,26 +147,137 @@ public partial class WorldDecor
         }
     }
 
+    /// <summary>
+    /// Kadim kalıntı (v0.49 sanat): kırık taş halka (oyma rün kuşağı, bakır pası ve altın kakma), ortada basamaklı sekizgen
+    /// sunak ve göz kristali, çevrede dikili ve devrik yivli sütunlar, süzülen moloz. Okunmamışken rünler ve kristal ışır.
+    /// Her sistemin kalıntısı tohumdan farklı kırılır.
+    /// </summary>
     private void DrawRuin(Vector2 c, int sysId, bool unread, float t)
     {
-        var ink = new Color(0.08f, 0.07f, 0.08f);
+        var ink = new Color(0.07f, 0.06f, 0.07f);
+        var stone = new Color(0.5f, 0.45f, 0.39f); var stoneD = new Color(0.33f, 0.3f, 0.28f); var stoneL = new Color(0.68f, 0.62f, 0.53f);
+        var patina = new Color(0.25f, 0.55f, 0.5f); var gold = new Color(0.86f, 0.68f, 0.3f);
         var rng = new RandomNumberGenerator { Seed = (ulong)(sysId * 977 + 3) };
-        // kırık açılı gövde: üç parça
-        for (int k = 0; k < 3; k++)
+        float glow = unread ? 0.6f + 0.4f * Mathf.Sin(t * 1.6f) : 0f;
+        var rune = unread ? new Color(LoreCyan, 0.55f + 0.4f * Mathf.Sin(t * 1.6f)) : new Color(gold, 0.55f);
+        float R = 9.5f * U, W = 2.3f * U;
+
+        // toz halesi ve zemin gölgesi
+        for (int i = 4; i >= 1; i--) DrawCircle(c, R * (0.75f + 0.2f * i), new Color(0.55f, 0.5f, 0.4f, 0.022f));
+        if (unread) DrawCircle(c, R * 0.9f, new Color(LoreCyan, 0.035f + 0.02f * glow));
+
+        // süzülen moloz (arkada)
+        for (int i = 0; i < 14; i++)
         {
-            var off = new Vector2(rng.RandfRange(-6, 6), rng.RandfRange(-4, 4)) * U;
-            float rot = rng.RandfRange(-0.6f, 0.6f);
-            var pts = new[] { new Vector2(-4, -1.5f), new Vector2(3, -2.2f), new Vector2(4.5f, 0.3f), new Vector2(1, 2.4f), new Vector2(-3.5f, 1.6f) }
-                .Select(p => c + off + (p * U * (0.7f + 0.2f * k)).Rotated(rot)).ToArray();
-            DrawColoredPolygon(pts, LoreStone.Darkened(0.25f + 0.1f * k));
-            DrawPolyline(pts.Append(pts[0]).ToArray(), ink, 2.5f, true);
-            // pencere izleri
-            for (int i = 0; i < 3; i++)
-                DrawCircle(c + off + (new Vector2(-2 + i * 1.6f, 0) * U * 0.8f).Rotated(rot), 0.35f * U,
-                    unread ? new Color(LoreCyan, 0.45f + 0.3f * Mathf.Sin(t * 1.5f + i)) : new Color(0.2f, 0.2f, 0.22f));
+            float a = rng.RandfRange(0, Mathf.Tau), d = R * rng.RandfRange(0.35f, 1.55f), sz = U * rng.RandfRange(0.25f, 0.8f), ro = rng.RandfRange(0, Mathf.Tau) + t * rng.RandfRange(-0.05f, 0.05f);
+            var p = c + Vector2.FromAngle(a + t * 0.004f) * d;
+            var pts = new[] { new Vector2(-1, -0.6f), new Vector2(0.7f, -0.9f), new Vector2(1.1f, 0.4f), new Vector2(-0.3f, 1f) }.Select(q => p + (q * sz).Rotated(ro)).ToArray();
+            DrawColoredPolygon(pts, stoneD.Lerp(stone, rng.Randf()));
+            DrawPolyline(pts.Append(pts[0]).ToArray(), ink, 1.5f, true);
         }
-        if (unread) DrawArc(c, 10f * U, 0, Mathf.Tau, 48, new Color(LoreCyan, 0.18f), 2f, true);
-        WorldLabel(c + new Vector2(0, -9 * U), Tr("WORLD_RUIN"), unread ? LoreCyan : LoreStone.Lightened(0.4f), 20);
+
+        // kırık halka: 5 parça, aralarında boşluk; biri yerinden kaymış
+        float a0 = rng.RandfRange(0, Mathf.Tau);
+        int drift = rng.RandiRange(0, 4);
+        for (int k = 0; k < 5; k++)
+        {
+            float span = Mathf.Tau / 5f * rng.RandfRange(0.62f, 0.86f);
+            float sa = a0 + Mathf.Tau / 5f * k + rng.RandfRange(-0.06f, 0.06f);
+            var cc = c; float rr = R;
+            if (k == drift) { cc += Vector2.FromAngle(sa + span / 2f) * U * 2.2f + new Vector2(0, Mathf.Sin(t * 0.5f) * U * 0.25f); sa += 0.12f; }
+            DrawArc(cc, rr, sa, sa + span, 28, ink, W + 4f, true);
+            DrawArc(cc, rr, sa, sa + span, 28, stone, W, true);
+            DrawArc(cc, rr + W * 0.36f, sa, sa + span, 28, stoneL, W * 0.16f, true);            // dış pah (ışık)
+            DrawArc(cc, rr - W * 0.38f, sa, sa + span, 28, stoneD, W * 0.2f, true);             // iç pah (gölge)
+            DrawArc(cc, rr, sa + 0.02f, sa + span - 0.02f, 28, new Color(0.2f, 0.18f, 0.17f), W * 0.42f, true); // oyma kuşak yatağı
+            // rün kuşağı
+            int n = Mathf.Max(3, (int)(span * rr / (U * 1.25f)));
+            for (int i = 0; i < n; i++)
+            {
+                float a = sa + span * (i + 0.5f) / n;
+                var dir = Vector2.FromAngle(a); var tan = dir.Orthogonal();
+                var p = cc + dir * rr; float h = W * 0.3f, w = U * 0.32f;
+                int kind = rng.RandiRange(0, 5);
+                switch (kind)
+                {
+                    case 0: DrawLine(p - dir * h * 0.5f, p + dir * h * 0.5f, rune, 1.6f); DrawLine(p + dir * h * 0.5f, p + dir * h * 0.5f + tan * w, rune, 1.6f); break;
+                    case 1: DrawLine(p - tan * w, p + tan * w, rune, 1.6f); DrawLine(p - dir * h * 0.5f, p + dir * h * 0.5f, rune, 1.6f); break;
+                    case 2: DrawArc(p, w * 0.8f, a, a + Mathf.Pi, 6, rune, 1.6f); DrawCircle(p, 1.1f, rune); break;
+                    case 3: DrawPolyline(new[] { p - tan * w - dir * h * 0.4f, p + dir * h * 0.5f, p + tan * w - dir * h * 0.4f }, rune, 1.6f); break;
+                    case 4: DrawArc(p, w * 0.7f, 0, Mathf.Tau, 8, rune, 1.4f); break;
+                    default: DrawLine(p - tan * w - dir * h * 0.4f, p + tan * w + dir * h * 0.4f, rune, 1.6f); DrawCircle(p + tan * w * 0.2f - dir * h * 0.45f, 1.2f, rune); break;
+                }
+            }
+            // bakır pası lekeleri ve çatlak
+            for (int i = 0; i < 3; i++)
+            {
+                float a = sa + span * rng.Randf();
+                DrawCircle(cc + Vector2.FromAngle(a) * (rr + rng.RandfRange(-W * 0.4f, W * 0.4f)), U * rng.RandfRange(0.25f, 0.6f), new Color(patina, 0.32f));
+            }
+            float ca = sa + span * rng.RandfRange(0.25f, 0.75f);
+            var k0 = cc + Vector2.FromAngle(ca) * (rr + W * 0.5f); var k1 = cc + Vector2.FromAngle(ca + 0.05f) * rr; var k2 = cc + Vector2.FromAngle(ca - 0.02f) * (rr - W * 0.5f);
+            DrawPolyline(new[] { k0, k1, k2 }, ink, 1.4f, true);
+            // kırık uçlar
+            foreach (float ea in new[] { sa, sa + span })
+            {
+                var e = cc + Vector2.FromAngle(ea) * rr; var d2 = Vector2.FromAngle(ea);
+                DrawLine(e - d2 * W * 0.55f, e + d2 * W * 0.55f, ink, 2.2f, true);
+            }
+        }
+
+        // sütunlar: dikili (üstten daire, yivli) ve devrik (yivli gövde)
+        for (int i = 0; i < 6; i++)
+        {
+            float a = a0 + Mathf.Tau * i / 6f + rng.RandfRange(-0.15f, 0.15f);
+            var p = c + Vector2.FromAngle(a) * R * 0.62f;
+            if (rng.Randf() < 0.55f)
+            {
+                DrawCircle(p + new Vector2(U * 0.25f, U * 0.3f), U * 0.95f, new Color(0, 0, 0, 0.35f));
+                DrawCircle(p, U * 0.95f, ink); DrawCircle(p, U * 0.8f, stone); DrawCircle(p - new Vector2(U * 0.12f, U * 0.12f), U * 0.55f, stoneL);
+                DrawArc(p, U * 0.42f, 0, Mathf.Tau, 14, stoneD, 1.4f, true);
+                DrawCircle(p, U * 0.16f, unread ? new Color(LoreCyan, 0.5f + 0.4f * glow) : gold.Darkened(0.2f));
+            }
+            else
+            {
+                float ro = rng.RandfRange(0, Mathf.Pi); var d1 = Vector2.FromAngle(ro) * U * 1.9f; var n1 = Vector2.FromAngle(ro).Orthogonal();
+                DrawLine(p - d1, p + d1, ink, U * 1.25f, true);
+                DrawLine(p - d1, p + d1, stoneD, U * 1.0f, true);
+                DrawLine(p - d1 - n1 * U * 0.2f, p + d1 - n1 * U * 0.2f, stoneL, U * 0.22f, true);
+                for (int f = -1; f <= 1; f++) DrawLine(p - d1 * 0.85f + n1 * U * 0.22f * f, p + d1 * 0.85f + n1 * U * 0.22f * f, new Color(0, 0, 0, 0.3f), 1f);
+                DrawLine(p - d1 - n1 * U * 0.6f, p - d1 + n1 * U * 0.6f, ink, 2f, true);   // başlık
+            }
+        }
+
+        // sunak: üç basamaklı sekizgen, altın kakma ışınlar, ortada göz kristali
+        Vector2[] Oct(float r, float rot) => Enumerable.Range(0, 8).Select(i => c + Vector2.FromAngle(rot + Mathf.Tau * i / 8f) * r).ToArray();
+        float orot = a0 * 0.5f;
+        DrawColoredPolygon(Oct(U * 4.3f, orot).Select(q => q + new Vector2(U * 0.4f, U * 0.5f)).ToArray(), new Color(0, 0, 0, 0.35f));
+        var steps = new[] { (4.2f, stoneD), (3.3f, stone), (2.4f, stoneL.Darkened(0.08f)) };
+        foreach (var (r, col) in steps)
+        {
+            var o = Oct(U * r, orot);
+            DrawColoredPolygon(o, col);
+            DrawPolyline(o.Append(o[0]).ToArray(), ink, 2f, true);
+        }
+        for (int i = 0; i < 8; i++)
+        {
+            var d = Vector2.FromAngle(orot + Mathf.Tau * (i + 0.5f) / 8f);
+            DrawLine(c + d * U * 1.3f, c + d * U * 3.9f, new Color(gold, 0.75f), 1.6f, true);
+            DrawCircle(c + d * U * 2.85f, U * 0.14f, gold);
+        }
+        // sarmal oyma
+        var sp = new Vector2[40];
+        for (int i = 0; i < sp.Length; i++) { float q = i / 39f; sp[i] = c + Vector2.FromAngle(orot + q * Mathf.Tau * 2.2f) * U * (0.5f + q * 1.6f); }
+        DrawPolyline(sp, new Color(0.2f, 0.18f, 0.17f, 0.8f), 1.6f, true);
+        // göz kristali
+        var cry = new[] { new Vector2(0, -1.05f), new Vector2(0.62f, 0), new Vector2(0, 1.05f), new Vector2(-0.62f, 0) }.Select(q => c + q * U).ToArray();
+        if (unread) Glow.Disc(this, c, U * (2.2f + 0.5f * glow), new Color(LoreCyan, 0.35f + 0.25f * glow));
+        DrawColoredPolygon(cry.Select(q => c + (q - c) * 1.25f).ToArray(), ink);
+        DrawColoredPolygon(cry, unread ? LoreCyan.Lerp(Colors.White, 0.25f * glow) : new Color(0.24f, 0.3f, 0.33f));
+        DrawLine(cry[0], cry[2], new Color(1, 1, 1, unread ? 0.55f : 0.12f), 1.2f); DrawLine(cry[3], cry[1], new Color(0, 0, 0, 0.25f), 1f);
+
+        if (unread) DrawArc(c, R + W * 1.3f, t * 0.1f, t * 0.1f + Mathf.Tau * 0.8f, 64, new Color(LoreCyan, 0.14f), 1.5f, true);
+        WorldLabel(c + new Vector2(0, -R - W - 2.5f * U), Tr("WORLD_RUIN"), unread ? LoreCyan : LoreStone.Lightened(0.4f), 20);
     }
 
     private void DrawSilentGate(Vector2 c, bool awake, float t)

@@ -23,7 +23,7 @@ public partial class EditorOverlay : Node2D
         if (hull is null) return;
 
         // Plan kâğıdı ızgarası (karar 426, ikincil) yalnız gövde hücrelerinde
-        var gridCol = new Color(0.6f, 0.85f, 1f, 0.18f);
+        var gridCol = new Color(0.6f, 0.85f, 1f, Editor.DrawHullOn || Editor.Carry.Count > 0 ? 0.16f : 0.05f); // v0.49: ızgara yalnız kurarken belirgin
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
                 if (hull.IsMountCell(x, y))
@@ -35,7 +35,7 @@ public partial class EditorOverlay : Node2D
         // Kare kare gemi: gövdenin çevresinde kurulabilir kareler (gövde aracı ya da elde parça varken)
         if (Editor.DrawHullOn || Editor.Carry.Count > 0)
         {
-            var faint = new Color(0.95f, 0.75f, 0.4f, Editor.DrawHullOn ? 0.16f : 0.09f);
+            var faint = new Color(0.6f, 0.78f, 1f, Editor.DrawHullOn ? 0.13f : 0.07f);
             const int gx = 8, gy = 8;
             for (int y = -gy; y < hull.Height + gy; y++)
                 for (int x = -gx; x < hull.Width + gx; x++)

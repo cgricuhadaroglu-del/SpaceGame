@@ -4755,3 +4755,5 @@ EDITOR_TO_STORAGE,{0} removed parts go back to storage,Sökülen {0} parça depo
 EDITOR_FLY_BROKE,Not enough credits for this refit,Bu değişikliğe kredin yetmiyor
 EDITOR_HULL_LOCKED,This hull is not researched yet,Bu gövde henüz araştırılmadı
 EDITOR_HULL_TILE,▦ Hull tile (H) · {0:0} ¢,▦ Gövde karesi (H) · {0:0} ¢
+EDITOR_CORRIDOR_TILE,▤ Corridor (K) · {0:0} ¢,▤ Koridor (K) · {0:0} ¢
+EDITOR_CORRIDOR_TIP,"Corridor tile: hold and drag to lay a walkway. Corridor tiles join into one floor, crew walk 2.5x faster on it, and a door appears wherever it touches a room.","Koridor karesi: basılı sürükleyerek yürüme yolu döşe. Kareler tek zemin olarak birleşir, tayfa üstünde 2,5 kat hızlı yürür, bir odaya değdiği yerde kapı açılır."

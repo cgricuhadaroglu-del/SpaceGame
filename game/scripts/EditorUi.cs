@@ -148,18 +148,32 @@ public partial class EditorScreen
         _flyBtn.CustomMinimumSize = new Vector2(0, 40);
         rcol.AddChild(_flyBtn);
 
-        // Alt: ipucu
-        _hint = new Label
+        _flyWhy = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Visible = false };
+        _flyWhy.AddThemeFontSizeOverride("font_size", 14);
+        _flyWhy.AddThemeColorOverride("font_color", UiTheme.Warn);
+        rcol.AddChild(_flyWhy);
+
+        // Alt orta: bağlama göre ipucu şeridi. Tuşlar tuş kapağı gibi görünür (kısayol her zaman göz önünde).
+        var hintBox = new PanelContainer
         {
-            AnchorTop = 1, AnchorBottom = 1, AnchorLeft = 0.5f, AnchorRight = 0.5f,
-            OffsetTop = -84, OffsetBottom = -16, OffsetLeft = -520, OffsetRight = 520,
-            HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            VerticalAlignment = VerticalAlignment.Bottom, MouseFilter = Control.MouseFilterEnum.Ignore,
+            AnchorTop = 1, AnchorBottom = 1, AnchorLeft = 0, AnchorRight = 1, GrowVertical = Control.GrowDirection.Begin,
+            OffsetTop = -16, OffsetBottom = -16, OffsetLeft = 348, OffsetRight = -rw - 32, MouseFilter = Control.MouseFilterEnum.Ignore,
         };
-        _hint.AddThemeColorOverride("font_outline_color", Colors.Black);
-        _hint.AddThemeConstantOverride("outline_size", 6);
-        _hint.AddThemeFontSizeOverride("font_size", 17);
-        ui.AddChild(_hint);
+        hintBox.AddThemeStyleboxOverride("panel", UiTheme.HudBox(12));
+        _hint = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = Control.MouseFilterEnum.Ignore, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _hint.AddThemeFontSizeOverride("normal_font_size", 15);
+        _hint.AddThemeFontSizeOverride("bold_font_size", 15);
+        hintBox.AddChild(_hint);
+        ui.AddChild(hintBox);
+
+        // Geri bildirim: her eylemin sonucu çalışma alanının üstünde kısa süre görünen bir bildirimde (yan panelin dibinde kaybolmasın)
+        _toast = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetTop = 104, GrowHorizontal = Control.GrowDirection.Both, MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false };
+        _toast.AddThemeStyleboxOverride("panel", UiTheme.Box(new Color(UiTheme.Panel, 0.96f), 14, new Color(UiTheme.Accent, 0.8f), 1, 16, 7));
+        var toastLabel = new Label { Name = "T" };
+        toastLabel.AddThemeFontSizeOverride("font_size", 16);
+        toastLabel.AddThemeColorOverride("font_color", UiTheme.TextStrong);
+        _toast.AddChild(toastLabel);
+        ui.AddChild(_toast);
 
         BuildGuide(ui);
     }
@@ -203,18 +217,18 @@ public partial class EditorScreen
         _undoBtn = Tool("↶ " + Tr("EDITOR_UNDO"), Undo, Tr("EDITOR_UNDO_TIP"));
         _redoBtn = Tool("↷ " + Tr("EDITOR_REDO"), Redo, Tr("EDITOR_REDO_TIP"));
         row.AddChild(new VSeparator());
-        Tool("⟳ " + Tr("EDITOR_ROTATE"), () => Rotate(1), Tr("EDITOR_ROTATE_TIP"));
-        Tool("⇅ " + Tr("EDITOR_FLIP"), Flip, Tr("EDITOR_FLIP_TIP"));
+        Tool("⟳ " + Tr("EDITOR_ROTATE") + "  R", () => Rotate(1), Tr("EDITOR_ROTATE_TIP"));
+        Tool("⇅ " + Tr("EDITOR_FLIP") + "  F", Flip, Tr("EDITOR_FLIP_TIP"));
         Tool(Tr("EDITOR_COPY"), CopySelection, Tr("EDITOR_COPY_TIP"));
         _clipBtn = Tool(Tr("EDITOR_PASTE"), Paste, Tr("EDITOR_PASTE_TIP"));
         Tool(Tr("EDITOR_DUPLICATE"), Duplicate, Tr("EDITOR_DUPLICATE_TIP"));
-        Tool(Tr("EDITOR_DELETE"), DeleteSelection, Tr("EDITOR_DELETE_TIP"));
+        Tool(Tr("EDITOR_DELETE") + "  Del", DeleteSelection, Tr("EDITOR_DELETE_TIP"));
         row.AddChild(new VSeparator());
         _mirrorPick = new OptionButton { TooltipText = Tr("EDITOR_MIRROR_TIP"), FocusMode = Control.FocusModeEnum.None };
         for (int m = 0; m < 4; m++) _mirrorPick.AddItem(Tr("EDITOR_MIRROR_" + m));
         _mirrorPick.ItemSelected += i => SetMirror((int)i);
         row.AddChild(_mirrorPick);
-        _gridBtn = Toggle(Tr("EDITOR_GRID"), Tr("EDITOR_GRID_TIP"), _grid, on => _grid = on);
+        _gridBtn = Toggle(Tr("EDITOR_GRID") + "  G", Tr("EDITOR_GRID_TIP"), _grid, on => _grid = on);
         row.AddChild(new VSeparator());
         // serbest gövde çizimi (Cosmoteer C13): sol tık/sürükle ekle, sağ tık sil
         _drawBtn = Toggle(Tr("EDITOR_DRAW_HULL"), Tr("EDITOR_DRAW_HULL_TIP"), false, on => { _drawHull = on; if (on) CancelGhost(); _paint = -1; _hullTile.SetPressedNoSignal(on); UpdatePanel(); });
@@ -228,7 +242,7 @@ public partial class EditorScreen
         _crewBtn = Toggle(Tr("EDITOR_CREW_LAYER"), Tr("EDITOR_CREW_LAYER_TIP"), _crewLayer, on => _crewLayer = on);
         _arcsBtn = Toggle(Tr("EDITOR_ARCS"), Tr("EDITOR_ARCS_TIP"), _arcs, on => _arcs = on);
         _linksBtn = Toggle(Tr("EDITOR_LINKS"), Tr("EDITOR_LINKS_TIP"), _links, on => _links = on);
-        Tool("? " + Tr("EDITOR_GUIDE"), () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP"));
+        Tool("? " + Tr("EDITOR_GUIDE") + "  F1", () => ShowGuide(!(_guide?.Visible ?? false)), Tr("EDITOR_GUIDE_TIP"));
     }
 
     /// <summary>İç düzeni tamamla: boş hücrelere yaşam odası, koridor ve kapı (InteriorFit; var olan parçaya dokunmaz).</summary>
@@ -261,6 +275,11 @@ public partial class EditorScreen
         _hullTile.Pressed += () => _drawBtn.ButtonPressed = _hullTile.ButtonPressed;
         EditorSkin.StyleChip(_hullTile, UiTheme.Accent);
         lbox.AddChild(_hullTile);
+        // gerçek koridor: gövde karesi gibi boyanan zemin karesi (K)
+        _corrTile = new Button { FocusMode = Control.FocusModeEnum.None, TooltipText = Tr("EDITOR_CORRIDOR_TIP"), CustomMinimumSize = new Vector2(0, 40), ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
+        EditorSkin.StyleChip(_corrTile, UiTheme.Info);
+        _corrTile.Pressed += PickCorridor;
+        lbox.AddChild(_corrTile);
 
         var cats = new HFlowContainer();
         cats.AddThemeConstantOverride("h_separation", 4);
@@ -272,7 +291,7 @@ public partial class EditorScreen
             int ci = i;
             var b = new Button { Text = names[i], ToggleMode = true, ButtonPressed = i == 0, FocusMode = Control.FocusModeEnum.None,
                 TooltipText = i <= 9 ? string.Format(Tr("EDITOR_CAT_KEY"), i) : "" };
-            b.AddThemeFontSizeOverride("font_size", 13);
+            b.AddThemeFontSizeOverride("font_size", 14);
             EditorSkin.StyleChip(b, i == 0 ? null : EditorSkin.Cat((PartCategory)(i - 1)));
             b.Pressed += () => SelectCategory(ci);
             cats.AddChild(b);
@@ -307,6 +326,51 @@ public partial class EditorScreen
         _tileGrid.AddThemeConstantOverride("v_separation", 6);
         scroll.AddChild(_tileGrid);
         FillPartList();
+    }
+
+    private void PickCorridor()
+    {
+        if (Def("corridor") is not { } cd) return;
+        if (_drawBtn.ButtonPressed) _drawBtn.ButtonPressed = false;
+        PickPart(cd);
+    }
+
+    /// <summary>İpucu şeridi: "Tuş: iş | Tuş: iş" metnindeki tuşları tuş kapağı gibi boyar.</summary>
+    private void SetHint(string raw)
+    {
+        if (raw == _hintRaw) return;
+        _hintRaw = raw;
+        string cap = EditorSkin.Hex(UiTheme.Surface3), key = EditorSkin.Hex(UiTheme.TextStrong), dim = EditorSkin.Dim;
+        var sb = new System.Text.StringBuilder("[center]");
+        var lines = raw.Split('\n');
+        for (int li = 0; li < lines.Length; li++)
+        {
+            if (li > 0) sb.Append('\n');
+            var parts = lines[li].Split('|');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string part = parts[i].Trim();
+                int c = part.IndexOf(": ", System.StringComparison.Ordinal);
+                if (i > 0) sb.Append($"[color={dim}]   ·   [/color]");
+                if (parts.Length > 1 && c > 0 && c <= 22) sb.Append($"[bgcolor={cap}][color={key}][b] {part[..c]} [/b][/color][/bgcolor] {part[(c + 2)..]}");
+                else sb.Append(part);
+            }
+        }
+        _hint.Text = sb.Append("[/center]").ToString();
+    }
+
+    /// <summary>Durum metni değişince bildirimi 3 saniye gösterir.</summary>
+    private void UpdateToast(double delta)
+    {
+        if (_status.Text != _toastText)
+        {
+            _toastText = _status.Text;
+            if (_toastText.Length > 0) { _toast.GetNode<Label>("T").Text = _toastText; _toast.Visible = true; _toast.Modulate = Colors.White; _toastTime = 3.2; _toast.ResetSize(); }
+        }
+        if (_toastTime <= 0) return;
+        _toastTime -= delta;
+        _toast.Modulate = new Color(1, 1, 1, (float)Mathf.Clamp(_toastTime / 0.5, 0, 1));
+        if (_toastTime <= 0) _toast.Visible = false;
     }
 
     private void SelectCategory(int i)
@@ -347,7 +411,7 @@ public partial class EditorScreen
                 CustomMinimumSize = new Vector2(136, 104), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
                 FocusMode = Control.FocusModeEnum.None, TooltipText = PartTooltip(p),
             };
-            b.AddThemeFontSizeOverride("font_size", 13);
+            b.AddThemeFontSizeOverride("font_size", 14);
             b.AddThemeConstantOverride("icon_max_width", 80);
             EditorSkin.StyleTile(b, EditorSkin.Cat(p.Category));
             b.Pressed += () => PickPart(def);
@@ -379,6 +443,7 @@ public partial class EditorScreen
         }
         if (_clipBtn is not null) _clipBtn.Disabled = _clip.Count == 0;
         if (_hull is not null) _hullTile.Text = string.Format(Tr("EDITOR_HULL_TILE"), CustomHull.CellPrice(Template), _hull.Cells);
+        if (Def("corridor") is { } cd) _corrTile.Text = string.Format(Tr("EDITOR_CORRIDOR_TILE"), PriceOf(cd));
     }
 
     private void DeselectPalette()
@@ -486,13 +551,13 @@ public partial class EditorScreen
         else _careerLabel.Text = $"[color={EditorSkin.Dim}]{Tr("HUD_SANDBOX")}[/color]";
 
         if (_build.IsValid)
-            _issues.Text = $"[color={EditorSkin.Good}]● {Tr("BUILD_VALID")}[/color]";
+            _issues.Text = $"[color={EditorSkin.Good}]✓ {Tr("BUILD_VALID")}[/color]";
         else
         {
             // her sorun + nasıl düzeltilir (görev 158); aynı tür sorunun ipucu bir kez
             var seen = new HashSet<BuildIssueCode>();
             _issues.Text = string.Join("\n", _build.Issues.Select(i =>
-                $"[color={EditorSkin.Bad}]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + PartNames.Name(_parts[i.PartIndex].Part) : "")}[/color]" +
+                $"[color={EditorSkin.Bad}]✕ {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + PartNames.Name(_parts[i.PartIndex].Part) : "")}[/color]" +
                 (seen.Add(i.Code) ? $"\n   [color={EditorSkin.Dim}][i]→ {Tr(DesignTools.FixKey(i))}[/i][/color]" : "")));
         }
         var shortages = _career ? CurrentQuote().Missing : new Dictionary<string, int>();
@@ -501,11 +566,13 @@ public partial class EditorScreen
             bool blocked = _career && (!_build.IsValid || shortages.Count > 0 || cantPay);
             _flyBtn.TooltipText = blocked ? Tr(cantPay ? "EDITOR_FLY_BROKE" : "EDITOR_FLY_BLOCKED") : Tr("EDITOR_FLY_TIP");
             _flyBtn.Modulate = blocked ? new Color(1, 1, 1, 0.6f) : Colors.White;
+            _flyWhy.Visible = blocked; // kapalı düğmenin nedeni ipucunda saklı kalmasın
+            if (blocked) _flyWhy.Text = "▲ " + _flyBtn.TooltipText;
         }
         _issues.Text += AnalysisText(d);
         if (ShapeInfo() is { Length: > 0 } si) _issues.Text += $"\n[color={EditorSkin.Info}]◈ {si.Replace("\n", "\n   ")}[/color]";
         foreach (var (id, n) in shortages)
-            _issues.Text += $"\n[color={EditorSkin.Bad}]● {Tr("EDITOR_MISSING")}: {PartNames.Name(id)} ×{n}[/color]";
+            _issues.Text += $"\n[color={EditorSkin.Bad}]✕ {Tr("EDITOR_MISSING")}: {PartNames.Name(id)} ×{n}[/color]";
 
         RefreshPartCounts();
     }

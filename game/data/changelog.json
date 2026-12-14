@@ -3,6 +3,27 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.49", "date": "2026-12-14",
+      "tr": [
+        "Gerçek koridor: koridor kareleri tek zemin olarak birleşir, dış kenarında duvar, odaya değdiği yerde sürgülü kapı olur. Atölyede Koridor düğmesi (K) ile basılı sürükleyerek döşenir. Tayfa koridorda 2,5 kat hızlı yürür.",
+        "Gemi daha temiz görünür: sarı eşik çizgileri ve kalın oda çerçeveleri gitti, yaşam odaları ranzalı kamara oldu, kare gövdenin neon kenarı sakinleşti, ızgara yalnız kurarken belirir.",
+        "Parçalar canlı: reaktör nabız gibi atar, kalkan halkası döner, tarayıcı süpürür, hazır silahın namlusu ışır, hangar yol ışıkları akar, her parçada durum lambası yanıp söner (hasarlıysa kehribar ya da kırmızı).",
+        "Tayfa sade ve temiz çizilir: rol renginde tulum, sırt çantası, baş; yürürken adım atar.",
+        "Kadim kalıntılar yeniden çizildi: rün oymalı kırık taş halka, basamaklı sunak ve göz kristali, dikili ve devrik sütunlar. Okunmamış kalıntının rünleri ışır.",
+        "Atölye: tuşlar ipucu şeridinde tuş kapağı olarak görünür, her eylemin sonucu çalışma alanının üstünde kısa bir bildirimle çıkar, kapalı Uygula düğmesinin nedeni altında yazar, sorunlar yalnız renkle değil işaretle de ayrışır.",
+        "Uçuş ekranı: gösterge şeridi büyüdü ve o an yapılabilen eylem (kapıdan atla, ticaret, atölye) göstergenin üstünde tuşuyla belirir. İpuçları daha çabuk açılır."
+      ],
+      "en": [
+        "Real corridors: corridor tiles merge into one floor, with walls on the outside and a sliding door wherever they touch a room. Lay them in the workshop with the Corridor button (K) by holding and dragging. Crew walk 2.5x faster on corridors.",
+        "Ships look cleaner: yellow threshold lines and thick room frames are gone, crew quarters are cabins with bunks, the neon edge of tile hulls is calmer, and the grid only shows while building.",
+        "Parts are alive: reactors pulse, shield rings turn, scanners sweep, ready guns glow at the muzzle, hangar guide lights run, and every part has a status lamp (amber or red when damaged).",
+        "Crew are drawn simple and clean: role-coloured suit, backpack, head; they step while walking.",
+        "Ancient ruins are redrawn: a broken stone ring carved with runes, a stepped altar with an eye crystal, standing and fallen pillars. Unread ruins glow.",
+        "Workshop: keys show as key caps in the hint bar, each action reports its result in a short notice above the work area, a disabled Apply button says why, and issues differ by mark as well as colour.",
+        "Flight screen: the gauge strip is larger and the action available right now (jump, trade, workshop) appears above it with its key. Tooltips open sooner."
+      ]
+    },
+    {
       "version": "0.48", "date": "2026-12-14",
       "tr": [
         "Parça çizimleri yenilendi: iki kat çözünürlük, kalın kontur, sol üstten ışık ve alt gölgeyle hacim. Yakınlaşınca bulanmaz.",

@@ -42,6 +42,7 @@ public partial class EditorScreen
     public override void _Process(double delta)
     {
         if (_demo) DemoStep(delta);
+        UpdateToast(delta);
 
         float z = Mathf.Lerp(_camera.Zoom.X, Zooms[_zoomIndex], 1f - Mathf.Exp(-10f * (float)delta));
         _camera.Zoom = new Vector2(z, z);
@@ -49,11 +50,11 @@ public partial class EditorScreen
 
         PollMouse();
         if (Holding) UpdateCarry();
-        else if (_drawHull) _hint.Text = Tr("EDITOR_HINT_DRAW");
+        else if (_drawHull) SetHint(Tr("EDITOR_HINT_DRAW"));
         else
         {
             _hover = _boxStart is null ? PartAt(MouseCell) : -1;
-            _hint.Text = _hover >= 0 && Def(_parts[_hover].Part) is { } hd ? HoverLine(hd) + "\n" + Tr("EDITOR_HINT_PART") : Tr("EDITOR_HINT");
+            SetHint(_hover >= 0 && Def(_parts[_hover].Part) is { } hd ? HoverLine(hd) + "\n" + Tr("EDITOR_HINT_PART") : Tr("EDITOR_HINT"));
         }
         _overlay.QueueRedraw();
     }
@@ -105,9 +106,9 @@ public partial class EditorScreen
             }
         }
         int bad = _carry.Count(c => c.Issue is not null);
-        if (bad > 0 && _carry.Count == 1) _hint.Text = Tr(new BuildIssue(_carry[0].Issue!.Value).TextKey);
-        else if (bad > 0) _hint.Text = string.Format(Tr("EDITOR_HINT_GROUP_BAD"), bad, _carry.Count);
-        else _hint.Text = Tr(_carry.Count == 1 ? "EDITOR_HINT_PLACE" : "EDITOR_HINT_GROUP");
+        if (bad > 0 && _carry.Count == 1) SetHint(Tr(new BuildIssue(_carry[0].Issue!.Value).TextKey));
+        else if (bad > 0) SetHint(string.Format(Tr("EDITOR_HINT_GROUP_BAD"), bad, _carry.Count));
+        else SetHint(Tr(_carry.Count == 1 ? "EDITOR_HINT_PLACE" : "EDITOR_HINT_GROUP"));
     }
 
     /// <summary>
@@ -241,6 +242,7 @@ public partial class EditorScreen
             {
                 case Key.Key0: SelectCategory(0); break;
                 case Key.H: _drawBtn.ButtonPressed = !_drawBtn.ButtonPressed; break;
+                case Key.K: PickCorridor(); break;
                 case Key.M: SetMirror((_mirrorMode + 1) % 4); break;
                 case Key.G: _gridBtn.ButtonPressed = !_gridBtn.ButtonPressed; break;
                 case Key.F1: ShowGuide(!(_guide?.Visible ?? false)); break;

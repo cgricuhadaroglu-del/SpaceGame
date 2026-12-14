@@ -116,6 +116,7 @@ public partial class Main
         _actionBar.Visible = visible;
         if (!visible) return;
         if (!_actionsGrouped) GroupActions();
+        _ctxPrompt = null;
         foreach (var (b, action, why) in _actions)
         {
             string label = Tr((string)b.GetMeta("key"));
@@ -126,6 +127,7 @@ public partial class Main
             string? reason = why();
             b.Disabled = reason is not null;
             b.Visible = ActionShown(action, reason is null);
+            if (reason is null && PromptActions.Contains(action)) _ctxPrompt = (label, Keybinds.Label(action)); // v0.49: o an yapılabilecek eylem gösterge üstünde de yazar
             inner.Modulate = new Color(1, 1, 1, b.Disabled ? 0.4f : 1f);
             string tip = Tr("TIP_" + action.ToUpperInvariant());
             if (action.StartsWith("ability_")) // filo emri ipucu: etkisi, süresi ve bekleme (görev 406)

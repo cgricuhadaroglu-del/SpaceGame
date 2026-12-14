@@ -64,7 +64,13 @@ public partial class EditorScreen : Node2D
     private ProgressBar _massBar = null!, _powerBar = null!, _heatBar = null!;
     private Label _massText = null!, _powerText = null!, _heatText = null!;
     private RichTextLabel _issues = null!;
-    private Label _hint = null!;
+    private RichTextLabel _hint = null!;
+    private string _hintRaw = "";
+    private PanelContainer _toast = null!;
+    private string _toastText = "";
+    private double _toastTime;
+    private Label _flyWhy = null!;
+    private Button _corrTile = null!;
     private Label _status = null!;
     private readonly List<PartDef> _listedParts = new();
 
@@ -589,7 +595,8 @@ public partial class EditorScreen : Node2D
         foreach (var f in Uzay.Sim.World.DesignAnalysis.Analyze(d))
         {
             string col = f.Severity == 2 ? EditorSkin.Bad : f.Severity == 1 ? EditorSkin.Warn : EditorSkin.Info;
-            sb.Append($"\n[color={col}]● {string.Format(Tr(f.Key), f.Value)}[/color]");
+            string mark = f.Severity == 2 ? "✕" : f.Severity == 1 ? "▲" : "◈";
+            sb.Append($"\n[color={col}]{mark} {string.Format(Tr(f.Key), f.Value)}[/color]");
         }
         float tto = Uzay.Sim.World.Heat.TimeToOverheat(d), tov = Uzay.Sim.World.Heat.TimeToOverheat(d, true);
         sb.Append($"\n[color={EditorSkin.Dim}]{string.Format(Tr("ANALYSIS_HEAT_LINE"), Uzay.Sim.World.Heat.Generation(d), Uzay.Sim.World.Heat.Cool(d),

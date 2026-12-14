@@ -234,8 +234,7 @@ public partial class ShipView : Node2D
                     // sanat turu 6: temas gölgesi. Parça güverteye yapışık etiket gibi durmasın; sağ alta düşen yumuşak gölge + dipte koyu oturma çizgisi
                     var sr = PartRect(design, p);
                     // 14.12: gölge yönsüz (ortam kapanması). Önbellekli çizim geminin dönüşünden bağımsız; yönlü gölgeyi ışık verir.
-                    DrawRect(sr.Grow(2.2f), new Color(0f, 0f, 0f, 0.12f));
-                    DrawRect(sr.Grow(1f), new Color(0f, 0f, 0f, 0.18f));
+                    _ = sr; // v0.48: temas gölgesi artık parça çiziminin içinde (polish.py), kare gölge çift koyuluk yapıyordu
                 }
                 DrawPartTexture(design, p, tex, null, hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : Colors.White);
             }
@@ -289,11 +288,100 @@ public partial class ShipView : Node2D
             _t.DrawCircle(c - dir * 2f * kick + new Vector2(-dr * 0.3f, -dr * 0.3f), dr * 0.35f, new Color(1f, 0.6f, 0.5f, 0.6f));
         }
 
+        if (!_lod) DrawPartLife(design);
         if (!_lod && _roof < 0.75f) DrawCrew(design);
         if (!_lod) DrawDoorParts(design);
         if (!_lod) DrawStarved(design);
         if (ShowDebug) DrawDebug();
         _t = this;
+    }
+
+    /// <summary>
+    /// Parça canlılığı (v0.49): reaktör nabzı, kalkan halkası, tarayıcı süpürmesi, radyatör kızarması, hangar yol ışıkları,
+    /// hazır silahta namlu ışığı ve her parçada durum lambası. Canlı katmanda her kare çizilir; hasarlı parçada ışık titrer.
+    /// </summary>
+    private void DrawPartLife(ShipDesign design)
+    {
+        float t = Time.GetTicksMsec() / 1000f;
+        float heat = Ship.Heat;
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (!Ship.IsPartAlive(i) || Uzay.Sim.World.Logistics.IsCorridor(p.Def) || Uzay.Sim.World.Logistics.IsQuarters(p.Def)) continue;
+            var r = PartRect(design, p);
+            var c = r.GetCenter();
+            float m = Mathf.Min(r.Size.X, r.Size.Y);
+            float hp = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
+            float flick = hp < 0.5f ? 0.55f + 0.45f * Mathf.Sin(t * 23f + i * 1.7f) * Mathf.Sin(t * 7.3f + i) : 1f; // hasarlıysa titrer
+            float ph = t + i * 0.73f;
+            var fwd = Vector2.FromAngle(Mathf.DegToRad(p.Rot));
+            switch (p.Def.Category)
+            {
+                case PartCategory.Reactor:
+                {
+                    float k = 0.5f + 0.5f * Mathf.Sin(ph * 2.6f);
+                    Glow.Disc(_t, c, m * (0.34f + 0.1f * k), new Color(0.75f, 1f, 0.45f, (0.3f + 0.3f * k) * flick));
+                    _t.DrawArc(c, m * 0.2f, ph * 1.4f, ph * 1.4f + 2.2f, 10, new Color(0.95f, 1f, 0.75f, 0.55f * flick), 1.4f, true);
+                    _t.DrawArc(c, m * 0.2f, ph * 1.4f + Mathf.Pi, ph * 1.4f + Mathf.Pi + 2.2f, 10, new Color(0.95f, 1f, 0.75f, 0.55f * flick), 1.4f, true);
+                    break;
+                }
+                case PartCategory.Shield:
+                {
+                    float k = 0.5f + 0.5f * Mathf.Sin(ph * 1.8f);
+                    Glow.Disc(_t, c, m * (0.3f + 0.06f * k), new Color(0.5f, 0.9f, 1f, (0.22f + 0.2f * k) * flick));
+                    _t.DrawArc(c, m * 0.33f, -ph * 0.9f, -ph * 0.9f + 1.6f, 10, new Color(0.7f, 0.97f, 1f, 0.6f * flick), 1.3f, true);
+                    break;
+                }
+                case PartCategory.Scanner:
+                {
+                    float a = ph * 1.5f;
+                    var d = Vector2.FromAngle(a);
+                    _t.DrawPolygon(new[] { c, c + d.Rotated(-0.3f) * m * 0.42f, c + d * m * 0.44f },
+                        new[] { new Color(0.5f, 1f, 0.85f, 0.5f * flick), new Color(0.5f, 1f, 0.85f, 0f), new Color(0.5f, 1f, 0.85f, 0.35f * flick) });
+                    _t.DrawLine(c, c + d * m * 0.44f, new Color(0.7f, 1f, 0.9f, 0.75f * flick), 1.2f, true);
+                    break;
+                }
+                case PartCategory.Weapon:
+                case PartCategory.MiningLaser:
+                {
+                    // hazır ışığı: bekleme bitince namlu ağzında yumuşak ışık, dolarken soluk
+                    float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
+                    float ready = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
+                    var tip = c + fwd * (p.Def.Width * U * 0.5f - 3f);
+                    var wc = p.Def.Category == PartCategory.MiningLaser ? new Color(0.85f, 0.6f, 1f) : p.Def.DamageType == Uzay.Sim.Data.DamageType.Energy ? new Color(1f, 0.5f, 0.45f) : new Color(1f, 0.8f, 0.4f);
+                    Glow.Disc(_t, tip, U * (0.16f + 0.1f * ready), new Color(wc, (0.15f + 0.4f * ready * (0.8f + 0.2f * Mathf.Sin(ph * 5f))) * flick));
+                    break;
+                }
+                case PartCategory.Hangar:
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float q = (ph * 0.8f + k / 3f) % 1f;
+                        var lp = c + fwd * (q - 0.5f) * r.Size.X * 0.7f;
+                        _t.DrawCircle(lp + fwd.Orthogonal() * m * 0.3f, 1.3f, new Color(1f, 0.85f, 0.35f, (1f - q) * flick));
+                        _t.DrawCircle(lp - fwd.Orthogonal() * m * 0.3f, 1.3f, new Color(1f, 0.85f, 0.35f, (1f - q) * flick));
+                    }
+                    break;
+                case PartCategory.Bridge:
+                {
+                    float k = 0.5f + 0.5f * Mathf.Sin(ph * 1.2f);
+                    Glow.Disc(_t, c + fwd * r.Size.X * 0.18f, m * 0.3f, new Color(0.6f, 0.85f, 1f, (0.12f + 0.12f * k) * flick));
+                    break;
+                }
+                default:
+                    if (Uzay.Sim.World.Layout.IsRadiator(p.Def) && heat > 0.05f)
+                        Glow.Disc(_t, c, m * 0.45f, new Color(1f, 0.45f, 0.2f, Mathf.Clamp(heat, 0f, 1f) * (0.35f + 0.1f * Mathf.Sin(ph * 4f))));
+                    break;
+            }
+            // durum lambası: sağlam yeşil yavaş, hasarlı kehribar hızlı, ağır hasarlı kırmızı
+            if (p.Def.Category is not (PartCategory.Armor or PartCategory.Engine) && m >= U * 0.9f)
+            {
+                var lamp = hp > 0.66f ? new Color(0.45f, 1f, 0.6f) : hp > 0.33f ? new Color(1f, 0.78f, 0.3f) : new Color(1f, 0.35f, 0.3f);
+                float blink = hp > 0.66f ? 0.55f + 0.45f * Mathf.Sin(ph * 1.6f) : 0.5f + 0.5f * Mathf.Sign(Mathf.Sin(ph * (hp > 0.33f ? 5f : 9f)));
+                var lp = r.Position + new Vector2(U * 0.2f, U * 0.2f);
+                _t.DrawCircle(lp, 1.5f, new Color(0, 0, 0, 0.6f));
+                _t.DrawCircle(lp, 1f, new Color(lamp, 0.35f + 0.65f * blink));
+            }
+        }
     }
 
     /// <summary>İşaret katmanı (gemiyle dönmez): oyuncu/filo halkası, düşman köşeleri, ad etiketi.</summary>
@@ -458,7 +546,7 @@ public partial class ShipView : Node2D
                     if (!edge) continue;
                     target.DrawLine(a, b, dark, 3.4f, true);
                     var inward = (r.GetCenter() - mid).Normalized() * 2.8f;
-                    target.DrawLine(a + inward, b + inward, trim, 2.2f, true);
+                    target.DrawLine(a + inward, b + inward, trim.Lerp(fill, 0.35f).Darkened(0.12f), 1.6f, true);
                     target.DrawLine(a + inward * 1.9f, b + inward * 1.9f, new Color(0f, 0f, 0f, 0.3f), 1f, true);
                 }
             }
@@ -471,36 +559,16 @@ public partial class ShipView : Node2D
     {
         var list = new System.Collections.Generic.List<(Vector2, Vector2)>();
         const float e = 0.02f;
-        for (int i = 0; i < dd.Parts.Count; i++)
-        {
-            var a = dd.Parts[i];
-            if (Exterior(a) || Uzay.Sim.World.Logistics.IsCorridor(a.Def)) continue;
-            var ra = a.Rect;
-            for (int j = 0; j < dd.Parts.Count; j++)
-            {
-                var b = dd.Parts[j];
-                if (i == j || !Uzay.Sim.World.Logistics.IsCorridor(b.Def)) continue;
-                var rb = b.Rect;
-                float oy0 = System.MathF.Max(ra.Y, rb.Y), oy1 = System.MathF.Min(ra.Y + ra.H, rb.Y + rb.H);
-                float ox0 = System.MathF.Max(ra.X, rb.X), ox1 = System.MathF.Min(ra.X + ra.W, rb.X + rb.W);
-                float half = 0.3f;
-                if (oy1 - oy0 > 0.5f)
-                {
-                    float my = (oy0 + oy1) / 2;
-                    float? x = System.MathF.Abs(ra.X + ra.W - rb.X) < e ? ra.X + ra.W : System.MathF.Abs(rb.X + rb.W - ra.X) < e ? ra.X : null;
-                    if (x is { } xx) list.Add((CellRect(dd, xx, my - half, 0, 0).Position, CellRect(dd, xx, my + half, 0, 0).Position));
-                }
-                if (ox1 - ox0 > 0.5f)
-                {
-                    float mx = (ox0 + ox1) / 2;
-                    float? y = System.MathF.Abs(ra.Y + ra.H - rb.Y) < e ? ra.Y + ra.H : System.MathF.Abs(rb.Y + rb.H - ra.Y) < e ? ra.Y : null;
-                    if (y is { } yy) list.Add((CellRect(dd, mx - half, yy, 0, 0).Position, CellRect(dd, mx + half, yy, 0, 0).Position));
-                }
-            }
-        }
+        // v0.49: koridora açılan kapıları koridor kendi çizer (DrawCrewPart); burada yalnız koridorsuz geçişler kalır
         // tayfa yollarının parça sınırını geçtiği yerler (iç düzen, koridorsuz tasarımlarda da kapı)
+        var dk = Deck(dd);
         foreach (var (a, b) in Uzay.Sim.World.Interior.For(dd).Doors)
-            list.Add((CellRect(dd, a.X, a.Y, 0, 0).Position, CellRect(dd, b.X, b.Y, 0, 0).Position));
+        {
+            var mid = (a + b) / 2f;
+            bool nearCorr = false;
+            for (int oy = -1; oy <= 0 && !nearCorr; oy++) for (int ox = -1; ox <= 0; ox++) if (dk.Corridor.Contains((Mathf.FloorToInt(mid.X + 0.5f) + ox, Mathf.FloorToInt(mid.Y + 0.5f) + oy))) { nearCorr = true; break; }
+            if (!nearCorr) list.Add((CellRect(dd, a.X, a.Y, 0, 0).Position, CellRect(dd, b.X, b.Y, 0, 0).Position));
+        }
         return list;
     });
 
@@ -561,16 +629,13 @@ public partial class ShipView : Node2D
             var p = design.Parts[i];
             if (Exterior(p) || Uzay.Sim.World.Logistics.IsCorridor(p.Def)) continue;
             var r = PartRect(design, p);
-            DrawRect(r.Grow(-1.2f), wall, false, 2.6f);
-            DrawRect(r.Grow(-3.2f), new Color(1f, 1f, 1f, 0.1f * a), false, 1f);
+            DrawRect(r.Grow(-0.8f), new Color(wall, 0.7f * a), false, 1.6f);
         }
         foreach (var (da, db) in Doors(design))
         {
             var n = (db - da).Normalized();
-            DrawLine(da, db, new Color(0.5f, 0.46f, 0.36f, a), 6.5f);          // eşik: duvarı keser
-            DrawLine(da + n * 1.5f, db - n * 1.5f, new Color(0.98f, 0.76f, 0.3f, a), 2.2f); // kehribar kapı çizgisi
-            var t2 = new Vector2(-n.Y, n.X) * 4f;
-            DrawLine(da - t2, da + t2, wall, 2.4f); DrawLine(db - t2, db + t2, wall, 2.4f); // kasalar
+            DrawLine(da, db, new Color(0.07f, 0.075f, 0.09f, a), 4.2f);          // eşik: duvarı keser
+            DrawLine(da + n * 1f, db - n * 1f, new Color(0.56f, 0.63f, 0.7f, a), 2.4f); // sürgülü kapı kanadı (koridor kapısıyla aynı dil)
         }
     }
 
@@ -953,7 +1018,29 @@ public partial class ShipView : Node2D
         }
     }
 
-    /// <summary>Koridor ve yaşam odası kendi çizimiyle (C11): koridor açık zemin şeridi, oda ranzalı kutu.</summary>
+    private sealed class DeckMap { public System.Collections.Generic.HashSet<(int, int)> Corridor = new(), Room = new(); }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ShipDesign, DeckMap> DeckCache = new();
+
+    /// <summary>Koridor ve oda hücreleri (koridorun hangi kenarına duvar, hangisine kapı geleceği buradan).</summary>
+    private static DeckMap Deck(ShipDesign d) => DeckCache.GetValue(d, dd =>
+    {
+        var m = new DeckMap();
+        foreach (var p in dd.Parts)
+        {
+            bool corr = Uzay.Sim.World.Logistics.IsCorridor(p.Def);
+            if (!corr && (Exterior(p) || Uzay.Sim.World.Logistics.IsDoor(p.Def))) continue;
+            var r = p.Rect;
+            for (int y = Mathf.FloorToInt(r.Y + 0.01f); y < Mathf.CeilToInt(r.Y + r.H - 0.01f); y++)
+                for (int x = Mathf.FloorToInt(r.X + 0.01f); x < Mathf.CeilToInt(r.X + r.W - 0.01f); x++)
+                    (corr ? m.Corridor : m.Room).Add((x, y));
+        }
+        return m;
+    });
+
+    /// <summary>
+    /// Koridor ve yaşam odası kendi çizimiyle (C11; v0.49 gerçek koridor). Koridor kareleri birbirine kaynar: kesintisiz ızgara zemin,
+    /// ortada yürüme şeridi, yalnız dış kenarda duvar; bir odaya değen kenarda duvar yerine sürgülü kapı. Yaşam odası ranzalı kamara.
+    /// </summary>
     internal bool DrawCrewPart(ShipDesign design, PlacedPart p, float hpRatio, CanvasItem? target = null)
     {
         target ??= this;
@@ -961,22 +1048,84 @@ public partial class ShipView : Node2D
         if (!corr && !quarters) return false;
         var rect = PartRect(design, p);
         float dim = hpRatio <= 0f ? 0.4f : 1f;
+        Color D(float r, float g, float b, float a = 1f) => new(r * dim, g * dim, b * dim, a);
         if (corr)
         {
-            target.DrawRect(rect.Grow(-1f), new Color(0.22f * dim, 0.24f * dim, 0.27f * dim));
-            var inner = rect.Grow(-U * 0.28f);
-            target.DrawRect(inner, new Color(0.55f * dim, 0.5f * dim, 0.36f * dim));
-            target.DrawRect(rect.Grow(-1f), new Color(0.08f, 0.08f, 0.1f), false, 1.5f);
+            var deck = Deck(design);
+            var pr = p.Rect;
+            for (int cy = Mathf.FloorToInt(pr.Y + 0.01f); cy < Mathf.CeilToInt(pr.Y + pr.H - 0.01f); cy++)
+                for (int cx = Mathf.FloorToInt(pr.X + 0.01f); cx < Mathf.CeilToInt(pr.X + pr.W - 0.01f); cx++)
+                {
+                    var r = CellRect(design, cx, cy, 1, 1);
+                    var c = r.GetCenter();
+                    bool L = deck.Corridor.Contains((cx - 1, cy)), R = deck.Corridor.Contains((cx + 1, cy)), T = deck.Corridor.Contains((cx, cy - 1)), B = deck.Corridor.Contains((cx, cy + 1));
+                    // zemin: koyu çelik ızgara, hücreler arası ince derz
+                    target.DrawRect(r, D(0.2f, 0.22f, 0.26f));
+                    target.DrawRect(r.Grow(-U * 0.16f), D(0.25f, 0.275f, 0.32f));
+                    for (int k = 1; k < 4; k++)
+                    {
+                        float t = k / 4f;
+                        if (L || R || !(T || B)) target.DrawLine(new Vector2(r.Position.X + U * t, r.Position.Y + U * 0.2f), new Vector2(r.Position.X + U * t, r.End.Y - U * 0.2f), new Color(0, 0, 0, 0.16f), 1f);
+                        else target.DrawLine(new Vector2(r.Position.X + U * 0.2f, r.Position.Y + U * t), new Vector2(r.End.X - U * 0.2f, r.Position.Y + U * t), new Color(0, 0, 0, 0.16f), 1f);
+                    }
+                    // yürüme şeridi: komşu koridora doğru uzanan kehribar çizgi (kavşakta birleşir)
+                    var lane = D(0.95f, 0.7f, 0.28f, 0.75f);
+                    float h = U * 0.5f, w = Mathf.Max(1f, U * 0.07f);
+                    if (L) target.DrawLine(c, c - new Vector2(h, 0), lane, w);
+                    if (R) target.DrawLine(c, c + new Vector2(h, 0), lane, w);
+                    if (T) target.DrawLine(c, c - new Vector2(0, h), lane, w);
+                    if (B) target.DrawLine(c, c + new Vector2(0, h), lane, w);
+                    target.DrawCircle(c, U * 0.07f, D(1f, 0.86f, 0.5f));
+                    // kenarlar: komşu koridor değilse duvar; komşu oda ise ortasında kapı
+                    void Side(bool joined, int nx, int ny, Vector2 a, Vector2 b)
+                    {
+                        if (joined) return;
+                        var inward = (c - (a + b) / 2f).Normalized();
+                        var wa = a + inward * U * 0.06f; var wb = b + inward * U * 0.06f;
+                        var wallCol = D(0.07f, 0.075f, 0.09f); var rim = D(0.5f, 0.55f, 0.62f, 0.55f);
+                        if (deck.Room.Contains((nx, ny)))
+                        {
+                            var dir = (b - a).Normalized();
+                            var d0 = wa + dir * U * 0.26f; var d1 = wb - dir * U * 0.26f;
+                            target.DrawLine(wa, d0, wallCol, U * 0.14f); target.DrawLine(d1, wb, wallCol, U * 0.14f);
+                            target.DrawLine(d0, d1, D(0.56f, 0.63f, 0.7f), U * 0.1f);                       // sürgülü kapı kanadı
+                            target.DrawLine((d0 + d1) / 2f - dir * 0.6f, (d0 + d1) / 2f + dir * 0.6f, wallCol, U * 0.1f); // kanat birleşimi
+                            target.DrawCircle(d0 + inward * U * 0.1f, U * 0.045f, D(0.4f, 1f, 0.6f));        // açık ışığı
+                        }
+                        else
+                        {
+                            target.DrawLine(wa, wb, wallCol, U * 0.14f);
+                            target.DrawLine(wa + inward * U * 0.09f, wb + inward * U * 0.09f, rim, 1f);
+                        }
+                    }
+                    Side(L, cx - 1, cy, r.Position, r.Position + new Vector2(0, U));
+                    Side(R, cx + 1, cy, r.Position + new Vector2(U, 0), r.End);
+                    Side(T, cx, cy - 1, r.Position, r.Position + new Vector2(U, 0));
+                    Side(B, cx, cy + 1, r.Position + new Vector2(0, U), r.End);
+                }
         }
         else
         {
-            target.DrawRect(rect.Grow(-2f), new Color(0.32f * dim, 0.36f * dim, 0.42f * dim));
-            for (int k = 0; k < 3; k++)
+            // kamara: halı zemin, duvar boyunca ranzalar (kapasite kadar yatak), ortada masa
+            target.DrawRect(rect.Grow(-1f), D(0.17f, 0.2f, 0.27f));
+            target.DrawRect(rect.Grow(-U * 0.14f), D(0.22f, 0.26f, 0.34f));
+            int beds = Mathf.Max(2, (int)Uzay.Sim.World.Logistics.QuartersCrewOf(p.Def));
+            int perRow = (beds + 1) / 2;
+            float bw = (rect.Size.X - U * 0.4f) / perRow, bh = U * 0.42f;
+            for (int k = 0; k < beds; k++)
             {
-                float y = rect.Position.Y + rect.Size.Y * (0.22f + k * 0.28f);
-                target.DrawRect(new Rect2(rect.Position.X + U * 0.25f, y, rect.Size.X - U * 0.5f, U * 0.22f), new Color(0.7f * dim, 0.62f * dim, 0.45f * dim));
+                bool top = k < perRow; int col = top ? k : k - perRow;
+                var bp = new Vector2(rect.Position.X + U * 0.2f + col * bw + 1f, top ? rect.Position.Y + U * 0.2f : rect.End.Y - U * 0.2f - bh);
+                var bed = new Rect2(bp, new Vector2(bw - 2f, bh));
+                target.DrawRect(bed.Grow(0.8f), D(0.06f, 0.06f, 0.08f));
+                target.DrawRect(bed, D(0.72f, 0.4f, 0.26f));                                                        // battaniye
+                target.DrawRect(new Rect2(bed.Position, new Vector2(bed.Size.X, bh * 0.32f)), D(0.92f, 0.9f, 0.82f)); // yastık
+                target.DrawLine(bed.Position + new Vector2(0, bh * 0.36f), bed.Position + new Vector2(bed.Size.X, bh * 0.36f), new Color(0, 0, 0, 0.25f), 1f);
             }
-            target.DrawRect(rect.Grow(-2f), new Color(0.05f, 0.05f, 0.07f), false, 2f);
+            var tc = rect.GetCenter();
+            target.DrawCircle(tc, U * 0.2f, D(0.08f, 0.08f, 0.1f));
+            target.DrawCircle(tc, U * 0.16f, D(0.5f, 0.42f, 0.3f));
+            target.DrawRect(rect.Grow(-1f), D(0.06f, 0.065f, 0.08f), false, U * 0.12f);
         }
         return true;
     }
@@ -1089,30 +1238,20 @@ public partial class ShipView : Node2D
             var side = f.Orthogonal();
             bool moving = a.Path is not null;
             float swing = moving ? Mathf.Sin(a.Walk * 9f) : 0f;
-            // zemin gölgesi + rol renginde soluk hale: koyu güvertede de açık kaplamada da figür ayrışır
-            _t.DrawCircle(pos + new Vector2(U * 0.04f, U * 0.06f), U * 0.22f, new Color(0f, 0f, 0f, 0.35f));
-            // kollar: yük taşırken öne uzanır, yürürken ayakların tersine sallanır
-            float reach = a.Carry != 0 ? 0.2f : 0.06f;
-            _t.DrawLine(pos + side * U * 0.13f, pos + side * U * 0.1f + f * U * (reach - 0.08f * swing * (a.Carry != 0 ? 0 : 1)), outline, U * 0.085f, true);
-            _t.DrawLine(pos - side * U * 0.13f, pos - side * U * 0.1f + f * U * (reach + 0.08f * swing * (a.Carry != 0 ? 0 : 1)), outline, U * 0.085f, true);
-            // ayaklar (yürürken sırayla öne)
-            _t.DrawCircle(pos + side * U * 0.09f + f * U * 0.1f * swing, U * 0.065f, outline);
-            _t.DrawCircle(pos - side * U * 0.09f - f * U * 0.1f * swing, U * 0.065f, outline);
-            // gövde (omuzlar) ve baş
-            // üstten görünüm: omuzlar yana uzanan ince kapsül (tulum, rol rengi), sırtta koyu çanta, ortada baş (saç + alın)
-            _t.DrawLine(pos - side * U * 0.15f, pos + side * U * 0.15f, outline, U * 0.19f, true);
-            _t.DrawLine(pos - side * U * 0.15f, pos + side * U * 0.15f, col, U * 0.13f, true);
-            _t.DrawLine(pos - f * U * 0.07f - side * U * 0.06f, pos - f * U * 0.07f + side * U * 0.06f, col.Darkened(0.45f), U * 0.07f, true);
-            _t.DrawCircle(pos + f * U * 0.02f, U * 0.095f, outline);
-            _t.DrawCircle(pos + f * U * 0.02f, U * 0.075f, new Color(0.3f, 0.22f, 0.16f));
-            _t.DrawCircle(pos + f * U * 0.055f, U * 0.05f, new Color(0.95f, 0.8f, 0.66f));
-            // sanat turu 7: kask lambası. Karanlık güvertede figürün baktığı yön okunur (soluk ışık konisi, toplamalı değil).
+            // v0.49: sade figür. Yumuşak gölge, rol renginde yuvarlak tulum, sırt çantası, baş. Yürürken iki ayak sırayla öne çıkar.
+            _t.DrawCircle(pos + new Vector2(U * 0.03f, U * 0.05f), U * 0.2f, new Color(0f, 0f, 0f, 0.3f));
+            if (moving)
             {
-                var hp = pos + f * U * 0.1f;
-                _t.DrawPolygon(new[] { hp, hp + f * U * 0.62f + side * U * 0.2f, hp + f * U * 0.62f - side * U * 0.2f },
-                    new[] { new Color(1f, 0.95f, 0.75f, 0.22f), new Color(1f, 0.95f, 0.75f, 0f), new Color(1f, 0.95f, 0.75f, 0f) });
-                _t.DrawCircle(hp, U * 0.025f, new Color(1f, 0.97f, 0.85f));
+                _t.DrawCircle(pos + side * U * 0.08f + f * U * 0.12f * swing, U * 0.055f, outline);
+                _t.DrawCircle(pos - side * U * 0.08f - f * U * 0.12f * swing, U * 0.055f, outline);
             }
+            _t.DrawCircle(pos, U * 0.17f, outline);
+            _t.DrawCircle(pos, U * 0.14f, col);
+            _t.DrawCircle(pos - f * U * 0.03f + new Vector2(-U * 0.04f, -U * 0.05f), U * 0.07f, col.Lightened(0.3f));   // omuz parlaması
+            _t.DrawCircle(pos - f * U * 0.1f, U * 0.065f, col.Darkened(0.5f));                                      // sırt çantası
+            _t.DrawCircle(pos + f * U * 0.04f, U * 0.09f, outline);
+            _t.DrawCircle(pos + f * U * 0.04f, U * 0.072f, new Color(0.95f, 0.8f, 0.66f));                          // yüz
+            _t.DrawCircle(pos + f * U * 0.015f, U * 0.062f, new Color(0.26f, 0.19f, 0.14f));                        // saç (arkada)
             // yük: önde taşınır
             if (a.Carry != 0)
             {
