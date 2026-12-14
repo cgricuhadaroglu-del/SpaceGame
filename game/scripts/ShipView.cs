@@ -629,6 +629,13 @@ public partial class ShipView : Node2D
             DrawCircle(pos + f * U * 0.02f, U * 0.095f, outline);
             DrawCircle(pos + f * U * 0.02f, U * 0.075f, new Color(0.3f, 0.22f, 0.16f));
             DrawCircle(pos + f * U * 0.055f, U * 0.05f, new Color(0.95f, 0.8f, 0.66f));
+            // sanat turu 7: kask lambası. Karanlık güvertede figürün baktığı yön okunur (soluk ışık konisi, toplamalı değil).
+            {
+                var hp = pos + f * U * 0.1f;
+                DrawPolygon(new[] { hp, hp + f * U * 0.62f + side * U * 0.2f, hp + f * U * 0.62f - side * U * 0.2f },
+                    new[] { new Color(1f, 0.95f, 0.75f, 0.22f), new Color(1f, 0.95f, 0.75f, 0f), new Color(1f, 0.95f, 0.75f, 0f) });
+                DrawCircle(hp, U * 0.025f, new Color(1f, 0.97f, 0.85f));
+            }
             // yük: önde taşınır
             if (a.Carry != 0)
             {

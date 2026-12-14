@@ -179,10 +179,25 @@ def dress(d, st, seed):
             g.append(f'<ellipse cx="{f(rnd.uniform(W*.15, W*.8))}" cy="{f(rnd.uniform(H*.2, H*.8))}" rx="{f(rnd.uniform(8, 20))}" ry="{f(rnd.uniform(4, 9))}" fill="#8a8088" opacity="0.14"/>')
     elif k == 'orgu':
         # dama: iç plaka siyah-beyaz kareler, omurgada kırmızı tarama çizgisi
+        # sanat turu 7: kenarda yarım kalan kareler taşmış görünüyordu. Yalnız tamamen içeride kalan kareler boyanır,
+        # her kare 1.5 px içe çekilir (karo derzi) ve omurgaya hizalı ızgaraya oturur.
         q = C
-        for iy in range(int(H // q) + 1):
+        ip = getattr(d, 'inner_pts', None)
+        def inside(x, y):
+            if ip is None: return True
+            c_ = False; n_ = len(ip)
+            for i in range(n_):
+                (ax, ay), (bx, by) = ip[i], ip[(i + 1) % n_]
+                if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay): c_ = not c_
+            return c_
+        oy = cy - q * round(cy / q)
+        for iy in range(-1, int(H // q) + 2):
             for ix in range(int(W // q) + 1):
-                if (ix + iy) % 2 == 0: g.append(rect(ix * q, iy * q, q, q, '#16171a', sw=0))
+                x, y = ix * q, oy + iy * q
+                if (ix + iy) % 2: continue
+                m = 1
+                if all(inside(px, py) for px, py in ((x - m, y - m), (x + q + m, y - m), (x - m, y + q + m), (x + q + m, y + q + m))):
+                    g.append(rect(x + 1, y + 1, q - 2, q - 2, '#16171a', rx=1, sw=0))
         g.append(line(W * .1, cy, W * .9, cy, '#e03a2e', 2.4, 1, cap='butt'))
         e.append(line(W * .1, cy, W * .9, cy, '#ff5a48', 4, .9, cap='butt'))
     g.append('</g>'); e.append('</g>')
@@ -329,8 +344,14 @@ def damage(d, seed, areas, holes=1):
             d.dmg.append(circ(cx + rnd.uniform(-r, r), cy + rnd.uniform(-r, r), rnd.uniform(.8, 1.4), P['flame'], sw=0))
 
 # ================================================================ GÖVDELER
+ALIEN_SILHOUETTE = ('korsan', 'orun', 'kul', 'orgu')
+
 def hull_scout(st):
     W, H = 7 * C, 5 * C
+    if st.key in ALIEN_SILHOUETTE:   # sanat turu 7: uzaylı ırklar en küçük gövdede de kendi siluetini alır
+        cy = H / 2
+        outline = [(8, 56), (42, 22), (94, 6), (152, 6), (192, 38), (220, cy), (192, 122), (152, 154), (94, 154), (42, 138), (8, 104)]
+        return generic_hull(st, W, H, outline, 11, 146, [(cy - 26, 52)], [64, 96, 128, 160], [(150, 12, '#ff5a4a'), (150, 148, '#6aff8a')])
     d = Doc(W, H); cy = H / 2
     if st.rounded:
         outer = (f'M8,{cy} C8,38 56,6 116,6 C168,6 204,40 220,{cy} C204,120 168,154 116,154 C56,154 8,122 8,{cy} Z')
@@ -388,6 +409,15 @@ def hull_scout(st):
 
 def hull_hauler(st):
     W, H = 9 * C, 7 * C
+    if st.key in ALIEN_SILHOUETTE:
+        cy = H / 2
+        outline = [(6, 30), (30, 6), (240, 6), (282, 46), (282, 178), (240, 218), (30, 218), (6, 194)]
+        d = generic_hull(st, W, H, outline, 21, 236, [(cy - 52, 30), (cy + 22, 30)], [60, 100, 140, 180, 220], [(240, 14, '#ff5a4a'), (240, 210, '#6aff8a'), (20, 14, '#ffd27a'), (20, 210, '#ffd27a')])
+        for x in range(70, 220, 50):   # yük gövdesi: iki yanda kasa sırası
+            for y0 in (cy - 70, cy + 44):
+                d.add(rect(x, y0, 34, 26, d.cel(st.p2, st.trim, st.p2d), rx=8 if st.rounded and st.key != 'orgu' else 1, sw=1.8))
+                d.add(line(x + 4, y0 + 13, x + 30, y0 + 13, st.p2d, 1.4))
+        return d
     d = Doc(W, H); cy = H / 2
     if st.rounded:
         outer = f'M42,6 L214,6 C258,6 284,52 284,{cy} C284,172 258,218 214,218 L42,218 C20,218 6,202 6,180 L6,44 C6,22 20,6 42,6 Z'
@@ -1069,7 +1099,7 @@ def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
     d.add(''.join(g))
     if not st.rounded:
         stripes(d, f'<path d="{outer}"/>', 0, 0, 22, H, st.p1, st.p2, step=7)
-    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2)); d.inner_path = inner; d.outer_path = outer
+    d.add(path(inner, d.cel(P['hull_l'], P['hull_ll'], P['hull']), sw=2)); d.inner_path = inner; d.outer_path = outer; d.inner_pts = inner_pts
     ic = d.clip(f'<path d="{inner}"/>')
     pl = [f'<g clip-path="url(#{ic})" opacity="0.65">']
     for x in panel_xs:
@@ -2151,8 +2181,8 @@ def main():
             if '--only-hulls' in sys.argv and '--hull' in sys.argv and hid != sys.argv[sys.argv.index('--hull') + 1]: continue
             if '--only-parts' in sys.argv: continue
             d = fn(st)
-            if hid == 'hull_scout': dress(d, st, 5)
-            if getattr(st, 'crystal', False) and hid in ('hull_scout', 'hull_hauler'):
+            if hid == 'hull_scout' and key not in ALIEN_SILHOUETTE: dress(d, st, 5)
+            if getattr(st, 'crystal', False) and hid in ('hull_scout', 'hull_hauler') and key not in ALIEN_SILHOUETTE:
                 w, h = d.w, d.h  # özel çizimli gövdeler: basit eşkenar dörtgen çevreden dikenler
                 crystal_spines(d, [(w * .1, h * .3), (w * .3, h * .08), (w * .7, h * .08), (w * .92, h * .5), (w * .7, h * .92), (w * .3, h * .92), (w * .1, h * .7), (w * .05, h * .5)], w / 2, h / 2, 5, st.crystal)
             write(f'{base}hulls/{hid}.svg', d); n += 1

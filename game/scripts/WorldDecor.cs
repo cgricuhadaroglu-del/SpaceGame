@@ -28,7 +28,20 @@ public partial class WorldDecor : Node2D
     /// <summary>Kamera yakınlık kademesi (0 yakın … 3 taktik). Etiketler kademeye göre seçilir (karar 452).</summary>
     public int ZoomTier { get; set; } = 1;
 
-    public override void _Ready() => _font = ThemeDB.FallbackFont;
+    public override void _Ready()
+    {
+        _font = ThemeDB.FallbackFont;
+        // sanat turu 7: yıldız yüzeyi gölgelendiricide (konveksiyon, kenar kararması, lekeler). Kalite düşükse gizlenir.
+        var img = Image.CreateEmpty(8, 8, false, Image.Format.Rgba8); img.Fill(Colors.White);
+        _starSurface = new Sprite2D
+        {
+            Texture = ImageTexture.CreateFromImage(img), Visible = false,
+            Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/star_surface.gdshader") },
+        };
+        AddChild(_starSurface);
+    }
+
+    private Sprite2D _starSurface = null!;
 
     public void Sync(Simulation sim)
     {
@@ -560,6 +573,15 @@ public partial class WorldDecor : Node2D
             Glow.Disc(this, c + Vector2.FromAngle(ga) * gd, sr * (0.3f + 0.05f * (k % 3)), new Color(k % 3 == 0 ? sc.Darkened(0.18f) : sc.Lightened(0.35f), 0.5f));
         }
         Glow.Disc(this, c, sr * 0.75f, new Color(sc.Lightened(0.6f), 0.85f), Glow.Hot);
+        _starSurface.Visible = Settings.VfxScale > 0.3f;
+        if (_starSurface.Visible)
+        {
+            _starSurface.Position = c;
+            _starSurface.Scale = Vector2.One * (sr * 2.02f / 8f);
+            var sm = (ShaderMaterial)_starSurface.Material;
+            sm.SetShaderParameter("base_col", sc);
+            sm.SetShaderParameter("seed", (float)(sys.Name.GetHashCode() % 97));
+        }
         if (Settings.VfxScale > 0.3f)
         {
             // taç püskürmeleri: yüzeyden yükselip sönen yaylar (her biri kendi döngüsünde)

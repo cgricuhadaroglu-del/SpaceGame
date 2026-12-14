@@ -32,6 +32,20 @@ public partial class CombatFx : Node2D
     private float _puffTimer;
 
     private readonly List<Fx> _fx = new();
+
+    /// <summary>Sanat turu 7: gemiye yapışan iz. İsabet noktasında kızgın metal (beyaz → turuncu → kor, 3-4 sn soğur),
+    /// ateş eden namluda kısa kızıllık. Gemiyle birlikte döner; gemi yoksa silinir.</summary>
+    private struct Scar { public int Ship; public Vector2 Local; public float Age, Life, Size; public bool Barrel; public Color Tint; }
+    private readonly List<Scar> _scars = new();
+
+    private void AddScar(int shipId, Vector2 worldPx, float size, float life, bool barrel, Color tint)
+    {
+        if (Settings.VfxScale <= 0.3f || _sim?.FindShip(shipId) is not { } sh) return;
+        if (_scars.Count > 260) _scars.RemoveAt(0);
+        var center = Units.ToPixels(sh.Position);
+        var local = (worldPx - center).Rotated(-sh.Angle);
+        _scars.Add(new Scar { Ship = shipId, Local = local, Life = life * _rng.RandfRange(0.85f, 1.15f), Size = size, Barrel = barrel, Tint = tint });
+    }
     private readonly RandomNumberGenerator _rng = new() { Seed = 99 };
     private Simulation? _sim;
     private float _alpha;
@@ -92,6 +106,12 @@ public partial class CombatFx : Node2D
             q.Age += dt; q.Pos += q.Vel * dt; q.Vel *= 1f - Mathf.Min(1f, dt * 1.5f);
             if (q.Age >= q.Life) _puffs.RemoveAt(i); else _puffs[i] = q;
         }
+        for (int i = _scars.Count - 1; i >= 0; i--)
+        {
+            var q = _scars[i];
+            q.Age += dt;
+            if (q.Age >= q.Life) _scars.RemoveAt(i); else _scars[i] = q;
+        }
         UpdateTrails(sim, dt);
         QueueRedraw();
         _smoke.QueueRedraw();
@@ -132,11 +152,14 @@ public partial class CombatFx : Node2D
                 if (Settings.VfxScale > 0.5f) AddSmoke(pos, 2, 10f, 0.6f, null, e.WeaponId != "cannon_t3");
                 break;
             case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
+                if (e.ShipId > 0) AddScar(e.ShipId, pos, 12f, 4.5f, false, new Color(1f, 0.5f, 0.2f));
                 // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.55f, Size = 34, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(10, 90), Weapon = "boom" });
                 AddSmoke(pos, 4, 26f, 1.1f);
                 break;
             case CombatEventKind.Hit:
+                if (e.ShipId > 0) AddScar(e.ShipId, pos, e.Type == Uzay.Sim.Data.DamageType.Energy ? 5f : 6.5f, 3.2f, false,
+                    e.Type == Uzay.Sim.Data.DamageType.Energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.6f, 0.25f));
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.28f, Size = 11, Color = e.Type == Uzay.Sim.Data.DamageType.Energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.75f, 0.35f), Debris = Scatter(6, 70), Weapon = e.WeaponId });
                 break;
             case CombatEventKind.ShieldBreak:
@@ -184,6 +207,7 @@ public partial class CombatFx : Node2D
                     dir = Vector2.FromAngle(ang);
                 }
                 bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
+                if (!energy && e.ShipId > 0) AddScar(e.ShipId, pos - dir * 4f, 4.5f, 0.9f, true, new Color(1f, 0.45f, 0.18f));
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : 11, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
                 if (e.Type == Uzay.Sim.Data.DamageType.Kinetic && Settings.VfxScale > 0.5f) AddSmoke(pos + dir * 6f, 1, 6f, 0.5f, dir * 30f);
                 break;
@@ -264,6 +288,8 @@ public partial class CombatFx : Node2D
                 DrawLine(list[i - 1], list[i], new Color(1f, 0.55f + 0.3f * k, 0.25f, 0.08f + 0.35f * k), 2f + 4f * k);
             }
         }
+
+        DrawScars();
 
         // Mermiler (görev 113): parlak çekirdek + yumuşak hale + iz
         float time = (float)Time.GetTicksMsec() / 1000f;
@@ -540,6 +566,35 @@ public partial class CombatFx : Node2D
                 DrawLine(corner, corner + sx, col, 2f);
                 DrawLine(corner, corner + sy, col, 2f);
             }
+        }
+    }
+
+    private void DrawScars()
+    {
+        if (_scars.Count == 0 || _sim is null) return;
+        int lastId = -1; Uzay.Sim.Flight.Ship? sh = null; Vector2 c = default; float ang = 0;
+        foreach (var q in _scars)
+        {
+            if (q.Ship != lastId)
+            {
+                lastId = q.Ship; sh = _sim.FindShip(q.Ship);
+                if (sh is not null) { c = Units.ToPixels(sh.InterpolatedPosition(_alpha)); ang = sh.InterpolatedAngle(_alpha); }
+            }
+            if (sh is null) continue;
+            var p = c + q.Local.Rotated(ang);
+            if (!Cull.HasPoint(p)) continue;
+            float t = q.Age / q.Life, a = 1 - t;
+            if (q.Barrel)
+            {
+                // namlu kızıllığı: atıştan sonra kısa süre kor rengi, toplamalı
+                Glow.Disc(this, p, q.Size * 2.2f, new Color(q.Tint, 0.55f * a * a));
+                continue;
+            }
+            // kızgın metal: ilk anlar beyaz-sarı çekirdek, sonra turuncu, sonunda koyu kor; titrek
+            float fl = 0.85f + 0.15f * Mathf.Sin(q.Age * 23f + q.Local.X);
+            var hot = t < 0.15f ? new Color(1f, 0.95f, 0.8f) : t < 0.5f ? new Color(1f, 0.62f, 0.25f) : new Color(0.85f, 0.25f, 0.12f);
+            Glow.Disc(this, p, q.Size * 2.6f * fl, new Color(q.Tint, 0.28f * a));
+            Glow.Disc(this, p, q.Size * (1.1f - 0.4f * t), new Color(hot, 0.9f * a), Glow.Hot);
         }
     }
 
