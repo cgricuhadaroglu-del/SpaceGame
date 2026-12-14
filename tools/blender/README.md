@@ -17,3 +17,18 @@ Windows'ta Blender kuruluysa: `blender -b -P tools/blender/sprites.py -- <çıkt
   `_emit` (alfa = parlaklık), `_dmg` (malzemedeki `dmg` değeri 1), `_lit` (yalnız önizleme), @1x LANCZOS.
 - Süre (4 çekirdek, 64 örnek): fırkateyn 2,3 sn, Kül fırkateyn 3,7 sn, istasyon 1,4 sn (+ hasar geçişi yarı süre).
 - Blender GPL'dir; ürettiği görüntüler kullanıcınındır. bpy oyunla dağıtılmaz, yalnız araç.
+
+## 2. tur (detaylı hero modeller)
+
+```
+/tmp/bl/venv/bin/python tools/blender/run2.py <çıktı> hull_frigate kul/hull_frigate station_trade hull_frigate+vitrin
+S=2 /tmp/bl/venv/bin/python tools/blender/run2.py <çıktı> hull_dreadnought
+/tmp/bl/venv/bin/python -I tools/blender/compare2.py game/assets/sprites <1.tur çıktısı> <çıktı> <levha klasörü>
+```
+
+- `lib2.py`: MB (tek mesh'te çok katı + bevel), `hs_mat` (boya, plaka başına ton, kenar aşınması, oyuk kiri, çizik, hasar),
+  `panelize` (özyinelemeli plaka + ızgara/kapak/perçin/pencere detayları), `mount`/`turret`/`nozzle`, boru ve kıvrık kemik.
+- `models2.py`: `frigate_kehribar`, `frigate_kul`, `dreadnought`, `station_trade`. `+vitrin` yuvalara taret koyar.
+- `render2.py`: S kat süper örnekleme (ortam değişkeni `S`, varsayılan 3; `SMP` örnek sayısı), mürekkep normal + derinlik
+  kırığından yüksek çözünürlükte çizilir, sonra @2x/@1x'e küçültülür.
+- Süre (4 çekirdek CPU): fırkateyn 72+40 sn, Kül 49+25 sn, istasyon 47+25 sn (S=3); dretnot 342+179 sn (S=2).
