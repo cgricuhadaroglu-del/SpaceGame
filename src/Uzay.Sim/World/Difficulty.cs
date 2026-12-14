@@ -2,7 +2,7 @@ namespace Uzay.Sim.World;
 
 /// <summary>Zorluk çarpanları (karar 334: ekonomi çarpanlarla, dinamik zorluk yok; karar 393: hazır + özel).</summary>
 public sealed record DifficultyData(
-    float EnemyDamage = 1f, float PirateFrequency = 1f, float Income = 1f, float RebuildShare = 0.5f, float StartCredits = 1f);
+    float EnemyDamage = 1f, float PirateFrequency = 1f, float Income = 1f, float RebuildShare = 0.5f, float StartCredits = 1f, float EventFrequency = 1f);
 
 /// <summary>Hazır zorluklar ve çarpanların uygulandığı yerler: korsan hasarı, korsan sıklığı, satış ve ödül
 /// geliri, gemi kaybında yeniden yapım payı, başlangıç kredisi.</summary>
@@ -20,7 +20,7 @@ public static class Difficulty
     /// <summary>Özel değerleri makul aralığa çeker.</summary>
     public static DifficultyData Clamp(DifficultyData d) => new(
         Math.Clamp(d.EnemyDamage, 0.25f, 3f), Math.Clamp(d.PirateFrequency, 0.25f, 3f), Math.Clamp(d.Income, 0.25f, 3f),
-        Math.Clamp(d.RebuildShare, 0f, 1f), Math.Clamp(d.StartCredits, 0f, 10f));
+        Math.Clamp(d.RebuildShare, 0f, 1f), Math.Clamp(d.StartCredits, 0f, 10f), Math.Clamp(d.EventFrequency, 0.25f, 3f));
 
     /// <summary>Hazır ayarlardan biriyle aynıysa anahtarı, değilse DIFF_CUSTOM.</summary>
     public static string KeyOf(DifficultyData d) => Presets.FirstOrDefault(p => p.Data == d).Key ?? "DIFF_CUSTOM";

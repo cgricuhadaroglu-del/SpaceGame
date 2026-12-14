@@ -172,6 +172,8 @@ public static class Round17
         StepArmada(sim, dt);
         BigBattle.Step(sim, dt);
         sim.Mech.Skimming = Fuel.Skim(sim, dt) >= 0;
+        RemoteNews.Step(sim);
+        BattleEvents.Step(sim);
         sim.Mech.Tick17 += dt;
         if (sim.Mech.Tick17 < 1f) return;
         sim.Mech.Tick17 = 0;

@@ -34,6 +34,7 @@ public partial class Main
         }
         if (m.LastStarType is { } st) { Toast(string.Format(Tr("TOAST_STAR_TYPE"), Tr("CODEX_STAR_" + st.ToUpperInvariant()), Round17.StarTypeResearch)); m.LastStarType = null; }
         if (m.LastFuel is { } lf) { Toast(string.Format(Tr("TOAST_NO_FUEL"), lf.Split('|')[1]), true); AudioDirector.Ui("ui_error"); m.LastFuel = null; }
+        if (m.LastBattleEvent is { } be) { var bf = be.Split('|'); Toast(string.Format(Tr(bf[0] == "allies" ? "TOAST_BATTLE_ALLIES" : "TOAST_BATTLE_ENEMIES"), bf[1]), true); AudioDirector.Ui("alert"); m.LastBattleEvent = null; }
         if (m.LastCommand is { } lc) { Toast(string.Format(Tr("TOAST_COMMAND_TAKEOVER"), lc), true); AudioDirector.Ui("alert"); m.LastCommand = null; }
         if (m.LastEliteCall > 0) { Toast(string.Format(Tr("TOAST_ELITE_CALL"), m.LastEliteCall), true); AudioDirector.Ui("alert"); m.LastEliteCall = 0; }
     }
@@ -42,6 +43,7 @@ public partial class Main
     {
         var sb = new System.Text.StringBuilder();
         if (_sim.Mech.Doctrine > 0) sb.Append(string.Format(Tr("HUD_DOCTRINE"), Tr(Round17.DoctrineKeys[_sim.Mech.Doctrine]))).Append('\n');
+        if (_sim.Mech.PendingReports.Count > 0) sb.Append(string.Format(Tr("HUD_REPORTS_PENDING"), _sim.Mech.PendingReports.Count)).Append('\n');
         if (_sim.Mech.Skimming) sb.Append(string.Format(Tr("HUD_FUEL_SKIM"), Fuel.Have(_sim))).Append('\n');
         if (_sim.Mech.Armada is { } a)
         {

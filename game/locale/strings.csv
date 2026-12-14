@@ -3964,3 +3964,7 @@ SPY_KIND_TECH,tech theft,teknoloji çalma
 SPY_SEND_TECH,"Steal tech ({0:0} ¢, {1:0}% risk)","Teknoloji çal ({0:0} ¢, risk %{1:0})"
 TOAST_SPY_TECH,"Agent report from {0}: stolen research worth {1} points (toward {2}).","{0} ajan raporu: {1} araştırma puanı değerinde bilgi çalındı ({2} için)."
 SPY_TECH_HELP,"Tech theft brings research points toward the cheapest tech you can already open; it cannot skip eras. If caught, reputation falls twice as much.","Teknoloji çalma, zaten açabileceğin en ucuz teknolojiye araştırma puanı getirir; çağ atlatmaz. Yakalanırsan itibar iki kat düşer."
+DIFF_EVENTS,Random events ×,Rastgele olay sıklığı ×
+HUD_REPORTS_PENDING,"{0} remote report(s) waiting: reach a gate or station","{0} uzak rapor bekliyor: bir kapıya ya da istasyona ulaş"
+TOAST_BATTLE_ALLIES,"Reinforcements: {0} republic patrol ships have joined the fight.","Takviye: {0} cumhuriyet devriye gemisi savaşa katıldı."
+TOAST_BATTLE_ENEMIES,"Pirate reinforcements: {0} more ships are closing in.","Korsan takviyesi: {0} gemi daha yaklaşıyor."

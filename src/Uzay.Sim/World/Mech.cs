@@ -283,6 +283,10 @@ public sealed class MechState
     /// <summary>Yakıt uyarısı ("need|n"), gaz devi toplama birikimi ve bu adımda toplanıyor mu (Fuel.cs).</summary>
     [JsonIgnore] public string? LastFuel { get; set; }
     public float FuelSkim { get; set; }
+    /// <summary>Kapı ya da istasyona varınca bildirilecek uzak savaş raporları (RemoteNews.cs, Q496).</summary>
+    public List<string> PendingReports { get; set; } = new();
+    /// <summary>Savaş içi olay bildirimi ("allies|n" / "enemies|n").</summary>
+    [JsonIgnore] public string? LastBattleEvent { get; set; }
     [JsonIgnore] public bool Skimming { get; set; }
     public int ArmadasWon { get; set; }
     [JsonIgnore] public float Tick17 { get; set; }

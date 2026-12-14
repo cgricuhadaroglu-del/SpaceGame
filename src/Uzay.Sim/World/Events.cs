@@ -23,8 +23,9 @@ public static class Events
         Fire(sim);
     }
 
+    /// <summary>Olay aralığı; zorluk ayarındaki olay sıklığına bölünür (karar Q55, 14.12).</summary>
     private static float NextInterval(Simulation sim) =>
-        sim.Economy.EventIntervalMin + (float)sim.EventRng.NextDouble() * (sim.Economy.EventIntervalMax - sim.Economy.EventIntervalMin);
+        (sim.Economy.EventIntervalMin + (float)sim.EventRng.NextDouble() * (sim.Economy.EventIntervalMax - sim.Economy.EventIntervalMin)) / MathF.Max(sim.Difficulty.EventFrequency, 0.05f);
 
     /// <summary>Bu sistemde anlamlı olayları ağırlıkla seç ve uygula. Uyan yoksa null.</summary>
     public static EventRecord? Fire(Simulation sim, string? forceId = null)

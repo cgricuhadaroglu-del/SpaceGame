@@ -47,7 +47,7 @@ public partial class PauseMenu : CanvasLayer
     private Label _scenarioText = null!;
     private string[] _scenarioIds = System.Array.Empty<string>();
     private GridContainer _customDiff = null!;
-    private readonly SpinBox[] _diffSpins = new SpinBox[5];
+    private readonly SpinBox[] _diffSpins = new SpinBox[6];
     public event Action? QuitRequested;
 
     public bool IsOpen => _panel.Visible;
@@ -243,10 +243,10 @@ public partial class PauseMenu : CanvasLayer
         _difficulty.Select(1);
         _newGame.AddChild(_difficulty);
         _customDiff = new GridContainer { Columns = 2, Visible = false };
-        string[] keys = { "DIFF_ENEMY_DAMAGE", "DIFF_PIRATES", "DIFF_INCOME", "DIFF_REBUILD", "DIFF_START_CREDITS" };
+        string[] keys = { "DIFF_ENEMY_DAMAGE", "DIFF_PIRATES", "DIFF_INCOME", "DIFF_REBUILD", "DIFF_START_CREDITS", "DIFF_EVENTS" };
         var n = Uzay.Sim.World.Difficulty.Normal;
-        float[] vals = { n.EnemyDamage, n.PirateFrequency, n.Income, n.RebuildShare, n.StartCredits };
-        for (int i = 0; i < 5; i++)
+        float[] vals = { n.EnemyDamage, n.PirateFrequency, n.Income, n.RebuildShare, n.StartCredits, n.EventFrequency };
+        for (int i = 0; i < keys.Length; i++)
         {
             _customDiff.AddChild(new Label { Text = Tr(keys[i]), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
             _diffSpins[i] = new SpinBox { MinValue = i == 3 ? 0 : 0.25, MaxValue = i == 4 ? 10 : 3, Step = 0.05, Value = vals[i], CustomMinimumSize = new Vector2(110, 0) };
@@ -490,7 +490,7 @@ public partial class PauseMenu : CanvasLayer
             : t.Aggregate(17, (h, ch) => unchecked(h * 31 + ch)) & int.MaxValue;
         var diff = _difficulty.Selected < Uzay.Sim.World.Difficulty.Presets.Length
             ? Uzay.Sim.World.Difficulty.Presets[_difficulty.Selected].Data
-            : new Uzay.Sim.World.DifficultyData((float)_diffSpins[0].Value, (float)_diffSpins[1].Value, (float)_diffSpins[2].Value, (float)_diffSpins[3].Value, (float)_diffSpins[4].Value);
+            : new Uzay.Sim.World.DifficultyData((float)_diffSpins[0].Value, (float)_diffSpins[1].Value, (float)_diffSpins[2].Value, (float)_diffSpins[3].Value, (float)_diffSpins[4].Value, (float)_diffSpins[5].Value);
         string? scen = _scenario.Selected >= 0 && _scenario.Selected < _scenarioIds.Length ? _scenarioIds[_scenario.Selected] : null;
         NewGameRequested?.Invoke(new NewGameOptions(seed, Sizes[_size.Selected], Densities[_density.Selected], diff, scen, _legacy.Visible && _legacy.ButtonPressed));
     }

@@ -29,6 +29,8 @@ public sealed class BattleState
     public readonly Dictionary<string, float> ByType = new();
     public int Crits0, Elites0, Bounties0;
     public float Research0;
+    /// <summary>Savaş içi olay bu savaşta denendi mi (BattleEvents).</summary>
+    public bool EventDone;
 }
 
 /// <summary>
