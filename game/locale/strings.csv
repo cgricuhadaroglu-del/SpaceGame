@@ -3968,3 +3968,32 @@ DIFF_EVENTS,Random events ×,Rastgele olay sıklığı ×
 HUD_REPORTS_PENDING,"{0} remote report(s) waiting: reach a gate or station","{0} uzak rapor bekliyor: bir kapıya ya da istasyona ulaş"
 TOAST_BATTLE_ALLIES,"Reinforcements: {0} republic patrol ships have joined the fight.","Takviye: {0} cumhuriyet devriye gemisi savaşa katıldı."
 TOAST_BATTLE_ENEMIES,"Pirate reinforcements: {0} more ships are closing in.","Korsan takviyesi: {0} gemi daha yaklaşıyor."
+UI_CLOSE,Close,Kapat
+MENU_GROUP_GAME,Game,Oyun
+MENU_GROUP_CAREER,Career,Kariyer
+MENU_GROUP_OTHER,Other,Diğer
+SET_GENERAL,General,Genel
+SET_PANEL_LOOK,Panel look,Panel görünümü
+SET_PANEL_LOOK_0,Dark glass,Koyu cam
+SET_PANEL_LOOK_1,Paper,Kâğıt
+SET_PANEL_LOOK_NOTE,The workshop always keeps its paper look. Changing this redraws the screen.,Atölye her zaman kâğıt görünümünde kalır. Değiştirince ekran yeniden çizilir.
+FLEET_MORE,More…,Diğer…
+FLEET_MORE_TIP,"Auto scout, rename, flagship, risk, retreat and sell thresholds","Otomatik keşif, ad, amiral gemisi, risk, geri çekilme ve satış eşikleri"
+FLEET_MORE_BEHAVIOUR,Behaviour,Davranış
+OFFICER_TRAIN,Train ({0:0} ¢),Eğit ({0:0} ¢)
+OFFICER_TRAIN_TIP,"+{0:0} experience, once a day per officer. Progress to next level: {1:0}%. Commanders also learn from the fleet's kills.","+{0:0} deneyim, her subay için günde bir kez. Sonraki seviyeye ilerleme: %{1:0}. Komutanlar filonun leşlerinden de öğrenir."
+RULE_OFF,off,kapalı
+RULE_REPAIR,Auto repair below: {0}%,Otomatik onarım eşiği: %{0}
+RULE_REPAIR_TIP,"When docked, repair your ship by itself if its hull is below this level. Click to change.","İstasyona yanaşınca gövde bu seviyenin altındaysa gemini kendiliğinden onarır. Değiştirmek için tıkla."
+RULE_FUEL,Keep fuel: {0},Yakıt tut: {0}
+RULE_FUEL_TIP,"When docked at a station that sells fuel, top the hold up to this much fuel.","Yakıt satan istasyona yanaşınca ambarı bu kadar yakıta tamamlar."
+RULE_SELL,Auto sell at: {0}% of base price,"Otomatik satış: fiyat, tabanın %{0} üstüyse"
+RULE_SELL_TIP,"When docked, sell any good whose price here is at least this share of its base price. Goods owed to delivery contracts are kept.","İstasyona yanaşınca fiyatı taban fiyatının bu oranını geçen malları satar. Teslimat sözleşmesi malları korunur."
+RULE_RESERVE,Keep in reserve: {0} ¢,Kasada bırak: {0} ¢
+RULE_RESERVE_TIP,"Automatic repair and fuel never spend below this amount.","Otomatik onarım ve yakıt alımı kasayı bu tutarın altına indirmez."
+TOAST_RULE_SELL,Auto rule: sold {0} at a good price.,Otomatik kural: {0} iyi fiyata satıldı.
+TOAST_RULE_REPAIR,Auto rule: ship repaired ({0} ¢).,Otomatik kural: gemi onarıldı ({0} ¢).
+TOAST_RULE_FUEL,Auto rule: bought {0} fuel.,Otomatik kural: {0} yakıt alındı.
+TRADE_TREND_UP,"Last {0} days: {1:0.0}–{2:0.0} ¢, rising ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, yükseliyor (%{3:+0;-0})"
+TRADE_TREND_DOWN,"Last {0} days: {1:0.0}–{2:0.0} ¢, falling ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, düşüyor (%{3:+0;-0})"
+TRADE_TREND_FLAT,"Last {0} days: {1:0.0}–{2:0.0} ¢, steady ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, durgun (%{3:+0;-0})"
