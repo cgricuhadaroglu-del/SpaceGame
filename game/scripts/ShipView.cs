@@ -54,6 +54,7 @@ public partial class ShipView : Node2D
 
     /// <summary>Kontur kalınlığını yakınlaştırmaya göre ayarlar (ekranda ~2,5 px kalsın).</summary>
     private bool _lod;
+    private float _roof;
 
     public void SetZoom(float zoom)
     {
@@ -61,6 +62,9 @@ public partial class ShipView : Node2D
         float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
         _material?.SetShaderParameter("outline_px", px);
         // uzak zum ayrıntı düzeyi (görev 175): çok parçalı gemide ekranda seçilemeyen ayrıntıları atla
+        // kullanıcı 14.12: uzaklaşınca gemi içi görünmesin. Yakın/orta zumda iç düzen, uzak zumda dış kaplama (çatı) yumuşakça kapanır
+        float roof = Mathf.Round(Mathf.SmoothStep(0.86f, 0.64f, zoom) * 10f) / 10f;
+        if (!Mathf.IsEqualApprox(roof, _roof)) { _roof = roof; QueueRedraw(); }
         bool lod = zoom < 0.4f && Ship is { } sh && sh.Design.Parts.Count > 30;
         if (lod != _lod) { _lod = lod; QueueRedraw(); }
     }
@@ -153,6 +157,13 @@ public partial class ShipView : Node2D
             {
                 Texture2D tex = hpRatio < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
                 if (hpRatio <= 0f) tex = art.Damaged ?? art.Lit;
+                if (hpRatio > 0f && !_lod)
+                {
+                    // sanat turu 6: temas gölgesi. Parça güverteye yapışık etiket gibi durmasın; sağ alta düşen yumuşak gölge + dipte koyu oturma çizgisi
+                    var sr = PartRect(design, p);
+                    DrawRect(new Rect2(sr.Position + new Vector2(2.5f, 3.5f), sr.Size).Grow(0.5f), new Color(0f, 0f, 0f, 0.22f));
+                    DrawRect(new Rect2(sr.Position + new Vector2(1.2f, 1.8f), sr.Size).Grow(-1f), new Color(0f, 0f, 0f, 0.26f));
+                }
                 DrawPartTexture(design, p, tex, null, hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : Colors.White);
             }
             else
@@ -172,11 +183,27 @@ public partial class ShipView : Node2D
             if (_lod || p.Def.Category != PartCategory.Turret || !Ship.IsPartAlive(i)) continue;
             var c = PartRect(design, p).GetCenter();
             var dir = Vector2.FromAngle(Ship.TurretAngle[i] - Rotation);
-            DrawLine(c, c + dir * p.Def.Width * U * 0.55f, new Color(0.15f, 0.13f, 0.12f), 5f);
-            DrawCircle(c, p.Def.Width * U * 0.22f, new Color(0.6f, 0.2f, 0.18f));
+            // sanat turu 6: geri tepme. Atıştan hemen sonra namlu geri kaçar, bekleme süresinin ilk dörtte birinde yerine döner.
+            float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
+            float since = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
+            float kick = since < 0.25f ? 1f - since / 0.25f : 0f;
+            float bl = p.Def.Width * U * (0.62f - 0.2f * kick);
+            float bw = Mathf.Max(4f, p.Def.Width * U * 0.16f);
+            var bside = dir.Orthogonal();
+            DrawLine(c + new Vector2(1.5f, 2f), c + dir * bl + new Vector2(1.5f, 2f), new Color(0f, 0f, 0f, 0.3f), bw + 1f);   // namlu gölgesi
+            DrawLine(c, c + dir * bl, new Color(0.11f, 0.1f, 0.1f), bw + 2f);
+            DrawLine(c - bside * bw * 0.15f, c + dir * bl - bside * bw * 0.15f, new Color(0.42f, 0.4f, 0.38f), bw * 0.45f);          // üst ışık
+            DrawLine(c + dir * (bl - 3f), c + dir * bl, new Color(0.05f, 0.05f, 0.05f), bw + 4f);                                  // namlu ağzı bileziği
+            if (kick > 0.4f) Glow.Disc(this, c + dir * bl, bw * 2.2f * kick, new Color(1f, 0.8f, 0.45f, 0.7f * kick));              // sıcak ağız
+            float dr = p.Def.Width * U * 0.24f;
+            DrawCircle(c, dr + 1.5f, new Color(0.08f, 0.07f, 0.07f));
+            DrawCircle(c - dir * 2f * kick, dr, new Color(0.6f, 0.2f, 0.18f));
+            DrawCircle(c - dir * 2f * kick + new Vector2(-dr * 0.3f, -dr * 0.3f), dr * 0.35f, new Color(1f, 0.6f, 0.5f, 0.6f));
         }
 
-        if (!_lod) DrawCrew(design);
+        if (!_lod && _roof < 1f) DrawWalls(design);
+        if (_roof > 0f) DrawRoof(design, _roof);
+        if (!_lod && _roof < 0.75f) DrawCrew(design);
         if (ShowDebug) DrawDebug();
         DrawLivery(design);
     }
@@ -276,6 +303,177 @@ public partial class ShipView : Node2D
                     target.DrawLine(a + inward * 1.9f, b + inward * 1.9f, new Color(0f, 0f, 0f, 0.3f), 1f, true);
                 }
             }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ShipDesign, System.Collections.Generic.List<(Vector2 A, Vector2 B)>> DoorCache = new();
+
+    /// <summary>İç parçaların koridor ya da yatakhaneye değdiği ortak kenarların orta noktasında birer kapı (yerel koordinat).</summary>
+    private static System.Collections.Generic.List<(Vector2 A, Vector2 B)> Doors(ShipDesign d) => DoorCache.GetValue(d, dd =>
+    {
+        var list = new System.Collections.Generic.List<(Vector2, Vector2)>();
+        const float e = 0.02f;
+        for (int i = 0; i < dd.Parts.Count; i++)
+        {
+            var a = dd.Parts[i];
+            if (Exterior(a) || Uzay.Sim.World.Logistics.IsCorridor(a.Def)) continue;
+            var ra = a.Rect;
+            for (int j = 0; j < dd.Parts.Count; j++)
+            {
+                var b = dd.Parts[j];
+                if (i == j || !Uzay.Sim.World.Logistics.IsCorridor(b.Def)) continue;
+                var rb = b.Rect;
+                float oy0 = System.MathF.Max(ra.Y, rb.Y), oy1 = System.MathF.Min(ra.Y + ra.H, rb.Y + rb.H);
+                float ox0 = System.MathF.Max(ra.X, rb.X), ox1 = System.MathF.Min(ra.X + ra.W, rb.X + rb.W);
+                float half = 0.3f;
+                if (oy1 - oy0 > 0.5f)
+                {
+                    float my = (oy0 + oy1) / 2;
+                    float? x = System.MathF.Abs(ra.X + ra.W - rb.X) < e ? ra.X + ra.W : System.MathF.Abs(rb.X + rb.W - ra.X) < e ? ra.X : null;
+                    if (x is { } xx) list.Add((CellRect(dd, xx, my - half, 0, 0).Position, CellRect(dd, xx, my + half, 0, 0).Position));
+                }
+                if (ox1 - ox0 > 0.5f)
+                {
+                    float mx = (ox0 + ox1) / 2;
+                    float? y = System.MathF.Abs(ra.Y + ra.H - rb.Y) < e ? ra.Y + ra.H : System.MathF.Abs(rb.Y + rb.H - ra.Y) < e ? ra.Y : null;
+                    if (y is { } yy) list.Add((CellRect(dd, mx - half, yy, 0, 0).Position, CellRect(dd, mx + half, yy, 0, 0).Position));
+                }
+            }
+        }
+        return list;
+    });
+
+    /// <summary>
+    /// Cosmoteer iç görünümü: her iç parça duvarla çevrili bir odadır, koridora açılan yerde kapı eşiği vardır.
+    /// Duvar koyu kalın çizgi + içte ince ışık; kapı duvarı keser, kehribar eşik ve iki koyu kasa.
+    /// </summary>
+    private void DrawWalls(ShipDesign design)
+    {
+        float a = 1f - _roof;
+        var wall = new Color(0.07f, 0.07f, 0.09f, 0.95f * a);
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (Exterior(p) || Uzay.Sim.World.Logistics.IsCorridor(p.Def)) continue;
+            var r = PartRect(design, p);
+            DrawRect(r.Grow(-1.2f), wall, false, 2.6f);
+            DrawRect(r.Grow(-3.2f), new Color(1f, 1f, 1f, 0.1f * a), false, 1f);
+        }
+        foreach (var (da, db) in Doors(design))
+        {
+            var n = (db - da).Normalized();
+            DrawLine(da, db, new Color(0.5f, 0.46f, 0.36f, a), 6.5f);          // eşik: duvarı keser
+            DrawLine(da + n * 1.5f, db - n * 1.5f, new Color(0.98f, 0.76f, 0.3f, a), 2.2f); // kehribar kapı çizgisi
+            var t2 = new Vector2(-n.Y, n.X) * 4f;
+            DrawLine(da - t2, da + t2, wall, 2.4f); DrawLine(db - t2, db + t2, wall, 2.4f); // kasalar
+        }
+    }
+
+    /// <summary>Dışta duran donanım (silah, taret, motor, zırh, maden lazeri) çatının üstünde kalır; gerisi iç hacimdir.</summary>
+    private static bool Exterior(PlacedPart p) => p.Def.Category is PartCategory.Weapon or PartCategory.Turret or PartCategory.Engine or PartCategory.Armor or PartCategory.MiningLaser;
+
+    /// <summary>
+    /// Dış kaplama: iç hacimli parçaların (reaktör, ambar, köprü, koridor, yatakhane...) üstünü ırk renginde zırh levhası örter.
+    /// Her oda türünün çatıda küçük bir işareti var (reaktör bacası, köprü camı, ambar kapağı, kalkan kubbesi) ki uzaktan da gemi okunabilsin.
+    /// </summary>
+    private void DrawRoof(ShipDesign design, float a)
+    {
+        string look = design.Blueprint.Look ?? Ship?.Style ?? "";
+        var pal = TilePalette(look);
+        // çizilmiş gövdelerde çatı gövde kabuğuyla aynı malzemeden olmalı (gen.py hullpal ile eş)
+        if (!design.Hull.Custom && design.Blueprint.Look is null)
+            pal = look switch
+            {
+                "mavi" => (new(0.68f, 0.74f, 0.8f), new(0.6f, 0.66f, 0.73f), pal.Deck, pal.Trim),
+                "korsan" => (new(0.31f, 0.24f, 0.21f), new(0.25f, 0.19f, 0.16f), pal.Deck, pal.Trim),
+                "orun" => (new(0.17f, 0.42f, 0.4f), new(0.14f, 0.35f, 0.34f), pal.Deck, pal.Trim),
+                "kul" => (new(0.21f, 0.19f, 0.2f), new(0.16f, 0.14f, 0.16f), pal.Deck, pal.Trim),
+                "orgu" => pal,
+                _ => (new(0.56f, 0.5f, 0.41f), new(0.49f, 0.43f, 0.35f), pal.Deck, new(0.95f, 0.72f, 0.3f)),
+            };
+        var hull = design.Hull;
+        var seam = new Color(0f, 0f, 0f, 0.3f * a); var lite = new Color(1f, 1f, 1f, 0.14f * a); var shade = new Color(0f, 0f, 0f, 0.2f * a);
+        // karo gövdede boş iç güverte hücreleri de kapanır
+        if (hull.Custom)
+        {
+            var ext = new bool[hull.Width, hull.Height];
+            foreach (var p in design.Parts)
+                if (Exterior(p))
+                {
+                    var pr = p.Rect;
+                    for (int yy = (int)System.MathF.Floor(pr.Y); yy < (int)System.MathF.Ceiling(pr.Y + pr.H); yy++) for (int xx = (int)System.MathF.Floor(pr.X); xx < (int)System.MathF.Ceiling(pr.X + pr.W); xx++)
+                        if (xx >= 0 && yy >= 0 && xx < hull.Width && yy < hull.Height) ext[xx, yy] = true;
+                }
+            for (int y = 0; y < hull.Height; y++)
+                for (int x = 0; x < hull.Width; x++)
+                {
+                    if (ext[x, y] || !Uzay.Sim.Ships.CustomHull.Filled(hull.Layout, x, y) || Uzay.Sim.Ships.CustomHull.OpenEdges(hull.Layout, x, y) != 0) continue;
+                    var r = CellRect(design, x, y, 1, 1);
+                    DrawRect(r, new Color(((x + y) & 1) == 0 ? pal.Fill : pal.Plate, a));
+                    DrawRect(new Rect2(r.Position, new Vector2(r.Size.X, 1.5f)), lite);
+                    DrawRect(r, seam, false, 1f);
+                }
+        }
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (Exterior(p)) continue;
+            bool alive = Ship is null || Ship.IsPartAlive(i);
+            var r = PartRect(design, p);
+            var c = r.GetCenter(); float m = Mathf.Min(r.Size.X, r.Size.Y);
+            var baseCol = (((int)p.CX + (int)p.CY) & 1) == 0 ? pal.Fill : pal.Plate;
+            if (!alive) baseCol = baseCol.Darkened(0.55f);
+            DrawRect(r, new Color(baseCol, a));
+            // levha: üst ışık, alt gölge, derz, köşe cıvataları
+            DrawRect(new Rect2(r.Position + new Vector2(1.5f, 1.5f), new Vector2(r.Size.X - 3f, r.Size.Y * 0.16f)), lite);
+            DrawRect(new Rect2(r.Position.X + 1.5f, r.End.Y - r.Size.Y * 0.14f - 1.5f, r.Size.X - 3f, r.Size.Y * 0.14f), shade);
+            DrawRect(r.Grow(-0.5f), seam, false, 1.2f);
+            float q = 3.5f;
+            foreach (var cp in new[] { r.Position + new Vector2(q, q), new Vector2(r.End.X - q, r.Position.Y + q), r.End - new Vector2(q, q), new Vector2(r.Position.X + q, r.End.Y - q) })
+                DrawCircle(cp, 1f, new Color(0f, 0f, 0f, 0.35f * a));
+            if (!alive) { DrawLine(r.Position + new Vector2(3, 3), r.End - new Vector2(3, 3), new Color(0.05f, 0.04f, 0.04f, 0.7f * a), 2f); continue; }
+            var trim = new Color(pal.Trim, a);
+            switch (p.Def.Category)
+            {
+                case PartCategory.Reactor:
+                    // baca ızgarası + içten sızan ışık
+                    DrawCircle(c, m * 0.3f, new Color(0.08f, 0.08f, 0.1f, a));
+                    Glow.Disc(this, c, m * 0.42f, new Color(0.6f, 1f, 0.45f, 0.55f * a));
+                    for (int k = -1; k <= 1; k++) DrawLine(c + new Vector2(-m * 0.24f, k * m * 0.12f), c + new Vector2(m * 0.24f, k * m * 0.12f), new Color(0.08f, 0.08f, 0.1f, a), 2f);
+                    DrawArc(c, m * 0.3f, 0, Mathf.Tau, 20, trim, 1.6f, true);
+                    break;
+                case PartCategory.Bridge:
+                    // köprü camı: öne bakan koyu cam şeridi, içinde ılık ışık
+                    var win = new Rect2(c + new Vector2(m * 0.05f, -m * 0.3f), new Vector2(m * 0.26f, m * 0.6f));
+                    DrawRect(win.Grow(1.5f), new Color(0.07f, 0.07f, 0.09f, a));
+                    DrawRect(win, new Color(0.35f, 0.75f, 0.95f, a));
+                    DrawRect(new Rect2(win.Position, new Vector2(win.Size.X * 0.4f, win.Size.Y)), new Color(0.8f, 0.95f, 1f, 0.6f * a));
+                    DrawRect(r.Grow(-3f), trim, false, 1.6f);
+                    break;
+                case PartCategory.Shield:
+                    DrawArc(c, m * 0.3f, 0, Mathf.Tau, 24, new Color(0.45f, 0.8f, 1f, 0.9f * a), 2f, true);
+                    Glow.Disc(this, c, m * 0.34f, new Color(0.45f, 0.8f, 1f, 0.4f * a));
+                    DrawCircle(c, m * 0.1f, new Color(0.85f, 0.95f, 1f, a));
+                    break;
+                case PartCategory.Cargo:
+                    // ambar kapağı: çift kanat + çapraz bağ
+                    var hatch = r.Grow(-m * 0.2f);
+                    DrawRect(hatch, new Color(0f, 0f, 0f, 0.16f * a));
+                    DrawRect(hatch, seam, false, 1.5f);
+                    DrawLine(new Vector2(c.X, hatch.Position.Y), new Vector2(c.X, hatch.End.Y), seam, 1.5f);
+                    break;
+                case PartCategory.Hangar:
+                    for (int k = 0; k < 4; k++) { float yy = r.Position.Y + r.Size.Y * (0.2f + k * 0.2f); DrawLine(new Vector2(r.Position.X + 4, yy), new Vector2(r.End.X - 4, yy), new Color(0.95f, 0.8f, 0.25f, 0.8f * a), 2f); }
+                    break;
+                case PartCategory.Scanner:
+                    DrawArc(c, m * 0.26f, -1.2f, 1.2f, 12, trim, 2f, true); DrawCircle(c, m * 0.08f, trim);
+                    break;
+                default:
+                    if (Uzay.Sim.World.Logistics.IsCorridor(p.Def)) break; // koridor: düz levha, omurga gibi süreklidir
+                    DrawRect(new Rect2(c - new Vector2(m * 0.14f, m * 0.14f), new Vector2(m * 0.28f, m * 0.28f)), new Color(0f, 0f, 0f, 0.2f * a));
+                    DrawRect(new Rect2(c - new Vector2(m * 0.14f, m * 0.14f), new Vector2(m * 0.28f, m * 0.28f)), trim, false, 1.4f);
+                    break;
+            }
+        }
     }
 
     /// <summary>Koridor ve yaşam odası kendi çizimiyle (C11): koridor açık zemin şeridi, oda ranzalı kutu.</summary>
@@ -683,10 +881,13 @@ public partial class EmitView : Node2D
         var head = new Vector2(x0, yMid);
         var back = Vector2.Left;
         // geniş soluk hale, renkli gövde, sıcak beyaz çekirdek (yumuşak dokular, toplamalı)
-        Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.5f, h * 1.5f, new Color(col, 0.28f * thrust + 0.1f));
-        Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.8f, new Color(col, 0.85f), Glow.Hot);
-        Glow.Streak(this, head, Vector2.Right, len * 0.55f, h * 0.38f, new Color(1f, 0.97f, 0.9f, 0.95f), Glow.Hot);
-        Glow.Disc(this, head, h * 0.55f, new Color(col.Lightened(0.4f), 0.7f));
+        // sanat turu 6: alev renkli kalsın. Büyük motorlarda boy kısılır, beyaz çekirdek küçük ve kısa; doygun gövde okunur
+        len = Mathf.Min(len, 26f + h * 2.6f);
+        Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.35f, h * 1.3f, new Color(col, 0.16f * thrust + 0.06f));
+        Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.62f, new Color(col.Darkened(0.12f), 0.7f));
+        Glow.Streak(this, head, Vector2.Right, len * 0.6f, h * 0.36f, new Color(col.Lightened(0.25f), 0.75f), Glow.Hot);
+        Glow.Streak(this, head, Vector2.Right, len * 0.28f, h * 0.18f, new Color(1f, 0.98f, 0.92f, 0.8f), Glow.Hot);
+        Glow.Disc(this, head, h * 0.42f, new Color(col.Lightened(0.3f), 0.5f));
         // imza biçimi: uzun ince alevlerde (iyon, art yakıcı, sıçrama) iğne çekirdek; geniş kısa alevlerde (Kül, kristal) yanlara taşan sis lobları
         if (fs.Len >= 1.4f) Glow.Streak(this, head, Vector2.Right, len * 1.25f, h * 0.14f, new Color(1f, 1f, 1f, 0.9f), Glow.Hot);
         if (fs.Wid >= 1.15f)

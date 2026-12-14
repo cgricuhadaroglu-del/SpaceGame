@@ -184,7 +184,7 @@ public partial class CombatFx : Node2D
                     dir = Vector2.FromAngle(ang);
                 }
                 bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.1f : 0.09f, Size = energy ? 8 : 10, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : 11, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
                 if (e.Type == Uzay.Sim.Data.DamageType.Kinetic && Settings.VfxScale > 0.5f) AddSmoke(pos + dir * 6f, 1, 6f, 0.5f, dir * 30f);
                 break;
             }
@@ -422,14 +422,34 @@ public partial class CombatFx : Node2D
                 }
                 case CombatEventKind.Fired:
                 {
-                    float a = 1 - t;
+                    // sanat turu 6: namlu ateşi iki evreli. İlk üçte bir: beyaz patlama + yıldız kolları; sonra renkli dil söner, halka açılır.
+                    float a = 1 - t, a2 = a * a;
                     var side = f.Dir.Orthogonal();
-                    float L = f.Size * 2.2f;
-                    DrawColoredPolygon(new[] { f.Pos + side * f.Size * 0.45f, f.Pos - side * f.Size * 0.45f, f.Pos + f.Dir * L }, new Color(c, 0.85f * a));
-                    Glow.Disc(this, f.Pos, f.Size * 2.2f * a, new Color(c, 0.7f * a));
-                    Glow.Streak(this, f.Pos + f.Dir * L * 1.3f, f.Dir, L * 1.6f, f.Size * 1.1f, new Color(c.Lightened(0.3f), 0.8f * a), Glow.Hot);
-                    Glow.Streak(this, f.Pos + side * f.Size, side, f.Size * 2f, f.Size * 0.35f, new Color(1, 1, 0.9f, 0.6f * a), Glow.Hot);
-                    DrawCircle(f.Pos, f.Size * 0.45f * a, new Color(1, 1, 0.9f, 0.9f * a));
+                    bool energy = c.B > c.R || c.G < 0.6f && c.R > 0.9f && c.B < 0.4f && f.Size < 10f;
+                    float L = f.Size * (2.6f + 1.2f * (1 - t));
+                    Glow.Disc(this, f.Pos + f.Dir * f.Size * 0.6f, f.Size * 4.2f, new Color(c, 0.3f * a));       // gövdeye vuran ışık
+                    Glow.Streak(this, f.Pos + f.Dir * L * 1.4f, f.Dir, L * 1.7f, f.Size * 1.5f, new Color(c, 0.75f * a));
+                    Glow.Streak(this, f.Pos + f.Dir * L, f.Dir, L * 1.1f, f.Size * 0.8f, new Color(c.Lightened(0.45f), 0.95f * a), Glow.Hot);
+                    // yan püskürme (namlu freni): iki kısa çapraz dil
+                    foreach (float sg in new[] { 1f, -1f })
+                    {
+                        var sd = (side * sg + f.Dir * 0.55f).Normalized();
+                        Glow.Streak(this, f.Pos + sd * f.Size * 1.5f, sd, f.Size * 1.6f, f.Size * 0.5f, new Color(c.Lightened(0.25f), 0.8f * a2), Glow.Hot);
+                    }
+                    if (t < 0.4f)
+                    {
+                        float fa = 1 - t / 0.4f;
+                        Glow.Disc(this, f.Pos + f.Dir * f.Size * 0.5f, f.Size * 1.5f, new Color(1f, 1f, 0.92f, fa), Glow.Hot);
+                        Glow.Streak(this, f.Pos + side * f.Size * 2.2f, side, f.Size * 4.4f, f.Size * 0.3f, new Color(1f, 1f, 0.9f, 0.8f * fa), Glow.Hot);
+                    }
+                    if (energy) Glow.Shock(this, f.Pos + f.Dir * f.Size * 0.4f, f.Size * (0.8f + 2.2f * t), new Color(c.Lightened(0.3f), 0.7f * a2));
+                    else
+                        for (int k = 0; k < 3; k++)   // kinetik: namludan saçılan kıvılcımlar
+                        {
+                            var sdir = (f.Dir + side * (k - 1) * 0.45f).Normalized();
+                            var sp = f.Pos + sdir * f.Size * (1.5f + 5f * t + k * 0.6f);
+                            DrawLine(sp, sp - sdir * 4f, new Color(1f, 0.85f, 0.45f, a), 1.5f);
+                        }
                     break;
                 }
                 default:
@@ -446,6 +466,12 @@ public partial class CombatFx : Node2D
                         Glow.Disc(this, f.Pos + Vector2.FromAngle(la) * r * 0.55f, r * (0.55f + 0.12f * Mathf.Sin(la * 3f)), new Color(c.Lightened(0.15f), 0.5f * a), Glow.Hot);
                     }
                     Glow.Disc(this, f.Pos, r * 0.55f * (1f - 0.5f * t), new Color(1f, 1f, 0.9f, 0.95f * a), Glow.Hot);
+                    if (f.Kind == CombatEventKind.Hit && f.Weapon != "boom" && f.Size < 18f)
+                    {
+                        // küçük isabet: ince kıvılcım halkası + kısa beyaz parlama (her mermi vuruşu hissedilsin)
+                        Glow.Shock(this, f.Pos, f.Size * (0.6f + 2.4f * t), new Color(c.Lightened(0.2f), 0.75f * a * a));
+                        if (t < 0.25f) Glow.Disc(this, f.Pos, f.Size * 2.2f, new Color(1f, 1f, 0.92f, 0.7f * (1 - t / 0.25f)), Glow.Hot);
+                    }
                     if (f.Weapon == "ion")
                     {
                         // elektrik arkları: her karede yeniden dağılan zikzaklar

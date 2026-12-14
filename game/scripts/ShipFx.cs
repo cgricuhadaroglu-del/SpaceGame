@@ -159,8 +159,9 @@ public partial class ShipFx : Node2D
             {
                 case Kind.Trail:
                 {
-                    var c = p.Color.Lerp(new Color(0.45f, 0.6f, 1f), t);
-                    l.DrawCircle(p.Pos, p.Size * (1f - 0.6f * t), new Color(c, 0.7f * (1f - t)));
+                    // sanat turu 6: iz beyaza patlamasın. Yumuşak, düşük alfalı diskler; renk soğuyarak koyulaşır
+                    var c = p.Color.Lerp(p.Color.Darkened(0.45f), t);
+                    Glow.Disc(l, p.Pos, p.Size * (1.7f - 0.7f * t), new Color(c, 0.2f * (1f - t) * (1f - t)));
                     break;
                 }
                 case Kind.Smoke:

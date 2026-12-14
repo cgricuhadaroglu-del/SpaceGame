@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 
 namespace Uzay.Game;
@@ -84,7 +85,13 @@ public partial class Background : Node2D
             for (int k = 0; k < 14; k++)
             {
                 var off = Vector2.FromAngle(dir + rng.RandfRange(-0.5f, 0.5f)) * rng.RandfRange(-420f, 420f) + new Vector2(rng.RandfRange(-140, 140), rng.RandfRange(-140, 140));
-                clouds.Add(new Cloud { Pos = core + off, Radius = rng.RandfRange(160f, 420f), Color = new Color(col.Lerp(pal.B, rng.Randf() * 0.5f), rng.RandfRange(0.05f, 0.11f)) });
+                clouds.Add(new Cloud { Pos = core + off, Radius = rng.RandfRange(160f, 420f), Color = new Color(col.Lerp(pal.B, rng.Randf() * 0.5f), rng.RandfRange(0.07f, 0.15f)) });
+            }
+            // sanat turu 6: bulutsunun içinde parlak düğümler (değer aralığı genişlesin, düz sis gibi durmasın)
+            for (int k = 0; k < 6; k++)
+            {
+                var off = Vector2.FromAngle(dir + rng.RandfRange(-0.4f, 0.4f)) * rng.RandfRange(-300f, 300f) + new Vector2(rng.RandfRange(-90, 90), rng.RandfRange(-90, 90));
+                clouds.Add(new Cloud { Pos = core + off, Radius = rng.RandfRange(50f, 130f), Color = new Color(col.Lerp(Colors.White, 0.35f), rng.RandfRange(0.1f, 0.2f)) });
             }
         }
         _clouds = clouds.ToArray();
@@ -97,6 +104,16 @@ public partial class Background : Node2D
             dust.Add(new Cloud { Pos = new Vector2(x, y0 + (x - Tile / 2) * slope + rng.RandfRange(-60, 60)), Radius = rng.RandfRange(140f, 300f), Color = new Color(0.55f, 0.6f, 0.8f, rng.RandfRange(0.025f, 0.05f)) });
         }
         _dust = dust.ToArray();
+        // samanyolu şeridinde yıldız kalabalığı: en uzak katmana şerit boyunca sık, soluk yıldızlar
+        var band = new Star[520];
+        for (int i = 0; i < band.Length; i++)
+        {
+            float x = rng.RandfRange(0, Tile);
+            float spread = rng.Randfn(0f, 110f);
+            var bc = Spectrum[(int)(rng.Randi() % (uint)Spectrum.Length)];
+            band[i] = new Star { Pos = new Vector2(x, y0 + (x - Tile / 2) * slope + spread), Size = rng.RandfRange(0.6f, 1.3f), Phase = rng.RandfRange(0, Mathf.Tau), Color = new Color(bc, rng.RandfRange(0.25f, 0.6f)) };
+        }
+        _layers = _layers.Prepend(new Layer { Factor = 0.008f, Stars = band }).ToArray();
     }
 
     private static Layer MakeLayer(RandomNumberGenerator rng, float factor, int count, float min, float max, float alpha)

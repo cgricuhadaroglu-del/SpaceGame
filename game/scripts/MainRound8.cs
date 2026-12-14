@@ -62,6 +62,20 @@ public partial class Main
     {
         var b = new Button { FocusMode = Control.FocusModeEnum.None, ClipText = false };
         b.AddThemeFontSizeOverride("font_size", 13);
+        // sanat turu 6: eylem çubuğu düz gri yazı değil, tuş kapağı gibi çipler (koyu gövde, kehribar alt çizgi; kapalıyken soluk)
+        StyleBoxFlat Chip(Color bg, Color line, float a)
+        {
+            var sb = new StyleBoxFlat { BgColor = new Color(bg, a), BorderColor = line };
+            sb.BorderWidthBottom = 2; sb.SetCornerRadiusAll(5); sb.ContentMarginLeft = 9; sb.ContentMarginRight = 9; sb.ContentMarginTop = 4; sb.ContentMarginBottom = 5;
+            return sb;
+        }
+        var amberLine = new Color(0.95f, 0.7f, 0.28f);
+        b.AddThemeStyleboxOverride("normal", Chip(new Color(0.09f, 0.1f, 0.14f), new Color(amberLine, 0.75f), 0.82f));
+        b.AddThemeStyleboxOverride("hover", Chip(new Color(0.16f, 0.17f, 0.22f), amberLine, 0.95f));
+        b.AddThemeStyleboxOverride("pressed", Chip(new Color(0.3f, 0.22f, 0.1f), amberLine.Lightened(0.3f), 0.95f));
+        b.AddThemeStyleboxOverride("disabled", Chip(new Color(0.07f, 0.075f, 0.1f), new Color(0.4f, 0.4f, 0.45f, 0.4f), 0.5f));
+        b.AddThemeColorOverride("font_color", new Color(0.93f, 0.9f, 0.82f));
+        b.AddThemeColorOverride("font_disabled_color", new Color(0.6f, 0.6f, 0.65f, 0.55f));
         if (hold)
         {
             // basılı tutulan eylem: düğme basılıyken tuş da basılı sayılır

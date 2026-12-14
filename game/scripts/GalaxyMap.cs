@@ -315,6 +315,116 @@ public partial class GalaxyMap : CanvasLayer
 
     // ------------------------------------------------------------------ çizim
 
+    // ---- gökyüzü (kullanıcı 14.12: harita arkasında yıldızlar, uzay, bulutsu; düz ızgara yerine derin uzay) ----
+    private struct SkyStar { public Vector2 P; public float R, Ph, Sp; public Color C; }
+    private struct SkyCloud { public System.Numerics.Vector2 G; public float R, Ph; public Color C; }
+    private List<SkyStar>? _skyStars;
+    private List<SkyCloud>? _skyClouds;
+    private int _skyFor = -1;
+
+    private void BuildSky()
+    {
+        var g = _sim!.Galaxy;
+        _skyFor = g.Systems.Count;
+        var rng = new Random(g.Systems.Count * 7919 + (int)(g.Systems[0].MapPosition.X * 13f));
+        _skyStars = new List<SkyStar>();
+        Color[] tint = { new(0.75f, 0.85f, 1f), new(1f, 0.95f, 0.85f), new(1f, 0.8f, 0.6f), new(0.8f, 0.75f, 1f), new(0.7f, 1f, 0.95f) };
+        // üç derinlik: toz (çok, sönük), orta, yakın (az, parlak, ışık haçlı). Konum 0..1 ekran oranı.
+        for (int i = 0; i < 900; i++)
+        {
+            float depth = i < 620 ? 0 : i < 850 ? 1 : 2;
+            // yıldızların üçte biri çapraz bir kuşakta toplanır (samanyolu bandı)
+            float x = (float)rng.NextDouble(), y = (float)rng.NextDouble();
+            if (i % 3 == 0) { float u = (float)rng.NextDouble(); float off = ((float)rng.NextDouble() + (float)rng.NextDouble() - 1f) * 0.16f; x = u; y = 0.78f - u * 0.56f + off; }
+            _skyStars.Add(new SkyStar
+            {
+                P = new Vector2(x, y), R = depth == 0 ? 0.6f + (float)rng.NextDouble() * 0.5f : depth == 1 ? 1f + (float)rng.NextDouble() * 0.8f : 1.6f + (float)rng.NextDouble() * 1.2f,
+                Ph = (float)rng.NextDouble() * 6.28f, Sp = 0.4f + (float)rng.NextDouble() * 1.6f,
+                C = new Color(tint[rng.Next(tint.Length)], depth == 0 ? 0.28f + (float)rng.NextDouble() * 0.25f : depth == 1 ? 0.55f + (float)rng.NextDouble() * 0.3f : 0.95f),
+            });
+        }
+        // bulutsular galaksi koordinatına bağlı: harita açıldıkça aynı yerde kalır
+        float minX = g.Systems.Min(q => q.MapPosition.X), maxX = g.Systems.Max(q => q.MapPosition.X), minY = g.Systems.Min(q => q.MapPosition.Y), maxY = g.Systems.Max(q => q.MapPosition.Y);
+        float span = Mathf.Max(maxX - minX, maxY - minY);
+        Color[] neb = { new(0.16f, 0.55f, 0.7f), new(0.6f, 0.22f, 0.62f), new(0.85f, 0.45f, 0.2f), new(0.25f, 0.3f, 0.8f), new(0.15f, 0.65f, 0.5f), new(0.75f, 0.25f, 0.35f) };
+        _skyClouds = new List<SkyCloud>();
+        for (int i = 0; i < 26; i++)
+        {
+            // çekirdekler kümeler halinde: her 4 bulut bir merkezin çevresinde
+            var core = new System.Numerics.Vector2(minX + (float)rng.NextDouble() * (maxX - minX), minY + (float)rng.NextDouble() * (maxY - minY));
+            var col = neb[rng.Next(neb.Length)];
+            for (int k = 0; k < 4; k++)
+                _skyClouds.Add(new SkyCloud
+                {
+                    G = core + new System.Numerics.Vector2(((float)rng.NextDouble() - 0.5f) * span * 0.16f, ((float)rng.NextDouble() - 0.5f) * span * 0.12f),
+                    R = span * (0.07f + (float)rng.NextDouble() * 0.1f), Ph = (float)rng.NextDouble() * 6.28f,
+                    C = col.Lerp(neb[rng.Next(neb.Length)], (float)rng.NextDouble() * 0.35f),
+                });
+        }
+    }
+
+    private void DrawSky(Vector2 size, float t)
+    {
+        var g = _sim!.Galaxy;
+        if (_skyStars is null || _skyFor != g.Systems.Count) BuildSky();
+        // zemin: lacivertten mora düşey geçiş
+        var top = new Color(0.015f, 0.022f, 0.05f); var bot = new Color(0.045f, 0.02f, 0.065f);
+        _canvas.DrawPolygon(new[] { Vector2.Zero, new Vector2(size.X, 0), size, new Vector2(0, size.Y) }, new[] { top, top, bot, bot });
+        // samanyolu bandı: çapraz geniş soluk ışık
+        for (int i = 0; i < 9; i++)
+        {
+            float u = i / 8f;
+            var c = new Vector2(size.X * u, size.Y * (0.78f - u * 0.56f));
+            Glow.Disc(_canvas, c, size.Y * 0.34f, new Color(0.35f, 0.42f, 0.75f, 0.05f));
+            Glow.Disc(_canvas, c, size.Y * 0.16f, new Color(0.8f, 0.7f, 0.9f, 0.035f));
+        }
+        float unit = (ToScreen(new System.Numerics.Vector2(1, 0)) - ToScreen(System.Numerics.Vector2.Zero)).X;
+        foreach (var c in _skyClouds!)
+        {
+            var p = ToScreen(c.G) + new Vector2(Mathf.Sin(t * 0.05f + c.Ph), Mathf.Cos(t * 0.04f + c.Ph)) * 6f;
+            float r = c.R * unit;
+            if (p.X < -r || p.Y < -r || p.X > size.X + r || p.Y > size.Y + r) continue;
+            float a = 0.085f + 0.02f * Mathf.Sin(t * 0.2f + c.Ph);
+            Glow.Disc(_canvas, p, r, new Color(c.C, a));
+            Glow.Disc(_canvas, p + new Vector2(r * 0.18f, -r * 0.1f), r * 0.45f, new Color(c.C.Lightened(0.35f), a * 0.8f));
+        }
+        // keşfedilmemiş sistemler: adsız, çizgisiz uzak ışıklar (galaksinin büyüklüğü sezilsin, bilgi vermesin)
+        foreach (var s in g.Systems)
+        {
+            if (s.Known) continue;
+            var p = ToScreen(s.MapPosition);
+            if (p.X < 0 || p.Y < 0 || p.X > size.X || p.Y > size.Y) continue;
+            float tw = 0.5f + 0.25f * Mathf.Sin(t * 0.9f + s.Id * 1.7f);
+            Glow.Disc(_canvas, p, 7f, new Color(0.7f, 0.8f, 1f, 0.16f * tw));
+            _canvas.DrawRect(new Rect2(p - new Vector2(1, 1), new Vector2(2, 2)), new Color(0.85f, 0.9f, 1f, 0.5f * tw));
+        }
+        foreach (var st in _skyStars!)
+        {
+            var p = st.P * size;
+            float tw = 0.75f + 0.25f * Mathf.Sin(t * st.Sp + st.Ph);
+            if (st.R < 1.6f) _canvas.DrawRect(new Rect2(p, new Vector2(st.R, st.R)), new Color(st.C, st.C.A * tw));
+            else
+            {
+                Glow.Disc(_canvas, p, st.R * 4.5f, new Color(st.C, 0.22f * tw));
+                _canvas.DrawRect(new Rect2(p - new Vector2(st.R, st.R) * 0.5f, new Vector2(st.R, st.R)), new Color(1, 1, 1, tw));
+                if (st.R > 2.3f)
+                {
+                    _canvas.DrawLine(p - new Vector2(st.R * 3.2f, 0), p + new Vector2(st.R * 3.2f, 0), new Color(st.C, 0.3f * tw), 1f);
+                    _canvas.DrawLine(p - new Vector2(0, st.R * 3.2f), p + new Vector2(0, st.R * 3.2f), new Color(st.C, 0.3f * tw), 1f);
+                }
+            }
+        }
+        // bulunduğun sistemden menzil halkaları (deniz haritası hissi)
+        var here = ToScreen(_sim.CurrentSystem.MapPosition);
+        for (int k = 1; k <= 4; k++) _canvas.DrawArc(here, k * size.Y * 0.16f, 0, Mathf.Tau, 96, new Color(0.7f, 0.85f, 1f, 0.05f), 1f, true);
+        // kenar kararması
+        var clear = new Color(0, 0, 0, 0); var dark = new Color(0, 0, 0, 0.55f); float vw = size.X * 0.14f, vh = size.Y * 0.16f;
+        _canvas.DrawPolygon(new[] { Vector2.Zero, new Vector2(vw, 0), new Vector2(vw, size.Y), new Vector2(0, size.Y) }, new[] { dark, clear, clear, dark });
+        _canvas.DrawPolygon(new[] { new Vector2(size.X - vw, 0), new Vector2(size.X, 0), size, new Vector2(size.X - vw, size.Y) }, new[] { clear, dark, dark, clear });
+        _canvas.DrawPolygon(new[] { Vector2.Zero, new Vector2(size.X, 0), new Vector2(size.X, vh), new Vector2(0, vh) }, new[] { dark, dark, clear, clear });
+        _canvas.DrawPolygon(new[] { new Vector2(0, size.Y - vh), new Vector2(size.X, size.Y - vh), size, new Vector2(0, size.Y) }, new[] { clear, clear, dark, dark });
+    }
+
     private void DrawMap()
     {
         if (_sim is null) return;
@@ -325,9 +435,7 @@ public partial class GalaxyMap : CanvasLayer
         float t = (float)Time.GetTicksMsec() / 1000f;
         var ink = new Color(0.05f, 0.05f, 0.08f);
 
-        _canvas.DrawRect(new Rect2(Vector2.Zero, size), new Color(0.03f, 0.035f, 0.06f, 1f));
-        for (float x = 0; x < size.X; x += 64) _canvas.DrawLine(new Vector2(x, 0), new Vector2(x, size.Y), new Color(1, 1, 1, 0.025f));
-        for (float y = 0; y < size.Y; y += 64) _canvas.DrawLine(new Vector2(0, y), new Vector2(size.X, y), new Color(1, 1, 1, 0.025f));
+        DrawSky(size, t);
 
         // sahip bölgeleri (karar 388: renk + yumuşak bölge)
         if (_mode == Mode.Politics)
@@ -337,7 +445,7 @@ public partial class GalaxyMap : CanvasLayer
                 if (f.Kind == FactionKind.None) continue;
                 var c = Color.FromString(f.Color, Colors.Gray);
                 var p = ToScreen(s.MapPosition);
-                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 22 + k * 14, new Color(c, 0.05f));
+                Glow.Disc(_canvas, p, 95f, new Color(c, 0.2f));
             }
 
         if (_mode == Mode.Danger)
@@ -392,7 +500,7 @@ public partial class GalaxyMap : CanvasLayer
                     _canvas.DrawDashedLine(a, b, new Color(0.45f, 0.95f, 1f, ap), 3f, 10f, true);
                 }
                 else if (o.Visited && _mode == Mode.Danger) _canvas.DrawLine(a, b, new Color(DangerColor(Math.Max(s.Danger, o.Danger)), 0.8f), 4f, true);
-                else if (o.Visited) _canvas.DrawLine(a, b, new Color(0.75f, 0.85f, 1f, 0.55f), 3f, true);
+                else if (o.Visited) { _canvas.DrawLine(a, b, new Color(0.45f, 0.7f, 1f, 0.12f), 9f, true); _canvas.DrawLine(a, b, new Color(0.8f, 0.9f, 1f, 0.6f), 2f, true); }
                 else _canvas.DrawDashedLine(a, b, new Color(0.75f, 0.85f, 1f, 0.3f), 2f, 8f, true);
             }
 
@@ -462,7 +570,9 @@ public partial class GalaxyMap : CanvasLayer
                 _canvas.DrawArc(p, 15, 0, Mathf.Tau, 32, f.Kind == FactionKind.None ? new Color(1, 1, 1, 0.25f) : oc, 3f, true);
                 if (s.Nebula is { } nb) // bulutsu (görev 46): sistemin ardında renkli sis
                     for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p + new Vector2(8, -4), 14 + k * 6, new Color(nb.Kind == "ion" ? new Color(0.35f, 0.6f, 1f) : new Color(0.95f, 0.65f, 0.3f), 0.07f));
-                for (int k = 3; k >= 1; k--) _canvas.DrawCircle(p, 8 + k * 3, new Color(sc, 0.06f));
+                float stw = 0.85f + 0.15f * Mathf.Sin(t * 1.3f + s.Id);
+                Glow.Disc(_canvas, p, 34f, new Color(sc, 0.3f * stw));
+                Glow.Disc(_canvas, p, 15f, new Color(sc.Lightened(0.4f), 0.45f), Glow.Hot);
                 DrawStarShape(p, s.StarType, 9, sc, ink);
                 if (_sim.Contracts.Any(c => c.ToSystem == s.Id))
                 {

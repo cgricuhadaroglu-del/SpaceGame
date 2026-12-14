@@ -134,13 +134,18 @@ public partial class Main : Node2D
         _toast = new Label
         {
             // üst çubuğun ve yardım satırlarının altında; birden çok bildirim alt alta dizilir
-            AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -520, OffsetRight = 520, OffsetTop = 250, OffsetBottom = 285,
+            AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -360, OffsetRight = 360, OffsetTop = 104, OffsetBottom = 132, GrowVertical = Control.GrowDirection.End,
             HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
         _toast.AddThemeColorOverride("font_color", new Color(0.75f, 1f, 0.8f));
         _toast.AddThemeColorOverride("font_outline_color", Colors.Black);
-        _toast.AddThemeConstantOverride("outline_size", 6);
-        _toast.AddThemeFontSizeOverride("font_size", 22);
+        _toast.AddThemeConstantOverride("outline_size", 3);
+        _toast.AddThemeFontSizeOverride("font_size", 16);
+        // sanat turu 6: bildirim sahnenin ortasında dev yeşil yazı değil; üstte koyu, kehribar kenarlı ince şerit
+        var tsb = new StyleBoxFlat { BgColor = new Color(0.04f, 0.05f, 0.08f, 0.78f), BorderColor = new Color(0.95f, 0.72f, 0.3f, 0.8f) };
+        tsb.BorderWidthLeft = 3; tsb.SetCornerRadiusAll(5); tsb.ContentMarginLeft = 14; tsb.ContentMarginRight = 14; tsb.ContentMarginTop = 6; tsb.ContentMarginBottom = 6;
+        _toast.AddThemeStyleboxOverride("normal", tsb);
+        _toast.Modulate = new Color(1, 1, 1, 0);
         GetNode("Hud").AddChild(_toast);
         _bar = new HudBar { Name = "Bar" };
         GetNode("Hud").AddChild(_bar);
@@ -689,6 +694,9 @@ public partial class Main : Node2D
             var far = g.Systems.Where(x => x.Known && Uzay.Sim.World.Route.Plan(_sim, x.Id) is { } pl && pl.Count >= 2).OrderByDescending(x => Uzay.Sim.World.Route.Plan(_sim, x.Id)!.Count).FirstOrDefault();
             if (far is not null) Uzay.Sim.World.Route.Set(_sim, far.Id);
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--zoom2=")) is { } zd2) _camera.StepZoom(int.Parse(zd2["--zoom2=".Length..]) - _camera.ZoomIndex); // demo zumunu ez
+        if (OS.GetCmdlineUserArgs().Contains("--map-reveal")) // bulutta görsel kontrol: yakın 40 sistem gezilmiş sayılır
+            foreach (var ms in _sim.Galaxy.Systems.OrderBy(q => System.Numerics.Vector2.Distance(q.MapPosition, _sim.CurrentSystem.MapPosition)).Take(40)) { ms.Known = true; ms.Visited = true; }
         if (OS.GetCmdlineUserArgs().Contains("--map-demo")) OpenMap(); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))

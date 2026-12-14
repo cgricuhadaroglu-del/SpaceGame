@@ -986,13 +986,76 @@ def smooth_d(points):
 def inset(points, cx, cy, k):
     return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in points]
 
+def reshape(outline, st, seed):
+    """Irk silueti (kullanıcı 14.12: uzaylı gemileri şekil olarak da farklı olsun). Sınır kutusu aynı kalır (parça ızgarası
+    değişmez), ama burun, kıç ve kenar ritmi ırka göre baştan kurulur:
+    Orun = çatal burunlu, dalgalı kenarlı kabuk; Kül = iğne burun, üç parçaya kırılmış kıç, çentikli kıymık;
+    Sayıcılar = yalnız dik açı, basamaklı burun ve mazgallı kenar; Korsan = yana kaymış mahmuz ve ısırık."""
+    xs = [p[0] for p in outline]; ys = [p[1] for p in outline]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    L = x1 - x0; cy = (y0 + y1) / 2; hh = (y1 - y0) / 2; c = C * 0.5
+    rnd = random.Random(seed * 31 + 7)
+    def mirror(top):   # üst yarı (kıçtan buruna) → kapalı çevre
+        return top + [(x, 2 * cy - y) for x, y in reversed(top)]
+    k = st.key
+    if k == 'orun':
+        lobes = max(2, round(L / (2.4 * C)))
+        a, b = x0 + 1.1 * c, x1 - 2.6 * c
+        top = [(x0 + 0.9 * c, cy - 0.12 * hh), (x0, cy - 0.5 * hh), (x0 + 0.5 * c, y0 + 0.45 * c)]
+        for i in range(lobes):
+            u0 = a + (b - a) * i / lobes; u1 = a + (b - a) * (i + 1) / lobes
+            top += [((u0 + u1) / 2, y0), (u1, y0 + 0.55 * c)]
+        top += [(x1 - 1.2 * c, y0 + 0.5 * hh), (x1, cy - 0.5 * hh), (x1 - 0.5 * c, cy - 0.26 * hh), (x1 - 1.9 * c, cy - 0.1 * hh)]
+        return mirror(top)
+    if k == 'kul':
+        nt = x0 + L * rnd.uniform(0.3, 0.42); nb = x0 + L * rnd.uniform(0.55, 0.68)
+        top = [(x0 + 0.5 * c, cy - 0.1 * hh), (x0 + 2.0 * c, cy - 0.3 * hh), (x0, y0 + 0.5 * hh), (x0 + 1.6 * c, y0 + 0.3 * hh), (x0 + 0.5 * c, y0),
+               (nt - 0.8 * c, y0), (nt, y0 + 0.75 * c), (nt + 0.5 * c, y0),
+               (x1 - 3.4 * c, y0), (x1 - 2.6 * c, y0 + 0.5 * hh), (x1, cy)]
+        bot = [(x0 + 0.5 * c, cy - 0.1 * hh), (x0 + 2.0 * c, cy - 0.3 * hh), (x0 + 0.4 * c, y0 + 0.45 * hh), (x0 + 1.8 * c, y0 + 0.25 * hh), (x0 + 1.0 * c, y0),
+               (nb - 0.5 * c, y0), (nb, y0 + 0.75 * c), (nb + 0.8 * c, y0),
+               (x1 - 4.4 * c, y0), (x1 - 3.0 * c, y0 + 0.62 * hh)]
+        return top + [(x, 2 * cy - y) for x, y in reversed(bot)]
+    if k == 'orgu':
+        s = 0.8 * c
+        top = [(x0, cy - 0.3 * hh), (x0, y0 + 0.5 * c), (x0 + 1.2 * c, y0 + 0.5 * c), (x0 + 1.2 * c, y0)]
+        n = max(1, int((L - 7 * c) / (3 * C)))
+        for i in range(n):   # mazgal: dikdörtgen çentikler
+            u = x0 + 2.6 * c + (L - 7.5 * c) * (i + 0.5) / n
+            top += [(u - 0.5 * c, y0), (u - 0.5 * c, y0 + 0.4 * c), (u + 0.5 * c, y0 + 0.4 * c), (u + 0.5 * c, y0)]
+        for j in range(3):   # basamaklı burun
+            top += [(x1 - (3 - j) * s, y0 + j * 0.27 * hh), (x1 - (3 - j) * s, y0 + (j + 1) * 0.27 * hh)]
+        top += [(x1, y0 + 0.81 * hh)]
+        out = mirror(top)
+        # kıç ortasında dikdörtgen yarık
+        return [(x0 + 1.0 * c, cy - 0.3 * hh)] + out + [(x0 + 1.0 * c, cy + 0.3 * hh)]
+    if k == 'korsan':
+        out = []
+        for (x, y) in outline:
+            if x >= x1 - 1: out += [(x - 1.6 * c, cy - 0.62 * hh), (x, cy - 0.34 * hh), (x - 1.3 * c, cy - 0.12 * hh), (x - 0.6 * c, cy + 0.3 * hh)]   # yana kaymış mahmuz
+            else: out.append((x, y))
+        # alt kenarda ısırık (patlamış bölme)
+        bx = x0 + L * rnd.uniform(0.45, 0.6)
+        res = []
+        n = len(out)
+        for i, (x, y) in enumerate(out):
+            res.append((x, y))
+            nx_, ny_ = out[(i + 1) % n]
+            if y > cy + hh * 0.9 and ny_ > cy + hh * 0.9 and min(x, nx_) < bx < max(x, nx_):
+                res += [(bx + 1.2 * c, y1), (bx + 0.7 * c, y1 - 0.8 * c), (bx, y1 - 0.45 * c), (bx - 0.6 * c, y1 - 0.9 * c), (bx - 1.1 * c, y1)]
+        return res
+    return outline
+
 def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
     """Ortak gövde çizimi: dış kabuk, boya kuşağı, iç güverte, panel çizgileri, motor yuvaları, ışıklar, hasar."""
     d = Doc(W, H); cy = H / 2; cx = W / 2
+    base_outline = outline
+    outline = reshape(outline, st, seed)
     if getattr(st, 'jag', False): outline = jagged(outline, cx, cy, seed)
-    outer = smooth_d(outline) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in outline) + ' Z'
+    sharp = st.key in ('kul', 'orgu')
+    outer = smooth_d(outline) if st.rounded and not sharp else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in outline) + ' Z'
     inner_pts = inset(outline, cx, cy, 0.82)
-    inner = smooth_d(inner_pts) if st.rounded else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in inner_pts) + ' Z'
+    inner = smooth_d(inner_pts) if st.rounded and not sharp else 'M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in inner_pts) + ' Z'
     d.add(path(outer, d.cel(P['hull'], P['hull_l'], P['hull_d']), sw=3))
     oc = d.clip(f'<path d="{outer}"/>')
     g = [f'<g clip-path="url(#{oc})">']
@@ -1027,7 +1090,7 @@ def generic_hull(st, W, H, outline, seed, band_x, engines, panel_xs, lights):
         d.add(circ(x, y, 3, INK, sw=0))
         d.emit.append(circ(x, y, 3, c, sw=0)); d.emit.append(circ(x, y, 7, d.glow(c, .7), sw=0))
     if getattr(st, 'crystal', False):
-        crystal_spines(d, outline, cx, cy, seed, st.crystal)
+        crystal_spines(d, base_outline, cx, cy, seed, st.crystal)
     damage(d, seed, [(W * .2, H * .2, W * .25, H * .3), (W * .55, H * .5, W * .25, H * .3)])
     return d
 
