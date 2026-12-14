@@ -650,7 +650,7 @@ public partial class ShipView : Node2D
     private void DrawAgents(ShipDesign design, System.Collections.Generic.List<Uzay.Sim.World.CrewAgent> agents, float t)
     {
         var outline = new Color(0.03f, 0.03f, 0.04f);
-        const float U = ShipView.U * 2.5f; // sanat turu v0.44 (5. bölüm): yakın görünümde tayfa net okunmalı (önce 1.6 idi, hâlâ küçüktü)
+        const float U = ShipView.U * 0.95f; // 14.12 kullanıcı: "dev gibi insanlar" -> insan ölçeği: omuz ~0,3 hücre, koridora rahat sığar (v0.44te 2.5 idi)
         foreach (var a in agents)
         {
             var pos = Units.ToPixels(design.CellToLocal(a.Pos));
