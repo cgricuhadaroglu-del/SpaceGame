@@ -19,6 +19,42 @@ public partial class Background : Node2D
     private Cloud[] _clouds = System.Array.Empty<Cloud>();
     private Cloud[] _dust = System.Array.Empty<Cloud>();
     private int _seed = -1;
+    private Color _palA, _palB;
+    private float _nebSeed;
+    private ShaderMaterial? _nebMat;
+    private sealed partial class NebulaLayer : Node2D
+    {
+        public Vector2 Size;
+        public override void _Draw() => DrawRect(new Rect2(Vector2.Zero, Size), Colors.White);
+    }
+    private NebulaLayer? _neb;
+
+    /// <summary>
+    /// 14.12 görsel tur (madde 9/11): akan bulutsu shader'ı (alan bükmeli fbm, paralaks). Eski yumuşak disk bulutlarının yerine;
+    /// Düşük kalitede eski diskler kalır.
+    /// </summary>
+    private void UpdateNebula(Vector2 screen)
+    {
+        bool on = Gfx.Q >= 1;
+        if (_neb is null && on)
+        {
+            _nebMat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/nebula_bg.gdshader") };
+            _neb = new NebulaLayer { Material = _nebMat, ShowBehindParent = true, Name = "Nebula" };
+            AddChild(_neb);
+        }
+        if (_neb is null || _nebMat is null) return;
+        _neb.Visible = on;
+        if (!on) return;
+        if (_neb.Size != screen) { _neb.Size = screen; _neb.QueueRedraw(); }
+        _nebMat.SetShaderParameter("screen_px", screen);
+        _nebMat.SetShaderParameter("offset", CameraPosition * 0.03f);
+        _nebMat.SetShaderParameter("col_a", _palA);
+        _nebMat.SetShaderParameter("col_b", _palB);
+        _nebMat.SetShaderParameter("seed", _nebSeed);
+        _nebMat.SetShaderParameter("octaves", Gfx.Q >= 2 ? 5 : 3);
+        _nebMat.SetShaderParameter("density", _mood is "machine" ? 0.38f : 0.5f);
+        _nebMat.SetShaderParameter("brightness", 0.3f);
+    }
 
     public Vector2 CameraPosition { get; set; }
     public float CameraZoom { get; set; } = 1f;
@@ -72,6 +108,7 @@ public partial class Background : Node2D
         _layers = new[] { MakeLayer(rng, 0.02f, 420, 0.7f, 1.3f, 0.55f), MakeLayer(rng, 0.07f, 200, 1.0f, 2.0f, 0.8f), MakeLayer(rng, 0.18f, 70, 1.6f, 3.2f, 1f) };
         var pal = Palettes[(int)(rng.Randi() % (uint)Palettes.Length)];
         if (MoodPalette(_mood) is { } mp) pal = mp;
+        _palA = pal.A; _palB = pal.B; _nebSeed = rng.Randf() * 50f;
         _motes = new Mote[_mood is "orun" or "kul" or "machine" ? 46 : 22];
         for (int i = 0; i < _motes.Length; i++) _motes[i] = new Mote { Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = rng.RandfRange(1.2f, 3.2f), Phase = rng.RandfRange(0, Mathf.Tau) };
         // bulutsu: 3-4 çekirdek etrafında kümelenen yumuşak bulutlar (çok düşük alfa, üst üste binince derinleşir)
@@ -148,7 +185,9 @@ public partial class Background : Node2D
         {
             var doff = -CameraPosition * 0.008f;
             foreach (var d in _dust) Tiled(d.Pos + doff, d.Radius, screen, q => Glow.Disc(this, q, d.Radius, d.Color));
+            UpdateNebula(screen);
             var coff = -CameraPosition * 0.03f;
+            if (Gfx.Q < 1)
             // bulutsu nefes alır ve ağır ağır akar (her bulut kendi fazında)
             for (int i = 0; i < _clouds.Length; i++)
             {

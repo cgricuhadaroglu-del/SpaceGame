@@ -77,7 +77,8 @@ public partial class WorldDecor : Node2D
 
     public override void _Draw()
     {
-        var grid = new Color(1, 1, 1, 0.03f);
+        QuadsBegin();
+        var grid = new Color(1, 1, 1, 0.022f);
         float step = 25 * U, ext = 600 * U;
         for (float v = -ext; v <= ext; v += step)
         {
@@ -381,7 +382,8 @@ public partial class WorldDecor : Node2D
         var col = ion ? new Color(0.35f, 0.6f, 1f) : new Color(1f, 0.52f, 0.22f);
         var rng = new RandomNumberGenerator { Seed = (ulong)(_sim!.CurrentSystem.Id * 7919 + 3) };
         float t = (float)Time.GetTicksMsec() / 1000f;
-        for (int i = 0; i < 26; i++)
+        if (ShaderFx) NebulaZone(c, r, col, ion ? new Color(0.5f, 0.35f, 1f) : new Color(1f, 0.3f, 0.2f), _sim.CurrentSystem.Id);
+        else for (int i = 0; i < 26; i++)
         {
             float a = rng.Randf() * Mathf.Tau + t * 0.01f * (i % 3 - 1);
             float d = Mathf.Sqrt(rng.Randf()) * r * 0.8f;
@@ -646,7 +648,8 @@ public partial class WorldDecor : Node2D
             int pIndex = sys.Planets.IndexOf(p);
             var look = Uzay.Sim.World.Celestials.PlanetLook(g.Seed, sys.Id, pIndex, p.Type);
             // atmosfer ışıması + halkanın arka yarısı
-            Glow.Disc(this, pos, r * 1.45f, new Color(pc.Lightened(0.3f), 0.35f));
+            if (ShaderFx) { Glow.Disc(this, pos, r * 1.3f, new Color(pc.Lightened(0.3f), 0.1f)); Atmosphere(pos, r, toStar, p.Type, pc); }
+            else Glow.Disc(this, pos, r * 1.45f, new Color(pc.Lightened(0.3f), 0.35f));
             float ringTilt = 0.32f + 0.1f * (pIndex % 3), ringRot = 0.4f + pIndex * 0.7f;
             if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
             DrawMoons(pIndex, pos, r, toStar, ringRot, ringTilt, back: true);
@@ -849,7 +852,8 @@ public partial class WorldDecor : Node2D
             var vcol = usable ? new Color(0.6f, 1f, 1f) : col.Lightened(0.35f);
             float power = usable ? 1f : near ? 0.6f : 0.28f;
             Glow.Disc(this, c, r * (0.75f + 0.05f * Mathf.Sin(t * 2f)), new Color(vcol, 0.22f * power));
-            for (int arm = 0; arm < 3; arm++)
+            if (ShaderFx) GateVortex(c, r, vcol, power, spin * 1.6f);
+            else for (int arm = 0; arm < 3; arm++)
                 for (int k = 0; k < 9; k++)
                 {
                     float f = k / 9f;                                              // 0 kenar, 1 merkez

@@ -216,7 +216,7 @@ public partial class CombatFx : Node2D
     }
 
     /// <summary>Silaha göre renk (karar 308: tür başına renk): lazer kırmızı, Orun mızrağı mor-camgöbeği.</summary>
-    private static Color WeaponColor(string weapon) => weapon switch
+    internal static Color WeaponColor(string weapon) => weapon switch
     {
         "void_lance" => new Color(0.55f, 0.75f, 1f),
         "ion_cannon" => new Color(0.4f, 0.75f, 1f),

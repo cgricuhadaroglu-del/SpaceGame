@@ -154,6 +154,9 @@ public partial class PauseMenu : CanvasLayer
         vfx.Select(Settings.VfxQuality);
         vfx.ItemSelected += i => { Settings.VfxQuality = (int)i; Changed(); };
         Row(_general, "SET_VFX", vfx);
+        _general.AddChild(Paper.Note(Tr("SET_VFX_NOTE")));
+        Toggle(_general, "SET_BLOOM", Settings.Bloom, on => Settings.Bloom = on, Tr("SET_BLOOM_TIP"));
+        Toggle(_general, "SET_POSTFX", Settings.PostFx, on => Settings.PostFx = on, Tr("SET_POSTFX_TIP"));
         var lang = new OptionButton();
         lang.AddItem("Türkçe");
         lang.AddItem("English");
@@ -186,6 +189,7 @@ public partial class PauseMenu : CanvasLayer
         // ---- erişilebilirlik (karar 305, 395, 428)
         _access = Page("SET_ACCESS");
         Toggle(_access, "SET_SHAKE", Settings.ScreenShake, on => Settings.ScreenShake = on);
+        Toggle(_access, "SET_DISTORT", Settings.Distortion, on => Settings.Distortion = on, Tr("SET_DISTORT_TIP"));
         Toggle(_access, "SET_ACTION_BAR", Settings.ActionBar, on => Settings.ActionBar = on, Tr("SET_ACTION_BAR_TIP"));
         Toggle(_access, "SET_MINIMAP", Settings.Minimap, v => Settings.Minimap = v, Tr("SET_MINIMAP_TIP"));
         Toggle(_access, "SET_SLOWMO", Settings.SlowMo, v => Settings.SlowMo = v, Tr("SET_SLOWMO_TIP"));

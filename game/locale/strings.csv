@@ -4358,3 +4358,10 @@ ARC_T_HOLLOW_MOON_ATMO_1,Something on this moon is very quiet on purpose.,Bu ayd
 ARC_T_HOLLOW_MOON_ATMO_2,Your hull is a little colder on the side facing the moon.,Gövden aya bakan tarafta biraz daha soğuk.
 TITLE_TAIL_RIDER,Rider of the Tail,Kuyruğun Yolcusu
 TITLE_QUIET_GUEST,Quiet Guest,Sessiz Misafir
+SET_BLOOM,Bloom (light glow),Bloom (ışık taşması)
+SET_BLOOM_TIP,"Bright engines, lasers and explosions spill soft light. Off on Low quality.","Parlak motor, lazer ve patlamalar yumuşak ışık taşırır. Düşük kalitede kapalı."
+SET_POSTFX,Screen effects,Ekran efektleri
+SET_POSTFX_TIP,"Vignette, region color tone and short screen effects. Off on Low quality.","Vignette, bölge renk tonu ve kısa ekran efektleri. Düşük kalitede kapalı."
+SET_DISTORT,Distortion effects,Distorsiyon efektleri
+SET_DISTORT_TIP,"Heat waves on shield hits and explosions, color split when hit, speed blur. Turn off if motion bothers you.","Kalkan isabeti ve patlamada ısı dalgası, hasarda renk ayrışması, hız bulanıklığı. Hareket rahatsız ediyorsa kapat."
+SET_VFX_NOTE,"Low: few lights and particles, no bloom (weak GPUs, laptops). Medium: balanced. High: all lights, shadows and particles (mid-range GPU of the last 5-6 years). F3 shows FPS.","Düşük: az ışık ve parçacık, bloom yok (zayıf kart, dizüstü). Orta: dengeli. Yüksek: tüm ışık, gölge ve parçacıklar (son 5-6 yılın orta sınıf kartı). F3 FPS gösterir."

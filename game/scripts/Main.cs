@@ -99,6 +99,7 @@ public partial class Main : Node2D
         _fx = GetNode<CombatFx>("CombatFx");
         _shipFx = new ShipFx { Name = "ShipFx" };
         AddChild(_shipFx);
+        InitGfx();
         _info = GetNode<Label>("Hud/Info");
         _stats = GetNode<Label>("Hud/Stats");
         // sanat turu v0.44: sağ bilgi sütunu küçük yazılı, çerçeveli, dar bir panel (metin duvarı yerine)
@@ -1001,6 +1002,7 @@ public partial class Main : Node2D
         _fx.Cull = cull;
         _overlay.Cull = cull;
         _shipFx.Step(_sim, alpha, (float)delta);
+        UpdateGfx(delta, cull);
         _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
         if (Player is { } hp)
         {
