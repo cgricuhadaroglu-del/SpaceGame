@@ -6,7 +6,7 @@
 - Simülasyon sabit adımlı (`SimClock`, 60 adım/sn); görüntü `Clock.Alpha` ile ara değerler. Duraklatma ve hız (0,5x-4x) saatte.
 - Oyuncuya görünen her metin `game/locale/strings.csv` anahtarından (TR+EN).
 - Dosya adları ve parça kaydı ↔ sprite bağı: `docs/naming.md`.
-- Git yalnız yerel; uzak depo ekleme, push yapma (kullanıcı kararı).
+- Git: uzak depo https://github.com/cgricuhadaroglu-del/spacegame (özel), dal `main`. KULLANICI KURALI (14.12): her aşama sonunda sormadan `tools/github-gonder.sh` ile gönder; kullanıcıya zip verme, her şey GitHub'da dursun. Ayrıntı `docs/github.md`. Zorla gönderme (force) yok. Git LFS YOK: `filter=lfs` ekleme.
 - Bulutta çalışırken depo `/mnt/project-files/Uzay` (ağ diski): derleme/test için `/tmp`'ye kopyalayıp orada çalıştır, bin/obj'yi ağ diskine yazma.
 - Her oturum çalışan bir derleme ve kısa "ne değişti, neyi dene" notuyla biter.
 - Veri: `game/data/{parts,hulls,ships}/*.json` + `flight.json`; testler bu gerçek dosyaları yükler (`TestData`). Ekonomi: `economy.json` (mallar, istasyonlar, asteroit alanları, korsan/yeniden doğma ayarları).

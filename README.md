@@ -1,43 +1,32 @@
-# Uzay (çalışma adı)
+# Uzay (çalışma adı; aday ad: Kadim Kapılar)
 
-Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Şu an **dikey dilim döngüsü + MVP-1 galaksi oynanabilir: 24 sistemlik üretilmiş galaksi, kapılardan atlama, galaksi haritası; uç, kaz, sat, parça al, atölyede gemiyi değiştir, korsanla savaş**. **En kolay deneme: `indirmeler/Uzay-windows.zip` içindeki `Uzay.exe` (kurulum gerekmez).** Deneme listeleri: `docs/mvp1-galaksi.md`, `docs/adim7-cilalama.md`, `docs/adim6-ekonomi.md`, `docs/adim2-ucus.md`, `docs/adim4-editor.md`, `docs/savas-cekirdegi.md`.
+Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu. Üretilmiş bir galakside kapılardan atlayarak keşfet, kaz, ticaret yap, gemini kare kare tasarla, filo kur ve büyük savaşlara gir.
 
-## Yapı
+Sürüm sabiti `game/scripts/Main.cs` içindeki `Main.Version` değeridir. Ne yapıldığı ve ne kaldığı `docs/kalan-mvp.md` içinde.
+
+## Gerekenler
+
+1. **Godot 4.7.2, .NET sürümü** ("Godot Engine - .NET", mono): https://godotengine.org/download/archive/
+2. **.NET 8 SDK**: https://dotnet.microsoft.com/download
+3. **Git**: https://git-scm.com
+
+## İndirme
 
 ```
-Uzay.sln                 Tüm C# projeleri (Godot da bunu kullanır)
-src/Uzay.Sim/            Motordan bağımsız simülasyon çekirdeği (oyun kuralları burada)
-tests/Uzay.Sim.Tests/    Çekirdeğin otomatik testleri (xUnit)
-game/                    Godot 4.7 projesi (ince katman: çizim, girdi, ses)
-  project.godot
-  Uzay.csproj
-  scenes/  scripts/  assets/  data/parts/  locale/
-art/source/              Vektör sanat kaynakları (Git LFS)
-art/reference/           Referans / fikir görselleri (oyuna girmez)
-docs/naming.md           Dosya adı ve klasör kuralları
-docs/adim2-ucus.md       Uçuş adımı: tuşlar, his kontrol listesi, ayar rehberi, varsayımlar
-docs/stil-rehberi.md     Gemi/parça çizim kuralları v1 ve dışa aktarma
-docs/savas-cekirdegi.md  Savaş kuralları, değerler, varsayımlar
-docs/adim4-editor.md     Gemi editörü: kullanım, serbest yerleşim kuralları, varsayımlar
-docs/adim6-ekonomi.md    Madencilik, ticaret, istasyonlar, gemi kaybı, varsayımlar
-docs/adim7-cilalama.md   Kayıt, Esc menüsü, ayarlar, Windows sürümü, varsayımlar
-docs/mvp1-galaksi.md     MVP-1 planı ve durumu: galaksi üreticisi, kapılar, harita, varsayımlar
-tools/                   Sanat dışa aktarma aracı (Uzay.ArtTool) ve sanat-export.bat
+git clone https://github.com/cgricuhadaroglu-del/spacegame.git
 ```
 
-Kural: oyun mantığı `Uzay.Sim` içinde yazılır ve testlenir; `game/` yalnızca okur, çizer, girdiyi iletir.
+## Derleme ve çalıştırma
 
-## Bilgisayarda bir kez kurulacaklar (Windows)
+1. Godot'u (.NET) aç, **Import** ile `game/project.godot` dosyasını seç.
+2. İlk açılışta Godot dosyaları içe aktarır. Sağ üstteki **Build** (çekiç) düğmesine bas.
+3. **F5** ile çalıştır.
 
-1. **Godot 4.7, .NET sürümü** (adı "Godot Engine - .NET"): https://godotengine.org/download/archive/ adresinden 4.7.x stable, Windows, ".NET" olanı. Zip'i bir klasöre açmak yeterli, kurulum yok.
-2. **.NET 8 SDK** (veya daha yenisi): https://dotnet.microsoft.com/download
-3. **Git** ve **Git LFS**: https://git-scm.com (Windows kurulumu LFS'i de içerir). Sonra bir kez: `git lfs install`
+Komut satırından yalnız C# derlemesi:
 
-## Açma ve çalıştırma
-
-1. Godot'u (.NET) aç → **Import** → `game/project.godot` dosyasını seç.
-2. İlk açılışta Godot dosyaları içe aktarır; sağ üstte **Build** (çekiç) düğmesine bas.
-3. **F5** ile çalıştır. Gemiyi W/A/S/D ve fareyle uçur; tüm tuşlar ve neyi denemen gerektiği `docs/adim2-ucus.md` içinde.
+```
+dotnet build game/Uzay.csproj
+```
 
 ## Testler
 
@@ -47,6 +36,26 @@ Depo kökünde:
 dotnet test Uzay.sln
 ```
 
-## Git
+Testler Godot gerektirmez; oyun kuralları `src/Uzay.Sim` içindedir.
 
-Şimdilik yalnız yerel depo (uzak depo yok). İkili dosyalar (PNG, ses, font, `art/source` altındaki SVG'ler) Git LFS ile tutulur, bkz. `.gitattributes`.
+## Klasör yapısı
+
+```
+Uzay.sln                 Tüm C# projeleri
+src/Uzay.Sim/            Motordan bağımsız simülasyon çekirdeği (oyun kuralları)
+tests/Uzay.Sim.Tests/    Çekirdeğin otomatik testleri (xUnit)
+game/                    Godot projesi (çizim, girdi, ses, arayüz)
+  scripts/  scenes/  shaders/
+  data/                  Parça, gövde, gemi, galaksi, ekonomi verileri (JSON)
+  locale/                Metinler (TR + EN)
+  assets/                Oyunun kullandığı görsel ve ses dosyaları
+art/source/              Vektör sanat kaynakları (SVG)
+tools/                   Sanat, ses, denge ve hikâye araçları; github-gonder.sh
+docs/                    Tasarım, denge ve teknik belgeler
+```
+
+Kural: oyun mantığı `Uzay.Sim` içinde yazılır ve testlenir; `game/` yalnız okur, çizer ve girdiyi iletir.
+
+## Git ve GitHub
+
+Ana dal `main`. Her iş aşaması sonunda `tools/github-gonder.sh` ile buraya gönderilir; ayrıntı `docs/github.md`. Git LFS kullanılmaz. Derleme çıktıları ve paketler depoya girmez.

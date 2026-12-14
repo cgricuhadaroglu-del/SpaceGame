@@ -13,3 +13,14 @@
 *.svg text
 
 *.bat text eol=crlf
+# İkili dosyalar (Git LFS kullanılmıyor, bkz. docs/github.md)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.translation binary

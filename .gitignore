@@ -24,3 +24,14 @@ art/**/~*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Dışa aktarma çıktıları ve paketler (depoya girmez; sürümler GitHub'da kaynak olarak durur)
+/indirmeler/
+*.zip
+*.tar
+*.tpz
+*.exe
+*.pck
+*.mp4
+*.avi
+*.log
