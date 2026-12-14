@@ -440,10 +440,23 @@ public partial class CombatFx : Node2D
                         var center = f.Pos - f.Dir * f.Size;
                         float ang = f.Dir.Angle();
                         float spread = 0.5f + 0.6f * t;
-                        DrawArc(center, f.Size, ang - spread, ang + spread, 20, new Color(c, 0.85f * a), 4f - 2f * t, true);
-                        DrawArc(center, f.Size + 3f, ang - spread * 0.7f, ang + spread * 0.7f, 16, new Color(c, 0.35f * a), 7f, true);
+                        // 14.12 kalite turu: isabet noktası parlar, enerji kalkan yüzeyi boyunca iki yana DALGA olarak yayılır
+                        // (önce sıkı parlak yay, ardından uzaklaşan ve incelen iki dalga cephesi); dolgu yok, yalnız çizgi.
+                        float e = 1f - (1f - t) * (1f - t);                              // ease-out
+                        float core = 0.22f + 0.2f * e;
+                        float ca = Mathf.Max(0f, 1f - t * 2.2f);
+                        if (ca > 0f) DrawArc(center, f.Size, ang - core, ang + core, 14, new Color(c.Lightened(0.5f), 0.95f * ca), 3.2f, true);
+                        for (int w = 0; w < 2; w++)
+                        {
+                            float off = (0.25f + 1.15f * e) * (1f - 0.35f * w);
+                            float len = 0.2f * (1f - 0.5f * t);
+                            float wa = a * (w == 0 ? 0.8f : 0.4f);
+                            DrawArc(center, f.Size, ang + off - len, ang + off, 8, new Color(c, wa), 2.4f - 1.2f * t, true);
+                            DrawArc(center, f.Size, ang - off, ang - off + len, 8, new Color(c, wa), 2.4f - 1.2f * t, true);
+                        }
+                        DrawArc(center, f.Size, ang - spread, ang + spread, 20, new Color(c, 0.22f * a), 1.5f, true);
                     }
-                    Glow.Disc(this, f.Pos, 18f * a, new Color(0.6f, 0.95f, 1f, 0.9f * a));
+                    Glow.Disc(this, f.Pos, 9f * Mathf.Max(0f, 1f - t * 2.5f), new Color(0.75f, 0.97f, 1f, 0.9f * a));
                     break;
                 }
                 case CombatEventKind.Fired:

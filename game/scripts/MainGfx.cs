@@ -205,6 +205,7 @@ public partial class Main
         else if (Player is { } ps) speed = Mathf.Clamp((ps.Velocity.Length() - 55f) / 40f, 0f, 0.25f);
         _gfx.Post.Speed = speed;
         UpdateJumpFx();
+        VfxDemo(delta);
     }
     // ------------------------------------------------------------------ 14.12 eleştiri 2: kapı atlaması dünya içi efektleri
     private Uzay.Sim.World.Gate? _jumpGate;
@@ -294,5 +295,26 @@ public partial class Main
                 _camera.Zoom *= 1.12f; // kısa zum vuruşu; kamera hedef zuma geri yumuşar
             }
         }
+    }
+    // ------------------------------------------------------------------ bulutta görsel kontrol: --vfx-demo (efektleri sırayla tetikler)
+    private double _vfxDemoT = -1; private int _vfxDemoN;
+    private void VfxDemo(double delta)
+    {
+        if (_vfxDemoT < 0) { if (!OS.GetCmdlineUserArgs().Contains("--vfx-demo")) { _vfxDemoT = 1e9; return; } _vfxDemoT = 0.6; _holdStill = true; }
+        if (_vfxDemoT > 1e8 || Player is not { } p) return;
+        _vfxDemoT -= delta;
+        if (_vfxDemoT > 0) return;
+        var c = Units.ToPixels(p.Position);
+        int n = _vfxDemoN++ % 3;
+        _vfxDemoT = 2.6;
+        // üç boy patlama yan yana + isabetler
+        var pos = c + new Vector2(-330 + n * 330, -150);
+        float rad = new[] { 30f, 70f, 150f }[n]; int sc = n + 1;
+        _gpu.Explosion(pos, rad, sc);
+        _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 3.2f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + sc * 0.15f);
+        _gfx.Post.Shock(pos, Mathf.Clamp(rad * 4f, 140f, 900f), 1f, 0.7f + sc * 0.08f);
+        _gpu.Impact(c + new Vector2(-250, 170), Vector2.Up, new Color(1f, 0.8f, 0.4f), false);
+        _gpu.Impact(c + new Vector2(0, 170), Vector2.Up, new Color(0.5f, 0.9f, 1f), true);
+        _gpu.PartBlast(c + new Vector2(250, 170));
     }
 }

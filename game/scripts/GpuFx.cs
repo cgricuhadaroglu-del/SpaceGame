@@ -12,7 +12,7 @@ namespace Uzay.Game;
 /// </summary>
 public partial class GpuFx : Node2D
 {
-    public enum Kind { Fire, Sparks, Smoke, Debris, Embers, Flash }
+    public enum Kind { Fire, Sparks, Smoke, Debris, Embers, Flash, Ring }
 
     private sealed class Pool
     {
@@ -24,7 +24,83 @@ public partial class GpuFx : Node2D
     public static GpuFx? Instance;
     public Rect2 Cull = new(-1e6f, -1e6f, 2e6f, 2e6f);
 
-    private static Texture2D? _chunk, _streak;
+    private static Texture2D? _chunk, _streak, _puff, _flare, _thin;
+
+    /// <summary>İnce şok halkası: dış kenarı keskin, içe doğru kısa kuyruk (basınç cephesi gibi).</summary>
+    private static Texture2D Thin
+    {
+        get
+        {
+            if (_thin is not null) return _thin;
+            const int S = 256;
+            var img = Image.CreateEmpty(S, S, false, Image.Format.Rgba8);
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float u = (x + 0.5f) / S * 2 - 1, v = (y + 0.5f) / S * 2 - 1;
+                    float r = Mathf.Sqrt(u * u + v * v);
+                    float a = r > 0.94f ? Mathf.SmoothStep(0.975f, 0.94f, r) : Mathf.Pow(Mathf.SmoothStep(0.74f, 0.94f, r), 3f);
+                    img.SetPixel(x, y, new Color(1, 1, 1, a));
+                }
+            return _thin = ImageTexture.CreateFromImage(img);
+        }
+    }
+
+    /// <summary>
+    /// 14.12 kalite turu: ateş ve duman için dokulu "pof" (kabarık bulut). Düz yumuşak disk yerine topaklı, kenarı düzensiz
+    /// alfa; her parçacık rastgele açıyla döndüğü için patlama tek bir bulanık top gibi değil, katmanlı alev gibi okunur.
+    /// </summary>
+    private static Texture2D Puff
+    {
+        get
+        {
+            if (_puff is not null) return _puff;
+            const int S = 96;
+            var img = Image.CreateEmpty(S, S, false, Image.Format.Rgba8);
+            float H(int x, int y) { uint h = (uint)(x * 374761393 + y * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
+            float N(float x, float y)
+            {
+                int xi = Mathf.FloorToInt(x), yi = Mathf.FloorToInt(y); float fx = x - xi, fy = y - yi;
+                fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+                return Mathf.Lerp(Mathf.Lerp(H(xi, yi), H(xi + 1, yi), fx), Mathf.Lerp(H(xi, yi + 1), H(xi + 1, yi + 1), fx), fy);
+            }
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float u = (x + 0.5f) / S * 2 - 1, v = (y + 0.5f) / S * 2 - 1;
+                    float n = 0.55f * N(u * 2.2f + 5, v * 2.2f + 9) + 0.3f * N(u * 4.7f + 31, v * 4.7f + 17) + 0.15f * N(u * 9.5f + 3, v * 9.5f + 41);
+                    float r = Mathf.Sqrt(u * u + v * v) + (n - 0.5f) * 0.55f;        // kenar gürültüyle girintili
+                    float a = Mathf.SmoothStep(0.92f, 0.25f, r) * (0.45f + 0.75f * n);
+                    float l = 0.7f + 0.3f * n;
+                    img.SetPixel(x, y, new Color(l, l, l, Mathf.Clamp(a, 0, 1)));
+                }
+            return _puff = ImageTexture.CreateFromImage(img);
+        }
+    }
+
+    /// <summary>İlk karenin parlaması: sıkı çekirdek + yatay anamorfik çizgi + kısa dikey ve çapraz ışınlar.</summary>
+    private static Texture2D Flare
+    {
+        get
+        {
+            if (_flare is not null) return _flare;
+            const int S = 128;
+            var img = Image.CreateEmpty(S, S, false, Image.Format.Rgba8);
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float u = (x + 0.5f) / S * 2 - 1, v = (y + 0.5f) / S * 2 - 1;
+                    float r = Mathf.Sqrt(u * u + v * v);
+                    float core = Mathf.Exp(-r * r * 60f);
+                    float hz = Mathf.Exp(-Mathf.Abs(v) * 34f) * Mathf.Exp(-Mathf.Abs(u) * 2.6f);
+                    float vt = Mathf.Exp(-Mathf.Abs(u) * 40f) * Mathf.Exp(-Mathf.Abs(v) * 5.5f) * 0.7f;
+                    float d1 = Mathf.Exp(-Mathf.Abs(u - v) * 30f) * Mathf.Exp(-r * 6f) * 0.45f, d2 = Mathf.Exp(-Mathf.Abs(u + v) * 30f) * Mathf.Exp(-r * 6f) * 0.45f;
+                    float a = Mathf.Clamp(core + hz + vt + d1 + d2, 0, 1) * Mathf.SmoothStep(1f, 0.8f, r);
+                    img.SetPixel(x, y, new Color(1, 1, 1, a));
+                }
+            return _flare = ImageTexture.CreateFromImage(img);
+        }
+    }
 
     /// <summary>Kırık levha parçası: koyu metal, bir kenarı ışık almış düzensiz dörtgen.</summary>
     private static Texture2D Chunk
@@ -91,54 +167,61 @@ public partial class GpuFx : Node2D
         var p = new GpuParticles2D { OneShot = true, Emitting = false, LocalCoords = false, Explosiveness = 1f, FixedFps = 0, Interpolate = false };
         switch (k)
         {
-            case Kind.Fire: // ateş topu: beyaz-sıcak çekirdek → turuncu → koyu kırmızı → is
-                p.Amount = 40; p.Lifetime = 0.9f; p.Texture = Glow.Soft; p.Material = add; p.Randomness = 0.4f;
-                m.InitialVelocityMin = 10; m.InitialVelocityMax = 90; m.DampingMin = 60; m.DampingMax = 110;
-                m.ScaleMin = 0.25f; m.ScaleMax = 0.55f;
-                m.ScaleCurve = Curve((0f, 0.5f), (0.25f, 1f), (1f, 1.3f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.2f, 2.0f, 1.6f, 1f)), (0.18f, new Color(2f, 1.1f, 0.35f, 1f)), (0.5f, new Color(1f, 0.35f, 0.08f, 0.8f)), (0.8f, new Color(0.35f, 0.08f, 0.03f, 0.4f)), (1f, new Color(0.1f, 0.03f, 0.02f, 0f))) };
-                m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 6f;
-                m.AngleMin = 0; m.AngleMax = 360;
+            case Kind.Fire: // ateş: dışa fırlar, hızla frenlenir (vuruş hissi), beyaz-sıcak → sarı → turuncu → koyu kor
+                p.Amount = 22; p.Lifetime = 0.8f; p.Texture = Puff; p.Material = add; p.Randomness = 0.5f;
+                m.InitialVelocityMin = 70; m.InitialVelocityMax = 260; m.DampingMin = 420; m.DampingMax = 620;
+                m.ScaleMin = 0.42f; m.ScaleMax = 0.9f;
+                m.ScaleCurve = Curve((0f, 0.3f), (0.14f, 0.95f), (1f, 1.25f));
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.6f, 2.3f, 1.8f, 1f)), (0.1f, new Color(2.1f, 1.35f, 0.45f, 1f)), (0.35f, new Color(1.25f, 0.45f, 0.1f, 0.85f)), (0.7f, new Color(0.45f, 0.1f, 0.04f, 0.45f)), (1f, new Color(0.12f, 0.03f, 0.02f, 0f))) };
+                m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 4f;
+                m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -50; m.AngularVelocityMax = 50;
                 break;
-            case Kind.Sparks: // kıvılcım: hızlı, hıza hizalı ince çizgi, sönerek yavaşlar
-                p.Amount = 48; p.Lifetime = 0.6f; p.Texture = Streak; p.Material = add; p.Randomness = 0.5f;
-                m.ParticleFlagAlignY = true; // çizgi hız yönüne hizalanır
-                m.InitialVelocityMin = 120; m.InitialVelocityMax = 420; m.DampingMin = 180; m.DampingMax = 320;
-                m.ScaleMin = 0.35f; m.ScaleMax = 0.8f;
-                m.ScaleCurve = Curve((0f, 1f), (1f, 0.2f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.5f, 2.2f, 1.6f, 1f)), (0.4f, new Color(2f, 1f, 0.3f, 1f)), (1f, new Color(1f, 0.3f, 0.05f, 0f))) };
+            case Kind.Sparks: // kıvılcım: az ama uzun, hıza hizalı; hız dağılımı geniş (birkaçı çok uzağa gider)
+                p.Amount = 26; p.Lifetime = 0.95f; p.Texture = Streak; p.Material = add; p.Randomness = 0.7f;
+                m.ParticleFlagAlignY = true;
+                m.InitialVelocityMin = 140; m.InitialVelocityMax = 680; m.DampingMin = 240; m.DampingMax = 460;
+                m.ScaleMin = 0.3f; m.ScaleMax = 1f;
+                m.ScaleCurve = Curve((0f, 1f), (0.5f, 0.6f), (1f, 0f));
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.6f, 2.3f, 1.7f, 1f)), (0.3f, new Color(2.1f, 1.1f, 0.35f, 1f)), (1f, new Color(0.9f, 0.25f, 0.05f, 0f))) };
                 break;
-            case Kind.Embers: // kor: yavaş süzülen, sönen sıcak noktalar
-                p.Amount = 24; p.Lifetime = 2.2f; p.Texture = Glow.Hot; p.Material = add; p.Randomness = 0.6f;
-                m.InitialVelocityMin = 10; m.InitialVelocityMax = 70; m.DampingMin = 10; m.DampingMax = 30;
-                m.ScaleMin = 0.03f; m.ScaleMax = 0.07f;
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2f, 1.3f, 0.5f, 1f)), (0.6f, new Color(1.2f, 0.4f, 0.1f, 0.8f)), (1f, new Color(0.4f, 0.1f, 0.05f, 0f))) };
+            case Kind.Embers: // kor: patlamadan sonra kalan, yavaş süzülüp sönen noktalar (devam hissi)
+                p.Amount = 14; p.Lifetime = 2.6f; p.Texture = Glow.Hot; p.Material = add; p.Randomness = 0.7f;
+                m.InitialVelocityMin = 14; m.InitialVelocityMax = 110; m.DampingMin = 22; m.DampingMax = 50;
+                m.ScaleMin = 0.025f; m.ScaleMax = 0.06f;
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2f, 1.3f, 0.5f, 1f)), (0.5f, new Color(1.2f, 0.4f, 0.1f, 0.85f)), (1f, new Color(0.4f, 0.1f, 0.05f, 0f))) };
                 m.TurbulenceEnabled = Gfx.Q >= 2; m.TurbulenceNoiseStrength = 2f; m.TurbulenceNoiseScale = 4f; m.TurbulenceInfluenceMin = 0.05f; m.TurbulenceInfluenceMax = 0.15f;
                 break;
-            case Kind.Smoke: // duman: yavaş genişleyen koyu bulut, ışıkla aydınlanır (normal karışım)
-                p.Amount = 16; p.Lifetime = 2.6f; p.Texture = Glow.Soft; p.Randomness = 0.5f;
+            case Kind.Smoke: // duman: ateşin ardından doğar (ilk anda saydam), alttan kor rengi alır, soğuyup dağılır; ışıkla aydınlanır
+                p.Amount = 10; p.Lifetime = 3.4f; p.Texture = Puff; p.Randomness = 0.5f; p.Explosiveness = 0.85f;
                 p.Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Normal };
-                m.InitialVelocityMin = 6; m.InitialVelocityMax = 40; m.DampingMin = 8; m.DampingMax = 20;
-                m.ScaleMin = 0.35f; m.ScaleMax = 0.7f;
-                m.ScaleCurve = Curve((0f, 0.4f), (1f, 1.6f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(0.3f, 0.26f, 0.24f, 0f)), (0.12f, new Color(0.24f, 0.21f, 0.2f, 0.55f)), (1f, new Color(0.1f, 0.1f, 0.11f, 0f))) };
-                m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -20; m.AngularVelocityMax = 20;
-                m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 10f;
+                m.InitialVelocityMin = 25; m.InitialVelocityMax = 120; m.DampingMin = 70; m.DampingMax = 120;
+                m.ScaleMin = 0.55f; m.ScaleMax = 1f;
+                m.ScaleCurve = Curve((0f, 0.35f), (0.2f, 0.85f), (1f, 1.7f));
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(0.5f, 0.3f, 0.16f, 0f)), (0.1f, new Color(0.42f, 0.27f, 0.17f, 0.55f)), (0.35f, new Color(0.17f, 0.16f, 0.16f, 0.5f)), (1f, new Color(0.08f, 0.08f, 0.09f, 0f))) };
+                m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -18; m.AngularVelocityMax = 18;
+                m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 8f;
                 m.TurbulenceEnabled = Gfx.Q >= 2; m.TurbulenceNoiseStrength = 1.5f; m.TurbulenceNoiseScale = 3f; m.TurbulenceInfluenceMin = 0.02f; m.TurbulenceInfluenceMax = 0.08f;
                 break;
-            case Kind.Debris: // enkaz: dönerek savrulan levha parçaları, ışıktan etkilenir
-                p.Amount = 14; p.Lifetime = 3.2f; p.Texture = Chunk; p.Randomness = 0.5f;
-                m.InitialVelocityMin = 30; m.InitialVelocityMax = 160; m.DampingMin = 6; m.DampingMax = 18;
-                m.ScaleMin = 0.4f; m.ScaleMax = 1.1f;
-                m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -260; m.AngularVelocityMax = 260;
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.6f, 0.9f, 0.5f, 1f)), (0.12f, new Color(0.9f, 0.85f, 0.8f, 1f)), (0.8f, new Color(0.7f, 0.68f, 0.66f, 1f)), (1f, new Color(0.7f, 0.68f, 0.66f, 0f))) };
+            case Kind.Debris: // enkaz: dönerek savrulan levha parçaları; ilk anda kızgın, sonra soğuk metal, ışıktan etkilenir
+                p.Amount = 10; p.Lifetime = 3.6f; p.Texture = Chunk; p.Randomness = 0.6f;
+                m.InitialVelocityMin = 40; m.InitialVelocityMax = 210; m.DampingMin = 10; m.DampingMax = 30;
+                m.ScaleMin = 0.4f; m.ScaleMax = 1.2f;
+                m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -300; m.AngularVelocityMax = 300;
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.2f, 1.3f, 0.6f, 1f)), (0.18f, new Color(1.1f, 0.75f, 0.6f, 1f)), (0.4f, new Color(0.7f, 0.68f, 0.66f, 1f)), (0.85f, new Color(0.6f, 0.58f, 0.56f, 1f)), (1f, new Color(0.6f, 0.58f, 0.56f, 0f))) };
                 break;
-            case Kind.Flash: // ilk anın parlaması: tek büyük disk
-                p.Amount = 2; p.Lifetime = 0.25f; p.Texture = Glow.Hot; p.Material = add;
+            case Kind.Flash: // ilk kare: yıldız parlaması, 3-4 karede biter (göz kamaşması, top değil)
+                p.Amount = 1; p.Lifetime = 0.14f; p.Texture = Flare; p.Material = add;
                 m.InitialVelocityMin = 0; m.InitialVelocityMax = 0; m.Spread = 0;
-                m.ScaleMin = 1.2f; m.ScaleMax = 1.4f;
-                m.ScaleCurve = Curve((0f, 0.6f), (0.3f, 1f), (1f, 1.2f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(3f, 2.8f, 2.4f, 1f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
+                m.ScaleMin = 2.6f; m.ScaleMax = 2.6f;
+                m.ScaleCurve = Curve((0f, 0.55f), (0.25f, 1f), (1f, 0.7f));
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(3f, 2.8f, 2.4f, 1f)), (0.5f, new Color(2.4f, 1.8f, 1f, 0.8f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
+                break;
+            case Kind.Ring: // şok halkası: ince, keskin; hızlı açılıp yavaşlar (ease-out), incelerek söner
+                p.Amount = 1; p.Lifetime = 0.42f; p.Texture = Thin; p.Material = add;
+                m.InitialVelocityMin = 0; m.InitialVelocityMax = 0; m.Spread = 0;
+                m.ScaleMin = 0.62f; m.ScaleMax = 0.62f;
+                m.ScaleCurve = Curve((0f, 0.08f), (0.25f, 0.68f), (0.6f, 0.9f), (1f, 1f));
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.8f, 1.6f, 1.3f, 0.8f)), (0.4f, new Color(1.3f, 0.8f, 0.4f, 0.35f)), (1f, new Color(1f, 0.4f, 0.1f, 0f))) };
                 break;
         }
         p.ProcessMaterial = m;
@@ -166,30 +249,59 @@ public partial class GpuFx : Node2D
         p.Emitting = true;
     }
 
-    /// <summary>Hazır bileşik efektler (CombatFx olaylarından çağrılır).</summary>
+    private readonly List<(double At, System.Action Run)> _later = new();
+    private double _clock;
+
+    public override void _Process(double delta)
+    {
+        _clock += delta;
+        for (int i = _later.Count - 1; i >= 0; i--)
+            if (_later[i].At <= _clock) { var r = _later[i].Run; _later.RemoveAt(i); r(); }
+    }
+
+    private void After(double sec, System.Action run) { if (_later.Count < 96) _later.Add((_clock + sec, run)); }
+
+    /// <summary>
+    /// Patlama (14.12 kalite turu). Az katman, her biri bir iş görür ve sırayla gelir:
+    /// kare 0 yıldız parlaması + keskin şok halkası (okunur vuruş) → ateş dışa fırlayıp frenlenir → kıvılcım ve kızgın levhalar savrulur →
+    /// 60 ms sonra duman ateşin içinden doğar → kor taneleri birkaç saniye süzülür (devam hissi).
+    /// Büyük gemide tek dev top yerine gövde boyunca gecikmeli ikincil patlamalar (zincirleme yıkım).
+    /// </summary>
     public void Explosion(Vector2 pos, float radiusPx, int sizeClass)
     {
-        float s = Mathf.Clamp(radiusPx / 30f, 0.8f, 9f);
+        float s = Mathf.Clamp(radiusPx / 34f, 0.8f, 7f);
+        float q = Mathf.Sqrt(s);
         Burst(Kind.Flash, pos, s * 0.9f);
+        Burst(Kind.Ring, pos, s * 1.5f);
         Burst(Kind.Fire, pos, s);
-        if (sizeClass >= 2) Burst(Kind.Fire, pos + new Vector2(radiusPx * 0.3f, -radiusPx * 0.2f), s * 0.7f);
-        Burst(Kind.Sparks, pos, Mathf.Sqrt(s) * 1.2f);
-        Burst(Kind.Debris, pos, Mathf.Sqrt(s));
-        Burst(Kind.Embers, pos, Mathf.Sqrt(s) * 1.4f);
-        Burst(Kind.Smoke, pos, s * 0.9f);
+        Burst(Kind.Sparks, pos, q * 1.15f);
+        Burst(Kind.Debris, pos, q);
+        After(0.06, () => { Burst(Kind.Smoke, pos, s * 0.95f); Burst(Kind.Embers, pos, q * 1.3f); });
+        int pops = sizeClass >= 3 ? 4 : sizeClass == 2 ? 2 : 0;
+        for (int i = 0; i < pops; i++)
+        {
+            var off = Vector2.FromAngle(i * 2.4f + pos.X * 0.01f) * radiusPx * (0.35f + 0.18f * i);
+            float sc = s * (0.5f - 0.05f * i);
+            After(0.11 + 0.13 * i, () => { Burst(Kind.Flash, pos + off, sc * 0.7f); Burst(Kind.Fire, pos + off, sc); Burst(Kind.Sparks, pos + off, Mathf.Sqrt(sc)); });
+        }
     }
 
     public void PartBlast(Vector2 pos)
     {
-        Burst(Kind.Fire, pos, 0.9f);
-        Burst(Kind.Sparks, pos, 1f);
-        Burst(Kind.Debris, pos, 0.8f);
-        Burst(Kind.Smoke, pos, 0.8f);
+        Burst(Kind.Flash, pos, 0.5f);
+        Burst(Kind.Ring, pos, 0.75f);
+        Burst(Kind.Fire, pos, 0.7f);
+        Burst(Kind.Sparks, pos, 0.85f);
+        Burst(Kind.Debris, pos, 0.7f);
+        After(0.06, () => Burst(Kind.Smoke, pos, 0.7f));
     }
 
+    /// <summary>İsabet: yüzeyden geri seken kıvılcım konisi + tek karelik küçük parlama; ağır isabette ince halka ve kısa alev.</summary>
     public void Impact(Vector2 pos, Vector2 normal, Color col, bool heavy)
     {
-        Burst(Kind.Sparks, pos, heavy ? 0.9f : 0.5f, col.Lerp(Colors.White, 0.3f), normal, 70f);
-        if (heavy) { Burst(Kind.Fire, pos, 0.45f); Burst(Kind.Smoke, pos, 0.4f); }
+        var c = col.Lerp(Colors.White, 0.3f);
+        Burst(Kind.Sparks, pos, heavy ? 0.8f : 0.45f, c, normal, heavy ? 60f : 42f);
+        Burst(Kind.Flash, pos, heavy ? 0.42f : 0.22f, c);
+        if (heavy) { Burst(Kind.Ring, pos, 0.5f, c); Burst(Kind.Fire, pos + normal * 4f, 0.32f); After(0.05, () => Burst(Kind.Smoke, pos, 0.32f)); }
     }
 }

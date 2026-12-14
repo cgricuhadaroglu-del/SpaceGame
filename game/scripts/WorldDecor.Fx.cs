@@ -78,7 +78,7 @@ public partial class WorldDecor
         m.SetShaderParameter("tint", tint);
         m.SetShaderParameter("quad_k", k);
         m.SetShaderParameter("thickness", type == "gas" ? 0.16f : 0.1f);
-        m.SetShaderParameter("strength", type switch { "gas" => 0.6f, "desert" => 0.75f, _ => 1.1f });
+        m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.6f, "lava" => 0.5f, "ocean" => 0.8f, _ => 1.1f });
     }
 
     private void GateVortex(Vector2 c, float r, Color col, float power, float spin)
@@ -164,5 +164,8 @@ public partial class WorldDecor
         m.SetShaderParameter("lightning", kind is 3 or 2 or 4 ? 1f : 0f);
         m.SetShaderParameter("aurora", kind is 1 or 2 or 3 ? 1f : 0f);
         m.SetShaderParameter("hdr", Gfx.Bloom ? 1.6f : 1f);
+        m.SetShaderParameter("base_col", pc);
+        m.SetShaderParameter("cities", kind == 3 && _wxSeed % 5 < 3 ? 1f : 0f);
+        m.SetShaderParameter("flora", kind == 3 && _wxSeed % 7 == 0 ? 1f : 0f);
     }
 }
