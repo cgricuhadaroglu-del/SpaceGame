@@ -27,6 +27,15 @@ uniform float ring_rot = 0.0;
 uniform float time_mul = 1.0;    // demo: hızlandırılmış hava (zaman atlamalı çekim)
 uniform float detail = 1.0;      // 1 = yüksek kalite (ince bulut aşındırma, krater ikinci ölçek), 0 = düşük
 
+// Blender dokuları (14.12): equirect albedo + teğet normal (B = su/parlak buz maskesi) + gece ışığı/lav ışıması.
+// use_tex = 1 iken yüzey dokudan gelir; dönüş, bulut, fırtına, atmosfer, terminatör ve halka aynı kalır.
+uniform float use_tex = 0.0;
+uniform float has_emit = 0.0;
+uniform float tex_lod = 0.0;
+uniform sampler2D surf_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D surf_nrm : filter_linear_mipmap, repeat_enable;
+uniform sampler2D surf_emit : source_color, filter_linear_mipmap, repeat_enable;
+
 float h3(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float n3(vec3 x)
 {
@@ -143,7 +152,54 @@ void fragment()
 		vec3 st2 = sph(-0.5, seed * 2.9 + 2.0);
 		vec3 st3 = sph(0.1, seed * 0.7 + 4.0);
 
-		if (kind == 2)
+		if (use_tex > 0.5)
+		{
+			opaque = 1.0;
+			cloudK = (kind == 3 || kind == 5 || kind == 1) ? 1.0 : 0.0;
+			vec3 bb = b; vec3 bb2 = b; float w1 = 1.0; float fineA = 1.0;
+			if (kind == 2)
+			{
+				// gaz devi: komşu kuşaklar jetle ters yöne kayar (iki evreli, sınırlı kesme); ince lif dokusu canlı akar
+				float lat = q.y;
+				float jet = 0.62 * sin(lat * 11.0 + seed) + 0.38 * sin(lat * 23.0 + seed * 2.3);
+				float ph1 = fract(t / 46.0), ph2 = fract(t / 46.0 + 0.5);
+				w1 = 1.0 - abs(2.0 * ph1 - 1.0);
+				float base = t * spin + seed;
+				bb = spinY(q, base + jet * 0.1 * (ph1 - 0.5));
+				bb2 = spinY(q, base + jet * 0.1 * (ph2 - 0.5));
+				vec3 g1 = spinY(q, base + jet * 1.3 * (ph1 - 0.5)), g2 = spinY(q, base + jet * 1.3 * (ph2 - 0.5) + 2.1);
+				fineA = fbm(g1 * vec3(5.0, 17.0, 5.0) + 7.0, max(octaves - 1, 2)) * w1 + fbm(g2 * vec3(5.0, 17.0, 5.0) + 7.0, max(octaves - 1, 2)) * (1.0 - w1);
+				fineA = 0.9 + 0.2 * fineA;
+			}
+			vec2 uv = vec2(atan(bb.x, bb.z) / 6.2831853 + 0.5, 0.5 - asin(clamp(bb.y, -1.0, 1.0)) / 3.14159265);
+			surf = textureLod(surf_tex, uv, tex_lod).rgb;
+			if (kind == 2)
+			{
+				vec2 uv2 = vec2(atan(bb2.x, bb2.z) / 6.2831853 + 0.5, 0.5 - asin(clamp(bb2.y, -1.0, 1.0)) / 3.14159265);
+				surf = mix(textureLod(surf_tex, uv2, tex_lod).rgb, surf, w1) * fineA;
+				surf = pow(surf, vec3(1.45)) * 1.05;                              // bulut tepeleri: doygun, koyu kuşaklar derin
+				surf *= 0.25 + 0.75 * pow(n.z, 0.55);
+			}
+			vec4 nm = textureLod(surf_nrm, uv, max(tex_lod - 1.0, 0.0));
+			vec3 east = normalize(vec3(bb.z, 0.0, -bb.x) + vec3(1e-5, 0.0, 0.0));
+			vec3 north = cross(bb, east);
+			vec2 nxy = nm.rg * 2.0 - 1.0;
+			vec3 nb = normalize(bb + (east * nxy.x + north * nxy.y) * 1.4);
+			float d0 = dot(bb, Lb), d1 = dot(nb, Lb);
+			float graze = 1.0 / (0.35 + 0.65 * max(d0, 0.0));                 // alçak güneşte kabartma derinleşir
+			surf *= 1.0 + clamp((d1 - d0) * (kind == 6 ? 0.85 : (kind == 2 ? 0.0 : 0.6)) * graze, -0.55, 0.5);
+			vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+			float nh = max(dot(n, Hh), 0.0);
+			if (kind == 3) spec = (pow(nh, 160.0) * 0.42 + pow(nh, 26.0) * 0.055 + pow(nh, 5.0) * 0.03) * nm.b;
+			if (kind == 1) spec = pow(nh, 40.0) * 0.3 * nm.b;
+			if (has_emit > 0.5)
+			{
+				vec3 em = textureLod(surf_emit, uv, max(tex_lod - 1.0, 0.0)).rgb;
+				if (kind == 4) emit += em * (0.8 + 0.25 * sin(t * 0.7 + surf.r * 40.0 + bb.y * 9.0)) * (0.3 + 0.7 * night) * 0.6;
+				else emit += em * night * 1.3;
+			}
+		}
+		else if (kind == 2)
 		{
 			// GAZ DEVİ. Yüzey yok: yalnız bulut tepeleri. Enleme bağlı jet akımları komşu kuşakları ters yöne sürükler (kesme);
 			// kesme iki evreli akış haritasıyla sınırlı tutulur (doku sonsuza kadar sarılıp bozulmaz).

@@ -174,5 +174,16 @@ public partial class WorldDecor
         m.SetShaderParameter("ring_tilt", _wxRingTilt);
         m.SetShaderParameter("ring_rot", _wxRingRot);
         m.SetShaderParameter("detail", Gfx.Q >= 2 && screenR > 70f ? (screenR > 230f ? 2f : 1f) : 0f);
+        // Blender dokusu (14.12): varsa yüzey dokudan; yoksa gölgelendiricinin prosedürel yüzeyi (eski yol)
+        var bt = PlanetTex.Get(type, _wxSeed, ref _moonBudget);
+        m.SetShaderParameter("use_tex", bt is null ? 0f : 1f);
+        if (bt is not null)
+        {
+            m.SetShaderParameter("surf_tex", bt.Albedo);
+            m.SetShaderParameter("surf_nrm", bt.Normal);
+            m.SetShaderParameter("has_emit", bt.Emit is null ? 0f : 1f);
+            if (bt.Emit is not null) m.SetShaderParameter("surf_emit", bt.Emit);
+            m.SetShaderParameter("tex_lod", Mathf.Clamp(Mathf.Log(bt.Albedo.GetWidth() / Mathf.Tau / screenR) / Mathf.Log(2f), 0f, 6f));
+        }
     }
 }

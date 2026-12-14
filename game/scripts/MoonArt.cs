@@ -35,6 +35,26 @@ public static class MoonArt
     {
         long key = (long)m.Seed * 4 + (size > 128 ? 2 : size > 64 ? 1 : 0);
         if (Cache.TryGetValue(key, out var t)) return t;
+        // Blender diski (14.12): tür başına 3 görünüş; düzensiz (yumru) aylar eski yolda kalır
+        if (Settings.NewArt && !m.Irregular)
+        {
+            string bp = $"res://assets/sprites_bl/moons/moon_{m.Kind}_{Mathf.PosMod(m.Seed, 3)}";
+            if (ResourceLoader.Exists(bp + ".png") && ResourceLoader.Exists(bp + "_n.png"))
+            {
+                if (budget <= 0) return null;
+                budget--;
+                var ai = GD.Load<Texture2D>(bp + ".png").GetImage(); var ni = GD.Load<Texture2D>(bp + "_n.png").GetImage();
+                if (ai.IsCompressed()) ai.Decompress();
+                if (ni.IsCompressed()) ni.Decompress();
+                ai.Convert(Image.Format.Rgba8); ni.Convert(Image.Format.Rgba8);
+                if (ai.GetWidth() != size) { ai.Resize(size, size, Image.Interpolation.Lanczos); ni.Resize(size, size, Image.Interpolation.Lanczos); }
+                ai.GenerateMipmaps(); ni.GenerateMipmaps();
+                if (Cache.Count > 96) Cache.Clear();
+                t = new Tex(ImageTexture.CreateFromImage(ai), ImageTexture.CreateFromImage(ni), m.Kind == "volcanic");
+                Cache[key] = t;
+                return t;
+            }
+        }
         if (!Pending.TryGetValue(key, out var task))
         {
             Pending[key] = Task.Run(() => Build(m, size));

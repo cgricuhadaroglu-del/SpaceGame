@@ -50,7 +50,7 @@ public partial class WorldDecor
         sp.Texture = tex.Albedo;
         sp.Position = center;
         sp.Rotation = rot;
-        float sc = r * 2f / 0.86f / size;
+        float sc = r * 2f / 0.86f / tex.Albedo.GetWidth();   // doku boyutu üretim yoluna göre değişebilir (Blender kayası 128/256)
         sp.Scale = new Vector2(flip ? -sc : sc, sc);
         var light = (_rockStar - center).Normalized().Rotated(-rot);
         if (flip) light.X = -light.X;

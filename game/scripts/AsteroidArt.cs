@@ -31,6 +31,39 @@ public static class AsteroidArt
         int v = VariantOf(id);
         long key = ((long)good.GetHashCode() << 12) ^ (v * 4 + (size > 64 ? 1 : 0));
         if (Cache.TryGetValue(key, out var t)) return t;
+        // Blender kayası (14.12): 8 gerçek 3B biçim (nötr albedo + normal, A = cevher damarı); maden rengine göre boyanır
+        if (Settings.NewArt && good is not ("crystal" or "void_shard"))
+        {
+            string bp = $"res://assets/sprites_bl/asteroids/asteroid_{v % 8}";
+            if (ResourceLoader.Exists(bp + ".png") && ResourceLoader.Exists(bp + "_n.png"))
+            {
+                if (budget <= 0) return null;
+                budget--;
+                var bai = GD.Load<Texture2D>(bp + ".png").GetImage(); var bni = GD.Load<Texture2D>(bp + "_n.png").GetImage();
+                if (bai.IsCompressed()) bai.Decompress();
+                if (bni.IsCompressed()) bni.Decompress();
+                bai.Convert(Image.Format.Rgba8); bni.Convert(Image.Format.Rgba8);
+                int s2 = size > 64 ? 256 : 128;
+                if (bai.GetWidth() != s2) { bai.Resize(s2, s2, Image.Interpolation.Lanczos); bni.Resize(s2, s2, Image.Interpolation.Lanczos); }
+                var px = bai.GetData(); var nx = bni.GetData();
+                bool icy = good == "ice";
+                for (int i = 0; i < px.Length; i += 4)
+                {
+                    float vein = nx[i + 3] / 255f;
+                    float k = icy ? 1.9f : 1.25f;                                  // buz açık, kaya orta ton
+                    float tr = Mathf.Lerp(1f, ore.R * 1.5f, icy ? 0.45f : 0.22f), tg = Mathf.Lerp(1f, ore.G * 1.5f, icy ? 0.45f : 0.22f), tb = Mathf.Lerp(1f, ore.B * 1.5f, icy ? 0.45f : 0.22f);
+                    px[i] = (byte)Mathf.Clamp(Mathf.Lerp(px[i] * k * tr, ore.R * 255f, vein * 0.75f), 0f, 255f);
+                    px[i + 1] = (byte)Mathf.Clamp(Mathf.Lerp(px[i + 1] * k * tg, ore.G * 255f, vein * 0.75f), 0f, 255f);
+                    px[i + 2] = (byte)Mathf.Clamp(Mathf.Lerp(px[i + 2] * k * tb, ore.B * 255f, vein * 0.75f), 0f, 255f);
+                }
+                bai = Image.CreateFromData(s2, s2, false, Image.Format.Rgba8, px);
+                bai.GenerateMipmaps(); bni.GenerateMipmaps();
+                if (Cache.Count > 200) Cache.Clear();
+                t = new Tex(ImageTexture.CreateFromImage(bai), ImageTexture.CreateFromImage(bni), 1f);
+                Cache[key] = t;
+                return t;
+            }
+        }
         if (!Pending.TryGetValue(key, out var task))
         {
             float r = ore.R, g = ore.G, b = ore.B;
