@@ -42,19 +42,19 @@ public static class ShipCard
 
         var titleLabel = new Label { Text = title, Position = new Vector2(760, 40), Size = new Vector2(410, 60) };
         titleLabel.AddThemeFontSizeOverride("font_size", 40);
-        titleLabel.AddThemeColorOverride("font_color", Paper.Ink);
+        titleLabel.AddThemeColorOverride("font_color", Paper.InkDark);
         front.AddChild(titleLabel);
         var sub = new Label { Text = subtitle, Position = new Vector2(762, 100), Size = new Vector2(410, 30) };
         sub.AddThemeFontSizeOverride("font_size", 20);
-        sub.AddThemeColorOverride("font_color", new Color(Paper.Ink, 0.7f));
+        sub.AddThemeColorOverride("font_color", new Color(Paper.InkDark, 0.7f));
         front.AddChild(sub);
         var body = new Label { Text = stats, Position = new Vector2(762, 150), Size = new Vector2(410, 420), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         body.AddThemeFontSizeOverride("font_size", 22);
-        body.AddThemeColorOverride("font_color", Paper.Ink);
+        body.AddThemeColorOverride("font_color", Paper.InkDark);
         front.AddChild(body);
         var foot = new Label { Text = "UZAY", Position = new Vector2(762, 580), Size = new Vector2(410, 30), HorizontalAlignment = HorizontalAlignment.Right };
         foot.AddThemeFontSizeOverride("font_size", 18);
-        foot.AddThemeColorOverride("font_color", new Color(Paper.Ink, 0.5f));
+        foot.AddThemeColorOverride("font_color", new Color(Paper.InkDark, 0.5f));
         front.AddChild(foot);
 
         await host.ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);

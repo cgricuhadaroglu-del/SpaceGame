@@ -3968,3 +3968,15 @@ DIFF_EVENTS,Random events ×,Rastgele olay sıklığı ×
 HUD_REPORTS_PENDING,"{0} remote report(s) waiting: reach a gate or station","{0} uzak rapor bekliyor: bir kapıya ya da istasyona ulaş"
 TOAST_BATTLE_ALLIES,"Reinforcements: {0} republic patrol ships have joined the fight.","Takviye: {0} cumhuriyet devriye gemisi savaşa katıldı."
 TOAST_BATTLE_ENEMIES,"Pirate reinforcements: {0} more ships are closing in.","Korsan takviyesi: {0} gemi daha yaklaşıyor."
+UI_CLOSE,Close,Kapat
+MENU_GROUP_GAME,Game,Oyun
+MENU_GROUP_CAREER,Career,Kariyer
+MENU_GROUP_OTHER,Other,Diğer
+SET_GENERAL,General,Genel
+SET_PANEL_LOOK,Panel look,Panel görünümü
+SET_PANEL_LOOK_0,Dark glass,Koyu cam
+SET_PANEL_LOOK_1,Paper,Kâğıt
+SET_PANEL_LOOK_NOTE,The workshop always keeps its paper look. Changing this redraws the screen.,Atölye her zaman kâğıt görünümünde kalır. Değiştirince ekran yeniden çizilir.
+FLEET_MORE,More…,Diğer…
+FLEET_MORE_TIP,"Auto scout, rename, flagship, risk, retreat and sell thresholds","Otomatik keşif, ad, amiral gemisi, risk, geri çekilme ve satış eşikleri"
+FLEET_MORE_BEHAVIOUR,Behaviour,Davranış

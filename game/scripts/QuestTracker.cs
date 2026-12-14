@@ -27,17 +27,15 @@ public partial class QuestTracker : CanvasLayer
         _storyUi = new MainStoryUi(); // ana hikâye diyalog/seçim kartı (aynı katmanda, Bind ile bağlanır)
         AddChild(_storyUi);
         _panel = new PanelContainer { OffsetLeft = 16, OffsetTop = 172, CustomMinimumSize = new Vector2(400, 0), MouseFilter = Control.MouseFilterEnum.Pass };
-        var style = new StyleBoxFlat { BgColor = new Color(0.05f, 0.06f, 0.08f, 0.72f), BorderColor = new Color(0.9f, 0.6f, 0.25f, 0.6f),
-            ContentMarginLeft = 8, ContentMarginRight = 8, ContentMarginTop = 4, ContentMarginBottom = 6 };
-        style.SetBorderWidthAll(1);
-        style.SetCornerRadiusAll(4);
+        var style = UiTheme.HudBox(8); // 14.12: HUD kutuları tek stil
         _panel.AddThemeStyleboxOverride("panel", style);
         AddChild(_panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 0);
         _panel.AddChild(v);
         _head = new Button { Flat = true, Alignment = HorizontalAlignment.Left, TooltipText = Tr("QUESTS_HEAD_TIP") };
-        _head.AddThemeColorOverride("font_color", new Color(1f, 0.8f, 0.45f));
+        _head.AddThemeColorOverride("font_color", UiTheme.Accent);
+        _head.AddThemeFontOverride("font", UiTheme.Strong);
         _head.Pressed += Toggle;
         v.AddChild(_head);
         _box = new VBoxContainer();

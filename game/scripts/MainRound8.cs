@@ -55,27 +55,39 @@ public partial class Main
         AddAction("help", "ACT_HELP", () => null);
 
         _help = BuildHelp();
-        hud.AddChild(_help);
+        var helpLayer = new CanvasLayer { Layer = 27 }; // 14.12: dünya etiketlerinin üstünde (önceden gemi adları yardımın üstüne çiziliyordu)
+        AddChild(helpLayer);
+        helpLayer.AddChild(_help);
     }
 
     private void AddAction(string action, string key, System.Func<string?> why, bool hold = false)
     {
         var b = new Button { FocusMode = Control.FocusModeEnum.None, ClipText = false };
-        b.AddThemeFontSizeOverride("font_size", 13);
-        // sanat turu 6: eylem çubuğu düz gri yazı değil, tuş kapağı gibi çipler (koyu gövde, kehribar alt çizgi; kapalıyken soluk)
-        StyleBoxFlat Chip(Color bg, Color line, float a)
+        // 14.12 arayüz yenilemesi: çip = eylem adı + ayrı tuş kapağı; zemin ortak temadan, yalnız biraz daha saydam
+        StyleBoxFlat Chip(Color bg, Color line, int bottom)
         {
-            var sb = new StyleBoxFlat { BgColor = new Color(bg, a), BorderColor = line };
-            sb.BorderWidthBottom = 2; sb.SetCornerRadiusAll(5); sb.ContentMarginLeft = 9; sb.ContentMarginRight = 9; sb.ContentMarginTop = 4; sb.ContentMarginBottom = 5;
+            var sb = UiTheme.Box(bg, 6, new Color(1, 1, 1, 0.06f), 1, 8, 4);
+            sb.BorderWidthBottom = bottom; sb.BorderColor = line;
             return sb;
         }
-        var amberLine = new Color(0.95f, 0.7f, 0.28f);
-        b.AddThemeStyleboxOverride("normal", Chip(new Color(0.09f, 0.1f, 0.14f), new Color(amberLine, 0.75f), 0.82f));
-        b.AddThemeStyleboxOverride("hover", Chip(new Color(0.16f, 0.17f, 0.22f), amberLine, 0.95f));
-        b.AddThemeStyleboxOverride("pressed", Chip(new Color(0.3f, 0.22f, 0.1f), amberLine.Lightened(0.3f), 0.95f));
-        b.AddThemeStyleboxOverride("disabled", Chip(new Color(0.07f, 0.075f, 0.1f), new Color(0.4f, 0.4f, 0.45f, 0.4f), 0.5f));
-        b.AddThemeColorOverride("font_color", new Color(0.93f, 0.9f, 0.82f));
-        b.AddThemeColorOverride("font_disabled_color", new Color(0.6f, 0.6f, 0.65f, 0.55f));
+        var amberLine = UiTheme.Accent;
+        b.AddThemeStyleboxOverride("normal", Chip(new Color(0.07f, 0.08f, 0.11f, 0.86f), new Color(amberLine, 0.55f), 2));
+        b.AddThemeStyleboxOverride("hover", Chip(new Color(0.15f, 0.16f, 0.21f, 0.95f), amberLine, 2));
+        b.AddThemeStyleboxOverride("pressed", Chip(new Color(0.3f, 0.2f, 0.08f, 0.95f), amberLine.Lightened(0.3f), 1));
+        b.AddThemeStyleboxOverride("disabled", Chip(new Color(0.06f, 0.065f, 0.09f, 0.55f), new Color(1, 1, 1, 0.08f), 2));
+        var inner = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.Center };
+        inner.AddThemeConstantOverride("separation", 6);
+        inner.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        inner.OffsetLeft = 9; inner.OffsetRight = -7; inner.OffsetTop = 3; inner.OffsetBottom = -4;
+        var name = new Label { MouseFilter = Control.MouseFilterEnum.Ignore, VerticalAlignment = VerticalAlignment.Center };
+        name.AddThemeFontSizeOverride("font_size", 14);
+        name.AddThemeFontOverride("font", UiTheme.Strong);
+        name.AddThemeColorOverride("font_color", new Color(0.93f, 0.9f, 0.83f));
+        inner.AddChild(name);
+        var keyChip = Paper.Key("");
+        inner.AddChild(keyChip);
+        b.AddChild(inner);
+        b.SetMeta("group", ActionGroup(action));
         if (hold)
         {
             // basılı tutulan eylem: düğme basılıyken tuş da basılı sayılır
@@ -103,12 +115,17 @@ public partial class Main
         bool visible = Settings.ActionBar && !_title.IsOpen && !_photo && !_menu.IsOpen && !_map.IsOpen && !_trade.IsOpen && !_codex.IsOpen && !_jump.Running;
         _actionBar.Visible = visible;
         if (!visible) return;
+        if (!_actionsGrouped) GroupActions();
         foreach (var (b, action, why) in _actions)
         {
             string label = Tr((string)b.GetMeta("key"));
-            b.Text = $"{label} [{Keybinds.Label(action)}]";
+            var inner = b.GetChild<HBoxContainer>(0);
+            inner.GetChild<Label>(0).Text = label;
+            inner.GetChild(1).GetChild<Label>(0).Text = Keybinds.Label(action);
+            b.CustomMinimumSize = inner.GetCombinedMinimumSize() + new Vector2(16, 7);
             string? reason = why();
             b.Disabled = reason is not null;
+            inner.Modulate = new Color(1, 1, 1, b.Disabled ? 0.4f : 1f);
             string tip = Tr("TIP_" + action.ToUpperInvariant());
             if (action.StartsWith("ability_")) // filo emri ipucu: etkisi, süresi ve bekleme (görev 406)
             {
@@ -122,6 +139,38 @@ public partial class Main
         }
     }
 
+    /// <summary>Eylem çubuğu grupları (14.12): 0 gezinti, 1 gemi, 2 filo/savaş, 3 paneller.</summary>
+    private static int ActionGroup(string action) => action switch
+    {
+        "map" or "jump" or "scan" or "ping" or "beacon" or "outpost" => 0,
+        "power" or "subsystem" or "fire_mode" or "missile_type" or "repair_kit" or "overdrive" => 1,
+        "rally" => 2,
+        _ when action.StartsWith("ability_") => 2,
+        _ => 3,
+    };
+
+    private bool _actionsGrouped;
+
+    /// <summary>Düğmeleri gruba göre sıralar, gruplar arasına boşluk koyar (eski düzen ekleniş sırasıydı).</summary>
+    private void GroupActions()
+    {
+        _actionsGrouped = true;
+        var ordered = _actions.Select((a, i) => (a.Button, i)).OrderBy(t => (int)t.Button.GetMeta("group")).ThenBy(t => t.i).ToList();
+        int last = -1, idx = 0;
+        foreach (var (b, _) in ordered)
+        {
+            int g = (int)b.GetMeta("group");
+            if (last >= 0 && g != last)
+            {
+                var gap = new Control { CustomMinimumSize = new Vector2(14, 0), MouseFilter = Control.MouseFilterEnum.Ignore };
+                _actionBar.AddChild(gap);
+                _actionBar.MoveChild(gap, idx++);
+            }
+            last = g;
+            _actionBar.MoveChild(b, idx++);
+        }
+    }
+
     // ------------------------------------------------------------------ F1 yardım (görev 165)
 
     private PanelContainer BuildHelp()
@@ -131,19 +180,16 @@ public partial class Main
             AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -430, OffsetRight = 430, OffsetTop = -330, OffsetBottom = 330, Visible = false,
         };
-        var style = new StyleBoxFlat { BgColor = new Color(0.07f, 0.08f, 0.1f, 0.94f), BorderColor = new Color(0.9f, 0.75f, 0.4f) };
-        style.SetBorderWidthAll(2);
-        style.SetCornerRadiusAll(6);
-        style.SetContentMarginAll(14);
-        p.AddThemeStyleboxOverride("panel", style);
-        var scroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        p.AddChild(scroll);
+        Paper.Apply(p); // 14.12: ortak panel dili, ekrana sığar
+        Paper.Modal(p, 1000, 800);
+        var outer = new VBoxContainer();
+        p.AddChild(outer);
+        outer.AddChild(Paper.Header(Tr("HELP_TITLE"), () => p.Visible = false, Keybinds.Label("help"), out _, out _));
+        var scroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        outer.AddChild(scroll);
         var box = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         scroll.AddChild(box);
-        var title = new Label { Text = Tr("HELP_TITLE") };
-        title.AddThemeFontSizeOverride("font_size", 24);
-        box.AddChild(title);
-        box.AddChild(new Label { Text = Tr("HELP_INTRO"), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(820, 0), Modulate = new Color(0.8f, 0.8f, 0.8f) });
+        box.AddChild(Paper.Note(Tr("HELP_INTRO"), UiTheme.FontBody));
         var grid = new GridContainer { Columns = 4 };
         grid.AddThemeConstantOverride("h_separation", 18);
         box.AddChild(grid);
@@ -153,17 +199,14 @@ public partial class Main
             foreach (var c in grid.GetChildren()) c.QueueFree();
             foreach (var (a, _) in Keybinds.Actions)
             {
-                var k = new Label { Text = Keybinds.Label(a), CustomMinimumSize = new Vector2(70, 0), Modulate = new Color(1f, 0.85f, 0.45f) };
-                grid.AddChild(k);
-                grid.AddChild(new Label { Text = Tr("KEY_" + a.ToUpperInvariant()), CustomMinimumSize = new Vector2(320, 0) });
+                var kc = new HBoxContainer { CustomMinimumSize = new Vector2(70, 0) };
+                kc.AddChild(Paper.Key(Keybinds.Label(a)));
+                grid.AddChild(kc);
+                grid.AddChild(new Label { Text = Tr("KEY_" + a.ToUpperInvariant()), CustomMinimumSize = new Vector2(330, 0) });
             }
         };
-        var extra = new Label { Text = Tr("HELP_EXTRA"), AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(820, 0) };
         box.AddChild(new HSeparator());
-        box.AddChild(extra);
-        var close = new Button { Text = Tr("HELP_CLOSE"), FocusMode = Control.FocusModeEnum.None };
-        close.Pressed += () => p.Visible = false;
-        box.AddChild(close);
+        box.AddChild(Paper.Note(Tr("HELP_EXTRA"), UiTheme.FontBody));
         return p;
     }
 

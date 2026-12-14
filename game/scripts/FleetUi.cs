@@ -147,10 +147,6 @@ public static class FleetUi
             scout.Disabled = s.Order == FleetOrder.Scout || !Scouting.CanScout(sim, s) || Scouting.SuggestGate(sim) is null;
             scout.TooltipText = ScoutReason(sim, s) ?? T("FLEET_SEND_SCOUT_TIP");
             row.AddChild(scout);
-            var auto = Btn(T("FLEET_AUTO_SCOUT"), () => { Scouting.Send(sim, s, true); changed(); });
-            auto.Disabled = scout.Disabled;
-            auto.TooltipText = ScoutReason(sim, s) ?? T("FLEET_AUTO_SCOUT_TIP");
-            row.AddChild(auto);
             // koru (görev 228): başka bir filo gemisinin yanında kal
             if (s.MaxWeaponRange > 0 && members.Count > 1)
             {
@@ -160,22 +156,41 @@ public static class FleetUi
                 pm.GetPopup().IdPressed += id => { Protect.Set(sim, ship0, wards[(int)id]); changed(); };
                 row.AddChild(pm);
             }
-            row.AddChild(Tip(Btn(T("FLEET_RENAME"), () => Rename(box, ship0, changed)), "FLEET_RENAME_TIP"));
+            // 14.12 arayüz yenilemesi: seyrek kullanılan gemi ayarları tek "Diğer" menüsünde (satır başına 9 düğme yerine 4)
+            var more = new MenuButton { Text = T("FLEET_MORE"), Flat = false, TooltipText = T("FLEET_MORE_TIP") };
+            var mp = more.GetPopup();
+            var acts = new System.Collections.Generic.List<Action>();
+            void Item(string text, string? tip, Action act, bool disabled = false)
+            {
+                mp.AddItem(text, acts.Count);
+                int idx = mp.ItemCount - 1;
+                if (tip is not null) mp.SetItemTooltip(idx, tip);
+                mp.SetItemDisabled(idx, disabled);
+                acts.Add(act);
+            }
+            Item(T("FLEET_AUTO_SCOUT"), ScoutReason(sim, s) ?? T("FLEET_AUTO_SCOUT_TIP"), () => { Scouting.Send(sim, ship0, true); changed(); }, scout.Disabled);
+            Item(T("FLEET_RENAME"), T("FLEET_RENAME_TIP"), () => Rename(box, ship0, changed));
             if (sim.PlayerShip is { } pl && sim.DockedStation(pl) is not null)
-                row.AddChild(Tip(Btn(T("FLEET_FLAGSHIP"), () => { Fleet.SwapFlagship(sim, s); changed(); }), "FLEET_FLAGSHIP_TIP"));
-            row.AddChild(Tip(Btn(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"),
-                () => { s.Risk = s.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); }), "FLEET_RISK_TIP"));
+                Item(T("FLEET_FLAGSHIP"), T("FLEET_FLAGSHIP_TIP"), () => { Fleet.SwapFlagship(sim, ship0); changed(); });
+            mp.AddSeparator(T("FLEET_MORE_BEHAVIOUR"));
+            Item(T(s.Risk == FleetRisk.Bold ? "FLEET_RISK_BOLD" : "FLEET_RISK_CAUTIOUS"), T("FLEET_RISK_TIP"),
+                () => { ship0.Risk = ship0.Risk == FleetRisk.Bold ? FleetRisk.Cautious : FleetRisk.Bold; changed(); });
             int ri = Array.IndexOf(RetreatSteps, s.RetreatAt);
-            row.AddChild(Tip(Btn(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"),
-                () => { s.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); }), "FLEET_RETREAT_TIP"));
+            Item(string.Format(T("FLEET_RETREAT"), s.RetreatAt <= 0 ? T("FLEET_RETREAT_OFF") : $"%{s.RetreatAt * 100:0}"), T("FLEET_RETREAT_TIP"),
+                () => { ship0.RetreatAt = RetreatSteps[(Math.Max(ri, 0) + 1) % RetreatSteps.Length]; changed(); });
             if (s.MiningRange > 0)
             {
                 int si = Array.IndexOf(SellSteps, s.SellAt);
-                row.AddChild(Tip(Btn(string.Format(T("FLEET_SELL_AT"), s.SellAt * 100),
-                    () => { s.SellAt = SellSteps[(Math.Max(si, 0) + 1) % SellSteps.Length]; changed(); }), "FLEET_SELL_AT_TIP"));
+                Item(string.Format(T("FLEET_SELL_AT"), s.SellAt * 100), T("FLEET_SELL_AT_TIP"),
+                    () => { ship0.SellAt = SellSteps[(Math.Max(si, 0) + 1) % SellSteps.Length]; changed(); });
             }
             if (sell is not null)
-                row.AddChild(Btn(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), () => sell(s)));
+            {
+                mp.AddSeparator();
+                Item(string.Format(T("FLEET_SELL"), Fleet.SellValue(sim, s)), null, () => sell(ship0));
+            }
+            mp.IdPressed += id => acts[(int)id]();
+            row.AddChild(more);
             if (refit is not null && refitDesigns is { Count: > 0 })
             {
                 // yeniden donatım (görev 202): listeden tasarım seç, fark ücreti ödenir
@@ -319,6 +334,7 @@ public partial class FleetPanel : CanvasLayer
         _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 1, AnchorBottom = 1,
             OffsetLeft = -560, OffsetRight = 560, OffsetTop = -440, OffsetBottom = -16, Visible = false };
         Paper.Apply(_panel);
+        Paper.Modal(_panel, 1180, 820, dim: true, shrink: true); // 14.12: ekrana sığar, ortada, arkası kararır, boyu içeriğe göre
         AddChild(_panel);
         var v = new VBoxContainer();
         _panel.AddChild(v);
@@ -326,7 +342,7 @@ public partial class FleetPanel : CanvasLayer
         v.AddChild(head);
         head.AddChild(Paper.Title(Tr("FLEET_TITLE"), 22));
         head.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
-        head.AddChild(Paper.Button(Tr("FLEET_CLOSE"), Close, expand: false));
+        head.AddChild(Paper.CloseButton(Close, Keybinds.Label("fleet")));
         _box = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _box.AddThemeConstantOverride("separation", 6);
         var sc = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
@@ -356,6 +372,8 @@ public partial class FleetPanel : CanvasLayer
     {
         if (!IsOpen) return;
         _t += delta;
-        if (_t > 1) { _t = 0; Refresh(); }
+        // 14.12: fare paneldeyken yeniden kurma (düğme ve ipucu titremesin, açık menü kapanmasın); işlem sonrası zaten yenilenir
+        bool hovering = _panel.GetGlobalRect().HasPoint(_panel.GetGlobalMousePosition());
+        if (_t > (hovering ? 6 : 1)) { _t = 0; Refresh(); }
     }
 }

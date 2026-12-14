@@ -45,11 +45,10 @@ public partial class Main
         _nearbyPanel = new PanelContainer
         {
             AnchorLeft = 0, AnchorRight = 0, AnchorTop = 1, AnchorBottom = 1,
-            OffsetLeft = 14, OffsetRight = 262, OffsetTop = -300, OffsetBottom = -70, GrowVertical = Control.GrowDirection.Begin,
+            // 14.12: yükseklik içeriğe göre (önceden sabit 230 px, çoğu boştu)
+            OffsetLeft = 14, OffsetRight = 262, OffsetTop = -70, OffsetBottom = -70, GrowVertical = Control.GrowDirection.Begin,
         };
-        var st = new StyleBoxFlat { BgColor = new Color(0.05f, 0.06f, 0.08f, 0.72f), BorderColor = new Color(0.9f, 0.7f, 0.35f, 0.6f) };
-        st.SetBorderWidthAll(1); st.SetCornerRadiusAll(5); st.SetContentMarginAll(6);
-        _nearbyPanel.AddThemeStyleboxOverride("panel", st);
+        _nearbyPanel.AddThemeStyleboxOverride("panel", UiTheme.HudBox(8));
         _nearbyBox = new VBoxContainer();
         _nearbyBox.AddThemeConstantOverride("separation", 2);
         _nearbyPanel.AddChild(_nearbyBox);
@@ -333,24 +332,56 @@ public partial class Main
         _nearbyPanel.Visible = visible;
         if (!visible || _nearbyTimer > 0) return;
         _nearbyTimer = 0.5;
-        foreach (var c in _nearbyBox.GetChildren()) c.QueueFree();
-        var title = new Label { Text = Tr("NEARBY_TITLE") };
-        title.AddThemeFontSizeOverride("font_size", 12);
-        title.AddThemeColorOverride("font_color", new Color(0.95f, 0.8f, 0.45f));
-        _nearbyBox.AddChild(title);
+        // 14.12: satırlar her yarım saniyede yeniden yaratılmaz, yerinde güncellenir (üzerine gelme ve ipucu kaybolmasın)
+        // çocuklar: 0 başlık, 1 "yakında bir şey yok", 2.. satır düğmeleri
+        if (_nearbyBox.GetChildCount() == 0)
+        {
+            var title = new Label { Text = Tr("NEARBY_TITLE") };
+            title.AddThemeFontSizeOverride("font_size", 12);
+            title.AddThemeFontOverride("font", UiTheme.Strong);
+            title.AddThemeColorOverride("font_color", UiTheme.Accent);
+            _nearbyBox.AddChild(title);
+            var none = new Label { Text = Tr("NEARBY_NONE") };
+            none.AddThemeColorOverride("font_color", new Color(0.68f, 0.66f, 0.62f));
+            _nearbyBox.AddChild(none);
+        }
         var items = Nearby.List(_sim, 6);
-        if (_nav is { } nv && !items.Any(i => NVec.Distance(i.Pos, nv) < 30f) && _navKind != "comet") { /* hedef listeden çıktıysa ok kalır */ }
+        ((Control)_nearbyBox.GetChild(1)).Visible = items.Count == 0;
+        int row = 0;
         foreach (var it in items)
         {
             string name = SightName(it.Kind) + (it.Count > 1 ? $" ({it.Count})" : "");
-            var b = new Button { Text = $"{name}   {it.Distance:0}", Alignment = HorizontalAlignment.Left, FocusMode = Control.FocusModeEnum.None, Flat = true, TooltipText = Tr("NEAR_TIP_" + it.Kind.ToUpperInvariant()) };
-            b.AddThemeFontSizeOverride("font_size", 13);
-            b.AddThemeColorOverride("font_color", World31Layer.KindColor(it.Kind));
-            var pos = it.Pos; string kind = it.Kind;
-            b.Pressed += () => { if (_nav is { } cur && NVec.Distance(cur, pos) < 5f) _nav = null; else { _nav = pos; _navKind = kind; } AudioDirector.Ui("ui_click"); };
-            _nearbyBox.AddChild(b);
+            Button b;
+            if (row + 2 < _nearbyBox.GetChildCount()) b = (Button)_nearbyBox.GetChild(row + 2);
+            else
+            {
+                b = new Button { Alignment = HorizontalAlignment.Left, FocusMode = Control.FocusModeEnum.None, Flat = true };
+                b.AddThemeFontSizeOverride("font_size", 14);
+                var hov = UiTheme.Box(new Color(1, 1, 1, 0.07f), 4, null, 0, 6, 2);
+                b.AddThemeStyleboxOverride("hover", hov); b.AddThemeStyleboxOverride("pressed", hov);
+                b.AddThemeStyleboxOverride("normal", UiTheme.Box(Colors.Transparent, 4, null, 0, 6, 2));
+                var me = b;
+                me.Pressed += () =>
+                {
+                    var gv = (Vector2)me.GetMeta("pos");
+                    var pos = new NVec(gv.X, gv.Y); string kind = (string)me.GetMeta("kind");
+                    if (_nav is { } cur && NVec.Distance(cur, pos) < 5f) _nav = null; else { _nav = pos; _navKind = kind; }
+                    AudioDirector.Ui("ui_click");
+                };
+                _nearbyBox.AddChild(b);
+            }
+            b.Visible = true;
+            b.Text = $"{name}   {it.Distance:0}";
+            b.TooltipText = Tr("NEAR_TIP_" + it.Kind.ToUpperInvariant());
+            var kc = World31Layer.KindColor(it.Kind);
+            bool active = _nav is { } nv0 && NVec.Distance(nv0, it.Pos) < 5f;
+            b.AddThemeColorOverride("font_color", active ? Colors.White : kc);
+            b.AddThemeColorOverride("font_hover_color", kc.Lightened(0.3f));
+            b.SetMeta("pos", new Vector2(it.Pos.X, it.Pos.Y));
+            b.SetMeta("kind", it.Kind);
+            row++;
         }
-        if (items.Count == 0) _nearbyBox.AddChild(new Label { Text = Tr("NEARBY_NONE"), Modulate = new Color(0.7f, 0.7f, 0.7f) });
+        for (int i = row + 2; i < _nearbyBox.GetChildCount(); i++) ((Control)_nearbyBox.GetChild(i)).Visible = false;
         if (_nav is { } n2 && Player is { } pl && NVec.Distance(pl.Position, n2) < 25f) _nav = null; // varınca ok kalkar
     }
 

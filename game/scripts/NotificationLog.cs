@@ -89,7 +89,7 @@ public partial class NotificationLog : CanvasLayer
             var bar = new ColorRect { CustomMinimumSize = new Vector2(4, 0), Color = imp ? new Color(0.85f, 0.35f, 0.2f) : new Color(Paper.Ink, 0.2f) };
             row.AddChild(bar);
             var time = new Label { Text = t, CustomMinimumSize = new Vector2(48, 0), VerticalAlignment = VerticalAlignment.Top };
-            time.AddThemeColorOverride("font_color", new Color(Paper.Ink, 0.55f));
+            time.AddThemeColorOverride("font_color", UiTheme.TextDim);
             time.AddThemeFontSizeOverride("font_size", 13);
             row.AddChild(time);
             var l = new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };

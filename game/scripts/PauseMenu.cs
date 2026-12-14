@@ -13,7 +13,14 @@ public partial class PauseMenu : CanvasLayer
     private PanelContainer _panel = null!;
     private VBoxContainer _main = null!;
     private VBoxContainer _settings = null!;
-    private VBoxContainer _sound = null!, _access = null!, _keys = null!;
+    private VBoxContainer _sound = null!, _access = null!, _keys = null!, _general = null!;
+    private TabContainer _settingsTabs = null!;
+    private PanelFit _fit = null!;
+    private ScrollContainer _scroll = null!;
+    /// <summary>Panel görünümü değişti (Main sahneyi yeniden kurar).</summary>
+    public event Action? PanelLookChanged;
+    /// <summary>Sahne yeniden kurulunca menü ayarlar sekmesinde açılsın.</summary>
+    public static bool ReopenSettings;
     private GridContainer _keyGrid = null!;
     private string? _waitingKey;
     private Button _loadButton = null!;
@@ -55,152 +62,146 @@ public partial class PauseMenu : CanvasLayer
     public override void _Ready()
     {
         Layer = 30;
-        _panel = new PanelContainer
-        {
-            AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
-            OffsetLeft = -260, OffsetRight = 260, OffsetTop = -340, OffsetBottom = 340,
-            Visible = false,
-        };
+        _panel = new PanelContainer { Visible = false };
         Paper.Apply(_panel);
+        _fit = Paper.Modal(_panel, 460, 760, shrink: true);
         AddChild(_panel);
-        var root = new VBoxContainer();
-        _panel.AddChild(root);
+        var outer = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _panel.AddChild(outer);
+        var root = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        outer.AddChild(root);
+        _scroll = outer;
 
+        // ---- ana menü (14.12 arayüz yenilemesi): Devam birincil; kalanlar gruplu, iki sütun
         _main = new VBoxContainer();
-        _main.AddThemeConstantOverride("separation", 10);
+        _main.AddThemeConstantOverride("separation", 8);
         root.AddChild(_main);
-        _main.AddChild(Paper.Title(Tr("MENU_TITLE"), 28));
-        _main.AddChild(Paper.Button(Tr("MENU_RESUME"), () => ResumeRequested?.Invoke()));
-        _main.AddChild(Paper.Button(Tr("MENU_SAVE"), () => SaveRequested?.Invoke()));
+        _main.AddChild(Paper.Header(Tr("MENU_TITLE"), () => ResumeRequested?.Invoke(), null, out _, out _));
+        _main.AddChild(ButtonStyle.Primary(Paper.Button(Tr("MENU_RESUME"), () => ResumeRequested?.Invoke())));
+        GridContainer Group(string head)
+        {
+            _main.AddChild(Paper.Head(Tr(head), 15));
+            var g = new GridContainer { Columns = 2 };
+            g.AddThemeConstantOverride("h_separation", 8);
+            g.AddThemeConstantOverride("v_separation", 8);
+            _main.AddChild(g);
+            return g;
+        }
+        var game = Group("MENU_GROUP_GAME");
+        game.AddChild(Paper.Button(Tr("MENU_SAVE"), () => SaveRequested?.Invoke()));
         _loadButton = Paper.Button(Tr("MENU_LOAD"), () => LoadRequested?.Invoke());
-        _main.AddChild(_loadButton);
-        _main.AddChild(Paper.Button(Tr("MENU_BACKUPS"), OpenBackups));
-        _main.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => { RefreshLegacy(); Show(_newGame); }));
-        _main.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
-        _main.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
-        _main.AddChild(Paper.Button(Tr("MENU_LORE"), OpenLore));
-        _main.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
+        game.AddChild(_loadButton);
+        game.AddChild(Paper.Button(Tr("MENU_BACKUPS"), OpenBackups));
+        game.AddChild(Paper.Button(Tr("MENU_NEW_GAME"), () => { RefreshLegacy(); Show(_newGame); }));
+        var career = Group("MENU_GROUP_CAREER");
+        career.AddChild(Paper.Button(Tr("MENU_CAREER"), OpenCareer));
+        career.AddChild(Paper.Button(Tr("MENU_ACHIEVEMENTS"), OpenAchievements));
+        career.AddChild(Paper.Button(Tr("MENU_LORE"), OpenLore));
         var log = Session.Data?.Changelog;
         bool fresh = log is not null && log.IsNewerThan(FileAccess.FileExists(ChangesSeenFile) ? FileAccess.GetFileAsString(ChangesSeenFile).Trim() : null);
-        _main.AddChild(Paper.Button(Tr("MENU_CHANGELOG") + (fresh ? "  ◈ " + Tr("MENU_CHANGELOG_NEW") : ""), OpenChanges));
-        _main.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
-        _main.AddChild(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke()));
+        career.AddChild(Paper.Button(Tr("MENU_CHANGELOG") + (fresh ? "  ◈ " + Tr("MENU_CHANGELOG_NEW") : ""), OpenChanges));
+        var other = Group("MENU_GROUP_OTHER");
+        other.AddChild(Paper.Button(Tr("MENU_SETTINGS"), () => ShowSettings(true)));
+        other.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
+        _main.AddChild(new Control { CustomMinimumSize = new Vector2(0, 4) });
+        _main.AddChild(ButtonStyle.Danger(Paper.Button(Tr("MENU_QUIT"), () => QuitRequested?.Invoke())));
         _status = new Label { HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _status.AddThemeColorOverride("font_color", UiTheme.Accent);
         _main.AddChild(_status);
 
-        _settings = new VBoxContainer { Visible = false };
+        // ---- ayarlar: tek ekranda sekmeler (Genel / Ses / Erişilebilirlik / Tuşlar); önceden her biri ayrı alt sayfaydı
+        _settings = new VBoxContainer { Visible = false, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         _settings.AddThemeConstantOverride("separation", 10);
         root.AddChild(_settings);
-        _settings.AddChild(Paper.Title(Tr("MENU_SETTINGS"), 28));
-
-        var full = new CheckBox { Text = Tr("SET_FULLSCREEN"), ButtonPressed = Settings.Fullscreen };
-        full.AddThemeColorOverride("font_color", Paper.Ink);
-        full.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-        full.AddThemeColorOverride("font_hover_color", Paper.Ink);
-        full.Toggled += on => { Settings.Fullscreen = on; Changed(); };
-        _settings.AddChild(full);
-
-        _settings.AddChild(new Label { Text = Tr("SET_UI_SCALE") });
+        _settings.AddChild(Paper.Header(Tr("MENU_SETTINGS"), () => ShowSettings(false), null, out _, out _));
+        _settingsTabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _settings.AddChild(_settingsTabs);
+        VBoxContainer Page(string titleKey)
+        {
+            var sc = new ScrollContainer { Name = Tr(titleKey), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            var v = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            v.AddThemeConstantOverride("separation", 10);
+            sc.AddChild(v);
+            _settingsTabs.AddChild(sc);
+            return v;
+        }
+        // seçenek satırı: solda ad, sağda denetim (göz tek sütunda tarar)
+        void Row(VBoxContainer box, string key, Control ctl, string? tip = null)
+        {
+            var row = new HBoxContainer();
+            var l = new Label { Text = Tr(key), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, TooltipText = tip ?? "", MouseFilter = tip is null ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Stop };
+            row.AddChild(l);
+            ctl.CustomMinimumSize = new Vector2(Mathf.Max(ctl.CustomMinimumSize.X, 230), 0);
+            row.AddChild(ctl);
+            box.AddChild(row);
+        }
+        CheckButton Toggle(VBoxContainer box, string key, bool on, System.Action<bool> set, string? tip = null)
+        {
+            var cb = new CheckButton { Text = Tr(key), ButtonPressed = on, TooltipText = tip ?? "", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            cb.Toggled += v => { set(v); Changed(); };
+            box.AddChild(cb);
+            return cb;
+        }
+        _general = Page("SET_GENERAL");
+        Toggle(_general, "SET_FULLSCREEN", Settings.Fullscreen, on => Settings.Fullscreen = on);
         var scale = new OptionButton();
         foreach (var s in Settings.UiScales) scale.AddItem($"%{s * 100:0}");
         scale.Select(Settings.UiScaleIndex);
         scale.ItemSelected += i => { Settings.UiScaleIndex = (int)i; Changed(); };
-        _settings.AddChild(scale);
-
-        _settings.AddChild(new Label { Text = Tr("SET_VFX") });
+        Row(_general, "SET_UI_SCALE", scale);
         var vfx = new OptionButton();
         for (int i = 0; i < 3; i++) vfx.AddItem(Tr("SET_VFX_" + i));
         vfx.Select(Settings.VfxQuality);
         vfx.ItemSelected += i => { Settings.VfxQuality = (int)i; Changed(); };
-        _settings.AddChild(vfx);
-
-        _settings.AddChild(new Label { Text = Tr("SET_LANGUAGE") });
+        Row(_general, "SET_VFX", vfx);
         var lang = new OptionButton();
         lang.AddItem("Türkçe");
         lang.AddItem("English");
         lang.Select(TranslationServer.GetLocale().StartsWith("tr") ? 0 : 1);
         lang.ItemSelected += i => { Settings.Locale = i == 0 ? "tr" : "en"; Changed(); };
-        _settings.AddChild(lang);
-        _settings.AddChild(new Label { Text = Tr("SET_LANGUAGE_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
-
-        _settings.AddChild(Paper.Button(Tr("SET_SOUND"), () => Show(_sound)));
-        _settings.AddChild(Paper.Button(Tr("SET_ACCESS"), () => Show(_access)));
-        _settings.AddChild(Paper.Button(Tr("SET_KEYS"), () => { RefreshKeys(); Show(_keys); }));
-        _settings.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(false)));
+        Row(_general, "SET_LANGUAGE", lang);
+        _general.AddChild(Paper.Note(Tr("SET_LANGUAGE_NOTE")));
+        var look = new OptionButton();
+        look.AddItem(Tr("SET_PANEL_LOOK_0"));
+        look.AddItem(Tr("SET_PANEL_LOOK_1"));
+        look.Select(Settings.PanelLook);
+        look.ItemSelected += i => { Settings.PanelLook = (int)i; Changed(); PanelLookChanged?.Invoke(); };
+        Row(_general, "SET_PANEL_LOOK", look);
+        _general.AddChild(Paper.Note(Tr("SET_PANEL_LOOK_NOTE")));
 
         // ---- ses (karar 402: kanal mikseri)
-        _sound = new VBoxContainer { Visible = false };
-        _sound.AddThemeConstantOverride("separation", 8);
-        root.AddChild(_sound);
-        _sound.AddChild(Paper.Title(Tr("SET_SOUND"), 28));
+        _sound = Page("SET_SOUND");
         Slider(_sound, "SET_VOL_MASTER", Settings.VolMaster, v => Settings.VolMaster = v);
         Slider(_sound, "SET_VOL_MUSIC", Settings.VolMusic, v => Settings.VolMusic = v);
         Slider(_sound, "SET_VOL_SFX", Settings.VolSfx, v => Settings.VolSfx = v);
         Slider(_sound, "SET_VOL_UI", Settings.VolUi, v => Settings.VolUi = v);
-        _sound.AddChild(new Label { Text = Tr("SET_SOUND_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
-        _sound.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(true)));
+        _sound.AddChild(Paper.Note(Tr("SET_SOUND_NOTE")));
 
         // ---- erişilebilirlik (karar 305, 395, 428)
-        _access = new VBoxContainer { Visible = false };
-        _access.AddThemeConstantOverride("separation", 8);
-        root.AddChild(_access);
-        _access.AddChild(Paper.Title(Tr("SET_ACCESS"), 28));
-        var shake = new CheckBox { Text = Tr("SET_SHAKE"), ButtonPressed = Settings.ScreenShake };
-        shake.AddThemeColorOverride("font_color", Paper.Ink);
-        shake.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-        shake.AddThemeColorOverride("font_hover_color", Paper.Ink);
-        shake.Toggled += on => { Settings.ScreenShake = on; Changed(); };
-        _access.AddChild(shake);
-        var bar = new CheckBox { Text = Tr("SET_ACTION_BAR"), ButtonPressed = Settings.ActionBar, TooltipText = Tr("SET_ACTION_BAR_TIP") };
-        bar.AddThemeColorOverride("font_color", Paper.Ink);
-        bar.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-        bar.AddThemeColorOverride("font_hover_color", Paper.Ink);
-        bar.Toggled += on => { Settings.ActionBar = on; Changed(); };
-        _access.AddChild(bar);
-        foreach (var (key, get, set) in new (string, System.Func<bool>, System.Action<bool>)[]
-                 { ("SET_MINIMAP", () => Settings.Minimap, v => Settings.Minimap = v), ("SET_SLOWMO", () => Settings.SlowMo, v => Settings.SlowMo = v) })
-        {
-            var cb = new CheckBox { Text = Tr(key), ButtonPressed = get(), TooltipText = Tr(key + "_TIP") };
-            cb.AddThemeColorOverride("font_color", Paper.Ink);
-            cb.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-            cb.AddThemeColorOverride("font_hover_color", Paper.Ink);
-            cb.Toggled += on => { set(on); Changed(); };
-            _access.AddChild(cb);
-        }
-        var tips = new CheckBox { Text = Tr("SET_TIPS"), ButtonPressed = Settings.Tips };
-        tips.AddThemeColorOverride("font_color", Paper.Ink);
-        tips.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-        tips.AddThemeColorOverride("font_hover_color", Paper.Ink);
-        tips.Toggled += on => { Settings.Tips = on; if (on) Settings.TipsSeen.Clear(); Changed(); };
-        _access.AddChild(tips);
-        var crash = new CheckBox { Text = Tr("SET_CRASH_REPORTS"), ButtonPressed = Settings.CrashReports };
-        crash.AddThemeColorOverride("font_color", Paper.Ink);
-        crash.AddThemeColorOverride("font_pressed_color", Paper.Ink);
-        crash.AddThemeColorOverride("font_hover_color", Paper.Ink);
-        crash.Toggled += on => { Settings.CrashReports = on; Changed(); };
-        _access.AddChild(crash);
-        _access.AddChild(new Label { Text = Tr("SET_ACCESS_MODE") });
+        _access = Page("SET_ACCESS");
+        Toggle(_access, "SET_SHAKE", Settings.ScreenShake, on => Settings.ScreenShake = on);
+        Toggle(_access, "SET_ACTION_BAR", Settings.ActionBar, on => Settings.ActionBar = on, Tr("SET_ACTION_BAR_TIP"));
+        Toggle(_access, "SET_MINIMAP", Settings.Minimap, v => Settings.Minimap = v, Tr("SET_MINIMAP_TIP"));
+        Toggle(_access, "SET_SLOWMO", Settings.SlowMo, v => Settings.SlowMo = v, Tr("SET_SLOWMO_TIP"));
+        Toggle(_access, "SET_TIPS", Settings.Tips, on => { Settings.Tips = on; if (on) Settings.TipsSeen.Clear(); });
+        Toggle(_access, "SET_CRASH_REPORTS", Settings.CrashReports, on => Settings.CrashReports = on);
         var mode = new OptionButton();
         for (int i = 0; i < 3; i++) mode.AddItem(Tr("SET_ACCESS_MODE_" + i));
         mode.Select(Settings.AccessMode);
         mode.ItemSelected += i => { Settings.AccessMode = (int)i; Changed(); };
-        _access.AddChild(mode);
-        _access.AddChild(new Label { Text = Tr("SET_ACCESS_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
-        _access.AddChild(Paper.Button(Tr("MENU_BACK"), () => ShowSettings(true)));
+        Row(_access, "SET_ACCESS_MODE", mode);
+        _access.AddChild(Paper.Note(Tr("SET_ACCESS_NOTE")));
 
         // ---- tuşlar (karar 383)
-        _keys = new VBoxContainer { Visible = false };
-        _keys.AddThemeConstantOverride("separation", 6);
-        root.AddChild(_keys);
-        _keys.AddChild(Paper.Title(Tr("SET_KEYS"), 28));
-        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 330), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        _keys.AddChild(scroll);
+        _keys = Page("SET_KEYS");
+        _keys.AddChild(Paper.Note(Tr("SET_KEYS_NOTE")));
         _keyGrid = new GridContainer { Columns = 2, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _keyGrid.AddThemeConstantOverride("h_separation", 12);
-        scroll.AddChild(_keyGrid);
-        _keys.AddChild(new Label { Text = Tr("SET_KEYS_NOTE"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
-        _keys.AddChild(Paper.Button(Tr("SET_KEYS_RESET"), () => { Keybinds.ResetDefaults(); Changed(); RefreshKeys(); }));
-        _keys.AddChild(Paper.Button(Tr("MENU_BACK"), () => { _waitingKey = null; ShowSettings(true); }));
+        _keyGrid.AddThemeConstantOverride("v_separation", 4);
+        _keys.AddChild(_keyGrid);
+        _keys.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("SET_KEYS_RESET"), () => { Keybinds.ResetDefaults(); Changed(); RefreshKeys(); }, false)));
+        _settingsTabs.TabChanged += t => { _waitingKey = null; if (t == 3) RefreshKeys(); };
+        _settings.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => { _waitingKey = null; ShowSettings(false); })));
 
         // ---- yeni oyun ekranı
         _newGame = new VBoxContainer { Visible = false };
@@ -261,8 +262,8 @@ public partial class PauseMenu : CanvasLayer
         _legacy.AddThemeColorOverride("font_hover_color", Paper.Ink);
         _newGame.AddChild(_legacy);
         _newGame.AddChild(new Label { Text = Tr("NEW_WARNING"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.7f) });
-        _newGame.AddChild(Paper.Button(Tr("NEW_START"), StartNew));
-        _newGame.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _newGame.AddChild(ButtonStyle.Primary(Paper.Button(Tr("NEW_START"), StartNew)));
+        _newGame.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
 
         // ---- kariyer özeti (karar 401)
         _career = new VBoxContainer { Visible = false };
@@ -310,7 +311,7 @@ public partial class PauseMenu : CanvasLayer
             bool hide = a.Hidden && !done;
             var row = new HBoxContainer();
             var mark = new Label { Text = done ? "★" : "☆", CustomMinimumSize = new Vector2(26, 0) };
-            mark.AddThemeColorOverride("font_color", done ? new Color(0.85f, 0.55f, 0.1f) : new Color(Paper.Ink, 0.4f));
+            mark.AddThemeColorOverride("font_color", done ? UiTheme.Accent : UiTheme.TextFaint);
             mark.AddThemeFontSizeOverride("font_size", 22);
             row.AddChild(mark);
             var text = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -327,7 +328,7 @@ public partial class PauseMenu : CanvasLayer
             list.AddChild(row);
         }
         _achievements.AddChild(scroll);
-        _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _achievements.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         Show(_achievements);
     }
 
@@ -355,11 +356,11 @@ public partial class PauseMenu : CanvasLayer
         if (sim is not null && Uzay.Sim.World.Lore.IsAwake(sim))
         {
             var aw = new Label { Text = Tr("LORE_AWAKE"), AutowrapMode = TextServer.AutowrapMode.WordSmart };
-            aw.AddThemeColorOverride("font_color", new Color(0.1f, 0.45f, 0.55f));
+            aw.AddThemeColorOverride("font_color", UiTheme.Info);
             list.AddChild(aw);
         }
         _achievements.AddChild(scroll);
-        _achievements.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _achievements.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         Show(_achievements);
     }
 
@@ -397,7 +398,7 @@ public partial class PauseMenu : CanvasLayer
         }));
         _feedback.AddChild(result);
         _feedback.AddChild(Paper.Button(Tr("FEEDBACK_OPEN_DIR"), () => OS.ShellOpen(ProjectSettings.GlobalizePath(CrashReporter.Dir))));
-        _feedback.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _feedback.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         Show(_feedback);
     }
 
@@ -423,7 +424,7 @@ public partial class PauseMenu : CanvasLayer
         text.Text = sb.ToString();
         _changes.AddChild(text);
         _changes.AddChild(Paper.Button(Tr("MENU_FEEDBACK"), OpenFeedback));
-        _changes.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _changes.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         if (log?.Latest is { } l) { using var f = FileAccess.Open(ChangesSeenFile, FileAccess.ModeFlags.Write); f?.StoreString(l.Version); }
         Show(_changes);
     }
@@ -445,7 +446,7 @@ public partial class PauseMenu : CanvasLayer
             row.AddChild(Paper.Button(Tr("BACKUPS_LOAD"), () => LoadSlotRequested?.Invoke(SaveService.BackupSlot(name)), false));
             _backups.AddChild(row);
         }
-        _backups.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _backups.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         Show(_backups);
     }
 
@@ -461,7 +462,7 @@ public partial class PauseMenu : CanvasLayer
             if (sim.Legacy is { } lg)
             {
                 var ll = new Label { Text = string.Format(Tr("CAREER_LEGACY"), Tr(lg.RankKey), lg.Careers), AutowrapMode = TextServer.AutowrapMode.WordSmart };
-                ll.AddThemeColorOverride("font_color", new Color(0.45f, 0.3f, 0.1f));
+                ll.AddThemeColorOverride("font_color", UiTheme.Accent);
                 _career.AddChild(ll);
             }
             var grid = new GridContainer { Columns = 2 };
@@ -477,7 +478,7 @@ public partial class PauseMenu : CanvasLayer
             }
             _career.AddChild(grid);
         }
-        _career.AddChild(Paper.Button(Tr("MENU_BACK"), () => Show(_main)));
+        _career.AddChild(ButtonStyle.Ghost(Paper.Button(Tr("MENU_BACK"), () => Show(_main))));
         Show(_career);
     }
 
@@ -497,16 +498,23 @@ public partial class PauseMenu : CanvasLayer
 
     private void Show(Control panel)
     {
+        // ayar alt sayfaları artık sekme: sayfaya git = ayarları aç + o sekmeyi seç
+        int tab = panel == _general ? 0 : panel == _sound ? 1 : panel == _access ? 2 : panel == _keys ? 3 : -1;
+        if (tab >= 0) { _settingsTabs.CurrentTab = tab; if (tab == 3) RefreshKeys(); panel = _settings; }
         _main.Visible = panel == _main;
         _settings.Visible = panel == _settings;
-        _sound.Visible = panel == _sound;
-        _access.Visible = panel == _access;
-        _keys.Visible = panel == _keys;
         _newGame.Visible = panel == _newGame;
         _career.Visible = panel == _career;
         _achievements.Visible = panel == _achievements;
         _feedback.Visible = panel == _feedback;
         _backups.Visible = panel == _backups;
+        _changes.Visible = panel == _changes; // önceden listede yoktu: "Neler yeni" boş açılıyordu
+        // ana menü dar ve içeriğe göre; diğer sayfalar geniş ve sabit yükseklik (sekme/listeler kayar)
+        bool narrow = panel == _main;
+        _fit.Shrink = narrow || panel == _backups || panel == _career;
+        _fit.SetMax(narrow ? 460 : 760, narrow ? 760 : 820);
+        _scroll.VerticalScrollMode = panel == _settings ? ScrollContainer.ScrollMode.Disabled : ScrollContainer.ScrollMode.Auto;
+        _scroll.ScrollVertical = 0;
         if (panel == _newGame && _seed.Text.Length == 0) _seed.Text = Main.RandomSeed().ToString();
     }
 
@@ -552,12 +560,11 @@ public partial class PauseMenu : CanvasLayer
 
     private void ShowSettings(bool on) => Show(on ? _settings : _main);
 
-    /// <summary>Otomatik görsel kontrol: 1 ses, 2 erişilebilirlik, 3 tuşlar.</summary>
+    /// <summary>Otomatik görsel kontrol: 0 genel, 1 ses, 2 erişilebilirlik, 3 tuşlar.</summary>
     public void OpenSettingsPage(int i)
     {
         Open();
-        if (i == 3) RefreshKeys();
-        Show(i == 1 ? _sound : i == 2 ? _access : _keys);
+        Show(i == 0 ? _general : i == 1 ? _sound : i == 2 ? _access : _keys);
     }
 
     public void Open()

@@ -19,6 +19,7 @@ public partial class EmpirePanel : CanvasLayer
     private Simulation? _sim;
     private double _t;
     private string _tab = "bases";
+    private readonly System.Collections.Generic.List<Button> _tabButtons = new();
     private string _name = "";
     private string _policy = "trade";
 
@@ -32,6 +33,7 @@ public partial class EmpirePanel : CanvasLayer
         _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -540, OffsetRight = 540, OffsetTop = -340, OffsetBottom = 340, Visible = false };
         Paper.Apply(_panel);
+        Paper.Modal(_panel, 1140, 780, dim: true); // 14.12: ekrana sığar, ortada, arkası kararır
         AddChild(_panel);
         var v = new VBoxContainer();
         _panel.AddChild(v);
@@ -43,10 +45,13 @@ public partial class EmpirePanel : CanvasLayer
         {
             var b = new Button { Text = Tr("EMPIRE_TAB_" + t.ToUpperInvariant()), ToggleMode = false };
             b.Pressed += () => { _tab = t; _status.Text = ""; Refresh(); };
+            b.SetMeta("tab", t);
+            _tabButtons.Add(b);
             head.AddChild(b);
         }
-        head.AddChild(Paper.Button(string.Format(Tr("EMPIRE_CLOSE"), Keybinds.Label("empire")), Close, expand: false));
-        _status = new Label { Modulate = new Color(0.8f, 0.3f, 0.2f) };
+        head.AddChild(new Control { CustomMinimumSize = new Vector2(8, 0) });
+        head.AddChild(Paper.CloseButton(Close, Keybinds.Label("empire")));
+        _status = new Label(); _status.AddThemeColorOverride("font_color", UiTheme.Bad);
         v.AddChild(_status);
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         v.AddChild(scroll);
@@ -78,6 +83,7 @@ public partial class EmpirePanel : CanvasLayer
 
     private void Refresh()
     {
+        foreach (var tb in _tabButtons) ButtonStyle.Selected(tb, (string)tb.GetMeta("tab") == _tab);
         if (_sim is not { } sim) return;
         foreach (var c in _box.GetChildren()) c.QueueFree();
         // ortak üst satır: ağın günlük getirisi, saldırı uyarısı, bekleyen karar
@@ -337,7 +343,7 @@ public partial class EmpirePanel : CanvasLayer
     private static Control Head(string t) => Paper.Head(t);
 
     private static Label Text(string t) => new() { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.75f) };
-    private static Label Warn(string t) => new() { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(0.95f, 0.55f, 0.3f) };
+    private static Label Warn(string t) { var l = new Label { Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart }; l.AddThemeColorOverride("font_color", UiTheme.Warn); return l; }
     private static Label Need(bool ok, string t) => new() { Text = (ok ? "◈ " : "◇ ") + t, Modulate = ok ? new Color(0.55f, 0.9f, 0.55f) : new Color(1, 1, 1, 0.7f) };
 
     private static Control Bar(float frac, string label)

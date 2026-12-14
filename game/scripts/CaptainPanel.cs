@@ -28,6 +28,7 @@ public partial class CaptainPanel : CanvasLayer
         _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -520, OffsetRight = 520, OffsetTop = -330, OffsetBottom = 330, Visible = false };
         Paper.Apply(_panel);
+        Paper.Modal(_panel, 1080, 740, dim: true); // 14.12: ekrana sığar, ortada, arkası kararır
         AddChild(_panel);
         var v = new VBoxContainer();
         _panel.AddChild(v);
@@ -35,8 +36,8 @@ public partial class CaptainPanel : CanvasLayer
         v.AddChild(head);
         head.AddChild(Paper.Title(Tr("CAPTAIN_TITLE"), 22));
         head.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
-        head.AddChild(Paper.Button(Tr("CAPTAIN_CLOSE"), Close, expand: false));
-        _status = new Label { Modulate = new Color(0.8f, 0.3f, 0.2f) };
+        head.AddChild(Paper.CloseButton(Close, Keybinds.Label("captain")));
+        _status = new Label(); _status.AddThemeColorOverride("font_color", UiTheme.Bad);
         v.AddChild(_status);
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         v.AddChild(scroll);

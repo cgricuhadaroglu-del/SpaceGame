@@ -23,7 +23,7 @@ public partial class Main
         _cheats.AddChild(box);
         box.AddChild(Paper.Title(Tr("CHEAT_TITLE"), 22));
         var warn = new Label { Text = Tr("CHEAT_WARN"), AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        warn.AddThemeColorOverride("font_color", new Color(0.6f, 0.15f, 0.1f));
+        warn.AddThemeColorOverride("font_color", UiTheme.Bad);
         box.AddChild(warn);
         var quick = new HFlowContainer();
         foreach (var (label, cmd) in new[] { ("CHEAT_Q_CREDITS", "kredi 100000"), ("CHEAT_Q_TECH", "teknoloji 5"), ("CHEAT_Q_FLEET", "filo"), ("CHEAT_Q_FIGHT", "savas 10"),

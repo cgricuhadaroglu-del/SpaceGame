@@ -104,9 +104,7 @@ public partial class Main : Node2D
         // sanat turu v0.44: sağ bilgi sütunu küçük yazılı, çerçeveli, dar bir panel (metin duvarı yerine)
         foreach (var (lab, right) in new[] { (_stats, true), (_info, false) })
         {
-            var sb = new StyleBoxFlat { BgColor = new Color(0.04f, 0.05f, 0.07f, 0.62f), BorderColor = new Color(0.9f, 0.7f, 0.35f, 0.35f) };
-            sb.SetBorderWidthAll(1); sb.SetCornerRadiusAll(6); sb.SetContentMarginAll(8);
-            lab.AddThemeStyleboxOverride("normal", sb);
+            lab.AddThemeStyleboxOverride("normal", UiTheme.HudBox(10)); // 14.12: HUD kutuları tek stil
             lab.AddThemeFontSizeOverride("font_size", 14);
             lab.AddThemeConstantOverride("outline_size", 3);
             lab.AddThemeConstantOverride("line_spacing", 1);
@@ -158,6 +156,13 @@ public partial class Main : Node2D
         _menu.LoadSlotRequested += slot => { if (LoadSlot(slot)) CloseMenu(); };
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
+        _menu.PanelLookChanged += () => // 14.12: panel görünümü değişince arayüzü yeniden kur, ayarlara geri dön
+        {
+            UiTheme.Reinstall();
+            PauseMenu.ReopenSettings = true;
+            _leaving = true;
+            GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+        };
         _menu.SimSource = () => _sim;
         if (CrashReporter.Unseen(Settings.LastReportSeen) is { Length: > 0 } unseen) // önceki oturumdan kalan hata raporu
         {
@@ -238,6 +243,8 @@ public partial class Main : Node2D
         GD.Print($"[Uzay] platform: {_platform.Platform.Name}");
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
+        SetupUiDemo();
+        if (PauseMenu.ReopenSettings) { PauseMenu.ReopenSettings = false; _pausedBeforeMenu = false; OpenMenu(); _menu.OpenSettingsPage(0); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
             Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
@@ -1445,6 +1452,7 @@ public partial class Main : Node2D
     private void AutopilotPanel()
     {
         double inStage = _autoTime - _autoStageStart;
+        if (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--ui-demo="))) return; // arayüz denetimi: panel açık kalsın
         if (inStage > 1.0 && _autoStage == 3) { _trade.SellAll(); _autoStage = 31; }
         if (inStage > 2.5 && OS.GetCmdlineUserArgs().Contains("--workshop-check")) { _trade.Close(); OpenWorkshop(); return; }
         if (inStage > 2.5 && OS.GetCmdlineUserArgs().Contains("--save-check"))

@@ -42,7 +42,7 @@ public partial class ObjectivePanel : CanvasLayer
         var words = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         var name = new Label { Text = TranslationServer.Translate("TUTORIAL_GUIDE_NAME") };
         _guideName = name;
-        name.AddThemeColorOverride("font_color", new Color(0.45f, 0.3f, 0.1f));
+        name.AddThemeColorOverride("font_color", UiTheme.Accent);
         name.AddThemeFontSizeOverride("font_size", 13);
         words.AddChild(name);
         _guide = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(250, 0) };

@@ -41,6 +41,7 @@ public partial class CodexScreen : CanvasLayer
         var panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -620, OffsetRight = 620, OffsetTop = -380, OffsetBottom = 380 };
         Paper.Apply(panel);
+        Paper.Modal(panel, 1280, 800, dim: false); // 14.12: ekrana sığar, ortada, arkası kararır
         _root.AddChild(panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 10);
@@ -52,10 +53,11 @@ public partial class CodexScreen : CanvasLayer
         _head = Paper.Title("", 30);
         head.AddChild(_head);
         _progress = new Label { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
+        _progress.AddThemeColorOverride("font_color", UiTheme.TextDim);
         head.AddChild(_progress);
-        _close = Paper.Button("", Close, expand: false);
+        _close = Paper.CloseButton(Close, Keybinds.Label("codex"));
         head.AddChild(_close);
-        _help = new Label { Modulate = new Color(1, 1, 1, 0.75f) };
+        _help = new Label(); _help.AddThemeColorOverride("font_color", UiTheme.TextDim);
         v.AddChild(_help);
 
         var h = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -63,15 +65,6 @@ public partial class CodexScreen : CanvasLayer
         v.AddChild(h);
 
         _list = new Tree { HideRoot = true, CustomMinimumSize = new Vector2(360, 0), SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        _list.AddThemeColorOverride("font_color", Paper.Ink);
-        _list.AddThemeColorOverride("font_selected_color", Paper.Ink);
-        var bg = new StyleBoxFlat { BgColor = new Color(0.98f, 0.95f, 0.88f), BorderColor = new Color(Paper.Ink, 0.5f) };
-        bg.SetBorderWidthAll(1);
-        bg.SetContentMarginAll(6);
-        _list.AddThemeStyleboxOverride("panel", bg);
-        var sel = new StyleBoxFlat { BgColor = new Color(0.88f, 0.7f, 0.4f, 0.6f) };
-        _list.AddThemeStyleboxOverride("selected", sel);
-        _list.AddThemeStyleboxOverride("selected_focus", sel);
         _list.ItemSelected += () => { if (_list.GetSelected()?.GetMetadata(0).AsString() is { Length: > 0 } id) ShowCard(id); };
         h.AddChild(_list);
 
@@ -94,7 +87,6 @@ public partial class CodexScreen : CanvasLayer
         _catalog = catalog;
         // metinler açılışta: dil ayarı _Ready'den sonra uygulanıyor
         _head.Text = Tr("CODEX_TITLE");
-        _close.Text = Tr("CODEX_CLOSE");
         _help.Text = Tr("CODEX_HELP");
         BuildCards();
         Rebuild();
@@ -226,14 +218,14 @@ public partial class CodexScreen : CanvasLayer
             var head = _list.CreateItem(root);
             head.SetText(0, $"{Tr("CODEX_CAT_" + cat.ToUpperInvariant())}  ({n}/{cards.Count})");
             head.SetSelectable(0, false);
-            head.SetCustomColor(0, new Color(0.45f, 0.25f, 0.08f));
+            head.SetCustomColor(0, UiTheme.Accent);
             foreach (var c in cards)
             {
                 bool on = Codex.IsUnlocked(_sim, c.Id);
                 var it = _list.CreateItem(head);
                 it.SetText(0, on ? c.Title : "???");
                 it.SetMetadata(0, c.Id);
-                if (!on) it.SetCustomColor(0, new Color(Paper.Ink, 0.4f));
+                if (!on) it.SetCustomColor(0, UiTheme.TextFaint);
                 if (on) { open++; first ??= c.Id; }
             }
         }

@@ -1169,7 +1169,7 @@ public partial class EditorScreen : Node2D
         p.OffsetTop = pos.Y;
         p.OffsetRight = pos.X + size.X;
         p.OffsetBottom = anchorBottom ? -16 : pos.Y + size.Y;
-        Paper.Apply(p); // sanat turu v0.44: atölye panelleri oyunun ortak kâğıt temasında (ceviz düğmeler, rozetler)
+        Paper.ApplyWorkshop(p); // sanat turu v0.44: atölye panelleri oyunun ortak kâğıt temasında (ceviz düğmeler, rozetler)
         ui.AddChild(p);
         return p;
     }

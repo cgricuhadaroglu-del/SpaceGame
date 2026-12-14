@@ -49,14 +49,19 @@ public partial class TradePanel : CanvasLayer
             Visible = false,
         };
         Paper.Apply(_panel);
+        Paper.Modal(_panel, 1260, 820, dim: true); // 14.12: ekrana sığar, ortada, arkası kararır
         AddChild(_panel);
 
         var box = new VBoxContainer();
         box.AddThemeConstantOverride("separation", 8);
         _panel.AddChild(box);
-        _title = Paper.Title("", 26);
-        box.AddChild(_title);
+        // 14.12: başlık satırı = istasyon adı + atölye kısayolu + kapat; özet soluk alt satır
+        var head = Paper.Header("", Close, Keybinds.Label("trade"), out _title, out var tools);
+        var ws = Paper.Button(Tr("TRADE_WORKSHOP"), () => WorkshopRequested?.Invoke(), false);
+        tools.AddChild(ws);
+        box.AddChild(head);
         _summary = new Label();
+        _summary.AddThemeColorOverride("font_color", UiTheme.TextDim);
         box.AddChild(_summary);
 
         var tabs = _tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -80,13 +85,9 @@ public partial class TradePanel : CanvasLayer
         _prices.AddThemeConstantOverride("h_separation", 18);
         tabs.AddChild(Scroll(_prices, Tr("TRADE_TAB_PRICES")));
 
-        _status = new Label { Modulate = new Color(0.65f, 0.15f, 0.12f) };
+        _status = new Label(); _status.AddThemeColorOverride("font_color", UiTheme.Bad);
         box.AddChild(_status);
 
-        var buttons = new HBoxContainer();
-        buttons.AddChild(Paper.Button(Tr("TRADE_WORKSHOP"), () => WorkshopRequested?.Invoke()));
-        buttons.AddChild(Paper.Button(Tr("TRADE_CLOSE"), Close));
-        box.AddChild(buttons);
     }
 
     private static ScrollContainer Scroll(Control content, string name)
@@ -139,11 +140,13 @@ public partial class TradePanel : CanvasLayer
     public void Refresh()
     {
         if (_station is null || Player is not { } ship) return;
-        _title.Text = WorldDecor.StationName(_station) + "  " + (StationGrowth.ToNext(_sim, _station) > 0
+        // 14.12: başlıkta yalnız istasyon adı; seviye bilgisi soluk alt satırda kredi ve kargoyla
+        _title.Text = WorldDecor.StationName(_station);
+        string level = StationGrowth.ToNext(_sim, _station) > 0
             ? string.Format(Tr("STATION_LEVEL_NEXT"), _station.Level, StationGrowth.MaxLevel, StationGrowth.ToNext(_sim, _station))
-            : string.Format(Tr("STATION_LEVEL_MAX"), _station.Level, StationGrowth.MaxLevel));
+            : string.Format(Tr("STATION_LEVEL_MAX"), _station.Level, StationGrowth.MaxLevel);
         _summary.Text =
-            $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}";
+            $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}     {level.TrimStart(' ', '·')}";
 
         foreach (var c in _goods.GetChildren()) c.QueueFree();
         foreach (var h in new[] { "TRADE_GOOD", "TRADE_IN_HOLD", "TRADE_STOCK", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "TRADE_BEST_KNOWN", "", "", "", "" })
@@ -160,7 +163,8 @@ public partial class TradePanel : CanvasLayer
             if (ShipArt.Icon("goods_" + g) is { } icon)
                 row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             var name = new Label { Text = Tr("GOOD_" + g.ToUpperInvariant()) };
-            name.AddThemeColorOverride("font_color", Color.FromString(_sim.Good(g).Color, Paper.Ink).Darkened(0.5f));
+            var gc = Color.FromString(_sim.Good(g).Color, Paper.Ink);
+            name.AddThemeColorOverride("font_color", UiTheme.PaperLook ? gc.Darkened(0.5f) : gc.Lightened(0.35f));
             row.AddChild(name);
             _goods.AddChild(row);
             _goods.AddChild(new Label { Text = $"{ship.CargoOf(g):0.#}" });
@@ -171,7 +175,7 @@ public partial class TradePanel : CanvasLayer
             var best = PriceBook.BestSell(_sim, g, _station.Id);
             float here = m is null ? 0 : Economy.SellPrice(_sim, _station, g);
             var bl = new Label { Text = best is null ? "—" : $"{best.Sell:0} @ {_sim.Galaxy[best.System].Name}", TooltipText = best is null ? "" : string.Format(Tr("PRICES_AGE"), PriceBook.AgeMinutes(_sim, best)) };
-            if (best is not null && best.Sell > here * 1.1f) bl.AddThemeColorOverride("font_color", new Color(0.15f, 0.5f, 0.2f));
+            if (best is not null && best.Sell > here * 1.1f) bl.AddThemeColorOverride("font_color", UiTheme.Good);
             _goods.AddChild(bl);
             _goods.AddChild(Small("+1", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 1)), m is not null));
             _goods.AddChild(Small("+10", () => Do((s, st) => Economy.Buy(_sim, s, st, good, 10)), m is not null));
@@ -197,7 +201,7 @@ public partial class TradePanel : CanvasLayer
             bool locked = Research.PartLocked(_sim, id) && !(def.Tags.Contains("orun") && Reputation.Get(_sim, "orun") >= Reputation.OrunPartTrust);
             var nameLbl = new Label { Text = $"{ResearchPanel.TierBadge(def.Tier)}  {PartNames.Name(id)}" + (locked ? "  " + Tr("TIER_LOCKED_MARK") : ""), MouseFilter = Control.MouseFilterEnum.Pass,
                 TooltipText = Tr("PART_DESC_" + id.ToUpperInvariant()) + Compare(def, ship) + (locked && Research.UnlockerOf(id) is { } ut ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era) : "") };
-            nameLbl.AddThemeColorOverride("font_color", locked ? new Color(0.55f, 0.5f, 0.45f) : ResearchPanel.TierColor(def.Tier).Darkened(0.45f));
+            nameLbl.AddThemeColorOverride("font_color", locked ? UiTheme.TextFaint : ResearchPanel.TierText(def.Tier));
             _parts.AddChild(nameLbl);
             _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(id)}" });
             _parts.AddChild(new Label { Text = sold ? $"{def.Price:0}" : "—" });
@@ -226,7 +230,7 @@ public partial class TradePanel : CanvasLayer
             var lbl = new Label { Text = "  " + PartNames.Name(o.Variant.Id), MouseFilter = Control.MouseFilterEnum.Pass,
                 TooltipText = Tr("VARIANT_DESC_" + vr.ToUpperInvariant()) + (o.Locked && Variants.Defs[vr].Tech is { } vt
                     ? "\n" + string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + vt.ToUpperInvariant()), Research.Techs.First(t => t.Id == vt).Era) : "") };
-            if (o.Locked) lbl.AddThemeColorOverride("font_color", new Color(0.55f, 0.5f, 0.45f));
+            if (o.Locked) lbl.AddThemeColorOverride("font_color", UiTheme.TextFaint);
             _parts.AddChild(lbl);
             _parts.AddChild(new Label { Text = $"{_sim.Inventory.GetValueOrDefault(o.Variant.Id)}" });
             _parts.AddChild(new Label { Text = $"{o.Cost:0}" });
@@ -313,7 +317,7 @@ public partial class TradePanel : CanvasLayer
                     Text = string.Format(Tr(w >= Law.RefuseAt ? "SERVICE_WANTED_HIGH" : "SERVICE_WANTED"), Tr(_sim.Galaxy.Faction(f).NameKey), w, Law.Fine(_sim, f)),
                     SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
                 };
-                wl.AddThemeColorOverride("font_color", new Color(0.66f, 0.18f, 0.12f));
+                wl.AddThemeColorOverride("font_color", UiTheme.Bad);
                 wrow.AddChild(wl);
                 var ff = f;
                 wrow.AddChild(Small(Tr("SERVICE_PAY_FINE"), () => Do((s, st) => Law.PayFine(_sim, s, ff)), Reputation.RepublicOf(_sim, _sim.CurrentSystem) == f));
@@ -454,7 +458,7 @@ public partial class TradePanel : CanvasLayer
             _prices.AddChild(new Label { Text = hi is null ? "—" : $"{hi.Sell:0} ¢  {Where(hi)}" });
             float margin = lo is null || hi is null ? 0 : hi.Sell - lo.Buy;
             var ml = new Label { Text = lo is null || hi is null || lo.StationId == hi.StationId ? "—" : $"{margin:+0;-0} ¢" };
-            if (margin > 0 && lo!.StationId != hi!.StationId) ml.AddThemeColorOverride("font_color", new Color(0.15f, 0.5f, 0.2f));
+            if (margin > 0 && lo!.StationId != hi!.StationId) ml.AddThemeColorOverride("font_color", UiTheme.Good);
             _prices.AddChild(ml);
             float age = MathF.Max(lo is null ? 0 : PriceBook.AgeMinutes(_sim, lo), hi is null ? 0 : PriceBook.AgeMinutes(_sim, hi));
             _prices.AddChild(new Label { Text = string.Format(Tr("PRICES_AGE"), age), Modulate = new Color(1, 1, 1, age > 30 ? 0.5f : 0.85f) });
@@ -734,7 +738,7 @@ public partial class TradePanel : CanvasLayer
                 .GroupBy(z => (z.First.Part, z.Second.Part)).Select(g => $"{g.Count()}× {PartNames.Name(g.Key.Item1)} → {PartNames.Name(g.Key.Item2)}");
             string power = string.Format(Tr("YARD_UPGRADE_POWER"), plan.PowerBefore, plan.PowerAfter) + (plan.Skipped > 0 ? "  " + string.Format(Tr("YARD_UPGRADE_SKIPPED"), plan.Skipped) : "");
             var lbl = new Label { Text = "  " + FleetUi.Name(ship) + ": " + string.Join(", ", swaps) + "\n    " + power, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
-            if (plan.Skipped > 0 || plan.PowerAfter < 0) lbl.AddThemeColorOverride("font_color", new Color(1f, 0.6f, 0.35f));
+            if (plan.Skipped > 0 || plan.PowerAfter < 0) lbl.AddThemeColorOverride("font_color", UiTheme.Warn);
             lbl.TooltipText = Tr("YARD_UPGRADE_POWER_TIP");
             lbl.MouseFilter = Control.MouseFilterEnum.Pass;
             row.AddChild(lbl);

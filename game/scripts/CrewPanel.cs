@@ -28,19 +28,16 @@ public partial class CrewPanel : CanvasLayer
             AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -430, OffsetRight = 430, OffsetTop = -300, OffsetBottom = 300, Visible = false,
         };
-        var st = new StyleBoxFlat { BgColor = new Color(0.07f, 0.08f, 0.1f, 0.95f), BorderColor = new Color(0.9f, 0.75f, 0.4f) };
-        st.SetBorderWidthAll(2); st.SetCornerRadiusAll(6); st.SetContentMarginAll(14);
-        _panel.AddThemeStyleboxOverride("panel", st);
+        Paper.Apply(_panel); // 14.12: ortak panel dili
+        Paper.Modal(_panel, 1000, 760);
         var box = new VBoxContainer();
         box.AddThemeConstantOverride("separation", 6);
         _panel.AddChild(box);
         var head = new HBoxContainer();
-        var title = new Label { Text = Tr("CREW_TITLE"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        title.AddThemeFontSizeOverride("font_size", 24);
+        var title = Paper.Title(Tr("CREW_TITLE"), 24);
+        title.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         head.AddChild(title);
-        var close = new Button { Text = Tr("HELP_CLOSE"), FocusMode = Control.FocusModeEnum.None };
-        close.Pressed += () => Visible = false;
-        head.AddChild(close);
+        head.AddChild(Paper.CloseButton(() => Visible = false, Keybinds.Label("crew")));
         box.AddChild(head);
         _summary = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(0.82f, 0.82f, 0.82f) };
         box.AddChild(_summary);

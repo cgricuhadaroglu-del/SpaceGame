@@ -28,11 +28,14 @@ public partial class ResearchPanel : CanvasLayer
     private GameCatalog? _cat;
     private double _t;
     private bool _web;
+    private Button _tabTech = null!, _tabWeb = null!;
 
     public bool IsOpen => _panel.Visible;
 
     public static string TierBadge(int tier) => "T" + Math.Clamp(tier, 1, 5);
     public static Color TierColor(int tier) => TierColors[Math.Clamp(tier, 1, 5) - 1];
+    /// <summary>Kademe rengi yazı olarak: koyu zeminde açık, kâğıtta koyu ton.</summary>
+    public static Color TierText(int tier) => UiTheme.PaperLook ? TierColor(tier).Darkened(0.35f) : TierColor(tier).Lightened(0.25f);
 
     public override void _Ready()
     {
@@ -40,6 +43,7 @@ public partial class ResearchPanel : CanvasLayer
         _panel = new PanelContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 0.5f, AnchorBottom = 0.5f,
             OffsetLeft = -760, OffsetRight = 760, OffsetTop = -400, OffsetBottom = 400, Visible = false };
         Paper.Apply(_panel);
+        Paper.Modal(_panel, 1640, 880, dim: true); // 14.12: ekrana sığar, ortada, arkası kararır
         AddChild(_panel);
         var v = new VBoxContainer();
         _panel.AddChild(v);
@@ -47,8 +51,8 @@ public partial class ResearchPanel : CanvasLayer
         v.AddChild(top);
         top.AddChild(Paper.Title(Tr("RESEARCH_TITLE"), 22));
         // sekmeler: mühendislik (parça/gövde) ve doktrin ağı (rol uzmanlığı)
-        var tabTech = Paper.Button(Tr("TW_TAB_ENGINEERING"), () => { _web = false; Refresh(); }, false);
-        var tabWeb = Paper.Button(Tr("TW_TAB_DOCTRINE"), () => { _web = true; Refresh(); }, false);
+        var tabTech = _tabTech = Paper.Button(Tr("TW_TAB_ENGINEERING"), () => { _web = false; Refresh(); }, false);
+        var tabWeb = _tabWeb = Paper.Button(Tr("TW_TAB_DOCTRINE"), () => { _web = true; Refresh(); }, false);
         tabWeb.TooltipText = Tr("TW_INTRO");
         top.AddChild(tabTech);
         top.AddChild(tabWeb);
@@ -59,10 +63,10 @@ public partial class ResearchPanel : CanvasLayer
         _invest = Paper.Button("", Invest, expand: false);
         _invest.TooltipText = Tr("RESEARCH_INVEST_TIP");
         top.AddChild(_invest);
-        top.AddChild(Paper.Button(Tr("RESEARCH_CLOSE"), Close, expand: false));
+        top.AddChild(Paper.CloseButton(Close, Keybinds.Label("research")));
         _head = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         v.AddChild(_head);
-        _status = new Label { Modulate = new Color(0.8f, 0.3f, 0.2f) };
+        _status = new Label(); _status.AddThemeColorOverride("font_color", UiTheme.Bad);
         v.AddChild(_status);
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         v.AddChild(scroll);
@@ -94,6 +98,7 @@ public partial class ResearchPanel : CanvasLayer
 
     private void Refresh()
     {
+        ButtonStyle.Selected(_tabTech, !_web); ButtonStyle.Selected(_tabWeb, _web);
         if (_sim is not { } sim || _cat is null) return;
         foreach (var c in _cols.GetChildren()) c.QueueFree();
         int era = Research.Era(sim);
@@ -131,7 +136,7 @@ public partial class ResearchPanel : CanvasLayer
             col.AddThemeConstantOverride("separation", 6);
             var title = new Label { Text = string.Format(Tr("RESEARCH_ERA_COL"), e, TierBadge(e)), HorizontalAlignment = HorizontalAlignment.Center };
             title.AddThemeFontSizeOverride("font_size", 18);
-            title.AddThemeColorOverride("font_color", TierColor(e).Darkened(0.35f));
+            title.AddThemeColorOverride("font_color", TierText(e));
             col.AddChild(title);
             int learned = sim.Mech.Techs.Count(t => Research.Techs.FirstOrDefault(x => x.Id == t)?.Era == e);
             string state = e > era ? string.Format(Tr("RESEARCH_ERA_LOCKED"), Research.Needs(e - 1), e - 1)
@@ -160,7 +165,7 @@ public partial class ResearchPanel : CanvasLayer
         }
         var sb = new StyleBoxFlat
         {
-            BgColor = has ? new Color(0.85f, 0.95f, 0.8f, 0.9f) : eraOpen ? new Color(1f, 0.98f, 0.92f, 0.9f) : new Color(0.8f, 0.78f, 0.74f, 0.6f),
+            BgColor = has ? UiTheme.Good.Lerp(UiTheme.Surface, UiTheme.PaperLook ? 0.75f : 0.82f) : eraOpen ? UiTheme.Surface : new Color(UiTheme.Surface, 0.55f), // 14.12: tema yüzeyi
             BorderColor = TierColor(t.Era).Darkened(0.2f),
         };
         sb.SetBorderWidthAll(2); sb.SetCornerRadiusAll(6); sb.SetContentMarginAll(6);
@@ -173,7 +178,7 @@ public partial class ResearchPanel : CanvasLayer
         v.AddChild(name);
         var desc = new Label { Text = Tr("TECH_" + t.Id.ToUpperInvariant() + "_DESC"), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         desc.AddThemeFontSizeOverride("font_size", 12);
-        desc.AddThemeColorOverride("font_color", new Color(0.25f, 0.22f, 0.2f));
+        desc.AddThemeColorOverride("font_color", UiTheme.TextDim);
         v.AddChild(desc);
         // açtığı şeyler: kademe rozeti + ad
         foreach (var id in t.Parts.Concat(t.HullIds))
@@ -182,7 +187,7 @@ public partial class ResearchPanel : CanvasLayer
             var row = new HBoxContainer();
             var badge = new Label { Text = TierBadge(tier) };
             badge.AddThemeFontSizeOverride("font_size", 12);
-            badge.AddThemeColorOverride("font_color", TierColor(tier).Darkened(0.3f));
+            badge.AddThemeColorOverride("font_color", TierText(tier));
             row.AddChild(badge);
             var n = new Label { Text = id.StartsWith("hull_") ? Tr("HULL_" + id.ToUpperInvariant()) : PartNames.Name(id) };
             n.AddThemeFontSizeOverride("font_size", 12);
@@ -196,21 +201,21 @@ public partial class ResearchPanel : CanvasLayer
         {
             var al = new Label { Text = string.Format(Tr("RESEARCH_ABILITY"), Tr("ABILITY_" + ab.Id.ToUpperInvariant()), Keybinds.Label("ability_" + ab.Id)), TooltipText = Tr("KEY_ABILITY_" + ab.Id.ToUpperInvariant()), MouseFilter = Control.MouseFilterEnum.Pass };
             al.AddThemeFontSizeOverride("font_size", 12);
-            al.AddThemeColorOverride("font_color", new Color(0.55f, 0.25f, 0.1f));
+            al.AddThemeColorOverride("font_color", UiTheme.Warn);
             v.AddChild(al);
         }
-        if (has) v.AddChild(new Label { Text = Tr("RESEARCH_DONE"), Modulate = new Color(0.2f, 0.5f, 0.2f) });
+        if (has) v.AddChild(new Label { Text = Tr("RESEARCH_DONE"), Modulate = UiTheme.Good });
         else
         {
             float cost = ResearchQueue.Cost(sim, t);
-            if (sim.Mech.Eureka.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_EUREKA"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
-            if (sim.Mech.Reversed.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_REVERSED"), Modulate = new Color(0.2f, 0.45f, 0.8f) });
+            if (sim.Mech.Eureka.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_EUREKA"), Modulate = UiTheme.Info });
+            if (sim.Mech.Reversed.Contains(t.Id)) v.AddChild(new Label { Text = Tr("RESEARCH_REVERSED"), Modulate = UiTheme.Info });
             string miss = Research.Missing(sim, t);
             if (t.Gear != "")
             {
                 var gl = new Label { Text = string.Format(Tr("RESEARCH_ROLE_LOCK"), StoryText.GearName(t.Gear)) + (miss == "" ? " ✓" : ""), AutowrapMode = TextServer.AutowrapMode.WordSmart };
                 gl.AddThemeFontSizeOverride("font_size", 12);
-                gl.AddThemeColorOverride("font_color", miss == "" ? new Color(0.2f, 0.5f, 0.2f) : new Color(0.6f, 0.25f, 0.1f));
+                gl.AddThemeColorOverride("font_color", miss == "" ? UiTheme.Good : UiTheme.Warn);
                 v.AddChild(gl);
             }
             var b = new Button { Text = string.Format(Tr("RESEARCH_LEARN"), cost), Disabled = !eraOpen || miss != "" || Research.Points(sim) < cost };
@@ -283,7 +288,7 @@ public partial class ResearchPanel : CanvasLayer
         var panel = new PanelContainer();
         var sb = new StyleBoxFlat
         {
-            BgColor = has ? new Color(0.85f, 0.95f, 0.8f, 0.9f) : block == "" ? new Color(1f, 0.98f, 0.92f, 0.9f) : new Color(0.8f, 0.78f, 0.74f, 0.6f),
+            BgColor = has ? UiTheme.Good.Lerp(UiTheme.Surface, UiTheme.PaperLook ? 0.75f : 0.82f) : block == "" ? UiTheme.Surface : new Color(UiTheme.Surface, 0.55f),
             BorderColor = TierColor(n.Tier).Darkened(0.2f),
         };
         sb.SetBorderWidthAll(2); sb.SetCornerRadiusAll(6); sb.SetContentMarginAll(5);
@@ -298,10 +303,10 @@ public partial class ResearchPanel : CanvasLayer
         {
             var el = new Label { Text = string.Format(Tr("TW_EFF_" + k.ToUpperInvariant()), val) };
             el.AddThemeFontSizeOverride("font_size", 12);
-            el.AddThemeColorOverride("font_color", new Color(0.25f, 0.22f, 0.2f));
+            el.AddThemeColorOverride("font_color", UiTheme.TextDim);
             v.AddChild(el);
         }
-        if (has) { v.AddChild(new Label { Text = Tr("TW_OWNED"), Modulate = new Color(0.2f, 0.5f, 0.2f) }); return panel; }
+        if (has) { v.AddChild(new Label { Text = Tr("TW_OWNED"), Modulate = UiTheme.Good }); return panel; }
         string why = block switch
         {
             "excl" => Tr("TW_BLOCK_EXCL"),
@@ -316,7 +321,7 @@ public partial class ResearchPanel : CanvasLayer
         {
             var wl = new Label { Text = why, AutowrapMode = TextServer.AutowrapMode.WordSmart };
             wl.AddThemeFontSizeOverride("font_size", 12);
-            wl.AddThemeColorOverride("font_color", new Color(0.6f, 0.25f, 0.1f));
+            wl.AddThemeColorOverride("font_color", UiTheme.Warn);
             v.AddChild(wl);
         }
         float cost = TechWeb.Cost(n);
