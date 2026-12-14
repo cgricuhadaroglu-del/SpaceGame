@@ -78,7 +78,7 @@ public partial class WorldDecor
         m.SetShaderParameter("tint", tint);
         m.SetShaderParameter("quad_k", k);
         m.SetShaderParameter("thickness", type == "gas" ? 0.16f : 0.1f);
-        m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.6f, "lava" => 0.5f, "ocean" => 0.8f, _ => 1.1f });
+        m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.6f, "lava" => 0.5f, "ocean" => 0.8f, "ice" => 0.5f, _ => 1.1f });
     }
 
     private void GateVortex(Vector2 c, float r, Color col, float power, float spin)
@@ -138,7 +138,7 @@ public partial class WorldDecor
             Glow.Disc(this, c, r * (0.8f + u), Gfx.Hot(new Color(hot, 0.5f * pu), 2f), Glow.Hot);
         }
     }
-    private float _wxAxis; private int _wxSeed;
+    private float _wxAxis; private int _wxSeed; private float _wxRingTilt, _wxRingRot;
 
     /// <summary>14.12 eleştiri 3: gezegen hava katmanı (planet_weather.gdshader). Yakın zumda daha çok ayrıntı (oktav), uzakta sade.</summary>
     private void PlanetClouds(Vector2 pos, float r, Vector2 toStar, Color pc, string type, int index, float t)
@@ -158,14 +158,16 @@ public partial class WorldDecor
         m.SetShaderParameter("axis_rot", _wxAxis);
         m.SetShaderParameter("cloud_col", kind switch { 2 => pc.Lightened(0.12f), 5 => new Color(0.95f, 0.88f, 0.75f), 1 => new Color(0.9f, 0.96f, 1f), _ => new Color(1f, 1f, 1f) });
         m.SetShaderParameter("aurora_col", kind == 2 ? new Color(0.45f, 0.7f, 1f) : new Color(0.3f, 1f, 0.6f));
-        m.SetShaderParameter("cover", kind switch { 1 => 0.45f, 2 => 0.55f, 4 => 0.6f, 5 => 0.3f, _ => 0.52f });
+        m.SetShaderParameter("cover", kind switch { 1 => 0.34f, 2 => 0.55f, 4 => 0.6f, 5 => 0.3f, _ => 0.52f });
         m.SetShaderParameter("octaves", screenR < 60f ? 3 : screenR < 180f ? 4 : Gfx.Q >= 2 ? 6 : 5);
         m.SetShaderParameter("storms", kind is 3 or 2 ? 1f : kind == 5 ? 0.6f : 0.3f);
         m.SetShaderParameter("lightning", kind is 3 or 2 or 4 ? 1f : 0f);
-        m.SetShaderParameter("aurora", kind is 1 or 2 or 3 ? 1f : 0f);
+        m.SetShaderParameter("aurora", kind is 1 or 3 ? 1f : 0f);
         m.SetShaderParameter("hdr", Gfx.Bloom ? 1.6f : 1f);
         m.SetShaderParameter("base_col", pc);
         m.SetShaderParameter("cities", kind == 3 && _wxSeed % 5 < 3 ? 1f : 0f);
         m.SetShaderParameter("flora", kind == 3 && _wxSeed % 7 == 0 ? 1f : 0f);
+        m.SetShaderParameter("ring_tilt", _wxRingTilt);
+        m.SetShaderParameter("ring_rot", _wxRingRot);
     }
 }

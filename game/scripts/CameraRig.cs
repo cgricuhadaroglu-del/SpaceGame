@@ -16,10 +16,66 @@ public partial class CameraRig : Camera2D
     [Export] public float FollowSharpness = 10f;  // büyük = sıkı takip
     [Export] public float ZoomSharpness = 8f;
 
+    /// <summary>
+    /// 14.12 yumuşak zum: yakınlık artık sürekli. Tekerlek hedefi çarpanla iter, gerçek zum hedefe log uzayında kritik sönümlü yayla
+    /// (ivmelenip yavaşlayarak) gider. ZoomIndex yalnız kademeye bağlı kurallar için hedefe en yakın kademedir (histerezisli).
+    /// </summary>
     public int ZoomIndex { get; private set; } = 1;
     /// <summary>Gemi boyutu ölçeği (görev 119): büyük gemide &gt; 1 (uzaklaşır), minik gemide &lt; 1.</summary>
     public float SizeScale { get; set; } = 1f;
-    private float TargetZoom => ZoomLevels[ZoomIndex] / Mathf.Max(0.1f, SizeScale);
+    public const float MaxZoom = 1.9f, MinZoom = 0.24f, WheelStep = 1.16f;
+    private float _goal = 1f;                       // hedef yakınlık (SizeScale öncesi)
+    private float _lz, _lv; private bool _init;     // log zum ve hızı
+    private Vector2 _anchor; private float _anchorHold; private Vector2 _anchorMouse;
+    private float TargetZoom => _goal / Mathf.Max(0.1f, SizeScale);
+
+    /// <summary>Sürekli kademe (0 yakın .. 3 taktik), gerçek zumdan: geçişleri çapraz soldurmak için.</summary>
+    public float TierF
+    {
+        get
+        {
+            float z = Zoom.X * Mathf.Max(0.1f, SizeScale);
+            for (int i = 0; i < ZoomLevels.Length - 1; i++)
+                if (z >= ZoomLevels[i + 1])
+                    return i + Mathf.Clamp(Mathf.Log(ZoomLevels[i] / z) / Mathf.Log(ZoomLevels[i] / ZoomLevels[i + 1]), 0f, 1f);
+            return ZoomLevels.Length - 1;
+        }
+    }
+    /// <summary>Kademe eşiğinde yumuşak açılma: tier, at-0.5'te 0, at'te 1.</summary>
+    public static float FadeIn(float tier, float at) => Mathf.SmoothStep(at - 0.55f, at - 0.05f, tier);
+
+    private void Retier()
+    {
+        int best = ZoomIndex; float bd = Mathf.Abs(Mathf.Log(_goal / ZoomLevels[ZoomIndex])) - 0.06f;
+        for (int i = 0; i < ZoomLevels.Length; i++)
+        {
+            float d = Mathf.Abs(Mathf.Log(_goal / ZoomLevels[i]));
+            if (d < bd) { bd = d; best = i; }
+        }
+        ZoomIndex = best;
+    }
+
+    /// <summary>Tekerlek/tuş: steps kadar çentik (eksi = yaklaş). mouse verilirse imlecin altındaki nokta yerinde kalır.</summary>
+    public void Nudge(float steps, Vector2? mouse = null)
+    {
+        _goal = Mathf.Clamp(_goal * Mathf.Pow(WheelStep, -steps), MinZoom, MaxZoom);
+        Retier();
+        if (mouse is { } m) { _anchorMouse = m - GetViewportRect().Size / 2f; _anchorHold = 0.6f; }
+    }
+
+    /// <summary>Kısa zum vuruşu (atlama girişi): yay hedefe geri getirir.</summary>
+    public void Punch(float factor) => _lz += Mathf.Log(factor);
+
+    private float StepZoomSpring(float dt)
+    {
+        float goal = Mathf.Log(TargetZoom);
+        if (!_init) { _lz = goal; _lv = 0; _init = true; }
+        const float W = 9f;
+        dt = Mathf.Min(dt, 0.05f);
+        _lv += (W * W * (goal - _lz) - 2f * W * _lv) * dt;
+        _lz += _lv * dt;
+        return Mathf.Exp(_lz);
+    }
 
     private Vector2 _lookOffset;
     private float _trauma;
@@ -30,18 +86,18 @@ public partial class CameraRig : Camera2D
     /// <summary>Film kaydı (bulut): kamerayı verilen noktaya ve yakınlığa doğrudan koyar.</summary>
     public void Set(Vector2 pos, float zoom)
     {
-        Zoom = new Vector2(zoom, zoom);
+        Zoom = new Vector2(zoom, zoom); _lz = Mathf.Log(zoom); _lv = 0; _init = true;
         Position = pos;
         Offset = Vector2.Zero;
     }
 
-    public void StepZoom(int dir) => ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1);
+    /// <summary>Kademe atla (demolar, kısayol): hedef o kademenin yakınlığına oturur, geçiş yine yumuşak.</summary>
+    public void StepZoom(int dir) { ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1); _goal = ZoomLevels[ZoomIndex]; }
 
     /// <summary>Fotoğraf modu: verilen noktada dur, yalnız yakınlık yumuşak değişir (ileri bakış ve sarsıntı yok).</summary>
     public void Hold(Vector2 pos, double delta)
     {
-        float tz = 1f - Mathf.Exp(-ZoomSharpness * (float)delta);
-        float z = Mathf.Lerp(Zoom.X, TargetZoom, tz);
+        float z = StepZoomSpring((float)delta);
         Zoom = new Vector2(z, z);
         Position = pos;
         Offset = Vector2.Zero;
@@ -51,10 +107,17 @@ public partial class CameraRig : Camera2D
     public void Follow(Vector2 target, double delta)
     {
         float t = 1f - Mathf.Exp(-FollowSharpness * (float)delta);
-        float tz = 1f - Mathf.Exp(-ZoomSharpness * (float)delta);
-
-        float z = Mathf.Lerp(Zoom.X, TargetZoom, tz);
+        float zOld = Zoom.X;
+        float z = StepZoomSpring((float)delta);
         Zoom = new Vector2(z, z);
+        // imleç altına zum: zum değişirken imlecin altındaki dünya noktası yerinde kalır; tekerlek durunca kamera gemiye yavaşça döner
+        if (_anchorHold > 0f)
+        {
+            _anchorHold -= (float)delta;
+            _anchor += _anchorMouse * (1f - LookAhead) * (1f / zOld - 1f / z);
+        }
+        else _anchor *= Mathf.Exp(-1.8f * (float)delta);
+        _anchor = _anchor.LimitLength(0.26f * Mathf.Min(GetViewportRect().Size.X, GetViewportRect().Size.Y) / z);
 
         // İleri bakış ekran pikselinde hesaplanır, dünya pikseline çevrilir.
         var vpSize = GetViewportRect().Size;
@@ -62,7 +125,7 @@ public partial class CameraRig : Camera2D
         var wanted = (mouseFromCenter * LookAhead).LimitLength(MaxLookAhead) / z;
         _lookOffset = _lookOffset.Lerp(wanted, t);
 
-        Position = target + _lookOffset; // izleme anlık; yumuşaklığı ileri bakış verir
+        Position = target + _lookOffset + _anchor; // izleme anlık; yumuşaklığı ileri bakış verir
         // sarsıntı (karar 240, 428): hafif, hızla söner; ayarlardan kapatılabilir
         _trauma = Mathf.Max(0, _trauma - (float)delta * 1.6f);
         float k = _trauma * _trauma * 14f;

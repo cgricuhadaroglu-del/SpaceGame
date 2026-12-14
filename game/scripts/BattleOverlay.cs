@@ -14,16 +14,16 @@ public partial class BattleOverlay : Node2D
 {
     private Simulation? _sim;
     private float _alpha;
-    private int _zoom;
+    private int _zoom; private float _tierF = 1f;
     /// <summary>Nova zinciri (görev 295): kısa ömürlü kırık şimşek çizgileri.</summary>
     private readonly System.Collections.Generic.List<(Vector2 A, Vector2 B, float Life)> _arcs = new();
     public Rect2 Cull { get; set; } = new(-1e6f, -1e6f, 2e6f, 2e6f);
 
     public override void _Ready() => ZIndex = 20;
 
-    public void Sync(Simulation sim, float alpha, int zoomIndex)
+    public void Sync(Simulation sim, float alpha, int zoomIndex, float tierF = -1f)
     {
-        _sim = sim; _alpha = alpha; _zoom = zoomIndex;
+        _sim = sim; _alpha = alpha; _zoom = zoomIndex; _tierF = tierF < 0 ? zoomIndex : tierF;
         QueueRedraw();
     }
 
@@ -83,7 +83,7 @@ public partial class BattleOverlay : Node2D
         if (_arcs.Count > 0) QueueRedraw();
         bool show = sim.Battle is not null || _zoom >= 2 || sim.Beams.Count > 0;
         if (!show) return;
-        float scale = _zoom >= 3 ? 2.2f : _zoom >= 2 ? 1.5f : 1f;
+        float scale = 1f + 0.5f * Mathf.SmoothStep(1.2f, 2f, _tierF) + 0.7f * Mathf.SmoothStep(2.2f, 3f, _tierF);   // zumla sürekli büyür (sıçrama yok)
         var player = sim.PlayerShip;
         int? focus = sim.Mech.FocusFire && player is not null ? (player.Control.TargetId ?? player.CurrentTargetId) : null;
         // komuta menzili (görev 490): savaşta amiral gemisi çevresinde soluk kesikli halka

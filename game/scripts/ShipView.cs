@@ -84,7 +84,7 @@ public partial class ShipView : Node2D
             float hp = d.Parts[i].Def.Hp > 0 ? Ship.PartHp[i] / d.Parts[i].Def.Hp : 1f;
             h = h * 31 + (hp <= 0f ? 0 : hp < 0.5f ? 1 : 2);
         }
-        h = h * 31 + (long)(_roof * 10) + (_lod ? 7 : 0);
+        h = h * 31 + (long)(_roof * 24) + (_lod ? 7 : 0);
         h = h * 31 + (Paint?.ToRgba32() ?? 0) + Emblem * 101;
         h = h * 31 + System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(d);
         return h;
@@ -127,7 +127,7 @@ public partial class ShipView : Node2D
         _material?.SetShaderParameter("outline_px", px);
         // uzak zum ayrıntı düzeyi (görev 175): çok parçalı gemide ekranda seçilemeyen ayrıntıları atla
         // kullanıcı 14.12: uzaklaşınca gemi içi görünmesin. Yakın/orta zumda iç düzen, uzak zumda dış kaplama (çatı) yumuşakça kapanır
-        float roof = Mathf.Round(Mathf.SmoothStep(1.1f, 0.82f, zoom) * 10f) / 10f;
+        float roof = Mathf.Round(Mathf.SmoothStep(1.1f, 0.82f, zoom) * 24f) / 24f;   // 14.12 yumuşak zum: 24 basamak (kademe görünmez)
         if (!Mathf.IsEqualApprox(roof, _roof)) { _roof = roof; QueueRedraw(); }
         bool lod = zoom < 0.4f && Ship is { } sh && sh.Design.Parts.Count > 30;
         if (lod != _lod) { _lod = lod; QueueRedraw(); }
@@ -1281,19 +1281,19 @@ public partial class EmitView : Node2D
                 "orgu" => new Color(1f, 0.9f, 0.88f), _ => new Color(0.4f, 0.85f, 1f),
             };
             float st = Time.GetTicksMsec() * 0.001f;
-            float glowA = 0.05f + 0.3f * recent * fill;
+            float glowA = 0.035f + 0.3f * recent * fill;   // 14.12: boşta kalkan neredeyse görünmez; isabet alınca parlar (gemi okunur kalsın)
             if (Settings.VfxScale > 0.3f)
             {
-                Glow.Disc(this, Vector2.Zero, r * 1.02f, new Color(sc, 0.04f + 0.1f * recent));
-                Glow.Shock(this, Vector2.Zero, r * 1.08f, new Color(sc, 0.1f + 0.5f * recent * fill));
+                Glow.Disc(this, Vector2.Zero, r * 1.02f, new Color(sc, 0.012f + 0.09f * recent));
+                Glow.Shock(this, Vector2.Zero, r * 1.08f, new Color(sc, 0.02f + 0.08f * recent * fill));
             }
-            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(sc, glowA), 2f, true);
+            DrawArc(Vector2.Zero, r, 0, Mathf.Tau, 64, new Color(sc, glowA), 1.4f, true);
             // enerji yayları: kalkan doluluğu kadar yay görünür (zayıf kalkan seyrek ve kesik görünür)
             int arcs = Mathf.Max(2, Mathf.RoundToInt(6 * fill));
             for (int k = 0; k < arcs; k++)
             {
                 float a0 = st * 0.35f + k * Mathf.Tau / 6f + ship.Id * 0.7f;
-                DrawArc(Vector2.Zero, r, a0, a0 + 0.5f, 10, new Color(sc.Lightened(0.35f), 0.16f + 0.5f * recent), 2.6f, true);
+                DrawArc(Vector2.Zero, r, a0, a0 + 0.5f, 10, new Color(sc.Lightened(0.35f), 0.07f + 0.5f * recent), 1.8f, true);
             }
         }
 

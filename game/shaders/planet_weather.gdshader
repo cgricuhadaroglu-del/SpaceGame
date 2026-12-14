@@ -22,6 +22,8 @@ uniform float hdr = 1.0;
 uniform vec4 base_col : source_color = vec4(0.8, 0.6, 0.4, 1.0);
 uniform float cities = 0.0;
 uniform float flora = 0.0;
+uniform float ring_tilt = 0.0;   // 0 = halka yok; halka gölgesi gezegene düşer
+uniform float ring_rot = 0.0;
 
 float h3(vec3 p) { p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float n3(vec3 x)
@@ -229,6 +231,32 @@ void fragment()
 			surf = mix(surf, vec3(0.93, 0.92, 0.9), smoothstep(0.9, 0.94, abs(b.y) + (n3(b * 8.0) - 0.5) * 0.08) * 0.85);
 		}
 
+		else if (kind == 1)
+		{
+			// BUZ DÜNYASI: soluk mavi buz levhaları, kabuğu boydan boya kesen koyu kırık hatları (yay biçimli), buzul ovaları,
+			// buzdan çıkan koyu kaya sırtları, derin çatlaklarda lacivert. Düz beyaz top değil: değerler orta tonda tutulur.
+			opaque = 1.0;
+			vec3 wv = vec3(n3(b * 2.1 + 7.0), n3(b * 2.1 + 19.0), n3(b * 2.1 + 3.0)) * 0.7;
+			float m = fbm(b * 1.9 + wv, octaves);
+			vec3 ice1 = vec3(0.62, 0.74, 0.86), ice2 = vec3(0.4, 0.56, 0.76), snow = vec3(0.86, 0.91, 0.96);
+			surf = mix(ice2, ice1, smoothstep(0.35, 0.6, m));
+			surf = mix(surf, snow, smoothstep(0.58, 0.72, m) * 0.8);
+			surf = mix(surf, base_col.rgb * 0.8, 0.15);
+			float h2 = fbm(spinY(vec3(pa + lpa * 0.02, n.z), t * spin + seed) * 1.9 + wv, max(octaves - 1, 2));
+			surf *= 1.0 + clamp((m - h2) * 7.0, -0.3, 0.3);
+			// kırık hatları: iki ölçekte ince koyu çizgiler, kırmızımsı kahve (tuz/mineral) ve lacivert
+			float l1 = smoothstep(0.022, 0.0, ridge(fbm(b * 1.3 + wv * 1.6 + 40.0, octaves)));
+			float l2 = smoothstep(0.016, 0.0, ridge(fbm(b * 2.9 + wv + 80.0, octaves)));
+			surf = mix(surf, vec3(0.36, 0.25, 0.22), l1 * 0.7);
+			surf = mix(surf, vec3(0.1, 0.2, 0.42), l2 * 0.6);
+			float rockm = smoothstep(0.3, 0.24, m);
+			surf = mix(surf, vec3(0.2, 0.21, 0.25) * (0.7 + 0.6 * n3(b * 14.0)), rockm * 0.85);
+			surf = mix(surf, snow, smoothstep(0.78, 0.9, abs(b.y) + (n3(b * 7.0) - 0.5) * 0.1));
+			vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+			spec = pow(max(dot(n, Hh), 0.0), 40.0) * 0.35 * (1.0 - rockm);
+			surf *= 0.7;
+		}
+
 		if (cloudK > 0.0)
 		{
 			// bulut katmanları: alçak (gövdeyle) + yüksek (daha hızlı, ince); sarmal fırtınalar
@@ -267,6 +295,18 @@ void fragment()
 		}
 
 		if (opaque > 0.0) { col = mix(surf, col, al); al = 1.0; }
+		// halka gölgesi: halka düzlemi boyunca, ışığın ters yanına düşen iki ince koyu şerit
+		if (ring_tilt > 0.0 && opaque > 0.0)
+		{
+			vec2 e = vec2(cos(ring_rot), sin(ring_rot)); vec2 ep = vec2(-e.y, e.x);
+			float u = dot(p, e), v = dot(p, ep);
+			float side = -sign(dot(light_dir, ep) + 0.0001);
+			float arc = sqrt(max(1.0 - u * u, 0.0));
+			float v0 = side * (0.06 + 0.3 * ring_tilt) * arc;
+			float s1 = smoothstep(0.05, 0.015, abs(v - v0));
+			float s2 = smoothstep(0.03, 0.008, abs(v - v0 * 1.55)) * 0.6;
+			col *= 1.0 - 0.5 * max(s1, s2);
+		}
 
 		// ışık: gündüz tam, terminatörde sıcak saçılma, gece karanlık
 		float amb = opaque > 0.0 ? 0.025 : 0.05;
@@ -295,7 +335,7 @@ void fragment()
 		{
 			float lon = atan(q.x, q.z);
 			float wav = 0.04 * sin(lon * 6.0 + t * 0.7) + 0.03 * n3(vec3(lon * 3.0, t * 0.3, seed));
-			float ring = smoothstep(0.08, 0.0, abs(abs(q.y) - (0.8 + wav)));
+			float ring = smoothstep(0.04, 0.0, abs(abs(q.y) - (0.84 + wav)));
 			float curtain = 0.55 + 0.45 * sin(lon * 16.0 + t * 1.2 + 5.0 * n3(vec3(lon * 4.0, t * 0.4, 1.0)));
 			float a = ring * curtain * night * night * aurora;
 			emit += mix(aurora_col.rgb, vec3(0.75, 0.3, 1.0), smoothstep(0.78, 0.9, abs(q.y))) * a * (opaque > 0.0 ? 0.2 : 0.9);

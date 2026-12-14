@@ -168,11 +168,11 @@ public partial class GpuFx : Node2D
         switch (k)
         {
             case Kind.Fire: // ateş: dışa fırlar, hızla frenlenir (vuruş hissi), beyaz-sıcak → sarı → turuncu → koyu kor
-                p.Amount = 22; p.Lifetime = 0.8f; p.Texture = Puff; p.Material = add; p.Randomness = 0.5f;
+                p.Amount = 16; p.Lifetime = 0.8f; p.Texture = Puff; p.Material = add; p.Randomness = 0.5f;
                 m.InitialVelocityMin = 70; m.InitialVelocityMax = 260; m.DampingMin = 420; m.DampingMax = 620;
                 m.ScaleMin = 0.42f; m.ScaleMax = 0.9f;
                 m.ScaleCurve = Curve((0f, 0.3f), (0.14f, 0.95f), (1f, 1.25f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.6f, 2.3f, 1.8f, 1f)), (0.1f, new Color(2.1f, 1.35f, 0.45f, 1f)), (0.35f, new Color(1.25f, 0.45f, 0.1f, 0.85f)), (0.7f, new Color(0.45f, 0.1f, 0.04f, 0.45f)), (1f, new Color(0.12f, 0.03f, 0.02f, 0f))) };
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.7f, 1.5f, 1.15f, 0.9f)), (0.1f, new Color(1.45f, 0.95f, 0.32f, 0.9f)), (0.35f, new Color(1.05f, 0.4f, 0.1f, 0.8f)), (0.7f, new Color(0.45f, 0.1f, 0.04f, 0.45f)), (1f, new Color(0.12f, 0.03f, 0.02f, 0f))) };
                 m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 4f;
                 m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -50; m.AngularVelocityMax = 50;
                 break;
@@ -212,9 +212,9 @@ public partial class GpuFx : Node2D
             case Kind.Flash: // ilk kare: yıldız parlaması, 3-4 karede biter (göz kamaşması, top değil)
                 p.Amount = 1; p.Lifetime = 0.14f; p.Texture = Flare; p.Material = add;
                 m.InitialVelocityMin = 0; m.InitialVelocityMax = 0; m.Spread = 0;
-                m.ScaleMin = 2.6f; m.ScaleMax = 2.6f;
+                m.ScaleMin = 2.1f; m.ScaleMax = 2.1f;
                 m.ScaleCurve = Curve((0f, 0.55f), (0.25f, 1f), (1f, 0.7f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(3f, 2.8f, 2.4f, 1f)), (0.5f, new Color(2.4f, 1.8f, 1f, 0.8f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2f, 1.85f, 1.6f, 1f)), (0.5f, new Color(1.6f, 1.2f, 0.7f, 0.7f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
                 break;
             case Kind.Ring: // şok halkası: ince, keskin; hızlı açılıp yavaşlar (ease-out), incelerek söner
                 p.Amount = 1; p.Lifetime = 0.42f; p.Texture = Thin; p.Material = add;
@@ -301,7 +301,7 @@ public partial class GpuFx : Node2D
     {
         var c = col.Lerp(Colors.White, 0.3f);
         Burst(Kind.Sparks, pos, heavy ? 0.8f : 0.45f, c, normal, heavy ? 60f : 42f);
-        Burst(Kind.Flash, pos, heavy ? 0.42f : 0.22f, c);
+        Burst(Kind.Flash, pos, heavy ? 0.3f : 0.16f, c);
         if (heavy) { Burst(Kind.Ring, pos, 0.5f, c); Burst(Kind.Fire, pos + normal * 4f, 0.32f); After(0.05, () => Burst(Kind.Smoke, pos, 0.32f)); }
     }
 }

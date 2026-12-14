@@ -31,11 +31,17 @@ void fragment() {
 	uv += off / screen_px;
 	vec3 col;
 	if (radial > 0.001) {
-		// ışınsal bulanıklık: merkezden dışa 6 örnek
+		// ışınsal bulanıklık: 12 örnek, piksel başına kaydırılmış başlangıç (etiketler ve yıldızlar ayrı ayrı kopyalar hâlinde
+		// çiftlenmez, pürüzsüz bir ize dönüşür); yakın örnekler daha ağır, merkez net kalır
 		vec2 dir = (uv - radial_center) * radial * 0.06;
-		col = vec3(0.0);
-		for (int s = 0; s < 6; s++) col += texture(screen_tex, uv - dir * float(s)).rgb;
-		col /= 6.0;
+		float jit = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+		col = vec3(0.0); float wsum = 0.0;
+		for (int s = 0; s < 12; s++) {
+			float f = (float(s) + jit) * 0.5;
+			float w = 1.0 - float(s) / 14.0;
+			col += texture(screen_tex, uv - dir * f).rgb * w; wsum += w;
+		}
+		col /= wsum;
 	} else {
 		col = texture(screen_tex, uv).rgb;
 	}

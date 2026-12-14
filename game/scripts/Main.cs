@@ -1008,7 +1008,7 @@ public partial class Main : Node2D
         if (_stressFps && (_fpsTimer -= delta) <= 0) { _fpsTimer = 2; GD.Print($"[stres] gemi={_sim.Ships.Count} görünen={_views.Values.Count(v => v.Visible)} fps={Engine.GetFramesPerSecond()} sim_ms={_lastSimMs:0.00}"); }
         _fx.MarkedTargetId = Player?.CurrentTargetId;
         _fx.Sync(_sim, alpha, delta);
-        _overlay.Sync(_sim, alpha, _camera.ZoomIndex);
+        _overlay.Sync(_sim, alpha, _camera.ZoomIndex, _camera.TierF);
         _shipFx.Cull = cull;
         _fx.Cull = cull;
         _overlay.Cull = cull;
@@ -1036,7 +1036,7 @@ public partial class Main : Node2D
         var gateHere = Player is not null ? _sim.PlayerGate() : null;
         _decor.HighlightGate = gateHere?.Id;
         _decor.PlayerPos = Player?.Position;
-        _decor.ZoomTier = _camera.ZoomIndex;
+        _decor.ZoomTier = _camera.ZoomIndex; _decor.TierF = _camera.TierF;
         _background.StarTint = StarColor().Lerp(Colors.White, 0.55f);
         _background.SystemSeed = _sim.Galaxy.Seed * 31 + _sim.CurrentSystem.Id;
         {
@@ -1232,7 +1232,16 @@ public partial class Main : Node2D
 
         if (FilmCamera(delta)) { }
         else if (_photo) _camera.Hold(_photoPos, delta);
-        else if (_playerView is not null) { Round7Camera(); _camera.Follow(CamTarget(delta), delta); }
+        else if (_playerView is not null)
+        {
+            // tuşla zum (PageUp/PageDown): tekerlekle aynı hız duygusu, basılı tutunca sürekli (saniyede ~7 çentik)
+            if (!(_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running || _title.IsOpen))
+            {
+                float zk = (Input.IsKeyPressed(Key.Pagedown) ? 1f : 0f) - (Input.IsKeyPressed(Key.Pageup) ? 1f : 0f);
+                if (zk != 0f) _camera.Nudge(zk * 7f * (float)delta);
+            }
+            Round7Camera(); _camera.Follow(CamTarget(delta), delta);
+        }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;
 
@@ -1566,8 +1575,9 @@ public partial class Main : Node2D
         if (e is InputEventMouseButton { Pressed: true } mb)
         {
             if (_trade.IsOpen || _menu.IsOpen || _map.IsOpen || _codex.IsOpen || _jump.Running) return;
-            if (mb.ButtonIndex == MouseButton.WheelUp) _camera.StepZoom(-1);
-            else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.StepZoom(+1);
+            // 14.12 yumuşak zum: çentik başına sabit çarpan (hızlı çevirince factor büyür), imleç altına
+            if (mb.ButtonIndex == MouseButton.WheelUp) _camera.Nudge(-Mathf.Max(1f, mb.Factor), mb.Position);
+            else if (mb.ButtonIndex == MouseButton.WheelDown) _camera.Nudge(Mathf.Max(1f, mb.Factor), mb.Position);
             else if (mb.ButtonIndex == MouseButton.Right) { if (mb.ShiftPressed && QueueWaypointUnderMouse()) { } else if (!GroupOrderUnderMouse()) SelectTargetUnderMouse(); }
             return;
         }

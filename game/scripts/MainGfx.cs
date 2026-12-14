@@ -90,7 +90,7 @@ public partial class Main
             switch (e.Kind)
             {
                 case CombatEventKind.Fired:
-                    _gfx.Lights.Flash(pos, e.Type == DamageType.Energy ? CombatFx.WeaponColor(e.WeaponId) : new Color(1f, 0.75f, 0.4f), 1.1f, 70f, 0.1f);
+                    _gfx.Lights.Flash(pos, e.Type == DamageType.Energy ? CombatFx.WeaponColor(e.WeaponId) : new Color(1f, 0.75f, 0.4f), 0.7f, 60f, 0.08f);
                     break;
                 case CombatEventKind.Hit:
                 {
@@ -114,14 +114,14 @@ public partial class Main
                 case CombatEventKind.PartDestroyed:
                     _gpu.PartBlast(pos);
                     if (_views.TryGetValue(e.ShipId, out var pv2)) pv2.Jolt = 1f;
-                    _gfx.Lights.Flash(pos, new Color(1f, 0.55f, 0.22f), 2f, 200f, 0.6f);
+                    _gfx.Lights.Flash(pos, new Color(1f, 0.55f, 0.22f), 1.4f, 180f, 0.5f);
                     _gfx.Post.Shock(pos, 80f, 0.45f, 0.4f);
                     break;
                 case CombatEventKind.ShipDestroyed:
                 {
                     float rad = e.Radius > 0 ? e.Radius * Units.PixelsPerUnit : 40f;
                     _gpu.Explosion(pos, rad, e.SizeClass);
-                    _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 3.2f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + e.SizeClass * 0.15f);
+                    _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 2.1f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + e.SizeClass * 0.15f);
                     _gfx.Post.Shock(pos, Mathf.Clamp(rad * 4f, 140f, 900f), 1f, 0.7f + e.SizeClass * 0.08f);
                     // 14.12 eleştiri 4: kargosuz ölen gemi kısa ömürlü kırık gövde bırakır (kargolu olanı Wreck çizer)
                     if (_looks.TryGetValue(e.ShipId, out var lk) && !_sim.CurrentSystem.Wrecks.Any(w => w.Hull != null && System.Numerics.Vector2.Distance(w.Position, e.Position) < 1.5f))
@@ -206,6 +206,7 @@ public partial class Main
         _gfx.Post.Speed = speed;
         UpdateJumpFx();
         VfxDemo(delta);
+        ZoomSweepDemo(delta);
     }
     // ------------------------------------------------------------------ 14.12 eleştiri 2: kapı atlaması dünya içi efektleri
     private Uzay.Sim.World.Gate? _jumpGate;
@@ -292,7 +293,7 @@ public partial class Main
                 _gfx.Lights.Flash(shipPx, new Color(0.65f, 0.95f, 1f), 3.5f, 700, 0.9f);
                 _gfx.Post.Shock(shipPx, 1100, 1.6f, 0.75f);
                 _camera.Shake(0.45f);
-                _camera.Zoom *= 1.12f; // kısa zum vuruşu; kamera hedef zuma geri yumuşar
+                _camera.Punch(1.12f); // kısa zum vuruşu; kamera hedef zuma geri yumuşar
             }
         }
     }
@@ -311,10 +312,24 @@ public partial class Main
         var pos = c + new Vector2(-330 + n * 330, -150);
         float rad = new[] { 30f, 70f, 150f }[n]; int sc = n + 1;
         _gpu.Explosion(pos, rad, sc);
-        _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 3.2f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + sc * 0.15f);
+        _gfx.Lights.Flash(pos, new Color(1f, 0.6f, 0.28f), 2.1f, Mathf.Clamp(rad * 6f, 260f, 1400f), 1.1f + sc * 0.15f);
         _gfx.Post.Shock(pos, Mathf.Clamp(rad * 4f, 140f, 900f), 1f, 0.7f + sc * 0.08f);
         _gpu.Impact(c + new Vector2(-250, 170), Vector2.Up, new Color(1f, 0.8f, 0.4f), false);
         _gpu.Impact(c + new Vector2(0, 170), Vector2.Up, new Color(0.5f, 0.9f, 1f), true);
         _gpu.PartBlast(c + new Vector2(250, 170));
+    }
+
+    private static readonly bool _zoomSweep = OS.GetCmdlineUserArgs().Contains("--zoom-sweep");
+    private double _zsT, _zsNext = 1.0;
+    /// <summary>Bulutta yumuşak zum kontrolü: tekerlek çentiklerini taklit eder (önce uzaklaş, sonra imleç yönüne yaklaş).</summary>
+    private void ZoomSweepDemo(double delta)
+    {
+        if (!_zoomSweep) return;
+        _zsT += delta;
+        if (_zsT < _zsNext) return;
+        _zsNext = _zsT + 0.16;
+        var vp = GetViewportRect().Size;
+        if (_zsT < 3.2) _camera.Nudge(1f, vp * new Vector2(0.5f, 0.5f));
+        else if (_zsT > 4.2 && _zsT < 7.6) _camera.Nudge(-1f, vp * new Vector2(0.62f, 0.42f));
     }
 }

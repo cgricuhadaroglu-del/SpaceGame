@@ -27,6 +27,8 @@ public partial class WorldDecor : Node2D
     public System.Numerics.Vector2? PlayerPos { get; set; }
     /// <summary>Kamera yakınlık kademesi (0 yakın … 3 taktik). Etiketler kademeye göre seçilir (karar 452).</summary>
     public int ZoomTier { get; set; } = 1;
+    /// <summary>Sürekli kademe (yumuşak zum): etiketler eşikte çapraz solar.</summary>
+    public float TierF { get; set; } = 1f;
     /// <summary>14.12 atlama: yüklenen kapı ve yükleme oranı 0..1 (girdap hızlanır, halka alevlenir).</summary>
     public string? ChargeGate { get; set; }
     public float Charge { get; set; }
@@ -319,7 +321,8 @@ public partial class WorldDecor : Node2D
     private void DrawTierLabels()
     {
         if (_sim is null) return;
-        if (ZoomTier >= 1)
+        float fa1 = CameraRig.FadeIn(TierF, 1f), fa2 = CameraRig.FadeIn(TierF, 2f);
+        if (fa1 > 0.02f)
         {
             // maden alanları: yakın kayaları kümele, kümedeki malları say
             var clusters = new List<(Vector2 Sum, int N, List<string> Goods)>();
@@ -338,12 +341,12 @@ public partial class WorldDecor : Node2D
             }
             foreach (var c in clusters.Where(c => c.N >= 2))
                 WorldLabel(c.Sum / c.N, string.Join(" + ", c.Goods.Select(g => Tr("GOOD_" + g.ToUpperInvariant()))),
-                    c.Goods.Count == 1 ? GoodColor(c.Goods[0]).Lightened(0.35f) : new Color(0.9f, 0.85f, 0.75f), 18);
+                    new Color(c.Goods.Count == 1 ? GoodColor(c.Goods[0]).Lightened(0.35f) : new Color(0.9f, 0.85f, 0.75f), fa1), 18);
         }
-        if (ZoomTier >= 2)
+        if (fa2 > 0.02f)
         {
             var sys = _sim.CurrentSystem;
-            WorldLabel(Units.ToPixels(sys.StarPosition) + new Vector2(0, -16 * U), sys.Name, new Color(1f, 0.88f, 0.6f), 26);
+            WorldLabel(Units.ToPixels(sys.StarPosition) + new Vector2(0, -16 * U), sys.Name, new Color(1f, 0.88f, 0.6f, fa2), 26);
         }
     }
 
@@ -355,7 +358,7 @@ public partial class WorldDecor : Node2D
         var sz = _font.GetStringSize(text, HorizontalAlignment.Left, -1, size);
         DrawSetTransform(anchor, 0, new Vector2(s, s));
         var pos = new Vector2(-sz.X / 2, 0);
-        DrawStringOutline(_font, pos, text, HorizontalAlignment.Left, -1, size, 6, Colors.Black);
+        DrawStringOutline(_font, pos, text, HorizontalAlignment.Left, -1, size, 6, new Color(0, 0, 0, col.A));
         DrawString(_font, pos, text, HorizontalAlignment.Left, -1, size, col);
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
@@ -681,7 +684,7 @@ public partial class WorldDecor : Node2D
             if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
             DrawMoons(pIndex, pos, r, toStar, ringRot, ringTilt, back: true);
             // 14.12 gerçekçi yüzey (PlanetArt): hazırsa eski çizimin yerine; gaz devinin bantları halka düzlemine paralel
-            _wxAxis = p.Type == "gas" ? ringRot - Mathf.Pi / 2f : 0f; _wxSeed = (g.Seed * 131 + sys.Id * 31 + pIndex) % 997;
+            _wxAxis = p.Type == "gas" ? ringRot : 0f; _wxSeed = (g.Seed * 131 + sys.Id * 31 + pIndex) % 997; _wxRingTilt = look.Ring ? ringTilt : 0f; _wxRingRot = ringRot;
             var real = PlanetArt.Get(p.Type, g.Seed * 131 + sys.Id * 31 + pIndex, r > 120f ? 512 : 256, ref _moonBudget);
             if (real is not null)
             {
