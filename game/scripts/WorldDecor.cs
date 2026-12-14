@@ -729,7 +729,7 @@ public partial class WorldDecor : Node2D
         if (Settings.VfxScale <= 0.3f) return;
         bool gas = type == "gas";
         // 14.12 eleştiri 3: gölgelendirici hava katmanı (bulut, fırtına, şimşek, aurora, kum/kül) eski çizimlerin yerine
-        bool wx = ShaderFx && type != "rock";
+        bool wx = ShaderFx;   // 14.12: kayalık gezegen de gölgelendiricide (kraterler)
         if (wx) PlanetClouds(pos, r, toStar, pc, type, index, t);
         int bands = wx ? 0 : gas ? 6 : type is "ocean" or "rock" or "desert" ? 4 : type == "ice" ? 3 : 0;
         // 14.12 gerçekçi yüzey: bantlar dokuda; havasız kayalık gezegende bulut yok
@@ -848,9 +848,19 @@ public partial class WorldDecor : Node2D
     {
         DrawSetTransform(pos, rot, new Vector2(1f, tilt));
         float a0 = back ? Mathf.Pi : 0f, a1 = back ? Mathf.Tau : Mathf.Pi;
-        DrawArc(Vector2.Zero, r * 1.55f, a0, a1, 40, new Color(pc.Lightened(0.45f), 0.75f), r * 0.16f, true);
-        DrawArc(Vector2.Zero, r * 1.82f, a0, a1, 40, new Color(pc.Lightened(0.2f), 0.5f), r * 0.09f, true);
-        DrawArc(Vector2.Zero, r * 1.98f, a0, a1, 40, new Color(pc.Lightened(0.55f), 0.3f), r * 0.04f, true);
+        // 14.12: halka mikro yapısı. Tek kalın bant yerine onlarca ince halkacık; parlaklık ve saydamlık halkacıktan halkacığa değişir,
+        // arada koyu boşluklar (bölünme) var. Renk dışa doğru soğur.
+        const int N = 26;
+        for (int i = 0; i < N; i++)
+        {
+            float u = i / (float)(N - 1);
+            float rr = r * (1.32f + 0.78f * u);
+            uint h = (uint)(i * 2654435761u + 77u); h ^= h >> 13; h *= 1274126177u; float rnd = ((h >> 8) & 0xffff) / 65535f;
+            float gap = u > 0.56f && u < 0.63f ? 0.08f : u > 0.86f && u < 0.89f ? 0.2f : 1f;     // ana bölünme + dış ince boşluk
+            float dens = (0.35f + 0.65f * rnd) * gap * (u < 0.12f ? 0.35f + u * 5f : 1f) * (u > 0.9f ? 0.5f : 1f);
+            var c = pc.Lightened(0.25f + 0.3f * rnd).Lerp(new Color(0.8f, 0.82f, 0.88f), u * 0.35f);
+            DrawArc(Vector2.Zero, rr, a0, a1, 56, new Color(c, 0.7f * dens), r * 0.78f / N * 1.08f, true);
+        }
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 
@@ -859,7 +869,7 @@ public partial class WorldDecor : Node2D
     {
         PlanetNight(pos, r, toStar, pc);
         // yıldıza bakan kenarda ince ışık yayı
-        DrawArc(pos, r * 0.985f, toStar.Angle() - 1.1f, toStar.Angle() + 1.1f, 24, new Color(1f, 1f, 1f, 0.22f), 2f, true);
+        if (!ShaderFx) DrawArc(pos, r * 0.985f, toStar.Angle() - 1.1f, toStar.Angle() + 1.1f, 24, new Color(1f, 1f, 1f, 0.22f), 2f, true);
         if (ring) DrawRing(pos, r, ringRot, ringTilt, pc, false);
         // aylar (14.12): WorldDecor.Moons.cs; sayı Moons.For'dan gelir, PlanetLook.Moons artık kullanılmaz
         DrawMoons(index, pos, r, toStar, ringRot, ringTilt, back: false);
