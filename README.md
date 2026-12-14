@@ -4,7 +4,13 @@ Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu.
 
 Sürüm sabiti `game/scripts/Main.cs` içindeki `Main.Version` değeridir. Ne yapıldığı ve ne kaldığı `docs/kalan-mvp.md` içinde.
 
-## Gerekenler
+## Hemen oyna (Windows)
+
+1. [Uzay-oyun.zip](https://github.com/cgricuhadaroglu-del/SpaceGame/raw/oynanabilir/Uzay-oyun.zip) dosyasını indir ve bir klasöre çıkar.
+2. [Uzay.pck](https://github.com/cgricuhadaroglu-del/SpaceGame/raw/oynanabilir/Uzay.pck) dosyasını indir ve `Uzay.exe` ile aynı klasöre koy.
+3. `Uzay.exe` dosyasını çalıştır. Kurulum gerekmez.
+
+## Kaynaktan derlemek için gerekenler
 
 1. **Godot 4.7.2, .NET sürümü** ("Godot Engine - .NET", mono): https://godotengine.org/download/archive/
 2. **.NET 8 SDK**: https://dotnet.microsoft.com/download

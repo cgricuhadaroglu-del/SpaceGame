@@ -1,0 +1,10 @@
+Uzay (calisma adi) - Windows surumu
+
+1. Uzay-oyun.zip dosyasini indir ve bir klasore tamamen cikar.
+2. Uzay.pck dosyasini indir ve Uzay.exe ile AYNI klasore koy.
+3. Uzay.exe dosyasina cift tikla. Kurulum gerekmez.
+4. Windows "bilinmeyen yayinci" uyarisi verirse: Ek bilgi > Yine de calistir.
+
+Uzay.exe, Uzay.pck ve data_Uzay_windows_x86_64 klasoru ayni yerde durmali.
+Guncelleme: iki dosyayi yeniden indirip eskilerin ustune yaz.
+Kayitlar: %APPDATA%\Godot\app_userdata\Uzay
