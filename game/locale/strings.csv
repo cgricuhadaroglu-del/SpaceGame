@@ -3952,3 +3952,8 @@ EDITOR_OPEN_DOORS,Open doors,Kapı aç
 EDITOR_OPEN_DOORS_TIP,Armour stops the crew. This cuts the shortest passage through armour to every walled-off gun (armour cells become Armour Doors).,Zırh tayfayı durdurur. Yolu kesilen her silaha zırhtan en kısa geçidi açar (zırh hücreleri Zırh Kapısı olur).
 EDITOR_DOORS_NONE,No gun is walled off; no door needed.,Yolu kesilen silah yok; kapı gerekmiyor.
 EDITOR_DOORS_OPENED,Opened {0} door(s) through the armour.,Zırhta {0} kapı açıldı.
+HUD_BIGBATTLE,"Great battle: allies {0} · enemies {1} · wave {2}/{3}","Büyük savaş: dost {0} · düşman {1} · dalga {2}/{3}"
+HUD_PERF,"FPS {0} · ships {1} · visible {2} · sim {3:0.0} ms","FPS {0} · gemi {1} · görünen {2} · sim {3:0.0} ms"
+OFFICER_DEPUTY,"Group {0} commander: {1} (level {2}) · +{3} command · group +{4:0}%","Grup {0} komutanı: {1} (seviye {2}) · +{3} komuta · grup +{4:0}%"
+OFFICER_CHAIN_HELP,"Hiring a second commander makes them a group commander (up to {0}). Group commanders add command points and boost their control group. If the fleet commander is lost, the most senior one takes over. Upkeep per ship rises once the fleet passes 30 ships.","İkinci bir komutan işe alınırsa grup komutanı olur (en çok {0}). Grup komutanları komuta puanı ekler ve kendi kontrol grubunu güçlendirir. Filo komutanı kaybolursa en kıdemlisi komutayı devralır. Filo 30 gemiyi geçince gemi başı bakım artar."
+TOAST_COMMAND_TAKEOVER,"{0} has taken command of the fleet.","{0} filonun komutasını devraldı."

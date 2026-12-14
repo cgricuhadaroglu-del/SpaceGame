@@ -107,16 +107,19 @@ public class Round19Tests
         sim.Mech.Armada = new ArmadaState(sim.CurrentSystem.Id, 300, 3);
         Round17.OnEnter(sim);
         var first = sim.Mech.Armada!.Ships!.ToList();
+        // 14.12: ikinci dalga artık BigBattle dalgalarıyla gelir (Round19.ArmadaWave büyük savaşta devre dışı)
         foreach (var id in first) sim.FindShip(id)!.Destroyed = true;
-        Round19.ArmadaWave(sim);
+        Round17.Step(sim, BigBattle.WaveTime + 1);
         var a = sim.Mech.Armada!;
-        Assert.True(a.Wave2);
         Assert.True(a.Ships!.Count > first.Count);
         Assert.StartsWith("wave2|", sim.Mech.LastArmada);
-        foreach (var id in a.Ships) sim.FindShip(id)!.Destroyed = true;
         int inv = sim.Inventory.Values.Sum();
-        Round17.Step(sim, 0.1f);
-        Assert.Null(sim.Mech.Armada);
+        for (int i = 0; i < 20 && sim.Mech.ArmadasWon == 0 && sim.Mech.Armada is { Ships: { } ids }; i++)
+        {
+            foreach (var id in ids) sim.FindShip(id)!.Destroyed = true;
+            Round17.Step(sim, BigBattle.WaveTime + 1);
+        }
+        Assert.Equal(1, sim.Mech.ArmadasWon);
         Assert.NotNull(sim.Mech.LastGift);
         Assert.True(sim.Inventory.Values.Sum() > inv);
     }

@@ -147,6 +147,8 @@ public static class Program
             }
             return 0;
         }
+        if (args.Length > 0 && args[0] == "--measure") // 14.12 ölçüm turu: ölçüm oyuncusu ilk saatleri oynar (Measure.cs)
+            return Measure.Main(args, root, data, cat, flight, combat, gdef, eco, id => File.Exists(Path.Combine(data, "ships", id + ".json")) ? Design(id) : null);
         if (args.Length > 0 && args[0] == "--perf") // görev 72: 500 birim performans ölçümü
             return Perf(flight, combat, gdef, eco, Design(eco.PirateShip), Design("light_scout"), args.Length > 1 ? int.Parse(args[1], Inv) : 500,
                 Path.Combine(root, "docs", "performans.md"));

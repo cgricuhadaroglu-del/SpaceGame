@@ -176,9 +176,13 @@ public class Round17Tests
         Assert.NotEmpty(a.Ships!);
         Assert.True(sim.FindShip(a.Ships![0])!.Elite);
         float cr = sim.Credits;
-        foreach (var id in a.Ships) sim.FindShip(id)!.Destroyed = true;
-        Round17.Step(sim, 0.1f);
-        Assert.Null(sim.Mech.Armada);
+        // 14.12: armada dalgalarla gelir (BigBattle); her dalgayı yok et, sonraki dalgayı beklet
+        for (int i = 0; i < 20 && sim.Mech.ArmadasWon == 0 && sim.Mech.Armada is { Ships: { } ids }; i++)
+        {
+            foreach (var id in ids) sim.FindShip(id)!.Destroyed = true;
+            Round17.Step(sim, BigBattle.WaveTime + 1);
+        }
+        Assert.Equal(1, sim.Mech.ArmadasWon); // kazanıldı (büyük adım sonrası yeni armada uyarısı başlayabilir)
         Assert.True(sim.Credits > cr);
         Assert.Equal(1, sim.Mech.ArmadasWon);
     }

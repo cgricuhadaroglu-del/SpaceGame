@@ -67,6 +67,7 @@ public static class Tactics
 
     public static bool Unbreakable(Simulation sim, int band)
     {
+        if (BigBattle.IsArmada(sim, band)) return true; // armada lideri düşünce dağılmaz (büyük savaş, MVP eksik raporu madde 1)
         foreach (var s in sim.Ships) if (s.Band == band && !s.Destroyed) { var t = TemperOf(sim, s); return t is Temper.Machine or Temper.Guardian or Temper.Zealot; }
         return false;
     }
@@ -111,7 +112,7 @@ public static class Tactics
             float them = BattlePower.Of(list);
             float share = us + them <= 0 ? 0.5f : them / (us + them);
             var temper = TemperOf(sim, list);
-            bool bold = list.Any(s => s.CampCharge || s.Elite);
+            bool bold = list.Any(s => s.CampCharge || s.Elite) || BigBattle.IsArmada(sim, g.Key);
             var want = Decide(temper, share, st.Intent, bold);
             if (st.Intent == Intent.Withdraw && want == Intent.Withdraw && m.TacticTime - st.Since > WithdrawLimit) want = Intent.Flee; // toparlanamadı
             if (want == st.Intent) continue;

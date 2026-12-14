@@ -16,7 +16,7 @@ public static class Fleet
 {
     public const int MaxShips = 5;
     /// <summary>Kayıttan geri yüklerken mutlak üst sınır (gemi sayısı; büyük filo, 13.12 kullanıcı: "insanlar filo kurabilsin").</summary>
-    public const int HardCap = 64;
+    public const int HardCap = 200; // 14.12: motor 200+ gemiyi kaldırır; oyuncu filosunu komuta puanı ve artan bakım sınırlar (Command.cs)
 
     /// <summary>
     /// Komuta puanı (13.12 gemi ölçeği): filo sınırı gemi sayısı değil, boyuta göre puandır.
@@ -33,7 +33,7 @@ public static class Fleet
 
     /// <summary>Filo sınırı, komuta puanı (görev 103 + 13.12): 12 + kaptan seviyesi ve araştırma başına 4 + filo komutanı (4 + 2 × seviye).</summary>
     public static int Cap(Simulation sim) =>
-        BasePoints + LevelPoints * (Captain.FleetBonus(sim) + Research.FleetBonus(sim) + TechWeb.FleetPoints(sim)) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? CommanderPoints(c.Level) : 0);
+        BasePoints + LevelPoints * (Captain.FleetBonus(sim) + Research.FleetBonus(sim) + TechWeb.FleetPoints(sim)) + (Officers.Get(sim, OfficerRole.Commander) is { } c ? CommanderPoints(c.Level) : 0) + Command.ExtraPoints(sim);
 
     private static int PointsOf(Simulation sim, string designId) =>
         FindDesign(sim, designId) is { } d ? Points(d) : 2;

@@ -53,6 +53,7 @@ public static class PirateAi
         if (target is null)
         {
             if (World.Camps.Idle(ship, sim)) return;
+            if (World.BigBattle.Advance(ship, sim)) return; // armada yerinde beklemez
             c.Thrust = 0; c.Strafe = 0; c.Fire = false; c.TargetAngle = null; c.TargetId = null;
             return;
         }

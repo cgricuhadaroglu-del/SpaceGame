@@ -41,12 +41,20 @@ public static class ShipLoss
 
     /// <summary>Kapsülün ineceği yer: bu sistemde dost istasyon, yoksa son kenetlenilen (dostsa), yoksa kapı ağında en yakın dost sistemin ilk
     /// istasyonu, o da yoksa başlangıç sistemi.</summary>
+    /// <summary>Kapsülün güvenle inebileceği uzaklık: bu yarıçapta savaşan korsan/yuva varsa istasyon kuşatma altında sayılır.</summary>
+    public const float SafeRadius = 140f;
+
+    public static bool Safe(Simulation sim, Station st) =>
+        !sim.Ships.Any(s => (s.Ai == AI.AiKind.Pirate || s.Ai == AI.AiKind.Nest) && !s.Destroyed && !s.Disabled
+            && System.Numerics.Vector2.DistanceSquared(s.Position, st.Position) < SafeRadius * SafeRadius);
+
     public static (int System, Station? Station) Destination(Simulation sim, System.Numerics.Vector2 lostAt)
     {
         var here = sim.CurrentSystem;
-        if (Friendly(sim, here) && sim.NearestStation(lostAt) is { } st) return (here.Id, st);
+        // ölçüm turu 14.12: düşman kuşatmasındaki istasyona kapsül inmez (aynı yerde art arda ölme döngüsü vardı)
+        if (Friendly(sim, here) && here.Stations.Where(x => Safe(sim, x)).OrderBy(x => System.Numerics.Vector2.DistanceSquared(x.Position, lostAt)).FirstOrDefault() is { } st) return (here.Id, st);
         if (sim.LastDock is { } ld && ld.System >= 0 && ld.System < sim.Galaxy.Systems.Count && Friendly(sim, sim.Galaxy[ld.System])
-            && sim.Galaxy[ld.System].Stations.FirstOrDefault(x => x.Id == ld.Station) is { } lds) return (ld.System, lds);
+            && sim.Galaxy[ld.System].Stations.FirstOrDefault(x => x.Id == ld.Station) is { } lds && (ld.System != here.Id || Safe(sim, lds))) return (ld.System, lds);
         var seen = new HashSet<int> { here.Id };
         var q = new Queue<int>();
         q.Enqueue(here.Id);

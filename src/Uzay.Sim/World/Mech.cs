@@ -274,6 +274,12 @@ public sealed class MechState
     public HashSet<string> StarTypes { get; set; } = new();
     public int ArmadaEra { get; set; }
     public ArmadaState? Armada { get; set; }
+    /// <summary>Süren büyük savaşın dalga durumu (World/BigBattle.cs).</summary>
+    public BigBattleState? Big { get; set; }
+    /// <summary>Grup komutanları (Command.cs; yardımcı i = grup i+1).</summary>
+    public List<Officer> Deputies { get; set; } = new();
+    /// <summary>Komutayı devralan yardımcının adı (bildirim için).</summary>
+    [JsonIgnore] public string? LastCommand { get; set; }
     public int ArmadasWon { get; set; }
     [JsonIgnore] public float Tick17 { get; set; }
     [JsonIgnore] public int LastMapMilestone { get; set; }

@@ -79,6 +79,7 @@ public static class Round19
         if (sim.Mech.Armada is not { Engaged: true, Wave2: false, Ships: { } ids } a || ids.Count == 0) return;
         int alive = ids.Count(id => sim.FindShip(id) is { Destroyed: false, Disabled: false });
         if (alive > ids.Count * SecondWaveAt) return;
+        if (sim.Mech.Big is not null) return; // büyük savaş dalgaları BigBattle.Step'te
         int before = sim.Ships.Count;
         Warbands.Launch(sim, 4 + a.Era);
         var add = sim.Ships.Skip(before).Where(s => s.Faction == 1).Select(s => s.Id).ToList();

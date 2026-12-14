@@ -634,7 +634,7 @@ public static class Upkeep
             foreach (var r in g.Ships)
                 sum += TaskGroups.DesignOf(sim, r.Design) is { } d ? PerShip(d) : Min;
         foreach (var t in sim.Mech.Scouts) sum += TaskGroups.DesignOf(sim, t.Design) is { } d ? PerShip(d) : Min;
-        return sum * TechWeb.UpkeepFactor(sim);
+        return sum * TechWeb.UpkeepFactor(sim) * Command.UpkeepScale(Fleet.Total(sim));
     }
 }
 

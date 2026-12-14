@@ -295,6 +295,14 @@ public partial class Main : Node2D
                 _sim.Spawn(sdsg, pos, (float)rnd.NextDouble() * MathF.Tau, i % 2 == 0 ? PirateFaction : 0, AiKind.Pirate);
             }
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--bigbattle-demo")) is { } bbd && Player is { } bbp) // bulutta: büyük savaş (armada dalgaları + savunma), FPS ölçümü
+        {
+            int era = bbd.Contains('=') ? int.Parse(bbd[(bbd.IndexOf('=') + 1)..]) : 5;
+            _sim.Mech.ResearchAll = true;
+            var ids = Uzay.Sim.World.BigBattle.LaunchArmada(_sim, era);
+            _sim.Mech.Armada = new Uzay.Sim.World.ArmadaState(_sim.CurrentSystem.Id, 0, era, true, ids);
+            _holdStill = true;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--warband-demo") && Player is { } wbp) // bulutta görsel kontrol: büyük çatışma (görev 97)
         {
             wbp.Teleport(wbp.Position + new NVec(0, -160), 0); wbp.Velocity = NVec.Zero;
@@ -804,6 +812,8 @@ public partial class Main : Node2D
         if ((opt?.UseLegacy ?? true) && !_autopilot && Uzay.Sim.World.Legacy.BonusFor(LegacyStore.Load()) is { } legacy)
             Uzay.Sim.World.Legacy.Apply(sim, legacy);
         if ((scen?.Tutorial ?? true) && (!_autopilot || OS.GetCmdlineUserArgs().Contains("--tutorial-demo"))) Uzay.Sim.World.Tutorial.Start(sim);
+        // ana görev zinciri (ölçüm turu 14.12: yeni oyunda hiç başlatılmıyordu, yalnız eski kayıtta açılıyordu)
+        if (!_autopilot || OS.GetCmdlineUserArgs().Contains("--main-story")) Uzay.Sim.World.MainStory.Start(sim);
         Session.Sim = _sim = sim;
         ResetViews();
     }

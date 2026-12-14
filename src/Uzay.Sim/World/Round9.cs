@@ -241,7 +241,8 @@ public static class Fronts
         float ang = (float)(rng.NextDouble() * MathF.Tau);
         var center = p.Position + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * 230f;
         int before = sim.Mech.BandSerial;
-        int made = Warbands.LaunchAt(sim, center, 6 + 2 * sys.Danger);
+        float scale = BigBattle.FrontScale(Research.Era(sim)); // cephe çağla büyür (MVP eksik raporu madde 1)
+        int made = Warbands.LaunchAt(sim, center, (int)MathF.Round((6 + 2 * sys.Danger) * scale));
         if (made == 0) return;
         sim.Mech.FrontBand = sim.Mech.BandSerial;
         // cumhuriyet filosu akının karşısında: 4-6 gemi, tehlikeliyse bir kruvazör
@@ -249,7 +250,7 @@ public static class Fronts
         var owner = sim.Galaxy.Faction(sys.Owner);
         var dir = Vector2.Normalize(center - p.Position);
         var side = new Vector2(-dir.Y, dir.X);
-        int n = 4 + sys.Danger / 2;
+        int n = (int)MathF.Round((4 + sys.Danger / 2) * scale);
         for (int i = 0; i < n && armed.Count > 0; i++)
         {
             var d = armed[(i + sys.Id) % armed.Count];

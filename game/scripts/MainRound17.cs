@@ -33,6 +33,7 @@ public partial class Main
             m.LastMapMilestone = 0;
         }
         if (m.LastStarType is { } st) { Toast(string.Format(Tr("TOAST_STAR_TYPE"), Tr("CODEX_STAR_" + st.ToUpperInvariant()), Round17.StarTypeResearch)); m.LastStarType = null; }
+        if (m.LastCommand is { } lc) { Toast(string.Format(Tr("TOAST_COMMAND_TAKEOVER"), lc), true); AudioDirector.Ui("alert"); m.LastCommand = null; }
         if (m.LastEliteCall > 0) { Toast(string.Format(Tr("TOAST_ELITE_CALL"), m.LastEliteCall), true); AudioDirector.Ui("alert"); m.LastEliteCall = 0; }
     }
 
@@ -46,10 +47,19 @@ public partial class Main
             if (a.Engaged)
             {
                 int left = a.Ships?.Count(id => _sim.FindShip(id) is { Destroyed: false, Disabled: false }) ?? 0;
-                sb.Append(string.Format(Tr("HUD_ARMADA_FIGHT"), left)).Append('\n');
+                if (_sim.Mech.Big is { } big)
+                {
+                    // büyük savaş okunurluğu: iki tarafın sahadaki gemi sayısı ve dalga
+                    var (fr, fo) = Uzay.Sim.World.BigBattle.Sides(_sim);
+                    sb.Append(string.Format(Tr("HUD_BIGBATTLE"), fr, fo, System.Math.Min(big.Wave, Uzay.Sim.World.BigBattle.Waves(big.Era).Length), Uzay.Sim.World.BigBattle.Waves(big.Era).Length)).Append('\n');
+                }
+                else sb.Append(string.Format(Tr("HUD_ARMADA_FIGHT"), left)).Append('\n');
             }
             else sb.Append(string.Format(Tr("HUD_ARMADA"), sys.Name, (int)(a.Timer / 60), (int)(a.Timer % 60))).Append('\n');
         }
+        // F3 (hata ayıklama çizgileri) açıkken başarım satırı: FPS, gemi, görünen, simülasyon ms
+        if (ShipView.ShowDebug)
+            sb.Append(string.Format(Tr("HUD_PERF"), Engine.GetFramesPerSecond(), _sim.Ships.Count, _views.Values.Count(v => v.Visible), _lastSimMs)).Append('\n');
         return sb.ToString();
     }
 }

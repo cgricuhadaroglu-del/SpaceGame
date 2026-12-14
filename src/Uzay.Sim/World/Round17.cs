@@ -123,9 +123,7 @@ public static class Round17
     public static void OnEnter(Simulation sim)
     {
         if (sim.Mech.Armada is not { Engaged: false } a || a.System != sim.CurrentSystem.Id || sim.PlayerShip is not { } p) return;
-        int before = sim.Ships.Count;
-        Warbands.Launch(sim, 10 + 2 * a.Era);
-        var ids = sim.Ships.Skip(before).Where(s => s.Faction == 1).Select(s => s.Id).ToList();
+        var ids = BigBattle.LaunchArmada(sim, a.Era); // büyük savaş ölçeği (MVP eksik raporu madde 1): 40/80/130 gemi + savunma
         if (ids.Count > 0 && sim.FindShip(ids[0]) is { } flag)
         {
             Round13.Scale(sim, flag);
@@ -141,7 +139,7 @@ public static class Round17
         if (a.Engaged)
         {
             if (a.System != sim.CurrentSystem.Id) { sim.Mech.Armada = a with { Engaged = false, Ships = null }; return; } // kaçtı: armada yerinde bekler
-            if (a.Ships is { } ids && ids.All(id => sim.FindShip(id) is not { Destroyed: false, Disabled: false }))
+            if (a.Ships is { } ids && ids.All(id => BigBattle.Out(sim, sim.FindShip(id))) && BigBattle.WavesDone(sim))
             {
                 float pay = MathF.Round(2000 * a.Era * (a.Wave2 ? 1.5f : 1f) * sim.Difficulty.Income);
                 Round19.Gift(sim, a.Era); // cumhuriyet armağanı (görev 442)
@@ -172,6 +170,7 @@ public static class Round17
     public static void Step(Simulation sim, float dt)
     {
         StepArmada(sim, dt);
+        BigBattle.Step(sim, dt);
         sim.Mech.Tick17 += dt;
         if (sim.Mech.Tick17 < 1f) return;
         sim.Mech.Tick17 = 0;

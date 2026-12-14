@@ -28,7 +28,7 @@ public static class Officers
 
     public static float Bonus(Officer? o) => o is null ? 0f : BonusPerLevel * Math.Clamp(o.Level, 1, 3);
     public static float HireCost(Officer o) => HirePerLevel * o.Level;
-    public static float Wages(Simulation sim) => sim.Officers.Sum(o => WagePerLevel * o.Level);
+    public static float Wages(Simulation sim) => sim.Officers.Sum(o => WagePerLevel * o.Level) + sim.Mech.Deputies.Sum(o => WagePerLevel * o.Level);
     public static Officer? Get(Simulation sim, OfficerRole role) => sim.Officers.FirstOrDefault(o => o.Role == role);
     public static string RoleKey(OfficerRole r) => "OFFICER_" + r.ToString().ToUpperInvariant();
 
@@ -60,8 +60,12 @@ public static class Officers
         if (sim.WagesOwed > 0) return TradeResult.WagesOwed;
         if (sim.Credits < HireCost(o)) return TradeResult.NotEnoughCredits;
         sim.Credits -= HireCost(o);
-        sim.Officers.RemoveAll(x => x.Role == o.Role); // aynı roldeki eski subay istasyonda kalır
-        sim.Officers.Add(o);
+        if (o.Role == OfficerRole.Commander) Command.HireCommander(sim, o); // komuta zinciri (14.12)
+        else
+        {
+            sim.Officers.RemoveAll(x => x.Role == o.Role); // aynı roldeki eski subay istasyonda kalır
+            sim.Officers.Add(o);
+        }
         sim.OfficersTaken.Add(Key(st, o));
         Career.Add(sim, "officers_hired");
         Apply(sim);
@@ -79,6 +83,7 @@ public static class Officers
     /// <summary>Etkileri oyuncu gemisine yazar (her adım; gemi değişse de doğru kalır).</summary>
     public static void Apply(Simulation sim)
     {
+        Command.Step(sim); // yedek komutan (Q466)
         if (sim.PlayerShip is not { } p) return;
         p.ThrustBonus = 1f + Bonus(Get(sim, OfficerRole.Pilot));
         p.DamageBonus = 1f + Bonus(Get(sim, OfficerRole.Gunner));
@@ -86,6 +91,7 @@ public static class Officers
         float cmd = (1f + Bonus(Get(sim, OfficerRole.Commander))) * Research.FleetDamage(sim);
         foreach (var s in sim.Ships)
             if (s.Ai == AI.AiKind.Wingman) { s.DamageBonus = cmd; s.ShieldBonus = cmd; }
+        Command.Apply(sim);
     }
 
     /// <summary>Onarım ücreti çarpanı (mühendis: seviye başına %6 indirim).</summary>

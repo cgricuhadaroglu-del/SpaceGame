@@ -524,6 +524,21 @@ public partial class TradePanel : CanvasLayer
             if (o is not null) { var b = Small(Tr("OFFICER_DISMISS"), () => Do((s, st) => Officers.Dismiss(_sim, s, role)), true); b.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; row.AddChild(b); }
             _services.AddChild(row);
         }
+        // komuta zinciri (14.12): grup komutanları
+        for (int i = 0; i < _sim.Mech.Deputies.Count; i++)
+        {
+            var d = _sim.Mech.Deputies[i]; int di = i;
+            var row = new HBoxContainer();
+            row.AddChild(new PortraitView { Officer = d, CustomMinimumSize = new Vector2(48, 48) });
+            row.AddChild(new Label
+            {
+                Text = string.Format(Tr("OFFICER_DEPUTY"), i + 1, d.Name, d.Level, Command.DeputyPoints(d.Level), Officers.Bonus(d) * Command.DeputyShare * 100),
+                CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center,
+            });
+            var b = Small(Tr("OFFICER_DISMISS"), () => Do((s, st) => Command.Dismiss(_sim, s, di)), true); b.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; row.AddChild(b);
+            _services.AddChild(row);
+        }
+        _services.AddChild(new Label { Text = string.Format(Tr("OFFICER_CHAIN_HELP"), Command.MaxDeputies), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
         _services.AddChild(new Label { Text = Tr("OFFICER_CANDIDATES"), Modulate = new Color(1, 1, 1, 0.8f) });
         var cands = Officers.Candidates(_sim, _station!);
         if (cands.Count == 0) _services.AddChild(new Label { Text = Tr("OFFICER_NONE"), Modulate = new Color(1, 1, 1, 0.65f) });
