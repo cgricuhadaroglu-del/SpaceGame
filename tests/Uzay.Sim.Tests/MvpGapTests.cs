@@ -152,19 +152,4 @@ public class MvpGapTests
         }
         Assert.InRange(fired, 1, 11);
     }
-
-    [Fact]
-    public void PriceTrend_RecordsDailyNearbyPrices_Capped()
-    {
-        var sim = World();
-        var st = sim.Stations[0];
-        var g = st.Market[0].Good;
-        for (int d = 0; d < PriceTrend.Days + 5; d++) PriceTrend.OnNewDay(sim);
-        var l = PriceTrend.Of(sim, st.Id, g);
-        Assert.Equal(PriceTrend.Days, l.Count);
-        st.Market[0].Stock = 1; // kıtlık: fiyat yükselir
-        PriceTrend.OnNewDay(sim);
-        Assert.True(PriceTrend.Change(PriceTrend.Of(sim, st.Id, g)) > 0.05f);
-        Assert.True(sim.Mech.Trend.Count <= PriceTrend.MaxKeys);
-    }
 }

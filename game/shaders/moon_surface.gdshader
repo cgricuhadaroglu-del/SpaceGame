@@ -14,6 +14,7 @@ uniform float emit_amt = 0.0;
 uniform vec3 haze_col : source_color = vec3(0.9, 0.7, 0.45);
 uniform float haze = 0.0;
 uniform float ambient = 0.035;
+uniform float sphere_term = 1.0;           // 0: düzensiz biçim (asteroit), gölge sınırı kabartmalı normalden
 
 void fragment() {
 	vec4 alb = texture(TEXTURE, UV);
@@ -26,7 +27,7 @@ void fragment() {
 	// gece/gündüz çizgisi kabartmadan değil küre normalinden: krater kenarları gece yüzünde parlamaz
 	vec2 q = (UV * 2.0 - 1.0) / 0.97;
 	vec3 ns = normalize(vec3(q, sqrt(max(0.0, 1.0 - dot(q, q)))));
-	float term = smoothstep(-0.03, 0.12, dot(ns, L));
+	float term = mix(smoothstep(-0.08, 0.15, dot(n, L)), smoothstep(-0.03, 0.12, dot(ns, L)), sphere_term);
 	float b = mix(min(ls, 1.3), mu0, lambert_mix) * term;
 	float lit = 1.0 - eclipse;
 	vec3 col = alb.rgb * (ambient + b * light_col * lit);

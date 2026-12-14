@@ -177,8 +177,6 @@ public static class Round17
         sim.Mech.Tick17 += dt;
         if (sim.Mech.Tick17 < 1f) return;
         sim.Mech.Tick17 = 0;
-        Training.Step(sim);
-        AutoRules.Step(sim);
         EliteCalls(sim);
         Mapping(sim);
         MaybeArmada(sim);

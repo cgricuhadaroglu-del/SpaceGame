@@ -319,7 +319,7 @@ public partial class CombatFx : Node2D
                 float pl = 0.7f + 0.3f * Mathf.Sin(time * 14f + p.GetHashCode());
                 Glow.Disc(this, pos, 26f * pl, new Color(1f, 0.35f, 0.25f, 0.55f));
                 Glow.Streak(this, pos - dir * 14f, dir, 60f * pl, 16f, new Color(1f, 0.6f, 0.3f, 0.7f), Glow.Hot);
-                DrawLine(pos - dir * 14f, pos + dir * 5f, Paper.Ink, 9f);
+                DrawLine(pos - dir * 14f, pos + dir * 5f, Paper.InkDark, 9f);
                 DrawLine(pos - dir * 13f, pos + dir * 4f, new Color(0.55f, 0.55f, 0.6f), 6f);
                 DrawCircle(pos + dir * 5f, 4f * pl, new Color(1f, 0.4f, 0.3f));
                 DrawCircle(pos + dir * 5f, 2f, new Color(1f, 1f, 0.9f));
@@ -382,7 +382,7 @@ public partial class CombatFx : Node2D
                 DrawColoredPolygon(new[] { back + side * 2f, back - side * 2f, back - dir * 9f * fl }, new Color(1f, 0.95f, 0.7f, 0.95f));
                 Glow.Disc(this, back - dir * 4f, 16f * tk, new Color(1f, 0.55f, 0.2f, 0.6f));
                 Glow.Streak(this, back, dir, 34f * fl * tk, 10f * tk, new Color(1f, 0.8f, 0.45f, 0.8f), Glow.Hot);
-                DrawLine(pos - dir * 9f, pos + dir * 3f, Paper.Ink, 6f);
+                DrawLine(pos - dir * 9f, pos + dir * 3f, Paper.InkDark, 6f);
                 DrawLine(pos - dir * 8f, pos + dir * 2f, new Color(0.85f, 0.85f, 0.8f), 3.6f);
                 DrawCircle(pos + dir * 3f, 2f, new Color(0.85f, 0.35f, 0.23f));
             }
@@ -621,12 +621,26 @@ public partial class CombatFx : Node2D
             var from = Units.ToPixels(pos + Uzay.Sim.Flight.FlightModel.Rotate(ship.Design.PartCenterLocal(li), ang));
             var rockPx = Units.ToPixels(rock.Position);
             var dir = (rockPx - from).Normalized();
-            var to = rockPx - dir * rock.Radius * U * 0.5f;
+            // 14.12: ışın taşın yüzeyinde (kazıldıkça küçülen yarıçapa göre) biter; kızgın nokta, kopan kaya kırıntıları, toz
+            float kr = 0.45f + 0.55f * Mathf.Sqrt(rock.Amount / Mathf.Max(rock.StartAmount, 0.01f));
+            var to = rockPx - dir * rock.Radius * U * kr * 0.7f;
             float flick = 0.75f + 0.25f * Mathf.Sin(time * 40f);
 
-            DrawLine(from, to, new Color(0.3f, 1f, 0.75f, 0.35f * flick), 7f);
+            Glow.Streak(this, to, dir, from.DistanceTo(to), 16f, new Color(0.3f, 1f, 0.75f, 0.28f * flick));
             DrawLine(from, to, new Color(0.75f, 1f, 0.9f, 0.9f), 2f);
-            DrawCircle(to, 7f * flick, new Color(0.5f, 1f, 0.8f, 0.6f));
+            Glow.Disc(this, to, 16f * flick, new Color(1f, 0.55f, 0.2f, 0.55f), Glow.Hot);       // eriyen kaya
+            Glow.Disc(this, to, 7f * flick, new Color(1f, 0.95f, 0.8f, 0.9f), Glow.Hot);
+            var rockCol = new Color(0.42f, 0.38f, 0.34f);
+            for (int k = 0; k < 9; k++)
+            {
+                float ph = Mathf.PosMod(time * (1.1f + 0.13f * k) + k * 0.37f, 1f);
+                float spread = Mathf.Sin(k * 2.7f) * 1.1f;
+                var out1 = (-dir).Rotated(spread);
+                var cp = to + out1 * (6f + ph * (26f + 6f * (k % 3)));
+                if (k % 3 == 0) Glow.Disc(this, cp, 3.5f * (1f - ph), new Color(1f, 0.7f, 0.3f, 0.9f * (1f - ph)), Glow.Hot);   // kıvılcım
+                else DrawRect(new Rect2(cp - Vector2.One * 1.6f * (1f - ph * 0.5f), Vector2.One * 3.2f * (1f - ph * 0.5f)), new Color(rockCol, 1f - ph));   // kırıntı
+            }
+            Glow.Disc(this, to - dir * 10f, 22f, new Color(0.6f, 0.55f, 0.5f, 0.12f + 0.05f * Mathf.Sin(time * 3f)));   // toz bulutu
 
             // taştan gemiye akan maden zerreleri
             var ore = Color.FromString(_sim.Good(rock.Good).Color, Colors.White);

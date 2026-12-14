@@ -93,6 +93,7 @@ public partial class WorldDecor : Node2D
         foreach (var gate in _sim.CurrentSystem.Gates) DrawGate(gate);
 
         var outline = new Color(0.08f, 0.07f, 0.08f);
+        AsteroidsBegin();
         foreach (var a in _sim.Asteroids)
         {
             if (a.Amount <= 0) continue;
@@ -106,6 +107,8 @@ public partial class WorldDecor : Node2D
             poly[^1] = poly[0];
 
             var ore = GoodColor(a.Good);
+            // 14.12 gerçekçi asteroit (WorldDecor.Asteroids.cs): doku hazırsa eski çokgen çizimin yerine
+            if (DrawRealAsteroid(a, r, center, ore)) continue;
             var baseCol = new Color(0.33f, 0.3f, 0.28f).Lerp(ore, 0.14f);
             // sanat turu v0.44: yıldızdan gelen ışık (aydınlık yüz, gölgeli yüz), kraterler, parlayan cevher kristalleri
             var light = (Units.ToPixels(_sim.CurrentSystem.StarPosition) - center).Normalized();
@@ -134,6 +137,7 @@ public partial class WorldDecor : Node2D
             DrawPolyline(poly, outline, 2.5f, true);
         }
 
+        AsteroidsEnd();
         foreach (var st in _sim.Stations) DrawStation(st);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
         foreach (var b in _sim.Beacons.Where(b => b.System == _sim.CurrentSystem.Id)) DrawBeacon(b);

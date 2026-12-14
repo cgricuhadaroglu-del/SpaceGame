@@ -287,15 +287,6 @@ public sealed class MechState
     public List<string> PendingReports { get; set; } = new();
     /// <summary>Savaş içi olay bildirimi ("allies|n" / "enemies|n").</summary>
     [JsonIgnore] public string? LastBattleEvent { get; set; }
-    /// <summary>Subay eğitimi: son eğitim günü (ada göre) ve görülen filo leşi (Training.cs).</summary>
-    public Dictionary<string, int> TrainedDay { get; set; } = new();
-    public int FleetKillsSeen { get; set; }
-    /// <summary>Eşik kuralları (AutoRules.cs) ve son otomatik işlem bildirimi.</summary>
-    public AutoRuleSet Rules { get; set; } = new();
-    [JsonIgnore] public string? LastAutoRule { get; set; }
-    /// <summary>Günlük satış fiyatı geçmişi (PriceTrend.cs) ve anahtar sırası (eskiler atılır).</summary>
-    public Dictionary<string, List<float>> Trend { get; set; } = new();
-    public List<string> TrendOrder { get; set; } = new();
     [JsonIgnore] public bool Skimming { get; set; }
     public int ArmadasWon { get; set; }
     [JsonIgnore] public float Tick17 { get; set; }
