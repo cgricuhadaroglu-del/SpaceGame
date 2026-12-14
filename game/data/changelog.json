@@ -3,6 +3,21 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.48", "date": "2026-12-14",
+      "tr": [
+        "Parça çizimleri yenilendi: iki kat çözünürlük, kalın kontur, sol üstten ışık ve alt gölgeyle hacim. Yakınlaşınca bulanmaz.",
+        "Atölye baştan boyandı: koyu tersane zemini, cam paneller, nötr düğmeler. Her parça kategorisinin tek rengi var (karo şeridi ve kategori çipi); iyi, uyarı ve hata renkleri tutarlı.",
+        "Tayfa artık yaşam odalarına kapasiteye göre dağılır (2×2 oda 6, 3×3 oda 13, köprü 2 kişi) ve oda içinde ayrı noktalarda durur. Yıkılan odanın tayfası kalan odalara geçer.",
+        "Kütle yumuşadı: parçalar yüzde 20, zırh ve kapı yüzde 30 hafifledi; gövdelerin kütle sınırı yüzde 20 arttı. Gemi birkaç parçayla ağırlaşmaz."
+      ],
+      "en": [
+        "Part art redrawn: double resolution, bold outlines, top-left lighting and a soft drop shadow for volume. Stays sharp when zoomed in.",
+        "The workshop is repainted: dark shipyard floor, glass panels, neutral buttons. Each part category has one colour (tile stripe and category chip); good, warning and error colours are consistent.",
+        "Crew now spread across crew quarters by capacity (2x2 room 6, 3x3 room 13, bridge 2) and stand at separate spots inside a room. If a room is destroyed its crew moves to the remaining rooms.",
+        "Mass is gentler: parts are 20% lighter, armour and doors 30%; hull mass limits are 20% higher. A ship no longer gets heavy after a few parts."
+      ]
+    },
+    {
       "version": "0.47", "date": "2026-12-14",
       "tr": [
         "Gemiler kare kare kurulur ve her kare senin. Hazır gövde yalnız başlangıç biçimi: sınırlar artık şablona bağlı değil (4 ile 520 kare arası, tek parça).",

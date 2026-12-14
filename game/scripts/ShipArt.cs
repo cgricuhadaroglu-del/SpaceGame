@@ -47,6 +47,9 @@ public static class ShipArt
         string basePath = $"res://assets/sprites/{kind}/{id}";
         if (Settings.NewArt && ResourceLoader.Exists($"res://assets/sprites_bl/{kind}/{id}@2x.png"))
             basePath = $"res://assets/sprites_bl/{kind}/{id}";
+        // Parçalar (v0.48): yüksek çözünürlüklü çizim seti (64 px/hücre, tools/artgen/polish.py ile hacimli); her zaman önce o.
+        if (kind.EndsWith("parts") && ResourceLoader.Exists($"res://assets/sprites_hd/{kind}/{id}@2x.png"))
+            basePath = $"res://assets/sprites_hd/{kind}/{id}";
         var diffuse = Load($"{basePath}@2x.png");
         if (diffuse is null)
         {

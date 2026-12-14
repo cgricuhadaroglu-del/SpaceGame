@@ -96,8 +96,8 @@ public class ShipBuilderTests
     public void Stats_SumHullAndParts()
     {
         var d = ShipBuilder.Build(TestData.LoadBlueprint("light_scout"), Cat).Design!;
-        // gövde 8 + 2×1.5 motor + 3 reaktör + 2 köprü + 1.5 lazer + 2 maden lazeri + 1.5 zırh (4. tur dengesi)
-        Assert.Equal(21f, d.Stats.Mass, 3);
+        // gövde 8 + parçalar (v0.48: parça kütleleri ×0,8, zırh ×0,7)
+        Assert.Equal(18.25f, d.Stats.Mass, 3);
         Assert.Equal(300f, d.Stats.MainThrust, 3);
         Assert.True(d.Stats.Inertia > 0);
     }

@@ -137,7 +137,7 @@ public partial class EditorScreen
 
         // sabit alt: durum + ana düğmeler
         rcol.AddChild(new HSeparator());
-        _status = new Label { Modulate = new Color(0.7f, 1f, 0.7f), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _status = new Label { Modulate = UiTheme.Good.Lightened(0.25f), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         rcol.AddChild(_status);
         var buttons = new HBoxContainer();
         buttons.AddChild(Button(Tr("EDITOR_NEW"), () => NewDesign(_hull), Tr("EDITOR_NEW_TIP")));
@@ -179,7 +179,7 @@ public partial class EditorScreen
     private void BuildToolbar(CanvasLayer ui, float rw)
     {
         var bar = new PanelContainer { AnchorLeft = 0, AnchorRight = 1, OffsetLeft = 348, OffsetRight = -rw - 32, OffsetTop = 16, OffsetBottom = 16 };
-        Paper.ApplyWorkshop(bar);
+        EditorSkin.Apply(bar, 10);
         ui.AddChild(bar);
         var row = new HFlowContainer();
         row.AddThemeConstantOverride("h_separation", 6);
@@ -259,6 +259,7 @@ public partial class EditorScreen
         // kare kare gemi: gövde karesi paletin ilk aracı
         _hullTile = new Button { ToggleMode = true, FocusMode = Control.FocusModeEnum.None, TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), CustomMinimumSize = new Vector2(0, 44), ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
         _hullTile.Pressed += () => _drawBtn.ButtonPressed = _hullTile.ButtonPressed;
+        EditorSkin.StyleChip(_hullTile, UiTheme.Accent);
         lbox.AddChild(_hullTile);
 
         var cats = new HFlowContainer();
@@ -272,6 +273,7 @@ public partial class EditorScreen
             var b = new Button { Text = names[i], ToggleMode = true, ButtonPressed = i == 0, FocusMode = Control.FocusModeEnum.None,
                 TooltipText = i <= 9 ? string.Format(Tr("EDITOR_CAT_KEY"), i) : "" };
             b.AddThemeFontSizeOverride("font_size", 13);
+            EditorSkin.StyleChip(b, i == 0 ? null : EditorSkin.Cat((PartCategory)(i - 1)));
             b.Pressed += () => SelectCategory(ci);
             cats.AddChild(b);
             _catButtons.Add(b);
@@ -342,11 +344,12 @@ public partial class EditorScreen
             {
                 Icon = icon, ExpandIcon = true, IconAlignment = HorizontalAlignment.Center, VerticalIconAlignment = VerticalAlignment.Top,
                 ToggleMode = true, ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-                CustomMinimumSize = new Vector2(136, 96), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+                CustomMinimumSize = new Vector2(136, 104), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
                 FocusMode = Control.FocusModeEnum.None, TooltipText = PartTooltip(p),
             };
-            b.AddThemeFontSizeOverride("font_size", 12);
-            b.AddThemeConstantOverride("icon_max_width", 72);
+            b.AddThemeFontSizeOverride("font_size", 13);
+            b.AddThemeConstantOverride("icon_max_width", 80);
+            EditorSkin.StyleTile(b, EditorSkin.Cat(p.Category));
             b.Pressed += () => PickPart(def);
             _tileGrid.AddChild(b);
             _tiles.Add((p, b));
@@ -371,7 +374,7 @@ public partial class EditorScreen
             b.Text = TileText(p);
             bool can = Available(p.Id) > 0;
             b.Modulate = can ? Colors.White : new Color(1, 1, 1, 0.45f);
-            if (_career && Owned(p.Id) > 0) b.AddThemeColorOverride("font_color", new Color(0.55f, 1f, 0.6f));
+            if (_career && Owned(p.Id) > 0) b.AddThemeColorOverride("font_color", UiTheme.Good);
             else b.RemoveThemeColorOverride("font_color");
         }
         if (_clipBtn is not null) _clipBtn.Disabled = _clip.Count == 0;
@@ -394,16 +397,20 @@ public partial class EditorScreen
     {
         if (Mathf.Abs(v) < 0.05f) return "";
         bool good = lowerBetter ? v < 0 : v > 0;
-        return $"[color={(good ? "#2f8a3a" : "#b03030")}]{(v > 0 ? "+" : "")}{v.ToString(fmt)}[/color]";
+        return $"[color={(good ? EditorSkin.Good : EditorSkin.Bad)}]{(v > 0 ? "+" : "")}{v.ToString(fmt)}[/color]";
     }
 
     private static void SetBar(ProgressBar bar, Label text, string label, float value, float max, string unit, int level)
     {
         bar.MaxValue = Mathf.Max(max, 0.01f);
         bar.Value = Mathf.Min(value, max);
-        bar.Modulate = level == 2 ? new Color(1, 0.4f, 0.4f) : level == 1 ? new Color(1f, 0.75f, 0.35f) : Colors.White;
-        text.Text = $"{label}: {value:0.#} / {max:0.#}{unit}";
-        text.Modulate = level == 2 ? new Color(1, 0.5f, 0.45f) : Colors.White;
+        float fill = value / Mathf.Max(max, 0.01f);
+        var col = level == 2 ? UiTheme.Bad : level == 1 || fill > 0.9f ? UiTheme.Warn : UiTheme.Good;
+        var sbFill = UiTheme.Box(col, 4, null, 0, 0, 0);
+        bar.AddThemeStyleboxOverride("fill", sbFill);
+        bar.AddThemeStyleboxOverride("background", UiTheme.Box(UiTheme.Field, 4, UiTheme.Line, 1, 0, 0));
+        text.Text = $"{label}   {value:0.#} / {max:0.#}{unit}";
+        text.AddThemeColorOverride("font_color", level == 2 ? UiTheme.Bad : UiTheme.Text);
     }
 
     private void UpdatePanel()
@@ -423,7 +430,7 @@ public partial class EditorScreen
         var o = _origStats;
         var op = o is null ? null : (FlightPerformance?)FlightPerformance.From(o, _data.Flight);
         var sb = new System.Text.StringBuilder("[table=3]");
-        void Row(string label, string val, string delta) => sb.Append($"[cell]{label}  [/cell][cell][b]{val}[/b]  [/cell][cell]{delta}[/cell]");
+        void Row(string label, string val, string delta) => sb.Append($"[cell][color={EditorSkin.Dim}]{label}[/color]    [/cell][cell][b]{val}[/b]  [/cell][cell]{delta}[/cell]");
         Row(Tr("STAT_TOP_SPEED"), $"{perf.TopSpeed:0.0}", op is { } a ? Delta(perf.TopSpeed - a.TopSpeed, "0.0") : "");
         Row(Tr("STAT_ACCEL"), $"{perf.ForwardAccel:0.0} (±{perf.ManeuverAccel:0.0})", op is { } b ? Delta(perf.ForwardAccel - b.ForwardAccel, "0.0") : "");
         Row(Tr("STAT_HALF_TURN"), $"{perf.HalfTurnSeconds:0.0} s", op is { } c ? Delta(perf.HalfTurnSeconds - c.HalfTurnSeconds, "0.0", true) : "");
@@ -435,7 +442,7 @@ public partial class EditorScreen
         Row(Tr("EDITOR_RESPONSE"), $"%{room.AvgResponse * 100f:0}", "");
         Row(Tr("EDITOR_VALUE"), $"{price:0} ¢", "");
         sb.Append("[/table]");
-        if (s.PowerBalance < 0) sb.Append("\n[color=#b03030]" + string.Format(Tr("EDITOR_POWER_SHORT"), -s.PowerBalance, 100f * s.PowerOutput / Mathf.Max(0.01f, s.PowerDraw)) + "[/color]");
+        if (s.PowerBalance < 0) sb.Append($"\n[color={EditorSkin.Bad}]" + string.Format(Tr("EDITOR_POWER_SHORT"), -s.PowerBalance, 100f * s.PowerOutput / Mathf.Max(0.01f, s.PowerDraw)) + "[/color]");
         // sabit/taret özeti (görev 403) ve atış açısı kapsaması (görev 457)
         if (d.Parts.Any(p => p.Def.IsGun))
         {
@@ -453,8 +460,8 @@ public partial class EditorScreen
             }
             sb.Append("\n" + string.Format(Tr("EDITOR_ARC_COVERAGE"), covered * 100 / 36, turrets.Count > 0 ? Tr("EDITOR_ARC_TURRET") : Tr("EDITOR_ARC_FIXED")));
         }
-        sb.Append("\n" + string.Format(Tr("EDITOR_CREW_LINE"), lg.Runners, lg.Factor * 100f, room.AvgResponse * 100f, room.Doors.Count, lg.Corridors, lg.Quarters));
-        sb.Append("\n" + string.Format(Tr("EDITOR_PART_COUNT"), _parts.Count, ResearchPanel.TierBadge(TradePanel.DesignTier(d))));
+        sb.Append($"\n[color={EditorSkin.Dim}]" + string.Format(Tr("EDITOR_CREW_LINE"), lg.Runners, lg.Factor * 100f, room.AvgResponse * 100f, room.Doors.Count, lg.Corridors, lg.Quarters));
+        sb.Append("\n" + string.Format(Tr("EDITOR_PART_COUNT"), _parts.Count, ResearchPanel.TierBadge(TradePanel.DesignTier(d))) + "[/color]");
         _statsLabel.Text = sb.ToString();
 
         // bu değişikliğin bedeli (tersane)
@@ -466,27 +473,27 @@ public partial class EditorScreen
             cantPay = total > sim.Credits;
             var cb = new System.Text.StringBuilder();
             cb.Append($"[b]{Tr("HUD_CREDITS")}: {sim.Credits:0} ¢[/b]");
-            if (_yard is null) cb.Append($"\n[color=#b07020]{Tr("EDITOR_NO_YARD")}[/color]");
-            cb.Append($"\n[color={(cantPay ? "#b03030" : total > 0 ? "#b07020" : "#2f8a3a")}][b]{string.Format(Tr("EDITOR_CHANGE_COST"), total)}[/b][/color]");
+            if (_yard is null) cb.Append($"\n[color={EditorSkin.Warn}]{Tr("EDITOR_NO_YARD")}[/color]");
+            cb.Append($"\n[color={(cantPay ? EditorSkin.Bad : total > 0 ? EditorSkin.Warn : EditorSkin.Good)}][b]{string.Format(Tr("EDITOR_CHANGE_COST"), total)}[/b][/color]");
             if (hullCost != 0) cb.Append($"\n   {Tr("EDITOR_HULL_COST")}: {hullCost:0} ¢");
             foreach (var (id, n) in q.Buy.OrderByDescending(kv => kv.Value * PriceOf(Def(kv.Key)!)).Take(6))
                 cb.Append($"\n   {PartNames.Name(id)} ×{n}: {n * PriceOf(Def(id)!):0} ¢");
             if (q.Buy.Count > 6) cb.Append($"\n   {string.Format(Tr("EDITOR_MORE_ITEMS"), q.Buy.Count - 6)}");
             int back = _stock.Sum(kv => Mathf.Max(0, kv.Value - Used(kv.Key)));
-            if (back > 0) cb.Append($"\n[color=#6a5640]{string.Format(Tr("EDITOR_TO_STORAGE"), back)}[/color]");
+            if (back > 0) cb.Append($"\n[color={EditorSkin.Dim}]{string.Format(Tr("EDITOR_TO_STORAGE"), back)}[/color]");
             _careerLabel.Text = cb.ToString();
         }
-        else _careerLabel.Text = $"[color=#6a5640]{Tr("HUD_SANDBOX")}[/color]";
+        else _careerLabel.Text = $"[color={EditorSkin.Dim}]{Tr("HUD_SANDBOX")}[/color]";
 
         if (_build.IsValid)
-            _issues.Text = $"[color=#2f7a2f]● {Tr("BUILD_VALID")}[/color]";
+            _issues.Text = $"[color={EditorSkin.Good}]● {Tr("BUILD_VALID")}[/color]";
         else
         {
             // her sorun + nasıl düzeltilir (görev 158); aynı tür sorunun ipucu bir kez
             var seen = new HashSet<BuildIssueCode>();
             _issues.Text = string.Join("\n", _build.Issues.Select(i =>
-                $"[color=#b03030]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + PartNames.Name(_parts[i.PartIndex].Part) : "")}[/color]" +
-                (seen.Add(i.Code) ? $"\n   [color=#6a5640][i]→ {Tr(DesignTools.FixKey(i))}[/i][/color]" : "")));
+                $"[color={EditorSkin.Bad}]● {Tr(i.TextKey)}{(i.PartIndex >= 0 && i.PartIndex < _parts.Count ? " — " + PartNames.Name(_parts[i.PartIndex].Part) : "")}[/color]" +
+                (seen.Add(i.Code) ? $"\n   [color={EditorSkin.Dim}][i]→ {Tr(DesignTools.FixKey(i))}[/i][/color]" : "")));
         }
         var shortages = _career ? CurrentQuote().Missing : new Dictionary<string, int>();
         if (_flyBtn is not null)
@@ -496,9 +503,9 @@ public partial class EditorScreen
             _flyBtn.Modulate = blocked ? new Color(1, 1, 1, 0.6f) : Colors.White;
         }
         _issues.Text += AnalysisText(d);
-        if (ShapeInfo() is { Length: > 0 } si) _issues.Text += $"\n[color=#2f5f8f]◈ {si.Replace("\n", "\n   ")}[/color]";
+        if (ShapeInfo() is { Length: > 0 } si) _issues.Text += $"\n[color={EditorSkin.Info}]◈ {si.Replace("\n", "\n   ")}[/color]";
         foreach (var (id, n) in shortages)
-            _issues.Text += $"\n[color=#b03030]● {Tr("EDITOR_MISSING")}: {PartNames.Name(id)} ×{n}[/color]";
+            _issues.Text += $"\n[color={EditorSkin.Bad}]● {Tr("EDITOR_MISSING")}: {PartNames.Name(id)} ×{n}[/color]";
 
         RefreshPartCounts();
     }

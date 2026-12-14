@@ -51,7 +51,7 @@ public partial class EditorScreen : Node2D
     private CheckBox _onlyUsable = null!; // yalnız kullanılabilir (görev 316)
     private CheckButton _arcsBtn = null!; // atış açıları (görev 222)
     private CheckButton _crewBtn = null!; // tayfa yolları + kapılar + müdahale (iç düzen, Cosmoteer)
-    private bool _crewLayer = true;
+    private bool _crewLayer;
     private StanceDef _stance = StanceDef.Default; // savaş duruşu tasarımla kaydedilir (GAP 2)
     private OptionButton _stanceDist = null!, _stanceFace = null!;
     private CheckBox _stanceOrbit = null!;
@@ -384,8 +384,8 @@ public partial class EditorScreen : Node2D
         var vp = GetViewport().GetVisibleRect().Size;
         float freeW = vp.X - 316 - Mathf.Clamp(vp.X * 0.25f, 300f, 360f) - 48, freeH = vp.Y - 120;
         float u = Units.PixelsPerUnit;
-        for (int i = 1; i < Zooms.Length; i++)
-            if (_hull.Width * u * Zooms[i] <= freeW * 0.8f && _hull.Height * u * Zooms[i] <= freeH * 0.85f) { _zoomIndex = i; return; }
+        for (int i = 0; i < Zooms.Length; i++)
+            if (_hull.Width * u * Zooms[i] <= freeW * (i == 0 ? 0.6f : 0.8f) && _hull.Height * u * Zooms[i] <= freeH * (i == 0 ? 0.6f : 0.85f)) { _zoomIndex = i; return; }
         _zoomIndex = Zooms.Length - 1;
     }
 
@@ -588,15 +588,15 @@ public partial class EditorScreen : Node2D
         sb.Append($"\n[b]{Tr("ANALYSIS_HEAD")}[/b]");
         foreach (var f in Uzay.Sim.World.DesignAnalysis.Analyze(d))
         {
-            string col = f.Severity == 2 ? "#b03030" : f.Severity == 1 ? "#b07020" : "#2f6a7a";
+            string col = f.Severity == 2 ? EditorSkin.Bad : f.Severity == 1 ? EditorSkin.Warn : EditorSkin.Info;
             sb.Append($"\n[color={col}]● {string.Format(Tr(f.Key), f.Value)}[/color]");
         }
         float tto = Uzay.Sim.World.Heat.TimeToOverheat(d), tov = Uzay.Sim.World.Heat.TimeToOverheat(d, true);
-        sb.Append($"\n[color=#6a5640]{string.Format(Tr("ANALYSIS_HEAT_LINE"), Uzay.Sim.World.Heat.Generation(d), Uzay.Sim.World.Heat.Cool(d),
+        sb.Append($"\n[color={EditorSkin.Dim}]{string.Format(Tr("ANALYSIS_HEAT_LINE"), Uzay.Sim.World.Heat.Generation(d), Uzay.Sim.World.Heat.Cool(d),
             float.IsInfinity(tto) ? Tr("ANALYSIS_NEVER") : $"{tto:0}", float.IsInfinity(tov) ? Tr("ANALYSIS_NEVER") : $"{tov:0}")}[/color]");
         var lay = Uzay.Sim.World.Layout.For(d);
         if (lay.ReactorLinked + lay.RadiatorLinked > 0)
-            sb.Append($"\n[color=#2f7a2f]● {string.Format(Tr("ANALYSIS_LAYOUT"), lay.ReactorLinked, lay.RadiatorLinked)}[/color]");
+            sb.Append($"\n[color={EditorSkin.Good}]● {string.Format(Tr("ANALYSIS_LAYOUT"), lay.ReactorLinked, lay.RadiatorLinked)}[/color]");
         return sb.ToString();
     }
 
@@ -731,7 +731,7 @@ public partial class EditorScreen : Node2D
         p.OffsetTop = pos.Y;
         p.OffsetRight = pos.X + size.X;
         p.OffsetBottom = anchorBottom ? -16 : pos.Y + size.Y;
-        Paper.ApplyWorkshop(p); // sanat turu v0.44: atölye panelleri oyunun ortak kâğıt temasında (ceviz düğmeler, rozetler)
+        EditorSkin.Apply(p); // v0.48: koyu tersane görünümü
         ui.AddChild(p);
         return p;
     }

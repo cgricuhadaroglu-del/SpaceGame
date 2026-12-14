@@ -35,6 +35,7 @@ public static class Program
                 "export" => Export(root, only),
                 "check" => Check(root),
                 "render" when args.Length > 2 => RenderDir(args[1], args[2]),
+                "hd" => ExportHd(root),
                 _ => Usage(),
             };
         }
@@ -47,7 +48,7 @@ public static class Program
 
     private static int Usage()
     {
-        Console.WriteLine("Kullanım: export [kimlik] | check | render <svg-klasörü> <çıktı-klasörü>");
+        Console.WriteLine("Kullanım: export [kimlik] | check | render <svg-klasörü> <çıktı-klasörü> | hd");
         return 1;
     }
 
@@ -106,6 +107,36 @@ public static class Program
         Console.WriteLine($"Bitti: {count} çizim dışa aktarıldı, {problems} sorun.");
         return problems == 0 ? 0 : 1;
     }
+
+    /// <summary>
+    /// Parçaların yüksek çözünürlüklü seti (v0.48): 1 hücre = 64 piksel, yalnız "@2x" adlı dosyalar,
+    /// game/assets/sprites_hd/{parts,variants/&lt;stil&gt;/parts}. Ardından tools/artgen/polish.py hacim ve gölge ekler.
+    /// </summary>
+    private static int ExportHd(string root)
+    {
+        Scale = 2; NormalMap.BevelRadius *= 2; NoHalf = true;
+        int n = 0;
+        var jobs = new List<(string src, string dst)> { (Path.Combine(root, "art", "source", "parts"), Path.Combine(root, "game", "assets", "sprites_hd", "parts")) };
+        var varRoot = Path.Combine(root, "art", "source", "variants");
+        if (Directory.Exists(varRoot))
+            foreach (var styleDir in Directory.GetDirectories(varRoot))
+                jobs.Add((Path.Combine(styleDir, "parts"), Path.Combine(root, "game", "assets", "sprites_hd", "variants", Path.GetFileName(styleDir), "parts")));
+        foreach (var (src, dst) in jobs)
+        {
+            if (!Directory.Exists(src)) continue;
+            Directory.CreateDirectory(dst);
+            foreach (var svgPath in Directory.GetFiles(src, "*.svg").OrderBy(p => p, StringComparer.Ordinal))
+            {
+                ExportOne(svgPath, dst, Path.GetFileNameWithoutExtension(svgPath));
+                n++;
+            }
+        }
+        Console.WriteLine($"Bitti: {n} parça çizimi (64 px/hücre).");
+        return 0;
+    }
+
+    private static int Scale = 1;
+    private static bool NoHalf;
 
     private static bool ValidName(string id) => id.Length > 0 && id.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '_');
 
@@ -198,9 +229,10 @@ public static class Program
         var pic = svg.Picture ?? throw new InvalidOperationException("SVG okunamadı.");
         var (w, h) = SvgSize(doc);
 
-        var bmp = new SKBitmap(new SKImageInfo(w + 2 * Pad2x, h + 2 * Pad2x, SKColorType.Rgba8888, SKAlphaType.Unpremul));
+        var bmp = new SKBitmap(new SKImageInfo((w + 2 * Pad2x) * Scale, (h + 2 * Pad2x) * Scale, SKColorType.Rgba8888, SKAlphaType.Unpremul));
         using var canvas = new SKCanvas(bmp);
         canvas.Clear(SKColors.Transparent);
+        canvas.Scale(Scale);
         canvas.Translate(Pad2x, Pad2x);
         canvas.DrawPicture(pic);
         canvas.Flush();
@@ -227,10 +259,11 @@ public static class Program
     private static void Save(SKBitmap bmp2x, string outDir, string id, string suffix, List<string> written)
     {
         Write(bmp2x, Path.Combine(outDir, $"{id}{suffix}@2x.png"));
+        written.Add(suffix == "" ? "renk" : suffix.TrimStart('_'));
+        if (NoHalf) return;
         using var half = bmp2x.Resize(new SKImageInfo(bmp2x.Width / 2, bmp2x.Height / 2, bmp2x.ColorType, bmp2x.AlphaType),
             new SKSamplingOptions(SKCubicResampler.Mitchell));
         Write(half, Path.Combine(outDir, $"{id}{suffix}@1x.png"));
-        written.Add(suffix == "" ? "renk" : suffix.TrimStart('_'));
     }
 
     private static void Write(SKBitmap bmp, string path)

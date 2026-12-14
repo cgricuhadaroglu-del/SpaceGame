@@ -3,7 +3,7 @@
   "tier": 1,
   "mass": 20,
   "hp": 150,
-  "massLimit": 80,
+  "massLimit": 96,
   "maneuverThrust": 200,
   "torque": 700,
   "layout": [

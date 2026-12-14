@@ -3,7 +3,7 @@
   "npcOnly": true,
   "mass": 40,
   "hp": 380,
-  "massLimit": 80,
+  "massLimit": 96,
   "maneuverThrust": 10,
   "torque": 300,
   "layout": [

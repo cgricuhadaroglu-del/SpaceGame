@@ -78,3 +78,17 @@ Kullanıcı: "Gemiler kare kare yapılsın istiyorum. Her bir kare kullanıcı k
 - Bilinen sınırlar: gövde canı gemi geneli tek havuz (kare kare ayrı can ve savaşta tek karenin kopması YOK; parçalar tek tek kırılır).
   Bir karesi değişen hazır gövde resimli gövde yerine karo çizimiyle görünür. Küçük gövde şablonundan büyük gemi kurmak
   teknoloji kilidini dolanır ama kare başına can ve kütle bütçesi düşüktür (bilerek bırakıldı, denge notu).
+
+## Oynama notu turu (v0.48, 14.12)
+
+Kullanıcı notu: parça çizimleri kötü, tayfa yaşam odasına göre dağılmıyor, atölye arayüzü kötü ve renkler karışıyor, gemi hemen ağırlaşıyor.
+
+- Parça çizimi: Blender parça seti kaldırıldı (bulanık ve soluktu). Parçalar vektör kaynaktan (`art/source/parts`, `variants/*/parts`)
+  64 px/hücre çizilir: `dotnet run --project tools/Uzay.ArtTool -- hd`, ardından `python3 tools/artgen/polish.py` (normal haritasından
+  sol üst ışık, kenar parlaması, alt gölge). Çıktı `game/assets/sprites_hd/`; `ShipArt.Get` parçalarda önce buraya bakar.
+  Dosya adı yine `<id>@2x.png` (çizim dikdörtgeni hücreden hesaplanır, çözünürlükten bağımsız). Eski 32 px parça seti depoda durur
+  ama pakete girmez (`export_presets.cfg` exclude_filter). Gövde, istasyon, gezegen çizimlerine dokunulmadı.
+- Atölye görünümü: `EditorSkin.cs` (panel, nötr düğme teması, kategori renkleri `Cat`, karo/çip kutuları, BBCode renkleri UiTheme
+  jetonlarından). Arka plan `WorkshopTable` koyu tersane zemini. Tayfa yolları katmanı varsayılan kapalı. Küçük gemi daha yakın açılır.
+- Tayfa: `Roster.HomeOf(ship, sıra, sayı)` yatakları kapasite payıyla dağıtır (`Roster.Berths`); test `CrewTests.CrewHomes_...`.
+- Kütle: parça kütlesi ×0,8 (zırh kategorisi ×0,7, 0,05 t adım), gövde `massLimit` ×1,2. Uçuş formülü aynı.

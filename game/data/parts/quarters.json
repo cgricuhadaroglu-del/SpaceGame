@@ -4,7 +4,7 @@
   "tier": 1,
   "width": 2,
   "height": 2,
-  "mass": 2,
+  "mass": 1.6,
   "hp": 40,
   "powerDraw": 0.5,
   "tags": [

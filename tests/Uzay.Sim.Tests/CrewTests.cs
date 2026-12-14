@@ -28,6 +28,32 @@ public class CrewTests
     }
 
     [Fact]
+    public void CrewHomes_SpreadOverQuartersByCapacity()
+    {
+        var (sim, _, st) = World();
+        var s = sim.Spawn(D("battleship"), st.Position);
+        var parts = s.Design.Parts;
+        var rooms = Enumerable.Range(0, parts.Count).Where(i => Roster.Berths(s, i) > 0).ToList();
+        Assert.True(rooms.Count >= 3);
+        const int n = 24;
+        var count = new int[parts.Count];
+        var seen = new HashSet<Vector2>();
+        for (int k = 0; k < n; k++)
+        {
+            var h = Roster.HomeOf(s, k, n);
+            int room = rooms.First(i => parts[i].Rect.Contains(h));
+            count[room]++;
+            Assert.True(seen.Add(h)); // aynı noktaya iki kişi yığılmaz
+        }
+        float total = rooms.Sum(i => Roster.Berths(s, i));
+        foreach (int i in rooms) // her oda kapasite payı kadar (±1) tayfa alır
+            Assert.InRange(count[i], Roster.Berths(s, i) / total * n - 1.01f, Roster.Berths(s, i) / total * n + 1.01f);
+        // yıkılan oda boşalır, tayfa kalan odalara geçer
+        s.PartHp[rooms[0]] = 0;
+        for (int k = 0; k < n; k++) Assert.False(parts[rooms[0]].Rect.Contains(Roster.HomeOf(s, k, n)));
+    }
+
+    [Fact]
     public void StartCrew_FullyStaffsBasicShip_FleetNeedsHiring()
     {
         var (sim, p, st) = World();

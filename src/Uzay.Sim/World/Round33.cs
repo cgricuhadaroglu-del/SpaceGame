@@ -149,10 +149,10 @@ public static class Roster
         if (flag) Sync(sim);
         int n = CountFor(s.Design, flag);
         var list = new List<CrewAgent>(n);
-        var home = Home(s);
+        s.Agents = list; // HomeOf sayıyı buradan değil parametreden alır; liste aşağıda dolar
         for (int i = 0; i < n; i++)
         {
-            var a = new CrewAgent { Pos = home + new Vector2((i % 3 - 1) * 0.3f, (i / 3 % 3 - 1) * 0.3f), Role = DefaultRole(i) };
+            var a = new CrewAgent { Pos = HomeOf(s, i, n), Role = DefaultRole(i) };
             if (flag && i < sim.Mech.Roster.Count) { a.Member = sim.Mech.Roster[i].Id; a.Role = sim.Mech.Roster[i].Role; }
             a.Dest = a.Pos;
             list.Add(a);
@@ -161,13 +161,50 @@ public static class Roster
         sim.Mech.AgentCount += n;
     }
 
-    /// <summary>Tayfanın toplandığı yer: yaşam odası, yoksa köprü, yoksa gövde ortası.</summary>
-    private static Vector2 Home(Ship s)
+    /// <summary>
+    /// Tayfanın yatağı (v0.48): tayfa yaşam odalarına KAPASİTEYE göre dağılır (2×2 oda 6, 3×3 oda 13 kişi; köprü 2 kişi),
+    /// oda içinde de ayrı noktalara yerleşir. Oda yoksa köprü, o da yoksa gövde ortası. Yıkılan oda sayılmaz.
+    /// Önceden herkes ilk yaşam odasına yığılıyordu.
+    /// </summary>
+    public static Vector2 HomeOf(Ship s, int index, int count)
     {
         var parts = s.Design.Parts;
-        for (int i = 0; i < parts.Count; i++) if (Logistics.IsQuarters(parts[i].Def)) return parts[i].CellCenter;
-        for (int i = 0; i < parts.Count; i++) if (parts[i].Def.Category == PartCategory.Bridge) return parts[i].CellCenter;
+        float total = 0;
+        for (int i = 0; i < parts.Count; i++) total += Berths(s, i);
+        if (total <= 0 || count <= 0)
+        {
+            var c = new Vector2(s.Design.Hull.Width / 2f, s.Design.Hull.Height / 2f);
+            return c + new Vector2((index % 3 - 1) * 0.3f, (index / 3 % 3 - 1) * 0.3f);
+        }
+        // kapasite payı: i. tayfa, toplam yatak şeridinde (i + 0,5) / sayı noktasındaki odaya düşer
+        float t = (index + 0.5f) / count * total, acc = 0;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            float cap = Berths(s, i);
+            if (cap <= 0) continue;
+            if (t < acc + cap || acc + cap >= total - 0.001f)
+            {
+                // odadaki sırası ve odaya düşen kişi sayısı
+                int first = (int)MathF.Ceiling(acc / total * count - 0.5f), last = (int)MathF.Ceiling((acc + cap) / total * count - 0.5f);
+                int m = Math.Max(1, last - first), k = Math.Clamp(index - first, 0, m - 1);
+                var pp = parts[i];
+                int cols = Math.Max(1, (int)MathF.Ceiling(MathF.Sqrt(m * pp.W / MathF.Max(0.5f, pp.H))));
+                int rows = (m + cols - 1) / cols;
+                float sx = MathF.Max(0, pp.W - 0.7f), sy = MathF.Max(0, pp.H - 0.7f);
+                float fx = cols == 1 ? 0.5f : (k % cols) / (float)(cols - 1), fy = rows == 1 ? 0.5f : (k / cols) / (float)(rows - 1);
+                return pp.CellCenter + new Vector2((fx - 0.5f) * sx, (fy - 0.5f) * sy);
+            }
+            acc += cap;
+        }
         return new Vector2(s.Design.Hull.Width / 2f, s.Design.Hull.Height / 2f);
+    }
+
+    /// <summary>Parçanın yatak sayısı: yaşam odası alanına göre, köprü 2; yıkıksa 0.</summary>
+    public static float Berths(Ship s, int part)
+    {
+        if (!s.IsPartAlive(part)) return 0;
+        var d = s.Design.Parts[part].Def;
+        return Logistics.IsQuarters(d) ? Logistics.QuartersCrewOf(d) : d.Category == PartCategory.Bridge ? Logistics.BridgeCrew : 0;
     }
 
     /// <summary>Uzaklaşan gemilerin tayfasını bırakır (tavan başkalarına açılır). Saniyede bir.</summary>
@@ -325,8 +362,8 @@ public static class Roster
         {
             // iş yok: evine döner, dinlenir
             if (a.Path is not null) return; // eve yürüyor
-            var home = Home(s);
-            if (Manhattan(a.Pos, home) > 1.2f) Go(s, a, home + new Vector2((a.Member & 3) * 0.25f - 0.4f, ((a.Member >> 2) & 3) * 0.25f - 0.4f));
+            var home = HomeOf(s, s.Agents!.IndexOf(a), s.Agents.Count);
+            if (Manhattan(a.Pos, home) > 0.3f) Go(s, a, home);
             else a.Wait = 0.4f;
             return;
         }
