@@ -416,6 +416,7 @@ public partial class Main : Node2D
                     Uzay.Sim.World.DamageControl.OnHit(_sim, np, -1, 0, np.HullMax * 0.2f, Uzay.Sim.Data.DamageType.Kinetic);
                     c.BreachWork = 60f;
                     np.Order = Uzay.Sim.AI.FleetOrder.Escort;
+                    FilmSetup(np);
                     if (OS.GetCmdlineUserArgs().Contains("--starve")) { c.Lost = 999; for (int i = 0; i < c.Buffer.Length; i++) c.Buffer[i] = 0f; np.Agents?.Clear(); } // beslenmeyen silah işareti
                 }
             }
@@ -1196,7 +1197,8 @@ public partial class Main : Node2D
             _pickupSum.Clear();
         }
 
-        if (_photo) _camera.Hold(_photoPos, delta);
+        if (FilmCamera(delta)) { }
+        else if (_photo) _camera.Hold(_photoPos, delta);
         else if (_playerView is not null) { Round7Camera(); _camera.Follow(CamTarget(delta), delta); }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;

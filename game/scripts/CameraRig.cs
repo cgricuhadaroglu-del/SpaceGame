@@ -27,6 +27,14 @@ public partial class CameraRig : Camera2D
     /// <summary>Sarsıntı ekle (0..1).</summary>
     public void Shake(float amount) => _trauma = Mathf.Min(1f, _trauma + amount);
 
+    /// <summary>Film kaydı (bulut): kamerayı verilen noktaya ve yakınlığa doğrudan koyar.</summary>
+    public void Set(Vector2 pos, float zoom)
+    {
+        Zoom = new Vector2(zoom, zoom);
+        Position = pos;
+        Offset = Vector2.Zero;
+    }
+
     public void StepZoom(int dir) => ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1);
 
     /// <summary>Fotoğraf modu: verilen noktada dur, yalnız yakınlık yumuşak değişir (ileri bakış ve sarsıntı yok).</summary>
