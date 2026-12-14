@@ -670,9 +670,12 @@ public partial class Main : Node2D
             if (OS.GetCmdlineUserArgs().Contains("--hulk-demo"))
             {
                 var hp0 = Units.ToPixels(wp.Position);
-                _decor.AddHulk("hull_destroyer", "korsan", hp0 + new Vector2(260, -170), 2.2f, 9f, 11, 2f);
-                _decor.AddHulk("hull_frigate", "orun", hp0 + new Vector2(-300, 170), -0.4f, 6f, 23, 30f);
-                _decor.AddHulk("hull_corvette", "kul", hp0 + new Vector2(120, 230), 1.1f, 4.5f, 37, 12f);
+                GetTree().CreateTimer(0.5).Timeout += () =>
+                {
+                    _decor.AddHulk("hull_destroyer", "korsan", hp0 + new Vector2(300, -190), 2.2f, 9f, 11, 2f);
+                    _decor.AddHulk("hull_frigate", "orun", hp0 + new Vector2(260, 200), -0.4f, 6f, 23, 30f);
+                    _decor.AddHulk("hull_corvette", "kul", hp0 + new Vector2(520, 20), 1.1f, 4.5f, 37, 12f);
+                };
             }
         }
         if (OS.GetCmdlineUserArgs().Contains("--fleet-demo") && Player is { } fp && _sim.DockedStation(fp) is { } fst)

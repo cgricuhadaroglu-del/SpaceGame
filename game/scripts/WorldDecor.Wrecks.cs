@@ -19,13 +19,14 @@ public partial class WorldDecor
     }
     private readonly List<Hulk> _hulks = new();
     private const float HulkLife = 75f;
+    private double _hulkClock;
 
     /// <summary>Kargosuz yok olan gemi için süs enkazı (en çok kaliteye göre 8/16/28).</summary>
     public void AddHulk(string hull, string style, Vector2 pos, float angle, float radiusUnits, uint seed, float age0 = 0f)
     {
         int max = Gfx.Q switch { 0 => 8, 1 => 16, _ => 28 };
         if (_hulks.Count >= max) _hulks.RemoveAt(0);
-        _hulks.Add(new Hulk { Hull = hull, Style = style, Pos = pos, Angle = angle, Radius = radiusUnits, Seed = seed, Born = Time.GetTicksMsec() / 1000.0 - age0 });
+        _hulks.Add(new Hulk { Hull = hull, Style = style, Pos = pos, Angle = angle, Radius = radiusUnits, Seed = seed, Born = _hulkClock - age0 });
     }
 
     public void ClearHulks() => _hulks.Clear();
@@ -34,7 +35,8 @@ public partial class WorldDecor
 
     private void DrawHulks(float t)
     {
-        double now = Time.GetTicksMsec() / 1000.0;
+        _hulkClock += GetProcessDeltaTime(); // oyun karesiyle ilerler (yavaş karede enkaz erken soğumasın)
+        double now = _hulkClock;
         _hulks.RemoveAll(h => now - h.Born > HulkLife);
         foreach (var h in _hulks)
         {
@@ -87,7 +89,7 @@ public partial class WorldDecor
         }
         var rot = Transform2D.Identity.Rotated(angle);
         var ink = new Color(0.06f, 0.05f, 0.05f, alpha);
-        var char_ = new Color(0.5f, 0.46f, 0.44f, alpha);    // isli, soluk gövde rengi
+        var char_ = new Color(0.66f, 0.6f, 0.56f, alpha);    // isli, soluk gövde rengi
 
         for (int pi = 0; pi <= cuts.Count; pi++)
         {
@@ -146,7 +148,7 @@ public partial class WorldDecor
                 float fl = 0.75f + 0.25f * Mathf.Sin(t * 9f + seed);
                 if (heat > 0.02f)
                 {
-                    DrawPolyline(wp, Gfx.Hot(new Color(1f, 0.45f + 0.35f * heat, 0.12f, alpha * heat * fl), 1.5f + 1.5f * heat), Mathf.Max(1.5f, rad * 0.035f));
+                    DrawPolyline(wp, Gfx.Hot(new Color(1f, 0.45f + 0.35f * heat, 0.12f, alpha * heat * fl), 1.2f + 0.8f * heat), Mathf.Max(1.5f, rad * 0.035f));
                     for (int j = 0; j < wp.Length; j += 3) Glow.Disc(this, wp[j], rad * 0.16f, new Color(1f, 0.45f, 0.15f, 0.3f * heat * alpha * fl), Glow.Hot);
                 }
                 else DrawPolyline(wp, ink, Mathf.Max(1.2f, rad * 0.02f));
