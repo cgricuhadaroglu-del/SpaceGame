@@ -54,7 +54,7 @@ public static class Camps
                     && sys.Stations.All(s => Vector2.Distance(s.Position, pos) > StationClear)
                     && list.All(c => Vector2.Distance(c.Pos, pos) > 140f)) break;
             }
-            int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0) + Aftermath.Tide(sim) / 2; // oyun sonrası gelgit
+            int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0) + Aftermath.CampExtra(sim); // oyun sonrası gelgit
             if (soft) size = start ? 2 : 2 + i;
             size = Math.Min(size, 14);
             bool roaming = !soft && i == count - 1 && count >= 2;
@@ -237,6 +237,7 @@ public static class Camps
         sim.Mech.LastCamp = $"{ships}|{pay:0}|{(all ? 1 : 0)}";
         if (all) Career.Add(sim, "regions_cleared");
         Aftermath.OnCampCleared(sim, sys);
+        Contracts.Advance(sim, Contracts.Raid, sys.Id);
     }
 
     /// <summary>Hedefi olmayan kamp gemisi: yerine döner ya da (av filosu) yıldız çevresinde dolaşır. PirateAi.Think çağırır.</summary>
@@ -390,6 +391,7 @@ public static class Sights
             m.SightsDone.Add(Key(sim, sim.CurrentSystem.Id, idx));
             Career.Add(sim, "sights");
             m.LastSight = For(sim, sim.CurrentSystem).FirstOrDefault(s => s.Index == idx)?.Kind;
+            Contracts.Advance(sim, Contracts.Salvage, sim.CurrentSystem.Id);
         }
         if (m.SightsDone.Count > 400) m.SightsDone.RemoveRange(0, 200);
     }

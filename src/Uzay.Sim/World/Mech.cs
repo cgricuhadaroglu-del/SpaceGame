@@ -209,6 +209,9 @@ public sealed class MechState
     /// <summary>Ana hikâyenin bittiği gün (-1 = bitmedi); gelgit buradan sayar.</summary>
     public int AfterDay { get; set; } = -1;
     public int AfterTide { get; set; }
+    /// <summary>Kayıp sonrası sükûnetin bittiği gün; uyarısı verilmiş son dalga kademesi (Aftermath).</summary>
+    public int AfterLull { get; set; } = -1;
+    public int AfterWarned { get; set; }
     /// <summary>Yatışmış bölgeler: hane kimliği → bitiş günü.</summary>
     public Dictionary<string, int> Pacified { get; set; } = new();
     /// <summary>Oyun sonrası bildirimi (arayüz sıfırlar): "begin", "tide|n", "region|hane|ödül".</summary>

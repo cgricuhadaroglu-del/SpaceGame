@@ -6,132 +6,245 @@
     {
       "part": "bridge",
       "x": 19,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "engine_small",
       "x": 0.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "reactor_large",
       "x": 9.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "engine_large",
       "x": 1.5,
-      "y": 5.5
+      "y": 5.5,
+      "rot": 0
     },
     {
       "part": "engine_large",
       "x": 2.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 12,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 7,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 10,
-      "y": 6
+      "y": 6,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 14,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "shield_t4",
       "x": 10,
-      "y": 1
+      "y": 1,
+      "rot": 0
     },
     {
       "part": "reactor_large",
       "x": 12.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 19.5,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 19.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "turret_light_t3",
       "x": 19.5,
-      "y": 5.5
+      "y": 5.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 5.5
+      "y": 5.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 6.5
+      "y": 6.5,
+      "rot": 0
     },
     {
       "part": "door",
       "x": 16.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "door",
       "x": 17.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 17,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 17,
-      "y": 7.5
+      "y": 7.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 16,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 16,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 16,
-      "y": 5.5
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 12,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 8,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 4.5,
+      "rot": 0
     }
-  ]
+  ],
+  "shape": null,
+  "stance": null,
+  "look": null
 }

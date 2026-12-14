@@ -18,7 +18,7 @@ public static class Calendar
     public static int RushDays(Contract c) => 1 + c.Jumps;
 
     /// <summary>Kabul anında son prim günü yazılmış sözleşme.</summary>
-    public static Contract Stamp(Simulation sim, Contract c) => c.IsBounty ? c : c with { BonusDay = sim.Day + RushDays(c) };
+    public static Contract Stamp(Simulation sim, Contract c) => c.Kind.Length > 0 ? c : c with { BonusDay = sim.Day + RushDays(c) };
 
     public static bool InRush(Simulation sim, Contract c) => c.BonusDay >= 0 && sim.Day <= c.BonusDay;
 

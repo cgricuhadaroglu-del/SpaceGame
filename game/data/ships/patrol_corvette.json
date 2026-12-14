@@ -6,67 +6,95 @@
     {
       "part": "engine_medium",
       "x": 1,
-      "y": 2
+      "y": 2,
+      "rot": 0
     },
     {
       "part": "engine_small",
       "x": 0.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 3,
-      "y": 2
+      "y": 2,
+      "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 3,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "shield_generator",
       "x": 5,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "flak_cannon",
       "x": 5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
-      "part": "armor_reactive",
+      "part": "door",
       "x": 4.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
-      "part": "armor_reactive",
+      "part": "door",
       "x": 5.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "armor_reactive",
       "x": 6.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "bridge",
       "x": 7,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "missile_rack",
       "x": 2,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "missile_rack",
       "x": 4,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "armor_reactive",
       "x": 6.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 3.5,
+      "rot": 0
     }
-  ]
+  ],
+  "shape": null,
+  "stance": null,
+  "look": null
 }

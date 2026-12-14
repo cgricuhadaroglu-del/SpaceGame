@@ -4672,3 +4672,40 @@ QUESTS_GOAL_CHAINS,◈ Keeper chains {0}/{1}. Next: {2} → {3},◈ Kadim zincir
 QUESTS_GOAL_REGION,"◈ Calm the {0} region: camps {1}/{2}, {3:0} cr","◈ {0} bölgesini yatıştır: kamp {1}/{2}, {3:0} kr"
 QUESTS_GOAL_CALM,◈ {0} region is calm: {1} days left,◈ {0} bölgesi sakin: {1} gün kaldı
 QUESTS_GOAL_TIP,Long goals after the main story. Clear camps across a region within a few weeks to calm it.,Ana hikâye sonrası uzun hedefler. Bir bölgeyi yatıştırmak için kamplarını birkaç hafta içinde temizle.
+CONTRACT_RAID_LINE,Raid: clear {0} raider camp in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Baskın: {1} sisteminde {0} akıncı kampını dağıt  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
+CONTRACT_SIGNAL_LINE,Signal: trace and resolve {0} signal in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Sinyal: {1} sisteminde {0} sinyalin izini sür ve çöz  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
+CONTRACT_CHART_LINE,Charting: reach {0} named place(s) in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Haritalama: {1} sisteminde {0} adlı yere ulaş  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
+CONTRACT_SALVAGE_LINE,Salvage: clear out {0} wreck site in {1}  ·  {2} jump(s)  ·  reward {3:0} ¢  ·  done {4}/{0},Kurtarma: {1} sisteminde {0} enkaz sahasını topla  ·  {2} atlama  ·  ödül {3:0} ¢  ·  yapılan {4}/{0}
+CONTRACT_SUPPLY_LINE,Supply: bring {0} {1} to this station  ·  no deposit  ·  pays {2:0} ¢  ·  in hold {3}/{0},Tedarik: bu istasyona {0} {1} getir  ·  teminat yok  ·  ödeme {2:0} ¢  ·  ambarda {3}/{0}
+CONTRACT_LOCAL,| local work ({0}): +20%,| yerel iş ({0}): +%20
+QUESTS_RAID,Raid: camp {0}/{1} → {2}  ({3:0} ¢),Baskın: kamp {0}/{1} → {2}  ({3:0} ¢)
+QUESTS_SIGNAL,Signal job {0}/{1} → {2}  ({3:0} ¢),Sinyal işi {0}/{1} → {2}  ({3:0} ¢)
+QUESTS_CHART,Charting {0}/{1} named places → {2}  ({3:0} ¢),Haritalama {0}/{1} adlı yer → {2}  ({3:0} ¢)
+QUESTS_SALVAGE,Salvage {0}/{1} → {2}  ({3:0} ¢),Kurtarma {0}/{1} → {2}  ({3:0} ¢)
+QUESTS_SUPPLY,Supply {0} {1} → {2}  ({3:0} ¢),Tedarik: {0} {1} → {2}  ({3:0} ¢)
+QUESTS_GOAL_TIDE,"◈ Raider tide {0} in {1} days: repair, resupply, gather the fleet","◈ Akın dalgası {0}: {1} gün sonra. Onar, ikmal yap, filoyu topla"
+QUESTS_GOAL_TIDE_TIP,Each tide makes warbands and camps a little bigger and pay better. Losing your flagship pushes the tide back one step.,"Her dalga akın filolarını ve kampları biraz büyütür, ödemeyi artırır. Amiral gemini kaybedersen dalga bir kademe geri çekilir."
+MAP_JOB_RAID,raid {0}/{1},baskın {0}/{1}
+MAP_JOB_SIGNAL,signal job {0}/{1},sinyal işi {0}/{1}
+MAP_JOB_CHART,charting {0}/{1},haritalama {0}/{1}
+MAP_JOB_SALVAGE,salvage {0}/{1},kurtarma {0}/{1}
+TOAST_AFTER_PREP,First raider tide in {0} days. Use the time.,İlk akın dalgası {0} gün sonra. Bu süreyi kullan.
+TOAST_AFTER_SOON,"Raider tide {0} arrives in {1} days. Repair, resupply, gather the fleet.","Akın dalgası {0}, {1} gün sonra geliyor. Onar, ikmal yap, filoyu topla."
+TOAST_AFTER_RELIEF,"The raiders took their prize and pulled back: tide falls to {0}, no warbands for {1} days.","Akıncılar ganimetini alıp çekildi: dalga {0}. kademeye indi, {1} gün akın filosu yok."
+MAP_MODE_CHARACTER,Character,Karakter
+MAP_MODE_CHARACTER_TIP,"What each explored system is like: wrecks, danger, calm, signals, riches, ancient traces. Rumoured systems show a faint mark.","Keşfedilen her sistemin nasıl bir yer olduğu: enkaz, tehlike, sakin, sinyal, zenginlik, kadim iz. Söylentisi duyulan sistemler soluk işaretle görünür."
+MAP_CHARACTER,Character,Karakter
+MAP_CHARACTER_HINT,Rumour: {0},Söylenti: {0}
+MAP_CHARACTER_JOBS,Typical work: {0},Buraya özgü iş: {0}
+TRAITGROUP_WRECK,Wrecks and old battles,Enkaz ve eski savaş
+TRAITGROUP_DANGER,Armed and risky,Silahlı ve riskli
+TRAITGROUP_CALM,Calm,Sakin
+TRAITGROUP_SIGNAL,Signals and data,Sinyal ve bilgi
+TRAITGROUP_RICHES,Ore and trade,Maden ve ticaret
+TRAITGROUP_ANCIENT,Ancient traces,Kadim iz
+TRAITJOB_WRECK,salvage,kurtarma
+TRAITJOB_DANGER,raids and hunts,baskın ve av
+TRAITJOB_CALM,deliveries,teslimat
+TRAITJOB_SIGNAL,signal jobs,sinyal işi
+TRAITJOB_RICHES,supply,tedarik
+TRAITJOB_ANCIENT,charting,haritalama

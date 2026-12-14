@@ -270,7 +270,23 @@ public partial class TradePanel : CanvasLayer
         return $"{(st is null ? stationId : WorldDecor.StationName(st))} ({sys.Name})";
     }
 
-    private string ContractLine(Contract c) => c.IsEscort
+    /// <summary>Sözleşme simgesi: türe göre (14.12 yeni türler dahil).</summary>
+    private static string ContractIcon(Contract c) => c.Kind switch
+    {
+        Contracts.Survey or Contracts.Chart => "ui_map",
+        Contracts.Bounty or Contracts.Escort or Contracts.Raid => "ui_danger",
+        Contracts.SignalJob => "ui_scan",
+        Contracts.Salvage => "ui_cargo",
+        _ => "goods_" + c.Good,
+    };
+
+    private string ContractLine(Contract c) => c.IsField
+        ? string.Format(Tr("CONTRACT_" + c.Kind.ToUpperInvariant() + "_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
+          + (Contracts.GroupOf(c.Kind) == SystemTraits.Group(SystemTraits.Of(_sim.Galaxy, _sim.Galaxy[c.ToSystem]).Id)
+              ? "  " + string.Format(Tr("CONTRACT_LOCAL"), Tr("SYSTRAIT_" + SystemTraits.Of(_sim.Galaxy, _sim.Galaxy[c.ToSystem]).Id.ToUpperInvariant())) : "")
+        : c.IsSupply
+        ? string.Format(Tr("CONTRACT_SUPPLY_LINE"), c.Amount, Tr("GOOD_" + c.Good.ToUpperInvariant()), c.Reward, (int)MathF.Min(c.Amount, _sim.PlayerShip?.CargoOf(c.Good) ?? 0))
+        : c.IsEscort
         ? string.Format(Tr("CONTRACT_ESCORT_LINE"), _sim.FindStation(c.ToStation) is { } ets ? WorldDecor.StationName(ets) : "?", c.Kills, c.Reward)
         : c.IsSurvey
         ? string.Format(Tr("CONTRACT_SURVEY_LINE"), c.Kills, _sim.Galaxy[c.ToSystem].Name, c.Jumps, c.Reward, c.Progress)
@@ -291,7 +307,7 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in offers.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsSurvey ? "ui_map" : c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } icon)
+            if ((ShipArt.Icon(ContractIcon(c)) ?? ShipArt.Icon("ui_map")) is { } icon)
                 row.AddChild(new TextureRect { Texture = icon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;
@@ -304,7 +320,7 @@ public partial class TradePanel : CanvasLayer
         foreach (var c in _sim.Contracts.ToList())
         {
             var row = new HBoxContainer();
-            if (ShipArt.Icon(c.IsSurvey ? "ui_map" : c.IsBounty || c.IsEscort ? "ui_danger" : "goods_" + c.Good) is { } aicon)
+            if ((ShipArt.Icon(ContractIcon(c)) ?? ShipArt.Icon("ui_map")) is { } aicon)
                 row.AddChild(new TextureRect { Texture = aicon, CustomMinimumSize = new Vector2(28, 28), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered });
             row.AddChild(new Label { Text = ContractLine(c), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var cc = c;

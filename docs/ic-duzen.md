@@ -28,6 +28,23 @@ Kullanıcı isteği: "Hepsini Cosmoteer baz alarak düzeltir misin" (gemi yapım
 `dotnet run --project tools/Uzay.Balance -- --open-doors /tmp/doors` kesik silahlı hazır gemileri listeler ve yeni parça listesini yazar.
 v0.45'te dreadnought, dreadnought_mk3, escort_carrier, supply_tender, unique_kor kapı aldı. `InteriorTests.StockDesigns_HaveNoWalledGuns` bunu korur.
 
+## Hazır gemilerde tayfa yolu ve yaşam odası (14.12, ikinci tur)
+Eski eksik: 40 hazır tasarımın 37'sinde yaşam odası da koridor da yoktu; üç gemide (devriye korveti, korsan kabadayısı, Filiz) köprü
+zırhla çevriliydi, tayfa evinden 3-9 parçaya ulaşamıyordu.
+- `InteriorFit.Furnish(bp, cat)` (src/Uzay.Sim/World/InteriorFit.cs) var olan parçalara dokunmadan yalnız BOŞ gövde hücresine ekler:
+  yaşam odası (30+ hücre 1, 110+ hücre 2, 260+ hücre 3; en uzak istasyona yürüyüşü en çok kısaltan boş 2×2 yere), kapı (ikmal yolu ve
+  ev yolu zırhla kesiliyorsa), koridor (evden her silaha, reaktöre, kalkana, motora, köprüye en kısa yolun boş hücreleri; tavan gövdenin 1/4'ü).
+- `InteriorFit.Audit` denetim satırı verir; `dotnet run --project tools/Uzay.Balance -- --fit-interiors [--write]` tabloyu basar, `--write` dosyaları günceller.
+- Sonuç: 29 tasarım değişti. Yaşam odası olan tasarım 3 → 18, koridoru olan 3 → 29, evden ulaşılamayan parça 20 → 0, ortalama müdahale
+  çarpanı en düşük 0,59 → 1,04. Fiyat artışı çoğunda %1-7 (korsan kabadayısı %22: 930 ¢), kütle artışı %1-4.
+- Bilerek dokunulmayanlar: 30 hücreden küçük gövdeler (keşifçi, avcı, Kül Gölgesi, korsan akıncısı/keskin nişancısı, Örgü İğnesi: her yer
+  köprüye bir adım), robot Sayıcılar (Örgü gemileri: koridor var, yaşam odası yok), dron, savunma kulesi, korsan yuvası.
+  Ağır firkateyn, vurucu muhrip ve yük/maden gemilerinde boş 2×2 yer yok: tayfa köprüde yaşar, koridor eklendi.
+- Test: `InteriorTests.StockDesigns_CrewReachesEverything_AndHasQuartersAndCorridors` (her hazır tasarım: kesik silah yok, evden her
+  istasyona yol var, ikmal çarpanı ≥ 0,99, müdahale ≥ 1,0, yer varsa oda ve koridor var, tasarım geçerli) ve
+  `Furnish_AddsQuartersCorridorsAndHomeDoor_WithoutTouchingExistingParts`.
+
 ## Bilinen eksikler
-- Hazır gemilerin çoğunda koridor ve yaşam odası yok (tayfa köprüde yaşar); iç düzen çalışır ama örnek tasarım olarak zayıf.
+- Yaşam odası olan gemilerde "ev" artık köprü değil oda sayıldığı için birkaç gemide en uzak silaha yürüyüş uzadı (dretnot 9,5 → 20,3 hücre,
+  Sur 6,9 → 17,3); ortalama müdahale yine de arttı. Atölyede "İç düzeni tamamla" düğmesi yok (kural hazır, arayüze bağlanmadı).
 - Arena düelloları kısa (birkaç saniye): mevcut hasar ölçeği ve 70 birimlik başlangıç aralığı; ayrı denge işi.

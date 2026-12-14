@@ -101,6 +101,7 @@ public static class Signals
     public static string Resolve(Simulation sim, Signal s)
     {
         Replace(sim, s, s with { Done = true, Found = true });
+        Contracts.Advance(sim, Contracts.SignalJob, s.System);
         var p = sim.PlayerShip;
         var pos = new Vector2(s.X, s.Y);
         var rng = new Random(unchecked(sim.Galaxy.Seed * 71 + s.System * 977 + s.Index));

@@ -348,7 +348,9 @@ public partial class Main
         {
             m.LastAftermath = null;
             var a = am.Split('|');
-            if (a[0] == "begin") Toast(Tr("TOAST_AFTER_BEGIN"), true);
+            if (a[0] == "begin") Toast(Tr("TOAST_AFTER_BEGIN") + " " + string.Format(Tr("TOAST_AFTER_PREP"), a.Length > 1 ? a[1] : Aftermath.TideDays.ToString()), true);
+            else if (a[0] == "soon") { Toast(string.Format(Tr("TOAST_AFTER_SOON"), a[1], a[2]), true); AudioDirector.Ui("ui_error"); }
+            else if (a[0] == "relief") Toast(string.Format(Tr("TOAST_AFTER_RELIEF"), a[1], a[2]), true);
             else if (a[0] == "tide") Toast(string.Format(Tr("TOAST_AFTER_TIDE"), a[1]), true);
             else if (a[0] == "region") { Toast(string.Format(Tr("TOAST_AFTER_REGION"), Tr("CODEX_LORE_HOUSE_" + a[1].ToUpperInvariant()), a[2], Aftermath.PacifyDays), true); AudioDirector.Ui("ui_confirm"); }
         }

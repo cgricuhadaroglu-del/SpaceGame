@@ -41,6 +41,7 @@ public static class Measure
         public List<(float Minute, string Tech)> Learned = new();
         public float Invested;
         public Dictionary<string, float> Ledger = new();
+        public Dictionary<string, float> Jobs = new();
     }
 
     /// <summary>Oyundaki Main.NewWorld ile aynı kurulum (Godot'suz): galaksi, tasarımlar, başlangıç gemisi, zorluk, ana hikâye.</summary>
@@ -112,6 +113,8 @@ public static class Measure
         r.FleetBought = bot.Bought;
         r.Avoided = bot.Avoided;
         r.Invested = bot.Invested;
+        foreach (var kv in bot.Jobs) r.Jobs[kv.Key] = kv.Value;
+        if (Environment.GetEnvironmentVariable("UZAY_JOBS") == "1") Console.WriteLine($"  işler seed {seed}: " + string.Join(" ", bot.Jobs.OrderBy(k => k.Key).Select(k => $"{k.Key}={k.Value:0}")));
         return r;
     }
 
@@ -225,6 +228,9 @@ public static class Measure
                 if (_sim.FindStation(del.ToStation) is { } ts) { FlyTo(p, ts.Position, 0.5f); return; }
             }
 
+            // saha sözleşmesi (14.12): yol üstündeki işi yap (bu sistem ya da 1 atlama; ana görev beklemedeyse 2 atlama)
+            if (hull > 0.6f && ContractTick(p, dt)) return;
+
             // ana görev: hedef sistem/nokta (takılırsa 8 dk kazanç, sonra yeniden dene)
             var ms = MainStory.State(_sim, MainStory.MainId);
             int stepIdx = ms?.Step ?? -1;
@@ -276,6 +282,74 @@ public static class Measure
             EarnTick(p, dt);
         }
 
+        // ---- saha sözleşmeleri: av, baskın, haritalama, sinyal. Bot kurtarma, keşif taraması ve konvoy işlerini OYNAMAZ (bot sınırı).
+        private readonly Dictionary<string, float> _jobTime = new();
+        /// <summary>Sözleşme sayımı: "tür:alındı", "tür:bitti", "tür:bırakıldı", "tür:kazanç" (rapor tablosu).</summary>
+        public readonly Dictionary<string, float> Jobs = new();
+        private void Job(Contract c, string what, float v = 1) { string k = (c.Kind.Length == 0 ? "delivery" : c.Kind) + ":" + what; Jobs[k] = Jobs.GetValueOrDefault(k) + v; }
+        public int JobsDropped;
+
+        private static bool Playable(Contract c) => c.IsBounty || c.Kind is Contracts.Raid or Contracts.Chart or Contracts.SignalJob;
+
+        private bool ContractTick(Ship p, float dt)
+        {
+            int here = _sim.CurrentSystem.Id;
+            // biten iş: bu sistemde istasyon varsa ödülü al
+            if (_sim.Contracts.Any(c => c.IsTask && c.BountyDone) && _sim.DockedStation(p) is null && _sim.NearestStation(p.Position) is { } claim)
+            { FlyTo(p, claim.Position, 0.5f); return true; }
+            // bayat iş: hedefi kaçınılan sistemde, 3 atlamadan uzak ya da 15 dakikadır bitmemiş → bırak (pano dolu kalmasın)
+            foreach (var c in _sim.Contracts.Where(c => !c.BountyDone && !c.IsEscort).ToList())
+            {
+                float age = _jobAge[c.Id] = _jobAge.GetValueOrDefault(c.Id) + dt;
+                bool far = c.IsTask && c.ToSystem != here && (_sim.Galaxy.Path(here, c.ToSystem)?.Count ?? 99) > 3;
+                if (age > 900f || (c.IsTask && _avoid.Contains(c.ToSystem)) || (far && age > 240f)) { Contracts.Abandon(_sim, c); JobsDropped++; Job(c, "bırakıldı"); }
+            }
+            bool storyIdle = _storyCooldown > 0 || MainStory.State(_sim, MainStory.MainId) is not { Done: false };
+            Contract? job = null; int best = 99;
+            foreach (var c in _sim.Contracts)
+            {
+                if (!Playable(c) || c.BountyDone || _avoid.Contains(c.ToSystem)) continue;
+                int d = c.ToSystem == here ? 0 : (_sim.Galaxy.Path(here, c.ToSystem)?.Count ?? 99);
+                if (d > 2 || d >= best) continue;
+                job = c; best = d;
+            }
+            // elde iş azsa sisteme girişte bir kez pano kontrolü (insan oyuncu limana uğrayıp işlere bakar)
+            if (job is null || best > 0)
+            {
+                if (_boardSys != here && _sim.Contracts.Count(c => !c.BountyDone) < 2 && _sim.NearestStation(p.Position) is { } board)
+                { FlyTo(p, board.Position, 0.5f); return true; }
+            }
+            if (job is null) return false;
+            if (best > 0) { TravelTick(p, job.ToSystem); return true; }
+            // sistemde iş başına en çok 8 dk; olmazsa bırak (insan oyuncu da bırakır)
+            float spent = _jobTime[job.Id] = _jobTime.GetValueOrDefault(job.Id) + dt;
+            if (spent > 480f) { Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
+            var sys = _sim.CurrentSystem;
+            Vector2? goal = null;
+            if (job.Kind == Contracts.Chart) goal = SystemTraits.Unseen(_sim, sys).Select(l => (Vector2?)l.Pos).FirstOrDefault();
+            else if (job.Kind == Contracts.SignalJob)
+            {
+                var sig = Signals.Of(_sim, sys).FirstOrDefault(x => !x.Done);
+                if (sig is not null)
+                {
+                    goal = new Vector2(sig.X, sig.Y);
+                    if (!sig.Found && Vector2.Distance(goal.Value, p.Position) < Signals.Range(p) * 0.8f) Signals.Ping(_sim);
+                }
+            }
+            else
+            {
+                // av/baskın: en küçük açık kampa git (dövüş yakın düşman mantığıyla başlar)
+                var camp = Camps.Active(_sim, sys).OrderBy(c => c.Size).FirstOrDefault();
+                var foeNear = _sim.Ships.Where(Hostile).OrderBy(x => Vector2.DistanceSquared(x.Position, p.Position)).FirstOrDefault();
+                goal = foeNear?.Position ?? camp?.Pos;
+            }
+            if (goal is null) { Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
+            FlyTo(p, goal.Value, job.Kind == Contracts.SignalJob ? 4f : 10f);
+            return true;
+        }
+
+        private int _boardSys = -1;
+        private readonly Dictionary<string, float> _jobAge = new();
         private int _scanTries;
         private bool _broke;
         private int _sellLog;
@@ -325,7 +399,9 @@ public static class Measure
                 return;
             }
             _mode = "earn";
-            var rock = _sim.Asteroids.Where(a => a.Amount > 0).OrderBy(a => Vector2.DistanceSquared(a.Position, p.Position)).FirstOrDefault();
+            // tedarik sözleşmesi varsa önce istenen cevher
+            var wanted = _sim.Contracts.Where(c => c.IsSupply && c.ToSystem == _sim.CurrentSystem.Id && p.CargoOf(c.Good) < c.Amount).Select(c => c.Good).ToHashSet();
+            var rock = _sim.Asteroids.Where(a => a.Amount > 0).OrderBy(a => wanted.Contains(a.Good) ? 0 : 1).ThenBy(a => Vector2.DistanceSquared(a.Position, p.Position)).FirstOrDefault();
             if (rock is null) { _systemTime = 999; var st = _sim.NearestStation(p.Position); if (st is not null) FlyTo(p, st.Position, 0.5f); return; }
             if (Vector2.Distance(rock.Position, p.Position) > rock.Radius + 7f) { FlyTo(p, rock.Position, rock.Radius + 4f); return; }
             p.Control.Thrust = p.Velocity.Length() > 1f ? -0.5f : 0;
@@ -345,6 +421,13 @@ public static class Measure
         private void Dock(Ship p, Station st, Result r, float minute)
         {
             _r = r;
+            if (_boardSys != _sim.CurrentSystem.Id)
+            {
+                Jobs["liman"] = Jobs.GetValueOrDefault("liman") + 1;
+                foreach (var o in Contracts.Offers(_sim, st)) Job(o, "görüldü");
+                if (_sim.Contracts.Count >= Contracts.ActiveLimit(_sim)) Jobs["liman:dolu"] = Jobs.GetValueOrDefault("liman:dolu") + 1;
+            }
+            _boardSys = _sim.CurrentSystem.Id;
             _dockTimer += 1f / 60;
             if (_dockTimer < 0.5f) return;
             _dockTimer = 0;
@@ -357,19 +440,38 @@ public static class Measure
                 else if (n > 0 && Verbose && _sellLog++ % 20 == 0) Console.WriteLine($"    {st.Id} {good} almıyor");
             }
             if (_mode == "sell" && Sellable(p) < 1f) _mode = "earn";
-            foreach (var c in _sim.Contracts.ToList()) if (Contracts.CanDeliver(_sim, p, c)) Book("sözleşme", () => Contracts.Deliver(_sim, p, c));
+            foreach (var c in _sim.Contracts.ToList())
+            {
+                if (!Contracts.CanDeliver(_sim, p, c)) continue;
+                if (c.IsSupply)
+                {
+                    // tedarik: malın pazar değeri "satış", yalnız üstü "sözleşme" sayılır (pay şişmesin)
+                    float market = MathF.Min(c.Reward, Economy.SellPrice(_sim, st, c.Good) * c.Amount), b0 = _sim.Credits;
+                    if (Contracts.Deliver(_sim, p, c) == ContractResult.Ok) { Add(r, "satış", market); Add(r, "sözleşme", _sim.Credits - b0 - market); Job(c, "bitti"); Job(c, "kazanç", _sim.Credits - b0 - market); }
+                }
+                else { float b1 = _sim.Credits; Book("sözleşme", () => Contracts.Deliver(_sim, p, c)); if (_sim.Credits != b1) { Job(c, "bitti"); Job(c, "kazanç", _sim.Credits - b1 - c.Deposit); } }
+            }
+            // başka sistemde kalmış, malı toplanmamış tedarik işini bırak
+            foreach (var c in _sim.Contracts.Where(c => c.IsSupply && c.ToSystem != _sim.CurrentSystem.Id).ToList()) { Contracts.Abandon(_sim, c); Job(c, "bırakıldı"); }
             if (p.HullHp < p.HullMax - 0.5f) Book("onarım", () => Repair.Apply(_sim, p, st));
             foreach (var f in Fleet.Members(_sim).ToList()) if (f.HullHp < f.HullMax - 0.5f) Book("onarım", () => Repair.Apply(_sim, f, st));
             Book("mühimmat", () => Resupply.Apply(_sim, p, st));
             if (_sim.WagesOwed > 0) Book("maaş/bakım/ceza (−)", () => Crew.PayWages(_sim));
             // sözleşme: yakın teslimat ve av işleri
-            if (_sim.Contracts.Count < Contracts.ActiveLimit(_sim))
+            // insan oyuncu gibi: oynayabildiği işleri sınır dolana kadar alır (en çok 2 teslimat, 1 tedarik)
+            var ores = _sim.Asteroids.Where(a => a.Amount > 0).Select(a => a.Good).ToHashSet();
+            for (int k = 0; k < 4 && _sim.Contracts.Count < Contracts.ActiveLimit(_sim); k++)
             {
                 var offer = Contracts.Offers(_sim, st)
-                    .Where(c => !c.IsEscort && !c.IsSurvey && (c.IsBounty ? c.ToSystem == _sim.CurrentSystem.Id
-                        : c.Jumps <= 2 && c.Deposit < _sim.Credits * 0.4f && p.CargoFree >= c.Amount && !_sim.Contracts.Any(x => !x.IsTask && !x.IsEscort)))
-                    .OrderByDescending(c => c.Reward).FirstOrDefault();
-                if (offer is not null) Book("teminat", () => Contracts.Accept(_sim, p, st, offer));
+                    .Where(c => !_avoid.Contains(c.ToSystem) && (
+                        c.IsTask ? Playable(c) && c.Jumps <= 2 && (c.Kind is Contracts.Chart or Contracts.SignalJob || QuestLog.DangerOf(_sim, c.ToSystem) <= 1)
+                        : c.IsSupply ? ores.Contains(c.Good) && p.CargoCapacity >= c.Amount && !_sim.Contracts.Any(x => x.IsSupply)
+                        : !c.IsEscort && c.Jumps <= 2 && c.Deposit < _sim.Credits * 0.4f && p.CargoFree >= c.Amount && _sim.Contracts.Count(x => !x.IsTask && !x.IsEscort && !x.IsSupply) < 2))
+                    .OrderByDescending(c => c.Reward / (1f + c.Jumps)).FirstOrDefault();
+                if (offer is null) break;
+                int n0 = _sim.Contracts.Count;
+                Book("teminat", () => Contracts.Accept(_sim, p, st, offer));
+                if (_sim.Contracts.Count > n0) Job(offer, "alındı"); else break;
             }
             // araştırma: en ucuz açık teknolojiyi öğren; parayla yatırım (kenarda 3 yatırım bedeli kalsın)
             for (int k = 0; k < 3; k++)

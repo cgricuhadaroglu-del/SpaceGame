@@ -6,72 +6,131 @@
     {
       "part": "bridge",
       "x": 9,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "engine_small",
       "x": 0.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 5,
-      "y": 3
+      "y": 3,
+      "rot": 0
     },
     {
       "part": "engine_small",
       "x": 0.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "engine_small",
       "x": 1.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "supply_bay",
       "x": 3.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "supply_bay",
       "x": 6.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
     },
     {
       "part": "shield_t2",
       "x": 5,
-      "y": 1
+      "y": 1,
+      "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 5,
-      "y": 5
+      "y": 5,
+      "rot": 0
     },
     {
       "part": "turret_light",
       "x": 9.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "door",
       "x": 8.5,
-      "y": 3.5
+      "y": 3.5,
+      "rot": 0
     },
     {
       "part": "armor_plate",
       "x": 8.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "armor_plate",
       "x": 8.5,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "armor_plate",
       "x": 7.5,
-      "y": 2.5
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 3,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 3.5,
+      "rot": 0
     }
-  ]
+  ],
+  "shape": null,
+  "stance": null,
+  "look": null
 }

@@ -58,6 +58,25 @@ public static class SystemTraits
         "pass", "reef", "drift", "watch", "grave", "well", "lantern", "shelf", "crown", "hollow", "anchor", "choir", "tooth", "span", "garden", "forge", "cradle", "veil",
     };
 
+    /// <summary>
+    /// Karakter kümesi (14.12): harita rengi/simgesi ve sözleşme türü aynı kümeden okunur.
+    /// wreck = enkaz ve eski savaş, danger = silahlı ve riskli, calm = sakin, signal = sinyal ve bilgi, riches = maden ve ticaret, ancient = kadim iz.
+    /// </summary>
+    public static readonly string[] Groups = { "wreck", "danger", "calm", "signal", "riches", "ancient" };
+
+    public static string Group(string trait) => trait switch
+    {
+        "graveyard" or "scrapyard" or "drift" or "old_front" => "wreck",
+        "hunting_ground" or "storm" or "toll" or "smugglers" or "frontier" or "dead_end" => "danger",
+        "quiet" or "garden" or "hermit" or "lonely" or "plain" => "calm",
+        "listening" or "beacon" or "bright" or "echo" => "signal",
+        "rich_belt" or "market" or "crossroads" => "riches",
+        _ => "ancient", // pilgrim, picked_clean, ember
+    };
+
+    /// <summary>Karakter haritada biliniyor mu: sistem gezildiyse ya da hakkında söylenti/sonda/harita bilgisi varsa (ipucu).</summary>
+    public static bool Revealed(Simulation sim, StarSystem sys) => sys.Visited || (sys.Known && sim.Mech.Rumors.Contains(sys.Id));
+
     private sealed class Table
     {
         public TraitDef[] Traits = Array.Empty<TraitDef>();
@@ -194,6 +213,7 @@ public static class SystemTraits
             sim.Mech.ResearchBonus += MarkResearch;
             Career.Add(sim, "landmarks");
             sim.Mech.LastLandmark = l.Kind + "|" + l.Name;
+            Contracts.Advance(sim, Contracts.Chart, sys.Id);
         }
     }
 

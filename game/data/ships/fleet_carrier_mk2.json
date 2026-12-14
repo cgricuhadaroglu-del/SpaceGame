@@ -6,162 +6,341 @@
     {
       "part": "engine_large",
       "x": 1.5,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "engine_large",
       "x": 3.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "engine_medium_t3",
       "x": 2,
-      "y": 7
+      "y": 7,
+      "rot": 0
     },
     {
       "part": "reactor_large",
       "x": 9.5,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "reactor_large",
       "x": 12.5,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "bridge",
       "x": 21,
-      "y": 4.5
+      "y": 4.5,
+      "rot": 0
     },
     {
       "part": "shield_generator",
       "x": 10,
-      "y": 2
+      "y": 2,
+      "rot": 0
     },
     {
       "part": "shield_generator",
       "x": 10,
-      "y": 7
+      "y": 7,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 7,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 15,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 5,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 17,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 19,
-      "y": 4
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "hangar",
       "x": 7,
-      "y": 6
+      "y": 6,
+      "rot": 0
     },
     {
       "part": "repair_beam",
       "x": 12,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "repair_beam",
       "x": 12,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 13.5,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 13.5,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 10.5,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 10.5,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 14.5,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "pd_heavy",
       "x": 14.5,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "turret",
       "x": 16,
-      "y": 1
+      "y": 1,
+      "rot": 0
     },
     {
       "part": "turret",
       "x": 16,
-      "y": 8
+      "y": 8,
+      "rot": 0
     },
     {
       "part": "cargo_bay",
       "x": 8,
-      "y": 2
+      "y": 2,
+      "rot": 0
     },
     {
       "part": "cargo_bay",
       "x": 12,
-      "y": 2
+      "y": 2,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 9,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 9,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 7,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 7,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 0.5
+      "y": 0.5,
+      "rot": 0
     },
     {
       "part": "armor_wide_t4",
       "x": 18,
-      "y": 8.5
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 12,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 6,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 16.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 17.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 18.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 18.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 20.5,
+      "y": 5.5,
+      "rot": 0
     }
-  ]
+  ],
+  "shape": null,
+  "stance": null,
+  "look": null
 }

@@ -3,11 +3,92 @@
   "nameKey": "SHIP_PIRATE_BOMBER",
   "hull": "hull_corvette",
   "parts": [
-    { "part": "engine_medium", "x": 1, "y": 2 },
-    { "part": "reactor_small", "x": 3, "y": 2 },
-    { "part": "torpedo_launcher", "x": 3.5, "y": 0.5 },
-    { "part": "torpedo_launcher", "x": 3.5, "y": 4.5 },
-    { "part": "armor_reactive", "x": 5.5, "y": 2.5 },
-    { "part": "bridge", "x": 7, "y": 2.5 }
-  ]
+    {
+      "part": "engine_medium",
+      "x": 1,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 3.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 3.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_reactive",
+      "x": 5.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 7,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 3.5,
+      "rot": 0
+    }
+  ],
+  "shape": null,
+  "stance": null,
+  "look": null
 }

@@ -730,6 +730,7 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--map-reveal")) // bulutta görsel kontrol: yakın 40 sistem gezilmiş sayılır
             foreach (var ms in _sim.Galaxy.Systems.OrderBy(q => System.Numerics.Vector2.Distance(q.MapPosition, _sim.CurrentSystem.MapPosition)).Take(40)) { ms.Known = true; ms.Visited = true; }
         if (OS.GetCmdlineUserArgs().Contains("--map-demo")) OpenMap(); // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().Contains("--map-character")) { OpenMap(); _map.ShowCharacter(); _map.DemoHover(_sim.Galaxy.Neighbors(_sim.CurrentSystem.Id).FirstOrDefault(-1)); } // 14.12 karakter katmanı
         if (OS.GetCmdlineUserArgs().Contains("--newgame-demo")) { _sim.Clock.Paused = true; _menu.OpenNewGame(); }
         if (OS.GetCmdlineUserArgs().Contains("--nest-demo"))
         {

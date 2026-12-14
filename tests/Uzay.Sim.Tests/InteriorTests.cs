@@ -53,6 +53,70 @@ public class InteriorTests
         }
     }
 
+    /// <summary>
+    /// 14.12 "bilinen eksik" kapandı: her hazır/NPC/benzersiz tasarımda bütün silahlar beslenebilir, tayfa evinden (yaşam odası,
+    /// yoksa köprü) her silaha, reaktöre, kalkana ve motora zırha takılmadan yürür; yeri olan gemide yaşam odası ve koridor vardır.
+    /// </summary>
+    [Fact]
+    public void StockDesigns_CrewReachesEverything_AndHasQuartersAndCorridors()
+    {
+        int n = 0;
+        foreach (var f in Directory.GetFiles(Path.Combine(TestData.DataDir, "ships"), "*.json"))
+        {
+            var bp = GameCatalog.Parse<Blueprint>(File.ReadAllText(f), f);
+            var built = ShipBuilder.Build(bp, Round5Tests.Cat);
+            if (built.Design is not { } d) continue;
+            n++;
+            var a = InteriorFit.Audit(bp, Round5Tests.Cat);
+            Assert.True(a.Blocked == 0, $"{bp.Id}: {a.Blocked} silahın ikmal yolu kesik");
+            Assert.True(a.Unreached == 0, $"{bp.Id}: tayfa {a.Unreached} parçaya evinden ulaşamıyor");
+            Assert.True(a.Supply >= 0.99f, $"{bp.Id}: ikmal çarpanı {a.Supply:0.00}");
+            Assert.True(a.Response >= 1.0f, $"{bp.Id}: ortalama müdahale {a.Response:0.00}");
+            if (InteriorFit.Crewless(bp)) { Assert.Equal(0, a.Quarters); continue; }
+            int want = InteriorFit.WantedQuarters(d.Hull);
+            // yer varsa oda şart; 2×2 boş yeri kalmamış sıkışık gövdede (firkateyn, yük gemisi) tayfa köprüde yaşar
+            Assert.True(a.Quarters >= want || !a.HasRoom, $"{bp.Id}: {a.Quarters}/{want} yaşam odası, oysa yer var");
+            if (d.Hull.Cells >= 110) Assert.True(a.Quarters >= 2, $"{bp.Id}: büyük gemide {a.Quarters} yaşam odası");
+            if (a.Quarters > 0) Assert.True(a.Corridors > 0, $"{bp.Id}: yaşam odası var, koridor yok");
+            // yaşam odası koridora ya da başka bir odaya açılır (zırhla çevrili değil): odadan her silaha yol var
+            var it = Interior.For(d);
+            float limit = (d.Hull.Width + d.Hull.Height) * Logistics.BlockedPenalty - 0.01f;
+            for (int i = 0; i < d.Parts.Count; i++)
+                if (Logistics.IsSupplied(d.Parts[i].Def)) Assert.True(it.HomeDistance[i] < limit, $"{bp.Id}: {d.Parts[i].Def.Id} evden ulaşılmıyor");
+            // koridor tavanı aşılmadı, tasarım hâlâ geçerli (parça çakışması/güç açığı yok)
+            Assert.True(a.Corridors <= InteriorFit.CorridorCap(d.Hull) + 8, $"{bp.Id}: {a.Corridors} koridor");
+            Assert.True(built.IsValid, $"{bp.Id}: {string.Join(",", built.Issues.Select(x => x.Code))}");
+        }
+        Assert.True(n >= 35);
+    }
+
+    [Fact]
+    public void Furnish_AddsQuartersCorridorsAndHomeDoor_WithoutTouchingExistingParts()
+    {
+        // köprü zırhla çevrili, reaktör ve silah uzakta: oda + koridor + kapı gerekir
+        var core = new PartPlacement[] { new("reactor_small", 2, 3), new("laser", 3.5f, 0.5f), new("bridge", 8, 3.5f) };
+        var bp = new Blueprint { Id = "in", Hull = "hull_frigate", Parts = core.Concat(Wall()).ToList() };
+        var before = InteriorFit.Audit(bp, Round5Tests.Cat);
+        Assert.True(before.Unreached > 0);
+        var (parts, q, c, doors) = InteriorFit.Furnish(bp, Round5Tests.Cat);
+        var after = InteriorFit.Audit(bp with { Parts = parts }, Round5Tests.Cat);
+        Assert.Equal(1, q);
+        Assert.True(c > 0);
+        Assert.Equal(0, after.Unreached);
+        Assert.Equal(0, after.Blocked);
+        Assert.True(after.Response > before.Response);
+        foreach (var p in core) Assert.Contains(p, parts); // eski parçalar yerinde
+        // ikinci kez çalıştırmak oda eklemez
+        var (_, q2, _, _) = InteriorFit.Furnish(bp with { Parts = parts }, Round5Tests.Cat);
+        Assert.Equal(0, q2);
+        // robot gemi: oda yok, koridor var
+        var robot = new Blueprint { Id = "orgu_test", Hull = "hull_frigate", Parts = core.ToList() };
+        var (rp, rq, rc, _) = InteriorFit.Furnish(robot, Round5Tests.Cat);
+        Assert.Equal(0, rq);
+        Assert.True(rc > 0);
+        Assert.DoesNotContain(rp, x => x.Part == "quarters");
+    }
+
     [Fact]
     public void Quarters_NearParts_RespondFaster()
     {

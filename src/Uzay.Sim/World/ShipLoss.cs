@@ -36,6 +36,7 @@ public static class ShipLoss
     {
         int lost = (int)MathF.Ceiling(sim.CrewTotal * CrewLossShare);
         sim.CrewTotal = Math.Max(0, sim.CrewTotal - lost);
+        Aftermath.OnFlagshipLost(sim);
         return lost;
     }
 

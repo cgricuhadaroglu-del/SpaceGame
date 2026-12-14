@@ -78,7 +78,7 @@ public partial class QuestTracker : CanvasLayer
                 AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
             };
             if (e.Suggested) b.AddThemeFontOverride("font", UiTheme.Strong);
-            if (e.Kind.StartsWith("goal_")) { b.AddThemeColorOverride("font_color", new Color(0.95f, 0.8f, 0.45f)); b.TooltipText = Tr("QUESTS_GOAL_TIP"); }
+            if (e.Kind.StartsWith("goal_")) { b.AddThemeColorOverride("font_color", new Color(0.95f, 0.8f, 0.45f)); b.TooltipText = Tr(e.Kind == "goal_tide" ? "QUESTS_GOAL_TIDE_TIP" : "QUESTS_GOAL_TIP"); }
             if (e.Kind is "main" or "side" or "ancient") b.TooltipText = StoryText.StepTip(_sim!, e.Id) + "\n\n" + Tr("QUESTS_ROUTE_TIP");
             _box.AddChild(b);
         }
@@ -107,7 +107,10 @@ public partial class QuestTracker : CanvasLayer
             "escort" => string.Format(Tr("QUESTS_ESCORT"), where, e.Reward),
             "bounty" => string.Format(Tr("QUESTS_BOUNTY"), e.Done, e.Need, where, e.Reward),
             "survey" => string.Format(Tr("QUESTS_SURVEY"), e.Done, e.Need, where, e.Reward),
-            "bounty_return" or "survey_return" => string.Format(Tr("QUESTS_RETURN"), where, e.Reward),
+            "raid" or "signal" or "chart" or "salvage" => string.Format(Tr("QUESTS_" + e.Kind.ToUpperInvariant()), e.Done, e.Need, where, e.Reward),
+            "supply" => string.Format(Tr("QUESTS_SUPPLY"), e.Need, Tr("GOOD_" + e.Good.ToUpperInvariant()), where, e.Reward),
+            "goal_tide" => string.Format(Tr("QUESTS_GOAL_TIDE"), e.Id, e.Need - e.Done),
+            var k when k.EndsWith("_return") => string.Format(Tr("QUESTS_RETURN"), where, e.Reward),
             "main" => string.Format(Tr("QUESTS_MAIN"), StoryText.StepTitle(e.Id), where),
             "side" => string.Format(Tr("QUESTS_SIDE"), Tr("ARC_" + e.Id.Split('|')[0].ToUpperInvariant() + "_TITLE"), StoryText.StepTitle(e.Id), where),
             "ancient" => string.Format(Tr("QUESTS_ANCIENT"), Tr("ARC_" + e.Id.Split('|')[0].ToUpperInvariant() + "_TITLE"), StoryText.StepTitle(e.Id), where),

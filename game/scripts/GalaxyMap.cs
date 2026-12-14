@@ -14,7 +14,7 @@ namespace Uzay.Game;
 /// </summary>
 public partial class GalaxyMap : CanvasLayer
 {
-    public enum Mode { Politics, Economy, Danger, Relations }
+    public enum Mode { Politics, Economy, Danger, Relations, Character }
 
     private Simulation _sim = null!;
     private Control _canvas = null!;
@@ -74,6 +74,10 @@ public partial class GalaxyMap : CanvasLayer
         _modeRelations = new Button { Text = Tr("MAP_MODE_RELATIONS"), ToggleMode = true, TooltipText = Tr("MAP_MODE_RELATIONS_TIP") };
         _modeRelations.Pressed += () => SetMode(Mode.Relations);
         top.AddChild(_modeRelations);
+        // karakter katmanı (14.12): sistem karakteri eskiden yalnız sisteme girince yazıyordu
+        _modeCharacter = new Button { Text = Tr("MAP_MODE_CHARACTER"), ToggleMode = true, TooltipText = Tr("MAP_MODE_CHARACTER_TIP") };
+        _modeCharacter.Pressed += () => SetMode(Mode.Character);
+        top.AddChild(_modeCharacter);
         var close = new Button { Text = Tr("MAP_CLOSE") };
         close.Pressed += Close;
         top.AddChild(close);
@@ -109,6 +113,77 @@ public partial class GalaxyMap : CanvasLayer
     }
 
     private Button _probe = null!;
+    private Button _modeCharacter = null!;
+    public void ShowCharacter() => SetMode(Mode.Character);
+    /// <summary>Bulutta görsel kontrol: imleç bu sistemin üstündeymiş gibi ipucunu göster.</summary>
+    public void DemoHover(int system) { _hover = system; _demoHover = true; _canvas.QueueRedraw(); }
+    private bool _demoHover;
+
+    /// <summary>Karakter kümesi rengi (renk körü dostu: her kümenin ayrı BİÇİMİ de var, karar 305).</summary>
+    public static Color TraitColor(string group) => group switch
+    {
+        "wreck" => new Color(0.72f, 0.8f, 0.92f),
+        "danger" => new Color(1f, 0.47f, 0.32f),
+        "calm" => new Color(0.5f, 0.92f, 0.6f),
+        "signal" => new Color(0.42f, 0.88f, 1f),
+        "riches" => new Color(1f, 0.82f, 0.36f),
+        _ => new Color(0.8f, 0.62f, 1f), // ancient
+    };
+
+    /// <summary>Karakter simgesi: enkaz = kırık çift çizgi, tehlike = dört uçlu yıldız, sakin = halka, sinyal = yaylar, zenginlik = dolu elmas, kadim = içi noktalı altıgen.</summary>
+    private void DrawTrait(Vector2 c, string group, float r, float alpha, bool outlineOnly = false)
+    {
+        var col = new Color(TraitColor(group), alpha);
+        var ink = new Color(0.04f, 0.04f, 0.07f, alpha);
+        float w = Mathf.Max(1.5f, r * 0.3f);
+        switch (group)
+        {
+            case "wreck":
+                foreach (float off in new[] { -0.45f, 0.45f })
+                {
+                    var a = c + new Vector2(-r * 0.8f + off * r, r * 0.9f); var b = c + new Vector2(r * 0.2f + off * r, -r * 0.9f);
+                    _canvas.DrawLine(a, b, ink, w + 2.5f, true); _canvas.DrawLine(a, b, col, w, true);
+                }
+                break;
+            case "danger":
+            {
+                var pts = new Vector2[8];
+                for (int q = 0; q < 8; q++) pts[q] = c + Vector2.FromAngle(-Mathf.Pi / 2 + q * Mathf.Pi / 4) * (q % 2 == 0 ? r * 1.25f : r * 0.42f);
+                if (!outlineOnly) _canvas.DrawColoredPolygon(pts, col);
+                _canvas.DrawPolyline(pts.Append(pts[0]).ToArray(), outlineOnly ? col : ink, 1.5f, true);
+                break;
+            }
+            case "calm":
+                _canvas.DrawArc(c, r * 0.85f, 0, Mathf.Tau, 20, ink, w + 2.5f, true);
+                _canvas.DrawArc(c, r * 0.85f, 0, Mathf.Tau, 20, col, w, true);
+                break;
+            case "signal":
+                for (int k = 1; k <= 3; k++)
+                {
+                    _canvas.DrawArc(c + new Vector2(-r * 0.7f, r * 0.7f), r * 0.62f * k, -Mathf.Pi / 2, 0, 10, ink, w + 2f, true);
+                    _canvas.DrawArc(c + new Vector2(-r * 0.7f, r * 0.7f), r * 0.62f * k, -Mathf.Pi / 2, 0, 10, col, w * 0.85f, true);
+                }
+                break;
+            case "riches":
+            {
+                var pts = new[] { c + new Vector2(0, -r * 1.15f), c + new Vector2(r * 0.95f, 0), c + new Vector2(0, r * 1.15f), c + new Vector2(-r * 0.95f, 0) };
+                if (!outlineOnly) _canvas.DrawColoredPolygon(pts, col);
+                _canvas.DrawPolyline(pts.Append(pts[0]).ToArray(), outlineOnly ? col : ink, 1.5f, true);
+                break;
+            }
+            default:
+            {
+                var pts = new Vector2[7];
+                for (int q = 0; q < 7; q++) pts[q] = c + Vector2.FromAngle(q * Mathf.Pi / 3) * r;
+                _canvas.DrawPolyline(pts, ink, w + 2.5f, true);
+                _canvas.DrawPolyline(pts, col, w, true);
+                if (!outlineOnly) _canvas.DrawCircle(c, r * 0.3f, col);
+                break;
+            }
+        }
+    }
+
+    private string TraitName(StarSystem s) => Tr("SYSTRAIT_" + SystemTraits.Of(_sim.Galaxy, s).Id.ToUpperInvariant());
     private Button _beaconJump = null!;
 
     private void SetMode(Mode m)
@@ -118,6 +193,8 @@ public partial class GalaxyMap : CanvasLayer
         _modeEconomy.ButtonPressed = m == Mode.Economy;
         _modeDanger.ButtonPressed = m == Mode.Danger;
         _modeRelations.ButtonPressed = m == Mode.Relations;
+        _modeCharacter.ButtonPressed = m == Mode.Character;
+        if (_sim is not null && _selected >= 0) UpdateInfo(); // karakter açıklaması yalnız Karakter kipinde yazılır
         _canvas.QueueRedraw();
     }
 
@@ -204,7 +281,7 @@ public partial class GalaxyMap : CanvasLayer
         if (e is InputEventMouseMotion mm)
         {
             int h = SystemAt(mm.Position);
-            if (h != _hover) { _hover = h; _canvas.QueueRedraw(); }
+            if (h != _hover && !_demoHover) { _hover = h; _canvas.QueueRedraw(); }
         }
         else if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mb)
         {
@@ -243,6 +320,7 @@ public partial class GalaxyMap : CanvasLayer
                 FactionKind.Republic => "MAP_HINT_REPUBLIC",
                 _ => "MAP_HINT_NONE",
             }) + (_sim.Mech.Rumors.Contains(s.Id) ? "\n" + Tr("MAP_RUMOR_INFO") : "")
+               + (SystemTraits.Revealed(_sim, s) ? "\n" + string.Format(Tr("MAP_CHARACTER_HINT"), TraitName(s)) + " (" + Tr("TRAITGROUP_" + SystemTraits.Group(SystemTraits.Of(g, s).Id).ToUpperInvariant()) + ")" : "")
                + (s.Gates.Any(Uzay.Sim.World.AncientGates.IsAncient) || g.Systems.Any(o => o.Visited && o.Gates.Any(x => x.ToSystem == s.Id && Uzay.Sim.World.AncientGates.IsAncient(x))) ? "\n" + Tr("MAP_ANCIENT_LINK") : "");
         }
         else
@@ -252,10 +330,12 @@ public partial class GalaxyMap : CanvasLayer
             {
                 $"{Tr("MAP_OWNER")}: {FactionName(s.Owner)}",
                 $"{Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + s.Danger)}",
+                $"{Tr("MAP_CHARACTER")}: {TraitName(s)} ({Tr("TRAITGROUP_" + SystemTraits.Group(SystemTraits.Of(g, s).Id).ToUpperInvariant())})",
+                _mode == Mode.Character ? Tr("SYSTRAIT_" + SystemTraits.Of(g, s).Id.ToUpperInvariant() + "_TEXT") + "\n" + string.Format(Tr("MAP_CHARACTER_JOBS"), Tr("TRAITJOB_" + SystemTraits.Group(SystemTraits.Of(g, s).Id).ToUpperInvariant())) : "",
                 s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
                 g.Faction(s.Owner).Kind == FactionKind.Republic
                     ? $"{Tr("MAP_REPUTATION")}: {Reputation.Get(_sim, s.Owner):0} ({Tr(Reputation.TierKey(Reputation.Get(_sim, s.Owner)))})" : "",
-                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsSurvey ? string.Format(Tr("MAP_SURVEY"), c.Progress, c.Kills) : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
+                _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsField ? string.Format(Tr("MAP_JOB_" + c.Kind.ToUpperInvariant()), c.Progress, c.Kills) : c.IsSurvey ? string.Format(Tr("MAP_SURVEY"), c.Progress, c.Kills) : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
                 $"{Tr("MAP_PLANETS")}: {s.Planets.Count}" + (Surveys.CountDone(_sim, s.Id) > 0 ? "  " + string.Format(Tr("MAP_SURVEYED"), Surveys.CountDone(_sim, s.Id),
                     string.Join(", ", Enumerable.Range(0, s.Planets.Count).Where(i => Surveys.Done(_sim, s.Id, i)).Select(i => Surveys.Deposit(_sim, s.Id, i)).Where(d => d.richness >= 2).Select(d => Tr("GOOD_" + d.good.ToUpperInvariant())))) : ""),
                 string.Join("\n", _sim.Mech.TaskGroups.Where(t => t.System == s.Id).Select(t => string.Format(Tr("MAP_TASKGROUP"), t.Id, t.Ships.Count, Tr("MISSION_" + t.Mission.ToUpperInvariant())))),
@@ -457,6 +537,10 @@ public partial class GalaxyMap : CanvasLayer
                 Glow.Disc(_canvas, p, 95f, new Color(c, 0.2f));
             }
 
+        if (_mode == Mode.Character)
+            foreach (var s in g.Systems.Where(s => SystemTraits.Revealed(_sim, s)))
+                Glow.Disc(_canvas, ToScreen(s.MapPosition), s.Visited ? 80f : 50f, new Color(TraitColor(SystemTraits.Group(SystemTraits.Of(g, s).Id)), s.Visited ? 0.22f : 0.1f));
+
         if (_mode == Mode.Danger)
             foreach (var s in g.Systems.Where(s => s.Visited))
             {
@@ -536,6 +620,14 @@ public partial class GalaxyMap : CanvasLayer
                 float ap = 0.55f + 0.45f * Mathf.Sin((float)Time.GetTicksMsec() / 220f);
                 _canvas.DrawArc(p, 20, 0, Mathf.Tau, 32, new Color(1f, 0.25f, 0.2f, ap), 3f, true);
                 DrawText(font, p + new Vector2(0, -24), Tr("MAP_ARMADA"), 13, new Color(1f, 0.4f, 0.35f));
+            }
+            if (SystemTraits.Revealed(_sim, s))
+            {
+                // sistem karakteri: her kipte küçük simge (yıldızın solunda); Karakter kipinde büyük simge + ad. Söylenti = soluk, yalnız çerçeve.
+                string grp = SystemTraits.Group(SystemTraits.Of(g, s).Id);
+                bool big = _mode == Mode.Character;
+                DrawTrait(p + new Vector2(big ? -40 : -38, 0), grp, big ? 9f : 5.5f, s.Visited ? (big ? 1f : 0.8f) : 0.55f, !s.Visited);
+                if (big) DrawText(font, p + new Vector2(0, s.Visited ? 68 : 30), TraitName(s) + (s.Visited ? "" : " ?"), 13, new Color(TraitColor(grp), s.Visited ? 0.95f : 0.6f));
             }
             int nBase = _sim.Mech.Bases.Count(b => b.System == s.Id), nc = _sim.Mech.Colonies.Count(c => c.System == s.Id);
             if (nBase > 0) // oyuncu üssü (görev 611): altın kare, saldırı altındaysa kırmızı
@@ -690,9 +782,41 @@ public partial class GalaxyMap : CanvasLayer
             }
         }
 
+        // imleç altındaki sistemin karakter ipucu (her kipte): ad + tek satır açıklama
+        if (_hover >= 0 && g[_hover] is { } hs && SystemTraits.Revealed(_sim, hs))
+        {
+            var td = SystemTraits.Of(g, hs);
+            string grp = SystemTraits.Group(td.Id);
+            string head = TraitName(hs) + "  ·  " + Tr("TRAITGROUP_" + grp.ToUpperInvariant());
+            string body = hs.Visited ? Tr("SYSTRAIT_" + td.Id.ToUpperInvariant() + "_TEXT") + "\n" + string.Format(Tr("MAP_CHARACTER_JOBS"), Tr("TRAITJOB_" + grp.ToUpperInvariant()))
+                : string.Format(Tr("MAP_CHARACTER_HINT"), TraitName(hs));
+            const float tw = 300f;
+            var bs = font.GetMultilineStringSize(body, HorizontalAlignment.Left, tw - 20, 14);
+            var hp = ToScreen(hs.MapPosition) + new Vector2(30, -34 - bs.Y);
+            var box = new Rect2(hp, new Vector2(tw, bs.Y + 40));
+            if (box.End.X > size.X - 400) box.Position = new Vector2(ToScreen(hs.MapPosition).X - tw - 54, box.Position.Y);
+            if (box.Position.Y < 64) box.Position = new Vector2(box.Position.X, 64);
+            _canvas.DrawRect(box, new Color(0.06f, 0.07f, 0.1f, 0.93f));
+            _canvas.DrawRect(box, new Color(TraitColor(grp), 0.85f), false, 1.5f);
+            DrawTrait(box.Position + new Vector2(16, 17), grp, 6f, 1f);
+            _canvas.DrawString(font, box.Position + new Vector2(30, 22), head, HorizontalAlignment.Left, tw - 36, 15, TraitColor(grp));
+            _canvas.DrawMultilineString(font, box.Position + new Vector2(10, 44), body, HorizontalAlignment.Left, tw - 20, 14, -1, new Color(0.9f, 0.9f, 0.86f));
+        }
+
         // lejant
         var ly = size.Y - 40f;
-        if (_mode == Mode.Economy)
+        if (_mode == Mode.Character)
+        {
+            float lx = 60;
+            foreach (var grp in SystemTraits.Groups)
+            {
+                DrawTrait(new Vector2(lx + 6, ly - 5), grp, 6f, 1f);
+                string text = Tr("TRAITGROUP_" + grp.ToUpperInvariant());
+                _canvas.DrawString(font, new Vector2(lx + 20, ly), text, HorizontalAlignment.Left, -1, 16, new Color(0.9f, 0.88f, 0.8f));
+                lx += 40 + font.GetStringSize(text, HorizontalAlignment.Left, -1, 16).X;
+            }
+        }
+        else if (_mode == Mode.Economy)
         {
             float lx = 60;
             foreach (var kind in new[] { "mining", "forge", "farm", "trade", "frontier" })

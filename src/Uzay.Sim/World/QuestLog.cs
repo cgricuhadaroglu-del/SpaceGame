@@ -25,7 +25,7 @@ public static class QuestLog
             list.Add(new QuestEntry("alert", a.Kind, a.System, J(a.System), 0, 0, 0));
         foreach (var c in sim.Contracts)
         {
-            string kind = c.IsEscort ? "escort" : c.IsSurvey ? "survey" : c.IsBounty ? "bounty" : "delivery";
+            string kind = c.Kind.Length > 0 ? c.Kind : "delivery"; // escort, survey, bounty, raid, signal, chart, salvage, supply
             int need = c.IsTask ? c.Kills : c.Amount;
             int done = c.IsTask ? Math.Min(c.Progress, c.Kills) : 0;
             // görev bitti ama teslim edilmedi: hedef çıkış istasyonuna dönmek

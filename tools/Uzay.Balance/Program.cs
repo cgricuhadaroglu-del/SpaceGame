@@ -68,6 +68,28 @@ public static class Program
             }
             return 0;
         }
+        if (args.Length > 0 && args[0] == "--fit-interiors") // 14.12: hazır gemilerde tayfa yolu / yaşam odası denetimi ve tamamlama (InteriorFit)
+        {
+            bool write = args.Contains("--write");
+            Console.WriteLine("| Tasarım | Gövde hücresi | Boş hücre | Yaşam odası | Koridor | Kesik silah | Ulaşılmayan | İkmal | Müdahale | En uzak silah | Fiyat | Kütle |");
+            Console.WriteLine("|---|---:|---:|---|---|---|---|---|---|---|---|---|");
+            foreach (var f in Directory.GetFiles(Path.Combine(data, "ships"), "*.json").OrderBy(x => x))
+            {
+                var bp = GameCatalog.Parse<Blueprint>(File.ReadAllText(f), f);
+                var d0 = ShipBuilder.Build(bp, cat).Design;
+                if (d0 is null) continue;
+                var a = InteriorFit.Audit(bp, cat);
+                var (parts, q, c, dr) = InteriorFit.Furnish(bp, cat);
+                var nbp = bp with { Parts = parts };
+                var d1 = ShipBuilder.Build(nbp, cat).Design!;
+                var b = InteriorFit.Audit(nbp, cat);
+                Console.WriteLine(string.Format(Inv, "| {0} | {1} | {2} → {3} | {4} → {5} | {6} → {7} | {8} → {9} | {10} → {11} | {12:0.00} → {13:0.00} | {14:0.00} → {15:0.00} | {16:0.0} → {17:0.0} | {18:0} → {19:0} | {20:0} → {21:0} |",
+                    bp.Id, a.Cells, a.Free, b.Free, a.Quarters, b.Quarters, a.Corridors, b.Corridors, a.Blocked, b.Blocked, a.Unreached, b.Unreached, a.Supply, b.Supply, a.Response, b.Response, a.FarthestGun, b.FarthestGun,
+                    Fleet.Price(d0), Fleet.Price(d1), d0.Stats.Mass, d1.Stats.Mass));
+                if (write && (q + c + dr) > 0) File.WriteAllText(f, GameCatalog.ToJson(nbp));
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--mk-designs") // görev 347-350: üst kademe hazır tasarımlar (yükseltme zincirinden, güç güvenli)
         {
             foreach (var (baseId, era) in new[] { ("heavy_frigate", 3), ("strike_destroyer", 3), ("heavy_cruiser", 4), ("battleship", 5), ("interceptor", 3), ("fleet_carrier", 4) })
