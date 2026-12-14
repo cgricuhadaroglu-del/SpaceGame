@@ -53,8 +53,8 @@ EDITOR_SAVED,Saved: {0},Kaydedildi: {0}
 EDITOR_THRUST,Thrust,İtki
 EDITOR_DPS,Damage/s,Hasar/sn
 EDITOR_RANGE,range,menzil
-EDITOR_HINT,Pick a part on the left | Left click: pick up part | Right click / Del: remove | U: upgrade part | Wheel: zoom (while holding a part: rotate; Ctrl+wheel: zoom),"Soldan parça seç | Sol tık: parçayı al, taşı | Sağ tık / Del: sil | U: parçayı yükselt | Tekerlek: yakınlaştır (parça elindeyken: döndür; Ctrl+tekerlek: yakınlaştır)"
-EDITOR_HINT_PLACE,Left click: place | Q/E: rotate | hold Alt: no magnet | Right click / Esc: drop,Sol tık: yerleştir | Q/E: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
+EDITOR_HINT,Pick a part on the left (1-9 categories) | Drag a part to move it | Drag on empty space: box select | Right drag: remove | R: rotate | Ctrl+C/V: copy/paste | Alt+click: pick same part | Middle drag: pan,Soldan parça seç (1-9 kategoriler) | Parçayı tutup sürükle: taşı | Boşluktan sürükle: alan seç | Sağ sürükle: sök | R: döndür | Ctrl+C/V: kopyala/yapıştır | Alt+tık: aynısını al | Orta tuşla sürükle: kaydır
+EDITOR_HINT_PLACE,Click: place | Hold and drag: paint a row | R / wheel: rotate | hold Alt: no magnet | Right click / Esc: drop,Tık: yerleştir | Basılı sürükle: art arda koy | R / tekerlek: döndür | Alt basılı: mıknatıs yok | Sağ tık / Esc: bırak
 CAT_ALL,All,Hepsi
 CAT_REACTOR,Reactors,Reaktörler
 CAT_ENGINE,Engines,Motorlar
@@ -118,7 +118,7 @@ TRADE_ERR_NOTENOUGHSPACE,Not enough cargo space,Ambarda yer yok
 TRADE_ERR_NOTSOLD,Nothing to sell,Satacak bir şey yok
 EDITOR_APPLY,Apply and fly (F5),Onayla ve uç (F5)
 EDITOR_BACK,Back without changes,Değiştirmeden dön
-EDITOR_NO_STOCK,None in storage: buy it at a station,Depoda yok: istasyondan satın al
+EDITOR_NO_STOCK,None in storage and this shipyard does not sell it,Depoda yok ve bu tersane satmıyor
 EDITOR_MISSING,Missing part,Eksik parça
 EDITOR_CANT_APPLY,Fix the red items first,Önce kırmızı maddeleri düzelt
 EDITOR_HULL_COST,Hull change cost,Gövde değişim bedeli
@@ -1239,7 +1239,7 @@ EDITOR_UNDO_TIP,Undo the last change (Ctrl+Z),Son değişikliği geri al (Ctrl+Z
 EDITOR_REDO_TIP,Redo what you undid (Ctrl+Y),Geri alınanı yinele (Ctrl+Y)
 EDITOR_NOTHING_UNDO,Nothing to undo,Geri alınacak bir şey yok
 EDITOR_MIRROR,Mirror,Ayna
-EDITOR_MIRROR_TIP,Symmetric placement: every part is also placed on the other side (M),Simetrik yerleşim: her parça karşı tarafa da konur (M)
+EDITOR_MIRROR_TIP,"Symmetry: parts you place, remove or draw are repeated across the axis (M cycles)","Simetri: koyduğun, söktüğün ve çizdiğin her şey eksenin karşısında da yapılır (M ile değişir)"
 EDITOR_GRID,Grid,Izgara
 EDITOR_GRID_TIP,Snap to half cells so parts line up neatly (G),Parçalar düzgün hizalansın diye yarım hücreye yapıştır (G)
 EDITOR_COMPLETE,Fill in missing,Eksikleri tamamla
@@ -1249,12 +1249,12 @@ EDITOR_COMPLETE_NONE,"Nothing is missing, or there is no room",Eksik yok ya da y
 EDITOR_GUIDE,Guide,Rehber
 EDITOR_GUIDE_TIP,Step-by-step help for your first ship (F1),İlk gemin için adım adım yardım (F1)
 EDITOR_GUIDE_TITLE,Building a ship,Gemi yapımı
-EDITOR_GUIDE_1,"1. Pick a hull on the right, or start from a ready template.",1. Sağdan bir gövde seç ya da hazır bir şablonla başla.
-EDITOR_GUIDE_2,"2. Click a part on the left, then click on the hull to place it. Q/E rotates. Green means OK, red means it cannot go there.","2. Soldan bir parçaya tıkla, sonra gövdeye tıklayıp koy. Q/E döndürür. Yeşil uygun, kırmızı konamaz demek."
-EDITOR_GUIDE_3,"3. Every ship needs a bridge, an engine at the back and enough reactor power. 'Fill in missing' adds them for you.","3. Her geminin köprüsü, arkada motoru ve yeterli reaktör enerjisi olmalı. 'Eksikleri tamamla' bunları senin için ekler."
-EDITOR_GUIDE_4,4. Fixed weapons fire where the ship points (±12°). Turrets turn on their own. Hover a part to read what it does.,4. Sabit silahlar geminin baktığı yöne ateş eder (±12°). Taretler kendi döner. Parçanın ne yaptığını görmek için üstüne gel.
-EDITOR_GUIDE_5,5. Watch the mass and power bars and the list on the right. Each red item says how to fix it.,5. Sağdaki kütle ve enerji çubuklarına ve listeye bak. Her kırmızı madde nasıl düzeltileceğini söyler.
-EDITOR_GUIDE_6,"6. Mistake? Ctrl+Z undoes. Mirror places symmetric parts. When the list is green, press Fly (F5).",6. Hata mı? Ctrl+Z geri alır. Ayna simetrik koyar. Liste yeşil olunca Uç'a (F5) bas.
+EDITOR_GUIDE_1,"1. This is a shipyard. Open any ship, your first one included, and change everything: parts, layout, even the hull shape (H).","1. Burası bir tersane. İlk gemin dahil her gemiyi aç ve her şeyini değiştir: parçalar, yerleşim, hatta gövdenin biçimi (H)."
+EDITOR_GUIDE_2,"2. Pick a part on the left (tabs or keys 1-9) and click on the hull. Hold the button and drag to lay a row. R rotates. Green fits, red does not.","2. Soldan bir parça seç (sekmeler ya da 1-9 tuşları) ve gövdeye tıkla. Tuşu basılı tutup sürüklersen art arda koyar. R döndürür. Yeşil sığar, kırmızı sığmaz."
+EDITOR_GUIDE_3,"3. Drag a part to move it. Drag on empty space to box-select, then drag, rotate (R), flip (F), copy (Ctrl+C / Ctrl+V) or remove the whole group.","3. Parçayı tutup sürükleyerek taşı. Boşluktan sürükleyip alan seç; sonra grubu taşı, döndür (R), çevir (F), kopyala (Ctrl+C / Ctrl+V) ya da sök."
+EDITOR_GUIDE_4,4. Right click removes; right drag sweeps parts away. Removed parts go back to storage. Ctrl+Z undoes anything.,4. Sağ tık söker; sağ tuşla sürüklersen geçtiğin parçalar sökülür. Sökülen parça depoya döner. Ctrl+Z her şeyi geri alır.
+EDITOR_GUIDE_5,"5. Mirror (M) builds both sides at once. Layers at the top show crew routes, firing arcs and neighbour links.","5. Ayna (M) iki tarafı birden kurar. Üstteki katmanlar tayfa yollarını, atış açılarını ve komşuluk bağlarını gösterir."
+EDITOR_GUIDE_6,"6. The right panel is live: mass, power, heat, speed, firepower, and what this refit will cost. Parts you do not own are bought when you apply.","6. Sağ panel canlıdır: kütle, enerji, ısı, hız, ateş gücü ve bu değişikliğin bedeli. Elinde olmayan parçalar Onayla'da satın alınır."
 EDITOR_GUIDE_CLOSE,Got it,Anladım
 EDITOR_TEMPLATE,Template,Şablon
 EDITOR_TEMPLATE_TIP,Start from a ready design; templates are grouped by role,Hazır bir tasarımla başla; şablonlar role göre gruplu
@@ -1332,7 +1332,7 @@ TOAST_OUTPOST_BUILT,Outpost built on the {0} deposit: +{1:0} ¢ a day,{0} madeni
 TOAST_OUTPOST_COST,Not enough credits: an outpost here costs {0:0} ¢,Kredi yetmiyor: burada karakol {0:0} ¢
 TOAST_OUTPOST_NO_SITE,"No site: survey a planet first (hold Z next to it), then come back","Uygun yer yok: önce bir gezegeni tara (yanında Z basılı tut), sonra gel"
 TOAST_NEED_DOCK_TRADE,Dock at a station first (fly slowly into its ring),Önce bir istasyona yanaş (halkasına yavaşça gir)
-TOAST_NEED_DOCK_WORKSHOP,The workshop is at stations: dock first,Atölye istasyonlarda: önce yanaş
+TOAST_NEED_DOCK_WORKSHOP,The shipyard is at stations: dock first (any ship can be rebuilt there),Tersane istasyonlarda: önce yanaş (orada her gemi baştan kurulabilir)
 TOAST_NEED_GATE,Fly into a jump gate ring to jump (M opens the map),Atlamak için bir kapı halkasına gir (M haritayı açar)
 TOAST_NEED_PRIZE,No disabled ship nearby to capture or scrap,Yakında ele geçirilecek ya da sökülecek etkisiz gemi yok
 FLEET_ORDER_SALVAGE,Salvage,Hurda topla
@@ -1475,9 +1475,9 @@ CODEX_SITE_ANCIENT_GATE,Ancient gate,Kadim kapı
 CODEX_SITE_ANCIENT_GATE_TEXT,Some echoes wake a sleeping gate. It is not on any republic chart and leads three or more jumps away.,Bazı yankılar uyuyan bir kapıyı uyandırır. Hiçbir cumhuriyet haritasında yoktur ve üç ya da daha çok atlama öteye açılır.
 PART_SCANNER_LONG,Long-range scanner,Uzun menzilli tarayıcı
 PART_DESC_SCANNER_LONG,Reveals neighbor systems on entry and widens derelict reach.,"Sisteme girince komşuları gösterir, enkaz menzilini artırır."
-EDITOR_SELECTED,"{0} parts selected. Ctrl+C copy, Delete remove, Esc clear.","{0} parça seçili. Ctrl+C kopyala, Delete sil, Esc bırak."
+EDITOR_SELECTED,"{0} parts selected. Drag to move, R rotate, Ctrl+C copy, Ctrl+D duplicate, Delete remove.","{0} parça seçili. Sürükle taşı, R döndür, Ctrl+C kopyala, Ctrl+D çoğalt, Delete sök."
 EDITOR_COPY_NONE,Nothing to copy. Shift+click parts to select them.,Kopyalanacak parça yok. Shift+tık ile parça seç.
-EDITOR_COPIED,{0} parts copied. Move the mouse and press Ctrl+V.,{0} parça kopyalandı. İmleci götür ve Ctrl+V bas.
+EDITOR_COPIED,{0} parts copied. Ctrl+V takes them in hand.,{0} parça kopyalandı. Ctrl+V ile ele al.
 EDITOR_PASTE_EMPTY,Clipboard is empty. Select parts and press Ctrl+C.,Pano boş. Parça seç ve Ctrl+C bas.
 EDITOR_PASTED,Pasted {0} of {1} parts (the rest did not fit or are out of stock).,{1} parçanın {0} tanesi yapıştırıldı (kalanı sığmadı ya da envanterde yok).
 EDITOR_DELETED,{0} parts removed (Ctrl+Z brings them back).,{0} parça kaldırıldı (Ctrl+Z geri getirir).
@@ -1488,7 +1488,7 @@ TEST_FIGHT_START,Test fight: two pirates are coming. Press {0} to return to the 
 TEST_FIGHT_NO_SAVE,Test fights are not saved.,Test savaşı kaydedilmez.
 HUD_TEST_FIGHT,TEST FIGHT: {0} enemies left. [{1}] back to workshop,TEST SAVAŞI: {0} düşman kaldı. [{1}] atölyeye dön
 HUD_TEST_FIGHT_WON,TEST FIGHT won! [{1}] back to workshop,TEST SAVAŞI kazanıldı! [{1}] atölyeye dön
-EDITOR_GUIDE_7,"7. Shift+click selects several parts. Ctrl+C / Ctrl+V copies them, Delete removes them. 'Test fight' (F6) tries the design against pirates for free.","7. Shift+tık ile birden çok parça seç. Ctrl+C / Ctrl+V kopyalar, Delete siler. 'Test savaşı' (F6) tasarımı korsanlara karşı bedavaya dener."
+EDITOR_GUIDE_7,"7. Every ship needs a bridge, an engine and enough power; red lines say how to fix it. 'Test fight' (F6) tries the design for free.","7. Her gemiye köprü, motor ve yeterli enerji gerekir; kırmızı satırlar nasıl düzeltileceğini söyler. 'Test savaşı' (F6) tasarımı bedavaya dener."
 LOAD_TIP_38,Alt+drag a box around fleet ships to put them in a group. Alt+1-5 changes that group's stance.,"Filo gemilerinin etrafına Alt+sürükle ile kutu çiz, gruba al. Alt+1-5 o grubun duruşunu değiştirir."
 LOAD_TIP_39,Derelict capital ships drift in dangerous systems. Hold scan next to one to restore it for a quarter of its price.,"Tehlikeli sistemlerde terk edilmiş dev gemiler sürüklenir. Yanında taramayı basılı tut, fiyatının dörtte birine onar."
 LOAD_TIP_40,"In the workshop, 'Test fight' (F6) tries your design against two pirates. It costs nothing and is never saved.","Atölyede 'Test savaşı' (F6) tasarımını iki korsana karşı dener. Bedavadır, hiç kaydedilmez."
@@ -4709,3 +4709,48 @@ TRAITJOB_CALM,deliveries,teslimat
 TRAITJOB_SIGNAL,signal jobs,sinyal işi
 TRAITJOB_RICHES,supply,tedarik
 TRAITJOB_ANCIENT,charting,haritalama
+EDITOR_HINT_PART,Drag: move | Click: select | Ctrl+drag: duplicate | R: rotate in place | U: upgrade | Right click / Del: remove,Sürükle: taşı | Tık: seç | Ctrl+sürükle: çoğalt | R: yerinde döndür | U: yükselt | Sağ tık / Del: sök
+EDITOR_HINT_GROUP,Click: place the group | R: rotate | F: flip | Right click / Esc: cancel,Tık: grubu koy | R: döndür | F: çevir | Sağ tık / Esc: vazgeç
+EDITOR_HINT_GROUP_BAD,{0} of {1} parts do not fit here (red),{1} parçanın {0} tanesi buraya sığmıyor (kırmızı)
+EDITOR_MOVE_BLOCKED,"It does not fit here. Still in hand: try another spot, or Esc to put it back.",Buraya sığmıyor. Hâlâ elinde: başka yere dene ya da Esc ile eski yerine koy.
+EDITOR_PLACE_BLOCKED,It cannot go here,Buraya konamaz
+EDITOR_PART_LOCKED,This part is not researched yet,Bu parça henüz araştırılmadı
+EDITOR_ROTATE_CARRY,"No room to turn in place: the group is in your hand, put it somewhere that fits","Yerinde dönmeye yer yok: grup elinde, sığdığı yere koy"
+EDITOR_PASTE_CARRY,"{0} parts in hand: click to stamp them, Esc to stop","{0} parça elinde: tıkladıkça basılır, Esc ile bırak"
+EDITOR_MIRROR_0,Mirror: off,Ayna: kapalı
+EDITOR_MIRROR_1,Mirror: port/starboard,Ayna: borda (üst/alt)
+EDITOR_MIRROR_2,Mirror: bow/stern,Ayna: baş/kıç
+EDITOR_MIRROR_3,Mirror: four-way,Ayna: dört yön
+EDITOR_CANT_AFFORD,"Not enough credits: this refit costs {0:0} ¢, you have {1:0} ¢","Kredi yetmiyor: bu değişiklik {0:0} ¢, sende {1:0} ¢ var"
+EDITOR_HELPERS,Helpers,Yardımcılar
+EDITOR_FURNISH,Fit interior,İç düzeni tamamla
+EDITOR_FURNISH_TIP,"Adds quarters, corridors and doors to empty cells so the crew reaches everything. Existing parts stay.","Boş hücrelere yaşam odası, koridor ve kapı ekler; tayfa her yere ulaşır. Var olan parçalara dokunmaz."
+EDITOR_FURNISH_NONE,Nothing to add: the interior is already complete or there is no room,Eklenecek bir şey yok: iç düzen tamam ya da yer kalmadı
+EDITOR_FURNISHED,Interior fitted: {0} parts added,İç düzen tamamlandı: {0} parça eklendi
+EDITOR_ROTATE,Rotate,Döndür
+EDITOR_ROTATE_TIP,"Rotate the part in hand, or the selection in place (R, Q/E)","Eldeki parçayı ya da seçimi yerinde döndür (R, Q/E)"
+EDITOR_FLIP,Flip,Çevir
+EDITOR_FLIP_TIP,Mirror the part in hand or the selection top to bottom (F),Eldeki parçayı ya da seçimi üstten alta çevir (F)
+EDITOR_COPY,Copy,Kopyala
+EDITOR_COPY_TIP,Copy the selection (Ctrl+C). Ctrl+X cuts.,Seçimi kopyala (Ctrl+C). Ctrl+X keser.
+EDITOR_PASTE,Paste,Yapıştır
+EDITOR_PASTE_TIP,Take the copied parts in hand and stamp them (Ctrl+V),Kopyalanan parçaları ele al ve bas (Ctrl+V)
+EDITOR_DUPLICATE,Duplicate,Çoğalt
+EDITOR_DUPLICATE_TIP,"Copy the selection straight into your hand (Ctrl+D, or Ctrl+drag a part)",Seçimi doğrudan ele kopyala (Ctrl+D ya da parçayı Ctrl ile sürükle)
+EDITOR_DELETE,Remove,Sök
+EDITOR_DELETE_TIP,Remove the selected parts (Delete). They go back to storage.,Seçili parçaları sök (Delete). Depoya dönerler.
+EDITOR_LINKS,Links,Bağlar
+EDITOR_LINKS_TIP,"Neighbour effects: a gun touching a reactor fires faster (green), touching a radiator runs cooler (blue), touching an engine runs hotter (red)","Komşuluk etkileri: reaktöre dokunan silah hızlı ateşler (yeşil), radyatöre dokunan az ısınır (mavi), motora dokunan fazla ısınır (kırmızı)"
+EDITOR_CAT_KEY,Shortcut: {0},Kısayol: {0}
+EDITOR_NOT_SOLD,not sold,satılmıyor
+EDITOR_HEAT,Heat (made / cooled),Isı (üretim / soğutma)
+EDITOR_SUPPLY,Crew supply,Tayfa ikmali
+EDITOR_RESPONSE,Damage response,Hasar müdahalesi
+EDITOR_VALUE,Ship value,Gemi değeri
+EDITOR_PART_COUNT,{0} parts · tier {1},{0} parça · kademe {1}
+EDITOR_NO_YARD,Not docked: only parts you own can be used,Yanaşık değilsin: yalnız elindeki parçalar kullanılır
+EDITOR_CHANGE_COST,This refit costs: {0:0} ¢,Bu değişikliğin bedeli: {0:0} ¢
+EDITOR_MORE_ITEMS,and {0} more items,ve {0} kalem daha
+EDITOR_TO_STORAGE,{0} removed parts go back to storage,Sökülen {0} parça depoya dönecek
+EDITOR_FLY_BROKE,Not enough credits for this refit,Bu değişikliğe kredin yetmiyor
+EDITOR_HULL_LOCKED,This hull is not researched yet,Bu gövde henüz araştırılmadı

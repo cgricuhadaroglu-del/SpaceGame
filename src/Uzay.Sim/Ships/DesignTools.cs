@@ -54,6 +54,49 @@ public static class DesignTools
     /// <summary>Parça ayna ekseni üstünde mi (aynası kendisiyle çakışır).</summary>
     public static bool OnAxis(PartPlacement p, HullDef hull) => MathF.Abs(p.Y - hull.Height / 2f) < 0.26f;
 
+    /// <summary>Baş/kıç aynası (atölye v2): X çevrilir, 0↔180.</summary>
+    public static PartPlacement MirrorX(PartPlacement p, HullDef hull) =>
+        p with { X = hull.Width - p.X, Rot = p.Rot switch { 0 => 180, 180 => 0, _ => p.Rot } };
+
+    public static bool OnAxisX(PartPlacement p, HullDef hull) => MathF.Abs(p.X - hull.Width / 2f) < 0.26f;
+
+    /// <summary>
+    /// Ayna kipi (atölye v2): 0 kapalı, 1 borda (üst/alt), 2 baş/kıç, 3 dört yön. Parçanın ayna eşlerini verir (kendisi hariç,
+    /// eksen üstündeki parçanın kendisiyle çakışan eşi atlanır).
+    /// </summary>
+    public static List<PartPlacement> Mirrors(PartPlacement p, HullDef hull, int mode)
+    {
+        var list = new List<PartPlacement>();
+        void Add(PartPlacement m)
+        {
+            if (MathF.Abs(m.X - p.X) < 0.26f && MathF.Abs(m.Y - p.Y) < 0.26f) return;
+            if (list.Any(o => MathF.Abs(o.X - m.X) < 0.26f && MathF.Abs(o.Y - m.Y) < 0.26f)) return;
+            list.Add(m);
+        }
+        if (mode is 1 or 3) Add(Mirror(p, hull));
+        if (mode is 2 or 3) Add(MirrorX(p, hull));
+        if (mode == 3) Add(MirrorX(Mirror(p, hull), hull));
+        return list;
+    }
+
+    /// <summary>Grubu eksen noktası etrafında saat yönünde 90° döndürür (steps: 1 = 90°, -1 = -90°). Eksen hücre merkezi olmalı ki ızgara hizası korunsun.</summary>
+    public static List<PartPlacement> RotateGroup(IEnumerable<PartPlacement> parts, Vector2 pivot, int steps)
+    {
+        steps = ((steps % 4) + 4) % 4;
+        var list = new List<PartPlacement>();
+        foreach (var p in parts)
+        {
+            float dx = p.X - pivot.X, dy = p.Y - pivot.Y;
+            for (int k = 0; k < steps; k++) (dx, dy) = (-dy, dx);
+            list.Add(p with { X = pivot.X + dx, Y = pivot.Y + dy, Rot = (p.Rot + 90 * steps) % 360 });
+        }
+        return list;
+    }
+
+    /// <summary>Grubu eksen noktasından geçen yatay çizgiye göre çevirir (borda aynası).</summary>
+    public static List<PartPlacement> FlipGroup(IEnumerable<PartPlacement> parts, Vector2 pivot) =>
+        parts.Select(p => p with { Y = 2 * pivot.Y - p.Y, Rot = p.Rot switch { 90 => 270, 270 => 90, _ => p.Rot } }).ToList();
+
     /// <summary>Sorunun nasıl çözüleceğini anlatan strings.csv anahtarı (görev 158).</summary>
     public static string FixKey(BuildIssue issue) => issue.TextKey + "_FIX";
 

@@ -3,6 +3,27 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.46", "date": "2026-12-14",
+      "tr": [
+        "Atölye artık bir tersane: yanaşıkken araştırması açık her parçayı doğrudan gemiye koyarsın, bedeli Onayla'da ödenir. Önce depodaki parçalar kullanılır, sökülen parça depoya döner. İlk gemin dahil her gemi baştan kurulabilir.",
+        "Cosmoteer tarzı araçlar: parçayı tutup sürükle, boşluktan sürükleyip alan seç, grubu taşı, döndür (R), çevir (F), kopyala-yapıştır (Ctrl+C/V), çoğalt (Ctrl+D ya da Ctrl+sürükle).",
+        "Parça elindeyken tuşu basılı sürükleyince art arda koyar; sağ tuşla sürükleyince geçtiğin parçaları söker. Her sürükleme tek geri-al adımıdır.",
+        "Ayna kipleri (M): borda, baş/kıç ve dört yön; koyma, sökme ve gövde çizimi aynalanır.",
+        "Resimli parça paleti: kategori sekmeleri (1-9), fiyat ve depodaki adet. Üstte araç çubuğu, sağda canlı istatistik: kütle, enerji, ısı çubukları, mevcut gemiye göre fark ve bu değişikliğin bedeli.",
+        "Yeni Bağlar katmanı reaktör, radyatör ve motor komşuluğunu gösterir. İç düzeni tamamla düğmesi oda, koridor ve kapıyı kendisi ekler. Alt+tık imlecin altındaki parçanın aynısını ele alır.",
+        "Gövdeyi büyütmenin bedeli artık hesaplanıyor (yeni gövde fiyatı eksi eskisi)."
+      ],
+      "en": [
+        "The workshop is now a shipyard: while docked you place any researched part straight onto the ship and pay when you apply. Parts in storage are used first and removed parts go back to storage. Any ship, your first one included, can be rebuilt.",
+        "Cosmoteer-style tools: drag a part to move it, drag on empty space to box-select, then move, rotate (R), flip (F), copy and paste (Ctrl+C/V) or duplicate (Ctrl+D or Ctrl+drag) the group.",
+        "Holding the button and dragging with a part in hand lays a row; dragging with the right button sweeps parts away. Each drag is one undo step.",
+        "Mirror modes (M): port/starboard, bow/stern and four-way; placing, removing and hull drawing are all mirrored.",
+        "Picture part palette: category tabs (1-9), price and count in storage. Toolbar on top, live stats on the right: mass, power and heat bars, the difference from your current ship and what the refit costs.",
+        "New Links layer shows reactor, radiator and engine neighbours. Fit interior adds quarters, corridors and doors for you. Alt+click picks the same part as the one under the cursor.",
+        "Growing the hull now has a price (new hull price minus the old one)."
+      ]
+    },
+    {
       "version": "0.45", "date": "2026-12-14",
       "tr": [
         "Gemi içi düzen Cosmoteer mantığıyla: zırh tayfanın yolunu keser, yeni Zırh Kapısı parçası geçit açar; koridorda tayfa 2,5 kat hızlı yürür, parça içinde yavaşlar.",
