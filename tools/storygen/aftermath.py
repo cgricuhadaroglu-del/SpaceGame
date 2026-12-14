@@ -1,0 +1,147 @@
+# Oyun sonrası uzun zincir: GRİ İZ (gen.py içinde exec edilir).
+# Kullanıcı 14.12 06:28Z (ölçüm raporu bölüm 20): ana hikâye bitince uzun hedef yok; "ana hikâye bitince açılan tek bir uzun zincir
+# (Boş Ana'nın izi)". Kurallar: Boş Ana ANILIR ama GÖRÜNMEZ (main_arc3.py); son söz MS_EPILOGUE_HOLLOW'dan devam eder: Sayıcılar
+# kararın verildiği gece tek bir sinyal kaydetti ve saymayı bırakmadı. Zincir o sayımı sürer. Öldürülecek bir son düşman yok:
+# oyuncu sesi susturamaz, yalnız ne kadar uzağa ulaştığını öğrenir ve bir şey seçer.
+# Adımlar oyun sonrasının tekrar eden işlerine bağlanır (sözleşme, bölge yatıştırma, adlı yer keşfi, yan hikâye) ki
+# serbest oyunun bir yönü olsun. Her adımın savaşsız yolu var. Yalnız ana hikâye bitince duyulur (afterMain).
+
+for _k, _en, _tr in [
+    ("STORY_SIDE", "Finish side stories ({0:0}/{1:0})", "Yan hikâye bitir ({0:0}/{1:0})"),
+    ("REGIONS_PACIFIED", "Calm a whole region ({0:0}/{1:0})", "Bir bölgeyi yatıştır ({0:0}/{1:0})"),
+    ("LANDMARKS", "Find named places ({0:0}/{1:0})", "Adlı yer bul ({0:0}/{1:0})"),
+    ("SIGNALS", "Resolve hidden signals ({0:0}/{1:0})", "Gizli sinyal çöz ({0:0}/{1:0})"),
+]:
+    S("MS_ALT_CAREER_" + _k, _en, _tr)
+S("TITLE_GREY_WITNESS", "Witness to the Count", "Sayımın Tanığı")
+
+
+def H(sid, n, who, expr, en, tr):
+    return line(who, expr, f"{kp(sid)}_L{n}", en, tr)
+
+
+arc("hollow_trail", {"afterMain": True},
+    ("The Grey Trail", "Gri İz"),
+    ("The Tally are still counting one signal from beyond the gates. They want to show it to whoever stood at the Silent Gate.",
+     "Sayıcılar kapıların ötesinden gelen tek bir sinyali hâlâ sayıyor. Onu Sessiz Kapı'da durmuş olana göstermek istiyorlar."),
+    [step("h_trail_1", 0, ("The count", "Sayım"),
+          ("A Tally relay is parked in {0}. Slow down beside it and let it read you.", "{0} sisteminde bir Sayıcı rölesi bekliyor. Yanında yavaşla, seni okusun."),
+          say=[H("h_trail_1", 1, "narrator", "act",
+                 "The relay is a black-and-white cube the size of a house. It has been here since the night of your choice. It has not moved a hand's width.",
+                 "Röle ev büyüklüğünde, siyah beyaz bir küp. Karar verdiğin geceden beri burada. Bir karış kıpırdamamış.")],
+          done=[H("h_trail_1", 2, "narrator", "act",
+                  "It speaks in the flat voice of the unit called One. \"Count is four hundred thousand and rising. One pulse, same length, same gap. It is not a beacon. Beacons do not wait for an answer.\"",
+                  "Bir adlı birimin düz sesiyle konuşuyor. \"Sayı dört yüz bin ve artıyor. Tek darbe, aynı uzunluk, aynı aralık. Bu bir fener değil. Fenerler cevap beklemez.\"")],
+          alts=[alt("site", "explore", system="anchor", time=15), alt("still", "any", system="anchor", time=40)]),
+
+     step("h_trail_2", 0, ("Grey money", "Gri para"),
+          ("One says the pulse pays people. Follow the money: finish contracts, sell cargo, or buy a port clerk's ledger in {0}.",
+           "Bir, darbenin insanlara ödeme yaptığını söylüyor. Parayı izle: sözleşme bitir, mal sat ya da {0} sisteminde bir liman kâtibinin defterini satın al."),
+          say=[H("h_trail_2", 1, "narrator", "act",
+                 "\"Each pulse, a payment clears somewhere in your ports. Small sums. The coins weigh right and ring wrong. Your people call them grey credits and spend them anyway.\"",
+                 "\"Her darbede limanlarınızın birinde bir ödeme kapanıyor. Küçük tutarlar. Paralar doğru tartıyor, yanlış ses veriyor. Sizinkiler onlara gri kredi diyor ve yine de harcıyor.\"")],
+          done=[H("h_trail_2", 2, "narrator", "act",
+                  "The trail is not a line. It is a habit. Dockhands, a customs chief, a widow who rents out one berth. None of them knows who pays. All of them were paid for the same thing: to leave one door unlocked.",
+                  "İz bir çizgi değil. Bir alışkanlık. Rıhtım işçileri, bir gümrük şefi, tek rıhtım kiralayan bir dul. Hiçbiri kimin ödediğini bilmiyor. Hepsine aynı şey için ödenmiş: bir kapıyı kilitsiz bırakmak.")],
+          alts=[alt("career", "trade", key="contracts_done", count=4), alt("sold", "trade", count=60),
+                alt("pay", "diplomacy", system="anchor", amount=1800, station="none"), alt("kill", "combat", count=18)]),
+
+     step("h_trail_3", 0, ("The unlocked door", "Kilitsiz kapı"),
+          ("The payments point to a dead cargo dock in {0}. Go and look at what was left unlocked.", "Ödemeler {0} sistemindeki ölü bir yük rıhtımını gösteriyor. Git, neyin kilitsiz bırakıldığına bak."),
+          done=[H("h_trail_3", 1, "narrator", "act",
+                  "A dock with no ships and every hatch open. Inside, a man sits at a desk filling a ledger. His hands are grey to the wrist. He does not look up. \"You are early,\" he says. \"She said someone would come after the gate. She did not say so soon.\"",
+                  "Gemisi olmayan, bütün kapakları açık bir rıhtım. İçeride bir adam masada defter dolduruyor. Elleri bileğine kadar gri. Başını kaldırmıyor. \"Erkencisin,\" diyor. \"Kapıdan sonra birinin geleceğini söylemişti. Bu kadar çabuk demedi.\"")],
+          alts=[alt("site", "explore", system="anchor_near", time=18), alt("site", "explore", system="anchor_near", time=6, gear="archaeology")],
+          spawn={"kind": "pirates", "count": 4, "system": "anchor_near"}),
+
+     step("h_trail_4", 0, ("The clerk", "Kâtip"),
+          ("The clerk will not fight and will not run. Decide what to do with him and his ledger.", "Kâtip ne dövüşecek ne kaçacak. Onunla ve defteriyle ne yapacağına karar ver."),
+          choice=[opt("h_trail_4", "ledger", "Take the ledger", "Defteri al",
+                      "Every payment, every port. The republics will pay for a copy.", "Her ödeme, her liman. Cumhuriyetler bir kopyası için para verir.",
+                      credits=1500, flag="grey_ledger",
+                      then=[H("h_trail_4", 1, "narrator", "act", "He lets go of it without a word. His hand stays in the shape of holding a pen.",
+                              "Tek kelime etmeden bırakıyor. Eli kalem tutar gibi kalıyor.")]),
+                  opt("h_trail_4", "ask", "Ask what she promised him", "Ona ne vaat ettiğini sor",
+                      "No money in it. You learn how the voice bargains.", "İçinde para yok. Sesin nasıl pazarlık ettiğini öğrenirsin.",
+                      research=60, flag="grey_asked",
+                      then=[H("h_trail_4", 2, "narrator", "act", "\"My daughter's fever broke the night I said yes. I have never asked whether those two things touch. I keep the ledger so I do not have to ask.\"",
+                              "\"Evet dediğim gece kızımın ateşi düştü. Bu iki şeyin birbirine değip değmediğini hiç sormadım. Sormak zorunda kalmamak için defter tutuyorum.\"")]),
+                  opt("h_trail_4", "leave", "Close the hatches and leave him", "Kapakları kapat, onu bırak",
+                      "The Free Port League hears you sealed a dead dock and asks no questions.", "Serbest Liman Birliği ölü bir rıhtımı mühürlediğini duyar ve soru sormaz.",
+                      rep={"minor_league": 8}, flag="grey_left",
+                      then=[H("h_trail_4", 3, "narrator", "act", "He is still writing when the last hatch seals. The pulse does not miss a beat.",
+                              "Son kapak mühürlenirken hâlâ yazıyor. Darbe tek vuruş atlamıyor.")])],
+          site="anchor_near"),
+
+     step("h_trail_5", 0, ("What the Houses wrote", "Hanelerin yazdığı"),
+          ("The Keepers knew this voice. Read what the Eight Houses left about it, or search the named places of the galaxy for their marks.",
+           "Bekçiler bu sesi tanıyordu. Sekiz Hane'nin onun hakkında bıraktığını oku ya da galaksinin adlı yerlerinde izlerini ara."),
+          say=[H("h_trail_5", 1, "narrator", "act",
+                 "One again. \"Your Keepers closed the gates and wrote down why. We have counted their chapters. We cannot read grief. You can.\"",
+                 "Yine Bir. \"Bekçileriniz kapıları kapattı ve nedenini yazdı. Bölümlerini saydık. Biz yas okuyamıyoruz. Sen okuyabilirsin.\"")],
+          done=[H("h_trail_5", 2, "narrator", "act",
+                  "It is never named in the chronicles. There is only a gap the same shape in every House's hand: a page where the ink stops and starts again lower down, as if the writer waited for something to finish speaking.",
+                  "Kroniklerde adı hiç geçmiyor. Yalnız her Hane'nin yazısında aynı biçimde bir boşluk var: mürekkebin durup daha aşağıdan yeniden başladığı bir sayfa, yazan sanki bir şeyin konuşmasını bitirmesini beklemiş gibi.")],
+          alts=[alt("chronicle", "explore", count=6), alt("lore_read", "explore", count=3), alt("career", "explore", key="landmarks", count=10),
+                alt("career", "explore", key="signals", count=8)]),
+
+     step("h_trail_6", 0, ("A quiet road", "Sessiz bir yol"),
+          ("The pulse is easier to follow where nobody is shooting. Calm a whole region, clear camps, or close out other people's unfinished stories.",
+           "Darbeyi kimsenin ateş etmediği yerde izlemek daha kolay. Bir bölgeyi yatıştır, kamp temizle ya da başkalarının yarım kalmış hikâyelerini kapat."),
+          done=[H("h_trail_6", 1, "narrator", "act",
+                  "With the guns quiet, One hears a second thing under the pulse. \"There is an echo. Our count was wrong by half. Something close to you is answering it.\"",
+                  "Toplar susunca Bir, darbenin altında ikinci bir şey duyuyor. \"Bir yankı var. Sayımız yarı yarıya yanlışmış. Sana yakın bir şey ona cevap veriyor.\"")],
+          alts=[alt("career", "combat", key="regions_pacified", count=1), alt("career", "combat", key="camps_cleared", count=14),
+                alt("career", "explore", key="story_side", count=3), alt("career", "trade", key="contracts_done", count=8)]),
+
+     step("h_trail_7", 0, ("The place that listens", "Dinleyen yer"),
+          ("The echo comes from {0}. Go there, cut your engines and keep your weapons cold until it has finished.",
+           "Yankı {0} sisteminden geliyor. Oraya git, motorları kes ve bitene kadar silahlarını soğuk tut."),
+          say=[H("h_trail_7", 1, "whisper", "hunger", "...you kept a door... ...we only want to stand in it...", "...bir kapı tuttun... ...biz yalnızca eşiğinde durmak istiyoruz...")],
+          done=[H("h_trail_7", 2, "narrator", "act",
+                  "The answer is coming from an old gate-tender's buoy, long dead, its antenna rebuilt by hands that worked for coins. It has been saying one word back, once per pulse, for longer than you have been alive: \"Here.\"",
+                  "Cevap eski bir kapı bakıcısı şamandırasından geliyor; çoktan ölmüş, anteni para için çalışan ellerce yeniden kurulmuş. Senin ömründen uzun bir süredir her darbeye tek kelimeyle karşılık veriyor: \"Buradayım.\"")],
+          alts=[alt("still", "any", system="anchor_far", time=45), alt("kill", "combat", system="anchor_far", faction="ash", count=8),
+                alt("site", "explore", system="anchor_far", time=25, gear="xeno")],
+          spawn={"kind": "ash", "count": 8, "system": "anchor_far", "power": 2.4}),
+
+     step("h_trail_8", 0, ("Those who came to the door", "Kapıya gelenler"),
+          ("The buoy has called more than a voice. Hold it against what gathers in {0}, starve them of what they came for, or outlast them.",
+           "Şamandıra bir sesten fazlasını çağırmış. {0} sisteminde toplananlara karşı onu tut, geldikleri şeyi onlardan esirge ya da onlardan uzun dayan."),
+          say=[H("h_trail_8", 1, "narrator", "act",
+                 "They are not hers. They are everything that hears her and mistakes it for home: Ash shades, grey-handed crews in rented hulls, one ship with no markings that never fires and never leaves.",
+                 "Onlar onun değil. Onu duyup evi sanan her şey: Kül gölgeleri, kiralık gövdelerde gri elli tayfalar, hiç ateş etmeyen ve hiç gitmeyen işaretsiz tek bir gemi.")],
+          done=[H("h_trail_8", 2, "narrator", "act",
+                  "When it is over the unmarked ship is gone. It did not jump. One checks twice. \"It was never on our count. We were counting around it.\"",
+                  "Bittiğinde işaretsiz gemi yok. Atlamadı. Bir iki kez kontrol ediyor. \"Sayımızda hiç yoktu. Onun çevresinden sayıyormuşuz.\"")],
+          alts=[alt("kill", "combat", system="anchor_far", faction="ash", count=14), alt("deliver", "industry", system="anchor_far", good="void_shard", amount=30, station="none"),
+                alt("days", "any", count=10)],
+          spawn={"kind": "ash", "count": 11, "system": "anchor_far", "boss": True, "power": 3.6},
+          reward={"credits": 4000, "research": 80, "title": "grey_witness"}),
+
+     step("h_trail_9", 0, ("Here", "Buradayım"),
+          ("The buoy still says its one word. The pulse still waits for it. Decide what the galaxy answers.", "Şamandıra hâlâ tek kelimesini söylüyor. Darbe hâlâ onu bekliyor. Galaksinin ne cevap vereceğine karar ver."),
+          choice=[opt("h_trail_9", "silence", "Cut the antenna", "Anteni kes",
+                      "The answer stops. The pulse does not. Nobody is paid tomorrow.", "Cevap durur. Darbe durmaz. Yarın kimseye ödeme yapılmaz.",
+                      credits=2500, flag="grey_silenced",
+                      then=[H("h_trail_9", 1, "narrator", "act",
+                              "For the first time the pulse comes and nothing says \"here\". One reports the gap between pulses has grown by a hair. \"It noticed,\" One says. \"We will count how long it takes to forget.\"",
+                              "İlk kez darbe geliyor ve hiçbir şey \"buradayım\" demiyor. Bir, darbeler arasındaki boşluğun kıl kadar uzadığını bildiriyor. \"Fark etti,\" diyor. \"Unutmasının ne kadar sürdüğünü sayacağız.\"")]),
+                  opt("h_trail_9", "listen", "Answer it yourself, once", "Bir kez, kendin cevap ver",
+                      "You say one word of your own into the dark. You learn what it sends back.", "Karanlığa kendi tek kelimeni söylersin. Karşılığında ne gönderdiğini öğrenirsin.",
+                      research=120, flag="grey_answered",
+                      then=[H("h_trail_9", 2, "narrator", "act",
+                              "You say \"No.\" The next pulse is late. The one after it carries your own voice back to you, perfectly, with something behind it that is learning how you breathe.",
+                              "\"Hayır\" diyorsun. Sonraki darbe gecikiyor. Ondan sonraki sana kendi sesini geri getiriyor, kusursuzca, arkasında nasıl nefes aldığını öğrenen bir şeyle.")]),
+                  opt("h_trail_9", "tally", "Give the buoy to the Tally", "Şamandırayı Sayıcılara ver",
+                      "They will answer for you, forever, and never mean it. They pay in the only thing they have.", "Senin yerine sonsuza dek cevap verirler ve hiçbirini kastetmezler. Ellerindeki tek şeyle öderler.",
+                      part="scanner_long", rep={"minor_league": 6}, flag="grey_counted",
+                      then=[H("h_trail_9", 3, "narrator", "act",
+                              "A cube settles over the buoy like a hand over a candle. \"We will say 'here' and be nowhere,\" One says. \"It is the kindest lie we know how to keep.\" The count goes on. It has your name beside it now.",
+                              "Bir küp, mumun üstüne kapanan el gibi şamandıranın üstüne yerleşiyor. \"Buradayız diyeceğiz ve hiçbir yerde olmayacağız,\" diyor Bir. \"Tutmasını bildiğimiz en şefkatli yalan bu.\" Sayım sürüyor. Yanında artık senin adın var.")])],
+          site="anchor_far")],
+    kind="epilogue", mood="eerie",
+    atmos=[("One pulse. A gap. One pulse.", "Bir darbe. Bir boşluk. Bir darbe."),
+           ("Your comm officer has stopped wearing the headset on this channel.", "Haberleşme subayın bu kanalda kulaklığı takmayı bıraktı."),
+           ("Somebody in this system was paid today.", "Bu sistemde bugün birine ödeme yapıldı.")])
+

@@ -27,7 +27,7 @@ public static class Postgame
 
     public sealed class Census
     {
-        public int Systems, Visited, Station, StoryOpen, StoryLocked, Unique, Lore, Signal, Camp, Sight, Empty, EmptyVisited, OnlyRecurring, OneTime;
+        public int Systems, Visited, Station, StoryOpen, StoryLocked, Unique, Lore, Signal, Camp, Sight, Empty, EmptyVisited, OnlyRecurring, OneTime, Landmark, OneTimeOld, EmptyOld;
         public Dictionary<string, int> OpenByKind = new();
     }
 
@@ -264,10 +264,12 @@ public static class Postgame
 
     // ------------------------------------------------------------------ sistem sayımı
 
-    public sealed record Content(bool StoryOpen, bool StoryLocked, bool Unique, bool Lore, bool Signal, bool Camp, bool Sight, bool Station)
+    public sealed record Content(bool StoryOpen, bool StoryLocked, bool Unique, bool Lore, bool Signal, bool Camp, bool Sight, bool Station, bool Landmark = false)
     {
         /// <summary>Tek seferlik içerik: hikâye (açılabilir), benzersiz olay, kadim yer, sinyal.</summary>
-        public bool OneTime => StoryOpen || Unique || Lore || Signal;
+        public bool OneTime => StoryOpen || Unique || Lore || Signal || Landmark;
+        /// <summary>Adlı yer sayılmadan (14.12 öncesi ölçümle aynı tanım).</summary>
+        public bool OneTimeOld => StoryOpen || Unique || Lore || Signal;
     }
 
     public static Content What(Simulation sim, StarSystem sys)
@@ -283,7 +285,7 @@ public static class Postgame
         bool sig = sim.Mech.SignalSystems.Contains(sys.Id) ? sim.Mech.Signals.Any(s => s.System == sys.Id && !s.Done) : Signals.Of(sim, sys).Count > 0;
         bool camp = Camps.Active(sim, sys).Count > 0;
         bool sight = Sights.Open(sim, sys).Count > 0;
-        return new Content(open, locked, uniq, lore, sig, camp, sight, sys.Stations.Count > 0);
+        return new Content(open, locked, uniq, lore, sig, camp, sight, sys.Stations.Count > 0, SystemTraits.Unseen(sim, sys).Count > 0);
     }
 
     public static Census Count(Simulation sim)
@@ -301,6 +303,9 @@ public static class Postgame
             if (w.Camp) c.Camp++;
             if (w.Sight) c.Sight++;
             if (w.OneTime) c.OneTime++;
+            if (w.Landmark) c.Landmark++;
+            if (w.OneTimeOld) c.OneTimeOld++;
+            if (!w.OneTimeOld && !w.Station) c.EmptyOld++;
             bool empty = !w.OneTime && !w.Station;
             if (empty) { c.Empty++; if (sys.Visited) c.EmptyVisited++; }
             if (empty && (w.Camp || w.Sight)) c.OnlyRecurring++;
@@ -491,6 +496,10 @@ public static class Postgame
         Row("Görülecek yer açık (6 günde yenilenir)", c => c.Sight);
         Row("**BOŞ sistem** (tek seferlik yok, istasyon yok)", c => c.Empty);
         Row("  bunların ziyaret edilmiş olanı", c => c.EmptyVisited);
+        Row("Haritalanmamış adlı yeri olan sistem (14.12)", c => c.Landmark);
+        Row("Eski tanımla tek seferlik içerikli sistem (adlı yer sayılmadan)", c => c.OneTimeOld);
+        Row("Eski tanımla BOŞ sistem (adlı yer sayılmadan)", c => c.EmptyOld);
+        Row("Eski tanımla yalnız sözleşme + dolgu", c => c.Systems - c.OneTimeOld);
         Row("  bunların yalnız kamp/görülecek yer dolgusu olanı", c => c.OnlyRecurring);
         sb.AppendLine();
         sb.AppendLine(string.Format(Inv, "İstasyonsuz ve tek seferlik içeriksiz sistem payı (ölçüm sonu): %{0:0}. İstasyonlu sistem de sayılırsa «sözleşme dışında yapacak bir şey yok» olan sistem: {1:0.0} (%{2:0}).",

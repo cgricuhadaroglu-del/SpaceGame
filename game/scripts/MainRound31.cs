@@ -275,6 +275,15 @@ public partial class Main
 
     private static string SightName(string kind) => TranslationServer.Translate("NEAR_" + kind.ToUpperInvariant());
 
+    /// <summary>Adlı yer: "tür|ad" → "Sarven Geçidi" (14.12: her sistemin kendine özgü adlı yerleri).</summary>
+    public static string LandmarkName(string kindName)
+    {
+        var a = kindName.Split('|');
+        return a.Length < 2 ? kindName : string.Format(TranslationServer.Translate("LANDMARK_KIND_" + a[0].ToUpperInvariant()), a[1]);
+    }
+
+    private int _traitSys = -1;
+
     private void Round31Toasts()
     {
         var m = _sim.Mech;
@@ -321,6 +330,28 @@ public partial class Main
             }
         }
         if (m.LastTacticHelp) { m.LastTacticHelp = false; Toast(Tr("TOAST_TACTIC_HELP"), true); AudioDirector.Ui("ui_error"); }
+        if (_sim.CurrentSystem.Id != _traitSys)
+        {
+            // sistem karakteri: her girişte tek satır (aynı karakter 2 atlama içinde tekrarlamaz)
+            bool first = _traitSys < 0; _traitSys = _sim.CurrentSystem.Id;
+            var trait = SystemTraits.Of(_sim.Galaxy, _sim.CurrentSystem);
+            if (!first && trait.Id != "plain")
+                Toast(string.Format(Tr("TOAST_SYSTRAIT"), _sim.CurrentSystem.Name, Tr("SYSTRAIT_" + trait.Id.ToUpperInvariant()), Tr("SYSTRAIT_" + trait.Id.ToUpperInvariant() + "_TEXT")));
+        }
+        if (m.LastLandmark is { } lm)
+        {
+            m.LastLandmark = null;
+            Toast(string.Format(Tr("TOAST_LANDMARK"), LandmarkName(lm), Tr("LANDMARK_NOTE_" + lm.Split('|')[0].ToUpperInvariant())), true);
+            AudioDirector.Ui("ui_confirm");
+        }
+        if (m.LastAftermath is { } am)
+        {
+            m.LastAftermath = null;
+            var a = am.Split('|');
+            if (a[0] == "begin") Toast(Tr("TOAST_AFTER_BEGIN"), true);
+            else if (a[0] == "tide") Toast(string.Format(Tr("TOAST_AFTER_TIDE"), a[1]), true);
+            else if (a[0] == "region") { Toast(string.Format(Tr("TOAST_AFTER_REGION"), Tr("CODEX_LORE_HOUSE_" + a[1].ToUpperInvariant()), a[2], Aftermath.PacifyDays), true); AudioDirector.Ui("ui_confirm"); }
+        }
         if (m.LastSight is { } sight) { m.LastSight = null; Toast(string.Format(Tr("TOAST_SIGHT_DONE"), SightName(sight))); }
         if (m.LastRestock is { } rs) { m.LastRestock = null; var a = rs.Split('|'); Toast(string.Format(Tr("TOAST_MISSILE_RESTOCK"), a[0], a[1])); }
         if (m.LastCrewLevel is { } lv) { m.LastCrewLevel = null; var a = lv.Split('|'); Toast(string.Format(Tr("TOAST_CREW_LEVEL"), a[0], a[1])); }
@@ -370,7 +401,7 @@ public partial class Main
         int row = 0;
         foreach (var it in items)
         {
-            string name = SightName(it.Kind) + (it.Count > 1 ? $" ({it.Count})" : "");
+            string name = it.Kind == "landmark" ? LandmarkName(it.Name) : SightName(it.Kind) + (it.Count > 1 ? $" ({it.Count})" : "");
             Button b;
             if (row + 2 < _nearbyBox.GetChildCount()) b = (Button)_nearbyBox.GetChild(row + 2);
             else
@@ -448,6 +479,7 @@ public partial class Main
             "pulsar" => new Color(0.55f, 0.95f, 1f),
             "comet" => new Color(0.75f, 0.95f, 1f),
             "binary" => new Color(1f, 0.8f, 0.55f),
+            "landmark" => new Color(0.72f, 0.95f, 0.7f),
             _ => new Color(0.85f, 0.85f, 0.85f),
         };
 
@@ -516,6 +548,18 @@ public partial class Main
                 DrawArc(a, 26f, 0, Mathf.Tau, 20, new Color(0.9f, 0.9f, 1f, 0.5f + 0.3f * Mathf.Sin(t * 6f)), 2f, true);
             }
             {
+            }
+            // adlı yerler: görülmemiş olan parlak halka, görülen soluk etiket (yakın zumda)
+            foreach (var lm in SystemTraits.Marks(sim.Galaxy, sys))
+            {
+                bool seen = SystemTraits.Seen(sim, sys, lm.Index);
+                var lp = Units.ToPixels(lm.Pos);
+                var lc = new Color(KindColor("landmark"), seen ? 0.35f : 0.8f);
+                float lr = 30f + (seen ? 0f : 4f * Mathf.Sin(t * 2f));
+                DrawArc(lp, lr, 0, Mathf.Tau, 28, lc, seen ? 1.5f : 2.5f, true);
+                DrawArc(lp, lr * 0.45f, 0, Mathf.Tau, 16, new Color(lc, lc.A * 0.6f), 1.5f, true);
+                if (Main._camera.ZoomIndex >= 1)
+                    DrawString(_font, lp + new Vector2(-140, -lr - 10), LandmarkName(lm.Kind + "|" + lm.Name), HorizontalAlignment.Center, 280, Main._camera.ZoomIndex >= 2 ? 26 : 15, lc);
             }
             // görülecek yerler
             foreach (var s in Sights.Open(sim, sys))

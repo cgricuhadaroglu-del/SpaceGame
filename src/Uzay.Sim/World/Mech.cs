@@ -202,6 +202,17 @@ public sealed class MechState
     [JsonIgnore] public string? LastRestock { get; set; }
     // tur 31: kamplar ve görülecek yerler
     public Dictionary<string, int> CampCleared { get; set; } = new();
+    // 14.12 sistem çeşitliliği ve oyun sonrası (SystemTraits.cs, Aftermath.cs)
+    /// <summary>Yaklaşılmış adlı yerler ("sistem:sıra").</summary>
+    public HashSet<string> LandmarksSeen { get; set; } = new();
+    [JsonIgnore] public string? LastLandmark { get; set; }
+    /// <summary>Ana hikâyenin bittiği gün (-1 = bitmedi); gelgit buradan sayar.</summary>
+    public int AfterDay { get; set; } = -1;
+    public int AfterTide { get; set; }
+    /// <summary>Yatışmış bölgeler: hane kimliği → bitiş günü.</summary>
+    public Dictionary<string, int> Pacified { get; set; } = new();
+    /// <summary>Oyun sonrası bildirimi (arayüz sıfırlar): "begin", "tide|n", "region|hane|ödül".</summary>
+    [JsonIgnore] public string? LastAftermath { get; set; }
     public List<string> SightsDone { get; set; } = new();
     public Dictionary<string, int> CampTruce { get; set; } = new();
     [JsonIgnore] public CampHail? CampHail { get; set; }

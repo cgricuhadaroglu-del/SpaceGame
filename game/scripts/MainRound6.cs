@@ -92,7 +92,8 @@ public partial class Main
         {
             var f = sig.Split('|');
             string detail = f[0] == "cache" ? Tr("GOOD_" + f[1].ToUpperInvariant())
-                : f[0] == "derelict" ? (f[1] == "scrap" ? Tr("SIGNAL_SCRAP") : Tr(f[1])) : "";
+                : f[0] == "derelict" ? (f[1] == "scrap" ? Tr("SIGNAL_SCRAP") : Tr(f[1]))
+                : f[0] == "survivors" ? Tr("FACTION_" + f[1].ToUpperInvariant()) : f[1];
             Toast(string.Format(Tr("TOAST_SIGNAL_" + f[0].ToUpperInvariant()), detail), true);
             AudioDirector.Ui(f[0] == "ambush" ? "alert" : "ui_confirm");
             m.LastSignal = null;

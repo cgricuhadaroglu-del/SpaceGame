@@ -3952,22 +3952,22 @@ EDITOR_OPEN_DOORS,Open doors,Kapı aç
 EDITOR_OPEN_DOORS_TIP,Armour stops the crew. This cuts the shortest passage through armour to every walled-off gun (armour cells become Armour Doors).,Zırh tayfayı durdurur. Yolu kesilen her silaha zırhtan en kısa geçidi açar (zırh hücreleri Zırh Kapısı olur).
 EDITOR_DOORS_NONE,No gun is walled off; no door needed.,Yolu kesilen silah yok; kapı gerekmiyor.
 EDITOR_DOORS_OPENED,Opened {0} door(s) through the armour.,Zırhta {0} kapı açıldı.
-HUD_BIGBATTLE,"Great battle: allies {0} · enemies {1} · wave {2}/{3}","Büyük savaş: dost {0} · düşman {1} · dalga {2}/{3}"
-HUD_PERF,"FPS {0} · ships {1} · visible {2} · sim {3:0.0} ms","FPS {0} · gemi {1} · görünen {2} · sim {3:0.0} ms"
-OFFICER_DEPUTY,"Group {0} commander: {1} (level {2}) · +{3} command · group +{4:0}%","Grup {0} komutanı: {1} (seviye {2}) · +{3} komuta · grup +{4:0}%"
-OFFICER_CHAIN_HELP,"Hiring a second commander makes them a group commander (up to {0}). Group commanders add command points and boost their control group. If the fleet commander is lost, the most senior one takes over. Upkeep per ship rises once the fleet passes 30 ships.","İkinci bir komutan işe alınırsa grup komutanı olur (en çok {0}). Grup komutanları komuta puanı ekler ve kendi kontrol grubunu güçlendirir. Filo komutanı kaybolursa en kıdemlisi komutayı devralır. Filo 30 gemiyi geçince gemi başı bakım artar."
-TOAST_COMMAND_TAKEOVER,"{0} has taken command of the fleet.","{0} filonun komutasını devraldı."
-WHY_NO_FUEL,"Needs {0} fuel. Buy fuel at stations or skim it slowly near a gas giant.","{0} yakıt gerekir. Yakıtı istasyondan al ya da gaz devinin yakınında yavaş uçarak topla."
-TOAST_NO_FUEL,"Not enough fuel: this jump needs {0}. Gates are free; buy fuel or skim a gas giant.","Yakıt yetmiyor: bu atlama {0} yakıt ister. Kapılar ücretsiz; yakıt al ya da gaz devinden topla."
-HUD_FUEL_SKIM,"Skimming fuel from the gas giant: {0:0.0}","Gaz devinden yakıt toplanıyor: {0:0.0}"
+HUD_BIGBATTLE,Great battle: allies {0} · enemies {1} · wave {2}/{3},Büyük savaş: dost {0} · düşman {1} · dalga {2}/{3}
+HUD_PERF,FPS {0} · ships {1} · visible {2} · sim {3:0.0} ms,FPS {0} · gemi {1} · görünen {2} · sim {3:0.0} ms
+OFFICER_DEPUTY,Group {0} commander: {1} (level {2}) · +{3} command · group +{4:0}%,Grup {0} komutanı: {1} (seviye {2}) · +{3} komuta · grup +{4:0}%
+OFFICER_CHAIN_HELP,"Hiring a second commander makes them a group commander (up to {0}). Group commanders add command points and boost their control group. If the fleet commander is lost, the most senior one takes over. Upkeep per ship rises once the fleet passes 30 ships.",İkinci bir komutan işe alınırsa grup komutanı olur (en çok {0}). Grup komutanları komuta puanı ekler ve kendi kontrol grubunu güçlendirir. Filo komutanı kaybolursa en kıdemlisi komutayı devralır. Filo 30 gemiyi geçince gemi başı bakım artar.
+TOAST_COMMAND_TAKEOVER,{0} has taken command of the fleet.,{0} filonun komutasını devraldı.
+WHY_NO_FUEL,Needs {0} fuel. Buy fuel at stations or skim it slowly near a gas giant.,{0} yakıt gerekir. Yakıtı istasyondan al ya da gaz devinin yakınında yavaş uçarak topla.
+TOAST_NO_FUEL,Not enough fuel: this jump needs {0}. Gates are free; buy fuel or skim a gas giant.,Yakıt yetmiyor: bu atlama {0} yakıt ister. Kapılar ücretsiz; yakıt al ya da gaz devinden topla.
+HUD_FUEL_SKIM,Skimming fuel from the gas giant: {0:0.0},Gaz devinden yakıt toplanıyor: {0:0.0}
 SPY_KIND_TECH,tech theft,teknoloji çalma
 SPY_SEND_TECH,"Steal tech ({0:0} ¢, {1:0}% risk)","Teknoloji çal ({0:0} ¢, risk %{1:0})"
-TOAST_SPY_TECH,"Agent report from {0}: stolen research worth {1} points (toward {2}).","{0} ajan raporu: {1} araştırma puanı değerinde bilgi çalındı ({2} için)."
+TOAST_SPY_TECH,Agent report from {0}: stolen research worth {1} points (toward {2}).,{0} ajan raporu: {1} araştırma puanı değerinde bilgi çalındı ({2} için).
 SPY_TECH_HELP,"Tech theft brings research points toward the cheapest tech you can already open; it cannot skip eras. If caught, reputation falls twice as much.","Teknoloji çalma, zaten açabileceğin en ucuz teknolojiye araştırma puanı getirir; çağ atlatmaz. Yakalanırsan itibar iki kat düşer."
 DIFF_EVENTS,Random events ×,Rastgele olay sıklığı ×
-HUD_REPORTS_PENDING,"{0} remote report(s) waiting: reach a gate or station","{0} uzak rapor bekliyor: bir kapıya ya da istasyona ulaş"
-TOAST_BATTLE_ALLIES,"Reinforcements: {0} republic patrol ships have joined the fight.","Takviye: {0} cumhuriyet devriye gemisi savaşa katıldı."
-TOAST_BATTLE_ENEMIES,"Pirate reinforcements: {0} more ships are closing in.","Korsan takviyesi: {0} gemi daha yaklaşıyor."
+HUD_REPORTS_PENDING,{0} remote report(s) waiting: reach a gate or station,{0} uzak rapor bekliyor: bir kapıya ya da istasyona ulaş
+TOAST_BATTLE_ALLIES,Reinforcements: {0} republic patrol ships have joined the fight.,Takviye: {0} cumhuriyet devriye gemisi savaşa katıldı.
+TOAST_BATTLE_ENEMIES,Pirate reinforcements: {0} more ships are closing in.,Korsan takviyesi: {0} gemi daha yaklaşıyor.
 UI_CLOSE,Close,Kapat
 MENU_GROUP_GAME,Game,Oyun
 MENU_GROUP_CAREER,Career,Kariyer
@@ -3984,13 +3984,13 @@ OFFICER_TRAIN,Train ({0:0} ¢),Eğit ({0:0} ¢)
 OFFICER_TRAIN_TIP,"+{0:0} experience, once a day per officer. Progress to next level: {1:0}%. Commanders also learn from the fleet's kills.","+{0:0} deneyim, her subay için günde bir kez. Sonraki seviyeye ilerleme: %{1:0}. Komutanlar filonun leşlerinden de öğrenir."
 RULE_OFF,off,kapalı
 RULE_REPAIR,Auto repair below: {0}%,Otomatik onarım eşiği: %{0}
-RULE_REPAIR_TIP,"When docked, repair your ship by itself if its hull is below this level. Click to change.","İstasyona yanaşınca gövde bu seviyenin altındaysa gemini kendiliğinden onarır. Değiştirmek için tıkla."
+RULE_REPAIR_TIP,"When docked, repair your ship by itself if its hull is below this level. Click to change.",İstasyona yanaşınca gövde bu seviyenin altındaysa gemini kendiliğinden onarır. Değiştirmek için tıkla.
 RULE_FUEL,Keep fuel: {0},Yakıt tut: {0}
-RULE_FUEL_TIP,"When docked at a station that sells fuel, top the hold up to this much fuel.","Yakıt satan istasyona yanaşınca ambarı bu kadar yakıta tamamlar."
+RULE_FUEL_TIP,"When docked at a station that sells fuel, top the hold up to this much fuel.",Yakıt satan istasyona yanaşınca ambarı bu kadar yakıta tamamlar.
 RULE_SELL,Auto sell at: {0}% of base price,"Otomatik satış: fiyat, tabanın %{0} üstüyse"
-RULE_SELL_TIP,"When docked, sell any good whose price here is at least this share of its base price. Goods owed to delivery contracts are kept.","İstasyona yanaşınca fiyatı taban fiyatının bu oranını geçen malları satar. Teslimat sözleşmesi malları korunur."
+RULE_SELL_TIP,"When docked, sell any good whose price here is at least this share of its base price. Goods owed to delivery contracts are kept.",İstasyona yanaşınca fiyatı taban fiyatının bu oranını geçen malları satar. Teslimat sözleşmesi malları korunur.
 RULE_RESERVE,Keep in reserve: {0} ¢,Kasada bırak: {0} ¢
-RULE_RESERVE_TIP,"Automatic repair and fuel never spend below this amount.","Otomatik onarım ve yakıt alımı kasayı bu tutarın altına indirmez."
+RULE_RESERVE_TIP,Automatic repair and fuel never spend below this amount.,Otomatik onarım ve yakıt alımı kasayı bu tutarın altına indirmez.
 TOAST_RULE_SELL,Auto rule: sold {0} at a good price.,Otomatik kural: {0} iyi fiyata satıldı.
 TOAST_RULE_REPAIR,Auto rule: ship repaired ({0} ¢).,Otomatik kural: gemi onarıldı ({0} ¢).
 TOAST_RULE_FUEL,Auto rule: bought {0} fuel.,Otomatik kural: {0} yakıt alındı.
@@ -4001,7 +4001,7 @@ SET_HUD_DENSITY,Flight screen,Uçuş ekranı
 SET_HUD_DENSITY_0,Clean,Sade
 SET_HUD_DENSITY_1,Normal,Normal
 SET_HUD_DENSITY_2,Detailed,Ayrıntılı
-SET_HUD_DENSITY_NOTE,"Clean keeps only the ship gauges and what matters right now. Everything else is one key away (F1 lists them).","Sade: ekranda yalnız gemi göstergeleri ve o an önemli olanlar kalır. Gerisi bir tuş uzakta (F1 hepsini gösterir)."
+SET_HUD_DENSITY_NOTE,Clean keeps only the ship gauges and what matters right now. Everything else is one key away (F1 lists them).,Sade: ekranda yalnız gemi göstergeleri ve o an önemli olanlar kalır. Gerisi bir tuş uzakta (F1 hepsini gösterir).
 GAUGE_HULL,Hull,Gövde
 GAUGE_SHIELD,Shield,Kalkan
 GAUGE_ENERGY,Energy,Enerji
@@ -4020,7 +4020,7 @@ GAUGE_COMBAT,COMBAT · {0} enemies · {1},ÇATIŞMA · {0} düşman · {1}
 GAUGE_PAUSED,PAUSED · {0} resumes,DURAKLATILDI · {0} devam
 ACT_MORE,All,Tümü
 ACT_LESS,Fewer,Az
-TIP_ACT_MORE,"Show every action. Keys always work, even when a button is hidden.","Bütün eylemleri göster. Düğme gizliyken de tuşlar her zaman çalışır."
+TIP_ACT_MORE,"Show every action. Keys always work, even when a button is hidden.",Bütün eylemleri göster. Düğme gizliyken de tuşlar her zaman çalışır.
 T_GHOST_SAY1,"The same seven words, every ninety seconds, since before your grandparents were born: ""This is Oksan. Light is on. Come home.""","Aynı yedi kelime, doksan saniyede bir, büyükannen doğmadan önceden beri: ""Ben Oksan. Fener yanıyor. Eve gelin."""
 MS_T_GHOST_1_TITLE,A voice in the fog,Sisteki ses
 MS_T_GHOST_1_TEXT,Find the old beacon in the nebula and hold still long enough to hear the whole message.,Nebuladaki eski feneri bul ve mesajın tamamını duyacak kadar kıpırdamadan bekle.
@@ -4356,15 +4356,8 @@ ARC_T_HOLLOW_MOON_TITLE,The hollow moon,Çürük ay
 ARC_T_HOLLOW_MOON_RUMOR,Survey drones report that one moon here rings like a bell when struck.,Keşif dronları buradaki bir ayın vurulunca çan gibi çınladığını bildiriyor.
 ARC_T_HOLLOW_MOON_ATMO_1,Something on this moon is very quiet on purpose.,Bu aydaki bir şey bilerek çok sessiz.
 ARC_T_HOLLOW_MOON_ATMO_2,Your hull is a little colder on the side facing the moon.,Gövden aya bakan tarafta biraz daha soğuk.
-TITLE_TAIL_RIDER,Rider of the Tail,Kuyruğun Yolcusu
 TITLE_QUIET_GUEST,Quiet Guest,Sessiz Misafir
-SET_BLOOM,Bloom (light glow),Bloom (ışık taşması)
-SET_BLOOM_TIP,"Bright engines, lasers and explosions spill soft light. Off on Low quality.","Parlak motor, lazer ve patlamalar yumuşak ışık taşırır. Düşük kalitede kapalı."
-SET_POSTFX,Screen effects,Ekran efektleri
-SET_POSTFX_TIP,"Vignette, region color tone and short screen effects. Off on Low quality.","Vignette, bölge renk tonu ve kısa ekran efektleri. Düşük kalitede kapalı."
-SET_DISTORT,Distortion effects,Distorsiyon efektleri
-SET_DISTORT_TIP,"Heat waves on shield hits and explosions, color split when hit, speed blur. Turn off if motion bothers you.","Kalkan isabeti ve patlamada ısı dalgası, hasarda renk ayrışması, hız bulanıklığı. Hareket rahatsız ediyorsa kapat."
-SET_VFX_NOTE,"Low: few lights and particles, no bloom (weak GPUs, laptops). Medium: balanced. High: all lights, shadows and particles (mid-range GPU of the last 5-6 years). F3 shows FPS.","Düşük: az ışık ve parçacık, bloom yok (zayıf kart, dizüstü). Orta: dengeli. Yüksek: tüm ışık, gölge ve parçacıklar (son 5-6 yılın orta sınıf kartı). F3 FPS gösterir."
+TITLE_TAIL_RIDER,Rider of the Tail,Kuyruğun Yolcusu
 MS_WHO_NEHIR,"Nehir Dal, navigator","Nehir Dal, seyir subayı"
 MS_REQ_NEHIR,needs a deeper bond with Nehir,Nehir'le daha derin bir bağ gerekir
 MS_EPILOGUE_NEHIR_REACHED,"Nehir flies with you still. There is a grey streak in her hair she refuses to dye. On the bridge, the seat beside her is no longer empty.",Nehir hâlâ seninle uçuyor. Saçında boyamayı reddettiği gri bir tutam var. Köprüde yanındaki koltuk artık boş değil.
@@ -4511,3 +4504,171 @@ MS_M3_BROKER_NEHIR,"He said the grey one is already on your ship. He meant the s
 MS_M4_FORGE_NEHIR,"If I asked you for something without telling you what, would you say yes? Hypothetically. Forget it.",Sana ne olduğunu söylemeden bir şey istesem evet der misin? Varsayalım. Boş ver.
 MS_M4_WARDENS_NEHIR,My brother used to say... he used to say something. I can't remember it. It took that too.,Abim derdi ki... bir şey derdi. Hatırlamıyorum. Onu da aldı.
 MS_M4_STORM_NEHIR,"Usta's coughing again. I'll go. No, I'll go. Sit.","Usta yine öksürüyor. Ben giderim. Hayır, ben giderim. Otur."
+SET_BLOOM,Bloom (light glow),Bloom (ışık taşması)
+SET_BLOOM_TIP,"Bright engines, lasers and explosions spill soft light. Off on Low quality.","Parlak motor, lazer ve patlamalar yumuşak ışık taşırır. Düşük kalitede kapalı."
+SET_POSTFX,Screen effects,Ekran efektleri
+SET_POSTFX_TIP,"Vignette, region color tone and short screen effects. Off on Low quality.","Vignette, bölge renk tonu ve kısa ekran efektleri. Düşük kalitede kapalı."
+SET_DISTORT,Distortion effects,Distorsiyon efektleri
+SET_DISTORT_TIP,"Heat waves on shield hits and explosions, color split when hit, speed blur. Turn off if motion bothers you.","Kalkan isabeti ve patlamada ısı dalgası, hasarda renk ayrışması, hız bulanıklığı. Hareket rahatsız ediyorsa kapat."
+SET_VFX_NOTE,"Low: few lights and particles, no bloom (weak GPUs, laptops). Medium: balanced. High: all lights, shadows and particles (mid-range GPU of the last 5-6 years). F3 shows FPS.","Düşük: az ışık ve parçacık, bloom yok (zayıf kart, dizüstü). Orta: dengeli. Yüksek: tüm ışık, gölge ve parçacıklar (son 5-6 yılın orta sınıf kartı). F3 FPS gösterir."
+MS_ALT_CAREER_STORY_SIDE,Finish side stories ({0:0}/{1:0}),Yan hikâye bitir ({0:0}/{1:0})
+MS_ALT_CAREER_REGIONS_PACIFIED,Calm a whole region ({0:0}/{1:0}),Bir bölgeyi yatıştır ({0:0}/{1:0})
+MS_ALT_CAREER_LANDMARKS,Find named places ({0:0}/{1:0}),Adlı yer bul ({0:0}/{1:0})
+MS_ALT_CAREER_SIGNALS,Resolve hidden signals ({0:0}/{1:0}),Gizli sinyal çöz ({0:0}/{1:0})
+TITLE_GREY_WITNESS,Witness to the Count,Sayımın Tanığı
+MS_H_TRAIL_1_L1,The relay is a black-and-white cube the size of a house. It has been here since the night of your choice. It has not moved a hand's width.,"Röle ev büyüklüğünde, siyah beyaz bir küp. Karar verdiğin geceden beri burada. Bir karış kıpırdamamış."
+MS_H_TRAIL_1_L2,"It speaks in the flat voice of the unit called One. ""Count is four hundred thousand and rising. One pulse, same length, same gap. It is not a beacon. Beacons do not wait for an answer.""","Bir adlı birimin düz sesiyle konuşuyor. ""Sayı dört yüz bin ve artıyor. Tek darbe, aynı uzunluk, aynı aralık. Bu bir fener değil. Fenerler cevap beklemez."""
+MS_H_TRAIL_1_TITLE,The count,Sayım
+MS_H_TRAIL_1_TEXT,A Tally relay is parked in {0}. Slow down beside it and let it read you.,"{0} sisteminde bir Sayıcı rölesi bekliyor. Yanında yavaşla, seni okusun."
+MS_H_TRAIL_2_L1,"""Each pulse, a payment clears somewhere in your ports. Small sums. The coins weigh right and ring wrong. Your people call them grey credits and spend them anyway.""","""Her darbede limanlarınızın birinde bir ödeme kapanıyor. Küçük tutarlar. Paralar doğru tartıyor, yanlış ses veriyor. Sizinkiler onlara gri kredi diyor ve yine de harcıyor."""
+MS_H_TRAIL_2_L2,"The trail is not a line. It is a habit. Dockhands, a customs chief, a widow who rents out one berth. None of them knows who pays. All of them were paid for the same thing: to leave one door unlocked.","İz bir çizgi değil. Bir alışkanlık. Rıhtım işçileri, bir gümrük şefi, tek rıhtım kiralayan bir dul. Hiçbiri kimin ödediğini bilmiyor. Hepsine aynı şey için ödenmiş: bir kapıyı kilitsiz bırakmak."
+MS_H_TRAIL_2_TITLE,Grey money,Gri para
+MS_H_TRAIL_2_TEXT,"One says the pulse pays people. Follow the money: finish contracts, sell cargo, or buy a port clerk's ledger in {0}.","Bir, darbenin insanlara ödeme yaptığını söylüyor. Parayı izle: sözleşme bitir, mal sat ya da {0} sisteminde bir liman kâtibinin defterini satın al."
+MS_H_TRAIL_3_L1,"A dock with no ships and every hatch open. Inside, a man sits at a desk filling a ledger. His hands are grey to the wrist. He does not look up. ""You are early,"" he says. ""She said someone would come after the gate. She did not say so soon.""","Gemisi olmayan, bütün kapakları açık bir rıhtım. İçeride bir adam masada defter dolduruyor. Elleri bileğine kadar gri. Başını kaldırmıyor. ""Erkencisin,"" diyor. ""Kapıdan sonra birinin geleceğini söylemişti. Bu kadar çabuk demedi."""
+MS_H_TRAIL_3_TITLE,The unlocked door,Kilitsiz kapı
+MS_H_TRAIL_3_TEXT,The payments point to a dead cargo dock in {0}. Go and look at what was left unlocked.,"Ödemeler {0} sistemindeki ölü bir yük rıhtımını gösteriyor. Git, neyin kilitsiz bırakıldığına bak."
+MS_H_TRAIL_4_L1,He lets go of it without a word. His hand stays in the shape of holding a pen.,Tek kelime etmeden bırakıyor. Eli kalem tutar gibi kalıyor.
+MS_H_TRAIL_4_OPT_LEDGER,Take the ledger,Defteri al
+MS_H_TRAIL_4_OPT_LEDGER_TEXT,"Every payment, every port. The republics will pay for a copy.","Her ödeme, her liman. Cumhuriyetler bir kopyası için para verir."
+MS_H_TRAIL_4_L2,"""My daughter's fever broke the night I said yes. I have never asked whether those two things touch. I keep the ledger so I do not have to ask.""","""Evet dediğim gece kızımın ateşi düştü. Bu iki şeyin birbirine değip değmediğini hiç sormadım. Sormak zorunda kalmamak için defter tutuyorum."""
+MS_H_TRAIL_4_OPT_ASK,Ask what she promised him,Ona ne vaat ettiğini sor
+MS_H_TRAIL_4_OPT_ASK_TEXT,No money in it. You learn how the voice bargains.,İçinde para yok. Sesin nasıl pazarlık ettiğini öğrenirsin.
+MS_H_TRAIL_4_L3,He is still writing when the last hatch seals. The pulse does not miss a beat.,Son kapak mühürlenirken hâlâ yazıyor. Darbe tek vuruş atlamıyor.
+MS_H_TRAIL_4_OPT_LEAVE,Close the hatches and leave him,"Kapakları kapat, onu bırak"
+MS_H_TRAIL_4_OPT_LEAVE_TEXT,The Free Port League hears you sealed a dead dock and asks no questions.,Serbest Liman Birliği ölü bir rıhtımı mühürlediğini duyar ve soru sormaz.
+MS_H_TRAIL_4_TITLE,The clerk,Kâtip
+MS_H_TRAIL_4_TEXT,The clerk will not fight and will not run. Decide what to do with him and his ledger.,Kâtip ne dövüşecek ne kaçacak. Onunla ve defteriyle ne yapacağına karar ver.
+MS_H_TRAIL_5_L1,"One again. ""Your Keepers closed the gates and wrote down why. We have counted their chapters. We cannot read grief. You can.""","Yine Bir. ""Bekçileriniz kapıları kapattı ve nedenini yazdı. Bölümlerini saydık. Biz yas okuyamıyoruz. Sen okuyabilirsin."""
+MS_H_TRAIL_5_L2,"It is never named in the chronicles. There is only a gap the same shape in every House's hand: a page where the ink stops and starts again lower down, as if the writer waited for something to finish speaking.","Kroniklerde adı hiç geçmiyor. Yalnız her Hane'nin yazısında aynı biçimde bir boşluk var: mürekkebin durup daha aşağıdan yeniden başladığı bir sayfa, yazan sanki bir şeyin konuşmasını bitirmesini beklemiş gibi."
+MS_H_TRAIL_5_TITLE,What the Houses wrote,Hanelerin yazdığı
+MS_H_TRAIL_5_TEXT,"The Keepers knew this voice. Read what the Eight Houses left about it, or search the named places of the galaxy for their marks.",Bekçiler bu sesi tanıyordu. Sekiz Hane'nin onun hakkında bıraktığını oku ya da galaksinin adlı yerlerinde izlerini ara.
+MS_H_TRAIL_6_L1,"With the guns quiet, One hears a second thing under the pulse. ""There is an echo. Our count was wrong by half. Something close to you is answering it.""","Toplar susunca Bir, darbenin altında ikinci bir şey duyuyor. ""Bir yankı var. Sayımız yarı yarıya yanlışmış. Sana yakın bir şey ona cevap veriyor."""
+MS_H_TRAIL_6_TITLE,A quiet road,Sessiz bir yol
+MS_H_TRAIL_6_TEXT,"The pulse is easier to follow where nobody is shooting. Calm a whole region, clear camps, or close out other people's unfinished stories.","Darbeyi kimsenin ateş etmediği yerde izlemek daha kolay. Bir bölgeyi yatıştır, kamp temizle ya da başkalarının yarım kalmış hikâyelerini kapat."
+MS_H_TRAIL_7_L1,...you kept a door... ...we only want to stand in it...,...bir kapı tuttun... ...biz yalnızca eşiğinde durmak istiyoruz...
+MS_H_TRAIL_7_L2,"The answer is coming from an old gate-tender's buoy, long dead, its antenna rebuilt by hands that worked for coins. It has been saying one word back, once per pulse, for longer than you have been alive: ""Here.""","Cevap eski bir kapı bakıcısı şamandırasından geliyor; çoktan ölmüş, anteni para için çalışan ellerce yeniden kurulmuş. Senin ömründen uzun bir süredir her darbeye tek kelimeyle karşılık veriyor: ""Buradayım."""
+MS_H_TRAIL_7_TITLE,The place that listens,Dinleyen yer
+MS_H_TRAIL_7_TEXT,"The echo comes from {0}. Go there, cut your engines and keep your weapons cold until it has finished.","Yankı {0} sisteminden geliyor. Oraya git, motorları kes ve bitene kadar silahlarını soğuk tut."
+MS_H_TRAIL_8_L1,"They are not hers. They are everything that hears her and mistakes it for home: Ash shades, grey-handed crews in rented hulls, one ship with no markings that never fires and never leaves.","Onlar onun değil. Onu duyup evi sanan her şey: Kül gölgeleri, kiralık gövdelerde gri elli tayfalar, hiç ateş etmeyen ve hiç gitmeyen işaretsiz tek bir gemi."
+MS_H_TRAIL_8_L2,"When it is over the unmarked ship is gone. It did not jump. One checks twice. ""It was never on our count. We were counting around it.""","Bittiğinde işaretsiz gemi yok. Atlamadı. Bir iki kez kontrol ediyor. ""Sayımızda hiç yoktu. Onun çevresinden sayıyormuşuz."""
+MS_H_TRAIL_8_TITLE,Those who came to the door,Kapıya gelenler
+MS_H_TRAIL_8_TEXT,"The buoy has called more than a voice. Hold it against what gathers in {0}, starve them of what they came for, or outlast them.","Şamandıra bir sesten fazlasını çağırmış. {0} sisteminde toplananlara karşı onu tut, geldikleri şeyi onlardan esirge ya da onlardan uzun dayan."
+MS_H_TRAIL_9_L1,"For the first time the pulse comes and nothing says ""here"". One reports the gap between pulses has grown by a hair. ""It noticed,"" One says. ""We will count how long it takes to forget.""","İlk kez darbe geliyor ve hiçbir şey ""buradayım"" demiyor. Bir, darbeler arasındaki boşluğun kıl kadar uzadığını bildiriyor. ""Fark etti,"" diyor. ""Unutmasının ne kadar sürdüğünü sayacağız."""
+MS_H_TRAIL_9_OPT_SILENCE,Cut the antenna,Anteni kes
+MS_H_TRAIL_9_OPT_SILENCE_TEXT,The answer stops. The pulse does not. Nobody is paid tomorrow.,Cevap durur. Darbe durmaz. Yarın kimseye ödeme yapılmaz.
+MS_H_TRAIL_9_L2,"You say ""No."" The next pulse is late. The one after it carries your own voice back to you, perfectly, with something behind it that is learning how you breathe.","""Hayır"" diyorsun. Sonraki darbe gecikiyor. Ondan sonraki sana kendi sesini geri getiriyor, kusursuzca, arkasında nasıl nefes aldığını öğrenen bir şeyle."
+MS_H_TRAIL_9_OPT_LISTEN,"Answer it yourself, once","Bir kez, kendin cevap ver"
+MS_H_TRAIL_9_OPT_LISTEN_TEXT,You say one word of your own into the dark. You learn what it sends back.,Karanlığa kendi tek kelimeni söylersin. Karşılığında ne gönderdiğini öğrenirsin.
+MS_H_TRAIL_9_L3,"A cube settles over the buoy like a hand over a candle. ""We will say 'here' and be nowhere,"" One says. ""It is the kindest lie we know how to keep."" The count goes on. It has your name beside it now.","Bir küp, mumun üstüne kapanan el gibi şamandıranın üstüne yerleşiyor. ""Buradayız diyeceğiz ve hiçbir yerde olmayacağız,"" diyor Bir. ""Tutmasını bildiğimiz en şefkatli yalan bu."" Sayım sürüyor. Yanında artık senin adın var."
+MS_H_TRAIL_9_OPT_TALLY,Give the buoy to the Tally,Şamandırayı Sayıcılara ver
+MS_H_TRAIL_9_OPT_TALLY_TEXT,"They will answer for you, forever, and never mean it. They pay in the only thing they have.",Senin yerine sonsuza dek cevap verirler ve hiçbirini kastetmezler. Ellerindeki tek şeyle öderler.
+MS_H_TRAIL_9_TITLE,Here,Buradayım
+MS_H_TRAIL_9_TEXT,The buoy still says its one word. The pulse still waits for it. Decide what the galaxy answers.,Şamandıra hâlâ tek kelimesini söylüyor. Darbe hâlâ onu bekliyor. Galaksinin ne cevap vereceğine karar ver.
+ARC_HOLLOW_TRAIL_TITLE,The Grey Trail,Gri İz
+ARC_HOLLOW_TRAIL_RUMOR,The Tally are still counting one signal from beyond the gates. They want to show it to whoever stood at the Silent Gate.,Sayıcılar kapıların ötesinden gelen tek bir sinyali hâlâ sayıyor. Onu Sessiz Kapı'da durmuş olana göstermek istiyorlar.
+ARC_HOLLOW_TRAIL_ATMO_1,One pulse. A gap. One pulse.,Bir darbe. Bir boşluk. Bir darbe.
+ARC_HOLLOW_TRAIL_ATMO_2,Your comm officer has stopped wearing the headset on this channel.,Haberleşme subayın bu kanalda kulaklığı takmayı bıraktı.
+ARC_HOLLOW_TRAIL_ATMO_3,Somebody in this system was paid today.,Bu sistemde bugün birine ödeme yapıldı.
+SYSTRAIT_GRAVEYARD,Graveyard,Mezarlık
+SYSTRAIT_GRAVEYARD_TEXT,Old hulls drift here. More derelicts than anywhere near.,Eski gövdeler burada sürükleniyor. Yakındaki her yerden çok terk edilmiş gemi var.
+SYSTRAIT_CROSSROADS,Crossroads,Kavşak
+SYSTRAIT_CROSSROADS_TEXT,"Every convoy passes through, and so does everyone hunting them.","Her konvoy buradan geçer, onları avlayan herkes de."
+SYSTRAIT_QUIET,Quiet water,Durgun su
+SYSTRAIT_QUIET_TEXT,"Few guns, calm lanes. People bury things in places like this.","Az silah, sakin hatlar. İnsanlar böyle yerlere bir şeyler gömer."
+SYSTRAIT_SMUGGLERS,Smugglers' run,Kaçakçı yolu
+SYSTRAIT_SMUGGLERS_TEXT,Crates without papers wait behind the rocks.,Kayaların arkasında evraksız sandıklar bekliyor.
+SYSTRAIT_LISTENING,Listening post,Dinleme noktası
+SYSTRAIT_LISTENING_TEXT,Old antennas still record. Data caches are common.,Eski antenler hâlâ kayıt tutuyor. Veri önbelleği bol.
+SYSTRAIT_RICH_BELT,Rich belt,Zengin kuşak
+SYSTRAIT_RICH_BELT_TEXT,The ore here runs thick. Mining is 30% faster.,Buradaki cevher damarı kalın. Madencilik %30 hızlı.
+SYSTRAIT_PICKED_CLEAN,Picked clean,Kazınmış
+SYSTRAIT_PICKED_CLEAN_TEXT,Miners took everything but what they could not understand.,Madenciler anlayamadıkları dışında her şeyi aldı.
+SYSTRAIT_OLD_FRONT,Old front,Eski cephe
+SYSTRAIT_OLD_FRONT_TEXT,A war ended here and nobody came back for the wounded.,Burada bir savaş bitti ve yaralılar için kimse dönmedi.
+SYSTRAIT_PILGRIM,Pilgrim road,Hacı yolu
+SYSTRAIT_PILGRIM_TEXT,Travellers leave offerings at the Keeper stones.,Yolcular Bekçi taşlarına adak bırakıyor.
+SYSTRAIT_STORM,Storm reach,Fırtına boyu
+SYSTRAIT_STORM_TEXT,Static eats the scanners. Half the signals here bite.,Parazit tarayıcıları yiyor. Buradaki sinyallerin yarısı ısırır.
+SYSTRAIT_DEAD_END,Dead end,Çıkmaz
+SYSTRAIT_DEAD_END_TEXT,"One gate in, one gate out. Good for hiding, and for being cornered.","Tek kapı girer, tek kapı çıkar. Saklanmaya da kıstırılmaya da uygun."
+SYSTRAIT_HUNTING_GROUND,Hunting ground,Av sahası
+SYSTRAIT_HUNTING_GROUND_TEXT,Raiders treat this system as their own yard.,Akıncılar bu sistemi kendi avlusu sayıyor.
+SYSTRAIT_BEACON,Beacon field,Fener sahası
+SYSTRAIT_BEACON_TEXT,Old beacons mark supply drops nobody collected.,Eski fenerler kimsenin toplamadığı ikmal noktalarını gösteriyor.
+SYSTRAIT_SCRAPYARD,Scrapyard,Hurdalık
+SYSTRAIT_SCRAPYARD_TEXT,Breakers worked here for a century. Their leftovers still fly.,Sökücüler burada yüz yıl çalıştı. Artıkları hâlâ uçuyor.
+SYSTRAIT_FRONTIER,Frontier,Sınır boyu
+SYSTRAIT_FRONTIER_TEXT,The maps stop a little past here. So does the law.,Haritalar buranın biraz ötesinde biter. Yasa da öyle.
+SYSTRAIT_GARDEN,Sheltered garden,Korunaklı bahçe
+SYSTRAIT_GARDEN_TEXT,Warm light and few enemies. Somebody tended this place once.,"Ilık ışık, az düşman. Bir zamanlar biri buraya bakmış."
+SYSTRAIT_EMBER,Ember rocks,Kor kayalar
+SYSTRAIT_EMBER_TEXT,The rocks are still warm inside. Mining is 15% faster.,Kayaların içi hâlâ sıcak. Madencilik %15 hızlı.
+SYSTRAIT_BRIGHT,Bright sky,Parlak gök
+SYSTRAIT_BRIGHT_TEXT,Clear space and long sightlines. Scanners find more.,"Açık uzay, uzun görüş. Tarayıcılar daha çok şey bulur."
+SYSTRAIT_HERMIT,Hermit's rest,Münzevi durağı
+SYSTRAIT_HERMIT_TEXT,People who wanted to be left alone came here. Some still are.,Yalnız kalmak isteyenler buraya geldi. Bazıları hâlâ burada.
+SYSTRAIT_TOLL,Toll gate,Haraç kapısı
+SYSTRAIT_TOLL_TEXT,"Somebody always charges for this passage, in coin or in hull.","Bu geçit için hep biri ücret alır, parayla ya da gövdeyle."
+SYSTRAIT_ECHO,Echo chamber,Yankı odası
+SYSTRAIT_ECHO_TEXT,Signals bounce for years. There is always something to trace.,Sinyaller yıllarca sekiyor. İzlenecek bir şey hep var.
+SYSTRAIT_DRIFT,Slow drift,Ağır akıntı
+SYSTRAIT_DRIFT_TEXT,Everything lost upstream ends up here.,Yukarıda kaybolan her şey sonunda buraya varır.
+SYSTRAIT_MARKET,Back market,Arka pazar
+SYSTRAIT_MARKET_TEXT,Traders stash stock here between ports.,Tüccarlar limanlar arasında mallarını buraya saklar.
+SYSTRAIT_LONELY,Lonely star,Yalnız yıldız
+SYSTRAIT_LONELY_TEXT,"Nothing here but distance, and whatever distance kept.","Burada mesafeden başka şey yok, bir de mesafenin sakladığı."
+LANDMARK_KIND_PASS,{0} Pass,{0} Geçidi
+LANDMARK_NOTE_PASS,A narrow lane between old rocks.,Eski kayalar arasında dar bir hat.
+LANDMARK_KIND_REEF,{0} Reef,{0} Resifi
+LANDMARK_NOTE_REEF,Ore teeth close enough to scrape paint.,Boyayı kazıyacak kadar sık cevher dişleri.
+LANDMARK_KIND_DRIFT,{0} Drift,{0} Akıntısı
+LANDMARK_NOTE_DRIFT,Slow wreckage in a long line.,Uzun bir sıra hâlinde ağır enkaz.
+LANDMARK_KIND_WATCH,{0} Watch,{0} Gözcüsü
+LANDMARK_NOTE_WATCH,"A dead sentry platform, still pointing outward.","Ölü bir nöbet platformu, hâlâ dışarıya bakıyor."
+LANDMARK_KIND_GRAVE,{0} Grave,{0} Mezarı
+LANDMARK_NOTE_GRAVE,"One hull, laid out with care.",Özenle yatırılmış tek bir gövde.
+LANDMARK_KIND_WELL,{0} Well,{0} Kuyusu
+LANDMARK_NOTE_WELL,A gravity dimple that hums on the hull.,Gövdede uğuldayan bir çekim çukuru.
+LANDMARK_KIND_LANTERN,{0} Lantern,{0} Feneri
+LANDMARK_NOTE_LANTERN,A light somebody still keeps burning.,Birinin hâlâ yanık tuttuğu bir ışık.
+LANDMARK_KIND_SHELF,{0} Shelf,{0} Rafı
+LANDMARK_NOTE_SHELF,A flat slab of rock with docking scars.,Yanaşma izleri taşıyan düz bir kaya levhası.
+LANDMARK_KIND_CROWN,{0} Crown,{0} Tacı
+LANDMARK_NOTE_CROWN,A ring of bright shards around nothing.,Hiçliğin çevresinde parlak kırıklardan bir halka.
+LANDMARK_KIND_HOLLOW,{0} Hollow,{0} Kovuğu
+LANDMARK_NOTE_HOLLOW,A rock bored through and long emptied.,"Baştan sona oyulmuş, çoktan boşaltılmış bir kaya."
+LANDMARK_KIND_ANCHOR,{0} Anchor,{0} Demiri
+LANDMARK_NOTE_ANCHOR,"An old mooring post, big enough for a fleet.",Bir filoya yetecek büyüklükte eski bir bağlama direği.
+LANDMARK_KIND_CHOIR,{0} Choir,{0} Korosu
+LANDMARK_NOTE_CHOIR,Wind through broken antennas. It almost has a tune.,Kırık antenlerden geçen rüzgâr. Neredeyse bir ezgisi var.
+LANDMARK_KIND_TOOTH,{0} Tooth,{0} Dişi
+LANDMARK_NOTE_TOOTH,A single spike of black rock.,Tek bir siyah kaya sivrisi.
+LANDMARK_KIND_SPAN,{0} Span,{0} Köprüsü
+LANDMARK_NOTE_SPAN,Half a bridge between two stations that are gone.,Artık olmayan iki istasyon arasında yarım bir köprü.
+LANDMARK_KIND_GARDEN,{0} Garden,{0} Bahçesi
+LANDMARK_NOTE_GARDEN,Ice flowers on a dead hull.,Ölü bir gövdede buz çiçekleri.
+LANDMARK_KIND_FORGE,{0} Forge,{0} Ocağı
+LANDMARK_NOTE_FORGE,Slag heaps from a foundry nobody remembers.,Kimsenin hatırlamadığı bir dökümhanenin cüruf yığınları.
+LANDMARK_KIND_CRADLE,{0} Cradle,{0} Beşiği
+LANDMARK_NOTE_CRADLE,A sheltered pocket where small ships once hid.,Bir zamanlar küçük gemilerin saklandığı korunaklı bir cep.
+LANDMARK_KIND_VEIL,{0} Veil,{0} Peçesi
+LANDMARK_NOTE_VEIL,Thin dust that turns starlight grey.,Yıldız ışığını griye çeviren ince toz.
+NEAR_LANDMARK,Named place,Adlı yer
+NEAR_TIP_LANDMARK,A place with a name. Fly close to chart it: research +4.,Adı olan bir yer. Haritalamak için yaklaş: araştırma +4.
+TOAST_LANDMARK,Charted: {0}. {1} Research +4.,Haritalandı: {0}. {1} Araştırma +4.
+TOAST_SYSTRAIT,{0}: {1}. {2},{0}: {1}. {2}
+TOAST_AFTER_BEGIN,"The gate is decided. The galaxy is not. Raiders grow bolder, and contracts pay more.","Kapının kararı verildi. Galaksininki verilmedi. Akıncılar cüretleniyor, sözleşmeler daha çok ödüyor."
+TOAST_AFTER_TIDE,"Raider tide {0}: bigger warbands, bigger camps, better pay.","Akın dalgası {0}: daha büyük akın filoları, daha büyük kamplar, daha iyi ödeme."
+TOAST_AFTER_REGION,{0} region is calm: {1} cr paid. No raids here for {2} days.,{0} bölgesi yatıştı: {1} kr ödendi. Burada {2} gün akın yok.
+TOAST_SIGNAL_STASH,Buried stash: {0} cr.,Gömülü zula: {0} kr.
+TOAST_SIGNAL_RELIC,Keeper relic: research +15.,Bekçi yadigârı: araştırma +15.
+TOAST_SIGNAL_SURVIVORS,Survivors picked up. {0} will remember. Morale up.,Kazazedeler alındı. {0} bunu unutmaz. Moral yükseldi.
+QUESTS_SUGGESTED,» {0},» {0}
+QUESTS_DANGER_1,[risky],[riskli]
+QUESTS_DANGER_2,[dangerous],[tehlikeli]
+QUESTS_DANGER_3,[deadly],[ölümcül]
+QUESTS_EST,~{0:0} cr,~{0:0} kr
+QUESTS_GOAL_CHAINS,◈ Keeper chains {0}/{1}. Next: {2} → {3},◈ Kadim zincirler {0}/{1}. Sıradaki: {2} → {3}
+QUESTS_GOAL_REGION,"◈ Calm the {0} region: camps {1}/{2}, {3:0} cr","◈ {0} bölgesini yatıştır: kamp {1}/{2}, {3:0} kr"
+QUESTS_GOAL_CALM,◈ {0} region is calm: {1} days left,◈ {0} bölgesi sakin: {1} gün kaldı
+QUESTS_GOAL_TIP,Long goals after the main story. Clear camps across a region within a few weeks to calm it.,Ana hikâye sonrası uzun hedefler. Bir bölgeyi yatıştırmak için kamplarını birkaç hafta içinde temizle.

@@ -120,7 +120,7 @@ public class MainStoryTests
         var sa = a.MainStory.Arcs.Where(x => x.Id != "main").ToList();
         Assert.True(sa.Count >= 10);
         Assert.Equal(sa.Select(x => x.Anchor), b.MainStory.Arcs.Where(x => x.Id != "main").Select(x => x.Anchor));
-        var placed = sa.Where(x => x.Anchor >= 0).ToList();
+        var placed = sa.Where(x => x.Anchor >= 0 && x.Id != Aftermath.TrailId).ToList(); // oyun sonrası zinciri küçük galakside sistem paylaşabilir
         Assert.Equal(placed.Count, placed.Select(x => x.Anchor).Distinct().Count());
         Assert.DoesNotContain(placed, x => x.Anchor == a.Galaxy.StartSystem);
         var open = placed.First(x => (StoryBook.Get(x.Id)!.Where?.MinEra ?? 1) <= 1);
@@ -403,7 +403,7 @@ public class MainStoryTests
                 Assert.True(st.Alts!.Any(a => a.Type != "kill"), st.Id + " savaşsız yol");
         var sim = Sim();
         var g = sim.Galaxy;
-        var anchors = sim.MainStory.Arcs.Where(a => a.Anchor >= 0 && a.Id != MainStory.MainId).Select(a => a.Anchor).ToList();
+        var anchors = sim.MainStory.Arcs.Where(a => a.Anchor >= 0 && a.Id != MainStory.MainId && a.Id != Aftermath.TrailId).Select(a => a.Anchor).ToList();
         Assert.Equal(anchors.Count, anchors.Distinct().Count()); // her hikâye ayrı sistemde, bir kez
         foreach (var fam in tales.GroupBy(t => t.Family))
         {

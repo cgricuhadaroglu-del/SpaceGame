@@ -23,7 +23,7 @@ public static class Warbands
     public static int Size(StarSystem sys) => Math.Min(10, 4 + 2 * sys.Danger);
 
     /// <summary>Akın gücü filoya göre (görev 146): her 2 filo gemisine +1 korsan, en çok 14.</summary>
-    public static int Size(Simulation sim, StarSystem sys) => Math.Min(16, Size(sys) + Fleet.Count(sim) / 2 + Math.Max(0, Research.Era(sim) - 2)); // çağla büyür (görev 311)
+    public static int Size(Simulation sim, StarSystem sys) => Math.Min(22, Size(sys) + Fleet.Count(sim) / 2 + Math.Max(0, Research.Era(sim) - 2) + Aftermath.Tide(sim)); // çağla büyür (görev 311)
 
     public static void Step(Simulation sim, float dt)
     {
@@ -39,6 +39,7 @@ public static class Warbands
         }
         if (!sim.PiratesEnabled || sim.PirateDesign is null || sim.PlayerShip is null || sim.CurrentSystem.Danger < 1) return;
         if (SoftStart.Protected(sim, sim.CurrentSystem.Id)) return; // yumuşak başlangıç (Cosmoteer C10)
+        if (Aftermath.Pacified(sim, sim.CurrentSystem)) return; // yatışmış bölgede akın yok (14.12)
         if (sim.Mech.WarbandTimer < 0) sim.Mech.WarbandTimer = MinInterval + (float)sim.EventRng.NextDouble() * (MaxInterval - MinInterval);
         sim.Mech.WarbandTimer -= dt / Round19.WarbandDelay(sim); // işaretçili sistemde akınlar seyrek (görev 446)
         if (sim.Mech.WarbandTimer > 0) return;

@@ -4591,6 +4591,395 @@
    ],
    "family": "secret",
    "verb": "scan"
+  },
+  {
+   "id": "hollow_trail",
+   "kind": "epilogue",
+   "where": {
+    "afterMain": true
+   },
+   "steps": [
+    {
+     "id": "h_trail_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_1_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_1_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 15
+      },
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 40
+      }
+     ]
+    },
+    {
+     "id": "h_trail_2",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_2_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_2_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "career",
+       "role": "trade",
+       "key": "contracts_done",
+       "count": 4
+      },
+      {
+       "type": "sold",
+       "role": "trade",
+       "count": 60
+      },
+      {
+       "type": "pay",
+       "role": "diplomacy",
+       "system": "anchor",
+       "amount": 1800,
+       "station": "none"
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "count": 18
+      }
+     ]
+    },
+    {
+     "id": "h_trail_3",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_3_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_near",
+       "time": 18
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_near",
+       "time": 6,
+       "gear": "archaeology"
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 4,
+      "system": "anchor_near"
+     }
+    },
+    {
+     "id": "h_trail_4",
+     "act": 0,
+     "choice": [
+      {
+       "id": "ledger",
+       "credits": 1500,
+       "flag": "grey_ledger",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_4_L1"
+        }
+       ]
+      },
+      {
+       "id": "ask",
+       "research": 60,
+       "flag": "grey_asked",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_4_L2"
+        }
+       ]
+      },
+      {
+       "id": "leave",
+       "rep": {
+        "minor_league": 8
+       },
+       "flag": "grey_left",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_4_L3"
+        }
+       ]
+      }
+     ],
+     "site": "anchor_near"
+    },
+    {
+     "id": "h_trail_5",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_5_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_5_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "chronicle",
+       "role": "explore",
+       "count": 6
+      },
+      {
+       "type": "lore_read",
+       "role": "explore",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "landmarks",
+       "count": 10
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "signals",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "id": "h_trail_6",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_6_L1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "career",
+       "role": "combat",
+       "key": "regions_pacified",
+       "count": 1
+      },
+      {
+       "type": "career",
+       "role": "combat",
+       "key": "camps_cleared",
+       "count": 14
+      },
+      {
+       "type": "career",
+       "role": "explore",
+       "key": "story_side",
+       "count": 3
+      },
+      {
+       "type": "career",
+       "role": "trade",
+       "key": "contracts_done",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "id": "h_trail_7",
+     "act": 0,
+     "say": [
+      {
+       "who": "whisper",
+       "expr": "hunger",
+       "key": "MS_H_TRAIL_7_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_7_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor_far",
+       "time": 45
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_far",
+       "faction": "ash",
+       "count": 8
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_far",
+       "time": 25,
+       "gear": "xeno"
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 8,
+      "system": "anchor_far",
+      "power": 2.4
+     }
+    },
+    {
+     "id": "h_trail_8",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_8_L1"
+      }
+     ],
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_H_TRAIL_8_L2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor_far",
+       "faction": "ash",
+       "count": 14
+      },
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor_far",
+       "good": "void_shard",
+       "amount": 30,
+       "station": "none"
+      },
+      {
+       "type": "days",
+       "role": "any",
+       "count": 10
+      }
+     ],
+     "spawn": {
+      "kind": "ash",
+      "count": 11,
+      "system": "anchor_far",
+      "boss": true,
+      "power": 3.6
+     },
+     "reward": {
+      "credits": 4000,
+      "research": 80,
+      "title": "grey_witness"
+     }
+    },
+    {
+     "id": "h_trail_9",
+     "act": 0,
+     "choice": [
+      {
+       "id": "silence",
+       "credits": 2500,
+       "flag": "grey_silenced",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_9_L1"
+        }
+       ]
+      },
+      {
+       "id": "listen",
+       "research": 120,
+       "flag": "grey_answered",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_9_L2"
+        }
+       ]
+      },
+      {
+       "id": "tally",
+       "part": "scanner_long",
+       "rep": {
+        "minor_league": 6
+       },
+       "flag": "grey_counted",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_H_TRAIL_9_L3"
+        }
+       ]
+      }
+     ],
+     "site": "anchor_far"
+    }
+   ],
+   "mood": "eerie",
+   "atmos": [
+    "ARC_HOLLOW_TRAIL_ATMO_1",
+    "ARC_HOLLOW_TRAIL_ATMO_2",
+    "ARC_HOLLOW_TRAIL_ATMO_3"
+   ]
   }
  ]
 }

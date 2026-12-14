@@ -41,6 +41,7 @@ public static class Camps
         // oynama notu 13.12 19:27Z: "her yere atladım, hiç düşman bulamadım" → her sistemde en az bir kamp, başlangıçta bile
         int count = sys.Danger switch { 0 => 1 + (rng.NextDouble() < 0.35 ? 1 : 0), 1 => 2 + rng.Next(2), 2 => 2 + rng.Next(3), _ => 3 + rng.Next(2) };
         if (pirate) count++;
+        count = Math.Max(1, count + SystemTraits.Of(sim.Galaxy, sys).CampDelta); // sistem karakteri (14.12)
         if (soft) count = Math.Min(count, start ? 1 : 2);
         for (int i = 0; i < count; i++)
         {
@@ -53,7 +54,7 @@ public static class Camps
                     && sys.Stations.All(s => Vector2.Distance(s.Position, pos) > StationClear)
                     && list.All(c => Vector2.Distance(c.Pos, pos) > 140f)) break;
             }
-            int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0);
+            int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0) + Aftermath.Tide(sim) / 2; // oyun sonrası gelgit
             if (soft) size = start ? 2 : 2 + i;
             size = Math.Min(size, 14);
             bool roaming = !soft && i == count - 1 && count >= 2;
@@ -122,7 +123,9 @@ public static class Camps
     }
 
     public static bool Cleared(Simulation sim, StarSystem sys, int idx) =>
-        sim.Mech.CampCleared.TryGetValue(Key(sys.Id, idx), out int day) && sim.Day - day < RespawnDays;
+        sim.Mech.CampCleared.TryGetValue(Key(sys.Id, idx), out int day) && sim.Day - day < RespawnDays || Aftermath.Pacified(sim, sys);
+
+    public static int Count(Simulation sim, StarSystem sys) => Sites(sim, sys).Count;
 
     /// <summary>Sistemdeki temizlenmemiş kamplar.</summary>
     public static List<CampSite> Active(Simulation sim, StarSystem sys) => Sites(sim, sys).Where(c => !Cleared(sim, sys, c.Index)).ToList();
@@ -211,7 +214,7 @@ public static class Camps
         sim.Mech.CampCleared[Key(sys.Id, idx)] = sim.Day;
         int level = Level(sim, sys);
         int fled = Math.Min(ships, sim.Mech.CampFled.GetValueOrDefault(idx));
-        float pay = MathF.Round(BountyPerShip * (ships - fled + fled * Tactics.FledShare) * (1f + level * 0.25f) * sim.Difficulty.Income * (sim.Mech.CampDare == idx ? DareBonus : 1f));
+        float pay = MathF.Round(BountyPerShip * (ships - fled + fled * Tactics.FledShare) * (1f + level * 0.25f) * sim.Difficulty.Income * (sim.Mech.CampDare == idx ? DareBonus : 1f) * Aftermath.BountyScale(sim));
         sim.Credits += pay;
         sim.Mech.ResearchExtra += 1 + level / 2; // kamp kayıtları araştırmaya katkı verir
         Reputation.OnPirateKilled(sim); Reputation.OnPirateKilled(sim);
@@ -233,6 +236,7 @@ public static class Camps
         bool all = Active(sim, sys).Count == 0;
         sim.Mech.LastCamp = $"{ships}|{pay:0}|{(all ? 1 : 0)}";
         if (all) Career.Add(sim, "regions_cleared");
+        Aftermath.OnCampCleared(sim, sys);
     }
 
     /// <summary>Hedefi olmayan kamp gemisi: yerine döner ya da (av filosu) yıldız çevresinde dolaşır. PirateAi.Think çağırır.</summary>
@@ -308,10 +312,13 @@ public static class Sights
         int period = sim.Day / Period;
         var rng = new Random(unchecked(sim.Galaxy.Seed * 389 + sys.Id * 173 + period * 59));
         int count = 1 + rng.Next(2) + (sys.Stations.Count == 0 ? 1 : 0);
+        var trait = SystemTraits.Of(sim.Galaxy, sys); // sistem karakteri: sayı ve öne çıkan tür (14.12)
+        count = Math.Clamp(count + trait.SightDelta, 1, 4);
         if (sys.Id == sim.Galaxy.StartSystem) count = 1;
         for (int i = 0; i < count; i++)
         {
             string kind = Kinds[rng.Next(Kinds.Length)];
+            if (trait.Sight.Length > 0 && (i == 0 || rng.NextDouble() < 0.4)) kind = trait.Sight;
             if (kind == "skirmish" && (sys.Id == sim.Galaxy.StartSystem || sim.Galaxy.Faction(sys.Owner).Kind == FactionKind.Pirate)) kind = "wreckfield";
             float a = (float)(rng.NextDouble() * MathF.Tau), r = 90f + (float)rng.NextDouble() * 260f;
             list.Add(new Sight(i, kind, sys.StarPosition + new Vector2(MathF.Cos(a), MathF.Sin(a)) * r));
@@ -398,7 +405,7 @@ public static class Sights
 }
 
 /// <summary>Yakındakiler listesi (görev 736): oyuncuya en yakın yapılacak şeyler, uzaklıkla. HUD gösterir.</summary>
-public sealed record NearbyItem(string Kind, Vector2 Pos, float Distance, int Count);
+public sealed record NearbyItem(string Kind, Vector2 Pos, float Distance, int Count, string Name = "");
 
 public static class Nearby
 {
@@ -416,6 +423,7 @@ public static class Nearby
         foreach (var s in Sights.Open(sim, sys)) list.Add(new NearbyItem(s.Kind, s.Pos, Vector2.Distance(s.Pos, p.Position), 1));
         foreach (var c in Celestials.Here(sim)) if (c.Kind != "belt") { var cp = Celestials.PosOf(sim, c); list.Add(new NearbyItem(c.Kind, cp, Vector2.Distance(cp, p.Position), 1)); }
         foreach (var d in Derelicts.Here(sim).Where(d => !d.Done)) list.Add(new NearbyItem("derelict", new Vector2(d.X, d.Y), Vector2.Distance(new Vector2(d.X, d.Y), p.Position), 1));
+        foreach (var l in SystemTraits.Unseen(sim, sys)) list.Add(new NearbyItem("landmark", l.Pos, Vector2.Distance(l.Pos, p.Position), 1, l.Kind + "|" + l.Name));
         foreach (var st in sim.Stations) list.Add(new NearbyItem("station", st.Position, Vector2.Distance(st.Position, p.Position), 1));
         return list.OrderBy(i => i.Distance).Take(max).ToList();
     }
@@ -428,6 +436,8 @@ public static class Round31
     {
         Camps.Step(sim, dt);
         Sights.Step(sim);
+        SystemTraits.Step(sim);
+        Aftermath.Step(sim);
         Missiles.Step(sim);
         Roster.StepWorld(sim, dt);
         Round34.Step(sim, dt);

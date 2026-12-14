@@ -18,7 +18,7 @@ public static class Signals
     public const float PingCooldown = 30f;
     public const float ResolveRange = 14f;
     public const float ResolveTime = 3f;
-    public static readonly string[] Kinds = { "cache", "data", "derelict", "ambush" };
+    public static readonly string[] Kinds = { "cache", "data", "derelict", "ambush", "stash", "relic", "survivors" };
 
     /// <summary>Sistemin sinyalleri (ilk kez sorulduğunda belirlenimci üretilir).</summary>
     public static List<Signal> Of(Simulation sim, StarSystem sys)
@@ -28,11 +28,16 @@ public static class Signals
             sim.Mech.SignalSystems.Add(sys.Id);
             var rng = new Random(unchecked(sim.Galaxy.Seed * 389 + sys.Id * 6151 + 5));
             int n = rng.NextDouble() < 0.35 ? 0 : 1 + rng.Next(3);
+            // sistem karakteri sayıyı ve öne çıkan türü eğer; başka tek seferlik içeriği olmayan sistemde en az bir sinyal (14.12)
+            var trait = SystemTraits.Of(sim.Galaxy, sys);
+            n = Math.Clamp(n + trait.SignalDelta, 0, 4);
+            if (n == 0 && !HasOtherContent(sim, sys)) n = 1;
             if (sys.Id == sim.Galaxy.StartSystem) n = 1;
             for (int i = 0; i < n; i++)
             {
                 double r = rng.NextDouble();
-                string kind = r < 0.35 ? "cache" : r < 0.6 ? "data" : r < 0.8 ? "derelict" : "ambush";
+                string kind = r < 0.28 ? "cache" : r < 0.48 ? "data" : r < 0.63 ? "derelict" : r < 0.78 ? "ambush" : r < 0.86 ? "stash" : r < 0.93 ? "relic" : "survivors";
+                if (trait.Signal.Length > 0 && (i == 0 || rng.NextDouble() < 0.35)) kind = trait.Signal;
                 if (sys.Id == sim.Galaxy.StartSystem) kind = "cache";
                 if (kind == "ambush" && sys.Danger == 0) kind = "cache";
                 float ang = (float)(rng.NextDouble() * MathF.Tau), dist = 120f + (float)rng.NextDouble() * 200f;
@@ -42,6 +47,12 @@ public static class Signals
         }
         return sim.Mech.Signals.Where(s => s.System == sys.Id).ToList();
     }
+
+    /// <summary>Sistemde sinyal dışında tek seferlik içerik var mı: yan hikâye çapası, benzersiz olay, kadim yer.</summary>
+    public static bool HasOtherContent(Simulation sim, StarSystem sys) =>
+        sys.Ruin is not null || sys.InscribedGate is not null || sys.Mega is not null
+        || sim.Mech.Uniques.Any(u => u.System == sys.Id && !u.Done)
+        || sim.MainStory.Arcs.Any(a => a.Anchor == sys.Id && !a.Done);
 
     public static float Range(Ship p) => p.Design.Parts.Any(x => x.Def.Id == "scanner") ? PingRange * 2 : PingRange;
 
@@ -125,6 +136,27 @@ public static class Signals
                     detail = d.Blueprint.NameKey;
                 }
                 else { sim.Credits += MathF.Round(Fleet.Price(d) * 0.2f); detail = "scrap"; }
+                break;
+            }
+            case "stash": // zula: düz kredi, çağla büyür
+            {
+                float pay = MathF.Round((220 + rng.Next(8) * 30) * (1f + 0.5f * Math.Max(0, Research.Era(sim) - 1)) * sim.Difficulty.Income);
+                sim.Credits += pay;
+                detail = pay.ToString("0", System.Globalization.CultureInfo.InvariantCulture);
+                break;
+            }
+            case "relic": // kadim kırıntı: araştırma
+            {
+                sim.Mech.ResearchBonus += 15;
+                Career.Add(sim, "relics");
+                break;
+            }
+            case "survivors": // kazazedeler: sistemin sahibiyle (yoksa ilk cumhuriyetle) itibar, moral
+            {
+                string who = Reputation.RepublicOf(sim, sim.Galaxy[s.System]) ?? Reputation.Republics(sim).FirstOrDefault() ?? "";
+                if (who.Length > 0) Reputation.Add(sim, who, 4);
+                sim.Morale = Math.Clamp(sim.Morale + 5, 0, 100);
+                detail = who;
                 break;
             }
             case "ambush":

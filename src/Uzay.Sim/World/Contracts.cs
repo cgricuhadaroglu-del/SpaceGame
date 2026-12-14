@@ -112,7 +112,7 @@ public static class Contracts
                 ToSystem = c.s.Id, ToStation = c.t.Id,
                 Good = c.m.Good, Amount = amount,
                 Deposit = MathF.Round(value),
-                Reward = MathF.Round(value * RewardPerUnitValue + c.jumps * RewardPerJump),
+                Reward = MathF.Round((value * RewardPerUnitValue + c.jumps * RewardPerJump) * Aftermath.ContractScale(sim)),
                 Jumps = c.jumps,
             });
         }
@@ -143,7 +143,7 @@ public static class Contracts
         {
             Id = $"c{sim.ContractSerial++}", Kind = Survey,
             FromSystem = sys.Id, FromStation = st.Id, ToSystem = t.Id, ToStation = "",
-            Good = "", Kills = 2, Jumps = j, Reward = SurveyReward + j * SurveyPerJump,
+            Good = "", Kills = 2, Jumps = j, Reward = MathF.Round((SurveyReward + j * SurveyPerJump) * Aftermath.ContractScale(sim)),
         };
     }
 
@@ -172,7 +172,7 @@ public static class Contracts
             FromSystem = sys.Id, FromStation = st.Id,
             ToSystem = t.Id, ToStation = "",
             Good = "", Kills = kills, Jumps = j,
-            Reward = kills * BountyRewardPerKill + j * BountyRewardPerJump,
+            Reward = MathF.Round((kills * BountyRewardPerKill + j * BountyRewardPerJump) * Aftermath.ContractScale(sim)),
         };
     }
 
@@ -192,7 +192,7 @@ public static class Contracts
             Id = $"c{sim.ContractSerial++}", Kind = Escort,
             FromSystem = sys.Id, FromStation = st.Id, ToSystem = sys.Id, ToStation = to.Id,
             Good = "", Kills = 2 + sys.Danger,
-            Reward = EscortReward + EscortPerDanger * sys.Danger,
+            Reward = MathF.Round((EscortReward + EscortPerDanger * sys.Danger) * Aftermath.ContractScale(sim)),
         };
     }
 
@@ -228,7 +228,7 @@ public static class Contracts
             if (arrived)
             {
                 sim.Credits += c.Reward;
-                sim.ContractsCompleted++;
+                sim.ContractsCompleted++; Career.Add(sim, "contracts_done");
                 Reputation.Help(sim, issuer, 4 + c.Kills);
                 Career.Add(sim, "escorts");
                 sim.LastEscortResult = (c.Reward, true);
@@ -289,7 +289,7 @@ public static class Contracts
             if (sim.DockedStation(ship) is null) return ContractResult.NotDocked;
             sim.Credits += c.Reward;
             sim.Contracts.Remove(c);
-            sim.ContractsCompleted++;
+            sim.ContractsCompleted++; Career.Add(sim, "contracts_done");
             var issuer = sim.Galaxy[c.FromSystem].Owner;
             if (sim.Galaxy.Faction(issuer).Kind == Data.FactionKind.Republic) Reputation.Help(sim, issuer, 2 + c.Kills);
             if (c.IsSurvey) Career.Add(sim, "survey_contracts");
@@ -304,7 +304,7 @@ public static class Contracts
         sim.LastRushBonus = rush;
         if (rush > 0) Career.Add(sim, "rush_deliveries");
         sim.Contracts.Remove(c);
-        sim.ContractsCompleted++;
+        sim.ContractsCompleted++; Career.Add(sim, "contracts_done");
         if (Reputation.RepublicOf(sim, sim.CurrentSystem) is { } r) Reputation.Help(sim, r, 3 + c.Jumps);
         return ContractResult.Ok;
     }

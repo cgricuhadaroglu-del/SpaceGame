@@ -310,7 +310,8 @@ public static class MainStory
         int start = Start0(sim);
         var taken = st.Arcs.Where(a => a.Anchor >= 0).Select(a => a.Anchor).ToHashSet();
         taken.Add(start);
-        foreach (var arc in StoryBook.Arcs.Where(a => a.Kind != "main"))
+        // oyun sonrası zinciri en sona yerleşir (öbür yayların yerini değiştirmesin), yer kalmazsa dolu sistemi paylaşır
+        foreach (var arc in StoryBook.Arcs.Where(a => a.Kind != "main").OrderBy(a => a.Kind == "epilogue" ? 1 : 0))
         {
             var s = st.Arcs.First(a => a.Id == arc.Id);
             if (s.Anchor >= 0) continue;
@@ -333,6 +334,8 @@ public static class MainStory
             // gevşetme sırası: önce sistem özelliği/sahip, aile mesafesi en son bırakılır (tekrar hissi en kötüsü)
             if (pool.Count == 0) pool = g.Systems.Where(x => Fits(x, false) && (arc.Family.Length == 0 || !nearFamily.Contains(x.Id))).ToList();
             if (pool.Count == 0) pool = g.Systems.Where(x => Fits(x, false)).ToList();
+            // oyun sonrası zinciri küçük galakside de yerleşmeli (tek uzun hedef): dolu sistemi paylaşır
+            if (pool.Count == 0 && arc.Kind == "epilogue") pool = g.Systems.Where(x => x.Id != start).ToList();
             if (pool.Count == 0) continue;
             var pick = pool[rng.Next(pool.Count)];
             s.Anchor = pick.Id;
@@ -849,7 +852,7 @@ public static class MainStory
             if (CurrentStep(sim, s) is not { } step) continue;
             int sys = TargetSystem(sim, s);
             var arc = StoryBook.Get(s.Id)!;
-            yield return new QuestEntry(s.Id == MainId ? "main" : arc.Kind == "ancient" ? "ancient" : "side", s.Id + "|" + step.Id, sys, J(sys), s.Step + 1, arc.Steps.Count, 0);
+            yield return new QuestEntry(s.Id == MainId ? "main" : arc.Kind is "ancient" or "epilogue" ? "ancient" : "side", s.Id + "|" + step.Id, sys, J(sys), s.Step + 1, arc.Steps.Count, 0);
         }
         // söylenti: komşu sistemde bilinmeyen bölge yayı (elle yazılmış ipucu)
         int rumors = 0, max = Math.Clamp(st.Era, 1, 3);
@@ -857,7 +860,9 @@ public static class MainStory
                      .OrderBy(a => st.LastVerb.Length > 0 && StoryBook.Get(a.Id)?.Verb == st.LastVerb ? 1 : 0).ThenBy(a => J(a.Anchor)))
         {
             int d = J(s.Anchor);
-            bool ancient = StoryBook.Get(s.Id)?.Kind == "ancient"; // kadim zincir söylentisi uzaktan da duyulur (uzun hedef)
+            bool ancient = StoryBook.Get(s.Id)?.Kind is "ancient" or "epilogue"; // kadim zincir söylentisi uzaktan da duyulur (uzun hedef)
+            bool trail = s.Id == Aftermath.TrailId; // oyun sonrası zinciri her zaman listede (sınır dışı)
+            if (trail && d != 0) { yield return new QuestEntry("rumor", s.Id, s.Anchor, d, 0, 0, 0); continue; }
             if ((!ancient && d is < 1 or > 2) || d < 1 || rumors >= max + 1) continue;
             rumors++;
             yield return new QuestEntry("rumor", s.Id, s.Anchor, d, 0, 0, 0);

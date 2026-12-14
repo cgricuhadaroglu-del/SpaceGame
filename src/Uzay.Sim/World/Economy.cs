@@ -201,7 +201,7 @@ public static class Mining
             if (parts[i].Def.Range > range) { range = parts[i].Def.Range; laserLocal = ship.Design.PartCenterLocal(i); }
         }
         if (rate <= 0) return;
-        rate *= Lore.MineFactor(sim) * Yield * TechWeb.MineFactor(sim, ship); // sıkı ekonomi (oynama notu 13.12 19:27Z: para kolay) // Kırık Halka (görev 60)
+        rate *= Lore.MineFactor(sim) * SystemTraits.MineFactor(sim) * Yield * TechWeb.MineFactor(sim, ship); // sıkı ekonomi (oynama notu 13.12 19:27Z: para kolay) // Kırık Halka (görev 60)
 
         var origin = ship.Position + FlightModel.Rotate(laserLocal, ship.Angle);
         Asteroid? best = null;

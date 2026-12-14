@@ -77,6 +77,8 @@ public partial class QuestTracker : CanvasLayer
                 bool ok = sys == _sim.CurrentSystem.Id || Route.Set(_sim, sys);
                 AudioDirector.Ui(ok ? "ui_confirm" : "ui_error");
             };
+            if (e.Suggested) b.AddThemeFontOverride("font", UiTheme.Strong);
+            if (e.Kind.StartsWith("goal_")) { b.AddThemeColorOverride("font_color", new Color(0.95f, 0.8f, 0.45f)); b.TooltipText = Tr("QUESTS_GOAL_TIP"); }
             if (e.Kind is "main" or "side" or "ancient") b.TooltipText = StoryText.StepTip(_sim!, e.Id) + "\n\n" + Tr("QUESTS_ROUTE_TIP");
             _box.AddChild(b);
         }
@@ -86,8 +88,20 @@ public partial class QuestTracker : CanvasLayer
     private string Line(QuestEntry e)
     {
         string where = e.System < 0 ? "" : e.Jumps == 0 ? Tr("QUESTS_HERE") : string.Format(Tr("QUESTS_AWAY"), _sim!.Galaxy[e.System].Name, e.Jumps < 0 ? "?" : e.Jumps.ToString());
+        string text = Base(e, where);
+        // 14.12: önerilen hedef, tehlike ve tahmini ödül (ölçüm: 38 açık kalem önceliksiz yığındı)
+        if (e.Danger >= 1) text += "  " + Tr("QUESTS_DANGER_" + e.Danger);
+        if (e.Reward > 0 && e.Kind is "main" or "side" or "ancient" or "unique" or "rumor") text += "  " + string.Format(Tr("QUESTS_EST"), e.Reward);
+        return e.Suggested ? string.Format(Tr("QUESTS_SUGGESTED"), text) : text;
+    }
+
+    private string Base(QuestEntry e, string where)
+    {
         return e.Kind switch
         {
+            "goal_chains" => string.Format(Tr("QUESTS_GOAL_CHAINS"), e.Done, e.Need, Tr("ARC_" + e.Id.ToUpperInvariant() + "_TITLE"), where),
+            "goal_region" => string.Format(Tr("QUESTS_GOAL_REGION"), Tr("CODEX_LORE_HOUSE_" + e.Id.ToUpperInvariant()), e.Done, e.Need, e.Reward),
+            "goal_region_calm" => string.Format(Tr("QUESTS_GOAL_CALM"), Tr("CODEX_LORE_HOUSE_" + e.Id.ToUpperInvariant()), e.Done),
             "alert" => string.Format(Tr("QUESTS_ALERT"), where),
             "delivery" => string.Format(Tr("QUESTS_DELIVERY"), e.Need, Tr("GOOD_" + e.Good.ToUpperInvariant()), where, e.Reward),
             "escort" => string.Format(Tr("QUESTS_ESCORT"), where, e.Reward),
