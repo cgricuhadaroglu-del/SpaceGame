@@ -515,8 +515,10 @@ public partial class WorldDecor : Node2D
         else
         {
             var art = ShipArt.World("stations", "station_" + StationArtKind(st));
-            DrawStationLevel(st, c, r, t, ink, metal);
-            if (art is not null)
+            var lvArt = StationLevelArt(st); // Blender seviye sprite'ı: kodla seviye süsü yerine
+            if (lvArt is not null) DrawStationSprite(lvArt, c, r, t * 0.012f + st.Id.Length * 0.9f);
+            else DrawStationLevel(st, c, r, t, ink, metal);
+            if (art is not null && lvArt is null)
             {
                 float sz = r * 1.9f;
                 DrawSetTransform(c, t * 0.05f + st.Id.Length * 0.9f, Vector2.One);

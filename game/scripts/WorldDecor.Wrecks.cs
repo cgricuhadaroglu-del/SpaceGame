@@ -188,6 +188,30 @@ public partial class WorldDecor
             if (pi < cuts.Count) Edge(cutJag[pi], true);
         }
 
+        // Blender enkaz parçaları (14.12): yeni sanat açıkken kopmuş levha/kiriş/motor artıkları gövde parçalarının çevresinde, tohumdan seçilir (yoksa atlanır)
+        if (Settings.NewArt && pieces > 1 && spreadMul >= 0.5f)
+        {
+            var wr = new RandomNumberGenerator { Seed = seed * 747796405u + 2891336453u };
+            int nw = Mathf.Clamp(1 + (int)(rad / (4f * U)), 1, 4);
+            float spreadW = 0.6f + 0.4f * Mathf.Min(1f, age / 25f) * spreadMul;
+            for (int wi = 0; wi < nw; wi++)
+            {
+                int id = 1 + (int)(wr.Randi() % 12);
+                float da = wr.Randf() * Mathf.Tau, dd = wr.RandfRange(0.85f, 1.4f), a0 = wr.Randf() * Mathf.Tau, sp = wr.RandfRange(-0.05f, 0.05f);
+                var wa = ShipArt.World("wrecks", $"wreck_{id:00}");
+                if (wa is null) continue;
+                var ws = wa.Lit.GetSize() * k * 1.2f;
+                if (ws.X > rad * 1.6f) ws *= rad * 1.6f / ws.X;   // küçük gemide parça gemiden büyük olmasın
+                var wc = c + rot.BasisXform(Vector2.FromAngle(da) * dd * rad * spreadW);
+                DrawSetTransform(wc, angle + a0 + sp * (age + t * 0.3f), Vector2.One);
+                var wrect = new Rect2(-ws / 2, ws);
+                DrawTextureRect(wa.Lit, wrect, false, new Color(1f, 0.97f, 0.94f, alpha));
+                if (wa.Emit is not null && heat > 0.02f)
+                    DrawTextureRect(wa.Emit, wrect, false, Gfx.Hot(new Color(1f, 0.75f, 0.5f, alpha * heat * (0.75f + 0.25f * Mathf.Sin(t * 7f + wi))), 1.1f + 0.6f * heat));
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+            }
+        }
+
         // yüzen kırıntılar: aynı dokudan küçük üçgen parçalar, yavaş yörünge
         int shards = Gfx.Q switch { 0 => 3, 1 => 6, _ => 10 };
         for (int s = 0; s < shards; s++)

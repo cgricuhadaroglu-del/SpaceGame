@@ -45,6 +45,21 @@ public partial class WorldDecor
         return l;
     }
 
+    /// <summary>Blender seviye sprite'ı (station_&lt;tür&gt;_l1..l3; seviye 4 = l3). Yeni sanat kapalıysa ya da dosya yoksa null.</summary>
+    private static ShipArt.Entry? StationLevelArt(Station st) =>
+        Settings.NewArt ? ShipArt.World("stations", $"station_{StationArtKind(st)}_l{Mathf.Clamp(st.Level, 1, 3)}") : null;
+
+    /// <summary>Seviye sprite'ını tam boyda, boyamadan çizer (normal haritası CanvasTexture içinde, emisyon üstte).</summary>
+    private void DrawStationSprite(ShipArt.Entry art, Vector2 c, float r, float rotation)
+    {
+        float sz = r * 2.15f;
+        DrawSetTransform(c, rotation, Vector2.One);
+        var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
+        DrawTextureRect(art.Lit, rect, false);
+        if (art.Emit is not null) DrawTextureRect(art.Emit, rect, false, new Color(1.3f, 1.25f, 1.2f, 0.95f));
+        DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
     /// <summary>Ayrıntılı istasyon. c merkez, r yanaşma yarıçapı (px).</summary>
     private void DrawStationRich(Station st, Vector2 c, float r, float t)
     {
@@ -63,6 +78,12 @@ public partial class WorldDecor
 
         int arms = new[] { 3, 4, 6, 6 }[L - 1];
         float armLen = r * (0.92f + 0.06f * L);
+
+        // Blender istasyon seviyeleri (14.12): yeni sanat açıkken seviye sprite'ı tam boyda, kodla çizilen halka/kol/çekirdek atlanır
+        var lvArt = StationLevelArt(st);
+        if (lvArt is not null) DrawStationSprite(lvArt, c, r, t * 0.012f + baseRot);
+        else
+        {
 
         // 1) güneş panelleri (seviye 2+) ve radyatörler (seviye 3+): kollar arasında
         if (L >= 2)
@@ -149,6 +170,8 @@ public partial class WorldDecor
             DrawCircle(e, r * 0.018f, on ? Gfx.Hot(new Color(1f, 0.25f, 0.2f), 3f) : new Color(0.35f, 0.08f, 0.06f));
             if (on) Glow.Disc(this, e, r * 0.12f, new Color(1f, 0.25f, 0.2f, 0.55f), Glow.Hot);
         }
+
+        } // lvArt yok: kodla çizim
 
         // 6) mekik trafiği: piste inen / pistten kalkan küçük mekikler, motor izi
         for (int k = 0; k < 1 + L; k++)
