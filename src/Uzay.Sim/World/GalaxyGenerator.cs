@@ -69,8 +69,12 @@ public static class GalaxyGenerator
             for (int k = 0; k < planets; k++)
             {
                 orbit += 18 + (float)rng.NextDouble() * 22;
-                sys.Planets.Add(new Planet(Pick(rng, def.PlanetTypes, p => p.Weight)?.Id ?? "rock", orbit,
-                    (float)(rng.NextDouble() * MathF.Tau), 4 + (float)rng.NextDouble() * 10));
+                string ptype = Pick(rng, def.PlanetTypes, p => p.Weight)?.Id ?? "rock";
+                float pang = (float)(rng.NextDouble() * MathF.Tau);
+                // 14.12 ölçek: boyut türe göre (gaz devi en iri, kayalık/lav küçük); rastgele sayı akışı değişmez, eski kayıtlar aynı yerde kalır
+                float u = (float)rng.NextDouble();
+                float psize = ptype switch { "gas" => 10f + u * 4f, "ice" or "ocean" => 5.5f + u * 4.5f, _ => 4f + u * 5f };
+                sys.Planets.Add(new Planet(ptype, orbit, pang, psize));
             }
 
             if (isStart)

@@ -186,8 +186,11 @@ public partial class Main
         if (args.FirstOrDefault(a => a.StartsWith("--planet-demo")) is { } pd)
         {
             string want = pd.Contains('=') ? pd[(pd.IndexOf('=') + 1)..] : "gas";
-            var psys = _sim.Galaxy.Systems.FirstOrDefault(s => s.Planets.Any(x => x.Type == want)) ?? _sim.CurrentSystem;
-            var pl = psys.Planets.FirstOrDefault(x => x.Type == want) ?? psys.Planets.First();
+            // aylı gezegeni seç (14.12 ay görseli): bu türden en çok ayı olan, başlangıca yakın sistemlerden
+            var cand = _sim.Galaxy.Systems.Take(60).SelectMany(s => s.Planets.Select((x, i) => (s, x, i))).Where(q => q.x.Type == want)
+                .OrderByDescending(q => Uzay.Sim.World.Moons.For(_sim.Galaxy.Seed, q.s, q.i).Count).ThenBy(q => q.s.Id).FirstOrDefault();
+            var psys = cand.s ?? _sim.CurrentSystem;
+            var pl = cand.x ?? psys.Planets.First();
             var pp = psys.StarPosition + new NVec(Mathf.Cos(pl.Angle), Mathf.Sin(pl.Angle)) * pl.Orbit;
             _sim.DebugEnterSystem(psys.Id, pp + new NVec(pl.Size + 22, 6)); _holdStill = true; ResetViews();
         }

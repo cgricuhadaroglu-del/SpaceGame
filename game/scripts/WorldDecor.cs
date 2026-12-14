@@ -630,6 +630,7 @@ public partial class WorldDecor : Node2D
             }
         }
 
+        MoonsBegin(sys, c, sc);
         foreach (var p in sys.Planets)
         {
             var pt = g.Def.PlanetTypes.FirstOrDefault(x => x.Id == p.Type);
@@ -644,6 +645,22 @@ public partial class WorldDecor : Node2D
             Glow.Disc(this, pos, r * 1.45f, new Color(pc.Lightened(0.3f), 0.35f));
             float ringTilt = 0.32f + 0.1f * (pIndex % 3), ringRot = 0.4f + pIndex * 0.7f;
             if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
+            DrawMoons(pIndex, pos, r, toStar, ringRot, ringTilt, back: true);
+            // 14.12 gerçekçi yüzey (PlanetArt): hazırsa eski çizimin yerine; gaz devinin bantları halka düzlemine paralel
+            var real = PlanetArt.Get(p.Type, g.Seed * 131 + sys.Id * 31 + pIndex, r > 120f ? 512 : 256, ref _moonBudget);
+            if (real is not null)
+            {
+                DrawSetTransform(pos, p.Type == "gas" ? ringRot : toStar.Angle(), Vector2.One);
+                DrawTextureRect(real.Albedo, new Rect2(-r, -r, r * 2f, r * 2f), false);
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                _realSurface = true;
+                PlanetWeather(pos, r, toStar, pc, p.Type, pIndex, t);
+                _realSurface = false;
+                _nightEmit = real.Emit; _nightEmitAngle = toStar.Angle();
+                PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
+                _nightEmit = null;
+                continue;
+            }
             if (pArt is not null)
             {
                 // çizimin ışıklı yüzü +X: yıldıza döndür (176 px disk / 192 px kare)
@@ -662,6 +679,7 @@ public partial class WorldDecor : Node2D
             DrawArc(pos, r, 0, Mathf.Tau, 48, new Color(0.08f, 0.07f, 0.08f), 3f, true);
             PlanetExtras(pos, r, toStar, pc, look.Ring, look.Moons, ringRot, ringTilt, pIndex, t);
         }
+        MoonsEnd();
     }
 
     /// <summary>
@@ -673,6 +691,10 @@ public partial class WorldDecor : Node2D
         if (Settings.VfxScale <= 0.3f) return;
         bool gas = type == "gas";
         int bands = gas ? 6 : type is "ocean" or "rock" or "desert" ? 4 : type == "ice" ? 3 : 0;
+        // 14.12 gerçekçi yüzey: bantlar dokuda; havasız kayalık gezegende bulut yok
+        if (_realSurface && (gas || type == "rock")) bands = 0;
+        if (_realSurface && type is "desert" or "ice") bands = 1;
+        if (_realSurface && type == "ocean") bands = 2;
         var cloud = type switch { "gas" => pc.Lightened(0.35f), "desert" => new Color(0.95f, 0.85f, 0.65f), _ => new Color(1f, 1f, 1f) };
         for (int b = 0; b < bands; b++)
         {
@@ -712,7 +734,7 @@ public partial class WorldDecor : Node2D
         else if (type == "ocean")
             Glow.Disc(this, pos + toStar * r * 0.45f, r * 0.22f, new Color(1f, 1f, 0.95f, 0.3f + 0.08f * Mathf.Sin(t * 1.7f)), Glow.Hot);
         // kullanıcı 14.12: bazı gezegenler kendi ekseninde dönsün. Yüzey lekeleri bir yönde kayar, kenara yaklaşınca daralıp arkaya geçer (küre hissi).
-        if (index % 3 != 2)
+        if (index % 3 != 2 && !(_realSurface && type == "rock"))
         {
             float rotSpeed = (gas ? 0.11f : 0.05f) * (index % 2 == 0 ? 1f : -1f) * (1f + 0.3f * (index % 4));
             var spot = type switch { "gas" => pc.Darkened(0.28f), "lava" => new Color(0.12f, 0.06f, 0.05f), "ice" => new Color(0.75f, 0.9f, 1f), "ocean" => new Color(0.25f, 0.55f, 0.3f), "desert" => pc.Darkened(0.3f), _ => pc.Darkened(0.35f) };
@@ -725,13 +747,14 @@ public partial class WorldDecor : Node2D
                 var sp = pos + new Vector2(Mathf.Sin(lon) * cl, lat) * r * 0.9f;
                 float w = r * (0.16f + 0.07f * (k % 3));
                 DrawSetTransform(sp, 0, new Vector2(Mathf.Max(0.15f, cz), 1f));       // kenarda yatayda daralır
-                Glow.Disc(this, Vector2.Zero, w, new Color(spot, 0.5f * cz), Glow.Hot);
-                Glow.Disc(this, new Vector2(w * 0.7f, w * 0.3f), w * 0.6f, new Color(spot, 0.4f * cz), Glow.Hot);
+                float sa = _realSurface ? 0.45f : 1f;
+                Glow.Disc(this, Vector2.Zero, w, new Color(spot, 0.5f * cz * sa), Glow.Hot);
+                Glow.Disc(this, new Vector2(w * 0.7f, w * 0.3f), w * 0.6f, new Color(spot, 0.4f * cz * sa), Glow.Hot);
                 DrawSetTransform(Vector2.Zero, 0, Vector2.One);
             }
         }
         // atmosfer olayları: siklon (dönen sarmal), gece yüzünde şimşek, lav püskürmesi, toz fırtınası
-        if (type is "ocean" or "rock" or "gas" or "desert")
+        if (type is "ocean" or "gas" or "desert" || type == "rock" && !_realSurface)
         {
             float cu = Mathf.PosMod(t * 0.012f + index * 0.37f, 1f);
             var cp = pos + new Vector2((cu * 2f - 1f) * r * 0.55f, -r * 0.3f + r * 0.12f * Mathf.Sin(index * 1.7f));
@@ -774,8 +797,7 @@ public partial class WorldDecor : Node2D
                 Glow.Disc(this, ep, r * 0.3f, new Color(1f, 0.5f, 0.15f, 0.6f * g2), Glow.Hot);
             }
         }
-        // gece yüzü: yıldızın tersinde yumuşak gölge
-        Glow.Disc(this, pos - toStar * r * 0.62f, r * 0.95f, new Color(0f, 0f, 0.02f, 0.42f));
+        // gece yüzü: PlanetNight (WorldDecor.Moons.cs) küre gölgesiyle çizer
     }
 
     /// <summary>Halka: eğik elips, iki bant; arka yarı gezegenden önce, ön yarı sonra çizilir.</summary>
@@ -792,21 +814,12 @@ public partial class WorldDecor : Node2D
     /// <summary>Gece yüzü gölgesi, kenar ışığı, halkanın ön yarısı ve yörüngedeki aylar.</summary>
     private void PlanetExtras(Vector2 pos, float r, Vector2 toStar, Color pc, bool ring, int moons, float ringRot, float ringTilt, int index, float t)
     {
+        PlanetNight(pos, r, toStar, pc);
         // yıldıza bakan kenarda ince ışık yayı
         DrawArc(pos, r * 0.985f, toStar.Angle() - 1.1f, toStar.Angle() + 1.1f, 24, new Color(1f, 1f, 1f, 0.22f), 2f, true);
         if (ring) DrawRing(pos, r, ringRot, ringTilt, pc, false);
-        for (int m = 0; m < moons; m++)
-        {
-            float mo = r * (1.9f + 0.7f * m) + (ring ? r * 0.5f : 0f);
-            float ma = t * (0.05f / (1 + m)) + index * 1.3f + m * 2.4f;
-            var mp = pos + Vector2.FromAngle(ma) * mo;
-            float mr = Mathf.Max(3f, r * (0.14f - 0.03f * m));
-            DrawArc(pos, mo, 0, Mathf.Tau, 48, new Color(1, 1, 1, 0.035f), 1f, true);
-            DrawCircle(mp, mr, new Color(0.3f, 0.3f, 0.33f));
-            DrawCircle(mp + toStar * mr * 0.25f, mr * 0.72f, new Color(0.68f, 0.67f, 0.7f));
-            DrawCircle(mp - toStar.Orthogonal() * mr * 0.3f, mr * 0.18f, new Color(0.45f, 0.45f, 0.48f));
-            DrawArc(mp, mr, 0, Mathf.Tau, 20, new Color(0.08f, 0.07f, 0.08f), 1.5f, true);
-        }
+        // aylar (14.12): WorldDecor.Moons.cs; sayı Moons.For'dan gelir, PlanetLook.Moons artık kullanılmaz
+        DrawMoons(index, pos, r, toStar, ringRot, ringTilt, back: false);
     }
 
     /// <summary>Kapı (karar 264, 435): sahip renginde dönen parçalı halka; oyuncu yakınsa aktif (parlak, hızlı).</summary>
