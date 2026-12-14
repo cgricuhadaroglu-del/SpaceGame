@@ -57,7 +57,8 @@ public static class QuestLog
         int biggest = camps.Count == 0 ? 0 : camps.Max(c => c.Size + (c.Boss ? 2 : 0));
         float theirs = biggest * each * (1f + 0.25f * Math.Max(0, Research.Era(sim) - 1));
         float ratio = theirs / MathF.Max(1f, mine);
-        return ratio < 0.5f ? 0 : ratio < 1.1f ? 1 : ratio < 2.2f ? 2 : 3;
+        // eşikler geniş: oyuncu kampı parça parça dövüşür, onarır, kaçar (başlangıç gemisi 2 gemilik kampta "tehlikeli", 5+ gemide "ölümcül")
+        return ratio < 1.5f ? 0 : ratio < 4f ? 1 : ratio < 9f ? 2 : 3;
     }
 
     /// <summary>Yayın kalan adımlarındaki kredi ödülü (adım ödülü + seçimlerin en iyisi); gemi/parça ödülü varsa +bonus.</summary>
