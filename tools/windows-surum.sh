@@ -17,13 +17,13 @@ rm -rf build/Uzay-windows build/pkg && mkdir -p build/Uzay-windows build/pkg
 timeout 900 "$GODOT" --headless --path game --export-release "Windows" ../build/Uzay-windows/Uzay.exe >/dev/null 2>&1 || true
 test -s build/Uzay-windows/Uzay.exe && test -s build/Uzay-windows/Uzay.pck
 
-# GitHub tek dosyada 100 MB sınırı koyar: exe zip içinde, pck ayrı dosya.
+# Tek zip üret; GitHub tek dosyada 100 MB sınırı koyduğu için 90 MB'lık parçalara böl.
 cp tools/OKU-BENI-windows.txt build/Uzay-windows/OKU-BENI.txt
-(cd build/Uzay-windows && zip -q -r -9 ../pkg/Uzay-oyun.zip Uzay.exe data_Uzay_windows_x86_64 OKU-BENI.txt)
-cp build/Uzay-windows/Uzay.pck build/pkg/Uzay.pck
-cp tools/OKU-BENI-windows.txt build/pkg/OKU-BENI.txt
+(cd build && rm -f Uzay-windows.zip && zip -q -r -9 Uzay-windows.zip Uzay-windows)
+split -b 90m -d -a 2 build/Uzay-windows.zip build/pkg/Uzay-windows.zip.
+cp tools/BIRLESTIR.bat tools/OKU-BENI-windows.txt build/pkg/
+mv build/pkg/OKU-BENI-windows.txt build/pkg/OKU-BENI.txt
 printf 'v%s, kaynak commit %s, %s UTC\n' "$SURUM" "$SHA" "$(date -u +'%Y-%m-%d %H:%M')" > build/pkg/SURUM.txt
-for f in build/pkg/*; do [ "$(stat -c %s "$f")" -lt 100000000 ] || { echo "$f 100 MB sınırını aşıyor"; exit 4; }; done
 
 # Tek commit'lik ayrı dal: her seferinde değiştirilir, main geçmişini şişirmez.
 T="$(mktemp -d)"
@@ -33,4 +33,4 @@ git -C "$T" add -A
 git -C "$T" -c user.name="Uzay" -c user.email="uzay@local" -c commit.gpgsign=false commit -q -m "Oynanabilir Windows sürümü v$SURUM ($SHA)"
 git -C "$T" push -f "$URL" oynanabilir:oynanabilir
 rm -rf "$T"
-echo "Yüklendi: v$SURUM"
+echo "Yüklendi: v$SURUM (tek zip: build/Uzay-windows.zip)"

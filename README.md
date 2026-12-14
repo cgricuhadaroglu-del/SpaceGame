@@ -6,9 +6,9 @@ Sürüm sabiti `game/scripts/Main.cs` içindeki `Main.Version` değeridir. Ne ya
 
 ## Hemen oyna (Windows)
 
-1. [Uzay-oyun.zip](https://github.com/cgricuhadaroglu-del/SpaceGame/raw/oynanabilir/Uzay-oyun.zip) dosyasını indir ve bir klasöre çıkar.
-2. [Uzay.pck](https://github.com/cgricuhadaroglu-del/SpaceGame/raw/oynanabilir/Uzay.pck) dosyasını indir ve `Uzay.exe` ile aynı klasöre koy.
-3. `Uzay.exe` dosyasını çalıştır. Kurulum gerekmez.
+1. [oynanabilir dalındaki](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/oynanabilir) `Uzay-windows.zip.00`, `.01`, `.02` ... parçalarının hepsini ve `BIRLESTIR.bat` dosyasını aynı klasöre indir.
+2. `BIRLESTIR.bat` dosyasına çift tıkla; `Uzay-windows.zip` oluşur.
+3. Zip'i bir klasöre çıkar ve `Uzay.exe` dosyasını çalıştır. Kurulum gerekmez.
 
 ## Kaynaktan derlemek için gerekenler
 

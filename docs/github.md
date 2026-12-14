@@ -35,11 +35,11 @@ Yeni dosya eklerken `git lfs track` kullanma, `.gitattributes` içine `filter=lf
 
 Oynanabilir sürüm deponun `oynanabilir` dalında durur: https://github.com/cgricuhadaroglu-del/SpaceGame/tree/oynanabilir
 
-- `Uzay-oyun.zip`: `Uzay.exe` ve yanındaki klasör. İndir, bir klasöre çıkar.
-- `Uzay.pck`: oyun verisi. İndir, `Uzay.exe` ile aynı klasöre koy.
+- `Uzay-windows.zip.00`, `.01`, `.02` ...: tek zip'in 90 MB'lık parçaları. Hepsini aynı klasöre indir.
+- `BIRLESTIR.bat`: çift tıklayınca parçaları `Uzay-windows.zip` olarak birleştirir. Sonra zip'i çıkar, `Uzay.exe` dosyasını çalıştır.
 - `SURUM.txt`: hangi sürüm ve commit'ten üretildiği.
 
-İki dosya olmasının sebebi GitHub'ın tek dosyada 100 MB sınırı (`Uzay.exe` tek başına 109 MB). Bulut oturumları GitHub Release oluşturamaz, o yüzden dal kullanılıyor. Dal tek commit'tir ve her güncellemede değiştirilir; `main` geçmişi şişmez.
+Parçalı olmasının sebebi GitHub'ın tek dosyada 100 MB sınırı (`Uzay.exe` 109 MB, `Uzay.pck` 129 MB). Bulut oturumları GitHub Release oluşturamaz, o yüzden dal kullanılıyor. Dal tek commit'tir ve her güncellemede değiştirilir; `main` geçmişi şişmez. Betik ayrıca birleşik zip'i `build/Uzay-windows.zip` olarak bırakır.
 
 ### Güncel tutma
 
