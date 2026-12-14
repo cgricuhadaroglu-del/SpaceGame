@@ -244,6 +244,8 @@ public partial class MainStoryUi : Control
         _tint.Color = _tint.Color.Lerp(target, Mathf.Clamp(dt * 1.5f, 0, 1));
         if (_sim is null || !_sim.MainStory.On) { _card.Visible = _choice.Visible = false; return; }
         var st = _sim.MainStory;
+        if (MainStory.State(_sim, "main") is { } nms && StoryBook.Get("main") is { } narc && narc.Steps.Count > 0)
+            StoryPortrait.NehirGrey = Mathf.Clamp(((float)nms.Step / narc.Steps.Count - 0.5f) * 1.7f, 0f, 0.85f);
         if (st.Lines.Count > 0)
         {
             foreach (var l in st.Lines) _queue.Enqueue(l);
@@ -417,6 +419,8 @@ public partial class StoryPortrait : Control
     public override void _Ready() { ClipContents = true; }
 
     public void Set(string who, string expr) { _who = who; _expr = expr; QueueRedraw(); }
+    /// <summary>Nehir'in gri tutamı: ana hikâyenin ikinci yarısında (Perde 3'ten sonra) adım adım büyür. Arayüz her eşitlemede günceller.</summary>
+    public static float NehirGrey;
 
     private static readonly Color Ink = new(0.12f, 0.1f, 0.09f);
 
@@ -505,7 +509,10 @@ public partial class StoryPortrait : Control
                 case "noor": look.Style = Uzay.Game.PortraitArt.Hair.Cap; look.Collar = true; look.Rank = 4; look.Jaw = 0.78f; look.Trim = coat.Darkened(0.2f); break;
                 // yoldaş Nehir: abisinin büyük gelen kurye ceketi (turuncu şerit), dalgalı kısa saç; bozulunca gözde gri ışık (cold/broken)
                 case "nehir": look.Style = Uzay.Game.PortraitArt.Hair.Swoop; look.Trim = new Color(0.85f, 0.45f, 0.23f); look.Jaw = 0.68f; look.Scarf = true;
-                    look.Eye = _expr is "cold" or "broken" ? new Color(0.62f, 0.62f, 0.66f) : new Color(0.32f, 0.22f, 0.14f); break;
+                    look.Eye = _expr is "cold" or "broken" ? new Color(0.62f, 0.62f, 0.66f) : new Color(0.32f, 0.22f, 0.14f);
+                    look.GreyLock = _expr is "cold" or "broken" ? 1f : NehirGrey; look.Tear = _expr is "grief" or "broken";
+                    if (_expr == "broken") { look.Skin = look.Skin.Lerp(new Color(0.7f, 0.7f, 0.72f), 0.35f); look.Trim = look.Trim.Lerp(new Color(0.5f, 0.5f, 0.52f), 0.5f); }
+                    break;
                 case "kuzgun": look.Style = Uzay.Game.PortraitArt.Hair.Mohawk; look.Patch = true; look.Scar = true; look.Scarf = true; look.Trim = new Color(0.75f, 0.2f, 0.15f); look.Jaw = 0.88f; look.Eye = new Color(0.6f, 0.5f, 0.2f); break;
             }
             Uzay.Game.PortraitArt.Bust(this, s, look);

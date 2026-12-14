@@ -20,13 +20,17 @@ public static class PortraitArt
         public float Jaw;            // 0.62 ince .. 0.92 köşeli
         public bool Beard, Moustache, Scar, Patch, Visor, Earpiece, Collar, Scarf, Old;
         public int Rank;             // omuzda şerit sayısı
+        public float GreyLock;       // 0..1: alında büyüyen gri saç tutamı (Nehir, Perde 3 sonrası)
+        public bool Tear;            // yanakta gözyaşı izi (yas, kırılma)
     }
 
     private static readonly Color Ink = new(0.11f, 0.09f, 0.09f);
 
     public static Mood MoodOf(string expr) => expr switch
     {
-        "grin" or "approving" or "polite" or "bright" => Mood.Happy,
+        "grin" or "approving" or "polite" or "bright" or "smile" => Mood.Happy,
+        "grief" => Mood.Worried,
+        "broken" => Mood.Tired,
         "laugh" => Mood.Laugh,
         "smug" => Mood.Smug,
         "worried" => Mood.Worried,
@@ -207,7 +211,14 @@ public static class PortraitArt
             case Mood.Smug:
                 ci.DrawPolyline(new[] { m + new Vector2(-rx * 0.26f, ry * 0.02f), m + new Vector2(rx * 0.05f, ry * 0.03f), m + new Vector2(rx * 0.3f, -ry * 0.08f) }, Ink, 2.2f, true); break;
             case Mood.Worried or Mood.Tired:
-                ci.DrawArc(m + new Vector2(0, ry * 0.16f), rx * 0.3f, Mathf.Pi + 0.5f, Mathf.Tau - 0.5f, 10, Ink, 2.2f, true); break;
+                ci.DrawArc(m + new Vector2(0, ry * 0.16f), rx * 0.3f, Mathf.Pi + 0.5f, Mathf.Tau - 0.5f, 10, Ink, 2.2f, true);
+                if (L.Tear)
+                {
+                    var t0 = c + new Vector2(-rx * 0.42f, ry * 0.02f);
+                    ci.DrawPolyline(new[] { t0, t0 + new Vector2(-rx * 0.04f, ry * 0.3f), t0 + new Vector2(0, ry * 0.52f) }, new Color(0.75f, 0.9f, 1f, 0.85f), 2f, true);
+                    ci.DrawCircle(t0 + new Vector2(0, ry * 0.55f), 2.4f, new Color(0.85f, 0.95f, 1f, 0.9f));
+                }
+                break;
             case Mood.Alarmed:
             {
                 var mo = Ellipse(m, rx * 0.15f, ry * 0.1f, 12);
@@ -252,6 +263,17 @@ public static class PortraitArt
                 var hp = new[] { c + new Vector2(-rx * 1.08f, -ry * 0.05f), c + new Vector2(-rx * 1.05f, -ry * 0.8f), c + new Vector2(-rx * 0.3f, -ry * 1.28f), c + new Vector2(rx * 0.7f, -ry * 1.15f), c + new Vector2(rx * 1.1f, -ry * 0.55f), c + new Vector2(rx * 1.05f, -ry * 0.02f), c + new Vector2(rx * 0.8f, -ry * 0.5f), c + new Vector2(rx * 0.1f, -ry * 0.72f), c + new Vector2(-rx * 0.7f, -ry * 0.42f) };
                 ci.DrawColoredPolygon(hp, L.HairCol); Outline(ci, hp);
                 ci.DrawPolyline(new[] { c + new Vector2(-rx * 0.6f, -ry * 0.75f), c + new Vector2(0, -ry * 1.02f), c + new Vector2(rx * 0.55f, -ry * 0.9f) }, new Color(hairL, 0.7f), 2.5f, true);
+                if (L.GreyLock > 0.02f)
+                {
+                    // gri tutam: alnın sağından başlar, büyüdükçe perçemin içine doğru genişler
+                    float g = Mathf.Clamp(L.GreyLock, 0f, 1f);
+                    var grey = new Color(0.74f, 0.75f, 0.79f);
+                    var a0 = c + new Vector2(rx * 0.72f, -ry * 0.55f); var a1 = c + new Vector2(rx * 0.62f, -ry * 1.1f);
+                    var lp = new[] { a0, a1, a1 + new Vector2(-rx * (0.14f + 0.5f * g), ry * 0.04f), a0 + new Vector2(-rx * (0.1f + 0.42f * g), -ry * 0.12f) };
+                    ci.DrawColoredPolygon(lp, grey);
+                    ci.DrawPolyline(new[] { lp[1], lp[0] }, new Color(1f, 1f, 1f, 0.6f), 1.5f, true);
+                    ci.DrawPolyline(new[] { lp[2], lp[3] }, new Color(0.45f, 0.46f, 0.5f), 1.5f, true);
+                }
                 break;
             }
             case Hair.Long:

@@ -84,12 +84,22 @@ public static class Roster
         if (sim.PlayerShip is not { } p) return;
         var m = sim.Mech;
         int want = CountFor(p.Design, true);
-        while (m.Roster.Count < want)
+        // yoldaş Nehir Dal (hikâye bayrağı "nehir_aboard"): kadro dışı adlı seyir subayı; bayrak kalkınca gemiden ayrılır
+        bool nehir = NehirAboard(sim);
+        if (nehir && m.Roster.All(c => c.Id != NehirId)) m.Roster.Add(new CrewMember { Id = NehirId, Name = "Nehir Dal", Role = CrewRole.Engineer, JoinDay = sim.Day });
+        if (!nehir) m.Roster.RemoveAll(c => c.Id == NehirId);
+        while (m.Roster.Count(c => c.Id != NehirId) < want)
         {
             int id = ++m.RosterSerial;
             m.Roster.Add(new CrewMember { Id = id, Name = NameOf(sim.Galaxy.Seed, id), Role = DefaultRole(m.Roster.Count), JoinDay = sim.Day });
         }
     }
+
+    public const int NehirId = 900001;
+    /// <summary>Nehir gemideyken atlama ve tarama süresi çarpanı (seyir subayı).</summary>
+    public const float NehirFactor = 0.9f;
+    public static bool NehirAboard(Simulation sim) => MainStory.HasFlag(sim, "nehir_aboard");
+    public static float NavFactor(Simulation sim) => NehirAboard(sim) ? NehirFactor : 1f;
 
     public static CrewMember? Member(Simulation sim, int id) => id < 0 ? null : sim.Mech.Roster.FirstOrDefault(c => c.Id == id);
 

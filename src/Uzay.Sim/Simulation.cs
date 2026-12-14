@@ -320,7 +320,7 @@ public sealed class Simulation
         // kapalı kapıdan geçen hızlı atlama yok (görev 40)
         for (int i = 0, hopFrom = CurrentSystem.Id; i < path.Count; hopFrom = path[i], i++)
             if (Galaxy[hopFrom].Gates.FirstOrDefault(g => g.ToSystem == path[i]) is { } pg && World.GateClosure.Blocks(this, pg)) return -1;
-        float seconds = path.Count * Galaxy.Def.HopSeconds;
+        float seconds = path.Count * Galaxy.Def.HopSeconds * World.Roster.NavFactor(this);
         World.Economy.StepStations(Galaxy.Systems.SelectMany(s => s.Stations), seconds);
         int from = path.Count >= 2 ? path[^2] : CurrentSystem.Id;
         EnterSystem(target, from);

@@ -37,7 +37,7 @@ public static class Scanning
         if (Surveys.Step(sim, dt)) { sim.ScanProgress = 0; return; } // gezegen yanında: gezegen taraması (görev 127)
         if (!p.Control.Scan || !CanScan(sim, p)) { sim.ScanProgress = 0; return; }
         sim.ScanProgress += dt * p.CrewFactor;
-        if (sim.ScanProgress >= TimeFor(p)) Complete(sim);
+        if (sim.ScanProgress >= TimeFor(p) * Roster.NavFactor(sim)) Complete(sim);
     }
 
     public static ScanResult Complete(Simulation sim)

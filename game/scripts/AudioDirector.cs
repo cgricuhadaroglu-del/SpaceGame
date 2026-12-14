@@ -21,6 +21,9 @@ public partial class AudioDirector : Node
 {
     public static readonly string[] Buses = { "Music", "SFX", "UI" };
     private static AudioDirector? _instance;
+    /// <summary>Hikâye sessizliği: açıkken müzik katmanları kısılır (Main her karede ayarlar).</summary>
+    public static bool Hush;
+    private float _hushMix;
 
     private sealed record Sound(AudioStream Stream, float Volume, string Bus, int MaxPerSecond);
 
@@ -244,6 +247,14 @@ public partial class AudioDirector : Node
         _tensionMix = Mathf.MoveToward(_tensionMix, tense || combat ? 1f : 0f, (float)delta * 0.4f);
         if (_tension is not null) _tension.VolumeDb = _tensionMix <= 0.01f ? -80 : _tensionVol + Mathf.LinearToDb(_tensionMix * (combat ? 0.5f : 1f));
         if (_ambient is not null) _ambient.VolumeDb = _ambientVol - 3 * _combatMix - 2 * _tensionMix;
+        // ihanet sahnesi: savaş ve gerilim katmanları susar, yalnız kısık ortam kalır
+        _hushMix = Mathf.MoveToward(_hushMix, Hush ? 1f : 0f, (float)delta * 0.5f);
+        if (_hushMix > 0.01f)
+        {
+            if (_combat is not null) _combat.VolumeDb = Mathf.Lerp(_combat.VolumeDb, -80f, _hushMix);
+            if (_tension is not null) _tension.VolumeDb = Mathf.Lerp(_tension.VolumeDb, -80f, _hushMix);
+            if (_ambient is not null) _ambient.VolumeDb -= 9f * _hushMix;
+        }
 
         // bir sonraki karede yok olanların boyunu bilmek için
         _special.Clear();

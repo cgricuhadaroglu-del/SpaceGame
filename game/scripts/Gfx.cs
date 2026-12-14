@@ -90,6 +90,7 @@ public partial class GfxDirector : Node2D
     }
 
     /// <summary>Bölge tonu (madde 8): ortam rengine göre doygunluk/kontrast; Sayıcı bölgesi soğuk ve sert, Orun kuşağı yumuşak.</summary>
+    public bool Grey;
     public void SetMood(string mood)
     {
         (float con, float sat) = mood switch
@@ -100,8 +101,10 @@ public partial class GfxDirector : Node2D
             "korsan" => (1.08f, 1.02f),
             _ => (1.04f, 1.06f),
         };
+        // ihanet sahnesi (ana hikâye "c4_betrayal"): renk çekilir, kontrast düşer
+        if (Grey) { sat = 0.1f; con = 0.96f; }
         _env.AdjustmentContrast = Mathf.Lerp(_env.AdjustmentContrast, con, 0.05f);
-        _env.AdjustmentSaturation = Mathf.Lerp(_env.AdjustmentSaturation, sat, 0.05f);
+        _env.AdjustmentSaturation = Mathf.Lerp(_env.AdjustmentSaturation, sat, Grey ? 0.02f : 0.05f);
     }
 
     public override void _Process(double delta)

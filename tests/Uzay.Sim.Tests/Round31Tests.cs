@@ -347,6 +347,24 @@ public class RosterTests
     }
 
     [Fact]
+    public void Nehir_JoinsAndLeavesWithStoryFlag_AndShortensScan()
+    {
+        var (sim, s) = Flag(Round5Tests.D("heavy_cruiser"));
+        Roster.Sync(sim);
+        int baseCount = sim.Mech.Roster.Count;
+        Assert.Equal(1f, Roster.NavFactor(sim));
+        sim.MainStory.Flags.Add("nehir_aboard");
+        Roster.Sync(sim); Roster.Sync(sim);
+        Assert.Equal(baseCount + 1, sim.Mech.Roster.Count);
+        Assert.Single(sim.Mech.Roster, c => c.Name == "Nehir Dal");
+        Assert.Equal(Roster.NehirFactor, Roster.NavFactor(sim));
+        sim.MainStory.Flags.Remove("nehir_aboard");
+        Roster.Sync(sim);
+        Assert.Equal(baseCount, sim.Mech.Roster.Count);
+        Assert.DoesNotContain(sim.Mech.Roster, c => c.Id == Roster.NehirId);
+    }
+
+    [Fact]
     public void Roster_HasNamedCrew_UniqueIds_RolesCycle()
     {
         var (sim, s) = Flag(Round5Tests.D("heavy_cruiser"));

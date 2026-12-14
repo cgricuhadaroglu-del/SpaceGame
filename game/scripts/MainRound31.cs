@@ -212,7 +212,7 @@ public partial class Main
                 var sp = new StoryPortrait { CustomMinimumSize = new Vector2(140, 160) };
                 sp.Set(who, ex); grid.AddChild(sp);
             }
-            foreach (var (who, ex) in new[] { ("tally", "calm"), ("dort_can", "bright"), ("whisper", "calm"), ("whisper", "hunger"), ("whisper", "keeper"), ("choir", "calm"), ("debt", "calm"), ("slow", "calm"), ("carrier", "calm") })
+            foreach (var (who, ex) in new[] { ("tally", "calm"), ("dort_can", "bright"), ("whisper", "calm"), ("whisper", "hunger"), ("whisper", "keeper"), ("choir", "calm"), ("debt", "calm"), ("slow", "calm"), ("carrier", "calm"), ("nehir", "calm"), ("nehir", "smile"), ("nehir", "grief"), ("nehir", "cold"), ("nehir", "broken") })
             {
                 var sp = new StoryPortrait { CustomMinimumSize = new Vector2(140, 160) };
                 sp.Set(who, ex); grid.AddChild(sp);
