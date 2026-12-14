@@ -878,3 +878,26 @@ Gelir ve harcama (saat başına, ortalama; ana hikâye boyunca → sonrası):
 Ana hikâye sonrası biten yan yaylar: seed 1: lastcargo, lighthouse, al_slow, t_smuggler; seed 2: t_rogue_ai, t_hollow_moon, t_duel; seed 3: t_casino, t_famine; seed 4: yok
 
 Simülasyon: 1508 sn gerçek süre / oyun.
+
+## 22. Bilinen küçük açıklar turu: sözleşme payı ve akın dalgası (14.12)
+
+Yapılanlar: 5 yeni sözleşme türü (baskın, sinyal, haritalama, kurtarma, tedarik; sistem karakterine bağlı), ödüller yaklaşık %25-45 arttı;
+akın dalgası zorlukla ölçeklenir, hazırlık süresi + uyarı verir, amiral gemisi kaybında bir kademe geri çekilir (Aftermath.cs).
+
+Kısa ölçüm: `--measure 120 1,2,3,4 100` (ilk 2 saat, 4 tohum, 100 sistem).
+
+| Ölçü | Önce (bölüm 17) | Sonra |
+|---|---:|---:|
+| Sözleşme net geliri (sözleşme − teminat, ¢/sa) | 532 | 1383 |
+| Sözleşme payı (satış + sözleşme + ödül/olay içinde) | %7 | %19 |
+| 2 saatte biten sözleşme | 5,3 | 10,0 |
+| Toplam gelir (¢/sa) | 8113 | 7299 |
+| Ana görev adımı (120. dk) | 16,3 | 17,5 |
+
+Okuma notu:
+- Ölçüm oyuncusu da değişti: sisteme girince panoya uğrar, sınır dolana kadar iş alır, yol üstündeki saha işini yapar, 15 dakikada bitmeyen işi bırakır.
+  Payın bir kısmı ödülden, bir kısmı botun artık insan gibi iş almasından gelir. Bot kurtarma, keşif taraması ve konvoy işlerini oynamaz; baskın ve avı çoğu zaman tehlikeli bulup almaz.
+- «Önce» sütunu 5 tohumlu eski koşudan; tohum sayısı farklı, kıyas yaklaşıktır.
+- Ana hikâye SONRASI uzun ölçüm (`--postgame`, 4 tohum, ~45 dk) kullanıcı isteğiyle yarıda kesildi: oyun sonrası sözleşme payı ve akın dalgasının yeni filo harcaması ÖLÇÜLMEDİ.
+  Yarım koşudan tek veri: ana hikâye 18,5-24,3 saatte bitti (önce 13,4-16,7); bot yol üstünde sözleşme yaptığı için uzadı. Dalga kuralları testle doğrulandı (AftermathTests).
+- Akın dalgası sabitleri: en yüksek dalgada akın filosuna +3 gemi (önce +6), kampa +1 (önce +3); Normal'de 15 günde bir, en çok 5 kademe (önce 12 gün, 6).
