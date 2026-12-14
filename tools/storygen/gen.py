@@ -169,12 +169,39 @@ def arc(aid, where, title, rumor, steps, kind="side", mood="", atmos=None):
     SIDE.append(d)
 
 
+def tale(aid, where, family, verb, title, rumor, steps, mood="", atmos=None):
+    """Yol hikâyesi: elle yazılmış, oyunda bir kez; family/verb tekrar önleme için (MainStory.Ready/PlaceSide)."""
+    arc(aid, where, title, rumor, steps, kind="tale", mood=mood, atmos=atmos)
+    SIDE[-1]["family"] = family
+    SIDE[-1]["verb"] = verb
+
+
 M = []
 HERE = os.path.dirname(os.path.abspath(__file__))
-for _part in ("main_arc.py", "main_arc2.py", "main_arc3.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "lore.py"):
+for _part in ("main_arc.py", "main_arc2.py", "main_arc3.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "tales.py", "tales2.py", "lore.py"):
     _p = os.path.join(HERE, _part)
     if os.path.exists(_p):
         exec(compile(open(_p, encoding="utf-8").read(), _p, "exec"), globals())
+
+# BİRİNCİ KURAL (kullanıcı 14.12 04:31Z): tekrara düşme. Hikâye metinlerinde aynı satır iki kez olmaz;
+# yol hikâyelerinin satırları hiçbir hikâye satırına %80'den fazla benzemez.
+import difflib
+_story = {k: v for k, v in STRINGS.items() if k.startswith(("MS_", "ARC_", "T_", "S_", "AL_", "A_", "CODEX_LORE_")) and "_ALT_" not in k}
+_seen = {}
+for _k, (_en, _tr) in _story.items():
+    for _txt in (_en, _tr):
+        if len(_txt) < 25: continue
+        if _txt in _seen and _seen[_txt] != _k:
+            raise SystemExit(f"tekrar eden satır: {_k} = {_seen[_txt]}: {_txt[:60]}")
+        _seen[_txt] = _k
+_tales = [(k, en) for k, (en, tr) in _story.items() if (k.startswith("T_") or k.startswith(("MS_T_", "ARC_T_"))) and len(en) >= 40]
+_all = [(k, en) for k, (en, tr) in _story.items() if len(en) >= 40]
+for _k, _a in _tales:
+    for _k2, _b in _all:
+        if _k2 == _k: continue
+        _m = difflib.SequenceMatcher(None, _a, _b)
+        if _m.real_quick_ratio() > 0.8 and _m.quick_ratio() > 0.8 and _m.ratio() > 0.8:
+            raise SystemExit(f"çok benzer satır: {_k} ~ {_k2}")
 
 # her career yolunun arayüz metni olmalı
 for _arc in [{"steps": M}] + SIDE:

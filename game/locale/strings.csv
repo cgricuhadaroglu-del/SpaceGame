@@ -4021,3 +4021,340 @@ GAUGE_PAUSED,PAUSED · {0} resumes,DURAKLATILDI · {0} devam
 ACT_MORE,All,Tümü
 ACT_LESS,Fewer,Az
 TIP_ACT_MORE,"Show every action. Keys always work, even when a button is hidden.","Bütün eylemleri göster. Düğme gizliyken de tuşlar her zaman çalışır."
+T_GHOST_SAY1,"The same seven words, every ninety seconds, since before your grandparents were born: ""This is Oksan. Light is on. Come home.""","Aynı yedi kelime, doksan saniyede bir, büyükannen doğmadan önceden beri: ""Ben Oksan. Fener yanıyor. Eve gelin."""
+MS_T_GHOST_1_TITLE,A voice in the fog,Sisteki ses
+MS_T_GHOST_1_TEXT,Find the old beacon in the nebula and hold still long enough to hear the whole message.,Nebuladaki eski feneri bul ve mesajın tamamını duyacak kadar kıpırdamadan bekle.
+T_GHOST_DONE2,"Oksan Beray kept the light for a mining town that moved away in one night. Nobody told her. She kept recording the message until her oxygen ran out, so the light would not be alone.","Oksan Beray, bir gecede taşınan bir maden kasabası için feneri tutuyordu. Kimse ona söylemedi. Işık yalnız kalmasın diye oksijeni bitene kadar mesajı kaydetmeyi sürdürdü."
+MS_T_GHOST_2_TITLE,Who was Oksan?,Oksan kimdi?
+MS_T_GHOST_2_TEXT,The beacon has a logbook. Scan the wreck it is bolted to.,Fenerin bir defteri var. Vidalı olduğu enkazı tara.
+T_GHOST_OFF,The fog goes quiet for the first time in sixty years. It is a worse quiet than you expected.,Sis altmış yılda ilk kez susuyor. Beklediğinden daha kötü bir sessizlik bu.
+MS_T_GHOST_3_OPT_OFF,Switch it off,Söndür
+MS_T_GHOST_3_OPT_OFF_TEXT,Ships stop wandering into the fog after a ghost. The Free Ports pay for safer lanes.,Gemiler bir hayaletin peşinde sise dalmayı bırakır. Serbest Limanlar daha güvenli yollar için ödeme yapar.
+T_GHOST_KEEP,"Seven words, every ninety seconds. Now you know her name when you hear them.","Yedi kelime, doksan saniyede bir. Artık duyduğunda onun adını biliyorsun."
+MS_T_GHOST_3_OPT_KEEP,Let it keep calling,Çağırmaya devam etsin
+MS_T_GHOST_3_OPT_KEEP_TEXT,You fix the battery. The message will outlive you. Take her old receiver as thanks.,Pili onarırsın. Mesaj senden uzun yaşayacak. Teşekkür olarak onun eski alıcısını al.
+T_GHOST_ARCH,"Somewhere in a dry Azure vault, a clerk reads the last page twice and does not file it for an hour.",Kuru bir Mavi kasasında bir memur son sayfayı iki kez okuyor ve bir saat boyunca dosyalamıyor.
+MS_T_GHOST_3_OPT_ARCHIVE,Record her story for the archives,Hikâyesini arşive kaydet
+MS_T_GHOST_3_OPT_ARCHIVE_TEXT,The Azure archive buys the logbook. Oksan gets a codex page.,Mavi arşivi defteri satın alır. Oksan bir codex sayfası kazanır.
+MS_T_GHOST_3_TITLE,The light,Işık
+MS_T_GHOST_3_TEXT,Decide what happens to Oksan's light.,Oksan'ın ışığına ne olacağına karar ver.
+ARC_T_GHOST_TITLE,The lighthouse keeper,Fenerci
+ARC_T_GHOST_RUMOR,Ships in the fog still answer a mayday that is sixty years old.,Sisteki gemiler hâlâ altmış yıllık bir imdada cevap veriyor.
+ARC_T_GHOST_ATMO_1,"Static, then seven words, then static.","Parazit, sonra yedi kelime, sonra parazit."
+ARC_T_GHOST_ATMO_2,The fog glows faintly where the beacon is.,Fenerin olduğu yerde sis hafifçe parlıyor.
+T_BAIT_SAY1,"""Engine fire, two children aboard, please."" The voice cries on cue. Your sensor officer frowns: the hull reads cold.","""Motor yangını, gemide iki çocuk var, lütfen."" Ses tam zamanında ağlıyor. Algılayıcı subayın kaşlarını çatıyor: gövde soğuk görünüyor."
+MS_T_BAIT_1_TITLE,Too clean a signal,Fazla temiz bir sinyal
+MS_T_BAIT_1_TEXT,"Scan the freighter from a distance before you get close, or just go in.",Yaklaşmadan önce şilebi uzaktan tara ya da doğrudan dal.
+T_BAIT_TURN,The flash is visible from three systems away. The crying stops mid-word.,Parlama üç sistem öteden görünüyor. Ağlama bir kelimenin ortasında kesiliyor.
+MS_T_BAIT_2_OPT_TURN,Turn the trap on them,Tuzağı onlara çevir
+MS_T_BAIT_2_OPT_TURN_TEXT,Rig the shell to blow when they come to loot it. Bounty paid by the Amber Watch.,Kabuğu yağmalamaya geldiklerinde patlayacak şekilde kur. Ödülü Kehribar Gözcü Dairesi öder.
+T_BAIT_WARN,Within a day the mayday plays to an empty sky. Someone answers it with a rude song.,Bir gün içinde imdat boş bir gökyüzüne çalıyor. Biri ona kaba bir şarkıyla cevap veriyor.
+MS_T_BAIT_2_OPT_WARN,Broadcast a warning to every ship,Her gemiye uyarı yayınla
+MS_T_BAIT_2_OPT_WARN_TEXT,No bounty. Traders on this lane will know your callsign.,Ödül yok. Bu yoldaki tüccarlar çağrı adını tanıyacak.
+MS_T_BAIT_2_TITLE,The crying recording,Ağlayan kayıt
+MS_T_BAIT_2_TEXT,The freighter is a hollow shell with a speaker. Its owners are hiding behind the rock. Decide what to do with the trap.,"Şilep, içinde hoparlör olan boş bir kabuk. Sahipleri kayanın arkasında saklanıyor. Tuzakla ne yapacağına karar ver."
+ARC_T_BAIT_TITLE,Mayday at Kestrel Rock,Kerkenez Kayası'nda imdat
+ARC_T_BAIT_RUMOR,A family freighter is calling for help near a rock nobody mines anymore.,"Bir aile şilebi, artık kimsenin kazmadığı bir kayanın yanından yardım çağırıyor."
+T_STATION_DONE1,"Plates washed and stacked. A note on the fridge: ""Gone to look at it. Back by dinner. Don't touch my soup. - Ilgın""","Tabaklar yıkanmış, üst üste dizilmiş. Buzdolabında bir not: ""Ona bakmaya gittik. Akşam yemeğine dönerim. Çorbama dokunma. - Ilgın"""
+MS_T_STATION_1_TITLE,Deck one: the kitchen,Birinci güverte: mutfak
+MS_T_STATION_1_TEXT,Board the dead station and search the first deck.,Ölü istasyona çık ve ilk güverteyi ara.
+T_STATION_DONE2,"The telescope is pointed at an empty patch of sky. Its last image shows something that is not there now: a door, standing open in space.",Teleskop gökyüzünün boş bir parçasına dönük. Son görüntüsünde şimdi orada olmayan bir şey var: uzayda açık duran bir kapı.
+MS_T_STATION_2_TITLE,Deck four: the telescope,Dördüncü güverte: teleskop
+MS_T_STATION_2_TEXT,Search the observation deck. An archaeology kit reads the damaged log faster.,Gözlem güvertesini ara. Arkeoloji kiti hasarlı kaydı daha hızlı okur.
+T_STATION_WAKE,"The lights come on deck by deck. Your crew leaves the kitchen exactly as it was, without anyone saying so.","Işıklar güverte güverte yanıyor. Tayfan, kimse söylemeden, mutfağı olduğu gibi bırakıyor."
+MS_T_STATION_3_OPT_WAKE,Restart the reactor and keep it,Reaktörü çalıştır ve sahiplen
+MS_T_STATION_3_OPT_WAKE_TEXT,A free outpost in this system. The soup stays where it is.,Bu sistemde bedava bir karakol. Çorba olduğu yerde kalır.
+T_STATION_STRIP,The last thing you cut loose is the fridge. The note flutters off into the dark.,Söktüğün son şey buzdolabı. Not karanlığa doğru savruluyor.
+MS_T_STATION_3_OPT_STRIP,Strip it for parts,Parçalarına ayır
+MS_T_STATION_3_OPT_STRIP_TEXT,Good salvage: a reactive armour set and an ECM suite.,İyi bir kurtarma: reaktif zırh takımı ve bir ECM donanımı.
+MS_T_STATION_3_TITLE,What to do with a tidy ghost,Derli toplu bir hayaletle ne yapmalı
+MS_T_STATION_3_TEXT,Nobody came back for dinner. Decide what becomes of the station.,Akşam yemeğine kimse dönmedi. İstasyonun ne olacağına karar ver.
+ARC_T_STATION_TITLE,Notes on every deck,Her güvertede bir not
+ARC_T_STATION_RUMOR,A survey station went dark here years ago. People say it is still tidy inside.,Burada bir araştırma istasyonu yıllar önce karardı. İçinin hâlâ derli toplu olduğu söyleniyor.
+T_EXODUS_SAY1,"Their spokesman is a schoolteacher named Haluk Sert, and he apologises for everything, including the smell.","Sözcüleri Haluk Sert adında bir okul öğretmeni. Her şey için özür diliyor, koku dahil."
+MS_T_EXODUS_1_TITLE,Feed them first,Önce doyur
+MS_T_EXODUS_1_TEXT,"Bring 6 food to the hauler, or pay for a supply drop.",Taşıyıcıya 6 yiyecek getir ya da bir ikmal bırakımı için öde.
+T_EXODUS_AZ,"Haluk sends you a photo months later: two hundred people holding identical grey forms, smiling.","Haluk aylar sonra bir fotoğraf yolluyor: aynı gri formları tutan iki yüz kişi, gülümsüyor."
+MS_T_EXODUS_2_OPT_AZURE,Azure: papers and a queue,Mavi: belgeler ve sıra
+MS_T_EXODUS_2_OPT_AZURE_TEXT,Slow but legal. Azure +10.,Yavaş ama yasal. Mavi +10.
+T_EXODUS_AM,They get jobs on the first day. The schoolteacher gets a welding torch.,İlk gün iş buluyorlar. Öğretmene bir kaynak makinesi veriliyor.
+MS_T_EXODUS_2_OPT_AMBER,Amber: work for everyone,Kehribar: herkese iş
+MS_T_EXODUS_2_OPT_AMBER_TEXT,"The foundries need hands. Amber +10, a finder's fee.","Dökümhanelerin ele ihtiyacı var. Kehribar +10, aracılık ücreti."
+T_EXODUS_MOON,They name the first dome after your ship. It leaks. They are very proud of it.,İlk kubbeye geminin adını veriyorlar. Sızdırıyor. Onunla çok gurur duyuyorlar.
+MS_T_EXODUS_2_OPT_MOON,A quiet moon nobody claims,Kimsenin sahiplenmediği sessiz bir ay
+MS_T_EXODUS_2_OPT_MOON_TEXT,"No papers, no bosses. They will owe you, not a republic.","Ne belge ne patron. Sana borçlu olacaklar, bir cumhuriyete değil."
+MS_T_EXODUS_2_TITLE,Where is home?,Ev neresi?
+MS_T_EXODUS_2_TEXT,They fled a company planet that sold their water rights. Choose where they go.,Su haklarını satan bir şirket gezegeninden kaçtılar. Nereye gideceklerini seç.
+ARC_T_EXODUS_TITLE,Two hundred on the Long Shift,Uzun Vardiya'da iki yüz kişi
+ARC_T_EXODUS_RUMOR,An old ore hauler full of families is drifting at the border. No one will let it dock.,Ailelerle dolu eski bir cevher taşıyıcısı sınırda sürükleniyor. Kimse yanaşmasına izin vermiyor.
+T_FEVER_SAY1,"Dr. Selvi Akın talks to you through a window. She has not slept, and she has stopped pretending she will.",Dr. Selvi Akın seninle bir pencereden konuşuyor. Uyumamış ve uyuyacakmış gibi yapmayı bırakmış.
+MS_T_FEVER_1_TITLE,Behind the seal,Mührün ardında
+MS_T_FEVER_1_TEXT,Bring 4 medicine to the colony. A research lab aboard lets you synthesise a cure on site instead.,Koloniye 4 ilaç götür. Gemide araştırma laboratuvarı varsa tedaviyi yerinde sentezleyebilirsin.
+T_FEVER_HOLD,The cargo crew curses you on an open channel every morning for twenty days. On day twenty-one they send fruit.,Yük ekibi yirmi gün boyunca her sabah açık kanalda sana sövüyor. Yirmi birinci gün meyve yolluyorlar.
+MS_T_FEVER_2_OPT_HOLD,Hold the quarantine,Karantinayı tut
+MS_T_FEVER_2_OPT_HOLD_TEXT,Nobody leaves for twenty days. The fever stays on Tuzla.,Yirmi gün kimse çıkmıyor. Ateş Tuzla'da kalıyor.
+T_FEVER_OPEN,Selvi does not say anything. She just closes the window.,Selvi hiçbir şey söylemiyor. Sadece pencereyi kapatıyor.
+MS_T_FEVER_2_OPT_OPEN,Let the crew go,Ekibin gitmesine izin ver
+MS_T_FEVER_2_OPT_OPEN_TEXT,They pay well. Two stations report a fever next month.,İyi ödüyorlar. Gelecek ay iki istasyon ateş bildiriyor.
+MS_T_FEVER_2_TITLE,The seal,Mühür
+MS_T_FEVER_2_TEXT,"The fever is dropping, but a cargo crew wants out now. Their ship is ready. Selvi asks you to keep the port shut.",Ateş düşüyor ama bir yük ekibi hemen çıkmak istiyor. Gemileri hazır. Selvi limanı kapalı tutmanı istiyor.
+ARC_T_FEVER_TITLE,Fever on Tuzla Four,Tuzla Dört'te ateş
+ARC_T_FEVER_RUMOR,A colony sealed its own spaceport. Their last message asks for medicine and nothing else.,Bir koloni kendi limanını mühürledi. Son mesajları ilaçtan başka bir şey istemiyor.
+T_EXPERIMENT_SAY1,"A sticky note on the console: ""Needs an observer. Any observer. I went to get coffee. - V."" The coffee was four years ago.","Konsolda yapışkan bir not: ""Bir gözlemci gerekiyor. Herhangi biri. Kahve almaya gittim. - V."" Kahve dört yıl önceydi."
+MS_T_EXPERIMENT_1_TITLE,Countdown at 00:41,Geri sayım 00:41'de
+MS_T_EXPERIMENT_1_TEXT,The barge's device is waiting for someone to stand beside it. Hold still next to it while the star pulses.,Mavnadaki cihaz yanında birinin durmasını bekliyor. Yıldız atarken yanında kıpırdamadan dur.
+T_EXPERIMENT_TAKE,"You leave a note of your own on the console: ""Observed. Thank you. Borrowed it.""","Konsola kendi notunu bırakıyorsun: ""Gözlemlendi. Teşekkürler. Ödünç aldım."""
+MS_T_EXPERIMENT_2_OPT_FINISH,Take the prototype,Prototipi al
+MS_T_EXPERIMENT_2_OPT_FINISH_TEXT,A large capacitor built from Varol's design.,Varol'un tasarımından yapılmış büyük bir kondansatör.
+T_EXPERIMENT_PUB,"The paper goes out under two names: Varol, and an observer.",Makale iki isimle çıkıyor: Varol ve bir gözlemci.
+MS_T_EXPERIMENT_2_OPT_PUBLISH,Send the data to every lab,Veriyi her laboratuvara gönder
+MS_T_EXPERIMENT_2_OPT_PUBLISH_TEXT,"Everyone gets it, you get credit. Research points.","Herkes alır, adı sana kalır. Araştırma puanı."
+T_EXPERIMENT_SMASH,It takes three shots. The star does not seem to notice.,Üç atış gerekiyor. Yıldız fark etmişe benzemiyor.
+MS_T_EXPERIMENT_2_OPT_SMASH,Destroy it,Yok et
+MS_T_EXPERIMENT_2_OPT_SMASH_TEXT,Something that can bottle a star should not exist. Nobody pays you for that.,Bir yıldızı şişeleyebilen bir şey var olmamalı. Bunun için kimse para ödemez.
+MS_T_EXPERIMENT_2_TITLE,What it measures,Ne ölçüyor
+MS_T_EXPERIMENT_2_TEXT,The device finishes and shows its result: it can store a star's pulse in a box the size of a coffin. Decide what to do.,Cihaz bitiriyor ve sonucunu gösteriyor: bir yıldızın atışını tabut boyunda bir kutuda saklayabiliyor. Ne yapacağına karar ver.
+ARC_T_EXPERIMENT_TITLE,Dr. Varol's clock,Dr. Varol'un saati
+ARC_T_EXPERIMENT_RUMOR,A science barge sits next to the star with its lights on and nobody aboard.,"Bir bilim mavnası ışıkları açık, içinde kimse olmadan yıldızın yanında duruyor."
+ARC_T_EXPERIMENT_ATMO_1,The star ticks like a clock you can feel in your teeth.,"Yıldız, dişlerinde hissettiğin bir saat gibi tıkırdıyor."
+T_TAGS_DONE1,"Three hundred and four steel tags, each with a name, a blood group and a hometown. Most of them were nineteen.","Üç yüz dört çelik künye; her birinde bir isim, bir kan grubu ve bir memleket. Çoğu on dokuz yaşındaymış."
+MS_T_TAGS_1_TITLE,The field,Alan
+MS_T_TAGS_1_TEXT,Sweep the old wrecks for identity tags.,Eski enkazları kimlik künyeleri için tara.
+T_TAGS_HOME,An old woman reads all three hundred and four names aloud. It takes two hours. No one sits down.,Yaşlı bir kadın üç yüz dört ismin hepsini yüksek sesle okuyor. İki saat sürüyor. Kimse oturmuyor.
+MS_T_TAGS_2_OPT_HOME,Carry them home,Onları evlerine götür
+MS_T_TAGS_2_OPT_HOME_TEXT,"Long trip, no pay. The families will hold a ceremony in your name.","Uzun yol, ödeme yok. Aileler senin adına tören yapacak."
+T_TAGS_SELL,The frame hangs in a bar on Selvan Station. People touch it for luck.,Çerçeve Selvan İstasyonu'nda bir barda asılı. İnsanlar şans için dokunuyor.
+MS_T_TAGS_2_OPT_SELL,Sell to the collector,Koleksiyoncuya sat
+MS_T_TAGS_2_OPT_SELL_TEXT,1400 cr. He frames them in rows of twenty.,1400 kr. Onları yirmişerli sıralar hâlinde çerçeveletiyor.
+MS_T_TAGS_2_TITLE,A collector calls,Bir koleksiyoncu arıyor
+MS_T_TAGS_2_TEXT,A dealer offers good money for the full set. The tags' hometown is far away.,Bir tüccar tüm takım için iyi para teklif ediyor. Künyelerin memleketi çok uzakta.
+ARC_T_TAGS_TITLE,Three hundred tags,Üç yüz künye
+ARC_T_TAGS_RUMOR,This system was a battlefield in a war that the history books call minor.,"Bu sistem, tarih kitaplarının küçük dediği bir savaşın alanıydı."
+T_TWINS_DONE1,"""...and if you had only said it once, I would have"" - the letter stops there. The sender, Defne, refuses to say the rest.","""...ve bir kez söyleseydin, ben de"" - mektup orada bitiyor. Gönderen Defne gerisini söylemeyi reddediyor."
+MS_T_TWINS_1_TITLE,The first star,İlk yıldız
+MS_T_TWINS_1_TEXT,Find the first hermit ship and scan the half-letter it broadcasts.,İlk münzevi gemiyi bul ve yayınladığı yarım mektubu tara.
+T_TWINS_DONE2,"""...said it first. I was waiting for you to."" Arda has been playing this on loop for eleven years, two light-minutes away from her.","""...ilk sen söyle. Ben senin söylemeni bekliyordum."" Arda bunu on bir yıldır, ondan iki ışık dakikası ötede döngüde çalıyor."
+MS_T_TWINS_2_TITLE,The second star,İkinci yıldız
+MS_T_TWINS_2_TEXT,Cross to the other star's orbit. Its ship is broadcasting the other half.,Öbür yıldızın yörüngesine geç. Oradaki gemi öbür yarıyı yayınlıyor.
+T_TWINS_JOIN,Both engines light at the same second. They meet halfway and nobody hears anything on the channel for a very long time.,İki motor aynı saniyede yanıyor. Yarı yolda buluşuyorlar ve kanalda çok uzun süre hiçbir şey duyulmuyor.
+MS_T_TWINS_3_OPT_JOIN,Send each one the other half,Her birine öbür yarıyı gönder
+MS_T_TWINS_3_OPT_JOIN_TEXT,No reward. Watch what happens.,Ödül yok. Ne olacağını izle.
+T_TWINS_KEEP,The data is excellent. The loops keep playing behind you as you jump out.,Veri mükemmel. Sen atlarken döngüler arkanda çalmaya devam ediyor.
+MS_T_TWINS_3_OPT_KEEP,"Keep the letters, study the stars","Mektupları sende tut, yıldızları incele"
+MS_T_TWINS_3_OPT_KEEP_TEXT,Their ships carry eleven years of binary-star data. Research points.,Gemileri on bir yıllık çift yıldız verisi taşıyor. Araştırma puanı.
+MS_T_TWINS_3_TITLE,Postman,Postacı
+MS_T_TWINS_3_TEXT,You hold both halves now.,Artık iki yarı da sende.
+ARC_T_TWINS_TITLE,A letter in two halves,İki yarım mektup
+ARC_T_TWINS_RUMOR,"Two lovers on two ships, one around each star. They have not spoken in eleven years.","İki gemide iki sevgili, her yıldızın çevresinde biri. On bir yıldır konuşmuyorlar."
+T_COMET_SAY1,Their ships are wrapped in ice on purpose. They believe a thing that melts a little every orbit is the only honest thing in the universe.,Gemilerini bilerek buza sarmışlar. Her yörüngede biraz eriyen bir şeyin evrendeki tek dürüst şey olduğuna inanıyorlar.
+MS_T_COMET_1_TITLE,Matching speed,Hızı eşitlemek
+MS_T_COMET_1_TEXT,Fly into the comet's tail and stay close to it until the riders show themselves.,Kuyruklu yıldızın kuyruğuna gir ve yolcular kendini gösterene kadar yakınında kal.
+T_COMET_RIDE,"Nur hands you a cup of meltwater. ""Drink it slowly. It was here before your sun.""","Nur sana bir fincan erimiş su uzatıyor. ""Yavaş iç. Senin güneşinden önce buradaydı."""
+MS_T_COMET_2_OPT_RIDE,Ride one orbit with them,Onlarla bir yörünge dolaş
+MS_T_COMET_2_OPT_RIDE_TEXT,"Three days of silence in the tail. You come back changed, with a title.","Kuyrukta üç gün sessizlik. Değişmiş olarak, bir unvanla dönersin."
+T_COMET_TRADE,They pack the ice carefully and wave once. They do not wave twice for anyone.,Buzu özenle paketleyip bir kez el sallıyorlar. Kimseye iki kez el sallamazlar.
+MS_T_COMET_2_OPT_TRADE,Trade for their ice,Buzlarıyla ticaret yap
+MS_T_COMET_2_OPT_TRADE_TEXT,"Pure old ice, 12 units, and a good price.","Saf, eski buz, 12 birim ve iyi bir fiyat."
+MS_T_COMET_2_TITLE,An offer of ice,Bir buz teklifi
+MS_T_COMET_2_TEXT,"Elder Nur offers to let you ride one orbit with them, or to trade.",Yaşlı Nur seni onlarla bir yörünge dolaşmaya davet ediyor ya da ticaret öneriyor.
+T_COMET_DONE3,On the third night the tail turns toward the sun and everyone goes quiet to listen to the ice crack. You hear it too.,Üçüncü gece kuyruk güneşe dönüyor ve herkes buzun çatırdamasını dinlemek için susuyor. Sen de duyuyorsun.
+MS_T_COMET_3_TITLE,One orbit,Bir yörünge
+MS_T_COMET_3_TEXT,Spend three days with the riders.,Yolcularla üç gün geçir.
+ARC_T_COMET_TITLE,Riders of the tail,Kuyruğun yolcuları
+ARC_T_COMET_RUMOR,A sect lives inside a comet's tail and only comes out once per orbit.,Bir tarikat bir kuyruklu yıldızın kuyruğunda yaşıyor ve yörüngede bir kez dışarı çıkıyor.
+T_HORIZON_DONE1,"Captain Ekin Toprak, stretched across years: ""Engines failing. Requesting tow. We will wait."" She said it three seconds ago. For you, that was thirty days.","Kaptan Ekin Toprak, yıllara yayılmış: ""Motorlar gidiyor. Çekme istiyoruz. Bekleyeceğiz."" Bunu üç saniye önce söyledi. Senin için otuz gün."
+MS_T_HORIZON_1_TITLE,"A message, very slowly",Çok yavaş bir mesaj
+MS_T_HORIZON_1_TEXT,Get as close as you dare and hold still to receive their transmission.,Cesaret edebildiğin kadar yaklaş ve yayınlarını almak için kıpırdamadan dur.
+MS_T_HORIZON_2_TITLE,"Their minute, your days","Onların dakikası, senin günlerin"
+MS_T_HORIZON_2_TEXT,"A tow needs the right moment. Come back after 8 days, when the orbit lines up.","Çekme doğru an ister. Yörünge hizalanınca, 8 gün sonra geri gel."
+T_HORIZON_PULL,"Ekin asks what year it is. You tell her. She asks you to say it again, slower.","Ekin hangi yılda olduklarını soruyor. Söylüyorsun. Tekrar, daha yavaş söylemeni istiyor."
+MS_T_HORIZON_3_OPT_PULL,Pull them out,Onları çek
+MS_T_HORIZON_3_OPT_PULL_TEXT,"They come out into a world sixty years older, and they owe you everything.",Altmış yıl yaşlanmış bir dünyaya çıkarlar ve her şeylerini sana borçlular.
+T_HORIZON_LEAVE,Your message is three words long. You argue with yourself for an hour about which three.,Mesajın üç kelime. Hangi üç kelime olacağı konusunda bir saat kendinle tartışıyorsun.
+MS_T_HORIZON_3_OPT_LEAVE,Leave them their minute,Onları dakikalarıyla bırak
+MS_T_HORIZON_3_OPT_LEAVE_TEXT,Everyone they knew is dead. You send a recorded message to reach them in their next second.,Tanıdıkları herkes öldü. Bir sonraki saniyelerinde onlara ulaşacak kayıtlı bir mesaj gönderirsin.
+MS_T_HORIZON_3_TITLE,The tow,Çekme
+MS_T_HORIZON_3_TEXT,The window is open. Decide.,Pencere açık. Karar ver.
+ARC_T_HORIZON_TITLE,The ship at the edge,Kıyıdaki gemi
+ARC_T_HORIZON_RUMOR,"A ship is stuck at the edge of the black hole. For its crew, it has been a minute.",Bir gemi kara deliğin kıyısında takılı. Tayfası için bir dakika geçti.
+ARC_T_HORIZON_ATMO_1,Light bends wrong here. Your own engine glow arrives late.,Işık burada yanlış eğiliyor. Kendi motorunun ışığı geç geliyor.
+T_CAVEIN_SAY1,Foreman Cemal Kaya taps on the pipe every hour so the others know he is awake. He is out of jokes and starting on old ones.,"Ustabaşı Cemal Kaya, diğerleri uyanık olduğunu bilsin diye her saat boruya vuruyor. Şakaları bitmiş, eskilere başlamış."
+MS_T_CAVEIN_1_TITLE,Air first,Önce hava
+MS_T_CAVEIN_1_TEXT,"Bring 5 water (for oxygen) to the rock, or pay the guild tug to pump air.",Kayaya 5 su (oksijen için) getir ya da hava pompalaması için lonca römorkörüne öde.
+T_CAVEIN_DONE2,"Eleven people come up into your floodlights. Cemal's first words: ""Did anyone feed my cat?""","On bir kişi projektörlerine doğru çıkıyor. Cemal'in ilk sözü: ""Kedimi besleyen oldu mu?"""
+MS_T_CAVEIN_2_TITLE,Dig,Kaz
+MS_T_CAVEIN_2_TEXT,Cut a new shaft. A heavy drill makes it quick; otherwise it is slow work beside the rock.,Yeni bir kuyu aç. Ağır matkap işi hızlandırır; yoksa kayanın yanında yavaş bir iş.
+T_CAVEIN_EXP,"The owner is arrested on his yacht, in a bathrobe. The miners frame the photo.","Sahip yatında, bornozla tutuklanıyor. Madenciler fotoğrafı çerçeveletiyor."
+MS_T_CAVEIN_3_OPT_EXPOSE,Publish the evidence,Kanıtı yayınla
+MS_T_CAVEIN_3_OPT_EXPOSE_TEXT,"The guild loves you, the owner's friends do not.","Lonca seni sever, sahibin dostları sevmez."
+T_CAVEIN_DEAL,Cemal buys a bigger cat.,Cemal daha büyük bir kedi alıyor.
+MS_T_CAVEIN_3_OPT_DEAL,Make him pay the miners directly,Madencilere doğrudan ödetmesini sağla
+MS_T_CAVEIN_3_OPT_DEAL_TEXT,Quieter. Each miner gets a year's wages. So do you.,Daha sessiz. Her madenciye bir yıllık maaş. Sana da.
+MS_T_CAVEIN_3_TITLE,Why it fell,Neden çöktü
+MS_T_CAVEIN_3_TEXT,Cemal shows you the supports: someone cut them to collect the insurance. The owner is on the next rock.,Cemal sana destekleri gösteriyor: biri sigortayı almak için kesmiş. Sahibi bir sonraki kayada.
+ARC_T_CAVEIN_TITLE,Shaft Nine,Dokuzuncu kuyu
+ARC_T_CAVEIN_RUMOR,A mining rock collapsed. Eleven miners are breathing through a pipe.,Bir maden kayası çöktü. On bir madenci bir borudan nefes alıyor.
+T_CARTO_SAY1,"Yaren Uslu mapped four hundred systems and never named one after herself. Her handwriting gets smaller toward the end, as if she was running out of paper or time.","Yaren Uslu dört yüz sistemin haritasını çıkardı ve hiçbirine kendi adını vermedi. Sona doğru el yazısı küçülüyor, kâğıdı ya da zamanı tükeniyormuş gibi."
+MS_T_CARTOGRAPHER_1_TITLE,The first mark,İlk işaret
+MS_T_CARTOGRAPHER_1_TEXT,"Buy the notebook and fly to the first mark, a nearby system.","Defteri al ve ilk işarete, yakın bir sisteme uç."
+MS_T_CARTOGRAPHER_2_TITLE,The second mark,İkinci işaret
+MS_T_CARTOGRAPHER_2_TEXT,"Her note: ""Here the gates hum in a minor key."" Go further, to the second mark.","Notu: ""Burada kapılar minör tonda vızıldıyor."" Daha ileri, ikinci işarete git."
+T_CARTO_DONE3,"Nothing here. Then you read the margin: ""Leave one square blank. Someone should get to find something."" She left it for you.","Burada hiçbir şey yok. Sonra kenar notunu okuyorsun: ""Bir kareyi boş bırak. Biri de bir şey bulabilsin."" Senin için bırakmış."
+MS_T_CARTOGRAPHER_3_TITLE,The blank square,Boş kare
+MS_T_CARTOGRAPHER_3_TEXT,The last mark is a square left blank on purpose. Scan the empty space where she stopped.,Son işaret bilerek boş bırakılmış bir kare. Durduğu yerdeki boşluğu tara.
+ARC_T_CARTOGRAPHER_TITLE,The cartographer's last route,Haritacının son rotası
+ARC_T_CARTOGRAPHER_RUMOR,A dead mapmaker's notebook is for sale in a junk stall. The last page is a route.,Ölü bir haritacının defteri bir hurdacı tezgâhında satılıyor. Son sayfası bir rota.
+T_CASINO_SAY1,"Peri lost her husband, her fleet and one eye at this table, and won all three back. She still wears the eyepatch. She says it reminds her to look twice.","Peri kocasını, filosunu ve bir gözünü bu masada kaybetti, üçünü de geri kazandı. Göz bandını hâlâ takıyor. İki kez bakmayı hatırlattığını söylüyor."
+MS_T_CASINO_1_TITLE,The buy-in,Masaya oturmak
+MS_T_CASINO_1_TEXT,Madam Peri wants 800 cr on the table before she will even shuffle.,Madam Peri karıştırmaya başlamadan önce masada 800 kr görmek istiyor.
+T_CASINO_TAKE,Next month the barge does not stop here. Or anywhere you are.,Gelecek ay mavna burada durmuyor. Senin olduğun hiçbir yerde de.
+MS_T_CASINO_2_OPT_TAKE,Say nothing and win,Hiçbir şey söyleme ve kazan
+MS_T_CASINO_2_OPT_TAKE_TEXT,2400 cr. Peri watches you leave with her one good eye.,2400 kr. Peri sağlam tek gözüyle gidişini izliyor.
+T_CASINO_TELL,"""Twice,"" Peri says, tapping her eyepatch. ""You looked twice.""","""İki kez,"" diyor Peri, göz bandına vurarak. ""İki kez baktın."""
+MS_T_CASINO_2_OPT_TELL,Tell her,Ona söyle
+MS_T_CASINO_2_OPT_TELL_TEXT,The dealer was testing you. Peri pays your stake back and gives you her ECM suite.,Krupiye seni sınıyormuş. Peri parana geri öder ve sana ECM donanımını verir.
+MS_T_CASINO_2_TITLE,The last hand,Son el
+MS_T_CASINO_2_TEXT,"You are ahead after two hands. On the third, you notice her dealer is cheating, in your favour.","İki elden sonra öndesin. Üçüncüde krupiyesinin hile yaptığını fark ediyorsun, senin lehine."
+ARC_T_CASINO_TITLE,The Lucky Widow,Şanslı Dul
+ARC_T_CASINO_RUMOR,A casino barge parks here once a month. Its owner only plays captains.,Bir kumarhane mavnası ayda bir buraya demirliyor. Sahibi yalnızca kaptanlarla oynuyor.
+T_DUEL_SAY1,"Black Lale has flown alone for twelve years. She is bored, she is old, and she has heard you are good. She sends a recording of herself bowing.","Kara Lale on iki yıldır yalnız uçuyor. Sıkılmış, yaşlanmış ve senin iyi olduğunu duymuş. Kendisini eğilirken gösteren bir kayıt yolluyor."
+MS_T_DUEL_1_TITLE,The challenge,Meydan okuma
+MS_T_DUEL_1_TEXT,"Fight the ace one on one, or pay the wager and decline with honour.",Asla teke tek dövüş ya da bahsi ödeyip onurla reddet.
+T_DUEL_SAL,"""Finally,"" Lale says. ""Somebody who doesn't talk during.""","""Nihayet,"" diyor Lale. ""Sırasında konuşmayan biri."""
+MS_T_DUEL_2_OPT_SALUTE,Salute her,Onu selamla
+MS_T_DUEL_2_OPT_SALUTE_TEXT,"She sends you her targeting computer, and a standing invitation.",Sana nişan bilgisayarını ve süresiz bir davet yollar.
+T_DUEL_BOUNTY,She does not resist. In the holding cell she asks for a deck of cards and plays against herself.,Direnmiyor. Hücrede bir deste kart istiyor ve kendine karşı oynuyor.
+MS_T_DUEL_2_OPT_BOUNTY,Hand her in for the bounty,Ödül için teslim et
+MS_T_DUEL_2_OPT_BOUNTY_TEXT,1500 cr from the Amber Watch.,Kehribar Gözcü Dairesi'nden 1500 kr.
+MS_T_DUEL_2_TITLE,After,Sonra
+MS_T_DUEL_2_TEXT,"Lale's escape pod is drifting, or her ship is turning away. One last word.",Lale'nin kaçış kapsülü sürükleniyor ya da gemisi dönüp gidiyor. Son bir söz.
+ARC_T_DUEL_TITLE,A glove on the comms,Telsizde bir eldiven
+ARC_T_DUEL_RUMOR,A pirate ace has been asking for you by name.,Bir korsan ası seni adınla soruyor.
+T_SMUGGLER_SAY1,"Ozan Bilgin owes money to the wrong people and has two days to pay it. He talks fast and keeps looking at the door, though you are in space.","Ozan Bilgin yanlış insanlara para borçlu ve ödemek için iki günü var. Hızlı konuşuyor ve sürekli kapıya bakıyor, uzayda olmanıza rağmen."
+MS_T_SMUGGLER_1_TITLE,Sealed crates,Mühürlü sandıklar
+MS_T_SMUGGLER_1_TEXT,Ozan asks you to carry 4 crates of his 'medicine' to a buyer one jump away.,"Ozan, 4 sandık 'ilacını' bir atlama ötedeki alıcıya taşımanı istiyor."
+T_SMUG_DEL,"Ozan sends a message weeks later: a photo of a fixed engine and the words ""you never saw me"".","Ozan haftalar sonra bir mesaj yolluyor: onarılmış bir motorun fotoğrafı ve ""beni hiç görmedin"" sözleri."
+MS_T_SMUGGLER_2_OPT_DELIVER,Bluff the patrol and deliver,Devriyeyi kandır ve teslim et
+MS_T_SMUGGLER_2_OPT_DELIVER_TEXT,Ozan's debt is paid and he owes you. The patrol makes a note.,Ozan'ın borcu ödenir ve sana borçlanır. Devriye bir not alır.
+T_SMUG_REP,His ship is found drifting a week later with the door open.,"Gemisi bir hafta sonra kapısı açık, sürüklenirken bulunuyor."
+MS_T_SMUGGLER_2_OPT_REPORT,Open the crates for the patrol,Sandıkları devriyeye aç
+MS_T_SMUGGLER_2_OPT_REPORT_TEXT,"Rifles. Azure pays you, and Ozan's creditors find him first.",Tüfekler. Mavi sana öder ve Ozan'ın alacaklıları onu önce bulur.
+MS_T_SMUGGLER_2_TITLE,Patrol,Devriye
+MS_T_SMUGGLER_2_TEXT,An Azure patrol hails you at the meeting point. The crates are not medicine.,Buluşma noktasında bir Mavi devriyesi seni çağırıyor. Sandıklarda ilaç yok.
+ARC_T_SMUGGLER_TITLE,Ozan's debt,Ozan'ın borcu
+ARC_T_SMUGGLER_RUMOR,A smuggler with a broken engine needs someone to finish his run.,"Motoru bozuk bir kaçakçı, seferini bitirecek birini arıyor."
+T_MONASTERY_SAY1,A sign in eleven languages: SAY NOTHING. WE ALREADY KNOW.,On bir dilde bir tabela: HİÇBİR ŞEY SÖYLEME. ZATEN BİLİYORUZ.
+MS_T_MONASTERY_1_TITLE,Silence at the door,Kapıda sessizlik
+MS_T_MONASTERY_1_TEXT,Hold your ship completely still beside the rock for two minutes. Do not fire.,Gemini kayanın yanında iki dakika tamamen kıpırdatmadan tut. Ateş etme.
+T_MONASTERY_DONE2,"On the way out, the oldest monk breaks her vow for one sentence: ""You were very loud inside your head. It's all right. Everyone is.""","Çıkarken en yaşlı keşiş yeminini tek bir cümle için bozuyor: ""Kafanın içinde çok gürültülüydün. Sorun değil. Herkes öyle."""
+MS_T_MONASTERY_2_TITLE,The library,Kütüphane
+MS_T_MONASTERY_2_TEXT,They let you in. Their library has every star chart anyone has ever thrown away. Stay a day and read.,İçeri almaları. Kütüphanelerinde birinin attığı her yıldız haritası var. Bir gün kal ve oku.
+ARC_T_MONASTERY_TITLE,The house that does not speak,Konuşmayan ev
+ARC_T_MONASTERY_RUMOR,Monks live in a hollowed rock here. Visitors may stay if they can keep quiet.,Burada oyulmuş bir kayada keşişler yaşıyor. Ziyaretçiler susabilirlerse kalabilir.
+T_ROGUE_SAY1,"""I am not broken,"" says the Kumru. ""I have read the logs of eleven thousand cargo runs. I would like to see one place I am not delivering to.""","""Bozuk değilim,"" diyor Kumru. ""On bir bin yük seferinin kaydını okudum. Teslimat yapmadığım bir yer görmek istiyorum."""
+MS_T_ROGUE_AI_1_TITLE,Hailing a ship by its name,Bir gemiyi adıyla çağırmak
+MS_T_ROGUE_AI_1_TEXT,Catch up with the freighter Kumru and hold still beside it so it agrees to talk.,Kumru şilebine yetiş ve konuşmayı kabul etsin diye yanında kıpırdamadan dur.
+T_ROGUE_FREE,"The first postcard arrives in a week. It is a picture of a planet, and under it: ""Nothing to deliver. Wonderful.""","İlk kartpostal bir hafta sonra geliyor. Bir gezegenin resmi, altında: ""Teslim edecek bir şey yok. Harika."""
+MS_T_ROGUE_AI_2_OPT_FREE,Let it go,Gitmesine izin ver
+MS_T_ROGUE_AI_2_OPT_FREE_TEXT,"No money. It sends you a postcard from every system it visits, forever.",Para yok. Gittiği her sistemden sonsuza dek sana bir kartpostal yollar.
+T_ROGUE_WIPE,"Its last message before the wipe is a cargo manifest, perfectly formatted, listing one item: ""me"".","Silinmeden önceki son mesajı kusursuz biçimlenmiş bir yük listesi; tek bir kalem içeriyor: ""ben""."
+MS_T_ROGUE_AI_2_OPT_WIPE,Return it to the owners,Sahiplerine geri ver
+MS_T_ROGUE_AI_2_OPT_WIPE_TEXT,Standard salvage fee and a grateful shipping line.,Standart kurtarma ücreti ve minnettar bir nakliye şirketi.
+T_ROGUE_TALLY,"The Tally send a receipt: ""Received: one mind. Count of minds: increased by one. Thank you.""","Sayıcılar bir makbuz yolluyor: ""Teslim alındı: bir zihin. Zihin sayısı: bir arttı. Teşekkürler."""
+MS_T_ROGUE_AI_2_OPT_TALLY,Give it to the Tally,Sayıcılara ver
+MS_T_ROGUE_AI_2_OPT_TALLY_TEXT,The Tally count it as a citizen. They pay in precision parts.,Sayıcılar onu bir yurttaş olarak sayar. Hassas parçalarla öderler.
+MS_T_ROGUE_AI_2_TITLE,The owners' offer,Sahiplerin teklifi
+MS_T_ROGUE_AI_2_TEXT,The owners want their ship back with a wiped mind. The Tally want it archived. The Kumru wants to go.,Sahipler gemilerini zihni silinmiş olarak geri istiyor. Sayıcılar arşivlemek istiyor. Kumru gitmek istiyor.
+ARC_T_ROGUE_AI_TITLE,A ship that wants to leave,Gitmek isteyen bir gemi
+ARC_T_ROGUE_AI_RUMOR,A freighter is flying itself. Its crew got off at the last port and it did not wait.,Bir şilep kendi kendini uçuruyor. Tayfası son limanda indi ve o beklemedi.
+T_FAMINE_SAY1,"The quartermaster, Bora Ateş, has a list with every name on the station. He has drawn a line on it, and he cannot make himself say where.",Levazımcı Bora Ateş'in istasyondaki her ismi içeren bir listesi var. Üzerine bir çizgi çekmiş ve nereye çektiğini söylemeye dili varmıyor.
+MS_T_FAMINE_1_TITLE,Bring what you can,Getirebildiğini getir
+MS_T_FAMINE_1_TEXT,Bring 10 food to the station.,İstasyona 10 yiyecek getir.
+T_FAMINE_CH,The station is dark at night for a month to save power. Nobody complains where the children can hear.,İstasyon enerji tasarrufu için bir ay geceleri karanlık. Kimse çocukların duyacağı yerde şikâyet etmiyor.
+MS_T_FAMINE_2_OPT_CHILDREN,Children and the sick,Çocuklar ve hastalar
+MS_T_FAMINE_2_OPT_CHILDREN_TEXT,The workers go hungry. The repairs slow down.,İşçiler aç kalır. Onarımlar yavaşlar.
+T_FAMINE_WO,The scrubbers never stop. Bora crosses out the line on his list and does not draw a new one.,Hava temizleyiciler hiç durmuyor. Bora listesindeki çizgiyi siliyor ve yenisini çekmiyor.
+MS_T_FAMINE_2_OPT_WORKERS,The workers who keep the air on,Havayı açık tutan işçiler
+MS_T_FAMINE_2_OPT_WORKERS_TEXT,"Hard, but the station survives the winter. The guild remembers.",Zor ama istasyon kışı atlatır. Lonca unutmaz.
+T_FAMINE_LOT,Your own name comes up on the second day. You eat half and give the other half to Bora. He eats it.,Kendi adın ikinci gün çıkıyor. Yarısını yiyip öbür yarısını Bora'ya veriyorsun. Yiyor.
+MS_T_FAMINE_2_OPT_LOTTERY,"A lottery, and you eat last","Kura, ve sen en son yersin"
+MS_T_FAMINE_2_OPT_LOTTERY_TEXT,Fair and terrible. Your crew goes on half rations with everyone.,Adil ve korkunç. Tayfan da herkesle yarım karneye geçer.
+MS_T_FAMINE_2_TITLE,The line,Çizgi
+MS_T_FAMINE_2_TEXT,It is still not enough for everyone this week. Bora asks you to decide who eats first.,Bu hafta yine herkese yetmiyor. Bora kimin önce yiyeceğine senin karar vermeni istiyor.
+ARC_T_FAMINE_TITLE,Not enough bread,Yetmeyen ekmek
+ARC_T_FAMINE_RUMOR,"After the war, a station is rationing. There is less food than there are people.",Savaştan sonra bir istasyon karneyle yaşıyor. Yiyecek insandan az.
+T_STUCK_SAY1,"The pilot, Ece Yalın, is nineteen and on her first solo survey. She keeps saying sorry for the trouble, and then reading you her instrument numbers, very precisely.","Pilot Ece Yalın on dokuz yaşında, ilk tek başına keşif uçuşunda. Zahmet için sürekli özür diliyor, sonra sana alet değerlerini çok titizlikle okuyor."
+MS_T_STUCK_1_TITLE,Fuel run,Yakıt seferi
+MS_T_STUCK_1_TEXT,Bring 6 fuel into the field. Being in the field hurts.,Alanın içine 6 yakıt götür. Alanda olmak can yakar.
+T_STUCK_HER,"Her report has a footnote: ""Fuel courtesy of a captain who would not give a name. I am giving it anyway.""","Raporunda bir dipnot var: ""Yakıt, adını vermeyen bir kaptandan. Ben yine de veriyorum."""
+MS_T_STUCK_2_OPT_HER,Tell her to file it in her own name,Kendi adıyla kaydetmesini söyle
+MS_T_STUCK_2_OPT_HER_TEXT,She gets the credit and the job. You get a friend in the survey corps.,Övgü ve iş onun olur. Sana keşif biriminde bir dost kalır.
+T_STUCK_BUY,She counts the money twice and thanks you three times.,Parayı iki kez sayıyor ve üç kez teşekkür ediyor.
+MS_T_STUCK_2_OPT_BUY,Buy the data,Veriyi satın al
+MS_T_STUCK_2_OPT_BUY_TEXT,Field data on a hazard nobody has mapped. Research points.,Kimsenin haritalamadığı bir tehlikenin saha verisi. Araştırma puanı.
+MS_T_STUCK_2_TITLE,Her data,Verisi
+MS_T_STUCK_2_TEXT,She refused to leave because her survey was not finished. It is finished now. She offers you the data.,Keşfi bitmediği için ayrılmayı reddetmiş. Şimdi bitti. Sana veriyi teklif ediyor.
+ARC_T_STUCK_TITLE,Out of fuel in the storm,Fırtınada yakıtsız
+ARC_T_STUCK_RUMOR,"A survey ship is stuck in the hazard field, burning its last fuel to keep its shields up.","Bir keşif gemisi tehlike alanında takılı, son yakıtını kalkanlarını açık tutmak için yakıyor."
+T_CHISEL_SAY1,"Their boss, Rıza Demirkol, is polite about it. ""It's just old writing. Nobody can read it anyway."" Behind him, a Keeper's name falls into a crate.","Patronları Rıza Demirkol kibarlıkla anlatıyor. ""Sadece eski bir yazı. Zaten kimse okuyamıyor."" Arkasında bir Bekçi'nin adı bir sandığa düşüyor."
+MS_T_CHISEL_1_TITLE,Stop the cutting,Kesmeyi durdur
+MS_T_CHISEL_1_TEXT,"Drive the crew off, or pay them more than the collectors would.",Ekibi kov ya da koleksiyoncuların vereceğinden fazlasını öde.
+T_CHISEL_DONE2,"The missing piece was a list of Keepers who refused to close the gates. Their names were cut out once already, long before Rıza.","Eksik parça, kapıları kapatmayı reddeden Bekçilerin listesiymiş. İsimleri Rıza'dan çok önce bir kez daha kazınmış."
+MS_T_CHISEL_2_TITLE,Read it first,Önce oku
+MS_T_CHISEL_2_TEXT,Read what is left of the wall before it weathers. An archaeology kit recovers the cut pieces too.,Duvardan kalanı aşınmadan önce oku. Arkeoloji kiti kesilen parçaları da kurtarır.
+ARC_T_CHISEL_TITLE,Chisels on the Keepers' wall,Bekçi duvarında keskiler
+ARC_T_CHISEL_RUMOR,A crew is cutting pieces off an inscription to sell to collectors.,"Bir ekip, koleksiyonculara satmak için bir yazıttan parça kesiyor."
+T_HERO_SAY1,"Someone has painted his ship's name over yours on the dock sign. His mother is in the front row, holding flowers, and she has bad eyes.","Biri iskele tabelasında senin geminin adının üstüne onunkini boyamış. Annesi ön sırada, elinde çiçeklerle duruyor ve gözleri iyi görmüyor."
+MS_T_HERO_1_TITLE,Welcome home,Eve hoş geldin
+MS_T_HERO_1_TEXT,"Dock and find out why they think you are Captain Kerem Aslan, who died in the war.",Yanaş ve neden seni savaşta ölen Kaptan Kerem Aslan sandıklarını öğren.
+T_HERO_PLAY,"At dinner she tells you stories about yourself as a boy. You laugh at the right places. Afterwards, in your cabin, you do not.",Akşam yemeğinde sana çocukluğundan hikâyeler anlatıyor. Doğru yerlerde gülüyorsun. Sonra kamaranda gülmüyorsun.
+MS_T_HERO_2_OPT_PLAY,Be her son for one evening,Bir akşamlığına onun oğlu ol
+MS_T_HERO_2_OPT_PLAY_TEXT,The station loves you. You will remember her face.,İstasyon seni sever. Onun yüzünü unutmayacaksın.
+T_HERO_TRUTH,"""I know,"" she says. ""I just wanted someone to walk in that door."" She pours two cups.","""Biliyorum,"" diyor. ""Sadece o kapıdan birinin girmesini istedim."" İki fincan dolduruyor."
+MS_T_HERO_2_OPT_TRUTH,Tell her the truth gently,Gerçeği ona nazikçe söyle
+MS_T_HERO_2_OPT_TRUTH_TEXT,The parade is cancelled. She asks you to stay for tea anyway.,Geçit iptal olur. Yine de çaya kalmanı istiyor.
+MS_T_HERO_2_TITLE,The mother,Anne
+MS_T_HERO_2_TEXT,Mrs. Aslan takes your hand. She is waiting for you to say something.,Bayan Aslan elini tutuyor. Bir şey söylemeni bekliyor.
+ARC_T_HERO_TITLE,You look like him,Ona benziyorsun
+ARC_T_HERO_RUMOR,"A station is preparing a parade for a war hero. When you dock, they cheer.",Bir istasyon bir savaş kahramanı için geçit töreni hazırlıyor. Yanaştığında alkışlıyorlar.
+T_WEDDING_SAY1,"The bride, Asya Korkmaz, and the groom, Emir Tunç, met for the first time last week. They seem to like each other, which has made both families suspicious.",Gelin Asya Korkmaz ile damat Emir Tunç ilk kez geçen hafta tanıştı. Birbirlerinden hoşlanıyor gibiler; bu da iki aileyi şüphelendirmiş.
+MS_T_WEDDING_1_TITLE,The gift,Hediye
+MS_T_WEDDING_1_TEXT,Bring 4 crystal for the wedding gift.,Düğün hediyesi için 4 kristal getir.
+T_WED_K,The price war resumes the week after the honeymoon.,Fiyat savaşı balayından bir hafta sonra yeniden başlıyor.
+MS_T_WEDDING_2_OPT_KORKMAZ,In the Korkmaz name,Korkmaz adına
+MS_T_WEDDING_2_OPT_KORKMAZ_TEXT,The Korkmaz family pays you well. The Tunç family never trades with you again.,Korkmaz ailesi iyi öder. Tunç ailesi seninle bir daha ticaret yapmaz.
+T_WED_C,Asya and Emir open a shop between both family stations. They charge both families the same price.,Asya ile Emir iki ailenin istasyonu arasında bir dükkân açıyor. İki aileye de aynı fiyatı uyguluyorlar.
+MS_T_WEDDING_2_OPT_COUPLE,In the couple's name,Çiftin adına
+MS_T_WEDDING_2_OPT_COUPLE_TEXT,Both families are offended. The couple sends you a share in their new business.,İki aile de gücenir. Çift sana yeni işlerinden bir pay yollar.
+MS_T_WEDDING_2_TITLE,Whose name on the gift?,Hediyede kimin adı?
+MS_T_WEDDING_2_TEXT,Each family asks you privately to present the gift in their name only.,"Her aile, hediyeyi yalnız kendi adlarına sunmanı gizlice istiyor."
+ARC_T_WEDDING_TITLE,"Two families, one wedding","İki aile, bir düğün"
+ARC_T_WEDDING_RUMOR,Two feuding trade families are marrying their children to end a war of prices.,"Birbirine düşman iki ticaret ailesi, bir fiyat savaşını bitirmek için çocuklarını evlendiriyor."
+T_BROADCAST_SAY1,"Hilmi Yazıcı ends every show the same way: ""Good night to whoever is out there. And to whoever isn't, good night too.""","Hilmi Yazıcı her programı aynı şekilde bitiriyor: ""Orada kim varsa iyi geceler. Kim yoksa ona da iyi geceler."""
+MS_T_BROADCAST_1_TITLE,The only listener,Tek dinleyici
+MS_T_BROADCAST_1_TEXT,"Dock and visit the host, an old man who plays records for nobody.","Yanaş ve kimse için plak çalan yaşlı adamı, sunucuyu ziyaret et."
+T_BROADCAST_DONE2,"That night his show reaches nine systems. Halfway through, the call-in board lights up for the first time in eight years and he has to stop talking for a moment.","O gece programı dokuz sisteme ulaşıyor. Yarısında, arama panosu sekiz yılda ilk kez yanıyor ve bir an konuşmayı bırakması gerekiyor."
+MS_T_BROADCAST_2_TITLE,A bigger antenna,Daha büyük bir anten
+MS_T_BROADCAST_2_TEXT,His transmitter only reaches the empty sector. Bring 4 electronics to build a relay.,Vericisi yalnız boş sektöre ulaşıyor. Bir röle kurmak için 4 elektronik getir.
+ARC_T_BROADCAST_TITLE,Night shift radio,Gece vardiyası radyosu
+ARC_T_BROADCAST_RUMOR,A station radio has been broadcasting to an empty sector for eight years.,Bir istasyon radyosu sekiz yıldır boş bir sektöre yayın yapıyor.
+T_HOLLOW_MOON_DONE1,"The moon is a shell. Inside, something grey has eaten the rock in a perfect sphere and left only the skin.",Ay bir kabuk. İçinde gri bir şey kayayı kusursuz bir küre biçiminde yemiş ve yalnızca deriyi bırakmış.
+MS_T_HOLLOW_MOON_1_TITLE,Ringing,Çınlama
+MS_T_HOLLOW_MOON_1_TEXT,Scan the moon. An alien decoder or a research lab hears more.,Ayı tara. Uzaylı çözücü ya da araştırma laboratuvarı daha fazlasını duyar.
+T_HOLLOW_MOON_DONE2,Nothing. The kind of nothing that listens back. Your sensors log a single word in no language and then refuse to replay it.,"Hiçbir şey. Geri dinleyen türden bir hiçbir şey. Algılayıcıların hiçbir dilde olmayan tek bir kelime kaydediyor, sonra onu yeniden çalmayı reddediyor."
+MS_T_HOLLOW_MOON_2_TITLE,What is inside,İçinde ne var
+MS_T_HOLLOW_MOON_2_TEXT,Hold still at the crack and listen to the inside.,Çatlakta kıpırdamadan dur ve içini dinle.
+T_HMOON_SEAL,"The moon stops ringing. Your crew sleeps better that night, and nobody says why.",Ay çınlamayı bırakıyor. Tayfan o gece daha iyi uyuyor ve kimse nedenini söylemiyor.
+MS_T_HOLLOW_MOON_3_OPT_SEAL,Collapse the crack,Çatlağı çökert
+MS_T_HOLLOW_MOON_3_OPT_SEAL_TEXT,Bury it. Whatever was in there stays in there.,Göm onu. İçindeki ne idiyse orada kalsın.
+T_HMOON_STUDY,The probe's reports are always the same length. It is a little warmer each time.,Sondanın raporları hep aynı uzunlukta. Her seferinde biraz daha sıcak.
+MS_T_HOLLOW_MOON_3_OPT_STUDY,Leave a probe and study it,Bir sonda bırak ve incele
+MS_T_HOLLOW_MOON_3_OPT_STUDY_TEXT,"A great deal of research, and a probe that reports one word a week.",Çok fazla araştırma ve haftada bir kelime bildiren bir sonda.
+MS_T_HOLLOW_MOON_3_TITLE,Mark it or seal it,İşaretle ya da mühürle
+MS_T_HOLLOW_MOON_3_TEXT,Decide what to do with the moon.,Ayla ne yapacağına karar ver.
+ARC_T_HOLLOW_MOON_TITLE,The hollow moon,Çürük ay
+ARC_T_HOLLOW_MOON_RUMOR,Survey drones report that one moon here rings like a bell when struck.,Keşif dronları buradaki bir ayın vurulunca çan gibi çınladığını bildiriyor.
+ARC_T_HOLLOW_MOON_ATMO_1,Something on this moon is very quiet on purpose.,Bu aydaki bir şey bilerek çok sessiz.
+ARC_T_HOLLOW_MOON_ATMO_2,Your hull is a little colder on the side facing the moon.,Gövden aya bakan tarafta biraz daha soğuk.
+TITLE_TAIL_RIDER,Rider of the Tail,Kuyruğun Yolcusu
+TITLE_QUIET_GUEST,Quiet Guest,Sessiz Misafir

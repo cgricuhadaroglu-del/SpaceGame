@@ -45,12 +45,18 @@ public sealed record StoryStep(string Id, int Act = 0, List<StoryLine>? Say = nu
     [JsonIgnore] public bool IsChoice => Choice is { Count: > 0 };
 }
 
-/// <summary>Bölge yayının yeri: sahip taraf, tehlike aralığı, istasyon gereği.</summary>
-public sealed record StoryWhere(string Owner = "", int MinDanger = 0, int MaxDanger = 9, bool Station = false, string Near = "", int MinEra = 1, string House = "");
+/// <summary>Bölge yayının yeri: sahip taraf, tehlike aralığı, istasyon gereği.
+/// Feature: "|" ile VEYA listesi (nebula, hazard, ruin, wrecks, planets4, belt, comet, binary, blackhole, pulsar, star:blue ...).
+/// AfterMain: yalnız ana hikâye bitince duyulur (serbest oyun için yol hikâyeleri, kullanıcı 14.12 04:27Z).</summary>
+public sealed record StoryWhere(string Owner = "", int MinDanger = 0, int MaxDanger = 9, bool Station = false, string Near = "", int MinEra = 1, string House = "",
+    string Feature = "", bool AfterMain = false);
 
 /// <summary>Mood: bölgenin havası (arayüz renk tonu ve kart kenarı: alien, eerie, grief, warm, cold). Atmos: o sisteme her girişte
-/// sırayla gösterilen kısa ortam satırları (kullanıcı 13.12 20:24Z: uzaylı bölgelerin atmosferi hissedilsin).</summary>
-public sealed record StoryArc(string Id, string Kind, List<StoryStep> Steps, StoryWhere? Where = null, string Mood = "", List<string>? Atmos = null);
+/// sırayla gösterilen kısa ortam satırları (kullanıcı 13.12 20:24Z: uzaylı bölgelerin atmosferi hissedilsin).
+/// Family/Verb: yol hikâyelerinde tekrar önleme (aynı aileden aynı anda tek açık yay, aile çapaları arası en az 4 atlama;
+/// arka arkaya aynı ana fiil söylentide geri sıraya düşer).</summary>
+public sealed record StoryArc(string Id, string Kind, List<StoryStep> Steps, StoryWhere? Where = null, string Mood = "", List<string>? Atmos = null,
+    string Family = "", string Verb = "");
 
 public sealed record StoryBookFile(List<StoryArc> Arcs);
 
@@ -90,6 +96,8 @@ public sealed class MainStoryState
     public List<StoryLine> Lines { get; set; } = new();
     /// <summary>Son tamamlanan adım (bildirim için; arayüz sıfırlar). "arc|step".</summary>
     public string? LastDone { get; set; }
+    /// <summary>Son biten yol hikâyesinin ana fiili (söylenti sırası için).</summary>
+    public string LastVerb { get; set; } = "";
     public int Fragments { get; set; }
     /// <summary>Ödül anında tasarımı bulunamayan benzersiz gemiler (sonra verilir).</summary>
     public List<string> Owed { get; set; } = new();
@@ -291,20 +299,79 @@ public static class MainStory
             if (s.Anchor >= 0) continue;
             var w = arc.Where ?? new StoryWhere();
             var rng = new Random(unchecked(g.Seed * 613 + StableHash(arc.Id)));
+            var nearFamily = new HashSet<int>();
+            if (arc.Family.Length > 0)
+                foreach (var o in st.Arcs.Where(a => a.Anchor >= 0 && StoryBook.Get(a.Id)?.Family == arc.Family))
+                    foreach (var n in Within(g, o.Anchor, 3)) nearFamily.Add(n);
             bool Fits(StarSystem sys, bool strict) =>
                 !taken.Contains(sys.Id)
                 && (!w.Station || !strict || sys.Stations.Count > 0)
                 && (!strict || string.IsNullOrEmpty(w.Owner) || sys.Owner == w.Owner)
                 && (!strict || sys.Danger >= w.MinDanger && sys.Danger <= w.MaxDanger)
                 && (!strict || w.Near != "orun" || Species.RareSystem(sim) is { } rs && g.Neighbors(rs.Id).Contains(sys.Id))
-                && (string.IsNullOrEmpty(w.House) || KeeperHouses.Ids[KeeperHouses.Of(g, sys)] == w.House);
+                && (string.IsNullOrEmpty(w.House) || KeeperHouses.Ids[KeeperHouses.Of(g, sys)] == w.House)
+                && (!strict || HasFeature(sim, sys, w.Feature))
+                && (!strict || arc.Family.Length == 0 || !nearFamily.Contains(sys.Id));
             var pool = g.Systems.Where(x => Fits(x, true)).ToList();
+            // gevşetme sırası: önce sistem özelliği/sahip, aile mesafesi en son bırakılır (tekrar hissi en kötüsü)
+            if (pool.Count == 0) pool = g.Systems.Where(x => Fits(x, false) && (arc.Family.Length == 0 || !nearFamily.Contains(x.Id))).ToList();
             if (pool.Count == 0) pool = g.Systems.Where(x => Fits(x, false)).ToList();
             if (pool.Count == 0) continue;
             var pick = pool[rng.Next(pool.Count)];
             s.Anchor = pick.Id;
             taken.Add(pick.Id);
         }
+    }
+
+    /// <summary>Sistem özelliği (VEYA listesi). Boş = her sistem.</summary>
+    public static bool HasFeature(Simulation sim, StarSystem sys, string feature)
+    {
+        if (string.IsNullOrEmpty(feature)) return true;
+        foreach (var f in feature.Split('|'))
+        {
+            bool ok = f switch
+            {
+                "nebula" => sys.Nebula is not null,
+                "hazard" => sys.Hazard is not null,
+                "ruin" => sys.Ruin is not null || sys.InscribedGate is not null,
+                "wrecks" => sys.Wrecks.Count > 0 || sys.Danger >= 3,
+                "planets4" => sys.Planets.Count >= 4,
+                "asteroids" => sys.Asteroids.Count > 0,
+                "station" => sys.Stations.Count > 0,
+                "border" => sim.Galaxy.Neighbors(sys.Id).Any(n => sim.Galaxy.Systems[n].Owner != sys.Owner),
+                _ when f.StartsWith("star:") => sys.StarType == f[5..],
+                _ => Celestials.For(sim, sys).Any(c => c.Kind == f),
+            };
+            if (ok) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Bir sistemden en çok n atlama uzaktaki sistemler (kendisi dahil).</summary>
+    static IEnumerable<int> Within(Galaxy g, int from, int n)
+    {
+        var seen = new Dictionary<int, int> { [from] = 0 };
+        var q = new Queue<int>();
+        q.Enqueue(from);
+        while (q.Count > 0)
+        {
+            int c = q.Dequeue();
+            if (seen[c] >= n) continue;
+            foreach (var x in g.Neighbors(c))
+                if (seen.TryAdd(x, seen[c] + 1)) q.Enqueue(x);
+        }
+        return seen.Keys;
+    }
+
+    /// <summary>Yay şu an duyulabilir/başlayabilir mi: çağ, ana hikâye sonrası şartı, aynı aileden açık yay yok.</summary>
+    public static bool Ready(Simulation sim, ArcState s)
+    {
+        if (StoryBook.Get(s.Id) is not { } a) return false;
+        var w = a.Where ?? new StoryWhere();
+        if (w.MinEra > Research.Era(sim)) return false;
+        if (w.AfterMain && State(sim, MainId) is not { Done: true }) return false;
+        if (a.Family.Length > 0 && sim.MainStory.Arcs.Any(o => o.Known && !o.Done && o.Id != s.Id && StoryBook.Get(o.Id)?.Family == a.Family)) return false;
+        return true;
     }
 
     public static int StableHash(string s)
@@ -364,6 +431,7 @@ public static class MainStory
         if (s.Step >= arc.Steps.Count)
         {
             s.Done = true;
+            if (arc.Verb.Length > 0) sim.MainStory.LastVerb = arc.Verb;
             Career.Add(sim, s.Id == MainId ? "story_main" : "story_side");
             return;
         }
@@ -623,7 +691,7 @@ public static class MainStory
         foreach (var s in st.Arcs)
         {
             if (s.Done) continue;
-            if (!s.Known && s.Anchor == sim.CurrentSystem.Id && StoryBook.Get(s.Id) is { } sa && sa.Kind != "main" && (sa.Where?.MinEra ?? 1) <= Research.Era(sim))
+            if (!s.Known && s.Anchor == sim.CurrentSystem.Id && StoryBook.Get(s.Id) is { } sa && sa.Kind != "main" && Ready(sim, s))
             {
                 s.Known = true;
                 BeginStep(sim, s);
@@ -762,7 +830,8 @@ public static class MainStory
         }
         // söylenti: komşu sistemde bilinmeyen bölge yayı (elle yazılmış ipucu)
         int rumors = 0, max = Math.Clamp(st.Era, 1, 3);
-        foreach (var s in st.Arcs.Where(a => !a.Known && !a.Done && a.Anchor >= 0 && (StoryBook.Get(a.Id)?.Where?.MinEra ?? 1) <= Research.Era(sim)).OrderBy(a => J(a.Anchor)))
+        foreach (var s in st.Arcs.Where(a => !a.Known && !a.Done && a.Anchor >= 0 && Ready(sim, a))
+                     .OrderBy(a => st.LastVerb.Length > 0 && StoryBook.Get(a.Id)?.Verb == st.LastVerb ? 1 : 0).ThenBy(a => J(a.Anchor)))
         {
             int d = J(s.Anchor);
             bool ancient = StoryBook.Get(s.Id)?.Kind == "ancient"; // kadim zincir söylentisi uzaktan da duyulur (uzun hedef)

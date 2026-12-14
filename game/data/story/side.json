@@ -2786,6 +2786,1811 @@
     "ARC_AL_TALLY_ATMO_2",
     "ARC_AL_TALLY_ATMO_3"
    ]
+  },
+  {
+   "id": "t_ghost",
+   "kind": "tale",
+   "where": {
+    "feature": "nebula"
+   },
+   "steps": [
+    {
+     "id": "t_ghost_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_GHOST_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 45
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 12
+      }
+     ]
+    },
+    {
+     "id": "t_ghost_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_GHOST_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 8
+      }
+     ]
+    },
+    {
+     "id": "t_ghost_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "off",
+       "credits": 500,
+       "rep": {
+        "minor_league": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_GHOST_OFF"
+        }
+       ]
+      },
+      {
+       "id": "keep",
+       "part": "scanner_long",
+       "flag": "ghost_kept",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_GHOST_KEEP"
+        }
+       ]
+      },
+      {
+       "id": "archive",
+       "research": 40,
+       "rep": {
+        "republic_a": 5
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_GHOST_ARCH"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "mood": "cold",
+   "atmos": [
+    "ARC_T_GHOST_ATMO_1",
+    "ARC_T_GHOST_ATMO_2"
+   ],
+   "family": "signal",
+   "verb": "listen"
+  },
+  {
+   "id": "t_bait",
+   "kind": "tale",
+   "where": {
+    "minDanger": 3
+   },
+   "steps": [
+    {
+     "id": "t_bait_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_BAIT_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 10
+      },
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 3
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 3,
+      "system": "anchor"
+     }
+    },
+    {
+     "id": "t_bait_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "turn",
+       "credits": 900,
+       "rep": {
+        "republic_b": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_BAIT_TURN"
+        }
+       ]
+      },
+      {
+       "id": "warn",
+       "rep": {
+        "minor_league": 10
+       },
+       "flag": "bait_warned",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_BAIT_WARN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "signal",
+   "verb": "scan"
+  },
+  {
+   "id": "t_station",
+   "kind": "tale",
+   "where": {
+    "feature": "wrecks|asteroids"
+   },
+   "steps": [
+    {
+     "id": "t_station_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_STATION_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 10
+      }
+     ]
+    },
+    {
+     "id": "t_station_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_STATION_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 14
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 5,
+       "gear": "archaeology"
+      }
+     ]
+    },
+    {
+     "id": "t_station_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "wake",
+       "flag": "station_woken",
+       "credits": 300,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_STATION_WAKE"
+        }
+       ]
+      },
+      {
+       "id": "strip",
+       "part": "armor_reactive",
+       "credits": 700,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_STATION_STRIP"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "wreck",
+   "verb": "explore"
+  },
+  {
+   "id": "t_exodus",
+   "kind": "tale",
+   "where": {
+    "feature": "border"
+   },
+   "steps": [
+    {
+     "id": "t_exodus_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_EXODUS_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "food",
+       "amount": 6,
+       "station": "none"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 600,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "t_exodus_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "azure",
+       "rep": {
+        "republic_a": 10
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXODUS_AZ"
+        }
+       ]
+      },
+      {
+       "id": "amber",
+       "rep": {
+        "republic_b": 10
+       },
+       "credits": 400,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXODUS_AM"
+        }
+       ]
+      },
+      {
+       "id": "moon",
+       "flag": "exodus_moon",
+       "rep": {
+        "minor_league": 8
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXODUS_MOON"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "people",
+   "verb": "carry"
+  },
+  {
+   "id": "t_fever",
+   "kind": "tale",
+   "where": {
+    "feature": "planets4"
+   },
+   "steps": [
+    {
+     "id": "t_fever_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_FEVER_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "medicine",
+       "amount": 4,
+       "station": "none"
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 25,
+       "gear": "lab"
+      }
+     ]
+    },
+    {
+     "id": "t_fever_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "hold",
+       "research": 60,
+       "rep": {
+        "republic_a": 6,
+        "republic_b": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_FEVER_HOLD"
+        }
+       ]
+      },
+      {
+       "id": "open",
+       "credits": 1100,
+       "rep": {
+        "republic_a": -6,
+        "republic_b": -6
+       },
+       "flag": "fever_spread",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_FEVER_OPEN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "people",
+   "verb": "carry"
+  },
+  {
+   "id": "t_experiment",
+   "kind": "tale",
+   "where": {
+    "feature": "pulsar|star:blue"
+   },
+   "steps": [
+    {
+     "id": "t_experiment_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_EXPERIMENT_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 60
+      }
+     ]
+    },
+    {
+     "id": "t_experiment_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "finish",
+       "part": "capacitor_large",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXPERIMENT_TAKE"
+        }
+       ]
+      },
+      {
+       "id": "publish",
+       "research": 90,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXPERIMENT_PUB"
+        }
+       ]
+      },
+      {
+       "id": "smash",
+       "flag": "experiment_smashed",
+       "morale": 5,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_EXPERIMENT_SMASH"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "atmos": [
+    "ARC_T_EXPERIMENT_ATMO_1"
+   ],
+   "family": "secret",
+   "verb": "wait"
+  },
+  {
+   "id": "t_tags",
+   "kind": "tale",
+   "where": {
+    "feature": "wrecks",
+    "minDanger": 2
+   },
+   "steps": [
+    {
+     "id": "t_tags_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_TAGS_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 18
+      },
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 30
+      }
+     ]
+    },
+    {
+     "id": "t_tags_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "home",
+       "rep": {
+        "republic_a": 8,
+        "republic_b": 8
+       },
+       "morale": 8,
+       "flag": "tags_home",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_TAGS_HOME"
+        }
+       ]
+      },
+      {
+       "id": "sell",
+       "credits": 1400,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_TAGS_SELL"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "wreck",
+   "verb": "scan"
+  },
+  {
+   "id": "t_twins",
+   "kind": "tale",
+   "where": {
+    "feature": "binary"
+   },
+   "steps": [
+    {
+     "id": "t_twins_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_TWINS_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 8
+      }
+     ]
+    },
+    {
+     "id": "t_twins_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_TWINS_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 8
+      },
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 20
+      }
+     ]
+    },
+    {
+     "id": "t_twins_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "join",
+       "flag": "twins_joined",
+       "morale": 10,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_TWINS_JOIN"
+        }
+       ]
+      },
+      {
+       "id": "keep",
+       "research": 80,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_TWINS_KEEP"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "sky",
+   "verb": "explore"
+  },
+  {
+   "id": "t_comet",
+   "kind": "tale",
+   "where": {
+    "feature": "comet"
+   },
+   "steps": [
+    {
+     "id": "t_comet_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_COMET_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "any",
+       "system": "anchor",
+       "time": 30
+      }
+     ]
+    },
+    {
+     "id": "t_comet_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "ride",
+       "flag": "tail_rider",
+       "goto": "t_comet_3",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_COMET_RIDE"
+        }
+       ]
+      },
+      {
+       "id": "trade",
+       "credits": 600,
+       "goto": "end",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_COMET_TRADE"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t_comet_3",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_COMET_DONE3"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 3
+      }
+     ],
+     "reward": {
+      "title": "tail_rider",
+      "research": 30
+     }
+    }
+   ],
+   "family": "sky",
+   "verb": "wait"
+  },
+  {
+   "id": "t_horizon",
+   "kind": "tale",
+   "where": {
+    "feature": "blackhole"
+   },
+   "steps": [
+    {
+     "id": "t_horizon_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_HORIZON_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 40
+      }
+     ]
+    },
+    {
+     "id": "t_horizon_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "id": "t_horizon_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "pull",
+       "flag": "horizon_pulled",
+       "research": 40,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HORIZON_PULL"
+        }
+       ]
+      },
+      {
+       "id": "leave",
+       "research": 70,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HORIZON_LEAVE"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "mood": "cold",
+   "atmos": [
+    "ARC_T_HORIZON_ATMO_1"
+   ],
+   "family": "sky",
+   "verb": "wait"
+  },
+  {
+   "id": "t_cavein",
+   "kind": "tale",
+   "where": {
+    "feature": "belt|asteroids"
+   },
+   "steps": [
+    {
+     "id": "t_cavein_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CAVEIN_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "water",
+       "amount": 5,
+       "station": "none"
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 500,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "t_cavein_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CAVEIN_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "industry",
+       "system": "anchor",
+       "time": 40
+      },
+      {
+       "type": "site",
+       "role": "industry",
+       "system": "anchor",
+       "time": 10,
+       "gear": "drill_heavy"
+      }
+     ],
+     "reward": {
+      "rep": {
+       "minor_guild": 12
+      },
+      "credits": 500
+     }
+    },
+    {
+     "id": "t_cavein_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "expose",
+       "rep": {
+        "minor_guild": 10,
+        "republic_b": -4
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_CAVEIN_EXP"
+        }
+       ]
+      },
+      {
+       "id": "deal",
+       "credits": 900,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_CAVEIN_DEAL"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "trade",
+   "verb": "carry"
+  },
+  {
+   "id": "t_cartographer",
+   "kind": "tale",
+   "where": {
+    "minEra": 2
+   },
+   "steps": [
+    {
+     "id": "t_cartographer_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CARTO_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "anchor_near"
+      }
+     ]
+    },
+    {
+     "id": "t_cartographer_2",
+     "act": 0,
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "anchor_far"
+      }
+     ]
+    },
+    {
+     "id": "t_cartographer_3",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CARTO_DONE3"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor_far",
+       "time": 15
+      }
+     ],
+     "reward": {
+      "credits": 800,
+      "research": 50
+     }
+    }
+   ],
+   "family": "secret",
+   "verb": "explore"
+  },
+  {
+   "id": "t_casino",
+   "kind": "tale",
+   "where": {
+    "station": true,
+    "feature": "station"
+   },
+   "steps": [
+    {
+     "id": "t_casino_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CASINO_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 800,
+       "station": "dock"
+      }
+     ]
+    },
+    {
+     "id": "t_casino_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "take",
+       "credits": 2400,
+       "flag": "casino_took",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_CASINO_TAKE"
+        }
+       ]
+      },
+      {
+       "id": "tell",
+       "credits": 800,
+       "part": "ecm_suite",
+       "rep": {
+        "minor_league": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_CASINO_TELL"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "trade",
+   "verb": "bargain"
+  },
+  {
+   "id": "t_duel",
+   "kind": "tale",
+   "where": {
+    "minDanger": 2
+   },
+   "steps": [
+    {
+     "id": "t_duel_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_DUEL_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 1
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 700,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 1,
+      "system": "anchor",
+      "boss": true,
+      "power": 1.6
+     }
+    },
+    {
+     "id": "t_duel_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "salute",
+       "part": "turret_light_t3",
+       "flag": "duel_salute",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_DUEL_SAL"
+        }
+       ]
+      },
+      {
+       "id": "bounty",
+       "credits": 1500,
+       "rep": {
+        "republic_b": 5
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_DUEL_BOUNTY"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "crime",
+   "verb": "fight"
+  },
+  {
+   "id": "t_smuggler",
+   "kind": "tale",
+   "where": {
+    "minDanger": 1,
+    "maxDanger": 3
+   },
+   "steps": [
+    {
+     "id": "t_smuggler_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_SMUGGLER_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "reach",
+       "role": "any",
+       "system": "anchor_near"
+      }
+     ]
+    },
+    {
+     "id": "t_smuggler_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "deliver",
+       "credits": 1200,
+       "rep": {
+        "republic_a": -5
+       },
+       "flag": "smuggler_delivered",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_SMUG_DEL"
+        }
+       ]
+      },
+      {
+       "id": "report",
+       "credits": 600,
+       "rep": {
+        "republic_a": 10
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_SMUG_REP"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "crime",
+   "verb": "carry"
+  },
+  {
+   "id": "t_monastery",
+   "kind": "tale",
+   "where": {
+    "feature": "asteroids|belt",
+    "maxDanger": 2
+   },
+   "steps": [
+    {
+     "id": "t_monastery_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_MONASTERY_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 120
+      }
+     ]
+    },
+    {
+     "id": "t_monastery_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_MONASTERY_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 1
+      }
+     ],
+     "reward": {
+      "research": 110,
+      "title": "quiet_guest"
+     }
+    }
+   ],
+   "family": "secret",
+   "verb": "wait"
+  },
+  {
+   "id": "t_rogue_ai",
+   "kind": "tale",
+   "where": {
+    "afterMain": true
+   },
+   "steps": [
+    {
+     "id": "t_rogue_ai_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_ROGUE_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 30
+      }
+     ]
+    },
+    {
+     "id": "t_rogue_ai_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "free",
+       "flag": "kumru_free",
+       "morale": 6,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_ROGUE_FREE"
+        }
+       ]
+      },
+      {
+       "id": "wipe",
+       "credits": 1800,
+       "rep": {
+        "republic_b": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_ROGUE_WIPE"
+        }
+       ]
+      },
+      {
+       "id": "tally",
+       "part": "pd_heavy",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_ROGUE_TALLY"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "secret",
+   "verb": "bargain"
+  },
+  {
+   "id": "t_famine",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "t_famine_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_FAMINE_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "food",
+       "amount": 10
+      }
+     ]
+    },
+    {
+     "id": "t_famine_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "children",
+       "rep": {
+        "minor_league": 8
+       },
+       "morale": 4,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_FAMINE_CH"
+        }
+       ]
+      },
+      {
+       "id": "workers",
+       "rep": {
+        "minor_guild": 10
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_FAMINE_WO"
+        }
+       ]
+      },
+      {
+       "id": "lottery",
+       "flag": "famine_lottery",
+       "rep": {
+        "minor_league": 4,
+        "minor_guild": 4
+       },
+       "morale": -4,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_FAMINE_LOT"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "trade",
+   "verb": "carry"
+  },
+  {
+   "id": "t_stuck",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "feature": "hazard|nebula",
+    "minDanger": 1
+   },
+   "steps": [
+    {
+     "id": "t_stuck_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_STUCK_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "fuel",
+       "amount": 6,
+       "station": "none"
+      }
+     ]
+    },
+    {
+     "id": "t_stuck_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "her",
+       "rep": {
+        "republic_a": 6
+       },
+       "flag": "ece_credit",
+       "morale": 4,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_STUCK_HER"
+        }
+       ]
+      },
+      {
+       "id": "buy",
+       "research": 90,
+       "credits": -300,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_STUCK_BUY"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "mood": "cold",
+   "family": "signal",
+   "verb": "carry"
+  },
+  {
+   "id": "t_chisel",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "feature": "ruin"
+   },
+   "steps": [
+    {
+     "id": "t_chisel_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CHISEL_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "kill",
+       "role": "combat",
+       "system": "anchor",
+       "count": 3
+      },
+      {
+       "type": "pay",
+       "role": "trade",
+       "system": "anchor",
+       "amount": 1600,
+       "station": "none"
+      }
+     ],
+     "spawn": {
+      "kind": "pirates",
+      "count": 3,
+      "system": "anchor"
+     }
+    },
+    {
+     "id": "t_chisel_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_CHISEL_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 20
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 8,
+       "gear": "archaeology"
+      }
+     ],
+     "reward": {
+      "research": 80,
+      "credits": 400
+     }
+    }
+   ],
+   "family": "crime",
+   "verb": "fight"
+  },
+  {
+   "id": "t_hero",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "t_hero_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_HERO_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "t_hero_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "play",
+       "rep": {
+        "republic_a": 6,
+        "republic_b": 6
+       },
+       "flag": "hero_played",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HERO_PLAY"
+        }
+       ]
+      },
+      {
+       "id": "truth",
+       "morale": 6,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HERO_TRUTH"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "people",
+   "verb": "bargain"
+  },
+  {
+   "id": "t_wedding",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "t_wedding_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_WEDDING_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "crystal",
+       "amount": 4
+      }
+     ]
+    },
+    {
+     "id": "t_wedding_2",
+     "act": 0,
+     "choice": [
+      {
+       "id": "korkmaz",
+       "credits": 1200,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_WED_K"
+        }
+       ]
+      },
+      {
+       "id": "couple",
+       "credits": 500,
+       "flag": "wedding_couple",
+       "rep": {
+        "minor_league": 6
+       },
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_WED_C"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "family": "people",
+   "verb": "carry"
+  },
+  {
+   "id": "t_broadcast",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "station": true
+   },
+   "steps": [
+    {
+     "id": "t_broadcast_1",
+     "act": 0,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_BROADCAST_SAY1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "anchor"
+      }
+     ]
+    },
+    {
+     "id": "t_broadcast_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_BROADCAST_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "deliver",
+       "role": "industry",
+       "system": "anchor",
+       "good": "electronics",
+       "amount": 4
+      }
+     ],
+     "reward": {
+      "credits": 600,
+      "rep": {
+       "minor_league": 8
+      },
+      "flag": "radio_relay"
+     }
+    }
+   ],
+   "family": "signal",
+   "verb": "carry"
+  },
+  {
+   "id": "t_hollow_moon",
+   "kind": "tale",
+   "where": {
+    "afterMain": true,
+    "feature": "planets4"
+   },
+   "steps": [
+    {
+     "id": "t_hollow_moon_1",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_HOLLOW_MOON_DONE1"
+      }
+     ],
+     "alts": [
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 25
+      },
+      {
+       "type": "site",
+       "role": "explore",
+       "system": "anchor",
+       "time": 10,
+       "gear": "xeno"
+      }
+     ]
+    },
+    {
+     "id": "t_hollow_moon_2",
+     "act": 0,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "T_HOLLOW_MOON_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "system": "anchor",
+       "time": 45
+      }
+     ]
+    },
+    {
+     "id": "t_hollow_moon_3",
+     "act": 0,
+     "choice": [
+      {
+       "id": "seal",
+       "flag": "moon_sealed",
+       "morale": 4,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HMOON_SEAL"
+        }
+       ]
+      },
+      {
+       "id": "study",
+       "research": 150,
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "T_HMOON_STUDY"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "mood": "eerie",
+   "atmos": [
+    "ARC_T_HOLLOW_MOON_ATMO_1",
+    "ARC_T_HOLLOW_MOON_ATMO_2"
+   ],
+   "family": "secret",
+   "verb": "scan"
   }
  ]
 }

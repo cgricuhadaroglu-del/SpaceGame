@@ -387,4 +387,47 @@ public class MainStoryTests
         Assert.Contains(sim.MainStory.Lines, l => l.Expr == "atmo" && l.Key.StartsWith("ARC_AL_CHOIR_ATMO_"));
         Assert.Equal("alien", MainStory.MoodHere(sim));
     }
+
+    [Fact]
+    public void Tales_AreManyDistinct_AndPlacedWithoutRepeats()
+    {
+        var tales = StoryBook.Arcs.Where(a => a.Kind == "tale").ToList();
+        Assert.True(tales.Count >= 20, "en az 20 farklı yol hikâyesi");
+        Assert.True(tales.Select(t => t.Family).Distinct().Count() >= 6);
+        Assert.True(tales.Select(t => t.Verb).Distinct().Count() >= 6);
+        Assert.True(tales.Count(t => t.Where?.AfterMain == true) >= 6, "serbest oyun için ana hikâye sonrası hikâyeler");
+        // her adımda savaşsız bir yol (seçim adımı hariç)
+        foreach (var t in tales)
+            foreach (var st in t.Steps.Where(x => !x.IsChoice && x.Alts is { Count: > 0 }))
+                Assert.True(st.Alts!.Any(a => a.Type != "kill"), st.Id + " savaşsız yol");
+        var sim = Sim();
+        var g = sim.Galaxy;
+        var anchors = sim.MainStory.Arcs.Where(a => a.Anchor >= 0 && a.Id != MainStory.MainId).Select(a => a.Anchor).ToList();
+        Assert.Equal(anchors.Count, anchors.Distinct().Count()); // her hikâye ayrı sistemde, bir kez
+        foreach (var fam in tales.GroupBy(t => t.Family))
+        {
+            var list = fam.Select(t => MainStory.State(sim, t.Id)!.Anchor).Where(x => x >= 0).ToList();
+            for (int i = 0; i < list.Count; i++)
+                for (int j = i + 1; j < list.Count; j++)
+                    Assert.True((g.Path(list[i], list[j])?.Count ?? 99) >= 3, fam.Key + " ailesi çok yakın");
+        }
+    }
+
+    [Fact]
+    public void Tales_AfterMain_WaitForEnding_AndOneOpenPerFamily()
+    {
+        var sim = Sim();
+        var late = sim.MainStory.Arcs.First(a => a.Id == "t_famine");
+        Assert.False(MainStory.Ready(sim, late));
+        Main(sim).Done = true;
+        Assert.True(MainStory.Ready(sim, late));
+        var ghost = sim.MainStory.Arcs.First(a => a.Id == "t_ghost");
+        var bait = sim.MainStory.Arcs.First(a => a.Id == "t_bait");
+        sim.Mech.ResearchAll = true;
+        Assert.True(MainStory.Ready(sim, bait));
+        ghost.Known = true; // aynı aile (sinyal) açıkken ikincisi duyulmaz
+        Assert.False(MainStory.Ready(sim, bait));
+        ghost.Done = true;
+        Assert.True(MainStory.Ready(sim, bait));
+    }
 }
