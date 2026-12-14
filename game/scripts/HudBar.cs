@@ -10,7 +10,7 @@ namespace Uzay.Game;
 public partial class HudBar : PanelContainer
 {
     private readonly Dictionary<string, Label> _values = new();
-    private static readonly string[] Keys = { "credits", "cargo", "hull", "shield", "power", "danger", "date" };
+    private static readonly string[] Keys = { "credits", "cargo", "danger", "date" }; // 14.12: gövde/kalkan/güç alt ortadaki gemi göstergesinde
 
     public override void _Ready()
     {

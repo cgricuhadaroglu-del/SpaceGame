@@ -40,8 +40,8 @@ public partial class Main
             AnchorLeft = 0.5f, AnchorRight = 0.5f, OffsetLeft = -230, OffsetRight = 230, OffsetTop = 50, OffsetBottom = 100,
             Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore,
         };
-        var st = new StyleBoxFlat { BgColor = new Color(0.08f, 0.05f, 0.05f, 0.8f), BorderColor = new Color(1f, 0.35f, 0.3f, 0.8f) };
-        st.SetBorderWidthAll(1); st.SetCornerRadiusAll(4); st.SetContentMarginAll(6);
+        var st = UiTheme.HudBox(8); // 14.12: ortak HUD kutusu, düşman kırmızısı kenar
+        st.BorderColor = new Color(UiTheme.Bad, 0.75f);
         _targetPanel.AddThemeStyleboxOverride("panel", st);
         _targetLabel = new Label { HorizontalAlignment = HorizontalAlignment.Center };
         _targetLabel.AddThemeFontSizeOverride("font_size", 13);

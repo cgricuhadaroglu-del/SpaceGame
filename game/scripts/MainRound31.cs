@@ -328,7 +328,8 @@ public partial class Main
     private void UpdateNearby()
     {
         _nearbyTimer -= GetProcessDeltaTime();
-        bool visible = Player is not null && !_title.IsOpen && !_photo && !_menu.IsOpen && !_map.IsOpen && !_trade.IsOpen && !_codex.IsOpen && !_jump.Running && Settings.ActionBar;
+        bool visible = Player is not null && !_title.IsOpen && !_photo && !_menu.IsOpen && !_map.IsOpen && !_trade.IsOpen && !_codex.IsOpen && !_jump.Running && Settings.ActionBar
+            && !(Sade && _sim.Battle is not null); // Sade: çatışmada yakındakiler listesi çekilir
         _nearbyPanel.Visible = visible;
         if (!visible || _nearbyTimer > 0) return;
         _nearbyTimer = 0.5;

@@ -26,7 +26,17 @@ public partial class Main
             switch (parts[0])
             {
                 case "none": break;
+                case "hurt": // gösterge alarmlarını görmek için: gövde %20, mermi bitti, ısı %85
+                    if (Player is { } hp)
+                    {
+                        hp.HullHp = hp.HullMax * 0.2f;
+                        if (hp.AmmoMax > 0) hp.Ammo = 0;
+                        hp.Heat = Uzay.Sim.World.Heat.Cap(hp.Design) * 0.85f;
+                        hp.Shield = 0;
+                    }
+                    break;
                 case "menu": OpenMenu(); break;
+                case "settings": OpenMenu(); _menu.OpenSettingsPage(0); break;
                 case "newgame": OpenMenu(); _menu.OpenNewGame(); break;
                 case "trade":
                     PressAction("trade");

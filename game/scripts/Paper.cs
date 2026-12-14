@@ -267,10 +267,22 @@ public partial class PanelFit : Node
     private static float Need(Control p)
     {
         float need = p.GetCombinedMinimumSize().Y;
-        foreach (var ch in p.GetChildren())
-            if (ch is ScrollContainer sc && sc.Visible && sc.GetChildCount() > 0 && sc.GetChild(0) is Control c)
-                need += c.GetCombinedMinimumSize().Y - sc.GetCombinedMinimumSize().Y;
+        AddScroll(p, ref need);
         return need;
+    }
+
+    // iç içe kaplardaki kaydırma kaplarını da say (ör. Filo: Panel > VBox > Scroll)
+    private static void AddScroll(Node n, ref float need)
+    {
+        foreach (var ch in n.GetChildren())
+        {
+            if (ch is ScrollContainer sc)
+            {
+                if (sc.Visible && sc.GetChildCount() > 0 && sc.GetChild(0) is Control c)
+                    need += Mathf.Max(0f, c.GetCombinedMinimumSize().Y - sc.GetCombinedMinimumSize().Y);
+            }
+            else if (ch is Control cc && cc.Visible) AddScroll(cc, ref need);
+        }
     }
 
     private void Fit(Control p)

@@ -168,6 +168,12 @@ public partial class PauseMenu : CanvasLayer
         look.ItemSelected += i => { Settings.PanelLook = (int)i; Changed(); PanelLookChanged?.Invoke(); };
         Row(_general, "SET_PANEL_LOOK", look);
         _general.AddChild(Paper.Note(Tr("SET_PANEL_LOOK_NOTE")));
+        var dens = new OptionButton { FocusMode = Control.FocusModeEnum.None };
+        for (int i = 0; i < 3; i++) dens.AddItem(Tr("SET_HUD_DENSITY_" + i));
+        dens.Select(Settings.HudDensity);
+        dens.ItemSelected += i => { Settings.HudDensity = (int)i; Changed(); };
+        Row(_general, "SET_HUD_DENSITY", dens);
+        _general.AddChild(Paper.Note(Tr("SET_HUD_DENSITY_NOTE")));
 
         // ---- ses (karar 402: kanal mikseri)
         _sound = Page("SET_SOUND");

@@ -3997,3 +3997,27 @@ TOAST_RULE_FUEL,Auto rule: bought {0} fuel.,Otomatik kural: {0} yakıt alındı.
 TRADE_TREND_UP,"Last {0} days: {1:0.0}–{2:0.0} ¢, rising ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, yükseliyor (%{3:+0;-0})"
 TRADE_TREND_DOWN,"Last {0} days: {1:0.0}–{2:0.0} ¢, falling ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, düşüyor (%{3:+0;-0})"
 TRADE_TREND_FLAT,"Last {0} days: {1:0.0}–{2:0.0} ¢, steady ({3:+0;-0}%)","Son {0} gün: {1:0.0}–{2:0.0} ¢, durgun (%{3:+0;-0})"
+SET_HUD_DENSITY,Flight screen,Uçuş ekranı
+SET_HUD_DENSITY_0,Clean,Sade
+SET_HUD_DENSITY_1,Normal,Normal
+SET_HUD_DENSITY_2,Detailed,Ayrıntılı
+SET_HUD_DENSITY_NOTE,"Clean keeps only the ship gauges and what matters right now. Everything else is one key away (F1 lists them).","Sade: ekranda yalnız gemi göstergeleri ve o an önemli olanlar kalır. Gerisi bir tuş uzakta (F1 hepsini gösterir)."
+GAUGE_HULL,Hull,Gövde
+GAUGE_SHIELD,Shield,Kalkan
+GAUGE_ENERGY,Energy,Enerji
+GAUGE_AMMO,Ammo,Mermi
+GAUGE_MISSILES,Missiles,Füze
+GAUGE_HEAT,Heat,Isı
+GAUGE_KITS,Repair kits,Tamir kiti
+GAUGE_CRITICAL,CRITICAL,KRİTİK
+GAUGE_DOWN,down,çöktü
+GAUGE_SHORT,too low,yetmiyor
+GAUGE_EMPTY,empty,bitti
+GAUGE_LOW,low,az
+GAUGE_OVERHEAT,overheated,aşırı ısındı
+GAUGE_REPAIRING,repairing,onarılıyor
+GAUGE_COMBAT,COMBAT · {0} enemies · {1},ÇATIŞMA · {0} düşman · {1}
+GAUGE_PAUSED,PAUSED · {0} resumes,DURAKLATILDI · {0} devam
+ACT_MORE,All,Tümü
+ACT_LESS,Fewer,Az
+TIP_ACT_MORE,"Show every action. Keys always work, even when a button is hidden.","Bütün eylemleri göster. Düğme gizliyken de tuşlar her zaman çalışır."

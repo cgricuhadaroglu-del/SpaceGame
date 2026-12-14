@@ -30,6 +30,8 @@ public static class Settings
     public static int AccessMode;
     /// <summary>Panel görünümü (14.12 kullanıcı kararı): 0 koyu cam (varsayılan), 1 kâğıt.</summary>
     public static int PanelLook;
+    /// <summary>Uçuş ekranı yoğunluğu (14.12 kullanıcı isteği "olabildiğince sade"): 0 sade (varsayılan), 1 normal, 2 ayrıntılı.</summary>
+    public static int HudDensity;
     /// <summary>Bağlamsal ipuçları (karar 392) ve görülenler.</summary>
     public static bool Tips = true;
     /// <summary>Alt eylem çubuğu görünsün mü (görev 189). Tuşları bilen oyuncu kapatabilir.</summary>
@@ -62,6 +64,7 @@ public static class Settings
                 ScreenShake = (bool)cfg.GetValue("access", "shake", ScreenShake);
                 AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
                 PanelLook = Mathf.Clamp((int)cfg.GetValue("display", "panel_look", 0), 0, 1);
+                HudDensity = Mathf.Clamp((int)cfg.GetValue("display", "hud_density", 0), 0, 2);
                 Tips = (bool)cfg.GetValue("game", "tips", true);
                 ActionBar = (bool)cfg.GetValue("game", "action_bar", true);
                 Minimap = (bool)cfg.GetValue("game", "minimap", true);
@@ -75,6 +78,7 @@ public static class Settings
             _loaded = true;
         }
         if (OS.GetCmdlineUserArgs().Any(a => a == "--paper-look")) PanelLook = 1; // bulutta görsel kontrol
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--hud=")) is { } hudArg && int.TryParse(hudArg[6..], out int hd)) HudDensity = Mathf.Clamp(hd, 0, 2);
         UiTheme.Install();
         if (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--ui-scale="))) UiScaleIndex = Mathf.Clamp(AutoUiScale(), 0, UiScales.Length - 1);
         Apply(tree);
@@ -111,6 +115,7 @@ public static class Settings
         cfg.SetValue("access", "shake", ScreenShake);
         cfg.SetValue("access", "mode", AccessMode);
         cfg.SetValue("display", "panel_look", PanelLook);
+        cfg.SetValue("display", "hud_density", HudDensity);
         cfg.SetValue("game", "tips", Tips);
         cfg.SetValue("game", "action_bar", ActionBar);
         cfg.SetValue("game", "minimap", Minimap);

@@ -200,6 +200,7 @@ public partial class Main : Node2D
         SetupRound25();
         SetupRound27();
         SetupRound31();
+        SetupHud();
         _eventCard = new EventCard();
         AddChild(_eventCard);
         _battleCard = new BattleCard();
@@ -965,6 +966,7 @@ public partial class Main : Node2D
         UpdateBox();
         Update10(delta);
         UpdateActionBar(delta);
+        UpdateGauge();
 
         if (_toastTime > 0)
         {
@@ -1661,10 +1663,10 @@ public partial class Main : Node2D
     private void UpdateHud(Station? docked)
     {
         var c = _sim.Clock;
-        _info.Text =
+        _info.Text = InfoText(
             $"{Tr("GAME_TITLE")}  v{Version} {Tr("CHANNEL_" + (Session.Data?.Changelog.Channel ?? "test").ToUpperInvariant())}" + (_sim.DemoMode ? $"   [{Tr("HUD_DEMO")}]" : "") + (Session.Sandbox ? $"   [{Tr("HUD_SANDBOX")}]" : "") + "\n" +
             $"{Tr("HUD_SYSTEM")}: {_sim.CurrentSystem.Name}  ({Tr(_sim.Galaxy.Faction(_sim.CurrentSystem.Owner).NameKey)}, {Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + _sim.CurrentSystem.Danger)})\n" +
-            $"{Tr("HUD_SPEED")}: {c.Speed}x" + (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + $"   {Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}   {Keybinds.Label("help")}: {Tr("ACT_HELP")}";
+            $"{Tr("HUD_SPEED")}: {c.Speed}x" + (c.Paused ? $"   [{Tr("HUD_PAUSED")}]" : "") + $"   {Tr("HUD_ZOOM")}: {Tr(CameraRig.ZoomKeys[_camera.ZoomIndex])}   {Keybinds.Label("help")}: {Tr("ACT_HELP")}");
 
         if (Player is not { } player)
         {
@@ -1741,7 +1743,13 @@ public partial class Main : Node2D
                   $"{Tr("HUD_SHIELD")}: {target.Shield:0}/{target.ShieldMax:0}   {Tr("HUD_HULL")}: {target.HullHp:0}/{target.HullMax:0}\n" +
                   $"{NVec.Distance(target.Position, player.Position):0} m"
                 : "");
-        _stats.Text = CompactStats(_stats.Text);
+        // 14.12 uçuş ekranı yoğunluğu: Ayrıntılı = her şey, Normal = özet, Sade = yalnız eylem isteyen satırlar
+        string full = _stats.Text;
+        string shown = Settings.HudDensity == 2 ? full : CompactStats(full);
+        if (Sade && !_statsDetail) shown = SadeStats(shown);
+        if (Settings.HudDensity == 2 && _statsToggle is not null) _statsToggle.Visible = false;
+        _stats.Text = shown;
+        _stats.SelfModulate = new Color(1, 1, 1, shown.Length > 0 ? 1 : 0); // boş kutu çizilmesin (ayrıntı düğmesi kalır)
     }
 
     // sanat turu v0.44 (3. bölüm): sağ bilgi kutusu varsayılan olarak yalnız o an önemli satırları gösterir;

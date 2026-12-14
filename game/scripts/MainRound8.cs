@@ -125,6 +125,7 @@ public partial class Main
             b.CustomMinimumSize = inner.GetCombinedMinimumSize() + new Vector2(16, 7);
             string? reason = why();
             b.Disabled = reason is not null;
+            b.Visible = ActionShown(action, reason is null);
             inner.Modulate = new Color(1, 1, 1, b.Disabled ? 0.4f : 1f);
             string tip = Tr("TIP_" + action.ToUpperInvariant());
             if (action.StartsWith("ability_")) // filo emri ipucu: etkisi, süresi ve bekleme (görev 406)
@@ -137,6 +138,7 @@ public partial class Main
             }
             b.TooltipText = tip + (reason is not null ? "\n⚠ " + reason : "");
         }
+        TidyActionBar();
     }
 
     /// <summary>Eylem çubuğu grupları (14.12): 0 gezinti, 1 gemi, 2 filo/savaş, 3 paneller.</summary>
