@@ -280,6 +280,10 @@ public sealed class MechState
     public List<Officer> Deputies { get; set; } = new();
     /// <summary>Komutayı devralan yardımcının adı (bildirim için).</summary>
     [JsonIgnore] public string? LastCommand { get; set; }
+    /// <summary>Yakıt uyarısı ("need|n"), gaz devi toplama birikimi ve bu adımda toplanıyor mu (Fuel.cs).</summary>
+    [JsonIgnore] public string? LastFuel { get; set; }
+    public float FuelSkim { get; set; }
+    [JsonIgnore] public bool Skimming { get; set; }
     public int ArmadasWon { get; set; }
     [JsonIgnore] public float Tick17 { get; set; }
     [JsonIgnore] public int LastMapMilestone { get; set; }

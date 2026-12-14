@@ -336,6 +336,7 @@ public sealed class Simulation
         if (PlayerShip is null || target == CurrentSystem.Id) return -1;
         var path = Galaxy.Path(CurrentSystem.Id, target);
         if (path is null) return -1;
+        if (!World.Fuel.TryPay(this, World.Fuel.ForHops(path.Count))) return -1; // kapısız uzun atlama yakıt yer (14.12)
         float seconds = (path.Count - 1) * Galaxy.Def.HopSeconds;
         World.Economy.StepStations(Galaxy.Systems.SelectMany(s => s.Stations), seconds);
         int from = path.Count >= 2 ? path[^2] : CurrentSystem.Id;

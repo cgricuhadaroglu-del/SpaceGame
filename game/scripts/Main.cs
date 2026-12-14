@@ -1106,7 +1106,8 @@ public partial class Main : Node2D
         if (_sim.LastSpy is { } spy)
         {
             string fac = Tr(_sim.Galaxy.Faction(spy.Target).NameKey);
-            Toast(spy.Caught ? string.Format(Tr("TOAST_SPY_CAUGHT"), fac, Uzay.Sim.World.Espionage.CaughtRep)
+            Toast(spy.Caught ? string.Format(Tr("TOAST_SPY_CAUGHT"), fac, Uzay.Sim.World.Espionage.CaughtLoss(spy.Kind))
+                : spy.Kind == Uzay.Sim.World.SpyKind.Tech ? string.Format(Tr("TOAST_SPY_TECH"), fac, spy.Systems, spy.Good is { } tg ? Tr("TECH_" + tg.ToUpperInvariant()) : "-")
                 : spy.Kind == Uzay.Sim.World.SpyKind.Info ? string.Format(Tr("TOAST_SPY_INFO"), fac, spy.Systems)
                 : spy.StationKey is null ? string.Format(Tr("TOAST_SPY_NOTHING"), fac)
                 : string.Format(Tr("TOAST_SPY_SABOTAGE"), string.Format(Tr(spy.StationKey), spy.StationArg ?? ""), Tr("GOOD_" + spy.Good!.ToUpperInvariant())), true);

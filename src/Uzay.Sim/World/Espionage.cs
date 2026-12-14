@@ -1,6 +1,6 @@
 namespace Uzay.Sim.World;
 
-public enum SpyKind { Info, Sabotage }
+public enum SpyKind { Info, Sabotage, Tech }
 
 /// <summary>Süren casus görevi.</summary>
 public sealed record SpyMission(string Target, SpyKind Kind, float Remaining, int Seed);
@@ -24,9 +24,14 @@ public static class Espionage
     public const float SabotageCatch = 0.35f;
     public const float CaughtRep = 15f;
     public const float SabotageShare = 0.1f;
+    /// <summary>Teknoloji çalma (kullanıcı kararı 14.12 02:58Z: tersine mühendislik kalır + casuslukla teknoloji çalma eklenir; yakalanırsa ilişki düşer).
+    /// Başarılı ajan, açılabilir en ucuz teknolojinin bedelinin <see cref="TechShare"/> kadarını araştırma puanı olarak getirir:
+    /// çağ ve süre kilitlerini aşmaz (uzun teknoloji eğrisi korunur). Yakalanırsa itibar kaybı iki katıdır.</summary>
+    public const float TechCost = 2000f, TechCatch = 0.45f, TechShare = 0.5f, TechFallback = 20f;
 
-    public static float Cost(SpyKind k) => k == SpyKind.Info ? InfoCost : SabotageCost;
-    public static float CatchChance(SpyKind k) => k == SpyKind.Info ? InfoCatch : SabotageCatch;
+    public static float Cost(SpyKind k) => k switch { SpyKind.Info => InfoCost, SpyKind.Sabotage => SabotageCost, _ => TechCost };
+    public static float CatchChance(SpyKind k) => k switch { SpyKind.Info => InfoCatch, SpyKind.Sabotage => SabotageCatch, _ => TechCatch };
+    public static float CaughtLoss(SpyKind k) => k == SpyKind.Tech ? CaughtRep * 2 : CaughtRep;
 
     /// <summary>Bu istasyondan ajan gönderilebilecek güçler: istasyonun sahibi dışındaki cumhuriyetler ve küçük güçler.</summary>
     public static IEnumerable<string> Targets(Simulation sim)
@@ -67,10 +72,11 @@ public static class Espionage
         var rng = new Random(m.Seed);
         if (rng.NextDouble() < CatchChance(m.Kind))
         {
-            Reputation.Add(sim, m.Target, -CaughtRep);
+            Reputation.Add(sim, m.Target, -CaughtLoss(m.Kind));
             Career.Add(sim, "spies_caught");
             return new SpyReport(m.Target, m.Kind, true, 0, null, null, null);
         }
+        if (m.Kind == SpyKind.Tech) return Steal(sim, m);
         var systems = sim.Galaxy.Systems.Where(s => s.Owner == m.Target).ToList();
         if (m.Kind == SpyKind.Info)
         {
@@ -88,5 +94,15 @@ public static class Espionage
         entry.Stock *= SabotageShare;
         Career.Add(sim, "sabotages");
         return new SpyReport(m.Target, m.Kind, false, 0, hit.Def.NameKey, hit.Def.NameArg, entry.Good);
+    }
+
+    /// <summary>Teknoloji çalma sonucu: Good = teknoloji id (yoksa null), Systems = kazanılan araştırma puanı.</summary>
+    private static SpyReport Steal(Simulation sim, SpyMission m)
+    {
+        var t = Research.Techs.Where(x => Research.Available(sim, x)).OrderBy(x => ResearchQueue.Cost(sim, x)).FirstOrDefault();
+        float pts = t is null ? TechFallback : MathF.Round(ResearchQueue.Cost(sim, t) * TechShare);
+        sim.Mech.ResearchExtra += pts;
+        Career.Add(sim, "tech_stolen");
+        return new SpyReport(m.Target, m.Kind, false, (int)pts, null, null, t?.Id);
     }
 }

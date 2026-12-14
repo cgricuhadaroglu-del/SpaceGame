@@ -4,7 +4,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch, NeedsYard, Busy }
+public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch, NeedsYard, Busy, NoFuel }
 
 /// <summary>
 /// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.

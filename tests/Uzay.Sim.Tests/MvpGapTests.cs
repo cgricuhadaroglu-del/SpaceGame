@@ -50,4 +50,40 @@ public class MvpGapTests
         Assert.True(BigBattle.ArmadaSize(4) > BigBattle.ArmadaSize(3));
         Assert.True(BigBattle.FrontScale(5) > BigBattle.FrontScale(1));
     }
+
+    [Fact]
+    public void Fuel_SkimmedNearGasGiant_OnlyWhenSlow()
+    {
+        var sim = World();
+        var sys = sim.Galaxy.Systems.First(x => x.Planets.Any(p => p.Type == "gas"));
+        sim.PlayerShipId = sim.Spawn(sim.BasicDesign!, Vector2.Zero).Id;
+        sim.WarpTo(sys.Id);
+        var gas = sys.Planets.First(p => p.Type == "gas");
+        var p = sim.PlayerShip!;
+        p.Position = Surveys.PlanetPos(sys, gas) + new Vector2(gas.Size + 5, 0);
+        p.Velocity = Vector2.Zero;
+        for (int i = 0; i < 60 * 8; i++) Fuel.Skim(sim, 1f / 60);
+        Assert.True(Fuel.Have(sim) >= 1.9f);
+        float had = Fuel.Have(sim);
+        p.Velocity = new Vector2(50, 0);
+        Assert.Equal(-1, Fuel.Skim(sim, 1f));
+        Assert.Equal(had, Fuel.Have(sim));
+    }
+
+    [Fact]
+    public void Fuel_BeaconJumpNeedsFuel_GodModeFree()
+    {
+        var sim = World();
+        sim.PlayerShipId = sim.Spawn(sim.BasicDesign!, Vector2.Zero).Id;
+        int here = sim.CurrentSystem.Id, there = sim.Galaxy.Neighbors(here).First();
+        sim.Mech.Beacons.Add(here); sim.Mech.Beacons.Add(there);
+        sim.Credits = 5000;
+        Assert.Equal(TradeResult.NoFuel, Round21.CanBeaconJump(sim, there));
+        sim.PlayerShip!.AddCargo(Fuel.Good, 3);
+        Assert.Equal(TradeResult.Ok, Round21.BeaconJump(sim, there));
+        Assert.Equal(1f, Fuel.Have(sim), 3);
+        Assert.False(Fuel.TryPay(sim, 2));
+        sim.Mech.God = true;
+        Assert.True(Fuel.TryPay(sim, 2));
+    }
 }

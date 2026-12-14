@@ -289,6 +289,7 @@ public partial class GalaxyMap : CanvasLayer
             TradeResult.Ok => string.Format(Tr("MAP_BEACON_JUMP_TIP"), Round21.BeaconJumpCost),
             TradeResult.NeedsYard => Tr("WHY_BEACON_JUMP_NO_BEACON"),
             TradeResult.NotEnoughCredits => string.Format(Tr("WHY_BEACON_CREDITS"), Round21.BeaconJumpCost),
+            TradeResult.NoFuel => string.Format(Tr("WHY_NO_FUEL"), Fuel.BeaconCost),
             _ => _sim.Mech.BeaconJumpCd > 0 ? string.Format(Tr("WHY_COOLDOWN"), _sim.Mech.BeaconJumpCd) : Tr("WHY_BEACON_JUMP_BATTLE"),
         };
         _probe.Disabled = _sim.Mech.Probes <= 0 || !Probes.CanTarget(_sim, s.Id);

@@ -70,6 +70,7 @@ public static class Round21
         if (sim.Battle is not null) return TradeResult.Busy;
         if (sim.Mech.BeaconJumpCd > 0) return TradeResult.Busy;
         if (sim.Credits < BeaconJumpCost) return TradeResult.NotEnoughCredits;
+        if (!sim.Mech.God && Fuel.Have(sim) + 0.001f < Fuel.BeaconCost) return TradeResult.NoFuel; // hafif yakıt (14.12)
         return TradeResult.Ok;
     }
 
@@ -78,6 +79,7 @@ public static class Round21
         var r = CanBeaconJump(sim, target);
         if (r != TradeResult.Ok) return r;
         sim.Credits -= BeaconJumpCost;
+        Fuel.TryPay(sim, Fuel.BeaconCost);
         sim.Mech.BeaconJumpCd = BeaconJumpCooldown;
         sim.WarpTo(target);
         Career.Add(sim, "beacon_jumps");

@@ -80,6 +80,7 @@ public class Round21Tests
         sim.Credits = 100;
         Assert.Equal(TradeResult.NotEnoughCredits, Round21.CanBeaconJump(sim, there));
         sim.Credits = 1000;
+        sim.PlayerShip!.AddCargo(Fuel.Good, 2 * Fuel.BeaconCost); // 14.12: işaretçi atlaması yakıt ister
         Assert.Equal(TradeResult.Ok, Round21.BeaconJump(sim, there));
         Assert.Equal(there, sim.CurrentSystem.Id);
         Assert.Equal(1000 - Round21.BeaconJumpCost, sim.Credits);

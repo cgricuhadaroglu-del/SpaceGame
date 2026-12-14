@@ -118,6 +118,9 @@ public class Round7Tests
         sim.Mech.TaskGroups[0] = g with { Travel = 0, BattleTimer = 0.01f };
         Run(sim, 0.1f);
         Assert.NotNull(sim.Mech.Alert);
+        sim.PlayerShip!.AddCargo(Fuel.Good, -sim.PlayerShip.CargoOf(Fuel.Good));
+        Assert.False(TaskGroups.JumpIn(sim)); // 14.12: kapısız uzun atlama yakıt ister
+        sim.PlayerShip!.AddCargo(Fuel.Good, 5);
         Assert.True(TaskGroups.JumpIn(sim));
         Assert.Equal(to, sim.CurrentSystem.Id);
         Assert.Equal(2, Fleet.Count(sim));

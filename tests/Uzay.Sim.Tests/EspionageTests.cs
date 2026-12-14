@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Uzay.Sim.Data;
@@ -77,6 +78,23 @@ public class EspionageTests
             return;
         }
         Assert.Fail("hiç başarılı sabotaj yok");
+    }
+
+    [Fact]
+    public void TechTheft_GivesResearchPoints_CaughtCostsDoubleRep()
+    {
+        var (sim, _) = World();
+        string target = Espionage.Targets(sim).First();
+        int caught = 0, ok = 0;
+        for (int seed = 0; seed < 40; seed++)
+        {
+            float rep = Reputation.Get(sim, target), pts = Research.Earned(sim);
+            var r = Espionage.Resolve(sim, new SpyMission(target, SpyKind.Tech, 0, seed));
+            if (r.Caught) { caught++; Assert.Equal(MathF.Max(-100, rep - 2 * Espionage.CaughtRep), Reputation.Get(sim, target), 2); }
+            else { ok++; Assert.True(r.Systems > 0); Assert.Equal(pts + r.Systems, Research.Earned(sim), 1); }
+        }
+        Assert.True(caught > 0 && ok > 0);
+        Assert.Equal(1, Research.Era(sim)); // çağ atlatmaz
     }
 
     [Fact]

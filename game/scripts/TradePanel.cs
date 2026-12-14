@@ -495,7 +495,7 @@ public partial class TradePanel : CanvasLayer
         {
             var row = new HBoxContainer();
             row.AddChild(new Label { Text = Tr(_sim.Galaxy.Faction(f).NameKey), CustomMinimumSize = new Vector2(300, 0), VerticalAlignment = VerticalAlignment.Center });
-            foreach (var k in new[] { SpyKind.Info, SpyKind.Sabotage })
+            foreach (var k in new[] { SpyKind.Info, SpyKind.Sabotage, SpyKind.Tech })
             {
                 var kind = k; var target = f;
                 row.AddChild(Small(string.Format(Tr("SPY_SEND_" + k.ToString().ToUpperInvariant()), Espionage.Cost(k), Espionage.CatchChance(k) * 100),
@@ -504,6 +504,7 @@ public partial class TradePanel : CanvasLayer
             _services.AddChild(row);
         }
         _services.AddChild(new Label { Text = Tr("SPY_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
+        _services.AddChild(new Label { Text = Tr("SPY_TECH_HELP"), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });
         _services.AddChild(new HSeparator());
     }
 

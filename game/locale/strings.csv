@@ -3957,3 +3957,10 @@ HUD_PERF,"FPS {0} · ships {1} · visible {2} · sim {3:0.0} ms","FPS {0} · gem
 OFFICER_DEPUTY,"Group {0} commander: {1} (level {2}) · +{3} command · group +{4:0}%","Grup {0} komutanı: {1} (seviye {2}) · +{3} komuta · grup +{4:0}%"
 OFFICER_CHAIN_HELP,"Hiring a second commander makes them a group commander (up to {0}). Group commanders add command points and boost their control group. If the fleet commander is lost, the most senior one takes over. Upkeep per ship rises once the fleet passes 30 ships.","İkinci bir komutan işe alınırsa grup komutanı olur (en çok {0}). Grup komutanları komuta puanı ekler ve kendi kontrol grubunu güçlendirir. Filo komutanı kaybolursa en kıdemlisi komutayı devralır. Filo 30 gemiyi geçince gemi başı bakım artar."
 TOAST_COMMAND_TAKEOVER,"{0} has taken command of the fleet.","{0} filonun komutasını devraldı."
+WHY_NO_FUEL,"Needs {0} fuel. Buy fuel at stations or skim it slowly near a gas giant.","{0} yakıt gerekir. Yakıtı istasyondan al ya da gaz devinin yakınında yavaş uçarak topla."
+TOAST_NO_FUEL,"Not enough fuel: this jump needs {0}. Gates are free; buy fuel or skim a gas giant.","Yakıt yetmiyor: bu atlama {0} yakıt ister. Kapılar ücretsiz; yakıt al ya da gaz devinden topla."
+HUD_FUEL_SKIM,"Skimming fuel from the gas giant: {0:0.0}","Gaz devinden yakıt toplanıyor: {0:0.0}"
+SPY_KIND_TECH,tech theft,teknoloji çalma
+SPY_SEND_TECH,"Steal tech ({0:0} ¢, {1:0}% risk)","Teknoloji çal ({0:0} ¢, risk %{1:0})"
+TOAST_SPY_TECH,"Agent report from {0}: stolen research worth {1} points (toward {2}).","{0} ajan raporu: {1} araştırma puanı değerinde bilgi çalındı ({2} için)."
+SPY_TECH_HELP,"Tech theft brings research points toward the cheapest tech you can already open; it cannot skip eras. If caught, reputation falls twice as much.","Teknoloji çalma, zaten açabileceğin en ucuz teknolojiye araştırma puanı getirir; çağ atlatmaz. Yakalanırsan itibar iki kat düşer."
