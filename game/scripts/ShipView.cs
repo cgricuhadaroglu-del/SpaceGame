@@ -63,7 +63,7 @@ public partial class ShipView : Node2D
         _material?.SetShaderParameter("outline_px", px);
         // uzak zum ayrıntı düzeyi (görev 175): çok parçalı gemide ekranda seçilemeyen ayrıntıları atla
         // kullanıcı 14.12: uzaklaşınca gemi içi görünmesin. Yakın/orta zumda iç düzen, uzak zumda dış kaplama (çatı) yumuşakça kapanır
-        float roof = Mathf.Round(Mathf.SmoothStep(0.86f, 0.64f, zoom) * 10f) / 10f;
+        float roof = Mathf.Round(Mathf.SmoothStep(1.1f, 0.82f, zoom) * 10f) / 10f;
         if (!Mathf.IsEqualApprox(roof, _roof)) { _roof = roof; QueueRedraw(); }
         bool lod = zoom < 0.4f && Ship is { } sh && sh.Design.Parts.Count > 30;
         if (lod != _lod) { _lod = lod; QueueRedraw(); }
