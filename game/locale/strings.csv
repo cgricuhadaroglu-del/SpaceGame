@@ -3932,3 +3932,23 @@ BASE_BADGE_GOV,Governor,Vali
 BASE_MODULES_LABEL,Modules:,Modüller:
 HUD_DETAIL_MORE,details +,ayrıntı +
 HUD_DETAIL_LESS,details −,ayrıntı −
+EDITOR_CREW_LAYER,Crew routes,Tayfa yolları
+EDITOR_CREW_LAYER_TIP,"Shows how the crew lives and walks: green parts are close to the crew quarters (fast fire fighting and repair), red ones are far. Lines are the crew's carry routes (cyan energy, orange ammo; thick red = long walk). Gold marks are doors. A red cross means armour walls the gun off: add a door or move the armour.","Tayfanın nasıl yaşayıp yürüdüğünü gösterir: yeşil parçalar yaşam odasına yakın (yangın ve onarıma çabuk yetişilir), kırmızılar uzak. Çizgiler tayfanın taşıma yolları (camgöbeği enerji, turuncu mermi; kalın kırmızı = uzun yürüyüş). Altın çizgiler kapı. Kırmızı çarpı: zırh silahın yolunu kesiyor, kapı koy ya da zırhı kaydır."
+EDITOR_STANCE_SUGGESTED,"Suggested stance: {0}, {1}.","Önerilen duruş: {0}, {1}."
+EDITOR_STANCE_SUGGEST_TIP,"Picks a stance from the guns: long range keeps far, turret-heavy big ships show their broadside, short range closes in.","Silahlara göre duruş seçer: uzun menzil uzak durur, taretli büyük gemi borda verir, kısa menzil yaklaşır."
+EDITOR_CREW_LINE,Crew {0:0} · supply {1:0}% · response {2:0}% · doors {3} · corridors {4} · quarters {5},Tayfa {0:0} · ikmal %{1:0} · müdahale %{2:0} · kapı {3} · koridor {4} · oda {5}
+ARENA_BUDGET_HEAD,Budget duel,Bütçeli düello
+ARENA_BUDGET_ITEM,{0:0} cr budget (you field {1}),{0:0} kr bütçe (sen {1} gemi)
+ARENA_BUDGET_NONE,No rival design fits that budget.,Bu bütçeye sığan rakip tasarım yok.
+ARENA_BUDGET_TITLE,Budget {0:0} cr: you field {1} ships ({2:0} cr each). Each rival fields as many as the same budget buys.,Bütçe {0:0} kr: sen {1} gemi çıkarıyorsun (tanesi {2:0} kr). Her rakip aynı bütçeyle alabildiği kadar gemi çıkarır.
+ARENA_BUDGET_ROW,"{0} ×{1}: {2} ({3:0} s)\nDamage dealt {4:0} · taken {5:0} · losses you {6}/{7}, rival {8}/{9}","{0} ×{1}: {2} ({3:0} sn)\nVerilen hasar {4:0} · alınan {5:0} · kayıp sen {6}/{7}, rakip {8}/{9}"
+ARENA_BUDGET_SCORE,Score: {0} of {1} won. Cheap and good beats expensive and lonely.,"Skor: {1} düellodan {0} galibiyet. Ucuz ve iyi, pahalı ve yalnızı yener."
+ANALYSIS_CREW_BLOCKED,Armour walls off {0:0} gun(s) from their power/ammo: the crew walks around outside. Add a door or move the armour.,Zırh {0:0} silahın enerji/mermi yolunu kesiyor: tayfa dışarıdan dolaşıyor. Kapı ekle ya da zırhı kaydır.
+ANALYSIS_NO_QUARTERS,"Big ship without crew quarters: the crew lives on the bridge, far from most parts.","Mürettebat odası olmayan büyük gemi: tayfa köprüde yaşıyor, çoğu parçaya uzak."
+ANALYSIS_QUARTERS_FAR,"Crew response {0:0}%: quarters are far from the guns and reactors, fires and repairs will be slow. Move quarters to the middle or add corridors.","Tayfa müdahalesi %{0:0}: yaşam odası silah ve reaktörlere uzak, yangın ve onarım yavaş olur. Odayı ortaya al ya da koridor çek."
+PART_DOOR,Armour Door,Zırh Kapısı
+PART_QUARTERS_LARGE,Large Crew Quarters,Büyük Mürettebat Odası
+EDITOR_OPEN_DOORS,Open doors,Kapı aç
+EDITOR_OPEN_DOORS_TIP,Armour stops the crew. This cuts the shortest passage through armour to every walled-off gun (armour cells become Armour Doors).,Zırh tayfayı durdurur. Yolu kesilen her silaha zırhtan en kısa geçidi açar (zırh hücreleri Zırh Kapısı olur).
+EDITOR_DOORS_NONE,No gun is walled off; no door needed.,Yolu kesilen silah yok; kapı gerekmiyor.
+EDITOR_DOORS_OPENED,Opened {0} door(s) through the armour.,Zırhta {0} kapı açıldı.

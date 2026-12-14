@@ -46,11 +46,31 @@ public sealed class GameData
         if (FileAccess.FileExists($"{Root}/techweb.json")) Uzay.Sim.World.TechWeb.Load(Read($"{Root}/techweb.json"));
         if (FileAccess.FileExists($"{Root}/changelog.json")) d.Changelog = Uzay.Sim.World.ChangelogFile.Parse(Read($"{Root}/changelog.json"));
         d.LoadUserBlueprints();
+        d.LoadMods();
         GD.Print($"[Uzay] Veri yüklendi: {d.Catalog.Parts.Count} parça, {d.Catalog.Hulls.Count} gövde, {d.Blueprints.Count} şablon");
         return d;
     }
 
     /// <summary>Oyuncunun editörde kaydettiği şablonlar (user://blueprints, Windows'ta %APPDATA%/Godot/app_userdata/Uzay).</summary>
+    public const string ModDir = "user://mods";
+
+    /// <summary>Mod yükleme raporu (Cosmoteer GAP 14): yalnız veri + sprite, kod yok.</summary>
+    public Uzay.Sim.World.ModReport? ModReport { get; private set; }
+
+    private void LoadMods()
+    {
+        try
+        {
+            string dir = ProjectSettings.GlobalizePath(ModDir);
+            if (!System.IO.Directory.Exists(dir)) return;
+            ModReport = Uzay.Sim.World.Mods.Load(Catalog, dir, Blueprints);
+            ShipArt.ModSprites = Uzay.Sim.World.Mods.Sprites(dir);
+            GD.Print($"[Uzay] Modlar: {string.Join(", ", ModReport.Mods)} — {ModReport.Parts} parça, {ModReport.Hulls} gövde, {ModReport.Ships} gemi, {ModReport.Errors.Count} hata");
+            foreach (var e in ModReport.Errors) GD.PushWarning("[Uzay] Mod: " + e);
+        }
+        catch (System.Exception e) { GD.PushWarning("[Uzay] Mod klasörü okunamadı: " + e.Message); }
+    }
+
     public const string UserBlueprintDir = "user://blueprints";
 
     private void LoadUserBlueprints()

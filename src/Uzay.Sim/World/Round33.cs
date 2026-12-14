@@ -215,7 +215,7 @@ public static class Roster
                 continue;
             }
             if (a.Task == 0) PickTask(sim, s, c, a);
-            if (Move(a, speed * dt)) continue; // yolda
+            if (Move(a, speed * dt * Logistics.WalkFactor(s.Design, a.Pos))) continue; // yolda (koridorda hızlı, parça içinde yavaş)
             switch (a.Task)
             {
                 case 1: // kaynağa vardı: yükü al

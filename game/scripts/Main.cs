@@ -416,6 +416,7 @@ public partial class Main : Node2D
                     Uzay.Sim.World.DamageControl.OnHit(_sim, np, -1, 0, np.HullMax * 0.2f, Uzay.Sim.Data.DamageType.Kinetic);
                     c.BreachWork = 60f;
                     np.Order = Uzay.Sim.AI.FleetOrder.Escort;
+                    if (OS.GetCmdlineUserArgs().Contains("--starve")) { c.Lost = 999; for (int i = 0; i < c.Buffer.Length; i++) c.Buffer[i] = 0f; np.Agents?.Clear(); } // beslenmeyen silah işareti
                 }
             }
             _holdStill = true; _camera.StepZoom(-3);
@@ -768,7 +769,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.44";
+    public const string Version = "0.45";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

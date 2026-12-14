@@ -37,7 +37,7 @@ public static class Program
         }
         string data = Path.Combine(root, "game", "data");
         string output = args.Length > 0 ? args[0] : Path.Combine(root, "docs", "denge-raporu.md");
-        int seed = args.Length > 1 ? int.Parse(args[1], Inv) : 42;
+        int seed = args.Length > 1 && int.TryParse(args[1], NumberStyles.Integer, Inv, out var sd) ? sd : 42;
 
         var cat = new GameCatalog();
         foreach (var f in Directory.GetFiles(Path.Combine(data, "parts"), "*.json")) cat.AddPartJson(File.ReadAllText(f), f);
@@ -50,6 +50,24 @@ public static class Program
         var gdef = Load<GalaxyDef>("galaxy.json");
         ShipDesign Design(string id) => ShipBuilder.Build(GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(data, "ships", id + ".json")), id), cat).Design!;
 
+        if (args.Length > 0 && args[0] == "--open-doors") // 14.12 iç düzen: zırhın kestiği silahlara kapı aç (hazır tasarımlar)
+        {
+            var outDir = args.Length > 1 ? args[1] : "/tmp/doors";
+            Directory.CreateDirectory(outDir);
+            foreach (var f in Directory.GetFiles(Path.Combine(data, "ships"), "*.json").OrderBy(x => x))
+            {
+                var bp = GameCatalog.Parse<Blueprint>(File.ReadAllText(f), f);
+                var d = ShipBuilder.Build(bp, cat).Design;
+                if (d is null) continue;
+                var before = Logistics.For(d);
+                if (before.Blocked == 0) continue;
+                var (parts, n) = Interior.OpenDoors(bp, cat);
+                var after = Logistics.For(ShipBuilder.Build(bp with { Parts = parts }, cat).Design!);
+                Console.WriteLine($"{bp.Id}: kesik {before.Blocked} -> {after.Blocked}, ikmal {before.Factor:0.00} -> {after.Factor:0.00}, kapı {n}");
+                if (n > 0) File.WriteAllText(Path.Combine(outDir, bp.Id + ".json"), System.Text.Json.JsonSerializer.Serialize(parts.Select(p => new { part = p.Part, x = p.X, y = p.Y, rot = p.Rot })));
+            }
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--mk-designs") // görev 347-350: üst kademe hazır tasarımlar (yükseltme zincirinden, güç güvenli)
         {
             foreach (var (baseId, era) in new[] { ("heavy_frigate", 3), ("strike_destroyer", 3), ("heavy_cruiser", 4), ("battleship", 5), ("interceptor", 3), ("fleet_carrier", 4) })

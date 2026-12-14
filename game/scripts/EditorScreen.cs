@@ -51,6 +51,11 @@ public partial class EditorScreen : Node2D
     private readonly List<string> _variantIds = new();
     private CheckBox _onlyUsable = null!; // yalnız kullanılabilir (görev 316)
     private CheckButton _arcsBtn = null!; // atış açıları (görev 222)
+    private CheckButton _crewBtn = null!; // tayfa yolları + kapılar + müdahale (iç düzen, Cosmoteer)
+    private bool _crewLayer = true;
+    private StanceDef _stance = StanceDef.Default; // savaş duruşu tasarımla kaydedilir (GAP 2)
+    private OptionButton _stanceDist = null!, _stanceFace = null!;
+    private CheckBox _stanceOrbit = null!;
     private bool _arcs;
     private ShipStats? _origStats; // mevcut gemiyle kıyas (görev 221)
     private OptionButton _hullPicker = null!;
@@ -188,11 +193,25 @@ public partial class EditorScreen : Node2D
         CancelGhost();
         var (parts, added) = DesignTools.AutoFill(CurrentBlueprint(), _data.Catalog, role, _data.Build, id => Available(id) > 0);
         if (added.Count == 0) { _status.Text = Tr("EDITOR_AUTOFILL_NONE"); AudioDirector.Ui("ui_error"); return; }
+        parts = Uzay.Sim.World.Interior.OpenDoors(CurrentBlueprint() with { Parts = parts }, _data.Catalog, _data.Build).Parts; // otomatik doldurma zırh duvarı örmesin
         Remember();
         _parts.Clear();
         _parts.AddRange(parts);
         Rebuild();
         _status.Text = string.Format(Tr("EDITOR_AUTOFILLED"), added.Count, Tr("AUTO_ROLE_" + role.ToUpperInvariant()));
+        AudioDirector.Ui("ui_confirm");
+    }
+
+    /// <summary>Kapı aç (iç düzen): zırhın kestiği silahlara en kısa geçidi açar; zırh hücreleri Zırh Kapısı olur.</summary>
+    private void OpenDoors()
+    {
+        var (parts, n) = Uzay.Sim.World.Interior.OpenDoors(CurrentBlueprint(), _data.Catalog, _data.Build);
+        if (n == 0) { _status.Text = Tr("EDITOR_DOORS_NONE"); return; }
+        Remember();
+        _parts.Clear();
+        _parts.AddRange(parts);
+        Rebuild();
+        _status.Text = string.Format(Tr("EDITOR_DOORS_OPENED"), n);
         AudioDirector.Ui("ui_confirm");
     }
 
@@ -283,6 +302,8 @@ public partial class EditorScreen : Node2D
         _parts.Clear();
         _name = Tr("EDITOR_NEW_NAME");
         _nameEdit.Text = _name;
+        _look = null;
+        SetStance(StanceDef.Default);
         SelectHullInPicker();
         CancelGhost();
         Rebuild();
@@ -297,6 +318,8 @@ public partial class EditorScreen : Node2D
         _parts.AddRange(bp.Parts);
         _name = string.IsNullOrEmpty(bp.NameKey) ? bp.Id : Tr(bp.NameKey);
         _nameEdit.Text = _name;
+        _look = bp.Look;
+        SetStance(bp.Stance ?? StanceDef.Default);
         SelectHullInPicker();
         CancelGhost();
         Rebuild();
@@ -305,7 +328,20 @@ public partial class EditorScreen : Node2D
     private Blueprint CurrentBlueprint()
     {
         string id = MakeId(_name);
-        return new Blueprint { Id = id, NameKey = _name, Hull = _hull.Id, Parts = _parts.ToList(), Shape = _hull.Custom ? _hull.Layout : null };
+        return new Blueprint { Id = id, NameKey = _name, Hull = _hull.Id, Parts = _parts.ToList(), Shape = _hull.Custom ? _hull.Layout : null,
+            Stance = _stance.Equals(StanceDef.Default) ? null : _stance, Look = _look };
+    }
+
+    private string? _look;
+
+    /// <summary>Duruş denetimlerini tasarımın duruşuna getirir.</summary>
+    private void SetStance(StanceDef st)
+    {
+        _stance = st;
+        if (_stanceDist is null) return;
+        _stanceDist.Select(System.Math.Clamp(st.Distance, 0, 2));
+        _stanceFace.Select(System.Math.Clamp(st.Facing, 0, 2));
+        _stanceOrbit.SetPressedNoSignal(st.Orbit);
     }
 
     private static string MakeId(string name)
@@ -369,6 +405,8 @@ public partial class EditorScreen : Node2D
     internal IReadOnlyList<PartPlacement> Selection => _sel;
     internal bool MirrorOn => _mirror;
     internal bool ArcsOn => _arcs;
+    internal bool CrewOn => _crewLayer;
+    internal Uzay.Sim.Ships.ShipDesign? Design => _build?.Design;
     internal float Gimbal => _data.Combat.GimbalDegrees;
     internal PartDef? Def(string id) => _data.Catalog.Parts.TryGetValue(id, out var d) ? d : null;
 
@@ -829,10 +867,59 @@ public partial class EditorScreen : Node2D
                 else { pop.AddItem(string.Format(Tr("ARENA_DUEL_BAD"), f, Tr(err)), 1000 + pop.ItemCount); pop.SetItemDisabled(pop.ItemCount - 1, true); }
             }
         for (int i = 0; i < _arenaFoes.Count; i++) pop.AddItem(_arenaFoes[i].Label, i);
+        // bütçeli düello (Cosmoteer GAP 13): iki taraf aynı bütçe; gemi sayısı bütçe / gemi fiyatı
+        pop.AddSeparator(Tr("ARENA_BUDGET_HEAD"));
+        if (_build.Design is not { } md0) return;
+        _budgets = Uzay.Sim.World.BudgetArena.Tiers(md0);
+        for (int k = 0; k < _budgets.Length; k++)
+        {
+            float b = _budgets[k];
+            int mine = Uzay.Sim.World.BudgetArena.Count(md0, b);
+            pop.AddItem(string.Format(Tr("ARENA_BUDGET_ITEM"), b, mine), BudgetBase + k);
+            if (mine < 1) pop.SetItemDisabled(pop.ItemCount - 1, true);
+        }
+    }
+
+    private const int BudgetBase = 500;
+    private float[] _budgets = System.Array.Empty<float>();
+
+    private List<Uzay.Sim.Ships.ShipDesign> StockDesigns() =>
+        _data.Blueprints.Where(b => !b.Id.StartsWith("user_"))
+            .Select(b => ShipBuilder.Build(b, _data.Catalog, _data.Build).Design).Where(d => d is not null).Select(d => d!).ToList();
+
+    private void RunBudgetArena(int k)
+    {
+        if (_build.Design is not { } me || !_build.IsValid) { _status.Text = Tr("EDITOR_TEST_FIGHT_INVALID"); return; }
+        if (k < 0 || k >= _budgets.Length) return;
+        float budget = _budgets[k];
+        var rivals = Uzay.Sim.World.BudgetArena.Rivals(StockDesigns(), budget);
+        if (rivals.Count == 0) { _status.Text = Tr("ARENA_BUDGET_NONE"); return; }
+        // en pahalı üç rakip tasarımla ayrı ayrı dövüş; rapor hepsini yan yana verir
+        var sb = new System.Text.StringBuilder();
+        sb.Append(string.Format(Tr("ARENA_BUDGET_TITLE"), budget, Uzay.Sim.World.BudgetArena.Count(me, budget), Uzay.Sim.World.Fleet.Price(me)));
+        int wins = 0, n = 0;
+        foreach (var rival in rivals.Take(3))
+        {
+            var sim = new Simulation(_data.Flight, _data.Combat);
+            sim.SetupGalaxy(GalaxyGenerator.Generate(_data.Galaxy with { SystemCount = 1 }, _data.Economy, 4242 + n), _data.Economy);
+            var r = Uzay.Sim.World.BudgetArena.Fight(sim, me, rival, budget);
+            if (r is null) continue;
+            n++; if (r.Winner == 1) wins++;
+            string verdict = Tr(r.Winner == 1 ? "ARENA_WIN" : r.Winner == 2 ? "ARENA_LOSS" : "ARENA_DRAW");
+            sb.Append("\n\n").Append(string.Format(Tr("ARENA_BUDGET_ROW"), Tr(rival.Blueprint.NameKey is { Length: > 0 } nk ? nk : rival.Blueprint.Id), r.CountB, verdict, r.Time, r.DamageA, r.DamageB, r.LostA, r.CountA, r.LostB, r.CountB));
+        }
+        sb.Append("\n\n").Append(string.Format(Tr("ARENA_BUDGET_SCORE"), wins, n));
+        AudioDirector.Ui(wins * 2 >= n ? "ui_confirm" : "ui_error");
+        var dlg = new AcceptDialog { Title = Tr("ARENA_TITLE"), DialogText = sb.ToString(), OkButtonText = Tr("ARENA_OK") };
+        AddChild(dlg);
+        dlg.Confirmed += dlg.QueueFree;
+        dlg.Canceled += dlg.QueueFree;
+        dlg.PopupCentered();
     }
 
     private void RunArena(int id)
     {
+        if (id >= BudgetBase && id < BudgetBase + _budgets.Length) { RunBudgetArena(id - BudgetBase); return; }
         if (id < 0 || id >= _arenaFoes.Count) return;
         if (_build.Design is not { } me || !_build.IsValid) { _status.Text = Tr("EDITOR_TEST_FIGHT_INVALID"); return; }
         var foe = _arenaFoes[id];
@@ -953,7 +1040,34 @@ public partial class EditorScreen : Node2D
         _arcsBtn = new CheckButton { Text = Tr("EDITOR_ARCS"), TooltipText = Tr("EDITOR_ARCS_TIP"), ButtonPressed = _arcs, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _arcsBtn.Toggled += on => { _arcs = on; _overlay.QueueRedraw(); };
         toggles.AddChild(_arcsBtn);
+        _crewBtn = new CheckButton { Text = Tr("EDITOR_CREW_LAYER"), TooltipText = Tr("EDITOR_CREW_LAYER_TIP"), ButtonPressed = _crewLayer, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _crewBtn.Toggled += on => { _crewLayer = on; _overlay.QueueRedraw(); };
+        toggles.AddChild(_crewBtn);
         rbox.AddChild(toggles);
+        // savaş duruşu (Cosmoteer GAP 2): tasarımla kaydedilir, filodaki gemi böyle savaşır
+        var stanceRow = new HFlowContainer { TooltipText = Tr("STANCE_TIP") };
+        stanceRow.AddChild(new Label { Text = Tr("STANCE_TITLE") + ":", TooltipText = Tr("STANCE_TIP"), MouseFilter = Control.MouseFilterEnum.Pass });
+        _stanceDist = new OptionButton { TooltipText = Tr("STANCE_TIP") };
+        foreach (var k in Uzay.Sim.World.CombatStance.DistanceKeys) _stanceDist.AddItem(Tr(k));
+        _stanceDist.Select(_stance.Distance);
+        _stanceDist.ItemSelected += i => { _stance = _stance with { Distance = (int)i }; UpdatePanel(); };
+        _stanceFace = new OptionButton { TooltipText = Tr("STANCE_TIP") };
+        foreach (var k in Uzay.Sim.World.CombatStance.FacingKeys) _stanceFace.AddItem(Tr(k));
+        _stanceFace.Select(_stance.Facing);
+        _stanceFace.ItemSelected += i => { _stance = _stance with { Facing = (int)i }; UpdatePanel(); };
+        _stanceOrbit = new CheckBox { Text = Tr("STANCE_ORBIT"), ButtonPressed = _stance.Orbit, TooltipText = Tr("STANCE_TIP") };
+        _stanceOrbit.Toggled += on => { _stance = _stance with { Orbit = on }; UpdatePanel(); };
+        stanceRow.AddChild(_stanceDist);
+        stanceRow.AddChild(_stanceFace);
+        stanceRow.AddChild(_stanceOrbit);
+        stanceRow.AddChild(Button(Tr("STANCE_SUGGEST"), () =>
+        {
+            if (_build.Design is not { } sd) return;
+            SetStance(Uzay.Sim.World.CombatStance.Suggest(sd));
+            _status.Text = string.Format(Tr("EDITOR_STANCE_SUGGESTED"), Tr(Uzay.Sim.World.CombatStance.DistanceKeys[_stance.Distance]), Tr(Uzay.Sim.World.CombatStance.FacingKeys[_stance.Facing]));
+            UpdatePanel();
+        }, Tr("EDITOR_STANCE_SUGGEST_TIP")));
+        rbox.AddChild(stanceRow);
         // serbest gövde çizimi (Cosmoteer C13): sol tık/sürükle ekle, sağ tık sil
         var shapeRow = new HFlowContainer();
         _drawBtn = new CheckButton { Text = Tr("EDITOR_DRAW_HULL"), TooltipText = Tr("EDITOR_DRAW_HULL_TIP"), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -969,6 +1083,7 @@ public partial class EditorScreen : Node2D
         var helpers = new HFlowContainer();
         helpers.AddChild(Button(Tr("EDITOR_COMPLETE"), CompleteMissing, Tr("EDITOR_COMPLETE_TIP")));
         helpers.AddChild(Button(Tr("EDITOR_BALANCE_POWER"), BalancePower, Tr("EDITOR_BALANCE_POWER_TIP")));
+        helpers.AddChild(Button(Tr("EDITOR_OPEN_DOORS"), OpenDoors, Tr("EDITOR_OPEN_DOORS_TIP")));
         // otomatik doldur (görev 522): rol seç, boş yerler dolsun
         var auto = new MenuButton { Text = Tr("EDITOR_AUTOFILL"), TooltipText = Tr("EDITOR_AUTOFILL_TIP"), Flat = false };
         for (int ri = 0; ri < DesignTools.AutoRoles.Length; ri++) auto.GetPopup().AddItem(Tr("AUTO_ROLE_" + DesignTools.AutoRoles[ri].ToUpperInvariant()), ri);
@@ -1219,6 +1334,13 @@ public partial class EditorScreen : Node2D
             }
             _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_ARC_COVERAGE"), covered * 100 / 36, turrets.Count > 0 ? Tr("EDITOR_ARC_TURRET") : Tr("EDITOR_ARC_FIXED"));
         }
+        // iç düzen (Cosmoteer): tayfa, ikmal, müdahale, kapı
+        if (_build.Design is { } cd)
+        {
+            var lg = Uzay.Sim.World.Logistics.For(cd);
+            var room = Uzay.Sim.World.Interior.For(cd);
+            _statsLabel.Text += "\n" + string.Format(Tr("EDITOR_CREW_LINE"), lg.Runners, lg.Factor * 100f, room.AvgResponse * 100f, room.Doors.Count, lg.Corridors, lg.Quarters);
+        }
         // maliyet dökümü (görev 268): gövde + kategoriye göre parçalar, en yüksek kademe
         if (_build.Design is { } bd)
         {
@@ -1373,17 +1495,22 @@ public partial class EditorScreen : Node2D
     // ------------------------------------------------------------------ otomatik deneme
 
     /// <summary>"-- --editor-demo": birkaç parça koyar ve sokete yaklaşan hayalet gösterir (bulutta görsel kontrol).</summary>
+    private bool _demoStill;
+
     private void DemoStep(double delta)
     {
         _demoTime += delta;
         if (_demoTime > 0.3 && _demoTime - delta <= 0.3)
         {
             var args = OS.GetCmdlineUserArgs();
-            LoadBlueprint(_data.Blueprints.First(b => b.Id == (args.Contains("--editor-heavy") ? "heavy_cruiser_mk2" : "light_scout")));
+            string? shipArg = args.FirstOrDefault(a => a.StartsWith("--editor-ship="))?.Substring("--editor-ship=".Length);
+            LoadBlueprint(_data.Blueprints.First(b => b.Id == (shipArg ?? (args.Contains("--editor-heavy") ? "heavy_cruiser_mk2" : "light_scout"))));
+            if (shipArg is not null) { _demoStill = true; FitZoom(); if (args.Contains("--editor-walls")) { _parts.RemoveAll(p => p.Part == "door"); Rebuild(); } return; }
             if (args.Contains("--editor-mirror")) _mirrorBtn.ButtonPressed = true;
             if (args.Contains("--editor-arcs")) _arcsBtn.ButtonPressed = true;
             if (args.Contains("--editor-guide")) ShowGuide(true);
             if (args.Contains("--editor-arena")) { FillArenaMenu(); RunArena(0); }
+            if (args.Contains("--editor-budget")) { FillArenaMenu(); RunBudgetArena(1); }
             if (args.Contains("--editor-shape"))
             {
                 _drawBtn.ButtonPressed = true;
@@ -1400,7 +1527,7 @@ public partial class EditorScreen : Node2D
             PickPart(Def("armor_plate")!);
             _demoMouse = new NVec(3.6f, 3.6f);
         }
-        if (_drawHull) return;
+        if (_drawHull || _demoStill) return;
         if (_demoTime > 1.0 && _demoTime - delta <= 1.0) LeftClick();
         if (_demoTime > 1.3 && _demoTime - delta <= 1.3) { PickPart(Def("cargo_bay")!); _demoMouse = new NVec(6.9f, 2.4f); }
         if (_demoTime > 2.2 && _demoTime - delta <= 2.2) { _demoMouse = new NVec(3.2f, 0.2f); PickPart(Def("armor_plate_wide")!); RotateGhost(90); }
@@ -1481,6 +1608,68 @@ public partial class EditorOverlay : Node2D
                     DrawLine(c, c + Vector2.FromAngle(ang + gim) * len, new Color(1f, 0.6f, 0.3f, 0.8f), 1.2f);
                 }
             }
+        }
+
+        // İç düzen katmanı (Cosmoteer): yaşam odasına yakınlık (yeşil hızlı, kırmızı yavaş müdahale),
+        // tayfa yolları (camgöbeği enerji, turuncu mermi; uzun yol kalın ve soluk kırmızı), kapılar, zırhla kesilen silah.
+        if (Editor.CrewOn && Editor.Design is { } cdes && Editor.Ghost is null && !Editor.DrawHullOn)
+        {
+            var room = Uzay.Sim.World.Interior.For(cdes);
+            var lg = Uzay.Sim.World.Logistics.For(cdes);
+            var cost = Uzay.Sim.World.Logistics.Costs(cdes);
+            for (int i = 0; i < cdes.Parts.Count; i++)
+            {
+                var pp = cdes.Parts[i];
+                if (pp.Def.Category == PartCategory.Armor) continue;
+                float r = Mathf.Clamp((room.Response[i] - Uzay.Sim.World.Interior.ResponseMin) / (Uzay.Sim.World.Interior.ResponseNear - Uzay.Sim.World.Interior.ResponseMin), 0f, 1f);
+                var col = new Color(1f - r, 0.35f + 0.55f * r, 0.25f, 0.13f);
+                var tl = Editor.CellToWorld(new NVec(pp.Rect.X, pp.Rect.Y));
+                DrawRect(new Rect2(tl, new Vector2(pp.Rect.W * U, pp.Rect.H * U)), col);
+            }
+            foreach (var route in room.Routes)
+            {
+                if (route.Cells.Count < 2) continue;
+                float heavy = Mathf.Clamp(route.Cost / 12f, 0f, 1f);
+                var baseCol = route.Energy ? new Color(0.35f, 0.9f, 1f) : new Color(1f, 0.68f, 0.25f);
+                var col = baseCol.Lerp(new Color(1f, 0.3f, 0.25f), heavy * 0.7f);
+                var pts = route.Cells.Select(c => Editor.CellToWorld(c)).ToArray();
+                DrawPolyline(pts, new Color(0, 0, 0, 0.45f), 3.2f + heavy * 2f, true);
+                DrawPolyline(pts, col, 1.6f + heavy * 1.5f, true);
+                // akan noktalar: tayfanın taşıdığı yük
+                float tt = Time.GetTicksMsec() / 1000f;
+                float len = 0; for (int k = 1; k < pts.Length; k++) len += pts[k].DistanceTo(pts[k - 1]);
+                for (float off = (tt * 30f + route.Gun * 7) % 22f; off < len; off += 22f)
+                {
+                    float acc = 0;
+                    for (int k = 1; k < pts.Length; k++)
+                    {
+                        float seg = pts[k].DistanceTo(pts[k - 1]);
+                        if (acc + seg >= off) { DrawCircle(pts[k - 1].Lerp(pts[k], (off - acc) / Mathf.Max(0.01f, seg)), 2.2f, col); break; }
+                        acc += seg;
+                    }
+                }
+            }
+            foreach (var (da, db) in room.Doors)
+            {
+                var a = Editor.CellToWorld(da); var b = Editor.CellToWorld(db);
+                DrawLine(a, b, new Color(0.1f, 0.08f, 0.05f, 0.9f), 4f);
+                DrawLine(a, b, new Color(1f, 0.85f, 0.45f), 2f);
+            }
+            // zırhla kesilen silahlar: kırmızı çarpı
+            for (int i = 0; i < cdes.Parts.Count; i++)
+            {
+                var pp = cdes.Parts[i];
+                if (!Uzay.Sim.World.Logistics.IsSupplied(pp.Def) || i >= lg.Distance.Length) continue;
+                if (!room.Routes.Any(r => r.Gun == i) || lg.Distance[i] >= (cdes.Hull.Width + cdes.Hull.Height) * Uzay.Sim.World.Logistics.BlockedPenalty - 0.01f)
+                {
+                    var c = Editor.CellToWorld(new NVec(pp.Rect.X + pp.Rect.W / 2, pp.Rect.Y + pp.Rect.H / 2));
+                    float k = U * 0.35f;
+                    DrawLine(c - new Vector2(k, k), c + new Vector2(k, k), new Color(1f, 0.25f, 0.2f), 2.5f);
+                    DrawLine(c - new Vector2(k, -k), c + new Vector2(k, -k), new Color(1f, 0.25f, 0.2f), 2.5f);
+                }
+            }
+            _ = cost;
+            QueueRedraw(); // akan noktalar için
         }
 
         // Sorunlu ve üzerine gelinen parçalar

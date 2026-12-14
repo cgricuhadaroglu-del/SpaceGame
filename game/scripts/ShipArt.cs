@@ -61,6 +61,22 @@ public static class ShipArt
         return e;
     }
 
-    private static Texture2D? Load(string path) =>
-        ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+    /// <summary>Mod sprite dosyaları (kimlik → mutlak yol), GameData.LoadMods doldurur.</summary>
+    public static Dictionary<string, string> ModSprites { get; set; } = new();
+
+    private static Texture2D? Load(string path)
+    {
+        if (ResourceLoader.Exists(path)) return GD.Load<Texture2D>(path);
+        // mod sprite: res://assets/sprites/{parts|hulls}/<id>@2x.png yoksa user://mods/*/sprites/<id>.png
+        if (ModSprites.Count > 0 && path.EndsWith("@2x.png") && !path.EndsWith("_n@2x.png") && !path.EndsWith("_emit@2x.png") && !path.EndsWith("_dmg@2x.png"))
+        {
+            string id = path.GetFile().TrimSuffix("@2x.png");
+            if (ModSprites.TryGetValue(id, out var file))
+            {
+                var img = Image.LoadFromFile(file);
+                if (img is not null && !img.IsEmpty()) return ImageTexture.CreateFromImage(img);
+            }
+        }
+        return null;
+    }
 }

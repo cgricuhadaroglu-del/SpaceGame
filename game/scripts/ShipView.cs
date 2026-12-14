@@ -204,6 +204,8 @@ public partial class ShipView : Node2D
         if (!_lod && _roof < 1f) DrawWalls(design);
         if (_roof > 0f) DrawRoof(design, _roof);
         if (!_lod && _roof < 0.75f) DrawCrew(design);
+        if (!_lod) DrawDoorParts(design);
+        if (!_lod) DrawStarved(design);
         if (ShowDebug) DrawDebug();
         DrawLivery(design);
     }
@@ -339,8 +341,55 @@ public partial class ShipView : Node2D
                 }
             }
         }
+        // tayfa yollarının parça sınırını geçtiği yerler (iç düzen, koridorsuz tasarımlarda da kapı)
+        foreach (var (a, b) in Uzay.Sim.World.Interior.For(dd).Doors)
+            list.Add((CellRect(dd, a.X, a.Y, 0, 0).Position, CellRect(dd, b.X, b.Y, 0, 0).Position));
         return list;
     });
+
+    /// <summary>Zırh kapısı parçası: zırh levhasının ortasında koyu geçit ve iki kehribar kanat (çatı kapalıyken de görünür).</summary>
+    private void DrawDoorParts(ShipDesign design)
+    {
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (!Uzay.Sim.World.Logistics.IsDoor(p.Def) || !Ship.IsPartAlive(i)) continue;
+            var r = PartRect(design, p).Grow(-U * 0.18f);
+            DrawRect(r, new Color(0.08f, 0.07f, 0.07f, 0.92f));
+            float open = Ship.Agents is { } ag && ag.Exists(a => a.Path is not null && (a.Pos - new System.Numerics.Vector2(p.CX, p.CY)).LengthSquared() < 0.8f) ? 0.35f : 0f;
+            var half = new Vector2(r.Size.X * (0.5f - open * 0.5f), r.Size.Y);
+            DrawRect(new Rect2(r.Position, half), new Color(0.55f, 0.47f, 0.33f));
+            DrawRect(new Rect2(r.End - half, half), new Color(0.55f, 0.47f, 0.33f));
+            DrawLine(r.Position + new Vector2(0, r.Size.Y * 0.5f), r.Position + new Vector2(half.X - 1f, r.Size.Y * 0.5f), new Color(0.98f, 0.76f, 0.3f), 1.6f);
+            DrawLine(r.End - new Vector2(half.X - 1f, r.Size.Y * 0.5f), r.End - new Vector2(0, r.Size.Y * 0.5f), new Color(0.98f, 0.76f, 0.3f), 1.6f);
+        }
+    }
+
+    /// <summary>
+    /// Beslenmeyen silah (savaşta görünür fark): tayfa mermi/enerjiyi yetiştiremezse silahın üstünde kırmızı yanıp sönen
+    /// boş şarjör işareti. Editördeki tayfa yolu kararının savaştaki karşılığı.
+    /// </summary>
+    private void DrawStarved(ShipDesign design)
+    {
+        if (Ship.CrewLog is not { } c || c.Buffer.Length != design.Parts.Count) return;
+        float blink = 0.55f + 0.45f * Mathf.Sin(Time.GetTicksMsec() * 0.012f);
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (!Uzay.Sim.World.Logistics.IsSupplied(p.Def) || c.Buffer[i] >= 1f || !Ship.IsPartAlive(i)) continue;
+            var pr = PartRect(design, p);
+            float k = Mathf.Max(5f, U * 0.42f);
+            var ctr = new Vector2(pr.End.X - k * 0.9f, pr.Position.Y + k * 0.9f);
+            DrawCircle(ctr, k * 1.15f, new Color(0.05f, 0.04f, 0.04f, 0.9f));
+            DrawArc(ctr, k * 1.15f, 0, Mathf.Tau, 20, new Color(1f, 0.82f, 0.2f, blink), 2.2f);
+            for (int b = 0; b < 3; b++) // üç boş mermi çubuğu: dolu olan sarı, boş olan soluk kırmızı
+            {
+                var x = ctr + new Vector2((b - 1) * k * 0.55f, 0);
+                bool full = c.Buffer[i] > (b + 1) * 0.33f;
+                DrawLine(x + new Vector2(0, -k * 0.55f), x + new Vector2(0, k * 0.55f), full ? new Color(1f, 0.85f, 0.3f) : new Color(1f, 0.3f, 0.25f, 0.5f + 0.5f * blink), 2.4f);
+            }
+        }
+    }
 
     /// <summary>
     /// Cosmoteer iç görünümü: her iç parça duvarla çevrili bir odadır, koridora açılan yerde kapı eşiği vardır.

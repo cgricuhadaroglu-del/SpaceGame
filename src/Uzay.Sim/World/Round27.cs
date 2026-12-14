@@ -36,14 +36,34 @@ public sealed class CrewState
 public static class Logistics
 {
     public const float Speed = 6f, Load = 3f, CorridorCost = 0.4f, FreeCost = 1f, PartCost = 1.6f, BufferShots = 4f;
+    /// <summary>Kapı hücresi (zırhtan geçiş) ve zırh: zırh tayfayı keser (Cosmoteer), yürüyüş yalnız kapıdan.</summary>
+    public const float DoorCost = 1f, Blocked = -2f, ArmorDetour = 10f, OutsideDetour = 6f, BlockedPenalty = 1.5f;
     public const int QuartersCrew = 6, BridgeCrew = 2, CellsPerCrew = 6;
+    /// <summary>Standart yaşam odası alanı (2×2); büyük oda alanı oranında çok tayfa barındırır.</summary>
+    public const float QuartersArea = 4f;
 
-    public sealed record Info(float[] Distance, float Runners, float Demand, float Factor, int Quarters, int Corridors);
+    public sealed record Info(float[] Distance, float Runners, float Demand, float Factor, int Quarters, int Corridors, int Blocked = 0);
 
     private static readonly ConditionalWeakTable<ShipDesign, Info> Cache = new();
 
     public static bool IsCorridor(PartDef d) => d.HasTag("corridor");
     public static bool IsQuarters(PartDef d) => d.HasTag("quarters");
+    public static bool IsDoor(PartDef d) => d.HasTag("door");
+    /// <summary>Tayfanın içinden yürüyemediği parça: kapısız zırh.</summary>
+    public static bool BlocksCrew(PartDef d) => d.Category == PartCategory.Armor && !IsDoor(d);
+
+    /// <summary>Yaşam odası başına tayfa: oda alanıyla büyür (2×2 = 6, 3×3 = 13).</summary>
+    public static float QuartersCrewOf(PartDef d) => IsQuarters(d) ? MathF.Floor(QuartersCrew * d.Width * d.Height / QuartersArea) : 0f;
+
+    /// <summary>Yürüme hızı çarpanı (hücre maliyetinin tersi): koridorda 2,5 kat, parça içinde 0,6 kat.</summary>
+    public static float WalkFactor(ShipDesign d, Vector2 cell)
+    {
+        var cost = Costs(d);
+        int x = (int)cell.X, y = (int)cell.Y;
+        if (x < 0 || y < 0 || x >= cost.GetLength(0) || y >= cost.GetLength(1)) return 1f;
+        float c = cost[x, y];
+        return c <= 0 ? 0.5f : 1f / c;
+    }
     public static bool IsAmmoSource(PartDef d) => d.Category is PartCategory.Reactor or PartCategory.Cargo || d.HasTag("supply") || d.HasTag("ammo");
 
     public static Info For(ShipDesign d) => Cache.GetValue(d, Compute);
@@ -54,7 +74,7 @@ public static class Logistics
     /// <summary>Koşucu sayısı: gövde hücresi / 6 + köprü 2 + yaşam odası başına 6.</summary>
     public static float Runners(ShipDesign d) =>
         MathF.Max(1, d.Hull.Cells / (float)CellsPerCrew) + BridgeCrew * d.Parts.Count(p => p.Def.Category == PartCategory.Bridge)
-        + QuartersCrew * d.Parts.Count(p => IsQuarters(p.Def));
+        + d.Parts.Sum(p => QuartersCrewOf(p.Def));
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ShipDesign, float[,]> CostCache = new();
 
@@ -70,7 +90,7 @@ public static class Logistics
             for (int x = 0; x < w; x++) cost[x, y] = hull.IsMountCell(x, y) || (y < hull.Layout.Length && x < hull.Layout[y].Length && hull.Layout[y][x] != '.') ? FreeCost : -1;
         foreach (var p in d.Parts)
             foreach (var (x, y) in Cells(p, w, h))
-                if (cost[x, y] > 0) cost[x, y] = IsCorridor(p.Def) ? CorridorCost : PartCost;
+                if (cost[x, y] > 0) cost[x, y] = IsCorridor(p.Def) ? CorridorCost : IsDoor(p.Def) ? DoorCost : BlocksCrew(p.Def) ? Blocked : PartCost;
         return cost;
     }
 
@@ -97,7 +117,7 @@ public static class Logistics
             {
                 int nx = c.Item1 + dx, ny = c.Item2 + dy;
                 if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-                float step = cost[nx, ny] < 0 ? 6f : cost[nx, ny]; // gövde dışı: son çare
+                float step = cost[nx, ny] == Blocked ? ArmorDetour : cost[nx, ny] < 0 ? OutsideDetour : cost[nx, ny]; // zırh / gövde dışı: son çare
                 float nd = dc + step;
                 if (nd < dist[nx, ny]) { dist[nx, ny] = nd; prev[nx, ny] = c.Item1 + c.Item2 * w; pq.Enqueue((nx, ny), nd); }
             }
@@ -125,21 +145,48 @@ public static class Logistics
         int n = d.Parts.Count;
         var dist = new float[n];
         float demand = 0;
+        int blocked = 0;
+        bool anyEnergy = d.Parts.Any(p => p.Def.Category == PartCategory.Reactor), anyAmmo = d.Parts.Any(p => IsAmmoSource(p.Def));
         for (int i = 0; i < n; i++)
         {
             var p = d.Parts[i];
             if (!p.Def.IsGun || p.Def.FireRate <= 0 || p.Def.HasTag("pd")) continue;
-            var field = p.Def.DamageType == DamageType.Energy ? energy : ammo;
+            bool en = p.Def.DamageType == DamageType.Energy;
+            var field = en ? energy : ammo;
             float best = float.PositiveInfinity;
-            foreach (var (x, y) in Cells(p, w, h)) best = MathF.Min(best, field[x, y]);
-            if (float.IsInfinity(best)) best = (w + h) * 0.5f; // kaynak yok: gövde boyunca taşınır
+            foreach (var (x, y) in Cells(p, w, h))
+            {
+                best = MathF.Min(best, field[x, y]);
+                // silah zırh gibi yürünmez hücrede olabilir: komşu hücreden beslenir
+                foreach (var (nx, ny) in Around(x, y, w, h)) best = MathF.Min(best, field[nx, ny] + 0.5f);
+            }
+            if (float.IsInfinity(best))
+            {
+                bool hasSource = en ? anyEnergy : anyAmmo;
+                if (hasSource) blocked++; // kaynak var ama zırh duvarı yolu kesiyor: tayfa dışarıdan dolaşır
+                best = (w + h) * (hasSource ? BlockedPenalty : 0.5f); // kaynak yok: gövde boyunca taşınır
+            }
             dist[i] = best;
             demand += p.Def.FireRate * (2 * best + 1) / Load;
         }
         float runners = Runners(d);
         float factor = demand <= 0 ? 1f : MathF.Min(1f, runners * Speed / demand);
-        return new Info(dist, runners, demand, factor, d.Parts.Count(p => IsQuarters(p.Def)), d.Parts.Count(p => IsCorridor(p.Def)));
+        return new Info(dist, runners, demand, factor, d.Parts.Count(p => IsQuarters(p.Def)), d.Parts.Count(p => IsCorridor(p.Def)), blocked);
     }
+
+    private static IEnumerable<(int x, int y)> Around(int x, int y, int w, int h)
+    {
+        if (x > 0) yield return (x - 1, y);
+        if (y > 0) yield return (x, y - 1);
+        if (x < w - 1) yield return (x + 1, y);
+        if (y < h - 1) yield return (x, y + 1);
+    }
+
+    /// <summary>Hücreler (Interior için).</summary>
+    internal static IEnumerable<(int x, int y)> CellsOf(PlacedPart p, int w, int h) => Cells(p, w, h);
+
+    /// <summary>Çok kaynaklı yürüme mesafesi alanı (Interior için).</summary>
+    internal static float[,] Field(ShipDesign d, Func<PlacedPart, bool> source) => Bfs(d, Costs(d), source);
 
     private static IEnumerable<(int x, int y)> Cells(PlacedPart p, int w, int h)
     {
@@ -308,6 +355,7 @@ public static class DamageControl
         bool physical = Logistics.Physical(sim, s);
         if (physical) { if (Roster.Active(sim, s)) Roster.Step(sim, s, c, dt); else Logistics.Supply(s, c, dt); }
         float crew = MathF.Max(0.3f, Logistics.Capacity(s) / Logistics.Speed / 6f);
+        var room = Interior.For(s.Design); // yaşam odasına yakın parçaya ekip çabuk yetişir (iç düzen)
         // yangınlar
         int burning = 0;
         for (int i = 0; i < c.Fire.Length; i++)
@@ -324,7 +372,7 @@ public static class DamageControl
                 sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, s.Position, s.Id, i));
                 continue;
             }
-            c.Fire[i] -= dt * MathF.Min(1.5f, crew);
+            c.Fire[i] -= dt * MathF.Min(1.5f, crew) * room.Response[i];
             if (c.Fire[i] <= 0) { c.Fire[i] = 0; s.FiresOut++; if (Ours(sim, s)) Career.Add(sim, "fires_out"); }
         }
         if (burning > 0)
@@ -348,7 +396,7 @@ public static class DamageControl
         if (c.Breaches > 0)
         {
             s.HullHp = MathF.Max(1, s.HullHp - s.HullMax * LeakRate * c.Breaches * dt);
-            c.BreachWork -= dt * MathF.Min(1.5f, crew);
+            c.BreachWork -= dt * MathF.Min(1.5f, crew) * room.AvgResponse;
             if (c.BreachWork <= 0) { c.Breaches--; if (c.Holes.Count > 0) c.Holes.RemoveAt(0); c.BreachWork = c.Breaches > 0 ? BreachWork : 0; s.BreachesFixed++; if (Ours(sim, s)) Career.Add(sim, "breaches_fixed"); }
         }
         // sessizlikte onarım
@@ -359,7 +407,7 @@ public static class DamageControl
             {
                 float max = s.Design.Parts[i].Def.Hp;
                 if (s.PartHp[i] <= 0 || s.PartHp[i] >= max) continue;
-                s.PartHp[i] = MathF.Min(max, s.PartHp[i] + max * RepairRate * MathF.Min(1f, crew) * dt);
+                s.PartHp[i] = MathF.Min(max, s.PartHp[i] + max * RepairRate * MathF.Min(1f, crew) * room.Response[i] * dt);
                 changed = true;
             }
             _ = changed;

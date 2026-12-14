@@ -3,6 +3,27 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.45", "date": "2026-12-14",
+      "tr": [
+        "Gemi içi düzen Cosmoteer mantığıyla: zırh tayfanın yolunu keser, yeni Zırh Kapısı parçası geçit açar; koridorda tayfa 2,5 kat hızlı yürür, parça içinde yavaşlar.",
+        "Yaşam odasına yakın parçaya ekip çabuk yetişir: yangın söndürme, yırtık yamama ve onarım hızı yürüme mesafesine bağlı. Yeni Büyük Mürettebat Odası (3×3, 13 tayfa).",
+        "Atölyede Tayfa yolları katmanı: taşıma yolları, kapılar, yaşam odasına yakınlık ısısı ve zırhla kesilen silaha kırmızı çarpı. Kapı aç düğmesi en kısa geçidi kendisi açar.",
+        "Savaş duruşu artık atölyede seçilir ve tasarımla kaydolur (mesafe, yön, yörünge, Öner). Arena menüsünde bütçeli düello: aynı parayla kaç gemi çıkarırsın?",
+        "Savaşta tayfa bir silaha mermi ya da enerji yetiştiremezse silahın köşesinde yanıp sönen boş şarjör rozeti çıkar.",
+        "Mod yükleyici açıldı: kullanıcı klasöründe mods/<ad>/parts, hulls, ships ve sprites; yalnız yeni kimlik ekler, kod çalıştırmaz.",
+        "Kapılar koridorsuz tasarımlarda da çizilir; küçük Sayıcı gövdelerinde dama sıklaştı."
+      ],
+      "en": [
+        "Ship interiors now follow Cosmoteer logic: armour blocks the crew, the new Armour Door lets them through; crew walk 2.5x faster in corridors and slower through parts.",
+        "Parts near the crew quarters get help faster: fire fighting, breach patching and repairs depend on walking distance. New Large Crew Quarters (3x3, 13 crew).",
+        "Workshop Crew routes layer: carry routes, doors, quarters proximity heat and a red cross on walled-off guns. Open doors cuts the shortest passage for you.",
+        "Combat stance is now set in the workshop and saved with the design (distance, facing, orbit, Suggest). Budget duel in the Arena menu: how many ships does the same money buy?",
+        "In battle, a gun the crew cannot keep fed shows a blinking empty-magazine badge.",
+        "Mod loader enabled: mods/<name>/parts, hulls, ships and sprites in the user folder; adds new ids only, runs no code.",
+        "Doors are drawn on designs without corridors too; small Counter hulls have a denser checker."
+      ]
+    },
+    {
       "version": "0.44", "date": "2026-12-13",
       "tr": [
         "Her sistemde düşman: korsan kampları, av filoları, adlı kamp liderleri; kamp seni selamlar (haraç, meydan okuma, çekilme).",

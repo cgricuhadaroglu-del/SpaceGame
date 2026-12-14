@@ -19,7 +19,7 @@ public sealed record VariantDef
 public static class Variants
 {
     public const char Sep = '@';
-    public static readonly string[] Excluded = { "corridor", "quarters", "radiator" };
+    public static readonly string[] Excluded = { "corridor", "quarters", "quarters_large", "door", "radiator" };
 
     public static bool IsVariant(string id) => id.IndexOf(Sep) >= 0;
     public static string BaseOf(string id) => id.IndexOf(Sep) is var i and >= 0 ? id[..i] : id;
@@ -28,7 +28,7 @@ public static class Variants
 
     /// <summary>Kataloğa yüklü varyant tanımları (kilit ve ad için).</summary>
     public static IReadOnlyDictionary<string, VariantDef> Defs => _defs;
-    private static readonly Dictionary<string, VariantDef> _defs = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, VariantDef> _defs = new();
 
     public static bool Eligible(PartDef p, VariantDef v) =>
         !p.Unique && !IsVariant(p.Id) && p.Tier <= v.MaxTier && v.Categories.Contains(p.Category) && !Excluded.Any(p.HasTag);

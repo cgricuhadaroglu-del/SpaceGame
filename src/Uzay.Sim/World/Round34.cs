@@ -96,6 +96,13 @@ public static class BudgetArena
     public static readonly float[] Budgets = { 4000f, 12000f, 30000f, 80000f };
     public const int MaxShips = 8;
 
+    /// <summary>Tasarımın fiyatına göre bütçe basamakları (1, 2, 3, 5 gemilik; bine yuvarlanır). Sabit liste geç oyun fiyatlarına yetmiyordu.</summary>
+    public static float[] Tiers(ShipDesign d)
+    {
+        float p = MathF.Max(1000f, Fleet.Price(d));
+        return new[] { 1f, 2f, 3f, 5f }.Select(k => MathF.Ceiling(p * k / 1000f) * 1000f).ToArray();
+    }
+
     public static int Count(ShipDesign d, float budget) => Math.Clamp((int)(budget / MathF.Max(1f, Fleet.Price(d))), 0, MaxShips);
     public static bool Fits(ShipDesign d, float budget) => Count(d, budget) >= 1;
 

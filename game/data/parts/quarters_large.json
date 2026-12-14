@@ -1,0 +1,14 @@
+{
+  "id": "quarters_large",
+  "category": "utility",
+  "tier": 2,
+  "width": 3,
+  "height": 3,
+  "mass": 4,
+  "hp": 80,
+  "powerDraw": 1,
+  "tags": [
+    "quarters"
+  ],
+  "price": 1700
+}

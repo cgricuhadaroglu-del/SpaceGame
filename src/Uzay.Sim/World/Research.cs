@@ -36,7 +36,7 @@ public static class Research
         new("t_autoguns", 2, 28, new[] { "cannon_t2", "turret" }),
         new("t_optics", 2, 28, new[] { "laser_t2", "ecm_suite" }),
         new("t_gimbal", 2, 28, Array.Empty<string>()),
-        new("t_supply", 2, 30, new[] { "supply_bay", "fabricator" }),
+        new("t_supply", 2, 30, new[] { "supply_bay", "fabricator", "quarters_large" }),
         new("t_tractor", 2, 26, new[] { "tractor_beam" }),
         new("t_colonization", 2, 30, Array.Empty<string>()),
         // tur 32: füze sistemi ve kondansatör

@@ -181,7 +181,8 @@ def dress(d, st, seed):
         # dama: iç plaka siyah-beyaz kareler, omurgada kırmızı tarama çizgisi
         # sanat turu 7: kenarda yarım kalan kareler taşmış görünüyordu. Yalnız tamamen içeride kalan kareler boyanır,
         # her kare 1.5 px içe çekilir (karo derzi) ve omurgaya hizalı ızgaraya oturur.
-        q = C
+        # 14.12: küçük gövdede (kaşif, iğne) C'lik kareler iç çokgene sığmıyor, dama seyrek kalıyordu: yarım kare
+        q = C if min(W, H) >= 4 * C else C / 2
         ip = getattr(d, 'inner_pts', None)
         def inside(x, y):
             if ip is None: return True

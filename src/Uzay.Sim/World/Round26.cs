@@ -171,7 +171,12 @@ public static class DesignAnalysis
             var lg = Logistics.For(d);
             if (lg.Factor < 0.7f) f.Add(new("ANALYSIS_CREW_SLOW", 1, lg.Factor * 100));
             else if (lg.Factor < 0.95f) f.Add(new("ANALYSIS_CREW_TIGHT", 0, lg.Factor * 100));
+            if (lg.Blocked > 0) f.Add(new("ANALYSIS_CREW_BLOCKED", 2, lg.Blocked));
         }
+        // iç düzen (Cosmoteer): yaşam odası uzaklığı müdahale hızını belirler
+        var room = Interior.For(d);
+        if (d.Hull.Cells >= 40 && room.Homes > 0 && !d.Parts.Any(p => Logistics.IsQuarters(p.Def))) f.Add(new("ANALYSIS_NO_QUARTERS", 0));
+        if (room.AvgResponse < 0.8f) f.Add(new("ANALYSIS_QUARTERS_FAR", 1, room.AvgResponse * 100));
         if (f.Count == 0 || f.All(x => x.Severity == 0)) f.Insert(0, new("ANALYSIS_GOOD", 0));
         return f;
     }
@@ -282,12 +287,12 @@ public static class Arena
         for (int i = 0; i < countA; i++)
         {
             var s = sim.Spawn(a, origin + new Vector2(-Gap / 2 - (i / 4) * (a.Radius * 2.5f + 6), ((i % 4) - 1.5f) * (a.Radius * 2.5f + 6)), 0, 0, AiKind.Pirate);
-            s.AiRole = PirateRole.Flanker; sa.Add(s);
+            s.AiRole = PirateRole.Flanker; s.SurrenderRolled = true; sa.Add(s); // arenada teslim olma zarı yok (14.12: düellolar 5 sn'de bitiyordu)
         }
         for (int i = 0; i < countB; i++)
         {
             var s = sim.Spawn(b, origin + new Vector2(Gap / 2 + (i / 4) * (b.Radius * 2.5f + 6), ((i % 4) - 1.5f) * (b.Radius * 2.5f + 6)), MathF.PI, 1, AiKind.Pirate);
-            s.AiRole = PirateRole.Flanker; sb.Add(s);
+            s.AiRole = PirateRole.Flanker; s.SurrenderRolled = true; sb.Add(s);
         }
         float hpA0 = sa.Sum(Hp), hpB0 = sb.Sum(Hp), t = 0, ohA = 0, ohB = 0;
         const float dt = 1f / 60f;
