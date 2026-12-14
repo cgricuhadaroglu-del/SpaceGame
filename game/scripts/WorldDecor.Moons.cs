@@ -165,7 +165,8 @@ public partial class WorldDecor
             DrawTextureRect(_nightEmit, new Rect2(-r, -r, r * 2f, r * 2f), false, new Color(1f, 1f, 1f, 0.75f + 0.15f * Mathf.Sin((float)Time.GetTicksMsec() / 900f)));
         }
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-        // gün doğumu çizgisinde ince atmosfer saçılması
+        // gün doğumu çizgisinde ince atmosfer saçılması (gölgelendirici açıkken kenar saçılımı orada; bu yay kenardan taşıyordu)
+        if (ShaderFx) return;
         DrawArc(pos, r * 1.01f, toStar.Angle() + 1.25f, toStar.Angle() + 1.9f, 12, new Color(pc.Lightened(0.5f), 0.12f), r * 0.03f, true);
         DrawArc(pos, r * 1.01f, toStar.Angle() - 1.9f, toStar.Angle() - 1.25f, 12, new Color(pc.Lightened(0.5f), 0.12f), r * 0.03f, true);
     }

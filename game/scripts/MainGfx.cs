@@ -332,4 +332,38 @@ public partial class Main
         if (_zsT < 3.2) _camera.Nudge(1f, vp * new Vector2(0.5f, 0.5f));
         else if (_zsT > 4.2 && _zsT < 7.6) _camera.Nudge(-1f, vp * new Vector2(0.62f, 0.42f));
     }
+
+    private Vector2 _planetShift;
+    private static readonly float _planetZoomArg = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--planet-zoom=")) is { } pz
+        ? float.Parse(pz["--planet-zoom=".Length..], System.Globalization.CultureInfo.InvariantCulture) : 0f;
+    private double _pzT;
+    /// <summary>
+    /// 14.12 gezegen yakın planı (yalnız görsel): gemi bir gezegenin yanındayken yakınlaşma sınırı büyür (gezegen ekranda en çok
+    /// ~380 px yarıçap) ve yakınlaştıkça kamera gemi ile gezegen arasına kayar. Gezegenden uzaklaşınca sınır eski değerine iner.
+    /// </summary>
+    private Vector2 PlanetCloseup(double delta)
+    {
+        float limit = CameraRig.MaxZoom; var want = Vector2.Zero;
+        if (Player is { } p && _playerView is not null && !_jump.Running)
+        {
+            var sys = _sim.CurrentSystem;
+            foreach (var pl in sys.Planets)
+            {
+                var pp = Uzay.Sim.World.Surveys.PlanetPos(sys, pl);
+                float d = System.Numerics.Vector2.Distance(pp, p.Position);
+                if (d > pl.Size * 1.5f + 3f) continue;
+                limit = Mathf.Clamp(345f / (pl.Size * Units.PixelsPerUnit) * _camera.SizeScale, CameraRig.MaxZoom, 4.2f);
+                // gezegenin tamamı ekrana sığsın: gezegen merkezi ekran merkezinden en çok ~150 px uzakta kalır
+                var toPlanet = Units.ToPixels(pp) - _playerView.Position;
+                float dScreen = Mathf.Max(1f, toPlanet.Length() * _camera.Zoom.X);
+                float k = Mathf.SmoothStep(CameraRig.MaxZoom, CameraRig.MaxZoom * 1.5f, _camera.Zoom.X * _camera.SizeScale) * Mathf.Clamp(Mathf.Min(1f - 115f / dScreen, 0.34f * GetViewportRect().Size.Y / dScreen), 0f, 0.8f);   // gemi de ekranda kalır
+                want = toPlanet * k;
+                break;
+            }
+        }
+        _camera.CloseLimit = limit;
+        if (_planetZoomArg > 0f) { _pzT += delta; if (_pzT > 0.4) _camera.Goal(_planetZoomArg); }
+        _planetShift = _planetShift.Lerp(want, 1f - Mathf.Exp(-3.5f * (float)delta));
+        return _planetShift;
+    }
 }

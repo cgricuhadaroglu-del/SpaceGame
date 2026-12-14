@@ -1242,7 +1242,7 @@ public partial class Main : Node2D
                 float zk = (Input.IsKeyPressed(Key.Pagedown) ? 1f : 0f) - (Input.IsKeyPressed(Key.Pageup) ? 1f : 0f);
                 if (zk != 0f) _camera.Nudge(zk * 7f * (float)delta);
             }
-            Round7Camera(); _camera.Follow(CamTarget(delta), delta);
+            Round7Camera(); _camera.Follow(CamTarget(delta) + PlanetCloseup(delta), delta);
         }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;

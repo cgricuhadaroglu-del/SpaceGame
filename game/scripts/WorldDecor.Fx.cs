@@ -77,8 +77,8 @@ public partial class WorldDecor
         m.SetShaderParameter("light_dir", toStar);
         m.SetShaderParameter("tint", tint);
         m.SetShaderParameter("quad_k", k);
-        m.SetShaderParameter("thickness", type == "gas" ? 0.16f : 0.1f);
-        m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.6f, "lava" => 0.5f, "ocean" => 0.5f, "ice" => 0.5f, _ => 1.1f });
+        m.SetShaderParameter("thickness", type == "gas" ? 0.16f : type is "ocean" or "terran" ? 0.075f : 0.1f);
+        m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.35f, "lava" => 0.5f, "ocean" => 0.4f, "ice" => 0.5f, _ => 1.1f });
     }
 
     private void GateVortex(Vector2 c, float r, Color col, float power, float spin)
@@ -138,6 +138,8 @@ public partial class WorldDecor
             Glow.Disc(this, c, r * (0.8f + u), Gfx.Hot(new Color(hot, 0.5f * pu), 2f), Glow.Hot);
         }
     }
+    private static readonly float _wxFast = System.Linq.Enumerable.FirstOrDefault(OS.GetCmdlineUserArgs(), a => a.StartsWith("--planet-fast=")) is { } pf
+        ? float.Parse(pf["--planet-fast=".Length..], System.Globalization.CultureInfo.InvariantCulture) : 1f;
     private float _wxAxis; private int _wxSeed; private float _wxRingTilt, _wxRingRot;
 
     /// <summary>14.12 eleştiri 3: gezegen hava katmanı (planet_weather.gdshader). Yakın zumda daha çok ayrıntı (oktav), uzakta sade.</summary>
@@ -166,10 +168,11 @@ public partial class WorldDecor
         m.SetShaderParameter("aurora", kind is 1 or 3 ? 1f : 0f);
         m.SetShaderParameter("hdr", Gfx.Bloom ? 1.6f : 1f);
         m.SetShaderParameter("base_col", pc);
+        m.SetShaderParameter("time_mul", _wxFast);
         m.SetShaderParameter("cities", kind == 3 && _wxSeed % 5 < 3 ? 1f : 0f);
         m.SetShaderParameter("flora", kind == 3 && _wxSeed % 7 == 0 ? 1f : 0f);
         m.SetShaderParameter("ring_tilt", _wxRingTilt);
         m.SetShaderParameter("ring_rot", _wxRingRot);
-        m.SetShaderParameter("detail", Gfx.Q >= 2 && screenR > 70f ? 1f : 0f);
+        m.SetShaderParameter("detail", Gfx.Q >= 2 && screenR > 70f ? (screenR > 230f ? 2f : 1f) : 0f);
     }
 }

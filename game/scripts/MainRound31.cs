@@ -210,7 +210,7 @@ public partial class Main
             var psys = cand.s ?? _sim.CurrentSystem;
             var pl = cand.x ?? psys.Planets.First();
             var pp = psys.StarPosition + new NVec(Mathf.Cos(pl.Angle), Mathf.Sin(pl.Angle)) * pl.Orbit;
-            _sim.DebugEnterSystem(psys.Id, pp + (args.Contains("--planet-close") ? new NVec(pl.Size * 0.2f, pl.Size * 1.15f) : new NVec(pl.Size + 22, 6))); _holdStill = true; ResetViews();
+            _sim.DebugEnterSystem(psys.Id, pp + (args.Contains("--planet-side") ? new NVec(pl.Size * 1.42f + 1.5f, pl.Size * 0.25f) : args.Contains("--planet-close") ? new NVec(pl.Size * 0.2f, pl.Size * 1.15f) : new NVec(pl.Size + 22, 6))); _holdStill = true; ResetViews();
         }
         if (args.Contains("--gate-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } gd)
         { p.Teleport(gd.Position + new NVec(34, 8), 0); p.Velocity = NVec.Zero; _holdStill = true; }

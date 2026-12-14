@@ -688,9 +688,13 @@ public partial class WorldDecor : Node2D
             var real = PlanetArt.Get(p.Type, g.Seed * 131 + sys.Id * 31 + pIndex, r > 120f ? 512 : 256, ref _moonBudget);
             if (real is not null)
             {
-                DrawSetTransform(pos, p.Type == "gas" ? ringRot : toStar.Angle(), Vector2.One);
-                DrawTextureRect(real.Albedo, new Rect2(-r, -r, r * 2f, r * 2f), false);
-                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                // gölgelendirici yüzeyi çizerken alttaki doku çizilmez (kenarda ince parlak yay olarak sızıyordu)
+                if (!(ShaderFx && Settings.VfxScale > 0.3f))
+                {
+                    DrawSetTransform(pos, p.Type == "gas" ? ringRot : toStar.Angle(), Vector2.One);
+                    DrawTextureRect(real.Albedo, new Rect2(-r, -r, r * 2f, r * 2f), false);
+                    DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                }
                 _realSurface = true;
                 PlanetWeather(pos, r, toStar, pc, p.Type, pIndex, t);
                 _realSurface = false;

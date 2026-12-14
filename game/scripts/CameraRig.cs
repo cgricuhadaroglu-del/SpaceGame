@@ -24,6 +24,8 @@ public partial class CameraRig : Camera2D
     /// <summary>Gemi boyutu ölçeği (görev 119): büyük gemide &gt; 1 (uzaklaşır), minik gemide &lt; 1.</summary>
     public float SizeScale { get; set; } = 1f;
     public const float MaxZoom = 1.9f, MinZoom = 0.24f, WheelStep = 1.16f;
+    /// <summary>14.12 gezegen yakın planı: gezegenin yanındayken yakınlaşma sınırı büyür (Main her kare atar); uzaklaşınca hedef yumuşakça geri iner.</summary>
+    public float CloseLimit { get; set; } = MaxZoom;
     private float _goal = 1f;                       // hedef yakınlık (SizeScale öncesi)
     private float _lz, _lv; private bool _init;     // log zum ve hızı
     private Vector2 _anchor; private float _anchorHold; private Vector2 _anchorMouse;
@@ -58,7 +60,7 @@ public partial class CameraRig : Camera2D
     /// <summary>Tekerlek/tuş: steps kadar çentik (eksi = yaklaş). mouse verilirse imlecin altındaki nokta yerinde kalır.</summary>
     public void Nudge(float steps, Vector2? mouse = null)
     {
-        _goal = Mathf.Clamp(_goal * Mathf.Pow(WheelStep, -steps), MinZoom, MaxZoom);
+        _goal = Mathf.Clamp(_goal * Mathf.Pow(WheelStep, -steps), MinZoom, Mathf.Max(MaxZoom, CloseLimit));
         Retier();
         if (mouse is { } m) { _anchorMouse = m - GetViewportRect().Size / 2f; _anchorHold = 0.6f; }
     }
@@ -92,6 +94,9 @@ public partial class CameraRig : Camera2D
     }
 
     /// <summary>Kademe atla (demolar, kısayol): hedef o kademenin yakınlığına oturur, geçiş yine yumuşak.</summary>
+    /// <summary>Demo: hedef yakınlığı doğrudan ata (sınırlar içinde).</summary>
+    public void Goal(float z) { _goal = Mathf.Clamp(z, MinZoom, Mathf.Max(MaxZoom, CloseLimit)); Retier(); }
+
     public void StepZoom(int dir) { ZoomIndex = Mathf.Clamp(ZoomIndex + dir, 0, ZoomLevels.Length - 1); _goal = ZoomLevels[ZoomIndex]; }
 
     /// <summary>Fotoğraf modu: verilen noktada dur, yalnız yakınlık yumuşak değişir (ileri bakış ve sarsıntı yok).</summary>
@@ -108,6 +113,8 @@ public partial class CameraRig : Camera2D
     {
         float t = 1f - Mathf.Exp(-FollowSharpness * (float)delta);
         float zOld = Zoom.X;
+        float lim = Mathf.Max(MaxZoom, CloseLimit);
+        if (_goal > lim) _goal = Mathf.Max(lim, _goal * Mathf.Exp(-1.6f * (float)delta));
         float z = StepZoomSpring((float)delta);
         Zoom = new Vector2(z, z);
         // imleç altına zum: zum değişirken imlecin altındaki dünya noktası yerinde kalır; tekerlek durunca kamera gemiye yavaşça döner
