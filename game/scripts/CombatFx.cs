@@ -144,7 +144,7 @@ public partial class CombatFx : Node2D
                 // torpido (görev 191): büyük, iki aşamalı patlama + kalın duman
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.9f, Size = 62, Color = new Color(1f, 0.45f, 0.25f), Debris = Scatter(18, 130), Weapon = "boom" });
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Age = -0.12f, Life = 0.6f, Size = 30, Color = new Color(1f, 0.85f, 0.6f), Weapon = "boom" });
-                AddSmoke(pos, 6, 34f, 1.6f);
+                if (!Lean) AddSmoke(pos, 6, 34f, 1.6f);
                 break;
             case CombatEventKind.Hit when e.WeaponId == "ion_cannon":
                 // iyon isabeti: mavi elektrik patlaması (zikzak arklar çizimde)
@@ -160,7 +160,7 @@ public partial class CombatFx : Node2D
                 if (e.ShipId > 0) AddScar(e.ShipId, pos, 12f, 4.5f, false, new Color(1f, 0.5f, 0.2f));
                 // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.55f, Size = 34, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(10, 90), Weapon = "boom" });
-                AddSmoke(pos, 4, 26f, 1.1f);
+                if (!Lean) AddSmoke(pos, 4, 26f, 1.1f);
                 break;
             case CombatEventKind.Hit:
                 if (e.ShipId > 0) AddScar(e.ShipId, pos, e.Type == Uzay.Sim.Data.DamageType.Energy ? 5f : 6.5f, 3.2f, false,
@@ -181,7 +181,7 @@ public partial class CombatFx : Node2D
             }
             case CombatEventKind.PartDestroyed:
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.7f, Size = 28, Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(12, 90), Weapon = "boom" });
-                AddSmoke(pos, 3, 20f, 1.4f);
+                if (!Lean) AddSmoke(pos, 3, 20f, 1.4f);
                 break;
             case CombatEventKind.ShipDestroyed:
             {
@@ -198,7 +198,7 @@ public partial class CombatFx : Node2D
                     if (k % 2 == 0) AddSmoke(pos + off, 2, 26f, 1.6f);
                 }
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Age = -delay, Life = 1.5f + cls * 0.15f, Size = size, Color = new Color(1f, 0.55f, 0.2f), Debris = Scatter(28 + chain * 4, 150 + rad * 0.6f), Weapon = "boom" });
-                AddSmoke(pos, 8 + chain, Mathf.Max(50f, rad * 0.6f), 2.4f + cls * 0.3f);
+                if (!Lean) AddSmoke(pos, 8 + chain, Mathf.Max(50f, rad * 0.6f), 2.4f + cls * 0.3f);
                 break;
             }
             case CombatEventKind.Fired:
@@ -506,8 +506,8 @@ public partial class CombatFx : Node2D
                     bool lean = Lean;
                     if (lean)
                     {
-                        if (f.Weapon == "boom") Glow.Disc(this, f.Pos, r * 1.5f, new Color(c, 0.2f * a * a));
-                        else if (t < 0.45f) Glow.Disc(this, f.Pos, f.Size * 0.75f, new Color(c.Lightened(0.55f), 0.95f * (1f - t / 0.45f)), Glow.Hot);
+                        if (f.Weapon == "boom") Glow.Disc(this, f.Pos, Mathf.Min(r * 1.5f, 120f), new Color(c, 0.14f * a * a));
+                        else if (t < 0.3f) Glow.Disc(this, f.Pos, Mathf.Min(f.Size * 0.75f, 10f), new Color(c.Lightened(0.55f), 0.9f * (1f - t / 0.3f)), Glow.Hot);   // küçük sıcak çekirdek (büyük silahta da top olmaz)
                     }
                     if (!lean) Glow.Disc(this, f.Pos, r * 2.4f, new Color(c, 0.35f * a));
                     if (!lean) Glow.Disc(this, f.Pos, r * 1.25f, new Color(c, 0.8f * a), Glow.Hot);
@@ -651,21 +651,30 @@ public partial class CombatFx : Node2D
             var to = rockPx - dir * rock.Radius * U * kr * 0.7f;
             float flick = 0.75f + 0.25f * Mathf.Sin(time * 40f);
 
-            Glow.Streak(this, to, dir, from.DistanceTo(to), 16f, new Color(0.3f, 1f, 0.75f, 0.28f * flick));
-            DrawLine(from, to, new Color(0.75f, 1f, 0.9f, 0.9f), 2f);
-            Glow.Disc(this, to, 10f * flick, new Color(1f, 0.55f, 0.2f, 0.45f), Glow.Hot);       // eriyen kaya
-            Glow.Disc(this, to, 4f * flick, new Color(1f, 0.95f, 0.8f, 0.8f), Glow.Hot);
-            var rockCol = new Color(0.42f, 0.38f, 0.34f);
-            for (int k = 0; k < 9; k++)
+            // 14.12 kalite turu 2: ışın = ince parlak çekirdek + dar hale + namludan taşa akan enerji boğumları; temas noktası küçük ve sıcak.
+            // Kırıntı/kıvılcım GPU parçacıklarında (MiningExtras); burada ikinci kez çizilmez.
+            float blen = from.DistanceTo(to);
+            Glow.Streak(this, to, dir, blen, 9f, new Color(0.3f, 1f, 0.75f, 0.2f * flick));
+            DrawLine(from, to, new Color(0.55f, 1f, 0.85f, 0.55f), 3f, true);
+            DrawLine(from, to, new Color(0.92f, 1f, 0.97f, 0.95f), 1.2f, true);
+            for (int k = 0; k < 3; k++)
             {
-                float ph = Mathf.PosMod(time * (1.1f + 0.13f * k) + k * 0.37f, 1f);
-                float spread = Mathf.Sin(k * 2.7f) * 1.1f;
-                var out1 = (-dir).Rotated(spread);
-                var cp = to + out1 * (6f + ph * (26f + 6f * (k % 3)));
-                if (k % 3 == 0) Glow.Disc(this, cp, 3.5f * (1f - ph), new Color(1f, 0.7f, 0.3f, 0.9f * (1f - ph)), Glow.Hot);   // kıvılcım
-                else DrawRect(new Rect2(cp - Vector2.One * 1.6f * (1f - ph * 0.5f), Vector2.One * 3.2f * (1f - ph * 0.5f)), new Color(rockCol, 1f - ph));   // kırıntı
+                float u = Mathf.PosMod(time * 1.8f + k / 3f, 1f);
+                Glow.Disc(this, from.Lerp(to, u), 5f, new Color(0.8f, 1f, 0.92f, 0.55f * Mathf.Sin(u * Mathf.Pi)), Glow.Hot);
             }
-            Glow.Disc(this, to - dir * 10f, 22f, new Color(0.6f, 0.55f, 0.5f, 0.12f + 0.05f * Mathf.Sin(time * 3f)));   // toz bulutu
+            Glow.Disc(this, from, 6f, new Color(0.6f, 1f, 0.85f, 0.5f * flick), Glow.Hot);         // namlu ucu
+            Glow.Disc(this, to, 7f * flick, new Color(1f, 0.55f, 0.2f, 0.5f), Glow.Hot);           // eriyen kaya
+            Glow.Disc(this, to, 2.8f, new Color(1f, 0.97f, 0.85f, 0.9f), Glow.Hot);
+            if (!Lean)
+            {
+                var rockCol = new Color(0.42f, 0.38f, 0.34f);
+                for (int k = 0; k < 9; k++)
+                {
+                    float ph = Mathf.PosMod(time * (1.1f + 0.13f * k) + k * 0.37f, 1f);
+                    var cp = to + (-dir).Rotated(Mathf.Sin(k * 2.7f) * 1.1f) * (6f + ph * (26f + 6f * (k % 3)));
+                    DrawRect(new Rect2(cp - Vector2.One * 1.6f * (1f - ph * 0.5f), Vector2.One * 3.2f * (1f - ph * 0.5f)), new Color(rockCol, 1f - ph));
+                }
+            }
 
             var ore = Color.FromString(_sim.Good(rock.Good).Color, Colors.White);
             bool full = ship.CargoFree <= 0.001f;
@@ -702,11 +711,11 @@ public partial class CombatFx : Node2D
             double now = Time.GetTicksMsec() / 1000.0;
             if (now >= _mineBurst || ship.Id != (_sim.PlayerShip?.Id ?? -1))
             {
-                if (ship.Id == (_sim.PlayerShip?.Id ?? -1)) _mineBurst = now + 0.12;
+                if (ship.Id == (_sim.PlayerShip?.Id ?? -1)) _mineBurst = now + 0.34;
                 if (GpuFx.Instance is { } gx && (ship.Id == (_sim.PlayerShip?.Id ?? -1) || GD.Randf() < 0.08f))
                 {
-                    gx.Burst(GpuFx.Kind.Debris, to, 0.55f, new Color(0.45f, 0.4f, 0.36f), -dir, 70f);
-                    gx.Burst(GpuFx.Kind.Sparks, to, 0.45f, ore.Lerp(new Color(1f, 0.7f, 0.35f), 0.5f), -dir, 55f);
+                    gx.Burst(GpuFx.Kind.Debris, to, 0.45f, new Color(0.45f, 0.4f, 0.36f), -dir, 70f);
+                    gx.Burst(GpuFx.Kind.Sparks, to, 0.28f, ore.Lerp(new Color(1f, 0.7f, 0.35f), 0.5f), -dir, 55f);
                 }
             }
         }

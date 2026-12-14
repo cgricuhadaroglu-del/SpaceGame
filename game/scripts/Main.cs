@@ -311,6 +311,8 @@ public partial class Main : Node2D
             var ids = Uzay.Sim.World.BigBattle.LaunchArmada(_sim, era);
             _sim.Mech.Armada = new Uzay.Sim.World.ArmadaState(_sim.CurrentSystem.Id, 0, era, true, ids);
             _holdStill = true;
+            if (OS.GetCmdlineUserArgs().Contains("--bigbattle-cam") && ids.Count > 0 && _sim.FindShip(ids[ids.Count / 2]) is { } bbs)
+            { bbp.Teleport(bbs.Position + new NVec(30, 0), 0); bbp.Velocity = NVec.Zero; _sim.Mech.God = true; }   // kamerayı savaşın içine koy (görsel doğrulama)
         }
         if (OS.GetCmdlineUserArgs().Contains("--warband-demo") && Player is { } wbp) // bulutta görsel kontrol: büyük çatışma (görev 97)
         {

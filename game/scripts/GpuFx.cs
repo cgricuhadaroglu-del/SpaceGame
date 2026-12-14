@@ -172,7 +172,7 @@ public partial class GpuFx : Node2D
                 m.InitialVelocityMin = 70; m.InitialVelocityMax = 260; m.DampingMin = 420; m.DampingMax = 620;
                 m.ScaleMin = 0.42f; m.ScaleMax = 0.9f;
                 m.ScaleCurve = Curve((0f, 0.3f), (0.14f, 0.95f), (1f, 1.25f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.7f, 1.5f, 1.15f, 0.9f)), (0.1f, new Color(1.45f, 0.95f, 0.32f, 0.9f)), (0.35f, new Color(1.05f, 0.4f, 0.1f, 0.8f)), (0.7f, new Color(0.45f, 0.1f, 0.04f, 0.45f)), (1f, new Color(0.12f, 0.03f, 0.02f, 0f))) };
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.35f, 1.2f, 0.95f, 0.6f)), (0.1f, new Color(1.2f, 0.8f, 0.28f, 0.6f)), (0.35f, new Color(0.95f, 0.36f, 0.09f, 0.6f)), (0.7f, new Color(0.45f, 0.1f, 0.04f, 0.45f)), (1f, new Color(0.12f, 0.03f, 0.02f, 0f))) };
                 m.EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere; m.EmissionSphereRadius = 4f;
                 m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -50; m.AngularVelocityMax = 50;
                 break;
@@ -193,7 +193,7 @@ public partial class GpuFx : Node2D
                 break;
             case Kind.Smoke: // duman: ateşin ardından doğar (ilk anda saydam), alttan kor rengi alır, soğuyup dağılır; ışıkla aydınlanır
                 p.Amount = 10; p.Lifetime = 3.4f; p.Texture = Puff; p.Randomness = 0.5f; p.Explosiveness = 0.85f;
-                p.Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Normal };
+                p.Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };   // ışıksız: patlama ışığı dumanı beyaza boğmasın
                 m.InitialVelocityMin = 25; m.InitialVelocityMax = 120; m.DampingMin = 70; m.DampingMax = 120;
                 m.ScaleMin = 0.55f; m.ScaleMax = 1f;
                 m.ScaleCurve = Curve((0f, 0.35f), (0.2f, 0.85f), (1f, 1.7f));
@@ -210,11 +210,11 @@ public partial class GpuFx : Node2D
                 m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.2f, 1.3f, 0.6f, 1f)), (0.18f, new Color(1.1f, 0.75f, 0.6f, 1f)), (0.4f, new Color(0.7f, 0.68f, 0.66f, 1f)), (0.85f, new Color(0.6f, 0.58f, 0.56f, 1f)), (1f, new Color(0.6f, 0.58f, 0.56f, 0f))) };
                 break;
             case Kind.Flash: // ilk kare: yıldız parlaması, 3-4 karede biter (göz kamaşması, top değil)
-                p.Amount = 1; p.Lifetime = 0.14f; p.Texture = Flare; p.Material = add;
+                p.Amount = 1; p.Lifetime = 0.11f; p.Texture = Flare; p.Material = add;
                 m.InitialVelocityMin = 0; m.InitialVelocityMax = 0; m.Spread = 0;
-                m.ScaleMin = 2.1f; m.ScaleMax = 2.1f;
+                m.ScaleMin = 1.6f; m.ScaleMax = 1.6f;
                 m.ScaleCurve = Curve((0f, 0.55f), (0.25f, 1f), (1f, 0.7f));
-                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2f, 1.85f, 1.6f, 1f)), (0.5f, new Color(1.6f, 1.2f, 0.7f, 0.7f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
+                m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(1.15f, 1.1f, 1f, 0.85f)), (0.5f, new Color(1.05f, 0.85f, 0.55f, 0.5f)), (1f, new Color(2f, 1f, 0.4f, 0f))) };
                 break;
             case Kind.Ring: // şok halkası: ince, keskin; hızlı açılıp yavaşlar (ease-out), incelerek söner
                 p.Amount = 1; p.Lifetime = 0.42f; p.Texture = Thin; p.Material = add;
@@ -250,11 +250,11 @@ public partial class GpuFx : Node2D
     }
 
     private readonly List<(double At, System.Action Run)> _later = new();
-    private double _clock;
+    private double _clock; private int _impacts;
 
     public override void _Process(double delta)
     {
-        _clock += delta;
+        _clock += delta; _impacts = 0;
         for (int i = _later.Count - 1; i >= 0; i--)
             if (_later[i].At <= _clock) { var r = _later[i].Run; _later.RemoveAt(i); r(); }
     }
@@ -271,7 +271,7 @@ public partial class GpuFx : Node2D
     {
         float s = Mathf.Clamp(radiusPx / 34f, 0.8f, 7f);
         float q = Mathf.Sqrt(s);
-        Burst(Kind.Flash, pos, s * 0.9f);
+        Burst(Kind.Flash, pos, s * 0.65f);
         Burst(Kind.Ring, pos, s * 1.5f);
         Burst(Kind.Fire, pos, s);
         Burst(Kind.Sparks, pos, q * 1.15f);
@@ -288,7 +288,7 @@ public partial class GpuFx : Node2D
 
     public void PartBlast(Vector2 pos)
     {
-        Burst(Kind.Flash, pos, 0.5f);
+        Burst(Kind.Flash, pos, 0.36f);
         Burst(Kind.Ring, pos, 0.75f);
         Burst(Kind.Fire, pos, 0.7f);
         Burst(Kind.Sparks, pos, 0.85f);
@@ -299,9 +299,10 @@ public partial class GpuFx : Node2D
     /// <summary>İsabet: yüzeyden geri seken kıvılcım konisi + tek karelik küçük parlama; ağır isabette ince halka ve kısa alev.</summary>
     public void Impact(Vector2 pos, Vector2 normal, Color col, bool heavy)
     {
+        if (++_impacts > (heavy ? 8 : 5)) return;   // aynı karede yağan isabetler kıvılcım çeşmesine dönmesin
         var c = col.Lerp(Colors.White, 0.3f);
         Burst(Kind.Sparks, pos, heavy ? 0.8f : 0.45f, c, normal, heavy ? 60f : 42f);
-        Burst(Kind.Flash, pos, heavy ? 0.3f : 0.16f, c);
+        Burst(Kind.Flash, pos, heavy ? 0.24f : 0.14f, c);
         if (heavy) { Burst(Kind.Ring, pos, 0.5f, c); Burst(Kind.Fire, pos + normal * 4f, 0.32f); After(0.05, () => Burst(Kind.Smoke, pos, 0.32f)); }
     }
 }

@@ -438,6 +438,14 @@ public partial class GalaxyMap : CanvasLayer
 
         DrawSky(size, t);
 
+        // 14.12 bölge atmosferi: her kipte, ziyaret edilen sistemlerin çevresinde sahibinin renginde çok soluk pus (bölgeler ayrı hissedilsin)
+        if (_mode != Mode.Politics)
+            foreach (var s in g.Systems.Where(s => s.Visited))
+            {
+                var f = g.Faction(s.Owner);
+                if (f.Kind == FactionKind.None) continue;
+                Glow.Disc(_canvas, ToScreen(s.MapPosition), 130f, new Color(Color.FromString(f.Color, Colors.Gray), 0.07f));
+            }
         // sahip bölgeleri (karar 388: renk + yumuşak bölge)
         if (_mode == Mode.Politics)
             foreach (var s in g.Systems.Where(s => s.Visited))

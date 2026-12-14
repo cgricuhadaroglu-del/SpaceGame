@@ -44,7 +44,7 @@ void fragment() {
 		edge = smoothstep(1.0, 0.55, length(l));
 	}
 	vec2 p = px * scale + vec2(seed * 17.13, seed * 7.77);
-	float t = TIME * 0.012 * flow;
+	float t = TIME * 0.03 * flow;   // 14.12: akış gözle seçilsin (yavaş ama canlı)
 	// alan bükme: iki katman fbm birbirini iter (akış)
 	vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - vec2(t, 0.0)));
 	vec2 r = vec2(fbm(p + 3.5 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p + 3.5 * q + vec2(8.3, 2.8)));

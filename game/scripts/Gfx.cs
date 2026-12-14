@@ -127,7 +127,7 @@ public partial class LightPool : Node2D
 
     private static Texture2D Tex => _tex ??= new GradientTexture2D
     {
-        Gradient = new Gradient { Offsets = new[] { 0f, 0.15f, 0.5f, 1f }, Colors = new[] { new Color(1, 1, 1, 1), new Color(1, 1, 1, 0.75f), new Color(1, 1, 1, 0.2f), new Color(1, 1, 1, 0) } },
+        Gradient = new Gradient { Offsets = new[] { 0f, 0.15f, 0.5f, 1f }, Colors = new[] { new Color(1, 1, 1, 0.6f), new Color(1, 1, 1, 0.5f), new Color(1, 1, 1, 0.16f), new Color(1, 1, 1, 0) } },
         Width = 256, Height = 256, Fill = GradientTexture2D.FillEnum.Radial, FillFrom = new Vector2(0.5f, 0.5f), FillTo = new Vector2(1f, 0.5f),
     };
 
@@ -159,7 +159,7 @@ public partial class LightPool : Node2D
         // en güçlü istekleri seç (enerji × kalan ömür × yarıçap)
         float Strength(Req r) => r.Steady ? r.Energy * r.Radius * 0.6f : r.Energy * r.Radius * Envelope(r);
         _reqs.Sort((a, b) => Strength(b).CompareTo(Strength(a)));
-        int n = 0;
+        int n = 0, shadows = 0;
         for (int i = 0; i < _reqs.Count && n < max; i++)
         {
             var r = _reqs[i];
@@ -169,9 +169,13 @@ public partial class LightPool : Node2D
             l.Enabled = true;
             l.Position = r.Pos;
             l.Color = r.Col;
-            l.Energy = r.Energy * k;
+            l.Energy = r.Energy * k * 0.55f;   // 14.12 kalite turu 2: ışık gemileri parlatsın, sahneye beyaz disk basmasın
             l.TextureScale = r.Radius / 128f;
-            l.Height = r.Radius * 0.35f; // normal map'te yandan gelen ışık: alçak ışık kabartmayı öne çıkarır
+            l.Height = r.Radius * 0.35f;
+            // 14.12 kalite turu 2: yalnız en güçlü birkaç büyük ışık (patlama, atlama) gölge düşürür; gemiler ışığı keser
+            bool sh = Gfx.Q >= 2 && !r.Steady && r.Radius >= 160f && shadows < 3;
+            if (sh) shadows++;
+            if (l.ShadowEnabled != sh) { l.ShadowEnabled = sh; l.ShadowFilter = Light2D.ShadowFilterEnum.Pcf5; l.ShadowFilterSmooth = 2.5f; l.ShadowColor = new Color(0, 0, 0, 0.55f); } // normal map'te yandan gelen ışık: alçak ışık kabartmayı öne çıkarır
         }
         for (int i = n; i < _nodes.Count; i++) _nodes[i].Enabled = false;
         // ömür ilerlet, bitenleri ve sabitleri at

@@ -120,8 +120,24 @@ public partial class ShipView : Node2D
     internal float Roof => _roof;
     internal static bool IsExterior(PlacedPart p) => Exterior(p);
 
+    private LightOccluder2D? _occ; private ShipDesign? _occFor;
+    /// <summary>Işık kesici (yalnız yüksek kalite): gövde ana hattından elips. Büyük patlama ışığı geminin arkasına gölge düşürür.</summary>
+    private void EnsureOccluder()
+    {
+        if (Gfx.Q < 2 || Ship is not { } sh) { if (_occ is not null) _occ.Visible = false; return; }
+        if (_occ is not null && ReferenceEquals(_occFor, sh.Design)) { _occ.Visible = true; return; }
+        _occ?.QueueFree();
+        var r = HullRect(sh.Design);
+        var c = r.GetCenter(); var hx = r.Size.X * 0.42f; var hy = r.Size.Y * 0.42f;
+        var pts = new Vector2[12];
+        for (int i = 0; i < 12; i++) { float a = i * Mathf.Tau / 12f; pts[i] = c + new Vector2(Mathf.Cos(a) * hx, Mathf.Sin(a) * hy); }
+        _occ = new LightOccluder2D { Occluder = new OccluderPolygon2D { Polygon = pts, Closed = true, CullMode = OccluderPolygon2D.CullModeEnum.Clockwise } };
+        AddChild(_occ); _occFor = sh.Design;
+    }
+
     public void SetZoom(float zoom)
     {
+        EnsureOccluder();
         // @2x doku pikseli → ekran pikseli = zoom × 0.5
         float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
         _material?.SetShaderParameter("outline_px", px);
@@ -1355,11 +1371,11 @@ public partial class EmitView : Node2D
         // geniş soluk hale, renkli gövde, sıcak beyaz çekirdek (yumuşak dokular, toplamalı)
         // sanat turu 6: alev renkli kalsın. Büyük motorlarda boy kısılır, beyaz çekirdek küçük ve kısa; doygun gövde okunur
         len = Mathf.Min(len, 26f + h * 2.6f);
-        Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.35f, h * 1.3f, new Color(col, 0.16f * thrust + 0.06f));
+        Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.5f, h * 0.95f, new Color(col, 0.1f * thrust + 0.04f));   // 14.12: dar ve uzun hale (koni değil jet)
         Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.62f, new Color(col.Darkened(0.12f), 0.7f));
         Glow.Streak(this, head, Vector2.Right, len * 0.6f, h * 0.36f, new Color(col.Lightened(0.25f), 0.75f), Glow.Hot);
-        Glow.Streak(this, head, Vector2.Right, len * 0.28f, h * 0.18f, new Color(1f, 0.98f, 0.92f, 0.8f), Glow.Hot);
-        Glow.Disc(this, head, h * 0.42f, new Color(col.Lightened(0.3f), 0.5f));
+        Glow.Streak(this, head, Vector2.Right, len * (0.18f + 0.12f * thrust), h * 0.16f, new Color(1f, 0.98f, 0.92f, 0.55f + 0.3f * thrust), Glow.Hot);
+        Glow.Disc(this, head, h * 0.34f, new Color(col.Lightened(0.3f), 0.25f + 0.3f * thrust));
         // imza biçimi: uzun ince alevlerde (iyon, art yakıcı, sıçrama) iğne çekirdek; geniş kısa alevlerde (Kül, kristal) yanlara taşan sis lobları
         if (fs.Len >= 1.4f) Glow.Streak(this, head, Vector2.Right, len * 1.25f, h * 0.14f, new Color(1f, 1f, 1f, 0.9f), Glow.Hot);
         if (fs.Wid >= 1.15f)
