@@ -115,7 +115,7 @@ public static class Measure
         return r;
     }
 
-    private static void Add(Result r, string key, float v) => r.Ledger[key] = r.Ledger.GetValueOrDefault(key) + v;
+    internal static void Add(Result r, string key, float v) => r.Ledger[key] = r.Ledger.GetValueOrDefault(key) + v;
 
     private static Sample Snap(Simulation sim, int minute)
     {
@@ -127,7 +127,7 @@ public static class Measure
     }
 
     /// <summary>Kurallı ölçüm oyuncusu.</summary>
-    private sealed class Bot
+    internal sealed class Bot
     {
         private readonly Simulation _sim;
         private string _mode = "earn";
@@ -142,7 +142,10 @@ public static class Measure
 
         public Bot(Simulation sim) { _sim = sim; }
 
-        private void FlyTo(Ship p, Vector2 target, float stopDist)
+        /// <summary>Ana görevden sonra, keşiften önce çağrılır (Postgame.cs: yan hikâye/benzersiz olay peşi). true = gemiyi bu kare o yönetti.</summary>
+        public Func<Ship, float, bool>? Extra;
+
+        internal void FlyTo(Ship p, Vector2 target, float stopDist)
         {
             var to = target - p.Position;
             float d = to.Length();
@@ -162,6 +165,8 @@ public static class Measure
 
         private int _deaths;
         private readonly HashSet<int> _avoid = new();
+        internal IReadOnlySet<int> AvoidSet => _avoid;
+        internal void ClearAvoid() { _avoid.Clear(); _seenSystem = -1; }
         private int _seenSystem = -1;
         public int Avoided;
 
@@ -246,6 +251,8 @@ public static class Measure
                 }
             }
 
+            if (Extra is not null && Extra(p, dt)) return;
+
             // keşif: 6 dk sonra komşu sisteme geç (ziyaret edilmemiş öncelikli)
             bool noBuyer = Sellable(p) >= 1f && p.Cargo.Where(kv => kv.Value >= 1f).All(kv => _sim.Stations.All(x => x.Entry(kv.Key) is null));
             if (noBuyer) _systemTime = MathF.Max(_systemTime, 999f);
@@ -290,7 +297,7 @@ public static class Measure
             p.Control.Strafe = 0.4f;
         }
 
-        private void TravelTick(Ship p, int target)
+        internal void TravelTick(Ship p, int target)
         {
             var path = _sim.Galaxy.Path(_sim.CurrentSystem.Id, target);
             if (path is null || path.Count == 0) { _travelTo = null; return; }
