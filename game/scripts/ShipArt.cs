@@ -43,7 +43,10 @@ public static class ShipArt
         string key = kind + "/" + id;
         if (Cache.TryGetValue(key, out var e)) return e;
 
+        // Blender sanat seti (14.12): assets/sprites_bl altında aynı ad varsa ve ayar açıksa onu kullan; yoksa eski çizim (yedek).
         string basePath = $"res://assets/sprites/{kind}/{id}";
+        if (Settings.NewArt && ResourceLoader.Exists($"res://assets/sprites_bl/{kind}/{id}@2x.png"))
+            basePath = $"res://assets/sprites_bl/{kind}/{id}";
         var diffuse = Load($"{basePath}@2x.png");
         if (diffuse is null)
         {

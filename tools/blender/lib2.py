@@ -90,7 +90,7 @@ def hs_mat(name, base, *, var=0.06, wear='#c9c2b8', wear_amt=1.0, grime='#2a221c
     # 2) kenar aşınması: bevel normali ile gerçek normal arası fark -> dış kenar
     if wear_amt > 0:
         bev = _n(nt, 'ShaderNodeBevel', Radius=0.035)
-        bev.samples = 6
+        bev.samples = 4
         dot = nt.nodes.new('ShaderNodeVectorMath')
         dot.operation = 'DOT_PRODUCT'
         nt.links.new(bev.outputs['Normal'], dot.inputs[0])
@@ -116,7 +116,7 @@ def hs_mat(name, base, *, var=0.06, wear='#c9c2b8', wear_amt=1.0, grime='#2a221c
     # 4) oyuk kiri: AO düğümü
     if grime_amt > 0:
         ao = nt.nodes.new('ShaderNodeAmbientOcclusion')
-        ao.samples = 8
+        ao.samples = 4
         ao.inputs['Distance'].default_value = 0.25
         gn = _n(nt, 'ShaderNodeTexNoise', Scale=9.0, Detail=4.0)
         nt.links.new(tc.outputs['Object'], gn.inputs['Vector'])

@@ -32,3 +32,10 @@ S=2 /tmp/bl/venv/bin/python tools/blender/run2.py <çıktı> hull_dreadnought
 - `render2.py`: S kat süper örnekleme (ortam değişkeni `S`, varsayılan 3; `SMP` örnek sayısı), mürekkep normal + derinlik
   kırığından yüksek çözünürlükte çizilir, sonra @2x/@1x'e küçültülür.
 - Süre (4 çekirdek CPU): fırkateyn 72+40 sn, Kül 49+25 sn, istasyon 47+25 sn (S=3); dretnot 342+179 sn (S=2).
+
+## 3. tur: tüm oyun seti (14.12)
+
+- `partlib.py` parça arketipleri + ırk stilleri (`STYLES`), `atlas.py <çıktı> <stil> [id…]` toplu levha render'ı (136 parça ≈ 5 dk).
+- `hulllib.py` + `hulls_run.py` gövdeler (15 × 6 stil), `stationlib.py` istasyonlar + kapı.
+- Çıktı oyunda `game/assets/sprites_bl/` altında, eski `assets/sprites/` ile aynı ad ve boyutta. `ShipArt.Get` önce buraya bakar; yoksa eski çizime düşer.
+- Anahtar: `Settings.NewArt` (ayar `display/new_art`, komut satırı `--art=old|new`).

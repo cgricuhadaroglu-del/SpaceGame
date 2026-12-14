@@ -28,6 +28,8 @@ public static class Settings
     public static int VfxCap => VfxCaps[Mathf.Clamp(VfxQuality, 0, 2)];
     /// <summary>14.12 görsel tur: bloom, ekran efektleri ve distorsiyon ayrı ayrı kapatılabilir (kalite Düşük'te üçü de kapalı).</summary>
     public static bool Bloom = true, PostFx = true, Distortion = true;
+    /// <summary>Blender ile üretilen yeni sanat seti (assets/sprites_bl). Kapalıyken eski SVG çizimleri. Ayar dosyası: display/new_art; komut satırı --art=old|new.</summary>
+    public static bool NewArt = true;
     /// <summary>0 = normal, 1 = renk körü dostu işaretler, 2 = yüksek kontrast.</summary>
     public static int AccessMode;
     /// <summary>Panel görünümü (14.12 kullanıcı kararı): 0 koyu cam (varsayılan), 1 kâğıt.</summary>
@@ -59,6 +61,7 @@ public static class Settings
                 UiScaleIndex = Mathf.Clamp((int)cfg.GetValue("display", "ui_scale", AutoUiScale()), 0, UiScales.Length - 1);
                 VfxQuality = Mathf.Clamp((int)cfg.GetValue("display", "vfx", 2), 0, 2);
                 Bloom = (bool)cfg.GetValue("display", "bloom", true);
+                NewArt = (bool)cfg.GetValue("display", "new_art", true);
                 PostFx = (bool)cfg.GetValue("display", "postfx", true);
                 Distortion = (bool)cfg.GetValue("access", "distortion", true);
                 Locale = (string)cfg.GetValue("game", "locale", "");
@@ -86,6 +89,7 @@ public static class Settings
         if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--hud=")) is { } hudArg && int.TryParse(hudArg[6..], out int hd)) HudDensity = Mathf.Clamp(hd, 0, 2);
         // bulutta görsel kontrol: --gfx=0|1|2 kalite, --no-post ekran efektleri kapalı
         if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--gfx=")) is { } gq && int.TryParse(gq[6..], out int gqi)) VfxQuality = Mathf.Clamp(gqi, 0, 2);
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--art=")) is { } artArg) NewArt = artArg != "--art=old"; // bulutta karşılaştırma
         if (OS.GetCmdlineUserArgs().Any(a => a == "--no-post")) { PostFx = false; Bloom = false; } // bulutta görsel kontrol
         UiTheme.Install();
         if (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--ui-scale="))) UiScaleIndex = Mathf.Clamp(AutoUiScale(), 0, UiScales.Length - 1);
@@ -116,6 +120,7 @@ public static class Settings
         cfg.SetValue("display", "ui_scale", UiScaleIndex);
         cfg.SetValue("display", "vfx", VfxQuality);
         cfg.SetValue("display", "bloom", Bloom);
+        cfg.SetValue("display", "new_art", NewArt);
         cfg.SetValue("display", "postfx", PostFx);
         cfg.SetValue("access", "distortion", Distortion);
         cfg.SetValue("game", "locale", Locale);
