@@ -72,6 +72,7 @@ public class MainStoryTests
         Assert.True(sim.Credits > c0);
         Assert.True(sim.Ships.Count(s => s.Faction == 1) >= 2); // Kuzgun'un izcileri doğdu
         Dock(sim); // kaçış yolu: istasyona yanaş
+        Assert.True(MainStory.HasFlag(sim, "nehir_aboard")); // yoldaş Nehir istasyonda bekliyordu, gemiye bindi
         Assert.Equal("m1_table", Cur(sim).Id);
         var pending = MainStory.PendingChoice(sim);
         Assert.NotNull(pending);
@@ -429,5 +430,45 @@ public class MainStoryTests
         Assert.False(MainStory.Ready(sim, bait));
         ghost.Done = true;
         Assert.True(MainStory.Ready(sim, bait));
+    }
+
+    [Fact]
+    public void Companion_BetraysAtPenultimateStep_AndCanBeReachedOnlyWithBondAndHope()
+    {
+        var steps = StoryBook.Main!.Steps;
+        Assert.Equal("m4_choice", steps[^1].Id);
+        Assert.Equal("c4_betrayal", steps[^2].Id); // ihanet sondan bir önceki adımda (kullanıcı 14.12 04:31Z)
+        Assert.True(steps.Count(x => x.Id.StartsWith("c")) >= 12);
+        var sim = Sim();
+        int Idx(string id) => steps.FindIndex(x => x.Id == id);
+        void Pick(string step, string opt) { Main(sim).Step = Idx(step); Assert.True(MainStory.Choose(sim, MainStory.MainId, opt), step + "/" + opt); }
+        MainStory.ApplyFlags(sim, "nehir_met,nehir_aboard");
+        var reach = steps[^2].Choice!.First(o => o.Id == "reach");
+        Assert.False(MainStory.CanChoose(sim, reach));
+        Pick("c1_watch", "ask"); Pick("c2_logbook", "listen"); Pick("c2_grave", "hand");
+        Pick("c3_hours", "talk");
+        Assert.False(MainStory.CanChoose(sim, reach)); // bağ 3, umut 1: henüz değil
+        Pick("c4_half", "here");
+        Assert.True(MainStory.CanChoose(sim, reach));
+        Pick("c4_betrayal", "reach");
+        Assert.True(MainStory.HasFlag(sim, "nehir_reached"));
+        Assert.Contains("MS_EPILOGUE_NEHIR_REACHED", MainStory.EpilogueKeys(sim));
+    }
+
+    [Fact]
+    public void Companion_Lost_FateFollowsGateChoice()
+    {
+        var sim = Sim();
+        var steps = StoryBook.Main!.Steps;
+        MainStory.ApplyFlags(sim, "nehir_met,nehir_aboard");
+        Main(sim).Step = steps.Count - 2;
+        Assert.True(MainStory.Choose(sim, MainStory.MainId, "go"));
+        Assert.False(MainStory.HasFlag(sim, "nehir_aboard"));
+        sim.Ending = "orun";
+        Assert.Contains("MS_EPILOGUE_NEHIR_FORGOT", MainStory.EpilogueKeys(sim));
+        sim.Ending = "seal";
+        Assert.Contains("MS_EPILOGUE_NEHIR_SEALED", MainStory.EpilogueKeys(sim));
+        sim.MainStory.Counters["hope"] = 2;
+        Assert.Contains("MS_EPILOGUE_NEHIR_SILENT", MainStory.EpilogueKeys(sim));
     }
 }

@@ -29,7 +29,8 @@ public sealed record StoryAlt(string Type, string Role = "any", string System = 
 
 /// <summary>Seçim seçeneği: sonuçları (kredi, itibar, bayrak, araştırma puanı, ek satırlar).</summary>
 public sealed record StoryOption(string Id, float Credits = 0, Dictionary<string, float>? Rep = null, string Flag = "",
-    float Research = 0, float Morale = 0, string Requires = "", List<StoryLine>? Then = null, string Goto = "", string Part = "");
+    float Research = 0, float Morale = 0, string Requires = "", List<StoryLine>? Then = null, string Goto = "", string Part = "",
+    int Bond = 0, int Hope = 0);
 
 /// <summary>Adım başında doğacak düşmanlar: pirates ya da ash; System'e girince (ya da oradaysa hemen) doğar.</summary>
 public sealed record StorySpawn(string Kind, int Count, string System = "", bool Boss = false, float Power = 1f);
@@ -92,6 +93,8 @@ public sealed class MainStoryState
     public Dictionary<string, int> Refs { get; set; } = new();
     public List<ArcState> Arcs { get; set; } = new();
     public List<string> Flags { get; set; } = new();
+    /// <summary>Hikâye sayaçları (yoldaş: "bond" bağ 0-4, "hope" umut 0-3; kullanıcı 14.12 04:31Z).</summary>
+    public Dictionary<string, int> Counters { get; set; } = new();
     /// <summary>Arayüzün göstereceği diyalog kuyruğu (arayüz okur ve boşaltır).</summary>
     public List<StoryLine> Lines { get; set; } = new();
     /// <summary>Son tamamlanan adım (bildirim için; arayüz sıfırlar). "arc|step".</summary>
@@ -186,6 +189,20 @@ public static class MainStory
         s.Done || StoryBook.Get(s.Id) is not { } arc || s.Step >= arc.Steps.Count ? null : arc.Steps[s.Step];
 
     public static bool HasFlag(Simulation sim, string flag) => sim.MainStory.Flags.Contains(flag);
+
+    /// <summary>Bayrak uygula: "a,b" birden çok; "-a" bayrağı kaldırır (yoldaş gemiden iner gibi).</summary>
+    public static void ApplyFlags(Simulation sim, string flags)
+    {
+        if (string.IsNullOrEmpty(flags)) return;
+        var st = sim.MainStory;
+        foreach (var f in flags.Split(','))
+        {
+            if (f.StartsWith('-')) st.Flags.Remove(f[1..]);
+            else if (f.Length > 0 && !st.Flags.Contains(f)) st.Flags.Add(f);
+        }
+    }
+
+    public static int Count(Simulation sim, string key) => sim.MainStory.Counters.GetValueOrDefault(key);
 
     /// <summary>"a|b" = biri, "!a" = yok.</summary>
     public static bool FlagMatch(Simulation sim, string expr) =>
@@ -447,7 +464,7 @@ public static class MainStory
         var st = sim.MainStory;
         if (r.Credits > 0) sim.Credits += MathF.Round(r.Credits * sim.Difficulty.Income);
         if (r.Rep is { } rep) foreach (var kv in rep) Reputation.Add(sim, kv.Key, kv.Value);
-        if (!string.IsNullOrEmpty(r.Flag) && !st.Flags.Contains(r.Flag)) st.Flags.Add(r.Flag);
+        ApplyFlags(sim, r.Flag);
         if (r.Research > 0) sim.Mech.ResearchExtra += r.Research;
         if (r.Era > st.Era) { st.Era = Math.Min(Research.MaxEra, r.Era); st.Lines.Add(new StoryLine("narrator", "era", "MS_ERA_OPEN_" + st.Era)); }
         if (!string.IsNullOrEmpty(r.Part)) sim.Inventory[r.Part] = sim.Inventory.GetValueOrDefault(r.Part) + 1;
@@ -651,9 +668,13 @@ public static class MainStory
         return true;
     }
 
-    public static bool CanChoose(Simulation sim, StoryOption o) => o.Requires switch
+    public static bool CanChoose(Simulation sim, StoryOption o) => o.Requires.Split('&').All(r => Meets(sim, r));
+
+    static bool Meets(Simulation sim, string req) => req switch
     {
         "" => true,
+        var r when r.StartsWith("bond:") => Count(sim, "bond") >= int.Parse(r[5..]),
+        var r when r.StartsWith("hope:") => Count(sim, "hope") >= int.Parse(r[5..]),
         var r when r.StartsWith("flag:") => HasFlag(sim, r[5..]),
         var r when r.StartsWith("credits:") => sim.Credits >= float.Parse(r[8..], System.Globalization.CultureInfo.InvariantCulture),
         var r when r.StartsWith("rep_both:") => Reputation.Republics(sim).Take(2).All(f => Reputation.Get(sim, f) >= float.Parse(r[9..], System.Globalization.CultureInfo.InvariantCulture)),
@@ -669,7 +690,9 @@ public static class MainStory
         if (o.Credits < 0) sim.Credits += o.Credits; // bedel
         else if (o.Credits > 0) sim.Credits += MathF.Round(o.Credits * sim.Difficulty.Income);
         if (o.Rep is { } rep) foreach (var kv in rep) Reputation.Add(sim, kv.Key, kv.Value);
-        if (!string.IsNullOrEmpty(o.Flag) && !st.Flags.Contains(o.Flag)) st.Flags.Add(o.Flag);
+        ApplyFlags(sim, o.Flag);
+        if (o.Bond != 0) st.Counters["bond"] = Math.Clamp(Count(sim, "bond") + o.Bond, 0, 4);
+        if (o.Hope != 0) st.Counters["hope"] = Math.Clamp(Count(sim, "hope") + o.Hope, 0, 3);
         if (o.Research > 0) sim.Mech.ResearchExtra += o.Research;
         if (o.Morale != 0) sim.Morale = Math.Clamp(sim.Morale + o.Morale, 0, 100);
         if (o.Then is { } then) st.Lines.AddRange(then);
@@ -882,6 +905,19 @@ public static class MainStory
             if (HasFlag(sim, f)) keys.Add("MS_EPILOGUE_" + f.ToUpperInvariant());
         int side = sim.MainStory.Arcs.Count(a => a.Done && a.Id != MainId);
         if (side >= 5) keys.Add("MS_EPILOGUE_WANDERER");
+        // yoldaş Nehir'in kaderi: sondan bir önceki adımda ona uzandıysan kurtulur; yoksa kapı kararı belirler
+        if (HasFlag(sim, "nehir_met"))
+        {
+            string? n = HasFlag(sim, "nehir_reached") ? (HasFlag(sim, "nehir_love") ? "NEHIR_REACHED_LOVE" : "NEHIR_REACHED")
+                : sim.Ending switch
+                {
+                    "seal" => Count(sim, "hope") >= 2 ? "NEHIR_SILENT" : "NEHIR_SEALED",
+                    "orun" => "NEHIR_FORGOT",
+                    "open" => "NEHIR_THROUGH",
+                    _ => null,
+                };
+            if (n is not null) keys.Add("MS_EPILOGUE_" + n);
+        }
         keys.Add("MS_EPILOGUE_HOLLOW"); // anılan ama görülmeyen tehdit: serbest oyuna kapı
         keys.Add("MS_EPILOGUE_USTA");
         return keys;

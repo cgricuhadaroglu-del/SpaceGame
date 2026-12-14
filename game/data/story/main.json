@@ -100,6 +100,45 @@
      "nearStation": true
     },
     {
+     "id": "c1_body",
+     "act": 1,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_C1_BODY_SAY1"
+      },
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_C1_BODY_SAY2"
+      }
+     ],
+     "done": [
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_C1_BODY_DONE1"
+      },
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C1_BODY_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "start"
+      }
+     ],
+     "reward": {
+      "flag": "nehir_met,nehir_aboard"
+     },
+     "nearStation": true
+    },
+    {
      "id": "m1_table",
      "act": 1,
      "say": [
@@ -451,6 +490,51 @@
      }
     },
     {
+     "id": "c1_watch",
+     "act": 1,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_C1_WATCH_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "ask",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C1_WATCH_ASK"
+        }
+       ]
+      },
+      {
+       "id": "joke",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C1_WATCH_JOKE"
+        }
+       ]
+      },
+      {
+       "id": "sleep",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C1_WATCH_SLEEP"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "m1_net",
      "act": 1,
      "say": [
@@ -475,6 +559,11 @@
        "who": "usta",
        "expr": "worried",
        "key": "MS_M1_NET_DONE2"
+      },
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_M1_NET_NEHIR"
       }
      ],
      "alts": [
@@ -561,6 +650,11 @@
        "who": "narrator",
        "expr": "act",
        "key": "MS_M2_CONVOY_DONE1"
+      },
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_M2_CONVOY_NEHIR"
       }
      ],
      "alts": [
@@ -666,6 +760,51 @@
        "orun": 5
       }
      }
+    },
+    {
+     "id": "c2_logbook",
+     "act": 2,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C2_LOGBOOK_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "listen",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C2_LOGBOOK_LISTEN"
+        }
+       ]
+      },
+      {
+       "id": "finish",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C2_LOGBOOK_FIN"
+        }
+       ]
+      },
+      {
+       "id": "leave",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C2_LOGBOOK_LEAVE"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "m2_answer",
@@ -790,6 +929,41 @@
      }
     },
     {
+     "id": "c2_shield",
+     "act": 2,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C2_SHIELD_SAY1"
+      }
+     ],
+     "done": [
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_C2_SHIELD_DONE1"
+      },
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_C2_SHIELD_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "still",
+       "role": "any",
+       "time": 20
+      },
+      {
+       "type": "dock",
+       "role": "any",
+       "system": "here"
+      }
+     ]
+    },
+    {
      "id": "m2_den",
      "act": 2,
      "say": [
@@ -899,6 +1073,52 @@
      "nearStation": true
     },
     {
+     "id": "c2_grave",
+     "act": 2,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C2_GRAVE_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "hand",
+       "bond": 1,
+       "flag": "nehir_touch",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C2_GRAVE_HAND"
+        }
+       ]
+      },
+      {
+       "id": "stand",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C2_GRAVE_STAND"
+        }
+       ]
+      },
+      {
+       "id": "work",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C2_GRAVE_WORK"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "m2_rescue",
      "act": 2,
      "say": [
@@ -989,7 +1209,14 @@
      "reward": {
       "era": 3,
       "fragment": true
-     }
+     },
+     "done": [
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_M2_RAVEN_NEHIR"
+      }
+     ]
     },
     {
      "id": "m2_ledger",
@@ -1045,6 +1272,29 @@
       "credits": 300,
       "research": 15
      }
+    },
+    {
+     "id": "c2_voice",
+     "act": 2,
+     "done": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C2_VOICE_DONE1"
+      },
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_C2_VOICE_DONE2"
+      }
+     ],
+     "alts": [
+      {
+       "type": "days",
+       "role": "any",
+       "count": 1
+      }
+     ]
     },
     {
      "id": "m3_chime",
@@ -1109,6 +1359,11 @@
        "who": "dort_can",
        "expr": "bright",
        "key": "MS_M3_TRUST_DONE1"
+      },
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_M3_TRUST_NEHIR"
       }
      ],
      "alts": [
@@ -1268,6 +1523,52 @@
      }
     },
     {
+     "id": "c3_hours",
+     "act": 3,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_C3_HOURS_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "talk",
+       "hope": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C3_HOURS_TALK"
+        }
+       ]
+      },
+      {
+       "id": "lock",
+       "hope": 1,
+       "flag": "stone_locked",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C3_HOURS_LOCK"
+        }
+       ]
+      },
+      {
+       "id": "trust",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C3_HOURS_TRUST"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "m3_split",
      "act": 3,
      "say": [
@@ -1397,6 +1698,11 @@
        "who": "tally",
        "expr": "count",
        "key": "MS_M3_TALLY_DONE1"
+      },
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_M3_TALLY_NEHIR"
       }
      ],
      "alts": [
@@ -1863,6 +2169,59 @@
      }
     },
     {
+     "id": "c3_shore",
+     "act": 3,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_C3_SHORE_SAY1"
+      },
+      {
+       "who": "nehir",
+       "expr": "grief",
+       "key": "MS_C3_SHORE_SAY2"
+      }
+     ],
+     "choice": [
+      {
+       "id": "love",
+       "bond": 1,
+       "flag": "nehir_love",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C3_SHORE_LOVE"
+        }
+       ]
+      },
+      {
+       "id": "friend",
+       "bond": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C3_SHORE_FRIEND"
+        }
+       ]
+      },
+      {
+       "id": "far",
+       "flag": "nehir_far",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C3_SHORE_FAR"
+        }
+       ]
+      }
+     ],
+     "nearStation": true
+    },
+    {
      "id": "m3_dream",
      "act": 3,
      "done": [
@@ -1880,6 +2239,11 @@
        "who": "whisper",
        "expr": "keeper",
        "key": "MS_M3_DREAM_DONE3"
+      },
+      {
+       "who": "nehir",
+       "expr": "cold",
+       "key": "MS_M3_DREAM_NEHIR"
       }
      ],
      "alts": [
@@ -1946,6 +2310,56 @@
      }
     },
     {
+     "id": "c3_grey",
+     "act": 3,
+     "say": [
+      {
+       "who": "usta",
+       "expr": "worried",
+       "key": "MS_C3_GREY_SAY1"
+      },
+      {
+       "who": "nehir",
+       "expr": "cold",
+       "key": "MS_C3_GREY_SAY2"
+      }
+     ],
+     "choice": [
+      {
+       "id": "usta",
+       "hope": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C3_GREY_USTA"
+        }
+       ]
+      },
+      {
+       "id": "remember",
+       "hope": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C3_GREY_REM"
+        }
+       ]
+      },
+      {
+       "id": "let",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C3_GREY_LET"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "m3_broker",
      "act": 3,
      "say": [
@@ -1965,6 +2379,11 @@
        "who": "noor",
        "expr": "tired",
        "key": "MS_M3_BROKER_DONE2"
+      },
+      {
+       "who": "nehir",
+       "expr": "cold",
+       "key": "MS_M3_BROKER_NEHIR"
       }
      ],
      "alts": [
@@ -2097,7 +2516,14 @@
      ],
      "reward": {
       "credits": 500
-     }
+     },
+     "done": [
+      {
+       "who": "nehir",
+       "expr": "smile",
+       "key": "MS_M4_FORGE_NEHIR"
+      }
+     ]
     },
     {
      "id": "m4_council",
@@ -2161,6 +2587,41 @@
       }
      ],
      "site": "border"
+    },
+    {
+     "id": "c4_route",
+     "act": 4,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "broken",
+       "key": "MS_C4_ROUTE_SAY1"
+      }
+     ],
+     "choice": [
+      {
+       "id": "helm",
+       "hope": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C4_ROUTE_HELM"
+        }
+       ]
+      },
+      {
+       "id": "lockout",
+       "flag": "nehir_locked",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "cold",
+         "key": "MS_C4_ROUTE_LOCK"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "m4_raven_spared",
@@ -2250,6 +2711,11 @@
        "who": "whisper",
        "expr": "keeper",
        "key": "MS_M4_WARDENS_DONE1"
+      },
+      {
+       "who": "nehir",
+       "expr": "grief",
+       "key": "MS_M4_WARDENS_NEHIR"
       }
      ],
      "alts": [
@@ -2395,6 +2861,11 @@
        "who": "usta",
        "expr": "worried",
        "key": "MS_M4_STORM_DONE2"
+      },
+      {
+       "who": "nehir",
+       "expr": "calm",
+       "key": "MS_M4_STORM_NEHIR"
       }
      ],
      "alts": [
@@ -2477,6 +2948,56 @@
      ],
      "site": "start",
      "nearStation": true
+    },
+    {
+     "id": "c4_half",
+     "act": 4,
+     "say": [
+      {
+       "who": "nehir",
+       "expr": "grief",
+       "key": "MS_C4_HALF_SAY1"
+      },
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C4_HALF_SAY2"
+      }
+     ],
+     "choice": [
+      {
+       "id": "here",
+       "hope": 1,
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "smile",
+         "key": "MS_C4_HALF_HERE"
+        }
+       ]
+      },
+      {
+       "id": "stone",
+       "flag": "stone_taken",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C4_HALF_STONE"
+        }
+       ]
+      },
+      {
+       "id": "silence",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "calm",
+         "key": "MS_C4_HALF_SIL"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "m4_wake",
@@ -2575,6 +3096,79 @@
       "research": 50,
       "title": "keeper_heard"
      }
+    },
+    {
+     "id": "c4_betrayal",
+     "act": 4,
+     "say": [
+      {
+       "who": "narrator",
+       "expr": "act",
+       "key": "MS_C4_BETRAYAL_SAY1"
+      },
+      {
+       "who": "nehir",
+       "expr": "cold",
+       "key": "MS_C4_BETRAYAL_SAY2"
+      },
+      {
+       "who": "nehir",
+       "expr": "cold",
+       "key": "MS_C4_BETRAYAL_SAY3"
+      },
+      {
+       "who": "nehir",
+       "expr": "broken",
+       "key": "MS_C4_BETRAYAL_SAY4"
+      }
+     ],
+     "choice": [
+      {
+       "id": "reach",
+       "requires": "bond:3&hope:2",
+       "flag": "nehir_reached,nehir_aboard",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_C4_BETRAYAL_REACH1"
+        },
+        {
+         "who": "nehir",
+         "expr": "broken",
+         "key": "MS_C4_BETRAYAL_REACH2"
+        },
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_C4_BETRAYAL_REACH3"
+        }
+       ]
+      },
+      {
+       "id": "talk",
+       "hope": 1,
+       "flag": "nehir_talked,-nehir_aboard",
+       "then": [
+        {
+         "who": "nehir",
+         "expr": "grief",
+         "key": "MS_C4_BETRAYAL_TALK"
+        }
+       ]
+      },
+      {
+       "id": "go",
+       "flag": "-nehir_aboard",
+       "then": [
+        {
+         "who": "narrator",
+         "expr": "act",
+         "key": "MS_C4_BETRAYAL_GO"
+        }
+       ]
+      }
+     ]
     },
     {
      "id": "m4_choice",

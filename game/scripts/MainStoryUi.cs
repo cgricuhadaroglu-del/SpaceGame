@@ -376,6 +376,8 @@ public partial class MainStoryUi : Control
         if (req.StartsWith("credits:")) return string.Format(Tr("MS_REQ_CREDITS"), req[8..]);
         if (req.StartsWith("rep_both:")) return string.Format(Tr("MS_REQ_REP_BOTH"), req[9..]);
         if (req.StartsWith("flag:")) return Tr("MS_REQ_FLAG");
+        if (req.Contains('&')) return string.Join(", ", req.Split('&').Select(RequireText));
+        if (req.StartsWith("bond:") || req.StartsWith("hope:")) return Tr("MS_REQ_NEHIR");
         return req;
     }
 
@@ -427,6 +429,7 @@ public partial class StoryPortrait : Control
             "vela" => (new Color(0.38f, 0.24f, 0.08f), new Color(0.93f, 0.78f, 0.64f), new Color(0.18f, 0.12f, 0.1f), new Color(0.85f, 0.55f, 0.15f)),
             "noor" => (new Color(0.1f, 0.2f, 0.36f), new Color(0.62f, 0.44f, 0.3f), new Color(0.12f, 0.12f, 0.14f), new Color(0.22f, 0.42f, 0.75f)),
             "kuzgun" => (new Color(0.3f, 0.08f, 0.08f), new Color(0.9f, 0.74f, 0.6f), new Color(0.08f, 0.08f, 0.1f), new Color(0.55f, 0.12f, 0.12f)),
+            "nehir" => (new Color(0.1f, 0.13f, 0.2f), new Color(0.79f, 0.6f, 0.46f), new Color(0.27f, 0.17f, 0.12f), new Color(0.17f, 0.23f, 0.33f)),
             "dort_can" => (new Color(0.06f, 0.24f, 0.26f), new Color(0.55f, 0.85f, 0.85f), new Color(0.3f, 0.95f, 0.9f), new Color(0.2f, 0.5f, 0.55f)),
             _ => (new Color(0.12f, 0.12f, 0.14f), new Color(0.6f, 0.6f, 0.62f), new Color(0.45f, 0.45f, 0.48f), new Color(0.3f, 0.3f, 0.32f)),
         };
@@ -491,7 +494,7 @@ public partial class StoryPortrait : Control
             QueueRedraw(); // toz süzülür
             return;
         }
-        if (_who is "usta" or "vela" or "noor" or "kuzgun")
+        if (_who is "usta" or "vela" or "noor" or "kuzgun" or "nehir")
         {
             // sanat turu v0.44: insan konuşanlar ortak portre çizimiyle (PortraitArt), ifade anahtarları aynı
             var look = new Uzay.Game.PortraitArt.Look { Bg = bg, Skin = skin, HairCol = hair, Coat = coat, Trim = coat.Lightened(0.3f), Mood = Uzay.Game.PortraitArt.MoodOf(_expr), Eye = new Color(0.35f, 0.25f, 0.15f), Jaw = 0.74f };
@@ -500,6 +503,9 @@ public partial class StoryPortrait : Control
                 case "usta": look.Style = Uzay.Game.PortraitArt.Hair.Receding; look.Beard = true; look.Old = true; look.Jaw = 0.84f; look.Earpiece = true; look.Eye = new Color(0.4f, 0.5f, 0.55f); break;
                 case "vela": look.Style = Uzay.Game.PortraitArt.Hair.Long; look.Collar = true; look.Jaw = 0.66f; look.Rank = 3; break;
                 case "noor": look.Style = Uzay.Game.PortraitArt.Hair.Cap; look.Collar = true; look.Rank = 4; look.Jaw = 0.78f; look.Trim = coat.Darkened(0.2f); break;
+                // yoldaş Nehir: abisinin büyük gelen kurye ceketi (turuncu şerit), dalgalı kısa saç; bozulunca gözde gri ışık (cold/broken)
+                case "nehir": look.Style = Uzay.Game.PortraitArt.Hair.Swoop; look.Trim = new Color(0.85f, 0.45f, 0.23f); look.Jaw = 0.68f; look.Scarf = true;
+                    look.Eye = _expr is "cold" or "broken" ? new Color(0.62f, 0.62f, 0.66f) : new Color(0.32f, 0.22f, 0.14f); break;
                 case "kuzgun": look.Style = Uzay.Game.PortraitArt.Hair.Mohawk; look.Patch = true; look.Scar = true; look.Scarf = true; look.Trim = new Color(0.75f, 0.2f, 0.15f); look.Jaw = 0.88f; look.Eye = new Color(0.6f, 0.5f, 0.2f); break;
             }
             Uzay.Game.PortraitArt.Bust(this, s, look);

@@ -4365,3 +4365,149 @@ SET_POSTFX_TIP,"Vignette, region color tone and short screen effects. Off on Low
 SET_DISTORT,Distortion effects,Distorsiyon efektleri
 SET_DISTORT_TIP,"Heat waves on shield hits and explosions, color split when hit, speed blur. Turn off if motion bothers you.","Kalkan isabeti ve patlamada ısı dalgası, hasarda renk ayrışması, hız bulanıklığı. Hareket rahatsız ediyorsa kapat."
 SET_VFX_NOTE,"Low: few lights and particles, no bloom (weak GPUs, laptops). Medium: balanced. High: all lights, shadows and particles (mid-range GPU of the last 5-6 years). F3 shows FPS.","Düşük: az ışık ve parçacık, bloom yok (zayıf kart, dizüstü). Orta: dengeli. Yüksek: tüm ışık, gölge ve parçacıklar (son 5-6 yılın orta sınıf kartı). F3 FPS gösterir."
+MS_WHO_NEHIR,"Nehir Dal, navigator","Nehir Dal, seyir subayı"
+MS_REQ_NEHIR,needs a deeper bond with Nehir,Nehir'le daha derin bir bağ gerekir
+MS_EPILOGUE_NEHIR_REACHED,"Nehir flies with you still. There is a grey streak in her hair she refuses to dye. On the bridge, the seat beside her is no longer empty.",Nehir hâlâ seninle uçuyor. Saçında boyamayı reddettiği gri bir tutam var. Köprüde yanındaki koltuk artık boş değil.
+MS_EPILOGUE_NEHIR_REACHED_LOVE,"Two cups in the morning now, and both get drunk. Beside the blue star there is only one name. The other is still busy living.",Artık sabahları iki fincan var ve ikisi de içiliyor. Mavi yıldızın yanında yalnızca bir isim var. Öbürü hâlâ yaşamakla meşgul.
+MS_EPILOGUE_NEHIR_SILENT,She let go of the stone at the last second. She has not spoken since. Every morning she draws a route on the chart and slides it across the table to you.,Taşı son saniyede bıraktı. O günden beri konuşmadı. Her sabah haritaya bir rota çiziyor ve masanın üstünden sana itiyor.
+MS_EPILOGUE_NEHIR_SEALED,"Once, the night the seal closed, something knocked on the other side. Once. You still listen for the second knock.",Mühür kapandığı gece öbür taraftan bir şey bir kez vurdu. Bir kez. İkinci vuruşu hâlâ dinliyorsun.
+MS_EPILOGUE_NEHIR_FORGOT,She draws a route on the chart every morning. She does not know whose route it is. You do.,Her sabah haritaya bir rota çiziyor. Kimin rotası olduğunu bilmiyor. Sen biliyorsun.
+MS_EPILOGUE_NEHIR_THROUGH,"Some nights the comms pick up two voices from beyond the gate, laughing at a joke you can't hear. You leave the channel open.","Bazı geceler telsiz kapının ötesinden, duyamadığın bir şakaya gülen iki ses yakalıyor. Kanalı açık bırakıyorsun."
+MS_C1_BODY_SAY1,That's my brother. Tarık. Can I see the stone? I want to know what he was holding when he died.,Bu benim abim. Tarık. Taşı görebilir miyim? Ölürken neyi tuttuğunu bilmek istiyorum.
+MS_C1_BODY_SAY2,"She signed the body out, then sat on the dock for six hours. Didn't cry. Just counted the ships going by.","Cesedi teslim aldı, sonra altı saat iskelede oturdu. Ağlamadı. Geçen gemileri saydı sadece."
+MS_C1_BODY_DONE1,"I'm a navigator. A good one. You need one, and I need to be where that stone is. Don't make it a thing.","Seyirciyim. İyisiyim. Senin birine ihtiyacın var, benim de o taşın olduğu yerde olmaya. Büyütme."
+MS_C1_BODY_DONE2,She comes aboard with one bag and a courier jacket two sizes too big. It has her brother's name stitched on the pocket.,Tek bir çanta ve iki beden büyük bir kurye ceketiyle gemiye biniyor. Cebinde abisinin adı işli.
+MS_C1_BODY_TITLE,The pilot's sister,Pilotun kız kardeşi
+MS_C1_BODY_TEXT,Someone has come for the Patience's pilot. Dock at the station.,Sabır'ın pilotu için biri geldi. İstasyona yanaş.
+MS_C1_WATCH_SAY1,"His routes. Every run he ever flew, from memory. I'm missing one. I'll get it. Don't sit there. I mean, sit. Empty is the same.","Onun rotaları. Uçtuğu her sefer, ezberden. Biri eksik. Bulacağım. Oraya oturma. Yani otur. Boş olması fark etmez."
+MS_C1_WATCH_ASK,He flew this one drunk once. Landed better than sober. Never let him forget it.,Bunu bir kez sarhoşken uçmuş. Ayıkken olduğundan iyi indi. Bunu ona hiç unutturmadım.
+MS_C1_WATCH_OPT_ASK,Ask about the routes,Rotaları sor
+MS_C1_WATCH_OPT_ASK_TEXT,She talks for an hour. Bond with Nehir grows.,Bir saat konuşur. Nehir'le bağın güçlenir.
+MS_C1_WATCH_JOKE,That was terrible. Do another one. No. Tomorrow. Ration them.,Berbattı. Bir tane daha yap. Hayır. Yarın. İdareli kullan.
+MS_C1_WATCH_OPT_JOKE,Make a bad joke about her handwriting,El yazısı hakkında kötü bir şaka yap
+MS_C1_WATCH_OPT_JOKE_TEXT,"She laughs, late and surprised. Bond grows.",Geç ve şaşkın güler. Bağ güçlenir.
+MS_C1_WATCH_SLEEP,Sure. Right after this one.,Tabii. Bunu bitirince.
+MS_C1_WATCH_OPT_SLEEP,Tell her to get some sleep,Biraz uyumasını söyle
+MS_C1_WATCH_OPT_SLEEP_TEXT,She does not. The lamp stays on until morning.,Uyumaz. Lamba sabaha kadar yanar.
+MS_C1_WATCH_TITLE,First watch,İlk nöbet
+MS_C1_WATCH_TEXT,Nehir has the night watch. She is drawing on the chart.,Gece nöbeti Nehir'de. Haritanın üstüne bir şeyler çiziyor.
+MS_C2_LOGBOOK_SAY1,"Fuel, cargo, a joke about a customs officer. Then, three days before the gate went dark: ""The stone said my name tonight. It sounded like Mum.""","Yakıt, yük, bir gümrükçü hakkında bir şaka. Sonra, kapı kararmadan üç gün önce: ""Taş bu gece adımı söyledi. Annem gibi çıktı sesi."""
+MS_C2_LOGBOOK_LISTEN,"She used to say our names together, like one word. Nehirtarık. Nobody says it now.","İsimlerimizi birlikte söylerdi, tek kelime gibi. Nehirtarık. Artık kimse söylemiyor."
+MS_C2_LOGBOOK_OPT_LISTEN,Let her talk,Konuşmasına izin ver
+MS_C2_LOGBOOK_OPT_LISTEN_TEXT,She tells you about their mother. Bond grows.,Sana annelerini anlatır. Bağ güçlenir.
+MS_C2_LOGBOOK_FIN,Thank you. I couldn't have heard it in my own voice.,Teşekkür ederim. Kendi sesimle duyamazdım.
+MS_C2_LOGBOOK_OPT_FINISH,Finish the logbook together,Defteri birlikte bitir
+MS_C2_LOGBOOK_OPT_FINISH_TEXT,You read the last page aloud for her. Bond grows.,Son sayfayı onun için yüksek sesle okursun. Bağ güçlenir.
+MS_C2_LOGBOOK_LEAVE,It's fine. I'm fine. Forty-one pages. Done.,Sorun yok. İyiyim. Kırk bir sayfa. Bitti.
+MS_C2_LOGBOOK_OPT_LEAVE,Give her some space,Ona biraz alan bırak
+MS_C2_LOGBOOK_OPT_LEAVE_TEXT,She reads it alone. You hear her counting through the door.,Tek başına okur. Kapının ardından saydığını duyarsın.
+MS_C2_LOGBOOK_TITLE,Tarık's logbook,Tarık'ın seyir defteri
+MS_C2_LOGBOOK_TEXT,Nehir asks you to read her brother's logbook with her. She can't do the last pages alone.,Nehir abisinin seyir defterini onunla okumanı istiyor. Son sayfaları tek başına okuyamıyor.
+MS_C2_SHIELD_SAY1,She sealed the breach with her own body against the plate for forty seconds. Nobody ordered her to. She didn't ask anyone.,Yarığı kırk saniye boyunca kendi bedenini levhaya dayayarak kapattı. Kimse emretmedi. Kimseye sormadı.
+MS_C2_SHIELD_DONE1,"Don't look at me like that. It was me or the engine, and you need the engine more. That's just arithmetic.","Bana öyle bakma. Ya ben ya motor, ve motora daha çok ihtiyacın var. Basit hesap."
+MS_C2_SHIELD_DONE2,That girl doesn't think her life is worth an engine. Somebody should tell her. Not me. You.,O kız hayatının bir motor etmediğini düşünüyor. Biri ona söylemeli. Ben değil. Sen.
+MS_C2_SHIELD_TITLE,Her own blood,Kendi kanı
+MS_C2_SHIELD_TEXT,The shard rain cracked the engine room. Nehir went in herself. Stay with her while the medic works.,Kırık yağmuru motor odasını çatlattı. Nehir kendisi girdi. Doktor çalışırken yanında kal.
+MS_C2_GRAVE_SAY1,"The capsule falls toward the light. Nehir does not cry. She counts out loud: ""Thirty-one. Thirty-one years. All right. I've counted.""","Kapsül ışığa doğru düşüyor. Nehir ağlamıyor. Yüksek sesle sayıyor: ""Otuz bir. Otuz bir yıl. Tamam. Saydım."""
+MS_C2_GRAVE_HAND,Don't say anything. Just. This.,Bir şey söyleme. Sadece. Bu.
+MS_C2_GRAVE_OPT_HAND,Take her hand,Elini tut
+MS_C2_GRAVE_OPT_HAND_TEXT,She holds on hard and does not let go until the capsule is gone. Bond grows.,Sıkıca tutar ve kapsül kaybolana kadar bırakmaz. Bağ güçlenir.
+MS_C2_GRAVE_STAND,He'd have made a joke now. Something awful. I can't think of one.,Şimdi bir şaka yapardı. Berbat bir şey. Aklıma gelmiyor.
+MS_C2_GRAVE_OPT_STAND,Stand beside her,Yanında dur
+MS_C2_GRAVE_OPT_STAND_TEXT,"Shoulder to shoulder, saying nothing. Bond grows.","Omuz omuza, hiçbir şey söylemeden. Bağ güçlenir."
+MS_C2_GRAVE_WORK,Right. Course is laid in. Good. Work is good.,Tamam. Rota girildi. İyi. İş iyidir.
+MS_C2_GRAVE_OPT_WORK,Talk about the next job,Sıradaki işten konuş
+MS_C2_GRAVE_OPT_WORK_TEXT,She nods and goes to the helm. You can't tell if that helped.,Başını sallayıp dümene geçer. İşe yarayıp yaramadığını anlayamazsın.
+MS_C2_GRAVE_TITLE,Burial at a blue star,Mavi yıldıza gömü
+MS_C2_GRAVE_TEXT,"Tarık's body goes to a blue star, as couriers ask. Nehir wants you there.","Tarık'ın bedeni, kuryelerin istediği gibi mavi bir yıldıza gidiyor. Nehir orada olmanı istiyor."
+MS_C2_VOICE_DONE1,"The morning shift finds Nehir asleep in the hold, curled up beside the stone's case, her hand flat on the lid.","Sabah vardiyası Nehir'i ambarda, taşın kutusunun yanında kıvrılmış uyurken buluyor; eli kapağın üstünde, düz duruyor."
+MS_C2_VOICE_DONE2,The floor was warm. That's all. Is there coffee? Two sugars. No. Three.,Zemin sıcaktı. O kadar. Kahve var mı? İki şeker. Yok. Üç.
+MS_C2_VOICE_TITLE,A warm floor,Sıcak zemin
+MS_C2_VOICE_TEXT,Something small happened last night. Carry on; the day will show it.,Dün gece küçük bir şey oldu. Devam et; gün gösterecek.
+MS_C3_HOURS_SAY1,"I must have nodded off. It happens. You're looking at me like Usta looks at the reactor. I'm fine. Look, I'm smiling.","Uyuklamışım. Olur böyle. Bana Usta'nın reaktöre baktığı gibi bakıyorsun. İyiyim. Bak, gülümsüyorum."
+MS_C3_HOURS_TALK,"Nothing. A voice. Like a radio in another room. It's nice. That's what's wrong with it, isn't it.","Hiçbir şey. Bir ses. Başka bir odada çalan bir radyo gibi. Güzel. Sorun da bu, değil mi."
+MS_C3_HOURS_OPT_TALK,Sit with her and ask what she heard,Yanına otur ve ne duyduğunu sor
+MS_C3_HOURS_OPT_TALK_TEXT,"She almost answers. Next day she is lighter, joking again. Hope grows.","Neredeyse cevap verir. Ertesi gün daha hafif, yine şaka yapıyor. Umut büyür."
+MS_C3_HOURS_LOCK,Good idea. Yes. Lock it. Give the key to Usta. Not me. Definitely not me.,İyi fikir. Evet. Kilitle. Anahtarı Usta'ya ver. Bana değil. Kesinlikle bana değil.
+MS_C3_HOURS_OPT_LOCK,Move the stone to a locked case,Taşı kilitli bir kutuya taşı
+MS_C3_HOURS_OPT_LOCK_TEXT,"She agrees too quickly. The gaps stop, for a while. Hope grows.",Fazla çabuk kabul eder. Boşluklar bir süre durur. Umut büyür.
+MS_C3_HOURS_TRUST,Thank you. Really. You're the only one who doesn't look at me like I'm cracked.,Teşekkür ederim. Gerçekten. Bana çatlakmışım gibi bakmayan tek kişi sensin.
+MS_C3_HOURS_OPT_TRUST,Take her word for it,Sözüne güven
+MS_C3_HOURS_OPT_TRUST_TEXT,"She is grateful, and sleeps in the hold again that night.",Minnettar olur ve o gece yine ambarda uyur.
+MS_C3_HOURS_TITLE,Three missing hours,Kayıp üç saat
+MS_C3_HOURS_TEXT,The nav log has a three-hour gap from Nehir's watch. She says she was tired.,Seyir kaydında Nehir'in nöbetinden üç saatlik bir boşluk var. Yorgun olduğunu söylüyor.
+MS_C3_SHORE_SAY1,"They sell warmth here by the hour. Imagine. I bought ten minutes. It felt like being held by someone who's paid to. Better than nothing. Worse, too.",Burada sıcaklığı saatle satıyorlar. Düşünsene. On dakika aldım. Para alan birinin sarılması gibiydi. Hiç yoktan iyi. Daha kötü de.
+MS_C3_SHORE_SAY2,"It was supposed to be me. That night. On the Patience. I was tired, I asked him to take my run. He said yes. He always said yes.","O gece ben olacaktım. Sabır'da. Yorgundum, seferimi almasını istedim. Evet dedi. Hep evet derdi."
+MS_C3_SHORE_LOVE,Will you say that tomorrow too? I don't like tomorrows. They always take something.,Bunu yarın da söyler misin? Yarınları sevmem. Hep bir şey alırlar.
+MS_C3_SHORE_OPT_LOVE,Tell her you're glad it wasn't her,Onun olmadığına sevindiğini söyle
+MS_C3_SHORE_OPT_LOVE_TEXT,"The truest thing you have said to anyone. Bond grows, and something more.","Birine söylediğin en doğru şey. Bağ güçlenir, ve daha fazlası."
+MS_C3_SHORE_FRIEND,Say it again. No. Don't. I'll keep the first one.,Bir daha söyle. Hayır. Söyleme. İlkini saklayacağım.
+MS_C3_SHORE_OPT_FRIEND,Tell her it wasn't her fault,Onun suçu olmadığını söyle
+MS_C3_SHORE_OPT_FRIEND_TEXT,"She doesn't believe you, but she lets you say it twice. Bond grows.",Sana inanmaz ama iki kez söylemene izin verir. Bağ güçlenir.
+MS_C3_SHORE_FAR,Forget I said that. Market air. Makes people stupid.,Söylediğimi unut. Pazar havası. İnsanı aptallaştırıyor.
+MS_C3_SHORE_OPT_FAR,Say nothing and walk her back,Hiçbir şey söyleme ve onu geri götür
+MS_C3_SHORE_OPT_FAR_TEXT,"She talks about the market all the way back, very brightly.","Dönüş boyunca pazardan, çok neşeli bir sesle bahseder."
+MS_C3_SHORE_TITLE,Shore leave,Karaya çıkış
+MS_C3_SHORE_TEXT,One free night at the warm market. Dock and find Nehir on the promenade.,Sıcak pazarda bir serbest gece. Yanaş ve Nehir'i gezinti yolunda bul.
+MS_C3_GREY_SAY1,Grey. Same grey as my cough. She says it's dust. I've had dust in my hair forty years. Dust washes out.,Gri. Benim öksürüğümle aynı gri. Toz diyor. Kırk yıldır saçımda toz var. Toz yıkanınca çıkar.
+MS_C3_GREY_SAY2,It's dust. I told you. Why does everyone keep asking. I'm fine. He's fine. I mean I'm fine.,Toz. Söyledim. Neden herkes sorup duruyor. İyiyim. O iyi. Yani ben iyiyim.
+MS_C3_GREY_USTA,You too? Then it's not just me. That's worse. That's better. I don't know.,Sende de mi? O zaman sadece ben değilim. Bu daha kötü. Daha iyi. Bilmiyorum.
+MS_C3_GREY_OPT_USTA,Take her to Usta together,Onu birlikte Usta'ya götür
+MS_C3_GREY_OPT_USTA_TEXT,Usta makes her tea and tells her about his own cough. She listens. Hope grows.,Usta ona çay yapar ve kendi öksürüğünü anlatır. Dinler. Umut büyür.
+MS_C3_GREY_REM,He couldn't whistle. Tried his whole life. Sounded like a leaking valve. I miss the valve.,Islık çalamazdı. Ömrü boyunca denedi. Sızdıran bir vana gibi çıkardı. O vanayı özlüyorum.
+MS_C3_GREY_OPT_REMEMBER,Ask her to tell you one thing about Tarık,Tarık hakkında bir şey anlatmasını iste
+MS_C3_GREY_OPT_REMEMBER_TEXT,"For ten minutes she is herself again, laughing. Hope grows.","On dakika boyunca yine kendisi, gülüyor. Umut büyür."
+MS_C3_GREY_LET,Thank you. You're kind. He'd have liked you. He'd have told you so. Loudly.,Teşekkürler. Naziksin. Seni severdi. Söylerdi de. Yüksek sesle.
+MS_C3_GREY_OPT_LET,Let it go,Üstüne gitme
+MS_C3_GREY_OPT_LET_TEXT,She thanks you. That night the hold is warm again.,Teşekkür eder. O gece ambar yine sıcak.
+MS_C3_GREY_TITLE,A grey streak,Gri bir tutam
+MS_C3_GREY_TEXT,Usta has noticed something in Nehir's hair. He wants you to look.,"Usta, Nehir'in saçında bir şey fark etti. Senin de bakmanı istiyor."
+MS_C4_ROUTE_SAY1,I turned it back. I turned it back myself. Doesn't that count? Tell me that counts.,Geri çevirdim. Kendim çevirdim. Bu sayılmaz mı? Sayıldığını söyle.
+MS_C4_ROUTE_HELM,It counts. Okay. It counts. Stay till my shift ends. Please.,Sayılıyor. Tamam. Sayılıyor. Vardiyam bitene kadar kal. Lütfen.
+MS_C4_ROUTE_OPT_HELM,Stand at the helm with her,Dümende onunla dur
+MS_C4_ROUTE_OPT_HELM_TEXT,You don't take the controls. You just stay. Hope grows.,Kumandayı almazsın. Sadece kalırsın. Umut büyür.
+MS_C4_ROUTE_LOCK,"Of course. Right call, Captain. I'd have done the same.","Elbette. Doğru karar, kaptan. Ben de aynısını yapardım."
+MS_C4_ROUTE_OPT_LOCKOUT,Lock her out of navigation,Seyir sisteminden erişimini kapat
+MS_C4_ROUTE_OPT_LOCKOUT_TEXT,Safe. She hands over her codes without a word.,Güvenli. Kodlarını tek kelime etmeden teslim eder.
+MS_C4_ROUTE_TITLE,A wrong turn,Yanlış dönüş
+MS_C4_ROUTE_TEXT,"For one hour last night, the ship flew toward a dead star. Then the course was corrected. Nehir was at the helm.",Dün gece bir saat boyunca gemi ölü bir yıldıza doğru uçtu. Sonra rota düzeltildi. Dümende Nehir vardı.
+MS_C4_HALF_SAY1,"I need to tell you something. The voice. In the stone. It's him. It says he doesn't blame me. It says if I come, I can hear him say it. I just want to hear him",Sana bir şey söylemem lazım. Ses. Taştaki. O. Beni suçlamadığını söylüyor. Gelirsem kendi ağzından duyabilirmişim. Sadece onu duymak istiyorum
+MS_C4_HALF_SAY2,She stops in the middle of the word and does not finish it.,Kelimenin ortasında duruyor ve bitirmiyor.
+MS_C4_HALF_HERE,Here. Okay. Here is a good word. Say it in the morning too.,Burada. Tamam. Burada güzel bir kelime. Sabah da söyle.
+MS_C4_HALF_OPT_HERE,"""Whatever you hear, I'm here.""","""Ne duyarsan duy, ben buradayım."""
+MS_C4_HALF_OPT_HERE_TEXT,"She sleeps beside you, or near you, without the stone. Hope grows.",Taş olmadan yanında ya da yakınında uyur. Umut büyür.
+MS_C4_HALF_STONE,Here. Take it. I'm glad. I'm glad you asked.,Al. Senin olsun. Sevindim. Sorduğuna sevindim.
+MS_C4_HALF_OPT_STONE,"""Give me the stone.""","""Taşı bana ver."""
+MS_C4_HALF_OPT_STONE_TEXT,She hands it over at once. Too easily.,Hemen verir. Fazla kolay.
+MS_C4_HALF_SIL,Right. Late. Sleep.,Tamam. Geç oldu. Uyu.
+MS_C4_HALF_OPT_SILENCE,Say nothing,Hiçbir şey söyleme
+MS_C4_HALF_OPT_SILENCE_TEXT,"She nods as if you had answered, and goes.",Cevap vermişsin gibi başını sallar ve gider.
+MS_C4_HALF_TITLE,Half a confession,Yarım bir itiraf
+MS_C4_HALF_TEXT,"Late on the last quiet night, Nehir knocks on your door.",Son sakin gecenin geç saatinde Nehir kapını çalıyor.
+MS_C4_BETRAYAL_SAY1,"On the bridge, one note in her small handwriting: ""It wasn't a lie. None of it."" If you took the stone last night, its case is empty: she had made a copy weeks ago.","Köprüde, onun küçük el yazısıyla tek bir not: ""Yalan değildi. Hiçbiri."" Dün gece taşı aldıysan kutusu boş: haftalar önce bir kopyasını yapmış."
+MS_C4_BETRAYAL_SAY2,"Open the door, little sister. There is no cold here. There is nothing here at all.","Kapıyı aç, kardeşim. Burada soğuk yok. Burada hiçbir şey yok."
+MS_C4_BETRAYAL_SAY3,I am the Hollow Mother. I bought the stones with grey credits. I gave your archivist his grey hands and your old man his cough. The Keepers closed the gates to keep me asleep. The Ash ran from me and called it rising.,"Ben Boş Ana'yım. Taşları gri kredilerle aldım. Arşivcinize gri ellerini, yaşlı adamınıza öksürüğünü verdim. Bekçiler beni uyutmak için kapıları kapattı. Kül benden kaçtı ve buna yükseliş dedi."
+MS_C4_BETRAYAL_SAY4,Captain. It's me. Stop me. Please. I'm sorry. I'm so sorry. He's right there.,Kaptan. Benim. Durdur beni. Lütfen. Özür dilerim. Çok özür dilerim. Tam orada.
+MS_C4_BETRAYAL_REACH1,"""Tell Nehir she owes me a coffee."" You read it to her. Not forgiveness. Just a debt between the living.","""Nehir'e söyle, bana bir kahve borçlu."" Ona okuyorsun. Af değil. Yalnızca yaşayanlar arasında bir borç."
+MS_C4_BETRAYAL_REACH2,That's him. That's really him. The other voice never once asked me for anything.,Bu o. Bu gerçekten o. Öbür ses benden bir kez bile bir şey istemedi.
+MS_C4_BETRAYAL_REACH3,She breaks the stone on the shuttle's console with both hands. The gate stops opening. It is yours to decide now.,Taşı iki eliyle mekiğin konsolunda kırıyor. Kapı açılmayı bırakıyor. Karar artık senin.
+MS_C4_BETRAYAL_OPT_REACH,Reach her: say Tarık's real last words,Ona uzan: Tarık'ın gerçek son sözlerini söyle
+MS_C4_BETRAYAL_OPT_REACH_TEXT,"The last line of the logbook, the one only you two read. If anything can reach her, this can.","Seyir defterinin son satırı, yalnızca ikinizin okuduğu. Ona bir şey ulaşabilecekse, bu ulaşır."
+MS_C4_BETRAYAL_TALK,Keep going. Your voice. Keep going. I can almost hear only you.,Devam et. Sesin. Devam et. Neredeyse yalnızca seni duyabiliyorum.
+MS_C4_BETRAYAL_OPT_TALK,Keep talking to her as you fly,Uçarken onunla konuşmaya devam et
+MS_C4_BETRAYAL_OPT_TALK_TEXT,She hears you. Her hands slow down. They do not stop.,Seni duyuyor. Elleri yavaşlıyor. Durmuyor.
+MS_C4_BETRAYAL_GO,"The comms light keeps blinking all the way to the gate. You do not answer it. Later, that is what you remember.",Telsiz ışığı kapıya kadar yanıp sönmeye devam ediyor. Cevap vermiyorsun. Sonradan aklında kalan bu oluyor.
+MS_C4_BETRAYAL_OPT_GO,Cut the channel and fly to the gate,Kanalı kapat ve kapıya uç
+MS_C4_BETRAYAL_OPT_GO_TEXT,"No more words. Whatever happens at the gate, happens.",Artık söz yok. Kapıda ne olacaksa olur.
+MS_C4_BETRAYAL_TITLE,The grey womb,Gri rahim
+MS_C4_BETRAYAL_TEXT,"Morning. The shuttle is gone, and the key with it. Nehir is at the Silent Gate, opening it. She is on the comms.","Sabah. Mekik yok, anahtar da. Nehir Sessiz Kapı'da, onu açıyor. Telsizde."
+MS_M1_NET_NEHIR,My brother drank his coffee far too sweet. So I drink it that way too. I hate it.,Abim kahveyi çok şekerli içerdi. Ben de öyle içiyorum. Sevmiyorum.
+MS_M2_CONVOY_NEHIR,You said 'we' just now. To the convoy captain. 'We'll take the rear.' I heard it.,Az önce 'biz' dedin. Konvoy kaptanına. 'Arkayı biz alırız.' Duydum.
+MS_M2_RAVEN_NEHIR,Tarık liked this star. That's a lie. He never saw it. I saw it. I thought I'd say so.,Tarık bu yıldızı severdi. Yalan. Hiç görmedi. Ben gördüm. Söyleyeyim dedim.
+MS_M3_TRUST_NEHIR,"I'll take the night watch. No, really. I should. I mean I want to.","Bu gece nöbeti ben alırım. Hayır, gerçekten. Almalıyım. Yani istiyorum."
+MS_M3_TALLY_NEHIR,They count everything. I wonder what number I am. Don't answer that.,Her şeyi sayıyorlar. Ben kaçıncıyım acaba. Cevap verme.
+MS_M3_DREAM_NEHIR,The hold was warm again. I don't know why it was warm. I don't know why I went down there.,Ambar yine sıcaktı. Neden sıcaktı bilmiyorum. Neden oraya indiğimi de bilmiyorum.
+MS_M3_BROKER_NEHIR,"He said the grey one is already on your ship. He meant the stone. He meant the stone, right?","Gri olan zaten gemide dedi. Taşı kastetti. Taşı kastetti, değil mi?"
+MS_M4_FORGE_NEHIR,"If I asked you for something without telling you what, would you say yes? Hypothetically. Forget it.",Sana ne olduğunu söylemeden bir şey istesem evet der misin? Varsayalım. Boş ver.
+MS_M4_WARDENS_NEHIR,My brother used to say... he used to say something. I can't remember it. It took that too.,Abim derdi ki... bir şey derdi. Hatırlamıyorum. Onu da aldı.
+MS_M4_STORM_NEHIR,"Usta's coughing again. I'll go. No, I'll go. Sit.","Usta yine öksürüyor. Ben giderim. Hayır, ben giderim. Otur."

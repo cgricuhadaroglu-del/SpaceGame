@@ -178,7 +178,7 @@ def tale(aid, where, family, verb, title, rumor, steps, mood="", atmos=None):
 
 M = []
 HERE = os.path.dirname(os.path.abspath(__file__))
-for _part in ("main_arc.py", "main_arc2.py", "main_arc3.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "tales.py", "tales2.py", "lore.py"):
+for _part in ("main_arc.py", "main_arc2.py", "main_arc3.py", "companion.py", "main_order.py", "side_arcs.py", "ancient_arcs.py", "alien_arcs.py", "tales.py", "tales2.py", "lore.py"):
     _p = os.path.join(HERE, _part)
     if os.path.exists(_p):
         exec(compile(open(_p, encoding="utf-8").read(), _p, "exec"), globals())
