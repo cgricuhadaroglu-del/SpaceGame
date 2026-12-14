@@ -35,6 +35,17 @@ public partial class Main
         if (m.LastStarType is { } st) { Toast(string.Format(Tr("TOAST_STAR_TYPE"), Tr("CODEX_STAR_" + st.ToUpperInvariant()), Round17.StarTypeResearch)); m.LastStarType = null; }
         if (m.LastFuel is { } lf) { Toast(string.Format(Tr("TOAST_NO_FUEL"), lf.Split('|')[1]), true); AudioDirector.Ui("ui_error"); m.LastFuel = null; }
         if (m.LastBattleEvent is { } be) { var bf = be.Split('|'); Toast(string.Format(Tr(bf[0] == "allies" ? "TOAST_BATTLE_ALLIES" : "TOAST_BATTLE_ENEMIES"), bf[1]), true); AudioDirector.Ui("alert"); m.LastBattleEvent = null; }
+        if (m.LastAutoRule is { } ar)
+        {
+            var af = ar.Split('|');
+            Toast(af[0] switch
+            {
+                "sell" => string.Format(Tr("TOAST_RULE_SELL"), Tr("GOOD_" + af[1].ToUpperInvariant())),
+                "repair" => string.Format(Tr("TOAST_RULE_REPAIR"), af[1]),
+                _ => string.Format(Tr("TOAST_RULE_FUEL"), af[1]),
+            });
+            m.LastAutoRule = null;
+        }
         if (m.LastCommand is { } lc) { Toast(string.Format(Tr("TOAST_COMMAND_TAKEOVER"), lc), true); AudioDirector.Ui("alert"); m.LastCommand = null; }
         if (m.LastEliteCall > 0) { Toast(string.Format(Tr("TOAST_ELITE_CALL"), m.LastEliteCall), true); AudioDirector.Ui("alert"); m.LastEliteCall = 0; }
     }

@@ -170,7 +170,22 @@ public partial class TradePanel : CanvasLayer
             _goods.AddChild(new Label { Text = $"{ship.CargoOf(g):0.#}" });
             _goods.AddChild(new Label { Text = m is null ? "—" : $"{m.Stock:0}" });
             _goods.AddChild(new Label { Text = m is null ? "—" : $"{Economy.BuyPrice(_sim, _station, g):0.0}" });
-            _goods.AddChild(new Label { Text = m is null ? Tr("TRADE_NOT_WANTED") : $"{Economy.SellPrice(_sim, _station, g):0.0}" });
+            // satış fiyatı + son günlerin eğilim grafiği (Q276-277, 14.12)
+            var sellCell = new HBoxContainer();
+            sellCell.AddChild(new Label { Text = m is null ? Tr("TRADE_NOT_WANTED") : $"{Economy.SellPrice(_sim, _station, g):0.0}" });
+            var trend = PriceTrend.Of(_sim, _station.Id, g);
+            if (m is not null && trend.Count >= 2)
+            {
+                float ch = PriceTrend.Change(trend);
+                sellCell.AddChild(new Sparkline
+                {
+                    Values = trend.ToArray(), CustomMinimumSize = new Vector2(46, 20), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+                    LineColor = ch > 0.05f ? UiTheme.Good : ch < -0.05f ? UiTheme.Bad : Paper.Ink,
+                    TooltipText = string.Format(Tr(ch > 0.05f ? "TRADE_TREND_UP" : ch < -0.05f ? "TRADE_TREND_DOWN" : "TRADE_TREND_FLAT"), trend.Count, trend.Min(), trend.Max(), ch * 100),
+                    MouseFilter = Control.MouseFilterEnum.Stop,
+                });
+            }
+            _goods.AddChild(sellCell);
             // bilinen en iyi satış yeri (görev 52): buradan iyiyse yeşil
             var best = PriceBook.BestSell(_sim, g, _station.Id);
             float here = m is null ? 0 : Economy.SellPrice(_sim, _station, g);
@@ -512,6 +527,17 @@ public partial class TradePanel : CanvasLayer
         _services.AddChild(new HSeparator());
     }
 
+    /// <summary>Subay eğitimi düğmesi (Training.cs): günde bir kez, ücretli; ipucunda deneyim ilerlemesi.</summary>
+    private void AddTrainButton(HBoxContainer row, Officer o)
+    {
+        string name = o.Name;
+        var t = Small(string.Format(Tr("OFFICER_TRAIN"), Training.Cost(o)), () => Do((s, st) => Training.Train(_sim, s, name)),
+            Training.CanTrain(_sim, o) && _sim.Credits >= Training.Cost(o));
+        t.TooltipText = string.Format(Tr("OFFICER_TRAIN_TIP"), Training.Xp, OfficerXp.Progress(_sim, o) * 100);
+        t.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+        row.AddChild(t);
+    }
+
     private void AddOfficerSection()
     {
         _services.AddChild(Header(Tr("SERVICE_OFFICERS")));
@@ -527,6 +553,7 @@ public partial class TradePanel : CanvasLayer
                 CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center,
             });
             if (o is not null) { var b = Small(Tr("OFFICER_DISMISS"), () => Do((s, st) => Officers.Dismiss(_sim, s, role)), true); b.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; row.AddChild(b); }
+            if (o is not null && o.Level < 3) AddTrainButton(row, o);
             _services.AddChild(row);
         }
         // komuta zinciri (14.12): grup komutanları
@@ -541,6 +568,7 @@ public partial class TradePanel : CanvasLayer
                 CustomMinimumSize = new Vector2(440, 0), VerticalAlignment = VerticalAlignment.Center,
             });
             var b = Small(Tr("OFFICER_DISMISS"), () => Do((s, st) => Command.Dismiss(_sim, s, di)), true); b.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter; row.AddChild(b);
+            if (d.Level < 3) AddTrainButton(row, d);
             _services.AddChild(row);
         }
         _services.AddChild(new Label { Text = string.Format(Tr("OFFICER_CHAIN_HELP"), Command.MaxDeputies), AutowrapMode = TextServer.AutowrapMode.WordSmart, Modulate = new Color(1, 1, 1, 0.65f) });

@@ -92,6 +92,13 @@ public static class FleetUi
         tac.AddChild(Tip(Btn(T("FLEET_RANK"), () => { Round12.RankSlots(sim); changed(); }), "FLEET_RANK_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoRetreat ? "FLEET_AUTORETREAT_ON" : "FLEET_AUTORETREAT_OFF"), () => { sim.Mech.AutoRetreat = !sim.Mech.AutoRetreat; changed(); }), "FLEET_AUTORETREAT_TIP"));
         tac.AddChild(Tip(Btn(T(sim.Mech.AutoResupply ? "FLEET_AUTOAMMO_ON" : "FLEET_AUTOAMMO_OFF"), () => { sim.Mech.AutoResupply = !sim.Mech.AutoResupply; changed(); }), "FLEET_AUTOAMMO_TIP"));
+        // eşik kuralları (Q104/Q345, 14.12): istasyonda kendiliğinden onar, yakıt al, iyi fiyata sat; kasa payının altına inmez
+        var rl = sim.Mech.Rules;
+        string Pct(int v) => v == 0 ? T("RULE_OFF") : v.ToString();
+        tac.AddChild(Tip(Btn(string.Format(T("RULE_REPAIR"), Pct(rl.RepairBelow)), () => { sim.Mech.Rules = rl with { RepairBelow = AutoRules.Next(AutoRules.RepairSteps, rl.RepairBelow) }; changed(); }), "RULE_REPAIR_TIP"));
+        tac.AddChild(Tip(Btn(string.Format(T("RULE_FUEL"), Pct(rl.FuelKeep)), () => { sim.Mech.Rules = rl with { FuelKeep = AutoRules.Next(AutoRules.FuelSteps, rl.FuelKeep) }; changed(); }), "RULE_FUEL_TIP"));
+        tac.AddChild(Tip(Btn(string.Format(T("RULE_SELL"), Pct(rl.SellAbove)), () => { sim.Mech.Rules = rl with { SellAbove = AutoRules.Next(AutoRules.SellSteps, rl.SellAbove) }; changed(); }), "RULE_SELL_TIP"));
+        tac.AddChild(Tip(Btn(string.Format(T("RULE_RESERVE"), rl.Reserve), () => { sim.Mech.Rules = rl with { Reserve = AutoRules.Next(AutoRules.ReserveSteps, rl.Reserve) }; changed(); }), "RULE_RESERVE_TIP"));
         // yükseltilebilir gemi ipucu (görev 405): tersanede tek tıkla yükseltme
         if (Session.Data is { } gd)
         {

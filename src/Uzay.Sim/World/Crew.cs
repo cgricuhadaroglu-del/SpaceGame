@@ -61,6 +61,7 @@ public static class Crew
         sim.CrewDayTimer -= DaySeconds;
         sim.Day++;
         Deposits.OnNewDay(sim); // maden yenilenmesi (Q56)
+        PriceTrend.OnNewDay(sim); // ticaret eğilimi (Q276)
         float bill = sim.CrewTotal * Wage + Officers.Wages(sim) + Upkeep.Daily(sim) + sim.WagesOwed;
         if (bill <= 0) return;
         if (sim.Credits >= bill)
