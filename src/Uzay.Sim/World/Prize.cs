@@ -19,9 +19,9 @@ public static class Prize
     public const float ScrapShare = 0.25f;
     public const float Ransom = 80f;
 
-    public static void CheckDisable(Simulation sim, Ship ship)
+    public static void CheckDisable(Simulation sim, Ship ship, bool force = false)
     {
-        if (ship.Disabled || ship.Ai != AiKind.Pirate || ship.Faction == Story.AshFaction || ship.HullHp > ship.HullMax * DisableAt) return;
+        if (ship.Disabled || ship.Ai != AiKind.Pirate || ship.Faction == Story.AshFaction || !force && ship.HullHp > ship.HullMax * DisableAt) return;
         ship.Disabled = true;
         ship.DisabledTimer = ScuttleTime;
         ship.Shield = 0;

@@ -21,6 +21,11 @@ public sealed class DesignCells
     public readonly int[]?[] CellParts;
     /// <summary>Köprünün karesi (bölünmede gemi sayılan yan); köprü yoksa -1.</summary>
     public readonly int Anchor = -1;
+    /// <summary>Çekirdek: köprülerin altındaki kareler. Zırhlıdır; yarısı koparsa gemi ölür.</summary>
+    public readonly bool[] Core;
+    public readonly int CoreCount;
+    /// <summary>Çekirdek karesinin can katsayısı: çekirdek toplam gövde canının <see cref="HullDamage.CoreShare"/> kadarını taşır.</summary>
+    public readonly float CoreArmor = 1f;
 
     private DesignCells(ShipDesign d)
     {
@@ -30,6 +35,7 @@ public sealed class DesignCells
         for (int y = 0; y < H; y++)
             for (int x = 0; x < hull.Layout[y].Length; x++)
                 if (hull.Layout[y][x] != '.') { Hull[y * W + x] = true; Count++; }
+        Core = new bool[W * H];
         PartCells = new int[d.Parts.Count][];
         var per = new List<int>?[W * H];
         var tmp = new List<int>();
@@ -43,9 +49,15 @@ public sealed class DesignCells
                 for (int x = x0; x <= x1; x++)
                     if (Hull[y * W + x] && r.Contains(new Vector2(x + 0.5f, y + 0.5f))) { tmp.Add(y * W + x); (per[y * W + x] ??= new()).Add(i); }
             PartCells[i] = tmp.ToArray();
-            if (Anchor < 0 && d.Parts[i].Def.Category == PartCategory.Bridge && tmp.Count > 0) Anchor = tmp[tmp.Count / 2];
+            if (d.Parts[i].Def.Category == PartCategory.Bridge && tmp.Count > 0)
+            {
+                if (Anchor < 0) Anchor = tmp[tmp.Count / 2];
+                foreach (int c in tmp) if (!Core[c]) { Core[c] = true; CoreCount++; }
+            }
         }
         CellParts = per.Select(l => l?.ToArray()).ToArray();
+        if (CoreCount > 0 && CoreCount < Count)
+            CoreArmor = MathF.Max(1f, HullDamage.CoreShare / (1f - HullDamage.CoreShare) * (Count - CoreCount) / CoreCount);
     }
 }
 
@@ -55,22 +67,50 @@ public sealed class HullCells
     public readonly DesignCells D;
     /// <summary>Kare canı; 0 = kopmuş (ya da hiç yok).</summary>
     public readonly float[] Hp;
+    /// <summary>Sıradan karenin tam canı; çekirdek karesi DesignCells.CoreArmor katı.</summary>
     public readonly float MaxHp;
+    public readonly float TotalMax;
     public int Alive;
+    /// <summary>Kalan karelerin toplam canı (Recount ile güncellenir).</summary>
+    public float Sum;
+    /// <summary>Vuruş dışı hasarla kare koptu; bağlantı ve parçalar bir sonraki adımda çözülür.</summary>
+    public bool Dirty;
 
-    internal HullCells(DesignCells d, float maxHp, float startHp)
+    internal HullCells(DesignCells d, float maxHp, float fraction)
     {
-        D = d; MaxHp = maxHp; Alive = d.Count;
+        D = d; MaxHp = maxHp;
+        TotalMax = maxHp * (d.Count + d.CoreCount * (d.CoreArmor - 1f));
         Hp = new float[d.W * d.H];
-        for (int i = 0; i < Hp.Length; i++) if (d.Hull[i]) Hp[i] = startHp;
+        for (int i = 0; i < Hp.Length; i++) if (d.Hull[i]) Hp[i] = fraction * MaxOf(i);
+        Recount();
     }
 
+    public float MaxOf(int i) => D.Core[i] ? MaxHp * D.CoreArmor : MaxHp;
     public bool IsAlive(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && Hp[y * D.W + x] > 0;
     /// <summary>Gövde karesi var ama kopmuş.</summary>
     public bool IsLost(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && D.Hull[y * D.W + x] && Hp[y * D.W + x] <= 0;
     /// <summary>Görsel durum: 0 kopmuş, 1 ağır hasarlı (yarı canın altı), 2 sağlam.</summary>
-    public int State(int i) => Hp[i] <= 0 ? 0 : Hp[i] < MaxHp * 0.5f ? 1 : 2;
+    public int State(int i) => Hp[i] <= 0 ? 0 : Hp[i] < MaxOf(i) * 0.5f ? 1 : 2;
     public float Share => D.Count == 0 ? 1f : Alive / (float)D.Count;
+    /// <summary>Çekirdek karelerinin hepsi kopmuş mu (köprüsüz tasarımda hep false).</summary>
+    public bool CoreLost
+    {
+        get
+        {
+            if (D.CoreCount == 0) return false;
+            int dead = 0;
+            for (int i = 0; i < Hp.Length; i++) if (D.Core[i] && Hp[i] <= 0) dead++;
+            return dead >= D.CoreCount;
+        }
+    }
+
+    /// <summary>Hp dizisi doğrudan değiştirildikten sonra sayaçları tazeler.</summary>
+    public void Recount()
+    {
+        int alive = 0; float sum = 0;
+        for (int i = 0; i < Hp.Length; i++) if (Hp[i] > 0) { alive++; sum += Hp[i]; }
+        Alive = alive; Sum = sum;
+    }
 }
 
 /// <summary>Gemiden kopan gövde parçası: kendi başına süzülen enkaz (görsel + küçük ganimet). Kayda yazılmaz.</summary>
@@ -97,21 +137,28 @@ public sealed class HullPiece
 
 /// <summary>
 /// Kare kare savaş hasarı (kullanıcı 15.12: "her kare kendi canına sahip, yok olan kare kopsun, bölünen gövde ayrı enkaz olsun").
-/// Gövde havuzu (Ship.HullHp) eskisi gibi geminin ölümünü belirler; aynı hasar vurulan kareye de işlenir.
-/// Kare biterse kopar, artan hasar yakındaki açık karelere geçer. Köprüyle bağı kesilen kareler topluca kopar ve enkaz olur;
-/// karelerinin yarısını yitiren parça da gider. Kütle (dolayısıyla hız ve dönüş) ve güç kalan kısımdan yeniden hesaplanır.
+/// v0.52 (kullanıcı: "gemi hasarı ve ölümü kareye bağlı olsa"): ayrı gövde havuzu yok. Ship.HullHp karelerin toplam canından türer.
+/// Vuruş isabet ettiği kareye işler; kare biterse kopar, artan hasar yakındaki açık karelere geçer. Köprüyle bağı kesilen kareler
+/// topluca kopar ve enkaz olur; karelerinin yarısını yitiren parça da gider. Kütle ve güç kalan kısımdan yeniden hesaplanır.
+/// ÖLÜM KURALI (<see cref="Fate"/>): (1) çekirdek, yani köprülerin altındaki zırhlı karelerin hepsi koparsa; (2) kalan kare oranı
+/// <see cref="MinShare"/> altına inerse; (3) hiç kare canı kalmazsa. Ele geçirilebilir korsan çekirdeğini yitirince önce etkisiz kalır.
+/// Yangın, radyasyon, sızıntı gibi vuruş dışı hasar (HullHp'nin doğrudan azaltılması) bütün karelere eşit dağılır; zayıf kare önce kopar.
 /// </summary>
 public static class HullDamage
 {
-    /// <summary>Kare canı = gövde canının kare payı × bu katsayı (kareler havuzdan biraz dayanıklı: gemi delik deşik olmadan ölmesin).</summary>
-    public const float Toughness = 1.25f;
-    /// <summary>Kopan parça havuzu en çok bu orana kadar indirir; son darbe yine vuruştan gelir.</summary>
-    public const float ChunkFloor = 0.05f;
+    /// <summary>Yapı dayanımı: vuruşun gövdeye işleyen kısmı bu sayıya bölünür (kare kuralı gemiyi eskisinden çabuk öldürmesin diye).</summary>
+    public const float Toughness = 1.4f;
+    /// <summary>Kalan kare oranı bunun altına inerse gemi dağılır.</summary>
+    public const float MinShare = 0.1f;
+    /// <summary>Çekirdeğin (köprü altı kareler) toplam gövde canındaki payı.</summary>
+    public const float CoreShare = 0.3f;
     /// <summary>Bundan küçük gövdeler (dron, kule) tek havuzla kalır.</summary>
     public const int MinCells = 6;
     public const float ChunkLife = 45f;
     public const int MaxChunks = 48;
-    private const int SpreadSteps = 5, SpreadRadius = 2;
+    private const int SpreadRadius = 2;
+    /// <summary>Patlayıcı hasarın çevre karelere dağılan payı.</summary>
+    public const float BlastShare = 0.4f;
 
     public static bool Applies(Ship s) => s.TowerOf is null && s.Ai is not (AI.AiKind.Nest or AI.AiKind.Tower) && s.Design.Hull.Cells >= MinCells;
 
@@ -119,9 +166,9 @@ public static class HullDamage
     {
         if (ship.Cells is { } c) return c;
         var d = DesignCells.For(ship.Design);
-        float max = ship.HullMax / Math.Max(1, d.Count) * Toughness;
-        float start = Math.Clamp(ship.HullHp / Math.Max(1f, ship.HullMax), 0.05f, 1f) * max;
-        return ship.Cells = new HullCells(d, max, start);
+        float max = ship.HullMax / Math.Max(1, d.Count);
+        float frac = Math.Clamp(ship.HullHp / Math.Max(1f, ship.HullMax), 0f, 1f);
+        return ship.Cells = new HullCells(d, max, frac);
     }
 
     /// <summary>Mermi bu noktada gemiye çarpar mı? Kopmuş karenin üstünden geçer (sağlam parça yine tutar).</summary>
@@ -133,7 +180,7 @@ public static class HullDamage
         return part >= 0 && ship.IsPartAlive(part);
     }
 
-    /// <summary>Gövde hasarını vurulan kareye işler. <paramref name="amount"/> havuzdan düşülen miktarla aynıdır.</summary>
+    /// <summary>Gövde hasarını vurulan kareye işler.</summary>
     public static void Apply(Simulation sim, Ship ship, Vector2 worldPoint, float amount, DamageType type = DamageType.Kinetic, string weaponId = "")
     {
         if (amount <= 0 || !Applies(ship)) return;
@@ -146,23 +193,114 @@ public static class HullDamage
         cx = target % d.W; cy = target / d.W;
 
         bool lost = false, changed = false;
-        float left = amount;
-        for (int step = 0; step <= SpreadSteps && target >= 0 && left > 0.001f; step++)
+        float left = amount / Toughness * hc.TotalMax / MathF.Max(1f, ship.HullMax); // gövde canı birimi → kare canı
+        if (type == DamageType.Explosive)
+        {
+            // patlama: hasarın bir kısmı vurulan karenin çevresindeki açık karelere dağılır
+            float share = left * BlastShare; int nb = 0;
+            for (int pass = 0; pass < 2; pass++)
+                for (int y = Math.Max(0, cy - 1); y <= Math.Min(d.H - 1, cy + 1); y++)
+                    for (int x = Math.Max(0, cx - 1); x <= Math.Min(d.W - 1, cx + 1); x++)
+                    {
+                        int i = y * d.W + x;
+                        if (i == target || hc.Hp[i] <= 0 || !Exposed(hc, ship, i)) continue;
+                        if (pass == 0) { nb++; continue; }
+                        int before = hc.State(i);
+                        float take = MathF.Min(hc.Hp[i], share / nb);
+                        hc.Hp[i] -= take; left -= take;
+                        if (hc.Hp[i] <= 0.001f) { hc.Hp[i] = 0; lost = true; }
+                        if (hc.State(i) != before) changed = true;
+                    }
+        }
+        for (int step = 0; step <= d.Count && target >= 0 && left > 0.001f; step++)
         {
             int before = hc.State(target);
             float take = MathF.Min(hc.Hp[target], left);
             hc.Hp[target] -= take; left -= take;
             if (hc.Hp[target] <= 0.001f)
             {
-                hc.Hp[target] = 0; hc.Alive--; lost = true;
+                hc.Hp[target] = 0; lost = true;
                 if (step < 3) sim.Emit(new CombatEvent(CombatEventKind.HullBreak, CellWorld(ship, target), ship.Id, -1, type, weaponId));
             }
             if (hc.State(target) != before) changed = true;
             // artan hasar: yakındaki açık (üstünde sağlam parça olmayan) kareye
-            target = left > 0.001f ? Nearest(hc, new Vector2(cx + 0.5f, cy + 0.5f), ship, exposedOnly: true, radius: SpreadRadius) : -1;
+            // (önce yakın çevre, yoksa en yakın açık kare, o da yoksa en yakın herhangi bir kare: hasar boşa gitmez, hep kareye işler)
+            if (left <= 0.001f) break;
+            var from = new Vector2(cx + 0.5f, cy + 0.5f);
+            target = Nearest(hc, from, ship, exposedOnly: true, radius: SpreadRadius);
+            if (target < 0) target = Nearest(hc, from, ship, exposedOnly: true, radius: int.MaxValue);
+            if (target < 0) target = Nearest(hc, from, ship, exposedOnly: false, radius: int.MaxValue);
         }
+        hc.Recount();
         if (changed) ship.CellVersion++;
         if (lost) Resolve(sim, ship, type, weaponId);
+    }
+
+    /// <summary>
+    /// Geminin akıbeti (kare kuralı). Ölürse Destroyed + patlama olayı; ele geçirilebilir korsan çekirdeğini yitirince etkisiz kalır.
+    /// Ölmediyse teslim olma ve etkisiz kalma eşikleri denenir.
+    /// </summary>
+    public static void Fate(Simulation sim, Ship ship)
+    {
+        if (ship.Destroyed) return;
+        bool dead = ship.HullHp <= 0;
+        if (!dead && ship.Cells is { } hc)
+        {
+            if (hc.Share < MinShare) dead = true;
+            else if (hc.CoreLost)
+            {
+                if (!ship.Disabled) World.Prize.CheckDisable(sim, ship, force: true);
+                if (!ship.Disabled) dead = true;
+            }
+        }
+        if (dead)
+        {
+            ship.Destroyed = true;
+            sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id, Radius: ship.Design.Radius, SizeClass: ship.Design.Hull.SizeClass));
+            return;
+        }
+        World.Prize.CheckSurrender(sim, ship); World.Prize.CheckDisable(sim, ship);
+    }
+
+    /// <summary>Vuruş dışı hasarla (yangın, radyasyon) kopan kareleri çözer; her adım gemi başına bir kez bakılır.</summary>
+    public static void StepDirty(Simulation sim, Ship ship)
+    {
+        if (ship.Cells is not { Dirty: true } hc) return;
+        hc.Dirty = false;
+        Resolve(sim, ship, DamageType.Energy, "");
+        Fate(sim, ship);
+    }
+
+    /// <summary>HullHp doğrudan değiştirilince: artış hasarlı kareleri iyileştirir, azalış bütün karelere eşit dağılır.</summary>
+    internal static void SetTotal(Ship ship, float value)
+    {
+        var hc = ship.Cells!;
+        float k = hc.TotalMax / MathF.Max(1f, ship.HullMax); // gövde canı → kare canı
+        if (value <= 0) { Array.Clear(hc.Hp); hc.Recount(); hc.Dirty = true; ship.CellVersion++; return; }
+        float delta = value * k - hc.Sum;
+        if (delta > 0.0001f) { Heal(ship, delta); return; }
+        float left = -delta;
+        if (left <= 0.0001f) return;
+        bool changed = false;
+        // her kare tam canının aynı oranını yitirir: zaten hasarlı kare önce kopar
+        for (int pass = 0; pass < 6 && left > 0.0001f && hc.Alive > 0; pass++)
+        {
+            float cap = 0;
+            for (int i = 0; i < hc.Hp.Length; i++) if (hc.Hp[i] > 0) cap += hc.MaxOf(i);
+            float f = left / cap;
+            for (int i = 0; i < hc.Hp.Length; i++)
+            {
+                float hp = hc.Hp[i];
+                if (hp <= 0) continue;
+                int before = hc.State(i);
+                float take = MathF.Min(hp, f * hc.MaxOf(i));
+                hc.Hp[i] = hp - take; left -= take;
+                if (hc.Hp[i] <= 0.0005f) { hc.Hp[i] = 0; hc.Dirty = true; }
+                if (hc.State(i) != before) changed = true;
+            }
+            hc.Recount();
+        }
+        if (changed) ship.CellVersion++;
     }
 
     /// <summary>Kareyi doğrudan koparır (deneme ve gösterim).</summary>
@@ -171,7 +309,7 @@ public static class HullDamage
         if (!Applies(ship)) return;
         var hc = Ensure(ship);
         if (!hc.IsAlive(x, y)) return;
-        hc.Hp[y * hc.D.W + x] = 0; hc.Alive--; ship.CellVersion++;
+        hc.Hp[y * hc.D.W + x] = 0; hc.Recount(); ship.CellVersion++;
         sim.Emit(new CombatEvent(CombatEventKind.HullBreak, CellWorld(ship, y * hc.D.W + x), ship.Id));
         Resolve(sim, ship, DamageType.Kinetic, "");
     }
@@ -216,6 +354,8 @@ public static class HullDamage
     {
         var hc = ship.Cells!;
         var d = hc.D;
+        hc.Recount();
+        if (hc.Alive == 0) return; // gemi tümden gitti: parça parça işlemeye gerek yok (Fate öldürür)
         int n = d.W * d.H;
         var label = _label is { } l && l.Length >= n ? l : _label = new int[Math.Max(n, 256)];
         var queue = _queue is { } q && q.Length >= n ? q : _queue = new int[Math.Max(n, 256)];
@@ -224,6 +364,7 @@ public static class HullDamage
         // 4-komşu bileşenler
         int comps = 0, keep = 0, keepSize = 0;
         int anchor = d.Anchor >= 0 && hc.Hp[d.Anchor] > 0 ? d.Anchor : -1;
+        if (anchor < 0 && d.CoreCount > 0) for (int i = 0; i < n; i++) if (d.Core[i] && hc.Hp[i] > 0) { anchor = i; break; }
         for (int s = 0; s < n; s++)
         {
             if (hc.Hp[s] <= 0 || label[s] != 0) continue;
@@ -244,7 +385,6 @@ public static class HullDamage
         if (anchor >= 0) keep = label[anchor];
 
         // köprüden kopan bileşenler: enkaz
-        float lostHp = 0;
         if (comps > 1)
         {
             for (int c = 1; c <= comps; c++)
@@ -252,8 +392,7 @@ public static class HullDamage
                 if (c == keep) continue;
                 var cells = new List<int>();
                 for (int i = 0; i < n; i++) if (label[i] == c && hc.Hp[i] > 0) cells.Add(i);
-                foreach (int i in cells) { lostHp += hc.Hp[i]; hc.Hp[i] = 0; }
-                hc.Alive -= cells.Count;
+                foreach (int i in cells) hc.Hp[i] = 0;
                 SpawnChunk(sim, ship, cells, label, c);
             }
             ship.CellVersion++;
@@ -272,11 +411,8 @@ public static class HullDamage
             World.Roster.OnPartDestroyed(sim, ship, p);
             if (killed++ < 4) sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, ship.Position + FlightModel.Rotate(ship.Design.PartCenterLocal(p), ship.Angle), ship.Id, p, type, weaponId));
         }
+        hc.Recount();
         ship.RecomputeStats(); // kütle, itki, güç, kalkan: kalan kare ve parçalardan
-
-        // kopan kısmın canı havuzdan düşer ama tek başına öldürmez (etkisiz kalma ve ele geçirme eşiği atlanmasın)
-        if (lostHp > 0) ship.HullHp = MathF.Min(ship.HullHp, MathF.Max(ship.HullHp - lostHp / Toughness, ship.HullMax * ChunkFloor));
-        if (hc.Alive <= 0) ship.HullHp = MathF.Min(ship.HullHp, 0);
     }
 
     private static void SpawnChunk(Simulation sim, Ship ship, List<int> cells, int[] label, int comp)
@@ -343,13 +479,36 @@ public static class HullDamage
         for (int i = 0; i < hc.Hp.Length && amount > 0; i++)
         {
             float hp = hc.Hp[i];
-            if (hp <= 0 || hp >= hc.MaxHp) continue;
+            float mx = hc.MaxOf(i);
+            if (hp <= 0 || hp >= mx) continue;
             int before = hc.State(i);
-            float add = MathF.Min(hc.MaxHp - hp, amount);
+            float add = MathF.Min(mx - hp, amount);
             hc.Hp[i] = hp + add; amount -= add;
             if (hc.State(i) != before) changed = true;
         }
+        hc.Recount();
         if (changed) ship.CellVersion++;
+    }
+
+    /// <summary>Kayıttan kare durumunu yükler (boyut uymazsa ya da hiç kare kalmamışsa yok sayılır). Parçalar da buna göre düşer.</summary>
+    public static void Load(Ship ship, float[]? saved)
+    {
+        if (saved is null || !Applies(ship) || saved.Length != ship.Design.Hull.Width * ship.Design.Hull.Height) return;
+        if (!saved.Any(v => v > 0)) return;
+        var hc = Ensure(ship);
+        for (int i = 0; i < saved.Length; i++) hc.Hp[i] = hc.D.Hull[i] ? Math.Clamp(saved[i], 0, hc.MaxOf(i)) : 0;
+        hc.Recount();
+        if (hc.Share < MinShare || hc.CoreLost) { ship.RepairAll(); return; } // ölü gemi kaydı: sağlam aç
+        for (int p = 0; p < hc.D.PartCells.Length; p++)
+        {
+            var pc = hc.D.PartCells[p];
+            if (pc.Length == 0 || !ship.IsPartAlive(p)) continue;
+            int dead = 0;
+            foreach (int i in pc) if (hc.Hp[i] <= 0) dead++;
+            if (dead * 2 >= pc.Length) ship.PartHp[p] = 0;
+        }
+        ship.CellVersion++;
+        ship.RecomputeStats();
     }
 
     /// <summary>Yeniden kurulan parçanın altındaki kopmuş kareleri de geri getirir (sahada onarım, parça yeniden kurma).</summary>
@@ -357,6 +516,7 @@ public static class HullDamage
     {
         if (ship.Cells is not { } hc || part < 0 || part >= hc.D.PartCells.Length) return;
         foreach (int i in hc.D.PartCells[part])
-            if (hc.Hp[i] <= 0) { hc.Hp[i] = hc.MaxHp * 0.5f; hc.Alive++; ship.CellVersion++; }
+            if (hc.Hp[i] <= 0) { hc.Hp[i] = hc.MaxOf(i) * 0.5f; ship.CellVersion++; }
+        hc.Recount();
     }
 }

@@ -121,4 +121,90 @@ public class HullCellTests
         Assert.Equal(s.Cells!.D.Count - 1, s.Cells.Alive);
         Assert.False(s.Cells.IsAlive(x, y));
     }
+
+    // ---- v0.52: ayrı gövde havuzu yok, ölüm kareye bağlı
+
+    [Fact]
+    public void HullHp_IsSumOfCells_AndDropsByDamageDealt()
+    {
+        var sim = NewSim();
+        var s = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 1);
+        s.Shield = 0;
+        var (_, _, w) = BareCell(s);
+        float before = s.HullHp;
+        CombatModel.ApplyHit(sim, s, w, -1, 2f, DamageType.Kinetic);
+        var hc = s.Cells!;
+        Assert.Equal(hc.Hp.Sum() / hc.TotalMax * s.HullMax, s.HullHp, 2);
+        Assert.True(s.HullHp < before);
+    }
+
+    [Fact]
+    public void LosingCore_KillsShip()
+    {
+        var sim = NewSim();
+        var s = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 0);
+        var d = DesignCells.For(s.Design);
+        Assert.True(d.CoreCount > 0);
+        for (int i = 0; i < d.Core.Length; i++) if (d.Core[i]) HullDamage.DestroyCell(sim, s, i % d.W, i / d.W);
+        Assert.True(s.Cells!.CoreLost);
+        HullDamage.Fate(sim, s);
+        Assert.True(s.Destroyed);
+    }
+
+    [Fact]
+    public void TooFewCellsLeft_KillsShip()
+    {
+        var sim = NewSim();
+        var s = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 0);
+        var hc = HullDamage.Ensure(s);
+        int keep = (int)(hc.D.Count * (HullDamage.MinShare - 0.05f));
+        for (int i = 0, kept = 0; i < hc.Hp.Length; i++)
+            if (hc.Hp[i] > 0 && (hc.D.Core[i] || kept++ >= keep) && !hc.D.Core[i]) hc.Hp[i] = 0;
+        hc.Recount();
+        Assert.False(hc.CoreLost);
+        HullDamage.Fate(sim, s);
+        Assert.True(s.Destroyed);
+    }
+
+    [Fact]
+    public void NonHitDamage_GoesToCells_WeakestBreaksFirst()
+    {
+        var sim = NewSim();
+        var s = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 0);
+        var hc = HullDamage.Ensure(s);
+        var (x, y, _) = BareCell(s);
+        hc.Hp[y * hc.D.W + x] = hc.MaxHp * 0.05f; hc.Recount();
+        s.HullHp -= s.HullMax * 0.2f; // yangın, radyasyon, sızıntı böyle düşer
+        Assert.False(hc.IsAlive(x, y));
+        Assert.True(hc.Alive >= hc.D.Count - 1);
+        Assert.True(hc.Dirty);
+    }
+
+    [Fact]
+    public void Heal_NeverRevivesLostCells()
+    {
+        var sim = NewSim();
+        var s = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 0);
+        var (x, y, _) = BareCell(s);
+        HullDamage.DestroyCell(sim, s, x, y);
+        s.HullHp = s.HullMax;
+        Assert.False(s.Cells!.IsAlive(x, y));
+        Assert.True(s.HullHp < s.HullMax);
+    }
+
+    [Fact]
+    public void SavedCells_LoadBack_WithLostPartsAndMass()
+    {
+        var sim = NewSim();
+        var a = sim.Spawn(Design("heavy_hauler"), Vector2.Zero, 0, faction: 0);
+        var d = DesignCells.For(a.Design);
+        int part = Enumerable.Range(0, d.PartCells.Length).First(p => d.PartCells[p].Length > 0 && a.Design.Parts[p].Def.Category != PartCategory.Bridge);
+        foreach (int i in d.PartCells[part]) HullDamage.DestroyCell(sim, a, i % d.W, i / d.W);
+        var saved = a.Cells!.Hp.ToArray();
+        var b = sim.Spawn(Design("heavy_hauler"), new Vector2(100, 0), 0, faction: 0);
+        HullDamage.Load(b, saved);
+        Assert.Equal(a.Cells.Alive, b.Cells!.Alive);
+        Assert.False(b.IsPartAlive(part));
+        Assert.Equal(a.HullHp, b.HullHp, 2);
+    }
 }

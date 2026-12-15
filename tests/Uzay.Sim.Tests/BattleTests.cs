@@ -49,7 +49,7 @@ public class BattleTests
         Assert.NotNull(r);
         Assert.Equal(1, r!.Kills);
         Assert.True(r.DamageDealt > 0);
-        Assert.True(r.DamageTaken >= 10);
+        Assert.True(r.DamageTaken >= 10 / HullDamage.Toughness - 0.01f); // gövdeye işleyen hasar yapı dayanımına bölünür (v0.52)
         Assert.True(r.CreditsGained >= Eco.PirateBounty);
         Assert.False(r.PlayerLost);
         Assert.Equal(1, Career.Get(sim, "battles"));

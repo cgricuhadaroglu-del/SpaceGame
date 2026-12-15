@@ -132,7 +132,7 @@ public class FleetTests
         e.HullHp = e.HullMax * 0.1f;
         float c0 = sim.Credits;
         for (int t = 0; t < 120 && e.HullHp < e.HullMax * 0.99f; t++) Run(sim, 1f);
-        Assert.True(e.HullHp >= e.HullMax * 0.99f, "onarılmadı");
+        Assert.True(e.HullHp >= e.HullMax * 0.99f, $"onarılmadı hp={e.HullHp}/{e.HullMax} state={e.FleetState} destroyed={e.Destroyed} cells={e.Cells?.Alive} dist={Vector2.Distance(e.Position, st.Position)} credits={sim.Credits}");
         Assert.True(sim.Credits < c0);
         Assert.NotEqual(FleetState.Retreating, e.FleetState);
     }

@@ -13,6 +13,7 @@ public static class CombatModel
     {
         var cs = sim.Combat;
         World.Heat.Cooling(ship, dt);
+        HullDamage.StepDirty(sim, ship);
         if (ship.CrewLog is not null || ship.Design.Parts.Count > 0 && World.Logistics.Physical(sim, ship)) { World.Logistics.State(ship); World.DamageControl.Step(sim, ship, dt); }
 
         // Kalkan yenilenmesi
@@ -296,21 +297,15 @@ public static class CombatModel
 
         World.DamageControl.OnHit(sim, ship, partIndex, partDealt, hullDamage * cs.Multiplier(type, DamageLayer.Hull), type); // yangın / yırtılma (C12)
 
-        // 3) Gövde
+        // 3) Gövde: hasar vurulan kareye işler (küçük gövde, kule ve yuvada tek can)
         if (hullDamage > 0)
         {
             float dealt = hullDamage * cs.Multiplier(type, DamageLayer.Hull);
-            if (HullDamage.Applies(ship)) HullDamage.Ensure(ship);
-            ship.HullHp -= dealt;
-            if (ship.HullHp > 0 && !ship.Destroyed) HullDamage.Apply(sim, ship, worldPoint, dealt, type, weaponId); // kare kare hasar
-            if (ship.HullHp <= 0 && !ship.Destroyed)
-            {
-                ship.HullHp = 0;
-                ship.Destroyed = true;
-                sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id, Radius: ship.Design.Radius, SizeClass: ship.Design.Hull.SizeClass));
-            }
-            else if (!ship.Destroyed) { World.Prize.CheckSurrender(sim, ship); World.Prize.CheckDisable(sim, ship); }
+            if (HullDamage.Applies(ship)) HullDamage.Apply(sim, ship, worldPoint, dealt, type, weaponId);
+            else ship.HullHp -= dealt;
+            if (ship.HullHp <= 0) ship.HullHp = 0;
         }
+        if (hullDamage > 0 || partDealt > 0) HullDamage.Fate(sim, ship);
     }
 
     private static float Deg(float d) => d * MathF.PI / 180f;

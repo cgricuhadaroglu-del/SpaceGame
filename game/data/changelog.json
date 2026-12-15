@@ -3,6 +3,21 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.52", "date": "2026-12-15",
+      "tr": [
+        "Ayrı gövde canı havuzu kalktı: geminin canı karelerinin toplam canıdır. Vuruş yalnız isabet ettiği kareye işler, artan hasar en yakın açık kareye geçer.",
+        "Gemi ölümü kareye bağlı: köprülerin altındaki zırhlı çekirdek karelerin hepsi koparsa ya da karelerin onda birinden azı kalırsa gemi dağılır. Çekirdeğini yitiren korsan önce etkisiz kalır, ele geçirilebilir.",
+        "Patlayıcı hasarın bir kısmı çevre karelere dağılır. Yangın, radyasyon ve sızıntı da karelere işler; zaten hasarlı kare önce kopar.",
+        "Filo gemilerinin kopan kareleri de kayda yazılır."
+      ],
+      "en": [
+        "The separate hull pool is gone: a ship's health is the total health of its tiles. A hit only damages the tile it lands on, and any excess moves to the nearest exposed tile.",
+        "Death is tile based: a ship breaks up when every armoured core tile under its bridges is gone, or when fewer than a tenth of its tiles remain. A pirate that loses its core is disabled first and can be captured.",
+        "Part of explosive damage spreads to neighbouring tiles. Fire, radiation and leaks also damage tiles; already damaged tiles break first.",
+        "Lost tiles of fleet ships are now saved too."
+      ]
+    },
+    {
       "version": "0.51", "date": "2026-12-15",
       "tr": [
         "Savaş hasarı kare kare: her gövde karesinin kendi canı var. Vurulan kare hasar alır, canı biten kare gemiden kopar ve mermiler o delikten geçer.",
