@@ -2,7 +2,6 @@
   "id": "shield_capital",
   "category": "shield",
   "tier": 4,
-  "sprite": "shield_t4",
   "width": 3,
   "height": 3,
   "minClass": 3,

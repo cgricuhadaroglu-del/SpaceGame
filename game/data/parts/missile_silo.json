@@ -2,7 +2,6 @@
   "id": "missile_silo",
   "category": "weapon",
   "tier": 4,
-  "sprite": "missile_t4",
   "width": 3,
   "height": 3,
   "minClass": 3,

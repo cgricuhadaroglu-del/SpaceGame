@@ -2785,6 +2785,8 @@ PARTS.update({
     'hive_hangar': variant(part_hangar, 5, R_ORANGE, unique=True), 'swarm_bay': variant(part_hangar, 5, R_TEAL, unique=True),
 })
 
+import raceparts  # v0.57: büyük parçalar, taret simgeleri, ikincil motorlar (ırka göre biçim)
+
 def write(rel, doc):
     key = rel[:-4] if rel.endswith('.svg') else rel
     if key in KORU:

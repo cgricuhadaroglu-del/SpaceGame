@@ -2,7 +2,6 @@
   "id": "armor_bulkhead",
   "category": "armor",
   "tier": 4,
-  "sprite": "armor_nanite",
   "width": 3,
   "height": 3,
   "minClass": 2,

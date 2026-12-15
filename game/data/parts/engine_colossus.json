@@ -2,7 +2,6 @@
   "id": "engine_colossus",
   "category": "engine",
   "tier": 5,
-  "sprite": "engine_titan",
   "width": 5,
   "height": 5,
   "minClass": 4,

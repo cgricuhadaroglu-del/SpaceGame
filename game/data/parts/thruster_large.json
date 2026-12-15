@@ -2,7 +2,6 @@
   "id": "thruster_large",
   "category": "engine",
   "tier": 3,
-  "sprite": "engine_vector",
   "width": 2,
   "height": 2,
   "minClass": 2,

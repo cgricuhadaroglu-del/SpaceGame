@@ -2,7 +2,6 @@
   "id": "thruster_capital",
   "category": "engine",
   "tier": 4,
-  "sprite": "engine_vector",
   "width": 3,
   "height": 3,
   "minClass": 3,

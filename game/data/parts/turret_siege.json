@@ -2,7 +2,6 @@
   "id": "turret_siege",
   "category": "turret",
   "tier": 5,
-  "sprite": "turret_heavy",
   "width": 4,
   "height": 4,
   "minClass": 3,

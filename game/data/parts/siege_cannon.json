@@ -2,7 +2,6 @@
   "id": "siege_cannon",
   "category": "weapon",
   "tier": 4,
-  "sprite": "cannon_t3",
   "width": 4,
   "height": 2,
   "minClass": 3,

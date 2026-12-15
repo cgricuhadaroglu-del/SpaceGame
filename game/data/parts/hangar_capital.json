@@ -2,7 +2,6 @@
   "id": "hangar_capital",
   "category": "hangar",
   "tier": 5,
-  "sprite": "hangar",
   "width": 4,
   "height": 4,
   "minClass": 3,

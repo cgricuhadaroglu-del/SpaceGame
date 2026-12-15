@@ -2,7 +2,6 @@
   "id": "spinal_lance",
   "category": "weapon",
   "tier": 5,
-  "sprite": "pulsar_lance",
   "width": 6,
   "height": 2,
   "minClass": 4,

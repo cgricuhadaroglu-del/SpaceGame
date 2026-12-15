@@ -2,7 +2,6 @@
   "id": "pd_battery",
   "category": "turret",
   "tier": 4,
-  "sprite": "pd_heavy",
   "width": 2,
   "height": 2,
   "minClass": 2,
