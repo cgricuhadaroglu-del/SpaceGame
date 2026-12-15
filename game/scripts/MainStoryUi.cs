@@ -158,7 +158,7 @@ public partial class MainStoryUi : Control
         _toast.AddThemeConstantOverride("outline_size", 4);
         AddChild(_toast);
 
-        _card = Panel(new Color(0.95f, 0.72f, 0.35f, 0.8f));
+        _card = Panel(new Color(UiTheme.Accent, 0.8f));
         _card.SetAnchorsPreset(LayoutPreset.CenterBottom);
         _card.GrowHorizontal = GrowDirection.Both; _card.GrowVertical = GrowDirection.Begin;
         _card.OffsetLeft = -380; _card.OffsetRight = 380; _card.OffsetBottom = -96;

@@ -41,7 +41,7 @@ public partial class TitleScreen : CanvasLayer
         {
             var l = new Label { Text = "UZAY" };
             l.AddThemeFontSizeOverride("font_size", 150);
-            l.AddThemeColorOverride("font_color", new Color(0.98f, 0.78f, 0.36f));
+            l.AddThemeColorOverride("font_color", UiTheme.TextStrong);
             l.AddThemeColorOverride("font_outline_color", Paper.InkDark);
             l.AddThemeConstantOverride("outline_size", 18);
             _logo = l;

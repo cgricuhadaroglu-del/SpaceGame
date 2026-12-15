@@ -71,7 +71,7 @@ public static class Settings
                 VolUi = (float)cfg.GetValue("audio", "ui", VolUi);
                 ScreenShake = (bool)cfg.GetValue("access", "shake", ScreenShake);
                 AccessMode = Mathf.Clamp((int)cfg.GetValue("access", "mode", 0), 0, 2);
-                PanelLook = Mathf.Clamp((int)cfg.GetValue("display", "panel_look", 0), 0, 1);
+                PanelLook = 0; // v0.50: kâğıt (kehribar/krem) görünüm kaldırıldı; tek görünüm koyu cam
                 HudDensity = Mathf.Clamp((int)cfg.GetValue("display", "hud_density", 0), 0, 2);
                 Tips = (bool)cfg.GetValue("game", "tips", true);
                 ActionBar = (bool)cfg.GetValue("game", "action_bar", true);

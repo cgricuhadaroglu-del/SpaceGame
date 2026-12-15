@@ -247,7 +247,7 @@ public partial class Main
             var s = p.CurrentStats;
             bool shortP = s.PowerDraw > s.PowerOutput + 0.01f && p.CapFeed <= 0;
             float use = s.PowerOutput > 0 ? s.PowerDraw / s.PowerOutput : 1;
-            list.Add(new Cell(T("GAUGE_ENERGY"), $"{s.PowerDraw:0.#}/{s.PowerOutput:0.#}", Math.Min(use, 1f), shortP ? UiTheme.Bad : UiTheme.Accent,
+            list.Add(new Cell(T("GAUGE_ENERGY"), $"{s.PowerDraw:0.#}/{s.PowerOutput:0.#}", Math.Min(use, 1f), shortP ? UiTheme.Bad : UiTheme.Energy,
                 shortP ? T("GAUGE_SHORT") : "", shortP ? 2 : 0, p.HasCapacitor ? Capacitors.Fraction(p) : -1));
             if (p.AmmoMax > 0)
             {

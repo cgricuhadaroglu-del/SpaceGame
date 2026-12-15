@@ -141,7 +141,7 @@ public partial class Main : Node2D
         _toast.AddThemeConstantOverride("outline_size", 3);
         _toast.AddThemeFontSizeOverride("font_size", 16);
         // sanat turu 6: bildirim sahnenin ortasında dev yeşil yazı değil; üstte koyu, kehribar kenarlı ince şerit
-        var tsb = new StyleBoxFlat { BgColor = new Color(0.04f, 0.05f, 0.08f, 0.78f), BorderColor = new Color(0.95f, 0.72f, 0.3f, 0.8f) };
+        var tsb = new StyleBoxFlat { BgColor = new Color(0.04f, 0.05f, 0.08f, 0.78f), BorderColor = new Color(UiTheme.Accent, 0.8f) };
         tsb.BorderWidthLeft = 3; tsb.SetCornerRadiusAll(5); tsb.ContentMarginLeft = 14; tsb.ContentMarginRight = 14; tsb.ContentMarginTop = 6; tsb.ContentMarginBottom = 6;
         _toast.AddThemeStyleboxOverride("normal", tsb);
         _toast.Modulate = new Color(1, 1, 1, 0);
@@ -801,7 +801,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.49";
+    public const string Version = "0.50";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

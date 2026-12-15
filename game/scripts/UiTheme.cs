@@ -29,11 +29,14 @@ public static class UiTheme
     public static Color TextFaint => P(new(0.47f, 0.46f, 0.45f), new(0.55f, 0.5f, 0.45f));
     /// <summary>Düğme üstündeki yazı (kâğıtta da düğmeler koyu ceviz).</summary>
     public static Color ButtonText => new(0.95f, 0.92f, 0.85f);
-    public static Color Accent => P(new(0.95f, 0.64f, 0.2f), new(0.86f, 0.55f, 0.13f));
+    /// <summary>Vurgu (v0.50): soğuk mavi. Kehribar vurgu menülerin tamamını kehribara boyuyordu (kullanıcı notu 15.12); kehribar yalnız uyarı ve enerji.</summary>
+    public static Color Accent => P(new(0.36f, 0.68f, 0.97f), new(0.2f, 0.42f, 0.7f));
+    /// <summary>Enerji göstergesi rengi (uçuş şeridi).</summary>
+    public static Color Energy => new(0.96f, 0.78f, 0.36f);
     public static Color Good => P(new(0.42f, 0.78f, 0.5f), new(0.2f, 0.5f, 0.27f));
     public static Color Bad => P(new(0.93f, 0.42f, 0.36f), new(0.72f, 0.24f, 0.18f));
     public static Color Warn => P(new(0.96f, 0.72f, 0.3f), new(0.72f, 0.46f, 0.08f));
-    public static Color Info => P(new(0.45f, 0.68f, 0.95f), new(0.22f, 0.42f, 0.68f));
+    public static Color Info => P(new(0.38f, 0.84f, 0.78f), new(0.16f, 0.5f, 0.46f));
     public static Color Dim => TextDim;
     /// <summary>Modal panelin arkasındaki karartma.</summary>
     public static Color Backdrop => new(0.01f, 0.015f, 0.03f, 0.55f);
@@ -107,8 +110,6 @@ public static class UiTheme
     public static StyleBoxFlat PanelBox()
     {
         var sb = Box(Panel, Radius, LineStrong, 1, 18, 14);
-        sb.BorderWidthTop = 2;
-        sb.BorderColor = new Color(Accent, 0.55f);
         sb.ShadowColor = new Color(0, 0, 0, 0.5f); sb.ShadowSize = 18; sb.ShadowOffset = new Vector2(0, 6);
         return sb;
     }
@@ -137,10 +138,10 @@ public static class UiTheme
         t.SetConstant("line_spacing", "Label", 2);
 
         // ---- düğmeler: koyu yüzey, üzerine gelince açılır, kehribar alt çizgi = birincil eylem hissi
-        var bNormal = Box(Surface2, RadiusSmall, new Color(1, 1, 1, 0.07f), 1, 12, 6); bNormal.BorderWidthBottom = 2; bNormal.BorderColor = new Color(Accent, 0.35f);
-        var bHover = Box(Surface3, RadiusSmall, new Color(Accent, 0.8f), 1, 12, 6); bHover.BorderWidthBottom = 2;
-        var bPressed = Box(new Color(0.3f, 0.2f, 0.08f), RadiusSmall, Accent, 1, 12, 6); bPressed.BorderWidthBottom = 1; bPressed.ContentMarginTop = 7; bPressed.ContentMarginBottom = 5;
-        var bDisabled = Box(PaperLook ? new Color(0.78f, 0.73f, 0.64f) : new Color(Surface, 0.7f), RadiusSmall, new Color(1, 1, 1, 0.04f), 1, 12, 6); bDisabled.BorderWidthBottom = 2;
+        var bNormal = Box(Surface2, RadiusSmall, Line, 1, 12, 6);
+        var bHover = Box(Surface3, RadiusSmall, new Color(Accent, 0.7f), 1, 12, 6);
+        var bPressed = Box(Surface2.Lerp(Accent, 0.28f), RadiusSmall, Accent, 1, 12, 6); bPressed.ContentMarginTop = 7; bPressed.ContentMarginBottom = 5;
+        var bDisabled = Box(PaperLook ? new Color(0.78f, 0.73f, 0.64f) : new Color(Surface, 0.7f), RadiusSmall, new Color(1, 1, 1, 0.04f), 1, 12, 6); 
         var bFocus = Box(Colors.Transparent, RadiusSmall, new Color(Accent, 0.9f), 2, 12, 6); bFocus.DrawCenter = false;
         foreach (var type in new[] { "Button", "OptionButton", "MenuButton", "LinkButton" })
         {

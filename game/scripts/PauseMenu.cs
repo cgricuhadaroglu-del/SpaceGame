@@ -164,13 +164,6 @@ public partial class PauseMenu : CanvasLayer
         lang.ItemSelected += i => { Settings.Locale = i == 0 ? "tr" : "en"; Changed(); };
         Row(_general, "SET_LANGUAGE", lang);
         _general.AddChild(Paper.Note(Tr("SET_LANGUAGE_NOTE")));
-        var look = new OptionButton();
-        look.AddItem(Tr("SET_PANEL_LOOK_0"));
-        look.AddItem(Tr("SET_PANEL_LOOK_1"));
-        look.Select(Settings.PanelLook);
-        look.ItemSelected += i => { Settings.PanelLook = (int)i; Changed(); PanelLookChanged?.Invoke(); };
-        Row(_general, "SET_PANEL_LOOK", look);
-        _general.AddChild(Paper.Note(Tr("SET_PANEL_LOOK_NOTE")));
         var dens = new OptionButton { FocusMode = Control.FocusModeEnum.None };
         for (int i = 0; i < 3; i++) dens.AddItem(Tr("SET_HUD_DENSITY_" + i));
         dens.Select(Settings.HudDensity);

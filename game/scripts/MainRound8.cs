@@ -71,9 +71,9 @@ public partial class Main
             return sb;
         }
         var amberLine = UiTheme.Accent;
-        b.AddThemeStyleboxOverride("normal", Chip(new Color(0.07f, 0.08f, 0.11f, 0.86f), new Color(amberLine, 0.55f), 2));
+        b.AddThemeStyleboxOverride("normal", Chip(new Color(0.07f, 0.08f, 0.11f, 0.86f), UiTheme.LineStrong, 2));
         b.AddThemeStyleboxOverride("hover", Chip(new Color(0.15f, 0.16f, 0.21f, 0.95f), amberLine, 2));
-        b.AddThemeStyleboxOverride("pressed", Chip(new Color(0.3f, 0.2f, 0.08f, 0.95f), amberLine.Lightened(0.3f), 1));
+        b.AddThemeStyleboxOverride("pressed", Chip(new Color(UiTheme.Surface2.Lerp(amberLine, 0.3f), 0.95f), amberLine.Lightened(0.3f), 1));
         b.AddThemeStyleboxOverride("disabled", Chip(new Color(0.06f, 0.065f, 0.09f, 0.55f), new Color(1, 1, 1, 0.08f), 2));
         var inner = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.Center };
         inner.AddThemeConstantOverride("separation", 6);

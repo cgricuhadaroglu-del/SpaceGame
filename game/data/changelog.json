@@ -3,6 +3,17 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.50", "date": "2026-12-15",
+      "tr": [
+        "Menülerdeki kehribar gitti: Esc menüsü, ayarlar, yeni oyun, ticaret, filo, araştırma ve bildirimler atölyeyle aynı koyu görünümde. Vurgu rengi soğuk mavi, düğmeler nötr; kehribar yalnız uyarı ve enerji göstergesinde.",
+        "Kâğıt panel görünümü kaldırıldı; tek görünüm koyu cam."
+      ],
+      "en": [
+        "Amber is gone from the menus: the Esc menu, settings, new game, trade, fleet, research and notices share the workshop's dark look. The accent is a cool blue and buttons are neutral; amber is kept for warnings and the energy gauge.",
+        "The paper panel look is removed; dark glass is the only look."
+      ]
+    },
+    {
       "version": "0.49", "date": "2026-12-14",
       "tr": [
         "Gerçek koridor: koridor kareleri tek zemin olarak birleşir, dış kenarında duvar, odaya değdiği yerde sürgülü kapı olur. Atölyede Koridor düğmesi (K) ile basılı sürükleyerek döşenir. Tayfa koridorda 2,5 kat hızlı yürür.",

@@ -308,7 +308,7 @@ public static class ButtonStyle
         var h = UiTheme.Box(a.Lightened(0.12f), UiTheme.RadiusSmall, a.Lightened(0.4f), 1, 14, 7); h.BorderWidthBottom = 2;
         var p = UiTheme.Box(a.Darkened(0.2f), UiTheme.RadiusSmall, a, 1, 14, 7);
         b.AddThemeStyleboxOverride("normal", n); b.AddThemeStyleboxOverride("hover", h); b.AddThemeStyleboxOverride("pressed", p); b.AddThemeStyleboxOverride("hover_pressed", p);
-        var ink = new Color(0.12f, 0.08f, 0.03f);
+        var ink = new Color(0.03f, 0.06f, 0.11f);
         foreach (var c in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" }) b.AddThemeColorOverride(c, ink);
         return b;
     }
