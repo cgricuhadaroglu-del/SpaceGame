@@ -13,7 +13,7 @@ Karar dayanağı: 374-376 (önce ücretsiz demo; demo = küçük galaksi, temel 
 
 - Üretim: `tools/demo-surum.sh <godot>` → `build/itch/`. Kurulum betiği `tools/kurulum/UzayDemo.nsi`, okuma notu `tools/kurulum/OKU-BENI-demo.txt`.
 - Godot ön ayarı "Windows Demo" (özellik etiketi `demo`): 12 sistem, 4 gemi, 3 gövde, 2 senaryo (`World/DemoMode.cs`). Simge `game/icon.ico`.
-- Dosyalar GitHub'da sürüm sayfasında (Releases, `demo-v0.72`), depoya commit'lenmez (100 MB sınırı).
+- Dosyalar GitHub'da ayrı `itch-demo` dalında 90 MB parçalar + `BIRLESTIR.bat` olarak durur (tek dosya 100 MB sınırı; bu oturumdan Releases açılamıyor). main'e commit'lenmez.
 - **Windows'ta denenmedi.** Linux'ta Windows için dışa aktarıldı; kurulum paketi Linux'ta `makensis` ile derlendi. İlk yayından önce bir Windows bilgisayarda: kur, aç, yeni oyun, kaydet, kaldır.
 - İmzasız: SmartScreen "Ek bilgi > Yine de çalıştır" uyarısı çıkar (sertifika yıllık ücretli; demo için şart değil).
 
@@ -93,7 +93,7 @@ Gereken yeni kareler (demo derlemesiyle, 1920×1080): (1) korsanla yakın savaş
 1. itch.io'da hesap aç (https://itch.io/register), e-postayı doğrula.
 2. Sağ üst menü > **Upload new project**.
 3. Yukarıdaki alanları doldur, açıklama ve AI disclosure metnini yapıştır.
-4. **Uploads** > *Upload files*: `UzayDemo-0.72-Setup.exe` ve `UzayDemo-0.72-windows.zip` (GitHub Releases `demo-v0.72` sayfasından indir). Her birinde **Windows** kutusunu işaretle. (Sınır dosya başına 1 GB.)
+4. **Uploads** > *Upload files*: `UzayDemo-0.72-Setup.exe` ve `UzayDemo-0.72-windows.zip` (GitHub `itch-demo` dalını Code > Download ZIP ile indir, `BIRLESTIR.bat` çalıştır). Her birinde **Windows** kutusunu işaretle. (Sınır dosya başına 1 GB.)
 5. Kapak ve ekran görüntülerini ekle.
 6. **Visibility: Draft** ile kaydet, sayfayı kendin gör. Hazır olunca **Public**.
 7. Sonraki sürümler: aynı sayfada eski dosyayı sil, yenisini yükle (ya da butler, aşağıda).
