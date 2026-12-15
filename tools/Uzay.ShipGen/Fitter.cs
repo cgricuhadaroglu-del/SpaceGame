@@ -25,8 +25,10 @@ public sealed class Fitter
         _bp = bp; _hull = hull; _race = race; _k = k; _rng = rng;
         _w = hull.Width; _h = hull.Height;
         _occ = new bool[_w, _h];
-        _sym = race != "korsan";
         _cy = _h / 2f;
+        bool sym = true;
+        for (int y = 0; y < _h && sym; y++) for (int x = 0; x < _w; x++) if (hull.IsCell(x, y) != hull.IsCell(x, _h - 1 - y)) { sym = false; break; }
+        _sym = sym; // korsan ve Sayıcı yük gemisi asimetrik: orada parçalar tek tek, puana göre konur
     }
 
     bool Mount(int x, int y) => _hull.IsMountCell(x, y);
@@ -48,51 +50,140 @@ public sealed class Fitter
         var (w, h) = Size(id, rot);
         _parts.Add(new PartPlacement(id, x0 + w / 2f, y0 + h / 2f, rot));
         for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) _occ[x, y] = true;
+        if (_stern) for (int y = y0; y < y0 + h; y++) for (int x = 0; x < x0; x++) _occ[x, y] = true; // egzoz boşluğu
     }
+    bool _stern;
+    /// <summary>Müdahale süresi tutmazsa üretici bunu artırıp yeniden dener.</summary>
+    public int ExtraHomes;
 
-    /// <summary>En düşük puanlı boş yere koyar; simetrik ırkta eksenin karşısına eşini de koyar. Dönen: konan adet.</summary>
-    int Place(string id, Func<int, int, int, int, double?> score, bool pair = true, int rot = 0)
+    /// <summary>Üst yarıdaki yerin eksene göre eşi (aynı x, yansımış y).</summary>
+    int MirrorY(int y0, int h) => _h - y0 - h;
+
+    (int x, int y)? Best(string id, int rot, Func<int, int, int, int, double?> score, Func<int, int, int, int, bool> ok)
     {
-        if (!Cat.Parts.TryGetValue(id, out var def) || def.MinClass > _hull.SizeClass) return 0;
         var (w, h) = Size(id, rot);
         (int x, int y)? best = null; double bs = double.MaxValue;
         for (int y = 0; y + h <= _h; y++)
             for (int x = 0; x + w <= _w; x++)
             {
-                if (!FreeAt(x, y, w, h)) continue;
+                if (!FreeAt(x, y, w, h) || !ok(x, y, w, h)) continue;
                 if (score(x, y, w, h) is not { } s) continue;
                 s += 0.001 * y; // eşitlikte üstten başla (belirleyici)
                 if (s < bs) { bs = s; best = (x, y); }
             }
-        if (best is not { } b) return 0;
-        Put(id, b.x, b.y, rot);
-        int n = 1;
-        if (_sym && pair)
+        return best;
+    }
+
+    bool Known(string id) => Cat.Parts.TryGetValue(id, out var def) && def.MinClass <= _hull.SizeClass;
+
+    /// <summary>Eksenin iki yanına yansımış çift. Dönen: konan adet (0 ya da 2).</summary>
+    int PlacePair(string id, Func<int, int, int, int, double?> score, int rot = 0)
+    {
+        if (!Known(id)) return 0;
+        var (w, h) = Size(id, rot);
+        if (Best(id, rot, score, (x, y, pw, ph) => 2 * y + 2 * ph <= _h && FreeAt(x, MirrorY(y, ph), pw, ph)) is not { } b) return 0;
+        Put(id, b.x, b.y, rot); Put(id, b.x, MirrorY(b.y, h), rot);
+        return 2;
+    }
+
+    /// <summary>Tam eksen üstüne tek parça (boyu gövde boyuyla aynı teklikte olmalı; değilse ve dönebiliyorsa çevrilir).</summary>
+    int PlaceAxis(string id, Func<int, int, int, int, double?> score, bool turn = false)
+    {
+        if (!Known(id)) return 0;
+        foreach (int rot in turn ? new[] { 0, 90 } : new[] { 0 })
         {
-            int my = _h - b.y - h;
-            if (my != b.y && FreeAt(b.x, my, w, h)) { Put(id, b.x, my, rot); n++; }
+            var (_, h) = Size(id, rot);
+            if ((_h - h) % 2 != 0) continue;
+            if (Best(id, rot, score, (x, y, pw, ph) => y == (_h - ph) / 2) is not { } b) continue;
+            Put(id, b.x, b.y, rot);
+            return 1;
+        }
+        return 0;
+    }
+
+    /// <summary>Tek parça, neresi olursa (asimetrik gövde ya da son çare).</summary>
+    int PlaceAny(string id, Func<int, int, int, int, double?> score)
+    {
+        if (!Known(id)) return 0;
+        if (Best(id, 0, score, (_, _, _, _) => true) is not { } b) return 0;
+        Put(id, b.x, b.y);
+        return 1;
+    }
+
+    /// <summary>
+    /// Simetrik yerleşim: çiftler eksenin iki yanına, tek kalan tam eksene. Tek kalan eksene oturmuyorsa (teklik uymuyor)
+    /// <paramref name="even"/> ile bir fazlası konup çift yapılır; o da olmazsa eksene en yakın boş yere tek konur.
+    /// Asimetrik gövdede (korsan) hepsi tek tek, puana göre. Dönen: konan adet.
+    /// </summary>
+    int PlaceN(string id, int count, Func<int, int, int, int, double?> score, Func<int, int, int, int, double?>? fallback = null, bool even = false, bool turn = false, bool orphan = true)
+    {
+        int n = 0;
+        if (!Known(id)) return 0;
+        if (!_sym)
+        {
+            for (; n < count; n++)
+                if (PlaceAny(id, score) == 0 && (fallback is null || PlaceAny(id, fallback) == 0)) break;
+            return n;
+        }
+        while (count - n >= 2)
+        {
+            int got = PlacePair(id, score);
+            if (got == 0 && fallback is not null) got = PlacePair(id, fallback);
+            if (got == 0) break;
+            n += got;
+        }
+        while (n < count)
+        {
+            int got = PlaceAxis(id, score, turn);
+            if (got == 0 && fallback is not null) got = PlaceAxis(id, fallback, turn);
+            if (got == 0 && even && count - n == 1) { got = PlacePair(id, score); if (got == 0 && fallback is not null) got = PlacePair(id, fallback); }
+            if (got == 0 && orphan) got = PlaceOrphan(id, score);
+            if (got == 0) break;
+            n += got;
         }
         return n;
     }
 
-    void PlaceN(string id, int count, Func<int, int, int, int, double?> score, Func<int, int, int, int, double?>? fallback = null)
+    readonly List<(int x, int y, int w, int h)> _pending = new();
+
+    /// <summary>Eksene oturmayan tek parça: önce daha önce konan bir tekin karşısındaki boş eşe (aynı ayak izi), yoksa üst yarıya
+    /// konur ve karşısı sıradaki tek için ayrılır. Böylece farklı iki parça (kalkan ile sığa gibi) birbirinin aynası olur.</summary>
+    int PlaceOrphan(string id, Func<int, int, int, int, double?> score)
     {
-        int n = 0, guard = 0;
-        while (n < count && guard++ < 64)
+        var (w, h) = Size(id, 0);
+        for (int i = 0; i < _pending.Count; i++)
         {
-            int got = Place(id, score, pair: count - n >= 2);
-            if (got == 0 && fallback is not null) got = Place(id, fallback, pair: count - n >= 2);
-            if (got == 0) break;
-            n += got;
+            var s = _pending[i];
+            if (s.w != w || s.h != h || !FreeAt(s.x, s.y, w, h)) continue;
+            _pending.RemoveAt(i);
+            Put(id, s.x, s.y);
+            return 1;
         }
+        var b = Best(id, 0, score, (x, y, pw, ph) => 2 * y + 2 * ph <= _h && FreeAt(x, MirrorY(y, ph), pw, ph));
+        if (b is { } u) { Put(id, u.x, u.y); _pending.Add((u.x, MirrorY(u.y, h), w, h)); return 1; }
+        return PlaceAny(id, score);
     }
+
+    int Place(string id, Func<int, int, int, int, double?> score, bool pair = true, int rot = 0) => PlaceN(id, 1, score);
 
     // ---- puanlar ----
     double? Stern(int x, int y, int w, int h)
     {
-        // kıça açık: solundaki kareler takılabilir kare değil
-        for (int j = 0; j < h; j++) if (Mount(x - 1, y + j)) return null;
-        return x * 10 + Math.Abs(y + h / 2.0 - _cy) * 0.5;
+        // kıça açık: her satırında arkasında en çok iki gövde karesi (ince kenar şeridi) var ve orası boş; o kareler egzoz boşluğu kalır
+        int worst = 0;
+        for (int j = 0; j < h; j++)
+        {
+            int behind = 0;
+            for (int i = x - 1; i >= 0; i--)
+            {
+                if (!Cell(i, y + j)) continue;
+                if (Mount(i, y + j) && _occ[i, y + j]) return null;
+                behind++;
+            }
+            worst = Math.Max(worst, behind);
+        }
+        if (worst > 2) return null;
+        return x * 10 + worst * 6 + Math.Abs(y + h / 2.0 - _cy) * 0.5;
     }
     double? SternLoose(int x, int y, int w, int h) => x * 10 + Math.Abs(y + h / 2.0 - _cy) * 0.5;
     double? Bow(int x, int y, int w, int h)
@@ -123,52 +214,112 @@ public sealed class Fitter
     Blueprint Bp() => _bp with { Parts = _parts.ToList() };
     BuildResult Build() => ShipBuilder.Build(Bp(), Cat);
 
+    static readonly Dictionary<string, string[]> Smaller = new()
+    {
+        ["engine_colossus"] = new[] { "engine_titan", "engine_large", "engine_medium", "engine_small" },
+        ["engine_titan"] = new[] { "engine_large", "engine_medium", "engine_small" },
+        ["engine_large"] = new[] { "engine_medium", "engine_small" },
+        ["engine_fusion"] = new[] { "engine_medium", "engine_small" },
+        ["engine_heavy"] = new[] { "engine_medium", "engine_small" },
+        ["engine_medium"] = new[] { "engine_small" },
+        ["engine_afterburner"] = new[] { "engine_small" },
+        ["engine_mavi"] = new[] { "engine_ion" },
+    };
+    static readonly Dictionary<string, string> HalfReactor = new()
+    {
+        ["reactor_core"] = "reactor_capital", ["reactor_capital"] = "reactor_large", ["reactor_large"] = "reactor_small", ["reactor_small"] = "reactor_small",
+    };
+
+    /// <summary>Motor yalnız kıça açık yere konur; sığmayan büyük motorun yerine aynı ailenin küçüğü denenir.</summary>
+    void Engines(string id, int n)
+    {
+        _stern = true;
+        int left = n - PlaceN(id, n, Stern, orphan: false);
+        if (left > 0 && Smaller.TryGetValue(id, out var chain))
+            foreach (var alt in chain)
+            {
+                if (left <= 0) break;
+                left -= PlaceN(alt, left, Stern, orphan: false);
+            }
+        _stern = false;
+        if (left > 0) PlaceN(id, left, SternNear, orphan: false);
+    }
+    double? SternNear(int x, int y, int w, int h) => x + w <= _w * 0.4 ? x * 10 + Math.Abs(y + h / 2.0 - _cy) * 0.5 : null;
+
+    /// <summary>Reaktör eksene; boyu eksene oturmuyorsa, açık büyükse aynısından, değilse bir küçüğünden yansımış çift.
+    /// Dönen: eklenen güç (0 = yer yok).</summary>
+    float Reactor(string id, double tx, float deficit)
+    {
+        float Out(string r) => Cat.Parts[r].PowerOutput;
+        if (!_sym) return PlaceAny(id, Near(tx, _cy)) * Out(id);
+        var sc = Near(tx, _cy);
+        string half = HalfReactor.GetValueOrDefault(id, "reactor_small");
+        if (deficit <= Out(half) && PlaceAxis(half, sc) > 0) return Out(half);
+        if (PlaceAxis(id, sc) > 0) return Out(id);
+        if (deficit > Out(id) * 1.2f && PlacePair(id, sc) > 0) return 2 * Out(id);
+        if (PlaceAxis(half, sc) > 0) return Out(half);
+        if (PlacePair(half, sc) > 0) return 2 * Out(half);
+        if (PlaceAxis("reactor_small", sc) > 0) return Out("reactor_small");
+        if (PlacePair("reactor_small", sc) > 0) return 2 * Out("reactor_small");
+        return 0;
+    }
+
     public Blueprint Run()
     {
         var kit = Kits.Of(_race, _k);
-        // 1. motorlar (kıçta)
-        foreach (var (id, n) in kit.Engines) PlaceN(id, n, Stern, SternLoose);
-        // 2. köprü, reaktör
-        if (Place(kit.Bridge, Near(_w * 0.62, _cy), pair: false) == 0) Place("bridge", Near(_w * 0.62, _cy), pair: false);
-        Place(kit.Reactor, Near(_w * 0.38, _cy), pair: false);
-        // 3. ev: tayfalı gemide yaşam odaları boya yayılır (müdahale süresi), tayfasız Sayıcılarda ek köprü düğümleri
+        // 1. motorlar: kıçta küme
+        foreach (var (id, n) in kit.Engines) Engines(id, n);
+        // 2. reaktör motorların önünde eksende, köprü öne yakın eksende
+        float need = 4f;
+        foreach (var (id, n) in kit.Engines.Concat(kit.Guns).Concat(kit.Turrets).Concat(kit.Shields).Concat(kit.Extras))
+            if (Known(id)) need += Cat.Parts[id].PowerDraw * n;
+        // küçük gemide yer dar: gücün tamamı baştan ayrılır; büyükte ilk reaktör konur, kalanı silahlardan sonra (Balance)
+        for (int guard = 0; guard < (_k == 1 ? 3 : 1) && need > 0; guard++)
+        {
+            float got = Reactor(kit.Reactor, _w * 0.36, need);
+            if (got <= 0) break;
+            need -= got;
+        }
+        if (PlaceN(kit.Bridge, 1, Near(_w * 0.64, _cy), turn: true) == 0) PlaceN("bridge", 1, Near(_w * 0.64, _cy), turn: true);
+        // 3. ev: tayfalı gemide yaşam odaları eksenin iki yanında boya yayılır (müdahale süresi), tayfasız Sayıcılarda ek köprü düğümleri
         bool crewless = InteriorFit.Crewless(_bp);
         int homes = _k switch { <= 1 => crewless ? 0 : 1, 2 => 1, 3 => 2, 4 => 4, _ => 6 };
-        for (int i = 0; i < homes; i++)
+        if (!crewless) homes = Math.Max(homes, InteriorFit.WantedQuarters(_hull));
+        homes += ExtraHomes;
+        string home = crewless ? kit.Bridge : "quarters";
+        int groups = (homes + 1) / 2;
+        for (int i = 0, left = homes; i < groups; i++)
         {
-            double t = homes == 1 ? 0.5 : 0.18 + 0.64 * i / (homes - 1.0);
-            double ty = _cy + (i % 2 == 0 ? -1 : 1) * _h * 0.18 * (homes > 2 ? 1 : 0);
-            if (crewless) Place(kit.Bridge, Near(_w * t, ty), pair: false);
-            else Place("quarters", Near(_w * t, ty), pair: false);
+            double t = groups == 1 ? 0.5 : 0.2 + 0.6 * i / (groups - 1.0);
+            left -= Math.Max(1, PlaceN(home, Math.Min(2, left), Near(_w * t, _cy), turn: crewless));
         }
-        // 4. sabit silahlar (burunda), kalkan
-        foreach (var (id, n) in kit.Guns) PlaceN(id, n, Bow, BowLoose);
-        int si = 0;
-        foreach (var (id, n) in kit.Shields)
-            for (int i = 0; i < n; i++) { Place(id, Near(_w * (0.3 + 0.4 * ((si % 3) / 2.0)), _cy), pair: false); si++; }
-        // 5. taretler: boya yayılmış, kenarda
-        foreach (var (id, n) in kit.Turrets)
+        // yük gemisinde ambar silahtan önce gelir (yer kalmazsa silah azalır, ambar değil)
+        if (_k == 0) foreach (var (id, n) in kit.Extras) PlaceN(id, n, Near(_w * 0.42, _cy));
+        // 4. sabit silahlar burunda (ilk tür en önde)
+        foreach (var (id, n) in kit.Guns) PlaceN(id, n, Bow, BowLoose, even: true);
+        // 5. taretler: iki bordada karşılıklı, boya eşit aralıkla (büyükler önce); nokta savunma baş ve kıç omuzlarda
+        foreach (var (id, n) in kit.Turrets.OrderByDescending(t => Known(t.Id) ? Cat.Parts[t.Id].Width : 0))
         {
-            int placed = 0, slot = 0, slots = Math.Max(1, (n + 1) / 2);
-            while (placed < n && slot < slots * 3)
+            bool pd = Cat.Parts.TryGetValue(id, out var td) && td.HasTag("pd");
+            int pairs = n / 2;
+            for (int i = 0; i < pairs; i++)
             {
-                double t = 0.22 + 0.6 * ((slot % slots) + 0.5) / slots;
-                int got = Place(id, Edge(_w * t), pair: n - placed >= 2);
-                if (got == 0) break;
-                placed += got; slot++;
+                double t = pd ? (i % 2 == 0 ? 0.82 - 0.1 * (i / 2) : 0.2 + 0.1 * (i / 2)) : 0.24 + 0.56 * (i + 0.5) / pairs;
+                if (PlaceN(id, 2, Edge(_w * t)) == 0) break;
             }
+            if (n % 2 == 1) PlaceN(id, 1, Near(_w * 0.5, _cy));
         }
-        // 6. ekler
-        foreach (var (id, n) in kit.Extras)
-        {
-            bool thr = id.StartsWith("thruster");
-            for (int i = 0; i < n; i++)
-                if (thr) Place(id, Edge(_w * (i % 2 == 0 ? 0.75 : 0.3)), pair: n - i >= 2);
-                else Place(id, Near(_w * (0.35 + 0.1 * i), _cy), pair: false);
-        }
-        // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa küçük reaktör, o da yoksa silah sök)
+        // 6. kalkanlar gövde ortasında; ekler: manevra iticileri bordada, ötekiler ortada
+        foreach (var (id, n) in kit.Shields) PlaceN(id, n, Near(_w * 0.48, _cy));
+        if (_k != 0) foreach (var (id, n) in kit.Extras)
+            PlaceN(id, n, id.StartsWith("thruster") ? Edge(_w * 0.7) : Near(_w * 0.42, _cy));
+        // karşılığı boş kalan tek parçanın eşine küçük ambar: iki yan aynı görünsün
+        foreach (var sl in _pending) if (sl.w == 2 && sl.h == 2 && FreeAt(sl.x, sl.y, 2, 2)) Put("cargo_bay", sl.x, sl.y);
+        _pending.Clear();
+        // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa silah sök)
         Balance(kit, margin: 6f);
-        // 8. iç düzen: yaşam odası, koridor, kapı
+        // 8. soğutma (koridorlar boş yeri doldurmadan), sonra iç düzen: koridor, kapı (yaşam odaları yukarıda kondu)
+        Cooling(strip: false);
         Furnish();
         Balance(kit, margin: 0f);
         // 9. zırh: biçimli kareler + dış kenar
@@ -176,6 +327,17 @@ public sealed class Fitter
         Furnish();
         Trim(kit);
         Cooling();
+        // yaşam odası olan gemide en az bir koridor (test kuralı): boş kareye, yoksa düz zırhın yerine
+        if (_parts.Any(p => p.Part == "quarters") && !_parts.Any(p => p.Part == InteriorFit.Corridor))
+        {
+            var q = _parts.First(p => p.Part == "quarters");
+            if (PlaceN(InteriorFit.Corridor, 2, Near(q.X, q.Y), orphan: false) == 0 && PlaceAny(InteriorFit.Corridor, Near(q.X, q.Y)) == 0 && PickArmor() is >= 0 and var ai)
+            {
+                var a = _parts[ai];
+                Remove(ai);
+                Put(InteriorFit.Corridor, (int)MathF.Floor(a.X), (int)MathF.Floor(a.Y));
+            }
+        }
         return Bp();
     }
 
@@ -185,10 +347,9 @@ public sealed class Fitter
         {
             var st = Build().Design!.Stats;
             if (st.PowerBalance >= margin) return;
-            if (Place(kit.Reactor, Near(_w * 0.45, _cy), pair: false) > 0) continue;
-            if (kit.Reactor != "reactor_large" && Place("reactor_large", Near(_w * 0.45, _cy), pair: false) > 0) continue;
-            if (Place("reactor_small", Near(_w * 0.45, _cy), pair: false) > 0) continue;
-            // yer yok: en çok güç çeken silahı sök
+            if (Reactor(kit.Reactor, _w * 0.45, margin - st.PowerBalance) > 0) continue;
+            if (PlaceAny("reactor_small", Near(_w * 0.45, _cy)) > 0) continue;
+            // yer yok: en çok güç çeken silahı (eşiyle) sök
             int gi = -1; float worst = 0;
             for (int i = 0; i < _parts.Count; i++)
             {
@@ -200,44 +361,62 @@ public sealed class Fitter
         }
     }
 
+    (int x0, int y0, int w, int h) Rect(PartPlacement p)
+    {
+        var (w, h) = Size(p.Part, p.Rot);
+        return ((int)MathF.Round(p.X - w / 2f), (int)MathF.Round(p.Y - h / 2f), w, h);
+    }
+
+    /// <summary>Parçayı ve (simetrik gövdede) eksenin karşısındaki eşini söker.</summary>
     void Remove(int i)
     {
         var p = _parts[i];
-        var (w, h) = Size(p.Part, p.Rot);
-        int x0 = (int)MathF.Round(p.X - w / 2f), y0 = (int)MathF.Round(p.Y - h / 2f);
-        for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) _occ[x, y] = false;
-        _parts.RemoveAt(i);
+        int j = -1;
+        if (_sym && MathF.Abs(_h - p.Y - p.Y) > 0.01f)
+            j = _parts.FindIndex(q => q.Part == p.Part && q.Rot == p.Rot && MathF.Abs(q.X - p.X) < 0.01f && MathF.Abs(q.Y - (_h - p.Y)) < 0.01f);
+        foreach (int k in new[] { i, j }.Where(k => k >= 0).OrderByDescending(k => k))
+        {
+            var (x0, y0, w, h) = Rect(_parts[k]);
+            for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) _occ[x, y] = false;
+            _parts.RemoveAt(k);
+        }
     }
 
     void Furnish()
     {
         var (parts, _, _, _) = InteriorFit.Furnish(Bp(), Cat);
-        for (int i = _parts.Count; i < parts.Count; i++)
-        {
-            var p = parts[i];
-            var (w, h) = Size(p.Part, p.Rot);
-            int x0 = (int)MathF.Round(p.X - w / 2f), y0 = (int)MathF.Round(p.Y - h / 2f);
-            for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) if (x >= 0 && y >= 0 && x < _w && y < _h) _occ[x, y] = true;
-        }
         // Furnish zırhı kapıya çevirebilir: listeyi olduğu gibi al
         _parts.Clear(); _parts.AddRange(parts);
+        foreach (var p in _parts)
+        {
+            var (x0, y0, w, h) = Rect(p);
+            for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) if (x >= 0 && y >= 0 && x < _w && y < _h) _occ[x, y] = true;
+        }
+        if (!_sym) return;
+        // koridorlar en kısa yolu izler ve tek yana düşer: eksenin karşısındaki boş kareye de aynısı döşenir
+        foreach (var p in _parts.Where(p => p.Part == InteriorFit.Corridor).ToList())
+        {
+            int x = (int)MathF.Floor(p.X), y = (int)MathF.Floor(p.Y), my = _h - 1 - y;
+            if (my != y && FreeAt(x, my, 1, 1)) Put(InteriorFit.Corridor, x, my);
+        }
     }
-
-    readonly List<int> _armorIdx = new();
 
     void Armor(Kits.Kit kit)
     {
         string suffix = _k >= 3 ? "_t4" : "";
         bool patchy = _race == "korsan";
-        for (int y = 0; y < _h; y++)
+        int rows = _sym ? (_h + 1) / 2 : _h;
+        for (int y = 0; y < rows; y++)
             for (int x = 0; x < _w; x++)
             {
+                int my = _h - 1 - y;
+                bool both = _sym && my != y;
                 char c = _hull.CellAt(x, y);
                 if (CellShapes.IsShaped(c))
                 {
                     if (patchy && _rng.Next(3) == 0) continue; // yamalı: bazı köşeler çıplak
-                    string id = "armor_" + CellShapes.Families[CellShapes.Family(c)] + suffix;
-                    _parts.Add(new PartPlacement(id, x + 0.5f, y + 0.5f, CellShapes.Orient(c) * 90));
+                    Shaped(x, y, suffix);
+                    if (both) Shaped(x, my, suffix);
                     continue;
                 }
                 if (c != '#' || _occ[x, y]) continue;
@@ -247,15 +426,22 @@ public sealed class Fitter
                 if (BehindEngine(x, y) || FrontOfGun(x, y)) continue;
                 if (_rng.NextDouble() > kit.ArmorCover) continue;
                 string a = patchy && _rng.Next(3) == 0 ? "armor_plate" : kit.Armor;
-                _parts.Add(new PartPlacement(a, x + 0.5f, y + 0.5f, 0));
-                _occ[x, y] = true;
+                Put(a, x, y);
+                if (both && FreeAt(x, my, 1, 1)) Put(a, x, my);
             }
+    }
+
+    void Shaped(int x, int y, string suffix)
+    {
+        char c = _hull.CellAt(x, y);
+        if (!CellShapes.IsShaped(c)) return;
+        _parts.Add(new PartPlacement("armor_" + CellShapes.Families[CellShapes.Family(c)] + suffix, x + 0.5f, y + 0.5f, CellShapes.Orient(c) * 90));
     }
 
     bool BehindEngine(int x, int y) => _parts.Any(p => Cat.Parts[p.Part].Category == PartCategory.Engine && p.X > x && p.X - x < 4 && Math.Abs(p.Y - (y + 0.5f)) < Size(p.Part, p.Rot).h / 2f);
     bool FrontOfGun(int x, int y) => _parts.Any(p => Cat.Parts[p.Part].Category == PartCategory.Weapon && p.X < x && Math.Abs(p.Y - (y + 0.5f)) < Size(p.Part, p.Rot).h / 2f);
 
-    /// <summary>Kütle sınırı aşılırsa: önce düz zırh, sonra ek parça, en son taret sökülür. İkmal yolu kesilirse zırh açılır.</summary>
+    /// <summary>Kütle sınırı aşılırsa: önce düz zırh, sonra ek parça, en son taret sökülür (hep eşiyle). İkmal yolu kesilirse zırh açılır.</summary>
     void Trim(Kits.Kit kit)
     {
         for (int guard = 0; guard < 400; guard++)
@@ -279,19 +465,23 @@ public sealed class Fitter
     }
 
     /// <summary>Isı: silahlar en az 45 sn aşırı ısınmadan ateş edebilsin. Boş yere, yoksa düz zırhın yerine radyatör; o da yoksa silah sökülür.</summary>
-    void Cooling()
+    void Cooling(bool strip = true)
     {
         for (int guard = 0; guard < 80; guard++)
         {
             var d = Build().Design!;
             if (Heat.TimeToOverheat(d) >= 45f && d.Stats.Mass <= d.Stats.MassLimit) return;
-            if (d.Stats.Mass <= d.Stats.MassLimit && Place("radiator", Edge(_w * (0.25 + 0.5 * (guard % 3) / 2.0)), pair: true) > 0) continue;
+            if (d.Stats.Mass <= d.Stats.MassLimit && PlaceN("radiator", 2, Edge(_w * (0.25 + 0.5 * (guard % 3) / 2.0)), orphan: false) > 0) continue;
+            if (!strip) return;
             int a = PickArmor();
             if (a >= 0)
             {
                 var p = _parts[a];
+                int x = (int)MathF.Floor(p.X), y = (int)MathF.Floor(p.Y), my = _h - 1 - y;
                 Remove(a);
-                if (d.Stats.Mass <= d.Stats.MassLimit) Put("radiator", (int)MathF.Floor(p.X), (int)MathF.Floor(p.Y));
+                if (d.Stats.Mass > d.Stats.MassLimit) continue;
+                Put("radiator", x, y);
+                if (_sym && my != y && FreeAt(x, my, 1, 1)) Put("radiator", x, my);
                 continue;
             }
             int g = _parts.FindLastIndex(p => Cat.Parts[p.Part].IsGun && !Cat.Parts[p.Part].HasTag("pd"));

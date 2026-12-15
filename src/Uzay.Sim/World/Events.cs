@@ -53,7 +53,7 @@ public static class Events
         "Tax" => Republic(sim) && sim.Credits > 200,
         "Crackdown" => Republic(sim),
         "RichVein" => sim.Asteroids.Any(a => a.Amount > 0),
-        "CrewOffer" => sim.Stations.Count > 0,
+        "CrewOffer" => sim.Stations.Count > 0 && !Elders.ClosedHere(sim),
         "Morale" or "Distress" => true,
         "GateClosure" => GateClosure.Fits(sim),
         "StationRaid" => Defense.RaidFits(sim),

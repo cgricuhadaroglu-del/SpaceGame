@@ -292,6 +292,8 @@ public partial class GalaxyMap : CanvasLayer
 
     // ------------------------------------------------------------------ bilgi paneli
 
+    /// <summary>Kapalı güç (Kül) sistemi, oyuncu girene kadar haritada sahipsiz görünür: cumhuriyet haritaları orayı bilmez.</summary>
+    private string Shown(StarSystem s) => !s.Visited && Elders.Closed(_sim.Galaxy, s) ? "none" : s.Owner;
     private string FactionName(string owner) => Tr(_sim.Galaxy.Faction(owner).NameKey);
 
     /// <summary>Seçili sisteme rota çiz ya da mevcut rotayı kaldır (World.Route).</summary>
@@ -313,7 +315,7 @@ public partial class GalaxyMap : CanvasLayer
         {
             _infoTitle.Text = Tr("MAP_UNKNOWN");
             // belirsiz ipucu (karar 327): sahibin türüne göre sinyal
-            var kind = g.Faction(s.Owner).Kind;
+            var kind = g.Faction(Shown(s)).Kind;
             _infoBody.Text = Tr(kind switch
             {
                 FactionKind.Pirate => "MAP_HINT_PIRATE",
@@ -328,12 +330,12 @@ public partial class GalaxyMap : CanvasLayer
             _infoTitle.Text = s.Name;
             var lines = new List<string>
             {
-                $"{Tr("MAP_OWNER")}: {FactionName(s.Owner)}",
+                $"{Tr("MAP_OWNER")}: {FactionName(Shown(s))}",
                 $"{Tr("MAP_DANGER")}: {Tr("MAP_DANGER_" + s.Danger)}",
                 $"{Tr("MAP_CHARACTER")}: {TraitName(s)} ({Tr("TRAITGROUP_" + SystemTraits.Group(SystemTraits.Of(g, s).Id).ToUpperInvariant())})",
                 _mode == Mode.Character ? Tr("SYSTRAIT_" + SystemTraits.Of(g, s).Id.ToUpperInvariant() + "_TEXT") + "\n" + string.Format(Tr("MAP_CHARACTER_JOBS"), Tr("TRAITJOB_" + SystemTraits.Group(SystemTraits.Of(g, s).Id).ToUpperInvariant())) : "",
                 s.HasNest ? $"{Tr("MAP_NEST")}: {Tr(s.NestDestroyed ? "MAP_NEST_DESTROYED" : "MAP_NEST_ALIVE")}" : "",
-                g.Faction(s.Owner).Kind == FactionKind.Republic
+                g.Faction(Shown(s)).Kind == FactionKind.Republic
                     ? $"{Tr("MAP_REPUTATION")}: {Reputation.Get(_sim, s.Owner):0} ({Tr(Reputation.TierKey(Reputation.Get(_sim, s.Owner)))})" : "",
                 _sim.Contracts.Any(c => c.ToSystem == s.Id) ? $"{Tr("MAP_CONTRACT_TARGET")}: {string.Join(", ", _sim.Contracts.Where(c => c.ToSystem == s.Id).Select(c => c.IsEscort ? Tr("MAP_ESCORT") : c.IsField ? string.Format(Tr("MAP_JOB_" + c.Kind.ToUpperInvariant()), c.Progress, c.Kills) : c.IsSurvey ? string.Format(Tr("MAP_SURVEY"), c.Progress, c.Kills) : c.IsBounty ? string.Format(Tr("MAP_BOUNTY"), c.Progress, c.Kills) : c.Amount + " " + Tr("GOOD_" + c.Good.ToUpperInvariant())))}" : "",
                 $"{Tr("MAP_PLANETS")}: {s.Planets.Count}" + (Surveys.CountDone(_sim, s.Id) > 0 ? "  " + string.Format(Tr("MAP_SURVEYED"), Surveys.CountDone(_sim, s.Id),
@@ -347,7 +349,7 @@ public partial class GalaxyMap : CanvasLayer
                 _sim.Mech.Beacons.Contains(s.Id) ? Tr("MAP_BEACON_LINE") : "",
                 string.Join("\n", _sim.Mech.Bases.Where(b => b.System == s.Id).Select(b => string.Format(Tr("MAP_BASE_LINE"), b.Id, Tr("BASE_ROLE_" + b.Role.ToUpperInvariant()), b.Modules.Count))),
                 string.Join("\n", _sim.Mech.Colonies.Where(c => c.System == s.Id).Select(c => string.Format(Tr("MAP_COLONY_LINE"), c.Planet + 1, c.Pop))),
-                g.Faction(s.Owner).Kind == FactionKind.Republic && _mode == Mode.Relations
+                g.Faction(Shown(s)).Kind == FactionKind.Republic && _mode == Mode.Relations
                     ? string.Format(Tr("MAP_RELATION_LINE"), Tr("DIPLO_STANCE_" + EmpirePanel.Stance(Reputation.Get(_sim, s.Owner), _sim.Mech.Allies.Contains(s.Owner)))) : "",
                 _sim.Mech.Armada is { } am && am.System == s.Id ? string.Format(Tr("MAP_ARMADA_LINE"), (int)(am.Timer / 60)) : "",
                 string.Join("\n", _sim.Mech.Uniques.Where(u => u.Known && u.System == s.Id).Select(u => string.Format(Tr(u.Done ? "MAP_UNIQUE_DONE" : "MAP_UNIQUE"), Tr("UNIQUE_" + u.Id.ToUpperInvariant())))),
@@ -522,7 +524,7 @@ public partial class GalaxyMap : CanvasLayer
         if (_mode != Mode.Politics)
             foreach (var s in g.Systems.Where(s => s.Visited))
             {
-                var f = g.Faction(s.Owner);
+                var f = g.Faction(Shown(s));
                 if (f.Kind == FactionKind.None) continue;
                 Glow.Disc(_canvas, ToScreen(s.MapPosition), 130f, new Color(Color.FromString(f.Color, Colors.Gray), 0.07f));
             }
@@ -530,7 +532,7 @@ public partial class GalaxyMap : CanvasLayer
         if (_mode == Mode.Politics)
             foreach (var s in g.Systems.Where(s => s.Visited))
             {
-                var f = g.Faction(s.Owner);
+                var f = g.Faction(Shown(s));
                 if (f.Kind == FactionKind.None) continue;
                 var c = Color.FromString(f.Color, Colors.Gray);
                 var p = ToScreen(s.MapPosition);
@@ -553,7 +555,7 @@ public partial class GalaxyMap : CanvasLayer
         {
             foreach (var s in g.Systems.Where(s => s.Visited || s.Known))
             {
-                var f = g.Faction(s.Owner);
+                var f = g.Faction(Shown(s));
                 if (f.Kind != FactionKind.Republic) continue;
                 var c = RelationColor(Reputation.Get(_sim, s.Owner), _sim.Mech.Allies.Contains(s.Owner));
                 var p = ToScreen(s.MapPosition);
@@ -666,7 +668,7 @@ public partial class GalaxyMap : CanvasLayer
             {
                 var st = g.Def.StarTypes.FirstOrDefault(x => x.Id == s.StarType);
                 var sc = Color.FromString(st?.Color ?? "#ffd76a", Colors.Yellow);
-                var f = g.Faction(s.Owner);
+                var f = g.Faction(Shown(s));
                 var oc = Color.FromString(f.Color, Colors.Gray);
                 _canvas.DrawArc(p, 15, 0, Mathf.Tau, 32, f.Kind == FactionKind.None ? new Color(1, 1, 1, 0.25f) : oc, 3f, true);
                 if (s.Nebula is { } nb) // bulutsu (görev 46): sistemin ardında renkli sis

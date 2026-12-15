@@ -5,101 +5,77 @@
   "parts": [
     {
       "part": "engine_orun",
-      "x": 1,
-      "y": 4,
+      "x": 2,
+      "y": 3,
       "rot": 0
     },
     {
       "part": "engine_orun",
-      "x": 3,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 5,
+      "x": 2,
       "y": 5,
       "rot": 0
     },
     {
-      "part": "quarters",
+      "part": "reactor_small",
       "x": 4,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 5.5,
+      "y": 4,
+      "rot": 90
+    },
+    {
+      "part": "quarters",
+      "x": 6,
       "y": 2,
       "rot": 0
     },
     {
       "part": "orun_chime",
       "x": 7,
-      "y": 1.5,
+      "y": 0.5,
       "rot": 0
     },
     {
       "part": "orun_chime",
       "x": 7,
-      "y": 6.5,
+      "y": 7.5,
       "rot": 0
     },
     {
       "part": "point_defense",
-      "x": 4.5,
+      "x": 5.5,
       "y": 0.5,
       "rot": 0
     },
     {
       "part": "point_defense",
-      "x": 4.5,
+      "x": 5.5,
       "y": 7.5,
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 3,
+      "part": "shield_t3",
+      "x": 6,
       "y": 6,
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 1.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 6.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
       "part": "armor_round",
       "x": 3.5,
       "y": 0.5,
@@ -107,9 +83,21 @@
     },
     {
       "part": "armor_round",
+      "x": 3.5,
+      "y": 7.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
       "x": 8.5,
       "y": 0.5,
       "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 8.5,
+      "y": 7.5,
+      "rot": 90
     },
     {
       "part": "armor_round",
@@ -119,21 +107,27 @@
     },
     {
       "part": "armor_round",
+      "x": 1.5,
+      "y": 6.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
       "x": 8.5,
       "y": 1.5,
       "rot": 90
     },
     {
       "part": "armor_round",
-      "x": 0.5,
-      "y": 2.5,
-      "rot": 270
+      "x": 8.5,
+      "y": 6.5,
+      "rot": 0
     },
     {
       "part": "armor_round",
-      "x": 7.5,
+      "x": 0.5,
       "y": 2.5,
-      "rot": 90
+      "rot": 270
     },
     {
       "part": "armor_round",
@@ -144,38 +138,26 @@
     {
       "part": "armor_round",
       "x": 7.5,
+      "y": 2.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 7.5,
       "y": 5.5,
       "rot": 0
     },
     {
-      "part": "armor_round",
-      "x": 1.5,
-      "y": 6.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_round",
-      "x": 8.5,
-      "y": 6.5,
+      "part": "corridor",
+      "x": 7.5,
+      "y": 1.5,
       "rot": 0
     },
     {
-      "part": "armor_round",
-      "x": 3.5,
-      "y": 7.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_nanite",
-      "x": 6.5,
-      "y": 7.5,
+      "part": "corridor",
+      "x": 7.5,
+      "y": 6.5,
       "rot": 0
-    },
-    {
-      "part": "armor_round",
-      "x": 8.5,
-      "y": 7.5,
-      "rot": 90
     }
   ],
   "shape": [

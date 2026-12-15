@@ -58,11 +58,34 @@ public static class Program
                 var bp = Build(race, k, out string report, out bool ok);
                 Console.WriteLine((ok ? "ok   " : "HATA ") + report);
                 if (show || !ok) foreach (var r in bp.Shape!) Console.WriteLine("      " + r);
+                if (args.Contains("--layout")) foreach (var r in Layout(bp)) Console.WriteLine("      " + r);
                 if (!ok) { bad++; continue; }
                 if (!dry) File.WriteAllText(Path.Combine(data, "ships", bp.Id + ".json"), JsonSerializer.Serialize(bp, opts) + "\n");
             }
         }
         return bad == 0 ? 0 : 1;
+    }
+
+    /// <summary>Yerleşimin metin dökümü: E motor, G sabit silah, T taret, S kalkan, R reaktör, B köprü, Q yaşam, : koridor, a zırh, C ambar, + öteki.</summary>
+    static IEnumerable<string> Layout(Blueprint bp)
+    {
+        var g = bp.Shape!.Select(r => r.Select(c => c == '.' ? ' ' : c == '#' ? '·' : '/').ToArray()).ToArray();
+        foreach (var p in bp.Parts)
+        {
+            var d = Cat.Parts[p.Part];
+            bool sw = p.Rot is 90 or 270;
+            int w = sw ? d.Height : d.Width, h = sw ? d.Width : d.Height;
+            int x0 = (int)MathF.Round(p.X - w / 2f), y0 = (int)MathF.Round(p.Y - h / 2f);
+            char ch = d.Category switch
+            {
+                PartCategory.Engine => 'E', PartCategory.Weapon => 'G', PartCategory.Turret => 'T', PartCategory.Shield => 'S',
+                PartCategory.Reactor => 'R', PartCategory.Bridge => 'B', PartCategory.Cargo => 'C',
+                PartCategory.Armor => d.HasTag("door") ? '|' : d.Shape is null ? 'a' : '/',
+                _ => d.HasTag("quarters") ? 'Q' : d.HasTag("corridor") ? ':' : d.Id.StartsWith("radiator") ? 'r' : '+',
+            };
+            for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) if (y >= 0 && y < g.Length && x >= 0 && x < g[y].Length) g[y][x] = ch;
+        }
+        return g.Select(r => new string(r));
     }
 
     static string FindRoot()
@@ -76,6 +99,18 @@ public static class Program
 
     static Blueprint Build(string race, int k, out string report, out bool ok)
     {
+        // müdahale süresi tutmazsa bir yaşam odası (Sayıcılarda köprü düğümü) daha ekleyip yeniden dene
+        Blueprint bp = null!; report = ""; ok = false;
+        for (int extra = 0; extra <= 4 && !ok; extra++)
+        {
+            bp = Build(race, k, extra, out report, out ok);
+            if (!report.Contains("müdahale")) break;
+        }
+        return bp;
+    }
+
+    static Blueprint Build(string race, int k, int extraHomes, out string report, out bool ok)
+    {
         string id = IdOf(race, k);
         var rng = new Random(Seed(id));
         var template = Cat.Hulls[HullOf[k]];
@@ -87,7 +122,7 @@ public static class Program
         };
         string? err = CustomHull.Check(template, shape);
         if (err is not null) { report = $"{id}: şekil {err}"; ok = false; return bp; }
-        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng);
+        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng) { ExtraHomes = extraHomes };
         bp = fit.Run();
         var built = ShipBuilder.Build(bp, Cat);
         var d = built.Design!;
@@ -103,6 +138,7 @@ public static class Program
             if (a.Quarters < InteriorFit.WantedQuarters(d.Hull) && a.HasRoom) problems.Add($"oda {a.Quarters}/{InteriorFit.WantedQuarters(d.Hull)}");
             if (d.Hull.Cells >= 110 && a.Quarters < 2) problems.Add("büyük gemide <2 oda");
         }
+        if (a.Quarters > 0 && a.Corridors == 0) problems.Add("koridor yok");
         if (a.Corridors > InteriorFit.CorridorCap(d.Hull) + 8) problems.Add($"koridor {a.Corridors}");
         if (Heat.TimeToOverheat(d) < 30f) problems.Add($"ısı {Heat.TimeToOverheat(d):0} sn");
         int wantClass = k <= 1 ? 1 : k == 2 ? 2 : k == 3 ? 3 : 4;

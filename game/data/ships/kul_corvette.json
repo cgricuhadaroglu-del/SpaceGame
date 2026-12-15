@@ -6,19 +6,13 @@
     {
       "part": "engine_kul",
       "x": 4,
-      "y": 4,
+      "y": 3,
       "rot": 0
     },
     {
       "part": "engine_kul",
       "x": 4,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 9,
-      "y": 3.5,
+      "y": 5,
       "rot": 0
     },
     {
@@ -28,9 +22,21 @@
       "rot": 0
     },
     {
-      "part": "quarters",
+      "part": "reactor_small",
       "x": 8,
-      "y": 5,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 9.5,
+      "y": 4,
+      "rot": 90
+    },
+    {
+      "part": "quarters",
+      "x": 11,
+      "y": 4,
       "rot": 0
     },
     {
@@ -52,45 +58,21 @@
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 5,
-      "y": 6,
+      "part": "kul_dust",
+      "x": 8,
+      "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 7.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 4.5,
+      "x": 6.5,
+      "y": 2.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 6.5,
       "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 10.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 6.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 11.5,
-      "y": 4.5,
       "rot": 0
     },
     {
@@ -101,8 +83,8 @@
     },
     {
       "part": "corridor",
-      "x": 11.5,
-      "y": 3.5,
+      "x": 5.5,
+      "y": 5.5,
       "rot": 0
     },
     {
@@ -112,9 +94,21 @@
       "rot": 270
     },
     {
+      "part": "armor_tri",
+      "x": 0.5,
+      "y": 7.5,
+      "rot": 270
+    },
+    {
       "part": "armor_nanite",
       "x": 1.5,
       "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 1.5,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -125,9 +119,21 @@
     },
     {
       "part": "armor_wedge",
+      "x": 2.5,
+      "y": 7.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_wedge",
       "x": 1.5,
       "y": 1.5,
       "rot": 180
+    },
+    {
+      "part": "armor_wedge",
+      "x": 1.5,
+      "y": 6.5,
+      "rot": 270
     },
     {
       "part": "armor_wedge",
@@ -137,15 +143,33 @@
     },
     {
       "part": "armor_wedge",
+      "x": 6.5,
+      "y": 6.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_wedge",
       "x": 2.5,
       "y": 2.5,
       "rot": 180
     },
     {
       "part": "armor_wedge",
+      "x": 2.5,
+      "y": 5.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_wedge",
       "x": 9.5,
       "y": 2.5,
       "rot": 0
+    },
+    {
+      "part": "armor_wedge",
+      "x": 9.5,
+      "y": 5.5,
+      "rot": 90
     },
     {
       "part": "armor_wedge",
@@ -157,48 +181,6 @@
       "part": "armor_wedge",
       "x": 14.5,
       "y": 4.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_wedge",
-      "x": 2.5,
-      "y": 5.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_wedge",
-      "x": 9.5,
-      "y": 5.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_wedge",
-      "x": 1.5,
-      "y": 6.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_wedge",
-      "x": 6.5,
-      "y": 6.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_tri",
-      "x": 0.5,
-      "y": 7.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_nanite",
-      "x": 1.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_wedge",
-      "x": 2.5,
-      "y": 7.5,
       "rot": 90
     }
   ],

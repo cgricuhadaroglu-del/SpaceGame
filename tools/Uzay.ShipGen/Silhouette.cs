@@ -18,6 +18,14 @@ public static class Silhouette
     public static string[] Make(string race, int k, int target, int min, int max, Random rng)
     {
         if (race == "orgu") return Lattice(k);
+        if (Hand.TryGetValue(race + "/" + k, out var hand))
+        {
+            int hh = hand.Length, hl = hand[0].Length;
+            var hm = new bool[hh, hl];
+            var soft = new bool[hh, hl];
+            for (int y = 0; y < hh; y++) for (int x = 0; x < hl; x++) { hm[y, x] = hand[y][x] != '.'; soft[y, x] = hand[y][x] == 'o'; }
+            return Shape(race, hm, new Random(hl * 977 + hh), soft);
+        }
         int ri = Array.IndexOf(Kits.Races, race);
         string[]? best = null; int bestDiff = int.MaxValue;
         // en küçükten büyüğe boyut dene, hedef kare sayısına en yakın olanı al
@@ -34,6 +42,60 @@ public static class Silhouette
         }
         return best ?? throw new InvalidOperationException($"{race}/{k}: hedef aralıkta siluet yok");
     }
+
+    /// <summary>
+    /// Elle çizilmiş küçük sınıf siluetleri (v0.59). ~55 karede kural tabanlı siluet ırkı taşımıyordu (Kehribar kutu, Mavi hap gibi
+    /// çıkıyor, ikisi uzaktan yalnız renkle ayrılıyordu). Burada ırkın büyük gemilerdeki imzası abartılarak elle çizildi; 'o' ile işaretli köşeler
+    /// <see cref="Shape"/> ile ırkın biçimine döner, '#' düz kare kalır (parça takılabilsin). Anahtar: ırk/sınıf (0 yük gemisi, 1 korvet). Üst-alt simetrik çizilmeli.
+    /// </summary>
+    static readonly Dictionary<string, string[]> Hand = new()
+    {
+        // Kehribar korvet: tam enli motor bloğu, bel çentiği, iki yanda silah çıkıntısı, uzun kama burun (çekiç)
+        ["kehribar/1"] = new[]
+        {
+            "o#....##.....",
+            "###..o##o....",
+            "##########o..",
+            "############o",
+            "##########o..",
+            "###..o##o....",
+            "o#....##.....",
+        },
+        // Kehribar yük gemisi: omurgaya dizili konteyner blokları, önde küt kabin (tarak)
+        ["kehribar/0"] = new[]
+        {
+            "###.###.....",
+            "###.###.oo..",
+            "###########o",
+            "###########o",
+            "###.###.oo..",
+            "###.###.....",
+        },
+        // Mavi korvet: ince damla gövde, kıçta tek payandayla bağlı iki motor kanatçığı
+        ["mavi/1"] = new[]
+        {
+            ".o##o.......",
+            ".####.......",
+            "...#........",
+            "..o######o..",
+            "o##########o",
+            "o##########o",
+            "..o######o..",
+            "...#........",
+            ".####.......",
+            ".o##o.......",
+        },
+        // Mavi yük gemisi: ince omurgaya dizili iki yuvarlak ambar balonu
+        ["mavi/0"] = new[]
+        {
+            "..o#o..o#o...",
+            ".o########o..",
+            "o###########o",
+            "o###########o",
+            ".o########o..",
+            "..o#o..o#o...",
+        },
+    };
 
     static bool[,] Mask(string race, int k, int l, int h, Random rng)
     {
@@ -180,11 +242,11 @@ public static class Silhouette
 
     // ---- köşe biçimleri -----------------------------------------------------------------
 
-    static string[] Shape(string race, bool[,] m, Random rng)
+    static string[] Shape(string race, bool[,] m, Random rng, bool[,]? soft = null)
     {
         int h = m.GetLength(0), l = m.GetLength(1);
         // tek kareli çıkıntı: yuvarlak ırklarda budanır, sivri ırklarda üçgen uç olur
-        if (race is "mavi" or "orun")
+        if (soft is null && race is "mavi" or "orun")
             for (int pass = 0; pass < 3; pass++)
                 for (int y = 0; y < h; y++) for (int x = 0; x < l; x++) if (m[y, x] && Open(m, x, y) >= 3) m[y, x] = false;
         KeepLargest(m);
@@ -195,7 +257,7 @@ public static class Silhouette
             for (int x = 0; x < l; x++)
             {
                 g[y][x] = m[y, x] ? '#' : '.';
-                if (!m[y, x]) continue;
+                if (!m[y, x] || (soft is not null && !soft[y, x])) continue;
                 bool U = !At(m, x, y - 1), R = !At(m, x + 1, y), D = !At(m, x, y + 1), L = !At(m, x - 1, y);
                 int open = (U ? 1 : 0) + (R ? 1 : 0) + (D ? 1 : 0) + (L ? 1 : 0);
                 double u = (x + 0.5) / l;

@@ -137,19 +137,71 @@ public class RaceShipTests
     }
 
     [Fact]
-    public void ElderSystem_PatrolsAndTraders_FlyOwnShips()
+    public void TallySystem_Patrols_FlyOwnShips()
     {
         var sim = World();
         sim.PlayerShipId = sim.Spawn(Round5Tests.D("light_scout"), sim.Stations[0].Position).Id;
-        foreach (var e in sim.Galaxy.Def.Factions.Where(f => f.Elder))
-        {
-            var sys = sim.Galaxy.Systems.First(s => s.Owner == e.Id);
-            sim.DebugEnterSystem(sys.Id, sys.Stations[0].Position + new System.Numerics.Vector2(30, 0));
-            int before = sim.Ships.Count;
-            Assert.True(Warbands.SpawnPatrol(sim) > 0);
-            var patrol = sim.Ships.Skip(before).ToList();
-            Assert.All(patrol, s => Assert.Equal(e.ArtStyle, s.Design.Blueprint.Race));
-            Assert.All(patrol, s => Assert.Equal(e.ArtStyle, s.Style));
-        }
+        var e = sim.Galaxy.Def.Factions.First(f => f.Id == "tally");
+        Assert.Equal(FactionKind.Republic, e.Kind);
+        var sys = sim.Galaxy.Systems.First(s => s.Owner == e.Id);
+        sim.DebugEnterSystem(sys.Id, sys.Stations[0].Position + new System.Numerics.Vector2(30, 0));
+        int before = sim.Ships.Count;
+        Assert.True(Warbands.SpawnPatrol(sim) > 0);
+        var patrol = sim.Ships.Skip(before).ToList();
+        Assert.All(patrol, s => Assert.Equal(e.ArtStyle, s.Design.Blueprint.Race));
+        Assert.All(patrol, s => Assert.Equal(0, s.Faction));
+        Assert.NotEmpty(sys.Stations[0].Market);
+    }
+
+    /// <summary>v0.59: Kül kapalı güçtür (hikâye: "Kimse görmedi"). Pazar, yanaşma, itibar yok; nöbetçileri düşman.</summary>
+    [Fact]
+    public void AshSystem_IsClosed_NoDockNoMarket_HostileSentries()
+    {
+        var sim = World();
+        var player = sim.Spawn(Round5Tests.D("light_scout"), sim.Stations[0].Position);
+        sim.PlayerShipId = player.Id;
+        var e = sim.Galaxy.Def.Factions.First(f => f.Id == "ash");
+        Assert.Equal(FactionKind.Closed, e.Kind);
+        var own = sim.Galaxy.Systems.Where(s => s.Owner == e.Id).ToList();
+        Assert.All(own, s => Assert.All(s.Stations, st => { Assert.Empty(st.Market); Assert.Empty(st.Def.SellsParts); }));
+        Assert.All(own, s => Assert.Null(Reputation.RepublicOf(sim, s)));
+        Assert.DoesNotContain(e.Id, Reputation.Republics(sim));
+        var sys = own[0];
+        sim.DebugEnterSystem(sys.Id, sys.Stations[0].Position);
+        Assert.Null(sim.DockedStation(sim.PlayerShip!)); // tam üstünde, duruyor: yine de yanaşamaz
+        Assert.True(Elders.ClosedHere(sim));
+        var sentries = sim.Ships.Where(s => s.Faction == Story.AshFaction).ToList();
+        Assert.InRange(sentries.Count, 2, Elders.MaxGuards);
+        Assert.All(sentries, s => Assert.Equal("kul", s.Design.Blueprint.Race));
+        Assert.Equal(0, sim.MaxTradersHere);
+        Assert.False(ShipLoss.Friendly(sim, sys));
+        // "devriye" de Kül nöbetçisidir, cumhuriyet gemisi değil
+        int before = sim.Ships.Count;
+        Warbands.SpawnPatrol(sim);
+        Assert.All(sim.Ships.Skip(before), s => Assert.Equal(Story.AshFaction, s.Faction));
+        // rev 1 (v0.57-0.58 kaydı) dünyasında pazar yerinde kalır: kayıt bozulmaz
+        var old = GalaxyGenerator.Generate(TestData.LoadGalaxy(), Eco, 42, rev: 1);
+        Assert.Contains(old.Systems.Where(s => s.Owner == e.Id).SelectMany(s => s.Stations), st => st.Market.Count > 0);
+    }
+
+    [Fact]
+    public void TallyShips_SoldOnlyAtTallyYard_WithReputation()
+    {
+        var sim = World();
+        sim.PlayerShipId = sim.Spawn(Round5Tests.D("light_scout"), sim.Stations[0].Position).Id;
+        var tallyShip = sim.RaceShips.First(d => d.Blueprint.Race == "orgu" && d.Blueprint.Role == "corvette");
+        Assert.Contains(tallyShip.Parts, p => p.Def.Unique);
+        Assert.DoesNotContain(RaceKit.Yard(sim), d => d.Blueprint.Race == "orgu"); // cumhuriyet tersanesinde listelenmez
+        Assert.True(Elders.YardLocked(sim, tallyShip));
+        var sys = sim.Galaxy.Systems.First(s => s.Owner == "tally");
+        sim.DebugEnterSystem(sys.Id, sys.Stations[0].Position);
+        Assert.Contains(RaceKit.Yard(sim), d => d.Blueprint.Id == tallyShip.Blueprint.Id);
+        Assert.True(Elders.YardLocked(sim, tallyShip));
+        sim.Credits = 1_000_000;
+        Assert.Equal(TradeResult.NeedsResearch, Fleet.Buy(sim, sim.PlayerShip!, sys.Stations[0], tallyShip));
+        Reputation.Add(sim, "tally", Elders.TallyShipRep + 1 - Reputation.Get(sim, "tally"));
+        Assert.False(Elders.YardLocked(sim, tallyShip));
+        // oyuncunun kendi tasarımı (ırk gemisi değil) benzersiz parça taşısa da bu kilide takılmaz
+        Assert.False(Elders.YardLocked(sim, Round5Tests.D("light_scout")));
     }
 }

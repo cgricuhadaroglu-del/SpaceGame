@@ -97,6 +97,7 @@ public static class Warbands
     public static int SpawnPatrol(Simulation sim)
     {
         if (sim.PlayerShip is not { } p) return 0;
+        if (Elders.ClosedHere(sim)) return Elders.SpawnGuards(sim, 2); // kapalı sistemde devriye yerine Kül nöbetçisi
         var armed = sim.ShipyardDesigns.Where(d => d.Parts.Any(x => x.Def.IsGun) && d.Hull.SizeClass <= 2).ToList();
         if (armed.Count == 0) return 0;
         var owner = sim.Galaxy.Faction(sim.CurrentSystem.Owner);

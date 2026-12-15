@@ -807,7 +807,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.57";
+    public const string Version = "0.60";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -1184,6 +1184,10 @@ public partial class Main : Node2D
                     break;
                 case "hold_failed":
                     Toast(Tr("TOAST_STORY_HOLD_FAILED"), true);
+                    AudioDirector.Ui("alert");
+                    break;
+                case "ash_hold":
+                    Toast(Tr("TOAST_ASH_HOLD"), true);
                     AudioDirector.Ui("alert");
                     break;
                 case "ash_raid":

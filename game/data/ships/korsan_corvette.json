@@ -22,15 +22,21 @@
       "rot": 0
     },
     {
-      "part": "bridge",
-      "x": 8,
-      "y": 3.5,
+      "part": "reactor_small",
+      "x": 5,
+      "y": 3,
       "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 5,
-      "y": 3,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 8,
+      "y": 3.5,
       "rot": 0
     },
     {
@@ -76,12 +82,6 @@
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 5,
-      "y": 5,
-      "rot": 0
-    },
-    {
       "part": "corridor",
       "x": 5.5,
       "y": 1.5,
@@ -89,14 +89,14 @@
     },
     {
       "part": "corridor",
-      "x": 8.5,
-      "y": 1.5,
+      "x": 6.5,
+      "y": 3.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 6.5,
-      "y": 3.5,
+      "x": 8.5,
+      "y": 1.5,
       "rot": 0
     },
     {

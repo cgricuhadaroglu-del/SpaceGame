@@ -5,7 +5,7 @@ using Uzay.Sim.Flight;
 
 namespace Uzay.Sim.World;
 
-/// <summary>Hikâye bildirimi (arayüz okuyup sıfırlar). Kind: stage (Stage yeni aşama), ending (Ending), hold_failed, ash_raid (Count).</summary>
+/// <summary>Hikâye bildirimi (arayüz okuyup sıfırlar). Kind: stage (Stage yeni aşama), ending (Ending), hold_failed, ash_raid (Count), ash_hold (kapalı Kül sistemine giriş, Count nöbetçi).</summary>
 public sealed record StoryReport(string Kind, int Stage = 0, string? Ending = null, int Count = 0);
 
 /// <summary>

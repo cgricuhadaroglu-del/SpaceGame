@@ -28,15 +28,33 @@
       "rot": 0
     },
     {
-      "part": "bridge",
-      "x": 6,
-      "y": 2.5,
+      "part": "reactor_small",
+      "x": 5,
+      "y": 2,
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 5,
-      "y": 1,
+      "part": "bridge",
+      "x": 7,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 2,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 2,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 9,
+      "y": 2,
       "rot": 0
     },
     {
@@ -52,57 +70,21 @@
       "rot": 0
     },
     {
-      "part": "cargo_bay_t3",
-      "x": 2,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 9,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 9,
-      "y": 5,
-      "rot": 0
-    },
-    {
       "part": "reactor_small",
-      "x": 2,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 2.5,
+      "x": 9,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 6.5,
-      "y": 1.5,
+      "y": 0.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 7.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 3.5,
+      "x": 5.5,
+      "y": 0.5,
       "rot": 0
     },
     {
@@ -113,13 +95,13 @@
     },
     {
       "part": "corridor",
-      "x": 1.5,
-      "y": 3.5,
+      "x": 3.5,
+      "y": 1.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 2.5,
+      "x": 4.5,
       "y": 0.5,
       "rot": 0
     },
@@ -137,14 +119,32 @@
     },
     {
       "part": "corridor",
-      "x": 1.5,
-      "y": 0.5,
+      "x": 9.5,
+      "y": 3.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 10.5,
       "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 3.5,
       "rot": 0
     },
     {

@@ -58,13 +58,14 @@ public static class RaceKit
     }
 
     /// <summary>Tersanede satılan ırk gemileri: yanaşılan sistemin sahibinin ırkı (nadir bölgede Orun). Benzersiz parçalı
-    /// (Sayıcı ray darbesi gibi satılmayan donanımlı) gemiler satılmaz.</summary>
+    /// (Sayıcı ray darbesi gibi satılmayan donanımlı) gemiler yalnız kendi kadim tersanesinde listelenir ve itibarla açılır
+    /// (<see cref="Elders.YardLocked"/>).</summary>
     public static IEnumerable<ShipDesign> Yard(Simulation sim)
     {
         string style = sim.CurrentSystem.RareZone ? Species.OrunStyle : sim.Galaxy.Faction(sim.CurrentSystem.Owner).ArtStyle ?? "";
         if (style.Length == 0) yield break;
         foreach (var d in sim.RaceShips)
-            if (d.Blueprint.Race == style && !d.Parts.Any(p => p.Def.Unique)) yield return d;
+            if (d.Blueprint.Race == style && (!d.Parts.Any(p => p.Def.Unique) || sim.Galaxy.Faction(sim.CurrentSystem.Owner).Elder)) yield return d;
     }
 
     /// <summary>Tasarımın ırk donanımlı hâli (sim başına önbellekli). Katalog yoksa ya da değişecek parça yoksa aynısı döner.</summary>

@@ -6,43 +6,49 @@
     {
       "part": "engine_medium",
       "x": 1,
-      "y": 3,
+      "y": 2,
       "rot": 0
     },
     {
       "part": "engine_medium",
-      "x": 3,
-      "y": 3,
+      "x": 1,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "bridge",
       "x": 8,
-      "y": 2.5,
+      "y": 3.5,
       "rot": 0
     },
     {
-      "part": "reactor_small",
+      "part": "quarters",
       "x": 5,
       "y": 3,
       "rot": 0
     },
     {
-      "part": "quarters",
-      "x": 7,
-      "y": 4,
-      "rot": 0
-    },
-    {
       "part": "cannon",
-      "x": 11,
+      "x": 9,
       "y": 2.5,
       "rot": 0
     },
     {
       "part": "cannon",
-      "x": 11,
-      "y": 3.5,
+      "x": 9,
+      "y": 4.5,
       "rot": 0
     },
     {
@@ -54,25 +60,13 @@
     {
       "part": "turret_light",
       "x": 6.5,
-      "y": 5.5,
+      "y": 6.5,
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 9,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 6.5,
-      "y": 2.5,
+      "part": "shield_generator",
+      "x": 3,
+      "y": 3,
       "rot": 0
     },
     {
@@ -83,14 +77,8 @@
     },
     {
       "part": "corridor",
-      "x": 7.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 6.5,
-      "y": 1.5,
+      "y": 3.5,
       "rot": 0
     },
     {
@@ -101,144 +89,127 @@
     },
     {
       "part": "corridor",
-      "x": 9.5,
-      "y": 2.5,
+      "x": 2.5,
+      "y": 4.5,
       "rot": 0
     },
     {
       "part": "corridor",
+      "x": 1.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel",
+      "x": 0.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_bevel",
+      "x": 0.5,
+      "y": 6.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_plate",
+      "x": 1.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 1.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 7.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 7.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 2.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 2.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_bevel",
+      "x": 5.5,
+      "y": 5.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_bevel",
       "x": 8.5,
       "y": 1.5,
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 1.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
       "part": "armor_bevel",
-      "x": 0.5,
-      "y": 0.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_bevel",
-      "x": 1.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_bevel",
-      "x": 5.5,
-      "y": 0.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_bevel",
-      "x": 7.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 0.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 2.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 3.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 4.5,
-      "y": 1.5,
-      "rot": 0
+      "x": 8.5,
+      "y": 5.5,
+      "rot": 90
     },
     {
       "part": "armor_wedge",
       "x": 10.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_wedge",
-      "x": 12.5,
       "y": 2.5,
       "rot": 0
     },
     {
       "part": "armor_wedge",
-      "x": 12.5,
-      "y": 3.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_plate",
-      "x": 0.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_wedge",
       "x": 10.5,
       "y": 4.5,
       "rot": 90
     },
     {
-      "part": "armor_bevel",
+      "part": "armor_plate",
       "x": 0.5,
-      "y": 5.5,
-      "rot": 180
+      "y": 3.5,
+      "rot": 0
     },
     {
-      "part": "armor_bevel",
-      "x": 1.5,
-      "y": 5.5,
-      "rot": 90
+      "part": "armor_plate",
+      "x": 11.5,
+      "y": 3.5,
+      "rot": 0
     },
     {
-      "part": "armor_bevel",
-      "x": 5.5,
-      "y": 5.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_bevel",
-      "x": 7.5,
-      "y": 5.5,
+      "part": "armor_tri",
+      "x": 12.5,
+      "y": 3.5,
       "rot": 90
     }
   ],
   "shape": [
-    "li...l#i.....",
+    "l#....##.....",
+    "###..l##i....",
     "##########a..",
-    "############a",
-    "############b",
+    "############f",
     "##########b..",
-    "kj...k#j....."
+    "###..k##j....",
+    "k#....##....."
   ],
   "look": "kehribar",
   "race": "kehribar",

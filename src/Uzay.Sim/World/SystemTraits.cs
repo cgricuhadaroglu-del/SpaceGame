@@ -88,7 +88,7 @@ public static class SystemTraits
 
     private static bool Fits(Galaxy g, StarSystem s, string id)
     {
-        bool station = s.Stations.Count > 0;
+        bool station = s.Stations.Count > 0 && !Elders.Closed(g, s);
         bool border = g.Neighbors(s.Id).Any(n => g[n].Owner != s.Owner);
         bool pirate = g.Faction(s.Owner).Kind == FactionKind.Pirate;
         return id switch

@@ -49,7 +49,9 @@ public sealed record GalaxyDef
 public sealed record StarTypeDef(string Id, string Color, float Weight, float Size);
 public sealed record PlanetTypeDef(string Id, string Color, float Weight);
 
-public enum FactionKind { None, Republic, Pirate }
+/// <summary>Closed (v0.59): kapalı güç (Kül). Sistem tutar ama cumhuriyet değildir: pazar, itibar, sözleşme, kanun, tüccar yok;
+/// istasyonlarına yanaşılmaz, nöbetçileri herkese düşmandır (<see cref="World.Elders"/>).</summary>
+public enum FactionKind { None, Republic, Pirate, Closed }
 
 public sealed record FactionDef
 {
@@ -61,7 +63,7 @@ public sealed record FactionDef
     public string ArtStyle { get; init; } = "";
     /// <summary>Küçük güç (GDD MVP: 2 büyük + 2 küçük güç): cumhuriyet kurallarıyla işler ama az sistem alır.</summary>
     public bool Minor { get; init; }
-    /// <summary>Kadim ırk (v0.57: Kül, Sayıcılar): cumhuriyet kurallarıyla işler ama ana sahiplik dağıtımına girmez;
+    /// <summary>Kadim ırk (v0.57: Kül, Sayıcılar): ana sahiplik dağıtımına girmez (Kül ayrıca Closed türündedir, Sayıcılar cumhuriyet);
     /// galaksi kurulduktan sonra ayrı bir adımda sahipsiz sınırdan birkaç sistem alır (<see cref="World.GalaxyGenerator"/> PlaceElders).</summary>
     public bool Elder { get; init; }
 }

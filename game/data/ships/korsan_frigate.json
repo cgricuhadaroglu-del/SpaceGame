@@ -28,15 +28,15 @@
       "rot": 0
     },
     {
-      "part": "bridge",
-      "x": 9,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
       "part": "reactor_small",
       "x": 5,
       "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 3.5,
       "rot": 0
     },
     {
@@ -90,13 +90,13 @@
     {
       "part": "missile_magazine",
       "x": 5,
-      "y": 2,
+      "y": 6,
       "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 5,
-      "y": 6,
+      "y": 2,
       "rot": 0
     },
     {

@@ -73,6 +73,7 @@ public static class Fleet
         if (!HasRoom(sim, design)) return TradeResult.NoSpace;
         if (design.Hull.SizeClass > Shipyard.MaxClass(st)) return TradeResult.NeedsYard;
         if (Research.DesignLocked(sim, design)) return TradeResult.NeedsResearch; // kademe kilidi
+        if (Elders.YardLocked(sim, design)) return TradeResult.NeedsResearch; // Sayıcı gemisi: itibar yetmiyor ya da Sayıcı tersanesi değil
         float price = Price(design);
         if (price > sim.Credits) return TradeResult.NotEnoughCredits;
         sim.Credits -= price;

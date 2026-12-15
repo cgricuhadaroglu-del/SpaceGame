@@ -11,7 +11,7 @@ namespace Uzay.Sim.World;
 public static class GalaxyGenerator
 {
     /// <summary>Güncel dünya düzeltme adımı (yeni oyunlar bununla kurulur; eski kayıt kendi adımıyla).</summary>
-    public const int CurrentRev = 1;
+    public const int CurrentRev = 2;
 
     public static Galaxy Generate(GalaxyDef def, EconomyDef start, int seed, int rev = CurrentRev)
     {
@@ -97,7 +97,7 @@ public static class GalaxyGenerator
         Nebulae.Place(galaxy, seed);
         Lore.Place(galaxy, seed);
         Hazards.Place(galaxy, seed);
-        if (rev >= 1) PlaceElders(galaxy, adj, seed);
+        if (rev >= 1) PlaceElders(galaxy, adj, seed, rev);
         return galaxy;
     }
 
@@ -414,8 +414,9 @@ public static class GalaxyGenerator
     /// aynı seed'in sistemleri, kapıları ve var olan istasyonları değişmez. Her kadim ırk sahipsiz sınırdan bir başkent
     /// (başlangıca ve öteki kadim başkente en uzak) ve büyük galakside birkaç komşu sistem alır; başkentte en az iki,
     /// öteki sistemlerinde en az bir istasyonu olur. 12 sistemden küçük galakside (demo, deneme) çalışmaz.
+    /// Kül kapalı güçtür (FactionKind.Closed, World/Elders.cs): rev 2'den beri istasyonlarının pazarı boştur.
     /// </summary>
-    private static void PlaceElders(Galaxy galaxy, List<int>[] adj, int seed)
+    private static void PlaceElders(Galaxy galaxy, List<int>[] adj, int seed, int rev)
     {
         var def = galaxy.Def;
         var elders = def.Factions.Where(f => f.Elder).ToList();
@@ -457,6 +458,10 @@ public static class GalaxyGenerator
                         SellsParts = arch.SellsParts.ToList(), Recipes = arch.Recipes,
                     }));
                 }
+                // rev 2 (v0.59): kapalı gücün (Kül) istasyonları yanıt vermez: pazar, parça, üretim yok (eskiden duran istasyon da susar)
+                if (rev >= 2 && e.Kind == FactionKind.Closed)
+                    for (int i = 0; i < sys.Stations.Count; i++)
+                        sys.Stations[i] = new Station(sys.Stations[i].Def with { Market = new(), SellsParts = new(), Recipes = new() });
             }
         }
     }

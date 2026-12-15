@@ -738,13 +738,14 @@ public partial class TradePanel : CanvasLayer
             {
                 Text = string.Format(Tr("YARD_LINE"), Tr(d.Blueprint.NameKey), d.Hull.Hp, guns, lasers, d.Stats.Cargo, Fleet.Price(d))
                     + "  ·  " + Tr(ShipScale.ClassKeys[d.Hull.SizeClass]) + "  ·  " + string.Format(Tr("YARD_POINTS"), Fleet.Points(d)) + (d.Hull.SizeClass > Shipyard.MaxClass(_station!) ? "  " + Tr("YARD_TOO_BIG") : "")
-                    + "  ·  " + ResearchPanel.TierBadge(DesignTier(d)) + (Research.DesignLocked(_sim, d) ? "  " + string.Format(Tr("YARD_LOCKED"), LockReason(d)) : ""),
+                    + "  ·  " + ResearchPanel.TierBadge(DesignTier(d)) + (Research.DesignLocked(_sim, d) ? "  " + string.Format(Tr("YARD_LOCKED"), LockReason(d)) : "")
+                    + (Elders.YardLocked(_sim, d) ? "  " + string.Format(Tr("YARD_TALLY_LOCKED"), Elders.TallyShipRep, Reputation.Get(_sim, _sim.CurrentSystem.Owner)) : ""),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
             });
             var dd = d;
             // XL/XXL: sipariş, inşa süresi var (görev 200)
             float bt = YardOrders.BuildTime(d);
-            var buy = Small(bt > 0 ? string.Format(Tr("YARD_ORDER"), bt) : Tr("YARD_BUY"), () => Do((s, st) => YardOrders.Order(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!) && !Research.DesignLocked(_sim, d));
+            var buy = Small(bt > 0 ? string.Format(Tr("YARD_ORDER"), bt) : Tr("YARD_BUY"), () => Do((s, st) => YardOrders.Order(_sim, s, st, dd)), Fleet.HasRoom(_sim, d) && !Elders.YardLocked(_sim, d) && Fleet.Price(d) <= _sim.Credits && d.Hull.SizeClass <= Shipyard.MaxClass(_station!) && !Research.DesignLocked(_sim, d));
             if (bt > 0) buy.TooltipText = Tr("YARD_ORDER_TIP");
             row.AddChild(buy);
             _yard.AddChild(row);

@@ -6,67 +6,67 @@
     {
       "part": "engine_mavi",
       "x": 2,
-      "y": 2,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "engine_ion",
-      "x": 3.5,
-      "y": 2,
+      "x": 2.5,
+      "y": 1,
       "rot": 0
     },
     {
       "part": "engine_ion",
-      "x": 4.5,
-      "y": 2,
+      "x": 2.5,
+      "y": 9,
       "rot": 0
     },
     {
-      "part": "bridge",
-      "x": 9,
-      "y": 1.5,
+      "part": "reactor_small",
+      "x": 4,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 6,
-      "y": 2,
+      "y": 5,
       "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 7.5,
+      "y": 5,
+      "rot": 90
     },
     {
       "part": "quarters",
+      "x": 9,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "mavi_beam",
       "x": 8,
-      "y": 3,
+      "y": 3.5,
       "rot": 0
     },
     {
       "part": "mavi_beam",
-      "x": 13,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "mavi_beam",
-      "x": 13,
-      "y": 2.5,
+      "x": 8,
+      "y": 6.5,
       "rot": 0
     },
     {
       "part": "point_defense",
-      "x": 7.5,
-      "y": 0.5,
+      "x": 10.5,
+      "y": 4.5,
       "rot": 0
     },
     {
       "part": "point_defense",
-      "x": 8.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 11,
-      "y": 2,
+      "x": 10.5,
+      "y": 5.5,
       "rot": 0
     },
     {
@@ -77,20 +77,8 @@
     },
     {
       "part": "corridor",
-      "x": 9.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 7.5,
-      "y": 1.5,
+      "x": 6.5,
+      "y": 6.5,
       "rot": 0
     },
     {
@@ -101,8 +89,8 @@
     },
     {
       "part": "corridor",
-      "x": 10.5,
-      "y": 3.5,
+      "x": 5.5,
+      "y": 6.5,
       "rot": 0
     },
     {
@@ -113,8 +101,8 @@
     },
     {
       "part": "corridor",
-      "x": 11.5,
-      "y": 3.5,
+      "x": 4.5,
+      "y": 6.5,
       "rot": 0
     },
     {
@@ -125,8 +113,32 @@
     },
     {
       "part": "corridor",
-      "x": 2.5,
-      "y": 3.5,
+      "x": 3.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 8.5,
       "rot": 0
     },
     {
@@ -136,10 +148,10 @@
       "rot": 270
     },
     {
-      "part": "armor_plate",
-      "x": 2.5,
-      "y": 0.5,
-      "rot": 0
+      "part": "armor_round",
+      "x": 1.5,
+      "y": 9.5,
+      "rot": 180
     },
     {
       "part": "armor_plate",
@@ -149,64 +161,82 @@
     },
     {
       "part": "armor_plate",
-      "x": 5.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 10.5,
-      "y": 0.5,
+      "x": 3.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "armor_round",
-      "x": 12.5,
+      "x": 4.5,
       "y": 0.5,
       "rot": 0
     },
     {
       "part": "armor_round",
-      "x": 0.5,
-      "y": 1.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_round",
-      "x": 14.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_round",
-      "x": 0.5,
-      "y": 2.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_round",
-      "x": 14.5,
-      "y": 2.5,
+      "x": 4.5,
+      "y": 9.5,
       "rot": 90
     },
     {
       "part": "armor_round",
-      "x": 1.5,
+      "x": 2.5,
       "y": 3.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 2.5,
+      "y": 6.5,
       "rot": 180
     },
     {
       "part": "armor_round",
-      "x": 12.5,
+      "x": 9.5,
       "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 9.5,
+      "y": 6.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 4.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 5.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
+      "x": 11.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 11.5,
+      "y": 5.5,
       "rot": 90
     }
   ],
   "shape": [
-    ".p##########m..",
-    "p#############m",
-    "o#############n",
-    ".o##########n.."
+    ".p##m.......",
+    ".####.......",
+    "...#........",
+    "..p######m..",
+    "p##########m",
+    "o##########n",
+    "..o######n..",
+    "...#........",
+    ".####.......",
+    ".o##n......."
   ],
   "stance": {
     "distance": 2,

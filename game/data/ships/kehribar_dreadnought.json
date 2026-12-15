@@ -6,19 +6,19 @@
     {
       "part": "engine_colossus",
       "x": 2.5,
-      "y": 8.5,
+      "y": 5.5,
       "rot": 0
     },
     {
       "part": "engine_colossus",
       "x": 2.5,
-      "y": 3.5,
+      "y": 11.5,
       "rot": 0
     },
     {
       "part": "engine_large",
-      "x": 1.5,
-      "y": 12.5,
+      "x": 2.5,
+      "y": 1.5,
       "rot": 0
     },
     {
@@ -28,57 +28,57 @@
       "rot": 0
     },
     {
-      "part": "admiral_bridge",
-      "x": 22,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
       "part": "reactor_core",
-      "x": 13.5,
+      "x": 12.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "admiral_bridge",
+      "x": 23,
       "y": 8.5,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 6,
-      "y": 6,
+      "x": 7,
+      "y": 7,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 11,
-      "y": 12,
+      "x": 7,
+      "y": 10,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 16,
-      "y": 5,
+      "x": 18,
+      "y": 7,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 20,
-      "y": 12,
+      "x": 18,
+      "y": 10,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 25,
-      "y": 5,
+      "x": 29,
+      "y": 7,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 30,
-      "y": 11,
+      "x": 29,
+      "y": 10,
       "rot": 0
     },
     {
       "part": "siege_cannon",
-      "x": 34,
-      "y": 8,
+      "x": 27,
+      "y": 4,
       "rot": 0
     },
     {
@@ -91,6 +91,18 @@
       "part": "siege_cannon",
       "x": 21,
       "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "siege_cannon",
+      "x": 21,
+      "y": 15,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t3",
+      "x": 35,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -112,24 +124,6 @@
       "rot": 0
     },
     {
-      "part": "cannon_t3",
-      "x": 31,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "shield_capital",
-      "x": 17.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "shield_capital",
-      "x": 25.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
       "part": "turret_siege",
       "x": 17,
       "y": 2,
@@ -144,13 +138,13 @@
     {
       "part": "turret_siege",
       "x": 23,
-      "y": 12,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "turret_siege",
-      "x": 22,
-      "y": 5,
+      "x": 23,
+      "y": 12,
       "rot": 0
     },
     {
@@ -161,140 +155,296 @@
     },
     {
       "part": "turret_heavy",
-      "x": 20.5,
-      "y": 15.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_heavy",
-      "x": 13.5,
+      "x": 12.5,
       "y": 12.5,
       "rot": 0
     },
     {
       "part": "turret_heavy",
-      "x": 27.5,
-      "y": 4.5,
+      "x": 26.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 26.5,
+      "y": 10.5,
       "rot": 0
     },
     {
       "part": "pd_battery",
-      "x": 8,
+      "x": 31,
       "y": 6,
       "rot": 0
     },
     {
       "part": "pd_battery",
-      "x": 8,
+      "x": 31,
       "y": 11,
       "rot": 0
     },
     {
       "part": "pd_battery",
-      "x": 31,
-      "y": 7,
+      "x": 9,
+      "y": 6,
       "rot": 0
     },
     {
       "part": "pd_battery",
-      "x": 10,
-      "y": 5,
+      "x": 9,
+      "y": 11,
       "rot": 0
     },
     {
-      "part": "missile_silo",
-      "x": 6.5,
+      "part": "shield_capital",
+      "x": 20.5,
       "y": 8.5,
       "rot": 0
     },
     {
-      "part": "missile_silo",
-      "x": 17.5,
-      "y": 11.5,
-      "rot": 0
-    },
-    {
-      "part": "capacitor_bank",
-      "x": 18.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "capacitor_bank",
-      "x": 28.5,
+      "part": "shield_capital",
+      "x": 31.5,
       "y": 8.5,
       "rot": 0
     },
     {
-      "part": "thruster_capital",
-      "x": 4.5,
-      "y": 12.5,
+      "part": "reactor_small",
+      "x": 16,
+      "y": 7,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 20,
-      "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 20,
+      "x": 16,
       "y": 10,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 26,
-      "y": 11,
+      "x": 16,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 28,
-      "y": 11,
+      "x": 16,
+      "y": 12,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 31,
-      "y": 9,
+      "x": 18,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 5,
-      "y": 15,
+      "x": 18,
+      "y": 12,
       "rot": 0
     },
     {
-      "part": "reactor_large",
-      "x": 9.5,
-      "y": 8.5,
+      "part": "radiator",
+      "x": 10.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "radiator",
+      "x": 10.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "radiator",
+      "x": 19.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "radiator",
+      "x": 19.5,
+      "y": 16.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 9.5,
+      "x": 6.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
       "y": 11.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 31.5,
+      "x": 19.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
       "y": 10.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 24.5,
+      "x": 7.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 28.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 28.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 28.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 20.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 20.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 27.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 26.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 32.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 32.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
       "y": 3.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 25.5,
-      "y": 6.5,
+      "x": 5.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 3.5,
       "rot": 0
     },
     {
@@ -305,62 +455,26 @@
     },
     {
       "part": "corridor",
-      "x": 24.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 16.5,
-      "y": 6.5,
+      "x": 10.5,
+      "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 10.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 14.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 32.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 26.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 32.5,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 27.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 23.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 6.5,
       "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 25.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 33.5,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -371,37 +485,43 @@
     },
     {
       "part": "corridor",
-      "x": 29.5,
-      "y": 5.5,
+      "x": 5.5,
+      "y": 2.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 29.5,
-      "y": 6.5,
+      "x": 5.5,
+      "y": 14.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 28.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 23.5,
+      "x": 24.5,
       "y": 8.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 22.5,
+      "x": 4.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 14.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
       "y": 7.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 21.5,
+      "x": 9.5,
       "y": 7.5,
       "rot": 0
     },
@@ -412,27 +532,21 @@
       "rot": 270
     },
     {
-      "part": "armor_t5",
-      "x": 1.5,
-      "y": 0.5,
-      "rot": 0
+      "part": "armor_bevel_t4",
+      "x": 0.5,
+      "y": 16.5,
+      "rot": 180
     },
     {
       "part": "armor_t5",
-      "x": 2.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 3.5,
+      "x": 4.5,
       "y": 0.5,
       "rot": 0
     },
     {
       "part": "armor_t5",
       "x": 4.5,
-      "y": 0.5,
+      "y": 16.5,
       "rot": 0
     },
     {
@@ -443,15 +557,21 @@
     },
     {
       "part": "armor_bevel_t4",
+      "x": 5.5,
+      "y": 16.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_bevel_t4",
       "x": 14.5,
       "y": 0.5,
       "rot": 270
     },
     {
-      "part": "armor_t5",
-      "x": 19.5,
-      "y": 0.5,
-      "rot": 0
+      "part": "armor_bevel_t4",
+      "x": 14.5,
+      "y": 16.5,
+      "rot": 180
     },
     {
       "part": "armor_t5",
@@ -461,8 +581,20 @@
     },
     {
       "part": "armor_t5",
+      "x": 20.5,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
       "x": 21.5,
       "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 21.5,
+      "y": 16.5,
       "rot": 0
     },
     {
@@ -472,9 +604,21 @@
       "rot": 0
     },
     {
+      "part": "armor_bevel_t4",
+      "x": 22.5,
+      "y": 16.5,
+      "rot": 90
+    },
+    {
       "part": "armor_t5",
       "x": 5.5,
       "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 5.5,
+      "y": 15.5,
       "rot": 0
     },
     {
@@ -485,14 +629,20 @@
     },
     {
       "part": "armor_t5",
-      "x": 5.5,
-      "y": 2.5,
+      "x": 14.5,
+      "y": 15.5,
       "rot": 0
     },
     {
       "part": "armor_t5",
       "x": 14.5,
       "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 14.5,
+      "y": 14.5,
       "rot": 0
     },
     {
@@ -502,16 +652,22 @@
       "rot": 270
     },
     {
+      "part": "armor_bevel_t4",
+      "x": 25.5,
+      "y": 14.5,
+      "rot": 180
+    },
+    {
       "part": "armor_wedge_t4",
       "x": 28.5,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "armor_t5",
-      "x": 5.5,
-      "y": 3.5,
-      "rot": 0
+      "part": "armor_wedge_t4",
+      "x": 28.5,
+      "y": 14.5,
+      "rot": 90
     },
     {
       "part": "armor_bevel_t4",
@@ -520,15 +676,21 @@
       "rot": 270
     },
     {
+      "part": "armor_bevel_t4",
+      "x": 9.5,
+      "y": 13.5,
+      "rot": 180
+    },
+    {
       "part": "armor_t5",
-      "x": 10.5,
-      "y": 3.5,
+      "x": 9.5,
+      "y": 4.5,
       "rot": 0
     },
     {
       "part": "armor_t5",
-      "x": 5.5,
-      "y": 4.5,
+      "x": 9.5,
+      "y": 12.5,
       "rot": 0
     },
     {
@@ -539,9 +701,21 @@
     },
     {
       "part": "armor_wedge_t4",
+      "x": 29.5,
+      "y": 12.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_wedge_t4",
       "x": 32.5,
       "y": 5.5,
       "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 32.5,
+      "y": 11.5,
+      "rot": 90
     },
     {
       "part": "armor_wedge_t4",
@@ -556,135 +730,15 @@
       "rot": 90
     },
     {
-      "part": "armor_wedge_t4",
-      "x": 32.5,
-      "y": 11.5,
-      "rot": 90
-    },
-    {
       "part": "armor_t5",
-      "x": 9.5,
-      "y": 12.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_wedge_t4",
-      "x": 29.5,
-      "y": 12.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_bevel_t4",
-      "x": 9.5,
-      "y": 13.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_t5",
-      "x": 10.5,
-      "y": 13.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 11.5,
-      "y": 13.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 14.5,
-      "y": 14.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 22.5,
-      "y": 14.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_bevel_t4",
-      "x": 25.5,
-      "y": 14.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_t5",
-      "x": 26.5,
-      "y": 14.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 27.5,
-      "y": 14.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_wedge_t4",
-      "x": 28.5,
-      "y": 14.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_t5",
-      "x": 14.5,
-      "y": 15.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_t5",
-      "x": 22.5,
-      "y": 15.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_bevel_t4",
       "x": 0.5,
-      "y": 16.5,
-      "rot": 180
+      "y": 8.5,
+      "rot": 0
     },
     {
       "part": "armor_t5",
-      "x": 4.5,
-      "y": 16.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_bevel_t4",
-      "x": 5.5,
-      "y": 16.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_bevel_t4",
-      "x": 14.5,
-      "y": 16.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_bevel_t4",
-      "x": 22.5,
-      "y": 16.5,
-      "rot": 90
-    },
-    {
-      "part": "radiator",
-      "x": 6.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "radiator",
-      "x": 26.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "radiator",
-      "x": 27.5,
-      "y": 2.5,
+      "x": 35.5,
+      "y": 8.5,
       "rot": 0
     }
   ],

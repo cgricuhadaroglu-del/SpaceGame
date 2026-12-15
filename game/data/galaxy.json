@@ -117,7 +117,7 @@
       "id": "ash",
       "nameKey": "FACTION_ASH",
       "color": "#c05a8a",
-      "kind": "Republic",
+      "kind": "Closed",
       "artStyle": "kul",
       "elder": true
     },

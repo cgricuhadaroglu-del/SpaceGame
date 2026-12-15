@@ -22,15 +22,15 @@
       "rot": 0
     },
     {
-      "part": "bridge",
-      "x": 7,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
       "part": "reactor_small",
       "x": 4,
       "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 7,
+      "y": 3.5,
       "rot": 0
     },
     {
@@ -40,45 +40,21 @@
       "rot": 0
     },
     {
-      "part": "rocket_pod",
-      "x": 9.5,
+      "part": "smuggler_hold",
+      "x": 5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "smuggler_hold",
+      "x": 4,
       "y": 1.5,
       "rot": 0
     },
     {
-      "part": "rocket_pod",
-      "x": 8.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_light",
-      "x": 5.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_light",
-      "x": 5.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "smuggler_hold",
-      "x": 4,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "smuggler_hold",
-      "x": 7,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
       "part": "cargo_bay",
-      "x": 4,
-      "y": 1,
+      "x": 3,
+      "y": 6,
       "rot": 0
     },
     {
@@ -88,12 +64,6 @@
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 3,
-      "y": 6,
-      "rot": 0
-    },
-    {
       "part": "corridor",
       "x": 5.5,
       "y": 3.5,
@@ -101,14 +71,38 @@
     },
     {
       "part": "corridor",
-      "x": 4.5,
-      "y": 5.5,
+      "x": 3.5,
+      "y": 4.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 1.5,
       "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 6.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 7.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge",
+      "x": 8.5,
+      "y": 0.5,
       "rot": 0
     },
     {
@@ -118,34 +112,28 @@
       "rot": 90
     },
     {
-      "part": "armor_round",
-      "x": 1.5,
+      "part": "armor_plate",
+      "x": 2.5,
       "y": 2.5,
-      "rot": 270
+      "rot": 0
     },
     {
       "part": "armor_plate",
       "x": 8.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_plate",
+      "x": 7.5,
       "y": 4.5,
       "rot": 0
     },
     {
-      "part": "armor_tri",
-      "x": 9.5,
-      "y": 4.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_bevel",
-      "x": 0.5,
-      "y": 6.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_bevel",
+      "part": "armor_plate",
       "x": 4.5,
-      "y": 6.5,
-      "rot": 90
+      "y": 5.5,
+      "rot": 0
     }
   ],
   "shape": [

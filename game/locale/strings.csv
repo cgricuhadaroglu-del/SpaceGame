@@ -969,6 +969,7 @@ TOAST_STORY_3,The Ash trace is read. New goal: decide at the Silent Gate.,Kül i
 TOAST_STORY_HOLD,The gate is opening. Stay close and hold it for 90 seconds.,Kapı açılıyor. Yakında kal ve 90 saniye tut.
 TOAST_STORY_HOLD_FAILED,You left the gate. It closed again. You can try once more.,"Kapıdan ayrıldın, yeniden kapandı. Bir daha deneyebilirsin."
 TOAST_ASH_RAID,Ash shades: {0} ships came out of nothing.,Kül gölgeleri: hiçlikten {0} gemi çıktı.
+TOAST_ASH_HOLD,"Ash hold: the stations do not answer, and the sentries attack on sight.","Kül tutağı: istasyonlar yanıt vermiyor, nöbetçiler görür görmez saldırır."
 HUD_GATE_HOLD,Holding the gate: {0:0} s left. Stay within {1:0} units.,Kapı tutuluyor: {0:0} sn kaldı. {1:0} birim içinde kal.
 HUD_STORY_CHOICE,Silent Gate: move away and come back to decide.,Sessiz Kapı: karar için uzaklaş ve geri gel.
 CHOICE_TITLE,The Silent Gate,Sessiz Kapı
@@ -1713,6 +1714,7 @@ KEY_RESEARCH,Technology tree,Teknoloji ağacı
 TIER_LOCKED_MARK,(locked),(kilitli)
 TIER_NEEDS_TECH,Needs technology: {0} (era {1}),Gereken teknoloji: {0} ({1}. çağ)
 YARD_LOCKED,locked: {0},kilitli: {0}
+YARD_TALLY_LOCKED,"the Tally sell ships only to those they have counted: reputation {0:0} needed (yours {1:0})","Sayıcılar gemiyi yalnız saydıklarına verir: itibar {0:0} gerekli (seninki {1:0})"
 PART_UNIQUE,"Unique: one of a kind, cannot be bought.","Benzersiz: tek örnek, satın alınamaz."
 UNIQUE_SILENT_LEVIATHAN,The Silent Leviathan,Sessiz Leviathan
 UNIQUE_SILENT_LEVIATHAN_TEXT,"A dead alien ship as long as a station, drifting with its lights still on. Something in the Ash guards its heart.","Bir istasyon boyunda ölü bir yabancı gemi, ışıkları hâlâ yanarak sürükleniyor. Kalbini Kül'den bir şey koruyor."
@@ -4867,5 +4869,5 @@ SHIP_ORGU_BATTLESHIP,Lattice battleship,Kafes savaş gemisi
 SHIP_ORGU_DREADNOUGHT,Lattice dreadnought,Kafes dretnotu
 FACTION_ASH,The Ash,Kül
 FACTION_TALLY,The Tally,Sayıcılar
-CODEX_FACTION_ASH_TEXT,"The Ash hold a few systems far out on the unclaimed rim. Their stations glow like banked embers and their ships are thin splinters with cracks of light. They trade little and say less.","Kül, sahipsiz kıyının uzağında birkaç sistemi tutar. İstasyonları küllenmiş kor gibi parlar, gemileri ışık çatlaklı ince kıymıklardır. Az ticaret yapar, daha da az konuşur."
-CODEX_FACTION_TALLY_TEXT,"The Tally keep a few systems where they count the gates. Their stations and ships are clusters of black-and-white cubes joined by bridges, with no crew aboard. They trade exactly and forget nothing.","Sayıcılar, kapıları saydıkları birkaç sistemi tutar. İstasyonları ve gemileri köprülerle bağlı siyah beyaz küp kümeleridir, içlerinde tayfa yoktur. Tam ölçüyle ticaret yapar, hiçbir şeyi unutmaz."
+CODEX_FACTION_ASH_TEXT,"A few systems far out on the rim that republic charts still mark as unclaimed: places where the fence leaks. The stations glow like banked embers and answer no hail; nothing docks there, nothing is sold. Thin splinter ships with cracks of light keep watch and attack whatever comes close. Nobody who went in came back to describe them, so the republics still say nobody has seen the Ash.","Cumhuriyet haritalarının hâlâ sahipsiz gösterdiği, kıyının uzağında birkaç sistem: çitin sızdırdığı yerler. İstasyonları küllenmiş kor gibi parlar ve hiçbir çağrıya yanıt vermez; oraya yanaşılmaz, orada bir şey satılmaz. Işık çatlaklı ince kıymık gemiler nöbet tutar, yaklaşana saldırır. Giren dönüp anlatmadığı için cumhuriyetlerde hâlâ Kül'ü kimse görmedi denir."
+CODEX_FACTION_TALLY_TEXT,"The Tally keep a few systems where they count the gates. Their stations and ships are clusters of black-and-white cubes joined by bridges, with no crew aboard. They trade exactly and forget nothing. They do not sell their ships to strangers: only to those they have counted long enough to trust the number.","Sayıcılar, kapıları saydıkları birkaç sistemi tutar. İstasyonları ve gemileri köprülerle bağlı siyah beyaz küp kümeleridir, içlerinde tayfa yoktur. Tam ölçüyle ticaret yapar, hiçbir şeyi unutmaz. Gemilerini yabancıya satmazlar: yalnız, sayısına güvenecek kadar uzun saydıklarına."

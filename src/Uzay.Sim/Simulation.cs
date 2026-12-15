@@ -286,6 +286,7 @@ public sealed class Simulation
         World.Species.OnEnterSystem(this);
         World.Lore.OnEnterSystem(this, CurrentSystem);
         World.Defense.OnEnterSystem(this);
+        World.Elders.OnEnterSystem(this);
         _prewarmTraffic = true;
     }
 
@@ -396,6 +397,7 @@ public sealed class Simulation
     public Station? DockedStation(Ship ship)
     {
         if (ship.Velocity.Length() > Economy.DockSpeed) return null;
+        if (World.Elders.ClosedHere(this)) return null; // Kül istasyonu yanıt vermez
         foreach (var st in Stations)
             if (Vector2.Distance(st.Position, ship.Position) <= st.Def.Radius) return st;
         return null;

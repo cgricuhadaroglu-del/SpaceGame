@@ -27,7 +27,7 @@ public static class ShipLoss
     public static bool Friendly(Simulation sim, StarSystem sys)
     {
         var f = sim.Galaxy.Faction(sys.Owner);
-        if (f.Kind == FactionKind.Pirate) return false;
+        if (f.Kind is FactionKind.Pirate or FactionKind.Closed) return false;
         return Reputation.RepublicOf(sim, sys) is not { } r || Law.WantedOf(sim, r) < Law.RefuseAt;
     }
 

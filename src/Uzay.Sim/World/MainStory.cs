@@ -246,7 +246,7 @@ public static class MainStory
         var g = sim.Galaxy;
         int start = Start0(sim);
         var used = sim.MainStory.Refs.Values.ToHashSet();
-        var all = g.Systems.Where(s => s.Id != start).ToList();
+        var all = g.Systems.Where(s => s.Id != start && !Elders.Closed(g, s)).ToList(); // hikâye kapalı (Kül) sisteme göndermez
         if (all.Count == 0) return start;
         var rng = new Random(unchecked(g.Seed * 389 + StableHash(reference) % 10007));
         int Best(IEnumerable<StarSystem> pool, Func<StarSystem, float> score)
@@ -322,7 +322,7 @@ public static class MainStory
                 foreach (var o in st.Arcs.Where(a => a.Anchor >= 0 && StoryBook.Get(a.Id)?.Family == arc.Family))
                     foreach (var n in Within(g, o.Anchor, 3)) nearFamily.Add(n);
             bool Fits(StarSystem sys, bool strict) =>
-                !taken.Contains(sys.Id)
+                !taken.Contains(sys.Id) && !Elders.Closed(g, sys)
                 && (!w.Station || !strict || sys.Stations.Count > 0)
                 && (!strict || string.IsNullOrEmpty(w.Owner) || sys.Owner == w.Owner)
                 && (!strict || sys.Danger >= w.MinDanger && sys.Danger <= w.MaxDanger)
