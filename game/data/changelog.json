@@ -3,6 +3,21 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.52", "date": "2026-12-15",
+      "tr": [
+        "Gemi gövdeleri ayrıntılandı: kare ızgarasına oturan kaplama levhaları, derz, perçin, bakım kapağı, havalandırma ızgarası, kenar ışığı ve yıpranma. Küçük ve orta gövdeler iki kat çözünürlükte.",
+        "Kare kare çizilen gövdeler ve uzak görünümdeki çatı levhaları artık dokulu: çelik levha, seramik karo ya da kabuk (ırka göre), yıldız ışığına tepki verir.",
+        "Taretler yeniden çizildi: kırmızı daire yerine zırhlı döner kafa, geniş tarette ikiz namlu, arkada silah rengi kuşağı.",
+        "Tüm parça çizimleri işlendi: siyah kontur yerine renkli kontur, pah, panel derzi, cıvata, ışıyan yerlerin çevreye vuran ışığı."
+      ],
+      "en": [
+        "Ship hulls gained detail: plating that sits on the tile grid, seams, rivets, service hatches, vent grilles, edge light and wear. Small and medium hulls are drawn at twice the resolution.",
+        "Tile-built hulls and the roof plates of the far view are now textured: steel plate, ceramic tile or shell (by faction), and they react to starlight.",
+        "Turrets were redrawn: an armored rotating head instead of a red disc, twin barrels on wide turrets, a weapon-color band at the rear.",
+        "Every part drawing was reworked: colored outlines instead of black, bevels, panel seams, bolts, and glow spilling onto nearby surfaces."
+      ]
+    },
+    {
       "version": "0.51", "date": "2026-12-15",
       "tr": [
         "Savaş hasarı kare kare: her gövde karesinin kendi canı var. Vurulan kare hasar alır, canı biten kare gemiden kopar ve mermiler o delikten geçer.",

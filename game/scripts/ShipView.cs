@@ -281,18 +281,55 @@ public partial class ShipView : Node2D
             float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
             float since = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
             float kick = since < 0.25f ? 1f - since / 0.25f : 0f;
-            float bl = p.Def.Width * U * (0.62f - 0.2f * kick);
-            float bw = Mathf.Max(4f, p.Def.Width * U * 0.16f);
+            // v0.52: döner kafa zırh çeliği (eskiden düz kırmızı daireydi); ırk biçimi (yuvarlak/köşeli), arka kuşakta silah rengi,
+            // geniş tarette ikiz namlu. Hepsi kafa ekseninde döner.
+            string look = design.Blueprint.Look ?? Ship.Style ?? "";
+            bool round = look is "mavi" or "orun" or "yolcu" or "filiz";
+            var tp = TilePalette(look);
+            var steel = look is "" or "sur" ? new Color(0.52f, 0.49f, 0.44f) : tp.Fill.Lerp(new Color(0.6f, 0.6f, 0.6f), 0.35f).Darkened(0.12f);
+            var ink = new Color(0.07f, 0.06f, 0.06f);
+            float W = p.Def.Width * U;
+            float bl = W * (0.62f - 0.2f * kick);
+            float bw = Mathf.Max(3f, W * (p.Def.Width >= 2 ? 0.095f : 0.14f));
             var bside = dir.Orthogonal();
-            _t.DrawLine(c + new Vector2(1.5f, 2f), c + dir * bl + new Vector2(1.5f, 2f), new Color(0f, 0f, 0f, 0.3f), bw + 1f);   // namlu gölgesi
-            _t.DrawLine(c, c + dir * bl, new Color(0.11f, 0.1f, 0.1f), bw + 2f);
-            _t.DrawLine(c - bside * bw * 0.15f, c + dir * bl - bside * bw * 0.15f, new Color(0.42f, 0.4f, 0.38f), bw * 0.45f);          // üst ışık
-            _t.DrawLine(c + dir * (bl - 3f), c + dir * bl, new Color(0.05f, 0.05f, 0.05f), bw + 4f);                                  // namlu ağzı bileziği
-            if (kick > 0.4f) Glow.Disc(_t, c + dir * bl, bw * 2.2f * kick, new Color(1f, 0.8f, 0.45f, 0.7f * kick));              // sıcak ağız
-            float dr = p.Def.Width * U * 0.24f;
-            _t.DrawCircle(c, dr + 1.5f, new Color(0.08f, 0.07f, 0.07f));
-            _t.DrawCircle(c - dir * 2f * kick, dr, new Color(0.6f, 0.2f, 0.18f));
-            _t.DrawCircle(c - dir * 2f * kick + new Vector2(-dr * 0.3f, -dr * 0.3f), dr * 0.35f, new Color(1f, 0.6f, 0.5f, 0.6f));
+            float dr = W * 0.25f;
+            var hc = c - dir * 2f * kick;
+            int nb = p.Def.Width >= 2 ? 2 : 1;
+            for (int b = 0; b < nb; b++)
+            {
+                var off = nb == 1 ? Vector2.Zero : bside * (b == 0 ? -1f : 1f) * dr * 0.42f;
+                var b0 = hc + off + dir * dr * 0.5f; var b1 = c + off + dir * bl;
+                _t.DrawLine(b0 + new Vector2(1.5f, 2f), b1 + new Vector2(1.5f, 2f), new Color(0f, 0f, 0f, 0.3f), bw + 1f);   // namlu gölgesi
+                _t.DrawLine(b0, b1, ink, bw + 2f);
+                _t.DrawLine(b0, b1, steel.Darkened(0.42f), bw);
+                _t.DrawLine(b0 - bside * bw * 0.18f, b1 - bside * bw * 0.18f, steel.Darkened(0.08f), bw * 0.4f);            // üst ışık
+                _t.DrawLine(b1 - dir * (bw * 0.9f + 2f), b1, ink, bw + 3.5f);                                             // namlu ağzı freni
+                _t.DrawLine(b1 - dir * (bw * 0.9f + 1f), b1 - dir * 1f, steel.Darkened(0.3f), bw + 1.5f);
+                _t.DrawLine(b0 + dir * (bl * 0.28f), b0 + dir * (bl * 0.28f + 2.2f), ink, bw + 2.6f);                      // bilezik
+                if (kick > 0.4f) Glow.Disc(_t, b1, bw * 2.4f * kick, new Color(1f, 0.8f, 0.45f, 0.7f * kick));           // sıcak ağız
+            }
+            // kafa: dış kontur, gövde, üst levha (kenar pahı), arka silah kuşağı, nişan penceresi
+            Vector2[] Head(float r, float back)
+            {
+                int n = round ? 16 : 8; var pts = new Vector2[n];
+                for (int k = 0; k < n; k++)
+                {
+                    float an = (k + (round ? 0f : 0.5f)) * Mathf.Tau / n;
+                    var v = new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * r;
+                    if (v.X < 0) v.X *= back;                      // arkası biraz uzun: sayaç ağırlığı
+                    pts[k] = hc + dir * v.X + bside * v.Y;
+                }
+                return pts;
+            }
+            _t.DrawColoredPolygon(Head(dr + 1.6f, 1.15f), ink);
+            _t.DrawColoredPolygon(Head(dr, 1.15f), steel.Darkened(0.22f));
+            _t.DrawColoredPolygon(Head(dr * 0.74f, 1.1f), steel);
+            _t.DrawPolyline(Head(dr * 0.74f, 1.1f)[..(round ? 9 : 5)], new Color(1f, 1f, 1f, 0.22f), 1f, true);
+            var band0 = hc - dir * dr * 0.62f; 
+            _t.DrawLine(band0 - bside * dr * 0.5f, band0 + bside * dr * 0.5f, ink, dr * 0.3f + 1.6f);
+            _t.DrawLine(band0 - bside * dr * 0.46f, band0 + bside * dr * 0.46f, new Color(0.72f, 0.24f, 0.19f), dr * 0.3f);
+            _t.DrawLine(hc + dir * dr * 0.2f - bside * dr * 0.3f, hc + dir * dr * 0.2f + bside * dr * 0.3f, ink, Mathf.Max(1.6f, dr * 0.16f));
+            _t.DrawCircle(hc - dir * dr * 0.12f, Mathf.Max(1f, dr * 0.1f), new Color(1f, 0.85f, 0.5f));
         }
 
         if (!_lod) DrawPartLife(design);
@@ -509,6 +546,9 @@ public partial class ShipView : Node2D
         var lite = new Color(1f, 1f, 1f, 0.16f); var shade = new Color(0f, 0f, 0f, 0.22f);
         float ch = U * 0.38f;
         bool machine = (design.Blueprint.Look ?? style) == "orgu";
+        var plateTex = ShipArt.Tile(ShipArt.TileKind(design.Blueprint.Look ?? style));
+        var deckTex = machine ? null : ShipArt.Tile("deck");
+        var origin = CellRect(design, 0, 0, 1, 1).Position;
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
             {
@@ -525,8 +565,18 @@ public partial class ShipView : Node2D
                 Corner(p3, p2, p0, (open & 12) == 12);
                 var poly = pts.ToArray();
                 bool inner = open == 0;
-                target.DrawColoredPolygon(poly, inner ? pal.Deck.Darkened(((x + y) & 1) * 0.06f) : ((x + y) & 1) == 0 ? fill : plate);
-                if (inner)
+                // v0.52: dokulu kaplama (derz, perçin, kapak; normal haritalı). Doku gövde ızgarasına oturur, kareler arası süreklidir.
+                var sheet = inner ? deckTex : plateTex;
+                if (sheet is not null)
+                {
+                    var uvs = new Vector2[poly.Length];
+                    for (int k = 0; k < poly.Length; k++) uvs[k] = (poly[k] - origin) / (U * ShipArt.TileCells);
+                    var tint = inner ? pal.Deck.Darkened(0.12f) : fill.Lerp(plate, 0.35f);
+                    target.DrawPolygon(poly, new[] { ShipArt.TileTint(tint) }, uvs, sheet);
+                }
+                else target.DrawColoredPolygon(poly, inner ? pal.Deck.Darkened(((x + y) & 1) * 0.06f) : ((x + y) & 1) == 0 ? fill : plate);
+                if (sheet is not null) { }
+                else if (inner)
                 {
                     // iç güverte: ızgara zemin (tayfanın yürüdüğü yer), ince derz ve köşe cıvataları
                     target.DrawRect(r.Grow(-0.5f), new Color(0f, 0f, 0f, 0.28f), false, 1f);
@@ -567,6 +617,7 @@ public partial class ShipView : Node2D
                     var inward = (r.GetCenter() - mid).Normalized() * 2.8f;
                     target.DrawLine(a + inward, b + inward, trim.Lerp(fill, 0.35f).Darkened(0.12f), 1.6f, true);
                     target.DrawLine(a + inward * 1.9f, b + inward * 1.9f, new Color(0f, 0f, 0f, 0.3f), 1f, true);
+                    if (plateTex is not null) target.DrawLine(a + inward * 0.55f, b + inward * 0.55f, new Color(1f, 1f, 1f, 0.22f), 0.8f, true);
                 }
             }
     }
@@ -926,6 +977,9 @@ public partial class ShipView : Node2D
             };
         var hull = design.Hull;
         var seam = new Color(0f, 0f, 0f, 0.3f * a); var lite = new Color(1f, 1f, 1f, 0.14f * a); var shade = new Color(0f, 0f, 0f, 0.2f * a);
+        // v0.52: çatı levhaları dokulu kaplamadan kesilir (ırk rengiyle çarpılır, normal haritalı)
+        var roofTex = ShipArt.Tile(ShipArt.TileKind(look));
+        var roofOrigin = CellRect(design, 0, 0, 1, 1).Position; float roofPx = 64f / U;
         // karo gövdede boş iç güverte hücreleri de kapanır
         if (hull.Custom)
         {
@@ -943,8 +997,12 @@ public partial class ShipView : Node2D
                     if (ext[x, y] || !Uzay.Sim.Ships.CustomHull.Filled(hull.Layout, x, y) || Uzay.Sim.Ships.CustomHull.OpenEdges(hull.Layout, x, y) != 0) continue;
                     if (Ship?.Cells is { } rc && !rc.IsAlive(x, y)) continue;
                     var r = CellRect(design, x, y, 1, 1);
+                    if (roofTex is not null) DrawTextureRectRegion(roofTex, r, new Rect2((r.Position - roofOrigin) * roofPx, r.Size * roofPx), ShipArt.TileTint(pal.Fill.Lerp(pal.Plate, 0.35f), a));
+                    else
+                    {
                     DrawRect(r, new Color(((x + y) & 1) == 0 ? pal.Fill : pal.Plate, a));
                     DrawRect(new Rect2(r.Position, new Vector2(r.Size.X, 1.5f)), lite);
+                    }
                     DrawRect(r, seam, false, 1f);
                 }
         }
@@ -965,6 +1023,15 @@ public partial class ShipView : Node2D
                 baseCol = baseCol.Lightened(0.1f * spine).Darkened(0.14f * (1f - spine));
             }
             if (!alive) baseCol = baseCol.Darkened(0.55f);
+            if (roofTex is not null)
+            {
+                // dokulu levha: derz ve perçin dokudan gelir; parça sınırında ince koyu derz + iç kenar ışığı (levha kabarık durur)
+                DrawTextureRectRegion(roofTex, r, new Rect2((r.Position - roofOrigin) * roofPx, r.Size * roofPx), ShipArt.TileTint(baseCol, a));
+                DrawRect(r.Grow(-0.4f), new Color(0f, 0f, 0f, 0.42f * a), false, 1f);
+                DrawRect(r.Grow(-1.5f), new Color(1f, 1f, 1f, 0.10f * a), false, 0.8f);
+            }
+            else
+            {
             DrawRect(r, new Color(baseCol, a));
             // levha: üst ışık, alt gölge, derz, köşe cıvataları
             DrawRect(new Rect2(r.Position + new Vector2(1.5f, 1.5f), new Vector2(r.Size.X - 3f, r.Size.Y * 0.16f)), lite);
@@ -973,6 +1040,7 @@ public partial class ShipView : Node2D
             float q = 3.5f;
             foreach (var cp in new[] { r.Position + new Vector2(q, q), new Vector2(r.End.X - q, r.Position.Y + q), r.End - new Vector2(q, q), new Vector2(r.Position.X + q, r.End.Y - q) })
                 DrawCircle(cp, 1f, new Color(0f, 0f, 0f, 0.35f * a));
+            }
             if (!alive) { DrawLine(r.Position + new Vector2(3, 3), r.End - new Vector2(3, 3), new Color(0.05f, 0.04f, 0.04f, 0.7f * a), 2f); continue; }
             var trim = new Color(pal.Trim, a);
             switch (p.Def.Category)

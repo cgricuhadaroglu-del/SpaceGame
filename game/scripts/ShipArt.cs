@@ -36,7 +36,42 @@ public static class ShipArt
         return t;
     }
 
-    public static void Clear() { Cache.Clear(); Icons.Clear(); }
+    public static void Clear() { Cache.Clear(); Icons.Clear(); Tiles.Clear(); }
+
+    private static readonly Dictionary<string, CanvasTexture?> Tiles = new();
+
+    /// <summary>Kaplama dokusu boyu: 8 hücre (tools/artgen/platesheet.py, 64 px/hücre).</summary>
+    public const float TileCells = 8f;
+
+    /// <summary>
+    /// Döşenebilir kaplama dokusu (v0.52): "plate", "ceramic", "organic", "deck". Açık nötr gri; çizen ırk rengini çarpar.
+    /// Normal haritalı, kenarları sarar. Dosya yoksa null (çizen düz renge döner).
+    /// </summary>
+    public static CanvasTexture? Tile(string kind)
+    {
+        if (Tiles.TryGetValue(kind, out var t)) return t;
+        var d = Load($"res://assets/sprites_bl/tiles/{kind}@2x.png");
+        t = d is null ? null : new CanvasTexture
+        {
+            DiffuseTexture = d,
+            NormalTexture = Load($"res://assets/sprites_bl/tiles/{kind}_n@2x.png"),
+            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
+            TextureRepeat = CanvasItem.TextureRepeatEnum.Enabled,
+        };
+        Tiles[kind] = t;
+        return t;
+    }
+
+    /// <summary>Irk görünümünün kaplama türü: seramik (Mavi, Yolcu, Sayıcılar), kabuk (Orun, Kül, Filiz), diğerleri çelik levha.</summary>
+    public static string TileKind(string look) => look switch
+    {
+        "mavi" or "yolcu" or "orgu" => "ceramic",
+        "orun" or "kul" or "filiz" => "organic",
+        _ => "plate",
+    };
+
+    /// <summary>Doku ortalaması ~0,8 olduğu için ırk rengi biraz açılarak çarpılır (düz renkle aynı değer).</summary>
+    public static Color TileTint(Color c, float a = 1f) => new(c.R * 1.3f, c.G * 1.3f, c.B * 1.3f, a);
 
     private static Entry? Get(string kind, string id)
     {

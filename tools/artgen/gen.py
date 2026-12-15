@@ -591,13 +591,24 @@ def part_turret(st):
     # baş + ikiz namlu (sağa)
     d.add(rect(36, 22, 26, 6, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1.5, sw=2))
     d.add(rect(36, 36, 26, 6, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1.5, sw=2))
+    # v0.52: kafa zırh çeliği (eskiden tümü kırmızıydı, gemi "kırmızı benek" yığını gibi okunuyordu); silah rengi yalnız arka kuşakta
+    hd = d.cel(P['armor'], P['armor_l'], P['armor_d'])
+    wp = d.cel(P['weapon'], P['weapon_l'], P['weapon_d'])
+    d.add(rect(40, 19, 6, 26, P['metal_d'], rx=1, sw=1.8))          # namlu kalkanı
     if st.rounded:
-        d.add(circ(32, 32, 16, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2.4))
+        d.add(circ(32, 32, 16, hd, sw=2.2))
+        d.add(path('M22,19.5 A16,16 0 0 0 22,44.5 Z', wp, sw=1.6))
+        d.add(circ(32, 32, 9.5, 'none', sw=1.1, stroke=P['armor_d']))
     else:
-        d.add(poly([(20, 22), (36, 18), (46, 26), (46, 38), (36, 46), (20, 42), (16, 32)], d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2.4))
-    d.add(rect(22, 28, 14, 8, st.p1, rx=2, sw=1.5))
-    d.add(circ(26, 32, 2, INK, sw=0))
-    d.emit.append(circ(26, 32, 1.8, '#ffe08a', sw=0)); d.emit.append(circ(26, 32, 5, d.glow('#ffb347', .6), sw=0))
+        d.add(poly([(20, 22), (36, 18), (46, 26), (46, 38), (36, 46), (20, 42), (16, 32)], hd, sw=2.2))
+        d.add(poly([(20, 22), (25, 20.8), (25, 43.2), (20, 42), (16, 32)], wp, sw=1.6))
+        d.add(line(36, 18.8, 36, 45.2, P['armor_d'], 1.1, .9))
+        d.add(line(25, 26, 45, 26, P['armor_d'], 1.0, .7)); d.add(line(25, 38, 45, 38, P['armor_d'], 1.0, .7))
+    d.add(rect(27, 28.5, 8, 7, P['metal_d'], rx=1.5, sw=1.3))       # nişan kapağı
+    d.add(rect(37.5, 30, 6, 4, st.p1, rx=1, sw=1.1))                # ırk boyası işareti
+    rivets(d, [(29, 23), (29, 41), (42, 23), (42, 41)], r=0.9)
+    d.add(circ(31, 32, 1.8, INK, sw=0))
+    d.emit.append(circ(31, 32, 1.6, '#ffe08a', sw=0)); d.emit.append(circ(31, 32, 4.5, d.glow('#ffb347', .55), sw=0))
     damage(d, 81, [(8, 8, 48, 48)], holes=1)
     return d
 
@@ -817,9 +828,11 @@ def part_turret_light(st):
     d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.2))
     d.add(circ(14, 16, 9, P['metal_d'], sw=1.6))
     d.add(rect(16, 14, 14, 4, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=1, sw=1.5))
-    d.add(circ(14, 16, 6.5, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=1.8))
-    d.add(circ(12, 16, 1.5, INK, sw=0))
-    d.emit.append(circ(12, 16, 1.3, '#ffe08a', sw=0))
+    d.add(circ(14, 16, 6.5, d.cel(P['armor'], P['armor_l'], P['armor_d']), sw=1.7))
+    d.add(path('M10.2,10.7 A6.5,6.5 0 0 0 10.2,21.3 Z', d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=1.2))
+    d.add(rect(17.5, 12.5, 3, 7, P['metal_d'], rx=.8, sw=1.1))
+    d.add(circ(14.5, 16, 1.5, INK, sw=0))
+    d.emit.append(circ(14.5, 16, 1.2, '#ffe08a', sw=0))
     damage(d, 83, [(4, 4, C - 8, C - 8)], holes=0)
     return d
 
@@ -840,14 +853,24 @@ def part_turret_heavy(st):
         d.add(rect(c + 8, y - 6, 44, 12, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2, sw=2.4))
         d.add(rect(c + 30, y - 7, 5, 14, P['metal_d'], sw=1.4))
         d.add(rect(W - 10, y - 8, 8, 16, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=2, sw=2))
+    hd = d.cel(P['armor'], P['armor_l'], P['armor_d'])
+    wp = d.cel(P['weapon'], P['weapon_l'], P['weapon_d'])
+    d.add(rect(c + 14, c - 21, 8, 42, P['metal_d'], rx=1.5, sw=2))   # namlu kalkanı
     if st.rounded:
-        d.add(circ(c, c, 25, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=3))
+        d.add(circ(c, c, 25, hd, sw=2.8))
+        d.add(path(f'M{f(c-14)},{f(c-20.7)} A25,25 0 0 0 {f(c-14)},{f(c+20.7)} Z', wp, sw=1.8))
+        d.add(circ(c, c, 15, 'none', sw=1.2, stroke=P['armor_d']))
     else:
-        d.add(poly([(c - 22, c - 16), (c, c - 26), (c + 18, c - 18), (c + 22, c), (c + 18, c + 18), (c, c + 26), (c - 22, c + 16), (c - 26, c)],
-                   d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=3))
-    d.add(rect(c - 14, c - 6, 20, 12, st.p1, rx=3, sw=1.8))
-    d.add(circ(c - 8, c, 3, INK, sw=0))
-    d.emit.append(circ(c - 8, c, 2.6, '#ffe08a', sw=0)); d.emit.append(circ(c - 8, c, 8, d.glow('#ffb347', .6), sw=0))
+        d.add(poly([(c - 22, c - 16), (c, c - 26), (c + 18, c - 18), (c + 22, c), (c + 18, c + 18), (c, c + 26), (c - 22, c + 16), (c - 26, c)], hd, sw=2.8))
+        d.add(poly([(c - 22, c - 16), (c - 13, c - 20), (c - 13, c + 20), (c - 22, c + 16), (c - 26, c)], wp, sw=1.8))
+        d.add(line(c, c - 25, c, c + 25, P['armor_d'], 1.2, .9))
+        d.add(line(c - 13, c - 9, c + 20, c - 9, P['armor_d'], 1.1, .7)); d.add(line(c - 13, c + 9, c + 20, c + 9, P['armor_d'], 1.1, .7))
+    d.add(rect(c - 9, c - 6, 13, 12, P['metal_d'], rx=2.5, sw=1.6))  # komuta kapağı
+    d.add(rect(c + 7, c - 3.5, 9, 7, st.p1, rx=1.5, sw=1.3))
+    d.add(rect(c - 8, c - 19, 7, 5, P['metal'], rx=1, sw=1.1)); d.add(rect(c - 8, c + 14, 7, 5, P['metal'], rx=1, sw=1.1))  # havalandırma
+    rivets(d, [(c - 4, c - 15), (c - 4, c + 15), (c + 12, c - 14), (c + 12, c + 14)], r=1.2)
+    d.add(circ(c - 3, c, 3, INK, sw=0))
+    d.emit.append(circ(c - 3, c, 2.6, '#ffe08a', sw=0)); d.emit.append(circ(c - 3, c, 7, d.glow('#ffb347', .55), sw=0))
     damage(d, 87, [(10, 10, W - 20, W - 20)], holes=2)
     return d
 

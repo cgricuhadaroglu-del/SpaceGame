@@ -168,7 +168,7 @@ public partial class Main
             {
                 if (Player is not { } lp) return;
                 var ids = new[] { "heavy_frigate", "strike_destroyer", "heavy_cruiser" };
-                var styles = new[] { "", "orun", "kul", "orgu", "korsan" };
+                var styles = new[] { "", "mavi", "orun", "kul", "orgu", "korsan" };
                 for (int si = 0; si < styles.Length; si++)
                     for (int di = 0; di < ids.Length; di++)
                         if (Design(ids[di]) is { } rd)
