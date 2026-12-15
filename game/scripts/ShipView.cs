@@ -288,55 +288,8 @@ public partial class ShipView : Node2D
             float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
             float since = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
             float kick = since < 0.25f ? 1f - since / 0.25f : 0f;
-            // v0.53: döner kafa zırh çeliği (eskiden düz kırmızı daireydi); ırk biçimi (yuvarlak/köşeli), arka kuşakta silah rengi,
-            // geniş tarette ikiz namlu. Hepsi kafa ekseninde döner.
-            string look = design.Blueprint.Look ?? Ship.Style ?? "";
-            bool round = look is "mavi" or "orun" or "yolcu" or "filiz";
-            var tp = TilePalette(look);
-            var steel = look is "" or "sur" ? new Color(0.52f, 0.49f, 0.44f) : tp.Fill.Lerp(new Color(0.6f, 0.6f, 0.6f), 0.35f).Darkened(0.12f);
-            var ink = new Color(0.07f, 0.06f, 0.06f);
-            float W = p.Def.Width * U;
-            float bl = W * (0.62f - 0.2f * kick);
-            float bw = Mathf.Max(3f, W * (p.Def.Width >= 2 ? 0.095f : 0.14f));
-            var bside = dir.Orthogonal();
-            float dr = W * 0.25f;
-            var hc = c - dir * 2f * kick;
-            int nb = p.Def.Width >= 2 ? 2 : 1;
-            for (int b = 0; b < nb; b++)
-            {
-                var off = nb == 1 ? Vector2.Zero : bside * (b == 0 ? -1f : 1f) * dr * 0.42f;
-                var b0 = hc + off + dir * dr * 0.5f; var b1 = c + off + dir * bl;
-                _t.DrawLine(b0 + new Vector2(1.5f, 2f), b1 + new Vector2(1.5f, 2f), new Color(0f, 0f, 0f, 0.3f), bw + 1f);   // namlu gölgesi
-                _t.DrawLine(b0, b1, ink, bw + 2f);
-                _t.DrawLine(b0, b1, steel.Darkened(0.42f), bw);
-                _t.DrawLine(b0 - bside * bw * 0.18f, b1 - bside * bw * 0.18f, steel.Darkened(0.08f), bw * 0.4f);            // üst ışık
-                _t.DrawLine(b1 - dir * (bw * 0.9f + 2f), b1, ink, bw + 3.5f);                                             // namlu ağzı freni
-                _t.DrawLine(b1 - dir * (bw * 0.9f + 1f), b1 - dir * 1f, steel.Darkened(0.3f), bw + 1.5f);
-                _t.DrawLine(b0 + dir * (bl * 0.28f), b0 + dir * (bl * 0.28f + 2.2f), ink, bw + 2.6f);                      // bilezik
-                if (kick > 0.4f) Glow.Disc(_t, b1, bw * 2.4f * kick, new Color(1f, 0.8f, 0.45f, 0.7f * kick));           // sıcak ağız
-            }
-            // kafa: dış kontur, gövde, üst levha (kenar pahı), arka silah kuşağı, nişan penceresi
-            Vector2[] Head(float r, float back)
-            {
-                int n = round ? 16 : 8; var pts = new Vector2[n];
-                for (int k = 0; k < n; k++)
-                {
-                    float an = (k + (round ? 0f : 0.5f)) * Mathf.Tau / n;
-                    var v = new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * r;
-                    if (v.X < 0) v.X *= back;                      // arkası biraz uzun: sayaç ağırlığı
-                    pts[k] = hc + dir * v.X + bside * v.Y;
-                }
-                return pts;
-            }
-            _t.DrawColoredPolygon(Head(dr + 1.6f, 1.15f), ink);
-            _t.DrawColoredPolygon(Head(dr, 1.15f), steel.Darkened(0.22f));
-            _t.DrawColoredPolygon(Head(dr * 0.74f, 1.1f), steel);
-            _t.DrawPolyline(Head(dr * 0.74f, 1.1f)[..(round ? 9 : 5)], new Color(1f, 1f, 1f, 0.22f), 1f, true);
-            var band0 = hc - dir * dr * 0.62f; 
-            _t.DrawLine(band0 - bside * dr * 0.5f, band0 + bside * dr * 0.5f, ink, dr * 0.3f + 1.6f);
-            _t.DrawLine(band0 - bside * dr * 0.46f, band0 + bside * dr * 0.46f, new Color(0.72f, 0.24f, 0.19f), dr * 0.3f);
-            _t.DrawLine(hc + dir * dr * 0.2f - bside * dr * 0.3f, hc + dir * dr * 0.2f + bside * dr * 0.3f, ink, Mathf.Max(1.6f, dr * 0.16f));
-            _t.DrawCircle(hc - dir * dr * 0.12f, Mathf.Max(1f, dr * 0.1f), new Color(1f, 0.85f, 0.5f));
+            // v0.55: kafa ve namlu ırka göre ayrı biçim (ShipView.Turret.cs)
+            DrawTurretHead(c, dir, p.Def.Width, kick, design.Blueprint.Look ?? Ship.Style ?? "");
         }
 
         if (!_lod) DrawPartLife(design);
@@ -1059,20 +1012,10 @@ public partial class ShipView : Node2D
             switch (p.Def.Category)
             {
                 case PartCategory.Reactor:
-                    // baca ızgarası + içten sızan ışık
-                    DrawCircle(c, m * 0.3f, new Color(0.08f, 0.08f, 0.1f, a));
-                    // 14.12: reaktör eskiden en parlak öğeydi (limon yeşili disk). Değer hiyerarşisi: ateş/motor > pencere > reaktör.
-                    Glow.Disc(this, c, m * 0.3f, new Color(0.75f, 0.95f, 0.55f, 0.22f * a));
-                    for (int k = -1; k <= 1; k++) DrawLine(c + new Vector2(-m * 0.24f, k * m * 0.12f), c + new Vector2(m * 0.24f, k * m * 0.12f), new Color(0.08f, 0.08f, 0.1f, a), 2f);
-                    DrawArc(c, m * 0.3f, 0, Mathf.Tau, 20, trim, 1.6f, true);
+                    RoofReactor(c, m, trim, a, look);
                     break;
                 case PartCategory.Bridge:
-                    // köprü camı: öne bakan koyu cam şeridi, içinde ılık ışık
-                    var win = new Rect2(c + new Vector2(m * 0.05f, -m * 0.3f), new Vector2(m * 0.26f, m * 0.6f));
-                    DrawRect(win.Grow(1.5f), new Color(0.07f, 0.07f, 0.09f, a));
-                    DrawRect(win, new Color(0.35f, 0.75f, 0.95f, a));
-                    DrawRect(new Rect2(win.Position, new Vector2(win.Size.X * 0.4f, win.Size.Y)), new Color(0.8f, 0.95f, 1f, 0.6f * a));
-                    DrawRect(r.Grow(-3f), trim, false, 1.6f);
+                    RoofBridge(r, c, m, trim, a, look);
                     break;
                 case PartCategory.Shield:
                     DrawArc(c, m * 0.3f, 0, Mathf.Tau, 24, new Color(0.45f, 0.8f, 1f, 0.9f * a), 2f, true);

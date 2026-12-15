@@ -523,6 +523,7 @@ public partial class Main : Node2D
                 ps.Style = _sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == Uzay.Sim.Data.FactionKind.Pirate)?.ArtStyle ?? "";
             }
         }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-style=")) is { } ssty) WorldDecor.DemoStationStyle = ssty.Split('=')[1]; // bulutta görsel kontrol: istasyon ırk dili
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
         {
             Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);

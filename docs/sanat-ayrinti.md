@@ -58,3 +58,54 @@ ham dosyalar ayrı klasöre → `detail.py <o klasör> game/assets/sprites_hd`.
 Dürüst not: tek tek parçalarda fark oyun ölçeğinde (hücre ~14 px) açık okunuyor. Dolu bir gemide en çok motor ve reaktör fark ediyor;
 top ve lazer hazır gemilerde az kullanıldığı için (çoğu taret ve mızrak taşıyor) orada az görünür. Taret, füze, kalkan, köprü, kargo ve
 `engine2` ailesi (iyon, füzyon...) hâlâ eski ortak biçimde. Uzak zumda reaktör çatının altında kalır (çatı işareti kodla, ırktan bağımsız).
+
+# İstasyonlar ve ikincil parçalar (v0.55, 15.12)
+
+Kullanıcı isteği: "Gemi çizimlerini de iyileştir, istasyonlar çok basit görünüyor."
+
+## İstasyon
+Eskiden yeni sanat açıkken istasyon tek bir Blender sprite'ıydı (272 px, hep Kehribar paleti, hangi ırkın sisteminde olursa olsun aynı).
+Artık o sprite yalnız ÇEKİRDEK; çevresine kodla katman eklenir (`WorldDecor.Stations.cs`, `WorldDecor.StationRace.cs`):
+
+- Çekirdek ırk rengine çalışma anında boyanır (`RaceTinted`: sıcak tonlar ırk tonuna, sonuç önbellekte; yeni dosya yok).
+- Ortak katmanlar: yanaşma kolları, pistler ve rıhtımdaki gemiler, kol boyunca konteynerler ve gidip gelen taşıyıcı (`DrawArmCargo`),
+  yaşam halkası (seviye 2+, seviye 4'te ikinci halka), iskele (büyüyen seviye), güneş paneli, radyatör, tarayan çanak, mekik trafiği.
+- Irk imzası (`DrawRaceBack` / `DrawRaceFront`):
+
+| Irk | Arka katman | Ön katman (hareket) |
+|---|---|---|
+| Kehribar | payandalı depo tankları | sırayla yanan sarı fenerler |
+| Mavi Birlik | ince yörünge halkası, kapsül bölmeler | halkada gezen ışık düğümleri |
+| Korsan | düzensiz kollar, kaynaklı hurda levhaları, mahmuzlar, zincirli kaya | titrek uyarı lambaları |
+| Orun | yapraklar, nabız atan keseler | süzülen sporlar |
+| Kül | bazalt dikenler, kor çatlağı, dönen kor halkası | savrulan korlar |
+| Sayıcılar | daire yerine kare küp çerçevesi, çevrede sayan kırmızı hücre | tarama çizgisi |
+
+Yapı yanaşma halkasının dışına taşar (yaklaşık 1,7 r); yanaşma mesafesi ve çarpışma değişmedi.
+Görsel kontrol: `-- --autopilot --station-level=N [--station-close] --station-style=mavi|korsan|orun|kul|orgu|kehribar --no-hdr`.
+
+## Gemi
+- Dönen taret kafası ve namlusu ırka göre (`ShipView.Turret.cs`, `DrawTurretHead`): kehribar sekizgen + frenli ikiz namlu, mavi kubbe +
+  ışıklı ray, korsan eğri kafa + boyu farklı çifte namlu, orun kabuk + kristal uçlu boynuz, kül kama + kor ağzı, sayıcılar kare + kılçıklı iğne.
+- Çatı işaretleri ırka göre (`RoofReactor`, `RoofBridge`): reaktör ve köprü uzak zumda da ırkın biçimini taşır.
+- `gen.py` "İKİNCİL PARÇALAR" bölümü: kalkan, füze, köprü, kargo ve mızrak her ırkta ayrı biçim (`_race_shield/_missile/_bridge/_cargo/_lance`).
+  Kehribar eski çizimi korur; mızrak eskiden her ırkta Orun çizimiydi, artık Orun dışındakiler kendi biçiminde. Kademe varyantları devralır
+  (105 çizim değişti, v0.54 yöntemiyle yalnız değişenler `detail.py`den geçti).
+
+| Irk | Kalkan | Füze | Köprü | Kargo | Mızrak |
+|---|---|---|---|---|---|
+| Kehribar | (eski) altıgen yayıcı | (eski) dört tüp | (eski) köşeli cam | (eski) dört sandık | kondansatör + bilezikli namlu |
+| Mavi Birlik | halka içinde kubbe | üç kapsül tüp | damla kanopi | iki kapsül tank | çatal + ışık yayı |
+| Korsan | hurda çanak, kondansatörler | beş farklı roket | mazgallı zırhlı kule | ağ altında yığın | zıpkın |
+| Orun | beş yapraklı çiçek | tohum keseleri | göz | zar içinde keseler | (eski) kristal mızrak |
+| Kül | üç pençe, kor | iki kor kıymığı | kama, kor yarıkları | altıgen taş gözler | obsidyen bıçak |
+| Sayıcılar | kare içinde baklava | sekiz gözlü kutu | vizör çizgisi | küp ızgarası | basamaklı kareler |
+
+## Dürüst not
+- İstasyon çekirdeği hâlâ aynı Blender sprite'ı (yalnız boyandı); maden, dökümhane, çiftlik gibi türlerde çekirdek küçük kaldığı için yapı
+  daha çok kodla çizilen katmanlardan okunuyor. Kül ve Sayıcılar istasyonu oyunda henüz hiçbir sistemde çıkmıyor (galaksi verisinde yalnız
+  kehribar, mavi, korsan sahipli sistem var; Orun "alien" türü istasyonla gelir); bunlar yalnız `--station-style` ile görüldü.
+- Bulutta yalnız "frontier" türü istasyon altı ırkta, seviye 2-4'te görüntülendi; öteki yedi tür tek tek bakılmadı.
+- Taret parça çizimi (SVG) değişmedi; ırk farkı uçuşta kodla çizilen kafadan gelir, atölye paletindeki simge eski hâlinde.
+- `engine2` ailesi (iyon, füzyon...), nokta savunma, torpido, hangar hâlâ ortak biçimde.
+- Yalnız görüntü kodu ve sanat değişti; oyun kuralları (`Uzay.Sim`) değişmediği için testler yeniden koşulmadı. Derleme 0 hata.
