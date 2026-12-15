@@ -271,7 +271,7 @@ public sealed class Fitter
         if (hand) PlaceHand(lay.Grid, lay.Legend);
         else
         {
-            // büyük gemi (v0.68): elle çapalanan ana parçalar önce, kalan donanım otomatik
+            // büyük gemi (v0.69): elle çapalanan ana parçalar önce, kalan donanım otomatik
             if (BigShips.Has(_race + "/" + _k)) kit = Anchor(kit);
             Auto(kit);
         }

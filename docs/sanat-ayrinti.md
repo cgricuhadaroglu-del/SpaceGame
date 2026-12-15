@@ -227,3 +227,26 @@ Bilinen sınırlar (dürüst not):
 - Kamara, laboratuvar, ambar gibi odalar yakın zumda kodla çizilir; bu çizimler palette, uzak zumda ve enkazda görünür.
 - Eski düşük çözünürlük yedeği `game/assets/sprites/parts` yenilenmedi.
 - Oyun içinde bakılmadı: çizimler işlenmiş PNG'lerden levha olarak karşılaştırıldı (indirmeler/sanat/v067-*.jpg). Test koşulmadı (Sim değişmedi).
+
+## v0.69 (15.12): uzay arka planı (derin uzay shader'ı), halka gölgesi
+
+Kullanıcı notu: "Gezegen, nebula ve uzay arka planı bu turlarda hiç ele alınmadı." Gözden geçirme sonucu: gezegenler (v0.44 kalite turu),
+yıldız ve oyun içi bulutsu bölgesi yakın zumda iyi durumdaydı; asıl zayıf yer genel arka plandı (neredeyse siyah zemin, eşit serpilmiş
+tek tip yıldız, zor seçilen soluk leke; uzak zumda ekran boş). Yeni doku EKLENMEDİ, her şey kodla.
+
+- `game/shaders/deep_space.gdshader` (yeni; `Background.UpdateNebula` artık bunu kullanır, `nebula_bg` yalnız oyun içi bulutsu bölgesinde):
+  tek tam ekran dörtgende üç derinlik. (1) Gökada şeridi: shader'da üretilen yıldız tozu (kırmızı cüceden mavi deve renk, şeritte sık,
+  dışında seyrek), ılık çekirdek parıltısı, yıldızları da örten koyu toz yolları; kamerayla çok az kayar (0,004). (2) Uzak, geniş, soluk
+  bulutsu (0,012). (3) Yakın lifli bulutsu (0,035): iki palet rengi + sıcak vurgu rengi (`col_c`), sırt gürültüsünden ince teller, parlak
+  düğümler, önünde koyu toz. Bölge maskesi gerçek karanlık boşluk bırakır. Şerit yönü, yoğunluk, palet sistem tohumundan; bölge havası
+  (Mood) paleti ve vurguyu belirler, makine bölgesinde şerit kısılır.
+- `Background.cs`: yıldız tayfı ağırlıklı (`PickStar`: çoğu soluk turuncu/kırmızı, azı parlak mavi-beyaz), parlak yıldıza geniş hale;
+  sistem başına 2-4 uzak gökada ve yıldız kümesi (`DrawSmudges`, en yavaş katman). Shader açıkken (kalite ≥ orta) eski disk tozu ve şerit
+  yıldızları çizilmez; düşük kalitede eski çizim aynen durur.
+- `WorldDecor.DrawRing`: gezegenin gölgesi halkaya düşer (yıldızın tersi yönde, halkacık başına tek koyu yay).
+
+Sınırlar (dürüst not): shader eskisinden ağır (tam ekranda ~50 gürültü örneği; orta kalitede oktav 3'e iner); kare hızı yalnız bulutta
+yazılım çiziciyle görüldü, gerçek ekran kartında ve 4K'da ölçülmedi. Parlaklık `--no-hdr` Compatibility görüntüsüne göre ayarlandı;
+Forward+ ve HDR açıkken daha parlak ya da soluk çıkabilir (`Background.UpdateNebula` içindeki `brightness`). Gezegen yüzeylerine, aylara,
+yıldıza ve oyun içi bulutsu bölgesine dokunulmadı; buz ve kaya gezegenleri hâlâ eski dokuyla. Halka gölgesi keskin kenarlı ve eğik
+halkada geniş görünür (yaklaşık hesap). Uzak gökadalar basit ışık lekesi, sarmal kol yok.

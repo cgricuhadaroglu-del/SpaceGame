@@ -19,7 +19,12 @@ public partial class Background : Node2D
     private Cloud[] _clouds = System.Array.Empty<Cloud>();
     private Cloud[] _dust = System.Array.Empty<Cloud>();
     private int _seed = -1;
-    private Color _palA, _palB;
+    private Color _palA, _palB, _palC;
+    private Vector2 _bandN = Vector2.Down;
+    private float _bandPos, _density = 0.5f;
+    private bool ShaderSky => Gfx.Q >= 1 && Settings.VfxScale > 0.3f;
+    private struct Smudge { public Vector2 Pos; public float Size, Rot, Flat; public Color Core, Arm; public bool Cluster; }
+    private Smudge[] _smudges = System.Array.Empty<Smudge>();
     private float _nebSeed;
     private ShaderMaterial? _nebMat;
     private sealed partial class NebulaLayer : Node2D
@@ -38,7 +43,7 @@ public partial class Background : Node2D
         bool on = Gfx.Q >= 1;
         if (_neb is null && on)
         {
-            _nebMat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/nebula_bg.gdshader") };
+            _nebMat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/deep_space.gdshader") };
             _neb = new NebulaLayer { Material = _nebMat, ShowBehindParent = true, Name = "Nebula" };
             AddChild(_neb);
         }
@@ -47,13 +52,18 @@ public partial class Background : Node2D
         if (!on) return;
         if (_neb.Size != screen) { _neb.Size = screen; _neb.QueueRedraw(); }
         _nebMat.SetShaderParameter("screen_px", screen);
-        _nebMat.SetShaderParameter("offset", CameraPosition * 0.03f);
+        _nebMat.SetShaderParameter("cam", CameraPosition);
         _nebMat.SetShaderParameter("col_a", _palA);
         _nebMat.SetShaderParameter("col_b", _palB);
+        _nebMat.SetShaderParameter("col_c", _palC);
+        _nebMat.SetShaderParameter("star_tint", StarTint.Lerp(Colors.White, 0.85f));
         _nebMat.SetShaderParameter("seed", _nebSeed);
         _nebMat.SetShaderParameter("octaves", Gfx.Q >= 2 ? 5 : 3);
-        _nebMat.SetShaderParameter("density", _mood is "machine" ? 0.38f : 0.5f);
-        _nebMat.SetShaderParameter("brightness", 0.3f);
+        _nebMat.SetShaderParameter("density", _mood is "machine" ? 0.38f : _density);
+        _nebMat.SetShaderParameter("brightness", _mood is "machine" ? 0.5f : 0.85f);
+        _nebMat.SetShaderParameter("band_n", _bandN);
+        _nebMat.SetShaderParameter("band_pos", _bandPos);
+        _nebMat.SetShaderParameter("band_gain", _mood is "machine" ? 0.35f : 1f);
     }
 
     public Vector2 CameraPosition { get; set; }
@@ -95,6 +105,23 @@ public partial class Background : Node2D
         (new(0.15f, 0.3f, 0.6f), new(0.2f, 0.45f, 0.65f)),
     };
 
+    // bulutsunun sıcak/karşıt vurgu rengi (düğümler ve lif kenarları), paletle aynı sırada
+    private static readonly Color[] Accents =
+    {
+        new(1f, 0.55f, 0.5f), new(1f, 0.85f, 0.5f), new(1f, 0.9f, 0.6f), new(0.5f, 0.9f, 1f), new(1f, 0.6f, 0.8f),
+    };
+
+    /// <summary>Yıldız tayfı ağırlıklı: çoğu soluk turuncu/kırmızı cüce, azı beyaz, pek azı parlak mavi dev (v0.69).</summary>
+    private static (Color Col, float Boost) PickStar(RandomNumberGenerator rng)
+    {
+        float u = rng.Randf();
+        if (u < 0.08f) return (Spectrum[0], 1.5f);
+        if (u < 0.3f) return (Spectrum[1], 1.15f);
+        if (u < 0.55f) return (Spectrum[2], 1f);
+        if (u < 0.8f) return (Spectrum[3], 0.85f);
+        return (Spectrum[4], 0.7f);
+    }
+
     public override void _Ready()
     {
         Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add, LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
@@ -106,8 +133,14 @@ public partial class Background : Node2D
     {
         var rng = new RandomNumberGenerator { Seed = (ulong)(12345 + _seed * 7919) };
         _layers = new[] { MakeLayer(rng, 0.02f, 420, 0.7f, 1.3f, 0.55f), MakeLayer(rng, 0.07f, 200, 1.0f, 2.0f, 0.8f), MakeLayer(rng, 0.18f, 70, 1.6f, 3.2f, 1f) };
-        var pal = Palettes[(int)(rng.Randi() % (uint)Palettes.Length)];
-        if (MoodPalette(_mood) is { } mp) pal = mp;
+        int pi = (int)(rng.Randi() % (uint)Palettes.Length);
+        var pal = Palettes[pi];
+        _palC = Accents[pi];
+        if (MoodPalette(_mood) is { } mp)
+        {
+            pal = mp;
+            _palC = _mood switch { "mavi" => new Color(0.7f, 0.9f, 1f), "kehribar" => new Color(1f, 0.85f, 0.55f), "korsan" => new Color(1f, 0.5f, 0.3f), "orun" => new Color(0.7f, 1f, 0.85f), "kul" => new Color(1f, 0.5f, 0.35f), _ => new Color(0.8f, 0.8f, 0.85f) };
+        }
         _palA = pal.A; _palB = pal.B; _nebSeed = rng.Randf() * 50f;
         _motes = new Mote[_mood is "orun" or "kul" or "machine" ? 46 : 22];
         for (int i = 0; i < _motes.Length; i++) _motes[i] = new Mote { Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = rng.RandfRange(1.2f, 3.2f), Phase = rng.RandfRange(0, Mathf.Tau) };
@@ -151,6 +184,22 @@ public partial class Background : Node2D
             band[i] = new Star { Pos = new Vector2(x, y0 + (x - Tile / 2) * slope + spread), Size = rng.RandfRange(0.6f, 1.3f), Phase = rng.RandfRange(0, Mathf.Tau), Color = new Color(bc, rng.RandfRange(0.25f, 0.6f)) };
         }
         _layers = _layers.Prepend(new Layer { Factor = 0.008f, Stars = band }).ToArray();
+        // v0.69 derin uzay shader'ı için: şerit yönü, yoğunluk; uzak gökadalar ve yıldız kümeleri (sistem başına 2-4 leke)
+        _bandN = new Vector2(-slope, 1f).Normalized();
+        _bandPos = (y0 / Tile - 0.5f) * 0.7f;
+        _density = rng.RandfRange(0.42f, 0.6f);
+        _smudges = new Smudge[2 + (int)(rng.Randi() % 3)];
+        for (int i = 0; i < _smudges.Length; i++)
+        {
+            bool cluster = rng.Randf() < 0.3f;
+            var (sc, _) = PickStar(rng);
+            _smudges[i] = new Smudge
+            {
+                Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = cluster ? rng.RandfRange(26f, 46f) : rng.RandfRange(16f, 44f),
+                Rot = rng.RandfRange(0, Mathf.Pi), Flat = cluster ? 1f : rng.RandfRange(0.22f, 0.7f), Cluster = cluster,
+                Core = cluster ? sc : new Color(1f, 0.93f, 0.8f), Arm = cluster ? sc : pal.B.Lerp(new Color(0.7f, 0.8f, 1f), 0.6f),
+            };
+        }
     }
 
     private static Layer MakeLayer(RandomNumberGenerator rng, float factor, int count, float min, float max, float alpha)
@@ -159,8 +208,8 @@ public partial class Background : Node2D
         for (int i = 0; i < count; i++)
         {
             float u = rng.Randf();
-            var col = Spectrum[(int)(rng.Randi() % (uint)Spectrum.Length)];
-            stars[i] = new Star { Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = Mathf.Lerp(min, max, u * u * u), Phase = rng.RandfRange(0, Mathf.Tau), Color = new Color(col, alpha * rng.RandfRange(0.55f, 1f)) };
+            var (col, boost) = PickStar(rng);
+            stars[i] = new Star { Pos = new Vector2(rng.RandfRange(0, Tile), rng.RandfRange(0, Tile)), Size = Mathf.Lerp(min, max, u * u * u) * Mathf.Lerp(1f, boost, 0.6f), Phase = rng.RandfRange(0, Mathf.Tau), Color = new Color(col, Mathf.Min(1f, alpha * boost * rng.RandfRange(0.5f, 1f))) };
         }
         return new Layer { Factor = factor, Stars = stars };
     }
@@ -184,8 +233,9 @@ public partial class Background : Node2D
         if (rich)
         {
             var doff = -CameraPosition * 0.008f;
-            foreach (var d in _dust) Tiled(d.Pos + doff, d.Radius, screen, q => Glow.Disc(this, q, d.Radius, d.Color));
+            if (!ShaderSky) foreach (var d in _dust) Tiled(d.Pos + doff, d.Radius, screen, q => Glow.Disc(this, q, d.Radius, d.Color));
             UpdateNebula(screen);
+            DrawSmudges(screen, time);
             var coff = -CameraPosition * 0.03f;
             if (Gfx.Q < 1)
             // bulutsu nefes alır ve ağır ağır akar (her bulut kendi fazında)
@@ -202,6 +252,7 @@ public partial class Background : Node2D
 
         foreach (var layer in _layers)
         {
+            if (layer.Factor < 0.01f && rich && ShaderSky) continue; // şerit yıldızlarını shader çizer (toz yolları örtebilsin)
             float scale = 1f + (CameraZoom - 1f) * layer.Factor;
             var offset = -CameraPosition * layer.Factor;
             foreach (var s in layer.Stars)
@@ -216,6 +267,7 @@ public partial class Background : Node2D
                     DrawCircle(q, size * 0.5f, c);
                     if (!rich) return;
                     Glow.Disc(this, q, size * 2.6f, new Color(c, c.A * 0.45f));
+                    if (size > 2.2f) Glow.Disc(this, q, size * 7f, new Color(c, c.A * 0.12f)); // parlak yıldızın geniş, soluk halesi
                     if (size > 2.6f)
                     {
                         // parlak yıldız: ince haç parlaması
@@ -227,6 +279,38 @@ public partial class Background : Node2D
             }
         }
         if (rich) DrawAmbient(screen, time);
+    }
+
+    /// <summary>Uzak gökadalar (eğik disk + parlak çekirdek) ve küresel yıldız kümeleri (v0.69): gökyüzüne yer işareti olur,
+    /// en yavaş katmanda durur. Kodla çizilir, doku yok.</summary>
+    private void DrawSmudges(Vector2 screen, float time)
+    {
+        var off = -CameraPosition * 0.006f;
+        foreach (var g in _smudges)
+        {
+            Tiled(g.Pos + off, g.Size * 3f, screen, q =>
+            {
+                if (g.Cluster)
+                {
+                    Glow.Disc(this, q, g.Size, new Color(g.Core, 0.1f));
+                    var rng = new RandomNumberGenerator { Seed = (ulong)(g.Size * 1000f) + 5 };
+                    for (int k = 0; k < 34; k++)
+                    {
+                        float rr = g.Size * 0.7f * Mathf.Pow(rng.Randf(), 1.8f);
+                        var p = q + Vector2.FromAngle(rng.RandfRange(0, Mathf.Tau)) * rr;
+                        float a = rng.RandfRange(0.25f, 0.8f) * (0.85f + 0.15f * Mathf.Sin(time * 1.1f + k));
+                        DrawRect(new Rect2(p, new Vector2(1.2f, 1.2f)), new Color(g.Core.Lerp(Colors.White, rng.Randf() * 0.6f), a));
+                    }
+                    return;
+                }
+                DrawSetTransform(q, g.Rot, new Vector2(1f, g.Flat));
+                Glow.Disc(this, Vector2.Zero, g.Size * 1.5f, new Color(g.Arm, 0.1f));
+                Glow.Disc(this, Vector2.Zero, g.Size, new Color(g.Arm.Lerp(g.Core, 0.4f), 0.16f));
+                Glow.Disc(this, Vector2.Zero, g.Size * 0.4f, new Color(g.Core, 0.34f), Glow.Hot);
+                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+                Glow.Disc(this, q, g.Size * 0.14f, new Color(1f, 0.97f, 0.9f, 0.55f), Glow.Hot);
+            });
+        }
     }
 
     /// <summary>Ortam katmanı: yakın toz zerreleri (hız hissi verir), kayan yıldız ve bölgeye özgü etkiler.</summary>

@@ -1,7 +1,7 @@
 namespace Uzay.ShipGen;
 
 /// <summary>
-/// Elle çizilmiş büyük gemiler (v0.68): firkateyn (2), kruvazör (3), savaş gemisi (4), dretnot (5).
+/// Elle çizilmiş büyük gemiler (v0.69): firkateyn (2), kruvazör (3), savaş gemisi (4), dretnot (5).
 /// Küçük sınıflardaki <see cref="Silhouette"/>.Hand yöntemiyle aynı işaretler ('#' düz kare, 'o' ırkın biçimine dönen köşe, '.' boş),
 /// iki kolaylıkla: (1) simetrik ırklarda yalnız ÜST YARI yazılır (ilk satır dış kenar, son satır eksene bitişik), alt yarı aynalanır;
 /// böylece boy hep çift olur (2×2 parça eksene oturur). (2) satırlar sağdan '.' ile kendiliğinden doldurulur.
@@ -97,7 +97,7 @@ public static class BigShips
         // Dretnot "Dökümhane": tarak gibi üç çift çıkıntı (yük gemisinin omurgası), basamaklı motor koyu, çatal koçbaşı
         ["kehribar/5"] = new(true, new[]
         {
-            "o####......o###o....o###o",
+            "#####......o###o....o###o",
             "#####......#####....#####....o##o",
             "#####..o#..#####....#####...o####o",
             "#####.o##########################o",
@@ -113,10 +113,10 @@ public static class BigShips
         {
             ".o###o",
             ".#####",
-            "...##.....o##o",
+            "...##.....oT#o",
             "..o###########o",
             "o###############o",
-        }),
+        }, Legend: "T=turret_t4"),
         // Kruvazör "Kuğu": geniş kıç gövde, ince boyun, önde ayrı baş diski
         ["mavi/3"] = new(true, new[]
         {
@@ -145,12 +145,12 @@ public static class BigShips
             "......oM#######o",
             "....o#############o",
             "........##......##",
-            ".....o###################o",
+            ".....oF##################o",
             "..o###########################o..o######o",
             ".o#############################o.o#######o",
             "o################################.#########o",
             "o##########################################o",
-        }, Legend: "M=engine_mavi"),
+        }, Legend: "M=engine_mavi F=engine_fusion"),
 
         // ================= KORSAN: asimetrik, kaynakla birleştirilmiş gövdeler (aynalanmaz) =================
         // Firkateyn: korvetin baltası; üstte öne uzanan silah kolu, altta geride motor bölmesi, karına asılı çalıntı bölme

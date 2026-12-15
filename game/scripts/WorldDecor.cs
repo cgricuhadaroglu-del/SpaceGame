@@ -689,6 +689,7 @@ public partial class WorldDecor : Node2D
             if (ShaderFx) { Glow.Disc(this, pos, r * 1.3f, new Color(pc.Lightened(0.3f), 0.1f)); Atmosphere(pos, r, toStar, p.Type, pc); }
             else Glow.Disc(this, pos, r * 1.45f, new Color(pc.Lightened(0.3f), 0.35f));
             float ringTilt = 0.32f + 0.1f * (pIndex % 3), ringRot = 0.4f + pIndex * 0.7f;
+            _ringToStar = toStar;
             if (look.Ring) DrawRing(pos, r, ringRot, ringTilt, pc, true);
             DrawMoons(pIndex, pos, r, toStar, ringRot, ringTilt, back: true);
             // 14.12 gerçekçi yüzey (PlanetArt): hazırsa eski çizimin yerine; gaz devinin bantları halka düzlemine paralel
@@ -856,6 +857,7 @@ public partial class WorldDecor : Node2D
     }
 
     /// <summary>Halka: eğik elips, iki bant; arka yarı gezegenden önce, ön yarı sonra çizilir.</summary>
+    private Vector2 _ringToStar;
     private void DrawRing(Vector2 pos, float r, float rot, float tilt, Color pc, bool back)
     {
         DrawSetTransform(pos, rot, new Vector2(1f, tilt));
@@ -872,6 +874,18 @@ public partial class WorldDecor : Node2D
             float dens = (0.35f + 0.65f * rnd) * gap * (u < 0.12f ? 0.35f + u * 5f : 1f) * (u > 0.9f ? 0.5f : 1f);
             var c = pc.Lightened(0.25f + 0.3f * rnd).Lerp(new Color(0.8f, 0.82f, 0.88f), u * 0.35f);
             DrawArc(Vector2.Zero, rr, a0, a1, 56, new Color(c, 0.7f * dens), r * 0.78f / N * 1.08f, true);
+            // v0.69: gezegenin gölgesi halkaya düşer (yıldızın tersi yönde, gezegen eninde şerit); halkacık başına tek koyu yay
+            if (_ringToStar == Vector2.Zero) continue;
+            var away = (-_ringToStar).Normalized().Rotated(-rot);
+            const int S = 40; int first = -1, last = -1;
+            for (int k = 0; k <= S; k++)
+            {
+                float a = a0 + (a1 - a0) * k / S;
+                var p = new Vector2(rr * Mathf.Cos(a), rr * tilt * Mathf.Sin(a));
+                if (p.Dot(away) > 0f && Mathf.Abs(p.Cross(away)) < r * 0.97f) { if (first < 0) first = k; last = k; }
+            }
+            if (first >= 0 && last > first)
+                DrawArc(Vector2.Zero, rr, a0 + (a1 - a0) * first / S, a0 + (a1 - a0) * last / S, 14, new Color(0f, 0f, 0.02f, 0.78f), r * 0.78f / N * 1.12f, true);
         }
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
