@@ -17,6 +17,8 @@ public sealed class CarryItem
     public BuildIssueCode? Issue;
     /// <summary>Konunca altına açılacak gövde kareleri (parça gövdenin dışına taşıyorsa).</summary>
     public List<(int X, int Y)>? Grow;
+    /// <summary>Açılacak karenin biçimi: sıradan parçada '#', biçimli zırhta zırhın biçimi.</summary>
+    public char GrowCh = '#';
 }
 
 /// <summary>
@@ -118,10 +120,14 @@ public partial class EditorScreen
     private void Validate(CarryItem it, List<PlacedPart> placed)
     {
         it.Grow = null;
+        it.GrowCh = it.Def.Shape is null ? '#' : CellShapes.Char(it.Def.Shape, it.Rot);
         it.Issue = ShipBuilder.CheckPlacement(_hull, placed, it.Def, it.Pos, it.Rot, _data.Build);
         var (w, h) = PlacedPart.Footprint(it.Def, it.Rot);
         var rect = RectF.FromCenter(it.Pos, w, h);
-        if (it.Issue == BuildIssueCode.OutsideHull && _grid && Mathf.Abs(rect.X - Mathf.Round(rect.X)) < 0.01f && Mathf.Abs(rect.Y - Mathf.Round(rect.Y)) < 0.01f)
+        // biçimli zırh iç kareyi oymaz: yalnız boşluğa, biçimli kareye ya da gövdenin dış kenarındaki tam kareye konur
+        bool inner = it.Def.Shape is not null && _hull.CellAt(Mathf.FloorToInt(it.Pos.X), Mathf.FloorToInt(it.Pos.Y)) == '#'
+            && CustomHull.OpenEdges(_hull.Layout, Mathf.FloorToInt(it.Pos.X), Mathf.FloorToInt(it.Pos.Y)) == 0;
+        if (!inner && it.Issue == BuildIssueCode.OutsideHull && _grid && Mathf.Abs(rect.X - Mathf.Round(rect.X)) < 0.01f && Mathf.Abs(rect.Y - Mathf.Round(rect.Y)) < 0.01f)
         {
             if (placed.Any(o => rect.OverlapArea(o.Rect) > _data.Build.OverlapTolerance)) it.Issue = BuildIssueCode.Overlap;
             else
@@ -132,7 +138,7 @@ public partial class EditorScreen
                     for (int x = 0; x < Mathf.RoundToInt(w); x++)
                     {
                         var c = (Mathf.RoundToInt(rect.X) + x, Mathf.RoundToInt(rect.Y) + y);
-                        if (!_hull.IsMountCell(c.Item1, c.Item2)) it.Grow.Add(c);
+                        if (_hull.CellAt(c.Item1, c.Item2) != it.GrowCh) it.Grow.Add(c);
                     }
             }
         }
@@ -188,7 +194,7 @@ public partial class EditorScreen
     {
         if (_drawHull && e is InputEventMouseButton { Pressed: false })
         {
-            if (_rectStart is { } rs) { PaintCells(BrushCells(rs.X, rs.Y), _rectOn); _rectStart = null; _overlay.QueueRedraw(); }
+            if (_rectStart is { } rs) { PaintBrush(_rectOn, rs.X, rs.Y); _rectStart = null; _overlay.QueueRedraw(); }
             _paint = -1;
         }
         if (_drawHull && _paint >= 0 && e is InputEventMouseMotion) PaintCell(_paint == 1);
@@ -242,6 +248,7 @@ public partial class EditorScreen
             {
                 case Key.Key0: SelectCategory(0); break;
                 case Key.H: _drawBtn.ButtonPressed = !_drawBtn.ButtonPressed; break;
+                case Key.T: { int f = _brushShape == '#' ? 0 : 1 + CellShapes.Family(_brushShape); f = (f + 1) % 5; SetBrushShape(f == 0 ? '#' : CellShapes.Char(f - 1, _brushShape == '#' ? 0 : CellShapes.Orient(_brushShape))); if (!_drawHull) _drawBtn.ButtonPressed = true; break; }
                 case Key.K: PickCorridor(); break;
                 case Key.M: SetMirror((_mirrorMode + 1) % 4); break;
                 case Key.G: _gridBtn.ButtonPressed = !_gridBtn.ButtonPressed; break;
@@ -280,7 +287,7 @@ public partial class EditorScreen
         _stroke = false;
         // boş gövde karesinde başlayan sağ sürükleme kare söker; parçada başlayan parça söker
         var c = MouseCell;
-        _rmbCells = PartAt(c) < 0 && _hull.IsMountCell(Mathf.FloorToInt(c.X), Mathf.FloorToInt(c.Y));
+        _rmbCells = PartAt(c) < 0 && _hull.IsCell(Mathf.FloorToInt(c.X), Mathf.FloorToInt(c.Y));
         if (_rmbCells) EraseCell(c); else EraseAt(c);
     }
 
@@ -288,7 +295,7 @@ public partial class EditorScreen
     private void EraseCell(NVec cell)
     {
         int x = Mathf.FloorToInt(cell.X), y = Mathf.FloorToInt(cell.Y);
-        if (!_hull.IsMountCell(x, y)) return;
+        if (!_hull.IsCell(x, y)) return;
         var one = new RectF(x, y, 1, 1);
         foreach (var p in _parts)
         {
@@ -353,11 +360,12 @@ public partial class EditorScreen
         if (!Holding) return false;
         bool move = _carryOrigin is not null;
         // gövdenin dışına taşan parçaların altına kare aç (ayna açıksa karşı tarafa da)
-        var need = _carry.Where(c => c.Issue is null && c.Grow is { Count: > 0 }).SelectMany(c => c.Grow!).Distinct().ToList();
+        var need = _carry.Where(c => c.Issue is null && c.Grow is { Count: > 0 }).SelectMany(c => c.Grow!.Select(g => (g.X, g.Y, C: c.GrowCh)))
+            .GroupBy(g => (g.X, g.Y)).Select(g => g.First()).ToList();
         if (need.Count > 0 && (!move || _carry.All(c => c.Issue is null)))
         {
-            if (!move) { need = MirrorCells(need); StrokeRemember(); }
-            if (!PaintCells(need, true, remember: false)) { if (!quiet) AudioDirector.Ui("ui_error"); return false; }
+            if (!move) { need = MirrorShaped(need); StrokeRemember(); }
+            if (!PaintShaped(need, remember: false)) { if (!quiet) AudioDirector.Ui("ui_error"); return false; }
             var placedNow = PlacedForSnap();
             foreach (var c in _carry) { c.Pos += _lastShift; Validate(c, placedNow); }
             if (_carry.Any(c => c.Grow is { Count: > 0 })) return false;
@@ -459,6 +467,7 @@ public partial class EditorScreen
     /// <summary>R/Q/E: eldeki grubu döndür; el boşsa seçili (ya da imlecin altındaki) parçaları yerinde döndür.</summary>
     private void Rotate(int steps)
     {
+        if (_drawHull) { SetBrushShape(CellShapes.Rotate(_brushShape, steps)); return; } // gövde fırçasının biçimini döndür
         if (Holding) { RotateCarry(steps); return; }
         TransformInPlace(g => DesignTools.RotateGroup(g, Pivot(g), steps));
     }
@@ -466,9 +475,10 @@ public partial class EditorScreen
     /// <summary>F: borda aynası (üst ↔ alt).</summary>
     private void Flip()
     {
+        if (_drawHull) { SetBrushShape(CellShapes.FlipY(_brushShape)); return; }
         if (Holding)
         {
-            foreach (var c in _carry) { c.Off = new NVec(c.Off.X, -c.Off.Y); c.Rot = c.Rot switch { 90 => 270, 270 => 90, _ => c.Rot }; }
+            foreach (var c in _carry) { c.Off = new NVec(c.Off.X, -c.Off.Y); c.Rot = DesignTools.FlipRot(c.Def.Id, c.Rot, vertical: true); }
             return;
         }
         TransformInPlace(g => DesignTools.FlipGroup(g, Pivot(g)));

@@ -15,6 +15,11 @@ public sealed class DesignCells
     public readonly int W, H, Count;
     /// <summary>Gövde karesi var mı (satır × W + sütun).</summary>
     public readonly bool[] Hull;
+    /// <summary>Kare alanı (tam kare 1, biçimli kare daha az): can payı bununla ölçeklenir.</summary>
+    public readonly float[] Area;
+    /// <summary>Komşuya bağlanan kenarlar (1 üst, 2 sağ, 4 alt, 8 sol); tam kare 15.</summary>
+    public readonly byte[] Edges;
+    public readonly float AreaSum;
     /// <summary>Parça başına: merkezi parçanın altında kalan gövde kareleri.</summary>
     public readonly int[][] PartCells;
     /// <summary>Kare başına: üstündeki parçalar (yoksa null).</summary>
@@ -31,10 +36,17 @@ public sealed class DesignCells
     {
         var hull = d.Hull;
         W = hull.Width; H = hull.Height;
-        Hull = new bool[W * H];
+        Hull = new bool[W * H]; Area = new float[W * H]; Edges = new byte[W * H];
         for (int y = 0; y < H; y++)
             for (int x = 0; x < hull.Layout[y].Length; x++)
-                if (hull.Layout[y][x] != '.') { Hull[y * W + x] = true; Count++; }
+            {
+                char ch = hull.Layout[y][x];
+                if (ch == '.') continue;
+                int i = y * W + x;
+                Hull[i] = true; Count++;
+                Area[i] = MathF.Max(0.05f, CellShapes.Area(ch)); Edges[i] = (byte)CellShapes.Edges(ch);
+                AreaSum += Area[i];
+            }
         Core = new bool[W * H];
         PartCells = new int[d.Parts.Count][];
         var per = new List<int>?[W * H];
@@ -57,7 +69,10 @@ public sealed class DesignCells
         }
         CellParts = per.Select(l => l?.ToArray()).ToArray();
         if (CoreCount > 0 && CoreCount < Count)
-            CoreArmor = MathF.Max(1f, HullDamage.CoreShare / (1f - HullDamage.CoreShare) * (Count - CoreCount) / CoreCount);
+            {
+            float coreArea = 0; for (int i = 0; i < Core.Length; i++) if (Core[i]) coreArea += Area[i];
+            CoreArmor = MathF.Max(1f, HullDamage.CoreShare / (1f - HullDamage.CoreShare) * (AreaSum - coreArea) / MathF.Max(0.05f, coreArea));
+        }
     }
 }
 
@@ -79,13 +94,15 @@ public sealed class HullCells
     internal HullCells(DesignCells d, float maxHp, float fraction)
     {
         D = d; MaxHp = maxHp;
-        TotalMax = maxHp * (d.Count + d.CoreCount * (d.CoreArmor - 1f));
         Hp = new float[d.W * d.H];
+        float total = 0;
+        for (int i = 0; i < Hp.Length; i++) if (d.Hull[i]) total += MaxOf(i);
+        TotalMax = total;
         for (int i = 0; i < Hp.Length; i++) if (d.Hull[i]) Hp[i] = fraction * MaxOf(i);
         Recount();
     }
 
-    public float MaxOf(int i) => D.Core[i] ? MaxHp * D.CoreArmor : MaxHp;
+    public float MaxOf(int i) => (D.Core[i] ? MaxHp * D.CoreArmor : MaxHp) * D.Area[i];
     public bool IsAlive(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && Hp[y * D.W + x] > 0;
     /// <summary>Gövde karesi var ama kopmuş.</summary>
     public bool IsLost(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && D.Hull[y * D.W + x] && Hp[y * D.W + x] <= 0;
@@ -166,7 +183,7 @@ public static class HullDamage
     {
         if (ship.Cells is { } c) return c;
         var d = DesignCells.For(ship.Design);
-        float max = ship.HullMax / Math.Max(1, d.Count);
+        float max = ship.HullMax / MathF.Max(0.5f, d.AreaSum);
         float frac = Math.Clamp(ship.HullHp / Math.Max(1f, ship.HullMax), 0f, 1f);
         return ship.Cells = new HullCells(d, max, frac);
     }
@@ -176,7 +193,7 @@ public static class HullDamage
     {
         if (ship.Cells is not { } hc) return true;
         var c = ship.Design.LocalToCell(local);
-        if (hc.IsAlive((int)MathF.Floor(c.X), (int)MathF.Floor(c.Y))) return true;
+        if (hc.IsAlive((int)MathF.Floor(c.X), (int)MathF.Floor(c.Y)) && (part >= 0 || ship.Design.Hull.Solid(c))) return true;
         return part >= 0 && ship.IsPartAlive(part);
     }
 
@@ -375,10 +392,12 @@ public static class HullDamage
             {
                 int i = queue[head++]; size++;
                 int x = i % d.W, y = i / d.W;
-                if (x > 0 && hc.Hp[i - 1] > 0 && label[i - 1] == 0) { label[i - 1] = comps; queue[tail++] = i - 1; }
-                if (x < d.W - 1 && hc.Hp[i + 1] > 0 && label[i + 1] == 0) { label[i + 1] = comps; queue[tail++] = i + 1; }
-                if (y > 0 && hc.Hp[i - d.W] > 0 && label[i - d.W] == 0) { label[i - d.W] = comps; queue[tail++] = i - d.W; }
-                if (y < d.H - 1 && hc.Hp[i + d.W] > 0 && label[i + d.W] == 0) { label[i + d.W] = comps; queue[tail++] = i + d.W; }
+                // biçimli kare yalnız dolu kenarından bağlanır (tam karede bütün kenarlar dolu)
+                int e = d.Edges[i];
+                if (x > 0 && (e & 8) != 0 && (d.Edges[i - 1] & 2) != 0 && hc.Hp[i - 1] > 0 && label[i - 1] == 0) { label[i - 1] = comps; queue[tail++] = i - 1; }
+                if (x < d.W - 1 && (e & 2) != 0 && (d.Edges[i + 1] & 8) != 0 && hc.Hp[i + 1] > 0 && label[i + 1] == 0) { label[i + 1] = comps; queue[tail++] = i + 1; }
+                if (y > 0 && (e & 1) != 0 && (d.Edges[i - d.W] & 4) != 0 && hc.Hp[i - d.W] > 0 && label[i - d.W] == 0) { label[i - d.W] = comps; queue[tail++] = i - d.W; }
+                if (y < d.H - 1 && (e & 4) != 0 && (d.Edges[i + d.W] & 1) != 0 && hc.Hp[i + d.W] > 0 && label[i + d.W] == 0) { label[i + d.W] = comps; queue[tail++] = i + d.W; }
             }
             if (anchor < 0 && size > keepSize) { keep = comps; keepSize = size; }
         }

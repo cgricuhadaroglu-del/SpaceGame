@@ -56,6 +56,8 @@ public partial class HullPieceLayer : Node2D
                 {
                     int x = i % w, y = i / w;
                     var r = new Rect2(off + new Vector2(x, y) * U, new Vector2(U, U));
+                    char sc = d.Hull.CellAt(x, y);
+                    if (Uzay.Sim.Ships.CellShapes.IsShaped(sc)) { DrawColoredPolygon(ShipView.ShapePoly(sc, r), new Color((((x + y) & 1) == 0 ? pal.Fill : pal.Plate).Darkened(0.45f), fade)); continue; }
                     DrawRect(r, new Color((((x + y) & 1) == 0 ? pal.Fill : pal.Plate).Darkened(0.45f), fade));
                     DrawRect(r.Grow(-0.5f), new Color(0f, 0f, 0f, 0.3f * fade), false, 1f);
                 }
@@ -64,6 +66,11 @@ public partial class HullPieceLayer : Node2D
             foreach (int pi in c.Parts)
             {
                 var p = d.Parts[pi];
+                if (p.Def.Shape is not null)
+                {
+                    ShipView.DrawShapedArmor(this, new Rect2(off + new Vector2(p.CX - 0.5f, p.CY - 0.5f) * U, new Vector2(U, U)), p.ShapeChar, d.Blueprint.Look ?? c.Style, p.Def.Tier, new Color(0.4f, 0.36f, 0.36f, fade));
+                    continue;
+                }
                 var pa = ShipArt.Part(p.Def.Art, c.Style);
                 var center = off + new Vector2(p.CX, p.CY) * U;
                 var size = new Vector2(p.Def.Width * U, p.Def.Height * U);

@@ -21,6 +21,7 @@ public partial class EditorScreen
     private readonly List<(PartDef Def, Button Btn)> _tiles = new();
     private Button? _clipBtn;
     private Button _hullTile = null!;
+    private readonly List<Button> _shapeBtns = new();
 
     private void BuildUi()
     {
@@ -275,6 +276,29 @@ public partial class EditorScreen
         _hullTile.Pressed += () => _drawBtn.ButtonPressed = _hullTile.ButtonPressed;
         EditorSkin.StyleChip(_hullTile, UiTheme.Accent);
         lbox.AddChild(_hullTile);
+        // kare içi geometriler: tam kare, dik üçgen, üçgen, pah, yuvarlak köşe (T sıradaki, R döndür, F çevir)
+        var shapes = new HBoxContainer();
+        shapes.AddThemeConstantOverride("separation", 4);
+        _shapeBtns.Clear();
+        for (int f = 0; f < 5; f++)
+        {
+            char ch = f == 0 ? '#' : CellShapes.Char(f - 1, 0);
+            int fam = f;
+            var sb = new Button
+            {
+                ToggleMode = true, ButtonPressed = f == 0, FocusMode = Control.FocusModeEnum.None, Icon = ShipView.ShapeIcon(ch, UiTheme.Accent.Lerp(Colors.White, 0.35f)),
+                ExpandIcon = true, CustomMinimumSize = new Vector2(0, 42), SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = Tr("EDITOR_SHAPE_" + f),
+            };
+            EditorSkin.StyleChip(sb, UiTheme.Accent);
+            sb.Pressed += () =>
+            {
+                SetBrushShape(fam == 0 ? '#' : CellShapes.Char(fam - 1, _brushShape == '#' ? 0 : CellShapes.Orient(_brushShape)));
+                if (!_drawHull) _drawBtn.ButtonPressed = true;
+            };
+            shapes.AddChild(sb);
+            _shapeBtns.Add(sb);
+        }
+        lbox.AddChild(shapes);
         // gerçek koridor: gövde karesi gibi boyanan zemin karesi (K)
         _corrTile = new Button { FocusMode = Control.FocusModeEnum.None, TooltipText = Tr("EDITOR_CORRIDOR_TIP"), CustomMinimumSize = new Vector2(0, 40), ClipText = true, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis };
         EditorSkin.StyleChip(_corrTile, UiTheme.Info);
@@ -403,7 +427,8 @@ public partial class EditorScreen
                 && !p.Id.Contains(q, System.StringComparison.OrdinalIgnoreCase)) continue;
 
             var def = p;
-            var icon = Logistics.IsCorridor(p) || Logistics.IsQuarters(p) ? null : ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
+            var icon = p.Shape is not null ? ShipView.ShapeIcon(CellShapes.Char(p.Shape, 0), p.Tier >= 4 ? new Color(0.42f, 0.44f, 0.5f) : new Color(0.6f, 0.58f, 0.55f))
+                : Logistics.IsCorridor(p) || Logistics.IsQuarters(p) ? null : ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
             var b = new Button
             {
                 Icon = icon, ExpandIcon = true, IconAlignment = HorizontalAlignment.Center, VerticalIconAlignment = VerticalAlignment.Top,

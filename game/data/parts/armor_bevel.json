@@ -1,0 +1,11 @@
+{
+  "id": "armor_bevel",
+  "category": "armor",
+  "tier": 1,
+  "shape": "bevel",
+  "mass": 0.95,
+  "hp": 36,
+  "price": 75,
+  "width": 1,
+  "height": 1
+}

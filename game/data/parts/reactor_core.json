@@ -1,0 +1,13 @@
+{
+  "id": "reactor_core",
+  "category": "reactor",
+  "tier": 5,
+  "sprite": "reactor_fusion",
+  "width": 5,
+  "height": 5,
+  "minClass": 4,
+  "mass": 18,
+  "hp": 340,
+  "powerOutput": 230,
+  "price": 17000
+}

@@ -1,0 +1,16 @@
+{
+  "id": "capacitor_bank",
+  "category": "utility",
+  "tier": 4,
+  "sprite": "capacitor_large",
+  "width": 3,
+  "height": 3,
+  "minClass": 2,
+  "mass": 6,
+  "hp": 70,
+  "tags": [
+    "capacitor"
+  ],
+  "capacity": 480,
+  "price": 5600
+}

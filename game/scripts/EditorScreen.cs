@@ -771,6 +771,7 @@ public partial class EditorScreen : Node2D
         if (Session.Sim is { } rs && Research.PartLocked(rs, p.Id) && Research.UnlockerOf(p.Id) is { } ut)
             lines.Add(string.Format(Tr("TIER_NEEDS_TECH"), Tr("TECH_" + ut.Id.ToUpperInvariant()), ut.Era));
         if (p.Unique) lines.Add(Tr("PART_UNIQUE"));
+        if (p.MinClass > 0) lines.Add(string.Format(Tr("PART_NEEDS_CLASS"), new[] { "S", "M", "L", "XL", "XXL" }[Mathf.Clamp(p.MinClass, 0, 4)]));
         if (Variants.VariantOf(p.Id) is { } vr)
         {
             lines.Add(Tr("VARIANT_DESC_" + vr.ToUpperInvariant()));
@@ -829,7 +830,48 @@ public partial class EditorScreen : Node2D
     internal (int X, int Y)? RectStart => _rectStart;
 
     /// <summary>Fırça altındaki hücreler (fırça boyu N×N; ayna açıksa karşı yarıda da).</summary>
-    internal List<(int X, int Y)> BrushCells(int? fromX = null, int? fromY = null)
+    internal List<(int X, int Y)> BrushCells(int? fromX = null, int? fromY = null) => MirrorCells(BrushBase(fromX, fromY));
+
+    /// <summary>Gövde fırçasının biçimi: '#' tam kare ya da 'a'..'p' (üçgen, pah, yuvarlak köşe; R döndürür, F çevirir).</summary>
+    private char _brushShape = '#';
+    internal char BrushShape => _brushShape;
+
+    /// <summary>Fırça altındaki hücreler biçim harfiyle (ayna karşı tarafa biçimin aynasını koyar).</summary>
+    internal List<(int X, int Y, char C)> BrushShaped(int? fromX = null, int? fromY = null) =>
+        MirrorShaped(BrushBase(fromX, fromY).Select(c => (c.X, c.Y, _brushShape)).ToList());
+
+    private void SetBrushShape(char ch)
+    {
+        _brushShape = ch;
+        for (int i = 0; i < _shapeBtns.Count; i++) _shapeBtns[i].SetPressedNoSignal(i == (ch == '#' ? 0 : 1 + CellShapes.Family(ch)));
+        _overlay?.QueueRedraw();
+    }
+
+    /// <summary>Ayna kipine göre biçimli hücrelerin karşı taraftaki eşleri (biçim de aynalanır).</summary>
+    private List<(int X, int Y, char C)> MirrorShaped(List<(int X, int Y, char C)> list)
+    {
+        list = list.ToList();
+        if (_mirrorMode is 1 or 3)
+            foreach (var (x, y, c) in list.ToList()) { int my = _hull.Height - 1 - y; if (!list.Any(o => o.X == x && o.Y == my)) list.Add((x, my, CellShapes.FlipY(c))); }
+        if (_mirrorMode is 2 or 3)
+            foreach (var (x, y, c) in list.ToList()) { int mx = _hull.Width - 1 - x; if (!list.Any(o => o.X == mx && o.Y == y)) list.Add((mx, y, CellShapes.FlipX(c))); }
+        return list;
+    }
+
+    /// <summary>Karenin üstünde parça var mı (biçim değiştirirken parçalı kareye dokunulmaz).</summary>
+    private bool PartOver(int x, int y)
+    {
+        var one = new RectF(x, y, 1, 1);
+        foreach (var p in _parts)
+        {
+            if (Def(p.Part) is not { } d) continue;
+            var (w, h) = PlacedPart.Footprint(d, p.Rot);
+            if (RectF.FromCenter(new NVec(p.X, p.Y), w, h).OverlapArea(one) > 0.02f) return true;
+        }
+        return false;
+    }
+
+    private List<(int X, int Y)> BrushBase(int? fromX = null, int? fromY = null)
     {
         var c = MouseCell;
         int mx = Mathf.FloorToInt(c.X), my = Mathf.FloorToInt(c.Y);
@@ -844,12 +886,19 @@ public partial class EditorScreen : Node2D
             int o = (_brush - 1) / 2;
             for (int y = 0; y < _brush; y++) for (int x = 0; x < _brush; x++) list.Add((mx - o + x, my - o + y));
         }
-        list = MirrorCells(list);
         return list;
     }
 
     /// <summary>Kare kare gövde: fırça altındaki hücreleri ekler/siler; sınır dışına eklemek tuvali büyütür, parçalar kaymaz.</summary>
-    private void PaintCell(bool on) => PaintCells(BrushCells(), on);
+    private void PaintCell(bool on) => PaintBrush(on, null, null);
+
+    /// <summary>Fırçayı (ya da Shift dikdörtgenini) uygular. Biçimli fırça var olan kareyi de o biçime çevirir; üstünde parça olan kare değişmez.</summary>
+    private void PaintBrush(bool on, int? fromX, int? fromY)
+    {
+        if (!on) { PaintCells(BrushCells(fromX, fromY), false); return; }
+        var cur = _hull.Custom ? _hull.Layout : CustomHull.FromTemplate(Template);
+        PaintShaped(BrushShaped(fromX, fromY).Where(c => !(CustomHull.Filled(cur, c.X, c.Y) && PartOver(c.X, c.Y))).ToList());
+    }
 
     /// <summary>Son gövde değişiminde ızgaranın kaydığı hücre sayısı (sola/üste kare eklenince parçalar ve elde taşınanlar kayar).</summary>
     private NVec _lastShift;
@@ -866,12 +915,17 @@ public partial class EditorScreen : Node2D
     }
 
     /// <returns>Gövde değişti mi (sınıra takılırsa ya da gövdeyi bölerse false ve nedeni durum satırında).</returns>
-    private bool PaintCells(List<(int X, int Y)> cells, bool on, bool remember = true)
+    private bool PaintCells(List<(int X, int Y)> cells, bool on, bool remember = true) =>
+        PaintShaped(cells.Select(c => (c.X, c.Y, on ? '#' : '.')).ToList(), remember);
+
+    /// <summary>Kareleri verilen harfe çevirir ('#' tam, '.' sök, 'a'..'p' biçimli).</summary>
+    private bool PaintShaped(List<(int X, int Y, char C)> cells, bool remember = true)
     {
         _lastShift = NVec.Zero;
         var shape = _hull.Custom ? _hull.Layout : CustomHull.FromTemplate(Template);
-        cells = cells.Where(c => CustomHull.Filled(shape, c.X, c.Y) != on).ToList();
+        cells = cells.Where(c => CustomHull.At(shape, c.X, c.Y) != c.C).ToList();
         if (cells.Count == 0) return false;
+        bool on = cells.Any(c => c.C != '.');
         if (!on && CustomHull.Cells(shape) - cells.Count < CustomHull.MinCells(Template)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_SMALL"), CustomHull.MinCells(Template))); return false; }
         var t = Template;
         int dx = Mathf.Max(0, -cells.Min(c => c.X)), dy = Mathf.Max(0, -cells.Min(c => c.Y));
@@ -879,7 +933,7 @@ public partial class EditorScreen : Node2D
         for (int k = 0; k < dy; k++) rows.Insert(0, "");
         while (cells.Max(c => c.Y) + dy >= rows.Count) rows.Add("");
         var canvas = rows.ToArray();
-        foreach (var (x, y) in cells) canvas = CustomHull.Set(canvas, x + dx, y + dy, on);
+        foreach (var (x, y, ch) in cells) canvas = CustomHull.Set(canvas, x + dx, y + dy, ch);
         var (trimmed, tx, ty) = CustomHull.Trim(canvas);
         // sert sınırlar: tıklama reddedilir ve nedeni gösterilir
         if (on && CustomHull.Cells(trimmed) > CustomHull.MaxCells(t)) { ShapeRefused(string.Format(Tr("SHAPE_ERR_BIG"), CustomHull.MaxCells(t))); return false; }
@@ -1011,6 +1065,38 @@ public partial class EditorScreen : Node2D
             if (args.Contains("--editor-guide")) ShowGuide(true);
             if (args.Contains("--editor-arena")) { FillArenaMenu(); RunArena(0); }
             if (args.Contains("--editor-budget")) { FillArenaMenu(); RunBudgetArena(1); }
+            if (args.Contains("--editor-shapes"))
+            {
+                // bulutta kontrol (v0.55): kare içi geometriler. Boş gövdeye fırçayla dik üçgen, pah, yuvarlak köşe, üçgen; sonra biçimli zırh.
+                _demoStill = true;
+                BlankHull(); SetMirror(0);
+                void Dab(char ch, int x, int y) { SetBrushShape(ch); _demoMouse = new NVec(x + 0.5f, y + 0.5f); PaintCell(true); }
+                for (int yy = 0; yy < 4; yy++) for (int xx = 0; xx < 6; xx++) Dab('#', xx, yy);
+                Dab('a', 6, 1); Dab('b', 6, 2);           // burun: iki dik üçgen
+                Dab('l', 0, 0); Dab('k', 0, 3);           // kıç köşeleri pahlı
+                Dab('m', 5, 0); Dab('n', 5, 3);           // ön köşeler yuvarlak
+                Dab('g', 2, 4); Dab('g', 3, 4);           // altta iki üçgen diş
+                GD.Print($"SELFTEST shapes painted: cells={_hull.Cells} area={_hull.Area:0.00} rows={string.Join("/", _hull.Layout)} status='{_status.Text}'");
+                Dab('e', 8, 1);                           // kopuk kare: reddedilmeli
+                GD.Print($"SELFTEST detached refused: cells={_hull.Cells} status='{_status.Text}'");
+                _drawBtn.ButtonPressed = false; SetBrushShape('#');
+                void Arm(string id, int rot, float x, float y)
+                {
+                    PickPart(Def(id)!); while (_carry.Count > 0 && _carry[0].Rot != rot) RotateCarry(1);
+                    _demoMouse = new NVec(x, y); UpdateCarry(); _stroke = false; bool ok = TryPlace(false);
+                    GD.Print($"SELFTEST {id} rot={rot} at {x},{y}: placed={ok} cells={_hull.Cells} parts={_parts.Count} status='{_status.Text}'");
+                    CancelGhost();
+                }
+                Arm("armor_wedge", 0, 6.5f, 1.5f); Arm("armor_wedge", 90, 6.5f, 2.5f);   // var olan biçimli kareye
+                Arm("armor_bevel", 270, 0.5f, 0.5f); Arm("armor_round", 0, 5.5f, 0.5f);
+                Arm("armor_wedge", 90, 4.5f, 4.5f);                                         // boşluğa: altına dik üçgen kare açar
+                Arm("armor_wedge", 0, 2.5f, 1.5f);                                          // tam kareye: kareyi dik üçgene çevirmeye çalışır (gövdeyi bölmezse olur)
+                Arm("armor_plate", 0, 6.5f, 1.5f);                                          // dolu biçimli kareye sıradan zırh: çakışma
+                Arm("bridge", 0, 4f, 1.5f); Arm("engine_small", 0, 0.5f, 1.5f); Arm("engine_small", 0, 0.5f, 2.5f); Arm("reactor_small", 0, 2f, 2f); Arm("cannon", 0, 5f, 2.5f); Arm("armor_tri", 180, 2.5f, 4.5f); Arm("engine_colossus", 0, 3.5f, 2.5f);
+                GD.Print($"SELFTEST final: rows={string.Join("/", _hull.Layout)} parts={string.Join(",", _parts.Select(q => q.Part + "@" + q.Rot))} valid={_build.IsValid} issues={string.Join(",", _build.Issues.Select(i => i.Code))}");
+                FitZoom();
+                return;
+            }
             if (args.Contains("--editor-shape"))
             {
                 _drawBtn.ButtonPressed = true;

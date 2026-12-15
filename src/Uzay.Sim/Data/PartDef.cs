@@ -103,5 +103,10 @@ public sealed record PartDef
     /// <summary>Silah boyutu 0 küçük, 1 orta, 2 büyük (görev 137): hücre alanından; "heavy" etiketi büyük yapar.</summary>
     public int WeaponSize => HasTag("heavy") ? 2 : Width * Height <= 2 ? 0 : Width * Height <= 4 ? 1 : 2;
 
+    /// <summary>Biçimli zırh (1×1): "wedge", "tri", "bevel", "round" (<see cref="Ships.CellShapes"/>). Yalnız aynı biçimli gövde karesine konur.</summary>
+    public string? Shape { get; init; }
+    /// <summary>En küçük gövde boyut sınıfı (0 S .. 4 XXL): büyük gemi parçaları küçük gövdeye takılmaz.</summary>
+    public int MinClass { get; init; }
+
     public string[] Tags { get; init; } = Array.Empty<string>();
 }

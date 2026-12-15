@@ -230,6 +230,13 @@ public partial class ShipView : Node2D
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
             if (cells is not null && Gone(design, i)) continue; // kopan karelerle birlikte gitti
             if (DrawCrewPart(design, p, hpRatio)) continue;
+            if (p.Def.Shape is not null)
+            {
+                // biçimli zırh kodla çizilir (dosyasız): yarı canın altında koyulaşır, yok olunca kararır
+                DrawShapedArmor(this, PartRect(design, p), p.ShapeChar, design.Blueprint.Look ?? Ship?.Style ?? "", p.Def.Tier,
+                    hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : hpRatio < 0.5f ? new Color(0.72f, 0.66f, 0.62f) : null);
+                continue;
+            }
             var art = ShipArt.Part(p.Def.Art, Ship?.Style ?? "");
             if (art is not null)
             {
@@ -535,7 +542,7 @@ public partial class ShipView : Node2D
             for (int yy = 0; yy < shape.Length; yy++)
             {
                 var row = shape[yy].ToCharArray();
-                for (int xx = 0; xx < row.Length; xx++) if (row[xx] == '#' && !cells.IsAlive(xx, yy)) row[xx] = '.';
+                for (int xx = 0; xx < row.Length; xx++) if (row[xx] != '.' && !cells.IsAlive(xx, yy)) row[xx] = '.';
                 shape[yy] = new string(row);
             }
         }
@@ -559,12 +566,18 @@ public partial class ShipView : Node2D
                 var pts = new System.Collections.Generic.List<Vector2>();
                 // köşe sırası: sol üst (üst+sol açık), sağ üst (üst+sağ), sağ alt (alt+sağ), sol alt (alt+sol)
                 void Corner(Vector2 c, Vector2 a, Vector2 b, bool cut) { if (cut) { pts.Add(c + (a - c).Normalized() * ch); pts.Add(c + (b - c).Normalized() * ch); } else pts.Add(c); }
+                char cellCh = Uzay.Sim.Ships.CustomHull.At(shape, x, y);
+                bool shaped = Uzay.Sim.Ships.CellShapes.IsShaped(cellCh);
+                if (shaped) pts.AddRange(ShapePoly(cellCh, r)); // üçgen, pah, yuvarlak köşe: biçimin kendi çokgeni
+                else
+                {
                 Corner(p0, p3, p1, (open & 9) == 9);
                 Corner(p1, p0, p2, (open & 3) == 3);
                 Corner(p2, p1, p3, (open & 6) == 6);
                 Corner(p3, p2, p0, (open & 12) == 12);
+                }
                 var poly = pts.ToArray();
-                bool inner = open == 0;
+                bool inner = open == 0 && !shaped;
                 // v0.53: dokulu kaplama (derz, perçin, kapak; normal haritalı). Doku gövde ızgarasına oturur, kareler arası süreklidir.
                 var sheet = inner ? deckTex : plateTex;
                 if (sheet is not null)
@@ -575,7 +588,7 @@ public partial class ShipView : Node2D
                     target.DrawPolygon(poly, new[] { ShipArt.TileTint(tint) }, uvs, sheet);
                 }
                 else target.DrawColoredPolygon(poly, inner ? pal.Deck.Darkened(((x + y) & 1) * 0.06f) : ((x + y) & 1) == 0 ? fill : plate);
-                if (sheet is not null) { }
+                if (sheet is not null || shaped) { }
                 else if (inner)
                 {
                     // iç güverte: ızgara zemin (tayfanın yürüdüğü yer), ince derz ve köşe cıvataları

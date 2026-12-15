@@ -1,0 +1,20 @@
+{
+  "id": "engine_colossus",
+  "category": "engine",
+  "tier": 5,
+  "sprite": "engine_titan",
+  "width": 5,
+  "height": 5,
+  "minClass": 4,
+  "mass": 28,
+  "hp": 420,
+  "powerDraw": 38,
+  "thrust": 4000,
+  "maneuverThrust": 100,
+  "price": 21000,
+  "tags": [
+    "fusion",
+    "heavy",
+    "hot"
+  ]
+}

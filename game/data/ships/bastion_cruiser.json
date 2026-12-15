@@ -1,0 +1,347 @@
+{
+ "id": "bastion_cruiser",
+ "nameKey": "SHIP_BASTION_CRUISER",
+ "hull": "hull_cruiser",
+ "shape": [
+  "....p############m.....",
+  "..p################m...",
+  "p####################m.",
+  "######################m",
+  "######################n",
+  "o####################n.",
+  "..o################n...",
+  "....o############n....."
+ ],
+ "parts": [
+  {
+   "part": "engine_medium_t3",
+   "x": 1.0,
+   "y": 4.0,
+   "rot": 0
+  },
+  {
+   "part": "engine_medium_t3",
+   "x": 4.0,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "part": "engine_medium_t3",
+   "x": 4.0,
+   "y": 6.0,
+   "rot": 0
+  },
+  {
+   "part": "thruster_large",
+   "x": 3.0,
+   "y": 4.0,
+   "rot": 0
+  },
+  {
+   "part": "reactor_large",
+   "x": 6.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "reactor_large",
+   "x": 6.5,
+   "y": 5.5,
+   "rot": 0
+  },
+  {
+   "part": "shield_t3",
+   "x": 9.0,
+   "y": 3.0,
+   "rot": 0
+  },
+  {
+   "part": "shield_t3",
+   "x": 9.0,
+   "y": 5.0,
+   "rot": 0
+  },
+  {
+   "part": "turret_heavy",
+   "x": 11.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "turret_heavy",
+   "x": 11.5,
+   "y": 5.5,
+   "rot": 0
+  },
+  {
+   "part": "turret",
+   "x": 14.0,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "part": "turret",
+   "x": 14.0,
+   "y": 6.0,
+   "rot": 0
+  },
+  {
+   "part": "bridge",
+   "x": 15.0,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "bridge",
+   "x": 15.0,
+   "y": 4.5,
+   "rot": 0
+  },
+  {
+   "part": "quarters",
+   "x": 17.0,
+   "y": 4.0,
+   "rot": 0
+  },
+  {
+   "part": "cannon_t3",
+   "x": 20.0,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "cannon_t3",
+   "x": 20.0,
+   "y": 4.5,
+   "rot": 0
+  },
+  {
+   "part": "quarters",
+   "x": 18.0,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "part": "quarters",
+   "x": 18.0,
+   "y": 6.0,
+   "rot": 0
+  },
+  {
+   "part": "pd_heavy",
+   "x": 15.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "pd_heavy",
+   "x": 15.5,
+   "y": 6.5,
+   "rot": 0
+  },
+  {
+   "part": "radiator",
+   "x": 16.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "radiator",
+   "x": 16.5,
+   "y": 6.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 6.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 6.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 8.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 8.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 10.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 10.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 12.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 12.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 14.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 14.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 16.0,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_plate_wide",
+   "x": 16.0,
+   "y": 7.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 4.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 13.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 4.5,
+   "y": 4.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 13.5,
+   "y": 4.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 18.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 18.5,
+   "y": 4.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_round",
+   "x": 4.5,
+   "y": 0.5,
+   "rot": 270
+  },
+  {
+   "part": "armor_round",
+   "x": 17.5,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_round",
+   "x": 2.5,
+   "y": 1.5,
+   "rot": 270
+  },
+  {
+   "part": "armor_round",
+   "x": 19.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_round",
+   "x": 0.5,
+   "y": 2.5,
+   "rot": 270
+  },
+  {
+   "part": "armor_round",
+   "x": 21.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_round",
+   "x": 22.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_round",
+   "x": 22.5,
+   "y": 4.5,
+   "rot": 90
+  },
+  {
+   "part": "armor_round",
+   "x": 0.5,
+   "y": 5.5,
+   "rot": 180
+  },
+  {
+   "part": "armor_round",
+   "x": 21.5,
+   "y": 5.5,
+   "rot": 90
+  },
+  {
+   "part": "armor_round",
+   "x": 2.5,
+   "y": 6.5,
+   "rot": 180
+  },
+  {
+   "part": "armor_round",
+   "x": 19.5,
+   "y": 6.5,
+   "rot": 90
+  },
+  {
+   "part": "armor_round",
+   "x": 4.5,
+   "y": 7.5,
+   "rot": 180
+  },
+  {
+   "part": "armor_round",
+   "x": 17.5,
+   "y": 7.5,
+   "rot": 90
+  }
+ ]
+}

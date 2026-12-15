@@ -16,6 +16,8 @@ public enum BuildIssueCode
     NoEngine,
     NoBridge,
     BadShape,
+    /// <summary>Büyük gemi parçası: gövde boyut sınıfı yetmiyor (PartDef.MinClass).</summary>
+    HullTooSmall,
 }
 
 /// <param name="PartIndex">Şablondaki parça sırası; gemi geneli sorunlarda -1.</param>
@@ -35,6 +37,7 @@ public sealed record BuildIssue(BuildIssueCode Code, int PartIndex = -1)
         BuildIssueCode.NoEngine => "NO_ENGINE",
         BuildIssueCode.NoBridge => "NO_BRIDGE",
         BuildIssueCode.BadShape => "BAD_SHAPE",
+        BuildIssueCode.HullTooSmall => "HULL_TOO_SMALL",
         _ => "UNKNOWN",
     };
 }
@@ -113,7 +116,15 @@ public static class ShipBuilder
 
         var (w, h) = PlacedPart.Footprint(def, rot);
         var rect = RectF.FromCenter(center, w, h);
-        if (SupportFraction(hull, rect) < settings.MinSupport) return BuildIssueCode.OutsideHull;
+        if (def.MinClass > hull.SizeClass) return BuildIssueCode.HullTooSmall;
+        if (def.Shape is not null)
+        {
+            // biçimli zırh: tam kare hizasında, altındaki gövde karesi aynı biçim ve yönde olmalı
+            int cx = (int)MathF.Floor(center.X), cy = (int)MathF.Floor(center.Y);
+            if (MathF.Abs(center.X - cx - 0.5f) > 0.01f || MathF.Abs(center.Y - cy - 0.5f) > 0.01f || hull.CellAt(cx, cy) != CellShapes.Char(def.Shape, rot))
+                return BuildIssueCode.OutsideHull;
+        }
+        else if (SupportFraction(hull, rect) < settings.MinSupport) return BuildIssueCode.OutsideHull;
         foreach (var o in existing)
             if (rect.OverlapArea(o.Rect) > settings.OverlapTolerance) return BuildIssueCode.Overlap;
         return null;
@@ -142,12 +153,14 @@ public static class ShipBuilder
 
         // Kütle noktaları: gövde kütlesi takılabilir hücrelere eşit dağılır.
         var masses = new List<(Vector2 pos, float mass, float selfInertia)>();
-        int cells = hull.MountCellCount;
-        float cellMass = hull.Mass / cells;
+        float cellMass = hull.Mass / MathF.Max(0.5f, hull.Area);
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
-                if (hull.IsMountCell(x, y))
-                    masses.Add((new Vector2(x + 0.5f, y + 0.5f) - half, cellMass, cellMass * 2f / 12f));
+                if (hull.IsCell(x, y))
+                {
+                    float m = cellMass * CellShapes.Area(hull.CellAt(x, y)); // biçimli kare alanı kadar ağır
+                    masses.Add((new Vector2(x + 0.5f, y + 0.5f) - half, m, m * 2f / 12f));
+                }
 
         foreach (var p in parts)
             masses.Add((p.CellCenter - half, p.Def.Mass, p.Def.Mass * (p.W * p.W + p.H * p.H) / 12f));

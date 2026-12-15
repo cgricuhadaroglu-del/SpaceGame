@@ -1,0 +1,17 @@
+{
+  "id": "hangar_capital",
+  "category": "hangar",
+  "tier": 5,
+  "sprite": "hangar",
+  "width": 4,
+  "height": 4,
+  "minClass": 3,
+  "mass": 12,
+  "hp": 180,
+  "powerDraw": 8,
+  "tags": [
+    "hangar"
+  ],
+  "drones": 9,
+  "price": 9000
+}

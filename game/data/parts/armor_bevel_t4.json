@@ -1,0 +1,14 @@
+{
+  "id": "armor_bevel_t4",
+  "category": "armor",
+  "tier": 4,
+  "shape": "bevel",
+  "mass": 0.85,
+  "hp": 84,
+  "price": 540,
+  "tags": [
+    "nanite"
+  ],
+  "width": 1,
+  "height": 1
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reactor_capital",
+  "category": "reactor",
+  "tier": 4,
+  "sprite": "reactor_large",
+  "width": 4,
+  "height": 4,
+  "minClass": 3,
+  "mass": 11,
+  "hp": 170,
+  "powerOutput": 85,
+  "price": 5200
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cargo_hold_capital",
+  "category": "cargo",
+  "tier": 4,
+  "sprite": "cargo_bay_t3",
+  "width": 4,
+  "height": 4,
+  "minClass": 3,
+  "mass": 6,
+  "hp": 150,
+  "cargo": 160,
+  "price": 3800
+}

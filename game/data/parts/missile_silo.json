@@ -1,0 +1,25 @@
+{
+  "id": "missile_silo",
+  "category": "weapon",
+  "tier": 4,
+  "sprite": "missile_t4",
+  "width": 3,
+  "height": 3,
+  "minClass": 3,
+  "mass": 7.2,
+  "hp": 90,
+  "powerDraw": 6,
+  "tags": [
+    "explosive",
+    "missile",
+    "heavy"
+  ],
+  "damage": 90,
+  "fireRate": 1.5,
+  "projectileSpeed": 28,
+  "range": 100,
+  "damageType": "explosive",
+  "homing": 2.6,
+  "magazine": 60,
+  "price": 9000
+}

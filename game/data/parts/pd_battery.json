@@ -1,0 +1,23 @@
+{
+  "id": "pd_battery",
+  "category": "turret",
+  "tier": 4,
+  "sprite": "pd_heavy",
+  "width": 2,
+  "height": 2,
+  "minClass": 2,
+  "mass": 3.2,
+  "hp": 60,
+  "powerDraw": 8,
+  "tags": [
+    "pd",
+    "energy"
+  ],
+  "damage": 0,
+  "fireRate": 10,
+  "projectileSpeed": 0,
+  "range": 46,
+  "damageType": "energy",
+  "turnRate": 10.0,
+  "price": 4200
+}

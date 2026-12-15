@@ -1,0 +1,11 @@
+{
+  "id": "armor_block",
+  "category": "armor",
+  "tier": 1,
+  "sprite": "armor_plate",
+  "width": 2,
+  "height": 2,
+  "mass": 3.9,
+  "hp": 180,
+  "price": 300
+}

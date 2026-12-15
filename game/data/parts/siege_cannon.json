@@ -1,0 +1,24 @@
+{
+  "id": "siege_cannon",
+  "category": "weapon",
+  "tier": 4,
+  "sprite": "cannon_t3",
+  "width": 4,
+  "height": 2,
+  "minClass": 3,
+  "mass": 8.5,
+  "hp": 120,
+  "powerDraw": 10,
+  "tags": [
+    "kinetic",
+    "rail",
+    "heavy"
+  ],
+  "damage": 300,
+  "fireRate": 0.8,
+  "projectileSpeed": 130,
+  "range": 80,
+  "damageType": "kinetic",
+  "magazine": 40,
+  "price": 8200
+}

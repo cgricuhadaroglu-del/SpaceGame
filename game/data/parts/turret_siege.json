@@ -1,0 +1,24 @@
+{
+  "id": "turret_siege",
+  "category": "turret",
+  "tier": 5,
+  "sprite": "turret_heavy",
+  "width": 4,
+  "height": 4,
+  "minClass": 3,
+  "mass": 12,
+  "hp": 210,
+  "powerDraw": 14,
+  "tags": [
+    "kinetic",
+    "heavy"
+  ],
+  "damage": 260,
+  "fireRate": 2,
+  "projectileSpeed": 110,
+  "range": 76,
+  "damageType": "kinetic",
+  "magazine": 120,
+  "turnRate": 0.8,
+  "price": 14000
+}

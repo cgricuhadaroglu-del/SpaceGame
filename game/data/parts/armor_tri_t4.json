@@ -1,0 +1,14 @@
+{
+  "id": "armor_tri_t4",
+  "category": "armor",
+  "tier": 4,
+  "shape": "tri",
+  "mass": 0.5,
+  "hp": 50,
+  "price": 320,
+  "tags": [
+    "nanite"
+  ],
+  "width": 1,
+  "height": 1
+}

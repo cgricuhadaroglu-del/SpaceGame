@@ -1,0 +1,14 @@
+{
+  "id": "armor_round_t4",
+  "category": "armor",
+  "tier": 4,
+  "shape": "round",
+  "mass": 0.75,
+  "hp": 76,
+  "price": 480,
+  "tags": [
+    "nanite"
+  ],
+  "width": 1,
+  "height": 1
+}

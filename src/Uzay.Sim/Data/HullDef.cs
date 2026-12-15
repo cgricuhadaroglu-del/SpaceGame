@@ -32,6 +32,21 @@ public sealed record HullDef
     /// <summary>Boyut sınıfı 0 S, 1 M, 2 L, 3 XL, 4 XXL (hücre: 30 / 60 / 100 / 200).</summary>
     public int SizeClass => Cells < 30 ? 0 : Cells < 60 ? 1 : Cells < 100 ? 2 : Cells < 200 ? 3 : 4;
 
+    /// <summary>Karenin harfi: '#' tam, '.' boş (ya da ızgara dışı), 'a'..'p' biçimli (<see cref="Ships.CellShapes"/>).</summary>
+    public char CellAt(int x, int y) => y >= 0 && y < Layout.Length && x >= 0 && x < Layout[y].Length ? Layout[y][x] : '.';
+    public bool IsCell(int x, int y) => CellAt(x, y) != '.';
+    /// <summary>Kare alanları toplamı: biçimli kare alanı kadar sayılır (can, kütle, fiyat bununla ölçeklenir).</summary>
+    public float Area => Layout.Sum(r => r.Sum(Ships.CellShapes.Area));
+    public bool HasShapes => Layout.Any(r => r.Any(Ships.CellShapes.IsShaped));
+    /// <summary>Izgara noktasında (hücre birimi) gövde var mı: biçimli karede yalnız çokgenin içi.</summary>
+    public bool Solid(System.Numerics.Vector2 c)
+    {
+        int x = (int)MathF.Floor(c.X), y = (int)MathF.Floor(c.Y);
+        char ch = CellAt(x, y);
+        return ch == '#' || ch != '.' && Ships.CellShapes.Contains(ch, c.X - x, c.Y - y);
+    }
+
+    /// <summary>Parça takılabilir tam kare ('#'). Biçimli kareye yalnız aynı biçimli zırh konur.</summary>
     public bool IsMountCell(int x, int y) =>
         y >= 0 && y < Layout.Length && x >= 0 && x < Layout[y].Length && Layout[y][x] == '#';
 

@@ -1,0 +1,18 @@
+{
+  "id": "shield_capital",
+  "category": "shield",
+  "tier": 4,
+  "sprite": "shield_t4",
+  "width": 3,
+  "height": 3,
+  "minClass": 3,
+  "mass": 6.2,
+  "hp": 90,
+  "powerDraw": 18,
+  "shieldCapacity": 420,
+  "shieldRegen": 46,
+  "price": 9800,
+  "tags": [
+    "aegis"
+  ]
+}

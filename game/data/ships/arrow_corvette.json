@@ -1,0 +1,152 @@
+{
+ "id": "arrow_corvette",
+ "nameKey": "SHIP_ARROW_CORVETTE",
+ "hull": "hull_corvette",
+ "shape": [
+  ".d####a..",
+  "d######a.",
+  "########f",
+  "c######b.",
+  ".c####b.."
+ ],
+ "parts": [
+  {
+   "part": "engine_small",
+   "x": 0.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "engine_small",
+   "x": 1.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "engine_small",
+   "x": 1.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "reactor_small",
+   "x": 3.0,
+   "y": 1.0,
+   "rot": 0
+  },
+  {
+   "part": "reactor_small",
+   "x": 3.0,
+   "y": 4.0,
+   "rot": 0
+  },
+  {
+   "part": "shield_generator",
+   "x": 5.0,
+   "y": 1.0,
+   "rot": 0
+  },
+  {
+   "part": "quarters",
+   "x": 5.0,
+   "y": 4.0,
+   "rot": 0
+  },
+  {
+   "part": "bridge",
+   "x": 5.0,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "cannon",
+   "x": 7.0,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "turret_light",
+   "x": 6.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "turret_light",
+   "x": 6.5,
+   "y": 3.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 1.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 2.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "corridor",
+   "x": 3.5,
+   "y": 2.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_wedge",
+   "x": 1.5,
+   "y": 0.5,
+   "rot": 270
+  },
+  {
+   "part": "armor_wedge",
+   "x": 6.5,
+   "y": 0.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_wedge",
+   "x": 0.5,
+   "y": 1.5,
+   "rot": 270
+  },
+  {
+   "part": "armor_wedge",
+   "x": 7.5,
+   "y": 1.5,
+   "rot": 0
+  },
+  {
+   "part": "armor_tri",
+   "x": 8.5,
+   "y": 2.5,
+   "rot": 90
+  },
+  {
+   "part": "armor_wedge",
+   "x": 0.5,
+   "y": 3.5,
+   "rot": 180
+  },
+  {
+   "part": "armor_wedge",
+   "x": 7.5,
+   "y": 3.5,
+   "rot": 90
+  },
+  {
+   "part": "armor_wedge",
+   "x": 1.5,
+   "y": 4.5,
+   "rot": 180
+  },
+  {
+   "part": "armor_wedge",
+   "x": 6.5,
+   "y": 4.5,
+   "rot": 90
+  }
+ ]
+}

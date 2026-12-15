@@ -1,0 +1,23 @@
+{
+  "id": "spinal_lance",
+  "category": "weapon",
+  "tier": 5,
+  "sprite": "pulsar_lance",
+  "width": 6,
+  "height": 2,
+  "minClass": 4,
+  "mass": 12,
+  "hp": 170,
+  "powerDraw": 40,
+  "tags": [
+    "energy",
+    "beam",
+    "heavy"
+  ],
+  "damage": 140,
+  "fireRate": 3,
+  "projectileSpeed": 160,
+  "range": 84,
+  "damageType": "energy",
+  "price": 19000
+}

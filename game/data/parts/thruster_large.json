@@ -1,0 +1,19 @@
+{
+  "id": "thruster_large",
+  "category": "engine",
+  "tier": 3,
+  "sprite": "engine_vector",
+  "width": 2,
+  "height": 2,
+  "minClass": 2,
+  "mass": 3.0,
+  "hp": 60,
+  "powerDraw": 6,
+  "thrust": 260,
+  "maneuverThrust": 260,
+  "torque": 420,
+  "price": 2600,
+  "tags": [
+    "vector"
+  ]
+}

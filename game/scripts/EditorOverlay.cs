@@ -26,7 +26,7 @@ public partial class EditorOverlay : Node2D
         var gridCol = new Color(0.6f, 0.85f, 1f, Editor.DrawHullOn || Editor.Carry.Count > 0 ? 0.16f : 0.05f); // v0.49: ızgara yalnız kurarken belirgin
         for (int y = 0; y < hull.Height; y++)
             for (int x = 0; x < hull.Width; x++)
-                if (hull.IsMountCell(x, y))
+                if (hull.IsCell(x, y))
                 {
                     var tl = Editor.CellToWorld(new NVec(x, y));
                     DrawRect(new Rect2(tl, new Vector2(U, U)), gridCol, false, 0.5f);
@@ -39,16 +39,25 @@ public partial class EditorOverlay : Node2D
             const int gx = 8, gy = 8;
             for (int y = -gy; y < hull.Height + gy; y++)
                 for (int x = -gx; x < hull.Width + gx; x++)
-                    if (!hull.IsMountCell(x, y))
+                    if (!hull.IsCell(x, y))
                         DrawRect(new Rect2(Editor.CellToWorld(new NVec(x, y)), new Vector2(U, U)), faint, false, 0.5f);
         }
         if (Editor.DrawHullOn)
         {
             var rs = Editor.RectStart;
-            foreach (var (hx, hy) in rs is { } r0 ? Editor.BrushCells(r0.X, r0.Y) : Editor.BrushCells())
+            foreach (var (hx, hy, hch) in rs is { } r0 ? Editor.BrushShaped(r0.X, r0.Y) : Editor.BrushShaped())
             {
-                bool filled = hull.IsMountCell(hx, hy);
+                bool filled = hull.IsCell(hx, hy);
                 var hr = new Rect2(Editor.CellToWorld(new NVec(hx, hy)), new Vector2(U, U));
+                if (hch != '#')
+                {
+                    // biçimli fırça: konacak biçimin kendisi (var olan kareyi de bu biçime çevirir)
+                    var sp = ShipView.ShapePoly(hch, hr);
+                    DrawColoredPolygon(sp, new Color(0.4f, 1f, 0.5f, 0.38f));
+                    DrawPolyline(sp.Append(sp[0]).ToArray(), new Color(0.4f, 1f, 0.5f), 1.6f, true);
+                    DrawRect(hr, new Color(0.4f, 1f, 0.5f, 0.35f), false, 0.8f);
+                    continue;
+                }
                 DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f, 0.25f) : new Color(0.4f, 1f, 0.5f, 0.3f));
                 DrawRect(hr, filled ? new Color(1f, 0.4f, 0.3f) : new Color(0.4f, 1f, 0.5f), false, 1.5f);
             }
@@ -197,7 +206,8 @@ public partial class EditorOverlay : Node2D
             var tint = ok ? new Color(0.45f, 1f, 0.45f, 0.75f) : new Color(1f, 0.35f, 0.35f, 0.75f);
             var grect = WorldRect(it.Def, it.Rot, it.Pos);
             var art = Logistics.IsCorridor(it.Def) || Logistics.IsQuarters(it.Def) ? null : ShipArt.Part(it.Def.Art);
-            if (art is not null)
+            if (it.Def.Shape is not null) ShipView.DrawShapedArmor(this, grect, CellShapes.Char(it.Def.Shape, it.Rot), "", it.Def.Tier, tint);
+            else if (art is not null)
             {
                 var size = new Vector2(it.Def.Width * U, it.Def.Height * U);
                 DrawSetTransform(grect.GetCenter(), Mathf.DegToRad(it.Rot), Vector2.One);

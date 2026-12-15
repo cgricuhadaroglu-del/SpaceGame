@@ -34,6 +34,12 @@ public sealed class GameCatalog
             throw new DataException($"Parça '{part.Id}': genişlik/yükseklik en az 1 olmalı.");
         if (part.Mass <= 0)
             throw new DataException($"Parça '{part.Id}': kütle pozitif olmalı.");
+        if (part.Shape is not null)
+        {
+            if (Array.IndexOf(Ships.CellShapes.Families, part.Shape) < 0 || part.Width != 1 || part.Height != 1)
+                throw new DataException($"Parça '{part.Id}': biçim '{part.Shape}' bilinmiyor ya da parça 1×1 değil.");
+            Ships.CellShapes.PartFamily[part.Id] = part.Shape;
+        }
         if (!_parts.TryAdd(part.Id, part))
             throw new DataException($"Parça kimliği iki kez tanımlı: '{part.Id}'.");
         return part;

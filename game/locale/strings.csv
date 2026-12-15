@@ -2471,7 +2471,7 @@ EDITOR_RESET_SHAPE_TIP,Return to the template hull's own shape (and sprite).,Şa
 EDITOR_SHAPE_RESET,Shape reset to the template hull.,Şekil şablon gövdeye döndü.
 EDITOR_SHAPE_INFO,"Hull cells {0} (allowed {1}-{2}, max size {3}x{4})","Gövde hücresi {0} (izin {1}-{2}, en çok {3}x{4})"
 EDITOR_SHAPE_STATS,"Drawn hull: {0:0} hp, mass limit {1:0}, price {2:0} (15% custom-build fee)","Çizilmiş gövde: {0:0} can, kütle sınırı {1:0}, fiyat {2:0} (%15 ısmarlama farkı)"
-EDITOR_HINT_DRAW,Hull drawing | Left click/drag: add cell | Right click/drag: remove cell | Ctrl+Z: undo | H: back to parts,Gövde çizimi | Sol tık/sürükle: hücre ekle | Sağ tık/sürükle: hücre sil | Ctrl+Z: geri al | H: parçalara dön
+EDITOR_HINT_DRAW,Hull drawing | Left click/drag: add cell | Right click/drag: remove cell | T: next shape | R: rotate shape | Ctrl+Z: undo | H: back to parts,Gövde çizimi | Sol tık/sürükle: hücre ekle | Sağ tık/sürükle: hücre sil | T: sıradaki biçim | R: biçimi döndür | Ctrl+Z: geri al | H: parçalara dön
 TECH_T_VARIANTS,Part Variants,Parça Varyantları
 TECH_T_VARIANTS_DESC,"hardened, light and long-range part refits","dayanıklı, hafif ve uzun menzilli parça dönüşümleri"
 TECH_T_OVERCHARGE,Overcharge,Aşırı Şarj
@@ -4768,3 +4768,64 @@ SUPPLY_FUEL_DO,Buy fuel +1 ({0:0} ¢),Yakıt al +1 ({0:0} ¢)
 SUPPLY_REPAIR_DO,Repair ({0:0} ¢),Onar ({0:0} ¢)
 SUPPLY_REPAIR_FULL,No damage,Hasar yok
 SUPPLY_ENERGY_NOTE,Energy is not bought: reactors make it and capacitors store it.,"Enerji satın alınmaz: reaktör üretir, kondansatör depolar."
+PART_ARMOR_WEDGE,Wedge armor,Dik üçgen zırh
+PART_ARMOR_TRI,Triangle armor,Üçgen zırh
+PART_ARMOR_BEVEL,Bevelled armor,Pahlı zırh
+PART_ARMOR_ROUND,Rounded armor,Yuvarlak köşe zırh
+PART_ARMOR_WEDGE_T4,Nanite wedge armor,Nanit dik üçgen zırh
+PART_ARMOR_TRI_T4,Nanite triangle armor,Nanit üçgen zırh
+PART_ARMOR_BEVEL_T4,Nanite bevelled armor,Nanit pahlı zırh
+PART_ARMOR_ROUND_T4,Nanite rounded armor,Nanit yuvarlak köşe zırh
+PART_ARMOR_BLOCK,Armor block,Zırh bloğu
+PART_ARMOR_BULKHEAD,Capital bulkhead,Ana gemi perdesi
+PART_THRUSTER_LARGE,Large thruster,Büyük itici
+PART_THRUSTER_CAPITAL,Capital thruster,Ana gemi iticisi
+PART_ENGINE_COLOSSUS,Colossus drive,Dev sürücü
+PART_SIEGE_CANNON,Siege cannon,Kuşatma topu
+PART_SPINAL_LANCE,Spinal lance,Omurga mızrağı
+PART_TURRET_SIEGE,Siege turret,Kuşatma tareti
+PART_MISSILE_SILO,Missile silo,Füze silosu
+PART_PD_BATTERY,Point defense battery,Nokta savunma bataryası
+PART_REACTOR_CAPITAL,Capital reactor,Ana gemi reaktörü
+PART_REACTOR_CORE,Core reactor,Çekirdek reaktör
+PART_SHIELD_CAPITAL,Capital shield,Ana gemi kalkanı
+PART_CARGO_HOLD_CAPITAL,Capital cargo hold,Ana gemi ambarı
+PART_HANGAR_CAPITAL,Capital hangar,Ana gemi hangarı
+PART_CAPACITOR_BANK,Capacitor bank,Kondansatör bankası
+PART_DESC_ARMOR_WEDGE,Right-triangle armor. Fits only a wedge hull tile; shots pass the empty half.,Dik üçgen zırh. Yalnız dik üçgen gövde karesine oturur; boş yarıdan mermi geçer.
+PART_DESC_ARMOR_TRI,Triangle armor for pointed tips. Fits only a triangle hull tile.,Sivri uçlar için üçgen zırh. Yalnız üçgen gövde karesine oturur.
+PART_DESC_ARMOR_BEVEL,Armor with one cut corner. Fits only a bevelled hull tile.,Bir köşesi kesik zırh. Yalnız pahlı gövde karesine oturur.
+PART_DESC_ARMOR_ROUND,Armor with a rounded corner. Fits only a rounded hull tile.,Köşesi yuvarlak zırh. Yalnız yuvarlak köşeli gövde karesine oturur.
+PART_DESC_ARMOR_BLOCK,Four tiles of plate in one piece. A little lighter than four single plates.,Dört karelik tek parça zırh. Dört ayrı plakadan biraz hafif.
+PART_DESC_ARMOR_BULKHEAD,Nine-tile nanite bulkhead for large hulls.,Büyük gövdeler için dokuz karelik nanit perde.
+PART_DESC_THRUSTER_LARGE,Big manoeuvring thruster: strong turn and strafe for large hulls. Needs an L class hull.,Büyük manevra iticisi: büyük gövdeye güçlü dönüş ve yana kayma. L sınıfı gövde ister.
+PART_DESC_THRUSTER_CAPITAL,Capital manoeuvring thruster. Needs an XL class hull.,Ana gemi manevra iticisi. XL sınıfı gövde ister.
+PART_DESC_ENGINE_COLOSSUS,"The biggest main drive, 5×5. Needs an XXL class hull.","En büyük ana motor, 5×5. XXL sınıfı gövde ister."
+PART_DESC_SIEGE_CANNON,"Fixed heavy rail cannon, 4×2. Slow, long range, huge hits. Needs an XL class hull.","Sabit ağır ray topu, 4×2. Yavaş, uzun menzilli, çok sert vurur. XL sınıfı gövde ister."
+PART_DESC_SPINAL_LANCE,"Fixed beam along the ship's spine, 6×2. Longest range, hungry for power. Needs an XXL class hull.","Geminin omurgası boyunca sabit ışın, 6×2. En uzun menzil, çok enerji çeker. XXL sınıfı gövde ister."
+PART_DESC_TURRET_SIEGE,4×4 heavy kinetic turret. Turns slowly. Needs an XL class hull.,4×4 ağır kinetik taret. Yavaş döner. XL sınıfı gövde ister.
+PART_DESC_MISSILE_SILO,3×3 silo that fires heavy guided missiles in a steady stream. Needs an XL class hull.,Ağır güdümlü füzeleri art arda atan 3×3 silo. XL sınıfı gövde ister.
+PART_DESC_PD_BATTERY,2×2 point defense: faster and longer reach. Needs an L class hull.,"2×2 nokta savunma: daha hızlı, daha uzun erim. L sınıfı gövde ister."
+PART_DESC_REACTOR_CAPITAL,4×4 reactor. Needs an XL class hull.,4×4 reaktör. XL sınıfı gövde ister.
+PART_DESC_REACTOR_CORE,"5×5 core reactor, the largest power source. Needs an XXL class hull.","5×5 çekirdek reaktör, en büyük güç kaynağı. XXL sınıfı gövde ister."
+PART_DESC_SHIELD_CAPITAL,3×3 shield generator. Needs an XL class hull.,3×3 kalkan üreteci. XL sınıfı gövde ister.
+PART_DESC_CARGO_HOLD_CAPITAL,4×4 cargo hold. Needs an XL class hull.,4×4 ambar. XL sınıfı gövde ister.
+PART_DESC_HANGAR_CAPITAL,4×4 hangar with nine drones. Needs an XL class hull.,Dokuz dronlu 4×4 hangar. XL sınıfı gövde ister.
+PART_DESC_CAPACITOR_BANK,3×3 energy buffer. Needs an L class hull.,3×3 enerji tamponu. L sınıfı gövde ister.
+PART_DESC_ARMOR_WEDGE_T4,Right-triangle armor. Fits only a wedge hull tile; shots pass the empty half.,Dik üçgen zırh. Yalnız dik üçgen gövde karesine oturur; boş yarıdan mermi geçer.
+PART_DESC_ARMOR_TRI_T4,Triangle armor for pointed tips. Fits only a triangle hull tile.,Sivri uçlar için üçgen zırh. Yalnız üçgen gövde karesine oturur.
+PART_DESC_ARMOR_BEVEL_T4,Armor with one cut corner. Fits only a bevelled hull tile.,Bir köşesi kesik zırh. Yalnız pahlı gövde karesine oturur.
+PART_DESC_ARMOR_ROUND_T4,Armor with a rounded corner. Fits only a rounded hull tile.,Köşesi yuvarlak zırh. Yalnız yuvarlak köşeli gövde karesine oturur.
+BUILD_HULL_TOO_SMALL,This part needs a bigger hull class,Bu parça daha büyük gövde sınıfı ister
+BUILD_HULL_TOO_SMALL_FIX,"Capital parts list their hull class in the tooltip. Grow the hull or pick a smaller part.","Büyük gemi parçalarının gövde sınıfı ipucunda yazar. Gövdeyi büyüt ya da daha küçük bir parça seç."
+EDITOR_SHAPE_0,Full tile,Tam kare
+EDITOR_SHAPE_1,"Wedge (right triangle). R rotates, F flips.","Dik üçgen. R döndürür, F çevirir."
+EDITOR_SHAPE_2,"Triangle, for pointed tips. R rotates.","Üçgen, sivri uçlar için. R döndürür."
+EDITOR_SHAPE_3,"Bevelled tile (one corner cut). R rotates.","Pahlı kare (bir köşesi kesik). R döndürür."
+EDITOR_SHAPE_4,"Rounded corner. R rotates.","Yuvarlak köşe. R döndürür."
+PART_NEEDS_CLASS,Needs hull class {0} or larger,En az {0} sınıfı gövde ister
+SHIP_ARROW_CORVETTE,Arrow corvette,Ok korvet
+SHIP_BEVEL_FRIGATE,Bevel frigate,Pahlı firkateyn
+SHIP_BASTION_CRUISER,Bastion cruiser,Burç kruvazörü
+SHIP_SIEGE_BATTLESHIP,Siege battleship,Kuşatma zırhlısı
+SHIP_COLOSSUS,Colossus,Dev

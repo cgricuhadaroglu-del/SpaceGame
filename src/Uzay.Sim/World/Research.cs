@@ -58,7 +58,7 @@ public static class Research
         // 27-30. tur (C7): parça varyantları; parçaları veriden üretilir, teknoloji yalnız kilidi açar
         new("t_variants", 2, 30, Array.Empty<string>()),
         new("t_overcharge", 3, 45, Array.Empty<string>()),
-        new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long", "engine_medium_t3" }),
+        new("t_heavy_drive", 3, 45, new[] { "engine_large", "scanner_long", "engine_medium_t3", "thruster_large" }),
         new("t_cruisers", 3, 55, Array.Empty<string>(), new[] { "hull_cruiser" }),
         new("t_carriers", 3, 55, new[] { "hangar" }),
         new("t_damage_control", 3, 45, new[] { "repair_bay" }),
@@ -73,10 +73,10 @@ public static class Research
         // 4. çağ: T4
         new("t_plasma", 4, 80, new[] { "plasma_t4", "turret_plasma", "turret_t4" }),
         new("t_aegis", 4, 75, new[] { "shield_t4" }),
-        new("t_nanite", 4, 70, new[] { "armor_nanite", "armor_wide_t4" }),
+        new("t_nanite", 4, 70, new[] { "armor_nanite", "armor_wide_t4", "armor_wedge_t4", "armor_tri_t4", "armor_bevel_t4", "armor_round_t4" }),
         new("t_power", 4, 70, new[] { "reactor_large", "capacitor_large" }),
         new("t_missile_t4", 4, 78, new[] { "missile_t4" }),
-        new("t_capital", 4, 85, Array.Empty<string>(), new[] { "hull_carrier" }),
+        new("t_capital", 4, 85, new[] { "thruster_capital", "siege_cannon", "missile_silo", "pd_battery", "reactor_capital", "shield_capital", "cargo_hold_capital", "armor_bulkhead", "capacitor_bank" }, new[] { "hull_carrier" }),
         new("t_hardened", 4, 70, Array.Empty<string>()),
         new("t_targeting", 4, 75, Array.Empty<string>()),
         new("t_rapid_repair", 4, 70, new[] { "repair_beam_t4" }),
@@ -91,11 +91,11 @@ public static class Research
         new("t_void", 5, 120, new[] { "void_lance" }),
         new("t_nova", 5, 130, new[] { "turret_nova" }),
         new("t_fusion", 5, 110, new[] { "reactor_fusion" }),
-        new("t_titan", 5, 140, new[] { "armor_t5", "engine_titan" }, new[] { "hull_battleship" }),
+        new("t_titan", 5, 140, new[] { "armor_t5", "engine_titan", "turret_siege", "hangar_capital" }, new[] { "hull_battleship" }),
         new("t_swarm_drones", 5, 100, Array.Empty<string>()),
         new("t_swarm_missiles", 5, 110, new[] { "missile_t5" }),
         new("t_antimatter", 5, 120, new[] { "engine_antimatter" }),
-        new("t_dreadnought", 5, 160, Array.Empty<string>(), new[] { "hull_dreadnought" }),
+        new("t_dreadnought", 5, 160, new[] { "engine_colossus", "spinal_lance", "reactor_core" }, new[] { "hull_dreadnought" }),
     };
 
     public const int Era2Needs = 3;

@@ -48,15 +48,23 @@ public sealed class EditHistory<T>
 public static class DesignTools
 {
     /// <summary>Gövdenin yatay eksenine göre ayna (burun +X, ayna Y'de). Saat yönü dönüş 90↔270.</summary>
+    /// <summary>Aynalanan parçanın dönüşü: sıradan parça eksenine göre, biçimli zırh kendi geometrisine göre.</summary>
+    public static int FlipRot(PartPlacement p, bool vertical) => FlipRot(p.Part, p.Rot, vertical);
+    public static int FlipRot(string part, int rot, bool vertical)
+    {
+        if (CellShapes.PartFamily.TryGetValue(part, out var fam)) return CellShapes.FlipRot(fam, rot, vertical);
+        return vertical ? rot switch { 90 => 270, 270 => 90, _ => rot } : rot switch { 0 => 180, 180 => 0, _ => rot };
+    }
+
     public static PartPlacement Mirror(PartPlacement p, HullDef hull) =>
-        p with { Y = hull.Height - p.Y, Rot = p.Rot switch { 90 => 270, 270 => 90, _ => p.Rot } };
+        p with { Y = hull.Height - p.Y, Rot = FlipRot(p, vertical: true) };
 
     /// <summary>Parça ayna ekseni üstünde mi (aynası kendisiyle çakışır).</summary>
     public static bool OnAxis(PartPlacement p, HullDef hull) => MathF.Abs(p.Y - hull.Height / 2f) < 0.26f;
 
     /// <summary>Baş/kıç aynası (atölye v2): X çevrilir, 0↔180.</summary>
     public static PartPlacement MirrorX(PartPlacement p, HullDef hull) =>
-        p with { X = hull.Width - p.X, Rot = p.Rot switch { 0 => 180, 180 => 0, _ => p.Rot } };
+        p with { X = hull.Width - p.X, Rot = FlipRot(p, vertical: false) };
 
     public static bool OnAxisX(PartPlacement p, HullDef hull) => MathF.Abs(p.X - hull.Width / 2f) < 0.26f;
 
@@ -95,7 +103,7 @@ public static class DesignTools
 
     /// <summary>Grubu eksen noktasından geçen yatay çizgiye göre çevirir (borda aynası).</summary>
     public static List<PartPlacement> FlipGroup(IEnumerable<PartPlacement> parts, Vector2 pivot) =>
-        parts.Select(p => p with { Y = 2 * pivot.Y - p.Y, Rot = p.Rot switch { 90 => 270, 270 => 90, _ => p.Rot } }).ToList();
+        parts.Select(p => p with { Y = 2 * pivot.Y - p.Y, Rot = FlipRot(p, vertical: true) }).ToList();
 
     /// <summary>Sorunun nasıl çözüleceğini anlatan strings.csv anahtarı (görev 158).</summary>
     public static string FixKey(BuildIssue issue) => issue.TextKey + "_FIX";

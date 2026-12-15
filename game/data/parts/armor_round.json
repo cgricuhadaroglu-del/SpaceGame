@@ -1,0 +1,11 @@
+{
+  "id": "armor_round",
+  "category": "armor",
+  "tier": 1,
+  "shape": "round",
+  "mass": 0.85,
+  "hp": 32,
+  "price": 65,
+  "width": 1,
+  "height": 1
+}

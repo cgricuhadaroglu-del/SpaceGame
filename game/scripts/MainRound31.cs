@@ -169,11 +169,20 @@ public partial class Main
                 if (Player is not { } lp) return;
                 var ids = new[] { "heavy_frigate", "strike_destroyer", "heavy_cruiser" };
                 var styles = new[] { "", "mavi", "orun", "kul", "orgu", "korsan" };
+                float gapX = 20f, gapY = 17f, lineupOff = -23f;
+                if (args.FirstOrDefault(a => a.StartsWith("--lineup=")) is { } la)
+                {
+                    // --lineup=a,b[:aralıkX:aralıkY]: istenen tasarımlar her ırk stilinde (v0.55: biçimli gövdeli gemiler)
+                    var seg = la.Substring("--lineup=".Length).Split(':');
+                    ids = seg[0].Split(',');
+                    lineupOff = 0f; if (seg.Length > 3) styles = styles.Take(int.Parse(seg[3])).ToArray();
+                    if (seg.Length > 2) { gapX = float.Parse(seg[1], System.Globalization.CultureInfo.InvariantCulture); gapY = float.Parse(seg[2], System.Globalization.CultureInfo.InvariantCulture); }
+                }
                 for (int si = 0; si < styles.Length; si++)
                     for (int di = 0; di < ids.Length; di++)
                         if (Design(ids[di]) is { } rd)
                         {
-                            var rs = _sim.Spawn(rd, lp.Position + new NVec(-40 + si * 20, -40 + di * 17), 0f, 0, Uzay.Sim.AI.AiKind.None);
+                            var rs = _sim.Spawn(rd, lp.Position + new NVec((si - (styles.Length - 1) / 2f) * gapX, lineupOff + (di - (ids.Length - 1) / 2f) * gapY), 0f, 0, Uzay.Sim.AI.AiKind.None);
                             rs.Style = styles[si];
                         }
                 _sim.Clock.Paused = true;
