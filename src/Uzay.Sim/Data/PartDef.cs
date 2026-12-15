@@ -90,6 +90,32 @@ public sealed record PartDef
     public float Homing { get; init; }
     /// <summary>Zırh: patlayıcı hasar çarpanı (reaktif zırh &lt; 1).</summary>
     public float ExplosiveResist { get; init; } = 1f;
+    /// <summary>Zırh malzemesi (v0.61): kinetik ve enerji hasar çarpanı (1'in altı dirençli, üstü kırılgan).</summary>
+    public float KineticResist { get; init; } = 1f;
+    public float EnergyResist { get; init; } = 1f;
+
+    // --- Silah karakteri (v0.61, Combat/Arsenal.cs) ---
+    /// <summary>Dönen namlu: tam atış hızına çıkma süresi (sn). 0 = hep tam hız. Durağan hız <see cref="Combat.Arsenal.SpinFloor"/> katı.</summary>
+    public float SpinUp { get; init; }
+    /// <summary>Darbe: art arda atış sayısı; sonra <see cref="BurstPause"/> sn beklenir. 0 = sürekli ateş.</summary>
+    public int Burst { get; init; }
+    public float BurstPause { get; init; }
+    /// <summary>Atış başına rastgele sapma (derece, toplam koni).</summary>
+    public float Jitter { get; init; }
+    /// <summary>Menzil sonundaki hasar çarpanı (namluda 1, doğrusal). Pompalı &lt; 1, keskin nişancı &gt; 1.</summary>
+    public float RangeDamage { get; init; } = 1f;
+    /// <summary>Silaha özel katman çarpanları (hasar türü çarpanının üstüne): kalkan bozucu, ısıl mızrak.</summary>
+    public float VsShield { get; init; } = 1f;
+    public float VsArmor { get; init; } = 1f;
+    public float VsHull { get; init; } = 1f;
+    /// <summary>Atış başına ikmal yükü (mürettebat taşıması): şeritli silahlarda 1'in altı.</summary>
+    public float ShotLoad { get; init; } = 1f;
+    /// <summary>Sürekli ateşte saniyedeki atış (darbe arası bekleme dahil).</summary>
+    public float SustainedRate => Burst > 1 && FireRate > 0 ? Burst / ((Burst - 1) / FireRate + BurstPause) : FireRate;
+
+    // --- Motor teknolojisi (v0.61) ---
+    /// <summary>İtkinin sıfırdan tama çıkma süresi (sn). 0 = anında. İyon ve nükleer yavaş toparlar.</summary>
+    public float Spool { get; init; }
 
     /// <summary>Kondansatör sığası (enerji tamponu, tur 32).</summary>
     public float Capacity { get; init; }

@@ -1,0 +1,16 @@
+{
+  "id": "armor_bio",
+  "category": "armor",
+  "tier": 3,
+  "width": 1,
+  "height": 1,
+  "mass": 0.95,
+  "hp": 56,
+  "energyResist": 1.25,
+  "price": 340,
+  "tags": [
+    "bio",
+    "selfrepair"
+  ],
+  "sprite": "armor_plate"
+}

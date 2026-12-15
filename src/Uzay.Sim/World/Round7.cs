@@ -95,7 +95,7 @@ public static class TaskGroups
         ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == id)
         ?? RaceKit.Find(sim, id);
 
-    public static float Dps(ShipDesign d) => d.Parts.Where(p => p.Def.IsGun).Sum(p => p.Def.Damage * p.Def.Pellets * p.Def.FireRate);
+    public static float Dps(ShipDesign d) => d.Parts.Where(p => p.Def.IsGun).Sum(p => p.Def.Damage * p.Def.Pellets * p.Def.SustainedRate);
     public static float MineRate(ShipDesign d) => d.Parts.Where(p => p.Def.Category == PartCategory.MiningLaser).Sum(p => p.Def.MineRate);
 
     public static void Step(Simulation sim, float dt)

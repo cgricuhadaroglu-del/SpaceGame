@@ -1,0 +1,24 @@
+{
+  "id": "plasma_thrower",
+  "category": "weapon",
+  "tier": 3,
+  "width": 2,
+  "height": 1,
+  "mass": 1.9,
+  "hp": 24,
+  "powerDraw": 5,
+  "tags": [
+    "energy",
+    "plasma",
+    "thrower"
+  ],
+  "damage": 5.5,
+  "fireRate": 12,
+  "projectileSpeed": 34,
+  "range": 16,
+  "damageType": "energy",
+  "rangeDamage": 0.6,
+  "jitter": 9,
+  "shotLoad": 0.2,
+  "price": 2000
+}

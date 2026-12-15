@@ -1,0 +1,16 @@
+{
+  "id": "armor_crystal",
+  "category": "armor",
+  "tier": 3,
+  "width": 1,
+  "height": 1,
+  "mass": 0.7,
+  "hp": 42,
+  "energyResist": 0.4,
+  "kineticResist": 1.35,
+  "price": 380,
+  "tags": [
+    "crystal"
+  ],
+  "sprite": "armor_plate"
+}

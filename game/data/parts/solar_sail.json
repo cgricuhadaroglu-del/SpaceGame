@@ -10,5 +10,6 @@
   "powerDraw": 0,
   "thrust": 420,
   "maneuverThrust": 14,
-  "price": 4500
+  "price": 4500,
+  "spool": 2.5
 }

@@ -1,0 +1,25 @@
+{
+  "id": "turret_gatling",
+  "category": "turret",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 2.8,
+  "hp": 36,
+  "powerDraw": 2.5,
+  "tags": [
+    "kinetic",
+    "gatling"
+  ],
+  "damage": 4.2,
+  "fireRate": 12,
+  "projectileSpeed": 55,
+  "range": 32,
+  "damageType": "kinetic",
+  "turnRate": 4.5,
+  "spinUp": 2,
+  "jitter": 5,
+  "shotLoad": 0.2,
+  "magazine": 500,
+  "price": 1700
+}

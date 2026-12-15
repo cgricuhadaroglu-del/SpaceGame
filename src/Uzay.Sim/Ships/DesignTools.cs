@@ -181,7 +181,7 @@ public static class DesignTools
         var (parts, added) = Complete(bp, catalog, settings, available);
         if (CustomHull.Resolve(catalog, bp) is not { } hull) return (parts, added);
         bool Ok(PartDef d) => !d.Unique && !Variants.IsVariant(d.Id) && (available?.Invoke(d.Id) ?? true);
-        float Dps(PartDef d) => d.Damage * d.FireRate * Math.Max(1, d.Pellets);
+        float Dps(PartDef d) => d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
         PartDef? Best(Func<PartDef, bool> f, Func<PartDef, float> score) => catalog.Parts.Values.Where(d => Ok(d) && f(d)).OrderByDescending(score).ThenBy(d => d.Id).FirstOrDefault();
         var gun = Best(d => d.IsGun && d.Damage > 0 && d.Category == PartCategory.Weapon, d => Dps(d) / (d.Width * d.Height));
         var turret = Best(d => d.IsGun && d.Damage > 0 && d.Category == PartCategory.Turret, d => Dps(d) / (d.Width * d.Height));

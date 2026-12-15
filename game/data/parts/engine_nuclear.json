@@ -1,0 +1,19 @@
+{
+  "id": "engine_nuclear",
+  "category": "engine",
+  "tier": 3,
+  "width": 2,
+  "height": 3,
+  "mass": 8.5,
+  "hp": 95,
+  "powerDraw": 2,
+  "thrust": 760,
+  "maneuverThrust": 10,
+  "spool": 1.4,
+  "price": 2400,
+  "tags": [
+    "nuclear",
+    "hot",
+    "heavy"
+  ]
+}

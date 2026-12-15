@@ -1,0 +1,14 @@
+{
+  "id": "armor_composite",
+  "category": "armor",
+  "tier": 2,
+  "width": 1,
+  "height": 1,
+  "mass": 0.6,
+  "hp": 34,
+  "price": 130,
+  "tags": [
+    "composite"
+  ],
+  "sprite": "armor_plate"
+}

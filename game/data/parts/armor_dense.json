@@ -1,0 +1,16 @@
+{
+  "id": "armor_dense",
+  "category": "armor",
+  "tier": 3,
+  "width": 1,
+  "height": 1,
+  "mass": 1.9,
+  "hp": 90,
+  "kineticResist": 0.7,
+  "explosiveResist": 0.85,
+  "price": 320,
+  "tags": [
+    "dense"
+  ],
+  "sprite": "armor_plate"
+}

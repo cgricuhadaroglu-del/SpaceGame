@@ -1,0 +1,18 @@
+{
+  "id": "engine_torch",
+  "category": "engine",
+  "tier": 4,
+  "width": 2,
+  "height": 2,
+  "mass": 3.8,
+  "hp": 55,
+  "powerDraw": 11,
+  "thrust": 720,
+  "maneuverThrust": 14,
+  "spool": 0.9,
+  "price": 4600,
+  "tags": [
+    "torch",
+    "hot"
+  ]
+}

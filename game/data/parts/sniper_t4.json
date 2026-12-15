@@ -1,0 +1,23 @@
+{
+  "id": "sniper_t4",
+  "category": "weapon",
+  "tier": 4,
+  "width": 3,
+  "height": 1,
+  "mass": 3.0,
+  "hp": 32,
+  "powerDraw": 6,
+  "tags": [
+    "kinetic",
+    "sniper",
+    "rail"
+  ],
+  "damage": 210,
+  "fireRate": 0.3,
+  "projectileSpeed": 220,
+  "range": 110,
+  "damageType": "kinetic",
+  "rangeDamage": 1.5,
+  "magazine": 20,
+  "price": 5200
+}

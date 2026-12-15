@@ -26,6 +26,9 @@ public sealed class Ship
         PartHp = design.Parts.Select(p => p.Def.Hp).ToArray();
         Cooldown = new float[n];
         TurretAngle = new float[n];
+        Spin = new float[n];
+        BurstShots = new int[n];
+        SpoolTime = Combat.Arsenal.SpoolTime(design);
         // kademeli ilk atış (görev 194): 3+ silahlı gemide namlular aynı karede değil, dalga dalga ateşler
         if (design.Parts.Count(p => p.Def.IsGun) >= 3)
             for (int i = 0; i < n; i++)
@@ -120,6 +123,12 @@ public sealed class Ship
     public float ShieldRegenTimer { get; set; }
     public float[] PartHp { get; }
     public float[] Cooldown { get; }
+    /// <summary>Dönen namlu hızı 0..1 ve darbe içindeki atış sayısı (v0.61, Combat/Arsenal.cs). Kayda yazılmaz.</summary>
+    public float[] Spin { get; }
+    public int[] BurstShots { get; }
+    /// <summary>Motor toparlanması: itkinin tama çıkma süresi (sn) ve o anki gaz düzeyi 0..1 (ileri itki).</summary>
+    public float SpoolTime { get; set; }
+    public float Throttle { get; set; }
     /// <summary>Mermi deposu (lojistik, GDD MVP: istasyonda ikmal). Yalnız oyuncu tarafı harcar.</summary>
     public int Ammo { get; set; }
     /// <summary>Atanmış mürettebat; -1 = hesaba katılmaz (NPC).</summary>

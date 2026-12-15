@@ -1,0 +1,23 @@
+{
+  "id": "pulse_laser_t4",
+  "category": "weapon",
+  "tier": 4,
+  "width": 2,
+  "height": 1,
+  "mass": 1.7,
+  "hp": 28,
+  "powerDraw": 7,
+  "tags": [
+    "energy",
+    "pulse"
+  ],
+  "damage": 29,
+  "fireRate": 9,
+  "projectileSpeed": 130,
+  "range": 50,
+  "damageType": "energy",
+  "burst": 5,
+  "burstPause": 1.0,
+  "shotLoad": 0.5,
+  "price": 4300
+}

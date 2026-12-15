@@ -12,5 +12,6 @@
   "price": 7000,
   "tags": [
     "antimatter"
-  ]
+  ],
+  "spool": 0.3
 }

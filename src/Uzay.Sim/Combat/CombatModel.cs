@@ -44,6 +44,7 @@ public static class CombatModel
             if (!def.IsGun || !ship.IsPartAlive(i) || def.HasTag("pd")) continue; // nokta savunma ayrı (görev 140)
 
             ship.Cooldown[i] = MathF.Max(0, ship.Cooldown[i] - dt);
+            Arsenal.StepSpin(ship, i, def, ship.Control.Fire && fireOk && ship.PowerRatio > 0.05f && (target is not null || ship.Control.AimPoint is not null), dt);
             float mountAngle = ship.Angle + Deg(parts[i].Rot);
             var muzzle = ship.Position + FlightModel.Rotate(ship.Design.PartCenterLocal(i), ship.Angle);
 
@@ -97,6 +98,8 @@ public static class CombatModel
             {
                 // saçma: yayılma açısına eşit dağıtılır (rastgelesiz, belirlenimci)
                 float a = pellets == 1 ? fireAngle : fireAngle + Deg(def.Spread) * (k / (float)(pellets - 1) - 0.5f);
+                a += Arsenal.JitterAngle(def, ship.Id, i, sim.Clock.Tick, k);
+                float life = def.Range / MathF.Max(def.ProjectileSpeed, 1f);
                 var pd = new Vector2(MathF.Cos(a), MathF.Sin(a));
                 sim.AddProjectile(new Projectile
                 {
@@ -110,7 +113,7 @@ public static class CombatModel
                     Velocity = pd * def.ProjectileSpeed * (launcher ? World.Missiles.StartSpeed : 1f) + ship.Velocity,
                     Missile = launcher, Hp = launcher ? World.Missiles.HpOf(def) : 1, Payload = (int)mt,
                     BoostTo = launcher ? def.ProjectileSpeed * World.Missiles.BoostMax : 0,
-                    Life = def.Range / MathF.Max(def.ProjectileSpeed, 1f),
+                    Life = life, Life0 = life, RangeDamage = def.RangeDamage, Gun = def,
                     HomingTargetId = def.Homing > 0 ? target?.Id : null,
                     Homing = def.Homing * (launcher ? World.Missiles.TurnFactor(sim, ship, mt) : 1f),
                     Size = def.WeaponSize,
@@ -122,7 +125,7 @@ public static class CombatModel
                     Tier = def.Tier,
                 });
             }
-            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) / (def.FireRate * ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship) * World.Logistics.FireFactor(sim, ship) * World.Roster.GunFactor(sim, ship, i));
+            ship.Cooldown[i] = World.Round13.CooldownFactor(ship) * Arsenal.BaseCooldown(ship, i, def) / (ship.CrewFactor * ship.PowerRatio * World.Layout.FireFactor(ship, i) * World.Heat.FireFactor(ship) * World.Logistics.FireFactor(sim, ship) * World.Roster.GunFactor(sim, ship, i));
             World.Roster.OnShot(sim, ship, i);
             World.Heat.OnShot(ship, i);
             World.Logistics.OnShot(sim, ship, i);
@@ -227,12 +230,12 @@ public static class CombatModel
                 // hıza göre sıyırma (görev 138): küçük ve hızlı gemi güdümsüz mermiden kaçabilir
                 if (p.Homing <= 0 && World.Gunnery.Evades(sim, ship, p)) { p.Ignore = ship.Id; break; }
                 part = World.Gunnery.AimedPart(sim, ship, p, part, pt); // hedefli ateş (görev 144)
-                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship) * World.Criticals.Roll(sim, p, ship) * World.Round13.HitFactor(sim, p, ship, part);
+                float dmg = p.Damage * sim.Combat.DamageScale * World.Gunnery.SizeFactor(p.Size, ship) * World.Criticals.Roll(sim, p, ship) * World.Round13.HitFactor(sim, p, ship, part) * Arsenal.RangeFactor(p);
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { Faction: 0 }) World.Battle.OnHitType(sim, ship, p.Type, dmg);
                 ship.LastHitBy = p.OwnerId;
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
                 if (p.Ion) World.Gunnery.IonHit(ship, dmg);
-                ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId);
+                ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId, p.Gun);
                 World.Round12.TorpedoSplashAt(sim, p, ship, pt, dmg);
                 World.Round13.AfterHit(sim, p, ship, pt, dmg);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
@@ -246,8 +249,9 @@ public static class CombatModel
     // ------------------------------------------------------------- hasar
 
     /// <summary>Kalkan → zırh/parça → gövde (karar 348).</summary>
-    public static void ApplyHit(Simulation sim, Ship ship, Vector2 worldPoint, int partIndex, float damage, DamageType type, string weaponId = "")
+    public static void ApplyHit(Simulation sim, Ship ship, Vector2 worldPoint, int partIndex, float damage, DamageType type, string weaponId = "", PartDef? gun = null)
     {
+        float vsShield = gun?.VsShield ?? 1f, vsArmor = gun?.VsArmor ?? 1f, vsHull = gun?.VsHull ?? 1f;
         var cs = sim.Combat;
         if (sim.Mech.God && ship == sim.PlayerShip) return; // hile: tanrı kipi
         ship.ShieldRegenTimer = cs.ShieldRegenDelay * World.Round15.RegenDelay(ship);
@@ -255,7 +259,7 @@ public static class CombatModel
         // 1) Kalkan
         if (ship.Shield > 0)
         {
-            float mul = cs.Multiplier(type, DamageLayer.Shield);
+            float mul = cs.Multiplier(type, DamageLayer.Shield) * vsShield;
             float effective = damage * mul;
             float absorbed = MathF.Min(ship.Shield, effective);
             ship.Shield -= absorbed;
@@ -268,13 +272,18 @@ public static class CombatModel
         sim.Emit(new CombatEvent(CombatEventKind.Hit, worldPoint, ship.Id, partIndex, type, weaponId));
 
         // 2) Parça (zırh plakası ya da başka parça)
-        float hullDamage = 0, partDealt = 0;
+        float hullDamage = 0, partDealt = 0, vsHullOnly = vsHull;
         if (partIndex >= 0 && ship.IsPartAlive(partIndex))
         {
             var def = ship.Design.Parts[partIndex].Def;
             var layer = def.Category == PartCategory.Armor ? DamageLayer.Armor : DamageLayer.Hull;
-            float mul = cs.Multiplier(type, layer);
-            if (type == DamageType.Explosive && layer == DamageLayer.Armor) mul *= def.ExplosiveResist; // reaktif zırh
+            float mul = cs.Multiplier(type, layer) * (layer == DamageLayer.Armor ? vsArmor : vsHull);
+            if (layer == DamageLayer.Armor)
+            {
+                mul *= Arsenal.Resist(def, type); // zırh malzemesi (reaktif, seramik, kristal...)
+                if (type == DamageType.Energy && def.HasTag("crystal") && ship.ShieldMax > 0) // kristal: emilen enerji kalkana
+                    ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + damage * Arsenal.CrystalToShield);
+            }
             float dealt = damage * mul;
             partDealt = dealt;
             float before = ship.PartHp[partIndex];
@@ -300,7 +309,7 @@ public static class CombatModel
         // 3) Gövde: hasar vurulan kareye işler (küçük gövde, kule ve yuvada tek can)
         if (hullDamage > 0)
         {
-            float dealt = hullDamage * cs.Multiplier(type, DamageLayer.Hull);
+            float dealt = hullDamage * cs.Multiplier(type, DamageLayer.Hull) * vsHullOnly;
             if (HullDamage.Applies(ship)) HullDamage.Apply(sim, ship, worldPoint, dealt, type, weaponId);
             else ship.HullHp -= dealt;
             if (ship.HullHp <= 0) ship.HullHp = 0;

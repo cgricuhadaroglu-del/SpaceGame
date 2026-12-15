@@ -72,7 +72,7 @@ public static class Round15
 
     public static DamageType? MainType(ShipDesign d) =>
         d.Parts.Where(p => p.Def.IsGun && p.Def.Damage > 0).GroupBy(p => p.Def.DamageType)
-            .OrderByDescending(g => g.Sum(p => p.Def.Damage * p.Def.FireRate)).Select(g => (DamageType?)g.Key).FirstOrDefault();
+            .OrderByDescending(g => g.Sum(p => p.Def.Damage * p.Def.SustainedRate)).Select(g => (DamageType?)g.Key).FirstOrDefault();
 
     /// <summary>Filonun savunma eğilimi: 0 kalkan ağır (kinetik karşı), 1 zırh ağır (enerji karşı), -1 yok.</summary>
     public static int Lean(Simulation sim)

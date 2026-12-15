@@ -827,7 +827,7 @@ public partial class TradePanel : CanvasLayer
     /// <summary>Dükkân kıyası (görev 314): parçanın ana değeri, gemindeki aynı türün en iyisine göre.</summary>
     public static float KeyValue(PartDef d) => d.Category switch
     {
-        PartCategory.Weapon or PartCategory.Turret => d.Damage * d.FireRate * System.Math.Max(1, d.Pellets),
+        PartCategory.Weapon or PartCategory.Turret => d.Damage * d.SustainedRate * System.Math.Max(1, d.Pellets),
         PartCategory.Shield => d.ShieldCapacity,
         PartCategory.Armor => d.Hp,
         PartCategory.Reactor => d.PowerOutput,

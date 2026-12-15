@@ -4871,3 +4871,104 @@ FACTION_ASH,The Ash,Kül
 FACTION_TALLY,The Tally,Sayıcılar
 CODEX_FACTION_ASH_TEXT,"A few systems far out on the rim that republic charts still mark as unclaimed: places where the fence leaks. The stations glow like banked embers and answer no hail; nothing docks there, nothing is sold. Thin splinter ships with cracks of light keep watch and attack whatever comes close. Nobody who went in came back to describe them, so the republics still say nobody has seen the Ash.","Cumhuriyet haritalarının hâlâ sahipsiz gösterdiği, kıyının uzağında birkaç sistem: çitin sızdırdığı yerler. İstasyonları küllenmiş kor gibi parlar ve hiçbir çağrıya yanıt vermez; oraya yanaşılmaz, orada bir şey satılmaz. Işık çatlaklı ince kıymık gemiler nöbet tutar, yaklaşana saldırır. Giren dönüp anlatmadığı için cumhuriyetlerde hâlâ Kül'ü kimse görmedi denir."
 CODEX_FACTION_TALLY_TEXT,"The Tally keep a few systems where they count the gates. Their stations and ships are clusters of black-and-white cubes joined by bridges, with no crew aboard. They trade exactly and forget nothing. They do not sell their ships to strangers: only to those they have counted long enough to trust the number.","Sayıcılar, kapıları saydıkları birkaç sistemi tutar. İstasyonları ve gemileri köprülerle bağlı siyah beyaz küp kümeleridir, içlerinde tayfa yoktur. Tam ölçüyle ticaret yapar, hiçbir şeyi unutmaz. Gemilerini yabancıya satmazlar: yalnız, sayısına güvenecek kadar uzun saydıklarına."
+PART_ENGINE_PULSE,Pulse engine (T2),Darbe motoru (T2)
+PART_DESC_ENGINE_PULSE,"Detonation engine: strong push for little power, instant response, but it runs hot.","Patlamalı motor: az enerjiyle güçlü itki, anında tepki, ama çok ısınır."
+PART_ENGINE_NUCLEAR,Nuclear thermal engine (T3),Nükleer termal motor (T3)
+PART_DESC_ENGINE_NUCLEAR,"Its own reactor heats the propellant: very high thrust for almost no ship power. Heavy, hot and slow to spool up.","Yakıtı kendi reaktörü ısıtır: gemiden neredeyse enerji çekmeden çok yüksek itki. Ağır, sıcak, geç toparlar."
+PART_ENGINE_ION_ARRAY,Ion array (T3),İyon dizisi (T3)
+PART_DESC_ENGINE_ION_ARRAY,"Four ion grids in one frame: light, cool and frugal. Takes a long time to reach full thrust.","Tek çerçevede dört iyon ızgarası: hafif, soğuk, tutumlu. Tam itkiye geç çıkar."
+PART_ENGINE_TORCH,Fusion torch (T4),Füzyon meşalesi (T4)
+PART_DESC_ENGINE_TORCH,A compact fusion lance: the most thrust a medium bay can hold. Power hungry and hot.,"Küçük füzyon mızrağı: orta yuvaya sığan en yüksek itki. Çok enerji ister, çok ısınır."
+PART_ENGINE_GRAV,Gravity drive (T5),Çekim sürücüsü (T5)
+PART_DESC_ENGINE_GRAV,"No exhaust: pushes the same in every direction and turns the ship as well. Cool running, very power hungry.","Egzoz yok: her yöne aynı güçle iter, gemiyi de döndürür. Isınmaz, çok enerji ister."
+PART_ARMOR_COMPOSITE,Composite armor (T2),Kompozit zırh (T2)
+PART_DESC_ARMOR_COMPOSITE,Woven plate: a little weaker than steel at well under two thirds of the mass. For fast ships.,"Dokuma plaka: çelikten biraz zayıf, kütlesi üçte ikisinden az. Hızlı gemiler için."
+PART_ARMOR_CERAMIC,Ceramic armor (T2),Seramik zırh (T2)
+PART_DESC_ARMOR_CERAMIC,"Heat tiles: energy weapons do about half damage, but slugs crack it faster.","Isı karoları: enerji silahları yaklaşık yarı hasar verir, ama mermi daha çabuk çatlatır."
+PART_ARMOR_DENSE,Dense alloy armor (T3),Yoğun alaşım zırh (T3)
+PART_DESC_ARMOR_DENSE,A slab of heavy alloy: more than twice the health of steel and shrugs off slugs. Very heavy.,"Ağır alaşım kütlesi: çeliğin iki katından fazla can, mermiye dirençli. Çok ağır."
+PART_ARMOR_CRYSTAL,Crystal lattice armor (T3),Kristal kafes zırh (T3)
+PART_DESC_ARMOR_CRYSTAL,Orun-grown lattice: scatters energy fire and feeds part of it into the shield. Shatters under slugs.,"Orun işi kafes: enerji atışını dağıtır, bir kısmını kalkana verir. Mermi altında kırılır."
+PART_ARMOR_BIO,Living plate (T3),Canlı plaka (T3)
+PART_DESC_ARMOR_BIO,Grown shell that slowly heals itself. Energy fire burns it faster.,Kendini yavaşça onaran yetiştirilmiş kabuk. Enerji atışı onu daha çabuk yakar.
+PART_SCATTER_CANNON,Scatter cannon,Saçma topu
+PART_DESC_SCATTER_CANNON,"Fixed gun. A wide blast of eight pellets: brutal at the hull, nearly harmless at the end of its short reach.","Sabit silah. Sekiz saçmalık geniş atış: dip dibe çok sert, kısa menzilinin sonunda neredeyse etkisiz."
+PART_SCATTER_T3,Heavy scatter cannon (T3),Ağır saçma topu (T3)
+PART_DESC_SCATTER_T3,Fixed gun. Ten heavier pellets per blast; still a point-blank weapon.,Sabit silah. Atış başına on ağır saçma; yine dip dibe silahı.
+PART_GATLING,Gatling gun (T2),Gatling topu (T2)
+PART_DESC_GATLING,"Fixed gun. Rotating barrels: starts slow and climbs to fifteen rounds a second while the trigger is held. Sprays a little, drinks ammunition.","Sabit silah. Dönen namlular: yavaş başlar, tetik basılı kaldıkça saniyede on beş atışa çıkar. Biraz saçar, çok mermi yer."
+PART_GATLING_T4,Vulcan gun (T4),Vulkan topu (T4)
+PART_DESC_GATLING_T4,"Fixed gun. Heavier rotary cannon: longer spin-up, eighteen rounds a second at full speed.","Sabit silah. Ağır döner top: daha geç hızlanır, tam hızda saniyede on sekiz atış."
+PART_TURRET_GATLING,Gatling turret (T3),Gatling tareti (T3)
+PART_DESC_TURRET_GATLING,Turret. Twin rotary barrels that track fast targets; needs a moment to spin up.,Taret. Hızlı hedefi izleyen ikiz döner namlu; hızlanması biraz sürer.
+PART_SNIPER_CANNON,Marksman cannon (T2),Keskin nişancı topu (T2)
+PART_DESC_SNIPER_CANNON,"Fixed gun. One heavy, very fast slug every few seconds at more than twice a cannon's range. The slug hits harder the farther it flies.","Sabit silah. Birkaç saniyede bir, topun iki katından uzun menzile çok hızlı tek ağır mermi. Mermi uzaklaştıkça daha sert vurur."
+PART_SNIPER_T4,Gauss marksman (T4),Gauss keskin nişancı (T4)
+PART_DESC_SNIPER_T4,"Fixed gun. Rail-driven long gun: the longest reach of any direct weapon, pierces armor.","Sabit silah. Ray sürücülü uzun namlu: doğrudan atışlı silahların en uzun menzili, zırh deler."
+PART_PULSE_LASER,Pulse laser (T2),Darbe lazeri (T2)
+PART_DESC_PULSE_LASER,"Fixed gun. Four hard bolts in a burst, then a pause to recharge.","Sabit silah. Art arda dört sert atış, sonra yeniden dolmak için bekler."
+PART_PULSE_LASER_T4,Heavy pulse laser (T4),Ağır darbe lazeri (T4)
+PART_DESC_PULSE_LASER_T4,Fixed gun. Five-bolt bursts with long reach.,Sabit silah. Uzun menzilli beşli darbe.
+PART_DISRUPTOR,Shield disruptor (T2),Kalkan bozucu (T2)
+PART_DESC_DISRUPTOR,"Fixed gun. Tears shields down at twice a laser's rate, but barely scratches armor and hull.","Sabit silah. Kalkanı lazerin iki katı hızla indirir, ama zırhı ve gövdeyi neredeyse çizmez."
+PART_THERMAL_LANCE,Thermal lance (T3),Isıl mızrak (T3)
+PART_DESC_THERMAL_LANCE,Fixed gun. Short-range cutting beam: the only energy weapon that melts armor. Weak against shields.,Sabit silah. Kısa menzilli kesici ışın: zırhı eriten tek enerji silahı. Kalkana karşı zayıf.
+PART_PLASMA_THROWER,Plasma thrower (T3),Plazma püskürtücü (T3)
+PART_DESC_PLASMA_THROWER,Fixed gun. A slow stream of burning plasma at very short range; sets what it touches on fire.,Sabit silah. Çok kısa menzilde yavaş akan yanan plazma; değdiğini tutuşturur.
+PART_ROCKET_SALVO,Rocket salvo (T2),Roket salvosu (T2)
+PART_DESC_ROCKET_SALVO,"Fixed gun. Six unguided rockets in one second, then a long reload. Cannot be jammed, cannot turn.","Sabit silah. Bir saniyede altı güdümsüz roket, sonra uzun dolum. Karıştırılamaz, dönemez."
+TECH_T_ROTARY,Rotary guns,Döner namlular
+TECH_T_ROTARY_DESC,unlocks the gatling gun,gatling topu açılır
+TECH_T_MARKSMAN,Long guns,Uzun namlular
+TECH_T_MARKSMAN_DESC,unlocks the marksman cannon,keskin nişancı topu açılır
+TECH_T_PULSE_OPTICS,Pulse optics,Darbe optiği
+TECH_T_PULSE_OPTICS_DESC,unlocks pulse laser and shield disruptor,darbe lazeri ve kalkan bozucu açılır
+TECH_T_COMPOSITES,Composites and ceramics,Kompozit ve seramik
+TECH_T_COMPOSITES_DESC,unlocks composite and ceramic armor,kompozit ve seramik zırh açılır
+TECH_T_PULSE_DRIVE,Pulse detonation,Darbeli yanma
+TECH_T_PULSE_DRIVE_DESC,unlocks the pulse engine,darbe motoru açılır
+TECH_T_CLOSE_ASSAULT,Close assault,Yakın hücum
+TECH_T_CLOSE_ASSAULT_DESC,"unlocks heavy scatter cannon, thermal lance and plasma thrower","ağır saçma topu, ısıl mızrak ve plazma püskürtücü açılır"
+TECH_T_DENSE_ALLOYS,Dense alloys,Yoğun alaşımlar
+TECH_T_DENSE_ALLOYS_DESC,unlocks dense alloy armor,yoğun alaşım zırh açılır
+TECH_T_LATTICE,Crystal lattice,Kristal kafes
+TECH_T_LATTICE_DESC,unlocks crystal lattice armor (needs Orun standing),kristal kafes zırh açılır (Orun itibarı ister)
+TECH_T_BIO_PLATING,Living plate,Canlı plaka
+TECH_T_BIO_PLATING_DESC,unlocks self-healing living plate,kendini onaran canlı plaka açılır
+TECH_T_NUCLEAR_DRIVE,Nuclear propulsion,Nükleer itki
+TECH_T_NUCLEAR_DRIVE_DESC,unlocks the nuclear thermal engine,nükleer termal motor açılır
+TECH_T_ION_GRID,Ion grids,İyon ızgaraları
+TECH_T_ION_GRID_DESC,unlocks the ion array,iyon dizisi açılır
+TECH_T_GAUSS,Gauss drivers,Gauss sürücüleri
+TECH_T_GAUSS_DESC,unlocks vulcan gun and gauss marksman,vulkan topu ve gauss keskin nişancı açılır
+TECH_T_GRAVITICS,Gravitics,Çekim bilimi
+TECH_T_GRAVITICS_DESC,unlocks the gravity drive,çekim sürücüsü açılır
+PART_TIP_SPINUP,Spins up: full fire rate after {0} s of holding fire,Hızlanır: {0} sn kesintisiz ateşten sonra tam atış hızı
+PART_TIP_BURST,"Burst of {0}, then {1} s pause","{0} atışlık darbe, sonra {1} sn bekler"
+PART_TIP_RANGE_FALL,Damage falls to {0}% at maximum range,Hasar menzil sonunda %{0}'e düşer
+PART_TIP_RANGE_GAIN,Damage rises to {0}% at maximum range,Hasar menzil sonunda %{0}'e çıkar
+PART_TIP_VS,"Shield ×{0}, armor ×{1}, hull ×{2}","Kalkan ×{0}, zırh ×{1}, gövde ×{2}"
+PART_TIP_RESIST,"Damage taken: kinetic ×{0}, energy ×{1}, explosive ×{2}","Aldığı hasar: kinetik ×{0}, enerji ×{1}, patlayıcı ×{2}"
+PART_TIP_SPOOL,Reaches full thrust in {0} s,Tam itkiye {0} sn'de çıkar
+PART_TIP_SELFREPAIR,Repairs itself slowly,Kendini yavaşça onarır
+PART_TIP_CRYSTAL,Feeds absorbed energy fire into the shield,Emdiği enerji atışını kalkana verir
+PART_TIP_ALPHA,Per shot: {0},Atış başına: {0}
+ENGINE_TECH_CHEMICAL,Chemical rocket,Kimyasal roket
+ENGINE_TECH_ION,Ion drive,İyon sürücü
+ENGINE_TECH_PULSE,Pulse detonation,Darbeli yanma
+ENGINE_TECH_NUCLEAR,Nuclear thermal,Nükleer termal
+ENGINE_TECH_AFTERBURNER,Afterburner,Art yakıcı
+ENGINE_TECH_VECTOR,Vectoring thruster,Yönlü itici
+ENGINE_TECH_PLASMA,Plasma drive,Plazma sürücü
+ENGINE_TECH_FUSION,Fusion drive,Füzyon sürücü
+ENGINE_TECH_TORCH,Fusion torch,Füzyon meşalesi
+ENGINE_TECH_ANTIMATTER,Antimatter drive,Karşımadde sürücü
+ENGINE_TECH_GRAV,Gravity drive,Çekim sürücüsü
+ARMOR_MAT_STEEL,Steel,Çelik
+ARMOR_MAT_COMPOSITE,Composite,Kompozit
+ARMOR_MAT_CERAMIC,Ceramic,Seramik
+ARMOR_MAT_DENSE,Dense alloy,Yoğun alaşım
+ARMOR_MAT_CRYSTAL,Crystal lattice,Kristal kafes
+ARMOR_MAT_BIO,Living plate,Canlı plaka
+ARMOR_MAT_REACTIVE,Reactive,Reaktif
+ARMOR_MAT_NANITE,Nanite,Nanit

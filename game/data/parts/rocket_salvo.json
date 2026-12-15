@@ -1,0 +1,25 @@
+{
+  "id": "rocket_salvo",
+  "category": "weapon",
+  "tier": 2,
+  "width": 2,
+  "height": 1,
+  "mass": 2.1,
+  "hp": 18,
+  "powerDraw": 1,
+  "tags": [
+    "explosive",
+    "salvo"
+  ],
+  "damage": 32,
+  "fireRate": 6,
+  "projectileSpeed": 38,
+  "range": 60,
+  "damageType": "explosive",
+  "burst": 6,
+  "burstPause": 6,
+  "jitter": 7,
+  "shotLoad": 0.5,
+  "magazine": 36,
+  "price": 800
+}

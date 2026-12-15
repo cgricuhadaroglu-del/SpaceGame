@@ -12,5 +12,6 @@
   "price": 3200,
   "tags": [
     "plasma"
-  ]
+  ],
+  "spool": 0.4
 }

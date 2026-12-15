@@ -1,0 +1,19 @@
+{
+  "id": "engine_grav",
+  "category": "engine",
+  "tier": 5,
+  "width": 2,
+  "height": 2,
+  "mass": 3.0,
+  "hp": 70,
+  "powerDraw": 12,
+  "thrust": 600,
+  "maneuverThrust": 600,
+  "torque": 300,
+  "spool": 0.3,
+  "price": 9000,
+  "tags": [
+    "grav",
+    "cool"
+  ]
+}

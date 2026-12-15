@@ -167,7 +167,7 @@ public static class Logistics
                 best = (w + h) * (hasSource ? BlockedPenalty : 0.5f); // kaynak yok: gövde boyunca taşınır
             }
             dist[i] = best;
-            demand += p.Def.FireRate * (2 * best + 1) / Load;
+            demand += p.Def.SustainedRate * p.Def.ShotLoad * (2 * best + 1) / Load;
         }
         float runners = Runners(d);
         float factor = demand <= 0 ? 1f : MathF.Min(1f, runners * Speed / demand);
@@ -266,7 +266,7 @@ public static class Logistics
     public static bool CanFire(Simulation sim, Ship s, int part)
     {
         if (!IsSupplied(s.Design.Parts[part].Def) || !Physical(sim, s)) return true;
-        return State(s).Buffer[part] >= 1f;
+        return State(s).Buffer[part] >= s.Design.Parts[part].Def.ShotLoad;
     }
 
     /// <summary>Atış bekleme çarpanı: uzakta soyut çarpana bölünür, yakında 1 (tampon belirler).</summary>
@@ -276,7 +276,7 @@ public static class Logistics
     {
         if (!IsSupplied(s.Design.Parts[part].Def) || !Physical(sim, s)) return;
         var c = State(s);
-        c.Buffer[part] = MathF.Max(0, c.Buffer[part] - 1);
+        c.Buffer[part] = MathF.Max(0, c.Buffer[part] - s.Design.Parts[part].Def.ShotLoad);
     }
 
     /// <summary>Tamponları taşıma kapasitesine göre doldur: kapasite eksik silahlar arasında yol uzunluğuyla paylaşılır,

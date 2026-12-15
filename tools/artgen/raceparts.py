@@ -938,3 +938,5 @@ PARTS.update({
 })
 
 import racebig  # v0.59: büyük parçalarda ırk başına ayrı kompozisyon
+
+import racearms  # v0.61: silah ve motor aileleri

@@ -345,7 +345,7 @@ public static class Roster
             {
                 var d = parts[i].Def;
                 if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || s.Agents!.Any(o => o != a && o.Task == 4 && o.Part == i)) continue;
-                float v = d.Damage * d.FireRate * Math.Max(1, d.Pellets);
+                float v = d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
                 if (v > bv) { bv = v; best = i; }
             }
             if (best >= 0) { a.Task = 4; a.Part = best; Go(s, a, parts[best].CellCenter + new Vector2(-0.35f, 0.25f)); return; }

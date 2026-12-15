@@ -428,6 +428,7 @@ public partial class EditorScreen
 
             var def = p;
             var icon = p.Shape is not null ? ShipView.ShapeIcon(CellShapes.Char(p.Shape, 0), p.Tier >= 4 ? new Color(0.42f, 0.44f, 0.5f) : new Color(0.6f, 0.58f, 0.55f))
+                : ShipView.CodeMaterial(p) is { } pmat ? ShipView.MaterialIcon(pmat)
                 : Logistics.IsCorridor(p) || Logistics.IsQuarters(p) ? null : ShipArt.Part(p.Art)?.Lit.DiffuseTexture;
             var b = new Button
             {
@@ -537,7 +538,7 @@ public partial class EditorScreen
         if (d.Parts.Any(p => p.Def.IsGun))
         {
             var guns = d.Parts.Where(p => p.Def.IsGun).ToList();
-            float Dps(IEnumerable<PlacedPart> l) => l.Sum(p => p.Def.Damage * p.Def.FireRate * Mathf.Max(1, p.Def.Pellets));
+            float Dps(IEnumerable<PlacedPart> l) => l.Sum(p => p.Def.Damage * p.Def.SustainedRate * Mathf.Max(1, p.Def.Pellets));
             var fixedG = guns.Where(p => p.Def.Category != PartCategory.Turret).ToList();
             var turrets = guns.Where(p => p.Def.Category == PartCategory.Turret).ToList();
             sb.Append("\n" + string.Format(Tr("EDITOR_GUN_SUMMARY"), fixedG.Count, Dps(fixedG), turrets.Count, Dps(turrets)));

@@ -38,6 +38,10 @@ public sealed class Projectile
     public float BoostTo { get; init; }
     public int Payload { get; init; }
     public bool Jammed { get; set; }
+    /// <summary>v0.61: menzil hasarı (başlangıç ömrü ve menzil sonu çarpanı) ve atan silahın kaydı (katman çarpanları).</summary>
+    public float Life0 { get; init; }
+    public float RangeDamage { get; init; } = 1f;
+    public PartDef? Gun { get; init; }
 
     public Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PrevPosition, Position, alpha);
 }

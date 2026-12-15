@@ -13,5 +13,6 @@
   "tags": [
     "heavy",
     "hot"
-  ]
+  ],
+  "spool": 0.5
 }

@@ -237,6 +237,16 @@ public partial class ShipView : Node2D
                     hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : hpRatio < 0.5f ? new Color(0.72f, 0.66f, 0.62f) : null);
                 continue;
             }
+            if (CodeMaterial(p.Def) is { } mat)
+            {
+                // malzeme zırhı (v0.61) kodla çizilir: parça birden çok kareyse kare kare
+                var pr = PartRect(design, p);
+                Color? mm = hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : hpRatio < 0.5f ? new Color(0.72f, 0.66f, 0.62f) : null;
+                for (float yy = pr.Position.Y; yy < pr.End.Y - 1f; yy += U)
+                    for (float xx = pr.Position.X; xx < pr.End.X - 1f; xx += U)
+                        DrawMaterialArmor(this, new Rect2(xx, yy, U, U), mat, mm);
+                continue;
+            }
             if (p.Def.Category == PartCategory.Turret && Ship is not null && !_lod && hpRatio > 0f)
             {
                 // v0.59: uçuşta taretin sabit namlulu sprite'ı çizilmez (dönen kod kafasının altında ikinci bir namlu kalıyordu);
@@ -1505,7 +1515,8 @@ public partial class EmitView : Node2D
             }
         }
 
-        float thrust = Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
+        // v0.61: toparlanan motorlarda (iyon, nükleer) alev gaz düzeyini izler, anında tam boya çıkmaz
+        float thrust = ship.SpoolTime > 0.01f && ship.Control.Thrust > 0 ? Mathf.Clamp(ship.Throttle, 0f, 1f) : Mathf.Clamp(ship.Control.Thrust, 0f, 1f);
         for (int i = 0; i < design.Parts.Count; i++)
         {
             var p = design.Parts[i];
@@ -1515,7 +1526,7 @@ public partial class EmitView : Node2D
             if (ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe && (!inner || Source.Roof < 0.5f))
                 Source.DrawPartTexture(design, p, pe, this, p.Def.Category == PartCategory.Reactor ? new Color(0.45f, 0.45f, 0.45f, 1f - Source.Roof * 2f) : inner ? new Color(1, 1, 1, 1f - Source.Roof * 2f) : null);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
-                DrawFlame(ShipView.PartRect(design, p), thrust, FlameStyle(p.Def, ship.Style ?? ""));
+                DrawFlame(ShipView.PartRect(design, p), thrust, FlameStyle(p.Def, ship.Style ?? ""), EngineFx.Of(p.Def));
         }
     }
 
@@ -1527,6 +1538,10 @@ public partial class EmitView : Node2D
     {
         bool T(string t) => System.Array.IndexOf(def.Tags, t) >= 0;
         if (T("silent")) return (new Color(1f, 0.45f, 0.4f), 0.22f, 1.1f); // Sayıcılar: alev yok, yalnız soluk kırmızı parıltı
+        if (T("grav")) return (new Color(0.62f, 0.5f, 1f), 0.9f, 1f);
+        if (T("torch")) return (new Color(0.62f, 0.9f, 1f), 1.5f, 0.9f);
+        if (T("nuclear")) return (new Color(1f, 0.82f, 0.9f), 1.45f, 0.7f);
+        if (T("pulse")) return (new Color(1f, 0.7f, 0.28f), 1.15f, 1f);
         if (T("ion")) return (new Color(0.5f, 0.82f, 1f), 1.7f, 0.5f);
         if (T("afterburner")) return (new Color(1f, 0.62f, 0.22f), 1.6f, 0.95f);
         if (T("antimatter")) return (new Color(1f, 0.6f, 0.85f), 1.25f, 1f);
@@ -1548,7 +1563,7 @@ public partial class EmitView : Node2D
         return (c, 1f, 1f);
     }
 
-    private void DrawFlame(Rect2 engineRect, float thrust, (Color Col, float Len, float Wid) fs)
+    private void DrawFlame(Rect2 engineRect, float thrust, (Color Col, float Len, float Wid) fs, EngineFx.Kind kind = EngineFx.Kind.Soft)
     {
         var col = fs.Col;
         float time = Time.GetTicksMsec() * 0.001f;
@@ -1563,6 +1578,8 @@ public partial class EmitView : Node2D
         // geniş soluk hale, renkli gövde, sıcak beyaz çekirdek (yumuşak dokular, toplamalı)
         // sanat turu 6: alev renkli kalsın. Büyük motorlarda boy kısılır, beyaz çekirdek küçük ve kısa; doygun gövde okunur
         len = Mathf.Min(len, 26f + h * 2.6f);
+        if (kind is EngineFx.Kind.Ion or EngineFx.Kind.Torch or EngineFx.Kind.Nuclear or EngineFx.Kind.Grav) len /= flicker; // sabit ışınlar titremez
+        if (EngineFx.Draw(this, kind, head, engineRect.Size.Y, len, thrust, col, time, seed, ShipView.CrewDetail)) return;
         Glow.Streak(this, head + Vector2.Right * h * 0.2f, Vector2.Right, len * 1.5f, h * 0.95f, new Color(col, 0.1f * thrust + 0.04f));   // 14.12: dar ve uzun hale (koni değil jet)
         Glow.Streak(this, head + Vector2.Right * h * 0.1f, Vector2.Right, len, h * 0.62f, new Color(col.Darkened(0.12f), 0.7f));
         Glow.Streak(this, head, Vector2.Right, len * 0.6f, h * 0.36f, new Color(col.Lightened(0.25f), 0.75f), Glow.Hot);

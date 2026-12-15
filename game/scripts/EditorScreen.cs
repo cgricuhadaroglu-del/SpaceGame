@@ -795,7 +795,29 @@ public partial class EditorScreen : Node2D
         if (p.PowerOutput > 0) lines.Add($"{Tr("STAT_POWER")}: +{p.PowerOutput:0.#}");
         if (p.PowerDraw > 0) lines.Add($"{Tr("STAT_POWER")}: -{p.PowerDraw:0.#}");
         if (p.Thrust > 0) lines.Add($"{Tr("EDITOR_THRUST")}: {p.Thrust:0}");
-        if (p.IsGun) lines.Add($"{Tr("EDITOR_DPS")}: {p.Damage * p.FireRate:0.#}  ({Tr("EDITOR_RANGE")} {p.Range:0})");
+        if (p.Category == PartCategory.Engine)
+        {
+            lines.Add(Tr("ENGINE_TECH_" + Uzay.Sim.Combat.Arsenal.EngineTech(p).ToUpperInvariant()));
+            if (p.Spool > 0) lines.Add(string.Format(Tr("PART_TIP_SPOOL"), p.Spool.ToString("0.#")));
+        }
+        if (p.Category == PartCategory.Armor && !p.HasTag("door"))
+        {
+            lines.Add(Tr("ARMOR_MAT_" + Uzay.Sim.Combat.Arsenal.ArmorMaterial(p).ToUpperInvariant()));
+            if (p.KineticResist != 1f || p.EnergyResist != 1f || p.ExplosiveResist != 1f)
+                lines.Add(string.Format(Tr("PART_TIP_RESIST"), p.KineticResist.ToString("0.##"), p.EnergyResist.ToString("0.##"), p.ExplosiveResist.ToString("0.##")));
+            if (p.HasTag("crystal")) lines.Add(Tr("PART_TIP_CRYSTAL"));
+        }
+        if (p.HasTag("selfrepair")) lines.Add(Tr("PART_TIP_SELFREPAIR"));
+        if (p.IsGun && !p.HasTag("pd"))
+        {
+            lines.Add($"{Tr("EDITOR_DPS")}: {p.Damage * p.SustainedRate * Mathf.Max(1, p.Pellets):0.#}  ({Tr("EDITOR_RANGE")} {p.Range:0})");
+            lines.Add(string.Format(Tr("PART_TIP_ALPHA"), (p.Damage * Mathf.Max(1, p.Pellets)).ToString("0.#")));
+            if (p.SpinUp > 0) lines.Add(string.Format(Tr("PART_TIP_SPINUP"), p.SpinUp.ToString("0.#")));
+            if (p.Burst > 1) lines.Add(string.Format(Tr("PART_TIP_BURST"), p.Burst, p.BurstPause.ToString("0.#")));
+            if (p.RangeDamage < 1f) lines.Add(string.Format(Tr("PART_TIP_RANGE_FALL"), (p.RangeDamage * 100).ToString("0")));
+            if (p.RangeDamage > 1f) lines.Add(string.Format(Tr("PART_TIP_RANGE_GAIN"), (p.RangeDamage * 100).ToString("0")));
+            if (p.VsShield != 1f || p.VsArmor != 1f || p.VsHull != 1f) lines.Add(string.Format(Tr("PART_TIP_VS"), p.VsShield.ToString("0.#"), p.VsArmor.ToString("0.#"), p.VsHull.ToString("0.#")));
+        }
         if (p.ShieldCapacity > 0) lines.Add($"{Tr("HUD_SHIELD")}: {p.ShieldCapacity:0}");
         if (p.Cargo > 0) lines.Add($"{Tr("STAT_CARGO")}: {p.Cargo:0}");
         lines.Add($"{Tr("STAT_HP")}: {p.Hp:0}");

@@ -207,6 +207,7 @@ public partial class EditorOverlay : Node2D
             var grect = WorldRect(it.Def, it.Rot, it.Pos);
             var art = Logistics.IsCorridor(it.Def) || Logistics.IsQuarters(it.Def) ? null : ShipArt.Part(it.Def.Art);
             if (it.Def.Shape is not null) ShipView.DrawShapedArmor(this, grect, CellShapes.Char(it.Def.Shape, it.Rot), "", it.Def.Tier, tint);
+            else if (ShipView.CodeMaterial(it.Def) is { } gmat) ShipView.DrawMaterialArmor(this, grect, gmat, tint);
             else if (art is not null)
             {
                 var size = new Vector2(it.Def.Width * U, it.Def.Height * U);

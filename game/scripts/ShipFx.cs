@@ -65,7 +65,7 @@ public partial class ShipFx : Node2D
             var fwd = Vector2.FromAngle(ang);
             var vel = new Vector2(s.Velocity.X, s.Velocity.Y) * U;
             var d = s.Design;
-            float thrust = Mathf.Clamp(s.Control.Thrust, 0f, 1f);
+            float thrust = s.SpoolTime > 0.01f && s.Control.Thrust > 0 ? Mathf.Clamp(s.Throttle, 0f, 1f) : Mathf.Clamp(s.Control.Thrust, 0f, 1f);
             // --- motor izi
             if (thrust > 0.05f)
             {
@@ -85,6 +85,19 @@ public partial class ShipFx : Node2D
                         // sanat turu v0.44: iz, motorun alev imzasından renk ve boy alır (iyon ince uzun mavi, Kül geniş sis, Sayıcı izsiz)
                         var fs = EmitView.FlameStyle(p.Def, s.Style ?? "");
                         if (fs.Len < 0.3f) continue;
+                        // v0.61: iz de teknolojiye göre. Darbe motoru kesik topaklar bırakır, kimyasal kurum tüttürür,
+                        // çekim sürücüsü iz bırakmaz, iyon ve meşale ince ve uzun ömürlü çizgi çeker.
+                        var ek = EngineFx.Of(p.Def);
+                        if (ek == EngineFx.Kind.Grav) continue;
+                        float now = Time.GetTicksMsec() * 0.001f;
+                        if (ek == EngineFx.Kind.Pulse && (now * 9f + i * 0.37f) % 1f > 0.45f) continue;
+                        if (ek == EngineFx.Kind.Chemical && _rng.Randf() < 0.12f)
+                            Spawn(new P { Kind = Kind.Smoke, Pos = wp - fwd * p.H * U * 0.8f, Vel = vel * 0.2f - fwd * 40f + new Vector2(_rng.RandfRange(-10, 10), _rng.RandfRange(-10, 10)), Life = 0.9f, Size = p.H * U * 0.16f, Color = new Color(0.3f, 0.27f, 0.25f) });
+                        if (ek is EngineFx.Kind.Ion or EngineFx.Kind.Torch)
+                        {
+                            Spawn(new P { Kind = Kind.Trail, Pos = wp, Vel = vel * 0.05f - fwd * 20f, Life = (1.3f + 0.5f * thrust) * (0.8f + 0.25f * cls), Size = p.H * U * (ek == EngineFx.Kind.Ion ? 0.12f : 0.16f), Color = fs.Col.Lerp(Colors.White, 0.35f) });
+                            continue;
+                        }
                         Spawn(new P { Kind = Kind.Trail, Pos = wp, Vel = vel * 0.15f - fwd * (30f + 6f * cls) * fs.Len, Life = (0.55f + 0.25f * thrust) * (0.8f + 0.25f * cls) * Mathf.Lerp(0.8f, 1.5f, Mathf.Clamp(fs.Len - 0.6f, 0f, 1f)), Size = p.H * U * (0.28f + 0.04f * cls) * Mathf.Clamp(fs.Wid, 0.6f, 1.5f), Color = fs.Col.Lerp(Colors.White, 0.12f) });
                     }
                 }

@@ -1,0 +1,24 @@
+{
+  "id": "scatter_cannon",
+  "category": "weapon",
+  "tier": 1,
+  "width": 2,
+  "height": 1,
+  "mass": 1.7,
+  "hp": 22,
+  "powerDraw": 1,
+  "tags": [
+    "kinetic",
+    "scatter"
+  ],
+  "damage": 6,
+  "fireRate": 0.8,
+  "projectileSpeed": 42,
+  "range": 20,
+  "damageType": "kinetic",
+  "pellets": 8,
+  "spread": 24,
+  "rangeDamage": 0.35,
+  "magazine": 40,
+  "price": 380
+}

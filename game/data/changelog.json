@@ -3,6 +3,21 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.61", "date": "2026-12-15",
+      "tr": [
+        "Motor teknolojileri: darbe motoru (T2), nükleer termal motor ve iyon dizisi (T3), füzyon meşalesi (T4), çekim sürücüsü (T5). Her teknolojinin alevi ve izi ayrı biçimde. İyon ve nükleer motorlar tam itkiye geç çıkar.",
+        "Zırh malzemeleri: kompozit (hafif), seramik (enerjiye dirençli), yoğun alaşım (mermiye dirençli, çok ağır), kristal kafes (enerjiyi kalkana çevirir), canlı plaka (kendini onarır).",
+        "Yeni silah aileleri: gatling (tetik basılı kaldıkça hızlanır), keskin nişancı topu (uzakta daha sert vurur), saçma topu (dip dibe sert), darbe lazeri, kalkan bozucu, ısıl mızrak (zırh eritir), plazma püskürtücü, roket salvosu, gatling tareti.",
+        "13 yeni teknoloji; parça ipuçlarında malzeme, direnç, darbe ve hızlanma bilgisi."
+      ],
+      "en": [
+        "Engine technologies: pulse engine (T2), nuclear thermal engine and ion array (T3), fusion torch (T4), gravity drive (T5). Each technology has its own flame and trail. Ion and nuclear engines take time to reach full thrust.",
+        "Armor materials: composite (light), ceramic (resists energy), dense alloy (resists slugs, very heavy), crystal lattice (feeds energy into the shield), living plate (repairs itself).",
+        "New weapon families: gatling (speeds up while firing), marksman cannon (hits harder at range), scatter cannon (brutal up close), pulse laser, shield disruptor, thermal lance (melts armor), plasma thrower, rocket salvo, gatling turret.",
+        "13 new technologies; part tooltips show material, resistances, burst and spin-up."
+      ]
+    },
+    {
       "version": "0.57", "date": "2026-12-15",
       "tr": [
         "Irka özel gemiler: altı ırkın her birinin kendi gövde biçimiyle altı sınıfı var (yük gemisi, korvet, firkateyn, kruvazör, savaş gemisi, dretnot). Kehribar açılı ve çıkıntılı, Mavi damla biçimli, Korsan asimetrik ve yamalı, Orun hilal, Kül ok ucu ve kor çatlaklı, Sayıcılar köprülerle bağlı küp kümesi.",

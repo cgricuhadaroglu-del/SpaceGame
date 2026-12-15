@@ -1,0 +1,22 @@
+{
+  "id": "sniper_cannon",
+  "category": "weapon",
+  "tier": 2,
+  "width": 3,
+  "height": 1,
+  "mass": 2.6,
+  "hp": 22,
+  "powerDraw": 2,
+  "tags": [
+    "kinetic",
+    "sniper"
+  ],
+  "damage": 80,
+  "fireRate": 0.3,
+  "projectileSpeed": 160,
+  "range": 90,
+  "damageType": "kinetic",
+  "rangeDamage": 1.5,
+  "magazine": 24,
+  "price": 1100
+}

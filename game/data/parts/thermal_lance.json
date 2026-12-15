@@ -1,0 +1,22 @@
+{
+  "id": "thermal_lance",
+  "category": "weapon",
+  "tier": 3,
+  "width": 2,
+  "height": 1,
+  "mass": 1.8,
+  "hp": 24,
+  "powerDraw": 6,
+  "tags": [
+    "energy",
+    "thermal"
+  ],
+  "damage": 30,
+  "fireRate": 2,
+  "projectileSpeed": 80,
+  "range": 20,
+  "damageType": "energy",
+  "vsShield": 0.6,
+  "vsArmor": 2.5,
+  "price": 2100
+}

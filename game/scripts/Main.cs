@@ -587,6 +587,7 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--feedback-demo")) { OpenMenu(); _menu.OpenFeedback(); }
         if (OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
             { if (Player is { } jp) { jp.Teleport(jg.Position + new NVec(34, 10), 0); jp.Velocity = NVec.Zero; } GetTree().CreateTimer(1.0).Timeout += () => StartJump(jg); }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--arsenal-demo=")) is { } arsd && Player is { } arsp) ArsenalDemo(arsp, arsd.Substring("--arsenal-demo=".Length)); // bulutta görsel kontrol: motor/silah/zırh aileleri (v0.61)
         if (OS.GetCmdlineUserArgs().Contains("--cell-demo") && Player is { } cellp) CellDemo(cellp); // bulutta görsel kontrol: kare kare hasar, kopan parça
         if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
         {
@@ -823,7 +824,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.60";
+    public const string Version = "0.61";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

@@ -92,7 +92,7 @@ public static class Heat
         {
             var def = d.Parts[i].Def;
             if (!def.IsGun || def.FireRate <= 0) continue;
-            g += ShotHeat(d, i) * def.FireRate * Layout.For(d).Fire[i];
+            g += ShotHeat(d, i) * def.SustainedRate * Layout.For(d).Fire[i];
         }
         return g + RoleGear.EngineHeat(d);
     }

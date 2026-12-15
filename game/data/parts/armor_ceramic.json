@@ -1,0 +1,16 @@
+{
+  "id": "armor_ceramic",
+  "category": "armor",
+  "tier": 2,
+  "width": 1,
+  "height": 1,
+  "mass": 0.9,
+  "hp": 38,
+  "energyResist": 0.55,
+  "kineticResist": 1.2,
+  "price": 150,
+  "tags": [
+    "ceramic"
+  ],
+  "sprite": "armor_plate"
+}

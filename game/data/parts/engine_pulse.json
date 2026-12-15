@@ -1,0 +1,17 @@
+{
+  "id": "engine_pulse",
+  "category": "engine",
+  "tier": 2,
+  "width": 2,
+  "height": 2,
+  "mass": 4.4,
+  "hp": 40,
+  "powerDraw": 3,
+  "thrust": 430,
+  "maneuverThrust": 8,
+  "price": 950,
+  "tags": [
+    "pulse",
+    "hot"
+  ]
+}

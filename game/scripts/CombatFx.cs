@@ -156,6 +156,22 @@ public partial class CombatFx : Node2D
                     Color = e.WeaponId == "cannon_t3" ? new Color(0.75f, 0.9f, 1f) : WeaponColor(e.WeaponId), Debris = Scatter(10, 110), Weapon = e.WeaponId });
                 if (Settings.VfxScale > 0.5f) AddSmoke(pos, 2, 10f, 0.6f, null, e.WeaponId != "cannon_t3");
                 break;
+            case CombatEventKind.Hit when e.WeaponId is "sniper_cannon" or "sniper_t4":
+                // keskin nişancı: tek sert çakma, geniş halka ve uzağa saçılan kıvılcım
+                if (e.ShipId > 0) AddScar(e.ShipId, pos, 9f, 4f, false, new Color(1f, 0.7f, 0.3f));
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.45f, Size = 26, Color = e.WeaponId == "sniper_t4" ? new Color(0.7f, 0.9f, 1f) : new Color(1f, 0.85f, 0.55f), Debris = Scatter(14, 150), Weapon = "cannon_t3" });
+                if (Settings.VfxScale > 0.5f) AddSmoke(pos, 2, 12f, 0.7f);
+                break;
+            case CombatEventKind.Hit when e.WeaponId is "gatling" or "gatling_t4" or "turret_gatling" or "scatter_cannon" or "scatter_t3":
+                // sık küçük isabet: kısa kıvılcım, iz bırakmaz (yüzlerce isabet ekranı boğmasın)
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.16f, Size = 6, Color = new Color(1f, 0.85f, 0.5f), Debris = Scatter(3, 60), Weapon = e.WeaponId });
+                break;
+            case CombatEventKind.Hit when e.WeaponId is "thermal_lance" or "plasma_thrower":
+                // eriyen metal: kalıcı akkor iz ve alevli duman
+                if (e.ShipId > 0) AddScar(e.ShipId, pos, 8f, 5f, false, WeaponColor(e.WeaponId));
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.3f, Size = e.WeaponId == "thermal_lance" ? 15 : 9, Color = WeaponColor(e.WeaponId), Debris = Scatter(4, 50), Weapon = e.WeaponId });
+                if (Settings.VfxScale > 0.5f && _rng.Randf() < (e.WeaponId == "thermal_lance" ? 1f : 0.25f)) AddSmoke(pos, 1, 9f, 0.6f, null, true);
+                break;
             case CombatEventKind.Hit when e.Type == Uzay.Sim.Data.DamageType.Explosive:
                 if (e.ShipId > 0) AddScar(e.ShipId, pos, 12f, 4.5f, false, new Color(1f, 0.5f, 0.2f));
                 // füze isabeti: ateş topu + şok halkası + kıvılcım çizgileri + duman
@@ -237,6 +253,11 @@ public partial class CombatFx : Node2D
     internal static Color WeaponColor(string weapon) => weapon switch
     {
         "void_lance" => new Color(0.55f, 0.75f, 1f),
+        "pulse_laser" => new Color(0.3f, 1f, 0.85f),
+        "pulse_laser_t4" => new Color(0.45f, 0.95f, 1f),
+        "disruptor" => new Color(0.75f, 0.45f, 1f),
+        "thermal_lance" => new Color(1f, 0.62f, 0.2f),
+        "plasma_thrower" => new Color(0.5f, 0.72f, 1f),
         "ion_cannon" => new Color(0.4f, 0.75f, 1f),
         "point_defense" => new Color(1f, 0.9f, 0.5f),
         "laser_t2" => new Color(1f, 0.55f, 0.2f),
@@ -245,6 +266,90 @@ public partial class CombatFx : Node2D
         "turret_nova" => new Color(1f, 0.82f, 0.3f),
         _ => new Color(1f, 0.32f, 0.28f),
     };
+
+    /// <summary>
+    /// v0.61 silah aileleri: her ailenin mermisi ayrı biçimde. Gatling kısa sık izli mermi, keskin nişancı uzun iğne + halka,
+    /// saçma menzille sönen küçük kıvılcım, darbe lazeri kısa kalın cıvata, kalkan bozucu titreşen halka çifti,
+    /// ısıl mızrak kalın akkor şerit, plazma püskürtücü büyüyerek sönen alev topağı. Çizdiyse true.
+    /// </summary>
+    private bool ArsenalShot(Projectile p, Vector2 pos, Vector2 dir, float tk, float time)
+    {
+        if (p.Gun is not { } g) return false;
+        var side = dir.Orthogonal();
+        float used = p.Life0 > 0 ? Mathf.Clamp(1f - p.Life / p.Life0, 0f, 1f) : 0f;
+        if (g.HasTag("gatling"))
+        {
+            DrawLine(pos - dir * 16f * tk, pos, new Color(1f, 0.8f, 0.35f, 0.55f), 1.6f * tk);
+            DrawLine(pos - dir * 7f * tk, pos, new Color(1f, 1f, 0.85f, 1f), 1.2f * tk);
+            return true;
+        }
+        if (g.HasTag("sniper"))
+        {
+            bool gauss = p.Rail;
+            var c = gauss ? new Color(0.6f, 0.85f, 1f) : new Color(1f, 0.78f, 0.4f);
+            Glow.Streak(this, pos + dir * 8f, dir, 190f * tk, 12f, new Color(c, 0.4f));
+            DrawLine(pos - dir * 120f * tk, pos, new Color(c, 0.45f), 1.6f);
+            DrawLine(pos - dir * 46f * tk, pos, new Color(1f, 1f, 1f, 1f), 2f);
+            for (int k = 1; k <= 3; k++)
+                Glow.Shock(this, pos - dir * (26f * k) * tk, (5f + 3f * k) * (0.8f + 0.2f * tk), new Color(c.Lightened(0.3f), 0.55f / k));
+            Glow.Disc(this, pos, 7f * tk, new Color(1f, 1f, 1f, 0.9f), Glow.Hot);
+            return true;
+        }
+        if (g.HasTag("scatter"))
+        {
+            float a = 1f - 0.75f * used;
+            DrawLine(pos - dir * 7f * tk, pos, new Color(1f, 0.6f, 0.25f, 0.7f * a), 2.2f * tk);
+            DrawCircle(pos, 1.7f * tk, new Color(1f, 0.95f, 0.75f, a));
+            return true;
+        }
+        if (g.HasTag("pulse") && p.Type == Uzay.Sim.Data.DamageType.Energy)
+        {
+            var c = WeaponColor(p.WeaponId);
+            Glow.Streak(this, pos + dir * 5f, dir, 30f * tk, 20f * tk, new Color(c, 0.5f));
+            DrawLine(pos - dir * 12f * tk, pos, new Color(c, 1f), 5f * tk);
+            DrawLine(pos - dir * 10f * tk, pos - dir * 1f, new Color(1f, 1f, 1f, 1f), 2.2f * tk);
+            Glow.Disc(this, pos, 6f * tk, new Color(1f, 1f, 1f, 0.6f), Glow.Hot);
+            return true;
+        }
+        if (g.HasTag("disruptor"))
+        {
+            var c = WeaponColor("disruptor");
+            float w = 6f + 2.5f * Mathf.Sin(time * 26f + p.GetHashCode());
+            Glow.Disc(this, pos, 13f, new Color(c, 0.45f));
+            for (int k = 0; k < 2; k++)
+            {
+                var o = pos - dir * (7f * k);
+                DrawLine(o - side * w, o + side * w, new Color(c.Lightened(0.35f), 0.95f - 0.4f * k), 2f, true);
+                DrawArc(o, w, dir.Angle() - 1.2f, dir.Angle() + 1.2f, 8, new Color(c, 0.8f - 0.3f * k), 1.6f, true);
+            }
+            DrawLine(pos - dir * 22f, pos - dir * 8f, new Color(c, 0.3f), 3f);
+            return true;
+        }
+        if (g.HasTag("thermal"))
+        {
+            var c = WeaponColor("thermal_lance");
+            Glow.Streak(this, pos + dir * 6f, dir, 64f, 26f, new Color(c, 0.5f));
+            Glow.Streak(this, pos + dir * 4f, dir, 54f, 11f, new Color(1f, 0.85f, 0.55f, 0.95f), Glow.Hot);
+            DrawLine(pos - dir * 34f, pos, new Color(1f, 1f, 0.92f, 1f), 3f);
+            for (int k = 0; k < 2; k++)
+            {
+                float u = ((time * 5f + k * 0.5f + (p.GetHashCode() & 15) * 0.07f) % 1f + 1f) % 1f;
+                DrawCircle(pos - dir * 30f * u + side * (k == 0 ? 1 : -1) * (3f + 7f * u), 1.4f * (1f - u) + 0.5f, new Color(1f, 0.7f, 0.3f, 1f - u));
+            }
+            return true;
+        }
+        if (g.HasTag("thrower"))
+        {
+            var c = WeaponColor("plasma_thrower");
+            float r = 5f + 13f * used;
+            float a = 1f - used * used;
+            Glow.Disc(this, pos, r * 2.2f, new Color(c, 0.4f * a));
+            Glow.Disc(this, pos, r * 1.2f, new Color(c.Lerp(new Color(0.8f, 0.5f, 1f), used), 0.75f * a));
+            Glow.Disc(this, pos, r * 0.55f, new Color(1f, 1f, 1f, 0.85f * (1f - used)), Glow.Hot);
+            return true;
+        }
+        return false;
+    }
 
     private void AddSmoke(Vector2 at, int n, float size, float life, Vector2? push = null, bool fire = false)
     {
@@ -333,6 +438,7 @@ public partial class CombatFx : Node2D
                         DrawCircle(pos - dir * (10f + 30f * u) * tk + dir.Orthogonal() * Mathf.Sin(time * 25f + k) * 4f, 2f * (1 - u) + 0.6f, new Color(tc.Lightened(0.3f), 0.8f * (1 - u)));
                     }
             }
+            if (ArsenalShot(p, pos, dir, tk, time)) continue;
             if (p.WeaponId == "torpedo_launcher")
             {
                 // torpido (görev 191): kalın gövde, nabız gibi atan kırmızı-beyaz çekirdek, geniş sıcak hale

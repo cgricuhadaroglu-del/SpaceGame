@@ -1,0 +1,19 @@
+{
+  "id": "engine_ion_array",
+  "category": "engine",
+  "tier": 3,
+  "width": 2,
+  "height": 2,
+  "mass": 2.0,
+  "hp": 34,
+  "powerDraw": 3.5,
+  "thrust": 380,
+  "maneuverThrust": 9,
+  "spool": 2.2,
+  "price": 1900,
+  "tags": [
+    "ion",
+    "array",
+    "cool"
+  ]
+}

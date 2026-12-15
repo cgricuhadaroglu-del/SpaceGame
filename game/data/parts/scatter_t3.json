@@ -1,0 +1,24 @@
+{
+  "id": "scatter_t3",
+  "category": "weapon",
+  "tier": 3,
+  "width": 2,
+  "height": 1,
+  "mass": 1.95,
+  "hp": 30,
+  "powerDraw": 2,
+  "tags": [
+    "kinetic",
+    "scatter"
+  ],
+  "damage": 11,
+  "fireRate": 0.85,
+  "projectileSpeed": 48,
+  "range": 22,
+  "damageType": "kinetic",
+  "pellets": 10,
+  "spread": 26,
+  "rangeDamage": 0.35,
+  "magazine": 50,
+  "price": 1500
+}
