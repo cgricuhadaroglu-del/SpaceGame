@@ -35,3 +35,4 @@ desktop.ini
 *.mp4
 *.avi
 *.log
+__pycache__/

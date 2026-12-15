@@ -499,6 +499,11 @@ public partial class WorldDecor : Node2D
     {
         var c = Units.ToPixels(st.Position);
         float r = st.Def.Radius * U;
+        if (DemoStationGrid > 0)
+        {
+            if (st == _sim!.Stations.FirstOrDefault()) DrawStationGrid(st, c, r, (float)Time.GetTicksMsec() / 1000f);
+            return;
+        }
         var ink = new Color(0.08f, 0.07f, 0.08f);
         var metal = new Color(0.55f, 0.52f, 0.5f);
         var warm = new Color(0.86f, 0.55f, 0.3f);

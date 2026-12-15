@@ -237,6 +237,13 @@ public partial class ShipView : Node2D
                     hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : hpRatio < 0.5f ? new Color(0.72f, 0.66f, 0.62f) : null);
                 continue;
             }
+            if (p.Def.Category == PartCategory.Turret && Ship is not null && !_lod && hpRatio > 0f)
+            {
+                // v0.59: uçuşta taretin sabit namlulu sprite'ı çizilmez (dönen kod kafasının altında ikinci bir namlu kalıyordu);
+                // yerine yalnız taban levhası ve yatak halkası. Sprite atölye paletinde, uzak görünümde ve enkazda kullanılır.
+                DrawTurretBase(PartRect(design, p), p.Def.Width, design.Blueprint.Look ?? Ship.Style ?? "", hpRatio < 0.5f);
+                continue;
+            }
             var art = ShipArt.Part(p.Def.Art, Ship?.Style ?? "");
             if (art is not null)
             {
