@@ -34,3 +34,27 @@ Gerekenler: `pip install numpy pillow opencv-python-headless`. Araçlar ham gird
 - Gövde `_dmg` (enkaz/ganimet görüntüsü) dosyaları eski hâliyle duruyor.
 - Editör paletindeki taret simgesi sabit namluyu gösterir; dönen kafa yalnız uçuşta çizilir.
 - Depo ve paket büyüdü (gövde seti yaklaşık 30 MB arttı).
+
+# Ana parçaların biçimi (v0.54, 15.12)
+
+Kullanıcı isteği: en çok kullanılan parçalar (top, lazer, motor, zırh, reaktör) biçim olarak yeniden çizilsin; her ırkta ayırt edilir siluet.
+
+`tools/artgen/gen.py` içinde `part_cannon`, `part_laser`, `part_engine`, `part_armor`, `part_reactor` artık `st.key` ile ırka göre ayrı çizer
+(bölüm başlığı "ANA PARÇALAR: ırka göre BİÇİM"). `part_armor_reactive` ırkın zırh levhasını, `part_reactor_large` ırkın reaktörünü taban alır.
+
+| Irk | Top | Lazer | Motor | Zırh | Reaktör |
+|---|---|---|---|---|---|
+| Kehribar | kalın namlu, yarıklı fren | taşan soğutma kanatları | yivli çan + iki yakıt tankı | pahlı levha, sırt, uyarı şeridi | sekizgen kazan, dört kanat |
+| Mavi Birlik | iki raylı ray topu | halkalı iğne | damla kabin + halka lüle + kanat | üst üste seramik kiremit | halkadaki küre, yörünge yayları |
+| Korsan | boyu farklı çifte namlu | bobin + kıskaç | üç farklı egzoz borusu | yamalı çentikli sac | kuşaklı varil, baca |
+| Orun | kıvrık boynuz, kristal uç | kristal üç dişli | mürekkep balığı kolları | kabuk pulları | altı yapraklı kristal çiçek |
+| Kül | öne açılan kor ağzı | açık çene, kor çubuğu | kukuleta + dört kor yarığı | çatlağı ışıyan kaya | kor küresini saran üç pençe |
+| Sayıcılar | iğne + üç çapraz kanat | oyuk kama | çatal + asılı baklava | dama | kare içinde baklava |
+
+Kademe ve benzersiz varyantlar (`cannon_t2/t3`, `laser_t2..t4`, `armor_t5`, `armor_nanite`, `reactor_fusion`, `ancient_core` vb., 33 parça × 6 ırk)
+aynı biçimi devralır. Yeniden üretimde yalnız değişen parçalar işlendi: `gen.py --only-parts` → /tmp kopyasında `ArtTool hd` → değişen
+ham dosyalar ayrı klasöre → `detail.py <o klasör> game/assets/sprites_hd`.
+
+Dürüst not: tek tek parçalarda fark oyun ölçeğinde (hücre ~14 px) açık okunuyor. Dolu bir gemide en çok motor ve reaktör fark ediyor;
+top ve lazer hazır gemilerde az kullanıldığı için (çoğu taret ve mızrak taşıyor) orada az görünür. Taret, füze, kalkan, köprü, kargo ve
+`engine2` ailesi (iyon, füzyon...) hâlâ eski ortak biçimde. Uzak zumda reaktör çatının altında kalır (çatı işareti kodla, ırktan bağımsız).

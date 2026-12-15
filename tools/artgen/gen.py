@@ -477,24 +477,6 @@ def hull_hauler(st):
     return d
 
 # ================================================================ PARÇALAR
-def part_armor(st, n):
-    W, H = n * C, C
-    d = Doc(W, H)
-    for i in range(n):
-        x = i * C
-        dd = plate_d(x + 2, 2, C - 4, C - 4, st, 8)
-        d.add(path(dd, d.cel(P['armor'], P['armor_l'], P['armor_d']), sw=2.5))
-        inner = plate_d(x + 8, 8, C - 16, C - 16, st, 5)
-        d.add(path(inner, 'none', sw=1.3, stroke=P['armor_d']))
-        if st.rounded:
-            d.add(f'<path d="M{x+9},{20} Q{x+16},{11} {x+23},{20}" fill="none" stroke="{P["armor_l"]}" stroke-width="2" stroke-linecap="round"/>')
-        else:
-            cid = d.clip(f'<path d="{inner}"/>')
-            d.add(f'<g clip-path="url(#{cid})">' + line(x + 4, 28, x + 28, 4, st.p1, 4) + '</g>')
-        rivets(d, [(x + 6.5, 6.5), (x + C - 6.5, 6.5), (x + 6.5, C - 6.5), (x + C - 6.5, C - 6.5)], r=1.3)
-    damage(d, 30 + n, [(4, 4, W - 8, H - 8)], holes=0)
-    return d
-
 def part_bridge(st):
     W, H = 2 * C, C
     d = Doc(W, H)
@@ -515,45 +497,6 @@ def part_bridge(st):
     d.add(circ(12, 6.5, 2, INK, sw=0)); d.emit.append(circ(12, 6.5, 2, '#ffd27a', sw=0)); d.emit.append(circ(12, 6.5, 5, d.glow('#ffd27a', .6), sw=0))
     rivets(d, [(7, 26), (17, 26)], r=1.2)
     damage(d, 41, [(20, 4, 40, 24)], holes=0)
-    return d
-
-def part_cannon(st):
-    W, H = 2 * C, C
-    d = Doc(W, H)
-    base = plate_d(2, 4, 26, 24, st, 7)
-    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
-    d.add(circ(15, 16, 8, d.cel(P['weapon'], P['weapon_l'], P['weapon_d']), sw=2))
-    d.add(circ(15, 16, 3, P['metal_d'], sw=1.5))
-    # namlu
-    d.add(rect(22, 11, 30, 10, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2, sw=2.2))
-    for x in (30, 38):
-        d.add(rect(x, 10, 3, 12, P['metal_d'], sw=1.2))
-    # namlu ağzı freni
-    d.add(rect(50, 8, 10, 16, d.cel(P['metal'], P['metal_l'], P['metal_d']), rx=2, sw=2.2))
-    d.add(line(55, 9, 55, 23, INK, 1.4))
-    d.add(rect(24, 13, 26, 2, st.p1, sw=0))
-    rivets(d, [(6, 8), (6, 24)], r=1.2)
-    damage(d, 51, [(4, 4, 26, 24)], holes=0)
-    return d
-
-def part_laser(st):
-    W, H = 2 * C, C
-    d = Doc(W, H)
-    base = plate_d(2, 5, 30, 22, st, 7)
-    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
-    d.add(rect(6, 9, 6, 14, P['weapon'], rx=1, sw=1.5))
-    # odak tüpü
-    if st.rounded:
-        tube = 'M24,10 L50,10 C56,10 60,13 60,16 C60,19 56,22 50,22 L24,22 Z'
-    else:
-        tube = 'M24,10 L52,10 L60,16 L52,22 L24,22 Z'
-    d.add(path(tube, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2.2))
-    for x in (30, 36, 42):
-        d.add(rect(x, 9, 3, 14, P['weapon'], sw=1.2))
-    d.add(circ(54, 16, 4, '#ff8a6a', sw=1.6))
-    d.emit.append(circ(54, 16, 3, '#ffd0c0', sw=0)); d.emit.append(circ(54, 16, 9, d.glow('#ff6a4a', .8), sw=0))
-    d.emit.append(rect(7, 10, 4, 12, '#ff9a7a', rx=1, sw=0, extra='opacity="0.6"'))
-    damage(d, 61, [(4, 6, 28, 20)], holes=0)
     return d
 
 def part_mining_laser(st):
@@ -625,53 +568,6 @@ def part_cargo(st):
         d.add(rect(x + 2, y + 9, 20, 6, st.p1, sw=1.2))
     rivets(d, [(32, 4), (32, 60), (4, 32), (60, 32)])
     damage(d, 91, [(6, 6, 52, 52)], holes=1)
-    return d
-
-def part_engine(st, n):
-    W, H = n * C, n * C
-    d = Doc(W, H)
-    s = W / 64.0
-    def S(v): return v * s
-    # gövde (sağda) + çan (solda)
-    body = plate_d(S(22), S(8), S(40), S(48), st, S(10))
-    d.add(path(body, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
-    d.add(rect(S(40), S(14), S(16), S(36), st.p1, rx=S(4) if st.rounded else 0, sw=1.8))
-    for k in range(3):
-        d.add(line(S(44 + k * 4), S(17), S(44 + k * 4), S(47), st.p1d, 1.3))
-    bell = f'M{f(S(26))},{f(S(16))} L{f(S(4))},{f(S(4))} Q{f(S(0))},{f(S(32))} {f(S(4))},{f(S(60))} L{f(S(26))},{f(S(48))} Z'
-    d.add(path(bell, d.cel(P['metal_d'], P['metal'], '#363331', vertical=True), sw=2.5))
-    d.add(path(f'M{f(S(8))},{f(S(10))} Q{f(S(4))},{f(S(32))} {f(S(8))},{f(S(54))}', 'none', sw=1.6, stroke=P['metal_l']))
-    # iç ağız (koyu) + emit parıltı
-    mouth = f'M{f(S(6))},{f(S(12))} Q{f(S(2))},{f(S(32))} {f(S(6))},{f(S(52))} L{f(S(14))},{f(S(46))} Q{f(S(10))},{f(S(32))} {f(S(14))},{f(S(18))} Z'
-    d.add(path(mouth, '#1a1412', sw=1.2))
-    d.emit.append(path(mouth, P['flame'], sw=0, extra='opacity="0.9"'))
-    d.emit.append(f'<ellipse cx="{f(S(8))}" cy="{f(S(32))}" rx="{f(S(9))}" ry="{f(S(22))}" fill="{d.glow(P['ember'], .8)}"/>')
-    for yy in (S(20), S(44)):
-        d.add(rect(S(26), yy - S(3), S(10), S(6), P['metal_d'], sw=1.4))
-    rivets(d, [(S(30), S(12)), (S(30), S(52)), (S(58), S(12)), (S(58), S(52))], r=1.1 if n == 1 else 1.5)
-    damage(d, 100 + n, [(S(20), S(10), S(40), S(44))], holes=1 if n > 1 else 0)
-    return d
-
-def part_reactor(st):
-    W, H = 2 * C, 2 * C
-    d = Doc(W, H)
-    base = plate_d(3, 3, 58, 58, st, 14)
-    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.5))
-    # soğutma kanatları
-    for a in range(0, 360, 45):
-        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-        p1 = (32 + ca * 20 - sa * 4, 32 + sa * 20 + ca * 4); p2 = (32 + ca * 20 + sa * 4, 32 + sa * 20 - ca * 4)
-        p3 = (32 + ca * 28 + sa * 3, 32 + sa * 28 - ca * 3); p4 = (32 + ca * 28 - sa * 3, 32 + sa * 28 + ca * 3)
-        d.add(poly([p1, p2, p3, p4], P['metal_d'], sw=1.6))
-    d.add(circ(32, 32, 19, d.cel(st.p1, st.p1l, st.p1d), sw=2.4))
-    d.add(circ(32, 32, 12, d.cel(P['reactor'], '#a5c25a', '#5d7228'), sw=2.2))
-    d.add(circ(32, 32, 6, P['reactor_glow'], sw=1.6))
-    gloss(d, 24, 23, 8, 6, .5)
-    d.emit.append(circ(32, 32, 6, '#f4ffd0', sw=0)); d.emit.append(circ(32, 32, 18, d.glow('#b8ff4a', .8), sw=0))
-    for a in range(0, 360, 90):
-        x, y = 32 + math.cos(math.radians(a + 45)) * 15.5, 32 + math.sin(math.radians(a + 45)) * 15.5
-        d.add(circ(x, y, 1.6, INK, sw=0))
-    damage(d, 111, [(10, 10, 44, 44)], holes=1)
     return d
 
 def part_shield(st):
@@ -773,18 +669,6 @@ def part_flak(st):
     d.add(rect(24, 15, 18, 2, st.p1, sw=0))
     rivets(d, [(6, 8), (6, 24)], r=1.2)
     damage(d, 81, [(4, 4, 40, 24)], holes=0)
-    return d
-
-def part_armor_reactive(st):
-    d = Doc(C, C)
-    dd = plate_d(2, 2, C - 4, C - 4, st, 8)
-    d.add(path(dd, d.cel(P['armor'], P['armor_l'], P['armor_d']), sw=2.5))
-    # 2x2 patlayıcı tuğla: her biri ayrı karo, ortada uyarı şeridi
-    for (x, y) in [(6, 6), (17, 6), (6, 17), (17, 17)]:
-        d.add(rect(x, y, 9, 9, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2 if st.rounded else 0, sw=1.5))
-        d.add(circ(x + 4.5, y + 4.5, 1.4, '#d9583a', sw=0))
-    d.add(line(4, 16, 28, 16, st.p1, 2))
-    damage(d, 33, [(4, 4, C - 8, C - 8)], holes=0)
     return d
 
 def part_scanner(st):
@@ -958,27 +842,6 @@ def part_hangar(st):
     return d
 
 
-def part_reactor_large(st):
-    """Büyük reaktör 3×3: iki halkalı çekirdek, sekiz soğutma kanadı."""
-    W = 3 * C; c = W / 2
-    d = Doc(W, W)
-    base = plate_d(4, 4, W - 8, W - 8, st, 20)
-    d.add(path(base, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2.8))
-    for a in range(0, 360, 45):
-        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-        q = [(c + ca * 30 - sa * 6, c + sa * 30 + ca * 6), (c + ca * 30 + sa * 6, c + sa * 30 - ca * 6),
-             (c + ca * 42 + sa * 4, c + sa * 42 - ca * 4), (c + ca * 42 - sa * 4, c + sa * 42 + ca * 4)]
-        d.add(poly(q, P['metal_d'], sw=1.8))
-    d.add(circ(c, c, 29, d.cel(st.p1, st.p1l, st.p1d), sw=2.6))
-    d.add(circ(c, c, 20, d.cel(P['reactor'], '#a5c25a', '#5d7228'), sw=2.4))
-    d.add(circ(c, c, 10, P['reactor_glow'], sw=1.8))
-    gloss(d, c - 12, c - 14, 12, 8, .5)
-    d.emit.append(circ(c, c, 10, '#f4ffd0', sw=0)); d.emit.append(circ(c, c, 28, d.glow('#b8ff4a', .8), sw=0))
-    rivets(d, [(12, 12), (W - 12, 12), (12, W - 12), (W - 12, W - 12)], r=1.6)
-    damage(d, 113, [(14, 14, W - 28, W - 28)], holes=1)
-    return d
-
-
 def part_scanner_long(st):
     """Uzun menzilli tarayıcı 2×1: iki çanak + uzun anten direği."""
     d = Doc(2 * C, C)
@@ -1008,6 +871,431 @@ def part_ecm_suite(st):
     d.add(circ(16, 17, 3.2, '#c890ff', sw=1.2))
     d.emit.append(circ(16, 17, 9, d.glow('#a060ff', .8), sw=0))
     damage(d, 121, [(4, 4, 24, 24)], holes=0)
+    return d
+
+# ================================================================ ANA PARÇALAR: ırka göre BİÇİM (v0.54)
+# Top, lazer, motor, zırh, reaktör her ırkta ayrı siluet taşır (yalnız köşe dili ve renk değil).
+# Kehribar: ağır sanayi (kutu, namlu freni, soğutma kanadı). Mavi: akıcı (ray, halka, küre). Korsan: hurda (eğri, çift, dikenli).
+# Orun: canlı (boynuz, kristal, yaprak). Kül: kor taşı (çene, ağız, pençe). Sayıcılar: saf geometri (iğne, kama, kare, baklava).
+# Silahlar +x'e bakar, motorun ağzı solda. Çizim hücre kutusunun dışına taşmaz. Kademe varyantları bu biçimleri devralır.
+def _M(d): return d.cel(P['metal'], P['metal_l'], P['metal_d'])
+def _ML(d): return d.cel(P['metal_l'], P['metal_ll'], P['metal'])
+def _MD(d): return d.cel(P['metal_d'], P['metal'], P['panel'])
+def _WP(d): return d.cel(P['weapon'], P['weapon_l'], P['weapon_d'])
+def _AR(d): return d.cel(P['armor'], P['armor_l'], P['armor_d'])
+def _flip(points, H): return [(x, H - y) for x, y in points]
+def _hot(d, x, y, r, col, a=.8):
+    d.emit.append(circ(x, y, r * .45, '#ffffff', sw=0, extra='opacity="0.85"')); d.emit.append(circ(x, y, r, d.glow(col, a), sw=0))
+def _spike(d, pts_, fill=None):
+    d.add(poly(pts_, fill or P['metal_d'], sw=1.6))
+
+def part_cannon(st):
+    W, H = 2 * C, C
+    d = Doc(W, H); k = st.key
+    if k == 'mavi':
+        # ray topu: damla gövde + iki ince ray, arada ışıyan hat
+        for y0 in (7, 20):
+            d.add(rect(22, y0, 39, 5, _ML(d), rx=2.5, sw=2))
+        d.add(rect(26, 13.5, 32, 5, P['panel'], sw=0))
+        d.add(line(27, 16, 58, 16, P['weapon_l'], 2.2))
+        d.emit.append(line(27, 16, 58, 16, P['weapon_l'], 3, .9)); _hot(d, 58, 16, 6, P['weapon_l'], .7)
+        for x in (36, 48):
+            d.add(rect(x, 5, 4, 22, _WP(d), rx=2, sw=1.6))
+        d.add(f'<ellipse cx="15" cy="16" rx="13" ry="12" fill="{_M(d)}" stroke="{INK}" stroke-width="2.5"/>')
+        d.add(f'<ellipse cx="14" cy="16" rx="7" ry="6.5" fill="{_WP(d)}" stroke="{INK}" stroke-width="1.8"/>')
+        gloss(d, 6, 7, 10, 6, .5)
+    elif k == 'korsan':
+        # hurda çifte: uzun ince üst namlu + kısa kalın alt namlu, dikenli kızak
+        base = [(2, 7), (9, 1), (15, 6), (24, 4), (27, 12), (25, 21), (27, 29), (16, 27), (9, 31), (3, 25), (5, 16)]
+        d.add(poly(base, _M(d), sw=2.5))
+        d.add(rect(20, 5, 42, 7, _ML(d), rx=1, sw=2.2))
+        d.add(rect(57, 3.5, 5, 10, P['metal_d'], sw=1.6))
+        d.add(rect(20, 16, 28, 11, _M(d), rx=1, sw=2.2))
+        d.add(rect(44, 14.5, 6, 14, P['metal_d'], sw=1.8))
+        for x in (28, 37):
+            d.add(rect(x, 4, 3.5, 24, P['weapon'], sw=1.4))
+        d.add(poly([(6, 10), (16, 9), (18, 20), (8, 22)], _WP(d), sw=1.6))
+        d.add(line(8, 12, 16, 19, INK, 1.6)); d.add(line(16, 11, 9, 20, INK, 1.6))
+        rivets(d, [(22, 8), (22, 24)], r=1.2)
+    elif k == 'orun':
+        # boynuz: kabuk soğan + öne kıvrılan sivri diş, ucu kristal
+        tusk = 'M16,5 C32,1 50,6 62,14 C50,17 36,24 20,27 Z'
+        d.add(path(tusk, _ML(d), sw=2.4))
+        d.add(path('M24,9 C36,8 48,10 57,14', 'none', sw=1.4, stroke=P['metal_ll']))
+        for (x, y1, y2) in ((30, 5, 23), (40, 6, 20), (49, 8, 17)):
+            d.add(line(x, y1, x - 3, y2, P['metal_d'], 1.5))
+        tip = [(50, 9), (62, 14), (51, 17)]
+        d.add(poly(tip, P['weapon_l'], sw=1.6)); d.emit.append(poly(tip, P['weapon_l'], sw=0)); _hot(d, 57, 14, 7, P['weapon_l'], .7)
+        d.add(circ(14, 17, 12, _M(d), sw=2.5))
+        d.add(path('M5,17 C8,9 18,7 23,13', 'none', sw=1.6, stroke=P['metal_ll']))
+        gem = [(10, 17), (15, 11), (20, 17), (15, 23)]
+        d.add(poly(gem, _WP(d), sw=1.6)); d.emit.append(poly(gem, P['weapon_l'], sw=0, extra='opacity="0.7"'))
+    elif k == 'kul':
+        # kor ağzı: kısa gövde, öne doğru açılan geniş ağız, içinde kor
+        d.add(poly([(20, 10), (60, 2), (62, 6), (62, 26), (60, 30), (20, 22)], _M(d), sw=2.5))
+        mouth = [(50, 7), (60, 5), (60, 27), (50, 25)]
+        d.add(poly(mouth, '#120d10', sw=1.6)); d.emit.append(poly(mouth, P['ember'], sw=0, extra='opacity="0.9"')); _hot(d, 56, 16, 10, P['ember'], .8)
+        for x, a in ((30, 8.3), (40, 6.3)):
+            d.add(line(x, a, x, 32 - a, P['weapon'], 3))
+        d.add(poly([(2, 9), (10, 4), (22, 6), (24, 16), (22, 26), (10, 28), (2, 23)], _MD(d), sw=2.5))
+        crack = [(6, 14), (11, 17), (14, 13), (19, 18)]
+        d.add(f'<polyline points="{pts(crack)}" fill="none" stroke="{P["weapon_l"]}" stroke-width="1.8" stroke-linecap="round"/>')
+        d.emit.append(f'<polyline points="{pts(crack)}" fill="none" stroke="{P["weapon_l"]}" stroke-width="1.6" stroke-linecap="round"/>')
+    elif k == 'orgu':
+        # iğne: kare blok + tek ince omurga + küçülen üç çapraz kanat (kılçık)
+        d.add(rect(24, 13, 38, 6, P['weapon'], sw=1.8))
+        for x, h in ((32, 24), (43, 17), (53, 11)):
+            d.add(rect(x, 16 - h / 2, 4, h, P['weapon'], sw=1.6))
+        d.add(rect(3, 5, 22, 22, _M(d), sw=2.5))
+        d.add(rect(8, 10, 12, 12, P['weapon'], sw=1.6))
+        d.add(rect(12, 14, 4, 4, P['accent'], sw=0)); d.emit.append(rect(12, 14, 4, 4, P['accent'], sw=0)); _hot(d, 14, 16, 6, P['accent'], .6)
+        d.add(rect(57.5, 14.5, 3, 3, P['accent'], sw=0)); d.emit.append(rect(57.5, 14.5, 3, 3, P['accent'], sw=0))
+    else:
+        # kehribar: ağır top. Pahlı kama, kalın namlu, yarıklı geniş namlu freni
+        d.add(rect(22, 8.5, 30, 15, _ML(d), rx=1, sw=2.3))
+        d.add(rect(36, 7, 5, 18, P['metal_d'], sw=1.4))
+        d.add(rect(49, 4, 13, 24, _M(d), rx=1, sw=2.4))
+        for x in (53, 57.5):
+            d.add(rect(x, 7, 2.2, 18, P['panel'], sw=0))
+        d.add(rect(28, 11.5, 7, 3, st.p1, sw=0)); d.add(rect(42, 11.5, 6, 3, st.p1, sw=0))
+        base = plate_d(2, 3, 25, 26, st, 8)
+        d.add(path(base, _M(d), sw=2.5))
+        d.add(poly([(7, 8), (20, 8), (23, 16), (20, 24), (7, 24)], _WP(d), sw=1.8))
+        d.add(circ(13, 16, 3.2, P['metal_d'], sw=1.5))
+        rivets(d, [(5.5, 6.5), (5.5, 25.5)], r=1.2)
+    damage(d, 51, [(4, 4, 26, 24)], holes=0)
+    return d
+
+def part_laser(st):
+    W, H = 2 * C, C
+    d = Doc(W, H); k = st.key
+    if k == 'mavi':
+        # iğne: küçük yuvarlak taban, sivrilen ince iğne, iki odak halkası, uçta ışık topu
+        d.add(poly([(18, 12.5), (58, 14.8), (58, 17.2), (18, 19.5)], _ML(d), sw=2))
+        for x, rx, ry in ((32, 3.2, 12.5), (45, 2.6, 8.5)):
+            d.add(f'<ellipse cx="{x}" cy="16" rx="{rx}" ry="{ry}" fill="{_WP(d)}" stroke="{INK}" stroke-width="1.8"/>')
+            d.emit.append(f'<ellipse cx="{x}" cy="16" rx="{rx * .4}" ry="{ry * .8}" fill="{P["weapon_l"]}" opacity="0.55"/>')
+        d.add(circ(58, 16, 4, P['weapon_l'], sw=1.6)); _hot(d, 58, 16, 9, P['weapon_l'], .85)
+        d.add(circ(12, 16, 10.5, _M(d), sw=2.5)); d.add(circ(12, 16, 5, _WP(d), sw=1.6)); gloss(d, 5, 8, 8, 5, .5)
+    elif k == 'korsan':
+        # kıskaç: açık bobinli çubuk, ucunda çalıntı kristali tutan iki eğri pençe
+        d.add(rect(20, 13.5, 30, 5, P['metal_d'], sw=1.8))
+        coil = [(22 + i * 3.6, 9.5 if i % 2 == 0 else 22.5) for i in range(8)]
+        d.add(f'<polyline points="{pts(coil)}" fill="none" stroke="{INK}" stroke-width="4.2" stroke-linejoin="round"/>')
+        d.add(f'<polyline points="{pts(coil)}" fill="none" stroke="{P["weapon"]}" stroke-width="2.2" stroke-linejoin="round"/>')
+        up = [(44, 12), (50, 3), (61, 4), (62, 9), (56, 9), (52, 14)]
+        d.add(poly(up, _ML(d), sw=2.2)); d.add(poly(_flip(up, 32), _M(d), sw=2.2))
+        gem = [(52, 16), (57, 12), (62, 16), (57, 20)]
+        d.add(poly(gem, P['weapon_l'], sw=1.6)); d.emit.append(poly(gem, P['weapon_l'], sw=0)); _hot(d, 57, 16, 8, P['weapon_l'], .8)
+        base = [(2, 8), (8, 2), (15, 6), (23, 5), (25, 14), (23, 26), (14, 25), (9, 30), (3, 24), (5, 16)]
+        d.add(poly(base, _M(d), sw=2.5))
+        d.add(rect(8, 10, 9, 11, P['weapon'], sw=1.6)); d.add(line(9, 11, 16, 20, INK, 1.5))
+        rivets(d, [(20, 9), (20, 22)], r=1.2)
+    elif k == 'orun':
+        # kristal üç dişli: kabuk tabandan öne uzanan üç kristal, ortadaki en uzun
+        side = [(10, 4), (44, 3), (20, 12)]
+        d.add(poly(side, _WP(d), sw=2)); d.add(poly(_flip(side, 32), _WP(d), sw=2))
+        mid = [(14, 9), (62, 16), (14, 23)]
+        d.add(poly(mid, P['weapon_l'], sw=2.2)); d.add(line(16, 16, 58, 16, '#ffffff', 1.4, .7))
+        d.add(line(22, 11.5, 30, 20, P['weapon'], 1.2)); d.add(line(36, 13.5, 42, 18.5, P['weapon'], 1.2))
+        d.emit.append(poly(mid, P['weapon_l'], sw=0, extra='opacity="0.75"')); _hot(d, 54, 16, 9, P['weapon_l'], .8)
+        d.emit.append(poly(side, P['weapon'], sw=0, extra='opacity="0.4"')); d.emit.append(poly(_flip(side, 32), P['weapon'], sw=0, extra='opacity="0.4"'))
+        shell = 'M4,2 C18,2 22,10 22,16 C22,22 18,30 4,30 C1,22 1,10 4,2 Z'
+        d.add(path(shell, _M(d), sw=2.5))
+        for yy in (9, 16, 23):
+            d.add(path(f'M5,{yy} Q13,{yy - 3} 20,{yy}', 'none', sw=1.4, stroke=P['metal_ll']))
+    elif k == 'kul':
+        # açık çene: iki taş çene arasında kor çubuğu
+        jaw = [(3, 3), (38, 2), (61, 10), (46, 11.5), (24, 10.5), (12, 14), (3, 13)]
+        d.add(rect(12, 13.5, 44, 5, P['weapon'], sw=1.6))
+        d.emit.append(rect(12, 14, 44, 4, P['weapon_l'], sw=0, extra='opacity="0.9"'))
+        d.emit.append(f'<ellipse cx="38" cy="16" rx="26" ry="8" fill="{d.glow(P["ember"], .7)}"/>')
+        d.add(poly(jaw, _M(d), sw=2.4)); d.add(poly(_flip(jaw, 32), _MD(d), sw=2.4))
+        for x in (30, 40, 50):
+            yy = 10.6 + (x - 24) * 0.02
+            d.add(poly([(x - 2, yy), (x + 2, yy), (x, yy + 3.2)], P['metal_ll'], sw=1))
+            d.add(poly([(x + 3, 32 - yy), (x + 7, 32 - yy), (x + 5, 32 - yy - 3.2)], P['metal_ll'], sw=1))
+        d.add(poly([(2, 10), (11, 12), (11, 20), (2, 22)], P['panel'], sw=2))
+    elif k == 'orgu':
+        # kama: kare blok + öne sivrilen uzun üçgen, içi oyuk, ortasında kırmızı hat
+        tri = [(22, 5), (62, 16), (22, 27)]
+        d.add(poly(tri, P['weapon'], sw=2.4))
+        d.add(poly([(27, 11), (50, 16), (27, 21)], P['panel'], sw=1.4))
+        d.add(line(28, 16, 60, 16, P['accent'], 1.8)); d.emit.append(line(28, 16, 61, 16, P['accent'], 2.2)); _hot(d, 60, 16, 7, P['accent'], .8)
+        d.add(rect(3, 5, 20, 22, _M(d), sw=2.5))
+        for yy in (9, 14.5, 20):
+            d.add(rect(7, yy, 12, 3, P['weapon'], sw=0))
+    else:
+        # kehribar: kutu gövde, tüpten taşan üç uzun soğutma kanadı, köşeli mercek başlığı
+        d.add(rect(22, 11, 30, 10, _ML(d), sw=2.2))
+        for x in (27, 34.5, 42):
+            d.add(rect(x, 3.5, 4.5, 25, _WP(d), sw=1.8))
+        hood = [(49, 7), (58, 9), (62, 13), (62, 19), (58, 23), (49, 25)]
+        d.add(poly(hood, _M(d), sw=2.3))
+        d.add(rect(55, 12, 5, 8, P['weapon_l'], sw=1.4)); d.emit.append(rect(55.5, 12.5, 4, 7, P['weapon_l'], sw=0)); _hot(d, 59, 16, 8, P['weapon_l'], .8)
+        base = plate_d(2, 4, 23, 24, st, 7)
+        d.add(path(base, _M(d), sw=2.5))
+        d.add(rect(6, 9, 6, 14, P['weapon'], sw=1.5)); d.emit.append(rect(7, 10, 4, 12, P['weapon_l'], sw=0, extra='opacity="0.6"'))
+        d.add(rect(15, 9, 5, 14, st.p1, sw=1.4))
+    damage(d, 61, [(4, 6, 28, 20)], holes=0)
+    return d
+
+def part_engine(st, n):
+    W, H = n * C, n * C
+    d = Doc(W, H); k = st.key
+    s = W / 64.0
+    sw = 1.7 if n == 1 else 2.5
+    def S(v): return v * s
+    def SP(p): return [(x * s, y * s) for x, y in p]
+    def R(x, y, w, h, fill, rx=0, w_=None): return rect(S(x), S(y), S(w), S(h), fill, rx=S(rx), sw=sw * .8 if w_ is None else w_)
+    def E(cx, cy, rx, ry, fill, w_=None): return f'<ellipse cx="{f(S(cx))}" cy="{f(S(cy))}" rx="{f(S(rx))}" ry="{f(S(ry))}" fill="{fill}" stroke="{INK}" stroke-width="{sw * .8 if w_ is None else w_}"/>'
+    def flame(shape_pts=None, ell=None):
+        if shape_pts: d.add(poly(SP(shape_pts), '#140f0d', sw=sw * .5)); d.emit.append(poly(SP(shape_pts), P['flame'], sw=0, extra='opacity="0.92"'))
+        if ell:
+            cx, cy, rx, ry = ell
+            d.emit.append(f'<ellipse cx="{f(S(cx))}" cy="{f(S(cy))}" rx="{f(S(rx))}" ry="{f(S(ry))}" fill="{d.glow(P["ember"], .8)}"/>')
+    if k == 'mavi':
+        # akıcı motor kabini: damla gövde, iki süpürme kanat, arkada halka lüle
+        fin = [(34, 18), (40, 5), (58, 2), (61, 7), (52, 16)]
+        d.add(poly(SP(fin), d.cel(st.p1, st.p1l, st.p1d), sw=sw * .8)); d.add(poly(SP(_flip(fin, 64)), d.cel(st.p1, st.p1l, st.p1d), sw=sw * .8))
+        d.add(E(40, 32, 22, 17, _M(d), sw))
+        d.add(path(f'M{f(S(24))},{f(S(26))} Q{f(S(40))},{f(S(15))} {f(S(56))},{f(S(26))}', 'none', sw=sw * .6, stroke=P['metal_ll']))
+        d.add(R(34, 29, 22, 6, st.p1, rx=3))
+        d.add(E(11, 32, 9, 27, _ML(d), sw))
+        d.add(E(10, 32, 5, 20, '#10161e', sw * .5))
+        d.emit.append(f'<ellipse cx="{f(S(10))}" cy="{f(S(32))}" rx="{f(S(4.4))}" ry="{f(S(19))}" fill="{P["flame"]}" opacity="0.92"/>')
+        flame(ell=(9, 32, 10, 26))
+    elif k == 'korsan':
+        # hurda demeti: boyu ve kalınlığı farklı üç egzoz borusu, dikenli kaynak plakası
+        body = [(30, 5), (40, 2), (47, 7), (58, 4), (62, 14), (59, 30), (62, 48), (57, 61), (44, 57), (38, 62), (31, 56), (33, 30)]
+        d.add(poly(SP(body), _M(d), sw=sw))
+        d.add(poly(SP([(40, 14), (56, 12), (55, 50), (41, 52)]), d.cel(st.p1, st.p1l, st.p1d), sw=sw * .7))
+        d.add(line(S(42), S(16), S(54), S(48), INK, sw * .7)); d.add(line(S(54), S(15), S(43), S(49), INK, sw * .7))
+        for (x0, y0, hh) in ((2, 5, 13), (12, 23, 17), (20, 45, 14)):
+            d.add(R(x0, y0, 36 - x0, hh, _ML(d), rx=1, w_=sw * .9))
+            d.add(R(x0, y0 - 1.5, 6, hh + 3, P['metal_d'], w_=sw * .7))
+            d.add(R(x0 + (36 - x0) * .55, y0 - 1, 3, hh + 2, P['weapon'], w_=sw * .5))
+            flame(shape_pts=[(x0 + .5, y0 + 2), (x0 + 3.5, y0 + 2), (x0 + 3.5, y0 + hh - 2), (x0 + .5, y0 + hh - 2)], ell=(x0 + 1, y0 + hh / 2, 7, hh * .75))
+    elif k == 'orun':
+        # mürekkep balığı: soğan gövde, arkaya süzülen üç sivri kol, aralarında ışıyan ağız
+        arm = [(36, 12), (22, 3), (8, 1), (1, 5), (12, 10), (22, 18), (28, 26)]
+        d.add(poly(SP(arm), _ML(d), sw=sw * .9)); d.add(poly(SP(_flip(arm, 64)), _M(d), sw=sw * .9))
+        flame(shape_pts=[(12, 20), (24, 22), (27, 32), (24, 42), (12, 44), (6, 32)], ell=(14, 32, 14, 20))
+        midarm = [(30, 27), (14, 29), (2, 32), (14, 35), (30, 37)]
+        d.add(poly(SP(midarm), P['weapon_l'], sw=sw * .7)); d.emit.append(poly(SP(midarm), P['weapon_l'], sw=0, extra='opacity="0.8"'))
+        d.add(path(f'M{f(S(28))},{f(S(32))} C{f(S(28))},{f(S(12))} {f(S(44))},{f(S(6))} {f(S(54))},{f(S(10))} C{f(S(64))},{f(S(16))} {f(S(64))},{f(S(48))} {f(S(54))},{f(S(54))} C{f(S(44))},{f(S(58))} {f(S(28))},{f(S(52))} {f(S(28))},{f(S(32))} Z', _M(d), sw=sw))
+        for yy in (20, 32, 44):
+            d.add(path(f'M{f(S(33))},{f(S(yy))} Q{f(S(46))},{f(S(yy - 6))} {f(S(59))},{f(S(yy))}', 'none', sw=sw * .55, stroke=P['metal_ll']))
+        gem = [(40, 32), (47, 25), (54, 32), (47, 39)]
+        d.add(poly(SP(gem), _WP(d), sw=sw * .7)); d.emit.append(poly(SP(gem), P['weapon_l'], sw=0, extra='opacity="0.6"'))
+    elif k == 'kul':
+        # kukuleta: köşeli taş kabuk, arkada lüle yerine dört yatay kor yarığı
+        hood = [(62, 9), (34, 2), (8, 10), (3, 20), (3, 44), (8, 54), (34, 62), (62, 55)]
+        d.add(poly(SP(hood), _M(d), sw=sw))
+        d.add(poly(SP([(62, 9), (34, 2), (30, 14), (30, 50), (34, 62), (62, 55)]), _MD(d), sw=sw * .7))
+        for yy in (13, 24, 35, 46):
+            slit = [(6, yy), (24, yy - 1.5), (24, yy + 6.5), (6, yy + 5)]
+            flame(shape_pts=slit)
+        flame(ell=(12, 32, 15, 28))
+        crack = SP([(36, 20), (44, 27), (41, 34), (50, 40), (47, 47)])
+        d.add(f'<polyline points="{pts(crack)}" fill="none" stroke="{P["weapon_l"]}" stroke-width="{sw * .7}" stroke-linecap="round"/>')
+        d.emit.append(f'<polyline points="{pts(crack)}" fill="none" stroke="{P["weapon_l"]}" stroke-width="{sw * .6}" stroke-linecap="round"/>')
+    elif k == 'orgu':
+        # çatal: kare blok, arkaya uzanan iki düz diş, aralarında asılı ışıyan baklava
+        for y0 in (6, 46):
+            d.add(R(3, y0, 30, 12, P['weapon'], w_=sw * .9))
+            d.add(R(3, y0 + 4, 24, 4, P['panel'], w_=0))
+        dia = [(16, 20), (27, 32), (16, 44), (5, 32)]
+        d.add(poly(SP(dia), '#1a0d0c', sw=sw * .7)); d.emit.append(poly(SP(dia), P['flame'], sw=0, extra='opacity="0.92"')); flame(ell=(16, 32, 15, 18))
+        d.add(R(30, 4, 32, 56, _M(d), w_=sw))
+        d.add(R(37, 11, 18, 42, P['weapon'], w_=sw * .7))
+        d.add(R(43, 28, 6, 8, P['accent'], w_=0)); d.emit.append(R(43, 28, 6, 8, P['accent'], w_=0))
+    else:
+        # kehribar: roket. Geniş yivli çan, kutu gövde, üstte ve altta yakıt tankı
+        for y0 in (2, 51):
+            d.add(R(28, y0, 32, 11, d.cel(st.p1, st.p1l, st.p1d), rx=5, w_=sw * .9))
+            d.add(R(40, y0, 3, 11, st.p1d, w_=0))
+        body = plate_d(S(24), S(11), S(38), S(42), st, S(8))
+        d.add(path(body, _M(d), sw=sw))
+        d.add(R(42, 17, 15, 30, P['metal_d'], w_=sw * .7))
+        for kk in range(3):
+            d.add(line(S(46 + kk * 4), S(20), S(46 + kk * 4), S(44), P['metal_l'], sw * .5))
+        bell = [(28, 20), (16, 14), (2, 3), (2, 61), (16, 50), (28, 44)]
+        d.add(poly(SP(bell), d.cel(P['metal_d'], P['metal'], '#363331'), sw=sw))
+        for x in (8, 14, 20):
+            t = (x - 2) / 26.0; y1 = 3 + t * 17; y2 = 61 - t * 17
+            d.add(line(S(x), S(y1 + 1), S(x), S(y2 - 1), P['metal_l'], sw * .5))
+        flame(shape_pts=[(2.5, 8), (8, 13), (8, 51), (2.5, 56)], ell=(6, 32, 10, 26))
+        d.add(R(24, 26, 8, 12, st.p1, w_=sw * .6))
+    damage(d, 100 + n, [(S(20), S(10), S(40), S(44))], holes=1 if n > 1 else 0)
+    return d
+
+def part_armor(st, n):
+    W, H = n * C, C
+    d = Doc(W, H); k = st.key
+    for i in range(n):
+        x = i * C
+        def X(p): return [(x + a, b) for a, b in (p if i % 2 == 0 else [(32 - a_, b_) for a_, b_ in p])]
+        if k == 'mavi':
+            # üst üste binen iki yuvarlak seramik kiremit
+            d.add(rect(x + 2, 2, 28, 28, _AR(d), rx=9, sw=2.5))
+            sh = f'M{x+2},{11} Q{x+2},{2} {x+11},{2} H{x+17} Q{x+25},{16} {x+17},{30} H{x+11} Q{x+2},{30} {x+2},{21} Z'
+            d.add(path(sh, d.cel(P['armor_l'], '#ffffff', P['armor']), sw=2))
+            d.add(path(f'M{x+7},{9} Q{x+12},{5} {x+17},{8}', 'none', sw=1.8, stroke='#ffffff'))
+            d.add(circ(x + 25, 16, 2.2, st.p1, sw=1.2))
+        elif k == 'korsan':
+            # yamalı hurda sac: köşesi kopuk, çentikli levha + eğri kaynaklı yama + diken
+            pl = [(3, 4), (20, 2), (22, 6), (27, 3), (30, 11), (28, 16), (30, 28), (17, 30), (13, 27), (4, 29), (2, 15)]
+            d.add(poly(X(pl), _AR(d), sw=2.5))
+            patch = [(8, 9), (21, 7), (23, 19), (10, 22)]
+            d.add(poly(X(patch), d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=1.8))
+            for (a, b) in ((10, 11), (20, 10), (21, 18), (12, 20)):
+                px = x + a if i % 2 == 0 else x + 32 - a
+                d.add(circ(px, b, 1.3, INK, sw=0))
+            sp = [(18, 23), (27, 26), (19, 28)]
+            d.add(poly(X(sp), P['weapon'], sw=1.5))
+        elif k == 'orun':
+            # kabuk pulları: üst üste binen üç kavisli pul
+            d.add(rect(x + 2, 2, 28, 28, P['armor_d'], rx=8, sw=2.5))
+            for (cx, cy, r) in ((x + 11, 11, 9.5), (x + 22, 14, 9), (x + 14, 22, 9.5)):
+                d.add(circ(cx, cy, r, _AR(d), sw=1.9))
+                d.add(path(f'M{f(cx - r * .6)},{f(cy - r * .2)} Q{f(float(cx))},{f(cy - r * .9)} {f(cx + r * .6)},{f(cy - r * .2)}', 'none', sw=1.4, stroke=P['armor_l']))
+            g = [(x + 24, 23), (x + 27, 26), (x + 24, 29), (x + 21, 26)]
+            d.add(poly(g, P['accent'], sw=1.2)); d.emit.append(poly(g, P['accent'], sw=0, extra='opacity="0.7"'))
+        elif k == 'kul':
+            # yontulmuş kor taşı: yüzeyli kaya, içinden geçen ışıyan çatlak
+            rock = [(4, 6), (15, 2), (27, 4), (30, 14), (28, 27), (16, 30), (5, 27), (2, 16)]
+            d.add(poly(X(rock), _AR(d), sw=2.5))
+            for a, b in (((15, 2), (13, 14)), ((30, 14), (13, 14)), ((16, 30), (13, 14)), ((2, 16), (13, 14))):
+                (x1, y1), (x2, y2) = X([a, b]); d.add(line(x1, y1, x2, y2, P['armor_d'], 1.4))
+            d.add(poly(X([(15, 2), (27, 4), (30, 14), (13, 14)]), P['armor_l'], sw=0, extra='opacity="0.35"'))
+            cr = X([(6, 22), (12, 18), (17, 22), (22, 15), (27, 18)])
+            d.add(f'<polyline points="{pts(cr)}" fill="none" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add(f'<polyline points="{pts(cr)}" fill="none" stroke="{P["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.emit.append(f'<polyline points="{pts(cr)}" fill="none" stroke="{P["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+        elif k == 'orgu':
+            # dama: keskin kare, dört çeyrek (iki açık, iki grafit), ortada kırmızı nokta
+            d.add(rect(x + 2, 2, 28, 28, P['armor'], sw=2.5))
+            a0 = 0 if i % 2 == 0 else 14
+            d.add(rect(x + 2 + a0, 2, 14, 14, P['panel'], sw=1.2)); d.add(rect(x + 16 - a0, 16, 14, 14, P['panel'], sw=1.2))
+            d.add(rect(x + 13, 13, 6, 6, P['accent'], sw=1.4)); d.emit.append(rect(x + 14, 14, 4, 4, P['accent'], sw=0))
+        else:
+            # kehribar: pahlı kalın levha, ortada yükseltilmiş sırt, uyarı şeridi, köşe perçinleri
+            dd = plate_d(x + 2, 2, C - 4, C - 4, st, 8)
+            d.add(path(dd, _AR(d), sw=2.5))
+            cid = d.clip(f'<path d="{dd}"/>')
+            d.add(f'<g clip-path="url(#{cid})">' + line(x + 2, 30, x + 30, 2, st.p1, 5) + line(x - 5, 30, x + 23, 2, P['armor_d'], 1.2) + '</g>')
+            d.add(rect(x + 11, 6, 10, 20, d.cel(P['armor_l'], '#ffffff', P['armor']), sw=1.8))
+            d.add(line(x + 16, 9, x + 16, 23, P['armor_d'], 1.3))
+            rivets(d, [(x + 6.5, 6.5), (x + C - 6.5, 6.5), (x + 6.5, C - 6.5), (x + C - 6.5, C - 6.5)], r=1.3)
+    damage(d, 30 + n, [(4, 4, W - 8, H - 8)], holes=0)
+    return d
+
+def part_reactor(st):
+    W, H = 2 * C, 2 * C
+    d = Doc(W, H); k = st.key
+    RG, RC = P['reactor_glow'], P['reactor']
+    def core(r, cx=32, cy=32):
+        d.add(circ(cx, cy, r, RC, sw=2.2)); d.add(circ(cx, cy, r * .55, RG, sw=1.5))
+        d.add(path(f'M{f(cx - r * .7)},{f(cy - r * .1)} Q{f(cx - r * .6)},{f(cy - r * .7)} {f(cx)},{f(cy - r * .75)}', 'none', sw=1.8, stroke='#ffffff', extra='opacity="0.5"'))
+        d.emit.append(circ(cx, cy, r * .55, '#ffffff', sw=0, extra='opacity="0.9"')); d.emit.append(circ(cx, cy, r * .95, RG, sw=0, extra='opacity="0.45"'))
+        d.emit.append(circ(cx, cy, r * 1.7, d.glow(RG, .7), sw=0))
+    if k == 'mavi':
+        # halkadaki küre: köşesiz, seramik dış halka, iki yörünge yayı, ortada ışıyan küre
+        d.add(circ(32, 32, 29, _AR(d), sw=2.5))
+        d.add(circ(32, 32, 22, P['panel'], sw=2))
+        for rot in (-32, 32):
+            d.add(f'<ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="{INK}" stroke-width="5" transform="rotate({rot} 32 32)"/>')
+            d.add(f'<ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="{st.p1}" stroke-width="2.6" transform="rotate({rot} 32 32)"/>')
+        core(14)
+        for a in (90, 270):
+            d.add(circ(32 + math.cos(math.radians(a)) * 25.5, 32 + math.sin(math.radians(a)) * 25.5, 2, st.p1d, sw=1.2))
+    elif k == 'korsan':
+        # zincirli varil: yatık kazan, üç kuşak, yana çıkan baca, eğri kaynak plakası
+        base = [(4, 8), (16, 3), (30, 6), (47, 2), (60, 9), (57, 30), (61, 52), (50, 60), (33, 57), (17, 61), (4, 54), (7, 31)]
+        d.add(poly(base, _MD(d), sw=2.5))
+        d.add(rect(44, 3, 11, 16, _ML(d), sw=2)); d.add(rect(42.5, 2, 14, 5, P['metal_d'], sw=1.6))
+        d.add(rect(7, 15, 50, 36, _M(d), rx=10, sw=2.5))
+        for x in (14, 29.5, 45):
+            d.add(rect(x, 13.5, 5, 39, d.cel(st.p1, st.p1l, st.p1d), sw=1.6))
+        slit = [(21, 27), (43, 25), (44, 38), (20, 39)]
+        d.add(poly(slit, '#140d08', sw=1.8)); d.emit.append(poly(slit, RG, sw=0, extra='opacity="0.9"'))
+        d.add(line(27, 26, 26, 39, INK, 2)); d.add(line(37, 26, 38, 39, INK, 2))
+        d.emit.append(f'<ellipse cx="32" cy="32" rx="22" ry="14" fill="{d.glow(RG, .7)}"/>')
+        d.add(line(8, 52, 20, 58, P['metal_ll'], 2)); rivets(d, [(10, 10), (56, 55)], r=1.4)
+    elif k == 'orun':
+        # kristal çiçeği: altı sivri yaprak, ortada ışıyan kristal kümesi
+        for j in range(6):
+            a = math.radians(j * 60 + 30); ca, sa = math.cos(a), math.sin(a)
+            def T(u, v): return (32 + ca * u - sa * v, 32 + sa * u + ca * v)
+            leaf = [T(8, -8.5), T(22, -7), T(30.5, 0), T(22, 7), T(8, 8.5)]
+            d.add(poly(leaf, _M(d) if j % 2 == 0 else _ML(d), sw=2.2))
+            p1_, p2_ = T(11, 0), T(27, 0); d.add(line(p1_[0], p1_[1], p2_[0], p2_[1], P['metal_ll'], 1.4))
+        d.add(circ(32, 32, 14.5, P['panel'], sw=2.2))
+        hexp = [(32 + math.cos(math.radians(a)) * 11.5, 32 + math.sin(math.radians(a)) * 11.5) for a in range(0, 360, 60)]
+        d.add(poly(hexp, RC, sw=2))
+        for q in hexp: d.add(line(32, 32, q[0], q[1], RG, 1.2, .8))
+        star = [(32, 23), (35, 29), (41, 32), (35, 35), (32, 41), (29, 35), (23, 32), (29, 29)]
+        d.add(poly(star, RG, sw=1.4)); d.emit.append(poly(star, '#ffffff', sw=0, extra='opacity="0.9"')); d.emit.append(poly(hexp, RG, sw=0, extra='opacity="0.5"'))
+        d.emit.append(circ(32, 32, 22, d.glow(RG, .7), sw=0))
+    elif k == 'kul':
+        # pençe: kor küresini saran üç eğri taş diş (üç kollu sarmal)
+        d.add(circ(32, 32, 17, P['panel'], sw=2))
+        core(11)
+        for j in range(3):
+            a = math.radians(j * 120 - 20); ca, sa = math.cos(a), math.sin(a)
+            def T(u, v): return (32 + ca * u - sa * v, 32 + sa * u + ca * v)
+            claw = [T(10, -18), T(24, -17), T(30, -4), T(27, 12), T(17, 22), T(21, 9), T(19, -3), T(13, -9)]
+            d.add(poly(claw, d.cel(P['metal_l'], P['metal_ll'], P['metal']), sw=2.4))
+            e1, e2, e3 = T(24, -12), T(26, -2), T(23, 9)
+            d.add(f'<polyline points="{pts([e1, e2, e3])}" fill="none" stroke="{P["accent"]}" stroke-width="2.2" stroke-linecap="round"/>')
+            d.emit.append(f'<polyline points="{pts([e1, e2, e3])}" fill="none" stroke="{P["accent"]}" stroke-width="1.4" stroke-linecap="round"/>')
+    elif k == 'orgu':
+        # kare içinde baklava: grafit çerçeve, açık baklava, ortada kırmızı kare
+        d.add(rect(3, 3, 58, 58, _M(d), sw=2.5))
+        d.add(rect(8, 8, 48, 48, P['panel'], sw=1.4))
+        dia = [(32, 6), (58, 32), (32, 58), (6, 32)]
+        d.add(poly(dia, P['armor'], sw=2.4))
+        d.add(poly([(32, 15), (49, 32), (32, 49), (15, 32)], P['panel'], sw=1.6))
+        d.add(rect(24, 24, 16, 16, RC, sw=2)); d.add(rect(28, 28, 8, 8, RG, sw=1.2))
+        d.emit.append(rect(28, 28, 8, 8, '#ffffff', sw=0)); d.emit.append(rect(24, 24, 16, 16, RG, sw=0, extra='opacity="0.6"')); d.emit.append(circ(32, 32, 24, d.glow(RG, .7), sw=0))
+        for (cx, cy) in ((8, 8), (56, 8), (8, 56), (56, 56)):
+            d.add(rect(cx - 2.5, cy - 2.5, 5, 5, P['armor'], sw=1))
+    else:
+        # kehribar: kazan. Pahlı taban, sekizgen ocak, çaprazlarda dört kalın soğutma kanadı, altta uyarı şeridi
+        base = plate_d(3, 3, 58, 58, st, 14)
+        d.add(path(base, _M(d), sw=2.5))
+        for a in (45, 135, 225, 315):
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            def T(u, v): return (32 + ca * u - sa * v, 32 + sa * u + ca * v)
+            d.add(poly([T(17, -6), T(31, -5), T(31, 5), T(17, 6)], P['metal_d'], sw=1.8))
+            for u in (21, 25, 29):
+                p1_, p2_ = T(u, -4), T(u, 4); d.add(line(p1_[0], p1_[1], p2_[0], p2_[1], P['metal_l'], 1.2))
+        octo = [(32 + math.cos(math.radians(a)) * 22, 32 + math.sin(math.radians(a)) * 22) for a in range(22, 382, 45)]
+        d.add(poly(octo, d.cel(st.p1, st.p1l, st.p1d), sw=2.5))
+        octo2 = [(32 + math.cos(math.radians(a)) * 16, 32 + math.sin(math.radians(a)) * 16) for a in range(22, 382, 45)]
+        d.add(poly(octo2, P['metal_d'], sw=1.8))
+        core(11.5)
+        for q in octo:
+            d.add(circ(32 + (q[0] - 32) * .86, 32 + (q[1] - 32) * .86, 1.5, INK, sw=0))
+    damage(d, 111, [(10, 10, 44, 44)], holes=1)
+    return d
+
+def part_armor_reactive(st):
+    """Reaktif zırh: ırkın zırh levhası + ortada 2x2 patlayıcı tuğla."""
+    d = part_armor(st, 1)
+    for (x, y) in [(9, 9), (17, 9), (9, 17), (17, 17)]:
+        d.add(rect(x, y, 6.5, 6.5, d.cel(P['metal_l'], P['metal_ll'], P['metal']), rx=2 if st.rounded else 0, sw=1.4))
+        d.add(circ(x + 3.25, y + 3.25, 1.3, '#d9583a', sw=0))
+    return d
+
+def part_reactor_large(st):
+    """Büyük reaktör 3×3: ırkın reaktör biçimi büyütülmüş + köşelerde dört yardımcı çekirdek."""
+    d = resize(part_reactor(st), 3 * C, 3 * C)
+    W = 3 * C
+    for (x, y) in ((11, 11), (W - 11, 11), (11, W - 11), (W - 11, W - 11)):
+        d.add(circ(x, y, 7, d.cel(P['metal'], P['metal_l'], P['metal_d']), sw=2)); d.add(circ(x, y, 3.6, P['reactor_glow'], sw=1.4))
+        d.emit.append(circ(x, y, 3, P['reactor_glow'], sw=0)); d.emit.append(circ(x, y, 9, d.glow(P['reactor_glow'], .6), sw=0))
     return d
 
 PARTS = {
