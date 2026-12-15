@@ -58,7 +58,7 @@ public partial class GalaxyMap : CanvasLayer
         _canvas.AddChild(top);
         var title = new Label { Text = Tr("MAP_TITLE") };
         title.AddThemeFontSizeOverride("font_size", 28);
-        title.AddThemeColorOverride("font_color", new Color(1f, 0.92f, 0.8f));
+        title.AddThemeColorOverride("font_color", UiTheme.TextStrong);
         top.AddChild(title);
         _modePolitics = new Button { Text = Tr("MAP_MODE_POLITICS"), ToggleMode = true, ButtonPressed = true };
         _modeEconomy = new Button { Text = Tr("MAP_MODE_ECONOMY"), ToggleMode = true };
@@ -629,7 +629,7 @@ public partial class GalaxyMap : CanvasLayer
                 string grp = SystemTraits.Group(SystemTraits.Of(g, s).Id);
                 bool big = _mode == Mode.Character;
                 DrawTrait(p + new Vector2(big ? -40 : -38, 0), grp, big ? 9f : 5.5f, s.Visited ? (big ? 1f : 0.8f) : 0.55f, !s.Visited);
-                if (big) DrawText(font, p + new Vector2(0, s.Visited ? 68 : 30), TraitName(s) + (s.Visited ? "" : " ?"), 13, new Color(TraitColor(grp), s.Visited ? 0.95f : 0.6f));
+                if (big) DrawText(font, p + new Vector2(0, s.Visited ? (s.Mega is null ? 68 : 84) : 30), TraitName(s) + (s.Visited ? "" : " ?"), 13, new Color(TraitColor(grp), s.Visited ? 0.95f : 0.6f));
             }
             int nBase = _sim.Mech.Bases.Count(b => b.System == s.Id), nc = _sim.Mech.Colonies.Count(c => c.System == s.Id);
             if (nBase > 0) // oyuncu üssü (görev 611): altın kare, saldırı altındaysa kırmızı
@@ -661,7 +661,7 @@ public partial class GalaxyMap : CanvasLayer
                     // 5. parçadan sonra Sessiz Kapı'nın yeri bilinir (karar 350)
                     float sp = 0.6f + 0.4f * Mathf.Sin((float)Time.GetTicksMsec() / 300f);
                     _canvas.DrawArc(p, 16, 0, Mathf.Tau, 32, new Color(0.45f, 0.95f, 1f, sp), 3f, true);
-                    DrawText(font, p + new Vector2(0, 34), Tr("MEGA_SILENT_GATE"), 13, new Color(0.45f, 0.95f, 1f));
+                    DrawText(font, p + new Vector2(0, 68), Tr("MEGA_SILENT_GATE"), 13, new Color(0.45f, 0.95f, 1f));
                 }
             }
             else
@@ -722,10 +722,10 @@ public partial class GalaxyMap : CanvasLayer
                 if (s.Mega is { } mega) // megayapı (görev 60): sistemin altında küçük simge + ad
                 {
                     var mc = mega == "silent_gate" ? new Color(0.45f, 0.95f, 1f) : new Color(1f, 0.74f, 0.32f);
-                    if (mega == "silent_gate") { _canvas.DrawArc(p + new Vector2(0, 30), 7, 0, Mathf.Tau, 24, mc, 3f, true); }
+                    if (mega == "silent_gate") { _canvas.DrawArc(p, 20, 0, Mathf.Tau, 32, mc, 2f, true); }
                     else if (mega == "broken_ring") for (int k = 0; k < 4; k++) _canvas.DrawArc(p, 19, k * Mathf.Tau / 4, k * Mathf.Tau / 4 + 1.0f, 8, mc, 2f, true);
                     else for (int k = 0; k < 8; k++) _canvas.DrawLine(p + Vector2.FromAngle(k * Mathf.Tau / 8) * 12, p + Vector2.FromAngle(k * Mathf.Tau / 8 + 0.3f) * 17, mc, 1.5f);
-                    DrawText(font, p + new Vector2(0, mega == "silent_gate" ? 50 : 40), Tr("MEGA_" + mega.ToUpperInvariant()), 13, mc);
+                    DrawText(font, p + new Vector2(0, 68), Tr("MEGA_" + mega.ToUpperInvariant()), 13, mc);   // v0.70: adın ve keşif yıldızlarının altında (eskiden üst üste biniyordu)
                 }
                 if (s.Visited && (s.Ruin is not null && !_sim.Lore.Contains("ruin:" + s.Id) || s.InscribedGate is { } ig && !_sim.Lore.Contains("gate:" + ig)))
                     DrawText(font, p + new Vector2(18, 20), "◈", 14, new Color(0.45f, 0.95f, 1f)); // okunmamış kadim yer
@@ -759,7 +759,7 @@ public partial class GalaxyMap : CanvasLayer
                         _canvas.DrawColoredPolygon(pts, k < stars ? new Color(1f, 0.85f, 0.35f) : new Color(1f, 1f, 1f, 0.15f));
                     }
                 }
-                DrawText(font, p + new Vector2(0, 34), s.Name, hover || sel ? 20 : 17, hover || sel ? new Color(1, 1, 0.9f) : new Color(0.95f, 0.9f, 0.8f, 0.85f));
+                DrawText(font, p + new Vector2(0, 34), s.Name, hover || sel ? 20 : 17, hover || sel ? UiTheme.TextStrong : new Color(0.88f, 0.92f, 1f, 0.88f));
 
                 if (_mode == Mode.Economy)
                 {

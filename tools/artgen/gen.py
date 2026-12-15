@@ -2169,9 +2169,15 @@ def gate():
     return d
 
 # ================================================================ İKONLAR (96 px)
+SLATE = ('#283040', '#36404f', '#191e27')   # v0.70: koyu cam arayüz teması (UiTheme) ile aynı soğuk zemin
+SLATE_INK = '#0d1118'
+UI_BLUE, UI_TEAL = '#5cadf7', '#61d6c7'
+
 def icon_frame(d, col, dark):
-    d.add(circ(48, 48, 42, d.cel(col, col, dark, hi=0.0, lo=0.62), sw=3.5))
-    d.add(circ(48, 48, 36, 'none', sw=1.5, stroke='#ffffff', extra='opacity="0.25"'))
+    """Koyu cam disk + grup renginde halka (v0.70; eskiden tümü renkli diskti)."""
+    d.add(circ(48, 48, 42, d.cel(*SLATE, hi=0.0, lo=0.62), sw=3, stroke=SLATE_INK))
+    d.add(circ(48, 48, 37.5, 'none', sw=4, stroke=col))
+    d.add(circ(48, 48, 34.5, 'none', sw=1.2, stroke='#ffffff', extra='opacity="0.16"'))
 
 def icon(kind, name):
     d = Doc(96, 96)
@@ -2261,7 +2267,7 @@ def icon(kind, name):
     elif kind == 'station':
         cols = {'mining': '#8a62c8', 'forge': '#d9583a', 'farm': '#6f9a3a', 'trade': '#e0a23a', 'frontier': '#7a8a96', 'outpost': '#e0a23a', 'refinery': '#d8b46a', 'factory': '#5a87a8', 'alien': '#5ac8b0'}
         col = cols[name]
-        icon_frame(d, '#3a3430', '#241f1c')
+        icon_frame(d, '#55627a', '#241f1c')
         d.add(circ(48, 48, 22, 'none', sw=7, stroke=INK)); d.add(circ(48, 48, 22, 'none', sw=4, stroke=P['metal_l']))
         d.add(circ(48, 48, 11, col, sw=2.4))
         sym = {
@@ -2284,8 +2290,9 @@ def icon(kind, name):
             d.add(f'<ellipse cx="48" cy="48" rx="46" ry="12" fill="none" stroke="#f6d8a8" stroke-width="4" transform="rotate(-20 48 48)"/>')
         d.add(circ(48, 48, 34, 'none', sw=3.5))
     elif kind == 'ui':
-        d.add(rect(6, 6, 84, 84, d.cel('#3a3430', '#4a433e', '#2a2522'), rx=18, sw=3.5))
-        Y, Ld = P['accent'], '#efe6d2'
+        d.add(rect(6, 6, 84, 84, d.cel(*SLATE), rx=18, sw=3, stroke=SLATE_INK))
+        d.add(rect(10, 10, 76, 76, 'none', rx=14, sw=1.2, stroke='#ffffff', extra='opacity="0.12"'))
+        Y, Ld = '#f5c75c', '#e6ebf2'   # kehribar yalnız enerji/kredi (UiTheme.Energy)
         if name == 'credits':
             d.add(circ(48, 48, 26, d.cel(Y, '#fff0b0', '#c09a3a'), sw=3)); d.add(circ(48, 48, 19, 'none', sw=1.8, stroke='#8a6a22'))
             d.add(poly([(48, 32), (52, 44), (64, 48), (52, 52), (48, 64), (44, 52), (32, 48), (44, 44)], '#8a6a22', sw=2.2))
@@ -2310,13 +2317,13 @@ def icon(kind, name):
             for a in range(0, 360, 45):
                 x, y = 56 + math.cos(math.radians(a)) * 19, 52 + math.sin(math.radians(a)) * 19
                 d.add(circ(x, y, 4, P['metal_l'], sw=2))
-            d.add(circ(56, 52, 6, '#3a3430', sw=2))
-            d.add(path('M24,72 L46,50 C42,42 46,30 56,28 L50,36 L54,42 L62,40 C62,50 52,56 46,54 L30,76 Z', P['accent'], sw=2.6))
+            d.add(circ(56, 52, 6, '#283040', sw=2))
+            d.add(path('M24,72 L46,50 C42,42 46,30 56,28 L50,36 L54,42 L62,40 C62,50 52,56 46,54 L30,76 Z', UI_BLUE, sw=2.6))
         elif name == 'trade':
             d.add('<path d="M24,38 H66 M58,30 L68,38 L58,46" fill="none" stroke="#1e1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
-            d.add('<path d="M24,38 H66 M58,30 L68,38 L58,46" fill="none" stroke="#f2d16b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add('<path d="M24,38 H66 M58,30 L68,38 L58,46" fill="none" stroke="#5cadf7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
             d.add('<path d="M72,60 H30 M38,52 L28,60 L38,68" fill="none" stroke="#1e1a17" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
-            d.add('<path d="M72,60 H30 M38,52 L28,60 L38,68" fill="none" stroke="#9fd8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+            d.add('<path d="M72,60 H30 M38,52 L28,60 L38,68" fill="none" stroke="#61d6c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
         elif name == 'jump':
             d.add(circ(48, 48, 24, 'none', sw=11, stroke=INK)); d.add(circ(48, 48, 24, 'none', sw=7, stroke=P['metal_l']))
             for i in range(6):
@@ -2807,6 +2814,7 @@ def main():
         if key == 'orgu': P.update(P_ORGU)
         P.update(getattr(st, 'hullpal', {}))
         base = '' if key == default else f'variants/{key}/'
+        if '--only-icons' in sys.argv: break
         for hid, fn in HULLS.items():
             if '--only-hulls' in sys.argv and '--hull' in sys.argv and hid != sys.argv[sys.argv.index('--hull') + 1]: continue
             if '--only-parts' in sys.argv: continue
@@ -2824,6 +2832,9 @@ def main():
             write(f'{base}parts/{pid}.svg', fn(st)); n += 1
     P.clear(); P.update(P0)
     if '--only-hulls' in sys.argv or '--only-parts' in sys.argv: print(n, 'SVG yazıldı'); return
+    if '--only-icons' in sys.argv:
+        for kind, name in ICONS: write(f'icons/{kind}_{name}.svg', icon(kind, name))
+        print('ikonlar yazıldı'); return
     write('hulls/hull_nest.svg', hull_nest()); n += 1
     for k in ('trade', 'mining', 'forge', 'farm', 'frontier', 'refinery', 'factory', 'alien'):
         write(f'stations/station_{k}.svg', station(k)); n += 1
