@@ -178,7 +178,7 @@ public class EconomyTests
             if (sim.PlayerShip is { } pl) { pl.HullHp = pl.HullMax; pl.Teleport(new Vector2(110, 35), 0); }
             Assert.True(sim.Ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) <= sim.Economy.MaxPirates);
         }
-        Assert.True(sim.PiratesKilled + sim.Ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) >= 2);
+        Assert.True(sim.PiratesKilled + sim.Ships.Count(s => s.Ai == AiKind.Pirate && s.Camp == 0) >= 1); // v0.72: korumalı başlangıç bölgesinde aynı anda tek başıboş korsan
     }
 
     [Fact]

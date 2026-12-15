@@ -1074,10 +1074,22 @@ public partial class EditorScreen : Node2D
                 SelectCategory((int)PartCategory.Armor + 1);
                 if (_tiles.Select(t => t.Def).FirstOrDefault(d => Available(d.Id) > 0) is { } pick) { SetMirror(1); PickPart(pick); _demoMouse = new NVec(2.5f, 0.5f); }
                 _selfTest = args.Contains("--editor-selftest");
+                if (args.Contains("--editor-furnish")) { CancelGhost(); int n0 = _parts.Count; Furnish(); GD.Print($"SELFTEST furnish career: parts {n0} -> {_parts.Count} valid={_build.IsValid} status='{_status.Text}'"); }
                 return;
             }
             string? shipArg = args.FirstOrDefault(a => a.StartsWith("--editor-ship="))?.Substring("--editor-ship=".Length);
             LoadBlueprint(_data.Blueprints.First(b => b.Id == (shipArg ?? (args.Contains("--editor-heavy") ? "heavy_cruiser_mk2" : "light_scout"))));
+            if (args.Contains("--editor-furnish"))
+            {
+                // bulutta kontrol (v0.72): "İç düzeni tamamla" düğmesi; iki kez basılır (ikincisi "eklenecek bir şey yok" demeli)
+                _demoStill = true; FitZoom(); _crewBtn.ButtonPressed = true;
+                int n0 = _parts.Count; Furnish();
+                GD.Print($"SELFTEST furnish {_hull.Id}: parts {n0} -> {_parts.Count} bunk={_parts.Count(p => p.Part == "bunk")} quarters={_parts.Count(p => p.Part == "quarters")} corridor={_parts.Count(p => p.Part == "corridor")} valid={_build.IsValid} status='{_status.Text}'");
+                string first = _status.Text; Furnish();
+                GD.Print($"SELFTEST furnish again: parts={_parts.Count} status='{_status.Text}'");
+                _status.Text = first;
+                return;
+            }
             if (shipArg is not null) { _demoStill = true; FitZoom(); if (args.Contains("--editor-walls")) { _parts.RemoveAll(p => p.Part == "door"); Rebuild(); } return; }
             if (args.Contains("--editor-mirror")) SetMirror(1);
             if (args.Contains("--editor-mirror4")) SetMirror(3);

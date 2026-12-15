@@ -30,6 +30,12 @@ public static class Camps
         return Math.Clamp(sys.Danger + jumps / 3, 0, 6);
     }
 
+    /// <summary>
+    /// Kamp büyüklüğü tavanı çağa bağlı (v0.72). Büyüklük başlangıca uzaklıkla artıyordu; ölçümde ana görev 30. dakikada başlangıç
+    /// gemisini 6-7 akıncı + kruvazör liderli kamplara gönderiyordu. İlk çağda en çok 4 akıncı (lider yok), ikincide 7, sonra 14.
+    /// </summary>
+    public static int EraCap(int era) => era <= 1 ? 4 : era == 2 ? 7 : 14;
+
     public static List<CampSite> Sites(Simulation sim, StarSystem sys)
     {
         var list = new List<CampSite>();
@@ -55,8 +61,8 @@ public static class Camps
                     && list.All(c => Vector2.Distance(c.Pos, pos) > 140f)) break;
             }
             int size = 2 + level + rng.Next(3) + Math.Max(0, era - 1) + (pirate ? 1 : 0) + Aftermath.CampExtra(sim); // oyun sonrası gelgit
-            if (soft) size = start ? 2 : 2 + i;
-            size = Math.Min(size, 14);
+            if (soft) size = 2; // v0.72: korumalı komşuda ikinci kamp 3 gemiydi; başlangıç gemisi iki akıncıyla ancak başa çıkıyor
+            size = Math.Min(size, EraCap(era));
             bool roaming = !soft && i == count - 1 && count >= 2;
             list.Add(new CampSite(i, pos, size, roaming, !soft && size >= 7));
         }
@@ -174,7 +180,7 @@ public static class Camps
                     var h = sim.Spawn(hubD, c.Pos, 0, 1, AiKind.Pirate);
                     h.Style = "orgu"; h.Camp = c.Index + 1; h.CampPos = c.Pos; h.CampRoam = c.Roaming; h.Band = band; h.Leader = true; leader = h.Id; n++;
                 }
-                size = c.Size * 2 + 1;
+                size = Research.Era(sim) <= 1 ? c.Size : c.Size * 2 + 1; // v0.72: ilk çağda sürü kamp kadar (önce her kampta 9 iğne + düğüm: başlangıç gemisine ölüm döngüsü)
             }
             for (int i = 0; i < size; i++)
             {

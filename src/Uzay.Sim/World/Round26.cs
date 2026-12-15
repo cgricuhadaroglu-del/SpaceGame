@@ -339,6 +339,8 @@ public static class SoftStart
 {
     public const int Jumps = 1;
     public const float PirateDelay = 1.5f;
+    /// <summary>Korumalı bölgede aynı anda dolaşan başıboş korsan (v0.72; önce tehlike 0 değeri olan 2, bir fazlasına da izin vardı).</summary>
+    public const int MaxPirates = 1;
 
     public static bool Active(Simulation sim) => Research.Era(sim) < 2 && !sim.Mech.ResearchAll;
 

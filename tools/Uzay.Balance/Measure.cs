@@ -167,6 +167,7 @@ public static class Measure
         private static bool Hostile(Ship s) => (s.Ai == AiKind.Pirate || s.Ai == AiKind.Nest) && !s.Destroyed && !s.Disabled;
 
         private int _deaths;
+        private readonly Dictionary<int, int> _diedIn = new();
         private readonly HashSet<int> _avoid = new();
         internal IReadOnlySet<int> AvoidSet => _avoid;
         internal void ClearAvoid() { _avoid.Clear(); _seenSystem = -1; }
@@ -178,7 +179,16 @@ public static class Measure
             if (_sim.ShipsLost != _deaths)
             {
                 _deaths = _sim.ShipsLost;
-                if (Verbose) Console.WriteLine($"    ÖLÜM dk {minute:0.0} sys {_sim.CurrentSystem.Id} tehlike {_sim.CurrentSystem.Danger} düşman {_sim.Ships.Count(s => Hostile(s))} kip {_mode} yakın(100) {_sim.Ships.Count(s => Hostile(s) && _sim.PlayerShip is null && _sim.NearestStation(s.Position) is { } ns && Vector2.Distance(ns.Position, s.Position) < 100f)} kampLideri {string.Join(",", _sim.Ships.Where(Hostile).GroupBy(s => s.Design.Blueprint.Id).Select(g => g.Key + "x" + g.Count()))}");
+                // aynı sistemde ikinci ölüm: orası bize göre değil (insan oyuncu da üçüncü kez dalmaz); kaçınılacaklara yaz
+                int ds = _sim.CurrentSystem.Id;
+                if ((_diedIn[ds] = _diedIn.GetValueOrDefault(ds) + 1) >= 2 && ds != _sim.Galaxy.StartSystem && _avoid.Add(ds)) { Avoided++; _travelTo = null; _systemTime = 999; if (MainStory.TargetSystem(_sim) == ds) _storyCooldown = 480f; }
+                if (Verbose) Console.WriteLine($"    ÖLÜM dk {minute:0.0} sys {_sim.CurrentSystem.Id} tehlike {_sim.CurrentSystem.Danger} düşman {_sim.Ships.Count(s => Hostile(s))} kip {_mode} yakın(100) {_sim.Ships.Count(s => Hostile(s) && _sim.PlayerShip is null && _sim.NearestStation(s.Position) is { } ns && Vector2.Distance(ns.Position, s.Position) < 100f)} kampLideri {string.Join(",", _sim.Ships.Where(Hostile).GroupBy(s => s.Design.Blueprint.Id + (s.Camp > 0 ? "@kamp" + s.Camp : "@serbest")).Select(g => g.Key + "x" + g.Count()))} başlangıç {_sim.Galaxy.StartSystem} adım {MainStory.State(_sim, MainStory.MainId)?.Step}");
+            }
+            if (_escortOpen is { } eo && !_sim.Contracts.Any(c => c.Id == eo.Id))
+            {
+                bool won = _sim.LastEscortResult is { } lr && lr.Ok;
+                Job(eo, won ? "bitti" : "bırakıldı"); if (won) Job(eo, "kazanç", eo.Reward);
+                _escortOpen = null;
             }
             if (_sim.PlayerShip is not { } p) return;
             p.Control = default;
@@ -282,14 +292,16 @@ public static class Measure
             EarnTick(p, dt);
         }
 
-        // ---- saha sözleşmeleri: av, baskın, haritalama, sinyal. Bot kurtarma, keşif taraması ve konvoy işlerini OYNAMAZ (bot sınırı).
+        // ---- saha sözleşmeleri: av, baskın, haritalama, sinyal, kurtarma (enkaz toplama), keşif (gezegen taraması), konvoy (v0.72).
         private readonly Dictionary<string, float> _jobTime = new();
         /// <summary>Sözleşme sayımı: "tür:alındı", "tür:bitti", "tür:bırakıldı", "tür:kazanç" (rapor tablosu).</summary>
         public readonly Dictionary<string, float> Jobs = new();
         private void Job(Contract c, string what, float v = 1) { string k = (c.Kind.Length == 0 ? "delivery" : c.Kind) + ":" + what; Jobs[k] = Jobs.GetValueOrDefault(k) + v; }
         public int JobsDropped;
 
-        private static bool Playable(Contract c) => c.IsBounty || c.Kind is Contracts.Raid or Contracts.Chart or Contracts.SignalJob;
+        /// <summary>UZAY_OLDBOT=1: v0.72 öncesi bot (kurtarma, keşif, konvoy oynamaz); kural değişikliğini bot değişikliğinden ayırmak için.</summary>
+        private static readonly bool OldBot = Environment.GetEnvironmentVariable("UZAY_OLDBOT") == "1";
+        private static bool Playable(Contract c) => c.IsBounty || c.Kind is Contracts.Raid or Contracts.Chart or Contracts.SignalJob || !OldBot && (c.IsSurvey || c.Kind == Contracts.Salvage);
 
         private bool ContractTick(Ship p, float dt)
         {
@@ -302,7 +314,13 @@ public static class Measure
             {
                 float age = _jobAge[c.Id] = _jobAge.GetValueOrDefault(c.Id) + dt;
                 bool far = c.IsTask && c.ToSystem != here && (_sim.Galaxy.Path(here, c.ToSystem)?.Count ?? 99) > 3;
-                if (age > 900f || (c.IsTask && _avoid.Contains(c.ToSystem)) || (far && age > 240f)) { Contracts.Abandon(_sim, c); JobsDropped++; Job(c, "bırakıldı"); }
+                if (age > 900f || (c.IsTask && _avoid.Contains(c.ToSystem)) || (far && age > 240f)) { Job(c, age > 900f ? "neden:bayat" : far ? "neden:uzak" : "neden:tehlikeli"); Contracts.Abandon(_sim, c); JobsDropped++; Job(c, "bırakıldı"); }
+            }
+            // konvoy: yük gemisinin yanında kal (pusu yakın düşman kuralıyla karşılanır); varınca ödül kendiliğinden ödenir
+            if (_sim.Contracts.FirstOrDefault(c => c.IsEscort) is { } esc)
+            {
+                if (!_escortSeen.Contains(esc.Id)) { _escortSeen.Add(esc.Id); _escortOpen = esc; }
+                if (_sim.FindShip(esc.EscortShip) is { Destroyed: false } convoy) { FlyTo(p, convoy.Position, 14f); return true; }
             }
             bool storyIdle = _storyCooldown > 0 || MainStory.State(_sim, MainStory.MainId) is not { Done: false };
             Contract? job = null; int best = 99;
@@ -323,10 +341,31 @@ public static class Measure
             if (best > 0) { TravelTick(p, job.ToSystem); return true; }
             // sistemde iş başına en çok 8 dk; olmazsa bırak (insan oyuncu da bırakır)
             float spent = _jobTime[job.Id] = _jobTime.GetValueOrDefault(job.Id) + dt;
-            if (spent > 480f) { Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
+            if (spent > 480f) { Job(job, "neden:8dk"); Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
             var sys = _sim.CurrentSystem;
             Vector2? goal = null;
             if (job.Kind == Contracts.Chart) goal = SystemTraits.Unseen(_sim, sys).Select(l => (Vector2?)l.Pos).FirstOrDefault();
+            else if (job.IsSurvey)
+            {
+                // keşif: en yakın taranmamış gezegene git, yanında durup tara
+                int pi = Enumerable.Range(0, sys.Planets.Count).Where(i => !Surveys.Done(_sim, sys.Id, i))
+                    .OrderBy(i => Vector2.DistanceSquared(Surveys.PlanetPos(sys, sys.Planets[i]), p.Position)).DefaultIfEmpty(-1).First();
+                if (pi >= 0)
+                {
+                    var pl = sys.Planets[pi]; var pp = Surveys.PlanetPos(sys, pl);
+                    var edge = pp + Vector2.Normalize(p.Position - pp + new Vector2(0.01f, 0)) * (pl.Size + Surveys.Reach * 0.5f);
+                    if (Vector2.Distance(pp, p.Position) < pl.Size + Surveys.Reach * 0.9f) { p.Control.Thrust = 0; p.Control.Scan = true; return true; }
+                    goal = edge;
+                }
+            }
+            else if (job.Kind == Contracts.Salvage)
+            {
+                // kurtarma: açık görülecek yerin enkazlarını topla (yakından geçince alınır); enkazı olmayan yer (çatışma) noktasına gidilir
+                var ids = _sim.Mech.SightWrecks.Values.SelectMany(v => v).ToHashSet();
+                goal = sys.Wrecks.Where(w => ids.Contains(w.Id)).OrderBy(w => Vector2.DistanceSquared(w.Position, p.Position)).Select(w => (Vector2?)w.Position).FirstOrDefault()
+                    ?? Sights.Open(_sim, sys).Select(x => (Vector2?)x.Pos).FirstOrDefault();
+                if (goal is { } sg) { FlyTo(p, sg, 1f); return true; }
+            }
             else if (job.Kind == Contracts.SignalJob)
             {
                 var sig = Signals.Of(_sim, sys).FirstOrDefault(x => !x.Done);
@@ -343,12 +382,14 @@ public static class Measure
                 var foeNear = _sim.Ships.Where(Hostile).OrderBy(x => Vector2.DistanceSquared(x.Position, p.Position)).FirstOrDefault();
                 goal = foeNear?.Position ?? camp?.Pos;
             }
-            if (goal is null) { Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
+            if (goal is null) { Job(job, "neden:hedef yok"); Contracts.Abandon(_sim, job); JobsDropped++; Job(job, "bırakıldı"); return false; }
             FlyTo(p, goal.Value, job.Kind == Contracts.SignalJob ? 4f : 10f);
             return true;
         }
 
         private int _boardSys = -1;
+        private readonly HashSet<string> _escortSeen = new();
+        private Contract? _escortOpen;
         private readonly Dictionary<string, float> _jobAge = new();
         private int _scanTries;
         private bool _broke;
@@ -464,9 +505,12 @@ public static class Measure
             {
                 var offer = Contracts.Offers(_sim, st)
                     .Where(c => !_avoid.Contains(c.ToSystem) && (
-                        c.IsTask ? Playable(c) && c.Jumps <= 2 && (c.Kind is Contracts.Chart or Contracts.SignalJob || QuestLog.DangerOf(_sim, c.ToSystem) <= 1)
+                        c.IsTask ? Playable(c) && c.Jumps <= 2 && !_avoid.Contains(c.ToSystem)
+                            && !((c.IsSurvey || c.Kind == Contracts.Salvage) && (c.Jumps > 1 || _sim.Contracts.Any(x => x.Kind == c.Kind))) // keşif/kurtarma: yakın ve türünden tek iş
+                            && (c.IsSurvey || c.Kind is Contracts.Chart or Contracts.SignalJob or Contracts.Salvage || QuestLog.DangerOf(_sim, c.ToSystem) <= 1)
                         : c.IsSupply ? ores.Contains(c.Good) && p.CargoCapacity >= c.Amount && !_sim.Contracts.Any(x => x.IsSupply)
-                        : !c.IsEscort && c.Jumps <= 2 && c.Deposit < _sim.Credits * 0.4f && p.CargoFree >= c.Amount && _sim.Contracts.Count(x => !x.IsTask && !x.IsEscort && !x.IsSupply) < 2))
+                        : c.IsEscort ? !OldBot && !_sim.Contracts.Any(x => x.IsEscort) && p.HullMax + p.ShieldMax + Fleet.Members(_sim).Sum(m => m.HullMax + m.ShieldMax) >= 70f * c.Kills
+                        : c.Jumps <= 2 && c.Deposit < _sim.Credits * 0.4f && p.CargoFree >= c.Amount && _sim.Contracts.Count(x => !x.IsTask && !x.IsEscort && !x.IsSupply) < 2))
                     .OrderByDescending(c => c.Reward / (1f + c.Jumps)).FirstOrDefault();
                 if (offer is null) break;
                 int n0 = _sim.Contracts.Count;

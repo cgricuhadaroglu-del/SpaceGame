@@ -340,6 +340,33 @@ public static class HullDamage
             return;
         }
         World.Prize.CheckSurrender(sim, ship); World.Prize.CheckDisable(sim, ship);
+        // v0.72 çaresiz gemi: hiç silahı ve hiç motoru kalmayan korsan can eşiğini beklemeden etkisiz kalır (ele geçirilebilir, 120 sn'de
+        // batar); ele geçirilemeyen Kül gemisi dağılır. Önceden böyle bir enkaz sürüklenip gider, savaş hiç bitmezdi (ölçüm: 80 dk'lık "savaş").
+        if (!ship.Disabled && ship.Ai == AI.AiKind.Pirate && Helpless(ship))
+        {
+            World.Prize.CheckDisable(sim, ship, force: true);
+            if (!ship.Disabled)
+            {
+                ship.Destroyed = true;
+                sim.Emit(new CombatEvent(CombatEventKind.ShipDestroyed, ship.Position, ship.Id, Radius: ship.Design.Radius, SizeClass: ship.Design.Hull.SizeClass));
+            }
+        }
+    }
+
+    /// <summary>Tasarımında silah ve motor olup hepsini yitirmiş gemi: ne dövüşebilir ne kaçabilir.</summary>
+    public static bool Helpless(Ship ship)
+    {
+        var parts = ship.Design.Parts;
+        bool hadGun = false, hadEngine = false;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            var d = parts[i].Def;
+            bool gun = d.IsGun || d.HasTag("hangar"), engine = d.Category == PartCategory.Engine;
+            if (!gun && !engine) continue;
+            if (ship.IsPartAlive(i)) return false;
+            hadGun |= gun; hadEngine |= engine;
+        }
+        return hadGun && hadEngine;
     }
 
     /// <summary>Vuruş dışı hasarla (yangın, radyasyon) kopan kareleri çözer; her adım gemi başına bir kez bakılır.</summary>

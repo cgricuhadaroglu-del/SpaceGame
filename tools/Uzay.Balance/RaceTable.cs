@@ -128,6 +128,7 @@ public static class RaceTable
             bool Out(Ship s) => s.Destroyed || s.HullHp <= 0 || s.Disabled;
             float t = 0;
             while (t < 240 && A.Any(s => !Out(s)) && B.Any(s => !Out(s))) { sim.Update(1.0 / 60); t += 1f / 60; }
+            if (t >= 240) foreach (var s in A.Concat(B).Where(s => !Out(s))) Console.WriteLine($"   takılı: {s.Design.Blueprint.Id} can {s.HullHp:0}/{s.HullMax:0} silah {Enumerable.Range(0, s.Design.Parts.Count).Count(i => s.Design.Parts[i].Def.IsGun && s.IsPartAlive(i))}/{s.Design.Parts.Count(p => p.Def.IsGun)} motor {Enumerable.Range(0, s.Design.Parts.Count).Count(i => s.Design.Parts[i].Def.Category == Uzay.Sim.Data.PartCategory.Engine && s.IsPartAlive(i))} güç {s.PowerRatio:0.00} hız {s.Velocity.Length():0.0} poz {s.Position.X:0},{s.Position.Y:0} rol {s.AiRole}");
             Console.WriteLine($"seed {seed}: {a[0]} kalan {A.Count(s => !Out(s))}/{A.Count}, {b[0]} kalan {B.Count(s => !Out(s))}/{B.Count}, {t:0} sn");
         }
         return 0;

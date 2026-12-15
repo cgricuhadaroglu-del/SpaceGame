@@ -293,7 +293,8 @@ public sealed class Simulation
     private float PirateInterval => (Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.PirateInterval ?? Economy.PirateInterval) / MathF.Max(Difficulty.PirateFrequency, 0.05f) * (World.SoftStart.Protected(this, CurrentSystem.Id) ? World.SoftStart.PirateDelay : 1f);
     /// <summary>Görülecek yerler (tur 31) kurulsun mu; testlerde kapalı.</summary>
     public bool SightsEnabled { get; set; }
-    private int MaxPirates => Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
+    private int MaxPirates => World.SoftStart.Protected(this, CurrentSystem.Id) ? World.SoftStart.MaxPirates
+        : Galaxy.Def.Danger.FirstOrDefault(d => d.Level == CurrentSystem.Danger)?.MaxPirates ?? Economy.MaxPirates;
 
     // ------------------------------------------------------------------ kapılar (karar 28, 336)
 
@@ -485,14 +486,20 @@ public sealed class Simulation
         return steps;
     }
 
+    /// <summary>Art arda kayıp (v0.72): yeni gemiyle aynı sistemde 3 dakika dolmadan yine düşülürse kapsül o sisteme inmez.</summary>
+    private float _sinceRespawn = float.MaxValue;
+    private int _streakSystem = -1;
+    private bool _lossStreak;
+
     private void StepRespawn(float dt)
     {
-        if (_respawnTimer < 0) return;
+        if (_respawnTimer < 0) { if (_sinceRespawn < 1e6f) _sinceRespawn += dt; return; }
         _respawnTimer -= dt;
         if (_respawnTimer > 0 || BasicDesign is null) return;
         _respawnTimer = -1;
         // kurtarma kapsülü (karar 328/465): en yakın dost istasyon; yenileme bedeli yetmezse bedava temel gemi
-        var (sysId, st) = World.ShipLoss.Destination(this, _lostAt);
+        var (sysId, st) = World.ShipLoss.Destination(this, _lostAt, avoidHere: _lossStreak);
+        _sinceRespawn = 0; _streakSystem = sysId;
         if (sysId != CurrentSystem.Id)
         {
             _ships.RemoveAll(s => s.Ai != AiKind.Wingman); _gridStale = true;
@@ -641,6 +648,7 @@ public sealed class Simulation
                 _respawnTimer = Economy.RespawnDelay;
                 _lostAt = s.Position;
                 _lostSystem = CurrentSystem.Id;
+                _lossStreak = _streakSystem == _lostSystem && _sinceRespawn < World.ShipLoss.StreakWindow;
                 _lostDesign = s.Design;
                 _lostCargo = s.CargoUsed;
                 _lostCrew = World.ShipLoss.OnLost(this);

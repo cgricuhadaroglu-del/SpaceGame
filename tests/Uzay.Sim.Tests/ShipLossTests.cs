@@ -53,6 +53,25 @@ public class ShipLossTests
     }
 
     [Fact]
+    public void SecondLossInSameSystem_Soon_SendsPodToAnotherSystem()
+    {
+        // v0.72 ölüm döngüsü: yeni gemiyle aynı sistemde 3 dk dolmadan yine düşen oyuncu başka sisteme iner
+        var sim = World();
+        int home = sim.CurrentSystem.Id;
+        var p = sim.Spawn(sim.BasicDesign!, sim.Stations[0].Position + new Vector2(80, 0));
+        sim.PlayerShipId = p.Id;
+        Kill(sim);
+        Assert.Equal(home, sim.CurrentSystem.Id);      // ilk kayıp: aynı sistemin istasyonu
+        Kill(sim);
+        Assert.NotEqual(home, sim.CurrentSystem.Id);   // hemen ardından ikinci kayıp: başka sistem
+        Assert.NotNull(sim.PlayerShip);
+        int second = sim.CurrentSystem.Id;
+        for (int i = 0; i < (int)((ShipLoss.StreakWindow + 5f) * 60); i++) sim.Update(1.0 / 60);
+        Kill(sim);
+        Assert.Equal(second, sim.CurrentSystem.Id);    // süre dolduktan sonraki kayıp yine yerinde
+    }
+
+    [Fact]
     public void Broke_GetsFreeBasicShip()
     {
         var sim = World();

@@ -49,13 +49,28 @@ public static class ShipLoss
         !sim.Ships.Any(s => (s.Ai == AI.AiKind.Pirate || s.Ai == AI.AiKind.Nest) && !s.Destroyed && !s.Disabled
             && System.Numerics.Vector2.DistanceSquared(s.Position, st.Position) < SafeRadius * SafeRadius);
 
-    public static (int System, Station? Station) Destination(Simulation sim, System.Numerics.Vector2 lostAt)
+    /// <summary>Yeni gemiyle aynı sistemde bu süre (sn) dolmadan yine düşülürse kapsül başka sisteme iner (v0.72, ölüm döngüsü).</summary>
+    public const float StreakWindow = 180f;
+
+    public static (int System, Station? Station) Destination(Simulation sim, System.Numerics.Vector2 lostAt, bool avoidHere = false)
     {
         var here = sim.CurrentSystem;
+        if (avoidHere)
+        {
+            // art arda kayıp: istasyon "güvenli" görünse de sürü hemen yetişiyor; son kenetlenilen başka sistem, yoksa en yakın dost sistem
+            if (sim.LastDock is { } pd && pd.System != here.Id && pd.System >= 0 && pd.System < sim.Galaxy.Systems.Count && Friendly(sim, sim.Galaxy[pd.System])
+                && sim.Galaxy[pd.System].Stations.FirstOrDefault(x => x.Id == pd.Station) is { } pds) return (pd.System, pds);
+            return Nearest(sim, here);
+        }
         // ölçüm turu 14.12: düşman kuşatmasındaki istasyona kapsül inmez (aynı yerde art arda ölme döngüsü vardı)
         if (Friendly(sim, here) && here.Stations.Where(x => Safe(sim, x)).OrderBy(x => System.Numerics.Vector2.DistanceSquared(x.Position, lostAt)).FirstOrDefault() is { } st) return (here.Id, st);
         if (sim.LastDock is { } ld && ld.System >= 0 && ld.System < sim.Galaxy.Systems.Count && Friendly(sim, sim.Galaxy[ld.System])
             && sim.Galaxy[ld.System].Stations.FirstOrDefault(x => x.Id == ld.Station) is { } lds && (ld.System != here.Id || Safe(sim, lds))) return (ld.System, lds);
+        return Nearest(sim, here);
+    }
+
+    private static (int System, Station? Station) Nearest(Simulation sim, StarSystem here)
+    {
         var seen = new HashSet<int> { here.Id };
         var q = new Queue<int>();
         q.Enqueue(here.Id);

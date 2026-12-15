@@ -44,10 +44,31 @@ public class PrizeTests
         Cripple(sim, pirate);
         Assert.True(pirate.Disabled);
         Assert.False(pirate.Destroyed);
-        Assert.True(pirate.HullHp <= pirate.HullMax * Prize.DisableAt || pirate.Cells!.CoreLost); // eşik ya da çekirdek kaybı (v0.52)
+        Assert.True(pirate.HullHp <= pirate.HullMax * Prize.DisableAt || pirate.Cells!.CoreLost || Uzay.Sim.Combat.HullDamage.Helpless(pirate)); // eşik ya da çekirdek kaybı (v0.52)
         Assert.Null(CombatModel.FindNearestHostile(p, sim, 500));
         for (int i = 0; i < 120; i++) sim.Update(1.0 / 60);
         Assert.Empty(sim.Projectiles.Where(x => x.Faction == 1));
+    }
+
+    [Fact]
+    public void PirateWithNoGunsAndNoEngines_IsDisabled_EvenAboveHullThreshold()
+    {
+        // v0.72: silahsız ve motorsuz kalan korsan sürüklenip gitmez, etkisiz kalır (savaş biter, ele geçirilebilir)
+        var (sim, p, pirate) = World();
+        pirate.SurrenderRolled = true;
+        for (int i = 0; i < pirate.Design.Parts.Count; i++)
+        {
+            var d = pirate.Design.Parts[i].Def;
+            if (d.IsGun || d.Category == PartCategory.Engine) pirate.PartHp[i] = 0;
+        }
+        Assert.True(Uzay.Sim.Combat.HullDamage.Helpless(pirate));
+        Assert.False(Uzay.Sim.Combat.HullDamage.Helpless(p));
+        Assert.False(pirate.Disabled);
+        CombatModel.ApplyHit(sim, pirate, pirate.Position, -1, 1f, DamageType.Kinetic);
+        Assert.True(pirate.HullHp > pirate.HullMax * Prize.DisableAt);
+        Assert.True(pirate.Disabled);
+        Assert.False(pirate.Destroyed);
+        Assert.Equal(pirate, Prize.Nearby(sim, p));
     }
 
     [Fact]
