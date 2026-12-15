@@ -126,7 +126,12 @@ public static class ShipBuilder
         }
         else if (SupportFraction(hull, rect) < settings.MinSupport) return BuildIssueCode.OutsideHull;
         foreach (var o in existing)
+        {
+            // v0.64 (kullanıcı 15.12): biçimli kare TEK parçalıdır. Aynı kareye ikinci bir üçgen (ters, ayna ya da başka aile)
+            // ya da başka bir parça konamaz; boş kalan yarı doldurulamaz. Çakışma payına (OverlapTolerance) bakılmaz.
+            if ((def.Shape is not null || o.Def.Shape is not null) && rect.OverlapArea(o.Rect) > 1e-4f) return BuildIssueCode.Overlap;
             if (rect.OverlapArea(o.Rect) > settings.OverlapTolerance) return BuildIssueCode.Overlap;
+        }
         return null;
     }
 

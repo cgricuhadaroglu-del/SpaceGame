@@ -1110,6 +1110,7 @@ public partial class EditorScreen : Node2D
                     CancelGhost();
                 }
                 Arm("armor_wedge", 0, 6.5f, 1.5f); Arm("armor_wedge", 90, 6.5f, 2.5f);   // var olan biçimli kareye
+                Arm("armor_wedge", 180, 6.5f, 1.5f); Arm("armor_wedge", 270, 6.5f, 1.5f); Arm("armor_tri", 0, 6.5f, 1.5f); Arm("armor_wedge", 0, 6.5f, 1.5f);   // v0.64: dolu biçimli kareye ters/ayna üçgen: hepsi reddedilmeli
                 Arm("armor_bevel", 270, 0.5f, 0.5f); Arm("armor_round", 0, 5.5f, 0.5f);
                 Arm("armor_wedge", 90, 4.5f, 4.5f);                                         // boşluğa: altına dik üçgen kare açar
                 Arm("armor_wedge", 0, 2.5f, 1.5f);                                          // tam kareye: kareyi dik üçgene çevirmeye çalışır (gövdeyi bölmezse olur)

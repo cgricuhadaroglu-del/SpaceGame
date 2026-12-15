@@ -108,9 +108,18 @@ public partial class EditorScreen
             }
         }
         int bad = _carry.Count(c => c.Issue is not null);
-        if (bad > 0 && _carry.Count == 1) SetHint(Tr(new BuildIssue(_carry[0].Issue!.Value).TextKey));
+        if (bad > 0 && _carry.Count == 1 && _carry[0].Issue == BuildIssueCode.Overlap && ShapedClash(_carry[0], placed)) SetHint(Tr("EDITOR_HINT_SHAPE_TAKEN"));   // v0.64: kare başına tek biçim
+        else if (bad > 0 && _carry.Count == 1) SetHint(Tr(new BuildIssue(_carry[0].Issue!.Value).TextKey));
         else if (bad > 0) SetHint(string.Format(Tr("EDITOR_HINT_GROUP_BAD"), bad, _carry.Count));
         else SetHint(Tr(_carry.Count == 1 ? "EDITOR_HINT_PLACE" : "EDITOR_HINT_GROUP"));
+    }
+
+    /// <summary>Reddin nedeni biçimli kare mi: eldeki ya da altındaki parça biçimli zırh.</summary>
+    private static bool ShapedClash(CarryItem it, List<PlacedPart> placed)
+    {
+        var (w, h) = PlacedPart.Footprint(it.Def, it.Rot);
+        var rect = RectF.FromCenter(it.Pos, w, h);
+        return placed.Any(o => (it.Def.Shape is not null || o.Def.Shape is not null) && rect.OverlapArea(o.Rect) > 1e-4f);
     }
 
     /// <summary>

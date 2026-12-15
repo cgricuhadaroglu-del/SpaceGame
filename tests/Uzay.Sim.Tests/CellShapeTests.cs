@@ -67,6 +67,46 @@ public class CellShapeTests
         Assert.Equal(BuildIssueCode.OutsideHull, ShipBuilder.CheckPlacement(d.Hull, Array.Empty<PlacedPart>(), Cat.Parts["armor_plate"], new Vector2(4.5f, 0.5f), 0));
     }
 
+    /// <summary>
+    /// v0.64 (kullanıcı 15.12): "iki ters/ayna üçgen aynı kareye yerleşmemeli". Biçimli kare tek parçalıdır:
+    /// dolu biçimli kareye hiçbir yön ve ailede ikinci biçimli zırh konmaz, boş kalan yarı doldurulamaz.
+    /// </summary>
+    [Fact]
+    public void ShapedCell_HoldsOnlyOnePiece_NoMirroredTwinInSameCell()
+    {
+        var d = ShipBuilder.Build(Wedged(), Cat).Design!;
+        var at = new Vector2(4.5f, 0.5f); // 'b' karesi, üstünde armor_wedge@90
+        foreach (var id in new[] { "armor_wedge", "armor_tri", "armor_bevel", "armor_round", "armor_wedge_t4" })
+            foreach (int rot in new[] { 0, 90, 180, 270 })
+                Assert.NotNull(ShipBuilder.CheckPlacement(d.Hull, d.Parts, Cat.Parts[id], at, rot));
+        // tamamlayıcı (ters) üçgen: gövde karesi o yönde olsa bile kare doluyken konmaz; çakışma payı ne olursa olsun
+        var loose = new BuildSettings { OverlapTolerance = 0.9f, MinSupport = 0f };
+        var flipped = CustomHull.Make(Cat.Hulls["hull_corvette"], new[] { "####d", "#####", "#####", "####a" }); // (4,0) artık ters üçgen
+        Assert.Equal(BuildIssueCode.Overlap, ShipBuilder.CheckPlacement(flipped, d.Parts, Cat.Parts["armor_wedge"], at, 270, loose));
+        Assert.Null(ShipBuilder.CheckPlacement(flipped, d.Parts.Where(p => p.Def.Shape is null).ToList(), Cat.Parts["armor_wedge"], at, 270, loose));
+        // biçimli zırhın karesine taşan sıradan parça da konmaz (pay büyük olsa bile)
+        Assert.Equal(BuildIssueCode.Overlap, ShipBuilder.CheckPlacement(d.Hull, d.Parts, Cat.Parts["armor_plate"], new Vector2(4.4f, 0.5f), 0, loose));
+        // tasarımda aynı kareye iki ters üçgen yazılmışsa (elle düzenlenmiş dosya) ikincisi sorun olarak işaretlenir, ilki kalır
+        var twin = Wedged() with { Parts = Wedged().Parts.Append(new PartPlacement("armor_wedge", 4.5f, 0.5f, 270)).ToList() };
+        var res = ShipBuilder.Build(twin, Cat);
+        Assert.False(res.IsValid);
+        Assert.Equal(1, res.Design!.Parts.Count(p => p.Rect.Contains(new Vector2(4.5f, 0.5f))));
+    }
+
+    /// <summary>Hazır gemilerin hiçbirinde bir karede birden çok biçimli parça yok (kural eski tasarımları bozmuyor).</summary>
+    [Fact]
+    public void ShippedDesigns_HaveAtMostOneShapedPiecePerCell()
+    {
+        foreach (var file in Directory.GetFiles(Path.Combine(TestData.DataDir, "ships"), "*.json"))
+        {
+            var bp = TestData.LoadBlueprint(Path.GetFileNameWithoutExtension(file));
+            var seen = new HashSet<(int, int)>();
+            foreach (var p in bp.Parts)
+                if (Cat.Parts.TryGetValue(p.Part, out var def) && def.Shape is not null)
+                    Assert.True(seen.Add(((int)MathF.Floor(p.X), (int)MathF.Floor(p.Y))), $"{bp.Id}: ({p.X},{p.Y}) karesinde iki biçimli parça");
+        }
+    }
+
     [Fact]
     public void WedgeCell_HitOnlyInsideTriangle()
     {

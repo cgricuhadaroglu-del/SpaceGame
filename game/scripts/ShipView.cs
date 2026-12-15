@@ -273,7 +273,7 @@ public partial class ShipView : Node2D
                     _ = sr; // v0.48: temas gölgesi artık parça çiziminin içinde (polish.py), kare gölge çift koyuluk yapıyordu
                 }
                 // v0.62: geri tepen silahın ön dilimi ayrı katmanda kayar (DrawGuns); burada yalnız sabit arka dilim
-                if (hpRatio > 0f && Ship is not null && SplitGun(p)) DrawPartSlice(this, design, p, tex, 0f, ProfileOf(p.Def).Split, 0f, Colors.White);
+                if (hpRatio > 0f && Ship is not null && SplitGun(p)) DrawGunBody(this, design, p, tex, CutOf(p.Def, Ship.Style ?? "", tex.GetSize()), Colors.White);
                 else
                 DrawPartTexture(design, p, tex, null, hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : Colors.White);
             }

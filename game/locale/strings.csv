@@ -4972,3 +4972,4 @@ ARMOR_MAT_CRYSTAL,Crystal lattice,Kristal kafes
 ARMOR_MAT_BIO,Living plate,Canlı plaka
 ARMOR_MAT_REACTIVE,Reactive,Reaktif
 ARMOR_MAT_NANITE,Nanite,Nanit
+EDITOR_HINT_SHAPE_TAKEN,This tile already holds a shaped piece: one shape per tile (remove it first),Bu karede zaten biçimli bir parça var: kare başına tek biçim (önce onu sök)

@@ -92,7 +92,7 @@ public partial class ShipFx : Node2D
                         float now = Time.GetTicksMsec() * 0.001f;
                         if (ek == EngineFx.Kind.Pulse && (now * 9f + i * 0.37f) % 1f > 0.45f) continue;
                         if (ek == EngineFx.Kind.Chemical && _rng.Randf() < 0.12f)
-                            Spawn(new P { Kind = Kind.Smoke, Pos = wp - fwd * p.H * U * 0.8f, Vel = vel * 0.2f - fwd * 40f + new Vector2(_rng.RandfRange(-10, 10), _rng.RandfRange(-10, 10)), Life = 0.9f, Size = p.H * U * 0.16f, Color = new Color(0.3f, 0.27f, 0.25f) });
+                            SmokeFx.Trail(wp - fwd * p.H * U * 0.8f, vel * 0.2f - fwd * 40f, p.H * U * 0.2f, soot: true);
                         if (ek is EngineFx.Kind.Ion or EngineFx.Kind.Torch)
                         {
                             Spawn(new P { Kind = Kind.Trail, Pos = wp, Vel = vel * 0.05f - fwd * 20f, Life = (1.3f + 0.5f * thrust) * (0.8f + 0.25f * cls), Size = p.H * U * (ek == EngineFx.Kind.Ion ? 0.12f : 0.16f), Color = fs.Col.Lerp(Colors.White, 0.35f) });
@@ -107,14 +107,15 @@ public partial class ShipFx : Node2D
             float hull = s.HullMax > 0 ? s.HullHp / s.HullMax : 1f;
             int lost = 0;
             for (int i = 0; i < d.Parts.Count; i++) if (!s.IsPartAlive(i)) lost++;
-            float smokeRate = (hull < 0.65f ? (0.65f - hull) * 14f : 0f) + lost * 1.5f;
+            // v0.64: duman SmokeFx'te; gemi başına saniyede en çok 3 topak (eskiden 9+), iri gemide biraz daha
+            float smokeRate = Mathf.Min((hull < 0.65f ? (0.65f - hull) * 6f : 0f) + lost * 0.5f, 2f + 0.4f * Mathf.Min(d.Hull.SizeClass, 4));
             float sparkRate = (hull < 0.35f ? 2.5f : 0f) + lost * 0.6f;
             float sa = _acc.GetValueOrDefault(s.Id * 3 + 1) + dt * smokeRate * Settings.VfxScale;
             while (sa >= 1f)
             {
                 sa -= 1f;
                 var at = RandomDamagePoint(s, d, lost);
-                Spawn(new P { Kind = Kind.Smoke, Pos = pos + at.Rotated(ang), Vel = vel * 0.4f + new Vector2(_rng.RandfRange(-12, 12), _rng.RandfRange(-12, 12)), Life = 1.8f, Size = U * 0.55f, Color = new Color(0.55f, 0.52f, 0.5f) });
+                SmokeFx.Damage(pos + at.Rotated(ang), vel, U * (0.4f + 0.1f * Mathf.Min(d.Hull.SizeClass, 4)));
             }
             _acc[s.Id * 3 + 1] = sa;
             float ka = _acc.GetValueOrDefault(s.Id * 3 + 2) + dt * sparkRate * Settings.VfxScale;

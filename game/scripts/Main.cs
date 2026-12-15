@@ -1040,6 +1040,7 @@ public partial class Main : Node2D
         _fx.Cull = cull;
         _overlay.Cull = cull;
         _shipFx.Step(_sim, alpha, (float)delta);
+        _smokeFx.Step(_sim.Clock.Paused ? 0f : (float)delta);
         UpdateGfx(delta, cull);
         _audio.Sync(_sim, Player?.Position ?? Units.ToWorld(_camera.GlobalPosition), delta);
         if (Player is { } hp)

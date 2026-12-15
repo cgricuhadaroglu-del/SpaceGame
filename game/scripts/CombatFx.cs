@@ -26,8 +26,6 @@ public partial class CombatFx : Node2D
     }
 
     /// <summary>Füze dumanı (görev 114): yerinde kalır, genişler, söner.</summary>
-    private struct Puff { public Vector2 Pos, Vel; public float Age, Life, Size; public bool Fire; }
-    private readonly List<Puff> _puffs = new();
     /// <summary>Füzelerin geçmiş konumları: kıvrımlı iz (görev 114).</summary>
     private readonly Dictionary<Projectile, List<Vector2>> _trails = new();
     /// <summary>
@@ -68,27 +66,6 @@ public partial class CombatFx : Node2D
             LightMode = CanvasItemMaterial.LightModeEnum.Unshaded,
         };
         ZIndex = 10;
-        _smoke = new SmokeLayer { Owner2 = this, ZIndex = -1, ZAsRelative = true };
-        AddChild(_smoke);
-    }
-
-    private SmokeLayer _smoke = null!;
-
-    /// <summary>Duman normal karışımla (toplamalı değil) çizilir: koyu, yumuşak, yerinde kalan bulut.</summary>
-    private partial class SmokeLayer : Node2D
-    {
-        public CombatFx Owner2 = null!;
-        public override void _Ready() => Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
-        public override void _Draw()
-        {
-            foreach (var q in Owner2._puffs)
-            {
-                float t = q.Age / q.Life;
-                float r = q.Size * (0.5f + t);
-                Glow.Disc(this, q.Pos, r * 1.5f, new Color(0.3f, 0.28f, 0.27f, 0.55f * (1 - t)));
-                if (q.Fire && t < 0.4f) Glow.Disc(this, q.Pos, r * 0.9f, new Color(1f, 0.55f, 0.2f, 0.5f * (1 - t / 0.4f)));
-            }
-        }
     }
 
     public void Sync(Simulation sim, float alpha, double delta)
@@ -106,12 +83,6 @@ public partial class CombatFx : Node2D
             if (f.Age >= f.Life) _fx.RemoveAt(i);
             else _fx[i] = f;
         }
-        for (int i = _puffs.Count - 1; i >= 0; i--)
-        {
-            var q = _puffs[i];
-            q.Age += dt; q.Pos += q.Vel * dt; q.Vel *= 1f - Mathf.Min(1f, dt * 1.5f);
-            if (q.Age >= q.Life) _puffs.RemoveAt(i); else _puffs[i] = q;
-        }
         for (int i = _scars.Count - 1; i >= 0; i--)
         {
             var q = _scars[i];
@@ -120,7 +91,6 @@ public partial class CombatFx : Node2D
         }
         UpdateTrails(sim, dt);
         QueueRedraw();
-        _smoke.QueueRedraw();
     }
 
     /// <summary>Silah kimliği → kademe (Main katalogdan doldurur). Namlu ateşi ve isabet kademeyle büyür (görev 328).</summary>
@@ -247,7 +217,7 @@ public partial class CombatFx : Node2D
                 bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
                 if (!energy && e.ShipId > 0) AddScar(e.ShipId, pos - dir * 4f, 4.5f, 0.9f, true, new Color(1f, 0.45f, 0.18f));
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : ksize, Energy = energy, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
-                if (e.Type == Uzay.Sim.Data.DamageType.Kinetic && Settings.VfxScale > 0.5f) AddSmoke(pos + dir * 6f, 1, 6f, 0.5f, dir * 30f);
+                FireSmoke(e, pos, dir);
                 break;
             }
         }
@@ -355,17 +325,43 @@ public partial class CombatFx : Node2D
         return false;
     }
 
+    /// <summary>v0.64: duman SmokeFx'te. Küçük boy (isabet) tek ince tutam, büyük boy patlama dumanı.</summary>
     private void AddSmoke(Vector2 at, int n, float size, float life, Vector2? push = null, bool fire = false)
     {
-        n = Mathf.Max(1, Mathf.RoundToInt(n * Settings.VfxScale));
-        if (_puffs.Count > 900) return;
-        for (int i = 0; i < n; i++)
-            _puffs.Add(new Puff
-            {
-                Pos = at + Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(0, size * 0.4f),
-                Vel = (push ?? Vector2.Zero) + Vector2.FromAngle(_rng.RandfRange(0, Mathf.Tau)) * _rng.RandfRange(4, 18),
-                Life = life * _rng.RandfRange(0.7f, 1.2f), Size = size * _rng.RandfRange(0.5f, 1f), Fire = fire,
-            });
+        if (size < 13f) SmokeFx.Damage(at, push ?? Vector2.Zero, size * 0.8f, fire);
+        else SmokeFx.Blast(at, size * 0.9f, push);
+    }
+
+    private int _shotCount;
+
+    /// <summary>
+    /// Atış dumanı (v0.64): yalnız kinetik ve patlayıcı (enerji silahı duman çıkarmaz, v0.62 kuralı). Seri atan silah her atışta
+    /// değil birkaç atışta bir tüter; ağır top namludan iri püskürtür ve mekanizmadan iki yana buhar verir; füze arkaya püskürtür.
+    /// </summary>
+    private void FireSmoke(CombatEvent e, Vector2 pos, Vector2 dir)
+    {
+        if (e.Type == Uzay.Sim.Data.DamageType.Energy || _sim?.FindShip(e.ShipId) is not { } sh || e.PartIndex < 0 || e.PartIndex >= sh.Design.Parts.Count) return;
+        var def = sh.Design.Parts[e.PartIndex].Def;
+        if (def.HasTag("pd")) return;
+        var sv = new Vector2(sh.Velocity.X, sh.Velocity.Y) * U;
+        _shotCount++;
+        if (e.Type == Uzay.Sim.Data.DamageType.Explosive && !def.HasTag("kor"))
+        {
+            // geri püskürme: tüpün arkasından
+            if (def.Category != Uzay.Sim.Data.PartCategory.Turret && !(def.Width >= 3 && def.Height >= 3))
+                SmokeFx.Vent(pos - dir * def.Width * U, -dir, sv, U * 0.32f, new Color(0.8f, 0.78f, 0.74f));
+            return;
+        }
+        bool heavy = def.HasTag("heavy") || def.HasTag("sniper") || def.HasTag("kor") || def.Width >= 3;
+        int every = def.FireRate >= 8f ? 6 : def.FireRate >= 3f ? 2 : 1;
+        if (_shotCount % every != 0) return;
+        SmokeFx.Muzzle(pos, dir, sv, heavy ? 1f : def.HasTag("scatter") ? 0.7f : def.FireRate >= 8f ? 0.15f : 0.4f);
+        if (heavy && def.Category != Uzay.Sim.Data.PartCategory.Turret)
+        {
+            var breech = pos - dir * def.Width * U * 0.75f; var side = new Vector2(-dir.Y, dir.X);
+            SmokeFx.Vent(breech + side * def.Height * U * 0.4f, side, sv, U * 0.26f);
+            SmokeFx.Vent(breech - side * def.Height * U * 0.4f, -side, sv, U * 0.26f);
+        }
     }
 
     private void UpdateTrails(Simulation sim, float dt)
@@ -386,7 +382,7 @@ public partial class CombatFx : Node2D
             if (emit && dt > 0)
             {
                 var dir = new Vector2(p.Velocity.X, p.Velocity.Y).Normalized();
-                AddSmoke(px - dir * 10f, 1, 9f, 1.3f, -dir * 6f);
+                SmokeFx.Trail(px - dir * 10f, -dir * 6f, 5f);
             }
         }
         foreach (var k in new List<Projectile>(_trails.Keys)) if (!alive.Contains(k)) _trails.Remove(k);

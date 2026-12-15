@@ -21,7 +21,7 @@ public partial class ShipView
 {
     internal enum FireKind { Cannon, Heavy, Gatling, Sniper, Rail, Scatter, Laser, Pulse, Arc, Plasma, Thrower, Lance, Missile, Salvo, Silo, Pd }
 
-    /// <summary>Recoil: kare cinsinden geri kayma. Return: yerine dönme süresi (sn). Split: çizimin kayan ön diliminin başladığı oran.</summary>
+    /// <summary>Recoil: kare cinsinden geri kayma. Return: yerine dönme süresi (sn). Split: tabloda olmayan çizim için yedek kesim oranı (asıl kesim: ShipView.GunCuts.cs).</summary>
     internal readonly record struct FireProfile(FireKind Kind, float Recoil, float Return, float Split, float HeatShot, float Cool, Color Col, bool Energy);
 
     private static readonly Dictionary<string, FireProfile> _profiles = new();
@@ -132,18 +132,6 @@ public partial class ShipView
     /// <summary>Sabit silahın çizimi iki dilim mi (arka sabit, ön kayar)?</summary>
     private bool SplitGun(PlacedPart p) => !_lod && p.Def.Category == PartCategory.Weapon && p.Def.FireRate > 0 && ProfileOf(p.Def).Recoil > 0f;
 
-    /// <summary>Parça dokusunun boyuna [from, to] dilimini çizer; shift px kadar geri kaydırır.</summary>
-    private void DrawPartSlice(CanvasItem target, ShipDesign design, PlacedPart p, Texture2D tex, float from, float to, float shift, Color modulate)
-    {
-        var size = new Vector2(p.Def.Width * U, p.Def.Height * U);
-        var full = new Rect2(-size / 2f, size).Grow(ShipArt.PadPx);
-        var ts = tex.GetSize();
-        target.DrawSetTransform(PartRect(design, p).GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
-        target.DrawTextureRectRegion(tex, new Rect2(full.Position.X + full.Size.X * from - shift, full.Position.Y, full.Size.X * (to - from), full.Size.Y),
-            new Rect2(ts.X * from, 0, ts.X * (to - from), ts.Y), modulate);
-        target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
-    }
-
     /// <summary>Kayan namlu katmanı (kontur gölgelendiricisini devralır): sabit silahların ön dilimi.</summary>
     internal void DrawGuns(CanvasItem target)
     {
@@ -160,8 +148,9 @@ public partial class ShipView
             if (ShipArt.Part(p.Def.Art, Ship.Style ?? "") is not { } art) continue;
             var f = ProfileOf(p.Def);
             float shift = Kick(i, f, p.Def) * f.Recoil * U;
-            if (f.Kind == FireKind.Gatling && Ship.Spin[i] > 0.05f) shift += 0.4f * Mathf.Sin(SimTime * 90f + i);
-            DrawPartSlice(target, design, p, hp < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit, f.Split, 1f, shift, Colors.White);
+            if (f.Kind == FireKind.Gatling && Ship.Spin[i] > 0.05f) shift += 0.4f + 0.4f * Mathf.Sin(SimTime * 90f + i);
+            Texture2D tex = hp < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
+            DrawGunBarrel(target, design, p, tex, CutOf(p.Def, Ship.Style ?? "", tex.GetSize()), shift, Colors.White);
         }
     }
 
@@ -185,27 +174,8 @@ public partial class ShipView
         _t.DrawLine(pos - d * 0.85f, pos + d * 0.85f, new Color(col, 1f - q * q), Mathf.Max(1f, len * 0.36f));
     }
 
-    /// <summary>Namlu dumanı: ileri süzülüp dağılan gri topaklar (kinetik).</summary>
-    private void MuzzleSmoke(Vector2 muzzle, Vector2 fwd, Vector2 side, float t, float life, float size, int n, int seed)
-    {
-        if (t < 0.04f || t >= life) return;
-        float q = t / life;
-        for (int k = 0; k < n; k++)
-        {
-            float o = Hash(seed, k) - 0.5f;
-            Glow.Disc(_t, muzzle + fwd * size * (0.6f + (1.1f + k * 0.6f) * q) + side * size * o * (0.6f + 2.2f * q), size * (0.9f + 1.5f * q), new Color(0.74f, 0.72f, 0.68f, 0.4f * (1f - q) * (1f - q)));
-        }
-    }
-
-    /// <summary>Mekanizmadan iki yana kısa buhar (ağır kinetik): gemiyle birlikte kalır, 0,7 sn'de dağılır.</summary>
-    private void VentSteam(Vector2 at, Vector2 side, float half, float t, Color col)
-    {
-        if (t < 0.05f || t > 0.7f) return;
-        float q = t / 0.7f;
-        foreach (float s in new[] { 1f, -1f })
-            for (int k = 0; k < 2; k++)
-                Glow.Disc(_t, at + side * s * (half + U * (0.3f + 1.1f * q) * (1f - 0.35f * k)), U * (0.28f + 0.5f * q) * (1f - 0.25f * k), new Color(col, 0.42f * (1f - q) * (1f - q)));
-    }
+    // v0.64: namlu dumanı ve mekanizma buharı artık dünya uzayında, SmokeFx'te (CombatFx.FireSmoke atış olayında üretir):
+    // gemi ilerleyince duman geride kalır, gemiye yapışık disk gibi durmaz.
 
     private void Jag(Vector2 a, Vector2 b, float amp, int seed, Color col, float w)
     {
@@ -254,8 +224,6 @@ public partial class ShipView
                     if (heat > 0.03f) Glow.Disc(_t, muzzle - fwd * U * 0.2f, U * (0.22f + 0.25f * heat), new Color(1f, 0.42f, 0.12f, 0.55f * heat));
                     if (!fine) break;
                     Casing(breech + side * sg * hh * 0.3f, fwd, side * sg, t, heavy ? 0.7f : 0.5f, U * (heavy ? 0.36f : 0.26f), Brass, seed);
-                    MuzzleSmoke(muzzle, fwd, side, t, heavy ? 0.9f : 0.55f, U * (heavy ? 0.42f : 0.28f), heavy ? 3 : 2, seed);
-                    if (heavy) VentSteam(breech, side, hh * 0.4f, t, new Color(0.92f, 0.92f, 0.9f));
                     break;
                 }
                 case FireKind.Gatling:
@@ -285,7 +253,6 @@ public partial class ShipView
                             float ph = (SimTime * 5f + k / 3f) % 1f;
                             Casing(breech + side * sg * hh * 0.3f, fwd, side * sg, ph * 0.4f, 0.4f, U * 0.14f, Brass, i * 7 + k + (int)(SimTime * 5f + k / 3f));
                         }
-                    if (t < 0.5f && heat > 0.5f) MuzzleSmoke(muzzle, fwd, side, 0.05f + (SimTime * 2f % 1f) * 0.5f, 0.6f, U * 0.3f, 2, i + (int)(SimTime * 2f));
                     break;
                 }
                 case FireKind.Sniper:
@@ -296,8 +263,6 @@ public partial class ShipView
                     if (ready >= 1f) _t.DrawCircle(c - fwd * hl * 0.35f + side * sg * hh * 0.22f, 1.1f, new Color(0.6f, 0.95f, 1f, 0.55f + 0.35f * Mathf.Sin(SimTime * 3f + i)));
                     // sürgü: 0,3 sn sonra iri kovan
                     Casing(breech + side * sg * hh * 0.3f, fwd, side * sg, t - 0.3f, 0.8f, U * 0.36f, Brass, seed);
-                    MuzzleSmoke(muzzle, fwd, side, t, 1.1f, U * 0.4f, 3, seed);
-                    VentSteam(breech, side, hh * 0.4f, t - 0.1f, new Color(0.92f, 0.92f, 0.9f));
                     // namlu freninden yan püskürme
                     if (t < 0.18f)
                         foreach (float s in new[] { 1f, -1f })
@@ -319,7 +284,6 @@ public partial class ShipView
                     if (ready > 0.5f) Glow.Disc(_t, muzzle, U * (0.18f + 0.2f * ready), new Color(col, 0.35f * ready));
                     if (heat > 0.03f) Glow.Disc(_t, muzzle - fwd * U * 0.2f, U * (0.25f + 0.25f * heat), new Color(col.Lightened(0.3f), 0.45f * heat));
                     if (!fine) break;
-                    VentSteam(breech, side, hh * 0.4f, t, new Color(0.75f, 0.9f, 1f));
                     // atış sonrası raylarda gezinen arklar
                     if (t < 0.35f)
                         for (int k = 0; k < 3; k++)
@@ -335,7 +299,6 @@ public partial class ShipView
                     if (heat > 0.03f) Glow.Disc(_t, muzzle - fwd * U * 0.15f, U * (0.3f + 0.25f * heat), new Color(1f, 0.42f, 0.12f, 0.5f * heat));
                     if (!fine) break;
                     Casing(breech + side * sg * hh * 0.3f, fwd, side * sg, t - 0.4f * period - 0.1f, 0.6f, U * 0.28f, new Color(0.85f, 0.22f, 0.16f), seed);   // kırmızı kartuş, pompayla
-                    MuzzleSmoke(muzzle, fwd, side, t, 0.7f, U * 0.42f, 4, seed);
                     break;
                 }
                 case FireKind.Laser:
@@ -484,7 +447,6 @@ public partial class ShipView
                     {
                         float q = t / 0.4f; var rear = c - fwd * (hl + U * 0.1f);
                         Glow.Streak(_t, rear - fwd * U * (0.6f + 1.4f * q), fwd, U * (1f + 1.6f * q), hh * 0.5f, new Color(1f, 0.72f, 0.4f, 0.7f * (1f - q)), Glow.Hot);
-                        if (fine) MuzzleSmoke(rear, -fwd, side, t + 0.05f, 0.5f, U * 0.35f, 2, seed);
                     }
                     break;
                 }
@@ -586,7 +548,6 @@ public partial class ShipView
             {
                 bool heavy = d.Width >= 3;
                 Casing(c - dir * dr * 0.4f, dir, side * sg, t, heavy ? 0.7f : 0.5f, U * (heavy ? 0.32f : 0.2f) * Mathf.Min(d.Width, 2), Brass, seed);
-                MuzzleSmoke(tip, dir, side, t, heavy ? 0.9f : 0.55f, U * 0.26f * Mathf.Min(d.Width, 3), heavy ? 3 : 2, seed);
             }
             if (heat > 0.03f) Glow.Disc(_t, tip - dir * U * 0.2f, U * (0.2f + 0.14f * d.Width) * (0.6f + 0.6f * heat), new Color(1f, 0.42f, 0.12f, 0.55f * heat));
             return;

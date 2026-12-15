@@ -234,6 +234,7 @@ public partial class GpuFx : Node2D
     public void Burst(Kind k, Vector2 pos, float scale = 1f, Color? tint = null, Vector2? dir = null, float spread = 180f)
     {
         if (!Cull.HasPoint(pos)) return;
+        if (k == Kind.Smoke) { SmokeFx.Blast(pos, 31f * scale); return; }   // v0.64: duman tek yerden (SmokeFx); eski kahverengi parçacık bulutu kalktı
         if (!_pools.TryGetValue(k, out var pool)) _pools[k] = pool = new Pool();
         int size = PoolSize(k);
         GpuParticles2D p;

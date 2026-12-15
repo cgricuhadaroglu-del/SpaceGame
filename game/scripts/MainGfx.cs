@@ -15,6 +15,7 @@ public partial class Main
     private DirectionalLight2D? _starLight;
     private CanvasModulate? _ambient;
     private GpuFx _gpu = null!;
+    private SmokeFx _smokeFx = null!;
     private readonly System.Collections.Generic.HashSet<int> _seenShips = new();
     private int _seenSystem = -1;
     private double _fireTick;
@@ -27,6 +28,8 @@ public partial class Main
         AddChild(_gfx);
         _gpu = new GpuFx { Name = "GpuFx" };
         _gfx.AddChild(_gpu);
+        _smokeFx = new SmokeFx { Name = "SmokeFx" };
+        AddChild(_smokeFx);
         _starLight = GetNodeOrNull<DirectionalLight2D>("StarLight");
         _ambient = GetNodeOrNull<CanvasModulate>("Ambient");
     }
@@ -36,6 +39,7 @@ public partial class Main
         if (_gfx is null || _sim is null) return;
         _gfx.Lights.Cull = cull.Grow(200);
         _gpu.Cull = cull.Grow(120);
+        _smokeFx.Cull = cull.Grow(120); _smokeFx.Zoom = _camera.Zoom.X;
         _decor.View = cull;
         var cam = _camera.GlobalPosition;
 
@@ -47,6 +51,7 @@ public partial class Main
             var dir = cam - star;
             if (dir.LengthSquared() < 1f) dir = new Vector2(1, 1);
             _starLight.Rotation = dir.Angle() - Mathf.Pi / 2f;
+            _smokeFx.LightDir = -dir.Normalized();
             _starLight.Color = sc.Lerp(Colors.White, 0.35f);
             float dist = dir.Length() / Units.PixelsPerUnit;
             _starLight.Energy = Mathf.Lerp(0.95f, 0.55f, Mathf.Clamp(dist / 1200f, 0f, 1f));
@@ -150,7 +155,7 @@ public partial class Main
                     if (cl.Fire[i] <= 0) continue;
                     var wp = v.ToGlobal(ShipView.PartRect(d, d.Parts[i]).GetCenter());
                     _gpu.Burst(GpuFx.Kind.Fire, wp, 0.45f);
-                    if ((i + (int)(_sim.Clock.SimSeconds * 3)) % 3 == 0) _gpu.Burst(GpuFx.Kind.Smoke, wp, 0.5f);
+                    if ((i + (int)(_sim.Clock.SimSeconds * 3)) % 3 == 0) SmokeFx.Damage(wp, new Vector2(v.Ship.Velocity.X, v.Ship.Velocity.Y) * Units.PixelsPerUnit, 9f, hot: true);
                     _gfx.Lights.Flash(wp, new Color(1f, 0.45f, 0.15f), 0.9f, 90f, 0.35f);
                     budget--;
                 }
