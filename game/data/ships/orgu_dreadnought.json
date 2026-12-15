@@ -64,30 +64,6 @@
       "rot": 0
     },
     {
-      "part": "cargo_bay_t3",
-      "x": 8,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 8,
-      "y": 19,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 8,
-      "y": 12,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 8,
-      "y": 16,
-      "rot": 0
-    },
-    {
       "part": "bridge",
       "x": 16.5,
       "y": 14,
@@ -155,6 +131,18 @@
     },
     {
       "part": "engine_orgu",
+      "x": 7.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 7.5,
+      "y": 18.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
       "x": 9.5,
       "y": 10.5,
       "rot": 0
@@ -187,18 +175,6 @@
       "part": "engine_orgu",
       "x": 14.5,
       "y": 25.5,
-      "rot": 0
-    },
-    {
-      "part": "engine_orgu",
-      "x": 14.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "engine_orgu",
-      "x": 14.5,
-      "y": 26.5,
       "rot": 0
     },
     {
@@ -731,6 +707,18 @@
     },
     {
       "part": "corridor",
+      "x": 14.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 26.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 13.5,
       "y": 7.5,
       "rot": 0
@@ -947,26 +935,8 @@
     },
     {
       "part": "corridor",
-      "x": 10.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 10.5,
-      "y": 19.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 22.5,
       "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 10.5,
-      "y": 11.5,
       "rot": 0
     },
     {
@@ -978,13 +948,13 @@
     {
       "part": "corridor",
       "x": 10.5,
-      "y": 16.5,
+      "y": 18.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 10.5,
-      "y": 18.5,
+      "y": 11.5,
       "rot": 0
     },
     {
@@ -995,14 +965,14 @@
     },
     {
       "part": "corridor",
-      "x": 9.5,
-      "y": 8.5,
+      "x": 8.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 9.5,
-      "y": 19.5,
+      "x": 8.5,
+      "y": 18.5,
       "rot": 0
     },
     {
@@ -1015,6 +985,24 @@
       "part": "corridor",
       "x": 21.5,
       "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 17.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 12.5,
       "rot": 0
     },
     {
@@ -1025,20 +1013,14 @@
     },
     {
       "part": "corridor",
-      "x": 10.5,
-      "y": 10.5,
+      "x": 9.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 9.5,
-      "y": 16.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 10.5,
-      "y": 17.5,
+      "y": 18.5,
       "rot": 0
     },
     {
@@ -1063,6 +1045,18 @@
       "part": "corridor",
       "x": 6.5,
       "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 11.5,
       "rot": 0
     },
     {
@@ -1097,6 +1091,12 @@
     },
     {
       "part": "corridor",
+      "x": 10.5,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 21.5,
       "y": 17.5,
       "rot": 0
@@ -1109,6 +1109,18 @@
     },
     {
       "part": "corridor",
+      "x": 8.5,
+      "y": 15.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 16.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 22.5,
       "y": 17.5,
       "rot": 0
@@ -1117,6 +1129,18 @@
       "part": "corridor",
       "x": 21.5,
       "y": 18.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 15.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 16.5,
       "rot": 0
     },
     {
@@ -1177,6 +1201,18 @@
       "part": "armor_t5",
       "x": 22.5,
       "y": 24.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 27.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 27.5,
+      "y": 19.5,
       "rot": 0
     },
     {

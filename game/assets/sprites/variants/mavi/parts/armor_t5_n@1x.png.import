@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/armor_t5_n@1x.png-45b059f59d8ece51b522cf928e3
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

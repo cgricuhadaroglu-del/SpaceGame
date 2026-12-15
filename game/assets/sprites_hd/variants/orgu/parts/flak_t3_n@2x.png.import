@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/flak_t3_n@2x.png-13d9a9a20a101d1a1e6f6ee1463a
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

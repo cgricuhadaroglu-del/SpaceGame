@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/quarters_n@2x.png-a08ee0d2f6913b90e10f5c4b39b
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

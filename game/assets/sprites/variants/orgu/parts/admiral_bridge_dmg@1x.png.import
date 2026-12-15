@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/admiral_bridge_dmg@1x.png-8d2c8cb39b425bcd455
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

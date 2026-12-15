@@ -4,27 +4,51 @@
   "hull": "hull_cruiser",
   "parts": [
     {
-      "part": "engine_orun",
-      "x": 1,
-      "y": 5,
+      "part": "turret_t4",
+      "x": 13,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 13,
+      "y": 11,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 8,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 8,
+      "y": 10,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 10,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 10,
+      "y": 10,
       "rot": 0
     },
     {
       "part": "engine_orun",
-      "x": 1,
-      "y": 7,
+      "x": 2,
+      "y": 4,
       "rot": 0
     },
     {
       "part": "engine_orun",
-      "x": 3,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "engine_orun",
-      "x": 3,
-      "y": 7,
+      "x": 2,
+      "y": 8,
       "rot": 0
     },
     {
@@ -37,6 +61,42 @@
       "part": "reactor_large",
       "x": 6.5,
       "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "repair_beam_t4",
+      "x": 9,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "repair_beam_t4",
+      "x": 9,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t4",
+      "x": 11,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "shield_t4",
+      "x": 11,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "engine_orun",
+      "x": 2,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "engine_orun",
+      "x": 4,
+      "y": 6,
       "rot": 0
     },
     {
@@ -94,66 +154,6 @@
       "rot": 0
     },
     {
-      "part": "turret_t4",
-      "x": 8,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 8,
-      "y": 10,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 13,
-      "y": 1,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 13,
-      "y": 11,
-      "rot": 0
-    },
-    {
-      "part": "shield_t4",
-      "x": 11,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "shield_t4",
-      "x": 11,
-      "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "repair_beam_t4",
-      "x": 9,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "repair_beam_t4",
-      "x": 9,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 10,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 10,
-      "y": 10,
-      "rot": 0
-    },
-    {
       "part": "corridor",
       "x": 12.5,
       "y": 4.5,
@@ -215,14 +215,14 @@
     },
     {
       "part": "corridor",
-      "x": 4.5,
-      "y": 3.5,
+      "x": 3.5,
+      "y": 4.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 4.5,
-      "y": 8.5,
+      "x": 3.5,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -247,30 +247,6 @@
       "part": "corridor",
       "x": 13.5,
       "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 8.5,
       "rot": 0
     },
     {
@@ -283,18 +259,6 @@
       "part": "corridor",
       "x": 14.5,
       "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 1.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 1.5,
-      "y": 8.5,
       "rot": 0
     },
     {

@@ -160,7 +160,7 @@ public static class Program
         };
         string? err = CustomHull.Check(template, shape);
         if (err is not null) { report = $"{id}: şekil {err}"; ok = false; return bp; }
-        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng) { ExtraHomes = extraHomes, BridgeAt = bridgeAt };
+        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng) { ExtraHomes = extraHomes, BridgeAt = bridgeAt, FreeBridge = bridgeAt != 0.64 };
         bp = BestAnchor(fit.Run());
         var built = ShipBuilder.Build(bp, Cat);
         var d = built.Design!;

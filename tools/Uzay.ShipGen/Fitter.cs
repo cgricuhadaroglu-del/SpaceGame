@@ -57,6 +57,8 @@ public sealed class Fitter
     public int ExtraHomes;
     /// <summary>Köprünün boyca yeri (0 kıç, 1 burun). Üretici boyun ölçüsü kötüyse başka yerleri dener (v0.70).</summary>
     public double BridgeAt = 0.64;
+    /// <summary>Köprü çapası atlanır (çapalı yer gövdeyi ince boyundan tutuyorsa üretici başka yer dener).</summary>
+    public bool FreeBridge;
 
     /// <summary>Üst yarıdaki yerin eksene göre eşi (aynı x, yansımış y).</summary>
     int MirrorY(int y0, int h) => _h - y0 - h;
@@ -321,7 +323,13 @@ public sealed class Fitter
                 int rot = id.EndsWith('^') ? 90 : 0;
                 id = id.TrimEnd('^');
                 var (w, h) = Size(id, rot);
-                if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+                if (!FreeAt(x, y, w, h))
+            {
+                string why = "";
+                for (int yy = y; yy < y + h && why.Length == 0; yy++) for (int xx = x; xx < x + w; xx++)
+                    if (!Mount(xx, yy)) { why = $" ({xx},{yy}) gövde karesi değil"; break; } else if (_occ[xx, yy]) { why = $" ({xx},{yy}) dolu"; break; }
+                throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor:{why}");
+            }
                 _stern = Cat.Parts[id].Category == PartCategory.Engine;
                 Put(id, x, y, rot);
                 _stern = false;
@@ -330,15 +338,32 @@ public sealed class Fitter
 
     bool _handReactor, _handBridge; int _handHomes;
 
+    bool Wanted(Kits.Kit kit, string id, int already)
+    {
+        var cat = Cat.Parts[id].Category;
+        if (cat == PartCategory.Bridge && FreeBridge) return false;
+        if (cat == PartCategory.Bridge || cat == PartCategory.Reactor || id == "quarters" || id == "corridor") return true;
+        int n = kit.Engines.Concat(kit.Guns).Concat(kit.Turrets).Concat(kit.Shields).Concat(kit.Extras).Where(t => t.Id == id).Sum(t => t.N);
+        return already < n;
+    }
+
     /// <summary>Elle çapaları (<see cref="BigShips"/>) koyar ve donanım tablosundan düşer.</summary>
     Kits.Kit Anchor(Kits.Kit kit)
     {
         var placed = new Dictionary<string, int>();
         foreach (var (id, x, y, rot) in BigShips.Anchors(_race + "/" + _k, Size))
         {
+            // Donanımı tablo belirler, çapa yalnız yerini: tabloda kalmayan (ya da sayısı dolan) parçanın çapası atlanır.
+            if (!Wanted(kit, id, placed.GetValueOrDefault(id))) continue;
             var (w, h) = Size(id, rot);
             if (!Known(id)) throw new InvalidOperationException($"{_bp.Id}: {id} bu sınıfa konamaz");
-            if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+            if (!FreeAt(x, y, w, h))
+            {
+                string why = "";
+                for (int yy = y; yy < y + h && why.Length == 0; yy++) for (int xx = x; xx < x + w; xx++)
+                    if (!Mount(xx, yy)) { why = $" ({xx},{yy}) gövde karesi değil"; break; } else if (_occ[xx, yy]) { why = $" ({xx},{yy}) dolu"; break; }
+                throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor:{why}");
+            }
             var cat = Cat.Parts[id].Category;
             _stern = cat == PartCategory.Engine;
             Put(id, x, y, rot);

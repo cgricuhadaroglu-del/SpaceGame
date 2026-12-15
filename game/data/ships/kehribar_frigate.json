@@ -4,18 +4,6 @@
   "hull": "hull_destroyer",
   "parts": [
     {
-      "part": "engine_heavy",
-      "x": 2,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "engine_heavy",
-      "x": 2,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
       "part": "engine_small",
       "x": 1.5,
       "y": 0.5,
@@ -28,8 +16,32 @@
       "rot": 0
     },
     {
+      "part": "engine_heavy",
+      "x": 2,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_heavy",
+      "x": 2,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
       "part": "reactor_small",
-      "x": 6,
+      "x": 7,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
       "y": 4,
       "rot": 0
     },
@@ -38,6 +50,12 @@
       "x": 10.5,
       "y": 4,
       "rot": 90
+    },
+    {
+      "part": "missile_magazine",
+      "x": 12,
+      "y": 4,
+      "rot": 0
     },
     {
       "part": "quarters",
@@ -95,26 +113,8 @@
     },
     {
       "part": "shield_t2",
-      "x": 4,
+      "x": 6,
       "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "missile_magazine",
-      "x": 12,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 7,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 7,
-      "y": 6,
       "rot": 0
     },
     {

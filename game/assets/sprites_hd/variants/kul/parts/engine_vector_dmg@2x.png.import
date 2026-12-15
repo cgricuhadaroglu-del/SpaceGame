@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/engine_vector_dmg@2x.png-0ee64fc7eec81c6e74cb
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

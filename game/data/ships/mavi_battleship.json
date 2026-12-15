@@ -4,18 +4,6 @@
   "hull": "hull_battleship",
   "parts": [
     {
-      "part": "engine_fusion",
-      "x": 3.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "engine_fusion",
-      "x": 3.5,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
       "part": "engine_mavi",
       "x": 6,
       "y": 1,
@@ -28,75 +16,9 @@
       "rot": 0
     },
     {
-      "part": "reactor_capital",
-      "x": 12,
-      "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "admiral_bridge",
-      "x": 21.5,
-      "y": 8,
-      "rot": 90
-    },
-    {
-      "part": "quarters",
-      "x": 7,
-      "y": 7,
-      "rot": 0
-    },
-    {
-      "part": "quarters",
-      "x": 7,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "quarters",
-      "x": 28,
-      "y": 7,
-      "rot": 0
-    },
-    {
-      "part": "quarters",
-      "x": 28,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "laser_t4",
-      "x": 33,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "laser_t4",
-      "x": 33,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "pulse_laser_t4",
-      "x": 33,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "pulse_laser_t4",
-      "x": 33,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_nova",
-      "x": 17.5,
+      "part": "capacitor_bank",
+      "x": 8.5,
       "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_nova",
-      "x": 17.5,
-      "y": 11.5,
       "rot": 0
     },
     {
@@ -112,51 +34,141 @@
       "rot": 0
     },
     {
-      "part": "turret_t4",
-      "x": 21,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 21,
-      "y": 11,
-      "rot": 0
-    },
-    {
-      "part": "pd_battery",
-      "x": 29,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "pd_battery",
-      "x": 29,
-      "y": 11,
-      "rot": 0
-    },
-    {
       "part": "shield_capital",
       "x": 14.5,
       "y": 4.5,
       "rot": 0
     },
     {
-      "part": "shield_t4",
-      "x": 16,
-      "y": 8,
+      "part": "turret_nova",
+      "x": 17.5,
+      "y": 4.5,
       "rot": 0
     },
     {
-      "part": "capacitor_bank",
-      "x": 14.5,
+      "part": "turret_nova",
+      "x": 17.5,
       "y": 11.5,
       "rot": 0
     },
     {
-      "part": "scanner_long",
-      "x": 15,
+      "part": "turret_t4",
+      "x": 21,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 21,
+      "y": 11,
+      "rot": 0
+    },
+    {
+      "part": "pd_battery",
+      "x": 29,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "pd_battery",
+      "x": 29,
+      "y": 11,
+      "rot": 0
+    },
+    {
+      "part": "engine_fusion",
+      "x": 3.5,
       "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_fusion",
+      "x": 3.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "laser_t4",
+      "x": 33,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "laser_t4",
+      "x": 33,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "scanner_long",
+      "x": 29,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 9,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "reactor_capital",
+      "x": 12,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "reactor_capital",
+      "x": 18,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "admiral_bridge",
+      "x": 15.5,
+      "y": 8,
+      "rot": 90
+    },
+    {
+      "part": "quarters",
+      "x": 7,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 7,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 25,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 25,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "pulse_laser_t4",
+      "x": 33,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "pulse_laser_t4",
+      "x": 33,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t4",
+      "x": 21,
+      "y": 8,
       "rot": 0
     },
     {
@@ -172,21 +184,21 @@
       "rot": 0
     },
     {
-      "part": "reactor_capital",
-      "x": 19,
-      "y": 8,
+      "part": "corridor",
+      "x": 8.5,
+      "y": 6.5,
       "rot": 0
     },
     {
-      "part": "reactor_large",
-      "x": 8.5,
-      "y": 4.5,
+      "part": "corridor",
+      "x": 23.5,
+      "y": 7.5,
       "rot": 0
     },
     {
-      "part": "reactor_large",
-      "x": 8.5,
-      "y": 11.5,
+      "part": "corridor",
+      "x": 7.5,
+      "y": 10.5,
       "rot": 0
     },
     {
@@ -197,13 +209,7 @@
     },
     {
       "part": "corridor",
-      "x": 8.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 8.5,
+      "x": 26.5,
       "y": 8.5,
       "rot": 0
     },
@@ -221,38 +227,20 @@
     },
     {
       "part": "corridor",
-      "x": 8.5,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 29.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 29.5,
-      "y": 9.5,
+      "x": 23.5,
+      "y": 8.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 5.5,
-      "y": 7.5,
+      "y": 6.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 5.5,
       "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 25.5,
-      "y": 7.5,
       "rot": 0
     },
     {
@@ -263,7 +251,31 @@
     },
     {
       "part": "corridor",
-      "x": 9.5,
+      "x": 22.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 27.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 27.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 27.5,
       "y": 8.5,
       "rot": 0
     },
@@ -281,26 +293,32 @@
     },
     {
       "part": "corridor",
+      "x": 22.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 21.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 9.5,
-      "y": 9.5,
+      "y": 10.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 30.5,
-      "y": 7.5,
+      "x": 28.5,
+      "y": 6.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 30.5,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 24.5,
-      "y": 7.5,
+      "x": 28.5,
+      "y": 8.5,
       "rot": 0
     },
     {
@@ -317,38 +335,44 @@
     },
     {
       "part": "corridor",
-      "x": 31.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 31.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 31.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 31.5,
+      "x": 21.5,
       "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 23.5,
-      "y": 7.5,
+      "x": 28.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 10.5,
       "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 20.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 29.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 29.5,
+      "y": 8.5,
       "rot": 0
     },
     {
@@ -365,152 +389,146 @@
     },
     {
       "part": "corridor",
-      "x": 10.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 23.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 22.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 22.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 11.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 21.5,
+      "x": 11.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 30.5,
       "y": 6.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 21.5,
+      "x": 30.5,
       "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
+      "x": 30.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 30.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 12.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 14.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 19.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 19.5,
+      "x": 12.5,
       "y": 10.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 26.5,
+      "x": 31.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 31.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 31.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 31.5,
       "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 13.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 10.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 8.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 29.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 29.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 25.5,
-      "y": 8.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 9.5,
-      "y": 7.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 30.5,
-      "y": 8.5,
+      "x": 27.5,
+      "y": 9.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 30.5,
+      "x": 20.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 29.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
       "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 24.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 11.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 12.5,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 14.5,
-      "y": 7.5,
       "rot": 0
     },
     {
@@ -812,12 +830,6 @@
       "x": 0.5,
       "y": 9.5,
       "rot": 180
-    },
-    {
-      "part": "corridor",
-      "x": 14.5,
-      "y": 9.5,
-      "rot": 0
     }
   ],
   "shape": [

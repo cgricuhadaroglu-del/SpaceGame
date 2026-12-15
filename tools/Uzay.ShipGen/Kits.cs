@@ -45,7 +45,7 @@ public static class Kits
         {
             0 => new(L(("engine_mavi", 2)), L(), L(("point_defense", 2)), L(("shield_t2", 2)), "reactor_small", L(("cargo_bay", 3)), "armor_ceramic", 0.5),
             1 => new(L(("engine_mavi", 1), ("engine_ion", 2)), L(("mavi_beam", 2)), L(), L(("shield_generator", 1)), "reactor_small", L(), "armor_ceramic", 0.5),
-            2 => new(L(("engine_mavi", 2), ("engine_ion", 2)), L(("mavi_beam", 2), ("pulse_laser", 2)), L(("point_defense", 2), ("turret_light_t3", 2)), L(("shield_t3", 1)), "reactor_small", L(("capacitor", 2)), "armor_ceramic", 0.55),
+            2 => new(L(("engine_mavi", 2), ("engine_ion", 2)), L(("mavi_beam", 2), ("pulse_laser", 2)), L(("point_defense", 2), ("turret_light_t3", 2), ("turret_t4", 1)), L(("shield_t3", 1)), "reactor_small", L(("capacitor", 2)), "armor_ceramic", 0.55),
             3 => new(L(("engine_mavi", 3), ("engine_ion_array", 2)), L(("laser_t3", 2), ("disruptor", 2)), L(("turret_t4", 4), ("pd_heavy", 2)), L(("shield_t3", 2)), "reactor_large", L(("capacitor_large", 1), ("scanner_long", 1)), "armor_nanite", 0.6),
             4 => new(L(("engine_fusion", 2), ("engine_mavi", 2)), L(("laser_t4", 2), ("pulse_laser_t4", 2)), L(("turret_nova", 2), ("turret_t4", 4), ("pd_battery", 2)), L(("shield_capital", 1), ("shield_t4", 1)), "reactor_capital", L(("capacitor_bank", 1), ("scanner_long", 1), ("thruster_large", 2)), "armor_nanite", 0.65, "admiral_bridge"),
             _ => new(L(("engine_fusion", 2), ("engine_mavi", 4)), L(("spinal_lance", 2), ("laser_t4", 2), ("pulse_laser_t4", 2)), L(("turret_nova", 4), ("turret_t4", 4), ("pd_battery", 4)), L(("shield_capital", 4)), "reactor_core", L(("capacitor_bank", 2), ("hangar_capital", 1)), "armor_nanite", 0.7, "admiral_bridge"),
@@ -77,7 +77,7 @@ public static class Kits
             1 => new(L(("engine_kul", 2)), L(("kul_dust", 3)), L(), L(), "reactor_small", L(), "armor_nanite", 0.35),
             2 => new(L(("engine_kul", 3)), L(("kul_dust", 2), ("plasma_thrower", 2)), L(("turret_t4", 2)), L(("shield_t2", 1)), "reactor_small", L(), "armor_nanite", 0.4),
             3 => new(L(("engine_kul", 5)), L(("kul_dust", 4), ("plasma_thrower", 2), ("plasma_t4", 2)), L(("turret_t4", 4)), L(("shield_t3", 1)), "reactor_large", L(("capacitor_large", 1)), "armor_nanite", 0.45),
-            4 => new(L(("engine_kul", 7)), L(("kul_dust", 6), ("disruptor", 2), ("plasma_t4", 4)), L(("turret_plasma", 4), ("turret_t4", 4)), L(("shield_t4", 4)), "reactor_large", L(("capacitor_large", 2)), "armor_nanite", 0.8),
+            4 => new(L(("engine_kul", 7)), L(("kul_dust", 8), ("disruptor", 2), ("plasma_t4", 4)), L(("turret_plasma", 4), ("turret_t4", 4)), L(("shield_t4", 4)), "reactor_large", L(("capacitor_large", 2)), "armor_nanite", 0.8),
             _ => new(L(("engine_fusion", 2), ("engine_kul", 6)), L(("kul_dust", 8), ("disruptor", 2), ("pulse_laser_t4", 2), ("plasma_t4", 4)), L(("turret_plasma", 5), ("turret_t4", 6)), L(("shield_capital", 2), ("shield_t4", 2)), "reactor_capital", L(("capacitor_bank", 2)), "armor_nanite", 0.65),
         },
         // Sayıcılar: ray darbesi, sessiz motor; tayfasız

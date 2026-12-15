@@ -120,13 +120,13 @@
     {
       "part": "reactor_small",
       "x": 12,
-      "y": 3,
+      "y": 7,
       "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 12,
-      "y": 7,
+      "y": 3,
       "rot": 0
     },
     {
@@ -180,13 +180,13 @@
     {
       "part": "corridor",
       "x": 10.5,
-      "y": 3.5,
+      "y": 6.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 10.5,
-      "y": 6.5,
+      "y": 3.5,
       "rot": 0
     },
     {

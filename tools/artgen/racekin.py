@@ -40,10 +40,39 @@ def _wh(d): return d.cel(P['weapon'], P['weapon_l'], P['weapon_d'])
 
 # ================================================================ 1. İKİNCİL MOTORLAR
 # Her ırk işlevi: gövde (sağda) + lüle başına tür biçimi (solda) + gövdede tür makinesi. sig = gövde makinesi, kind = lüle.
+# v0.70: tür başına gövde biçimi. Eskiden on altı ikincil motor ırk içinde tek gövde levhasını paylaşıyordu; artık lüle türü
+# gövdenin siluetini de belirler (ırk malzemesi aynı kalır: bloklar Hs ile çizilir). 0 = ırkın düz gövdesi (çan lüle, küçük motor).
+_E2VAR = {'ion': 1, 'petal': 2, 'ring': 2, 'coil': 3, 'sphere': 4}
+def _e2var(d, st, W, H, bx, sig, s):
+    bw = W - bx; mn = min(bw, H); v = _E2VAR.get(sig, 0)
+    if v == 0 or mn < 30: return False
+    x, w, sw, sd = bx - 2.0, bw - 1.0, 1.7 + s, int(W * 3 + H)
+    if v == 1:      # ikiz kapsül + omurga
+        Hs(d, st, x + w * .14, H * .22, w * .64, H * .56, sd, sw - .4)
+        Hs(d, st, x, 3, w, H * .40 - 3, sd + 1, sw); Hs(d, st, x, H * .60, w, H * .40 - 3, sd + 2, sw)
+        R(d, x + w * .3, H * .40 - 1, w * .34, H * .20 + 2, P['metal_d'], sw=1)
+    elif v == 2:    # basamaklı: geniş ön blok, dar arka kuyruk, yan kulaklar
+        Hs(d, st, x + w * .46, H * .22, w * .54, H * .56, sd, sw)
+        for y in (3.0, H - 3 - H * .13): Hs(d, st, x + w * .5, y, w * .34, H * .13, sd + 3, sw - .6)
+        Hs(d, st, x, 3, w * .66, H - 6, sd + 1, sw)
+    elif v == 3:    # kafes: çekirdek blok + üst/alt ray + dikmeler
+        rh = max(4.0, H * .1)
+        for i in range(3):
+            xx = x + w * (.14 + .3 * i)
+            R(d, xx, 3 + rh - 1, max(2.4, w * .06), H - 6 - 2 * rh + 2, P['metal_d'], sw=1)
+        Hs(d, st, x, 3, w, rh, sd, sw - .5); Hs(d, st, x, H - 3 - rh, w, rh, sd + 1, sw - .5)
+        Hs(d, st, x + w * .07, H * .19, w * .84, H * .62, sd + 2, sw)
+    else:           # hazne: dört köşe kulağı + büyük çekirdek
+        q = mn * .26
+        for (xx, yy) in ((x, 3), (x + w - q, 3), (x, H - 3 - q), (x + w - q, H - 3 - q)): Hs(d, st, xx, yy, q, q, sd + 5, sw - .5)
+        Hs(d, st, x + w * .07, H * .09, w * .86, H * .82, sd, sw)
+    return True
+
 def _e2_mavi(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
     bw = W - bx; bh = H / float(bells); tone = _cl(d, ramp[0]); mn = min(bw, H); ink = 1.2 + s; x0, x1 = 2.0, bx + 1.0; w = x1 - x0
-    R(d, bx - 1, 3, bw - 1.5, H - 6, _WH(d), rx=mn * .32, sw=ink + .4)
-    A(d, Pd('M{},{} Q{},{} {},{}', bx + bw * .14, H * .84, bx + bw * .5, H * .97, bx + bw * .84, H * .84), sw=.8 + s, stroke=st.p1)
+    if not _e2var(d, st, W, H, bx, sig, s):
+        R(d, bx - 1, 3, bw - 1.5, H - 6, _WH(d), rx=mn * .32, sw=ink + .4)
+        A(d, Pd('M{},{} Q{},{} {},{}', bx + bw * .14, H * .84, bx + bw * .5, H * .97, bx + bw * .84, H * .84), sw=.8 + s, stroke=st.p1)
     for b in range(bells):
         cy = b * bh + bh / 2.0
         def tear(xl, hm, ht, fill):
@@ -101,8 +130,9 @@ def _e2_mavi(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
 def _e2_korsan(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
     bw = W - bx; bh = H / float(bells); tone = _cl(d, ramp[0]); mn = min(bw, H); ink = 1.2 + s; x0, x1 = 2.0, bx + 1.0; w = x1 - x0
     rnd = random.Random(int(W * 7 + H * 3 + bells)); j = lambda k=1.0: rnd.uniform(-1, 1) * k * s
-    G(d, [(bx - 2 + j(), 4 + j()), (bx + bw * .5, 3 + j()), (W - 3 + j(), 5 + j()), (W - 2.6 + j(), H * .5), (W - 3.4 + j(), H - 5 + j()), (bx + bw * .46, H - 3 + j()), (bx - 1.6 + j(), H - 4.4 + j())], _M(d), ink + .5)
-    G(d, [(bx + bw * .5, 3.6), (W - 4, 5.6), (W - 4.4, H * .36), (bx + bw * .56, H * .3)], _ML(d), 1); Bolt(d, [(bx + bw * .58, 6.4), (W - 6.6, 8), (W - 6.6, H * .3)], .6 + s * .2)
+    if not _e2var(d, st, W, H, bx, sig, s):
+        G(d, [(bx - 2 + j(), 4 + j()), (bx + bw * .5, 3 + j()), (W - 3 + j(), 5 + j()), (W - 2.6 + j(), H * .5), (W - 3.4 + j(), H - 5 + j()), (bx + bw * .46, H - 3 + j()), (bx - 1.6 + j(), H - 4.4 + j())], _M(d), ink + .5)
+        G(d, [(bx + bw * .5, 3.6), (W - 4, 5.6), (W - 4.4, H * .36), (bx + bw * .56, H * .3)], _ML(d), 1); Bolt(d, [(bx + bw * .58, 6.4), (W - 6.6, 8), (W - 6.6, H * .3)], .6 + s * .2)
     for b in range(bells):
         cy = b * bh + bh / 2.0
         if kind == 'ion':       # hurda ızgara: eğri çubuklu kafes
@@ -166,9 +196,10 @@ def _e2_korsan(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
 
 def _e2_orun(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
     bw = W - bx; bh = H / float(bells); tone = _cl(d, ramp[0]); mn = min(bw, H); ink = 1.2 + s; x0, x1 = 2.0, bx + 3.0; w = x1 - x0; cr = _orc(d); wl = P['weapon_l']
-    E(d, bx + bw * .48, H / 2.0, bw * .52, H * .47, _M(d), ink + .5)
-    for t in (.2, .8):
-        A(d, Pd('M{},{} Q{},{} {},{}', bx + bw * .16, H * t, bx + bw * .5, H * (t - (.09 if t < .5 else -.09)), bx + bw * .84, H * t), sw=.8 + s * .3, stroke=P['metal_ll'], extra='opacity="0.7"')
+    if not _e2var(d, st, W, H, bx, sig, s):
+        E(d, bx + bw * .48, H / 2.0, bw * .52, H * .47, _M(d), ink + .5)
+        for t in (.2, .8):
+            A(d, Pd('M{},{} Q{},{} {},{}', bx + bw * .16, H * t, bx + bw * .5, H * (t - (.09 if t < .5 else -.09)), bx + bw * .84, H * t), sw=.8 + s * .3, stroke=P['metal_ll'], extra='opacity="0.7"')
     for b in range(bells):
         cy = b * bh + bh / 2.0
         if kind == 'ion':       # solungaç: yaprak üstünde üç ışıklı yarık
@@ -222,8 +253,9 @@ def _e2_orun(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
 
 def _e2_kul(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
     bw = W - bx; bh = H / float(bells); tone = _cl(d, ramp[0]); mn = min(bw, H); ink = 1.2 + s; x0, x1 = 2.0, bx + 1.0; w = x1 - x0; wl = P['weapon_l']
-    G(d, [(bx + bw * .16, 3), (W - 5, 3), (W - 2.4, H * .24), (W - 2.4, H - 7), (W - 7, H - 3), (bx + 1, H - 3), (bx - 2, H * .76), (bx - 2, H * .2)], _M(d), ink + .5)
-    G(d, [(W - 5, 3), (W - 2.4, H * .24), (W - 2.4, H - 7), (W - 2.4 - bw * .14, H * .66), (W - 5 - bw * .1, H * .26)], P['metal_d'], 1)
+    if not _e2var(d, st, W, H, bx, sig, s):
+        G(d, [(bx + bw * .16, 3), (W - 5, 3), (W - 2.4, H * .24), (W - 2.4, H - 7), (W - 7, H - 3), (bx + 1, H - 3), (bx - 2, H * .76), (bx - 2, H * .2)], _M(d), ink + .5)
+        G(d, [(W - 5, 3), (W - 2.4, H * .24), (W - 2.4, H - 7), (W - 2.4 - bw * .14, H * .66), (W - 5 - bw * .1, H * .26)], P['metal_d'], 1)
     for b in range(bells):
         cy = b * bh + bh / 2.0
         if kind == 'ion':       # tarak: taş yüzde ince kor yarıkları
@@ -276,8 +308,10 @@ def _e2_kul(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
 
 def _e2_orgu(d, st, W, H, bx, bells, kind, sig, ramp, glow, s):
     bw = W - bx; bh = H / float(bells); mn = min(bw, H); ink = 1.2 + s; x0, x1 = 2.0, bx + 1.0; w = x1 - x0; wh = P['weapon']; red = P['accent']
-    R(d, bx - 2, 3, bw - 1, H - 6, P['metal'], sw=ink + .5); q = max(2.6, mn * .09)
-    for (x, y) in ((bx - 2, 3), (W - 3 - q, 3), (bx - 2, H - 3 - q), (W - 3 - q, H - 3 - q)): R(d, x, y, q, q, wh, sw=.8)
+    q = max(2.6, mn * .09)
+    if not _e2var(d, st, W, H, bx, sig, s):
+        R(d, bx - 2, 3, bw - 1, H - 6, P['metal'], sw=ink + .5)
+        for (x, y) in ((bx - 2, 3), (W - 3 - q, 3), (bx - 2, H - 3 - q), (W - 3 - q, H - 3 - q)): R(d, x, y, q, q, wh, sw=.8)
     for b in range(bells):
         cy = b * bh + bh / 2.0
         if kind == 'ion':       # piksel ızgara yayıcı
@@ -335,6 +369,8 @@ _E2 = {'mavi': _e2_mavi, 'korsan': _e2_korsan, 'orun': _e2_orun, 'kul': _e2_kul,
 _prev_e2k = _G.engine2
 def kin_engine2(st, wc, hc, ramp, glow, kind='bell', bells=1, tier=1, unique=False, seed=300):
     drift = kind == 'smooth' and unique
+    if drift and st.key == 'kehribar':   # v0.70: Kehribar sürüklenme motoru kendi makinesinde (ikiz iyon lüle); eskiden ortak 'smooth' çizimi
+        return _prev_e2k(st, wc, hc, ramp, glow, 'ion', 2, tier, unique, seed)
     if st.key not in _E2 or kind in ('crystal', 'cowl') or (kind == 'smooth' and not unique):
         return _prev_e2k(st, wc, hc, ramp, glow, kind, bells, tier, unique, seed)
     W, H = wc * C, hc * C; d = Doc(W, H); s = max(.5, min(W, H) / 64.0)
@@ -490,8 +526,17 @@ PARTS.update({
 
 
 # ================================================================ 3. SİLAH AİLELERİ (v0.61), altı ırk
-def Hs(d, st, x, y, w, h, seed=1, sw=2.3):
-    """Silah gövdesi: yalnız ırkın malzemesi (levha biçimi). Üstündeki her şey parçaya özel çizilir."""
+def Hs(d, st, x, y, w, h, seed=1, sw=2.3, form=0):
+    """Silah gövdesi: ırkın malzemesinde levha. v0.70: form silah ailesine göre silueti değiştirir (eskiden ırk başına tek biçimdi):
+    0 düz blok, 1 basamaklı (arka blok + dar ön yaka), 2 yanaklı (dar gövde + arkada üst/alt kulak)."""
+    if form == 1 and w > 12:
+        _hs0(d, st, x + w * .58, y + h * .17, w * .42, h * .66, seed + 1, sw - .5); _hs0(d, st, x, y, w * .7, h, seed, sw); return
+    if form == 2 and w > 12:
+        for yy in (y, y + h * .7): _hs0(d, st, x, yy, w * .5, h * .3, seed + 2, sw - .5)
+        _hs0(d, st, x + w * .04, y + h * .13, w * .96, h * .74, seed, sw); return
+    _hs0(d, st, x, y, w, h, seed, sw)
+
+def _hs0(d, st, x, y, w, h, seed=1, sw=2.3):
     k = st.key
     if k == 'mavi': R(d, x, y, w, h, _WH(d), rx=min(w, h) * .36, sw=sw)
     elif k == 'korsan': _kscrap(d, x, y, w, h, seed, sw)
@@ -554,7 +599,7 @@ def kin_sniper(st):
     Mavi: aralarında ışık hattı olan ikiz ray + cam dürbün baloncuğu. Korsan: bantlı ek borular + teneke susturucu + eğik çubuk nişangâh.
     Orun: sarmal boynuz + sapın ucunda inci göz. Kül: kor damarlı obsidyen mızrak + yarık göz. Sayıcılar: siyah boğumlu ince beyaz ray + piksel nişangâh."""
     k = st.key; W = 3 * C; d = Doc(W, C); wl = P['weapon_l']
-    Hs(d, st, 2.4, 4.6, 21, 23.6, 613)
+    Hs(d, st, 2.4, 4.6, 21, 23.6, 613, form=1)
     if k == 'mavi':
         for y in (14.8, 21): R(d, 24, y - 1.2, 70, 2.4, _WH(d), rx=1.2, sw=1)
         LL(d, 25, 17.9, 92, 17.9, wl, 1, .85)
@@ -601,7 +646,7 @@ def kin_scatter(st):
     """Saçma topu 2×1 (kesim x 24). Kehribar: kısa kalın boyun + delikli huni, ısı kalkanı kayışı. Mavi: seramik yakada yelpaze açan beş ince tüp.
     Korsan: kayışla bağlı beş kesik boru (ördek ayağı). Orun: açılmış beş kristal yapraklı çiçek. Kül: dişli iki çene, kor boğaz. Sayıcılar: basamakla genişleyen üç sıra kare ağız."""
     k = st.key; d = Doc(2 * C, C); wl = P['weapon_l']
-    Hs(d, st, 2.4, 4, 21.4, 24, 615)
+    Hs(d, st, 2.4, 4, 21.4, 24, 615, form=2)
     if k == 'mavi':
         for a in (-26, 26, -13, 13, 0):
             T = _rot(22, 16, a); G(d, [T(2, -1.5), T(37, -1.9), T(37, 1.9), T(2, 1.5)], _WH(d), 1); d.add(circ(*T(37.4, 0), 1.1, DARK, sw=0))
@@ -644,7 +689,7 @@ def kin_pulse(st):
     Korsan: el feneri namlusu + üstüne bantlanmış üç kavanoz kondansatör. Orun: sapta büyüyen üç kristal boğum. Kül: ileri bakan üç kor köşebent.
     Sayıcılar: rayda küçülen üç beyaz kare çerçeve."""
     k = st.key; d = Doc(2 * C, C); wl = P['weapon_l']
-    Hs(d, st, 2.4, 4, 20, 24, 617)
+    Hs(d, st, 2.4, 4, 20, 24, 617, form=1)
     if k == 'mavi':
         R(d, 22, 15, 40, 2, _ML(d), rx=1, sw=.9); LL(d, 23, 16, 61, 16, wl, .7, .8)
         for i, x in enumerate((30, 42, 53)):
@@ -686,7 +731,7 @@ def kin_disruptor(st):
     """Kalkan bozucu 2×1. Kehribar: porselen izolatörlü iki sanayi çatalı + bobin. Mavi: yumuşak diyapazon + asılı hale. Korsan: dişli iki akü maşası, arada kıvılcım.
     Orun: iki hilal boynuz arasında inci. Kül: iki diş arasında kor kırığı. Sayıcılar: iki beyaz çubuk arasında çerçeveli kırmızı kare."""
     k = st.key; d = Doc(2 * C, C); wl = P['weapon_l']
-    Hs(d, st, 2.4, 4, 21, 24, 619)
+    Hs(d, st, 2.4, 4, 21, 24, 619, form=2)
     if k == 'mavi':
         for sg in (-1, 1): A(d, Pd('M{},{} C{},{} {},{} {},{} L{},{} C{},{} {},{} {},{} Z', 20, 16 + sg * 3, 26, 16 + sg * 13, 44, 16 + sg * 12, 62, 16 + sg * 9, 62, 16 + sg * 6.6, 46, 16 + sg * 9, 30, 16 + sg * 9.6, 24, 16 + sg * 2), _WH(d), 1.6)
         Ering(d, 46, 16, 5.4, 5.4, P['armor_l'], 1.4); d.emit.append(circ(46, 16, 5.4, 'none', sw=1.2, stroke=wl, extra='opacity="0.9"')); LO(d, 46, 16, 1.6, '#ffffff'); Gl(d, 46, 16, 9, wl, .7)
@@ -768,11 +813,11 @@ def kin_thrower(st):
     Orun: ışıyan kese + zambak ağız. Kül: altıgen kor küpü + çene ağız. Sayıcılar: çekirdekli küp tank + basamaklı kare ağız."""
     k = st.key; d = Doc(2 * C, C); wl = P['weapon_l']
     if k == 'mavi':
-        Hs(d, st, 2.4, 5, 34, 22, 623); O(d, 20, 16, 9.6, _glass(d, P['weapon'], wl, P['weapon_d']), 1.9); d.emit.append(circ(20, 16, 6.6, wl, sw=0, extra='opacity="0.6"')); gloss(d, 14, 9.6, 5, 5)
+        Hs(d, st, 2.4, 5, 34, 22, 623, form=2); O(d, 20, 16, 9.6, _glass(d, P['weapon'], wl, P['weapon_d']), 1.9); d.emit.append(circ(20, 16, 6.6, wl, sw=0, extra='opacity="0.6"')); gloss(d, 14, 9.6, 5, 5)
         Ering(d, 20, 16, 12, 3.4, P['armor_l'], 1.1, rot=-20)
         A(d, 'M34,13.6 H46 C54,13 58,9 62,5.6 V26.4 C58,23 54,19 46,18.4 H34 Z', _WH(d), 1.7); E(d, 61, 16, 1.8, 9.6, DARK, 1); d.emit.append(_ell(61, 16, 1.2, 8.6, wl, 0, extra='opacity="0.9"')); Gl(d, 60, 16, 7, wl, .7)
     elif k == 'korsan':
-        Hs(d, st, 2.4, 4, 36, 24, 623)
+        Hs(d, st, 2.4, 4, 36, 24, 623, form=2)
         for i, y in enumerate((6, 17)): R(d, 6 + i * 2, y, 20, 9.4, _WP(d) if i == 0 else _cl(d, '#2f5a8a'), rx=1.4, sw=1.4); R(d, 22 + i * 2, y - 1.4, 3.4, 2.4, P['metal_d'], sw=.7); L(d, 9 + i * 2, y + 3, 22 + i * 2, y + 3, '#ffffff', .8, .35)
         Tube(d, 'M26,10 Q34,8 34,15 Q34,19 40,17', '#243038', 1.6)
         R(d, 38, 12.6, 16, 7.6, _ML(d), sw=1.5); G(d, [(52, 10), (62, 7.4), (63, 9), (63, 24), (62, 25.4), (52, 23)], '#1c1410', 1.6); LR(d, 59.6, 10.6, 2.6, 12, wl); Gl(d, 60, 16.4, 7, wl, .7)
@@ -783,15 +828,15 @@ def kin_thrower(st):
         LP(d, [(53, 13.4), (60, 16), (53, 18.6)], wl, .9, .7); Gl(d, 58, 16, 7, wl, .7)
         for q in ('M8,9 Q20,3.6 32,9', 'M8,23 Q20,28.4 32,23'): A(d, q, sw=.9, stroke=P['metal_ll'], extra='opacity="0.7"')
     elif k == 'kul':
-        Hs(d, st, 2.4, 4, 36, 24, 623); G(d, _ngon(19, 16, 10, 6, 0), _MD(d), 1.7); LP(d, _ngon(19, 16, 6, 6, 0), wl, .8, .9); G(d, _ngon(19, 16, 2.6, 6, 30), '#120c10', .7); Gl(d, 19, 16, 10, wl, .5)
+        Hs(d, st, 2.4, 4, 36, 24, 623, form=2); G(d, _ngon(19, 16, 10, 6, 0), _MD(d), 1.7); LP(d, _ngon(19, 16, 6, 6, 0), wl, .8, .9); G(d, _ngon(19, 16, 2.6, 6, 30), '#120c10', .7); Gl(d, 19, 16, 10, wl, .5)
         for sg in (-1, 1): G(d, [(38, 16 + sg * 2.4), (40, 16 + sg * 8), (54, 16 + sg * 12.6), (63.4, 16 + sg * 7.4), (56, 16 + sg * 3)], _ML(d) if sg < 0 else _M(d), 1.5)
         LP(d, [(40, 14.4), (58, 14), (60, 16), (58, 18), (40, 17.6)], wl, .9, .7); Gl(d, 58, 16, 7, wl, .7); _pl(d, [(29, 9), (33, 11), (36, 8.6)], P['accent'], .8)
     elif k == 'orgu':
-        wh = P['weapon']; Hs(d, st, 3, 3, 34, 26, 623); R(d, 8, 7, 18, 18, wh, sw=1.6); R(d, 11.6, 10.6, 10.8, 10.8, P['panel'], sw=1); LR(d, 14.4, 13.4, 5.2, 5.2, wl); Gl(d, 17, 16, 8, wl, .5)
+        wh = P['weapon']; Hs(d, st, 3, 3, 34, 26, 623, form=2); R(d, 8, 7, 18, 18, wh, sw=1.6); R(d, 11.6, 10.6, 10.8, 10.8, P['panel'], sw=1); LR(d, 14.4, 13.4, 5.2, 5.2, wl); Gl(d, 17, 16, 8, wl, .5)
         for i, (x, a) in enumerate(((37, 3.6), (45, 6.4), (53, 9.6))): R(d, x, 16 - a, 8.6, a * 2, wh if i % 2 == 0 else P['metal_l'], sw=1.3)
         R(d, 59.6, 7.6, 3.4, 16.8, P['panel'], sw=.8); LR(d, 60.4, 9, 1.8, 14, wl); Gl(d, 60, 16, 7, wl, .6); LR(d, 29, 22, 2.6, 2.6, P['accent'])
     else:
-        Hs(d, st, 2.4, 4, 36, 24, 623); R(d, 6.6, 8.4, 26, 15.2, _cl(d, P['cream']), rx=7.6, sw=1.9); R(d, 14, 8.4, 3, 15.2, st.p1, sw=.7); R(d, 26, 8.4, 1.6, 15.2, P['metal_d'], sw=0); d.add(line(10, 11.4, 27, 11.4, '#ffffff', 1.4, .6))
+        Hs(d, st, 2.4, 4, 36, 24, 623, form=2); R(d, 6.6, 8.4, 26, 15.2, _cl(d, P['cream']), rx=7.6, sw=1.9); R(d, 14, 8.4, 3, 15.2, st.p1, sw=.7); R(d, 26, 8.4, 1.6, 15.2, P['metal_d'], sw=0); d.add(line(10, 11.4, 27, 11.4, '#ffffff', 1.4, .6))
         O(d, 21, 16, 3.6, _WP(d), 1.2); d.emit.append(circ(21, 16, 2.2, wl, sw=0, extra='opacity="0.8"'))
         R(d, 36, 12.6, 13, 6.8, _ML(d), sw=1.6); O(d, 42, 8, 3.2, 'none', 1.6, stroke=P['weapon']); L(d, 42, 8, 42, 12.6, INK, 1.6)
         G(d, [(48, 11), (61, 6.6), (62.6, 9), (62.6, 23), (61, 25.4), (48, 21)], _MD(d), 1.9); G(d, [(57.4, 9), (61.6, 8), (61.6, 24), (57.4, 23)], '#120f14', .8)
@@ -805,14 +850,14 @@ def kin_salvo(st):
     Orun: petekte altı tohum oku. Kül: diş gibi dizili altı obsidyen kıymık. Sayıcılar: siyah çerçevede altı beyaz küp, kırmızı uç."""
     k = st.key; d = Doc(2 * C, C); wl = P['weapon_l']; tipc = '#c8402a'; ys = (7.6, 16, 24.4)
     if k == 'mavi':
-        Hs(d, st, 2.4, 4, 16, 24, 625); O(d, 10.4, 16, 5, _glass(d), 1.5)
+        Hs(d, st, 2.4, 4, 16, 24, 625, form=1); O(d, 10.4, 16, 5, _glass(d), 1.5)
         for y in (4, 12.2, 20.6): R(d, 16, y + 3, 44, 1.4, _ML(d), sw=.7)
         for i, y in enumerate(ys):
             for x0 in ((18, 39) if i != 1 else (22, 43)):
                 A(d, Pd('M{},{} H{} Q{},{} {},{} Q{},{} {},{} H{} Z', x0, y - 2.6, x0 + 11, x0 + 17, y - 2.4, x0 + 19.6, y, x0 + 17, y + 2.4, x0 + 11, y + 2.6, x0), _WH(d), 1.2)
                 A(d, Pd('M{},{} Q{},{} {},{} Q{},{} {},{} Z', x0 + 12, y - 2.5, x0 + 17, y - 2.3, x0 + 19.6, y, x0 + 17, y + 2.3, x0 + 12, y + 2.5), st.p1, .8); G(d, [(x0, y - 2.6), (x0 - 2.4, y - 4.2), (x0 + 3, y - 2.6)], st.p1, .7)
     elif k == 'korsan':
-        Hs(d, st, 2.4, 4, 14, 24, 625)
+        Hs(d, st, 2.4, 4, 14, 24, 625, form=1)
         spec = ((6.6, 14, 58, _ML, tipc), (6.6, 36, 62, _M, P['cream']), (15.6, 16, 62.6, _M, tipc), (15.8, 40, 57, _ML, tipc), (24.6, 14, 55, _ML, P['cream']), (25, 38, 63, _M, tipc))
         for i, (y, xa, xb, fl_, tc) in enumerate(spec[::2] + spec[1::2]):
             hh = 3 + (i % 3) * .3; R(d, xa, y - hh, xb - xa - 5, hh * 2, fl_(d), sw=1.2); G(d, [(xb - 5, y - hh), (xb, y), (xb - 5, y + hh)], tc, 1.1); G(d, [(xa, y - hh), (xa - 2, y - hh - 1.4), (xa + 3, y - hh)], P['metal_d'], .7)
@@ -824,7 +869,7 @@ def kin_salvo(st):
             for x0 in ((12, 34) if i != 1 else (17, 39)):
                 E(d, x0 + 8, y, 9.6, 3.4, '#143836', 1); G(d, [(x0 + 1, y - 1.9), (x0 + 12, y - 2.2), (x0 + 20.6, y), (x0 + 12, y + 2.2), (x0 + 1, y + 1.9)], cr, 1); d.emit.append(poly([(x0 + 14, y - 1), (x0 + 20, y), (x0 + 14, y + 1)], wl, sw=0)); d.add(line(x0 + 3, y, x0 + 18, y, '#ffffff', .6, .6))
     elif k == 'kul':
-        Hs(d, st, 2.4, 4, 20, 24, 625); Mouth(d, [(6, 16), (11, 11.6), (16, 16), (11, 20.4)], wl)
+        Hs(d, st, 2.4, 4, 20, 24, 625, form=1); Mouth(d, [(6, 16), (11, 11.6), (16, 16), (11, 20.4)], wl)
         for i, y in enumerate(ys):
             for x0 in ((20, 40) if i != 1 else (23, 43)):
                 G(d, [(x0, y - 3), (x0 + 12, y - 2.6), (x0 + 20, y), (x0 + 12, y + 2.6), (x0, y + 3)], _KL(d) if x0 > 30 else _ML(d), 1.2); d.emit.append(line(x0 + 10, y, x0 + 19, y, wl, .9, .9)); d.add(line(x0 + 10, y, x0 + 19, y, wl, .8))
@@ -1159,6 +1204,77 @@ def kin_living(st):
 
 
 PARTS.update({'corridor': kin_corridor, 'dust_cloak': lambda st: kin_cloak(st, True), 'phase_cloak': lambda st: kin_cloak(st, False), 'living_hull': kin_living})
+
+
+# ================================================================ 6. v0.70: RAY TOPU, KOR TOPU, KEHRİBAR SÜRÜKLENME MOTORU
+# Ray topu (cannon_t3) eskiden topun mavi şeritli kademe kopyasıydı. Artık kendi çizimi: ırk gövdesi + iki ray + arada ışıyan hat.
+# Namlu bandı x 26.4..63.2, y 4..28 (belge birimi) = GunCuts "rail" satırı (altı ırkta aynı kesim).
+RAILC = '#8fd8ff'
+def kin_rail(st):
+    W, H = 2 * C, C; d = Doc(W, H); k = st.key; cy = 16.0
+    # raylar (kesimin sağında kalır: geri teper)
+    if k == 'mavi':
+        for y in (6.4, 20.8): R(d, 27, y, 35, 4.8, _WH(d), rx=2.4, sw=1.8)
+        for x in (35, 46, 57): E(d, x, cy, 1.9, 10.6, _glass(d), 1.3)
+    elif k == 'korsan':
+        R(d, 27, 5.6, 35.4, 5.6, _M(d), sw=2); R(d, 27, 20.4, 28, 6.4, _ML(d), sw=2); R(d, 53, 19.6, 4.4, 8, P['metal_d'], sw=1.4)
+        for x in (33, 43.6): R(d, x, 4.6, 3.4, 23, P['weapon'], sw=1.3)
+        A(d, 'M30,12 Q38,16 31,20', sw=1.1, stroke=st.p1); Bolt(d, [(29.4, 8.4), (59, 8.4), (29.4, 23.6)], .8)
+    elif k == 'orun':
+        A(d, 'M27,5 C40,3.4 54,6 63,11.4 C52,12 40,12.6 27,12.4 Z', _ML(d), 2); A(d, 'M27,27 C40,28.6 54,26 63,20.6 C52,20 40,19.4 27,19.6 Z', _ML(d), 2)
+        for x in (36, 47): G(d, [(x, 12.4), (x + 2.4, cy), (x, 19.6), (x - 2.4, cy)], _orc(d), 1.1)
+    elif k == 'kul':
+        G(d, [(27, 5), (58, 4), (63, 8.6), (60, 12.4), (27, 12)], _M(d), 2); G(d, [(27, 27), (58, 28), (63, 23.4), (60, 19.6), (27, 20)], _M(d), 2)
+        for x in (35, 45, 55): G(d, [(x, 4.6), (x + 3, 4.6), (x + 1.6, 12), (x - 1.2, 12)], P['metal_d'], 1); G(d, [(x, 27.4), (x + 3, 27.4), (x + 1.6, 20), (x - 1.2, 20)], P['metal_d'], 1)
+    elif k == 'orgu':
+        for y in (6, 21.2):
+            R(d, 27, y, 35.4, 4.8, P['metal'], sw=1.6)
+            for i in range(5): R(d, 29 + i * 6.8, y + 1.1, 4.2, 2.6, P['weapon'] if i < 4 else P['accent'], sw=.6)
+        for x in (38, 52): R(d, x, 5, 2.6, 22, P['metal_d'], sw=1)
+    else:
+        for y in (5.6, 20.6): R(d, 27, y, 35.6, 5.8, _ML(d), rx=1, sw=2)
+        for x in (33, 43, 53): R(d, x, 4.4, 3.6, 23.2, _MD(d), rx=1, sw=1.5); Bolt(d, [(x + 1.8, 7), (x + 1.8, 25)], .7)
+        _hz(d, 57.6, 5.6, 5, 5.8, st, step=2); _hz(d, 57.6, 20.6, 5, 5.8, st, step=2)
+    LL(d, 28, cy, 60.6, cy, RAILC, 1.8, .95); d.emit.append(line(28, cy, 60.6, cy, '#ffffff', .7, .9))
+    for x in (34.6, 44.6, 54.6): d.emit.append(_ell(x, cy, 1.2, 3.4, RAILC, 0, extra='opacity="0.8"'))
+    Gl(d, 60, cy, 6, RAILC, .7)
+    # kama ve kondansatör (sabit)
+    Hs(d, st, 2.4, 4, 22.6, 24, 631, form=(2 if k in ('kehribar', 'kul') else 0))
+    if k == 'mavi': O(d, 13.6, cy, 6.4, _glass(d), 1.6); LO(d, 13.6, cy, 2.6, RAILC); gloss(d, 9, 10, 5, 4)
+    elif k == 'korsan': R(d, 7, 9.6, 12, 12.8, P['weapon'], sw=1.5); LR(d, 9.4, 12, 7.2, 3, RAILC); LR(d, 9.4, 17, 7.2, 3, RAILC); A(d, 'M19,12 Q24,9 26,13', sw=1, stroke=st.p1)
+    elif k == 'orun': G(d, [(7.6, cy), (13.6, 9), (19.6, cy), (13.6, 23)], _orc(d), 1.5); LP(d, [(10.6, cy), (13.6, 12.6), (16.6, cy), (13.6, 19.4)], RAILC, .85, .7)
+    elif k == 'kul': G(d, [(8, cy), (14, 10), (20, cy), (14, 22)], '#120d10', 1.3); LP(d, [(10.4, cy), (14, 12.4), (17.6, cy), (14, 19.6)], RAILC, .9, .7)
+    elif k == 'orgu': R(d, 7.4, 9.6, 12.8, 12.8, P['weapon'], sw=1.4); R(d, 10.2, 12.4, 7.2, 7.2, P['panel'], sw=.9); LR(d, 12, 14.2, 3.6, 3.6, RAILC)
+    else:
+        R(d, 7, 9, 13, 14, _MD(d), rx=1.6, sw=1.6)
+        for y in (11.4, 15, 18.6): LR(d, 9, y, 9, 2, RAILC, .9)
+        Bolt(d, [(5.4, 7), (5.4, 25), (22, 7), (22, 25)], .8)
+    Gl(d, 13.6, cy, 7, RAILC, .5)
+    damage(d, 631, [(4, 5, 20, 22)], holes=0)
+    return tier_trim(d, 3, False)
+
+# Kor topu (Ocak Hanesi, 3x2): eskiden altı ırkta tek (Kehribar) çizimdi. Beş ırk için gövde ve namlu ırkın malzemesinde;
+# kor kimliği (turuncu çekirdek + ağız) ortak. Namlu bandı x 42.4..96, y 12..51 = GunCuts "kor".
+def kin_kor(st):
+    W, H = 3 * C, 2 * C; d = Doc(W, H); k = st.key; cy = H / 2.0; em, eml = '#ff7a2a', '#ffe0a0'
+    Hs(d, st, 43, 16, 46, 32, 641, 2.3)                               # namlu (kayar)
+    for i, x in enumerate((50, 61, 72)):
+        if k == 'mavi': E(d, x + 2, cy, 2.6, 17.4, _glass(d, '#e08a3a', '#ffd8a0', '#9a4a1a'), 1.3)
+        elif k == 'orun': G(d, [(x, cy - 17), (x + 5, cy - 12), (x + 5, cy + 12), (x, cy + 17)], _orc(d), 1.2)
+        elif k == 'orgu': R(d, x, cy - 15, 4.4, 30, P['weapon'] if i != 1 else P['accent'], sw=.9)
+        elif k == 'kul': G(d, [(x, cy - 15), (x + 4.4, cy - 17), (x + 3, cy + 17), (x - 1, cy + 15)], P['metal_d'], 1.1); LL(d, x + 1.6, cy - 12, x + 1.6, cy + 12, em, .9, .85)
+        else: R(d, x, cy - 16.6, 4.6, 33.2, P['weapon'], sw=1.3)
+    O(d, 86.4, cy, 10.4, '#2a1a12', 2.2); O(d, 86.4, cy, 6.8, em, 1.1); d.emit.append(circ(86.4, cy, 5.8, eml, sw=0)); Gl(d, 86.4, cy, 20, em, .9)
+    Hs(d, st, 2.4, 4, 39.4, 56, 643, 2.5, form=2)                     # kama (sabit)
+    if k == 'orgu': R(d, 9, 21, 22, 22, P['weapon'], sw=1.6); R(d, 13, 25, 14, 14, '#2a1a12', sw=1); LR(d, 16.4, 28.4, 7.2, 7.2, em)
+    elif k == 'kul': G(d, _ngon(20, cy, 11.4, 6, 0), '#120d10', 1.6); LP(d, _ngon(20, cy, 7, 6, 0), em, .9, .8); A(d, 'M8,12 L14,22 L10,30', sw=1, stroke=em)
+    elif k == 'orun': E(d, 20, cy, 10.4, 12.4, _orc(d), 1.7); LO(d, 20, cy, 5.6, em); gloss(d, 13, 23, 7, 6)
+    else: O(d, 20, cy, 10.6, '#3a2f22', 2); LO(d, 20, cy, 6.2, '#ffb347'); (gloss(d, 12, 22, 8, 6) if k == 'mavi' else Bolt(d, [(8, 10), (8, H - 10), (33, 10), (33, H - 10)], .9))
+    Gl(d, 20, cy, 15, '#ffb347', .6)
+    damage(d, 777, [(6, 6, 34, H - 12)], holes=1)
+    return tier_trim(d, 5, True)
+
+PARTS.update({'cannon_t3': kin_rail, 'kor_cannon': _not_kb('kor_cannon', kin_kor)})
 
 
 def _cuts():

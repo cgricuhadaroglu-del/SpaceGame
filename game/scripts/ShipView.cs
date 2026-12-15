@@ -20,6 +20,14 @@ public partial class ShipView : Node2D
 
     private static Shader? _outlineShader;
     private ShaderMaterial _material = null!;
+    private ShaderMaterial _roomMaterial = null!;
+    private static Shader? _paintShader;
+    private float _paintK = -1f;
+    private static readonly bool NoPaint = System.Linq.Enumerable.Contains(OS.GetCmdlineUserArgs(), "--no-paint");   // önce/sonra karşılaştırması
+
+    /// <summary>Boya dokusu gücü (v0.70, shaders/paint.gdshaderinc): ırkın malzemesine göre. Kehribar boyalı metal ve Korsan
+    /// pası en fırçalı, Mavi sırlı seramik yumuşak, Sayıcılar mat panel neredeyse düz.</summary>
+    internal static float PaintK(string look) => RaceKind(look) switch { 1 => 0.5f, 2 => 1f, 3 => 0.7f, 4 => 0.85f, 5 => 0.25f, _ => 0.9f };
     private EmitView? _emit;
 
     public Ship? Ship { get; private set; }
@@ -50,7 +58,9 @@ public partial class ShipView : Node2D
         Material = _material;
 
         // v0.65: iç odalar ışıktan etkilenmeyen kendi katmanında (HDR'li ve HDR'siz aynı ton; iç mekân kendi ışığıyla aydınlanır)
-        _rooms = new Layer { Paint = DrawRooms, Name = "Rooms", Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
+        _paintShader ??= GD.Load<Shader>("res://shaders/ship_paint.gdshader");
+        _roomMaterial = new ShaderMaterial { Shader = _paintShader };   // v0.70: ışıksız + boya dokusu
+        _rooms = new Layer { Paint = DrawRooms, Name = "Rooms", Material = _roomMaterial };
         AddChild(_rooms);
         _ilive = new Layer { Paint = DrawInteriorLive, Name = "RoomLife", Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
         AddChild(_ilive);
@@ -155,6 +165,13 @@ public partial class ShipView : Node2D
         // @2x doku pikseli → ekran pikseli = zoom × 0.5
         float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
         _material?.SetShaderParameter("outline_px", px);
+        float pk = Gfx.Q <= 0 || Ship is null || NoPaint ? 0f : PaintK(Ship.Design.Blueprint.Look ?? Ship.Style ?? "");
+        if (pk != _paintK && _material is not null)
+        {
+            _paintK = pk;
+            _material.SetShaderParameter("paint_k", pk); _material.SetShaderParameter("paint_unit", U);
+            _roomMaterial.SetShaderParameter("paint_k", pk); _roomMaterial.SetShaderParameter("paint_unit", U);
+        }
         // uzak zum ayrıntı düzeyi (görev 175): çok parçalı gemide ekranda seçilemeyen ayrıntıları atla
         // kullanıcı 14.12: uzaklaşınca gemi içi görünmesin. Yakın/orta zumda iç düzen, uzak zumda dış kaplama (çatı) yumuşakça kapanır
         float roof = Mathf.Round(Mathf.SmoothStep(1.1f, 0.82f, zoom) * 24f) / 24f;   // 14.12 yumuşak zum: 24 basamak (kademe görünmez)

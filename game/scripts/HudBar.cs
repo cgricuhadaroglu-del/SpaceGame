@@ -17,8 +17,8 @@ public partial class HudBar : PanelContainer
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeStyleboxOverride("panel", new StyleBoxFlat
         {
-            BgColor = new Color(0.1f, 0.09f, 0.09f, 0.78f),
-            BorderColor = new Color(0.12f, 0.1f, 0.09f),
+            BgColor = new Color(UiTheme.Panel, 0.82f),   // v0.70: tema jetonu (eskiden kahverengi sabit)
+            BorderColor = UiTheme.LineStrong,
             CornerRadiusTopLeft = 10, CornerRadiusTopRight = 10, CornerRadiusBottomLeft = 10, CornerRadiusBottomRight = 10,
             ContentMarginLeft = 12, ContentMarginRight = 12, ContentMarginTop = 4, ContentMarginBottom = 4,
         });
