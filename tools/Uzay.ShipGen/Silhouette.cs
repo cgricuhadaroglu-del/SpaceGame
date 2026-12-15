@@ -17,8 +17,9 @@ public static class Silhouette
 
     public static string[] Make(string race, int k, int target, int min, int max, Random rng)
     {
-        if (Hand.TryGetValue(race + "/" + k, out var hand))
+        if (BigShips.Has(race + "/" + k) || Hand.ContainsKey(race + "/" + k))
         {
+            var hand = BigShips.Has(race + "/" + k) ? BigShips.Shape(race + "/" + k) : Hand[race + "/" + k];
             int hh = hand.Length, hl = hand[0].Length;
             var hm = new bool[hh, hl];
             var soft = new bool[hh, hl];

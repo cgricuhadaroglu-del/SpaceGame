@@ -269,7 +269,12 @@ public sealed class Fitter
         var kit = Kits.Of(_race, _k);
         bool hand = Silhouette.Layouts.TryGetValue(_race + "/" + _k, out var lay);
         if (hand) PlaceHand(lay.Grid, lay.Legend);
-        else Auto(kit);
+        else
+        {
+            // büyük gemi (v0.69): elle çapalanan ana parçalar önce, kalan donanım otomatik
+            if (BigShips.Has(_race + "/" + _k)) kit = Anchor(kit);
+            Auto(kit);
+        }
         // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa silah sök)
         Balance(kit, margin: hand ? 0f : 6f);
         // 8. soğutma (koridorlar boş yeri doldurmadan), sonra iç düzen: koridor, kapı (yaşam odaları yukarıda kondu)
@@ -314,6 +319,34 @@ public sealed class Fitter
             }
     }
 
+    bool _handReactor, _handBridge; int _handHomes;
+
+    /// <summary>Elle çapaları (<see cref="BigShips"/>) koyar ve donanım tablosundan düşer.</summary>
+    Kits.Kit Anchor(Kits.Kit kit)
+    {
+        var placed = new Dictionary<string, int>();
+        foreach (var (id, x, y, rot) in BigShips.Anchors(_race + "/" + _k, Size))
+        {
+            var (w, h) = Size(id, rot);
+            if (!Known(id)) throw new InvalidOperationException($"{_bp.Id}: {id} bu sınıfa konamaz");
+            if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+            var cat = Cat.Parts[id].Category;
+            _stern = cat == PartCategory.Engine;
+            Put(id, x, y, rot);
+            _stern = false;
+            placed[id] = placed.GetValueOrDefault(id) + 1;
+            _handReactor |= id == kit.Reactor;
+            _handBridge |= cat == PartCategory.Bridge;
+            if (id == "quarters" || (cat == PartCategory.Bridge && InteriorFit.Crewless(_bp))) _handHomes++;
+        }
+        (string, int)[] Less((string Id, int N)[] a) => a.Select(t => (t.Id, Math.Max(0, t.N - placed.GetValueOrDefault(t.Id)))).Where(t => t.Item2 > 0).ToArray();
+        return kit with
+        {
+            Engines = Less(kit.Engines),
+            Guns = Less(kit.Guns), Turrets = Less(kit.Turrets), Shields = Less(kit.Shields), Extras = Less(kit.Extras),
+        };
+    }
+
     void Auto(Kits.Kit kit)
     {
         // 1. motorlar: kıçta küme
@@ -323,18 +356,18 @@ public sealed class Fitter
         foreach (var (id, n) in kit.Engines.Concat(kit.Guns).Concat(kit.Turrets).Concat(kit.Shields).Concat(kit.Extras))
             if (Known(id)) need += Cat.Parts[id].PowerDraw * n;
         // küçük gemide yer dar: gücün tamamı baştan ayrılır; büyükte ilk reaktör konur, kalanı silahlardan sonra (Balance)
-        for (int guard = 0; guard < (_k == 1 ? 3 : 1) && need > 0; guard++)
+        for (int guard = 0; guard < (_k == 1 ? 3 : 1) && need > 0 && !_handReactor; guard++)
         {
             float got = Reactor(kit.Reactor, _w * 0.36, need);
             if (got <= 0) break;
             need -= got;
         }
-        if (PlaceN(kit.Bridge, 1, Near(_w * 0.64, _cy), turn: true) == 0) PlaceN("bridge", 1, Near(_w * 0.64, _cy), turn: true);
+        if (!_handBridge && PlaceN(kit.Bridge, 1, Near(_w * 0.64, _cy), turn: true) == 0) PlaceN("bridge", 1, Near(_w * 0.64, _cy), turn: true);
         // 3. ev: tayfalı gemide yaşam odaları eksenin iki yanında boya yayılır (müdahale süresi), tayfasız Sayıcılarda ek köprü düğümleri
         bool crewless = InteriorFit.Crewless(_bp);
         int homes = _k switch { <= 1 => crewless ? 0 : 1, 2 => 1, 3 => 2, 4 => 4, _ => 6 };
         if (!crewless) homes = Math.Max(homes, InteriorFit.WantedQuarters(_hull));
-        homes += ExtraHomes;
+        homes = Math.Max(0, homes - _handHomes) + ExtraHomes;
         string home = crewless ? kit.Bridge : "quarters";
         int groups = (homes + 1) / 2;
         for (int i = 0, left = homes; i < groups; i++)

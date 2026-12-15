@@ -202,3 +202,80 @@ Kül 2 toz saçan, Sayıcılar 4 ray darbesi. Hepsinde hasar/sn > 0.
 - Kehribar ve Mavi korveti bu turda değişmedi. Firkateyn ve üstü kural tabanlı kaldı (orada siluet zaten ayırt ediliyor).
 - Yalnız bulut görüntüsü ve 745 testle doğrulandı; Windows'ta elle denenmedi.
 - Sayıcı ırk gövdeli gemilerde süzülen küpler (`ShipView.RaceForm`) artık çizilmez: küp kümesi gövdenin yanında başıboş beyaz kare gibi duruyordu (kullanıcı notu). Ortak gövdeli Sayıcı gemilerinde durur.
+
+## v0.69 (15.12): firkateyn ve üstü 24 gemi elle çizildi
+
+Kullanıcı notu: "Firkateyn ve üstü gemiler hâlâ kural tabanlı üretim, elle çizilmiş siluet yalnız korvet ve yük gemisinde. Büyük gemiler
+küçüklerden daha az karakterli kalabilir."
+
+### Siluetler (`tools/Uzay.ShipGen/BigShips.cs`)
+
+Altı ırkın firkateyn, kruvazör, savaş gemisi ve dretnotu artık kural (`Silhouette.Mask`, `Lattice`) yerine elle çizilmiş ızgaradan gelir.
+Simetrik ırklarda yalnız ÜST YARI yazılır (ilk satır dış kenar, son satır eksene bitişik) ve aynalanır: boy hep çift olur, 2×2 parça
+eksene oturur. Korsan aynalanmaz, tam ızgara yazılır. Her ırk korvetindeki imzayı büyütür (aile benzerliği):
+
+| Irk | Firkateyn | Kruvazör | Savaş gemisi | Dretnot |
+|---|---|---|---|---|
+| Kehribar (çekiç) | burunda ikinci çekiç başı, kıçta motor yarığı | iki motor kulesi, büyük yan batarya, ön omuz | hisar, iki kat çıkıntı, çatal koçbaşı | tarak gibi üç çift çıkıntı, basamaklı motor koyu, çatal koçbaşı |
+| Mavi (damla + kanatçık) | uzun damla, sırt yüzgeci | "kuğu": ince boyun, ayrı baş diski | üç gövde (payandalı yan gövdeler) + baş diski | üç gövde büyür, sekiz karelik baş diski |
+| Korsan (kaynaklı, asimetrik) | balta + karına asılı çalıntı bölme | iki uyumsuz gövde tek kaynakla | üç gövde: silah kolu, ana gövde, motor gövdesi | "hurda kale": çatal kol, iki ayrı motor gövdesi, asılı bölmeler |
+| Orun (hilal) | orak + oyuktan uzanan dil | çift hilal (iç boynuz çifti) | içe kıvrılan kıskaç + sapla bağlı tohum kesesi | kıskaç + iç boynuz + tohum kesesi, çatal kuyruk |
+| Kül (iğne + kanat) | iki kademeli kanat | çift delta, ön bıçak, kor yarığı | "üç dişli": iğne + önü açık yarıkla ayrılmış iki bıçak | "beş bıçak": iğne, iç bıçaklar, dış kanatlar |
+| Sayıcılar (küp kafes) | diyapazon: dörtlük küpler, üçlük çatal dişi | üç küplük omurga, öne taşan yan sıralar | altılık omurga, beşlik yan küpler, kademeli diş | üç katlı kafes (dörtlük, beşlik, altılık küpler) |
+
+### Yerleşim: elle çapa + otomatik simetrik dolgu
+
+Büyük gemide bütün parçaları elle yazmak yerine karma yol seçildi (benim kararım): gövde satırına yazılan harf o parçanın sol üst karesini
+ÇAPALAR (`Legend`: "harf=parça", `^` = 90° dönük; `Axis` satırı = tam eksene ortalanan parça). Simetrik gemide eşi kendiliğinden
+karşıya konur. Çapalanan parça sayısı `Kits` tablosundan düşülür; kalan donanım, koridor, zırh ve radyatör `Fitter.Auto` ile eskisi gibi
+simetrik gelir. Bu turda çapalananlar: Kehribar savaş gemisi ve dretnotunda koçbaşı kollarındaki kuşatma topları; Mavi firkateyninde sırt
+taretleri, dretnotunda yan gövde motorları ve füzyon motorları; Orun savaş gemisi ve dretnotunda boynuz ve kıskaçlardaki yaşam odaları
+(müdahale süresi) ile kıskaç reaktörü (ikmal); Sayıcı savaş gemisi ve dretnotunda dış küplerdeki köprü düğümleri. Öteki 16 gemide
+siluet elle, yerleşim tümüyle otomatik.
+
+Yeni gemi çizerken: `--dry --layout <ırk>` ile metin dökümüne bak; "müdahale" hatası = evler (yaşam odası, Sayıcılarda köprü) uzak
+uçlara çapalanmalı; "ikmal" = uçtaki silahın yanına reaktör/cephanelik; "koridor N" = gövde donanıma göre fazla boş (kareyi azalt ya da
+dolgu parça çapala). Motor bloğunun dış köşesini 'o' yaparsan 5×5 motor sığmaz.
+
+### Değişen sayılar (önce → sonra)
+
+| Gemi | Boyut | Kare | Hasar/sn | Can | Kalkan | İvme | Fiyat |
+|---|---|---|---|---|---|---|---|
+| kehribar_frigate | 15x7 → 16x8 | 77 → 96 | 111 → 111 | 1655 → 1956 | 0 → 0 | 14.6 → 12.2 | 17923 → 21409 |
+| kehribar_cruiser | 21x10 → 21x10 | 144 → 158 | 422 → 422 | 3592 → 4006 | 240 → 240 | 11.0 → 11.4 | 48245 → 51652 |
+| kehribar_battleship | 29x14 → 32x14 | 302 → 310 | 1860 → 1860 | 9247 → 9631 | 300 → 300 | 13.0 → 12.8 | 194737 → 197659 |
+| kehribar_dreadnought | 36x17 → 38x16 | 450 → 452 | 3720 → 3615 | 11144 → 11662 | 840 → 1260 | 18.2 → 17.9 | 308376 → 335408 |
+| mavi_frigate | 17x7 → 17x10 | 85 → 92 | 394 → 394 | 1491 → 1697 | 0 → 0 | 13.3 → 12.1 | 30980 → 32895 |
+| mavi_cruiser | 25x10 → 26x12 | 176 → 178 | 680 → 680 | 4768 → 5256 | 360 → 360 | 8.1 → 7.9 | 87229 → 90803 |
+| mavi_battleship | 35x14 → 34x16 | 312 → 326 | 1436 → 1436 | 7915 → 8953 | 840 → 840 | 9.9 → 9.5 | 188319 → 192691 |
+| mavi_dreadnought | 42x17 → 44x16 | 472 → 428 | 2906 → 2906 | 11168 → 11277 | 1680 → 1680 | 14.8 → 11.9 | 347920 → 335330 |
+| korsan_frigate | 14x8 → 18x7 | 74 → 79 | 86 → 122 | 1407 → 1354 | 0 → 0 | 17.4 → 16.6 | 19755 → 20843 |
+| korsan_cruiser | 22x12 → 26x12 | 165 → 163 | 366 → 366 | 3058 → 3278 | 95 → 95 | 11.3 → 10.3 | 52900 → 53697 |
+| korsan_battleship | 29x16 → 33x16 | 296 → 301 | 904 → 904 | 5443 → 6140 | 240 → 240 | 9.9 → 8.4 | 111407 → 113215 |
+| korsan_dreadnought | 36x20 → 42x19 | 447 → 464 | 1545 → 1545 | 7967 → 8494 | 360 → 360 | 14.5 → 13.2 | 206862 → 208711 |
+| orun_frigate | 12x10 → 15x10 | 84 → 92 | 400 → 400 | 1916 → 2426 | 0 → 0 | 11.7 → 10.4 | 42672 → 47551 |
+| orun_cruiser | 16x13 → 19x12 | 147 → 148 | 838 → 838 | 4077 → 3793 | 300 → 300 | 13.0 → 12.7 | 106469 → 105827 |
+| orun_battleship | 24x18 → 28x18 | 286 → 302 | 1469 → 1469 | 7452 → 9466 | 600 → 600 | 11.9 → 10.7 | 193499 → 210278 |
+| orun_dreadnought | 31x23 → 35x24 | 458 → 470 | 2403 → 2403 | 10666 → 14466 | 1260 → 1260 | 13.8 → 12.2 | 309440 → 337356 |
+| kul_frigate | 19x10 → 22x10 | 90 → 90 | 270 → 270 | 1743 → 1450 | 95 → 95 | 22.0 → 23.2 | 48550 → 46785 |
+| kul_cruiser | 27x14 → 30x14 | 160 → 184 | 700 → 700 | 3610 → 4423 | 120 → 120 | 20.3 → 17.5 | 99287 → 107481 |
+| kul_battleship | 36x19 → 39x20 | 290 → 310 | 1523 → 1523 | 6534 → 6853 | 300 → 300 | 17.1 → 16.0 | 183192 → 187727 |
+| kul_dreadnought | 46x24 → 47x24 | 470 → 454 | 2193 → 2193 | 10723 → 9378 | 450 → 450 | 18.6 → 19.1 | 289965 → 274151 |
+| orgu_frigate | 14x14 → 13x14 | 88 → 94 | 130 → 130 | 1876 → 1990 | 240 → 240 | 22.7 → 22.2 | 65452 → 66163 |
+| orgu_cruiser | 19x14 → 18x14 | 146 → 146 | 237 → 237 | 3262 → 3512 | 360 → 360 | 23.4 → 22.4 | 116054 → 118554 |
+| orgu_battleship | 27x20 → 27x18 | 306 → 296 | 804 → 804 | 7570 → 7277 | 600 → 600 | 18.5 → 18.8 | 233266 → 229810 |
+| orgu_dreadnought | 34x20 → 33x28 | 424 → 478 | 1394 → 1394 | 9242 → 10825 | 1260 → 1260 | 20.8 → 18.6 | 339962 → 358103 |
+
+Hasar/sn 24 gemiden 22'sinde aynı (donanım tablosu değişmedi); Korsan firkateyni arttı (86 → 122, yeni kolda silaha yer açıldı),
+Kehribar dretnotu azıcık düştü (bir top sığmadı). Can ve fiyat gövde karesi ve zırh kenarı kadar oynadı (en çok Orun: uzun boynuzlar
+daha çok zırh kenarı demek, dretnot canı 10666 → 14466).
+
+### Bu turun sınırları (dürüst not)
+
+- Denge ölçülmedi. İvme düşenler: Mavi dretnotu (14,8 → 11,9; 5×5 motor çift boylu eksene oturmuyor, yerine 4×4 + füzyon çifti),
+  Kül kruvazörü (20,3 → 17,5), Kehribar firkateyni (14,6 → 12,2; gövde 77 → 96 kare).
+- Kehribar dretnotunda güç fazlası büyük (150): otomatik denge çekirdek reaktörü çift koyuyor; eskiden de böyleydi, dokunulmadı.
+- Elle olan siluet; parça yerleşiminin çoğu hâlâ otomatik. Küçük gemilerdeki gibi her parçası elle yazılmış büyük gemi yok.
+- İnce kollar (Kül iğnesi, Mavi payandası, Korsan kaynağı) kare kare hasarda zayıf noktadır: kol koparsa ucundaki parçalar enkaz olur.
+  Bu ırk karakterine uyuyor ama savaşta denenmedi.
+- Yalnız bulut görüntüsü ve 745 testle doğrulandı; Windows'ta elle denenmedi.
