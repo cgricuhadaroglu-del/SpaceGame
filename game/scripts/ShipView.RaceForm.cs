@@ -39,7 +39,8 @@ public partial class ShipView
         if (st is not ("orun" or "kul" or "orgu" or "korsan")) return;
         // v0.57: ırkın kendi gövde biçimi olan gemide siluet zaten ırk dilinde. Kül'ün süzülen bıçakları ve korsanın eklenti kanadı
         // dikdörtgen gövde için yapılmıştı, ok ucu / yamalı gövdenin yanında havada kalıyor: bu gemilerde çizilmez (Kül'de kor çatlağı var).
-        if (d.Blueprint.Race is "kul" or "korsan") return;
+        // v0.66: Sayıcı gemisinin süzülen küpleri de öyle: küp kümesi gövdenin yanında başıboş beyaz kare gibi duruyordu.
+        if (d.Blueprint.Race is "kul" or "korsan" or "orgu") return;
         var hr = HullRect(d);
         float L = hr.Size.X, W = hr.Size.Y;
         var rng = new RandomNumberGenerator { Seed = (ulong)(d.Blueprint.Id.GetHashCode() & 0x7fffffff) + 11 };

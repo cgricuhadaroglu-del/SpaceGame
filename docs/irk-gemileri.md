@@ -201,3 +201,4 @@ Kül 2 toz saçan, Sayıcılar 4 ray darbesi. Hepsinde hasar/sn > 0.
 - Orun korvetinde yaşam odası boynuzlarda çift, yük gemisinde tek; Mavi yük gemisinde yaşam odası ile kalkan birbirinin aynası.
 - Kehribar ve Mavi korveti bu turda değişmedi. Firkateyn ve üstü kural tabanlı kaldı (orada siluet zaten ayırt ediliyor).
 - Yalnız bulut görüntüsü ve 745 testle doğrulandı; Windows'ta elle denenmedi.
+- Sayıcı ırk gövdeli gemilerde süzülen küpler (`ShipView.RaceForm`) artık çizilmez: küp kümesi gövdenin yanında başıboş beyaz kare gibi duruyordu (kullanıcı notu). Ortak gövdeli Sayıcı gemilerinde durur.
