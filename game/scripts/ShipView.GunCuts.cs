@@ -27,6 +27,8 @@ public partial class ShipView
     {
         // top: kehribar namlu + ağız freni; mavi raylar; korsan üst namlu çubuğu; orun yalnız iğne ucu; kül kristal gövde + levha; örgü omurga
         ["cannon"] = new GunCut[] { new(0.43f, 0.89f, 0.20f, 0.80f), new(0.42f, 0.89f, 0.25f, 0.75f), new(0.585f, 0.89f, 0.25f, 0.46f), new(0.70f, 0.89f, 0.30f, 0.62f), new(0.40f, 0.89f, 0.20f, 0.80f), new(0.41f, 0.89f, 0.20f, 0.80f) },
+        // ray topu (v0.70, racekin.kin_rail): iki ray + bağlantı kelepçeleri, altı ırkta aynı kesim
+        ["rail"] = Same(new(0.43f, 0.89f, 0.25f, 0.75f)),
         // uçaksavar: üçlü kısa namlu her ırkta aynı yerde
         ["flak"] = Same(new(0.645f, 0.86f, 0.27f, 0.73f)),
         // gatling: tambur sabit, namlu demeti kayar
@@ -49,7 +51,7 @@ public partial class ShipView
     /// <summary>Çizim kimliği → (aile, kademe çerçevesi var mı). Çerçeveli çizimde bant çerçevenin içine kırpılır.</summary>
     private static readonly Dictionary<string, (string Fam, bool Framed)> CutFamily = new()
     {
-        ["cannon"] = ("cannon", false), ["cannon_t2"] = ("cannon", true), ["cannon_t3"] = ("cannon", true), ["frost_lance"] = ("cannon", true),
+        ["cannon"] = ("cannon", false), ["cannon_t2"] = ("cannon", true), ["cannon_t3"] = ("rail", true), ["frost_lance"] = ("cannon", true),
         ["warlord_cannon"] = ("cannon", true), ["graviton_cannon"] = ("cannon", true),
         ["flak_cannon"] = ("flak", false), ["flak_t3"] = ("flak", true),
         ["gatling"] = ("gatling", false), ["gatling_t4"] = ("gatling", true),

@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
 <defs><radialGradient id="e1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff8d0" stop-opacity="0.3"/><stop offset="0.45" stop-color="#fff8d0" stop-opacity="0.18"/><stop offset="1" stop-color="#fff8d0" stop-opacity="0"/></radialGradient><radialGradient id="s2"><stop offset="0" stop-color="#2a2420" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2a2420" stop-opacity="0.6"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient><radialGradient id="e3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient></defs>
 <g id="art">
-<rect x="24.9" y="3" width="36.1" height="58" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.7" stroke-linejoin="round" />
-<rect x="24.9" y="3" width="3.3" height="3.3" rx="0" fill="#d8d8d2" stroke="#1e1a17" stroke-width="0.8" stroke-linejoin="round" />
-<rect x="57.7" y="3" width="3.3" height="3.3" rx="0" fill="#d8d8d2" stroke="#1e1a17" stroke-width="0.8" stroke-linejoin="round" />
-<rect x="24.9" y="57.7" width="3.3" height="3.3" rx="0" fill="#d8d8d2" stroke="#1e1a17" stroke-width="0.8" stroke-linejoin="round" />
-<rect x="57.7" y="57.7" width="3.3" height="3.3" rx="0" fill="#d8d8d2" stroke="#1e1a17" stroke-width="0.8" stroke-linejoin="round" />
+<rect x="29.9" y="14.1" width="23.1" height="35.8" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.3000000000000003" stroke-linejoin="round" />
+<rect x="24.9" y="3" width="36.1" height="22.6" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.7" stroke-linejoin="round" />
+<rect x="24.9" y="38.4" width="36.1" height="22.6" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.7" stroke-linejoin="round" />
+<rect x="35.7" y="24.6" width="12.3" height="14.8" rx="0" fill="#141518" stroke="#1e1a17" stroke-width="1" stroke-linejoin="round" />
 <rect x="4.6" y="5.1" width="24.3" height="53.8" rx="0" fill="#141518" stroke="#1e1a17" stroke-width="2.2" stroke-linejoin="round" />
 <rect x="6.6" y="8.2" width="3.8" height="3.7" rx="0" fill="#ffffff" stroke-linejoin="round" />
 <rect x="6.6" y="13" width="3.8" height="3.7" rx="0" fill="#fff8d0" stroke-linejoin="round" />

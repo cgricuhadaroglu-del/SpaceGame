@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32">
 <defs><radialGradient id="e1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e03a2e" stop-opacity="0.275"/><stop offset="0.45" stop-color="#e03a2e" stop-opacity="0.165"/><stop offset="1" stop-color="#e03a2e" stop-opacity="0"/></radialGradient><radialGradient id="s2"><stop offset="0" stop-color="#2a2420" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2a2420" stop-opacity="0.6"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient><radialGradient id="e3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fd66a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#7fd66a" stop-opacity="0.36"/><stop offset="1" stop-color="#7fd66a" stop-opacity="0"/></radialGradient><radialGradient id="e4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fd66a" stop-opacity="0.6"/><stop offset="0.45" stop-color="#7fd66a" stop-opacity="0.36"/><stop offset="1" stop-color="#7fd66a" stop-opacity="0"/></radialGradient></defs>
 <g id="art">
-<rect x="2.4" y="4" width="20" height="24" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.3" stroke-linejoin="round" />
+<rect x="14" y="8.1" width="8.4" height="15.8" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="1.7999999999999998" stroke-linejoin="round" />
+<rect x="2.4" y="4" width="14" height="24" rx="0" fill="#24262a" stroke="#1e1a17" stroke-width="2.3" stroke-linejoin="round" />
 <rect x="22" y="15" width="40" height="2" rx="0" fill="#3fae98" stroke="#1e1a17" stroke-width="0.8" stroke-linejoin="round" />
 <rect x="28" y="6.4" width="4" height="19.2" rx="0" fill="none" stroke="#1e1a17" stroke-width="3.2" stroke-linejoin="round" />
 <rect x="28" y="6.4" width="4" height="19.2" rx="0" fill="none" stroke="#3fae98" stroke-width="1.5" stroke-linejoin="round" />
