@@ -48,3 +48,43 @@ zırhla çevriliydi, tayfa evinden 3-9 parçaya ulaşamıyordu.
 - Yaşam odası olan gemilerde "ev" artık köprü değil oda sayıldığı için birkaç gemide en uzak silaha yürüyüş uzadı (dretnot 9,5 → 20,3 hücre,
   Sur 6,9 → 17,3); ortalama müdahale yine de arttı. Atölyede "İç düzeni tamamla" düğmesi yok (kural hazır, arayüze bağlanmadı).
 - Arena düelloları kısa (birkaç saniye): mevcut hasar ölçeği ve 70 birimlik başlangıç aralığı; ayrı denge işi.
+
+## v0.63: iç odalar ve anlamlı animasyon (15.12)
+
+İstek: gemi içi elemanların çizimi yetersiz, daha ayrıntılı olsun; yalnız bazı parçalara anlamlı animasyon (reaktör iyi, her şey hareket ederse disko olur).
+
+Kod: `game/scripts/ShipView.Interior.cs`. `RoomOf(PartDef)` parçayı oda türüne çevirir; oda olan parça yakın zumda simge sprite'ı yerine kodla çizilir (`DrawRoomPart`, önbellekli katman, parça yerel çerçevesinde `Pen` ile). Palet simgesi, uzak görünüm (LOD) ve enkaz sprite'ta kalır. Yeni doku yok.
+
+| Parça | Önce | Şimdi |
+|---|---|---|
+| Köprü, amiral köprüsü | ok simgesi | pruva camı, üç ekranlı konsol, kaptan koltuğu, yan istasyonlar; amiralde harita masası |
+| Ambar (3 boy) | dört sandık simgesi | yuva yuva sandık, konteyner, varil; sayı gerçek yük doluluğundan; büyük ambarda tavan vinci |
+| Cevher ambarı | düz kahverengi | hazne, doluluk kadar cevher parçası, taşıma bandı |
+| Cephanelik | kırmızı noktalar | raflarda füzeler, sayı kalan füze/mermi oranından |
+| Kaçakçı bölmesi | kutu | kaydırılmış sahte zemin, gizli sandıklar |
+| Kondansatör (3 boy) | parlak çubuklar | bakır bara, silindir hücreler, şarj penceresi |
+| Rafineri | iki halka | huni, pota, tanklar, borular, külçe teknesi |
+| Üretici | sarı küre | ızgaralı tabla, iş parçası, köprü rayı, makaralar, kovan kasası |
+| Onarım atölyesi | yeşil artı | tezgâh, yedek levhalar, beşikte dronlar, kaynak tüpleri |
+| İkmal, çözücü, pazar bağlantısı, kazı takımı | simge | raflar; kristal kaidesi; borsa masası; kazı masası |
+| Laboratuvar (2 boy) | renkli küreler | tezgâh, numune tüpleri, numune kabini, ekranlı konsol |
+| Kamara | düz zemin + dikdörtgen yatak | halı, yastık/battaniyeli ranzalar, masa, tabure, dolap |
+| Koridor | düz ızgara | baklava sac, duvar dibi boru hattı, zemin ışığı |
+
+Dokunulmayanlar: reaktör (beğenildi, referans), kalkan, tarayıcı, hangar, radyatör, motor ve silah sprite'ları.
+
+Animasyon kararı (yalnız bir durumu anlatan hareket):
+- Kondansatör: pencereler gerçek şarj kadar dolu; dolan hücre nabız atar, aşırı yükte renk sarıya döner.
+- Rafineri: pota yalnız ambarda cevher varken kızarır.
+- Üretici: köprü yalnız alaşım varken tablayı tarar, yoksa park eder.
+- Onarım atölyesi: kaynak kıvılcımı yalnız gövde hasarlıyken, aralıklı.
+- Laboratuvar: ekranda yavaş ölçüm izi, numune kabininde sakin ışık.
+- Amiral köprüsü: harita masasında yavaş tarama.
+- Motor: gazla ısınan lüle tarafı ve soğutma kanadı titreşimi (soğuk teknolojide mavi).
+- Kalkan jeneratörü: nabız kalkan doluluğuna bağlı, kalkan çökünce sönük.
+- Sabit kalanlar: ambar, cephanelik, ikmal, küçük konsollar, kamara, koridor, zırh.
+- Durum lambası: sağlam parçada sabit ve soluk; yalnız hasarlı parçada yanıp söner. Etkisiz gemide hiçbir parça canlı değil.
+
+Bulutta: `-- --autopilot --interior-demo[=ırk][:x,y,genişlik] --clean` (`MainInteriorDemo.cs`). HDR'li bulut karesinde kodla çizilen yüzeyler soluk çıkar; `--no-hdr` ile bak.
+
+Bilinen eksikler: oda yerleşimleri tek boya göre yazıldı (rafineri, üretici, onarım 2×2; çözücü, pazar 1×1; kazı 2×1), veri başka boy verirse taşar. Üretici/rafineri etkinliği oyuncu gemisinin yüküne bakar, sim'deki gerçek üretim anına bağlı değil. Oda paleti ırk şerit rengini alır ama eşya biçimi ırka göre değişmez. Kare hızı kalabalık sahnede ölçülmedi. Windows'ta elle denenmedi.

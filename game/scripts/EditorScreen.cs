@@ -120,7 +120,7 @@ public partial class EditorScreen : Node2D
         AddChild(new DirectionalLight2D { Rotation = 0.785f, Color = new Color(1f, 0.92f, 0.8f), Energy = 0.55f, Height = 0.35f });
         AddChild(new CanvasModulate { Color = new Color(0.85f, 0.83f, 0.8f) });
 
-        _view = new ShipView { Name = "Preview" };
+        _view = new ShipView { Name = "Preview", Showcase = true };
         AddChild(_view);
         _overlay = new EditorOverlay { Editor = this, ZIndex = 5 };
         AddChild(_overlay);
