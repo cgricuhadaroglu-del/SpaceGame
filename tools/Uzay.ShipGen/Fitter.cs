@@ -312,7 +312,13 @@ public sealed class Fitter
                 int rot = id.EndsWith('^') ? 90 : 0;
                 id = id.TrimEnd('^');
                 var (w, h) = Size(id, rot);
-                if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+                if (!FreeAt(x, y, w, h))
+            {
+                string why = "";
+                for (int yy = y; yy < y + h && why.Length == 0; yy++) for (int xx = x; xx < x + w; xx++)
+                    if (!Mount(xx, yy)) { why = $" ({xx},{yy}) gövde karesi değil"; break; } else if (_occ[xx, yy]) { why = $" ({xx},{yy}) dolu"; break; }
+                throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor:{why}");
+            }
                 _stern = Cat.Parts[id].Category == PartCategory.Engine;
                 Put(id, x, y, rot);
                 _stern = false;
@@ -329,7 +335,13 @@ public sealed class Fitter
         {
             var (w, h) = Size(id, rot);
             if (!Known(id)) throw new InvalidOperationException($"{_bp.Id}: {id} bu sınıfa konamaz");
-            if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+            if (!FreeAt(x, y, w, h))
+            {
+                string why = "";
+                for (int yy = y; yy < y + h && why.Length == 0; yy++) for (int xx = x; xx < x + w; xx++)
+                    if (!Mount(xx, yy)) { why = $" ({xx},{yy}) gövde karesi değil"; break; } else if (_occ[xx, yy]) { why = $" ({xx},{yy}) dolu"; break; }
+                throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor:{why}");
+            }
             var cat = Cat.Parts[id].Category;
             _stern = cat == PartCategory.Engine;
             Put(id, x, y, rot);

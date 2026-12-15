@@ -4,27 +4,51 @@
   "hull": "hull_cruiser",
   "parts": [
     {
-      "part": "engine_afterburner",
-      "x": 2,
-      "y": 10,
+      "part": "turret",
+      "x": 14,
+      "y": 1,
       "rot": 0
     },
     {
-      "part": "engine_afterburner",
-      "x": 3,
-      "y": 6,
+      "part": "missile_t3",
+      "x": 22,
+      "y": 0.5,
       "rot": 0
     },
     {
-      "part": "engine_heavy",
-      "x": 9,
+      "part": "torpedo_launcher",
+      "x": 23.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 11.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "torpedo_launcher",
+      "x": 23.5,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "engine_medium",
-      "x": 3,
-      "y": 8,
+      "part": "missile_t3",
+      "x": 20,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "missile_magazine",
+      "x": 5,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "hangar",
+      "x": 7,
+      "y": 6,
       "rot": 0
     },
     {
@@ -40,105 +64,9 @@
       "rot": 0
     },
     {
-      "part": "quarters",
-      "x": 13,
-      "y": 6,
-      "rot": 0
-    },
-    {
-      "part": "quarters",
-      "x": 13,
+      "part": "engine_medium",
+      "x": 3,
       "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "torpedo_launcher",
-      "x": 23.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "torpedo_launcher",
-      "x": 23.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "missile_t3",
-      "x": 22,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "missile_t3",
-      "x": 20,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "missile_t3",
-      "x": 18,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t2",
-      "x": 17,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t2",
-      "x": 16,
-      "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_heavy",
-      "x": 11.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "turret",
-      "x": 14,
-      "y": 1,
-      "rot": 0
-    },
-    {
-      "part": "turret",
-      "x": 13,
-      "y": 10,
-      "rot": 0
-    },
-    {
-      "part": "turret",
-      "x": 15,
-      "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "shield_t2",
-      "x": 11,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "hangar",
-      "x": 7,
-      "y": 6,
-      "rot": 0
-    },
-    {
-      "part": "missile_magazine",
-      "x": 9,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "missile_magazine",
-      "x": 5,
-      "y": 6,
       "rot": 0
     },
     {
@@ -148,15 +76,87 @@
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 11.5,
+      "part": "turret",
+      "x": 15,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t2",
+      "x": 17,
       "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "missile_magazine",
+      "x": 9,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "shield_t2",
+      "x": 11,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "missile_t3",
+      "x": 18,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_afterburner",
+      "x": 2,
+      "y": 10,
+      "rot": 0
+    },
+    {
+      "part": "turret",
+      "x": 13,
+      "y": 10,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t2",
+      "x": 16,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_afterburner",
+      "x": 3,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "engine_heavy",
+      "x": 9,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_small",
+      "x": 1.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 13,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 13,
+      "y": 8,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 11.5,
-      "y": 6.5,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -269,8 +269,26 @@
     },
     {
       "part": "corridor",
+      "x": 3.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 21.5,
       "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 11.5,
       "rot": 0
     },
     {
@@ -383,24 +401,6 @@
     },
     {
       "part": "armor_reactive",
-      "x": 1.5,
-      "y": 11.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_reactive",
-      "x": 2.5,
-      "y": 11.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_reactive",
-      "x": 3.5,
-      "y": 11.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
       "x": 4.5,
       "y": 11.5,
       "rot": 0

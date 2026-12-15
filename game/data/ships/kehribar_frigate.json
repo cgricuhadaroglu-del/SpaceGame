@@ -4,18 +4,6 @@
   "hull": "hull_destroyer",
   "parts": [
     {
-      "part": "engine_heavy",
-      "x": 2,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "engine_heavy",
-      "x": 2,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
       "part": "engine_small",
       "x": 1.5,
       "y": 0.5,
@@ -28,57 +16,15 @@
       "rot": 0
     },
     {
-      "part": "reactor_small",
-      "x": 6,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 10.5,
-      "y": 4,
-      "rot": 90
-    },
-    {
-      "part": "quarters",
-      "x": 8,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t2",
-      "x": 15,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t2",
-      "x": 15,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "missile_rack",
-      "x": 14,
+      "part": "engine_heavy",
+      "x": 2,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "missile_rack",
-      "x": 14,
+      "part": "engine_heavy",
+      "x": 2,
       "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "missile_magazine",
-      "x": 12,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 4,
-      "y": 4,
       "rot": 0
     },
     {
@@ -94,6 +40,60 @@
       "rot": 0
     },
     {
+      "part": "missile_rack",
+      "x": 14,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "missile_rack",
+      "x": 14,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t2",
+      "x": 15,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t2",
+      "x": 15,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 6,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 10.5,
+      "y": 4,
+      "rot": 90
+    },
+    {
+      "part": "missile_magazine",
+      "x": 12,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 8,
+      "y": 4,
+      "rot": 0
+    },
+    {
       "part": "corridor",
       "x": 8.5,
       "y": 2.5,
@@ -180,6 +180,18 @@
     {
       "part": "corridor",
       "x": 3.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
       "y": 5.5,
       "rot": 0
     },
@@ -191,20 +203,8 @@
     },
     {
       "part": "corridor",
-      "x": 12.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 13.5,
       "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 12.5,
-      "y": 5.5,
       "rot": 0
     },
     {

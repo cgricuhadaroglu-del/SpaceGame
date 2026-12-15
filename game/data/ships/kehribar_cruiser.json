@@ -4,6 +4,18 @@
   "hull": "hull_cruiser",
   "parts": [
     {
+      "part": "turret",
+      "x": 10,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "turret",
+      "x": 10,
+      "y": 9,
+      "rot": 0
+    },
+    {
       "part": "engine_large",
       "x": 1.5,
       "y": 2.5,
@@ -16,18 +28,6 @@
       "rot": 0
     },
     {
-      "part": "engine_medium",
-      "x": 3,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "engine_medium",
-      "x": 5,
-      "y": 5,
-      "rot": 0
-    },
-    {
       "part": "reactor_large",
       "x": 7.5,
       "y": 3.5,
@@ -37,6 +37,78 @@
       "part": "reactor_large",
       "x": 7.5,
       "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "missile_magazine",
+      "x": 14,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "missile_magazine",
+      "x": 14,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 16.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 16.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 12,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 12,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "flak_cannon",
+      "x": 19,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "flak_cannon",
+      "x": 19,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t3",
+      "x": 20,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t3",
+      "x": 20,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_medium",
+      "x": 3,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "engine_medium",
+      "x": 5,
+      "y": 5,
       "rot": 0
     },
     {
@@ -55,78 +127,6 @@
       "part": "quarters",
       "x": 10,
       "y": 6,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t3",
-      "x": 20,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "cannon_t3",
-      "x": 20,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "flak_cannon",
-      "x": 19,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "flak_cannon",
-      "x": 19,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_heavy",
-      "x": 16.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_heavy",
-      "x": 16.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "turret",
-      "x": 10,
-      "y": 1,
-      "rot": 0
-    },
-    {
-      "part": "turret",
-      "x": 10,
-      "y": 9,
-      "rot": 0
-    },
-    {
-      "part": "shield_t3",
-      "x": 12,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "shield_t3",
-      "x": 12,
-      "y": 6,
-      "rot": 0
-    },
-    {
-      "part": "missile_magazine",
-      "x": 14,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay",
-      "x": 14,
-      "y": 7,
       "rot": 0
     },
     {

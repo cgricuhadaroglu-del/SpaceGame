@@ -279,3 +279,18 @@ daha çok zırh kenarı demek, dretnot canı 10666 → 14466).
 - İnce kollar (Kül iğnesi, Mavi payandası, Korsan kaynağı) kare kare hasarda zayıf noktadır: kol koparsa ucundaki parçalar enkaz olur.
   Bu ırk karakterine uyuyor ama savaşta denenmedi.
 - Yalnız bulut görüntüsü ve 745 testle doğrulandı; Windows'ta elle denenmedi.
+
+## v0.70 (15.12): kalan 16 büyük gemide çapalar
+
+v0.69'da yerleşimi tümüyle otomatik kalan 16 gemide (Kehribar firkateyn/kruvazör, Mavi kruvazör/savaş gemisi, Korsan dört sınıf, Orun
+firkateyn/kruvazör, Kül dört sınıf, Sayıcılar firkateyn/kruvazör) ana donanım artık `BigShips.cs` satırlarında çapalı. Çapalar önceki
+otomatik yerleşimden çıkarıldı (elle düzenlenebilir başlangıç), dört gemide elle değiştirildi: Mavi kruvazör ve savaş gemisinde baş
+diski köprü + uzun menzil tarayıcı oldu (reaktörler boyna alındı), Orun kruvazörde motorlar kıçta dikey üçlü, Kül kruvazörde taret ön
+bıçağa taşındı. Biçimli kareye oturan parçalar ve iticiler çapalanmaz (Fitter koyar). Çapa hatası artık engelleyen kareyi söyler.
+
+Sayılar (denge işi başka turda; yalnız rapor): çoğu gemide fark %1 altında. En büyük değişimler: Korsan savaş gemisi can 6140 → 5679,
+ivme 8,4 → 7,8; Korsan firkateyn can 1354 → 1257; Sayıcılar firkateyn can 1990 → 1840; Kül dretnot dps 2193 → 2393; Orun kruvazör fiyat
+105827 → 105527. 745 test geçiyor.
+
+Dürüst not: 12 gemide çapalar eski otomatik sonucu sabitler, görünüm değişmedi; tasarım kararıyla elle değişen dört gemidir. Kehribar
+firkateynde yan çıkıntıya taret denendi, güç dengesi tareti söktüğü için geri alındı.

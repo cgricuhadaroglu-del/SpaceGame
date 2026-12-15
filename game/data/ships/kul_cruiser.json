@@ -16,21 +16,27 @@
       "rot": 0
     },
     {
-      "part": "engine_kul",
-      "x": 5,
-      "y": 6,
+      "part": "turret_t4",
+      "x": 10,
+      "y": 4,
       "rot": 0
     },
     {
-      "part": "engine_kul",
-      "x": 5,
-      "y": 8,
+      "part": "turret_t4",
+      "x": 10,
+      "y": 10,
       "rot": 0
     },
     {
-      "part": "engine_kul",
-      "x": 7,
-      "y": 7,
+      "part": "plasma_t4",
+      "x": 20,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "plasma_t4",
+      "x": 20,
+      "y": 10.5,
       "rot": 0
     },
     {
@@ -46,10 +52,82 @@
       "rot": 0
     },
     {
+      "part": "turret_t4",
+      "x": 19,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 19,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "engine_kul",
+      "x": 5,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "engine_kul",
+      "x": 5,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "kul_dust",
+      "x": 26,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "kul_dust",
+      "x": 26,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "kul_dust",
+      "x": 28,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "kul_dust",
+      "x": 28,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_kul",
+      "x": 7,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "capacitor_large",
+      "x": 10,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 15,
+      "y": 7,
+      "rot": 0
+    },
+    {
       "part": "bridge",
       "x": 19.5,
       "y": 7,
       "rot": 90
+    },
+    {
+      "part": "reactor_small",
+      "x": 21,
+      "y": 7,
+      "rot": 0
     },
     {
       "part": "quarters",
@@ -71,30 +149,6 @@
     },
     {
       "part": "kul_dust",
-      "x": 28,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "kul_dust",
-      "x": 28,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "kul_dust",
-      "x": 26,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "kul_dust",
-      "x": 26,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "kul_dust",
       "x": 21,
       "y": 4.5,
       "rot": 0
@@ -103,60 +157,6 @@
       "part": "kul_dust",
       "x": 21,
       "y": 9.5,
-      "rot": 0
-    },
-    {
-      "part": "plasma_t4",
-      "x": 20,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "plasma_t4",
-      "x": 20,
-      "y": 10.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 10,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 10,
-      "y": 10,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 17,
-      "y": 6,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 17,
-      "y": 8,
-      "rot": 0
-    },
-    {
-      "part": "shield_t3",
-      "x": 15,
-      "y": 7,
-      "rot": 0
-    },
-    {
-      "part": "capacitor_large",
-      "x": 10,
-      "y": 7,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 21,
-      "y": 7,
       "rot": 0
     },
     {
@@ -210,7 +210,7 @@
     {
       "part": "corridor",
       "x": 6.5,
-      "y": 5.5,
+      "y": 8.5,
       "rot": 0
     },
     {
@@ -311,12 +311,6 @@
     },
     {
       "part": "corridor",
-      "x": 19.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 2.5,
       "y": 1.5,
       "rot": 0
@@ -329,38 +323,14 @@
     },
     {
       "part": "corridor",
-      "x": 18.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 18.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 19.5,
-      "y": 8.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 18.5,
+      "x": 17.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 19.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 19.5,
-      "y": 9.5,
+      "x": 16.5,
+      "y": 5.5,
       "rot": 0
     },
     {
@@ -384,12 +354,18 @@
     {
       "part": "corridor",
       "x": 6.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 17.5,
       "y": 8.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 18.5,
+      "x": 16.5,
       "y": 8.5,
       "rot": 0
     },

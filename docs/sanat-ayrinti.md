@@ -283,3 +283,45 @@ yazılım çiziciyle görüldü, gerçek ekran kartında ve 4K'da ölçülmedi. 
 Forward+ ve HDR açıkken daha parlak ya da soluk çıkabilir (`Background.UpdateNebula` içindeki `brightness`). Gezegen yüzeylerine, aylara,
 yıldıza ve oyun içi bulutsu bölgesine dokunulmadı; buz ve kaya gezegenleri hâlâ eski dokuyla. Halka gölgesi keskin kenarlı ve eğik
 halkada geniş görünür (yaklaşık hesap). Uzak gökadalar basit ışık lekesi, sarmal kol yok.
+
+## v0.70 (15.12): boya geçişi, kalan ortak parçalar, logo ve ikonlar
+
+İstek: "Çizim hâlâ vektör ve düz renk; kalan ortak noktalar; arayüz ve marka yeni koyu temaya oturmadı."
+
+### Boya geçişi
+- `tools/artgen/paint.py` (yeni): işlenmiş çizimlere (detail.py / hulldetail.py çıktısı) boya dokusu katar. Kuwahara süzgeci (boya lekesi),
+  yönü yama yama değişen fırça izi, renk sıcaklığı (açık ışık rengine, gölge tamamlayıcı tona), pigment dalgası, kesik kenar vurgusu,
+  oynayan çizgi kalınlığı, kâğıt greni, en çok ~1 px el titremesi (kenarda sıfır; renk, hasar, normal ve ışıma katmanına aynı uygulanır).
+  Irk malzemesi: Kehribar is ve çizik, Mavi sır + net parlama lekesi, Korsan pas ve akıntı, Orun damar ağı + ıslak nokta,
+  Kül bazalt taneciği + çatlak + kor sıcaklığı, Sayıcılar 8 px panel ızgarası (en az doku).
+- Uygulama: `sprites_hd` içindeki bütün parça çizimleri (6 ırk) ve `sprites_bl` gövde seti yerinde boyandı; yeni dosya yok.
+  GİRDİ boyanmamış klasördür, aynı klasöre iki kez uygulanmaz: tümünü yeniden boyamak için girdi `git 82fdd0ca` (boya öncesi) sürümüdür.
+  Tek parça yeniden çizilince sıra: `ArtTool hd` → `detail.py` → `paint.py` (hepsi /tmp kopyasında), sonucu `sprites_hd`ye kopyala.
+- Oyun içi: `shaders/paint.gdshaderinc` (fırça izi + pigment + gren, gemi yerel uzayında, doku yok; uzak zumda `fwidth` ile söner).
+  `ship_outline.gdshader` (çatı, kare gövde, parçalar) ve yeni `ship_paint.gdshader` (ışıksız oda katmanı) kullanır. Güç ırka göre
+  `ShipView.PaintK`; düşük kalitede kapalı. Önce/sonra için `--no-paint`.
+
+### Kalan ortak parçalar (`racekin.py`)
+- İkincil motorlar: `_e2var` lüle türüne göre gövde silueti (ikiz kapsül, basamaklı, kafes, hazne); bloklar ırk malzemesinde (`Hs`).
+  Çan lüleli ve 30 birimden küçük motorlar ırkın düz gövdesinde kalır.
+- Silah gövde levhası: `Hs(form=)` aile başına biçim (0 düz, 1 basamaklı, 2 yanaklı).
+- Ray topu `cannon_t3`: altı ırkta kendi çizimi (`kin_rail`; eskiden topun mavi şeritli kopyası). `GunCuts` yeni "rail" satırı.
+- Kor topu: beş ırkta ırk malzemesinde (`kin_kor`); Kehribar özgün çizimde. Kehribar `drift_engine`: ikiz iyon lüleli kendi makinesi.
+- Toplam 112 çizim değişti. Dokunulmayan: `turret_gatling` (ırk kafası + taban zaten ayrı), nokta savunma (v0.67-0.68 çizimi).
+
+### Logo ve ikonlar
+- `logo.py`: Barlow Semi Condensed Bold (depodaki arayüz yazı tipi), buz beyazı → mavi iki ton, lacivert mürekkep, elle tarama,
+  kapı halkası yayı, titreme süzgeci. PNG `rsvg-convert` ile (ArtTool süzgeç bilmez). Açılış ekranı (boot splash) aynı logo, koyu zemin.
+- İkonlar (`gen.py --only-icons`): 38 ikon koyu cam çerçevede; mal ikonlarında grup rengi diskten halkaya indi, arayüz ikonlarında
+  kehribar yalnız kredi ve enerji. `icon.svg` kapı halkası + gemi oku. `HudBar` zemin rengi tema jetonu. Haritada megayapı adı
+  sistem adının ve keşif yıldızlarının altına alındı.
+
+Sınırlar (dürüst not):
+- Uçuşta orta zumda boya farkı küçük: geminin çoğu kodla çiziliyor, shader dokusu ±%10 dolayında ton oynatır. Belirgin fark atölye
+  paletinde ve yakın zumda. Bu, elle boyanmış illüstrasyon değil; süzgeçle yaklaştırılmış bir dokudur.
+- Boya shader'ı yalnız bulutta (`--no-hdr`, yazılım çizici) görüldü; gerçek ekran kartında kare hızı ve Forward+ HDR tonu ölçülmedi.
+- Kuwahara ince ayrıntıyı (cıvata, derz) yumuşatır; ince farkın %45'i geri bindirilir ama parçalar biraz daha az keskin.
+- Gövde döşeme dokuları (`sprites_bl/tiles`), istasyon, enkaz, gezegen ve eski düşük çözünürlük yedeği (`sprites/parts`) boyanmadı.
+- Yükleme ekranı diye ayrı bir ekran yok (oyun tek sahnede açılır); yalnız motorun açılış görüntüsü değişti, ipuçlu yükleme ekranı yapılmadı.
+  Açılış ayar adları (`boot_splash/*`) Godot 4.7'de dışa aktarılmış sürümde denenmedi.
+- Harita katmanlarının düzeni değişmedi; yalnız etiket çakışması ve sıcak metin rengi düzeltildi.
