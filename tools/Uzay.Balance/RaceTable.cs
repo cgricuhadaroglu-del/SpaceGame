@@ -138,8 +138,10 @@ public static class RaceTable
     {
         bool duels = args.Contains("--duels");
         var sb = new StringBuilder();
+        string? onlyRole = args.Contains("--role") ? args[Array.IndexOf(args, "--role") + 1] : null; // tek sınıf (kısa ölçüm)
         for (int r = 0; r < Roles.Length; r++)
         {
+            if (onlyRole is not null && Roles[r] != onlyRole) continue;
             var ids = Races.Select(x => x + "_" + Roles[r]).Append(Old[r]).ToList();
             var ds = ids.Select(design).ToList();
             var wins = new float[ids.Count]; var margin = new float[ids.Count];

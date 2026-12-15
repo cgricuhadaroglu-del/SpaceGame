@@ -166,7 +166,9 @@ public static class Measure
 
         private static bool Hostile(Ship s) => (s.Ai == AiKind.Pirate || s.Ai == AiKind.Nest) && !s.Destroyed && !s.Disabled;
 
-        private int _deaths;
+        private int _deaths, _longLog;
+        /// <summary>İki kez düşülen sistem yüzünden vazgeçilen yolculuk adımı (kare sayısı).</summary>
+        public int DeadEnds;
         private readonly Dictionary<int, int> _diedIn = new();
         private readonly HashSet<int> _avoid = new();
         internal IReadOnlySet<int> AvoidSet => _avoid;
@@ -191,6 +193,12 @@ public static class Measure
                 _escortOpen = null;
             }
             if (_sim.PlayerShip is not { } p) return;
+            if (Verbose && _sim.Battle is { } lb && lb.Time > 600f && (int)(lb.Time / 300f) != _longLog)
+            {
+                _longLog = (int)(lb.Time / 300f);
+                Console.WriteLine($"    UZUN SAVAŞ dk {minute:0.0} {lb.Time:0} sn sys {_sim.CurrentSystem.Id} kip {_mode} kenetli {_sim.DockedStation(p)?.Id} gövde {p.HullHp:0}/{p.HullMax:0} silahım {Enumerable.Range(0, p.Design.Parts.Count).Count(i => p.Design.Parts[i].Def.IsGun && p.IsPartAlive(i))} yakın: " +
+                    string.Join("; ", _sim.Ships.Where(x => Hostile(x) && Vector2.Distance(x.Position, p.Position) < 90f).Select(x => $"{x.Design.Blueprint.Id} {x.Ai} can {x.HullHp:0}/{x.HullMax:0} uzak {Vector2.Distance(x.Position, p.Position):0} silah {Enumerable.Range(0, x.Design.Parts.Count).Count(i => x.Design.Parts[i].Def.IsGun && x.IsPartAlive(i))} motor {Enumerable.Range(0, x.Design.Parts.Count).Count(i => x.Design.Parts[i].Def.Category == Uzay.Sim.Data.PartCategory.Engine && x.IsPartAlive(i))} kamp {x.Camp} hız {x.Velocity.Length():0}")));
+            }
             p.Control = default;
             // yeni sisteme girince: düşman gücü bizimkinin 3 katından fazlaysa sistemi kaçınılacaklara yaz ve geri dön (insan oyuncu da döner)
             if (_seenSystem != _sim.CurrentSystem.Id)
@@ -416,6 +424,8 @@ public static class Measure
         {
             var path = _sim.Galaxy.Path(_sim.CurrentSystem.Id, target);
             if (path is null || path.Count == 0) { _travelTo = null; return; }
+            // iki kez düştüğümüz sistemden geçen yola girme (insan oyuncu da gemisini güçlendirmeden aynı geçide üçüncü kez dalmaz)
+            if (_diedIn.GetValueOrDefault(path[0]) >= 2 && path[0] != _sim.Galaxy.StartSystem) { _travelTo = null; _storyCooldown = MathF.Max(_storyCooldown, 480f); DeadEnds++; EarnTick(p, 1f / 60f); return; }
             var gate = _sim.CurrentSystem.Gates.FirstOrDefault(g => g.ToSystem == path[0]);
             if (gate is null) { _travelTo = null; return; }
             FlyTo(p, gate.Position, 0f);

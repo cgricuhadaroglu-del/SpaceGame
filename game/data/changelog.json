@@ -3,6 +3,23 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.72", "date": "2026-12-15",
+      "tr": [
+        "Küçük gemiler de oda alır: 30 kareden küçük gövdede 1×2 Ranza Bölmesi (3 tayfa). Atölyedeki İç düzeni tamamla düğmesi küçük gövdede ranza ve koridor ekler, ne eklediğini ya da neden ekleyemediğini söyler.",
+        "İlk saat daha yumuşak: başlangıç bölgesinde kamplar iki gemilik, başıboş korsan tek; kamp büyüklüğü artık çağa bağlı (ilk çağda en çok dört akıncı, lider yok).",
+        "Silahı ve motoru kalmayan korsan etkisiz kalır ve ele geçirilebilir; savaş artık sürüklenen bir enkaz yüzünden uzamaz.",
+        "Yeni gemiyle aynı sistemde hemen yine düşersen kurtarma kapsülü başka bir dost sisteme iner.",
+        "Korsan dretnotu artık savaş gemisinden çevik değil."
+      ],
+      "en": [
+        "Small ships get a room too: hulls under 30 cells take a 1x2 Bunk Cabin (3 crew). The workshop's Fit interior button now adds a bunk and corridors on small hulls and tells you what it added or why it could not.",
+        "A gentler first hour: camps in the starting region have two ships and only one stray pirate roams; camp size now follows the era (at most four raiders and no leader in the first era).",
+        "A pirate that has lost every gun and engine is disabled and can be captured; fights no longer drag on because of a drifting hulk.",
+        "If you are shot down again right after respawning in the same system, the escape pod lands in another friendly system.",
+        "The pirate dreadnought is no longer nimbler than the battleship."
+      ]
+    },
+    {
       "version": "0.61", "date": "2026-12-15",
       "tr": [
         "Motor teknolojileri: darbe motoru (T2), nükleer termal motor ve iyon dizisi (T3), füzyon meşalesi (T4), çekim sürücüsü (T5). Her teknolojinin alevi ve izi ayrı biçimde. İyon ve nükleer motorlar tam itkiye geç çıkar.",

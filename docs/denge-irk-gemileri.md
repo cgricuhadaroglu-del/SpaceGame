@@ -34,7 +34,8 @@ Bu belge 15.12 turunun ölçümünü ve kurallarını tutar. Tablo `dotnet run -
 
 - Korsan gemileri sınıfının yaklaşık %60 fiyatında ve bire bir düelloda kaybeder (kalabalık gelmeleri bekleniyor); eşit fiyatlı takım testinde dretnotta denk, savaş gemisi ve kruvazörde geride.
 - Mavi korvet-kruvazör arasında, Kehribar ve Mavi savaş gemisi ve dretnotta önde. Kül savaş gemisi son birleşmeden sonra düelloda geriledi (sayılar aynı, yerleşim değişti).
-- Korsan dretnotunun ivmesi (9,7) savaş gemisinden (7,4) yüksek.
+- Korsan dretnotunun ivmesi savaş gemisinden yüksekti (9,7 / 7,4): v0.72'de dretnot art yakıcıları ve bir nükleer motoru bıraktı, ivme 6,2 (fiyat 194959 → 183499, can 9190 → 9141). Savaş gemisine motor eklenemedi (kıçta yer yok: art yakıcı×3 eksik).
+- Kül savaş gemisi v0.72'de denendi (7 motor → 5, zırh artışı): düello 2 → 1, düzelmedi, geri alındı.
 - Eksik kalan donanım (yer ya da güç yetmedi): üretici raporundaki "eksik:" sütunu.
 - Lazer T1 top T1'e yeniliyor (bu turdan önce de öyleydi, dokunulmadı).
 

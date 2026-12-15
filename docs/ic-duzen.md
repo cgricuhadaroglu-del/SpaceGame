@@ -115,3 +115,13 @@ Kapılar (`ShipView.Doors.cs`): yer = tayfa yolunun parça sınırını geçtiğ
 Bulutta: `-- --autopilot --interior-demo[=ırk][:x,y,genişlik] --clean --no-hdr`; gösterimde kapılar sırayla açılır ve birkaçı kilitli görünür (`ShipView.DoorDemo`).
 
 Bilinen eksikler: tayfa yolu kapısız kenardan da geçebilir (sim yolu kare bazlı, kapı yalnız görüntü; tek kapı kuralı okunurluk için). Tayfa geçerken açılma yalnız gösterim kipinde görüldü, gerçek tayfayla izlenmedi. Koltuktaki tayfa sim'deki tayfa sayısına bağlı değil. Koridor ırka göre değişmiyor. HDR'li bulut karesi (Compatibility) bütün sahneyi soluk gösteriyor; odalar artık geminin geri kalanıyla aynı tonda ama Windows (Forward+) görüntüsü doğrulanmadı. Kare hızı ölçülmedi.
+
+## v0.72: küçük gövde kuralı ve "İç düzeni tamamla" düğmesi (15.12)
+
+- Düğme v0.46'da bağlanmıştı ama üç kusuru vardı: küçük gövdede hiçbir şey yapmıyordu, kapı açtığında parça sayısı değişmediği için "eklenecek bir şey yok" diyordu, kariyerde geniş zırhı kapı için bölerken alınamayan parçaları sessizce atıyordu (zırh kaybı). `EditorUi.Furnish` artık oda/koridor/kapı sayar, depo ve tersaneyi sayıyla denetler (`Lacking`), kapı alınamıyorsa zırha dokunmayan düzene düşer ve nedenini söyler (`EDITOR_FURNISH_FULL/STOCK/NONE`).
+- **Ranza bölmesi** (`parts/bunk.json`, 1×2, `quarters` etiketi, 3 tayfa, çizimi kodla: `ShipView.Interior.RoomBunk`). 30 kareden küçük gövdede (`InteriorFit.Small`) 2×2 oda yerine ranza aranır; 10 kareden küçük gövdede (dron boyu) aranmaz. Koridor tavanı küçük gövdede karenin altıda biri.
+- **Tek ranzada köprü de evdir** (`Interior.HomeRule`): toplam yatak bir odadan (6) azsa köprü ev sayılmaya devam eder; ranza müdahaleyi düşürmez. Ranza müdahaleyi yine de düşürüyorsa `Furnish` koymaz.
+- 2×2 boş yeri olmayan ve hiç odası olmayan orta gövde de bir ranza alır (yük gemileri, madenci).
+- **Tayfasız gövde** (dron, kule, yuva, Örgü): oda yok; boş kare yol üstündeyse bakım koridoru çekilir. Hazır dron ve önleyicide boş kare yok, kulede boş kareler yol üstünde değil: bu üçü değişmedi.
+- Ranza alan hazır gemiler: ash_shade, pirate_raider, pirate_sniper, pirate_bomber, bulk_freighter, deep_miner, heavy_hauler, mining_barge; orgu_igne iki bakım koridoru. `light_scout` dosyası değişmedi (test sabit kare kullanıyor), `heavy_frigate` değişmedi (ranza yükseltme planının güç payını bozuyordu).
+- Bulutta: `res://scenes/Editor.tscn -- --editor-demo --editor-furnish [--editor-ship=<id>] --no-hdr` düğmeye iki kez basar, SELFTEST satırı basar.

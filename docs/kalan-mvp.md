@@ -544,3 +544,23 @@ sanat turu (Glow, arka plan, yıldız/gezegen/kapı animasyonu, bölge havası, 
 Bilinen zayıflıklar: Sayıcı gemilerinin iç güvertesi soluk; "fısıltı" (Kül) portresi basit; filo, ticaret, imparatorluk ve ansiklopedi
 panelleri yalnız yeni portrelerden yararlandı, düzenleri elden geçmedi; 200 sistemde harita yerleşimi elle oynanarak denenmedi;
 Windows paketi bulutta üretildi, Windows'ta çalıştırılıp denenmedi.
+
+## v0.72: ilk saat akışı ve boş kalan bağlantılar (15.12)
+
+Kısa ölçüm (`--measure 120 1,2,3,4 100`, ilk 2 saat, 4 tohum) ve ayrıntılı döküm (`--verbose`) ile bulunanlar. Ölçüm oyuncusu gemisini hiç yükseltmez ve 75 birimdeki her korsana saldırır; ortalamalar tohumdan tohuma çok oynar (ölüm sayısı aynı kurallarla 6 ile 30 arası çıktı). Bu yüzden ortalamaya değil bulunan yapısal sorunlara göre düzeltildi.
+
+| Bulgu | Düzeltme |
+|---|---|
+| Korumalı başlangıç komşusunda 2 + 3 gemilik iki kamp ve 3 başıboş korsan; başlangıç gemisi bir akıncıyı yener, ikiyle yazı tura (`--team light_scout:1 pirate_raider:2`) | Korumalı bölgede kamp 2 gemi, başıboş korsan tek (`SoftStart.MaxPirates`) |
+| Kamp büyüklüğü başlangıca uzaklıkla artıyordu: ana görev 30. dakikada başlangıç gemisini 6-7 akıncı + kruvazör liderli kamplara gönderiyordu | `Camps.EraCap`: ilk çağ 4 (lider yok), ikinci 7, sonra 14 |
+| Örgü sistemi ilk çağda kamp başına 9 iğne + düğüm; kapsül aynı sisteme indiği için 25 saniyede bir ölüm, art arda 40-50 kez | İlk çağda sürü kamp kadar; yeni gemiyle aynı sistemde 3 dk dolmadan yine düşülürse kapsül başka dost sisteme (`ShipLoss.StreakWindow`, `Destination(avoidHere)`) |
+| Silahı ve motoru kalmamış korsan (can %25 üstünde) sürüklenip gidiyor, "savaş" 80 dakika sürüyordu | `HullDamage.Helpless`: etkisiz kalır (ele geçirilebilir); Kül gemisi dağılır |
+
+Ölçüm oyuncusu: kurtarma (enkaz toplama), keşif (gezegen taraması) ve konvoy işlerini oynar; `UZAY_JOBS=1` bırakma nedenini de sayar (`neden:tehlikeli/uzak/bayat/8dk/hedef yok`), `UZAY_OLDBOT=1` eski botu verir. Aynı sistemde iki kez düşünce orayı ve oradan geçen yolu bırakır. Son koşuda (yeni bot, 4 tohum, 2 saat): keşif 14 alındı 4 bitti, kurtarma 10/2, konvoy 9/7, sinyal 23/8, haritalama 19/7, teslimat 21/14. Bırakılan saha işlerinin çoğu "hedef sistem bota göre tehlikeli" (düşman gücü botun 3 katı); bot gemi yükseltmediği için bu oran insan oyuncuyu göstermez.
+
+Açık kalanlar (düzeltilmedi):
+- İki tek silahlı gemi (bot ve bir akıncı) 28 birimde birbirinin çevresinde dönüp 40 dakika isabet ettiremedi (2654 sn'lik "savaş"). Korsan yapay zekâsının sabit silahla nişan alması ya da tek motorla dönmesi sorunu; nedeni ayrıştırılmadı.
+- Yeni botla ana görev adımı eski bota göre geride kaldı (iki kez düşülen sistemden geçen yolu bırakma kuralı hikâyeyi de bekletiyor). Bot sınırı; oyun kuralı değil.
+- Oyun SONRASI sözleşme payı ve akın dalgası yine ölçülmedi (uzun ölçüm koşulmadı).
+- Korsan 1v1: gemileri sınıfının ~%60 fiyatında, düelloda kaybediyor; dokunulmadı (kalabalık gelmeleri bekleniyor).
+- Kül savaş gemisi: iki motoru zırha çevirmek denendi, düello puanı düzelmedi (2 → 1, gürültü içinde); geri alındı.

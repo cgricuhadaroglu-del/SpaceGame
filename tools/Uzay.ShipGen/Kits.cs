@@ -58,7 +58,7 @@ public static class Kits
             2 => new(L(("engine_afterburner", 2), ("engine_small", 2)), L(("rocket_salvo", 2), ("gatling", 2), ("scatter_cannon", 2)), L(("turret_light", 4)), L(("shield_generator", 1)), "reactor_small", L(), "armor_composite", 0.85),
             3 => new(L(("engine_afterburner", 2), ("engine_nuclear", 2)), L(("torpedo_launcher", 2), ("missile_t3", 2), ("scatter_t3", 2), ("gatling", 2)), L(("turret_heavy", 2), ("turret", 3)), L(("shield_t2", 2)), "reactor_large", L(("missile_magazine", 1)), "armor_reactive", 0.85),
             4 => new(L(("engine_large", 2), ("engine_afterburner", 4)), L(("torpedo_launcher", 2), ("missile_t4", 2), ("gatling_t4", 2), ("gatling", 2), ("plasma_thrower", 2)), L(("turret_heavy", 4), ("turret", 6)), L(("shield_t3", 3)), "reactor_large", L(("missile_silo", 1), ("hangar", 1), ("missile_magazine", 1)), "armor_reactive", 0.85),
-            _ => new(L(("engine_titan", 1), ("engine_nuclear", 2), ("engine_afterburner", 2)), L(("torpedo_launcher", 2), ("missile_t4", 2), ("gatling_t4", 4), ("plasma_thrower", 2), ("rocket_salvo", 2)), L(("turret_heavy", 10), ("turret", 4)), L(("shield_t4", 4)), "reactor_capital", L(("missile_silo", 1), ("hangar", 2), ("missile_magazine", 1)), "armor_reactive", 0.85),
+            _ => new(L(("engine_titan", 1), ("engine_nuclear", 1)), L(("torpedo_launcher", 2), ("missile_t4", 2), ("gatling_t4", 4), ("plasma_thrower", 2), ("rocket_salvo", 2)), L(("turret_heavy", 10), ("turret", 4)), L(("shield_t4", 4)), "reactor_capital", L(("missile_silo", 1), ("hangar", 2), ("missile_magazine", 1)), "armor_reactive", 0.85),
         },
         // Orun: çan mızrağı, boşluk mızrağı, rezonans motoru, kendini onaran kabuk
         "orun" => k switch
