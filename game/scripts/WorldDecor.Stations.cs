@@ -21,6 +21,23 @@ public partial class WorldDecor
     public static string? DemoStationStyle { get; set; }
     /// <summary>Görsel kontrol için istasyon türünü ezer (--station-kind=trade|mining|forge|farm|frontier|refinery|factory|alien).</summary>
     public static string? DemoStationKind { get; set; }
+    /// <summary>Görsel tarama (--station-grid=seviye): tek karede 6 ırk (satır) × 8 tür (sütun) kontak levhası. 0 = kapalı.</summary>
+    public static int DemoStationGrid { get; set; }
+    public static readonly string[] GridStyles = { "kehribar", "mavi", "korsan", "orun", "kul", "orgu" };
+    public static readonly string[] GridKinds = { "trade", "mining", "forge", "farm", "frontier", "refinery", "factory", "alien" };
+    public const float GridStep = 4.3f; // yanaşma yarıçapı cinsinden hücre aralığı
+
+    private void DrawStationGrid(Station st, Vector2 c, float r, float t)
+    {
+        int lv = st.Level; st.Level = DemoStationGrid;
+        for (int row = 0; row < GridStyles.Length; row++)
+            for (int col = 0; col < GridKinds.Length; col++)
+            {
+                DemoStationStyle = GridStyles[row]; DemoStationKind = GridKinds[col];
+                DrawStationRich(st, c + new Vector2(col, row) * r * GridStep, r, t);
+            }
+        DemoStationStyle = null; DemoStationKind = null; st.Level = lv;
+    }
 
     private struct StationLook
     {
@@ -73,7 +90,7 @@ public partial class WorldDecor
     /// </summary>
     private void DrawStationRich(Station st, Vector2 c, float r, float t)
     {
-        if (!View.Grow(r * 2.6f).HasPoint(c)) return;
+        if (DemoStationGrid == 0 && !View.Grow(r * 2.6f).HasPoint(c)) return;
         var lk = LookFor(st);
         int L = Mathf.Clamp(st.Level, 1, 4);
         uint seed = (uint)st.Id.GetHashCode();
@@ -81,7 +98,7 @@ public partial class WorldDecor
         float baseRot = rng.Randf() * Mathf.Tau;
         var star = Units.ToPixels(_sim!.CurrentSystem.StarPosition);
         var lightDir = (c - star).LengthSquared() > 1 ? (c - star).Normalized() : new Vector2(1, 1).Normalized();
-        bool close = ZoomTier <= 1;
+        bool close = ZoomTier <= 1 || DemoStationGrid > 0;
 
         var lvArt = StationLevelArt(st);
         bool big = lvArt is not null;

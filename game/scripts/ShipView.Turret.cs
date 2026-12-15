@@ -16,6 +16,61 @@ public partial class ShipView
         "mavi" or "yolcu" => 1, "korsan" => 2, "orun" or "filiz" => 3, "kul" or "kor" or "gri" => 4, "orgu" => 5, _ => 0,
     };
 
+    /// <summary>Taret tabanı (önbellekli katman): ırka göre levha + yatak halkası. Namlu ve kafa canlı katmanda (DrawTurretHead).</summary>
+    private void DrawTurretBase(Rect2 rc, int width, string look, bool hurt)
+    {
+        int kind = RaceKind(look);
+        var tp = TilePalette(look);
+        var ink = new Color(0.07f, 0.06f, 0.06f);
+        var plate = kind == 5 ? tp.Plate.Lightened(0.1f) : tp.Plate.Lerp(tp.Fill, 0.5f);
+        if (hurt) plate = plate.Darkened(0.25f);
+        var r = rc.Grow(-(1.5f + width));
+        var c = r.GetCenter(); float hw = r.Size.X / 2, hh = r.Size.Y / 2;
+        Vector2[] pts;
+        if (kind is 1 or 3)
+        {
+            pts = new Vector2[20]; // yuvarlak köşe (üst elips)
+            for (int i = 0; i < 20; i++)
+            {
+                float a = i * Mathf.Tau / 20f; float ca = Mathf.Cos(a), sa = Mathf.Sin(a);
+                float e = kind == 3 ? 0.62f : 0.42f;
+                pts[i] = c + new Vector2(Mathf.Sign(ca) * Mathf.Pow(Mathf.Abs(ca), e) * hw, Mathf.Sign(sa) * Mathf.Pow(Mathf.Abs(sa), e) * hh);
+            }
+        }
+        else if (kind == 5) pts = new[] { r.Position, r.Position + new Vector2(r.Size.X, 0), r.End, r.Position + new Vector2(0, r.Size.Y) };
+        else
+        {
+            float k = Mathf.Min(hw, hh) * (kind == 4 ? 0.5f : 0.4f), k2 = kind == 4 ? k * 0.4f : k;
+            pts = new[]
+            {
+                r.Position + new Vector2(k, 0), r.Position + new Vector2(r.Size.X - k2, 0), r.Position + new Vector2(r.Size.X, k2), r.End - new Vector2(0, k),
+                r.End - new Vector2(k, 0), r.Position + new Vector2(k2, r.Size.Y), r.Position + new Vector2(0, r.Size.Y - k2), r.Position + new Vector2(0, k),
+            };
+        }
+        var lp = new Vector2[pts.Length + 1]; pts.CopyTo(lp, 0); lp[^1] = pts[0];
+        DrawColoredPolygon(pts, plate);
+        var top = new Vector2[pts.Length];
+        for (int i = 0; i < pts.Length; i++) top[i] = c + (pts[i] - c) * 0.86f - new Vector2(0, hh * 0.04f);
+        DrawColoredPolygon(top, plate.Lightened(0.1f));
+        DrawPolyline(lp, ink, 2.4f, true);
+        if (kind == 5)
+        {
+            float q = Mathf.Max(3f, hw * 0.16f);
+            foreach (var cp in new[] { r.Position, r.Position + new Vector2(r.Size.X - q, 0), r.End - new Vector2(q, q), r.Position + new Vector2(0, r.Size.Y - q) })
+                DrawRect(new Rect2(cp, new Vector2(q, q)), tp.Fill);
+        }
+        float W = width * U, rr = W * 0.345f;
+        DrawCircle(c, rr + 1.6f, ink);
+        DrawCircle(c, rr, tp.Plate.Darkened(0.35f));
+        int ticks = width >= 3 ? 18 : 12;
+        for (int i = 0; i < ticks; i++)
+        {
+            var d = Vector2.FromAngle(i * Mathf.Tau / ticks);
+            DrawLine(c + d * rr * 0.86f, c + d * rr, new Color(ink, 0.8f), 1f + 0.15f * width);
+        }
+        DrawArc(c, rr * 0.8f, 0, Mathf.Tau, 24, new Color(tp.Trim, hurt ? 0.25f : 0.5f), 1.2f, true);
+    }
+
     private void DrawTurretHead(Vector2 c, Vector2 dir, int width, float kick, string look)
     {
         int kind = RaceKind(look);

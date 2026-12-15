@@ -39,8 +39,28 @@ public partial class WorldDecor
     /// <summary>Kollar arasındaki boşluğun yönü (s. aralık).</summary>
     private static Vector2 Slot(float baseRot, int arms, int s) => Vector2.FromAngle(baseRot + (s + 0.5f) * Mathf.Tau / arms);
 
+    private void KGon(Vector2 p, float rad, int n, float rot, Color col)
+    {
+        var pts = new Vector2[n];
+        for (int k = 0; k < n; k++) pts[k] = p + Vector2.FromAngle(rot + k * Mathf.Tau / n) * rad;
+        DrawColoredPolygon(pts, col);
+    }
+
     private void KTank(Vector2 p, float rad, StationLook lk, Vector2 lightDir, Color? band = null)
     {
+        if (lk.Checker || lk.Ember)
+        {
+            // v0.59: sayıcılarda tank küp (kare), külde bazalt sütunu (altıgen, kor kuşaklı); küre yalnız öteki ırklarda
+            int n = lk.Checker ? 4 : 6; float rot = lk.Checker ? Mathf.Pi / 4 : 0.3f; float q = lk.Checker ? 1.25f : 1.08f;
+            KGon(p + lightDir * 2.5f, rad * q, n, rot, new Color(0, 0, 0, 0.35f));
+            KGon(p, rad * q + 1.8f, n, rot, lk.Ink);
+            KGon(p, rad * q, n, rot, lk.Checker ? lk.Hull : lk.Hull.Darkened(0.15f));
+            KGon(p - lightDir * rad * 0.12f, rad * q * 0.66f, n, rot, lk.Checker ? new Color(0.1f, 0.1f, 0.12f) : lk.Hull.Lightened(0.12f));
+            var bc = lk.Checker ? new Color(1f, 0.2f, 0.15f) : new Color(1f, 0.42f, 0.14f);
+            if (lk.Checker) DrawRect(new Rect2(p - Vector2.One * rad * 0.22f, Vector2.One * rad * 0.44f), Gfx.Hot(bc, 1.6f));
+            else { var e0 = p + Vector2.FromAngle(rot + 0.5f) * rad * 0.8f; var e1 = p + Vector2.FromAngle(rot + 3.4f) * rad * 0.7f; DrawPolyline(new[] { e0, p + lightDir.Orthogonal() * rad * 0.15f, e1 }, Gfx.Hot(bc, 1.5f), Mathf.Max(1.4f, rad * 0.14f), true); }
+            return;
+        }
         DrawCircle(p + lightDir * 2.5f, rad, new Color(0, 0, 0, 0.35f));
         DrawCircle(p, rad + 1.6f, lk.Ink);
         DrawCircle(p, rad, lk.Hull.Darkened(0.18f));
@@ -78,6 +98,30 @@ public partial class WorldDecor
     private void KDome(Vector2 p, float rad, StationLook lk, Vector2 lightDir, float t, int i, bool close)
     {
         var glass = lk.Ember ? new Color(0.5f, 0.3f, 0.2f) : lk.Checker ? new Color(0.75f, 0.8f, 0.78f) : new Color(0.2f, 0.52f, 0.26f);
+        if (lk.Checker || lk.Ember)
+        {
+            // v0.59: sayıcılarda sera kare tava (ızgara ekim), külde altıgen kor yatağı (ısıyla yetiştirme)
+            int n = lk.Checker ? 4 : 6; float rot = lk.Checker ? Mathf.Pi / 4 : 0f;
+            var bed = lk.Checker ? new Color(0.2f, 0.5f, 0.28f) : new Color(0.55f, 0.24f, 0.12f);
+            KGon(p + lightDir * 2.5f, rad * 1.3f, n, rot, new Color(0, 0, 0, 0.35f));
+            KGon(p, rad * 1.34f, n, rot, lk.Ink); KGon(p, rad * 1.24f, n, rot, lk.Hull.Darkened(lk.Checker ? 0f : 0.2f));
+            KGon(p, rad * 1.02f, n, rot, lk.Ink); KGon(p, rad * 0.94f, n, rot, bed);
+            if (lk.Checker)
+                for (int k = -1; k <= 1; k++)
+                {
+                    float x = k * rad * 0.42f, hh = rad * 0.62f;
+                    DrawLine(p + new Vector2(x, -hh), p + new Vector2(x, hh), new Color(bed.Lightened(0.4f), 0.7f), Mathf.Max(1f, rad * 0.07f));
+                    DrawLine(p + new Vector2(-hh, x), p + new Vector2(hh, x), new Color(lk.Ink, 0.5f), 1f);
+                }
+            else
+            {
+                float pulse = 0.6f + 0.4f * Mathf.Sin(t * 0.8f + i);
+                for (int k = 0; k < 3; k++) { var dd = Vector2.FromAngle(k * Mathf.Tau / 3 + i); DrawLine(p, p + dd * rad * 0.8f, Gfx.Hot(new Color(1f, 0.5f, 0.15f, 0.8f), 1.2f + pulse), Mathf.Max(1.2f, rad * 0.09f)); }
+                DrawCircle(p, rad * 0.22f, Gfx.Hot(new Color(1f, 0.7f, 0.3f), 1.4f + pulse));
+                if (close) Glow.Disc(this, p, rad * 1.6f, new Color(1f, 0.45f, 0.12f, 0.12f * pulse), Glow.Soft);
+            }
+            return;
+        }
         DrawCircle(p + lightDir * 2.5f, rad * 1.1f, new Color(0, 0, 0, 0.35f));
         DrawCircle(p, rad * 1.14f, lk.Ink);
         DrawCircle(p, rad * 1.06f, lk.Hull.Darkened(0.1f));
@@ -98,7 +142,8 @@ public partial class WorldDecor
     /// <summary>Tür imzası, arka katman (kolların ve çekirdeğin altında).</summary>
     private void DrawKindBack(string kind, Station st, Vector2 c, float r, int L, StationLook lk, Vector2 lightDir, float t, float baseRot, int arms, float hubR, bool close)
     {
-        if (kind == "alien" || lk.Organic) return;
+        if (kind == "alien") return;
+        if (lk.Organic) { DrawKindOrganicBack(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close); return; }
         uint seed = (uint)st.Id.GetHashCode();
         switch (kind)
         {
@@ -261,7 +306,8 @@ public partial class WorldDecor
     /// <summary>Tür imzası, ön katman (hareketli: bant, kıvılcım, alev, vinç, kule namlusu).</summary>
     private void DrawKindFront(string kind, Station st, Vector2 c, float r, int L, StationLook lk, Vector2 lightDir, float t, float baseRot, int arms, float hubR, bool close)
     {
-        if (kind == "alien" || lk.Organic) return;
+        if (kind == "alien") return;
+        if (lk.Organic) { DrawKindOrganicFront(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close); return; }
         uint seed = (uint)st.Id.GetHashCode();
         switch (kind)
         {

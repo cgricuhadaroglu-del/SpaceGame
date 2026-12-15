@@ -152,3 +152,45 @@ yalnız çekirdek değişiyordu. Artık `PlanFor` kol/halka/panel/radyatör say�
   Korsan: rafineri; Mavi: fabrika) görüntülendi; 8 tür × 6 ırk × 4 seviyenin tamamı değil. Orun dilinde tür imzası çizilmez (organik yapı).
 - `--station-close` yalnız oyuncuyu yaklaştırır, kamera zumunu değiştirmez; pencere/bant gibi yakın ayrıntılar büyütülerek incelenmedi.
 - Kül ve Sayıcılar istasyonlarının oyunda çıkması bu işin kapsamında değil (galaksi tarafı).
+
+
+# Büyük parçalarda ırk başına kompozisyon, Orun tür imzası, taret tabanı (v0.59, 15.12)
+
+Kullanıcı notu (v0.58 raporundaki eksikler): "Bunları da düzeltelim."
+
+## Büyük parçalar (`tools/artgen/racebig.py`, raceparts.py sonunda yüklenir)
+v0.58'de büyük parçalar ortak ırk yapı taşlarından aynı yerleşimle kuruluyordu. Artık on parça (kuşatma topu, omurga mızrağı,
+kuşatma tareti, dev sürücü, büyük itici, ana gemi iticisi, ana reaktör, çekirdek reaktör, ana hangar, füze silosu) Kehribar
+dışındaki beş ırkta elle ayrı kompozisyon (50 çizim). Kehribar v0.58 yerleşimini korur (sanayi düzeni).
+
+| Parça | Mavi | Korsan | Orun | Kül | Sayıcılar |
+|---|---|---|---|---|---|
+| Kuşatma topu | ray topu, üç kondansatör küresi | bantla bağlı üç uyumsuz namlu | sarmal kabuktan çıkan kristal mızrak | dişli çene, kor boğaz | iç içe küçülen kare kesitler |
+| Omurga mızrağı | halka hızlandırıcı | kafes kiriş + çalıntı kafa | omurga ve kaburgalar | havada duran kırık çiftleri | sıra sıra kapı çerçeveleri |
+| Kuşatma tareti | kubbe + çift ray | yamuk kaynaklı kule | deniz şakayığı | krater + üç diş | kare kule, iki namlu çifti |
+| Dev sürücü / iticiler | tek dev çan + halka | uyumsuz lüle demeti | denizanası çanı | kor yarıklı yekpare taş | dama düzeninde hücre dizisi |
+| Ana reaktör | atom (eğik yörüngeler) | kazan + baca | tohum kesesi, inci salkımı | lav gölü (krater) | 3×3 küp matrisi |
+| Çekirdek reaktör | tokamak | zincirli üç çalıntı çekirdek | sarmal kabuk | kor güneş + kırıklar | çetele ve abaküs |
+| Ana hangar | iris kapı | açık hurda güverte + vinç | kuluçka peteği | dişli mağara ağzı | dokuz hücreli depo matrisi |
+| Füze silosu | döner silo | eğik fırlatma rayları | ayçiçeği sarmalı keseler | bazalt sütunları | 4×4 dama ızgara |
+
+Üretim v0.54 yöntemiyle: yalnız değişen 50 SVG'nin ham çıktısı `detail.py`den geçti.
+
+## İstasyonlar
+- `WorldDecor.StationKindOrganic.cs`: Orun dilinde tür imzası (eskiden hiç çizilmiyordu). Ticaret kese salkımı, maden kayayı saran
+  dokunaç, dökümhane kor soğan, çiftlik nilüfer yaprağı, karakol diken çemberi + gözcü sap, rafineri sıvı kesesi, fabrika gemi kozası.
+- `KTank` ve `KDome` ırka göre biçim: Sayıcılarda küp tank ve kare ekim tavası, Külde altıgen bazalt tank ve kor yatağı.
+- Tarama: `-- --autopilot --no-hdr --clean --station-grid=<seviye>[:çeyrek]` tek karede 6 ırk (satır) × 8 tür (sütun) çizer;
+  çeyrek 1..4 levhanın dörtte birini (4 tür × 3 ırk) yakından gösterir.
+- `--station-close` artık en yakın zum kademesine geçer.
+
+## Taret
+Uçuşta taret parçasının sabit namlulu sprite'ı çizilmez; yerine `ShipView.DrawTurretBase` (ırka göre levha + yatak halkası) ve
+üstünde dönen kod kafası. Sprite atölye paletinde, uzak görünümde (LOD) ve enkazda kullanılır.
+
+## Bilinen sınırlar (dürüst not)
+- Ana kalkan, ana ambar, kondansatör bataryası, nokta savunma bataryası v0.58 yerleşiminde (yalnız iç öğe ırka göre); zırh bloğu
+  zaten ırk başına ayrıydı. Kehribar'ın on büyük parçası değişmedi.
+- İstasyon taraması: seviye 4 bütün levha (48 çift), seviye 2 ve 1 birer çeyrek görüldü; seviye 3 ve öteki çeyrekler görülmedi.
+- Kehribar, Mavi, Korsan tür imzaları aynı yapıyı ırk rengi ve ırk katmanıyla çizer; ırka özel biçim yalnız tank ve serada (Kül, Sayıcılar) ve Orun'da.
+- Taret tabanı düz renk (normal haritası yok); sprite tabanına göre daha sade.

@@ -83,6 +83,7 @@ public partial class Main : Node2D
     private bool _autopilot;
     /// <summary>Görsel kontrol demolarında otomatik pilot gemiyi oynatmasın.</summary>
     private bool _holdStill;
+    private Vector2? _demoCam; private float _demoCamZoom = 1f; // --station-grid: sabit kamera
     private double _autoTime;
     private int _autoStage;
     private double _autoStageStart;
@@ -528,7 +529,22 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
         {
             Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);
-            if (Player is { } slp) { slp.Teleport(slst.Position + (OS.GetCmdlineUserArgs().Contains("--station-close") ? new NVec(slst.Def.Radius * 0.75f, slst.Def.Radius * 1.25f) : new NVec(slst.Def.Radius + 25, 0)), MathF.PI); slp.Velocity = NVec.Zero; _holdStill = true; }
+            bool sclose = OS.GetCmdlineUserArgs().Contains("--station-close");
+            if (Player is { } slp) { slp.Teleport(slst.Position + (sclose ? new NVec(slst.Def.Radius * 0.75f, slst.Def.Radius * 1.25f) : new NVec(slst.Def.Radius + 25, 0)), MathF.PI); slp.Velocity = NVec.Zero; _holdStill = true; }
+            if (sclose) _camera.StepZoom(-_camera.ZoomIndex); // v0.59: yakın plan gerçekten yakınlaşır (en yakın kademe)
+        }
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-grid=")) is { } sgd && _sim.Stations.FirstOrDefault() is { } sgst) // bulutta görsel tarama: 6 ırk × 8 tür tek karede
+        {
+            // --station-grid=seviye[:çeyrek]  çeyrek 1..4 = levhanın dörtte biri (4 tür × 3 ırk) yakından
+            var sga = sgd.Split('=')[1].Split(':');
+            WorldDecor.DemoStationGrid = int.Parse(sga[0]);
+            int sgq = sga.Length > 1 ? int.Parse(sga[1]) : 0;
+            float gr = sgst.Def.Radius * Units.PixelsPerUnit, gs = gr * WorldDecor.GridStep;
+            var vp = GetViewportRect().Size;
+            _demoCam = Units.ToPixels(sgst.Position) + (sgq == 0 ? new Vector2(3.5f, 2.5f) : new Vector2(1.5f + 4 * ((sgq - 1) % 2), 1f + 3 * ((sgq - 1) / 2))) * gs;
+            _demoCamZoom = sgq == 0 ? Mathf.Min(vp.X / (8f * gs), vp.Y / (6f * gs)) : Mathf.Min(vp.X / (4f * gs), vp.Y / (3f * gs));
+            if (Player is { } sgpl) { sgpl.Teleport(sgst.Position + new NVec(-sgst.Def.Radius * 3.2f, -sgst.Def.Radius * 3.2f), 0); sgpl.Velocity = NVec.Zero; }
+            _holdStill = true;
         }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--hazard-demo=")) is { } hzd && Player is { } hzp) // bulutta görsel kontrol: tehlike bölgesi
             _sim.CurrentSystem.Hazard = new Uzay.Sim.World.Hazard(hzd.Split('=')[1], hzp.Position + new NVec(20, 5), 40);
@@ -1250,6 +1266,7 @@ public partial class Main : Node2D
                 if (zk != 0f) _camera.Nudge(zk * 7f * (float)delta);
             }
             Round7Camera(); _camera.Follow(CamTarget(delta) + PlanetCloseup(delta), delta);
+            if (_demoCam is { } dcam) _camera.Set(dcam, _demoCamZoom);
         }
         _background.CameraPosition = _camera.GetScreenCenterPosition();
         _background.CameraZoom = _camera.Zoom.X;

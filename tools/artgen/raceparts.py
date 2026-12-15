@@ -936,3 +936,5 @@ PARTS.update({
     'reactor_capital': reactor_capital, 'reactor_core': reactor_core, 'shield_capital': shield_capital,
     'cargo_hold_capital': cargo_hold_capital, 'hangar_capital': hangar_capital, 'capacitor_bank': capacitor_bank, 'armor_bulkhead': armor_bulkhead,
 })
+
+import racebig  # v0.59: büyük parçalarda ırk başına ayrı kompozisyon
