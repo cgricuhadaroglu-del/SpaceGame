@@ -11,7 +11,7 @@
     "kinetic",
     "sniper"
   ],
-  "damage": 80,
+  "damage": 96,
   "fireRate": 0.3,
   "projectileSpeed": 160,
   "range": 90,

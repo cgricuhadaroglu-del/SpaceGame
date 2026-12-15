@@ -34,28 +34,28 @@
       "rot": 0
     },
     {
-      "part": "quarters",
-      "x": 5,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay",
-      "x": 7,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay",
-      "x": 9,
-      "y": 3,
-      "rot": 0
-    },
-    {
       "part": "bridge",
-      "x": 10.5,
+      "x": 4.5,
       "y": 3,
       "rot": 90
+    },
+    {
+      "part": "quarters",
+      "x": 6,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay",
+      "x": 8,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay",
+      "x": 10,
+      "y": 3,
+      "rot": 0
     },
     {
       "part": "engine_medium",

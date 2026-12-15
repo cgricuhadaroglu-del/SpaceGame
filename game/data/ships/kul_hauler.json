@@ -16,7 +16,7 @@
       "rot": 0
     },
     {
-      "part": "engine_kul",
+      "part": "engine_ion_array",
       "x": 3,
       "y": 2,
       "rot": 0
@@ -40,7 +40,7 @@
       "rot": 90
     },
     {
-      "part": "engine_kul",
+      "part": "engine_ion_array",
       "x": 3,
       "y": 6,
       "rot": 0

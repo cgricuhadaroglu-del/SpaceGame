@@ -4,18 +4,6 @@
   "hull": "hull_destroyer",
   "parts": [
     {
-      "part": "turret_t4",
-      "x": 12,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "turret_t4",
-      "x": 12,
-      "y": 7,
-      "rot": 0
-    },
-    {
       "part": "engine_mavi",
       "x": 3,
       "y": 1,
@@ -70,13 +58,13 @@
       "rot": 0
     },
     {
-      "part": "laser_t2",
+      "part": "pulse_laser",
       "x": 5,
       "y": 1.5,
       "rot": 0
     },
     {
-      "part": "laser_t2",
+      "part": "pulse_laser",
       "x": 5,
       "y": 8.5,
       "rot": 0
@@ -94,33 +82,51 @@
       "rot": 0
     },
     {
-      "part": "capacitor",
-      "x": 4.5,
-      "y": 3,
+      "part": "turret_light_t3",
+      "x": 8.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_light_t3",
+      "x": 8.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 12,
+      "y": 5,
       "rot": 0
     },
     {
       "part": "capacitor",
       "x": 4.5,
-      "y": 7,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "capacitor",
+      "x": 4.5,
+      "y": 6,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 2,
+      "x": 3,
       "y": 5,
       "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 12,
-      "y": 5,
+      "y": 3,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 4,
-      "y": 5,
+      "x": 12,
+      "y": 7,
       "rot": 0
     },
     {
@@ -181,6 +187,18 @@
       "part": "corridor",
       "x": 10.5,
       "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 7.5,
       "rot": 0
     },
     {

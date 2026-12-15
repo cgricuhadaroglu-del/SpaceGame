@@ -193,7 +193,7 @@ public static class ShipBuilder
             Hp = hull.Hp + parts.Sum(p => p.Def.Hp),
             ShieldCapacity = parts.Sum(p => p.Def.ShieldCapacity),
             ShieldRegen = parts.Sum(p => p.Def.ShieldRegen),
-            Dps = parts.Where(p => p.Def.IsGun).Sum(p => p.Def.Damage * p.Def.SustainedRate),
+            Dps = parts.Where(p => p.Def.IsGun).Sum(p => p.Def.Damage * Math.Max(1, p.Def.Pellets) * p.Def.SustainedRate),
         };
     }
 }

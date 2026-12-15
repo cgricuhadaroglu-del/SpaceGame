@@ -75,16 +75,16 @@ public static class Silhouette
         // Mavi korvet: ince damla gövde, kıçta tek payandayla bağlı iki motor kanatçığı
         ["mavi/1"] = new[]
         {
-            ".o##o.......",
+            "..##o.......",
             ".####.......",
-            "...#........",
+            "..##........",
             "..o######o..",
             "o##########o",
             "o##########o",
             "..o######o..",
-            "...#........",
+            "..##........",
             ".####.......",
-            ".o##o.......",
+            "..##o.......",
         },
         // Mavi yük gemisi: ince omurgaya dizili iki yuvarlak ambar balonu
         ["mavi/0"] = new[]
@@ -170,17 +170,17 @@ public static class Silhouette
         // Sayıcı korvet: diyapazon; kıç küpü, orta küp, iki yanda öne uzanan ikişer küp
         ["orgu/1"] = new[]
         {
-            "....###.###",
+            "....###.##.",
             "....#######",
             "....###.###",
-            ".....#.....",
+            "....##.....",
             "###.###....",
             "#######....",
             "###.###....",
-            ".....#.....",
+            "....##.....",
             "....###.###",
             "....#######",
-            "....###.###",
+            "....###.##.",
         },
         // Sayıcı yük gemisi: içi boş halka dizilmiş dört yük küpü, önde komuta levhası
         ["orgu/0"] = new[]
@@ -211,7 +211,7 @@ public static class Silhouette
             "oEE..CC..To...",
             ".EE.o.........",
             "o.............",
-        }, "E=engine_afterburner e=engine_small R=reactor_small Q=quarters B=bridge G=rocket_pod g=cannon T=turret_light C=smuggler_hold"),
+        }, "E=engine_afterburner e=engine_small R=reactor_small Q=quarters B=bridge G=rocket_pod g=scatter_cannon T=turret_light C=smuggler_hold"),
         ["korsan/0"] = (new[]
         {
             ".....oT.BB..",
@@ -243,14 +243,14 @@ public static class Silhouette
             "oEECCCCGGo",
             "..oCCCCo..",
             "...o..o...",
-        }, "E=engine_orun R=reactor_small b=bridge^ Q=quarters G=orun_chime C=cargo_bay_t3"),
+        }, "E=engine_ion_array R=reactor_small b=bridge^ Q=quarters G=orun_chime C=cargo_bay_t3"),
         ["kul/1"] = (new[]
         {
             "EEo.............",
             "EE.o............",
             ".o..GGo.........",
-            "...RRRRQQbCC.GGo",
-            "...RRRRQQbCC.GGo",
+            "...RRbRRQQCC.GGo",
+            "...RRbRRQQCC.GGo",
             ".o..GGo.........",
             "EE.o............",
             "EEo.............",
@@ -265,7 +265,7 @@ public static class Silhouette
             "o.EE.......",
             ".oEERRCCGGo",
             "....RRCC.o.",
-        }, "E=engine_kul R=reactor_small b=bridge^ Q=quarters G=kul_dust C=cargo_bay_t3"),
+        }, "E=engine_ion_array R=reactor_small b=bridge^ Q=quarters G=kul_dust C=cargo_bay_t3"),
         ["orgu/1"] = (new[]
         {
             "....RR..TT.",
@@ -273,7 +273,7 @@ public static class Silhouette
             "....E.....G",
             "...........",
             "E.....G....",
-            ".BB........",
+            "....BB.....",
             "E.....G....",
             "...........",
             "....E.....G",
@@ -284,9 +284,9 @@ public static class Silhouette
         {
             "ECC.CCG...",
             ".CC.CC..RR",
-            "E...BBG.RR",
+            "....BBG.RR",
             "..........",
-            "E...BBG.RR",
+            "....BBG.RR",
             ".CC.CC..RR",
             "ECC.CCG...",
         }, "E=engine_orgu R=reactor_small B=bridge G=orgu_pulse C=cargo_bay_t3"),
@@ -294,8 +294,8 @@ public static class Silhouette
         {
             "EE..CCT.....",
             "EE..CC......",
-            "RRRRQQCCCCb.",
-            "RRRRQQCCCCb.",
+            "RRRRbQQCCCC.",
+            "RRRRbQQCCCC.",
             "EE..CC......",
             "EE..CCT.....",
         }, "E=engine_medium R=reactor_small b=bridge^ Q=quarters T=turret_light C=cargo_bay"),

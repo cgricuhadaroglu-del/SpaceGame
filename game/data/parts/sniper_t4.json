@@ -12,7 +12,7 @@
     "sniper",
     "rail"
   ],
-  "damage": 210,
+  "damage": 250,
   "fireRate": 0.3,
   "projectileSpeed": 220,
   "range": 110,

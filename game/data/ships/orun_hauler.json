@@ -16,7 +16,7 @@
       "rot": 0
     },
     {
-      "part": "engine_orun",
+      "part": "engine_ion_array",
       "x": 2,
       "y": 3,
       "rot": 0
@@ -46,7 +46,7 @@
       "rot": 90
     },
     {
-      "part": "engine_orun",
+      "part": "engine_ion_array",
       "x": 2,
       "y": 5,
       "rot": 0

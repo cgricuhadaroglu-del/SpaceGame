@@ -4,13 +4,13 @@
   "hull": "hull_corvette",
   "parts": [
     {
-      "part": "engine_medium",
+      "part": "engine_pulse",
       "x": 1,
       "y": 2,
       "rot": 0
     },
     {
-      "part": "engine_medium",
+      "part": "engine_pulse",
       "x": 1,
       "y": 5,
       "rot": 0

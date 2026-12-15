@@ -11,7 +11,7 @@
     "kinetic",
     "gatling"
   ],
-  "damage": 4.2,
+  "damage": 5.2,
   "fireRate": 12,
   "projectileSpeed": 55,
   "range": 32,

@@ -109,8 +109,46 @@ public static class Program
         return bp;
     }
 
+    /// <summary>
+    /// v0.70 boyun denetimi: köprü ince bir uzantının ucundaysa 2-3 kare kopunca gövdenin çoğu köprüden ayrılır (gemi ölür).
+    /// Köprü boyca birkaç yerde denenir; boyun ölçüsü (DesignCells.NeckLoss) en düşük geçerli yerleşim seçilir.
+    /// </summary>
     static Blueprint Build(string race, int k, int extraHomes, out string report, out bool ok)
     {
+        Blueprint? best = null; string bestReport = ""; float bestNeck = 9f;
+        Blueprint last = null!; report = ""; ok = false;
+        foreach (double at in new[] { 0.64, 0.52, 0.42, 0.32, 0.22, 0.76 })
+        {
+            last = BuildOnce(race, k, extraHomes, at, out report, out ok, out float neck);
+            if (ok && neck < bestNeck) { best = last; bestReport = report; bestNeck = neck; }
+            if (ok && neck <= 0.35f) break;
+            if (Silhouette.Layouts.ContainsKey(race + "/" + k)) break; // elle yerleşimde köprü yeri sabit
+        }
+        if (best is null) return last;
+        report = bestReport; ok = true;
+        return best;
+    }
+
+    /// <summary>Birden çok köprü varsa (Sayıcı düğümleri) gövdeyi en iyi tutanı başa alır: çapa ilk köprüdür.</summary>
+    static Blueprint BestAnchor(Blueprint bp)
+    {
+        var bridges = Enumerable.Range(0, bp.Parts.Count).Where(i => Cat.Parts[bp.Parts[i].Part].Category == PartCategory.Bridge).ToList();
+        if (bridges.Count < 2) return bp;
+        Blueprint best = bp; float bestNeck = 9f;
+        foreach (int b in bridges)
+        {
+            var parts = bp.Parts.ToList(); var x = parts[b]; parts.RemoveAt(b); parts.Insert(0, x);
+            var cand = bp with { Parts = parts };
+            if (ShipBuilder.Build(cand, Cat).Design is not { } d) continue;
+            float neck = Uzay.Sim.Combat.DesignCells.For(d).NeckLoss;
+            if (neck < bestNeck - 0.001f) { bestNeck = neck; best = cand; }
+        }
+        return best;
+    }
+
+    static Blueprint BuildOnce(string race, int k, int extraHomes, double bridgeAt, out string report, out bool ok, out float neck)
+    {
+        neck = 1f;
         string id = IdOf(race, k);
         var rng = new Random(Seed(id));
         var template = Cat.Hulls[HullOf[k]];
@@ -122,10 +160,11 @@ public static class Program
         };
         string? err = CustomHull.Check(template, shape);
         if (err is not null) { report = $"{id}: şekil {err}"; ok = false; return bp; }
-        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng) { ExtraHomes = extraHomes };
-        bp = fit.Run();
+        var fit = new Fitter(bp, CustomHull.Make(template, shape), race, k, rng) { ExtraHomes = extraHomes, BridgeAt = bridgeAt };
+        bp = BestAnchor(fit.Run());
         var built = ShipBuilder.Build(bp, Cat);
         var d = built.Design!;
+        neck = Uzay.Sim.Combat.DesignCells.For(d).NeckLoss;
         var a = InteriorFit.Audit(bp, Cat);
         var problems = new List<string>();
         if (!built.IsValid) problems.Add(string.Join(",", built.Issues.Select(x => x.Code + (x.PartIndex >= 0 ? ":" + bp.Parts[x.PartIndex].Part : ""))));
@@ -145,8 +184,17 @@ public static class Program
         if (d.Hull.SizeClass != wantClass) problems.Add($"sınıf {d.Hull.SizeClass}≠{wantClass}");
         if (k > 0 && !d.Parts.Any(p => p.Def.IsGun)) problems.Add("silahsız");
         var st = d.Stats;
-        report = $"{id,-20} {d.Hull.Width,2}x{d.Hull.Height,-2} kare {d.Hull.Cells,3} kütle {st.Mass,5:0}/{st.MassLimit,-5:0} güç {st.PowerBalance,5:0.0} ivme {st.MainThrust / MathF.Max(1, st.Mass),5:0.0} dps {st.Dps,6:0} can {st.Hp,6:0} kalkan {st.ShieldCapacity,5:0} parça {d.Parts.Count,3} fiyat {Fleet.Price(d),7:0}"
-                 + (problems.Count > 0 ? "  !! " + string.Join("; ", problems) : "");
+        // donanım tablosundan sığmayanlar (elle yerleşimli küçük gemilerde donanım açıklamadan gelir, sayılmaz)
+        string missing = "";
+        if (!Silhouette.Layouts.ContainsKey(race + "/" + k))
+        {
+            var kit = Kits.Of(race, k);
+            var lack = kit.Engines.Concat(kit.Guns).Concat(kit.Turrets).Concat(kit.Shields).Concat(kit.Extras)
+                .Select(t => (t.Id, Lack: t.N - bp.Parts.Count(p => p.Part == t.Id))).Where(t => t.Lack > 0).Select(t => $"{t.Id}×{t.Lack}").ToList();
+            if (lack.Count > 0) missing = "  eksik: " + string.Join(" ", lack);
+        }
+        report = $"{id,-20} {d.Hull.Width,2}x{d.Hull.Height,-2} kare {d.Hull.Cells,3} kütle {st.Mass,5:0}/{st.MassLimit,-5:0} güç {st.PowerBalance,5:0.0} ivme {st.MainThrust / MathF.Max(1, st.Mass),5:0.0} dps {st.Dps,6:0} can {st.Hp,6:0} kalkan {st.ShieldCapacity,5:0} parça {d.Parts.Count,3} fiyat {Fleet.Price(d),7:0} boyun %{neck * 100:0}"
+                 + missing + (problems.Count > 0 ? "  !! " + string.Join("; ", problems) : "");
         ok = problems.Count == 0;
         return bp;
     }

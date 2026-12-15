@@ -22,22 +22,22 @@
       "rot": 0
     },
     {
+      "part": "bridge",
+      "x": 5.5,
+      "y": 4,
+      "rot": 90
+    },
+    {
       "part": "reactor_small",
-      "x": 6,
+      "x": 7,
       "y": 4,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 8,
+      "x": 9,
       "y": 4,
       "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 9.5,
-      "y": 4,
-      "rot": 90
     },
     {
       "part": "capacitor",

@@ -31,6 +31,13 @@ public sealed class DesignCells
     public readonly int CoreCount;
     /// <summary>Çekirdek karesinin can katsayısı: çekirdek toplam gövde canının <see cref="HullDamage.CoreShare"/> kadarını taşır.</summary>
     public readonly float CoreArmor = 1f;
+    /// <summary>
+    /// Omurga katsayısı (v0.70): yan yana 1-3 kare kopunca gövdenin büyük kısmı köprüden ayrılıyorsa o kareler güçlendirilmiş sayılır
+    /// (ince boyun tek zayıf nokta olmasın). 1 = sıradan kare; en çok <see cref="HullDamage.KeelMax"/>.
+    /// </summary>
+    public readonly float[] Keel;
+    /// <summary>Yan yana en çok 3 kare kopunca köprüden ayrılan en büyük gövde payı (0-1): tasarımın boyun ölçüsü.</summary>
+    public readonly float NeckLoss;
 
     private DesignCells(ShipDesign d)
     {
@@ -68,11 +75,62 @@ public sealed class DesignCells
             }
         }
         CellParts = per.Select(l => l?.ToArray()).ToArray();
+        Keel = new float[W * H]; Array.Fill(Keel, 1f);
+        if (Anchor >= 0 && Count >= 12) NeckLoss = FindKeel();
         if (CoreCount > 0 && CoreCount < Count)
             {
             float coreArea = 0; for (int i = 0; i < Core.Length; i++) if (Core[i]) coreArea += Area[i];
             CoreArmor = MathF.Max(1f, HullDamage.CoreShare / (1f - HullDamage.CoreShare) * (AreaSum - coreArea) / MathF.Max(0.05f, coreArea));
         }
+    }
+
+    /// <summary>
+    /// Her yatay/dikey 1-3 karelik kesiği dener: kesik gövdenin en az <see cref="HullDamage.KeelLoss"/> kadarını köprüden ayırıyorsa
+    /// kesikteki karelerin toplam canı, ayrılan payın <see cref="HullDamage.KeelCost"/> katı kadar gövde canına denk gelecek biçimde artar.
+    /// Küçük gövdede (60 kareden az) 3 karelik kesik sayılmaz (zaten geminin eni kadardır).
+    /// </summary>
+    private float FindKeel()
+    {
+        float worst = 0;
+        var seen = new bool[Hull.Length]; var cut = new bool[Hull.Length]; var q = new Queue<int>(); var cells = new int[3];
+        int maxLen = Count >= 60 ? 3 : 2;
+        for (int at = 0; at < Hull.Length; at++)
+        {
+            if (!Hull[at] || Core[at]) continue;
+            for (int dir = 0; dir < 2; dir++)
+                for (int len = 1; len <= maxLen; len++)
+                {
+                    if (len == 1 && dir == 1) continue;
+                    int x0 = at % W, y0 = at / W; bool ok = true;
+                    for (int k = 0; k < len && ok; k++)
+                    {
+                        int x = x0 + (dir == 0 ? k : 0), y = y0 + (dir == 1 ? k : 0);
+                        if (x >= W || y >= H || !Hull[y * W + x] || Core[y * W + x]) ok = false; else cells[k] = y * W + x;
+                    }
+                    if (!ok) continue;
+                    for (int k = 0; k < len; k++) cut[cells[k]] = true;
+                    Array.Clear(seen); q.Clear(); q.Enqueue(Anchor); seen[Anchor] = true; int n = 1;
+                    while (q.Count > 0)
+                    {
+                        int i = q.Dequeue(); int x = i % W, y = i / W;
+                        for (int e = 0; e < 4; e++)
+                        {
+                            int nx = x + (e == 1 ? 1 : e == 3 ? -1 : 0), ny = y + (e == 0 ? -1 : e == 2 ? 1 : 0);
+                            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+                            int j = ny * W + nx;
+                            if (seen[j] || cut[j] || !Hull[j] || (Edges[i] & (1 << e)) == 0 || (Edges[j] & (1 << ((e + 2) & 3))) == 0) continue;
+                            seen[j] = true; n++; q.Enqueue(j);
+                        }
+                    }
+                    for (int k = 0; k < len; k++) cut[cells[k]] = false;
+                    float loss = (Count - len - n) / (float)Count;
+                    if (loss > worst) worst = loss;
+                    if (loss < HullDamage.KeelLoss) continue;
+                    float w = Math.Clamp(HullDamage.KeelCost * loss * Count / len, 1f, HullDamage.KeelMax);
+                    for (int k = 0; k < len; k++) if (Keel[cells[k]] < w) Keel[cells[k]] = w;
+                }
+        }
+        return worst;
     }
 }
 
@@ -102,7 +160,7 @@ public sealed class HullCells
         Recount();
     }
 
-    public float MaxOf(int i) => (D.Core[i] ? MaxHp * D.CoreArmor : MaxHp) * D.Area[i];
+    public float MaxOf(int i) => (D.Core[i] ? MaxHp * D.CoreArmor : MaxHp * D.Keel[i]) * D.Area[i];
     public bool IsAlive(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && Hp[y * D.W + x] > 0;
     /// <summary>Gövde karesi var ama kopmuş.</summary>
     public bool IsLost(int x, int y) => x >= 0 && y >= 0 && x < D.W && y < D.H && D.Hull[y * D.W + x] && Hp[y * D.W + x] <= 0;
@@ -171,6 +229,11 @@ public static class HullDamage
     public const float CoreShare = 0.3f;
     /// <summary>Bundan küçük gövdeler (dron, kule) tek havuzla kalır.</summary>
     public const int MinCells = 6;
+    /// <summary>Omurga kuralı (v0.70): kesiğin ayırdığı pay bu eşiği geçerse kesikteki kareler güçlenir.</summary>
+    public const float KeelLoss = 0.15f;
+    /// <summary>Boynu kesmenin bedeli: ayrılan payın bu katı kadar (sıradan kare canı cinsinden) dayanır.</summary>
+    public const float KeelCost = 0.5f;
+    public const float KeelMax = 6f;
     public const float ChunkLife = 45f;
     public const int MaxChunks = 48;
     private const int SpreadRadius = 2;

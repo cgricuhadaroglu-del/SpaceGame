@@ -58,7 +58,7 @@
       "rot": 0
     },
     {
-      "part": "cannon",
+      "part": "scatter_cannon",
       "x": 11,
       "y": 2.5,
       "rot": 0

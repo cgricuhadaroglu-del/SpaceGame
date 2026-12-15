@@ -55,6 +55,8 @@ public sealed class Fitter
     bool _stern;
     /// <summary>Müdahale süresi tutmazsa üretici bunu artırıp yeniden dener.</summary>
     public int ExtraHomes;
+    /// <summary>Köprünün boyca yeri (0 kıç, 1 burun). Üretici boyun ölçüsü kötüyse başka yerleri dener (v0.70).</summary>
+    public double BridgeAt = 0.64;
 
     /// <summary>Üst yarıdaki yerin eksene göre eşi (aynı x, yansımış y).</summary>
     int MirrorY(int y0, int h) => _h - y0 - h;
@@ -224,6 +226,11 @@ public sealed class Fitter
         ["engine_medium"] = new[] { "engine_small" },
         ["engine_afterburner"] = new[] { "engine_small" },
         ["engine_mavi"] = new[] { "engine_ion" },
+        ["engine_nuclear"] = new[] { "engine_pulse", "engine_medium", "engine_small" },
+        ["engine_pulse"] = new[] { "engine_small" },
+        ["engine_ion_array"] = new[] { "engine_ion" },
+        ["engine_torch"] = new[] { "engine_plasma", "engine_small_t3" },
+        ["engine_plasma"] = new[] { "engine_small_t3" },
     };
     static readonly Dictionary<string, string> HalfReactor = new()
     {
@@ -274,6 +281,8 @@ public sealed class Fitter
             // büyük gemi (v0.69): elle çapalanan ana parçalar önce, kalan donanım otomatik
             if (BigShips.Has(_race + "/" + _k)) kit = Anchor(kit);
             Auto(kit);
+            Balance(kit, margin: 6f);
+            Refit(Kits.Of(_race, _k));
         }
         // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa silah sök)
         Balance(kit, margin: hand ? 0f : 6f);
@@ -362,7 +371,7 @@ public sealed class Fitter
             if (got <= 0) break;
             need -= got;
         }
-        if (!_handBridge && PlaceN(kit.Bridge, 1, Near(_w * 0.64, _cy), turn: true) == 0) PlaceN("bridge", 1, Near(_w * 0.64, _cy), turn: true);
+        if (!_handBridge && PlaceN(kit.Bridge, 1, Near(_w * BridgeAt, _cy), turn: true) == 0) PlaceN("bridge", 1, Near(_w * BridgeAt, _cy), turn: true);
         // 3. ev: tayfalı gemide yaşam odaları eksenin iki yanında boya yayılır (müdahale süresi), tayfasız Sayıcılarda ek köprü düğümleri
         bool crewless = InteriorFit.Crewless(_bp);
         int homes = _k switch { <= 1 => crewless ? 0 : 1, 2 => 1, 3 => 2, 4 => 4, _ => 6 };
@@ -400,6 +409,36 @@ public sealed class Fitter
         _pending.Clear();
     }
 
+    /// <summary>
+    /// v0.70: ilk yerleşimde güç baştan ayrıldığı için dar gövdede reaktör fazlası kalıyor, kalkan ve taret sığmıyordu.
+    /// Fazla reaktör sökülür (güç payı 6 kalacak kadar), sonra donanım tablosundan eksik kalanlar yeniden denenir.
+    /// </summary>
+    void Refit(Kits.Kit full)
+    {
+        float Power() => Build().Design!.Stats.PowerBalance;
+        for (int idx = _parts.Count - 1; idx >= 0; idx--)
+        {
+            if (idx >= _parts.Count || Cat.Parts[_parts[idx].Part].Category != PartCategory.Reactor) continue;
+            var keep = _parts.ToList(); var occ = (bool[,])_occ.Clone();
+            Remove(idx);
+            if (Power() >= 6f && _parts.Any(p => Cat.Parts[p.Part].Category == PartCategory.Reactor)) continue;
+            _parts.Clear(); _parts.AddRange(keep); Array.Copy(occ, _occ, occ.Length);
+        }
+        int Have(string id) => _parts.Count(p => p.Part == id);
+        foreach (var (id, n) in full.Shields) if (Known(id) && n > Have(id)) PlaceN(id, n - Have(id), Near(_w * 0.48, _cy));
+        foreach (var (id, n) in full.Turrets.OrderByDescending(t => Known(t.Id) ? Cat.Parts[t.Id].Width : 0))
+        {
+            if (!Known(id)) continue;
+            for (int i = 0; i < 6 && n - Have(id) >= 2; i++)
+                if (PlaceN(id, 2, Edge(_w * (0.3 + 0.1 * i))) == 0 && i >= 5) break;
+            if (n - Have(id) == 1) PlaceN(id, 1, Near(_w * 0.5, _cy));
+        }
+        foreach (var (id, n) in full.Guns) if (Known(id) && n > Have(id)) PlaceN(id, n - Have(id), Bow, BowLoose, even: true);
+        if (_k != 0) foreach (var (id, n) in full.Extras) if (Known(id) && n > Have(id))
+            PlaceN(id, n - Have(id), id.StartsWith("thruster") ? Edge(_w * 0.7) : Near(_w * 0.42, _cy));
+        _pending.Clear();
+    }
+
     void Balance(Kits.Kit kit, float margin)
     {
         for (int guard = 0; guard < 40; guard++)
@@ -413,8 +452,10 @@ public sealed class Fitter
             for (int i = 0; i < _parts.Count; i++)
             {
                 var d = Cat.Parts[_parts[i].Part];
-                if ((d.IsGun || d.Category == PartCategory.Shield) && d.PowerDraw > worst) { worst = d.PowerDraw; gi = i; }
+                if (d.IsGun && d.PowerDraw > worst) { worst = d.PowerDraw; gi = i; }
             }
+            // v0.70: kalkan en son sökülür (önceden en çok güç çeken parça olarak ilk o gidiyordu)
+            if (gi < 0) gi = _parts.FindLastIndex(p => Cat.Parts[p.Part].Category == PartCategory.Shield);
             if (gi < 0) return;
             Remove(gi);
         }

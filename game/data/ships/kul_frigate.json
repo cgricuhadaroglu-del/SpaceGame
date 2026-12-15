@@ -29,13 +29,13 @@
     },
     {
       "part": "bridge",
-      "x": 14.5,
+      "x": 11.5,
       "y": 5,
       "rot": 90
     },
     {
       "part": "quarters",
-      "x": 11,
+      "x": 10,
       "y": 5,
       "rot": 0
     },
@@ -52,13 +52,13 @@
       "rot": 0
     },
     {
-      "part": "kul_dust",
+      "part": "plasma_thrower",
       "x": 10,
       "y": 3.5,
       "rot": 0
     },
     {
-      "part": "kul_dust",
+      "part": "plasma_thrower",
       "x": 10,
       "y": 6.5,
       "rot": 0
@@ -89,104 +89,104 @@
     },
     {
       "part": "reactor_small",
-      "x": 16,
+      "x": 15,
       "y": 5,
       "rot": 0
     },
     {
       "part": "reactor_small",
-      "x": 18,
+      "x": 17,
       "y": 5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 9.5,
+      "x": 8.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 18.5,
       "y": 4.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 9.5,
+      "x": 18.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 8.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 8.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 7.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 7.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 7.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
       "x": 3.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 7.5,
+      "y": 1.5,
       "rot": 0
     },
     {
       "part": "corridor",
       "x": 2.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 8.5,
+      "y": 7.5,
       "rot": 0
     },
     {
@@ -209,14 +209,14 @@
     },
     {
       "part": "corridor",
-      "x": 2.5,
-      "y": 7.5,
+      "x": 3.5,
+      "y": 8.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 3.5,
-      "y": 1.5,
+      "x": 2.5,
+      "y": 2.5,
       "rot": 0
     },
     {

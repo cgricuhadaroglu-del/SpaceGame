@@ -82,13 +82,13 @@
       "rot": 0
     },
     {
-      "part": "void_lance",
+      "part": "thermal_lance",
       "x": 16,
       "y": 0.5,
       "rot": 0
     },
     {
-      "part": "void_lance",
+      "part": "thermal_lance",
       "x": 16,
       "y": 11.5,
       "rot": 0
@@ -334,25 +334,25 @@
       "rot": 180
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 11.5,
       "y": 0.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 11.5,
       "y": 11.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 14.5,
       "y": 0.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 14.5,
       "y": 11.5,
       "rot": 0
@@ -394,25 +394,25 @@
       "rot": 180
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 4.5,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 4.5,
       "y": 9.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 5.5,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "armor_nanite",
+      "part": "armor_bio",
       "x": 5.5,
       "y": 9.5,
       "rot": 0
