@@ -2301,3 +2301,5 @@ PARTS.update({
     'ion_cannon': own_ion_cannon, 'repair_beam': own_repair_beam, 'repair_beam_t4': variant(own_repair_beam, 4, R_VIOLET), 'nanite_beam': variant(own_repair_beam, 5, R_GREEN, unique=True),
     'point_defense': _pd, 'pd_heavy': variant(_pd, 3, R_BLUE), 'torpedo_launcher': _or_kb('torpedo_launcher', kb_torpedo),
 })
+
+import racekin  # v0.68: kalan ortak parçalar ırk başına

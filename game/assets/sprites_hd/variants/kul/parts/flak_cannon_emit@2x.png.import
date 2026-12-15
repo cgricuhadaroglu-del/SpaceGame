@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvoda1w6yo5po"
-path="res://.godot/imported/corridor_emit@2x.png-7e60902ee639b8a50cff6a8cb59ddff1.ctex"
+uid="uid://b8tudfqtuwv1m"
+path="res://.godot/imported/flak_cannon_emit@2x.png-f5417f9f01c0fb6100b5073ea227f178.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites_hd/parts/corridor_emit@2x.png"
-dest_files=["res://.godot/imported/corridor_emit@2x.png-7e60902ee639b8a50cff6a8cb59ddff1.ctex"]
+source_file="res://assets/sprites_hd/variants/kul/parts/flak_cannon_emit@2x.png"
+dest_files=["res://.godot/imported/flak_cannon_emit@2x.png-f5417f9f01c0fb6100b5073ea227f178.ctex"]
 
 [params]
 

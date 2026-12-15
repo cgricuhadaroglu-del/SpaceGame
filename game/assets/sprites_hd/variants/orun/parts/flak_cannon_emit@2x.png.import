@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk604trg8bsvh"
-path="res://.godot/imported/scatter_cannon_emit@2x.png-d9255a8d1a003d766aca2eed63fdad68.ctex"
+uid="uid://cf32cbirqa8ay"
+path="res://.godot/imported/flak_cannon_emit@2x.png-a24a46d03e5d72651bda36b41c98bf96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites_hd/variants/mavi/parts/scatter_cannon_emit@2x.png"
-dest_files=["res://.godot/imported/scatter_cannon_emit@2x.png-d9255a8d1a003d766aca2eed63fdad68.ctex"]
+source_file="res://assets/sprites_hd/variants/orun/parts/flak_cannon_emit@2x.png"
+dest_files=["res://.godot/imported/flak_cannon_emit@2x.png-a24a46d03e5d72651bda36b41c98bf96.ctex"]
 
 [params]
 

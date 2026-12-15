@@ -227,3 +227,37 @@ Bilinen sınırlar (dürüst not):
 - Kamara, laboratuvar, ambar gibi odalar yakın zumda kodla çizilir; bu çizimler palette, uzak zumda ve enkazda görünür.
 - Eski düşük çözünürlük yedeği `game/assets/sprites/parts` yenilenmedi.
 - Oyun içinde bakılmadı: çizimler işlenmiş PNG'lerden levha olarak karşılaştırıldı (indirmeler/sanat/v067-*.jpg). Test koşulmadı (Sim değişmedi).
+
+## v0.68: kalan ortak parçalar ırk başına (15.12)
+
+İstek: "Hâlâ ortak kalanlar: Kehribar dışı beş ırkın ikincil motorları, nokta savunması ve torpidosu, v0.61 silah ve motor aileleri,
+uçaksavar topu, koridor, pelerinler ve canlı gövde... Elle çizim hissi." Kaynak: `tools/artgen/racekin.py` (raceown.py sonunda yüklenir,
+önceki kayıtların üstüne yazar). Bu dosyada `rbase/rnozzle/rbarrel` yapı taşları kullanılmaz; her çizim ırkın malzeme diliyle elle kurulur:
+Kehribar pahlı çelik + uyarı şeridi + perçin, Mavi beyaz seramik + cam + ince halka, Korsan yamalı sac + boru + halat/tel,
+Orun kabuk + kristal + damar, Kül bazalt + kor çatlağı + diken, Sayıcılar siyah kutu + beyaz blok + kırmızı kare.
+
+| Küme | Parçalar | Kapsam |
+|---|---|---|
+| İkincil motorlar | engine_ion, engine_vector, engine_heavy, engine_afterburner, engine_small_t3, engine_medium_t3, engine_fusion, engine_plasma, engine_antimatter, engine_titan, engine_orgu, skip_drive, solar_sail, comet_drive, corsair_engine, drift_engine | beş ırk yeni (`_e2_<ırk>`: ırk gövdesi + türe göre lüle + türe göre makine); Kehribar v0.67 çizimi |
+| Savunma | point_defense, pd_heavy, torpedo_launcher | beş ırk yeni; Kehribar v0.67 |
+| Uçaksavar | flak_cannon, flak_t3, kul_dust | altı ırk yeni |
+| Silah aileleri | gatling (+t4), sniper_cannon (+t4), scatter_cannon (+t3), pulse_laser (+t4), disruptor, thermal_lance, plasma_thrower, rocket_salvo | altı ırk yeni |
+| Motor aileleri | engine_pulse, engine_nuclear, engine_ion_array, engine_torch, engine_grav | altı ırk yeni (teknoloji makinesi ırk başına ayrı; çekim motoru tam karo) |
+| Öteki | corridor, dust_cloak, phase_cloak, living_hull | altı ırk yeni |
+
+Toplam 45 parça kimliği, 240 çizim. Yeni SVG yok; yeni PNG yalnız dört `flak_cannon_emit`, üç eski ışık katmanı silindi.
+
+Namlu kesimi: geri tepen silahların namlu bandı `racekin.CUTS` içinde belge biriminde yazılı; çizimler bu banda göre kuruldu.
+Uçaksavar, gatling ve ısıl mızrak eski `GunCuts` satırına uyar (tablo değişmedi); saçma ve keskin nişancı satırları altı ırkta
+tek kesime (x = 24) çevrildi. `python3 tools/artgen/racekin.py --cuts` satırları basar, `guncuts.py` levhası ile bakıldı.
+
+Bilinen sınırlar (dürüst not):
+- Motor ailelerinde ve ikincil motorlarda ırk gövdesi ve lüle türü aynı ırk işlevinden gelir (`_e2_<ırk>`): on altı ikincil motor
+  ırk içinde ortak gövde dilini paylaşır, fark lüle türü ve makinededir. Parça başına sıfırdan ayrı siluet değil.
+- Silahlarda gövde levhası `Hs` ırk malzemesidir (altı biçim); namlu, mekanizma ve imza parçaya özel.
+- Kehribar: ikincil motorlar, nokta savunma, torpido v0.67'deki gibi; v0.61 motor ailelerinde Kehribar `kb_engine2` gövdesi üstüne yeni makine.
+  Kehribar `drift_engine` eski ortak çizimde kaldı.
+- `turret_gatling` simgesi (v0.61, ırk kafası + taban) ve `kor_cannon` (altı ırkta tek çizim) ellenmedi; türe özel üç motor bilerek tek tasarım.
+- Sayıcılar'da kademe rengi beyaz blokları boyar (darbe lazeri camgöbeği, bozucu mor, ısıl mızrak turuncu): ırk beyazı bu parçalarda azalır.
+- Koridor simgesi yalnız palette ve uzak zumda görünür (yakında koridor kodla çizilir).
+- Vektör üretimi: çizgi ve dolgu yine düz renk + sert geçiş; boyanmış illüstrasyon dokusu değil. Fark kompozisyon ve ayrıntıda.
