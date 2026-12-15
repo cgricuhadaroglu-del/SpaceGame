@@ -11,17 +11,22 @@ namespace Uzay.Sim.World;
 /// 2. Koridor: yaşam odasından (yoksa köprüden) her silaha, reaktöre, kalkana, motora ve ikmal kaynağına giden en kısa yürüyüş
 ///    yolunun boş hücreleri koridor olur (yollar paylaşılır; koridor ucuz olduğu için sonraki yollar öncekini izler).
 /// 3. Kapı: zırhın kestiği silaha geçit (Interior.OpenDoors).
+/// Küçük gövde kuralı (v0.72): 30 kareden küçük gövdede 2×2 oda yerine ranza bölmesi (<see cref="Bunk"/>, 1×2, 3 tayfa) aranır,
+/// koridor tavanı karenin altıda biridir. Tayfasız gövdede (dron, kule, yuva, Örgü) oda yok, koridor "bakım yolu" olarak çekilir.
 /// Güç yetmiyorsa oda eklenmez. Denetim raporu <see cref="Audit"/>: testler ve Uzay.Balance --fit-interiors bunu kullanır.
 /// </summary>
 public static class InteriorFit
 {
-    public const string Corridor = "corridor", Quarters = "quarters";
-    /// <summary>Gövde hücresine göre istenen yaşam odası: 40 hücreden küçük gemide 1 (yer varsa), 110+ hücrede 2, 260+ hücrede 3.</summary>
-    public static int WantedQuarters(HullDef hull) => hull.Cells >= 260 ? 3 : hull.Cells >= 110 ? 2 : hull.Cells >= MinQuartersCells ? 1 : 0;
-    /// <summary>Bundan küçük gövdede (avcı, keşifçi) tayfa köprüde yaşar; oda aranmaz.</summary>
+    public const string Corridor = "corridor", Quarters = "quarters", Bunk = "bunk";
+    /// <summary>Gövde hücresine göre istenen yaşam odası: küçük gövdede 1 ranza bölmesi (yer varsa), 30+ hücrede 1 oda, 110+ hücrede 2, 260+ hücrede 3.</summary>
+    public static int WantedQuarters(HullDef hull) => hull.Cells >= 260 ? 3 : hull.Cells >= 110 ? 2 : hull.Cells >= MinBunkCells ? 1 : 0;
+    /// <summary>Bundan küçük gövdede (avcı, keşifçi) 2×2 oda yerine 1×2 ranza bölmesi aranır.</summary>
     public const int MinQuartersCells = 30;
-    /// <summary>Koridor tavanı: gövde hücresinin dörtte biri (gemi koridordan ibaret olmasın).</summary>
-    public static int CorridorCap(HullDef hull) => Math.Max(2, hull.Cells / 4);
+    /// <summary>Bundan küçük gövdede (dron boyu) tayfa köprüde yaşar; ranza da aranmaz.</summary>
+    public const int MinBunkCells = 10;
+    public static bool Small(HullDef hull) => hull.Cells < MinQuartersCells;
+    /// <summary>Koridor tavanı: gövde hücresinin dörtte biri (gemi koridordan ibaret olmasın); küçük gövdede altıda biri.</summary>
+    public static int CorridorCap(HullDef hull) => Small(hull) ? Math.Max(1, hull.Cells / 6) : Math.Max(2, hull.Cells / 4);
 
     /// <summary>Tayfasız tasarım (robot Sayıcılar, dron, kule, yuva): yaşam odası aranmaz.</summary>
     public static bool Crewless(Blueprint bp) =>
@@ -46,6 +51,18 @@ public static class InteriorFit
             if (free[x, y] && free[x + 1, y] && free[x, y + 1] && free[x + 1, y + 1]) yield return (x, y);
     }
 
+    /// <summary>Boş 1×2 yerler (küçük gövdede ranza): (sol üst kare, dönüş). Dönüş 0 = dikey (1 en, 2 boy), 90 = yatay.</summary>
+    private static IEnumerable<(int x, int y, int rot)> Pairs(bool[,] free)
+    {
+        int w = free.GetLength(0), h = free.GetLength(1);
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
+        {
+            if (!free[x, y]) continue;
+            if (y + 1 < h && free[x, y + 1]) yield return (x, y, 0);
+            if (x + 1 < w && free[x + 1, y]) yield return (x, y, 90);
+        }
+    }
+
     /// <summary>Tayfanın ulaşması gereken parça: silah, reaktör, kalkan, motor, ikmal kaynağı.</summary>
     public static bool Station(PartDef d) =>
         d.IsGun || d.Category is PartCategory.Reactor or PartCategory.Shield or PartCategory.Engine or PartCategory.Bridge || Logistics.IsAmmoSource(d);
@@ -66,7 +83,7 @@ public static class InteriorFit
         }
         var free = FreeCells(d);
         int nfree = 0; foreach (bool f in free) if (f) nfree++;
-        return new Report(bp.Id, d.Hull.Cells, nfree, lg.Quarters, lg.Corridors, guns, lg.Blocked, unreached, lg.Factor, it.AvgResponse, far, Blocks(free).Any());
+        return new Report(bp.Id, d.Hull.Cells, nfree, lg.Quarters, lg.Corridors, guns, lg.Blocked, unreached, lg.Factor, it.AvgResponse, far, Small(d.Hull) ? Pairs(free).Any() : Blocks(free).Any());
     }
 
     /// <summary>İç düzeni tamamlar. Döner: yeni parça listesi, eklenen oda/koridor/kapı sayısı.</summary>
@@ -96,10 +113,15 @@ public static class InteriorFit
                 var homes = d.Parts.Where(p => Logistics.IsQuarters(p.Def)).ToList();
                 var bridge = d.Parts.FirstOrDefault(p => p.Def.Category == PartCategory.Bridge);
                 var guns = d.Parts.Where(p => Station(p.Def)).ToList();
-                (int x, int y)? best = null; float bestScore = float.MaxValue;
-                foreach (var (x, y) in Blocks(free))
+                bool small = Small(d.Hull);
+                if (small && !cat.Parts.ContainsKey(Bunk)) break;
+                (int x, int y, int rot)? best = null; float bestScore = float.MaxValue;
+                var spots = small ? Pairs(free) : Blocks(free).Select(b => (b.x, b.y, rot: -1));
+                // sıkışık orta gövde (2×2 boş yer yok, hiç oda yok): hiç yoktan bir ranza bölmesi
+                if (!small && homes.Count == 0 && cat.Parts.ContainsKey(Bunk) && !spots.Any()) spots = Pairs(free);
+                foreach (var (x, y, rot) in spots)
                 {
-                    var c = new Vector2(x + 1f, y + 1f);
+                    var c = rot < 0 ? new Vector2(x + 1f, y + 1f) : rot == 0 ? new Vector2(x + 0.5f, y + 1f) : new Vector2(x + 1f, y + 0.5f);
                     // oda, en uzak istasyona yürüyüşü en çok kısaltan yere: en kötü mesafeyi küçült (eşitlikte köprüye yakın)
                     float score = 0;
                     foreach (var g in guns)
@@ -109,10 +131,15 @@ public static class InteriorFit
                         score = MathF.Max(score, near);
                     }
                     score += bridge is null ? 0 : 0.02f * Vector2.Distance(c, bridge.CellCenter);
-                    if (score < bestScore) { bestScore = score; best = (x, y); }
+                    if (score < bestScore) { bestScore = score; best = (x, y, rot); }
                 }
                 if (best is not { } b) break;
-                if (!Try(new PartPlacement(Quarters, b.x + 1f, b.y + 1f))) break;
+                var pl = b.rot < 0 ? new PartPlacement(Quarters, b.x + 1f, b.y + 1f)
+                    : b.rot == 0 ? new PartPlacement(Bunk, b.x + 0.5f, b.y + 1f) : new PartPlacement(Bunk, b.x + 1f, b.y + 0.5f, 90);
+                var prevD = d; float resp0 = Interior.For(d).AvgResponse;
+                if (!Try(pl)) break;
+                // ranza evi köprüden uzağa taşıyıp müdahaleyi düşürüyorsa konmaz (tayfa köprüde yaşamaya devam eder)
+                if (pl.Part == Bunk && Interior.For(d).AvgResponse < resp0 - 0.005f) { parts.RemoveAt(parts.Count - 1); d = prevD; break; }
                 addedQ++;
             }
         }
@@ -125,13 +152,11 @@ public static class InteriorFit
 
         // 3. koridorlar: evden her istasyona en kısa yol; boş hücreler koridor olur (kapılardan geçer)
         int cap = CorridorCap(d.Hull) - d.Parts.Count(p => Logistics.IsCorridor(p.Def));
-        if (d.Hull.Cells >= MinQuartersCells) // küçük gövdede (avcı, keşifçi) her yer zaten bir adım: koridor eklenmez
         {
             int w = d.Hull.Width, h = d.Hull.Height;
             var free = FreeCells(d);
             var cost = (float[,])Logistics.Costs(d).Clone();
-            bool anyQ = d.Parts.Any(p => Logistics.IsQuarters(p.Def));
-            var homeCells = d.Parts.Where(p => anyQ ? Logistics.IsQuarters(p.Def) : p.Def.Category == PartCategory.Bridge)
+            var homeCells = d.Parts.Where(Interior.HomeRule(d))
                 .SelectMany(p => Logistics.CellsOf(p, w, h)).ToList();
             var chosen = new HashSet<(int, int)>();
             // uzak istasyon önce: ana omurga önce çizilir, yakınlar ona bağlanır
@@ -188,8 +213,7 @@ public static class InteriorFit
         var it = Interior.For(d);
         float limit = (w + h) * Logistics.BlockedPenalty - 0.01f;
         var cost = (float[,])Logistics.Costs(d).Clone();
-        bool anyQ = d.Parts.Any(p => Logistics.IsQuarters(p.Def));
-        var homeCells = d.Parts.Where(p => anyQ ? Logistics.IsQuarters(p.Def) : p.Def.Category == PartCategory.Bridge).SelectMany(p => Logistics.CellsOf(p, w, h)).ToList();
+        var homeCells = d.Parts.Where(Interior.HomeRule(d)).SelectMany(p => Logistics.CellsOf(p, w, h)).ToList();
         var doorCells = new HashSet<(int, int)>();
         for (int i = 0; i < d.Parts.Count && homeCells.Count > 0 && doorCells.Count < 12; i++)
         {

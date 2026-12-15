@@ -991,11 +991,48 @@ public partial class ShipView
         n.Seat(1.76f, H - 0.3f, Mathf.Pi);
     }
 
+    // ------------------------------------------------------------------ ranza bölmesi
+    /// <summary>Ranza bölmesi (v0.72, küçük gövde): dar kamara. Uzun kenar boyunca alt alta ranzalar, uçta dolap ve askı; masa yok.</summary>
+    private static void RoomBunk(Pen n, int beds)
+    {
+        float W = n.W, H = n.H;
+        bool tall = H >= W;
+        float L = tall ? H : W, S = tall ? W : H;   // uzun ve kısa kenar
+        void R(float u, float v, float lu, float lv, Color c) { if (tall) n.Rect(v, u, lv, lu, c); else n.Rect(u, v, lu, lv, c); }
+        void B(float u, float v, float lu, float lv, Color c) { if (tall) n.Box(v, u, lv, lu, c); else n.Box(u, v, lu, lv, c); }
+        n.Floor = new Color(0.2f, 0.19f, 0.24f);
+        n.FloorBase(0.25f);
+        R(0.1f, 0.1f, L - 0.2f, S - 0.2f, n.C(0.27f, 0.22f, 0.25f));                                  // yolluk halı
+        beds = Mathf.Clamp(beds, 2, 4);
+        float locker = 0.3f, span = (L - 0.2f - locker) / beds, bw = S - 0.24f;
+        Color[] blankets = { new(0.62f, 0.33f, 0.24f), new(0.28f, 0.42f, 0.52f), new(0.4f, 0.46f, 0.3f) };
+        for (int k = 0; k < beds; k++)
+        {
+            float u = 0.1f + k * span + 0.03f, bl = span - 0.06f;
+            B(u, 0.12f, bl, bw, new Color(0.3f, 0.32f, 0.37f));                                        // ranza kasası
+            R(u + 0.02f, 0.14f, bl - 0.04f, bw - 0.04f, n.C(0.82f, 0.8f, 0.74f));                      // çarşaf
+            var bc = blankets[k % 3];
+            R(u + 0.02f, 0.14f + bw * 0.38f, bl - 0.04f, bw * 0.62f - 0.04f, n.C(bc));                 // battaniye
+            R(u + 0.02f, 0.14f + bw * 0.38f, bl - 0.04f, 0.03f, n.C(bc.Lightened(0.3f)));              // kıvrım
+            R(u + 0.06f, 0.16f, bl - 0.12f, 0.1f, n.C(0.96f, 0.95f, 0.9f));                            // yastık
+            if (n.Race != 5 && n.R(300 + k) < 0.4f)                                                     // vardiya dışı uyuyan tayfa (sabit)
+            {
+                float hu = u + bl * 0.5f, hv = 0.21f;
+                var (hx, hy) = tall ? (hv, hu) : (hu, hv);
+                n.Disc(hx, hy, 0.05f, n.C(n.Ink)); n.Disc(hx, hy, 0.04f, n.C(0.9f, 0.76f, 0.62f));
+            }
+        }
+        float lu = L - 0.1f - locker + 0.03f;                                                           // dolap + askıdaki tulum
+        B(lu, 0.12f, locker - 0.06f, bw * 0.55f, new Color(0.34f, 0.37f, 0.43f));
+        R(lu + 0.04f, 0.12f + bw * 0.62f, locker - 0.14f, bw * 0.3f, n.C(n.Trim.Darkened(0.2f)));
+    }
+
     // ------------------------------------------------------------------ kamara
     /// <summary>Kamara (v0.63): halı, duvar boyunca ranzalar (kapasite kadar yatak, yastık duvar tarafında), dolap, masa ve tabureler, sabit sıcak lamba.</summary>
     private static void RoomQuarters(Pen n, int beds)
     {
         float W = n.W, H = n.H;
+        if (Mathf.Min(W, H) < 1.5f) { RoomBunk(n, beds); return; }
         n.Floor = new Color(0.2f, 0.19f, 0.24f);
         n.FloorBase(0.25f);
         // halı

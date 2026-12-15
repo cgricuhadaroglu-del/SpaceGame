@@ -146,9 +146,23 @@
       "x": 1.5,
       "y": 4.5,
       "rot": 0
+    },
+    {
+      "part": "bunk",
+      "x": 2,
+      "y": 0.5,
+      "rot": 90
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 1.5,
+      "rot": 0
     }
   ],
   "shape": null,
   "stance": null,
-  "look": null
+  "look": null,
+  "race": null,
+  "role": null
 }

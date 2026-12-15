@@ -158,9 +158,17 @@
       "x": 1.5,
       "y": 4.5,
       "rot": 0
+    },
+    {
+      "part": "bunk",
+      "x": 6.5,
+      "y": 6,
+      "rot": 0
     }
   ],
   "shape": null,
   "stance": null,
-  "look": null
+  "look": null,
+  "race": null,
+  "role": null
 }

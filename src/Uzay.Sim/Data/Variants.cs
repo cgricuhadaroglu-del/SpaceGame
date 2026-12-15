@@ -19,7 +19,7 @@ public sealed record VariantDef
 public static class Variants
 {
     public const char Sep = '@';
-    public static readonly string[] Excluded = { "corridor", "quarters", "quarters_large", "door", "radiator" };
+    public static readonly string[] Excluded = { "corridor", "quarters", "quarters_large", "bunk", "door", "radiator" };
 
     public static bool IsVariant(string id) => id.IndexOf(Sep) >= 0;
     public static string BaseOf(string id) => id.IndexOf(Sep) is var i and >= 0 ? id[..i] : id;

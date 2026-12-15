@@ -250,16 +250,50 @@ public partial class EditorScreen
     private void Furnish()
     {
         CancelGhost();
-        var before = _parts.Count;
-        var fit = InteriorFit.Furnish(CurrentBlueprint(), _data.Catalog, _data.Build);
-        var parts = fit.Parts.Where(p => _parts.Contains(p) || Available(p.Part) > 0).ToList();
-        if (parts.Count <= before) { _status.Text = Tr("EDITOR_FURNISH_NONE"); return; }
+        var bp = CurrentBlueprint();
+        var fit = InteriorFit.Furnish(bp, _data.Catalog, _data.Build);
+        var parts = fit.Parts;
+        // kariyer: eklenen parça depoda ya da tersanede olmalı. Kapı için zırh bölünmüşse ve kapı/levha alınamıyorsa
+        // zırha dokunmayan düzene düşülür (yalnız oda ve koridor); o da alınamıyorsa alınabildiği kadarı konur.
+        string? missing = Lacking(parts);
+        int doors = fit.Doors;
+        if (missing is not null && doors > 0)
+        {
+            parts = _parts.Concat(fit.Parts.Where(p => p.Part is InteriorFit.Quarters or InteriorFit.Bunk or InteriorFit.Corridor && !_parts.Contains(p))).ToList();
+            doors = 0;
+            missing = Lacking(parts) ?? missing;
+        }
+        if (Lacking(parts) is not null)
+        {
+            var left = parts.Where(p => !_parts.Contains(p)).GroupBy(p => p.Part).ToDictionary(g => g.Key, g => Available(g.Key));
+            parts = parts.Where(p => _parts.Contains(p) || left[p.Part]-- > 0).ToList();
+        }
+        int rooms = parts.Count(p => p.Part is InteriorFit.Quarters or InteriorFit.Bunk) - _parts.Count(p => p.Part is InteriorFit.Quarters or InteriorFit.Bunk);
+        int corridors = parts.Count(p => p.Part == InteriorFit.Corridor) - _parts.Count(p => p.Part == InteriorFit.Corridor);
+        if (rooms <= 0 && corridors <= 0 && doors <= 0)
+        {
+            var audit = InteriorFit.Audit(bp, _data.Catalog);
+            _status.Text = missing is not null ? string.Format(Tr("EDITOR_FURNISH_STOCK"), Tr("PART_" + missing.ToUpperInvariant()))
+                : audit.Free == 0 ? Tr("EDITOR_FURNISH_FULL") : Tr("EDITOR_FURNISH_NONE");
+            return;
+        }
         Remember();
         _parts.Clear();
         _parts.AddRange(parts);
         Rebuild();
-        _status.Text = string.Format(Tr("EDITOR_FURNISHED"), parts.Count - before);
+        _status.Text = string.Format(Tr("EDITOR_FURNISHED"), Mathf.Max(0, rooms), Mathf.Max(0, corridors), doors);
         AudioDirector.Ui("ui_confirm");
+    }
+
+    /// <summary>Yeni düzende eldekinden (depo + tersane) fazla istenen ilk parça; hepsi karşılanıyorsa null.</summary>
+    private string? Lacking(System.Collections.Generic.IReadOnlyList<PartPlacement> parts)
+    {
+        foreach (var g in parts.GroupBy(p => p.Part))
+        {
+            int had = _parts.Count(p => p.Part == g.Key);
+            if (g.Count() > had && g.Count() - had > Available(g.Key)) return g.Key;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ parça paleti

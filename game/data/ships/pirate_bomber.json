@@ -86,9 +86,17 @@
       "x": 3.5,
       "y": 3.5,
       "rot": 0
+    },
+    {
+      "part": "bunk",
+      "x": 2,
+      "y": 3.5,
+      "rot": 90
     }
   ],
   "shape": null,
   "stance": null,
-  "look": null
+  "look": null,
+  "race": null,
+  "role": null
 }

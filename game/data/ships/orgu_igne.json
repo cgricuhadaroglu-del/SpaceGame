@@ -6,27 +6,44 @@
     {
       "part": "orgu_pulse",
       "x": 6.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "orgu_pulse",
       "x": 5.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "engine_orgu",
       "x": 0.5,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "bridge",
       "x": 4,
-      "y": 1.5
+      "y": 1.5,
+      "rot": 0
     },
     {
       "part": "reactor_small",
       "x": 2,
-      "y": 1
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 2.5,
+      "rot": 0
     }
   ],
   "shape": [
@@ -34,5 +51,8 @@
     "#######",
     "####..."
   ],
-  "look": "orgu"
+  "stance": null,
+  "look": "orgu",
+  "race": null,
+  "role": null
 }

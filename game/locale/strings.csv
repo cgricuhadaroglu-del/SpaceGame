@@ -2450,6 +2450,7 @@ ACT_EMPIRE,Empire,İmparatorluk
 EMPIRE_CLOSE,Close ({0}),Kapat ({0})
 PART_CORRIDOR,Corridor,Koridor
 PART_QUARTERS,Crew Quarters,Mürettebat Odası
+PART_BUNK,Bunk Cabin,Ranza Bölmesi
 EMPIRE_ROUTE_TO_ALERT,Plot route to the base under attack,Saldırı altındaki üsse rota çiz
 EMPIRE_ROUTE_SET,Route set: follow the gate markers,Rota çizildi: kapı işaretlerini izle
 TOAST_ROUTE_TO_ALERT,Route plotted to {0}.,{0} sistemine rota çizildi.
@@ -4726,9 +4727,11 @@ EDITOR_MIRROR_3,Mirror: four-way,Ayna: dört yön
 EDITOR_CANT_AFFORD,"Not enough credits: this refit costs {0:0} ¢, you have {1:0} ¢","Kredi yetmiyor: bu değişiklik {0:0} ¢, sende {1:0} ¢ var"
 EDITOR_HELPERS,Helpers,Yardımcılar
 EDITOR_FURNISH,Fit interior,İç düzeni tamamla
-EDITOR_FURNISH_TIP,"Adds quarters, corridors and doors to empty cells so the crew reaches everything. Existing parts stay.","Boş hücrelere yaşam odası, koridor ve kapı ekler; tayfa her yere ulaşır. Var olan parçalara dokunmaz."
-EDITOR_FURNISH_NONE,Nothing to add: the interior is already complete or there is no room,Eklenecek bir şey yok: iç düzen tamam ya da yer kalmadı
-EDITOR_FURNISHED,Interior fitted: {0} parts added,İç düzen tamamlandı: {0} parça eklendi
+EDITOR_FURNISH_TIP,"Adds crew quarters (a bunk cabin on hulls under 30 cells), corridors and doors to empty cells so the crew reaches everything. Existing parts stay. Crewless hulls only get service corridors.","Boş karelere yaşam odası (30 kareden küçük gövdede ranza bölmesi), koridor ve kapı ekler; tayfa her yere ulaşır. Var olan parçalara dokunmaz. Tayfasız gövdeye yalnız bakım koridoru çeker."
+EDITOR_FURNISH_NONE,Nothing to add: the interior is already complete,Eklenecek bir şey yok: iç düzen zaten tamam
+EDITOR_FURNISH_FULL,No empty cell left for a room or a corridor: remove a part or add hull cells,"Oda ya da koridor için boş kare kalmadı: bir parça sök ya da gövdeye kare ekle"
+EDITOR_FURNISH_STOCK,"The interior needs {0}, but it is neither in storage nor sold here","İç düzen için {0} gerekiyor, ama depoda yok ve burada satılmıyor"
+EDITOR_FURNISHED,"Interior fitted: {0} room, {1} corridor, {2} door","İç düzen tamamlandı: {0} oda, {1} koridor, {2} kapı"
 EDITOR_ROTATE,Rotate,Döndür
 EDITOR_ROTATE_TIP,"Rotate the part in hand, or the selection in place (R, Q/E)","Eldeki parçayı ya da seçimi yerinde döndür (R, Q/E)"
 EDITOR_FLIP,Flip,Çevir

@@ -75,9 +75,9 @@ public class InteriorTests
             if (InteriorFit.Crewless(bp)) { Assert.Equal(0, a.Quarters); continue; }
             int want = InteriorFit.WantedQuarters(d.Hull);
             // yer varsa oda şart; 2×2 boş yeri kalmamış sıkışık gövdede (firkateyn, yük gemisi) tayfa köprüde yaşar
-            Assert.True(a.Quarters >= want || !a.HasRoom, $"{bp.Id}: {a.Quarters}/{want} yaşam odası, oysa yer var");
+            Assert.True(a.Quarters >= want || !a.HasRoom || InteriorFit.Small(d.Hull) /* küçük gövdede ranza isteğe bağlı (light_scout sabit) */, $"{bp.Id}: {a.Quarters}/{want} yaşam odası, oysa yer var");
             if (d.Hull.Cells >= 110) Assert.True(a.Quarters >= 2, $"{bp.Id}: büyük gemide {a.Quarters} yaşam odası");
-            if (a.Quarters > 0) Assert.True(a.Corridors > 0, $"{bp.Id}: yaşam odası var, koridor yok");
+            if (a.Quarters > 0 && !InteriorFit.Small(d.Hull)) Assert.True(a.Corridors > 0, $"{bp.Id}: yaşam odası var, koridor yok"); // küçük gövdede ranza köprünün dibinde
             // yaşam odası koridora ya da başka bir odaya açılır (zırhla çevrili değil): odadan her silaha yol var
             var it = Interior.For(d);
             float limit = (d.Hull.Width + d.Hull.Height) * Logistics.BlockedPenalty - 0.01f;
@@ -88,6 +88,35 @@ public class InteriorTests
             Assert.True(built.IsValid, $"{bp.Id}: {string.Join(",", built.Issues.Select(x => x.Code))}");
         }
         Assert.True(n >= 35);
+    }
+
+    [Fact]
+    public void Furnish_SmallHull_GetsBunkCabin_AndCrewlessGetsNoRoom()
+    {
+        // v0.72: 30 kareden küçük gövdede 2×2 oda yerine 1×2 ranza bölmesi (3 tayfa); köprü ev sayılmaya devam eder
+        var cat = Round5Tests.Cat;
+        Assert.Equal(3f, Logistics.QuartersCrewOf(cat.Parts[InteriorFit.Bunk]));
+        var scout = GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(TestData.DataDir, "ships", "light_scout.json")), "light_scout");
+        var d0 = ShipBuilder.Build(scout, cat).Design!;
+        Assert.True(InteriorFit.Small(d0.Hull));
+        var (parts, q, c, _) = InteriorFit.Furnish(scout, cat);
+        Assert.Equal(1, q);
+        Assert.Contains(parts, x => x.Part == InteriorFit.Bunk);
+        Assert.DoesNotContain(parts, x => x.Part == InteriorFit.Quarters);
+        Assert.True(c <= InteriorFit.CorridorCap(d0.Hull));
+        foreach (var p in scout.Parts) Assert.Contains(p, parts);
+        var built = ShipBuilder.Build(scout with { Parts = parts }, cat);
+        Assert.True(built.IsValid, string.Join(",", built.Issues.Select(x => x.Code)));
+        var d1 = built.Design!;
+        Assert.True(Interior.For(d1).AvgResponse >= Interior.For(d0).AvgResponse - 0.005f);
+        Assert.True(Logistics.Runners(d1) > Logistics.Runners(d0));
+        // ikinci kez: yeni ranza yok
+        Assert.Equal(0, InteriorFit.Furnish(scout with { Parts = parts }, cat).Quarters);
+        // tayfasız kule: oda yok
+        var tower = GameCatalog.Parse<Blueprint>(File.ReadAllText(Path.Combine(TestData.DataDir, "ships", "defense_tower.json")), "defense_tower");
+        var (tp, tq, _, _) = InteriorFit.Furnish(tower, cat);
+        Assert.Equal(0, tq);
+        Assert.DoesNotContain(tp, x => x.Part is InteriorFit.Bunk or InteriorFit.Quarters);
     }
 
     [Fact]

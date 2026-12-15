@@ -1,0 +1,15 @@
+{
+  "id": "bunk",
+  "category": "utility",
+  "tier": 1,
+  "width": 1,
+  "height": 2,
+  "mass": 0.8,
+  "hp": 20,
+  "powerDraw": 0.25,
+  "sprite": "quarters",
+  "tags": [
+    "quarters"
+  ],
+  "price": 400
+}

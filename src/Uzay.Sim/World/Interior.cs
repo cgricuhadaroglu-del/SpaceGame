@@ -28,15 +28,26 @@ public static class Interior
 
     public static bool IsHome(PartDef d) => Logistics.IsQuarters(d) || d.Category == PartCategory.Bridge;
 
+    /// <summary>
+    /// Tayfanın evi sayılan parçalar: yaşam odası varsa odalar, yoksa köprü. Tek ranza bölmesi (v0.72, toplam yatak bir odadan az)
+    /// herkesi almaz: köprü de ev sayılmaya devam eder.
+    /// </summary>
+    public static Func<PlacedPart, bool> HomeRule(ShipDesign d)
+    {
+        float berths = d.Parts.Sum(p => Logistics.QuartersCrewOf(p.Def));
+        if (berths <= 0) return p => p.Def.Category == PartCategory.Bridge;
+        if (berths < Logistics.QuartersCrew) return p => IsHome(p.Def);
+        return p => Logistics.IsQuarters(p.Def);
+    }
+
     public static float ResponseOf(float distance) => Math.Clamp(ResponseNear - ResponsePerStep * distance, ResponseMin, ResponseNear);
 
     private static Report Compute(ShipDesign d)
     {
         int w = d.Hull.Width, h = d.Hull.Height, n = d.Parts.Count;
         var parts = d.Parts;
-        bool hasQuarters = parts.Any(p => Logistics.IsQuarters(p.Def));
         // yaşam odası varsa tayfa orada yaşar; yoksa köprüde
-        var home = Logistics.Field(d, p => hasQuarters ? Logistics.IsQuarters(p.Def) : p.Def.Category == PartCategory.Bridge);
+        var home = Logistics.Field(d, HomeRule(d));
         var resp = new float[n];
         var dist = new float[n];
         float sum = 0; int counted = 0;
