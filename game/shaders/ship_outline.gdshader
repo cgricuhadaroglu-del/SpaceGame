@@ -5,9 +5,18 @@ shader_type canvas_item;
 
 uniform vec4 outline_color : source_color = vec4(0.118, 0.102, 0.09, 1.0);
 uniform float outline_px = 4.0; // doku pikseli (@2x)
+uniform float paint_k = 0.0;    // boya dokusu gücü (v0.70; ShipView ırka göre verir)
+uniform float paint_unit = 32.0; // hücre başına yerel piksel
+#include "res://shaders/paint.gdshaderinc"
+varying vec2 lp;
+
+void vertex() {
+	lp = VERTEX / paint_unit;
+}
 
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
+	bool body = c.a >= 0.5;
 	if (c.a < 0.5 && outline_px > 0.0) {
 		float m = 0.0;
 		vec2 px = TEXTURE_PIXEL_SIZE * outline_px;
@@ -21,5 +30,7 @@ void fragment() {
 			c = vec4(outline_color.rgb, outline_color.a * m);
 		}
 	}
-	COLOR = c * COLOR;
+	c *= COLOR;
+	if (body) c.rgb = paint_apply(c.rgb, lp, paint_k, max(fwidth(lp.x), fwidth(lp.y)));
+	COLOR = c;
 }
