@@ -126,3 +126,34 @@ Aile `ProfileOf(PartDef)` ile etiketten seçilir (`FireKind`):
 - Bulutta: `-- --autopilot --arsenal-demo=weapons:<id>,<id>,<id>,close` (üç silah yakın plan).
 
 Bilinen eksikler: ırk çizimine göre kayan dilimin kesim yeri elle ayarlanmadı (tek oran); taretlerde ikiz namlu sırayla ateşlemez; `siege_cannon` ve `spinal_lance` demo gemisinde görüntülenemedi (aynı kod yolu, gözle doğrulanmadı); kalabalık savaşta kare hızı ölçülmedi.
+
+## v0.64: namlu kesimi ırk çizimine göre + gerçek duman (15.12)
+
+Kullanıcı: "Geri kayan namlunun kesim yeri her ırkın çizimine göre elle ayarlanmadı. Ayarlayalım." ve "Duman efekti gerçekten güzel
+değil, gerçek bir duman gibi olması lazım; ama kullanıcı dumana boğulmasın."
+
+### Namlu kesimi (`ShipView.GunCuts.cs`)
+
+- v0.62 çizimi tek oranda boydan boya ikiye bölüyordu: ırk çizimine göre gövdeyi yırtıyor, kademe çerçevesi ve noktaları da kayıyordu.
+- Artık her silah ailesi × ırk için elle ölçülmüş dikdörtgen (`CutTable`: kesim X0, uç X1, bant Y0-Y1; doku oranı). Yalnız namlu bandı
+  kayar; gövde, dürbün, çerçeve yerinde kalır. Namlu kesim çizgisinde yuvasına GİRER (kesimin gerisi çizilmez), gövdeye binmez.
+- Aileler: cannon (top + kademeleri + buz/savaş beyi/çekim), flak, gatling, scatter, pulse1 (örgü darbe), sniper, plasma, thermal, kor, siege.
+  `CutFamily` çizim kimliğini aileye bağlar; çerçeveli kademe çiziminde bant çerçevenin içine kırpılır.
+- Irk farkı örnekleri: Orun topunda yalnız iğne ucu geri çekilir, Korsan topunda üst namlu çubuğu, Örgü plazmada öndeki iki kutu.
+- Kontrol: `python3 tools/artgen/guncuts.py cikti.png [parçalar] [geri tepme]` (solda kesim dikdörtgeni, sağda tam geri tepmiş hâl).
+  Yeni silah çiziminde tabloya satır ekle; tabloda olmayan çizim eski orana (`FireProfile.Split`) düşer.
+- Bilinen: ışık (emit) katmanı kaymaz; uçtaki parlama geri tepme anında yerinde kalır.
+
+### Duman (`SmokeFx.cs`, `shaders/smoke.gdshader`)
+
+- Oyundaki bütün duman tek yerden: namlu dumanı, mekanizma buharı, füze geri püskürmesi, hasar dumanı, patlama dumanı, füze izi, motor isi.
+  Eski beş ayrı çizim (CombatFx diskleri, ShipFx çemberi, ShipView namlu diskleri, GpuFx kahverengi bulut) kaldırıldı.
+- Görünüm: 8 çeşit kümeli topak dokusu (kodla üretilir, dosya yok); gölgelendirici yıldıza bakan yüzü açık, arka yüzü koyu çizer,
+  topak yaşlandıkça kenarından aşınarak tutamlara ayrılır, içi yavaşça kaynar. Topak hızla çıkar, sürtünmeyle durur, yavaş genişler.
+- Karakter: namlu açık gri, ince, kısa ömürlü, namlu yönünde; buhar beyazımsı, yana; hasar koyu isli sütun (gemi ilerleyince geride kalır);
+  patlama önce kor rengi sonra koyu gri, iri ve uzun; iz soluk ince. Enerji silahı duman çıkarmaz (v0.62 kuralı).
+- Sınırlar (boğmasın): toplam topak tavanı kaliteye göre 50/100/160; namlu ve iz dumanı tavanın %60'ında, hasar %80'inde kesilir;
+  aynı yere en çok 3-7 topak (yerel yoğunluk); kare başına en çok 24 üretim; zum 0,6 altında namlu/buhar/iz yok, 0,3 altında yalnız patlama;
+  düşük kalitede namlu dumanı yok; tepe saydamlığı en çok 0,5; gemi başına hasar dumanı saniyede en çok 2-3,6 topak (eskiden 9+);
+  seri atan silah her atışta değil 2-6 atışta bir tüter.
+- Yeni duman kaynağı eklerken `SmokeFx.Muzzle/Vent/Damage/Blast/Trail` çağır; başka yerde duman çizme.

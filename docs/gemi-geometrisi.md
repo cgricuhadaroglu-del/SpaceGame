@@ -79,3 +79,16 @@ Karo gövdeyle çizildikleri için sahibinin ırk paletini ve kaplamasını alı
 - Hasar görünümünde (yırtık kenar) biçimli kare kare gibi işlenir.
 - Tayfa yolu biçimli kareyi yürünür sayar (üstünde zırh varsa zaten kapalı).
 - Windows'ta fareyle elle denenmedi; bulutta `--editor-shapes` akışı ve iki görüntü ile doğrulandı.
+
+## v0.64: kare başına tek biçim (15.12)
+
+Kullanıcı: "Üçgen, yarım üçgen, ters yarım üçgen gibi karelerde 2 tane ters mirror üçgen aynı kareye yerleşmemeli."
+
+- Kural açık yazıldı (`ShipBuilder.CheckPlacement`): biçimli zırhın durduğu kareye hiçbir yön ve ailede ikinci biçimli parça, başka bir
+  parça da konamaz; üçgenin boş yarısı doldurulamaz. Çakışma payına (`OverlapTolerance`) bakılmaz. Önceden bu yalnız dikdörtgen çakışma
+  denetiminin yan etkisiyle engelleniyordu.
+- Gövde ızgarasında kare başına zaten tek harf var; biçimli fırça var olan kareyi çevirir, üstünde parça olan kareye dokunmaz.
+- Atölye: dolu biçimli kareye parça götürülünce ipucu "Bu karede zaten biçimli bir parça var: kare başına tek biçim".
+- Kayıt: geçerli tasarımlar değişmez. Elle düzenlenmiş dosyada aynı kareye iki üçgen yazılmışsa ilki kalır, ikincisi sorun sayılır.
+- Test: `CellShapeTests.ShapedCell_HoldsOnlyOnePiece_NoMirroredTwinInSameCell`, `ShippedDesigns_HaveAtMostOneShapedPiecePerCell`;
+  atölye kendi denemesi `--editor-shapes` dört ters/ayna denemesini reddeder.
