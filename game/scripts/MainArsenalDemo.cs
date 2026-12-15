@@ -9,7 +9,7 @@ using NVec = System.Numerics.Vector2;
 namespace Uzay.Game;
 
 /// <summary>
-/// Bulutta görsel kontrol (v0.61): `-- --autopilot --arsenal-demo=engines|weapons|armor`.
+/// Bulutta görsel kontrol (v0.61): `-- --autopilot --arsenal-demo=engines|weapons|armor [--arsenal-style=<ırk>]`.
 /// engines: her motor teknolojisinden bir deneme gemisi, tam itkide yerinde tutulur (alev ve iz yan yana kıyaslanır).
 /// weapons: her silah ailesinden bir gemi, karşıdaki hedef gemilere ateş eder.
 /// armor: sekiz zırh malzemesi tek gövdede yan yana.
@@ -22,7 +22,9 @@ public partial class Main
 
     private ShipDesign? DemoDesign(string id, string hull, int w, int h, IEnumerable<PartPlacement> parts)
     {
-        var bp = new Blueprint { Id = id, Hull = hull, Shape = Enumerable.Repeat(new string('#', w), h).ToArray(), Parts = parts.ToList() };
+        // v0.68: `--arsenal-style=<ırk>` deneme gemilerini o ırkın çizimiyle kurar (hedef gemi hariç)
+        var look = id == "demo_target" ? null : OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--arsenal-style="))?.Substring("--arsenal-style=".Length);
+        var bp = new Blueprint { Id = id + (look ?? ""), Hull = hull, Look = string.IsNullOrEmpty(look) ? null : look, Shape = Enumerable.Repeat(new string('#', w), h).ToArray(), Parts = parts.ToList() };
         var r = ShipBuilder.Build(bp, _data.Catalog, _data.Build);
         if (r.Design is null) GD.Print("ARSENAL demo kurulamadı ", id, ": ", string.Join(", ", r.Issues.Select(i => i.Code.ToString())));
         return r.Design;
@@ -84,11 +86,12 @@ public partial class Main
                 var at = origin + new NVec((i / rows) * 36f, (i % rows) * 7f);
                 var s = _sim.Spawn(d, at, 0, 0);
                 s.Control.Fire = true; s.Toughness = 50f;
+                if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--arsenal-style=")) is { } ast) s.Style = ast.Substring("--arsenal-style=".Length);
                 held.Add((s, at));
                 if (target is null) continue;
                 var tat = at + new NVec(17f, 0);
                 var t = _sim.Spawn(target, tat, 0, 1);
-                t.Toughness = 60f;
+                t.Toughness = 400f;
                 held.Add((t, tat));
             }
             _demoCam = Units.ToPixels(origin + new NVec(26f, (rows - 1) * 3.5f));
