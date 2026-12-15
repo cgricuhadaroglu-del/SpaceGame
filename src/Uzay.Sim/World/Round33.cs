@@ -373,7 +373,7 @@ public static class Roster
         a.Task = 1; Go(s, a, parts[src].CellCenter);
     }
 
-    private static void Go(Ship s, CrewAgent a, Vector2 dest) { a.Dest = dest; a.Path = Logistics.Path(s.Design, a.Pos, dest); a.PathAt = 0; }
+    private static void Go(Ship s, CrewAgent a, Vector2 dest) { a.Dest = dest; a.Path = Logistics.Path(s.Design, a.Pos, dest, doors: true); a.PathAt = 0; }
 
     /// <summary>Yol noktalarını izler (koridor ucuz olduğu için yol koridordan geçer). Döner: hâlâ yolda mı.</summary>
     private static bool Move(CrewAgent a, float step)

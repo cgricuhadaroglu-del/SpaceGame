@@ -19,8 +19,19 @@ public partial class ShipView
         return m is "composite" or "ceramic" or "dense" or "crystal" or "bio" ? m : null;
     }
 
+    /// <summary>
+    /// v0.70: Sayıcı (orgu) gövdesinde çelik/reaktif/nanit zırhın ırk çizimi yoktu, Kehribar'ın yeşil-kırmızı reaktif karosu çıkıyordu
+    /// (geminin çevresinde "küçük kırmızı kareler"). O gövdede düz zırh kodla, gövdeyle aynı koyu kafes levhası olarak çizilir.
+    /// </summary>
+    internal static string? CodeMaterial(PartDef d, string look)
+    {
+        if (CodeMaterial(d) is { } m) return m;
+        return look == "orgu" && d.Category == PartCategory.Armor && d.Shape is null && !d.HasTag("door") ? "lattice" : null;
+    }
+
     private static (Color Base, Color Hi, Color Line, string Tile) MaterialLook(string m) => m switch
     {
+        "lattice" => (new Color(0.2f, 0.21f, 0.24f), new Color(0.78f, 0.5f, 0.42f), new Color(0.05f, 0.05f, 0.06f), "plate"),
         "composite" => (new Color(0.2f, 0.22f, 0.25f), new Color(0.42f, 0.46f, 0.52f), new Color(0.08f, 0.09f, 0.1f), "plate"),
         "ceramic" => (new Color(0.82f, 0.8f, 0.74f), new Color(1f, 0.98f, 0.92f), new Color(0.42f, 0.4f, 0.37f), "ceramic"),
         "dense" => (new Color(0.3f, 0.29f, 0.33f), new Color(0.56f, 0.55f, 0.62f), new Color(0.05f, 0.05f, 0.06f), "plate"),
@@ -69,6 +80,14 @@ public partial class ShipView
                 t.DrawLine(hex[3] + new Vector2(2, 1.5f), hex[4] + new Vector2(1, 2), M(new Color(1f, 1f, 1f, 0.5f)), 1.2f, true);
                 break;
             }
+            case "lattice":
+                // Sayıcı kafes levhası: iç içe iki kare (ırkın küp dili), köşelerde sayı çentikleri
+                t.DrawRect(o.Grow(-s * 0.2f), M(new Color(0f, 0f, 0f, 0.3f)));
+                t.DrawRect(o.Grow(-s * 0.2f), M(new Color(hi, 0.45f)), false, 1.2f);
+                t.DrawRect(o.Grow(-s * 0.36f), M(new Color(hi, 0.28f)));
+                foreach (var (fx, fy) in new[] { (0.1f, 0.1f), (0.9f, 0.1f), (0.9f, 0.9f), (0.1f, 0.9f) })
+                    t.DrawRect(new Rect2(c0 + new Vector2(fx, fy) * s - new Vector2(s * 0.035f, s * 0.035f), new Vector2(s * 0.07f, s * 0.07f)), M(new Color(ln, 0.9f)));
+                break;
             case "dense":
                 // kalın çerçeve, çukur orta, dört iri cıvata
                 t.DrawRect(o.Grow(-s * 0.16f), M(new Color(0f, 0f, 0f, 0.35f)));

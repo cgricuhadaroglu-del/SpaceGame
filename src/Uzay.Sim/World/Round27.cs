@@ -38,6 +38,8 @@ public static class Logistics
     public const float Speed = 6f, Load = 3f, CorridorCost = 0.4f, FreeCost = 1f, PartCost = 1.6f, BufferShots = 4f;
     /// <summary>Kapı hücresi (zırhtan geçiş) ve zırh: zırh tayfayı keser (Cosmoteer), yürüyüş yalnız kapıdan.</summary>
     public const float DoorCost = 1f, Blocked = -2f, ArmorDetour = 10f, OutsideDetour = 6f, BlockedPenalty = 1.5f;
+    /// <summary>Kapısız oda duvarından geçmenin ek bedeli (v0.70): tayfa kapıya dolanır, yalnız kapı yoksa duvardan geçer.</summary>
+    public const float WallDetour = 60f;
     public const int QuartersCrew = 6, BridgeCrew = 2, CellsPerCrew = 6;
     /// <summary>Standart yaşam odası alanı (2×2); büyük oda alanı oranında çok tayfa barındırır.</summary>
     public const float QuartersArea = 4f;
@@ -95,9 +97,11 @@ public static class Logistics
     }
 
     /// <summary>Hücreden hücreye en ucuz yürüyüş yolu (hücre merkezleri, hedef dahil). Yol yoksa yalnız hedef.</summary>
-    public static List<Vector2> Path(ShipDesign d, Vector2 from, Vector2 to)
+    /// <param name="doors">true: oda duvarından yalnız kapıdan geçilir (<see cref="Doors"/>); duvar <see cref="WallDetour"/> ile son çaredir.</param>
+    public static List<Vector2> Path(ShipDesign d, Vector2 from, Vector2 to, bool doors = false)
     {
         var cost = Costs(d);
+        var walls = doors ? World.Doors.For(d) : null;
         int w = cost.GetLength(0), h = cost.GetLength(1);
         int sx = Math.Clamp((int)from.X, 0, w - 1), sy = Math.Clamp((int)from.Y, 0, h - 1);
         int tx = Math.Clamp((int)to.X, 0, w - 1), ty = Math.Clamp((int)to.Y, 0, h - 1);
@@ -118,6 +122,7 @@ public static class Logistics
                 int nx = c.Item1 + dx, ny = c.Item2 + dy;
                 if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
                 float step = cost[nx, ny] == Blocked ? ArmorDetour : cost[nx, ny] < 0 ? OutsideDetour : cost[nx, ny]; // zırh / gövde dışı: son çare
+                if (walls is not null && walls.Wall(c.Item1, c.Item2, nx, ny)) step += WallDetour;
                 float nd = dc + step;
                 if (nd < dist[nx, ny]) { dist[nx, ny] = nd; prev[nx, ny] = c.Item1 + c.Item2 * w; pq.Enqueue((nx, ny), nd); }
             }

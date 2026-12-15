@@ -39,68 +39,18 @@ public partial class ShipView
     {
         if (ReferenceEquals(_doorsFor, d)) return _doors;
         _doorsFor = d;
+        // v0.70: kapı yerleri simülasyonda (Uzay.Sim.World.Doors): tayfa da aynı kapılardan yürür
+        var map = Uzay.Sim.World.Doors.For(d);
         int w = d.Hull.Width, h = d.Hull.Height;
-        var owner = new int[w, h];
-        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) owner[x, y] = -1;
-        for (int i = 0; i < d.Parts.Count; i++)
-        {
-            var r = d.Parts[i].Rect;
-            for (int y = Mathf.FloorToInt(r.Y + 0.01f); y < Mathf.CeilToInt(r.Y + r.H - 0.01f); y++)
-                for (int x = Mathf.FloorToInt(r.X + 0.01f); x < Mathf.CeilToInt(r.X + r.W - 0.01f); x++)
-                    if (x >= 0 && y >= 0 && x < w && y < h) owner[x, y] = i;
-        }
-        int At(int x, int y) => x >= 0 && y >= 0 && x < w && y < h ? owner[x, y] : -1;
+        int At(int x, int y) => x >= 0 && y >= 0 && x < w && y < h ? map.Owner[x, y] : -1;
         var list = new List<DoorSite>();
-        var has = new HashSet<int>();
-        void Add(int ax, int ay, int bx, int by)
+        foreach (var st in map.Sites)
         {
-            // (ax,ay) ile (bx,by) komşu hücreler; ortak kenarın ortasında 0,6 hücrelik açıklık
+            // komşu iki hücrenin ortak kenarının ortasında 0,6 hücrelik açıklık
             NVec a, b;
-            if (ax != bx) { float ex = Mathf.Max(ax, bx); a = new NVec(ex, ay + 0.2f); b = new NVec(ex, ay + 0.8f); }
-            else { float ey = Mathf.Max(ay, by); a = new NVec(ax + 0.2f, ey); b = new NVec(ax + 0.8f, ey); }
-            var s = new DoorSite { A = CellRect(d, a.X, a.Y, 0, 0).Position, B = CellRect(d, b.X, b.Y, 0, 0).Position, Mid = (a + b) / 2f, Pa = At(ax, ay), Pb = At(bx, by) };
-            list.Add(s);
-            if (s.Pa >= 0) has.Add(s.Pa);
-            if (s.Pb >= 0) has.Add(s.Pb);
-        }
-        // yol kapıları: koridor-koridor sınırı kapı değildir; aynı odanın aynı yüzünde (aynı komşu türüne) tek kapı kalır,
-        // adaylardan oda merkezine en yakını (tayfa yolunun en olası geçtiği yer)
-        bool Corr(int part) => part >= 0 && Uzay.Sim.World.Logistics.IsCorridor(d.Parts[part].Def);
-        var best = new Dictionary<(int, int, int), (float Score, int Ax, int Ay, int Bx, int By)>();
-        foreach (var (a, b) in Uzay.Sim.World.Interior.For(d).Doors)
-        {
-            var m = (a + b) / 2f;
-            int ax, ay, bx, by;
-            if (Mathf.IsEqualApprox(a.X, b.X)) { ax = (int)a.X - 1; ay = Mathf.FloorToInt(m.Y); bx = (int)a.X; by = ay; }
-            else { ax = Mathf.FloorToInt(m.X); ay = (int)a.Y - 1; bx = ax; by = (int)a.Y; }
-            int pa = At(ax, ay), pb = At(bx, by);
-            if (pa < 0 || pb < 0 || (Corr(pa) && Corr(pb))) continue;
-            if (Corr(pa)) { (pa, pb) = (pb, pa); }
-            int side = ax != bx ? (At(ax, ay) == pa ? 0 : 1) : (At(ax, ay) == pa ? 2 : 3);
-            var key = (pa, Corr(pb) ? -9 : pb, Corr(pb) ? side : 0);
-            float score = (new NVec(m.X, m.Y) - new NVec(d.Parts[pa].CX, d.Parts[pa].CY)).LengthSquared();
-            if (!best.TryGetValue(key, out var cur) || score < cur.Score) best[key] = (score, ax, ay, bx, by);
-        }
-        foreach (var v in best.Values) Add(v.Ax, v.Ay, v.Bx, v.By);
-        // yol geçmeyen iç oda: tek kapı. Önce koridora, yoksa başka bir iç odaya açılan, oda merkezine en yakın kenar.
-        for (int i = 0; i < d.Parts.Count; i++)
-        {
-            var p = d.Parts[i];
-            if (has.Contains(i) || Exterior(p) || Uzay.Sim.World.Logistics.IsCorridor(p.Def) || Uzay.Sim.World.Logistics.IsDoor(p.Def)) continue;
-            var r = p.Rect;
-            float bestS = float.MaxValue; (int, int, int, int) pick = default; bool found = false;
-            for (int y = Mathf.FloorToInt(r.Y + 0.01f); y < Mathf.CeilToInt(r.Y + r.H - 0.01f); y++)
-                for (int x = Mathf.FloorToInt(r.X + 0.01f); x < Mathf.CeilToInt(r.X + r.W - 0.01f); x++)
-                    foreach (var (ox, oy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
-                    {
-                        int o = At(x + ox, y + oy);
-                        if (o < 0 || o == i) continue;
-                        var q = d.Parts[o];
-                        if (Exterior(q) || Uzay.Sim.World.Logistics.IsDoor(q.Def)) continue;
-                        float score = new NVec(x + 0.5f + ox * 0.5f - p.CX, y + 0.5f + oy * 0.5f - p.CY).LengthSquared() + (Uzay.Sim.World.Logistics.IsCorridor(q.Def) ? 0f : 100f);
-                        if (score < bestS) { bestS = score; pick = (x, y, x + ox, y + oy); found = true; }
-                    }
-            if (found) Add(pick.Item1, pick.Item2, pick.Item3, pick.Item4);
+            if (st.Ax != st.Bx) { float ex = Mathf.Max(st.Ax, st.Bx); a = new NVec(ex, st.Ay + 0.2f); b = new NVec(ex, st.Ay + 0.8f); }
+            else { float ey = Mathf.Max(st.Ay, st.By); a = new NVec(st.Ax + 0.2f, ey); b = new NVec(st.Ax + 0.8f, ey); }
+            list.Add(new DoorSite { A = CellRect(d, a.X, a.Y, 0, 0).Position, B = CellRect(d, b.X, b.Y, 0, 0).Position, Mid = (a + b) / 2f, Pa = st.Pa, Pb = st.Pb });
         }
         // zırh kapısı parçaları
         for (int i = 0; i < d.Parts.Count; i++)

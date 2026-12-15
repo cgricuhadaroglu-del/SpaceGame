@@ -258,7 +258,7 @@ public partial class ShipView : Node2D
                     hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : hpRatio < 0.5f ? new Color(0.72f, 0.66f, 0.62f) : null);
                 continue;
             }
-            if (CodeMaterial(p.Def) is { } mat)
+            if (CodeMaterial(p.Def, design.Blueprint.Look ?? Ship?.Style ?? "") is { } mat)
             {
                 // malzeme zırhı (v0.61) kodla çizilir: parça birden çok kareyse kare kare
                 var pr = PartRect(design, p);
@@ -1538,6 +1538,7 @@ public partial class EmitView : Node2D
             // 14.12: çatı kapalıyken iç parçaların (reaktör, kalkan, köprü) ışık maskesi çatının üstünden parlamasın
             bool inner = !ShipView.IsExterior(p);
             bool room = inner && !Source._lod && (ShipView.RoomOf(p.Def) != ShipView.Room.None || Uzay.Sim.World.Logistics.IsQuarters(p.Def));   // v0.63: kodla çizilen odada simge ışık maskesi yok
+            if (ShipView.CodeMaterial(p.Def, design.Blueprint.Look ?? ship.Style ?? "") == "lattice") room = true; // v0.70: kodla çizilen Sayıcı zırhında sprite ışığı yok
             if (!room && ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe && Source.SplitGun(p))
             {
                 // v0.65: geri tepen silahın ışık maskesi de iki dilim; namlu bandındaki ışık namluyla birlikte kayar
