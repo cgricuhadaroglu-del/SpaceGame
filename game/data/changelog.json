@@ -3,6 +3,23 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.56", "date": "2026-12-15",
+      "tr": [
+        "Kare içi geometriler: gövde karesi artık dik üçgen, üçgen, pahlı ya da yuvarlak köşeli olabilir. Atölyede gövde aracının altındaki biçim düğmeleri ya da T ile seç, R ile döndür, F ile çevir.",
+        "Biçimli zırh: dik üçgen, üçgen, pahlı ve yuvarlak köşe zırh (T1 ve nanit T4). Boşluğa ya da gövdenin kenarına koyunca altındaki kare o biçimi alır.",
+        "Biçimli kare gerçek geometridir: mermi boş yarıdan geçer, kare alanı kadar can, kütle ve fiyat taşır, komşusuna yalnız dolu kenarından bağlıdır.",
+        "Büyük gemi parçaları (gövde sınıfına kilitli): büyük ve ana gemi iticisi, 5×5 dev sürücü, kuşatma topu, omurga mızrağı, 4×4 kuşatma tareti, füze silosu, nokta savunma bataryası, 4×4 ve 5×5 reaktör, 3×3 kalkan, ana gemi ambarı ve hangarı, kondansatör bankası, zırh bloğu ve perdesi.",
+        "Beş yeni hazır gemi: Ok korvet, Pahlı firkateyn, Burç kruvazörü, Kuşatma zırhlısı, Dev."
+      ],
+      "en": [
+        "In-tile geometry: a hull tile can now be a wedge, a triangle, bevelled or round-cornered. In the workshop pick the shape under the hull tool or with T, rotate with R, flip with F.",
+        "Shaped armor: wedge, triangle, bevelled and rounded armor (T1 and nanite T4). Placed on empty space or on the hull edge, the tile under it takes that shape.",
+        "A shaped tile is real geometry: shots pass the empty half, it carries hp, mass and price by its area, and it joins neighbours only along its solid edges.",
+        "Capital parts (locked to hull class): large and capital thrusters, the 5×5 Colossus drive, siege cannon, spinal lance, 4×4 siege turret, missile silo, point defense battery, 4×4 and 5×5 reactors, 3×3 shield, capital cargo hold and hangar, capacitor bank, armor block and bulkhead.",
+        "Five new ready-made ships: Arrow corvette, Bevel frigate, Bastion cruiser, Siege battleship, Colossus."
+      ]
+    },
+    {
       "version": "0.53", "date": "2026-12-15",
       "tr": [
         "Gemi gövdeleri ayrıntılandı: kare ızgarasına oturan kaplama levhaları, derz, perçin, bakım kapağı, havalandırma ızgarası, kenar ışığı ve yıpranma. Küçük ve orta gövdeler iki kat çözünürlükte.",
