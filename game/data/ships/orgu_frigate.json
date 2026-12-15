@@ -1,0 +1,344 @@
+{
+  "id": "orgu_frigate",
+  "nameKey": "SHIP_ORGU_FRIGATE",
+  "hull": "hull_destroyer",
+  "parts": [
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 0.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 5.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 5.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 5.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_orgu",
+      "x": 5.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 5,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 7,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 13.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 13.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 13.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 13.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 8.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "orgu_pulse",
+      "x": 8.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 3,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 7,
+      "y": 8,
+      "rot": 0
+    },
+    {
+      "part": "orgu_lance",
+      "x": 7,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "orgu_lance",
+      "x": 7,
+      "y": 13,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 10,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 11,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 7,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 11.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 11.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 1.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 8.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 8.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 5.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 8.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 5.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_nanite",
+      "x": 8.5,
+      "y": 13.5,
+      "rot": 0
+    }
+  ],
+  "shape": [
+    ".....####.....",
+    ".....####.....",
+    ".....####.....",
+    ".....####.....",
+    "......##......",
+    "####.####.####",
+    "##############",
+    "##############",
+    "####.####.####",
+    "......##......",
+    ".....####.....",
+    ".....####.....",
+    ".....####.....",
+    ".....####....."
+  ],
+  "look": "orgu",
+  "race": "orgu",
+  "role": "frigate"
+}

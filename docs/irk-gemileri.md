@@ -1,0 +1,85 @@
+# Irka özel gövde ve gemiler (v0.57, 15.12)
+
+Kullanıcı notu (v0.56 sonrası): "farklı ırklar zayıf kaldı: yeni gemiler ırka göre yalnız renk ve kaplama değiştiriyor, ırka özel gövde
+biçimi ya da gemi yok" ve "Kül ve Sayıcılar istasyonu oyunda hiçbir sistemde çıkmıyor".
+
+## Gemiler
+
+6 ırk × 6 sınıf = 36 hazır gemi: `game/data/ships/<ırk>_<sınıf>.json`. Irk: `kehribar, mavi, korsan, orun, kul, orgu` (Sayıcılar).
+Sınıf: `hauler` (M), `corvette` (M), `frigate` (L), `cruiser` (XL), `battleship` (XXL ~300 kare), `dreadnought` (XXL ~460 kare).
+Şablonda `race`, `role` ve `look` (= ırk) alanları dolu: gemi kimin elinde olursa olsun kendi ırkının kaplamasıyla çizilir.
+
+| Irk | Siluet kuralı | Köşe biçimi | Donanım |
+|---|---|---|---|
+| Kehribar | motor bloğu, bel çentiği, yan çıkıntılar, kama burun | gövdede pah, burunda dik üçgen | top, füze, kuşatma topu, ağır zırh (tam kaplama) |
+| Mavi | damla gövde, kıçta ince kanatçık | yalnız yuvarlak | ışın, çok taret, çok kalkan, ince zırh |
+| Korsan | asimetrik: üstte öne taşan silah kolu, altta geride motor kolu, ısırıklar | karışık, bazı köşeler çıplak | roket, füze, torpido, art yakıcı, yamalı zırh |
+| Orun | buruna açılan hilal, iki boynuz | yalnız yuvarlak | çan mızrağı, boşluk mızrağı, rezonans motoru |
+| Kül | ok ucu, kırlangıç kuyruk, büyük gemide boyuna yarık | dik üçgen + üçgen uç | toz saçan, faz motoru, az zırh az kalkan; gövdede kor çatlağı çizimi |
+| Sayıcılar | köprülerle bağlı küp kümesi | yok (düz kare) | ray darbesi, ray tareti, sessiz motor; tayfasız (köprü düğümleri) |
+
+Kül'ün kor çatlağı kodla çizilir: `game/scripts/ShipView.RaceMarks.cs` (`DrawEmberCracks`, yalnız `race == "kul"` gemilerde).
+Irk gövdeli Kül ve korsan gemisinde eski süzülen bıçak / eklenti kanat (`ShipView.RaceForm.cs`) çizilmez; Orun dokunaçları ve Sayıcı küpleri kalır.
+
+## Üretici
+
+`tools/Uzay.ShipGen` (depoda, bu kez scratch değil). Depo kökünde:
+
+```
+dotnet run --project tools/Uzay.ShipGen            # 36 dosyayı yeniden yazar
+dotnet run --project tools/Uzay.ShipGen -- --dry --show kul   # yazmadan, siluetleri basarak
+dotnet run --project tools/Uzay.ShipGen -- --ref   # var olan hazır gemilerin aynı sayıları (karşılaştırma)
+```
+
+- `Silhouette.cs`: ırk başına siluet işlevi (u = kıç→burun, v = üst→alt), hedef kare sayısına en yakın boy, köşeleri biçimlendirme.
+- `Kits.cs`: ırk × sınıf donanım tablosu.
+- `Fitter.cs`: motor (kıç), köprü, reaktör, yaşam odaları / köprü düğümleri, sabit silah (burun), kalkan, taret (kenar), ekler → güç dengesi →
+  `InteriorFit.Furnish` → zırh → kütle ve ikmal düzeltmesi → ısı (radyatör).
+- `Program.cs`: `InteriorTests` ile aynı ölçütlerle denetler; biri tutmazsa dosya yazılmaz ve çıkış kodu 1.
+
+Belirleyici: aynı kod aynı dosyaları verir. Siluet ya da tablo değişince yeniden çalıştır ve testleri koş.
+
+## Oyunda nerede çıkar
+
+`Simulation.RaceShips` ayrı listedir (ortak tersane listesi `ShipyardDesigns` değişmedi). Seçim `World/RaceKit.cs`:
+
+- `RaceKit.For(sim, tasarım, üslup)`: devriye, akın karşılama filosu, büyük savaş savunması, çatışma muhafızı. Orun, Kül, Sayıcılar HEP kendi
+  gemisine döner; Kehribar ve Mavi'de karo gövdeli v0.56 gemileri hep, resimli gövdeli ortak tasarımların kimliğe göre sabit yarısı döner
+  (ırka boyanmış Blender gövdeleri de görünmeye devam eder).
+- Korsan: akın lideri kruvazörü, kamp lideri, büyük savaş armadasının ağırları ve hafiflerinin yarısı korsan ırk gemisi; korsan
+  bölgesinde (tehlike 2+) her beşinci sıradan korsan çıkışı `korsan_corvette`.
+- Yük gemisi trafiği: kadim ırk sisteminde hep, cumhuriyette iki gemiden biri ırkın `hauler` gemisi.
+- Tersane: `RaceKit.Yard`: yanaşılan sistemin sahibinin ırk gemileri (nadir bölgede Orun). Benzersiz parçalı gemi (bütün Sayıcı gemileri)
+  satılmaz. Korsan gemisi satılmaz (korsanın istasyonu yok); ele geçirilebilir.
+- Kimlikle arama (`Fleet.FindDesign`, görev grupları, keşif) ırk gemilerini de bulur; filo kaydı şablonu gömer.
+
+## Kül ve Sayıcılar sistemleri
+
+`galaxy.json` iki yeni taraf: `ash` (üslup `kul`) ve `tally` (üslup `orgu`), `kind: Republic`, `elder: true`.
+`GalaxyGenerator.PlaceElders`: galaksi kurulduktan SONRA, ayrı rastgele akışla; her biri sahipsiz sınırdan başlangıca ve ötekine en uzak
+bir başkent + büyük galakside en çok 3 komşu sistem alır (24 sistemde 1-2, 200 sistemde 4). Başkentte en az 2, ötekilerde en az 1 istasyon
+(`s<id>_e<k>`). Var olan sistem, kapı ve istasyonlar değişmez. 12 sistemden küçük galakside çalışmaz.
+
+Kayıt uyumu: `Galaxy.WorldRev` / `SaveGame.WorldRev` (0 = v0.56 ve öncesi, 1 = kadim bölgeler var). `GeneratorVersion` ARTIRILMADI.
+Eski kayıt yüklenirken dünya `Generate(..., rev: save.WorldRev)` ile kurulur: eski kayıtta kadim sistem yoktur, kayıt bozulmaz.
+Yeni dünya adımı eklerken `GalaxyGenerator.CurrentRev` artırılır ve adım `rev >= N` koşuluna bağlanır.
+
+## Bulutta görüntü
+
+```
+-- --autopilot --no-hdr --zoom2=3 --race-fleet=frigate,cruiser:40:28          # altı ırk yan yana
+-- --autopilot --no-hdr --race-fleet=corvette:18:14:kul,orun:2                 # roller:aralıkX:aralıkY:ırklar:sütun
+-- --autopilot --no-hdr --zoom2=2 --elder-demo=ash    (ya da tally)            # kadim sistem: istasyon + kendi gemileri
+```
+
+## Bilinen sınırlar (dürüst not)
+
+- Denge ÖLÇÜLMEDİ. Sayılar aynı sınıftaki ortak gemilerle aynı mertebede (`--ref` ile karşılaştırıldı) ama savaşta denenmedi;
+  ırk gemileri T4-T5 parça taşıdığı için bazıları (Orun, Kül korveti) erken oyunda ortak korvetten güçlü ve pahalı.
+- Parça yerleşimi kurallı ama otomatik: iç düzen geçerli (ikmal, müdahale, ısı testleri geçiyor), elle tasarlanmış kadar derli toplu değil.
+- Küçük sınıflarda (korvet, yük gemisi ~55 kare) siluet farkı büyüklere göre zayıf; Kehribar ile Mavi korveti uzaktan en çok renkle ayrılır.
+- Kül ve Sayıcılar "cumhuriyet" kurallarıyla işler (pazar, itibar, devriye, kanun). Hikâyedeki "Kül'ü kimse görmedi" ve düşman Kül / Sayıcı
+  kamplarıyla çelişki var; hikâye metni ve ilişkiler bu turda değiştirilmedi. Kendi istasyon türleri yok, ortak türlerden gelir.
+- Kadim sistemler eskiden sahipsiz sınırdı: korsan kampları ve tehlike düzeyi (orta) yerinde kalır.
+- Eski kayıtlarda Kül ve Sayıcılar sistemi çıkmaz (bilerek); ırk gemileri eski kayıtta da devriyelerde çıkar.
+- Windows'ta elle denenmedi; bulutta görüntü ve 733 testle doğrulandı.

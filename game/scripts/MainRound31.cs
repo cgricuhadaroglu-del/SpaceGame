@@ -188,6 +188,57 @@ public partial class Main
                 _sim.Clock.Paused = true;
             };
         }
+        if (args.FirstOrDefault(a => a.StartsWith("--elder-demo=")) is { } ed)
+        {
+            // bulutta görsel kontrol (v0.57): kadim ırkın (ash = Kül, tally = Sayıcılar) başkent sistemi: istasyon + kendi devriyesi ve yük gemileri
+            string fid = ed.Substring("--elder-demo=".Length);
+            if (_sim.Galaxy.Systems.FirstOrDefault(s => s.Owner == fid && s.Stations.Count > 0) is { } es)
+            {
+                var est = es.Stations[0];
+                _sim.DebugEnterSystem(es.Id, est.Position + new NVec(-58, 26));
+                _holdStill = true; ResetViews();
+                GD.Print($"[Uzay] elder-demo {fid}: sistem {es.Name}, {es.Stations.Count} istasyon ({string.Join(",", es.Stations.Select(s => s.Def.Kind))}), toplam {_sim.Galaxy.Systems.Count(s => s.Owner == fid)} sistem");
+                GetTree().CreateTimer(0.4).Timeout += () =>
+                {
+                    if (Player is not { } ep) return;
+                    string style = _sim.Galaxy.Faction(fid).ArtStyle;
+                    string[] roles = { "frigate", "corvette", "hauler", "cruiser" };
+                    for (int i = 0; i < roles.Length; i++)
+                        if (Uzay.Sim.World.RaceKit.Ship(_sim, style, roles[i]) is { } d)
+                        {
+                            var s = _sim.Spawn(d, ep.Position + new NVec(-26 + (i % 2) * 44, -34 + i * 17), 0f, 0, Uzay.Sim.AI.AiKind.None);
+                            s.Style = style;
+                        }
+                    _sim.Clock.Paused = true;
+                };
+            }
+        }
+        if (args.FirstOrDefault(a => a.StartsWith("--race-fleet=")) is { } rf)
+        {
+            // bulutta görsel kontrol (v0.57): altı ırkın aynı sınıftaki KENDİ gemileri yan yana. --race-fleet=corvette,frigate[:aralıkX:aralıkY]
+            _holdStill = true;
+            GetTree().CreateTimer(0.4).Timeout += () =>
+            {
+                if (Player is not { } lp) return;
+                lp.Teleport(lp.Position + new NVec(0, -600), 0); lp.Velocity = NVec.Zero; // istasyondan uzak, boş uzay
+                var seg = rf.Substring("--race-fleet=".Length).Split(':');
+                var roles = seg[0].Split(',');
+                float gx = seg.Length > 1 ? float.Parse(seg[1], System.Globalization.CultureInfo.InvariantCulture) : 22f;
+                float gy = seg.Length > 2 ? float.Parse(seg[2], System.Globalization.CultureInfo.InvariantCulture) : 18f;
+                var races = seg.Length > 3 ? seg[3].Split(',') : new[] { "kehribar", "mavi", "korsan", "orun", "kul", "orgu" };
+                int cols = seg.Length > 4 ? int.Parse(seg[4]) : races.Length;
+                for (int ri = 0; ri < races.Length; ri++)
+                    for (int di = 0; di < roles.Length; di++)
+                        if (Uzay.Sim.World.RaceKit.Ship(_sim, races[ri], roles[di]) is { } rd)
+                        {
+                            int col = ri % cols, row = ri / cols + di * ((races.Length + cols - 1) / cols);
+                            int rows = roles.Length * ((races.Length + cols - 1) / cols);
+                            var rs = _sim.Spawn(rd, lp.Position + new NVec((col - (cols - 1) / 2f) * gx, (row - (rows - 1) / 2f) * gy), 0f, 0, Uzay.Sim.AI.AiKind.None);
+                            rs.Style = races[ri];
+                        }
+                _sim.Clock.Paused = true;
+            };
+        }
         if (args.Contains("--orgu-demo") && _sim.NpcDesigns.TryGetValue("orgu_igne", out var ig))
         {
             _sim.Mech.ResearchAll = true;

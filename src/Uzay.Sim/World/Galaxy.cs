@@ -21,7 +21,7 @@ public sealed class StarSystem
     public Vector2 MapPosition { get; init; }
     public required string StarType { get; init; }
     public Vector2 StarPosition { get; init; }
-    public required string Owner { get; init; }
+    public required string Owner { get; set; }
     /// <summary>Tehlike düzeyi 0-2. Korsan yuvası yok edilince bir düşer.</summary>
     public int Danger { get; set; }
     /// <summary>Korsan yuvası (korsan bölgesindeki sistemlerde).</summary>
@@ -63,6 +63,9 @@ public sealed class Galaxy
 {
     public int Seed { get; init; }
     public int GeneratorVersion { get; init; }
+    /// <summary>Dünya düzeltme adımı (v0.57): 0 = eski kayıtların galaksisi (kadim ırk bölgesi yok), 1 = Kül ve Sayıcılar sistemleri var.
+    /// Üretici sürümü değişmeden eklenen, eski kayıtları bozmayan adımlar bununla açılır; kayıt kendi değerini taşır.</summary>
+    public int WorldRev { get; init; }
     public required GalaxyDef Def { get; init; }
     public List<StarSystem> Systems { get; } = new();
     public int StartSystem { get; set; }

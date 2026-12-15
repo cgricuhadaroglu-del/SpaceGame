@@ -110,7 +110,7 @@ Görsel kontrol: `-- --autopilot --station-level=N [--station-close] --station-s
 - `engine2` ailesi (iyon, füzyon...), nokta savunma, torpido, hangar hâlâ ortak biçimde.
 - Yalnız görüntü kodu ve sanat değişti; oyun kuralları (`Uzay.Sim`) değişmediği için testler yeniden koşulmadı. Derleme 0 hata.
 
-# Büyük parçalar, taret simgesi, ikincil motorlar, istasyon türleri (v0.57, 15.12)
+# Büyük parçalar, taret simgesi, ikincil motorlar, istasyon türleri (v0.58, 15.12)
 
 Kullanıcı notu: büyük parçalar var olan çizimin büyütülmüşüydü; taretin atölye simgesi eskiydi; iyon/füzyon motoru, nokta savunma,
 torpido, hangar ortak biçimdeydi; istasyonlar yalnız "sınır karakolu" türüyle görülmüştü.

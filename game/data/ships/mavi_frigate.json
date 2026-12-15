@@ -1,0 +1,264 @@
+{
+  "id": "mavi_frigate",
+  "nameKey": "SHIP_MAVI_FRIGATE",
+  "hull": "hull_destroyer",
+  "parts": [
+    {
+      "part": "engine_mavi",
+      "x": 2,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "engine_mavi",
+      "x": 3,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "engine_ion",
+      "x": 3.5,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "engine_ion",
+      "x": 3.5,
+      "y": 1,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 11,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 6,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 8,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "mavi_beam",
+      "x": 16,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "mavi_beam",
+      "x": 15,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "laser_t2",
+      "x": 15,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "laser_t2",
+      "x": 13,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t3",
+      "x": 8,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 10,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "turret_t4",
+      "x": 10,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "point_defense",
+      "x": 8.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "point_defense",
+      "x": 7.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "capacitor",
+      "x": 4.5,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "capacitor",
+      "x": 6.5,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 13,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 12,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 5,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 11.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 11.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 14.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 2.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_plate",
+      "x": 4.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 14.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 2.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 16.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 4.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
+      "x": 16.5,
+      "y": 4.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 14.5,
+      "y": 5.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 2.5,
+      "y": 6.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
+      "x": 5.5,
+      "y": 6.5,
+      "rot": 90
+    }
+  ],
+  "shape": [
+    "..p##m...........",
+    "..############m..",
+    "p###############m",
+    "#################",
+    "o###############n",
+    "..############n..",
+    "..o##n..........."
+  ],
+  "stance": {
+    "distance": 2,
+    "facing": 0,
+    "orbit": false
+  },
+  "look": "mavi",
+  "race": "mavi",
+  "role": "frigate"
+}

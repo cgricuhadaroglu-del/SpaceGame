@@ -267,6 +267,7 @@ public partial class ShipView : Node2D
         if (_roof > 0f) DrawRoof(design, _roof);
         if (_roof > 0.3f && !_lod && cells is null) DrawSpineMotif(design, _roof);
         if (_roof > 0.3f && !_lod && cells is null) DrawSuperstructure(design, _roof);
+        if (design.Blueprint.Race == "kul") DrawEmberCracks(design);
         if (Ship.Cells is not null) DrawCellDamage(design); else _torn.Clear();
         if (Emblem >= 0) DrawLivery(design);
     }

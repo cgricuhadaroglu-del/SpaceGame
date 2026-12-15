@@ -1,0 +1,163 @@
+{
+  "id": "orun_hauler",
+  "nameKey": "SHIP_ORUN_HAULER",
+  "hull": "hull_hauler",
+  "parts": [
+    {
+      "part": "engine_orun",
+      "x": 1,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "engine_orun",
+      "x": 3,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 5,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "orun_chime",
+      "x": 6,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 5,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 6,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 3.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 7.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 1.5,
+      "y": 1.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 7.5,
+      "y": 1.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 2.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_round",
+      "x": 6.5,
+      "y": 2.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
+      "x": 0.5,
+      "y": 5.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
+      "x": 6.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 1.5,
+      "y": 6.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_round",
+      "x": 7.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 3.5,
+      "y": 7.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_nanite",
+      "x": 6.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_round",
+      "x": 7.5,
+      "y": 7.5,
+      "rot": 90
+    }
+  ],
+  "shape": [
+    "...p###m",
+    ".p#####n",
+    "p#####n.",
+    "######..",
+    "######..",
+    "o#####m.",
+    ".o#####m",
+    "...o###n"
+  ],
+  "stance": {
+    "distance": 1,
+    "facing": 1,
+    "orbit": true
+  },
+  "look": "orun",
+  "race": "orun",
+  "role": "hauler"
+}

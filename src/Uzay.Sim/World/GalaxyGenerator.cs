@@ -10,11 +10,14 @@ namespace Uzay.Sim.World;
 /// </summary>
 public static class GalaxyGenerator
 {
-    public static Galaxy Generate(GalaxyDef def, EconomyDef start, int seed)
+    /// <summary>Güncel dünya düzeltme adımı (yeni oyunlar bununla kurulur; eski kayıt kendi adımıyla).</summary>
+    public const int CurrentRev = 1;
+
+    public static Galaxy Generate(GalaxyDef def, EconomyDef start, int seed, int rev = CurrentRev)
     {
         var rng = new Random(unchecked(seed * 7919 + def.GeneratorVersion * 104729));
         int n = Math.Max(2, def.SystemCount);
-        var galaxy = new Galaxy { Seed = seed, GeneratorVersion = def.GeneratorVersion, Def = def };
+        var galaxy = new Galaxy { Seed = seed, GeneratorVersion = def.GeneratorVersion, WorldRev = rev, Def = def };
 
         // --- 1. harita konumları: diskte, aralıklı ---
         float radius = def.MapRadius * MathF.Sqrt(n / 24f) / MathF.Sqrt(MathF.Max(def.Density, 0.1f));
@@ -94,6 +97,7 @@ public static class GalaxyGenerator
         Nebulae.Place(galaxy, seed);
         Lore.Place(galaxy, seed);
         Hazards.Place(galaxy, seed);
+        if (rev >= 1) PlaceElders(galaxy, adj, seed);
         return galaxy;
     }
 
@@ -221,8 +225,8 @@ public static class GalaxyGenerator
     {
         int n = adj.Length;
         var owners = new string?[n];
-        var republics = def.Factions.Where(f => f.Kind == FactionKind.Republic && !f.Minor).ToList();
-        var minors = def.Factions.Where(f => f.Kind == FactionKind.Republic && f.Minor).ToList();
+        var republics = def.Factions.Where(f => f.Kind == FactionKind.Republic && !f.Minor && !f.Elder).ToList();
+        var minors = def.Factions.Where(f => f.Kind == FactionKind.Republic && f.Minor && !f.Elder).ToList();
         var pirate = def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate);
         startSystem = rng.Next(n);
         if (republics.Count == 0) return owners;
@@ -403,6 +407,58 @@ public static class GalaxyGenerator
                 X = fp.X, Y = fp.Y, Radius = 30, Count = 18,
                 Goods = fieldType.Goods, MinAmount = fieldType.MinAmount, MaxAmount = fieldType.MaxAmount,
             }, rng, ref nextId);
+    }
+
+    /// <summary>
+    /// Kadim ırk bölgeleri (v0.57: Kül, Sayıcılar). Galaksinin geri kalanı kurulduktan SONRA, ayrı rastgele akışla çalışır:
+    /// aynı seed'in sistemleri, kapıları ve var olan istasyonları değişmez. Her kadim ırk sahipsiz sınırdan bir başkent
+    /// (başlangıca ve öteki kadim başkente en uzak) ve büyük galakside birkaç komşu sistem alır; başkentte en az iki,
+    /// öteki sistemlerinde en az bir istasyonu olur. 12 sistemden küçük galakside (demo, deneme) çalışmaz.
+    /// </summary>
+    private static void PlaceElders(Galaxy galaxy, List<int>[] adj, int seed)
+    {
+        var def = galaxy.Def;
+        var elders = def.Factions.Where(f => f.Elder).ToList();
+        int n = galaxy.Systems.Count;
+        if (elders.Count == 0 || n < 12) return;
+        bool Free(StarSystem s) => galaxy.Faction(s.Owner).Kind == FactionKind.None && !s.RareZone && !s.HasNest && s.Id != galaxy.StartSystem;
+        var dists = new List<int[]> { Bfs(adj, galaxy.StartSystem) };
+        int extra = Math.Min(3, (int)MathF.Round(n * 0.04f));
+        var allowed = def.Archetypes.Where(a => a.Owners.Contains(FactionKind.Republic)).ToList();
+        foreach (var e in elders)
+        {
+            var cap = galaxy.Systems.Where(Free).OrderByDescending(s => dists.Min(d => d[s.Id])).ThenBy(s => s.Id).FirstOrDefault();
+            if (cap is null) break;
+            var cd = Bfs(adj, cap.Id);
+            dists.Add(cd);
+            var own = new List<StarSystem> { cap };
+            own.AddRange(galaxy.Systems.Where(s => s != cap && Free(s) && cd[s.Id] == 1).OrderBy(s => s.Id).Take(extra));
+            foreach (var sys in own)
+            {
+                sys.Owner = e.Id;
+                sys.Danger = Math.Min(sys.Danger, 1);
+                var rng = new Random(unchecked(seed * 53 + sys.Id * 131 + 9));
+                int want = sys == cap ? 2 : 1;
+                var pool = allowed.Where(a => sys.Stations.All(s => s.Def.Kind != a.Id)).ToList();
+                for (int k = 0; sys.Stations.Count < want && pool.Count > 0 && k < 4; k++)
+                {
+                    var arch = Pick(rng, pool, a => a.Weight)!;
+                    pool.Remove(arch);
+                    if (!TryPlace(rng, sys, 70, 190, p =>
+                            sys.Stations.All(s => Vector2.Distance(s.Position, p) > 70) &&
+                            sys.Gates.All(g => Vector2.Distance(g.Position, p) > 60) &&
+                            (!sys.HasNest || Vector2.Distance(sys.NestPosition, p) > 80), out var pos))
+                        continue;
+                    sys.Stations.Add(new Station(new StationDef
+                    {
+                        Id = $"s{sys.Id}_e{k}", NameKey = arch.NameKey, NameArg = sys.Name, Kind = arch.Id,
+                        X = MathF.Round(pos.X), Y = MathF.Round(pos.Y), Radius = arch.Radius,
+                        Market = arch.Market.Select(m => m with { Stock = MathF.Round(m.Stock * (0.7f + 0.6f * (float)rng.NextDouble())) }).Concat(arch.ExtraMarket).ToList(),
+                        SellsParts = arch.SellsParts.ToList(), Recipes = arch.Recipes,
+                    }));
+                }
+            }
+        }
     }
 
     /// <summary>

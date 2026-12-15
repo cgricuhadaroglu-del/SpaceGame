@@ -156,8 +156,9 @@ public static class Camps
             int band = ++m.BandSerial, n = 0, leader = 0;
             if (c.Boss && sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == (Research.Era(sim) >= 4 ? "battleship" : "heavy_cruiser")) is { } cap)
             {
-                var b = sim.Spawn(cap, c.Pos, 0, 1, AiKind.Pirate);
-                b.Style = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+                string bstyle = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+                var b = sim.Spawn(RaceKit.For(sim, cap, bstyle, always: true), c.Pos, 0, 1, AiKind.Pirate);
+                b.Style = bstyle;
                 b.Camp = c.Index + 1; b.CampPos = c.Pos; b.CampRoam = c.Roaming; b.Band = band; b.Leader = true; leader = b.Id; n++;
             }
             bool machine = Tactics.MachineSystem(sim, sim.CurrentSystem);

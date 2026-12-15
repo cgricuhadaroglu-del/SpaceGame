@@ -61,6 +61,9 @@ public sealed record FactionDef
     public string ArtStyle { get; init; } = "";
     /// <summary>Küçük güç (GDD MVP: 2 büyük + 2 küçük güç): cumhuriyet kurallarıyla işler ama az sistem alır.</summary>
     public bool Minor { get; init; }
+    /// <summary>Kadim ırk (v0.57: Kül, Sayıcılar): cumhuriyet kurallarıyla işler ama ana sahiplik dağıtımına girmez;
+    /// galaksi kurulduktan sonra ayrı bir adımda sahipsiz sınırdan birkaç sistem alır (<see cref="World.GalaxyGenerator"/> PlaceElders).</summary>
+    public bool Elder { get; init; }
 }
 
 /// <summary>Üretilen istasyonların şablonu: pazar ve satılan parçalar (stok ±%30 oynar).</summary>

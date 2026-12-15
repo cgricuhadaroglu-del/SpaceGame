@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Irka özel hazır gemi üretici (docs/irk-gemileri.md): siluet + parça yerleşimi + iç düzen, game/data/ships/<ırk>_<sınıf>.json yazar. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Uzay.ShipGen</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Uzay.Sim\Uzay.Sim.csproj" />
+  </ItemGroup>
+</Project>

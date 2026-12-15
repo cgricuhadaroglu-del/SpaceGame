@@ -3,6 +3,19 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.57", "date": "2026-12-15",
+      "tr": [
+        "Irka özel gemiler: altı ırkın her birinin kendi gövde biçimiyle altı sınıfı var (yük gemisi, korvet, firkateyn, kruvazör, savaş gemisi, dretnot). Kehribar açılı ve çıkıntılı, Mavi damla biçimli, Korsan asimetrik ve yamalı, Orun hilal, Kül ok ucu ve kor çatlaklı, Sayıcılar köprülerle bağlı küp kümesi.",
+        "Devriyeler, akın filoları, korsan kampı liderleri ve yük gemileri artık sahibinin ırk gemileriyle de uçar. Irk gemileri yalnız o ırkın tersanesinde satılır.",
+        "Kül ve Sayıcılar artık galakside birkaç sistemin sahibi: kendi istasyonları, devriyeleri ve yük gemileri var. Yalnız yeni oyunlarda; eski kayıtlar kendi galaksisiyle açılır."
+      ],
+      "en": [
+        "Race ships: each of the six races now has six classes with its own hull shape (hauler, corvette, frigate, cruiser, battleship, dreadnought). Amber is angular with sponsons, Azure is a teardrop, pirates are lopsided and patched, Orun is a crescent, the Ash are an arrowhead with ember cracks, the Tally are cubes joined by bridges.",
+        "Patrols, raid fleets, pirate camp leaders and haulers now also fly their owner's race ships. Race ships are sold only at that race's shipyards.",
+        "The Ash and the Tally now own a few systems in the galaxy, with their own stations, patrols and haulers. New games only; old saves open with their own galaxy."
+      ]
+    },
+    {
       "version": "0.56", "date": "2026-12-15",
       "tr": [
         "Kare içi geometriler: gövde karesi artık dik üçgen, üçgen, pahlı ya da yuvarlak köşeli olabilir. Atölyede gövde aracının altındaki biçim düğmeleri ya da T ile seç, R ile döndür, F ile çevir.",

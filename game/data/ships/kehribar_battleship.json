@@ -1,0 +1,662 @@
+{
+  "id": "kehribar_battleship",
+  "nameKey": "SHIP_KEHRIBAR_BATTLESHIP",
+  "hull": "hull_battleship",
+  "parts": [
+    {
+      "part": "engine_titan",
+      "x": 2,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "engine_large",
+      "x": 1.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_large",
+      "x": 1.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "admiral_bridge",
+      "x": 18,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_capital",
+      "x": 11,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 5,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 11,
+      "y": 10,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 18,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
+      "x": 24,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "siege_cannon",
+      "x": 27,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "siege_cannon",
+      "x": 17,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t3",
+      "x": 27,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "cannon_t3",
+      "x": 27,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "shield_t4",
+      "x": 8,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "shield_t4",
+      "x": 14,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "turret_siege",
+      "x": 15,
+      "y": 12,
+      "rot": 0
+    },
+    {
+      "part": "turret_siege",
+      "x": 13,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 21.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_heavy",
+      "x": 21.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "pd_heavy",
+      "x": 10.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "pd_heavy",
+      "x": 19.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "pd_heavy",
+      "x": 19.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "pd_heavy",
+      "x": 9.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "capacitor_large",
+      "x": 6,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 8,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "thruster_capital",
+      "x": 23.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "thruster_capital",
+      "x": 18.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 16,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 14,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 16,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 16,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 12,
+      "y": 12,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 8,
+      "y": 9,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 6.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 25.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 16.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 22.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 17.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 19.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 7.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 15.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 21.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 20.5,
+      "y": 8.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 25.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 0.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_t5",
+      "x": 1.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 2.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 3.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 4.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 11.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_t5",
+      "x": 12.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 13.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 14.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 15.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 16.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 17.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 18.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 0.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 20.5,
+      "y": 1.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 22.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 8.5,
+      "y": 3.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 23.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 24.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 25.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 26.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 28.5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 28.5,
+      "y": 8.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_t5",
+      "x": 5.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 6.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 25.5,
+      "y": 9.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 26.5,
+      "y": 9.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 8.5,
+      "y": 10.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_t5",
+      "x": 9.5,
+      "y": 10.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 23.5,
+      "y": 10.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 18.5,
+      "y": 11.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 0.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 4.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 18.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 20.5,
+      "y": 12.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_t5",
+      "x": 21.5,
+      "y": 12.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge_t4",
+      "x": 22.5,
+      "y": 12.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 0.5,
+      "y": 13.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_t5",
+      "x": 1.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 2.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 3.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 4.5,
+      "y": 13.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 11.5,
+      "y": 13.5,
+      "rot": 180
+    },
+    {
+      "part": "armor_t5",
+      "x": 12.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_t5",
+      "x": 17.5,
+      "y": 13.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_bevel_t4",
+      "x": 18.5,
+      "y": 13.5,
+      "rot": 90
+    }
+  ],
+  "shape": [
+    "l###i......l######i..........",
+    "#####......########.l#a......",
+    "#####......########.###......",
+    "#####...l##############a.....",
+    "##########################a..",
+    "############################a",
+    "#############################",
+    "#############################",
+    "############################b",
+    "##########################b..",
+    "#####...k##############b.....",
+    "#####......########.###......",
+    "#####......########.k#b......",
+    "k###j......k######j.........."
+  ],
+  "look": "kehribar",
+  "race": "kehribar",
+  "role": "battleship"
+}

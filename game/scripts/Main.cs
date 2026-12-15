@@ -770,7 +770,7 @@ public partial class Main : Node2D
     }
 
     /// <summary>Boş dünya kurar (istasyonlar, taşlar, başlangıç gemisi). Kayıt yüklerken de temel budur.</summary>
-    private Simulation CreateWorld(int seed, int systemCount = 0, float density = 0)
+    private Simulation CreateWorld(int seed, int systemCount = 0, float density = 0, int rev = GalaxyGenerator.CurrentRev)
     {
         var sim = new Simulation(_data.Flight, _data.Combat);
         sim.SightsEnabled = true; // görülecek yerler (tur 31)
@@ -779,7 +779,7 @@ public partial class Main : Node2D
             SystemCount = systemCount > 0 ? systemCount : _data.Galaxy.SystemCount,
             Density = density > 0 ? density : _data.Galaxy.Density,
         };
-        sim.SetupGalaxy(GalaxyGenerator.Generate(def, _data.Economy, seed), _data.Economy);
+        sim.SetupGalaxy(GalaxyGenerator.Generate(def, _data.Economy, seed, rev), _data.Economy);
         sim.NestDesign = Design(_data.Economy.PirateNest);
         sim.Catalog = _data.Catalog;
         sim.TowerDesign = Design(_data.Economy.DefenseTower);
@@ -798,13 +798,16 @@ public partial class Main : Node2D
         // Örgü (robot ağı) gemileri: yalnız NPC
         foreach (var nid in new[] { "orgu_igne", "orgu_dugum", "orgu_cekirdek" })
             if (Design(nid) is { } nd) sim.NpcDesigns[nid] = nd;
+        // ırka özel hazır gemiler (v0.57): ortak tersane listesine girmez, RaceKit seçer
+        foreach (var bp in _data.Blueprints.Where(b => b.Race is not null).OrderBy(b => b.Id, StringComparer.Ordinal))
+            if (Design(bp.Id) is { } rd) sim.RaceShips.Add(rd);
         if (Session.Demo) Uzay.Sim.World.DemoMode.Apply(sim);
         return sim;
     }
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.56";
+    public const string Version = "0.57";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -852,7 +855,7 @@ public partial class Main : Node2D
         try
         {
             var save = SaveService.Read(slot);
-            var sim = CreateWorld(save.Seed, save.SystemCount, save.Density);
+            var sim = CreateWorld(save.Seed, save.SystemCount, save.Density, save.WorldRev); // eski kayıt kendi dünya adımıyla (kadim ırk bölgesi yok)
             SaveSystem.Restore(sim, save, _data.Catalog, _data.Build);
             sim.DemoMode = Session.Demo; // demo kaydı tam sürümde sınırsız devam eder (karar 376)
             Session.Sim = _sim = sim;

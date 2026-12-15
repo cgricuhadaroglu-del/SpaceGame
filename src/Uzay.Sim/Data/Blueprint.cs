@@ -17,6 +17,11 @@ public sealed record Blueprint
     public StanceDef? Stance { get; init; }
     /// <summary>Karo gövde görünümü (v0.44): benzersiz gemilerin kendi paleti (kor, yolcu, filiz, sur, gri); null = sahibinin stili.</summary>
     public string? Look { get; init; }
+    /// <summary>Irka özel gemi (v0.57): "kehribar", "mavi", "korsan", "orun", "kul", "orgu"; null = ortak tersane tasarımı.
+    /// Irk gemisi yalnız o ırkın filolarında ve tersanesinde çıkar (<see cref="World.RaceKit"/>).</summary>
+    public string? Race { get; init; }
+    /// <summary>Irk filosundaki yeri: "hauler", "corvette", "frigate", "cruiser", "battleship", "dreadnought"; null = boyuttan türetilir.</summary>
+    public string? Role { get; init; }
 }
 
 /// <summary>Mesafe 0 yakın / 1 orta / 2 uzak; yön 0 burun / 1 yan / 2 kıç; yörünge.</summary>

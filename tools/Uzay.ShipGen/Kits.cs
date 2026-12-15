@@ -1,0 +1,94 @@
+using Uzay.Sim.Data;
+
+namespace Uzay.ShipGen;
+
+/// <summary>Irk donanım tabloları. Dizin: 0 yük gemisi, 1 korvet, 2 firkateyn, 3 kruvazör, 4 savaş gemisi, 5 dretnot.</summary>
+public static class Kits
+{
+    public static readonly string[] Races = { "kehribar", "mavi", "korsan", "orun", "kul", "orgu" };
+    public static readonly string[] RoleSlug = { "hauler", "corvette", "frigate", "cruiser", "battleship", "dreadnought" };
+
+    public sealed record Kit(
+        (string Id, int N)[] Engines,
+        (string Id, int N)[] Guns,     // sabit, burna bakan
+        (string Id, int N)[] Turrets,  // kenarlara
+        (string Id, int N)[] Shields,
+        string Reactor,
+        (string Id, int N)[] Extras,   // ambar, hangar, sığa, tarayıcı...
+        string Armor, double ArmorCover, string Bridge = "bridge");
+
+    static (string, int)[] L(params (string, int)[] x) => x;
+
+    public static StanceDef? Stance(string race) => race switch
+    {
+        "mavi" => new StanceDef(2, 0, false),
+        "kul" => new StanceDef(0, 0, true),
+        "orun" => new StanceDef(1, 1, true),
+        "korsan" => new StanceDef(0, 0, false),
+        _ => null,
+    };
+
+    public static Kit Of(string race, int k) => race switch
+    {
+        // Kehribar: kinetik top, füze, ağır zırh
+        "kehribar" => k switch
+        {
+            0 => new(L(("engine_medium", 2)), L(), L(("turret_light", 2)), L(("shield_generator", 1)), "reactor_small", L(("cargo_bay", 4)), "armor_plate", 1.0),
+            1 => new(L(("engine_medium", 2)), L(("cannon", 2)), L(("turret_light", 2)), L(("shield_generator", 1)), "reactor_small", L(), "armor_plate", 1.0),
+            2 => new(L(("engine_heavy", 2), ("engine_small", 2)), L(("cannon_t2", 2), ("missile_rack", 2)), L(("turret", 2)), L(("shield_t2", 1)), "reactor_small", L(("missile_magazine", 1)), "armor_reactive", 1.0),
+            3 => new(L(("engine_large", 2), ("engine_medium", 2)), L(("cannon_t3", 2), ("flak_cannon", 2)), L(("turret_heavy", 2), ("turret", 2)), L(("shield_t3", 2)), "reactor_large", L(("missile_magazine", 1), ("cargo_bay", 1)), "armor_reactive", 1.0),
+            4 => new(L(("engine_titan", 1), ("engine_large", 2)), L(("siege_cannon", 2), ("cannon_t3", 2)), L(("turret_siege", 2), ("turret_heavy", 2), ("pd_heavy", 4)), L(("shield_t4", 2)), "reactor_capital", L(("capacitor_large", 1), ("cargo_bay_t3", 1), ("thruster_capital", 2)), "armor_t5", 1.0, "admiral_bridge"),
+            _ => new(L(("engine_colossus", 2), ("engine_large", 2)), L(("siege_cannon", 3), ("cannon_t3", 4)), L(("turret_siege", 4), ("turret_heavy", 4), ("pd_battery", 4)), L(("shield_capital", 3)), "reactor_core", L(("missile_silo", 2), ("capacitor_bank", 2), ("cargo_hold_capital", 1), ("thruster_capital", 2)), "armor_t5", 1.0, "admiral_bridge"),
+        },
+        // Mavi: ışın, çok taret, kalkan; zırh ince
+        "mavi" => k switch
+        {
+            0 => new(L(("engine_mavi", 2)), L(), L(("point_defense", 2)), L(("shield_t2", 2)), "reactor_small", L(("cargo_bay", 3)), "armor_plate", 0.5),
+            1 => new(L(("engine_mavi", 1), ("engine_ion", 2)), L(("mavi_beam", 2)), L(("point_defense", 2)), L(("shield_t2", 1)), "reactor_small", L(), "armor_plate", 0.5),
+            2 => new(L(("engine_mavi", 2), ("engine_ion", 2)), L(("mavi_beam", 2), ("laser_t2", 2)), L(("turret_t4", 2), ("point_defense", 2)), L(("shield_t3", 2)), "reactor_small", L(("capacitor", 2)), "armor_plate", 0.55),
+            3 => new(L(("engine_mavi", 3), ("engine_ion", 2)), L(("laser_t3", 4)), L(("turret_t4", 4), ("pd_heavy", 2)), L(("shield_t3", 3)), "reactor_large", L(("capacitor_large", 1), ("scanner_long", 1)), "armor_nanite", 0.6),
+            4 => new(L(("engine_fusion", 2), ("engine_mavi", 2)), L(("laser_t4", 4)), L(("turret_nova", 2), ("turret_t4", 4), ("pd_battery", 2)), L(("shield_capital", 2)), "reactor_capital", L(("capacitor_bank", 1), ("scanner_long", 1), ("thruster_large", 2)), "armor_nanite", 0.65, "admiral_bridge"),
+            _ => new(L(("engine_colossus", 1), ("engine_fusion", 2), ("engine_mavi", 2)), L(("spinal_lance", 2), ("laser_t4", 4)), L(("turret_nova", 4), ("turret_t4", 4), ("pd_battery", 4)), L(("shield_capital", 4)), "reactor_core", L(("capacitor_bank", 2), ("hangar_capital", 1), ("thruster_capital", 2)), "armor_nanite", 0.7, "admiral_bridge"),
+        },
+        // Korsan: roket, füze, torpido, art yakıcı; yamalı zırh
+        "korsan" => k switch
+        {
+            0 => new(L(("engine_medium", 1), ("engine_small", 2)), L(("rocket_pod", 2)), L(("turret_light", 2)), L(), "reactor_small", L(("smuggler_hold", 2), ("cargo_bay", 2)), "armor_plate", 0.5),
+            1 => new(L(("engine_afterburner", 1), ("engine_small", 2)), L(("rocket_pod", 4), ("cannon", 1)), L(("turret_light", 2)), L(), "reactor_small", L(), "armor_plate", 0.55),
+            2 => new(L(("engine_afterburner", 2), ("engine_small", 2)), L(("missile_rack", 3), ("flak_cannon", 2)), L(("turret", 2), ("turret_light", 2)), L(("shield_generator", 1)), "reactor_small", L(("missile_magazine", 1)), "armor_plate", 0.6),
+            3 => new(L(("engine_afterburner", 2), ("engine_heavy", 2)), L(("torpedo_launcher", 2), ("missile_t3", 3), ("cannon_t2", 2)), L(("turret", 3), ("turret_heavy", 1)), L(("shield_t2", 1)), "reactor_large", L(("hangar", 1), ("missile_magazine", 2)), "armor_reactive", 0.6),
+            4 => new(L(("engine_large", 2), ("engine_afterburner", 3)), L(("torpedo_launcher", 3), ("missile_t4", 4), ("cannon_t3", 2)), L(("turret_heavy", 3), ("turret", 4)), L(("shield_t3", 2)), "reactor_large", L(("missile_silo", 1), ("hangar", 2), ("missile_magazine", 2)), "armor_reactive", 0.65),
+            _ => new(L(("engine_titan", 2), ("engine_afterburner", 4)), L(("torpedo_launcher", 4), ("missile_t4", 6), ("cannon_t3", 2)), L(("turret_heavy", 5), ("turret", 6)), L(("shield_t3", 3)), "reactor_capital", L(("missile_silo", 3), ("hangar", 3), ("missile_magazine", 3)), "armor_reactive", 0.65),
+        },
+        // Orun: çan mızrağı, boşluk mızrağı, rezonans motoru, kendini onaran kabuk
+        "orun" => k switch
+        {
+            0 => new(L(("engine_orun", 2)), L(("orun_chime", 1)), L(), L(("shield_t3", 1)), "reactor_small", L(("cargo_bay_t3", 3)), "armor_nanite", 0.5),
+            1 => new(L(("engine_orun", 2)), L(("orun_chime", 2)), L(("point_defense", 2)), L(("shield_t3", 1)), "reactor_small", L(), "armor_nanite", 0.6),
+            2 => new(L(("engine_orun", 2)), L(("orun_chime", 4)), L(("turret_t4", 2)), L(("shield_t3", 2)), "reactor_small", L(("repair_beam", 1)), "armor_nanite", 0.7),
+            3 => new(L(("engine_orun", 4)), L(("orun_chime", 4), ("void_lance", 2)), L(("turret_t4", 4)), L(("shield_t4", 2)), "reactor_large", L(("repair_beam_t4", 2)), "armor_nanite", 0.75),
+            4 => new(L(("engine_orun", 7)), L(("void_lance", 4), ("orun_chime", 4)), L(("turret_plasma", 2), ("turret_t4", 4)), L(("shield_t4", 4)), "reactor_large", L(("repair_beam_t4", 2), ("capacitor_large", 2)), "armor_nanite", 0.8),
+            _ => new(L(("engine_fusion", 2), ("engine_orun", 8)), L(("void_lance", 6), ("orun_chime", 6)), L(("turret_plasma", 4), ("turret_t4", 6)), L(("shield_capital", 3)), "reactor_capital", L(("repair_beam_t4", 4), ("capacitor_bank", 2)), "armor_nanite", 0.8),
+        },
+        // Kül: toz saçan, faz motoru; hızlı, ince zırh, az kalkan
+        "kul" => k switch
+        {
+            0 => new(L(("engine_kul", 2)), L(("kul_dust", 1)), L(), L(), "reactor_small", L(("cargo_bay_t3", 2)), "armor_nanite", 0.3),
+            1 => new(L(("engine_kul", 2)), L(("kul_dust", 3)), L(), L(), "reactor_small", L(), "armor_nanite", 0.35),
+            2 => new(L(("engine_kul", 3)), L(("kul_dust", 4)), L(("turret_t4", 2)), L(("shield_t2", 1)), "reactor_small", L(), "armor_nanite", 0.4),
+            3 => new(L(("engine_kul", 5)), L(("kul_dust", 6), ("plasma_t4", 2)), L(("turret_t4", 4)), L(("shield_t3", 1)), "reactor_large", L(("capacitor_large", 1)), "armor_nanite", 0.45),
+            4 => new(L(("engine_kul", 8)), L(("kul_dust", 8), ("plasma_t4", 4)), L(("turret_plasma", 3), ("turret_t4", 4)), L(("shield_t4", 2)), "reactor_large", L(("capacitor_large", 2)), "armor_nanite", 0.5),
+            _ => new(L(("engine_fusion", 2), ("engine_kul", 10)), L(("kul_dust", 12), ("plasma_t4", 4)), L(("turret_plasma", 5), ("turret_t4", 6)), L(("shield_t4", 3)), "reactor_capital", L(("capacitor_bank", 2)), "armor_nanite", 0.5),
+        },
+        // Sayıcılar: ray darbesi, sessiz motor; tayfasız
+        _ => k switch
+        {
+            0 => new(L(("engine_orgu", 4)), L(("orgu_pulse", 2)), L(), L(("shield_t3", 1)), "reactor_small", L(("cargo_bay_t3", 3)), "armor_nanite", 0.6),
+            1 => new(L(("engine_orgu", 4)), L(("orgu_pulse", 4)), L(("orgu_lance", 1)), L(("shield_t3", 1)), "reactor_small", L(), "armor_nanite", 0.7),
+            2 => new(L(("engine_orgu", 8)), L(("orgu_pulse", 6)), L(("orgu_lance", 2)), L(("shield_t3", 2)), "reactor_small", L(), "armor_nanite", 0.8),
+            3 => new(L(("engine_orgu", 14)), L(("orgu_pulse", 10)), L(("orgu_lance", 4)), L(("shield_t3", 3)), "reactor_large", L(("capacitor_large", 1)), "armor_nanite", 0.8),
+            4 => new(L(("engine_fusion", 2), ("engine_orgu", 16)), L(("orgu_pulse", 14)), L(("orgu_lance", 8), ("turret_plasma", 2)), L(("shield_t4", 4)), "reactor_large", L(("capacitor_large", 2)), "armor_t5", 0.85),
+            _ => new(L(("engine_fusion", 4), ("engine_orgu", 20)), L(("orgu_pulse", 20)), L(("orgu_lance", 12), ("turret_plasma", 4)), L(("shield_capital", 3)), "reactor_capital", L(("capacitor_bank", 2)), "armor_t5", 0.85),
+        },
+    };
+}

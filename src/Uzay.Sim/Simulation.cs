@@ -68,6 +68,8 @@ public sealed class Simulation
     /// <summary>Parça kataloğu (oyunda Main verir; testlerde boş olabilir): ırk donanımı için.</summary>
     public Data.GameCatalog? Catalog { get; set; }
     public Dictionary<string, ShipDesign> RaceDesigns { get; } = new();
+    /// <summary>Irka özel hazır gemiler (Blueprint.Race dolu; v0.57). Ortak tersane listesine girmez: World.RaceKit seçer.</summary>
+    public List<ShipDesign> RaceShips { get; } = new();
     /// <summary>Demo sınırları açık (World.DemoMode).</summary>
     public bool DemoMode { get; set; }
     /// <summary>Bilinen fiyatlar (World.PriceBook): "istasyon|mal" → son görülen.</summary>
@@ -524,6 +526,8 @@ public sealed class Simulation
     {
         float share = CurrentSystem.Danger >= 3 ? 0.45f : CurrentSystem.Danger == 2 ? 0.25f : 0f;
         var pick = PirateVariants.Count == 0 || rng.NextDouble() >= share ? PirateDesign! : PirateVariants[rng.Next(PirateVariants.Count)];
+        // korsan bölgesinde her beşinci çıkış korsanların kendi yamalı korveti (v0.57; rastgele akışı tüketmez)
+        if (CurrentSystem.Danger >= 2 && _nextId % 5 == 0 && World.RaceKit.Ship(this, "korsan", "corvette") is { } own) return own;
         return World.Round15.Counter(this, pick, rng); // karşı uyum (görev 335)
     }
 
@@ -818,10 +822,13 @@ public sealed class Simulation
         var unit = Vector2.Normalize(dir);
         var pos = midRoute ? from + dir * (0.2f + 0.5f * (float)_rng.NextDouble()) : from + unit * 14f;
         var design = TraderDesigns[_rng.Next(TraderDesigns.Count)];
+        string tstyle = TraderStyle();
+        // ırkın kendi yük gemisi: kadim ırklarda hep, cumhuriyetlerde iki gemiden biri
+        if (World.RaceKit.Ship(this, tstyle, "hauler") is { } rh && (tstyle is "orun" or "kul" or "orgu" || _nextId % 2 == 0)) design = rh;
         var ship = Spawn(design, pos, MathF.Atan2(unit.Y, unit.X), 0, AiKind.Trader);
         if (midRoute) ship.Velocity = unit * ship.Performance.TopSpeed * TraderAi.CruiseFactor * 0.8f;
         ship.Trade = new TradeRun { Destination = to, Station = toStation, Gate = toGate, Good = good, Amount = amount };
-        ship.Style = TraderStyle();
+        ship.Style = tstyle;
         return ship;
     }
 
