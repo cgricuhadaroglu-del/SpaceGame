@@ -157,3 +157,13 @@ değil, gerçek bir duman gibi olması lazım; ama kullanıcı dumana boğulmas�
   düşük kalitede namlu dumanı yok; tepe saydamlığı en çok 0,5; gemi başına hasar dumanı saniyede en çok 2-3,6 topak (eskiden 9+);
   seri atan silah her atışta değil 2-6 atışta bir tüter.
 - Yeni duman kaynağı eklerken `SmokeFx.Muzzle/Vent/Damage/Blast/Trail` çağır; başka yerde duman çizme.
+
+
+## v0.65: namlu parlaması kayan namluyu izler (15.12)
+
+Sorun: geri tepme anında namlu geri kayıyor, namlu ucundaki ışık (namlu ateşi, namlu koru, çizimin ışık maskesi) yerinde kalıyordu.
+- `ShipView.RecoilLocal(parça)`: namlu ucunun o anki kayması (sabit silahta `GunShift`, tarette kafa geri tepmesi). `CombatFx.Recoil` bunu Main üzerinden okur.
+- Namlu ateşi (`CombatFx` Fired) artık geminin yerel çerçevesinde tutulur: her karede geminin ara değerli konumu + namlu kayması ile yeniden konumlanır, yönü gemiyle döner. Namlu koru (`Scar.Barrel`) da aynı kaymayı alır.
+- Geri tepen silahın ışık maskesi (`_emit`) iki dilim çizilir (`EmitView`: `DrawGunBody` + `DrawGunBarrel`); namlu bandındaki ışık namluyla kayar.
+- Namlu dumanı bilerek dünyada kalır (v0.64).
+Doğrulama: yalnız Kehribar top, 60 kare/sn kare dizisi. Diğer aileler aynı koddan geçer, tek tek izlenmedi.

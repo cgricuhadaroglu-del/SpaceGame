@@ -13,15 +13,22 @@ namespace Uzay.Game;
 /// </summary>
 public partial class ShipView
 {
-    internal enum Room { None, Bridge, Cargo, Ore, Magazine, Smuggler, Capacitor, Refinery, Fabricator, RepairBay, Supply, Lab, Decoder, Market, Dig }
+    internal enum Room { None, Bridge, Cargo, Ore, Magazine, Smuggler, Capacitor, Refinery, Fabricator, RepairBay, Supply, Lab, Decoder, Market, Dig, Sensor, Shield, Hangar, Radiator, Beam, Probe }
 
     internal static Room RoomOf(PartDef d)
     {
         if (d.Category == PartCategory.Bridge) return Room.Bridge;
         if (d.Category == PartCategory.Cargo)
             return d.HasTag("missile_store") ? Room.Magazine : d.HasTag("smuggler") ? Room.Smuggler : d.Id.Contains("ore") ? Room.Ore : Room.Cargo;
+        // v0.65: tarayıcı, kalkan, hangar, radyatör ve ışın/sonda odaları da kodla
+        if (d.Category == PartCategory.Scanner) return Room.Sensor;
+        if (d.Category == PartCategory.Shield) return Room.Shield;
+        if (d.Category == PartCategory.Hangar) return Room.Hangar;
         if (d.Category != PartCategory.Utility) return Room.None;
         if (d.Capacity > 0) return Room.Capacitor;
+        if (d.HasTag("radiator")) return Room.Radiator;
+        if (d.HasTag("repair") || d.HasTag("tractor")) return Room.Beam;
+        if (d.HasTag("probe")) return Room.Probe;
         if (d.HasTag("refinery")) return Room.Refinery;
         if (d.HasTag("fabricator")) return Room.Fabricator;
         if (d.HasTag("repair_bay")) return Room.RepairBay;
@@ -65,40 +72,189 @@ public partial class ShipView
             for (int i = 0; i < pts.Length; i++) pts[i] = P(xy[2 * i], xy[2 * i + 1]);
             T.DrawColoredPolygon(pts, c);
         }
-        /// <summary>Gölgeli, pahlı kutu (sandık, tezgâh, dolap).</summary>
+        // ---- v0.65 ırk biçim dili: aynı oda, ırka göre başka eşya. 0 Kehribar (pahlı çelik), 1 Mavi (yuvarlak, açık), 2 korsan (yamalı, paslı),
+        // 3 Orun (organik kabuk, düz kenar yok), 4 Kül (bazalt blok, kor damarı), 5 Sayıcılar (keskin, soğuk, kırmızı LED; koltuk yerine şarj yuvası)
+        public int Race;
+        public readonly System.Collections.Generic.List<Vector3> Seats = new();
+        public void Ellipse(float cx, float cy, float rx, float ry, Color c)
+        {
+            var pts = new Vector2[14];
+            for (int i = 0; i < 14; i++) { float a = i * Mathf.Tau / 14f; pts[i] = P(cx + Mathf.Cos(a) * rx, cy + Mathf.Sin(a) * ry); }
+            T.DrawColoredPolygon(pts, c);
+        }
+        /// <summary>Eşya gövde rengi ırk malzemesine çekilir.</summary>
+        public Color Mat(Color c) => Race switch
+        {
+            1 => c.Lerp(new Color(0.74f, 0.8f, 0.88f), 0.42f),
+            2 => c.Lerp(new Color(0.42f, 0.27f, 0.2f), 0.4f),
+            3 => c.Lerp(new Color(0.2f, 0.47f, 0.43f), 0.55f),
+            4 => c.Lerp(new Color(0.17f, 0.15f, 0.17f), 0.6f),
+            5 => c.Lerp(new Color(0.8f, 0.81f, 0.83f), 0.5f),
+            _ => c,
+        };
+        /// <summary>Gölgeli kutu (sandık, tezgâh, dolap); biçimi ırka göre.</summary>
         public void Box(float x, float y, float w, float h, Color body)
         {
+            body = Mat(body);
+            float e = Mathf.Min(0.03f, h * 0.25f);
+            switch (Race)
+            {
+                case 1:
+                {
+                    // Mavi Birlik: uçları yuvarlak kapsül, üstte uzun parlak şerit
+                    bool wide = w >= h; float r = Mathf.Min(w, h) * 0.5f;
+                    void Cap(float g, Color c)
+                    {
+                        if (wide) { Rect(x + r, y - g, w - 2 * r, h + 2 * g, c); Disc(x + r, y + h / 2f, r + g, c); Disc(x + w - r, y + h / 2f, r + g, c); }
+                        else { Rect(x - g, y + r, w + 2 * g, h - 2 * r, c); Disc(x + w / 2f, y + r, r + g, c); Disc(x + w / 2f, y + h - r, r + g, c); }
+                    }
+                    Cap(0.04f, new Color(0, 0, 0, 0.24f)); Cap(0.015f, C(Ink)); Cap(0f, C(body));
+                    if (wide) Line(x + r, y + h * 0.26f, x + w - r, y + h * 0.26f, C(body.Lightened(0.35f), 0.8f), Mathf.Min(0.03f, h * 0.2f));
+                    else Line(x + w * 0.3f, y + r, x + w * 0.3f, y + h - r, C(body.Lightened(0.35f), 0.8f), Mathf.Min(0.03f, w * 0.2f));
+                    return;
+                }
+                case 3:
+                {
+                    // Orun: kabuk. Yumuşak oval gövde, zar kenarı, tek damar
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.54f + 0.03f, h * 0.54f + 0.03f, new Color(0, 0, 0, 0.26f));
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.54f, h * 0.54f, C(Ink));
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.52f - 0.012f, h * 0.52f - 0.012f, C(body));
+                    Ellipse(x + w * 0.46f, y + h * 0.42f, w * 0.34f, h * 0.3f, C(body.Lightened(0.14f)));
+                    Line(x + w * 0.2f, y + h * 0.62f, x + w * 0.8f, y + h * 0.5f, C(Trim, 0.5f), 0.014f);
+                    return;
+                }
+            }
             Rect(x - 0.04f, y - 0.04f, w + 0.08f, h + 0.08f, new Color(0, 0, 0, 0.26f));
             Rect(x - 0.015f, y - 0.015f, w + 0.03f, h + 0.03f, C(Ink));
             Rect(x, y, w, h, C(body));
-            float e = Mathf.Min(0.03f, h * 0.25f);
-            Rect(x, y, w, e, C(body.Lightened(0.22f)));
-            Rect(x, y + h - e, w, e, C(body.Darkened(0.3f)));
+            switch (Race)
+            {
+                case 2:
+                    // korsan: farklı tonda yama levhası, perçinler, pas akıntısı
+                    Rect(x, y, w, e, C(body.Lightened(0.14f)));
+                    Rect(x + w * 0.55f, y + h * 0.15f, w * 0.38f, h * 0.6f, C(body.Darkened(0.22f)));
+                    Disc(x + w * 0.6f, y + h * 0.24f, 0.011f, C(0.75f, 0.7f, 0.62f)); Disc(x + w * 0.88f, y + h * 0.66f, 0.011f, C(0.75f, 0.7f, 0.62f));
+                    Line(x + w * 0.2f, y + e, x + w * 0.2f, y + h * 0.7f, C(0.5f, 0.24f, 0.12f, 0.55f), 0.014f);
+                    break;
+                case 4:
+                    // Kül: mat bazalt blok, içinden geçen kor damarı
+                    Rect(x, y, w, e, C(body.Lightened(0.1f)));
+                    Line(x + w * 0.12f, y + h * 0.7f, x + w * 0.45f, y + h * 0.45f, C(1f, 0.5f, 0.32f, 0.75f), 0.012f);
+                    Line(x + w * 0.45f, y + h * 0.45f, x + w * 0.9f, y + h * 0.55f, C(1f, 0.5f, 0.32f, 0.55f), 0.012f);
+                    break;
+                case 5:
+                    // Sayıcılar: pah yok, ince çerçeve çizgisi, köşede kırmızı LED
+                    Rect(x, y, w, 0.012f, C(body.Lightened(0.25f)));
+                    Rect(x, y + h - 0.02f, w, 0.02f, C(body.Darkened(0.35f)));
+                    Disc(x + w - 0.03f, y + 0.03f, 0.011f, C(1f, 0.25f, 0.2f));
+                    break;
+                default:
+                    Rect(x, y, w, e, C(body.Lightened(0.22f)));
+                    Rect(x, y + h - e, w, e, C(body.Darkened(0.3f)));
+                    break;
+            }
         }
         public void Pipe(float x0, float y0, float x1, float y1, float lw, Color c)
         {
+            c = Mat(c);
             Line(x0, y0, x1, y1, C(Ink), lw + 0.035f);
             Line(x0, y0, x1, y1, C(c), lw);
             Line(x0, y0, x1, y1, C(c.Lightened(0.35f), 0.6f), lw * 0.3f);
         }
         public void Screen(float x, float y, float w, float h, Color g)
         {
+            switch (Race)
+            {
+                case 1:
+                    // yuvarlak köşeli cam ekran
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.56f + 0.018f, h * 0.62f + 0.018f, C(Ink));
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.56f, h * 0.62f, C(g.Darkened(0.55f)));
+                    Line(x + w * 0.2f, y + h * 0.4f, x + w * 0.7f, y + h * 0.4f, C(g, 0.9f), h * 0.16f);
+                    Line(x + w * 0.2f, y + h * 0.68f, x + w * 0.55f, y + h * 0.68f, C(g, 0.55f), h * 0.13f);
+                    return;
+                case 3:
+                    // ışıyan zar: ekran değil, renk değiştiren kese
+                    g = g.Lerp(Trim, 0.5f);
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.5f + 0.02f, h * 0.6f + 0.02f, C(Ink));
+                    Ellipse(x + w / 2f, y + h / 2f, w * 0.5f, h * 0.6f, C(g.Darkened(0.45f)));
+                    Ellipse(x + w * 0.45f, y + h * 0.45f, w * 0.28f, h * 0.32f, C(g, 0.85f));
+                    Disc(x + w * 0.62f, y + h * 0.6f, Mathf.Min(w, h) * 0.1f, C(g.Lightened(0.4f)));
+                    return;
+                case 4:
+                    // kor yazılı taş levha
+                    g = new Color(1f, 0.52f, 0.3f);
+                    Rect(x - 0.018f, y - 0.018f, w + 0.036f, h + 0.036f, C(Ink));
+                    Rect(x, y, w, h, C(0.13f, 0.11f, 0.12f));
+                    for (int k = 0; k < 4; k++) Line(x + w * (0.14f + 0.22f * k), y + h * (0.25f + 0.2f * (k % 2)), x + w * (0.22f + 0.22f * k), y + h * (0.6f + 0.15f * (k % 2)), C(g, 0.85f), 0.012f);
+                    return;
+                case 5:
+                    // kırmızı nokta matris
+                    Rect(x - 0.018f, y - 0.018f, w + 0.036f, h + 0.036f, C(Ink));
+                    Rect(x, y, w, h, C(0.1f, 0.03f, 0.03f));
+                    int nx = Mathf.Max(2, (int)(w / 0.035f)), ny = Mathf.Max(2, (int)(h / 0.035f));
+                    for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++)
+                        if (R(i * 17 + j * 5 + (int)(x * 100)) < 0.55f) Rect(x + (i + 0.25f) * w / nx, y + (j + 0.25f) * h / ny, w / nx * 0.5f, h / ny * 0.5f, C(1f, 0.25f, 0.2f));
+                    return;
+                case 2: g = g.Lerp(new Color(1f, 0.7f, 0.3f), 0.6f); break;
+            }
             Rect(x - 0.018f, y - 0.018f, w + 0.036f, h + 0.036f, C(Ink));
             Rect(x, y, w, h, C(g.Darkened(0.62f)));
             Rect(x + w * 0.1f, y + h * 0.2f, w * 0.55f, h * 0.18f, C(g, 0.9f));
             Rect(x + w * 0.1f, y + h * 0.58f, w * 0.8f, h * 0.16f, C(g, 0.55f));
+            if (Race == 2) Line(x + w * 0.62f, y, x + w * 0.8f, y + h, C(Ink, 0.8f), 0.01f);   // çatlak cam
         }
+        /// <summary>Oturma yeri; konumu kaydedilir (canlı katman buraya tayfa oturtur). back = sırtlığın baktığı yön.</summary>
         public void Seat(float x, float y, float back)
         {
+            Seats.Add(new Vector3(x, y, back));
+            switch (Race)
+            {
+                case 3:   // yuva: iç içe iki halka
+                    Disc(x, y, 0.09f, C(Ink)); Disc(x, y, 0.075f, C(0.16f, 0.36f, 0.34f)); Ring(x, y, 0.05f, C(Trim, 0.7f), 0.014f);
+                    return;
+                case 4:   // taş kürsü: altıgen
+                {
+                    var hx = new float[12];
+                    for (int pass = 0; pass < 2; pass++)
+                    {
+                        float r = pass == 0 ? 0.09f : 0.072f;
+                        for (int k = 0; k < 6; k++) { hx[2 * k] = x + Mathf.Cos(k * Mathf.Tau / 6f) * r; hx[2 * k + 1] = y + Mathf.Sin(k * Mathf.Tau / 6f) * r; }
+                        Poly(pass == 0 ? C(Ink) : C(0.24f, 0.21f, 0.23f), hx);
+                    }
+                    return;
+                }
+                case 5:   // şarj yuvası: kare taban, dört temas pimi
+                    Rect(x - 0.085f, y - 0.085f, 0.17f, 0.17f, C(Ink)); Rect(x - 0.07f, y - 0.07f, 0.14f, 0.14f, C(0.62f, 0.63f, 0.66f));
+                    for (int k = 0; k < 4; k++) Disc(x + (k % 2 == 0 ? -0.045f : 0.045f), y + (k < 2 ? -0.045f : 0.045f), 0.012f, C(1f, 0.3f, 0.25f));
+                    return;
+                case 2:   // devrik sandıktan tabure
+                    Rect(x - 0.08f, y - 0.08f, 0.16f, 0.16f, C(Ink)); Rect(x - 0.066f, y - 0.066f, 0.132f, 0.132f, C(0.45f, 0.32f, 0.2f));
+                    Line(x - 0.06f, y - 0.06f, x + 0.06f, y + 0.06f, C(0.28f, 0.19f, 0.12f), 0.016f);
+                    return;
+            }
             Disc(x, y, 0.085f, C(Ink));
-            Disc(x, y, 0.066f, C(0.3f, 0.33f, 0.4f));
-            Ring(x, y, 0.075f, C(0.46f, 0.5f, 0.58f), 0.035f, back - 0.9f, back + 0.9f);
+            Disc(x, y, 0.066f, Race == 1 ? C(0.62f, 0.7f, 0.8f) : C(0.3f, 0.33f, 0.4f));
+            Ring(x, y, 0.075f, Race == 1 ? C(Trim.Lightened(0.2f)) : C(0.46f, 0.5f, 0.58f), 0.035f, back - 0.9f, back + 0.9f);
         }
         public void Tank(float x, float y, float r, Color band)
         {
             Disc(x, y, r + 0.04f, new Color(0, 0, 0, 0.26f));
             Disc(x, y, r + 0.015f, C(Ink));
-            Disc(x, y, r, C(0.5f, 0.53f, 0.58f));
+            if (Race == 3)
+            {
+                // sıvı kesesi: yarı saydam zar, içinde çekirdek
+                Disc(x, y, r, C(0.2f, 0.45f, 0.42f)); Disc(x - r * 0.15f, y - r * 0.15f, r * 0.7f, C(band.Lerp(new Color(0.3f, 0.7f, 0.6f), 0.5f), 0.8f));
+                Disc(x + r * 0.2f, y + r * 0.2f, r * 0.25f, C(band.Lightened(0.3f)));
+                return;
+            }
+            if (Race == 4)
+            {
+                // kor küpü: koyu taş, ağzında kor
+                Disc(x, y, r, C(0.2f, 0.18f, 0.2f)); Ring(x, y, r * 0.7f, C(0.3f, 0.27f, 0.3f), r * 0.14f);
+                Disc(x, y, r * 0.36f, C(0.9f, 0.4f, 0.22f)); Disc(x, y, r * 0.18f, C(1f, 0.75f, 0.5f));
+                return;
+            }
+            Disc(x, y, r, C(Mat(new Color(0.5f, 0.53f, 0.58f))));
             Ring(x, y, r * 0.72f, C(band), r * 0.2f);
             Ring(x, y, r * 0.86f, C(0.85f, 0.88f, 0.92f, 0.55f), 0.02f, 3.5f, 4.7f);
             Disc(x, y, r * 0.3f, C(0.25f, 0.27f, 0.31f));
@@ -115,6 +271,39 @@ public partial class ShipView
             for (float y = seam; y < H - 0.01f; y += seam) Line(m, y, W - m, y, sc, 0.018f);
             var hi = new Color(1, 1, 1, 0.05f);
             for (float x = seam; x < W - 0.01f; x += seam) Line(x + 0.02f, m, x + 0.02f, H - m, hi, 0.012f);
+            // v0.65 ırk zemini
+            switch (Race)
+            {
+                case 2:   // korsan: yağ lekeleri, yamalı sac
+                    for (int k = 0; k < (int)(W * H) + 1; k++)
+                    {
+                        float lx = 0.25f + R(70 + k) * (W - 0.5f), ly = 0.25f + R(80 + k) * (H - 0.5f);
+                        Lum(lx, ly, 0.16f + 0.1f * R(90 + k), new Color(0, 0, 0, 0.3f));
+                        if (k % 2 == 0) Rect(lx - 0.1f, ly - 0.06f, 0.2f, 0.12f, C(Floor.Lightened(0.06f), 0.6f));
+                    }
+                    break;
+                case 3:   // Orun: damarlı zar zemin
+                    for (int k = 0; k < (int)(W + H); k++)
+                    {
+                        float y0 = m + R(40 + k) * (H - 2 * m), y1 = m + R(50 + k) * (H - 2 * m);
+                        Line(m, y0, W * 0.5f, (y0 + y1) / 2f + 0.1f, C(Trim, 0.16f), 0.016f); Line(W * 0.5f, (y0 + y1) / 2f + 0.1f, W - m, y1, C(Trim, 0.16f), 0.016f);
+                    }
+                    break;
+                case 4:   // Kül: zeminde ince kor çatlağı
+                    for (int k = 0; k < Mathf.Max(1, (int)(W * H / 2f)); k++)
+                    {
+                        float cx = 0.2f + R(60 + k) * (W - 0.4f), cy = 0.2f + R(65 + k) * (H - 0.4f);
+                        Line(cx - 0.12f, cy - 0.04f, cx, cy + 0.03f, C(1f, 0.45f, 0.3f, 0.4f), 0.012f); Line(cx, cy + 0.03f, cx + 0.1f, cy - 0.06f, C(1f, 0.45f, 0.3f, 0.3f), 0.012f);
+                    }
+                    break;
+                case 5:   // Sayıcılar: köşelerde kırmızı konum işareti
+                    foreach (var (qx, qy) in new[] { (m + 0.04f, m + 0.04f), (W - m - 0.04f, m + 0.04f), (m + 0.04f, H - m - 0.04f), (W - m - 0.04f, H - m - 0.04f) })
+                    { Line(qx - 0.03f, qy, qx + 0.03f, qy, C(1f, 0.25f, 0.2f, 0.7f), 0.01f); Line(qx, qy - 0.03f, qx, qy + 0.03f, C(1f, 0.25f, 0.2f, 0.7f), 0.01f); }
+                    break;
+            }
+            // tavan lambasının ışık havuzu (sabit): oda ortası aydınlık, köşeler loş
+            var lamp = Race switch { 1 => new Color(0.75f, 0.9f, 1f), 3 => new Color(0.5f, 1f, 0.85f), 4 => new Color(1f, 0.6f, 0.45f), 5 => new Color(1f, 0.82f, 0.8f), 2 => new Color(1f, 0.75f, 0.5f), _ => new Color(1f, 0.9f, 0.72f) };
+            Lum(W / 2f, H / 2f, Mathf.Max(W, H) * 0.62f, new Color(lamp, 0.085f * Dim));
             const float s = 0.17f;
             var a = new Color(0, 0, 0, 0.36f); var z = new Color(0, 0, 0, 0f);
             void Q(float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) =>
@@ -133,7 +322,7 @@ public partial class ShipView
 
     private readonly Pen _pen = new();
     /// <summary>Sahne ışığı (yıldız + HDR) kodla çizilen düz renkleri belirgin açıyor; oda paleti bu çarpanla koyulaştırılır ki sprite'larla aynı tonda dursun.</summary>
-    private const float Lit = 0.66f;
+    private const float Lit = 0.86f;   // v0.65: oda katmanı ışıksız; ton sahne ışığına ve HDR'ye bağlı değil
 
     private Pen PenFor(CanvasItem target, ShipDesign design, PlacedPart p, float dim)
     {
@@ -142,17 +331,45 @@ public partial class ShipView
         pen.Seed = (int)(p.CX * 7919f) + (int)(p.CY * 104729f) + p.Def.Width * 31;
         var tp = TilePalette(design.Blueprint.Look ?? Ship?.Style ?? "");
         pen.Trim = tp.Trim;
-        pen.Floor = new Color(0.2f, 0.22f, 0.26f).Lerp(tp.Deck, 0.2f);
+        string look = design.Blueprint.Look ?? Ship?.Style ?? "";
+        pen.Race = look switch { "mavi" or "yolcu" => 1, "korsan" => 2, "orun" => 3, "kul" or "kor" => 4, "orgu" => 5, _ => 0 };
+        pen.Floor = pen.Race switch
+        {
+            1 => new Color(0.3f, 0.34f, 0.4f), 2 => new Color(0.19f, 0.17f, 0.16f), 3 => new Color(0.12f, 0.24f, 0.24f),
+            4 => new Color(0.15f, 0.14f, 0.16f), 5 => new Color(0.36f, 0.37f, 0.39f), _ => new Color(0.2f, 0.22f, 0.26f).Lerp(tp.Deck, 0.2f),
+        };
+        pen.Seats.Clear();
         return pen;
     }
 
-    /// <summary>Önbellekli katman: oda parçasını kodla çizer. Uzak görünümde (LOD) ve oda olmayan parçada false döner, sprite çizilir.</summary>
-    internal bool DrawRoomPart(ShipDesign design, PlacedPart p, float hpRatio)
+    /// <summary>Tek boya göre yazılmış odaların yazıldığı boy (kare); veri başka boy verirse çizim o boya ölçeklenir, taşmaz.</summary>
+    private static (float W, float H)? Authored(Room k) => k switch
+    {
+        Room.Refinery or Room.Fabricator or Room.RepairBay => (2f, 2f),
+        Room.Decoder or Room.Market => (1f, 1f),
+        Room.Dig => (2f, 1f),
+        _ => null,
+    };
+
+    private readonly System.Collections.Generic.Dictionary<PlacedPart, Vector3[]> _seats = new();
+
+    internal static bool InRoomLayer(PartDef d) => RoomOf(d) != Room.None || Uzay.Sim.World.Logistics.IsCorridor(d) || Uzay.Sim.World.Logistics.IsQuarters(d);
+
+    /// <summary>Oda çizimi için dönüşüm: parça merkezi + dönüş; tek boylu oda başka boyda ise ölçek. Kalemin W,H'si yazım boyuna çekilir.</summary>
+    private static void RoomXf(CanvasItem t, Pen pen, Room kind, ShipDesign design, PlacedPart p)
+    {
+        var sc = Vector2.One;
+        if (Authored(kind) is { } a && (!Mathf.IsEqualApprox(a.W, pen.W) || !Mathf.IsEqualApprox(a.H, pen.H))) { sc = new Vector2(pen.W / a.W, pen.H / a.H); pen.W = a.W; pen.H = a.H; }
+        t.DrawSetTransform(PartRect(design, p).GetCenter(), Mathf.DegToRad(p.Rot), sc);
+    }
+
+    /// <summary>Oda katmanı (ışıksız, önbellekli): oda parçasını kodla çizer. Oda olmayan parçada false döner.</summary>
+    internal bool DrawRoomPart(CanvasItem target, ShipDesign design, PlacedPart p, float hpRatio)
     {
         var kind = RoomOf(p.Def);
         if (kind == Room.None || _lod) return false;
-        var pen = PenFor(this, design, p, hpRatio <= 0f ? 0.36f : hpRatio < 0.5f ? 0.74f : 1f);
-        DrawSetTransform(PartRect(design, p).GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+        var pen = PenFor(target, design, p, hpRatio <= 0f ? 0.36f : hpRatio < 0.5f ? 0.74f : 1f);
+        RoomXf(target, pen, kind, design, p);
         switch (kind)
         {
             case Room.Bridge: RoomBridge(pen, p.Def.Id.Contains("admiral")); break;
@@ -169,7 +386,14 @@ public partial class ShipView
             case Room.Decoder: RoomDecoder(pen); break;
             case Room.Market: RoomMarket(pen); break;
             case Room.Dig: RoomDig(pen); break;
+            case Room.Sensor: RoomSensor(pen, p.Def); break;
+            case Room.Shield: RoomShield(pen); break;
+            case Room.Hangar: RoomHangar(pen); break;
+            case Room.Radiator: RoomRadiator(pen); break;
+            case Room.Beam: RoomBeam(pen, p.Def.HasTag("tractor")); break;
+            case Room.Probe: RoomProbe(pen); break;
         }
+        _seats[p] = pen.Seats.ToArray();
         if (hpRatio < 0.5f)
         {
             // hasar: is lekeleri ve çatlak (yok olduysa daha çok)
@@ -182,7 +406,7 @@ public partial class ShipView
                 pen.Line(x + 0.02f, y + 0.03f, x + 0.12f, y - 0.08f, new Color(0, 0, 0, 0.7f), 0.02f);
             }
         }
-        DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
+        target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
         return true;
     }
 
@@ -795,6 +1019,14 @@ public partial class ShipView
             float py = top ? y + 0.045f : y + bl - 0.045f - 0.1f;
             n.Rect(x + 0.04f, py, w - 0.08f, 0.1f, n.C(0.96f, 0.95f, 0.9f));                    // yastık
             n.Rect(x + 0.04f, py + 0.07f, w - 0.08f, 0.03f, n.C(0.76f, 0.75f, 0.72f));
+            // v0.65: vardiya dışı tayfa uyuyor (sabit): yastıkta baş, battaniye altında omuz kabarıklığı
+            if (n.Race != 5 && n.R(300 + k) < 0.4f)
+            {
+                float hx = x + w * (0.4f + 0.2f * n.R(310 + k)), hy = py + 0.05f;
+                n.Disc(hx, hy, 0.05f, n.C(n.Ink)); n.Disc(hx, hy, 0.04f, n.C(0.9f, 0.76f, 0.62f));
+                n.Disc(hx + (top ? 0.012f : -0.012f), hy + (top ? -0.012f : 0.012f), 0.034f, n.C(n.R(320 + k) < 0.5f ? new Color(0.25f, 0.18f, 0.13f) : new Color(0.55f, 0.4f, 0.22f)));
+                n.Ellipse(hx, top ? by + 0.09f : by + bh - 0.09f, w * 0.26f, 0.07f, n.C(bc.Lightened(0.12f)));
+            }
         }
         // orta: masa, kupalar, tabureler
         float cx = W / 2f, cy = H / 2f, tr = 0.17f + 0.03f * (W - 2f);
@@ -823,7 +1055,7 @@ public partial class ShipView
     }
 
     // ================================================================== canlı katman
-    private float _fabX = 0.5f, _fabY = 0.5f, _lifeT;
+    private float _fabX = 0.5f, _fabY = 0.5f, _lifeT, _ilifeT;
 
     /// <summary>
     /// Oda canlılığı: yalnız durum anlatan hareket. Kondansatör şarj pencereleri (gerçek şarj), rafineri pota ışığı (cevher varsa),
@@ -833,8 +1065,9 @@ public partial class ShipView
     private void DrawRoomLife(ShipDesign design, PlacedPart p, Room kind, float t, float ph, float flick)
     {
         var n = PenFor(_t, design, p, 1f);
-        _t.DrawSetTransform(PartRect(design, p).GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+        RoomXf(_t, n, kind, design, p);
         float W = n.W, H = n.H;
+        if (kind >= Room.Sensor) NewRoomLife(n, p, kind, t, ph, flick);
         switch (kind)
         {
             case Room.Capacitor:
@@ -875,7 +1108,7 @@ public partial class ShipView
                 bool on = Ship.CargoOf("alloy") >= 1f;
                 // çalışırken köprü tablayı tarar; boştayken kıç tarafa park eder
                 float tx = on ? 0.5f + 0.42f * Mathf.Sin(ph * 0.55f) : 0.04f, ty = on ? 0.5f + 0.4f * Mathf.Sin(ph * 1.9f) : 0.5f;
-                float dt = Mathf.Clamp(t - _lifeT, 0f, 0.1f);
+                float dt = Mathf.Clamp(t - _ilifeT, 0f, 0.1f);
                 _fabX = Mathf.MoveToward(_fabX, tx, dt * 0.5f); _fabY = Mathf.MoveToward(_fabY, ty, dt * 1.2f);
                 float bx = 0.36f + 0.92f * _fabX, hy = 0.42f + 0.88f * _fabY;
                 n.Rect(bx - 0.07f, 0.17f, 0.14f, 1.38f, new Color(0, 0, 0, 0.3f));

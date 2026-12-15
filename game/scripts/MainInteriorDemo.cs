@@ -17,6 +17,7 @@ public partial class Main
     private void InteriorDemo(Ship p, string arg)
     {
         var bits = arg.Split(':');
+        ShipView.DoorDemo = true;
         string look = bits[0];
         var origin = p.Position + new NVec(0, -400);
         p.Teleport(origin + new NVec(-300, 0), 0); p.Velocity = NVec.Zero;

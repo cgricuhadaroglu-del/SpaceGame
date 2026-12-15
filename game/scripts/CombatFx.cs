@@ -23,7 +23,15 @@ public partial class CombatFx : Node2D
         public Vector2 Dir;
         public string Weapon;
         public bool Energy;
+        // v0.65: namlu ateşi gemiye ve geri tepen namlu ucuna bağlı (Ship > 0 ise Pos her kare Local'dan hesaplanır)
+        public int Ship, Part;
+        public Vector2 Local;
+        public float DirLocal;
+        public bool Fixed;
     }
+
+    /// <summary>v0.65: (gemi, parça) → namlu ucunun o anki geri tepme kayması (gemi yerel pikseli). Main bağlar; görünüm yoksa sıfır.</summary>
+    public static System.Func<int, int, Vector2>? Recoil;
 
     /// <summary>Füze dumanı (görev 114): yerinde kalır, genişler, söner.</summary>
     /// <summary>Füzelerin geçmiş konumları: kıvrımlı iz (görev 114).</summary>
@@ -39,16 +47,16 @@ public partial class CombatFx : Node2D
 
     /// <summary>Sanat turu 7: gemiye yapışan iz. İsabet noktasında kızgın metal (beyaz → turuncu → kor, 3-4 sn soğur),
     /// ateş eden namluda kısa kızıllık. Gemiyle birlikte döner; gemi yoksa silinir.</summary>
-    private struct Scar { public int Ship; public Vector2 Local; public float Age, Life, Size; public bool Barrel; public Color Tint; }
+    private struct Scar { public int Ship, Part; public Vector2 Local; public float Age, Life, Size; public bool Barrel; public Color Tint; }
     private readonly List<Scar> _scars = new();
 
-    private void AddScar(int shipId, Vector2 worldPx, float size, float life, bool barrel, Color tint)
+    private void AddScar(int shipId, Vector2 worldPx, float size, float life, bool barrel, Color tint, int part = -1)
     {
         if (Settings.VfxScale <= 0.3f || _sim?.FindShip(shipId) is not { } sh) return;
         if (_scars.Count > 260) _scars.RemoveAt(0);
         var center = Units.ToPixels(sh.Position);
         var local = (worldPx - center).Rotated(-sh.Angle);
-        _scars.Add(new Scar { Ship = shipId, Local = local, Life = life * _rng.RandfRange(0.85f, 1.15f), Size = size, Barrel = barrel, Tint = tint });
+        _scars.Add(new Scar { Ship = shipId, Part = part, Local = local, Life = life * _rng.RandfRange(0.85f, 1.15f), Size = size, Barrel = barrel, Tint = tint });
     }
     private readonly RandomNumberGenerator _rng = new() { Seed = 99 };
     private Simulation? _sim;
@@ -206,17 +214,22 @@ public partial class CombatFx : Node2D
                 // namlu ateşi (görev 113): atış yönünde koni + kinetikte küçük duman
                 var dir = Vector2.Right;
                 float ksize = 11f;
+                var fx = new Fx { Kind = e.Kind, Pos = pos, Part = e.PartIndex };
                 if (_sim?.FindShip(e.ShipId) is { } sh && e.PartIndex >= 0 && e.PartIndex < sh.Design.Parts.Count)
                 {
                     var def = sh.Design.Parts[e.PartIndex].Def;
                     // v0.62: namlu alevi silahın ağırlığına göre (seri atan küçük, ağır top büyük)
                     ksize = def.FireRate >= 8f ? 6.5f : def.HasTag("heavy") || def.HasTag("sniper") || def.Width >= 3 ? 15f : def.HasTag("scatter") ? 13f : 11f;
-                    float ang = def.Category == Uzay.Sim.Data.PartCategory.Turret ? sh.TurretAngle[e.PartIndex] : sh.Angle + Mathf.DegToRad(sh.Design.Parts[e.PartIndex].Rot);
+                    bool tur = def.Category == Uzay.Sim.Data.PartCategory.Turret;
+                    float ang = tur ? sh.TurretAngle[e.PartIndex] : sh.Angle + Mathf.DegToRad(sh.Design.Parts[e.PartIndex].Rot);
                     dir = Vector2.FromAngle(ang);
+                    // v0.65: parlama geminin yerel çerçevesinde tutulur; çizimde geminin ara değerli konumu ve namlunun geri tepmesi eklenir
+                    fx.Ship = e.ShipId; fx.Fixed = !tur; fx.DirLocal = ang - sh.Angle;
+                    fx.Local = (pos - Units.ToPixels(sh.Position)).Rotated(-sh.Angle);
                 }
                 bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
-                if (!energy && e.ShipId > 0) AddScar(e.ShipId, pos - dir * 4f, 4.5f, 0.9f, true, new Color(1f, 0.45f, 0.18f));
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : ksize, Energy = energy, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
+                if (!energy && e.ShipId > 0) AddScar(e.ShipId, pos - dir * 4f, 4.5f, 0.9f, true, new Color(1f, 0.45f, 0.18f), e.PartIndex);
+                _fx.Add(fx with { Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : ksize, Energy = energy, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
                 FireSmoke(e, pos, dir);
                 break;
             }
@@ -541,8 +554,9 @@ public partial class CombatFx : Node2D
             }
         }
 
-        foreach (var f in _fx)
+        foreach (var f0 in _fx)
         {
+            var f = f0;
             if (f.Age < 0) continue; // gecikmeli (zincirleme) patlama henüz başlamadı
             float t = f.Age / f.Life;
             var c = f.Color;
@@ -590,6 +604,13 @@ public partial class CombatFx : Node2D
                 }
                 case CombatEventKind.Fired:
                 {
+                    // v0.65: parlama kayan namlu ucunu izler (gemi ilerler, namlu geri teper; ışık yerinde kalmaz)
+                    if (f.Ship > 0 && _sim?.FindShip(f.Ship) is { } fs)
+                    {
+                        float fa0 = fs.InterpolatedAngle(_alpha);
+                        f.Pos = Units.ToPixels(fs.InterpolatedPosition(_alpha)) + (f.Local + (Recoil?.Invoke(f.Ship, f.Part) ?? Vector2.Zero)).Rotated(fa0);
+                        if (f.Fixed) f.Dir = Vector2.FromAngle(fa0 + f.DirLocal);
+                    }
                     // sanat turu 6: namlu ateşi iki evreli. İlk üçte bir: beyaz patlama + yıldız kolları; sonra renkli dil söner, halka açılır.
                     float a = 1 - t, a2 = a * a;
                     var side = f.Dir.Orthogonal();
@@ -738,7 +759,7 @@ public partial class CombatFx : Node2D
                 if (sh is not null) { c = Units.ToPixels(sh.InterpolatedPosition(_alpha)); ang = sh.InterpolatedAngle(_alpha); }
             }
             if (sh is null) continue;
-            var p = c + q.Local.Rotated(ang);
+            var p = c + (q.Barrel && q.Part >= 0 && Recoil is { } rc ? q.Local + rc(q.Ship, q.Part) : q.Local).Rotated(ang);
             if (!Cull.HasPoint(p)) continue;
             float t = q.Age / q.Life, a = 1 - t;
             if (q.Barrel)

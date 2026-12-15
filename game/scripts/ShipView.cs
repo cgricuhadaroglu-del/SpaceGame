@@ -49,6 +49,11 @@ public partial class ShipView : Node2D
         _material = new ShaderMaterial { Shader = _outlineShader };
         Material = _material;
 
+        // v0.65: iç odalar ışıktan etkilenmeyen kendi katmanında (HDR'li ve HDR'siz aynı ton; iç mekân kendi ışığıyla aydınlanır)
+        _rooms = new Layer { Paint = DrawRooms, Name = "Rooms", Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
+        AddChild(_rooms);
+        _ilive = new Layer { Paint = DrawInteriorLive, Name = "RoomLife", Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
+        AddChild(_ilive);
         _gunLayer = new Layer { Paint = DrawGuns, Name = "Guns", UseParentMaterial = true };   // v0.62: geri tepen namlu dilimleri
         AddChild(_gunLayer);
         _live = new Layer { Paint = DrawLive, Name = "Live" };
@@ -69,7 +74,7 @@ public partial class ShipView : Node2D
     }
 
     private CanvasItem _t = null!;
-    private Layer? _live, _marks, _lamps;
+    private Layer? _live, _marks, _lamps, _rooms, _ilive;
     private long _sig = long.MinValue, _marksSig = long.MinValue;
 
     /// <summary>
@@ -114,6 +119,7 @@ public partial class ShipView : Node2D
         BindFire();
         _gunLayer?.QueueRedraw();
         QueueRedraw();
+        _rooms?.QueueRedraw(); _ilive?.QueueRedraw();
         _live?.QueueRedraw();
         _lamps?.QueueRedraw();
         _marks?.QueueRedraw();
@@ -153,8 +159,9 @@ public partial class ShipView : Node2D
         // kullanıcı 14.12: uzaklaşınca gemi içi görünmesin. Yakın/orta zumda iç düzen, uzak zumda dış kaplama (çatı) yumuşakça kapanır
         float roof = Mathf.Round(Mathf.SmoothStep(1.1f, 0.82f, zoom) * 24f) / 24f;   // 14.12 yumuşak zum: 24 basamak (kademe görünmez)
         if (!Mathf.IsEqualApprox(roof, _roof)) { _roof = roof; QueueRedraw(); }
+        SyncRoomLayers();
         bool lod = zoom < 0.4f && Ship is { } sh && sh.Design.Parts.Count > 30;
-        if (lod != _lod) { _lod = lod; QueueRedraw(); }
+        if (lod != _lod) { _lod = lod; QueueRedraw(); _rooms?.QueueRedraw(); SyncRoomLayers(); }
     }
 
     public void Sync(float alpha) => Sync(alpha, null);
@@ -187,7 +194,8 @@ public partial class ShipView : Node2D
         }
         else if (Scale != Vector2.One) Scale = Vector2.One;
         long sig = Signature();
-        if (sig != _sig) { _sig = sig; QueueRedraw(); _lamps?.QueueRedraw(); _gunLayer?.QueueRedraw(); }
+        if (sig != _sig) { _sig = sig; QueueRedraw(); _lamps?.QueueRedraw(); _gunLayer?.QueueRedraw(); _rooms?.QueueRedraw(); }
+        if (_ilive is { Visible: true }) _ilive.QueueRedraw();
         StepFire();
         if (_live is not null && HasLive()) _live.QueueRedraw();
         if (_marks is not null)
@@ -236,8 +244,13 @@ public partial class ShipView : Node2D
             var p = design.Parts[i];
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
             if (cells is not null && Gone(design, i)) continue; // kopan karelerle birlikte gitti
+            if (!_lod && InRoomLayer(p.Def))
+            {
+                // v0.65: oda, kamara ve koridor ışıksız Rooms katmanında çizilir; burada yalnız çatı solarken alttan gövde görünmesin diye koyu zemin
+                DrawRect(PartRect(design, p), new Color(0.05f, 0.055f, 0.07f));
+                continue;
+            }
             if (DrawCrewPart(design, p, hpRatio)) continue;
-            if (DrawRoomPart(design, p, hpRatio)) continue;   // v0.63: iç odalar kodla (ShipView.Interior.cs)
             if (p.Def.Shape is not null)
             {
                 // biçimli zırh kodla çizilir (dosyasız): yarı canın altında koyulaşır, yok olunca kararır
@@ -325,7 +338,6 @@ public partial class ShipView : Node2D
         if (!_lod) DrawFireFx(design);
         if (!_lod) DrawCellEmbers();
         if (!_lod && _roof < 0.75f) DrawCrew(design);
-        if (!_lod) DrawDoorParts(design);
         if (!_lod) DrawStarved(design);
         if (ShowDebug) DrawDebug();
         _t = this;
@@ -356,7 +368,7 @@ public partial class ShipView : Node2D
             float ph = t + i * 0.73f;
             var fwd = Vector2.FromAngle(Mathf.DegToRad(p.Rot));
             var room = _roof < 0.75f ? RoomOf(p.Def) : Room.None;
-            if (room != Room.None) { DrawRoomLife(design, p, room, t, ph, flick); if (hp > 0.66f) continue; }
+            if (room != Room.None) { if (hp > 0.66f) continue; }   // v0.65: oda canlılığı ışıksız RoomLife katmanında (DrawInteriorLive)
             else switch (p.Def.Category)
             {
                 case PartCategory.Engine:
@@ -654,24 +666,6 @@ public partial class ShipView : Node2D
         return list;
     });
 
-    /// <summary>Zırh kapısı parçası: zırh levhasının ortasında koyu geçit ve iki kehribar kanat (çatı kapalıyken de görünür).</summary>
-    private void DrawDoorParts(ShipDesign design)
-    {
-        for (int i = 0; i < design.Parts.Count; i++)
-        {
-            var p = design.Parts[i];
-            if (!Uzay.Sim.World.Logistics.IsDoor(p.Def) || !Ship.IsPartAlive(i)) continue;
-            var r = PartRect(design, p).Grow(-U * 0.18f);
-            _t.DrawRect(r, new Color(0.08f, 0.07f, 0.07f, 0.92f));
-            float open = Ship.Agents is { } ag && ag.Exists(a => a.Path is not null && (a.Pos - new System.Numerics.Vector2(p.CX, p.CY)).LengthSquared() < 0.8f) ? 0.35f : 0f;
-            var half = new Vector2(r.Size.X * (0.5f - open * 0.5f), r.Size.Y);
-            _t.DrawRect(new Rect2(r.Position, half), new Color(0.55f, 0.47f, 0.33f));
-            _t.DrawRect(new Rect2(r.End - half, half), new Color(0.55f, 0.47f, 0.33f));
-            _t.DrawLine(r.Position + new Vector2(0, r.Size.Y * 0.5f), r.Position + new Vector2(half.X - 1f, r.Size.Y * 0.5f), new Color(0.98f, 0.76f, 0.3f), 1.6f);
-            _t.DrawLine(r.End - new Vector2(half.X - 1f, r.Size.Y * 0.5f), r.End - new Vector2(0, r.Size.Y * 0.5f), new Color(0.98f, 0.76f, 0.3f), 1.6f);
-        }
-    }
-
     /// <summary>
     /// Beslenmeyen silah (savaşta görünür fark): tayfa mermi/enerjiyi yetiştiremezse silahın üstünde kırmızı yanıp sönen
     /// boş şarjör işareti. Editördeki tayfa yolu kararının savaştaki karşılığı.
@@ -713,13 +707,7 @@ public partial class ShipView : Node2D
             var r = PartRect(design, p);
             DrawRect(r.Grow(-0.8f), new Color(wall, 0.7f * a), false, 1.6f);
         }
-        foreach (var (da, db) in Doors(design))
-        {
-            if (Ship?.Cells is { } dc) { var dm = design.LocalToCell(new System.Numerics.Vector2((da.X + db.X) / 2f / U, (da.Y + db.Y) / 2f / U)); if (dc.IsLost(Mathf.FloorToInt(dm.X), Mathf.FloorToInt(dm.Y))) continue; }
-            var n = (db - da).Normalized();
-            DrawLine(da, db, new Color(0.07f, 0.075f, 0.09f, a), 4.2f);          // eşik: duvarı keser
-            DrawLine(da + n * 1f, db - n * 1f, new Color(0.56f, 0.63f, 0.7f, a), 2.4f); // sürgülü kapı kanadı (koridor kapısıyla aynı dil)
-        }
+        // v0.65: kapılar ShipView.Doors.cs'te (çerçeve Rooms katmanında, kanat ve durum ışığı canlı katmanda)
     }
 
     /// <summary>
@@ -1182,16 +1170,6 @@ public partial class ShipView : Node2D
                         var inward = (c - (a + b) / 2f).Normalized();
                         var wa = a + inward * U * 0.06f; var wb = b + inward * U * 0.06f;
                         var wallCol = D(0.07f, 0.075f, 0.09f); var rim = D(0.5f, 0.55f, 0.62f, 0.55f);
-                        if (deck.Room.Contains((nx, ny)))
-                        {
-                            var dir = (b - a).Normalized();
-                            var d0 = wa + dir * U * 0.26f; var d1 = wb - dir * U * 0.26f;
-                            target.DrawLine(wa, d0, wallCol, U * 0.14f); target.DrawLine(d1, wb, wallCol, U * 0.14f);
-                            target.DrawLine(d0, d1, D(0.56f, 0.63f, 0.7f), U * 0.1f);                       // sürgülü kapı kanadı
-                            target.DrawLine((d0 + d1) / 2f - dir * 0.6f, (d0 + d1) / 2f + dir * 0.6f, wallCol, U * 0.1f); // kanat birleşimi
-                            target.DrawCircle(d0 + inward * U * 0.1f, U * 0.045f, D(0.4f, 1f, 0.6f));        // açık ışığı
-                        }
-                        else
                         {
                             target.DrawLine(wa, wb, wallCol, U * 0.14f);
                             target.DrawLine(wa + inward * U * 0.09f, wb + inward * U * 0.09f, rim, 1f);
@@ -1213,12 +1191,13 @@ public partial class ShipView : Node2D
         else
         {
             // kamara (v0.63): yerel çerçevede ayrıntılı oda (ShipView.Interior.cs)
-            if (target == this && !_lod)
+            if (!_lod)
             {
-                var pen = PenFor(this, design, p, dim);
-                DrawSetTransform(rect.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+                var pen = PenFor(target, design, p, dim);
+                target.DrawSetTransform(rect.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
                 RoomQuarters(pen, Mathf.Max(2, (int)Uzay.Sim.World.Logistics.QuartersCrewOf(p.Def)));
-                DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
+                target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
+                _seats[p] = pen.Seats.ToArray();
                 return true;
             }
             target.DrawRect(rect.Grow(-1f), D(0.17f, 0.2f, 0.27f));
@@ -1559,8 +1538,16 @@ public partial class EmitView : Node2D
             // 14.12: çatı kapalıyken iç parçaların (reaktör, kalkan, köprü) ışık maskesi çatının üstünden parlamasın
             bool inner = !ShipView.IsExterior(p);
             bool room = inner && !Source._lod && (ShipView.RoomOf(p.Def) != ShipView.Room.None || Uzay.Sim.World.Logistics.IsQuarters(p.Def));   // v0.63: kodla çizilen odada simge ışık maskesi yok
-            if (!room && ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe && (!inner || Source.Roof < 0.5f))
-                Source.DrawPartTexture(design, p, pe, this, p.Def.Category == PartCategory.Reactor ? new Color(0.45f, 0.45f, 0.45f, 1f - Source.Roof * 2f) : inner ? new Color(1, 1, 1, 1f - Source.Roof * 2f) : null);
+            if (!room && ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe && Source.SplitGun(p))
+            {
+                // v0.65: geri tepen silahın ışık maskesi de iki dilim; namlu bandındaki ışık namluyla birlikte kayar
+                var cut = ShipView.CutOf(p.Def, ship.Style ?? "", pe.GetSize());
+                var fp = ShipView.ProfileOf(p.Def);
+                Source.DrawGunBody(this, design, p, pe, cut, Colors.White);
+                Source.DrawGunBarrel(this, design, p, pe, cut, Source.GunShift(i, fp, p.Def), Colors.White);
+            }
+            else if (!room && ShipArt.Part(p.Def.Art, ship.Style)?.Emit is { } pe2 && (!inner || Source.Roof < 0.5f))
+                Source.DrawPartTexture(design, p, pe2, this, p.Def.Category == PartCategory.Reactor ? new Color(0.45f, 0.45f, 0.45f, 1f - Source.Roof * 2f) : inner ? new Color(1, 1, 1, 1f - Source.Roof * 2f) : null);
             if (p.Def.Category == PartCategory.Engine && thrust > 0.01f)
                 DrawFlame(ShipView.PartRect(design, p), thrust, FlameStyle(p.Def, ship.Style ?? ""), EngineFx.Of(p.Def));
         }

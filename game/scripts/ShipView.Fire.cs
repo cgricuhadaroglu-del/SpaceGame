@@ -129,8 +129,28 @@ public partial class ShipView
         return k;
     }
 
+    /// <summary>v0.65: namlu ucunun o anki geri tepme kayması (gemi yerel pikseli). Namlu ateşi, kor ve ışık maskesi bunu izler.</summary>
+    internal Vector2 RecoilLocal(int i)
+    {
+        if (Ship is null || _lod || i < 0 || i >= _shotT.Length || i >= Ship.Design.Parts.Count) return Vector2.Zero;
+        var p = Ship.Design.Parts[i]; var d = p.Def; var f = ProfileOf(d);
+        if (d.Category == PartCategory.Turret)
+            return -Vector2.FromAngle(Ship.TurretAngle[i] - Rotation) * d.Width * U * 0.2f * Kick(i, f, d) * (f.Energy ? 0.35f : 1f);
+        if (!SplitGun(p)) return Vector2.Zero;
+        return -Vector2.FromAngle(Mathf.DegToRad(p.Rot)) * GunShift(i, f, d);
+    }
+
+    /// <summary>Kayan namlunun piksel kayması (gatling titremesi dahil); DrawGuns ve ışık maskesi aynı değeri kullanır.</summary>
+    internal float GunShift(int i, in FireProfile f, PartDef d)
+    {
+        if (Ship is null || i >= _shotT.Length) return 0f;
+        float shift = Kick(i, f, d) * f.Recoil * U;
+        if (f.Kind == FireKind.Gatling && Ship.Spin[i] > 0.05f) shift += 0.4f + 0.4f * Mathf.Sin(SimTime * 90f + i);
+        return shift;
+    }
+
     /// <summary>Sabit silahın çizimi iki dilim mi (arka sabit, ön kayar)?</summary>
-    private bool SplitGun(PlacedPart p) => !_lod && p.Def.Category == PartCategory.Weapon && p.Def.FireRate > 0 && ProfileOf(p.Def).Recoil > 0f;
+    internal bool SplitGun(PlacedPart p) => !_lod && p.Def.Category == PartCategory.Weapon && p.Def.FireRate > 0 && ProfileOf(p.Def).Recoil > 0f;
 
     /// <summary>Kayan namlu katmanı (kontur gölgelendiricisini devralır): sabit silahların ön dilimi.</summary>
     internal void DrawGuns(CanvasItem target)
@@ -147,8 +167,7 @@ public partial class ShipView
             if (hp <= 0f) continue;
             if (ShipArt.Part(p.Def.Art, Ship.Style ?? "") is not { } art) continue;
             var f = ProfileOf(p.Def);
-            float shift = Kick(i, f, p.Def) * f.Recoil * U;
-            if (f.Kind == FireKind.Gatling && Ship.Spin[i] > 0.05f) shift += 0.4f + 0.4f * Mathf.Sin(SimTime * 90f + i);
+            float shift = GunShift(i, f, p.Def);
             Texture2D tex = hp < 0.5f && art.Damaged is not null ? art.Damaged : art.Lit;
             DrawGunBarrel(target, design, p, tex, CutOf(p.Def, Ship.Style ?? "", tex.GetSize()), shift, Colors.White);
         }

@@ -99,7 +99,7 @@ public partial class ShipView
     }
 
     /// <summary>Sabit kısım: namlu dikdörtgeni dışındaki her şey (sol, sağ, üst ve alt şerit).</summary>
-    private void DrawGunBody(CanvasItem target, ShipDesign design, PlacedPart p, Texture2D tex, in GunCut c, Color mod)
+    internal void DrawGunBody(CanvasItem target, ShipDesign design, PlacedPart p, Texture2D tex, in GunCut c, Color mod)
     {
         var full = FullRect(p); var ts = tex.GetSize();
         target.DrawSetTransform(PartRect(design, p).GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
@@ -111,7 +111,7 @@ public partial class ShipView
     }
 
     /// <summary>Kayan namlu: shift px geri; kesimin gerisine giren kısım yuvada kaybolur.</summary>
-    private void DrawGunBarrel(CanvasItem target, ShipDesign design, PlacedPart p, Texture2D tex, in GunCut c, float shift, Color mod)
+    internal void DrawGunBarrel(CanvasItem target, ShipDesign design, PlacedPart p, Texture2D tex, in GunCut c, float shift, Color mod)
     {
         var full = FullRect(p); var ts = tex.GetSize();
         float s = Mathf.Clamp(shift / full.Size.X, 0f, (c.X1 - c.X0) * 0.8f);

@@ -88,3 +88,30 @@ Animasyon kararı (yalnız bir durumu anlatan hareket):
 Bulutta: `-- --autopilot --interior-demo[=ırk][:x,y,genişlik] --clean` (`MainInteriorDemo.cs`). HDR'li bulut karesinde kodla çizilen yüzeyler soluk çıkar; `--no-hdr` ile bak.
 
 Bilinen eksikler: oda yerleşimleri tek boya göre yazıldı (rafineri, üretici, onarım 2×2; çözücü, pazar 1×1; kazı 2×1), veri başka boy verirse taşar. Üretici/rafineri etkinliği oyuncu gemisinin yüküne bakar, sim'deki gerçek üretim anına bağlı değil. Oda paleti ırk şerit rengini alır ama eşya biçimi ırka göre değişmez. Kare hızı kalabalık sahnede ölçülmedi. Windows'ta elle denenmedi.
+
+
+## v0.65: ışıksız oda katmanı, kalan odalar, ırk eşyası, kapılar (15.12)
+
+İstek: "Gemi içi elemanların çizimlerini de detaylandıralım. Gemi yakınlaşınca yaşıyor olmalı. Koridor kapılarını gözle görünür hâle getirelim."
+
+Katmanlar (`ShipView._Ready`): `Rooms` (önbellekli, `DrawRooms`) ve `RoomLife` (her kare, `DrawInteriorLive`) ışıktan etkilenmez (`LightMode.Unshaded`). Oda, kamara ve koridor artık ana çizimde değil bu katmanda; ana çizim altına yalnız koyu zemin koyar. Sonuç: oda tonu sahne ışığına ve HDR 2B'ye bağlı değil, `Lit` 0,86. Çatı kapanırken katman solar (`SyncRoomLayers`). Ana çizimdeki is, hücre hasarı ve amblem oda katmanının altında kalır (odanın kendi hasar lekesi var).
+
+Yeni odalar (`ShipView.InteriorLife.cs`, hepsi parça boyuna göre parametrik): tarayıcı/karıştırıcı (`Room.Sensor`: çanak kaidesi, dalga kılavuzu, konsol), kalkan jeneratörü (`Room.Shield`: sekiz bobin, çekirdek, soğutma hatları), hangar (`Room.Hangar`: pist, beşikte dronlar), radyatör (`Room.Radiator`: kanat paketi, sıcak/soğuk hat), onarım/çekici ışın (`Room.Beam`), sonda (`Room.Probe`). Reaktör ve motor sprite'ta kaldı (reaktör beğenildiği için, motor dış donanım olduğu için).
+
+Irk eşyası (`Pen.Race`, `Box/Screen/Seat/Tank/FloorBase`): Kehribar pahlı çelik; Mavi kapsül gövde ve oval ekran; korsan yamalı, perçinli, çatlak ekran, sandık tabure; Orun oval kabuk, ışıyan kese, yuva, damarlı zemin; Kül bazalt blok, kor damarı, taş kürsü; Sayıcılar keskin kutu, kırmızı nokta ekran, koltuk yerine şarj yuvası. Koridor her ırkta aynı.
+
+Tek boylu odalar (rafineri, üretici, onarım 2×2; çözücü, pazar 1×1; kazı 2×1) başka boyda parça gelirse `RoomXf` ile ölçeklenir, taşmaz.
+
+Canlılık (kural aynı: yalnız durum anlatan hareket):
+- Tarayıcı çanağı yavaş döner (tarıyor); karıştırıcı dönmez.
+- Kalkan çekirdeği doluluk kadar parlar, yeniden dolarken bobinler sırayla yanar, çökünce sönük.
+- Radyatör kanatları gemi ısısı kadar kızarır.
+- Hangar pist ışıkları yalnız dron kalkış döngüsünde koşar.
+- Koltuklarda oturan tayfa (`DrawSitters`): sabit durur, 10-16 saniyede bir başını çevirir. Köprü hep dolu, diğer odalar yaklaşık üçte iki. Sayıcılar'da şarj yuvasında gövde.
+- Kamarada uyuyan tayfa sabit. Her odada sabit tavan ışığı havuzu.
+
+Kapılar (`ShipView.Doors.cs`): yer = tayfa yolunun parça sınırını geçtiği kenar (`Interior.Report.Doors`, kural aynı), aynı odanın aynı yüzünde tek kapı, yol geçmeyen odaya tek kapı (yalnız görüntü). Koridorun odaya değen her kenarı artık kapı değil duvar. Çerçeve (eşik, söve, sarı çentikli eşik levhası) `Rooms` katmanında; kanatlar ve durum ışığı `RoomLife` katmanında. Kapalı buz mavisi, tayfa 0,85 kare yaklaşınca yeşil ve kanatlar sövelere kayar, kilitli kırmızı (komşu parçada yangın, yakında gövde yırtığı, yok olmuş parça, etkisiz gemi). Işık yanıp sönmez. Zırh kapısı parçası aynı dilde, tam kare.
+
+Bulutta: `-- --autopilot --interior-demo[=ırk][:x,y,genişlik] --clean --no-hdr`; gösterimde kapılar sırayla açılır ve birkaçı kilitli görünür (`ShipView.DoorDemo`).
+
+Bilinen eksikler: tayfa yolu kapısız kenardan da geçebilir (sim yolu kare bazlı, kapı yalnız görüntü; tek kapı kuralı okunurluk için). Tayfa geçerken açılma yalnız gösterim kipinde görüldü, gerçek tayfayla izlenmedi. Koltuktaki tayfa sim'deki tayfa sayısına bağlı değil. Koridor ırka göre değişmiyor. HDR'li bulut karesi (Compatibility) bütün sahneyi soluk gösteriyor; odalar artık geminin geri kalanıyla aynı tonda ama Windows (Forward+) görüntüsü doğrulanmadı. Kare hızı ölçülmedi.

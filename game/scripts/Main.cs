@@ -98,6 +98,7 @@ public partial class Main : Node2D
         _background = GetNode<Background>("BackgroundLayer/Background");
         _decor = GetNode<WorldDecor>("WorldDecor");
         _fx = GetNode<CombatFx>("CombatFx");
+        CombatFx.Recoil = (ship, part) => _views.TryGetValue(ship, out var rv) && GodotObject.IsInstanceValid(rv) ? rv.RecoilLocal(part) : Vector2.Zero;
         _shipFx = new ShipFx { Name = "ShipFx" };
         AddChild(_shipFx);
         InitGfx();
@@ -825,7 +826,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.64";
+    public const string Version = "0.65";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
