@@ -3,6 +3,21 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.51", "date": "2026-12-15",
+      "tr": [
+        "Savaş hasarı kare kare: her gövde karesinin kendi canı var. Vurulan kare hasar alır, canı biten kare gemiden kopar ve mermiler o delikten geçer.",
+        "Köprüyle bağı kesilen gövde kısmı topluca ayrılır ve süzülen enkaz olur; üstündeki parçalar da gider. Düşman gemisinden kopan büyük parça toplanabilir hurda bırakır.",
+        "Kopan kareler kütleden düşer; hız, dönüş, güç ve kalkan kalan gövdeye göre yeniden hesaplanır. İstasyon onarımı kopan kareleri yerine koyar.",
+        "Kırık kenarlarda yırtık levha, kor ve kıvılcım; ağır hasarlı karede is ve çatlak; kare koparken duman ve kırıntı."
+      ],
+      "en": [
+        "Combat damage is per tile: every hull tile has its own health. A hit tile takes the damage, a tile at zero breaks off and shots pass through the hole.",
+        "Hull that loses its link to the bridge detaches as drifting wreckage and takes its parts with it. A large piece torn from an enemy leaves salvage.",
+        "Lost tiles come off the mass; speed, turning, power and shields are recomputed from what is left. Station repair restores lost tiles.",
+        "Torn plating, embers and sparks on broken edges; soot and cracks on badly damaged tiles; smoke and debris when a tile breaks."
+      ]
+    },
+    {
       "version": "0.50", "date": "2026-12-15",
       "tr": [
         "Menülerdeki kehribar gitti: Esc menüsü, ayarlar, yeni oyun, ticaret, filo, araştırma ve bildirimler atölyeyle aynı koyu görünümde. Vurgu rengi soğuk mavi, düğmeler nötr; kehribar yalnız uyarı ve enerji göstergesinde.",

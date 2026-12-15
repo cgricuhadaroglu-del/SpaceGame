@@ -17,6 +17,11 @@ public sealed class Simulation
 {
     private readonly List<Ship> _ships = new();
     private readonly List<Projectile> _projectiles = new();
+    private readonly List<HullPiece> _chunks = new();
+    /// <summary>Gemilerden kopan gövde parçaları (süzülen enkaz).</summary>
+    public IReadOnlyList<HullPiece> Chunks => _chunks;
+    internal List<HullPiece> ChunkList => _chunks;
+    public int NextChunkId { get; set; } = 1;
     private readonly List<CombatEvent> _events = new();
     private int _nextId = 1;
 
@@ -242,7 +247,7 @@ public sealed class Simulation
         _goods.Clear();
         foreach (var g in eco.Goods) _goods[g.Id] = g;
         _ships.Clear(); _gridStale = true;
-        _projectiles.Clear();
+        _projectiles.Clear(); _chunks.Clear();
         Credits = eco.StartCredits;
         CrewTotal = eco.StartCrew; Morale = 70; WagesOwed = 0; CrewDayTimer = 0; CrewDeserted = 0; CrewPools.Clear();
         Reputation.Clear(); Wanted.Clear(); ScanTimer = 0; LastScan = null;
@@ -261,7 +266,7 @@ public sealed class Simulation
     internal void RestoreSystem(int id)
     {
         _ships.Clear(); _gridStale = true;
-        _projectiles.Clear();
+        _projectiles.Clear(); _chunks.Clear();
         SetCurrentSystem(id);
     }
 
@@ -357,7 +362,7 @@ public sealed class Simulation
     {
         var player = PlayerShip;
         _ships.RemoveAll(s => s != player && s.Ai != AiKind.Wingman); _gridStale = true;
-        _projectiles.Clear();
+        _projectiles.Clear(); _chunks.Clear();
         SetCurrentSystem(target);
         if (player is null) return;
         var back = CurrentSystem.GateTo(fromSystem);
@@ -487,7 +492,7 @@ public sealed class Simulation
         if (sysId != CurrentSystem.Id)
         {
             _ships.RemoveAll(s => s.Ai != AiKind.Wingman); _gridStale = true;
-            _projectiles.Clear();
+            _projectiles.Clear(); _chunks.Clear();
             SetCurrentSystem(sysId);
         }
         var (design, rebuilt, cost) = World.ShipLoss.Replacement(this, _lostDesign);
@@ -601,6 +606,7 @@ public sealed class Simulation
         World.Hazards.Step(this, dt);
         _gridStale = true;
         CombatModel.StepProjectiles(this, dt);
+        HullDamage.StepChunks(this, dt);
         World.Economy.StepStations(this, dt);
         // uzak sistemler: saniyede bir özet adım (karar 355)
         _gridStale = true; // adım sonu: dışarıdan (arayüz) sorgu taze konumlarla kurar
@@ -835,7 +841,7 @@ public sealed class Simulation
     {
         var p = PlayerShip;
         _ships.RemoveAll(s => s != p && s.Ai != AiKind.Wingman); _gridStale = true;
-        _projectiles.Clear();
+        _projectiles.Clear(); _chunks.Clear();
         SetCurrentSystem(id);
         p?.Teleport(pos, 0);
         if (p is not null) p.Velocity = Vector2.Zero;

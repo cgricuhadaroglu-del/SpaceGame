@@ -90,7 +90,19 @@ public sealed class Ship
     public ShipControl Control;
 
     // --- savaş durumu ---
-    public float HullHp { get; set; }
+    private float _hullHp;
+    /// <summary>Gövde havuzu. Artınca (onarım) hasarlı kareler de iyileşir; kare kare hasar Combat.HullDamage'da.</summary>
+    public float HullHp
+    {
+        get => _hullHp;
+        set { if (Cells is not null && value > _hullHp) Combat.HullDamage.Heal(this, (value - _hullHp) * Combat.HullDamage.Toughness); _hullHp = value; }
+    }
+    /// <summary>Kare kare gövde canı (ilk gövde hasarında kurulur; null = bütün kareler sağlam).</summary>
+    public Combat.HullCells? Cells { get; internal set; }
+    /// <summary>Kare durumu her değiştiğinde artar (görüntü önbelleği için).</summary>
+    public int CellVersion { get; internal set; }
+    /// <summary>Kalan gövde karesi oranı (0-1).</summary>
+    public float HullShare => Cells?.Share ?? 1f;
     public float HullMax { get; }
     public float Shield { get; set; }
     public float ShieldMax { get; private set; }
@@ -222,6 +234,7 @@ public sealed class Ship
     {
         if (index < 0 || index >= PartHp.Length) return;
         PartHp[index] = Design.Parts[index].Def.Hp;
+        Combat.HullDamage.RestoreUnder(this, index);
         OnPartDestroyed(-1);
     }
 
@@ -295,6 +308,7 @@ public sealed class Ship
     public void RepairAll()
     {
         for (int i = 0; i < PartHp.Length; i++) PartHp[i] = Design.Parts[i].Def.Hp;
+        if (Cells is not null) { Cells = null; CellVersion++; } // kopan kareler de yerine konur
         HullHp = HullMax;
         OnPartDestroyed(-1); // istatistikleri yeniden hesapla
         Shield = ShieldMax;
@@ -306,7 +320,9 @@ public sealed class Ship
     internal void OnPartDestroyed(int index)
     {
         var alive = Design.Parts.Where((_, i) => IsPartAlive(i)).ToList();
-        var stats = ShipBuilder.ComputeStats(Design.Hull, alive);
+        var hull = Design.Hull;
+        if (Cells is { } hc && hc.Alive < hc.D.Count) hull = hull with { Mass = hull.Mass * hc.Share }; // kopan kareler kütleden düşer
+        var stats = ShipBuilder.ComputeStats(hull, alive);
         CurrentStats = stats;
         Performance = FlightPerformance.From(stats, _flight);
         ShieldMax = stats.ShieldCapacity;

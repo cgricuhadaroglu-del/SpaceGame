@@ -569,6 +569,7 @@ public partial class Main : Node2D
         if (OS.GetCmdlineUserArgs().Contains("--feedback-demo")) { OpenMenu(); _menu.OpenFeedback(); }
         if (OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
             { if (Player is { } jp) { jp.Teleport(jg.Position + new NVec(34, 10), 0); jp.Velocity = NVec.Zero; } GetTree().CreateTimer(1.0).Timeout += () => StartJump(jg); }
+        if (OS.GetCmdlineUserArgs().Contains("--cell-demo") && Player is { } cellp) CellDemo(cellp); // bulutta görsel kontrol: kare kare hasar, kopan parça
         if (OS.GetCmdlineUserArgs().Contains("--damage-demo") && Player is { } dmp) // bulutta görsel kontrol: duman, kıvılcım, motor izi
         {
             dmp.DestroyPart(1); dmp.DestroyPart(3); dmp.HullHp = dmp.HullMax * 0.25f;
@@ -801,7 +802,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.50";
+    public const string Version = "0.51";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 

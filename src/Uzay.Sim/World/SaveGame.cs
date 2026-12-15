@@ -104,6 +104,8 @@ public sealed record ShipSave
     public float HullHp { get; init; }
     public float Shield { get; init; }
     public float[] PartHp { get; init; } = Array.Empty<float>();
+    /// <summary>Kare kare gövde canı (yoksa bütün kareler sağlam).</summary>
+    public float[]? CellHp { get; init; }
     public Dictionary<string, float> Cargo { get; init; } = new();
     /// <summary>-1 = eski kayıt, dolu depo.</summary>
     public int Ammo { get; init; } = -1;
@@ -130,6 +132,7 @@ public static class SaveSystem
                 HullHp = p.HullHp,
                 Shield = p.Shield,
                 PartHp = p.PartHp.ToArray(),
+                CellHp = p.Cells?.Hp.ToArray(),
                 Cargo = p.Cargo.ToDictionary(kv => kv.Key, kv => kv.Value),
                 Ammo = p.Ammo,
             };
@@ -273,6 +276,13 @@ public static class SaveSystem
                     }
                 }
                 ship.HullHp = Math.Clamp(ps.HullHp, 1, ship.HullMax);
+                if (ps.CellHp is { } ch && Uzay.Sim.Combat.HullDamage.Applies(ship) && ch.Length == ship.Design.Hull.Width * ship.Design.Hull.Height)
+                {
+                    var hc = Uzay.Sim.Combat.HullDamage.Ensure(ship);
+                    hc.Alive = 0;
+                    for (int i = 0; i < ch.Length; i++) { hc.Hp[i] = hc.D.Hull[i] ? Math.Clamp(ch[i], 0, hc.MaxHp) : 0; if (hc.Hp[i] > 0) hc.Alive++; }
+                    if (hc.Alive == 0) ship.RepairAll(); else ship.RecomputeStats();
+                }
                 ship.Shield = Math.Clamp(ps.Shield, 0, ship.ShieldMax);
                 foreach (var (g, a) in ps.Cargo) ship.AddCargo(g, a);
                 if (ps.Ammo >= 0) ship.Ammo = Math.Min(ps.Ammo, ship.AmmoMax);

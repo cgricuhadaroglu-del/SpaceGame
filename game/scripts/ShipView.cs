@@ -85,6 +85,7 @@ public partial class ShipView : Node2D
             h = h * 31 + (hp <= 0f ? 0 : hp < 0.5f ? 1 : 2);
         }
         h = h * 31 + (long)(_roof * 24) + (_lod ? 7 : 0);
+        h = h * 31 + Ship.CellVersion;
         h = h * 31 + (Paint?.ToRgba32() ?? 0) + Emblem * 101;
         h = h * 31 + System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(d);
         return h;
@@ -96,6 +97,7 @@ public partial class ShipView : Node2D
         if (Ship is null) return false;
         if (ShowDebug) return true;
         if (_lod) return false;
+        if (HasLostCells) return true;
         foreach (var p in Ship.Design.Parts) if (p.Def.Category == PartCategory.Turret) return true;
         if (_roof < 0.75f && Ship.CrewLog is not null) return true;
         if (Ship.CrewLog is { } c) { foreach (var f in c.Fire) if (f > 0) return true; if (c.Holes.Count > 0) return true; }
@@ -199,7 +201,10 @@ public partial class ShipView : Node2D
 
         // Gövde
         var hullArt = ShipArt.Hull(hull.Id, Ship.Style);
-        if (hull.Custom) DrawTileHull(this, design, Paint, Ship?.Style ?? "");
+        var cells = HasLostCells ? Ship.Cells : null;
+        if (hull.Custom) DrawTileHull(this, design, Paint, Ship?.Style ?? "", cells);
+        else if (hullArt is not null && cells is not null)
+            DrawHullCarved(this, design, hullArt.Lit, Paint is { } cpaint ? Colors.White.Lerp(cpaint, 0.45f) : Colors.White, cells.IsAlive);
         else if (hullArt is not null)
         {
             DrawTextureRect(hullArt.Lit, HullRect(design).Grow(ShipArt.PadPx), false, Paint is { } paint ? Colors.White.Lerp(paint, 0.45f) : Colors.White);
@@ -210,7 +215,7 @@ public partial class ShipView : Node2D
             var hullEdge = new Color(0.12f, 0.13f, 0.16f);
             for (int y = 0; y < hull.Height; y++)
                 for (int x = 0; x < hull.Width; x++)
-                    if (hull.IsMountCell(x, y))
+                    if (hull.IsMountCell(x, y) && (cells is null || cells.IsAlive(x, y)))
                     {
                         var rect = CellRect(design, x, y, 1, 1);
                         DrawRect(rect, hullFill);
@@ -223,6 +228,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             float hpRatio = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
+            if (cells is not null && Gone(design, i)) continue; // kopan karelerle birlikte gitti
             if (DrawCrewPart(design, p, hpRatio)) continue;
             var art = ShipArt.Part(p.Def.Art, Ship?.Style ?? "");
             if (art is not null)
@@ -252,8 +258,9 @@ public partial class ShipView : Node2D
         if (!_lod) DrawRoleMarks(design);
         if (!_lod && _roof < 1f) DrawWalls(design);
         if (_roof > 0f) DrawRoof(design, _roof);
-        if (_roof > 0.3f && !_lod) DrawSpineMotif(design, _roof);
-        if (_roof > 0.3f && !_lod) DrawSuperstructure(design, _roof);
+        if (_roof > 0.3f && !_lod && cells is null) DrawSpineMotif(design, _roof);
+        if (_roof > 0.3f && !_lod && cells is null) DrawSuperstructure(design, _roof);
+        if (Ship.Cells is not null) DrawCellDamage(design); else _torn.Clear();
         if (Emblem >= 0) DrawLivery(design);
     }
 
@@ -289,6 +296,7 @@ public partial class ShipView : Node2D
         }
 
         if (!_lod) DrawPartLife(design);
+        if (!_lod) DrawCellEmbers();
         if (!_lod && _roof < 0.75f) DrawCrew(design);
         if (!_lod) DrawDoorParts(design);
         if (!_lod) DrawStarved(design);
@@ -479,10 +487,21 @@ public partial class ShipView : Node2D
     /// Karo gövde (kare kare çizilen gemiler; sanat turu v0.44): dış kaplama + iç güverte zemini, üstten ışık (açık üst/sol kenar,
     /// gölgeli alt/sağ), panel derzleri, perçinler ve dış kenarda stil şeridi. Cosmoteer gibi modüler, kendi stilimizde.
     /// </summary>
-    internal static void DrawTileHull(CanvasItem target, ShipDesign design, Color? paint, string style = "")
+    internal static void DrawTileHull(CanvasItem target, ShipDesign design, Color? paint, string style = "", HullCells? cells = null)
     {
         var hull = design.Hull;
         var shape = hull.Layout;
+        if (cells is not null)
+        {
+            // kopmuş kareler şekilden düşer: kenarlar ve pahlar kalan gövdeye göre çizilir
+            shape = (string[])shape.Clone();
+            for (int yy = 0; yy < shape.Length; yy++)
+            {
+                var row = shape[yy].ToCharArray();
+                for (int xx = 0; xx < row.Length; xx++) if (row[xx] == '#' && !cells.IsAlive(xx, yy)) row[xx] = '.';
+                shape[yy] = new string(row);
+            }
+        }
         var pal = TilePalette(design.Blueprint.Look ?? style);
         var fill = pal.Fill; var plate = pal.Plate;
         var trim = design.Blueprint.Look is null && paint is { } pc ? pc : pal.Trim;
@@ -627,12 +646,13 @@ public partial class ShipView : Node2D
         for (int i = 0; i < design.Parts.Count; i++)
         {
             var p = design.Parts[i];
-            if (Exterior(p) || Uzay.Sim.World.Logistics.IsCorridor(p.Def)) continue;
+            if (Exterior(p) || Uzay.Sim.World.Logistics.IsCorridor(p.Def) || Gone(design, i)) continue;
             var r = PartRect(design, p);
             DrawRect(r.Grow(-0.8f), new Color(wall, 0.7f * a), false, 1.6f);
         }
         foreach (var (da, db) in Doors(design))
         {
+            if (Ship?.Cells is { } dc) { var dm = design.LocalToCell(new System.Numerics.Vector2((da.X + db.X) / 2f / U, (da.Y + db.Y) / 2f / U)); if (dc.IsLost(Mathf.FloorToInt(dm.X), Mathf.FloorToInt(dm.Y))) continue; }
             var n = (db - da).Normalized();
             DrawLine(da, db, new Color(0.07f, 0.075f, 0.09f, a), 4.2f);          // eşik: duvarı keser
             DrawLine(da + n * 1f, db - n * 1f, new Color(0.56f, 0.63f, 0.7f, a), 2.4f); // sürgülü kapı kanadı (koridor kapısıyla aynı dil)
@@ -851,7 +871,7 @@ public partial class ShipView : Node2D
         {
             var p = design.Parts[i];
             float hp = p.Def.Hp > 0 ? Ship!.PartHp[i] / p.Def.Hp : 1f;
-            if (hp >= 0.5f) continue;
+            if (hp >= 0.5f || Gone(design, i)) continue;
             var r = PartRect(design, p);
             var c = r.GetCenter();
             float m = Mathf.Max(r.Size.X, r.Size.Y);
@@ -921,6 +941,7 @@ public partial class ShipView : Node2D
                 for (int x = 0; x < hull.Width; x++)
                 {
                     if (ext[x, y] || !Uzay.Sim.Ships.CustomHull.Filled(hull.Layout, x, y) || Uzay.Sim.Ships.CustomHull.OpenEdges(hull.Layout, x, y) != 0) continue;
+                    if (Ship?.Cells is { } rc && !rc.IsAlive(x, y)) continue;
                     var r = CellRect(design, x, y, 1, 1);
                     DrawRect(r, new Color(((x + y) & 1) == 0 ? pal.Fill : pal.Plate, a));
                     DrawRect(new Rect2(r.Position, new Vector2(r.Size.X, 1.5f)), lite);
@@ -930,7 +951,7 @@ public partial class ShipView : Node2D
         for (int i = 0; i < design.Parts.Count; i++)
         {
             var p = design.Parts[i];
-            if (Exterior(p)) continue;
+            if (Exterior(p) || Gone(design, i)) continue;
             bool alive = Ship is null || Ship.IsPartAlive(i);
             var r = PartRect(design, p);
             var c = r.GetCenter(); float m = Mathf.Min(r.Size.X, r.Size.Y);

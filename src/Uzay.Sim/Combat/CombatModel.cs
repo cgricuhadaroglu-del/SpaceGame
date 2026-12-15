@@ -222,6 +222,7 @@ public static class CombatModel
                 var pt = Vector2.Lerp(from, to, k / (float)samples);
                 var local = FlightModel.Rotate(pt - ship.Position, -ship.Angle);
                 if (!ship.Design.TryHit(local, out int part)) continue; // boş köşe: geçer
+                if (!HullDamage.Solid(ship, local, part)) continue; // kopmuş kare: mermi delikten geçer
                 // hıza göre sıyırma (görev 138): küçük ve hızlı gemi güdümsüz mermiden kaçabilir
                 if (p.Homing <= 0 && World.Gunnery.Evades(sim, ship, p)) { p.Ignore = ship.Id; break; }
                 part = World.Gunnery.AimedPart(sim, ship, p, part, pt); // hedefli ateş (görev 144)
@@ -298,7 +299,10 @@ public static class CombatModel
         // 3) Gövde
         if (hullDamage > 0)
         {
-            ship.HullHp -= hullDamage * cs.Multiplier(type, DamageLayer.Hull);
+            float dealt = hullDamage * cs.Multiplier(type, DamageLayer.Hull);
+            if (HullDamage.Applies(ship)) HullDamage.Ensure(ship);
+            ship.HullHp -= dealt;
+            if (ship.HullHp > 0 && !ship.Destroyed) HullDamage.Apply(sim, ship, worldPoint, dealt, type, weaponId); // kare kare hasar
             if (ship.HullHp <= 0 && !ship.Destroyed)
             {
                 ship.HullHp = 0;

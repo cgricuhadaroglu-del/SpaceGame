@@ -51,6 +51,10 @@ public enum CombatEventKind
     ShipDestroyed,
     /// <summary>Kalkan çöktü (görev 333-334).</summary>
     ShieldBreak,
+    /// <summary>Gövde karesi koptu (kare kare hasar).</summary>
+    HullBreak,
+    /// <summary>Gövdeden bir parça ayrıldı; Radius = kare sayısının karekökü.</summary>
+    ChunkLost,
 }
 
 /// <summary>Görüntü/ses katmanı için olay (kıvılcım, patlama, ses). Simülasyonu etkilemez.</summary>

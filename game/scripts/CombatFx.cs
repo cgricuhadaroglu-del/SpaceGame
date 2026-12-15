@@ -183,6 +183,19 @@ public partial class CombatFx : Node2D
                 _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = 0.7f, Size = 28, Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(12, 90), Weapon = "boom" });
                 if (!Lean) AddSmoke(pos, 3, 20f, 1.4f);
                 break;
+            case CombatEventKind.HullBreak:
+                // kare koptu: kıvılcım saçılması, levha kırıntısı ve duman
+                _fx.Add(new Fx { Kind = CombatEventKind.PartDestroyed, Pos = pos, Life = 0.5f, Size = 16, Color = new Color(1f, 0.7f, 0.35f), Debris = Scatter(Lean ? 4 : 8, 70), Weapon = "boom" });
+                if (!Lean) AddSmoke(pos, 2, 14f, 1.8f);
+                break;
+            case CombatEventKind.ChunkLost:
+            {
+                // gövdeden parça ayrıldı: kopma hattında patlama, bol kırıntı ve koyu duman
+                float sz = Mathf.Clamp(e.Radius * U * 1.4f, 26f, 120f);
+                _fx.Add(new Fx { Kind = CombatEventKind.PartDestroyed, Pos = pos, Life = 0.9f, Size = sz, Color = new Color(1f, 0.6f, 0.25f), Debris = Scatter(Lean ? 8 : 18, 110), Weapon = "boom" });
+                AddSmoke(pos, Lean ? 2 : 5, sz * 0.8f, 2.4f);
+                break;
+            }
             case CombatEventKind.ShipDestroyed:
             {
                 // boyuta göre patlama (görev 192): yarıçapla büyür; L ve üstü gemide gövde boyunca zincirleme ikincil patlamalar

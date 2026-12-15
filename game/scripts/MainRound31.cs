@@ -37,6 +37,7 @@ public partial class Main
     {
         _world31 = new World31Layer { Main = this, ZIndex = -1 };
         AddChild(_world31);
+        AddChild(new HullPieceLayer { Main = this, ZIndex = -1 });
         var hud = GetNode("Hud");
         _hud31 = new Hud31Layer { Main = this, MouseFilter = Control.MouseFilterEnum.Ignore };
         _hud31.SetAnchorsPreset(Control.LayoutPreset.FullRect);
