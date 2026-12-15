@@ -19,6 +19,8 @@ public partial class WorldDecor
 
     /// <summary>Görsel kontrol için ırk dilini ezer (--station-style=mavi|korsan|orun|kul|orgu|kehribar).</summary>
     public static string? DemoStationStyle { get; set; }
+    /// <summary>Görsel kontrol için istasyon türünü ezer (--station-kind=trade|mining|forge|farm|frontier|refinery|factory|alien).</summary>
+    public static string? DemoStationKind { get; set; }
 
     private struct StationLook
     {
@@ -86,7 +88,9 @@ public partial class WorldDecor
         float hubR = r * (big ? 0.6f : 0.46f);
         float ring1 = r * (big ? 0.98f : 0.66f);
         float ring2 = r * (big ? 1.5f : 1.12f);
-        int arms = new[] { 3, 4, 6, 6 }[L - 1];
+        string kind = StationArtKind(st);
+        var kp = PlanFor(kind, L);                 // v0.57: tür dış yapıyı belirler (WorldDecor.StationKind.cs)
+        int arms = kp.Arms;
         float armLen = r * ((big ? 1.2f : 0.92f) + 0.06f * L);
 
         // 0) gölge: yapının yıldızdan uzağa düşen yumuşak gölgesi
@@ -94,9 +98,10 @@ public partial class WorldDecor
 
         // 1) ırk imzası, arka katman (kül dikenleri, sayıcı kare çerçevesi, korsan hurda levhaları, mavi yörünge yayları...)
         DrawRaceBack(st, c, r, L, lk, lightDir, t, baseRot, close);
+        DrawKindBack(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close);
 
         // 1b) güneş panelleri / organik yapraklar ve radyatörler: kollar arasında
-        int wings = lk.Organic ? 1 + L : L >= 3 ? 4 : L >= 2 ? 2 : 0;
+        int wings = lk.Organic ? 1 + L : kp.Wings;
         for (int i = 0; i < wings; i++)
         {
             float a = baseRot + Mathf.Pi / arms + i * Mathf.Tau / wings;
@@ -105,11 +110,11 @@ public partial class WorldDecor
             if (lk.Ember || lk.Checker) continue; // kül ve sayıcılar panel kullanmaz (kor / küp enerji)
             DrawSolarWing(c + dir * hubR * 0.85f, dir, r * 0.62f, r * 0.17f, lk, lightDir, t);
         }
-        if (L >= 3 && !lk.Organic)
-            for (int i = 0; i < 2; i++)
+        if (!lk.Organic)
+            for (int i = 0; i < kp.Radiators; i++)
             {
-                var dir = Vector2.FromAngle(baseRot + Mathf.Pi * 0.5f + i * Mathf.Pi + 0.35f);
-                DrawRadiator(c + dir * hubR * 0.8f, dir, r * 0.42f, r * 0.07f, lk, t, i);
+                var dir = Vector2.FromAngle(baseRot + Mathf.Pi * 0.5f + i * Mathf.Tau / kp.Radiators + 0.35f);
+                DrawRadiator(c + dir * hubR * 0.8f, dir, r * 0.42f * kp.RadLen, r * 0.07f * (kp.RadLen > 1.2f ? 1.3f : 1f), lk, t, i);
             }
 
         // 2) yanaşma kolları + iniş pistleri + rıhtımdaki gemiler (korsanda kol boyları düzensiz)
@@ -130,10 +135,10 @@ public partial class WorldDecor
         float ringSpin = t * 0.035f * (seed % 2 == 0 ? 1 : -1);
         if (!lk.Organic && !lk.Checker)
         {
-            if (L >= 2) DrawHabitatRing(c, ring1, r * 0.11f, ringSpin, L >= 3 ? 18 : 14, lk, lightDir, t, close);
-            else DrawScaffold(c, ring1, r * 0.08f, baseRot, lk, t);
-            if (L >= 4) DrawHabitatRing(c, ring2, r * 0.085f, -ringSpin * 0.7f, 28, lk, lightDir, t, close);
-            else if (L == 3) DrawScaffold(c, ring2, r * 0.06f, baseRot + 1.3f, lk, t);
+            if (kp.Ring1 && L >= 2) DrawHabitatRing(c, ring1, r * 0.11f, ringSpin, L >= 3 ? 18 : 14, lk, lightDir, t, close);
+            else if (L == 1) DrawScaffold(c, ring1, r * 0.08f, baseRot, lk, t);
+            if (kp.Ring2 && L >= 4) DrawHabitatRing(c, ring2, r * 0.085f, -ringSpin * 0.7f, 28, lk, lightDir, t, close);
+            else if (kp.Ring2 && L == 3) DrawScaffold(c, ring2, r * 0.06f, baseRot + 1.3f, lk, t);
         }
 
         // 4) çekirdek: ırk rengine boyanmış seviye sprite'ı (yoksa eski tür sprite'ı + kabuk)
@@ -206,6 +211,7 @@ public partial class WorldDecor
             }
 
         // 5b) ırk imzası, ön katman (hareketli ışıklar, sporlar, korlar, sayaç küpü)
+        DrawKindFront(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close);
         DrawRaceFront(st, c, r, L, lk, lightDir, t, baseRot, close);
 
         // 6) mekik trafiği: piste inen / pistten kalkan küçük mekikler, motor izi

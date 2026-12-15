@@ -570,6 +570,7 @@ public partial class WorldDecor : Node2D
     /// <summary>Çizim türü: arketip (galaksi istasyonları) ya da başlangıç istasyonları için kimlikten.</summary>
     public static string StationArtKind(Station st)
     {
+        if (DemoStationKind is not null) return DemoStationKind; // bulutta görsel kontrol: --station-kind=mining
         var k = st.Def.Kind;
         if (!string.IsNullOrEmpty(k)) return k;
         return st.Def.Id.Contains("forge") ? "forge" : st.Def.Id.Contains("mining") ? "mining" : "trade";

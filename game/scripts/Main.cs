@@ -524,6 +524,7 @@ public partial class Main : Node2D
             }
         }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-style=")) is { } ssty) WorldDecor.DemoStationStyle = ssty.Split('=')[1]; // bulutta görsel kontrol: istasyon ırk dili
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-kind=")) is { } sknd) WorldDecor.DemoStationKind = sknd.Split('=')[1]; // bulutta görsel kontrol: istasyon türü
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--station-level=")) is { } sld && _sim.Stations.FirstOrDefault() is { } slst) // bulutta görsel kontrol: istasyon seviyesi
         {
             Uzay.Sim.World.StationGrowth.OnTrade(_sim, slst, new[] { 0f, 0f, 150f, 500f, 1200f }[int.Parse(sld.Split('=')[1])]);

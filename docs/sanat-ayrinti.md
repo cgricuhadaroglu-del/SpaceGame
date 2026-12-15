@@ -109,3 +109,46 @@ Görsel kontrol: `-- --autopilot --station-level=N [--station-close] --station-s
 - Taret parça çizimi (SVG) değişmedi; ırk farkı uçuşta kodla çizilen kafadan gelir, atölye paletindeki simge eski hâlinde.
 - `engine2` ailesi (iyon, füzyon...), nokta savunma, torpido, hangar hâlâ ortak biçimde.
 - Yalnız görüntü kodu ve sanat değişti; oyun kuralları (`Uzay.Sim`) değişmediği için testler yeniden koşulmadı. Derleme 0 hata.
+
+# Büyük parçalar, taret simgesi, ikincil motorlar, istasyon türleri (v0.57, 15.12)
+
+Kullanıcı notu: büyük parçalar var olan çizimin büyütülmüşüydü; taretin atölye simgesi eskiydi; iyon/füzyon motoru, nokta savunma,
+torpido, hangar ortak biçimdeydi; istasyonlar yalnız "sınır karakolu" türüyle görülmüştü.
+
+## Parçalar (`tools/artgen/raceparts.py`, gen.py sonunda yüklenir)
+- Irk yapı taşları: `rbase` (taban levhası), `rnozzle` (lüle), `rbarrel` (namlu), `rcore` (çekirdek), `rhead` (taret kafası), `rbay` (hangar ağzı).
+  Her biri altı ırkta ayrı biçim çizer ve her boyutta kullanılır.
+- 15 büyük parça (MinClass) kendi çizimini aldı, veri kaydındaki `sprite` yönlendirmesi kaldırıldı (15 parça × 6 ırk = 90 çizim):
+  büyük itici (yönlenen lüle + yan jetler), ana gemi iticisi (iki lüle, dört jet), dev sürücü (dev ana lüle, iki yardımcı, bobinler, füzyon odası),
+  kuşatma topu (kama bloğu, geri tepme silindirleri, uzun namlu), omurga mızrağı (kondansatör bataryası, odak rayı, üç halka),
+  kuşatma tareti (üç namlu, mühimmat sandıkları), füze silosu (3×3 kuyu, bazıları açık), nokta savunma bataryası (iki kafa + radar),
+  ana reaktör (çekirdek + dört yardımcı hücre), çekirdek reaktör (sekiz direk, çift halka), ana kalkan, ana ambar (dört yük gözü + vinç),
+  ana hangar (dört dron, kule), kondansatör bataryası (altı hücre), zırh bloğu.
+- Taret ailesi (`turret_n`): palet simgesindeki kafa ve namlu artık uçuşta kodla çizilen kafayla (`ShipView.Turret.cs`) aynı biçim, Kehribar dahil.
+- `engine2` ailesi (iyon, vektör, ağır, art yakıcı, füzyon, plazma, karşımadde, titan, sıçrama...), nokta savunma, torpido, hangar:
+  Kehribar dışındaki beş ırkta ayrı biçim (`engine2_race`, `pd_race`, `torpedo_race`, `hangar_race`). Kehribar ve türe özel üç motor
+  (`engine_mavi/orun/kul`) eski çizimde kaldı.
+- Üretim v0.54 yöntemiyle: yalnız değişen 261 SVG'nin ham çıktısı `detail.py`den geçti.
+
+## İstasyon türleri (`WorldDecor.StationKind.cs`)
+Sekiz tür tek tek görüntülendi (`--station-kind=<tür>` yeni bayrak). Bulgu: hepsi aynı dış yapıyı paylaşıyordu (altı kol + halka + panel),
+yalnız çekirdek değişiyordu. Artık `PlanFor` kol/halka/panel/radyatör sayısını türe göre verir, `DrawKindBack/Front` tür imzasını çizer:
+
+| Tür | Dış yapı |
+|---|---|
+| ticaret | tam tekerlek + kollar arasında konteyner sahaları |
+| maden | halkasız; kıskaçla tutulan kaya, cevher bandı, kesme lazeri |
+| dökümhane | panel yok; uzun kızgın radyatörler, pota, eriyik oluğu, cüruf kıvılcımı |
+| çiftlik | halka yerine sera kubbeleri |
+| karakol | sekizgen sur, köşe burçları (tarayan namlu), radar süpürgesi |
+| rafineri | küre tank kümeleri, borular, yanan baca |
+| fabrika | tersane kızağı, kaplaması ilerleyen gemi iskeleti, gezer vinç |
+| uzaylı | organik (ırk katmanı) |
+
+## Dürüst not
+- Büyük parçalar yapı taşlarından kurulur: ırk farkı biçimde (lüle, namlu, çekirdek, levha), parça farkı yerleşimde. Her ırk için elle ayrı kompozisyon değil.
+- Uçuşta taret sprite'ının sabit namlusu dönen kod kafasının altında kalmaya devam ediyor (eskiden de öyleydi).
+- İstasyon türleri seviye 3'te Kehribar dilinde, seviye 4'te birkaç ırk/tür çiftinde (Kül: karakol, dökümhane, rafineri; Sayıcılar: çiftlik, ticaret;
+  Korsan: rafineri; Mavi: fabrika) görüntülendi; 8 tür × 6 ırk × 4 seviyenin tamamı değil. Orun dilinde tür imzası çizilmez (organik yapı).
+- `--station-close` yalnız oyuncuyu yaklaştırır, kamera zumunu değiştirmez; pencere/bant gibi yakın ayrıntılar büyütülerek incelenmedi.
+- Kül ve Sayıcılar istasyonlarının oyunda çıkması bu işin kapsamında değil (galaksi tarafı).
