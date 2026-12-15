@@ -1,0 +1,53 @@
+UZAY DEMO (çalışma adı)  ·  ücretsiz demo
+==========================================
+
+KURULUM
+  Kurulumlu: UzayDemo-Setup.exe dosyasını çalıştır, adımları izle. Yönetici izni istemez;
+             oyun %LOCALAPPDATA%\Programs\UzayDemo klasörüne kurulur, Başlat menüsüne ve
+             masaüstüne kısayol koyar. Kaldırmak: Ayarlar > Uygulamalar > Uzay Demo.
+  Kurulumsuz: UzayDemo-windows.zip dosyasını bir klasöre tamamen çıkar, UzayDemo.exe'ye çift tıkla.
+             UzayDemo.exe, UzayDemo.pck ve data_Uzay_windows_x86_64 klasörü yan yana durmalı.
+
+Windows "Windows kişisel bilgisayarınızı korudu" derse: "Ek bilgi" > "Yine de çalıştır".
+Dosyalar imzasız olduğu için bu uyarı normaldir.
+
+DEMODA NE VAR
+  12 sistemlik küçük galaksi, 4 temel gemi, 2 başlangıç senaryosu (pilot, tüccar).
+  Kazı, ticaret, gemi kurma, korsanlarla gerçek zamanlı (duraklatılabilir) savaş.
+  Demo kaydın tam sürümde sınırsız devam eder.
+
+TUŞLAR
+  Oyunda F1 tüm tuşları gösterir. Boşluk: duraklat. Esc > Ayarlar > Tuşlar: yeniden ata.
+
+KAYITLAR
+  %APPDATA%\Godot\app_userdata\Uzay   (kaldırınca silinmez)
+
+GEREKSİNİM
+  Windows 10/11, 64 bit, OpenGL 3.3 / Vulkan destekli ekran kartı.
+
+
+UZAY DEMO (working title)  ·  free demo
+=======================================
+
+INSTALL
+  Installer: run UzayDemo-Setup.exe. No admin rights needed; installs to
+             %LOCALAPPDATA%\Programs\UzayDemo with Start menu and desktop shortcuts.
+             Uninstall: Settings > Apps > Uzay Demo.
+  Portable:  extract UzayDemo-windows.zip fully, double-click UzayDemo.exe.
+             Keep UzayDemo.exe, UzayDemo.pck and data_Uzay_windows_x86_64 together.
+
+If Windows SmartScreen appears: "More info" > "Run anyway" (the files are unsigned).
+
+WHAT'S IN THE DEMO
+  A small 12-system galaxy, 4 starter ships, 2 starting scenarios (pilot, trader).
+  Mining, trading, ship building, real-time combat with pause against pirates.
+  Your demo save carries over to the full game.
+
+KEYS
+  F1 in game lists every key. Space: pause. Esc > Settings > Keys: rebind.
+
+SAVES
+  %APPDATA%\Godot\app_userdata\Uzay   (kept on uninstall)
+
+REQUIREMENTS
+  Windows 10/11, 64-bit, GPU with OpenGL 3.3 / Vulkan.
