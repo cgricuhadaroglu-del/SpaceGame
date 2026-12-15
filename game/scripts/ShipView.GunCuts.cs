@@ -31,12 +31,12 @@ public partial class ShipView
         ["flak"] = Same(new(0.645f, 0.86f, 0.27f, 0.73f)),
         // gatling: tambur sabit, namlu demeti kayar
         ["gatling"] = Same(new(0.36f, 0.90f, 0.29f, 0.68f)),
-        // saçma: boyun + huni
-        ["scatter"] = new GunCut[] { new(0.425f, 0.89f, 0.18f, 0.82f), new(0.405f, 0.89f, 0.18f, 0.82f), new(0.385f, 0.89f, 0.18f, 0.82f), new(0.385f, 0.89f, 0.18f, 0.82f), new(0.395f, 0.89f, 0.18f, 0.82f), new(0.385f, 0.89f, 0.18f, 0.82f) },
+        // saçma: boyun + huni (v0.68: altı ırkta kesim x=24; ölçüler tools/artgen/racekin.py CUTS, `--cuts` satırları basar)
+        ["scatter"] = Same(new(0.40f, 0.89f, 0.18f, 0.82f)),
         // 1×1 örgü darbe topu
         ["pulse1"] = new GunCut[] { new(0.41f, 0.84f, 0.20f, 0.70f), new(0.405f, 0.84f, 0.20f, 0.70f), new(0.395f, 0.84f, 0.20f, 0.70f), new(0.665f, 0.84f, 0.25f, 0.65f), new(0.415f, 0.84f, 0.20f, 0.70f), new(0.41f, 0.84f, 0.20f, 0.70f) },
-        // keskin nişancı: uzun ince namlu; üstteki dürbün (y < 0,40) sabit
-        ["sniper"] = new GunCut[] { new(0.287f, 0.93f, 0.41f, 0.66f), new(0.25f, 0.93f, 0.41f, 0.66f), new(0.275f, 0.93f, 0.41f, 0.66f), new(0.26f, 0.93f, 0.41f, 0.66f), new(0.263f, 0.93f, 0.41f, 0.66f), new(0.24f, 0.93f, 0.41f, 0.66f) },
+        // keskin nişancı: uzun ince namlu; üstteki dürbün (y < 0,40) sabit (v0.68: altı ırkta kesim x=24)
+        ["sniper"] = Same(new(0.286f, 0.93f, 0.41f, 0.66f)),
         // plazma: ince namlu + uçtaki küre (geri tepme 0,08 kare; bant çerçeveyi aşar, fark edilmez); örgüde yalnız öndeki iki kutu
         ["plasma"] = new GunCut[] { new(0.40f, 1.00f, 0.33f, 0.65f), new(0.367f, 1.00f, 0.30f, 0.68f), new(0.37f, 1.00f, 0.29f, 0.67f), new(0.40f, 1.00f, 0.36f, 0.62f), new(0.33f, 1.00f, 0.25f, 0.68f), new(0.60f, 1.00f, 0.33f, 0.66f) },
         ["thermal"] = Same(new(0.34f, 1.00f, 0.25f, 0.70f)),

@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<defs><linearGradient id="g3209169" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c444a"/><stop offset="0.24" stop-color="#4c444a"/><stop offset="0.24" stop-color="#383237"/><stop offset="0.74" stop-color="#383237"/><stop offset="0.74" stop-color="#201c20"/><stop offset="1" stop-color="#201c20"/></linearGradient><linearGradient id="g33388049" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#383237"/><stop offset="0.24" stop-color="#383237"/><stop offset="0.24" stop-color="#201c20"/><stop offset="0.74" stop-color="#201c20"/><stop offset="0.74" stop-color="#141114"/><stop offset="1" stop-color="#141114"/></linearGradient><radialGradient id="e1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fe0ff" stop-opacity="0.8"/><stop offset="0.45" stop-color="#7fe0ff" stop-opacity="0.48"/><stop offset="1" stop-color="#7fe0ff" stop-opacity="0"/></radialGradient><radialGradient id="s2"><stop offset="0" stop-color="#2a2420" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2a2420" stop-opacity="0.6"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient><radialGradient id="e3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient></defs>
+<defs><linearGradient id="g24050123" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74a2dd"/><stop offset="0.24" stop-color="#74a2dd"/><stop offset="0.24" stop-color="#3f7fd0"/><stop offset="0.74" stop-color="#3f7fd0"/><stop offset="0.74" stop-color="#2c5891"/><stop offset="1" stop-color="#2c5891"/></linearGradient><linearGradient id="g3209169" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c444a"/><stop offset="0.24" stop-color="#4c444a"/><stop offset="0.24" stop-color="#383237"/><stop offset="0.74" stop-color="#383237"/><stop offset="0.74" stop-color="#201c20"/><stop offset="1" stop-color="#201c20"/></linearGradient><linearGradient id="g92476311" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62585f"/><stop offset="0.24" stop-color="#62585f"/><stop offset="0.24" stop-color="#4c444a"/><stop offset="0.74" stop-color="#4c444a"/><stop offset="0.74" stop-color="#383237"/><stop offset="1" stop-color="#383237"/></linearGradient><radialGradient id="e1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fe0ff" stop-opacity="0.48"/><stop offset="0.45" stop-color="#7fe0ff" stop-opacity="0.288"/><stop offset="1" stop-color="#7fe0ff" stop-opacity="0"/></radialGradient><radialGradient id="s2"><stop offset="0" stop-color="#2a2420" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2a2420" stop-opacity="0.6"/><stop offset="1" stop-color="#2a2420" stop-opacity="0"/></radialGradient><radialGradient id="e3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient><radialGradient id="e5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ab8ff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#5ab8ff" stop-opacity="0.36"/><stop offset="1" stop-color="#5ab8ff" stop-opacity="0"/></radialGradient></defs>
 <g id="art">
-<polygon points="32.8,3 58.2,3 62,9.9 62,51.8 52.8,61 27.4,61 23.6,54.1 23.6,12.2" fill="url(#g3209169)" stroke="#1e1a17" stroke-width="2.5" stroke-linejoin="round" />
-<polygon points="58.2,3 62,9.9 62,51.8 57.4,49 53.6,12.6" fill="#201c20" stroke="#1e1a17" stroke-width="1.25" stroke-linejoin="round" />
-<polyline points="26.7,48.2 31.3,52.9 35.1,49.4 39.7,56.4" fill="none" stroke="#ff9ac0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="45.9" y="10.2" width="13.1" height="43.5" rx="3" fill="#3f7fd0" stroke="#1e1a17" stroke-width="1.5" stroke-linejoin="round" />
-<line x1="48.4" y1="12.8" x2="48.4" y2="51.2" stroke="#2a5a9a" stroke-width="1.1" stroke-linecap="round" opacity="1.0"/>
-<line x1="56.5" y1="12.8" x2="56.5" y2="51.2" stroke="#2a5a9a" stroke-width="1.1" stroke-linecap="round" opacity="1.0"/>
-<polygon points="29.1,4.5 10,6.1 3.4,12.7 1.5,21 1.5,43 3.4,51.3 10,57.9 29.1,59.5" fill="url(#g3209169)" stroke="#1e1a17" stroke-width="2.5" stroke-linejoin="round" />
-<polygon points="29.1,4.5 22.8,7.8 22.8,56.2 29.1,59.5" fill="url(#g33388049)" stroke="#1e1a17" stroke-width="1.4" stroke-linejoin="round" />
-<polygon points="4.2,14.1 19.6,13.3 19.6,19.6 4.2,18.5" fill="#140f0d" stroke="#1e1a17" stroke-width="1.2" stroke-linejoin="round" />
-<polygon points="4.2,23.5 19.6,22.6 19.6,29 4.2,27.9" fill="#140f0d" stroke="#1e1a17" stroke-width="1.2" stroke-linejoin="round" />
-<polygon points="4.2,32.8 19.6,32 19.6,38.3 4.2,37.2" fill="#140f0d" stroke="#1e1a17" stroke-width="1.2" stroke-linejoin="round" />
-<polygon points="4.2,42.2 19.6,41.4 19.6,47.7 4.2,46.6" fill="#140f0d" stroke="#1e1a17" stroke-width="1.2" stroke-linejoin="round" />
+<polygon points="32.8,3 59,3 61.6,15.4 61.6,57 57,61 27.9,61 24.9,48.6 24.9,12.8" fill="url(#g3209169)" stroke="#1e1a17" stroke-width="2.7" stroke-linejoin="round" />
+<polygon points="59,3 61.6,15.4 61.6,57 56.4,42.2 55.3,16.6" fill="#201c20" stroke="#1e1a17" stroke-width="1" stroke-linejoin="round" />
+<polygon points="28.9,4.5 9.8,10 2,26.5 14.9,24.8 28.9,23.7" fill="url(#g92476311)" stroke="#1e1a17" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="28.9,59.5 11.3,55.1 3.6,38.6 14.9,39.2 28.9,40.3" fill="url(#g3209169)" stroke="#1e1a17" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="27.9,24.8 7.2,29.2 5.1,32 7.2,34.8 27.9,39.2" fill="#140f0d" stroke="#1e1a17" stroke-width="1.1" stroke-linejoin="round" />
+<polygon points="44,20.9 53.2,32 44,43.1 34.7,32" fill="#3f7fd0" stroke="#1e1a17" stroke-width="2.2" stroke-linejoin="round" />
+<line x1="44" y1="24.2" x2="44" y2="39.8" stroke="#ff8ab8" stroke-width="0.9" stroke-linecap="round" opacity="1.0"/>
+<polyline points="52.3,37.6 56.9,40.9 55.1,44.2" fill="none" stroke="#ff8ab8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="59" cy="59.8" r="1.9" fill="#1e1a17" />
 <circle cx="59" cy="59.8" r="1.2" fill="#5ab8ff" />
 <circle cx="54.8" cy="59.8" r="1.9" fill="#1e1a17" />
@@ -22,12 +18,10 @@
 <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="3" fill="none" stroke="#5ab8ff" stroke-width="1.1" stroke-linejoin="round" opacity="0.55"/>
 </g>
 <g id="emit">
-<polyline points="26.7,48.2 31.3,52.9 35.1,49.4 39.7,56.4" fill="none" stroke="#ff9ac0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-<polygon points="4.2,14.1 19.6,13.3 19.6,19.6 4.2,18.5" fill="#7fe0ff" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.92"/>
-<polygon points="4.2,23.5 19.6,22.6 19.6,29 4.2,27.9" fill="#7fe0ff" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.92"/>
-<polygon points="4.2,32.8 19.6,32 19.6,38.3 4.2,37.2" fill="#7fe0ff" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.92"/>
-<polygon points="4.2,42.2 19.6,41.4 19.6,47.7 4.2,46.6" fill="#7fe0ff" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.92"/>
-<ellipse cx="9.5" cy="32" rx="13.3" ry="26.4" fill="url(#e1)"/>
+<polygon points="27.9,24.8 7.2,29.2 5.1,32 7.2,34.8 27.9,39.2" fill="#7fe0ff" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.92"/>
+<ellipse cx="9.8" cy="32" rx="12.9" ry="22" fill="url(#e1)"/>
+<polygon points="44,20.9 53.2,32 44,43.1 34.7,32" fill="#3f7fd0" stroke="#1e1a17" stroke-width="0" stroke-linejoin="round" opacity="0.35"/>
+<polyline points="52.3,37.6 56.9,40.9 55.1,44.2" fill="none" stroke="#ff8ab8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="59" cy="59.8" r="1.1" fill="#5ab8ff" />
 <circle cx="59" cy="59.8" r="3.2" fill="url(#e3)" />
 <circle cx="54.8" cy="59.8" r="1.1" fill="#5ab8ff" />
@@ -36,13 +30,13 @@
 <circle cx="50.6" cy="59.8" r="3.2" fill="url(#e5)" />
 </g>
 <g id="dmg">
-<ellipse cx="41.8" cy="32.5" rx="14.6" ry="10.4" fill="url(#s2)"/>
-<polygon points="47.5,32.5 45.3,36.2 40.6,38.1 38.5,35.2 38.4,29.9 41,26.8 45,28.5" fill="#120f0d" stroke="#3a302a" stroke-width="1.6" stroke-linejoin="round" />
-<circle cx="42.5" cy="34.4" r="1.8" fill="#ff5a7a" />
-<polyline points="41.8,32.5 38.9,37.8 37.5,43.7 35.5,49.4" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
-<polyline points="41.8,32.5 38.7,27.7 34.5,23.8 29.6,20.8" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
-<polyline points="41.8,32.5 37.8,33.2 33.9,32.1 30,30.7" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
-<circle cx="42.4" cy="22.3" r="1.3" fill="#ffb0c8" />
-<circle cx="42.2" cy="26.2" r="1.3" fill="#ffb0c8" />
+<ellipse cx="42.5" cy="32.5" rx="14" ry="10" fill="url(#s2)"/>
+<polygon points="47.9,32.5 45.8,36 41.4,37.9 39.3,35.1 39.2,30 41.7,27 45.6,28.6" fill="#120f0d" stroke="#3a302a" stroke-width="1.6" stroke-linejoin="round" />
+<circle cx="43.1" cy="34.4" r="1.8" fill="#ff5a7a" />
+<polyline points="42.5,32.5 39.7,37.6 38.4,43.3 36.4,48.7" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="42.5,32.5 39.5,27.9 35.5,24.1 30.7,21.2" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="42.5,32.5 38.6,33.2 34.8,32.1 31.1,30.8" fill="none" stroke="#1e1a17" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="43" cy="22.7" r="1.3" fill="#ffb0c8" />
+<circle cx="42.9" cy="26.5" r="1.3" fill="#ffb0c8" />
 </g>
 </svg>
