@@ -4757,3 +4757,14 @@ EDITOR_HULL_LOCKED,This hull is not researched yet,Bu gövde henüz araştırıl
 EDITOR_HULL_TILE,▦ Hull tile (H) · {0:0} ¢,▦ Gövde karesi (H) · {0:0} ¢
 EDITOR_CORRIDOR_TILE,▤ Corridor (K) · {0:0} ¢,▤ Koridor (K) · {0:0} ¢
 EDITOR_CORRIDOR_TIP,"Corridor tile: hold and drag to lay a walkway. Corridor tiles join into one floor, crew walk 2.5x faster on it, and a door appears wherever it touches a room.","Koridor karesi: basılı sürükleyerek yürüme yolu döşe. Kareler tek zemin olarak birleşir, tayfa üstünde 2,5 kat hızlı yürür, bir odaya değdiği yerde kapı açılır."
+SUPPLY_TITLE,Resupply,İkmal
+SUPPLY_AMMO,Ammo {0}/{1},Mermi {0}/{1}
+SUPPLY_AMMO_NONE,No guns that use ammo,Mermili silah yok
+SUPPLY_MISSILE,Missiles {0}/{1},Füze {0}/{1}
+SUPPLY_FUEL,Fuel {0:0.#},Yakıt {0:0.#}
+SUPPLY_ARM_DO,Refill ammo and missiles ({0:0} ¢),Mermi ve füze doldur ({0:0} ¢)
+SUPPLY_ARM_FULL,Ammo full,Mermi tam
+SUPPLY_FUEL_DO,Buy fuel +1 ({0:0} ¢),Yakıt al +1 ({0:0} ¢)
+SUPPLY_REPAIR_DO,Repair ({0:0} ¢),Onar ({0:0} ¢)
+SUPPLY_REPAIR_FULL,No damage,Hasar yok
+SUPPLY_ENERGY_NOTE,Energy is not bought: reactors make it and capacitors store it.,"Enerji satın alınmaz: reaktör üretir, kondansatör depolar."

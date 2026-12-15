@@ -192,4 +192,27 @@ public class EconomyTests
         Assert.Equal(4, np.CargoOf("food"), 3);
         Assert.DoesNotContain(p, sim.Ships);
     }
+
+    [Fact]
+    public void QuickSupply_FuelIsSoldAtEveryStation_AndArmRefillsAmmo()
+    {
+        var (sim, p) = World();
+        sim.Credits = 5000;
+        foreach (var st in sim.Stations)
+        {
+            p.Teleport(st.Position, 0); p.Velocity = Vector2.Zero;
+            Assert.Equal(st, sim.DockedStation(p));
+            float fuel = p.CargoOf(Fuel.Good), c0 = sim.Credits;
+            if (p.CargoFree < 1) continue;
+            Assert.Equal(TradeResult.Ok, Resupply.BuyFuel(sim, p, st));
+            Assert.Equal(fuel + 1, p.CargoOf(Fuel.Good), 3);
+            Assert.True(sim.Credits < c0);
+        }
+        if (p.AmmoMax > 0)
+        {
+            p.Ammo = 0;
+            Assert.Equal(TradeResult.Ok, Resupply.Arm(sim, p, sim.DockedStation(p)!));
+            Assert.Equal(p.AmmoMax, p.Ammo);
+        }
+    }
 }
