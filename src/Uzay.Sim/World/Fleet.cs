@@ -41,7 +41,8 @@ public static class Fleet
     public static ShipDesign? FindDesign(Simulation sim, string id) =>
         sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == id)
         ?? (sim.PirateDesign?.Blueprint.Id == id ? sim.PirateDesign : null)
-        ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == id);
+        ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == id)
+        ?? RaceKit.Find(sim, id);
 
     /// <summary>Kullanılan komuta puanı: burada + görev gruplarında + keşifte.</summary>
     public static int Used(Simulation sim) =>

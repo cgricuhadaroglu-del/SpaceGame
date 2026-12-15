@@ -728,7 +728,7 @@ public partial class TradePanel : CanvasLayer
     {
         foreach (var c in _yard.GetChildren()) c.QueueFree();
         _yard.AddChild(Header(Tr("YARD_FOR_SALE")));
-        foreach (var d in _sim.ShipyardDesigns.OrderBy(DesignTier).ThenBy(x => Fleet.Price(x))) // kademeye göre sıralı (görev 351)
+        foreach (var d in _sim.ShipyardDesigns.Concat(RaceKit.Yard(_sim)).OrderBy(DesignTier).ThenBy(x => Fleet.Price(x))) // kademeye göre sıralı (görev 351)
         {
             var row = new HBoxContainer();
             if (ShipArt.Hull(d.Hull.Id, ship.Style) is { } art)

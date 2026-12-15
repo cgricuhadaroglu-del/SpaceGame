@@ -8,6 +8,7 @@ namespace Uzay.Sim.World;
 /// Aynı tersane tasarımı sahibinin ırkına göre donatılır: Mavi Birlik ışın + süzülme motoru (enerji, menzil, çeviklik),
 /// Kehribar top (kinetik, zırh), Orun çan mızrağı + rezonans motoru (kendini onarır), Kül toz saçan + faz motoru (hız).
 /// Değişim aynı boydaki parçalar arasında yapılır; sonuç geçersizse (güç/kütle) özgün tasarım kalır.
+/// v0.57: ırkın kendi gövde biçimli gemileri (Blueprint.Race, tools/Uzay.ShipGen) varsa ortak tasarımın yerine o çıkar.
 /// </summary>
 public static class RaceKit
 {
@@ -21,9 +22,55 @@ public static class RaceKit
 
     public static bool Has(string style) => Swaps.ContainsKey(style);
 
-    /// <summary>Tasarımın ırk donanımlı hâli (sim başına önbellekli). Katalog yoksa ya da değişecek parça yoksa aynısı döner.</summary>
-    public static ShipDesign For(Simulation sim, ShipDesign design, string? style)
+    // ---------------------------------------------------------------- ırka özel gemiler (v0.57)
+
+    public static readonly string[] Roles = { "hauler", "corvette", "frigate", "cruiser", "battleship", "dreadnought" };
+
+    /// <summary>Tasarımın ırk filosundaki yeri: ırk gemisinde kendi alanı; ortak tasarımda yükten ve boyuttan türetilir.</summary>
+    public static string RoleOf(ShipDesign d) =>
+        d.Blueprint.Role ?? (d.Stats.Cargo > 30f && d.Stats.Cargo > d.Stats.Dps && d.Hull.SizeClass <= 2 ? "hauler"
+            : d.Hull.SizeClass switch { <= 1 => "corvette", 2 => "frigate", 3 => "cruiser", _ => d.Hull.Cells < 400 ? "battleship" : "dreadnought" });
+
+    /// <summary>Irkın o sınıftaki kendi gemisi (yoksa null).</summary>
+    public static ShipDesign? Ship(Simulation sim, string? style, string role)
     {
+        if (string.IsNullOrEmpty(style)) return null;
+        foreach (var d in sim.RaceShips) if (d.Blueprint.Race == style && d.Blueprint.Role == role) return d;
+        return null;
+    }
+
+    public static ShipDesign? Find(Simulation sim, string id)
+    {
+        foreach (var d in sim.RaceShips) if (d.Blueprint.Id == id) return d;
+        return null;
+    }
+
+    /// <summary>Kadim ve yabancı ırklar (Orun, Kül, Sayıcılar) yalnız kendi gemileriyle uçar; korsan çağrısı da hep kendi gemisini ister.
+    /// Cumhuriyetlerde (Kehribar, Mavi) ortak tersane tasarımlarının yarısı ırk gemisine döner: karo gövdeli v0.56 gemileri hep,
+    /// resimli gövdeliler kimliğe göre sabit bir yarısı (ırka boyanmış Blender gövdeleri de görünmeye devam eder).</summary>
+    private static bool Converts(ShipDesign d, string style, bool always)
+    {
+        if (d.Blueprint.Race is not null || d.Blueprint.Look is not null) return false;
+        if (always || style is "orun" or "kul" or "orgu") return true;
+        if (d.Hull.Custom) return true;
+        int h = 0; foreach (char c in d.Blueprint.Id) h += c;
+        return h % 2 == 0;
+    }
+
+    /// <summary>Tersanede satılan ırk gemileri: yanaşılan sistemin sahibinin ırkı (nadir bölgede Orun). Benzersiz parçalı
+    /// (Sayıcı ray darbesi gibi satılmayan donanımlı) gemiler satılmaz.</summary>
+    public static IEnumerable<ShipDesign> Yard(Simulation sim)
+    {
+        string style = sim.CurrentSystem.RareZone ? Species.OrunStyle : sim.Galaxy.Faction(sim.CurrentSystem.Owner).ArtStyle ?? "";
+        if (style.Length == 0) yield break;
+        foreach (var d in sim.RaceShips)
+            if (d.Blueprint.Race == style && !d.Parts.Any(p => p.Def.Unique)) yield return d;
+    }
+
+    /// <summary>Tasarımın ırk donanımlı hâli (sim başına önbellekli). Katalog yoksa ya da değişecek parça yoksa aynısı döner.</summary>
+    public static ShipDesign For(Simulation sim, ShipDesign design, string? style, bool always = false)
+    {
+        if (!string.IsNullOrEmpty(style) && sim.RaceShips.Count > 0 && Converts(design, style, always) && Ship(sim, style, RoleOf(design)) is { } own) return own;
         if (string.IsNullOrEmpty(style) || sim.Catalog is not { } cat || !Swaps.TryGetValue(style, out var map)) return design;
         string key = design.Blueprint.Id + "@" + style;
         if (sim.RaceDesigns.TryGetValue(key, out var cached)) return cached;

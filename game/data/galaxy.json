@@ -114,6 +114,22 @@
       "artStyle": "korsan"
     },
     {
+      "id": "ash",
+      "nameKey": "FACTION_ASH",
+      "color": "#c05a8a",
+      "kind": "Republic",
+      "artStyle": "kul",
+      "elder": true
+    },
+    {
+      "id": "tally",
+      "nameKey": "FACTION_TALLY",
+      "color": "#c9ccd6",
+      "kind": "Republic",
+      "artStyle": "orgu",
+      "elder": true
+    },
+    {
       "id": "none",
       "nameKey": "FACTION_NONE",
       "color": "#8a8a8a",

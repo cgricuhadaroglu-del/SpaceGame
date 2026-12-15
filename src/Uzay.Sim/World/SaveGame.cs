@@ -17,6 +17,9 @@ public sealed record SaveGame
     public string SavedAt { get; init; } = "";
     public int Seed { get; init; }
     public int GeneratorVersion { get; init; }
+    /// <summary>Galaxy.WorldRev: bu kaydın dünyası hangi düzeltme adımıyla kuruldu (alan yoksa 0 = v0.56 ve öncesi).
+    /// Yüklerken dünya GalaxyGenerator.Generate(..., rev: WorldRev) ile kurulmalıdır.</summary>
+    public int WorldRev { get; init; }
     /// <summary>Yeni oyun ekranında seçilen galaksi boyutu ve yoğunluğu (karar 354). 0 = galaxy.json'daki değer.</summary>
     public int SystemCount { get; init; }
     public float Density { get; init; }
@@ -143,6 +146,7 @@ public static class SaveSystem
             SavedAt = savedAt,
             Seed = g.Seed,
             GeneratorVersion = g.GeneratorVersion,
+            WorldRev = g.WorldRev,
             SystemCount = g.Def.SystemCount,
             Density = g.Def.Density,
             DestroyedNests = g.Systems.Where(x => x.NestDestroyed).Select(x => x.Id).ToList(),
@@ -187,6 +191,8 @@ public static class SaveSystem
             throw new SaveException("Kayıt galaksi öncesi sürümden (dikey dilim); yeni oyun gerekir.");
         if (save.Seed != sim.Galaxy.Seed || save.GeneratorVersion != sim.Galaxy.GeneratorVersion)
             throw new SaveException("Kayıt başka bir galaksiye ait (seed ya da üretici sürümü farklı).");
+        if (save.WorldRev != sim.Galaxy.WorldRev)
+            throw new SaveException("Kayıt başka bir dünya düzeltme adımına ait (dünya kayıttaki WorldRev ile kurulmalı).");
         if (save.SystemCount > 0 && save.SystemCount != sim.Galaxy.Systems.Count)
             throw new SaveException("Kayıttaki galaksi boyutu farklı.");
         if (save.CurrentSystem < 0 || save.CurrentSystem >= sim.Galaxy.Systems.Count)

@@ -35,7 +35,7 @@ public static class Scouting
     /// <summary>Kayıtta adıyla geri kurulabilen tasarımlar keşfe çıkar (özel tasarım çıkmaz).</summary>
     public static bool CanScout(Simulation sim, Ship ship) =>
         sim.ShipyardDesigns.Any(d => d.Blueprint.Id == ship.Design.Blueprint.Id) || sim.PirateDesign?.Blueprint.Id == ship.Design.Blueprint.Id
-        || sim.PirateVariants.Any(d => d.Blueprint.Id == ship.Design.Blueprint.Id);
+        || sim.PirateVariants.Any(d => d.Blueprint.Id == ship.Design.Blueprint.Id) || RaceKit.Find(sim, ship.Design.Blueprint.Id) is not null;
 
     internal static void Depart(Simulation sim, Ship ship, Gate gate)
     {
@@ -89,7 +89,8 @@ public static class Scouting
             }
             var design = sim.ShipyardDesigns.FirstOrDefault(d => d.Blueprint.Id == t.Design)
                 ?? (sim.PirateDesign?.Blueprint.Id == t.Design ? sim.PirateDesign : null)
-                ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == t.Design);
+                ?? sim.PirateVariants.FirstOrDefault(d => d.Blueprint.Id == t.Design)
+                ?? RaceKit.Find(sim, t.Design);
             if (design is null || sim.PlayerShip is not { } p) continue;
             var s = Fleet.Add(sim, design, p.Position - new Vector2(12, 0), t.Style);
             s.HullHp = MathF.Min(t.HullHp, s.HullMax);

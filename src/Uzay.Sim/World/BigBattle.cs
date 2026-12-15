@@ -76,12 +76,12 @@ public static class BigBattle
             Ship? s;
             if (heavy.Count > 0 && i % 8 == 7)
             {
-                s = sim.Spawn(heavy[(i / 8) % heavy.Count], pos, facing, 1, AiKind.Pirate);
+                s = sim.Spawn(RaceKit.For(sim, heavy[(i / 8) % heavy.Count], style, always: true), pos, facing, 1, AiKind.Pirate);
                 s.Style = style;
             }
             else if (light.Count > 0 && i % 3 != 0)
             {
-                s = sim.Spawn(light[i % light.Count], pos, facing, 1, AiKind.Pirate);
+                s = sim.Spawn(RaceKit.For(sim, light[i % light.Count], style, always: i % 2 == 0), pos, facing, 1, AiKind.Pirate);
                 s.Style = style;
             }
             else s = sim.SpawnPirateAt(pos, facing);

@@ -72,8 +72,9 @@ public static class Warbands
         int made = 0, band = ++sim.Mech.BandSerial, leader = 0;
         if (PirateCapitals.Pick(sim, sim.EventRng) is { } cap)
         {
-            var s = sim.Spawn(cap, center - Vector2.Normalize(toP + new Vector2(0.01f, 0)) * 20f, ang + MathF.PI, 1, AI.AiKind.Pirate);
-            s.Style = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+            string pstyle = sim.Galaxy.Def.Factions.FirstOrDefault(f => f.Kind == FactionKind.Pirate)?.ArtStyle ?? "";
+            var s = sim.Spawn(RaceKit.For(sim, cap, pstyle, always: true), center - Vector2.Normalize(toP + new Vector2(0.01f, 0)) * 20f, ang + MathF.PI, 1, AI.AiKind.Pirate);
+            s.Style = pstyle;
             s.Band = band; s.Leader = true; leader = s.Id; made++;
             Nemesis.OnWarband(sim, s);
         }

@@ -4829,3 +4829,43 @@ SHIP_BEVEL_FRIGATE,Bevel frigate,Pahlı firkateyn
 SHIP_BASTION_CRUISER,Bastion cruiser,Burç kruvazörü
 SHIP_SIEGE_BATTLESHIP,Siege battleship,Kuşatma zırhlısı
 SHIP_COLOSSUS,Colossus,Dev
+SHIP_KEHRIBAR_HAULER,Anvil hauler,Örs yük gemisi
+SHIP_KEHRIBAR_CORVETTE,Anvil corvette,Örs korveti
+SHIP_KEHRIBAR_FRIGATE,Anvil frigate,Örs firkateyni
+SHIP_KEHRIBAR_CRUISER,Anvil cruiser,Örs kruvazörü
+SHIP_KEHRIBAR_BATTLESHIP,Anvil battleship,Örs savaş gemisi
+SHIP_KEHRIBAR_DREADNOUGHT,Anvil dreadnought,Örs dretnotu
+SHIP_MAVI_HAULER,Teardrop hauler,Damla yük gemisi
+SHIP_MAVI_CORVETTE,Teardrop corvette,Damla korveti
+SHIP_MAVI_FRIGATE,Teardrop frigate,Damla firkateyni
+SHIP_MAVI_CRUISER,Teardrop cruiser,Damla kruvazörü
+SHIP_MAVI_BATTLESHIP,Teardrop battleship,Damla savaş gemisi
+SHIP_MAVI_DREADNOUGHT,Teardrop dreadnought,Damla dretnotu
+SHIP_KORSAN_HAULER,Scrap hauler,Hurda yük gemisi
+SHIP_KORSAN_CORVETTE,Scrap corvette,Hurda korveti
+SHIP_KORSAN_FRIGATE,Scrap frigate,Hurda firkateyni
+SHIP_KORSAN_CRUISER,Scrap cruiser,Hurda kruvazörü
+SHIP_KORSAN_BATTLESHIP,Scrap battleship,Hurda savaş gemisi
+SHIP_KORSAN_DREADNOUGHT,Scrap dreadnought,Hurda dretnotu
+SHIP_ORUN_HAULER,Crescent hauler,Hilal yük gemisi
+SHIP_ORUN_CORVETTE,Crescent corvette,Hilal korveti
+SHIP_ORUN_FRIGATE,Crescent frigate,Hilal firkateyni
+SHIP_ORUN_CRUISER,Crescent cruiser,Hilal kruvazörü
+SHIP_ORUN_BATTLESHIP,Crescent battleship,Hilal savaş gemisi
+SHIP_ORUN_DREADNOUGHT,Crescent dreadnought,Hilal dretnotu
+SHIP_KUL_HAULER,Splinter hauler,Kıymık yük gemisi
+SHIP_KUL_CORVETTE,Splinter corvette,Kıymık korveti
+SHIP_KUL_FRIGATE,Splinter frigate,Kıymık firkateyni
+SHIP_KUL_CRUISER,Splinter cruiser,Kıymık kruvazörü
+SHIP_KUL_BATTLESHIP,Splinter battleship,Kıymık savaş gemisi
+SHIP_KUL_DREADNOUGHT,Splinter dreadnought,Kıymık dretnotu
+SHIP_ORGU_HAULER,Lattice hauler,Kafes yük gemisi
+SHIP_ORGU_CORVETTE,Lattice corvette,Kafes korveti
+SHIP_ORGU_FRIGATE,Lattice frigate,Kafes firkateyni
+SHIP_ORGU_CRUISER,Lattice cruiser,Kafes kruvazörü
+SHIP_ORGU_BATTLESHIP,Lattice battleship,Kafes savaş gemisi
+SHIP_ORGU_DREADNOUGHT,Lattice dreadnought,Kafes dretnotu
+FACTION_ASH,The Ash,Kül
+FACTION_TALLY,The Tally,Sayıcılar
+CODEX_FACTION_ASH_TEXT,"The Ash hold a few systems far out on the unclaimed rim. Their stations glow like banked embers and their ships are thin splinters with cracks of light. They trade little and say less.","Kül, sahipsiz kıyının uzağında birkaç sistemi tutar. İstasyonları küllenmiş kor gibi parlar, gemileri ışık çatlaklı ince kıymıklardır. Az ticaret yapar, daha da az konuşur."
+CODEX_FACTION_TALLY_TEXT,"The Tally keep a few systems where they count the gates. Their stations and ships are clusters of black-and-white cubes joined by bridges, with no crew aboard. They trade exactly and forget nothing.","Sayıcılar, kapıları saydıkları birkaç sistemi tutar. İstasyonları ve gemileri köprülerle bağlı siyah beyaz küp kümeleridir, içlerinde tayfa yoktur. Tam ölçüyle ticaret yapar, hiçbir şeyi unutmaz."

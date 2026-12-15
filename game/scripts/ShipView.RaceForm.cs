@@ -31,12 +31,15 @@ public partial class ShipView
     {
         if (Ship is null) return;
         var d = Ship.Design;
-        string st = Ship.Style ?? "";
+        string st = d.Blueprint.Race ?? Ship.Style ?? ""; // ırk gemisi kimin elinde olursa olsun kendi ırkının canlı parçalarını taşır
         if (ReferenceEquals(d, _formFor) && st == _formStyle) return;
         foreach (var f in _form) f.QueueFree();
         _form.Clear();
         _formFor = d; _formStyle = st;
         if (st is not ("orun" or "kul" or "orgu" or "korsan")) return;
+        // v0.57: ırkın kendi gövde biçimi olan gemide siluet zaten ırk dilinde. Kül'ün süzülen bıçakları ve korsanın eklenti kanadı
+        // dikdörtgen gövde için yapılmıştı, ok ucu / yamalı gövdenin yanında havada kalıyor: bu gemilerde çizilmez (Kül'de kor çatlağı var).
+        if (d.Blueprint.Race is "kul" or "korsan") return;
         var hr = HullRect(d);
         float L = hr.Size.X, W = hr.Size.Y;
         var rng = new RandomNumberGenerator { Seed = (ulong)(d.Blueprint.Id.GetHashCode() & 0x7fffffff) + 11 };

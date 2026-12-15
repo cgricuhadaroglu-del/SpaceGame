@@ -21,7 +21,7 @@ public class MinorPowerTests
             int n = g.Systems.Count(s => s.Owner == m);
             Assert.InRange(n, 1, Math.Max(1, (int)MathF.Round(g.Systems.Count * 0.08f)));
         }
-        foreach (var r in def.Factions.Where(f => f.Kind == FactionKind.Republic && !f.Minor))
+        foreach (var r in def.Factions.Where(f => f.Kind == FactionKind.Republic && !f.Minor && !f.Elder))
             Assert.True(g.Systems.Count(s => s.Owner == r.Id) > 2, $"{r.Id}: {g.Systems.Count(s => s.Owner == r.Id)} sistem; " + string.Join(",", g.Systems.Select(s => s.Owner)));
         // başlangıç sistemi büyük bir cumhuriyetin
         Assert.False(g.Faction(g.Systems[g.StartSystem].Owner).Minor);
