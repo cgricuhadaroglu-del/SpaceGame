@@ -267,6 +267,55 @@ public sealed class Fitter
     public Blueprint Run()
     {
         var kit = Kits.Of(_race, _k);
+        bool hand = Silhouette.Layouts.TryGetValue(_race + "/" + _k, out var lay);
+        if (hand) PlaceHand(lay.Grid, lay.Legend);
+        else Auto(kit);
+        // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa silah sök)
+        Balance(kit, margin: hand ? 0f : 6f);
+        // 8. soğutma (koridorlar boş yeri doldurmadan), sonra iç düzen: koridor, kapı (yaşam odaları yukarıda kondu)
+        Cooling(strip: false);
+        Furnish();
+        Balance(kit, margin: 0f);
+        // 9. zırh: biçimli kareler + dış kenar
+        Armor(kit);
+        Furnish();
+        Trim(kit);
+        Cooling();
+        // yaşam odası olan gemide en az bir koridor (test kuralı): boş kareye, yoksa düz zırhın yerine
+        if (_parts.Any(p => p.Part == "quarters") && !_parts.Any(p => p.Part == InteriorFit.Corridor))
+        {
+            var q = _parts.First(p => p.Part == "quarters");
+            if (PlaceN(InteriorFit.Corridor, 2, Near(q.X, q.Y), orphan: false) == 0 && PlaceAny(InteriorFit.Corridor, Near(q.X, q.Y)) == 0 && PickArmor() is >= 0 and var ai)
+            {
+                var a = _parts[ai];
+                Remove(ai);
+                Put(InteriorFit.Corridor, (int)MathF.Floor(a.X), (int)MathF.Floor(a.Y));
+            }
+        }
+        return Bp();
+    }
+
+    /// <summary>Elle yerleşim ızgarasını uygular (<see cref="Silhouette.Layouts"/>).</summary>
+    void PlaceHand(string[] grid, string legend)
+    {
+        if (grid.Length != _h || grid.Any(r => r.Length != _w)) throw new InvalidOperationException($"{_bp.Id}: yerleşim ızgarası {_w}x{_h} değil");
+        var map = legend.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToDictionary(t => t[0], t => t[2..]);
+        for (int y = 0; y < _h; y++)
+            for (int x = 0; x < _w; x++)
+            {
+                if (!map.TryGetValue(grid[y][x], out var id) || _occ[x, y]) continue;
+                int rot = id.EndsWith('^') ? 90 : 0;
+                id = id.TrimEnd('^');
+                var (w, h) = Size(id, rot);
+                if (!FreeAt(x, y, w, h)) throw new InvalidOperationException($"{_bp.Id}: {id} ({x},{y}) sığmıyor");
+                _stern = Cat.Parts[id].Category == PartCategory.Engine;
+                Put(id, x, y, rot);
+                _stern = false;
+            }
+    }
+
+    void Auto(Kits.Kit kit)
+    {
         // 1. motorlar: kıçta küme
         foreach (var (id, n) in kit.Engines) Engines(id, n);
         // 2. reaktör motorların önünde eksende, köprü öne yakın eksende
@@ -316,29 +365,6 @@ public sealed class Fitter
         // karşılığı boş kalan tek parçanın eşine küçük ambar: iki yan aynı görünsün
         foreach (var sl in _pending) if (sl.w == 2 && sl.h == 2 && FreeAt(sl.x, sl.y, 2, 2)) Put("cargo_bay", sl.x, sl.y);
         _pending.Clear();
-        // 7. güç dengesi: açık kapanana kadar reaktör ekle (yer kalmazsa silah sök)
-        Balance(kit, margin: 6f);
-        // 8. soğutma (koridorlar boş yeri doldurmadan), sonra iç düzen: koridor, kapı (yaşam odaları yukarıda kondu)
-        Cooling(strip: false);
-        Furnish();
-        Balance(kit, margin: 0f);
-        // 9. zırh: biçimli kareler + dış kenar
-        Armor(kit);
-        Furnish();
-        Trim(kit);
-        Cooling();
-        // yaşam odası olan gemide en az bir koridor (test kuralı): boş kareye, yoksa düz zırhın yerine
-        if (_parts.Any(p => p.Part == "quarters") && !_parts.Any(p => p.Part == InteriorFit.Corridor))
-        {
-            var q = _parts.First(p => p.Part == "quarters");
-            if (PlaceN(InteriorFit.Corridor, 2, Near(q.X, q.Y), orphan: false) == 0 && PlaceAny(InteriorFit.Corridor, Near(q.X, q.Y)) == 0 && PickArmor() is >= 0 and var ai)
-            {
-                var a = _parts[ai];
-                Remove(ai);
-                Put(InteriorFit.Corridor, (int)MathF.Floor(a.X), (int)MathF.Floor(a.Y));
-            }
-        }
-        return Bp();
     }
 
     void Balance(Kits.Kit kit, float margin)

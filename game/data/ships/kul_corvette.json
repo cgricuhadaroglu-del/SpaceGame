@@ -5,14 +5,20 @@
   "parts": [
     {
       "part": "engine_kul",
-      "x": 4,
-      "y": 3,
+      "x": 1,
+      "y": 1,
       "rot": 0
     },
     {
-      "part": "engine_kul",
+      "part": "kul_dust",
+      "x": 5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
       "x": 4,
-      "y": 5,
+      "y": 4,
       "rot": 0
     },
     {
@@ -22,7 +28,7 @@
       "rot": 0
     },
     {
-      "part": "reactor_small",
+      "part": "quarters",
       "x": 8,
       "y": 4,
       "rot": 0
@@ -34,81 +40,87 @@
       "rot": 90
     },
     {
-      "part": "quarters",
-      "x": 11,
+      "part": "capacitor",
+      "x": 10.5,
+      "y": 4,
+      "rot": 0
+    },
+    {
+      "part": "capacitor",
+      "x": 11.5,
       "y": 4,
       "rot": 0
     },
     {
       "part": "kul_dust",
-      "x": 13,
+      "x": 14,
       "y": 3.5,
       "rot": 0
     },
     {
       "part": "kul_dust",
-      "x": 13,
+      "x": 14,
       "y": 4.5,
       "rot": 0
     },
     {
       "part": "kul_dust",
-      "x": 8,
+      "x": 5,
+      "y": 5.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_kul",
+      "x": 1,
+      "y": 7,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 12.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 2.5,
       "y": 2.5,
       "rot": 0
     },
     {
-      "part": "kul_dust",
-      "x": 8,
+      "part": "corridor",
+      "x": 2.5,
       "y": 5.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 6.5,
-      "y": 2.5,
+      "x": 2.5,
+      "y": 1.5,
       "rot": 0
     },
     {
       "part": "corridor",
-      "x": 6.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_tri",
-      "x": 0.5,
-      "y": 0.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_tri",
-      "x": 0.5,
-      "y": 7.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_nanite",
-      "x": 1.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_nanite",
-      "x": 1.5,
-      "y": 7.5,
+      "x": 2.5,
+      "y": 6.5,
       "rot": 0
     },
     {
@@ -125,74 +137,62 @@
     },
     {
       "part": "armor_wedge",
-      "x": 1.5,
-      "y": 1.5,
-      "rot": 180
-    },
-    {
-      "part": "armor_wedge",
-      "x": 1.5,
-      "y": 6.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_wedge",
-      "x": 6.5,
+      "x": 3.5,
       "y": 1.5,
       "rot": 0
     },
     {
       "part": "armor_wedge",
-      "x": 6.5,
+      "x": 3.5,
       "y": 6.5,
       "rot": 90
     },
     {
       "part": "armor_wedge",
-      "x": 2.5,
+      "x": 1.5,
       "y": 2.5,
       "rot": 180
     },
     {
       "part": "armor_wedge",
-      "x": 2.5,
+      "x": 1.5,
       "y": 5.5,
       "rot": 270
     },
     {
       "part": "armor_wedge",
-      "x": 9.5,
+      "x": 6.5,
       "y": 2.5,
       "rot": 0
     },
     {
       "part": "armor_wedge",
-      "x": 9.5,
+      "x": 6.5,
       "y": 5.5,
       "rot": 90
     },
     {
       "part": "armor_wedge",
-      "x": 14.5,
+      "x": 15.5,
       "y": 3.5,
       "rot": 0
     },
     {
       "part": "armor_wedge",
-      "x": 14.5,
+      "x": 15.5,
       "y": 4.5,
       "rot": 90
     }
   ],
   "shape": [
-    "h#a............",
-    ".c####a........",
-    "..c######a.....",
-    "...###########a",
-    "...###########b",
-    "..d######b.....",
-    ".d####b........",
-    "h#b............"
+    "##a.............",
+    "###a............",
+    ".c####a.........",
+    "..#############a",
+    "..#############b",
+    ".d####b.........",
+    "###b............",
+    "##b............."
   ],
   "stance": {
     "distance": 0,

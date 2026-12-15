@@ -6,31 +6,7 @@
     {
       "part": "engine_medium",
       "x": 1,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "engine_medium",
-      "x": 1,
-      "y": 4,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 4,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 7.5,
-      "y": 3,
-      "rot": 90
-    },
-    {
-      "part": "quarters",
-      "x": 6,
-      "y": 3,
+      "y": 1,
       "rot": 0
     },
     {
@@ -40,9 +16,33 @@
       "rot": 0
     },
     {
-      "part": "cargo_bay",
+      "part": "turret_light",
+      "x": 6.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 1,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 3,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "quarters",
       "x": 5,
-      "y": 5,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay",
+      "x": 7,
+      "y": 3,
       "rot": 0
     },
     {
@@ -52,87 +52,63 @@
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 2.5,
+      "part": "bridge",
+      "x": 10.5,
+      "y": 3,
+      "rot": 90
+    },
+    {
+      "part": "engine_medium",
+      "x": 1,
+      "y": 5,
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 2.5,
-      "y": 3.5,
+      "part": "cargo_bay",
+      "x": 5,
+      "y": 5,
       "rot": 0
     },
     {
-      "part": "armor_plate",
-      "x": 0.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 0.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 1.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 1.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 2.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 2.5,
-      "y": 5.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 6.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
+      "part": "turret_light",
       "x": 6.5,
       "y": 5.5,
       "rot": 0
     },
     {
-      "part": "armor_plate",
+      "part": "corridor",
+      "x": 6.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
       "x": 2.5,
       "y": 1.5,
       "rot": 0
     },
     {
-      "part": "armor_plate",
+      "part": "corridor",
       "x": 2.5,
       "y": 4.5,
       "rot": 0
     },
     {
       "part": "armor_plate",
-      "x": 6.5,
-      "y": 1.5,
+      "x": 2.5,
+      "y": 0.5,
       "rot": 0
     },
     {
       "part": "armor_plate",
-      "x": 6.5,
-      "y": 4.5,
+      "x": 2.5,
+      "y": 5.5,
       "rot": 0
     },
     {
@@ -158,18 +134,6 @@
       "x": 9.5,
       "y": 4.5,
       "rot": 90
-    },
-    {
-      "part": "armor_plate",
-      "x": 10.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 10.5,
-      "y": 3.5,
-      "rot": 0
     },
     {
       "part": "armor_wedge",
