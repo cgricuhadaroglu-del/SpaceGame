@@ -4,44 +4,26 @@
   "hull": "hull_corvette",
   "parts": [
     {
-      "part": "engine_afterburner",
-      "x": 2,
-      "y": 4,
+      "part": "turret_light",
+      "x": 7.5,
+      "y": 0.5,
       "rot": 0
     },
     {
-      "part": "engine_small",
-      "x": 0.5,
-      "y": 5.5,
+      "part": "rocket_pod",
+      "x": 11.5,
+      "y": 0.5,
       "rot": 0
     },
     {
-      "part": "engine_small",
-      "x": 1.5,
-      "y": 6.5,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 5,
-      "y": 3,
-      "rot": 0
-    },
-    {
-      "part": "reactor_small",
-      "x": 5,
-      "y": 5,
-      "rot": 0
-    },
-    {
-      "part": "bridge",
-      "x": 8,
-      "y": 3.5,
+      "part": "rocket_pod",
+      "x": 12.5,
+      "y": 0.5,
       "rot": 0
     },
     {
       "part": "quarters",
-      "x": 7,
+      "x": 8,
       "y": 2,
       "rot": 0
     },
@@ -53,151 +35,169 @@
     },
     {
       "part": "rocket_pod",
-      "x": 10.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "rocket_pod",
-      "x": 9.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "rocket_pod",
-      "x": 9.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_light",
-      "x": 6.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "turret_light",
-      "x": 6.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 6.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 8.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 8.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 4.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 7.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 2.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 8.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 10.5,
-      "y": 1.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 3.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 9.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "corridor",
-      "x": 3.5,
-      "y": 4.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_round",
-      "x": 4.5,
-      "y": 0.5,
-      "rot": 270
-    },
-    {
-      "part": "armor_plate",
-      "x": 5.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_plate",
-      "x": 7.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_bevel",
-      "x": 9.5,
-      "y": 0.5,
-      "rot": 0
-    },
-    {
-      "part": "armor_tri",
       "x": 12.5,
       "y": 1.5,
-      "rot": 90
+      "rot": 0
     },
     {
-      "part": "armor_plate",
+      "part": "engine_small",
       "x": 2.5,
       "y": 2.5,
       "rot": 0
     },
     {
+      "part": "reactor_small",
+      "x": 4,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "reactor_small",
+      "x": 6,
+      "y": 3,
+      "rot": 0
+    },
+    {
+      "part": "cannon",
+      "x": 11,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_small",
+      "x": 2.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "bridge",
+      "x": 9,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "engine_afterburner",
+      "x": 2,
+      "y": 5,
+      "rot": 0
+    },
+    {
+      "part": "smuggler_hold",
+      "x": 6,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "turret_light",
+      "x": 9.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 3.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 6.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 2.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 7.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 9.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 5.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 8.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 10.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 1.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 4.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "corridor",
+      "x": 3.5,
+      "y": 4.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge",
+      "x": 6.5,
+      "y": 0.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_plate",
+      "x": 8.5,
+      "y": 0.5,
+      "rot": 0
+    },
+    {
+      "part": "armor_wedge",
+      "x": 3.5,
+      "y": 1.5,
+      "rot": 270
+    },
+    {
+      "part": "armor_bevel",
+      "x": 0.5,
+      "y": 4.5,
+      "rot": 270
+    },
+    {
       "part": "armor_tri",
-      "x": 11.5,
+      "x": 10.5,
       "y": 4.5,
       "rot": 90
     },
@@ -214,26 +214,26 @@
       "rot": 180
     },
     {
-      "part": "armor_wedge",
-      "x": 2.5,
+      "part": "armor_plate",
+      "x": 1.5,
       "y": 6.5,
-      "rot": 90
+      "rot": 0
     },
     {
       "part": "armor_plate",
-      "x": 4.5,
+      "x": 2.5,
       "y": 6.5,
       "rot": 0
     }
   ],
   "shape": [
-    "....p####i...",
-    "....########f",
-    ".l########...",
-    ".#########...",
-    ".##########f.",
-    "######.......",
-    "o#b.##......."
+    "......d######f",
+    "...d#########.",
+    "..##########..",
+    "..########....",
+    "l#########f...",
+    "####j.........",
+    "o##..........."
   ],
   "stance": {
     "distance": 0,

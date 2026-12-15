@@ -17,7 +17,6 @@ public static class Silhouette
 
     public static string[] Make(string race, int k, int target, int min, int max, Random rng)
     {
-        if (race == "orgu") return Lattice(k);
         if (Hand.TryGetValue(race + "/" + k, out var hand))
         {
             int hh = hand.Length, hl = hand[0].Length;
@@ -26,6 +25,7 @@ public static class Silhouette
             for (int y = 0; y < hh; y++) for (int x = 0; x < hl; x++) { hm[y, x] = hand[y][x] != '.'; soft[y, x] = hand[y][x] == 'o'; }
             return Shape(race, hm, new Random(hl * 977 + hh), soft);
         }
+        if (race == "orgu") return Lattice(k);
         int ri = Array.IndexOf(Kits.Races, race);
         string[]? best = null; int bestDiff = int.MaxValue;
         // en küçükten büyüğe boyut dene, hedef kare sayısına en yakın olanı al
@@ -95,6 +95,218 @@ public static class Silhouette
             ".o########o..",
             "..o#o..o#o...",
         },
+        // ---- v0.66: öteki dört ırkın küçük sınıfları da elle ----
+        // Korsan korvet: satır (balta) gibi yamuk; üstte öne uzanan silah kolu, altta geride sarkan motor bölmesi
+        ["korsan/1"] = new[]
+        {
+            "......o######o",
+            "...o#########.",
+            "..##########..",
+            "..########....",
+            "o#########o...",
+            "####o.........",
+            "o##...........",
+        },
+        // Korsan yük gemisi: kaçık ambar sandığı, üstte öne kaymış kabin, altta yandan asılı motor bölmesi, yama dişi
+        ["korsan/0"] = new[]
+        {
+            ".....o####..",
+            "..#########o",
+            "..##########",
+            "..########o.",
+            "o########...",
+            "####..##....",
+            "o##.........",
+        },
+        // Orun korvet: ince orak; iki uzun boynuz öne uzanır, arada derin oyuk
+        ["orun/1"] = new[]
+        {
+            "......o####o",
+            "..o######o..",
+            ".o#####o....",
+            "o######.....",
+            "o######.....",
+            ".o#####o....",
+            "..o######o..",
+            "......o####o",
+        },
+        // Orun yük gemisi: tombul tohum; burunda sığ yarık
+        ["orun/0"] = new[]
+        {
+            "...o##o...",
+            "..o####o..",
+            "o########o",
+            "o#######..",
+            "o#######..",
+            "o########o",
+            "..o####o..",
+            "...o##o...",
+        },
+        // Kül korvet: iğne gövde, geriye yatık kanat, kanat ucunda motor, kırlangıç kuyruk
+        ["kul/1"] = new[]
+        {
+            "##o.............",
+            "###o............",
+            ".o####o.........",
+            "..#############o",
+            "..#############o",
+            ".o####o.........",
+            "###o............",
+            "##o.............",
+        },
+        // Kül yük gemisi: çatal; kıçta birleşen iki bıçak, arada öne açık uzun yarık
+        ["kul/0"] = new[]
+        {
+            "...######o.",
+            ".o########o",
+            "o#####.....",
+            ".o####.....",
+            ".o####.....",
+            "o#####.....",
+            ".o########o",
+            "...######o.",
+        },
+        // Sayıcı korvet: diyapazon; kıç küpü, orta küp, iki yanda öne uzanan ikişer küp
+        ["orgu/1"] = new[]
+        {
+            "....###.###",
+            "....#######",
+            "....###.###",
+            ".....#.....",
+            "###.###....",
+            "#######....",
+            "###.###....",
+            ".....#.....",
+            "....###.###",
+            "....#######",
+            "....###.###",
+        },
+        // Sayıcı yük gemisi: içi boş halka dizilmiş dört yük küpü, önde komuta levhası
+        ["orgu/0"] = new[]
+        {
+            "###.###...",
+            "##########",
+            "###.###.##",
+            ".#...#..##",
+            "###.###.##",
+            "##########",
+            "###.###...",
+        },
+    };
+
+    /// <summary>
+    /// Elle yerleşim (v0.66): küçük sınıfta otomatik yerleştirici dağınık kalıyordu ve yük gemileri silahsız çıkıyordu.
+    /// Izgara <see cref="Hand"/> ile aynı boyda; harf = parçanın kapladığı kareler (sol üst karede konur), öteki her şey boş kalır
+    /// (koridor, zırh, radyatör oraya otomatik gelir). Açıklama: "harf=parça" çiftleri; parça adının sonunda '^' = 90° dönük.
+    /// </summary>
+    public static readonly Dictionary<string, (string[] Grid, string Legend)> Layouts = new()
+    {
+        ["korsan/1"] = (new[]
+        {
+            "......oT...GGo",
+            "...o...QQ..GG.",
+            "..eRRRRQQ.gg..",
+            "..eRRRR.BB....",
+            "oEE..CC..To...",
+            ".EE.o.........",
+            "o.............",
+        }, "E=engine_afterburner e=engine_small R=reactor_small Q=quarters B=bridge G=rocket_pod g=cannon T=turret_light C=smuggler_hold"),
+        ["korsan/0"] = (new[]
+        {
+            ".....oT.BB..",
+            ".......QQCCo",
+            "..eRRRRQQCCG",
+            "..eRRRRCCGo.",
+            "oEEccccCC...",
+            ".EE....T....",
+            "o...........",
+        }, "E=engine_medium e=engine_small R=reactor_small Q=quarters B=bridge G=rocket_pod T=turret_light C=cargo_bay c=smuggler_hold"),
+        ["orun/1"] = (new[]
+        {
+            "......oQQGGo",
+            "..oTRR.QQo..",
+            ".oEERR.o....",
+            "o.EESSb.....",
+            "o.EESSb.....",
+            ".oEERR.o....",
+            "..oTRR.QQo..",
+            "......oQQGGo",
+        }, "E=engine_orun R=reactor_small S=shield_t3 b=bridge^ Q=quarters G=orun_chime T=point_defense"),
+        ["orun/0"] = (new[]
+        {
+            "...o..o...",
+            "..oCCCCo..",
+            "oEECCCCGGo",
+            "oEERRQQb..",
+            "oEERRQQb..",
+            "oEECCCCGGo",
+            "..oCCCCo..",
+            "...o..o...",
+        }, "E=engine_orun R=reactor_small b=bridge^ Q=quarters G=orun_chime C=cargo_bay_t3"),
+        ["kul/1"] = (new[]
+        {
+            "EEo.............",
+            "EE.o............",
+            ".o..GGo.........",
+            "...RRRRQQbCC.GGo",
+            "...RRRRQQbCC.GGo",
+            ".o..GGo.........",
+            "EE.o............",
+            "EEo.............",
+        }, "E=engine_kul R=reactor_small b=bridge^ Q=quarters G=kul_dust C=capacitor"),
+        ["kul/0"] = (new[]
+        {
+            "....RRCC.o.",
+            ".oEERRCCGGo",
+            "o.EE.......",
+            ".oQQb......",
+            ".oQQb......",
+            "o.EE.......",
+            ".oEERRCCGGo",
+            "....RRCC.o.",
+        }, "E=engine_kul R=reactor_small b=bridge^ Q=quarters G=kul_dust C=cargo_bay_t3"),
+        ["orgu/1"] = (new[]
+        {
+            "....RR..TT.",
+            "....RR..TT.",
+            "....E.....G",
+            "...........",
+            "E.....G....",
+            ".BB........",
+            "E.....G....",
+            "...........",
+            "....E.....G",
+            "....RR..TT.",
+            "....RR..TT.",
+        }, "E=engine_orgu R=reactor_small B=bridge G=orgu_pulse T=orgu_lance"),
+        ["orgu/0"] = (new[]
+        {
+            "ECC.CCG...",
+            ".CC.CC..RR",
+            "E...BBG.RR",
+            "..........",
+            "E...BBG.RR",
+            ".CC.CC..RR",
+            "ECC.CCG...",
+        }, "E=engine_orgu R=reactor_small B=bridge G=orgu_pulse C=cargo_bay_t3"),
+        ["kehribar/0"] = (new[]
+        {
+            "EE..CCT.....",
+            "EE..CC......",
+            "RRRRQQCCCCb.",
+            "RRRRQQCCCCb.",
+            "EE..CC......",
+            "EE..CCT.....",
+        }, "E=engine_medium R=reactor_small b=bridge^ Q=quarters T=turret_light C=cargo_bay"),
+        ["mavi/0"] = (new[]
+        {
+            "...T....T....",
+            "..EERRCCQQ...",
+            "o.EERRCCQQb..",
+            "o.EERRCCSSb..",
+            "..EERRCCSS...",
+            "...T....T....",
+        }, "E=engine_mavi R=reactor_small b=bridge^ Q=quarters S=shield_t2 T=turret_light C=cargo_bay"),
     };
 
     static bool[,] Mask(string race, int k, int l, int h, Random rng)

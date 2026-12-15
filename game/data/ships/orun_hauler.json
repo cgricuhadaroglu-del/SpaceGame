@@ -4,15 +4,27 @@
   "hull": "hull_hauler",
   "parts": [
     {
+      "part": "cargo_bay_t3",
+      "x": 4,
+      "y": 2,
+      "rot": 0
+    },
+    {
+      "part": "cargo_bay_t3",
+      "x": 6,
+      "y": 2,
+      "rot": 0
+    },
+    {
       "part": "engine_orun",
       "x": 2,
       "y": 3,
       "rot": 0
     },
     {
-      "part": "engine_orun",
-      "x": 2,
-      "y": 5,
+      "part": "orun_chime",
+      "x": 8,
+      "y": 2.5,
       "rot": 0
     },
     {
@@ -22,27 +34,21 @@
       "rot": 0
     },
     {
+      "part": "quarters",
+      "x": 6,
+      "y": 4,
+      "rot": 0
+    },
+    {
       "part": "bridge",
-      "x": 5.5,
+      "x": 7.5,
       "y": 4,
       "rot": 90
     },
     {
-      "part": "quarters",
-      "x": 4,
-      "y": 2,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 6,
-      "y": 1,
-      "rot": 0
-    },
-    {
-      "part": "cargo_bay_t3",
-      "x": 6,
-      "y": 7,
+      "part": "engine_orun",
+      "x": 2,
+      "y": 5,
       "rot": 0
     },
     {
@@ -52,14 +58,14 @@
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 5.5,
-      "y": 2.5,
+      "part": "cargo_bay_t3",
+      "x": 6,
+      "y": 6,
       "rot": 0
     },
     {
-      "part": "corridor",
-      "x": 5.5,
+      "part": "orun_chime",
+      "x": 8,
       "y": 5.5,
       "rot": 0
     },
@@ -77,25 +83,25 @@
     },
     {
       "part": "armor_round",
-      "x": 7.5,
+      "x": 6.5,
       "y": 0.5,
       "rot": 0
     },
     {
       "part": "armor_round",
-      "x": 7.5,
+      "x": 6.5,
       "y": 7.5,
       "rot": 90
     },
     {
       "part": "armor_round",
-      "x": 1.5,
+      "x": 2.5,
       "y": 1.5,
       "rot": 270
     },
     {
       "part": "armor_round",
-      "x": 1.5,
+      "x": 2.5,
       "y": 6.5,
       "rot": 180
     },
@@ -103,16 +109,16 @@
       "part": "armor_round",
       "x": 7.5,
       "y": 1.5,
-      "rot": 90
-    },
-    {
-      "part": "armor_round",
-      "x": 7.5,
-      "y": 6.5,
       "rot": 0
     },
     {
       "part": "armor_round",
+      "x": 7.5,
+      "y": 6.5,
+      "rot": 90
+    },
+    {
+      "part": "armor_round",
       "x": 0.5,
       "y": 2.5,
       "rot": 270
@@ -124,27 +130,27 @@
       "rot": 180
     },
     {
-      "part": "armor_round",
-      "x": 6.5,
-      "y": 2.5,
-      "rot": 90
+      "part": "corridor",
+      "x": 5.5,
+      "y": 0.5,
+      "rot": 0
     },
     {
-      "part": "armor_round",
-      "x": 6.5,
-      "y": 5.5,
+      "part": "corridor",
+      "x": 5.5,
+      "y": 7.5,
       "rot": 0
     }
   ],
   "shape": [
-    "...p###m",
-    ".p#####n",
-    "p#####n.",
-    "######..",
-    "######..",
-    "o#####m.",
-    ".o#####m",
-    "...o###n"
+    "...p##m...",
+    "..p####m..",
+    "p#########",
+    "########..",
+    "########..",
+    "o#########",
+    "..o####n..",
+    "...o##n..."
   ],
   "stance": {
     "distance": 1,

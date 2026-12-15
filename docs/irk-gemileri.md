@@ -157,3 +157,48 @@ Sayıcı zinciriyle kazanılır. Alınan gemi benzersiz parçalarıyla gelir (at
 - "Açık kapı" sonundan sonra Kül'le ilişki değişmiyor (hikâye "ne istedikleri belli değil" diyor); kapalı kalıyorlar.
 - Sayıcı gemisi için ayrı görev ödülü ya da ele geçirme yolu eklenmedi; tek yol itibar + para.
 - Windows'ta elle denenmedi; bulutta görüntü ve 735 testle doğrulandı.
+
+## v0.66 (15.12): on küçük gemi elle çizildi ve elle yerleştirildi
+
+Kullanıcı notu: "Küçük gemilerde farklılık zayıf. Korvet ve yük gemisinde yalnız Kehribar ve Mavi elle çizildi, öteki ırklar şablondan."
+
+### Siluetler (`Silhouette.Hand`)
+
+Korsan, Orun, Kül ve Sayıcılar'ın korveti ve yük gemisi de elle çizildi (8 yeni siluet). Sayıcılar'da `Hand` artık `Lattice`'ten önce bakılır.
+
+| Gemi | Siluet |
+|---|---|
+| Korsan korvet | satır (balta): üstte öne uzanan roket kolu, altta geride sarkan art yakıcı bölmesi |
+| Korsan yük gemisi | kaçık ambar sandığı, üstte öne kaymış kabin, altta yandan asılı motor bölmesi, yama dişi |
+| Orun korvet | ince orak: iki uzun boynuz öne uzanır, arada derin oyuk, oyuğun dibinde köprü |
+| Orun yük gemisi | tombul tohum, burunda sığ yarık |
+| Kül korvet | iğne gövde, geriye yatık kanat, kanat ucunda motor, kırlangıç kuyruk |
+| Kül yük gemisi | çatal: kıçta birleşen iki bıçak, arada öne açık uzun yarık |
+| Sayıcı korvet | diyapazon: kıç küpü, orta küp, iki yanda öne uzanan ikişer küp |
+| Sayıcı yük gemisi | halka dizilmiş dört yük küpü, önde komuta levhası |
+
+### Elle yerleşim (`Silhouette.Layouts`, `Fitter.PlaceHand`)
+
+Küçük sınıfta otomatik yerleştirici dağınık kalıyor ve güç yetmediği için yük gemilerinin silahını söküyordu. Artık on geminin
+(dört ırkın korvet + yük gemisi, ayrıca Kehribar ve Mavi yük gemisi) ana parçaları ızgarada ELLE yazılır: harf = parçanın kapladığı
+kareler, yanındaki açıklama "harf=parça" (sonunda `^` = 90° dönük). Boş bırakılan karelere koridor, kapı, zırh ve radyatör eskisi gibi
+otomatik gelir; güç, ısı, kütle ve iç düzen denetimleri aynen çalışır. Bu gemilerin donanımı `Kits` tablosundan DEĞİL açıklamadan gelir
+(`Kits` yalnız zırh türü, zırh oranı ve yedek reaktör için okunur). Kehribar ve Mavi korveti otomatik yerleşimde kaldı.
+
+Yeni gemi elle yazılırken: ızgara siluetle aynı boyda olmalı; simetrik gövdede üst-alt aynı yazılmalı; en az bir iki kare boş bırak
+(koridor kuralı); motorun arkasındaki kareler egzoz boşluğu olarak kendiliğinden kapanır. `--dry --layout <ırk>` ile metin olarak bak.
+
+Yük gemisi silahları: Kehribar 2 hafif taret, Mavi 4 hafif taret + kalkan, Korsan 2 roket + 2 hafif taret, Orun 2 çan mızrağı,
+Kül 2 toz saçan, Sayıcılar 4 ray darbesi. Hepsinde hasar/sn > 0.
+
+### Bu turun sınırları (dürüst not)
+
+- Denge ölçülmedi. Sayılar değişti: Kehribar yük gemisi zırhı azaldı (can 1126 → 744, karşılığında 2 taret ve 4 ambar);
+  Sayıcı korveti kalkanını yitirdi (tek sayılı gövde ekseninde 2×2 kalkana yer yok), karşılığında ikinci mızrak tareti aldı;
+  Korsan korveti 4 roket + top + kaçakçı bölmesi taşıyor; Kül korvetine iki sığa eklendi.
+- Mavi yük gemisi 3 yerine 2 ambar taşıyor (iki reaktör + kalkan yer aldı); Kül yük gemisi 2 ambar.
+- Korsan gemileri bilerek asimetrik (ırk imzası); orada "simetrik yerleşim" yok, derli toplu blok düzeni var.
+- Orun korvetinde yaşam odası boynuzlarda çift, yük gemisinde tek; Mavi yük gemisinde yaşam odası ile kalkan birbirinin aynası.
+- Kehribar ve Mavi korveti bu turda değişmedi. Firkateyn ve üstü kural tabanlı kaldı (orada siluet zaten ayırt ediliyor).
+- Yalnız bulut görüntüsü ve 745 testle doğrulandı; Windows'ta elle denenmedi.
+- Sayıcı ırk gövdeli gemilerde süzülen küpler (`ShipView.RaceForm`) artık çizilmez: küp kümesi gövdenin yanında başıboş beyaz kare gibi duruyordu (kullanıcı notu). Ortak gövdeli Sayıcı gemilerinde durur.

@@ -2,7 +2,7 @@ using Uzay.Sim.Data;
 
 namespace Uzay.ShipGen;
 
-/// <summary>Irk donanım tabloları. Dizin: 0 yük gemisi, 1 korvet, 2 firkateyn, 3 kruvazör, 4 savaş gemisi, 5 dretnot.</summary>
+/// <summary>Irk donanım tabloları (elle yerleşimli küçük gemilerde donanım <see cref="Silhouette.Layouts"/> açıklamasından gelir). Dizin: 0 yük gemisi, 1 korvet, 2 firkateyn, 3 kruvazör, 4 savaş gemisi, 5 dretnot.</summary>
 public static class Kits
 {
     public static readonly string[] Races = { "kehribar", "mavi", "korsan", "orun", "kul", "orgu" };
