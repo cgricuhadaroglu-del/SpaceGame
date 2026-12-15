@@ -90,6 +90,7 @@ public partial class Main
             switch (e.Kind)
             {
                 case CombatEventKind.Fired:
+                    if (_views.TryGetValue(e.ShipId, out var fv)) fv.NoteFired(e.PartIndex);
                     _gfx.Lights.Flash(pos, e.Type == DamageType.Energy ? CombatFx.WeaponColor(e.WeaponId) : new Color(1f, 0.75f, 0.4f), 0.7f, 60f, 0.08f);
                     break;
                 case CombatEventKind.Hit:

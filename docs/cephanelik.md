@@ -95,3 +95,34 @@ Saçma topu T1, baştan açık. Yükseltme zincirleri (`Upgrades.Chains`): saçm
 - Kalkan bozucu, plazma püskürtücü ve roket salvosu çizimlerinde ırk farkı yalnız taban levhasında.
 - Dönen namlu hızı ve darbe sayacı kayda yazılmaz (yükleyince sıfırdan başlar).
 - Uzak (soyut) savaş çözümü menzil hasarını ve katman çarpanlarını bilmez; yalnız sürekli hasar/sn'yi görür.
+
+## Ateş etme animasyonları (v0.62)
+
+Kullanıcı 15.12: "tüm silahlarda ateş ederken ateş etme animasyonu"; "mermi daha dünyadaki mermiler gibi, lazer ise daha enerji atımı gibi gözükmeli". Hepsi kodla (karar 385), yeni doku yok: `game/scripts/ShipView.Fire.cs`.
+
+Aile `ProfileOf(PartDef)` ile etiketten seçilir (`FireKind`):
+
+| Aile | Silahlar | Animasyon |
+|---|---|---|
+| Cannon | top, top T2, flak, hazine/savaş beyi topu dışındaki kinetikler | namlu geri teper, pirinç kovan, namlu dumanı, namlu kızarması |
+| Heavy | 3 kare ve üstü ya da `heavy`/`kor` kinetik | daha uzun geri tepme, iri kovan, yandan buhar |
+| Gatling | gatling, vulkan, gatling tareti | dönen namlu demeti (hız `Ship.Spin`), kovan seli, kızaran namlu |
+| Sniper | keskin nişancı topu | uzun geri tepme, gecikmeli iri kovan (sürgü), yandan buhar, dürbün parıltısı |
+| Rail | `rail` etiketli (ray topu, gauss, kuşatma topu, buz mızrağı...) | bobinler sırayla dolar, atışta boşalır, raylarda ark, mavi buhar |
+| Scatter | saçma topu | sert geri tepme + pompa (ikinci vuruş), kırmızı kartuş, geniş duman |
+| Laser | lazerler, Mavi ışın | geri tepme yok; kondansatör hattı dolar, mercek parlaması, açılan halka, soğutma kanatları |
+| Pulse | darbe lazeri | atım lambaları (kalan atım kadar yanar, arada sırayla dolar) |
+| Arc | kalkan bozucu, iyon topu, Orun çanı, Kül tozu | çatal uçları arasında ark, atışta halka |
+| Plasma / Thrower | plazma, ısıl mızrak, nova; plazma püskürtücü | büyüyen küre atışta çöker; akkor namlu, tahliye ızgarası, buhar; püskürtücüde pilot alevi |
+| Lance | boşluk/muhafız/pulsar/omurga mızrağı | boydan boya yürüyen ışık düğümleri, daralan odak halkası, geri yayılan dalga |
+| Missile / Salvo / Silo | füze rafı, torpido; roket salvosu/kovanı; füze silosu | kapak kanatları açılır-kapanır, tüp içi kor, geri püskürme; salvoda dolu/boş tüp; siloda üst kapak |
+| Pd | nokta savunma | yalnız uç parlaması |
+
+- Atış anı `Fired` olayından gelir (`MainGfx` → `ShipView.NoteFired`), saat `ShipView.SimTime` (duraklatınca animasyon durur).
+- Sabit silah çizimi iki dilim: arka dilim önbellekli gövde katmanında, ön dilim `Guns` katmanında kayar (`DrawPartSlice`, `FireProfile.Split`). Katman yalnız animasyon sürerken yeniden çizilir.
+- Taret: kafa geri tepmesi atış olayından (enerjide %35), namlu ucunda aynı aile katmanları (`TurretFire`).
+- Mermi/namlu ateşi (`CombatFx`): kinetik mermi koyu konturlu pirinç gövde + bakır burun + kısa iz, yumuşak hale yok; enerji namlu ateşi alev dili yerine beyaz mercek parlaması + iğne + halka (`Fx.Energy`). Namlu alevi boyu silaha göre (seri atan küçük, ağır büyük).
+- Sadeleştirme: zum < 0,6 ya da grafik kalitesi düşükse kovan/duman/buhar/halka yok; zum < 0,3 ya da çok parçalı uzak gemide (`_lod`) hiçbiri çizilmez.
+- Bulutta: `-- --autopilot --arsenal-demo=weapons:<id>,<id>,<id>,close` (üç silah yakın plan).
+
+Bilinen eksikler: ırk çizimine göre kayan dilimin kesim yeri elle ayarlanmadı (tek oran); taretlerde ikiz namlu sırayla ateşlemez; `siege_cannon` ve `spinal_lance` demo gemisinde görüntülenemedi (aynı kod yolu, gözle doğrulanmadı); kalabalık savaşta kare hızı ölçülmedi.

@@ -22,6 +22,7 @@ public partial class CombatFx : Node2D
         public Vector2[] Debris;
         public Vector2 Dir;
         public string Weapon;
+        public bool Energy;
     }
 
     /// <summary>Füze dumanı (görev 114): yerinde kalır, genişler, söner.</summary>
@@ -234,15 +235,18 @@ public partial class CombatFx : Node2D
             {
                 // namlu ateşi (görev 113): atış yönünde koni + kinetikte küçük duman
                 var dir = Vector2.Right;
+                float ksize = 11f;
                 if (_sim?.FindShip(e.ShipId) is { } sh && e.PartIndex >= 0 && e.PartIndex < sh.Design.Parts.Count)
                 {
                     var def = sh.Design.Parts[e.PartIndex].Def;
+                    // v0.62: namlu alevi silahın ağırlığına göre (seri atan küçük, ağır top büyük)
+                    ksize = def.FireRate >= 8f ? 6.5f : def.HasTag("heavy") || def.HasTag("sniper") || def.Width >= 3 ? 15f : def.HasTag("scatter") ? 13f : 11f;
                     float ang = def.Category == Uzay.Sim.Data.PartCategory.Turret ? sh.TurretAngle[e.PartIndex] : sh.Angle + Mathf.DegToRad(sh.Design.Parts[e.PartIndex].Rot);
                     dir = Vector2.FromAngle(ang);
                 }
                 bool energy = e.Type == Uzay.Sim.Data.DamageType.Energy;
                 if (!energy && e.ShipId > 0) AddScar(e.ShipId, pos - dir * 4f, 4.5f, 0.9f, true, new Color(1f, 0.45f, 0.18f));
-                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : 11, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
+                _fx.Add(new Fx { Kind = e.Kind, Pos = pos, Life = energy ? 0.16f : 0.14f, Size = energy ? 9 : ksize, Energy = energy, Color = energy ? WeaponColor(e.WeaponId) : new Color(1f, 0.85f, 0.5f), Dir = dir, Weapon = e.WeaponId });
                 if (e.Type == Uzay.Sim.Data.DamageType.Kinetic && Settings.VfxScale > 0.5f) AddSmoke(pos + dir * 6f, 1, 6f, 0.5f, dir * 30f);
                 break;
             }
@@ -426,7 +430,9 @@ public partial class CombatFx : Node2D
             float tk = 1f + 0.18f * (Mathf.Clamp(p.Tier, 1, 5) - 1);
             var wc = p.Type == Uzay.Sim.Data.DamageType.Energy || p.Ion || p.Plasma || p.Nova ? WeaponColor(p.WeaponId) : p.Type == Uzay.Sim.Data.DamageType.Explosive ? new Color(1f, 0.5f, 0.2f) : new Color(1f, 0.7f, 0.3f);
             if (far) tk *= 1.5f;   // uzak zum: hale ve süs yok, çekirdek iri (nokta olarak seçilsin)
-            if (Settings.VfxScale > 0.3f && !far) Glow.Disc(this, pos, 10f * tk, new Color(wc, 0.22f));
+            bool bolt = p.Type == Uzay.Sim.Data.DamageType.Energy || p.Ion || p.Plasma || p.Nova || p.Rail;
+            // v0.62: yumuşak hale yalnız enerji atımında; kinetik mermi metal gövde olarak okunur
+            if (Settings.VfxScale > 0.3f && !far && (bolt || p.Type == Uzay.Sim.Data.DamageType.Explosive)) Glow.Disc(this, pos, 10f * tk, new Color(wc, 0.22f));
             if (p.Tier >= 3 && Settings.VfxScale > 0.3f && !far)
             {
                 var tc = ResearchPanel.TierColor(p.Tier);
@@ -525,16 +531,17 @@ public partial class CombatFx : Node2D
             }
             else
             {
-                // kinetik: sıcak iz (sönen üç parça) + parlak çekirdek + hale
-                bool flak = p.WeaponId == "flak_cannon";
-                float len = (flak ? 9f : 20f) * tk;
-                for (int k = 0; k < 3; k++)
-                {
-                    float a0 = k / 3f, a1 = (k + 1) / 3f;
-                    DrawLine(pos - dir * len * a1, pos - dir * len * a0, new Color(1f, 0.55f + 0.15f * (1 - a0), 0.2f, 0.65f * (1 - a0)), (3.2f - k * 0.7f) * tk);
-                }
-                Glow.Streak(this, pos + dir * 3f, dir, len * 1.8f, 9f * tk, new Color(1f, 0.6f, 0.25f, 0.55f));
-                DrawCircle(pos, (flak ? 1.8f : 2.8f) * tk, new Color(1f, 0.95f, 0.7f));
+                // v0.62 kinetik: dünyevi mermi. Koyu konturlu pirinç gövde, bakır burun, dipte küçük izli mermi koru ve ince sönük iz
+                bool flak = p.WeaponId is "flak_cannon" or "flak_t3" or "reef_turret";
+                float len = (flak ? 5f : 8f) * tk, w = (flak ? 3.4f : 2.8f) * tk;
+                if (far) { DrawLine(pos - dir * 10f * tk, pos, new Color(1f, 0.75f, 0.4f, 0.8f), 2f * tk); DrawCircle(pos, 2.2f * tk, new Color(1f, 0.95f, 0.75f)); continue; }
+                var sd = dir.Orthogonal();
+                DrawLine(pos - dir * len * 3.2f, pos - dir * len, new Color(1f, 0.62f, 0.3f, 0.28f), 1.4f * tk);      // iz
+                Glow.Disc(this, pos - dir * len, 3.4f * tk, new Color(1f, 0.6f, 0.25f, 0.7f));                       // dipteki kor
+                DrawLine(pos - dir * (len + 0.8f), pos + dir * 1.6f, new Color(0.08f, 0.07f, 0.06f), w + 1.6f);
+                DrawLine(pos - dir * len, pos - dir * len * 0.2f, new Color(0.74f, 0.58f, 0.26f), w);                // pirinç gövde
+                DrawLine(pos - dir * len * 0.2f, pos + dir * 1f, new Color(0.62f, 0.36f, 0.2f), w * 0.8f);           // bakır burun
+                DrawLine(pos - dir * len - sd * w * 0.22f, pos - sd * w * 0.22f, new Color(1f, 0.92f, 0.65f, 0.8f), Mathf.Max(0.8f, w * 0.22f));
             }
         }
 
@@ -590,7 +597,17 @@ public partial class CombatFx : Node2D
                     // sanat turu 6: namlu ateşi iki evreli. İlk üçte bir: beyaz patlama + yıldız kolları; sonra renkli dil söner, halka açılır.
                     float a = 1 - t, a2 = a * a;
                     var side = f.Dir.Orthogonal();
-                    bool energy = c.B > c.R || c.G < 0.6f && c.R > 0.9f && c.B < 0.4f && f.Size < 10f;
+                    bool energy = f.Energy;
+                    if (f.Energy)
+                    {
+                        // v0.62 enerji atımı: alev dili yok. Mercekte beyaz parlama, ince ışın iğnesi ve açılan halka
+                        Glow.Disc(this, f.Pos, f.Size * 2.6f, new Color(c, 0.3f * a));
+                        Glow.Disc(this, f.Pos, f.Size * 1.2f * a, new Color(1f, 1f, 1f, a), Glow.Hot);
+                        Glow.Streak(this, f.Pos + f.Dir * f.Size * 3.2f, f.Dir, f.Size * 4.5f, f.Size * 0.45f, new Color(c.Lightened(0.4f), 0.9f * a2), Glow.Hot);
+                        Glow.Streak(this, f.Pos + side * f.Size * 1.6f, side, f.Size * 3.2f, f.Size * 0.16f, new Color(c.Lightened(0.5f), 0.7f * a2), Glow.Hot);
+                        Glow.Shock(this, f.Pos + f.Dir * f.Size * 0.4f, f.Size * (0.6f + 2.2f * t), new Color(c, 0.6f * a));
+                        break;
+                    }
                     float L = f.Size * (2.6f + 1.2f * (1 - t));
                     Glow.Disc(this, f.Pos + f.Dir * f.Size * 0.6f, f.Size * 2.8f, new Color(c, 0.18f * a));       // gövdeye vuran ışık
                     Glow.Streak(this, f.Pos + f.Dir * L * 1.4f, f.Dir, L * 1.7f, f.Size * 1.5f, new Color(c, 0.75f * a));

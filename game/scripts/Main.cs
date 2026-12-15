@@ -824,7 +824,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.61";
+    public const string Version = "0.62";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -1026,6 +1026,7 @@ public partial class Main : Node2D
         var vp = GetViewport().GetVisibleRect();
         var inv = GetViewport().GetCanvasTransform().AffineInverse();
         var cull = new Rect2(inv * vp.Position, Vector2.Zero).Expand(inv * (vp.Position + vp.Size)).Grow(240);
+        ShipView.SimTime = (float)(_sim.Clock.SimSeconds + alpha * Uzay.Sim.SimClock.StepSeconds);
         foreach (var v in _views.Values)
         {
             v.Sync(alpha, cull);

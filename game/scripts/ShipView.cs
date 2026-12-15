@@ -49,6 +49,8 @@ public partial class ShipView : Node2D
         _material = new ShaderMaterial { Shader = _outlineShader };
         Material = _material;
 
+        _gunLayer = new Layer { Paint = DrawGuns, Name = "Guns", UseParentMaterial = true };   // v0.62: geri tepen namlu dilimleri
+        AddChild(_gunLayer);
         _live = new Layer { Paint = DrawLive, Name = "Live" };
         AddChild(_live);
         _lamps = new Layer { Paint = DrawLamps, Name = "Lamps", Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add, LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
@@ -108,6 +110,8 @@ public partial class ShipView : Node2D
     {
         Ship = ship;
         _sig = long.MinValue; _marksSig = long.MinValue;
+        BindFire();
+        _gunLayer?.QueueRedraw();
         QueueRedraw();
         _live?.QueueRedraw();
         _lamps?.QueueRedraw();
@@ -140,6 +144,7 @@ public partial class ShipView : Node2D
     public void SetZoom(float zoom)
     {
         EnsureOccluder();
+        _zoom = zoom;
         // @2x doku pikseli → ekran pikseli = zoom × 0.5
         float px = Mathf.Clamp(2.5f / (zoom * 0.5f), 1.5f, 8f);
         _material?.SetShaderParameter("outline_px", px);
@@ -181,7 +186,8 @@ public partial class ShipView : Node2D
         }
         else if (Scale != Vector2.One) Scale = Vector2.One;
         long sig = Signature();
-        if (sig != _sig) { _sig = sig; QueueRedraw(); _lamps?.QueueRedraw(); }
+        if (sig != _sig) { _sig = sig; QueueRedraw(); _lamps?.QueueRedraw(); _gunLayer?.QueueRedraw(); }
+        StepFire();
         if (_live is not null && HasLive()) _live.QueueRedraw();
         if (_marks is not null)
         {
@@ -266,6 +272,9 @@ public partial class ShipView : Node2D
                     // 14.12: gölge yönsüz (ortam kapanması). Önbellekli çizim geminin dönüşünden bağımsız; yönlü gölgeyi ışık verir.
                     _ = sr; // v0.48: temas gölgesi artık parça çiziminin içinde (polish.py), kare gölge çift koyuluk yapıyordu
                 }
+                // v0.62: geri tepen silahın ön dilimi ayrı katmanda kayar (DrawGuns); burada yalnız sabit arka dilim
+                if (hpRatio > 0f && Ship is not null && SplitGun(p)) DrawPartSlice(this, design, p, tex, 0f, ProfileOf(p.Def).Split, 0f, Colors.White);
+                else
                 DrawPartTexture(design, p, tex, null, hpRatio <= 0f ? new Color(0.35f, 0.3f, 0.3f, 0.6f) : Colors.White);
             }
             else
@@ -303,14 +312,15 @@ public partial class ShipView : Node2D
             var c = PartRect(design, p).GetCenter();
             var dir = Vector2.FromAngle(Ship.TurretAngle[i] - Rotation);
             // sanat turu 6: geri tepme. Atıştan hemen sonra namlu geri kaçar, bekleme süresinin ilk dörtte birinde yerine döner.
-            float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
-            float since = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
-            float kick = since < 0.25f ? 1f - since / 0.25f : 0f;
+            // v0.62: geri tepme atış olayından (ShipView.Fire.cs); enerji tareti yalnız hafifçe titrer
+            var fp = ProfileOf(p.Def);
+            float kick = i < _shotT.Length ? Kick(i, fp, p.Def) * (fp.Energy ? 0.35f : 1f) : 0f;
             // v0.55: kafa ve namlu ırka göre ayrı biçim (ShipView.Turret.cs)
             DrawTurretHead(c, dir, p.Def.Width, kick, design.Blueprint.Look ?? Ship.Style ?? "");
         }
 
         if (!_lod) DrawPartLife(design);
+        if (!_lod) DrawFireFx(design);
         if (!_lod) DrawCellEmbers();
         if (!_lod && _roof < 0.75f) DrawCrew(design);
         if (!_lod) DrawDoorParts(design);
@@ -367,6 +377,7 @@ public partial class ShipView : Node2D
                 case PartCategory.Weapon:
                 case PartCategory.MiningLaser:
                 {
+                    if (p.Def.Category == PartCategory.Weapon) break;   // v0.62: silahın şarj/atış ışığı DrawFireFx'te
                     // hazır ışığı: bekleme bitince namlu ağzında yumuşak ışık, dolarken soluk
                     float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
                     float ready = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);

@@ -37,6 +37,14 @@ public partial class Main
         var held = new List<(Ship S, NVec At)>();
         var vp = GetViewportRect().Size;
         float U = Units.PixelsPerUnit;
+        // v0.62: `weapons:id,id,...` ile kendi listen (ateş animasyonu kontrolü); `:close` eklenirse yakın zum
+        var demoWeapons = DemoWeapons; bool close = false;
+        if (mode.StartsWith("weapons:"))
+        {
+            var ids = mode.Substring(8).Split(',').ToList();
+            close = ids.Remove("close");
+            demoWeapons = ids.Where(cat.Parts.ContainsKey).ToArray(); mode = "weapons";
+        }
         if (mode == "engines")
         {
             int n = DemoEngines.Length, cols = 3, rows = (n + cols - 1) / cols;
@@ -59,20 +67,20 @@ public partial class Main
         }
         else if (mode == "weapons")
         {
-            int n = DemoWeapons.Length, rows = (n + 1) / 2;
+            int n = demoWeapons.Length, rows = close ? n : (n + 1) / 2;
             // hedef: kalkansız zırh bloğu (her atış şeridinin karşısında bir tane), ateş etmez
             var tparts = new List<PartPlacement> { new("reactor_small", 2f, 1f), new("bridge", 2f, 2.5f), new("engine_small", 2.5f, 4.5f) };
             for (int y = 0; y < 5; y++) tparts.Add(new(y % 2 == 0 ? "armor_plate" : "armor_dense", 0.5f, y + 0.5f));
             var target = DemoDesign("demo_target", "hull_frigate", 3, 5, tparts);
             for (int i = 0; i < n; i++)
             {
-                var wdef = cat.Parts[DemoWeapons[i]];
+                var wdef = cat.Parts[demoWeapons[i]];
                 var parts = new List<PartPlacement>
                 {
                     new("reactor_fusion", 1.5f, 1.5f), new("bridge", 4f, 0.5f), new("cargo_bay", 4f, 2f),
                     new(wdef.Id, 5f + wdef.Width / 2f, wdef.Height % 2 == 0 ? 1f : 1.5f),
                 };
-                if (DemoDesign("demo_" + wdef.Id, "hull_frigate", 5 + wdef.Width, 3, parts) is not { } d) continue;
+                if (DemoDesign("demo_" + wdef.Id, wdef.MinClass >= 4 ? "hull_dreadnought" : wdef.MinClass >= 3 ? "hull_battleship" : "hull_frigate", 5 + wdef.Width, wdef.Height > 3 ? 5 : 3, parts) is not { } d) continue;
                 var at = origin + new NVec((i / rows) * 36f, (i % rows) * 7f);
                 var s = _sim.Spawn(d, at, 0, 0);
                 s.Control.Fire = true; s.Toughness = 50f;
@@ -85,6 +93,7 @@ public partial class Main
             }
             _demoCam = Units.ToPixels(origin + new NVec(26f, (rows - 1) * 3.5f));
             _demoCamZoom = Mathf.Min(vp.X / (72f * U), vp.Y / ((rows * 7f + 3f) * U));
+            if (close) { _demoCam = Units.ToPixels(origin + new NVec(11f, (Mathf.Min(rows, 3) - 1) * 3.5f)); _demoCamZoom = Mathf.Min(vp.X / (30f * U), vp.Y / ((Mathf.Min(rows, 3) * 7f + 1f) * U)); }
         }
         else
         {
