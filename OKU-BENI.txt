@@ -1,0 +1,8 @@
+Uzay Demo 0.72 - itch.io paketi (kaynak commit 5e115a46)
+
+1. Bu daldaki tum dosyalari ayni klasore indir (Code > Download ZIP en kolayi).
+2. BIRLESTIR.bat dosyasina cift tikla.
+3. Olusan UzayDemo-0.72-Setup.exe (kurulum) ve UzayDemo-0.72-windows.zip (kurulumsuz) itch.ioya yuklenecek dosyalardir.
+4. Sayfa metni ve adimlar: ana daldaki docs/itch-demo.md
+
+Windowsta henuz denenmedi. Once kendin kur ve ac.
