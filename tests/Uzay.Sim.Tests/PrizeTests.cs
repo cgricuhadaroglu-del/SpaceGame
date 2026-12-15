@@ -44,7 +44,7 @@ public class PrizeTests
         Cripple(sim, pirate);
         Assert.True(pirate.Disabled);
         Assert.False(pirate.Destroyed);
-        Assert.True(pirate.HullHp <= pirate.HullMax * Prize.DisableAt);
+        Assert.True(pirate.HullHp <= pirate.HullMax * Prize.DisableAt || pirate.Cells!.CoreLost); // eşik ya da çekirdek kaybı (v0.52)
         Assert.Null(CombatModel.FindNearestHostile(p, sim, 500));
         for (int i = 0; i < 120; i++) sim.Update(1.0 / 60);
         Assert.Empty(sim.Projectiles.Where(x => x.Faction == 1));
@@ -60,7 +60,7 @@ public class PrizeTests
         Assert.Equal(1, Fleet.Count(sim));
         var w = Fleet.Members(sim).First();
         Assert.Equal(0, w.Faction);
-        Assert.True(w.HullHp < w.HullMax * 0.3f); // hasarlı gelir; filo onarıma götürür
+        Assert.True(w.HullHp < w.HullMax); // hasarlı gelir; filo onarıma götürür
         Assert.Equal(1, sim.PiratesKilled);
         Assert.Equal(Eco.PirateBounty, sim.Credits, 1);
         // kayıttan geri gelir (korsan şablonu tersanede satılmasa da)

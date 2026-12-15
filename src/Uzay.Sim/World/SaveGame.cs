@@ -276,13 +276,7 @@ public static class SaveSystem
                     }
                 }
                 ship.HullHp = Math.Clamp(ps.HullHp, 1, ship.HullMax);
-                if (ps.CellHp is { } ch && Uzay.Sim.Combat.HullDamage.Applies(ship) && ch.Length == ship.Design.Hull.Width * ship.Design.Hull.Height)
-                {
-                    var hc = Uzay.Sim.Combat.HullDamage.Ensure(ship);
-                    hc.Alive = 0;
-                    for (int i = 0; i < ch.Length; i++) { hc.Hp[i] = hc.D.Hull[i] ? Math.Clamp(ch[i], 0, hc.MaxHp) : 0; if (hc.Hp[i] > 0) hc.Alive++; }
-                    if (hc.Alive == 0) ship.RepairAll(); else ship.RecomputeStats();
-                }
+                Uzay.Sim.Combat.HullDamage.Load(ship, ps.CellHp);
                 ship.Shield = Math.Clamp(ps.Shield, 0, ship.ShieldMax);
                 foreach (var (g, a) in ps.Cargo) ship.AddCargo(g, a);
                 if (ps.Ammo >= 0) ship.Ammo = Math.Min(ps.Ammo, ship.AmmoMax);

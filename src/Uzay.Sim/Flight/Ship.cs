@@ -91,11 +91,22 @@ public sealed class Ship
 
     // --- savaş durumu ---
     private float _hullHp;
-    /// <summary>Gövde havuzu. Artınca (onarım) hasarlı kareler de iyileşir; kare kare hasar Combat.HullDamage'da.</summary>
+    /// <summary>
+    /// Gövde canı. Kare kare hasarlı gemide ayrı havuz yoktur: değer karelerin toplam canından türer (Combat.HullDamage).
+    /// Doğrudan artırmak hasarlı kareleri iyileştirir; azaltmak (yangın, radyasyon) bütün karelere eşit dağılır.
+    /// </summary>
     public float HullHp
     {
-        get => _hullHp;
-        set { if (Cells is not null && value > _hullHp) Combat.HullDamage.Heal(this, (value - _hullHp) * Combat.HullDamage.Toughness); _hullHp = value; }
+        get => Cells is { } c ? c.Sum / c.TotalMax * HullMax : _hullHp;
+        set
+        {
+            if (Cells is null)
+            {
+                if (value >= _hullHp && value >= HullMax || HullMax <= 0 || !Combat.HullDamage.Applies(this)) { _hullHp = value; return; }
+                Combat.HullDamage.Ensure(this);
+            }
+            Combat.HullDamage.SetTotal(this, value);
+        }
     }
     /// <summary>Kare kare gövde canı (ilk gövde hasarında kurulur; null = bütün kareler sağlam).</summary>
     public Combat.HullCells? Cells { get; internal set; }

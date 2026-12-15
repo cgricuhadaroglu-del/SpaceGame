@@ -281,7 +281,7 @@ public partial class ShipView : Node2D
             float period = p.Def.FireRate > 0 ? 1f / p.Def.FireRate : 1f;
             float since = Mathf.Clamp(1f - Ship.Cooldown[i] / period, 0f, 1f);
             float kick = since < 0.25f ? 1f - since / 0.25f : 0f;
-            // v0.52: döner kafa zırh çeliği (eskiden düz kırmızı daireydi); ırk biçimi (yuvarlak/köşeli), arka kuşakta silah rengi,
+            // v0.53: döner kafa zırh çeliği (eskiden düz kırmızı daireydi); ırk biçimi (yuvarlak/köşeli), arka kuşakta silah rengi,
             // geniş tarette ikiz namlu. Hepsi kafa ekseninde döner.
             string look = design.Blueprint.Look ?? Ship.Style ?? "";
             bool round = look is "mavi" or "orun" or "yolcu" or "filiz";
@@ -565,7 +565,7 @@ public partial class ShipView : Node2D
                 Corner(p3, p2, p0, (open & 12) == 12);
                 var poly = pts.ToArray();
                 bool inner = open == 0;
-                // v0.52: dokulu kaplama (derz, perçin, kapak; normal haritalı). Doku gövde ızgarasına oturur, kareler arası süreklidir.
+                // v0.53: dokulu kaplama (derz, perçin, kapak; normal haritalı). Doku gövde ızgarasına oturur, kareler arası süreklidir.
                 var sheet = inner ? deckTex : plateTex;
                 if (sheet is not null)
                 {
@@ -977,7 +977,7 @@ public partial class ShipView : Node2D
             };
         var hull = design.Hull;
         var seam = new Color(0f, 0f, 0f, 0.3f * a); var lite = new Color(1f, 1f, 1f, 0.14f * a); var shade = new Color(0f, 0f, 0f, 0.2f * a);
-        // v0.52: çatı levhaları dokulu kaplamadan kesilir (ırk rengiyle çarpılır, normal haritalı)
+        // v0.53: çatı levhaları dokulu kaplamadan kesilir (ırk rengiyle çarpılır, normal haritalı)
         var roofTex = ShipArt.Tile(ShipArt.TileKind(look));
         var roofOrigin = CellRect(design, 0, 0, 1, 1).Position; float roofPx = 64f / U;
         // karo gövdede boş iç güverte hücreleri de kapanır

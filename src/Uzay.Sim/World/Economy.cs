@@ -272,4 +272,45 @@ public static class Resupply
         ship.Ammo += afford;
         return TradeResult.Ok;
     }
+
+    // ---- hızlı ikmal şeridi (15.12, kullanıcı: "hiçbir başlangıçta mermi ve enerjiyi bulamadım")
+    /// <summary>Pazarında yakıt olmayan istasyonun hizmet fiyatı çarpanı.</summary>
+    public const float FuelServiceMarkup = 1.25f;
+
+    /// <summary>Filodaki eksik füzelerin tutarı (liman ikmali).</summary>
+    public static float MissileCost(Simulation sim)
+    {
+        float c = 0;
+        foreach (var s in sim.Ships)
+            if (!s.Destroyed && (s.Id == sim.PlayerShipId || s.Ai == AI.AiKind.Wingman)) c += MathF.Max(0, Missiles.Max(sim, s) - s.Missiles) * Missiles.RestockPrice(s);
+        return c;
+    }
+
+    /// <summary>Mermi ve füzeyi birlikte doldurur (paranın yettiği kadar).</summary>
+    public static TradeResult Arm(Simulation sim, Ship ship, Station st)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
+        float before = sim.Credits; int ammo = ship.Ammo;
+        var r = Apply(sim, ship, st);
+        var (n, _) = Missiles.Restock(sim);
+        return ship.Ammo > ammo || n > 0 || sim.Credits < before ? TradeResult.Ok : r == TradeResult.Ok && Cost(ship) + MissileCost(sim) <= 0 ? TradeResult.Ok : TradeResult.NotEnoughCredits;
+    }
+
+    /// <summary>Bir birim yakıtın bu istasyondaki fiyatı: pazarda varsa pazar fiyatı, yoksa hizmet fiyatı (her istasyon yakıt verir).</summary>
+    public static float FuelPrice(Simulation sim, Station st) =>
+        st.Entry(Fuel.Good) is { Stock: >= 1 } ? Economy.BuyPrice(sim, st, Fuel.Good) : MathF.Ceiling(sim.Good(Fuel.Good).BasePrice * FuelServiceMarkup * Reputation.BuyFactor(sim));
+
+    public static TradeResult BuyFuel(Simulation sim, Ship ship, Station st, int amount = 1)
+    {
+        if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
+        if (Law.Refused(sim)) return TradeResult.Wanted;
+        if (st.Entry(Fuel.Good) is { } m && m.Stock >= amount) return Economy.Buy(sim, ship, st, Fuel.Good, amount);
+        if (ship.CargoFree < amount) return TradeResult.NotEnoughSpace;
+        float cost = FuelPrice(sim, st) * amount;
+        if (cost > sim.Credits) return TradeResult.NotEnoughCredits;
+        sim.Credits -= cost;
+        ship.AddCargo(Fuel.Good, amount);
+        return TradeResult.Ok;
+    }
 }

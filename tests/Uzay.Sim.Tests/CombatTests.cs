@@ -77,7 +77,7 @@ public class CombatTests
         var s = sim.Spawn(Design("light_scout"), Vector2.Zero);
         float accel0 = s.Performance.ForwardAccel;
         int engine = PartIndex(s, "engine_small");
-        CombatModel.ApplyHit(sim, s, Vector2.Zero, engine, 1000, DamageType.Kinetic);
+        CombatModel.ApplyHit(sim, s, Vector2.Zero, engine, s.PartHp[engine] * 1.05f, DamageType.Kinetic);
         Assert.False(s.IsPartAlive(engine));
         Assert.True(s.Performance.ForwardAccel < accel0 * 0.6f);
         Assert.Contains(sim.Events, e => e.Kind == CombatEventKind.PartDestroyed);
@@ -89,7 +89,7 @@ public class CombatTests
         var sim = NewSim();
         var s = sim.Spawn(Design("light_scout"), Vector2.Zero);
         sim.Spawn(Design("heavy_hauler"), new Vector2(15, 0), 0, faction: 1);
-        CombatModel.ApplyHit(sim, s, Vector2.Zero, PartIndex(s, "reactor_small"), 1000, DamageType.Kinetic);
+        CombatModel.ApplyHit(sim, s, Vector2.Zero, PartIndex(s, "reactor_small"), s.PartHp[PartIndex(s, "reactor_small")] * 1.05f, DamageType.Kinetic);
         Assert.False(s.PowerOk);
         s.Control.Fire = true;
         Run(sim, 1);

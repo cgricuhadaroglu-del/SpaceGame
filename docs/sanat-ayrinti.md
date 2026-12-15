@@ -1,4 +1,4 @@
-# Gemi sanatı ayrıntı turu (v0.52, 15.12)
+# Gemi sanatı ayrıntı turu (v0.53, 15.12)
 
 Kullanıcı notu: "Gemi sanatını detaylandıralım. Daha güzel olsun."
 

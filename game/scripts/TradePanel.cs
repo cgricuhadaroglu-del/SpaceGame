@@ -27,6 +27,7 @@ public partial class TradePanel : CanvasLayer
     private GridContainer _parts = null!;
     private VBoxContainer _contracts = null!;
     private VBoxContainer _services = null!;
+    private HFlowContainer _supply = null!;
     private VBoxContainer _yard = null!;
     private TabContainer _tabs = null!;
 
@@ -64,6 +65,11 @@ public partial class TradePanel : CanvasLayer
         _summary.AddThemeColorOverride("font_color", UiTheme.TextDim);
         box.AddChild(_summary);
 
+        // 15.12 hızlı ikmal şeridi: mermi, füze, yakıt ve onarım her sekmede görünür (kullanıcı ikmali bulamadı)
+        _supply = new HFlowContainer();
+        _supply.AddThemeConstantOverride("h_separation", 10);
+        _supply.AddThemeConstantOverride("v_separation", 6);
+        box.AddChild(_supply);
         var tabs = _tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         box.AddChild(tabs);
         _goods = new GridContainer { Columns = 10, Name = Tr("TRADE_TAB_GOODS") };
@@ -119,6 +125,30 @@ public partial class TradePanel : CanvasLayer
 
     private Ship? Player => _sim.PlayerShip;
 
+    /// <summary>Hızlı ikmal şeridi: durum + tek tık düğmeler. Enerji satın alınmaz; bunu da burada söyler.</summary>
+    private void RefreshSupply(Ship ship)
+    {
+        foreach (var c in _supply.GetChildren()) c.QueueFree();
+        var title = new Label { Text = Tr("SUPPLY_TITLE") };
+        title.AddThemeColorOverride("font_color", UiTheme.Accent);
+        _supply.AddChild(title);
+        float ammo = Resupply.Cost(ship), mis = Resupply.MissileCost(_sim);
+        int misMax = Missiles.Max(_sim, ship);
+        string state = ship.AmmoMax > 0 ? string.Format(Tr("SUPPLY_AMMO"), ship.Ammo, ship.AmmoMax) : Tr("SUPPLY_AMMO_NONE");
+        if (misMax > 0) state += "   " + string.Format(Tr("SUPPLY_MISSILE"), ship.Missiles, misMax);
+        state += "   " + string.Format(Tr("SUPPLY_FUEL"), ship.CargoOf(Fuel.Good));
+        _supply.AddChild(new Label { Text = state });
+        var arm = Small(ammo + mis > 0 ? string.Format(Tr("SUPPLY_ARM_DO"), ammo + mis) : Tr("SUPPLY_ARM_FULL"), () => Do((s, st) => Resupply.Arm(_sim, s, st)), ammo + mis > 0);
+        if (ammo + mis > 0) ButtonStyle.Primary(arm);
+        if (ship.AmmoMax > 0 || misMax > 0) _supply.AddChild(arm); else arm.QueueFree();
+        _supply.AddChild(Small(string.Format(Tr("SUPPLY_FUEL_DO"), Resupply.FuelPrice(_sim, _station!)), () => Do((s, st) => Resupply.BuyFuel(_sim, s, st)), ship.CargoFree >= 1));
+        float rep = Repair.Cost(_sim, ship);
+        _supply.AddChild(Small(rep > 0 ? string.Format(Tr("SUPPLY_REPAIR_DO"), rep) : Tr("SUPPLY_REPAIR_FULL"), () => Do((s, st) => Repair.Apply(_sim, s, st)), rep > 0));
+        var note = new Label { Text = Tr("SUPPLY_ENERGY_NOTE") };
+        note.AddThemeColorOverride("font_color", UiTheme.TextDim);
+        _supply.AddChild(note);
+    }
+
     private void Do(Func<Ship, Station, TradeResult> action)
     {
         if (Player is not { } ship || _station is null) return;
@@ -148,6 +178,7 @@ public partial class TradePanel : CanvasLayer
         _summary.Text =
             $"{Tr("HUD_CREDITS")}: {_sim.Credits:0} ¢     {Tr("STAT_CARGO")}: {ship.CargoUsed:0.#} / {ship.CargoCapacity:0}     {level.TrimStart(' ', '·')}";
 
+        RefreshSupply(ship);
         foreach (var c in _goods.GetChildren()) c.QueueFree();
         foreach (var h in new[] { "TRADE_GOOD", "TRADE_IN_HOLD", "TRADE_STOCK", "TRADE_BUY_PRICE", "TRADE_SELL_PRICE", "TRADE_BEST_KNOWN", "", "", "", "" })
             _goods.AddChild(Header(h == "" ? "" : Tr(h)));
