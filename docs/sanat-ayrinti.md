@@ -194,3 +194,36 @@ Uçuşta taret parçasının sabit namlulu sprite'ı çizilmez; yerine `ShipView
 - İstasyon taraması: seviye 4 bütün levha (48 çift), seviye 2 ve 1 birer çeyrek görüldü; seviye 3 ve öteki çeyrekler görülmedi.
 - Kehribar, Mavi, Korsan tür imzaları aynı yapıyı ırk rengi ve ırk katmanıyla çizer; ırka özel biçim yalnız tank ve serada (Kül, Sayıcılar) ve Orun'da.
 - Taret tabanı düz renk (normal haritası yok); sprite tabanına göre daha sade.
+
+## v0.67: ortak kalan parçaların ırk başına kendi tasarımı (15.12)
+
+İstek: "Çoğu parça hâlâ ortak... her parça kendine ait bir tasarım gibi durmuyor." Bu turda ortak yapı taşından (çerçeve + simge,
+lüle + levha) kurulu 78 parça kimliği yeniden çizildi (328 çizim, 6 ırk). Kaynak: `tools/artgen/raceown.py` (raceparts.py sonunda yüklenir,
+önceki kayıtların üstüne yazar). Kural: her parça işlevini anlatan kendi makinesi, ırkın malzeme diliyle (Kehribar sanayi/köşeli/uyarı şeridi,
+Mavi yuvarlak/cam/halka, Korsan yamalı/eğik/hurda, Orun organik/tohum/dokunaç, Kül sivri/kor çatlağı, Sayıcılar kare/ızgara).
+
+| Küme | Parçalar | Kapsam |
+|---|---|---|
+| Algılama, ısı | scanner, survey_scanner, scanner_long (+ beacon_core, choir_array, whisper_array), ecm_suite (+ siren_beacon), radiator, radiator_large | altı ırk ayrı |
+| Hangar | hangar (+ hive_hangar, swarm_bay), hangar_capital (Kehribar) | altı ırk ayrı |
+| Büyük gemi | shield_capital, cargo_hold_capital, capacitor_bank, pd_battery | altı ırk ayrı |
+| Kehribar büyükler | siege_cannon, spinal_lance, turret_siege, engine_colossus, thruster_large, thruster_capital, reactor_capital, reactor_core, hangar_capital, missile_silo | yalnız Kehribar (ötekiler v0.59 racebig) |
+| Görev modülleri | prospector, xeno_decoder, market_link, supply_bay, archaeology_kit, probe_launcher, research_lab, analysis_lab, smuggler_hold, tractor_beam, capacitor, capacitor_large, drill_heavy, refinery, ore_hold, repair_bay, fabricator, missile_magazine, quarters, rocket_pod | altı ırk ayrı |
+| Işın silahları | mining_laser (+ t2, t4), ion_cannon, repair_beam (+ t4, nanite_beam) | altı ırk ayrı |
+| Kehribar ikinciller | point_defense, pd_heavy, torpedo_launcher, engine2 ailesi (tür başına ayrı makine: çan, iyon, vektör, yaprak, bobin, küre, halka) | yalnız Kehribar |
+| Türe özel motorlar | engine_mavi, engine_orun, engine_kul | tek tasarım, hangi gemide olursa olsun kendi ırkının paletinde (`_as`) |
+| Tekil | dust_cloak, phase_cloak, living_hull | ırktan bağımsız tek tasarım |
+
+Yöntem: eski ve yeni üretici çıktısı /tmp'de karşılaştırıldı, yalnız değişen 328 SVG depoya alındı, `ArtTool hd` ile yalnız onlar
+çizildi ve `detail.py`den bir kez geçti. Yeni SVG dosyası yok; yeni PNG yalnız altı `rocket_pod_emit` (eskiden ışık katmanı yoktu).
+Işık halesi `raceown.Gl` içinde kısık tutulur (ışık katmanı oyunda toplanarak biner, büyük hale çizimi boğar).
+Kehribar kuşatma topunun namlusu eski bantta bırakıldı (`ShipView.GunCuts` satırı değişmedi).
+
+Bilinen sınırlar (dürüst not):
+- `flak_cannon` yeniden çizilmedi (GunCuts'ta "aynı kesim" satırı var, biçim değişirse namlu kayması bozulur).
+- Kehribar dışı beş ırkın `engine2` ailesi, nokta savunması ve torpidosu v0.58 yapı taşlarında (ırk lülesi + gövde + tür işareti).
+- racearms silah/motor aileleri (v0.61), koridor, drift_engine, kor_cannon ve öteki tekiller ellenmedi.
+- Türe özel üç motor ve üç tekil parça ırka göre değişmez (bilerek: yabancı teknoloji olarak okunur).
+- Kamara, laboratuvar, ambar gibi odalar yakın zumda kodla çizilir; bu çizimler palette, uzak zumda ve enkazda görünür.
+- Eski düşük çözünürlük yedeği `game/assets/sprites/parts` yenilenmedi.
+- Oyun içinde bakılmadı: çizimler işlenmiş PNG'lerden levha olarak karşılaştırıldı (indirmeler/sanat/v067-*.jpg). Test koşulmadı (Sim değişmedi).
