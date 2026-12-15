@@ -112,3 +112,24 @@ Bu belge 15.12 turunun ölçümünü ve kurallarını tutar. Tablo `dotnet run -
 | orgu_dreadnought | 366803 | 10067 | 1260 | 2658 | 20.4 | 12.2 | 478 | 31 | 7.2 | +17 | 6/8/8 | 9 (+5.5) |
 | dreadnought | 308630 | 11498 | 1050 | 2642 | 17.5 | 10.5 | 500 | 41 | 8.6 | +51.5 | 0/0/0 | 5 (-2.3) |
 
+
+## Paket ölçümü (15.12)
+
+| | Önce (main 23b1f307) | Sonra |
+|---|---:|---:|
+| İçe aktarılan dokular (.godot/imported) | 265 MB | 168 MB |
+| Uzay.pck | 189,4 MB | 92,2 MB |
+| Windows zip | 240 MB (v0.69) | 163 MB |
+
+- pck artık GitHub'ın 100 MB tek dosya sınırının altında; zip hâlâ üstünde (exe 109 MB), oynanabilir dalı bölünmüş zip olarak kalır.
+- Kalite denetimi: gövde tabanı 0,92'de 3 kat büyütmede hafif yumuşama dışında fark yok (PSNR ~33 dB); gezegen normal haritası gürültülü olduğu için PSNR düşük (~21 dB) ama oyun içi gezegen görüntüsünde fark seçilmedi. Yalnız bulut görüntüsünde (`--no-hdr`, Compatibility) bakıldı.
+- Dışa aktarılan Windows sürümü bu ayarlarla elle denenmedi.
+
+### Silme adayları (hiçbiri silinmedi)
+
+| Aday | Dosya | Not |
+|---|---:|---|
+| Proje klasöründeki eski depo kopyasının `.git/lfs` klasörü | 4.844 | LFS 14.12'de kaldırıldı, artık hiçbir şey okumuyor |
+| Proje klasöründeki eski depo kopyasının tamamı (`Uzay/`) | ~29.000 | 14.12 12:14Z'de kalmış; o commit GitHub main geçmişinde. Kaydedilmemiş değişiklik olup olmadığı ölçülemedi (ağ diskinde `git status` zaman aşımına uğradı) |
+| Depoda eski parça seti `game/assets/sprites/**/parts` | 11.724 | Pakete girmiyor; 533 parçanın 532'sinin `sprites_hd` karşılığı var. ArtTool `export` yeniden üretir, sanat hattı ham girdi olarak kullanıyor olabilir |
+| Depoda ikon dışı `@1x` kopyalar | 6.564 | Pakete girmiyor, kod yalnız ikonlarda `@1x` yüklüyor. Üstteki satırla birlikte tekil 12.426 dosya |
