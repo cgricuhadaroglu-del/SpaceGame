@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup>
+<Reference Include="Uzay"><HintPath>../../../Source/ref/Uzay.dll</HintPath></Reference>
+<Reference Include="Uzay.Sim"><HintPath>../../../Source/ref/Uzay.Sim.dll</HintPath></Reference>
+<Reference Include="GodotSharp"><HintPath>../../../Source/ref/GodotSharp.dll</HintPath></Reference>
+</ItemGroup></Project>

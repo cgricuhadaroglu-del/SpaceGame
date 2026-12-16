@@ -1,0 +1,48 @@
+A195 RC6 • Windows'ta kare hızı ve takılma testi
+
+1. Ek arşivini kısa bir yola çıkarın. SpaceGame-A195-RC6-Win64.zip dosyasını
+   açmadan Windows klasörüne veya bir üst klasöre koyun. En az 1 GB boş alan
+   ayırın. Windows PowerShell 5.1'in yerel betik çalıştırabilmesi gerekir.
+   Sistem politikanızı değiştirmeyin. Testi çalıştırmak isteğe bağlıdır.
+2. Uçuş ve büyük filo savaşı için Baslat.cmd dosyasını çalıştırın. GenisTest.cmd
+   bu iki sahneye 30, 60, 100, 200 ve 500 gemi hedefli yük testlerini ekler.
+   Bunlar sistemin başlangıç yükleridir. Ekrandaki gemi sayısı değişebilir.
+   GercekZaman.cmd aynı uçuşu ve savaşı gerçek zaman akışıyla açar. Bu modda
+   sabit adım parametresi kaldırılır. FPS değiştikçe geçen oyun süresi ve
+   son karedeki gemi sayısı değişebilir. Sonuçta fixedHz alanı 0 olur.
+3. Pencereyi ön planda tutun, boyutunu değiştirmeyin ve oyuna müdahale etmeyin.
+   Arka plan uygulamalarını kapatın. Karşılaştırmaları aynı donanımda, aynı
+   sürücü ve güç ayarlarıyla, aynı test seçenekleriyle yapın.
+4. Test bitince Windows içindeki yeni SpacePerf- klasörünü açın. Ozet.csv tüm
+   turların karelerini sahne başına birleştirir. Sonuc.json tur sonuçlarını,
+   ekran kartını, oyun paketinin SHA-256 özetini ve ham ölçüm dosyalarının
+   adlarını içerir. Her tur için ayrıca JSON ve günlük dosyası kaydedilir.
+   inactive sıfırdan büyükse pencere odağı kaybolmuştur. Testi tekrarlayın.
+
+Her sahne iki kez çalışır. İkinci turda sıra tersine döner. İlk 35 kare hariç
+her turda 600 kare aralığı ölçülür. Örnek bir özel çalışma komutu aşağıdadır.
+Windows klasöründeki PowerShell penceresinden çalıştırabilirsiniz.
+
+.\Test.ps1 -Extended -Rounds 3 -Samples 900
+
+1280 × 720 pencerede varsayılan grafik sürücüsü kullanılır. VSync kapatma
+isteği sürücü ayarlarından etkilenebilir. Baslat ve GenisTest modlarında 24 Hz sabit adım oyun
+simülasyonunu tekrarlanabilir kılar. Süreler motorun ardışık kare işlemleri
+arasındaki gerçek zamandır. Monitörün gösterdiği kareler ayrıca ölçülmez.
+
+fps         Kare sayısının toplam ölçüm süresine (saniye) oranı
+low1fps     En yavaş %1'in ortalama kare süresinin (saniye) tersi
+p95ms       Karelerin en az %95'inin aşmadığı süre (ms)
+p99ms       Karelerin en az %99'unun aşmadığı süre (ms)
+maxMs       En uzun kare aralığı (ms)
+gt33ms      1/30 saniyeyi aşan kare sayısı
+gt50ms      50 ms'yi aşan kare sayısı
+gt100ms     100 ms'yi aşan kare sayısı
+
+Betik ZIP özetini ve hesaplamayı denetler, ayrı bir oyun kopyası açar. Her
+sahne ve turda ayrı bir Godot test profili kullanır. Veri göndermez. Test
+kopyasıyla normal oyun oynamayın. Sonuçlarınızı sakladıktan sonra bu testin
+SpacePerf- klasörünü ve %APPDATA%\Godot\app_userdata içindeki aynı adla
+başlayan test profillerini kaldırabilirsiniz.
+
+Bu yardımcı fiziksel bir Windows bilgisayarda denenmedi.

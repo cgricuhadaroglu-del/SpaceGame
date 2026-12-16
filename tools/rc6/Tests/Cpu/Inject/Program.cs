@@ -1,0 +1,25 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using System.Text.Json.Nodes;
+var dir = args[0];
+var dll = Path.Combine(dir,"Uzay.dll");
+using var mod=ModuleDefinition.ReadModule(dll, new ReaderParameters {InMemory=true});
+using var probe=ModuleDefinition.ReadModule("Probe/bin/Release/net8.0/CpuProbe.dll");
+var call=mod.ImportReference(probe.GetType("CpuProbe.Recorder").Methods.Single(x=>x.Name=="Tick"));
+var target=mod.GetType("Uzay.Game.Main").Methods.Single(m=>m.Name=="_Process");
+var il=target.Body.GetILProcessor();
+var update=target.Body.Instructions.Single(i=>i.Operand is MethodReference m&&m.Name=="Update"&&m.DeclaringType.FullName=="Uzay.Sim.Simulation");
+if(update.OpCode!=OpCodes.Callvirt || update.Previous.OpCode!=OpCodes.Mul)
+ throw new InvalidDataException("Unexpected simulation call");
+il.InsertBefore(update,il.Create(OpCodes.Ldarg_0));
+update.OpCode=OpCodes.Call;
+update.Operand=call;
+var dep=Path.Combine(dir,"Uzay.deps.json");
+var json=JsonNode.Parse(File.ReadAllText(dep))!;
+var libs=json["targets"]![json["runtimeTarget"]!["name"]!.ToString()]!;
+libs["Uzay/1.0.0"]!["dependencies"]!["CpuProbe"]="1.0.0";
+libs["CpuProbe/1.0.0"]=JsonNode.Parse("""{"runtime":{"CpuProbe.dll":{}}}""");
+json["libraries"]!["CpuProbe/1.0.0"]=JsonNode.Parse("""{"type":"project","serviceable":false,"sha512":""}""");
+File.Copy(probe.FileName,Path.Combine(dir,"CpuProbe.dll"),true);
+File.WriteAllText(dep,json.ToJsonString());
+mod.Write(dll);

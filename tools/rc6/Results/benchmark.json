@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "flight": {
+      "rc5": {
+        "frames": 1240,
+        "fps": 22.534,
+        "low1fps": 6.885,
+        "medianMs": 42.051,
+        "p95ms": 60.567,
+        "p99ms": 118.481,
+        "maxMs": 176.99,
+        "gt100ms": 17,
+        "avgDraws": 833.126
+      },
+      "rc6": {
+        "frames": 1240,
+        "fps": 21.555,
+        "low1fps": 3.793,
+        "medianMs": 40.56,
+        "p95ms": 72.76,
+        "p99ms": 167.924,
+        "maxMs": 456.474,
+        "gt100ms": 28,
+        "avgDraws": 737.965
+      },
+      "changePercent": {
+        "fps": -4.346,
+        "low1fps": -44.905,
+        "p95ms": 20.131,
+        "avgDraws": -11.422,
+        "maxMs": 157.909
+      }
+    },
+    "battle": {
+      "rc5": {
+        "frames": 560,
+        "fps": 10.447,
+        "low1fps": 4.892,
+        "medianMs": 92.636,
+        "p95ms": 126.743,
+        "p99ms": 182.628,
+        "maxMs": 233.241,
+        "gt100ms": 188,
+        "avgDraws": 4769.9
+      },
+      "rc6": {
+        "frames": 560,
+        "fps": 10.998,
+        "low1fps": 3.909,
+        "medianMs": 86.095,
+        "p95ms": 120.554,
+        "p99ms": 227.889,
+        "maxMs": 298.915,
+        "gt100ms": 107,
+        "avgDraws": 4111.364
+      },
+      "changePercent": {
+        "fps": 5.276,
+        "low1fps": -20.099,
+        "p95ms": -4.883,
+        "avgDraws": -13.806,
+        "maxMs": 28.157
+      }
+    },
+    "grid": {
+      "rc5": {
+        "frames": 320,
+        "fps": 20.212,
+        "low1fps": 6.787,
+        "medianMs": 46.587,
+        "p95ms": 67.766,
+        "p99ms": 129.183,
+        "maxMs": 164.341,
+        "gt100ms": 7,
+        "avgDraws": 1433.225
+      },
+      "rc6": {
+        "frames": 320,
+        "fps": 26.39,
+        "low1fps": 6.113,
+        "medianMs": 35.664,
+        "p95ms": 47.324,
+        "p99ms": 90.59,
+        "maxMs": 210.439,
+        "gt100ms": 3,
+        "avgDraws": 1416.225
+      },
+      "changePercent": {
+        "fps": 30.566,
+        "low1fps": -9.923,
+        "p95ms": -30.166,
+        "avgDraws": -1.186,
+        "maxMs": 28.05
+      }
+    }
+  },
+  "runs": {
+    "flight-rc5-1": {
+      "frames": 310,
+      "fps": 21.992,
+      "low1fps": 6.867,
+      "medianMs": 43.477,
+      "p95ms": 60.091,
+      "p99ms": 130.25,
+      "maxMs": 159.235,
+      "gt100ms": 4,
+      "avgDraws": 833.116
+    },
+    "flight-rc5-2": {
+      "frames": 310,
+      "fps": 22.402,
+      "low1fps": 6.958,
+      "medianMs": 41.247,
+      "p95ms": 69.458,
+      "p99ms": 110.337,
+      "maxMs": 176.99,
+      "gt100ms": 5,
+      "avgDraws": 833.081
+    },
+    "flight-rc5-3": {
+      "frames": 310,
+      "fps": 22.802,
+      "low1fps": 7.811,
+      "medianMs": 42.002,
+      "p95ms": 57.405,
+      "p99ms": 102.365,
+      "maxMs": 149.103,
+      "gt100ms": 4,
+      "avgDraws": 833.165
+    },
+    "flight-rc5-4": {
+      "frames": 310,
+      "fps": 22.968,
+      "low1fps": 7.487,
+      "medianMs": 41.626,
+      "p95ms": 57.886,
+      "p99ms": 102.813,
+      "maxMs": 163.388,
+      "gt100ms": 4,
+      "avgDraws": 833.142
+    },
+    "flight-rc6-1": {
+      "frames": 310,
+      "fps": 21.279,
+      "low1fps": 5.268,
+      "medianMs": 41.52,
+      "p95ms": 78.053,
+      "p99ms": 134.304,
+      "maxMs": 289.483,
+      "gt100ms": 8,
+      "avgDraws": 737.945
+    },
+    "flight-rc6-2": {
+      "frames": 310,
+      "fps": 17.775,
+      "low1fps": 2.675,
+      "medianMs": 46.62,
+      "p95ms": 101.21,
+      "p99ms": 253.25,
+      "maxMs": 456.474,
+      "gt100ms": 16,
+      "avgDraws": 737.994
+    },
+    "flight-rc6-3": {
+      "frames": 310,
+      "fps": 24.818,
+      "low1fps": 11.917,
+      "medianMs": 38.742,
+      "p95ms": 56.278,
+      "p99ms": 76.408,
+      "maxMs": 93.15,
+      "gt100ms": 0,
+      "avgDraws": 737.932
+    },
+    "flight-rc6-4": {
+      "frames": 310,
+      "fps": 23.796,
+      "low1fps": 5.894,
+      "medianMs": 39.172,
+      "p95ms": 55.691,
+      "p99ms": 153.339,
+      "maxMs": 193.958,
+      "gt100ms": 4,
+      "avgDraws": 737.987
+    },
+    "battle-rc5-1": {
+      "frames": 140,
+      "fps": 10.401,
+      "low1fps": 5.751,
+      "medianMs": 94.837,
+      "p95ms": 127.952,
+      "p99ms": 165.118,
+      "maxMs": 182.628,
+      "gt100ms": 47,
+      "avgDraws": 4769.886
+    },
+    "battle-rc5-2": {
+      "frames": 140,
+      "fps": 10.677,
+      "low1fps": 5.628,
+      "medianMs": 91.141,
+      "p95ms": 122.651,
+      "p99ms": 147.28,
+      "maxMs": 208.065,
+      "gt100ms": 43,
+      "avgDraws": 4769.914
+    },
+    "battle-rc5-3": {
+      "frames": 140,
+      "fps": 10.801,
+      "low1fps": 4.671,
+      "medianMs": 88.09,
+      "p95ms": 133.596,
+      "p99ms": 194.909,
+      "maxMs": 233.241,
+      "gt100ms": 39,
+      "avgDraws": 4769.886
+    },
+    "battle-rc5-4": {
+      "frames": 140,
+      "fps": 9.951,
+      "low1fps": 4.905,
+      "medianMs": 96.954,
+      "p95ms": 125.462,
+      "p99ms": 192.227,
+      "maxMs": 215.486,
+      "gt100ms": 59,
+      "avgDraws": 4769.914
+    },
+    "battle-rc6-1": {
+      "frames": 140,
+      "fps": 10.292,
+      "low1fps": 3.495,
+      "medianMs": 91.868,
+      "p95ms": 126.234,
+      "p99ms": 273.253,
+      "maxMs": 298.915,
+      "gt100ms": 35,
+      "avgDraws": 4111.364
+    },
+    "battle-rc6-2": {
+      "frames": 140,
+      "fps": 10.92,
+      "low1fps": 4.914,
+      "medianMs": 87.967,
+      "p95ms": 117.383,
+      "p99ms": 167.848,
+      "maxMs": 239.129,
+      "gt100ms": 33,
+      "avgDraws": 4111.364
+    },
+    "battle-rc6-3": {
+      "frames": 140,
+      "fps": 11.324,
+      "low1fps": 5.047,
+      "medianMs": 84.162,
+      "p95ms": 121.408,
+      "p99ms": 163.74,
+      "maxMs": 232.55,
+      "gt100ms": 25,
+      "avgDraws": 4111.364
+    },
+    "battle-rc6-4": {
+      "frames": 140,
+      "fps": 11.541,
+      "low1fps": 4.922,
+      "medianMs": 83.226,
+      "p95ms": 112.611,
+      "p99ms": 195.074,
+      "maxMs": 211.252,
+      "gt100ms": 14,
+      "avgDraws": 4111.364
+    },
+    "grid-rc5": {
+      "frames": 160,
+      "fps": 18.544,
+      "low1fps": 7.671,
+      "medianMs": 51.401,
+      "p95ms": 73.301,
+      "p99ms": 103.888,
+      "maxMs": 156.818,
+      "gt100ms": 3,
+      "avgDraws": 1433.225
+    },
+    "grid-rc5-2": {
+      "frames": 160,
+      "fps": 22.211,
+      "low1fps": 6.592,
+      "medianMs": 41.126,
+      "p95ms": 61.673,
+      "p99ms": 139.061,
+      "maxMs": 164.341,
+      "gt100ms": 4,
+      "avgDraws": 1433.225
+    },
+    "grid-rc6": {
+      "frames": 160,
+      "fps": 27.694,
+      "low1fps": 18.164,
+      "medianMs": 34.788,
+      "p95ms": 45.416,
+      "p99ms": 49.924,
+      "maxMs": 60.182,
+      "gt100ms": 0,
+      "avgDraws": 1416.225
+    },
+    "grid-rc6-2": {
+      "frames": 160,
+      "fps": 25.204,
+      "low1fps": 4.862,
+      "medianMs": 35.978,
+      "p95ms": 48.376,
+      "p99ms": 200.921,
+      "maxMs": 210.439,
+      "gt100ms": 3,
+      "avgDraws": 1416.225
+    }
+  }
+}
