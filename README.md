@@ -4,6 +4,16 @@ Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu.
 
 Sürüm sabiti `game/scripts/Main.cs` içindeki `Main.Version` değeridir. Ne yapıldığı ve ne kaldığı `docs/kalan-mvp.md` içinde.
 
+**EN:** Uzay (working title) is a top-down, real-time-with-pause space game for PC, built with Godot 4.7 + C#. Explore a generated galaxy through ancient gates, mine, trade, design your ship cell by cell, build a fleet and fight large battles. This is an open-source project.
+
+## Lisans / License
+
+- **Kod / Code:** MIT — [LICENSE](LICENSE)
+- **Sanat, ses, müzik, oyun metni ve belgeler / Art, audio, music, game text and docs:** CC BY 4.0 — [LICENSE-ASSETS](LICENSE-ASSETS) (hangi klasörler / which folders: dosyanın başında / see the top of the file)
+- **Yazı tipleri / Fonts:** SIL OFL 1.1 — [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+
+Katkılar aynı lisanslarla kabul edilir. / Contributions are accepted under the same licenses.
+
 ## Hemen oyna (Windows)
 
 1. [oynanabilir dalındaki](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/oynanabilir) `Uzay-windows.zip.00`, `.01`, `.02` ... parçalarının hepsini ve `BIRLESTIR.bat` dosyasını aynı klasöre indir.
