@@ -1,0 +1,253 @@
+using Godot;
+using Uzay.Game;
+using Uzay.Sim;
+using Uzay.Sim.Data;
+using Uzay.Sim.Combat;
+
+namespace SpaceNext;
+
+public static partial class Hooks
+{
+    public static Texture2D FxTexture(string sheet, int index) => Art(sheet, index);
+
+    public static void FxEngineBox(CanvasItem layer, Rect2 box, float thrust,
+        (Color color, float length, float width) scale, EngineFx.Kind kind, float time)
+    {
+        var head = new Vector2(box.Position.X + 1, box.GetCenter().Y);
+        float len = box.Size.Y * (.64f + 1.96f * thrust) * scale.length;
+        FxJet(layer, kind, head, box.Size.Y * scale.width, len, thrust, scale.color, time,
+            box.Position.X + box.Position.Y, Gfx.Q > 0);
+    }
+
+    static Rect2 FxArea(Vector2 position, float radius) =>
+        new(position - Vector2.One * radius, Vector2.One * (radius * 2));
+    static int FxStep(float life) => Math.Clamp((int)(life * 4), 0, 3);
+
+    // One authored frame per live engine. The attachment point is in design
+    // coordinates, so broken or hidden parts never change nozzle alignment.
+    public static void FxEmit(CanvasItem layer, ShipView view, float thrust, float time)
+    {
+        if (view.Ship is not {} ship) return;
+        var design = ship.Design;
+        const float unit = Units.PixelsPerUnit;
+        if (ship.ShieldMax > 0 && ship.Shield > 0)
+        {
+            float recent = Mathf.Clamp(ship.ShieldRegenTimer / 3f, 0, 1);
+            float strength = recent * ship.Shield / ship.ShieldMax;
+            if (strength > .01f || Gfx.Q > 0 && (view.IsPlayer || ships < 25))
+                Place(layer, "glow", 12, FxArea(Vector2.Zero, design.Radius * unit + 6),
+                    new Color(Colors.White, .04f + .36f * strength));
+        }
+        if (ship.Disabled) return;
+        Jets(layer, view, unit, time);
+        if (thrust <= .01f) return;
+        bool animate = Gfx.Q > 0 && (view.IsPlayer || ships < 60);
+        for (int i = 0; i < design.Parts.Count; i++)
+        {
+            var p = design.Parts[i];
+            if (p.Def.Category != PartCategory.Engine || !ship.IsPartAlive(i)) continue;
+            var box = p.Rect;
+            var head = Units.ToPixels(design.CellToLocal(new(box.X, box.Y + .5f * box.H))) + Vector2.Right;
+            var kind = EngineFx.Of(p.Def);
+            float width = unit * box.H;
+            float span = kind switch {
+                EngineFx.Kind.Torch => 1.22f, EngineFx.Kind.Ion => 1.1f,
+                EngineFx.Kind.Grav => .56f, EngineFx.Kind.Soft => .8f, _ => 1f
+            };
+            float len = width * (.64f + 1.96f * thrust) * span;
+            FxJet(layer, kind, head, width, len, thrust, Colors.White, time, ship.Id + i, animate);
+        }
+    }
+
+    public static bool FxJet(CanvasItem layer, EngineFx.Kind kind, Vector2 head, float width,
+        float len, float power, Color color, float time, float seed, bool animate)
+    {
+        if (len <= 0 || width <= 0 || power <= .01f) return true;
+        int row = kind switch {
+            EngineFx.Kind.Chemical or EngineFx.Kind.Pulse or EngineFx.Kind.Torch => 0,
+            EngineFx.Kind.Soft or EngineFx.Kind.Ion => 4,
+            EngineFx.Kind.Plasma or EngineFx.Kind.Nuclear or EngineFx.Kind.Antimatter => 8,
+            _ => 12
+        };
+        int phase = animate ? (Mathf.FloorToInt(time * 17f + seed) & 3) : 1;
+        // The new frames have a short transparent margin beyond the white nozzle core.
+        var rect = new Rect2(head.X - len * .92f, head.Y - width * .51f, len, width);
+        Place(layer, "jets", row + phase, rect, new Color(Colors.White, Mathf.Min(1, .35f + power * .7f)));
+        return true;
+    }
+
+    // Short side and reverse jets follow exterior cells, even on custom hulls.
+    public static void Jets(CanvasItem layer, ShipView v, float unit, float time)
+    {
+        if (v.Ship is not {} s || s.Disabled || Gfx.Q == 0 || !Settings.ScreenShake) return;
+        var a = s.Control.Strafe;
+        var b = Math.Max(0, -s.Control.Thrust);
+        if (Math.Abs(a) < .05f && b < .05f || !v.IsPlayer && ships > 25) return;
+        var d = s.Design;
+        void Nozzle(int x, int y, Vector2 normal, float power)
+        {
+            if (!d.Hull.IsMountCell(x, y) || s.Cells != null && !s.Cells.IsAlive(x, y)) return;
+            var offset = d.CellToLocal(new(x + .5f, y + .5f));
+            var pos = new Vector2(offset.X, offset.Y) * unit + normal * (unit * .47f);
+            layer.DrawSetTransform(pos, (-normal).Angle(), Vector2.One);
+            FxJet(layer, EngineFx.Kind.Fusion, Vector2.Zero, unit * .5f, unit * power, power,
+                Colors.White, time, x + y, true);
+            layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        }
+        int w = DisplayWidth(d.Hull), h = d.Hull.Height;
+        if (Math.Abs(a) > .05f)
+            for (int k = 0; k < 2; k++) {
+                int x = k == 0 ? w / 4 : w * 3 / 4;
+                for (int j = 0; j < h; j++) {
+                    int y = a > 0 ? j : h - 1 - j;
+                    if (!d.Hull.IsMountCell(x, y)) continue;
+                    Nozzle(x, y, a > 0 ? Vector2.Up : Vector2.Down, Math.Abs(a));
+                    break;
+                }
+            }
+        if (b > .05f)
+            for (int k = 0; k < 2; k++) {
+                int y = k == 0 ? h / 3 : h * 2 / 3;
+                for (int x = w - 1; x >= 0; x--) {
+                    if (!d.Hull.IsMountCell(x, y)) continue;
+                    Nozzle(x, y, Vector2.Right, b);
+                    break;
+                }
+            }
+    }
+
+    public static void LocalHit(ShipView v, CanvasItem layer, float[] until, float unit, float now)
+    {
+        if (v.Ship is not {} s || until == null || layer == null || Gfx.Q == 0) return;
+        var d = s.Design;
+        int budget = 4;
+        for (int i = 0; budget > 0 && i < Math.Min(until.Length, d.Parts.Count); i++)
+        {
+            if (until[i] <= now) continue;
+            if (!s.IsPartAlive(i)) { until[i] = 0; continue; }
+            var rect = d.Parts[i].Rect;
+            var p = d.CellToLocal(new(rect.X, rect.Y));
+            var r = new Rect2(new Vector2(p.X, p.Y) * unit, new Vector2(rect.W, rect.H) * unit);
+            float f = Soften(Mathf.Clamp((until[i] - now) / .28f, 0, 1));
+            Place(layer, "glow", 14, r, new Color(Colors.White, f * .78f));
+            budget--;
+        }
+    }
+
+    public static void FxSmoke(CanvasItem layer, Vector2 pos, float r, float age, Color color, float angle)
+    {
+        float fade = Mathf.Clamp(1f - age, 0f, 1f);
+        layer.DrawSetTransform(pos, angle, Vector2.One);
+        Place(layer, "fx", 4 + FxStep(age), FxArea(Vector2.Zero, r),
+            new Color(color.Lightened(.35f), color.A * fade * fade));
+        layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
+    // Particle materials measure scale in texels. Normalize once on pool creation,
+    // keeping the same footprint when sheet resolution changes.
+    public static void FxParticle(GpuParticles2D emitter, GpuFx.Kind kind)
+    {
+        if (emitter.ProcessMaterial is not ParticleProcessMaterial material) return;
+        var (sheet, cell, size) = kind switch {
+            GpuFx.Kind.Fire => ("fx", 1, 94f),
+            GpuFx.Kind.Sparks => ("glow", 2, 32f),
+            GpuFx.Kind.Embers => ("glow", 1, 112f),
+            GpuFx.Kind.Smoke => ("fx", 5, 96f),
+            GpuFx.Kind.Debris => ("glow", 10, 18f),
+            GpuFx.Kind.Flash => ("glow", 13, 104f),
+            _ => ("glow", 12, 224f)
+        };
+        var texture = Art(sheet, cell);
+        if (texture == null) return;
+        emitter.Texture = texture;
+        float factor = size / Math.Max(1, texture.GetWidth());
+        float lo = material.ScaleMin, hi = material.ScaleMax;
+        material.ScaleMin = lo * factor;
+        material.ScaleMax = hi * factor;
+    }
+
+    public static bool FxShot(CanvasItem t, Projectile p, Vector2 pos, Vector2 dir, float scale, float time)
+    {
+        var g = p.Gun;
+        bool Tagged(string name) => g?.HasTag(name) == true;
+        float used = p.Life0 > 0 ? Mathf.Clamp(1 - p.Life / p.Life0, 0, 1) : 0;
+        float alpha = 1;
+        int cell;
+        Vector2 span;
+        if (p.WeaponId == "torpedo_launcher") { cell = 9; span = new(42, 16); }
+        else if (p.Type == DamageType.Explosive) { cell = 8; span = new(30, 12); }
+        else if (Tagged("scatter")) { cell = 4; span = new(12, 6); alpha -= used * .75f; }
+        else if (Tagged("gatling") || p.WeaponId == "point_defense") { cell = 4; span = new(20, 8); }
+        else if (p.Rail || Tagged("sniper")) { cell = 2; span = new(83, 13); }
+        else if (p.Ion || Tagged("disruptor")) { cell = 7; span = new(30, 16); }
+        else if (Tagged("thermal")) { cell = 4; span = new(59, 18); }
+        else if (Tagged("thrower")) { cell = 11; span = Vector2.One * (16 + used * 21); alpha -= used * .7f; }
+        else if (p.Nova) { cell = 11; span = new(30, 30); }
+        else if (p.Plasma) { cell = 6; span = new(30, 16); }
+        else if (p.Type == DamageType.Energy) { cell = 5; span = new(32, 14); }
+        else { cell = 4; span = new(22, 9); }
+        span *= scale;
+        t.DrawSetTransform(pos, dir.Angle(), Vector2.One);
+        Place(t, "glow", cell, new Rect2(new Vector2(-span.X * .68f, -span.Y * .5f), span),
+            new Color(Colors.White, alpha));
+        t.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        return true;
+    }
+
+    public static bool FxMining(CanvasItem t, string name, float phase, Vector2 center, float size, Color tint)
+    {
+        var area = FxArea(center, size * .5f);
+        if (name == "mining_impact") Place(t, "fx", 12 + FxStep(phase), area, tint);
+        else Place(t, "glow", name == "ore_chunk" ? 10 : 13, area, tint);
+        return true;
+    }
+
+    // The simulation still supplies positions, radii, timing and tint.
+    // These render adapters use a single authored texture per event.
+    public static void FxHalo(CanvasItem t, Vector2 center, float r, Color tint) =>
+        Place(t, "glow", 0, FxArea(center, r * 1.4f), tint);
+    public static void FxPuff(CanvasItem t, Vector2 center, float r, Color tint) =>
+        Place(t, "fx", 5, FxArea(center, r * 1.3f), tint);
+    public static void FxScar(CanvasItem t, Rect2 rect, Color tint, bool fill, float width, bool aa) =>
+        Place(t, "glow", 14, rect, tint);
+
+    public static void FxFlare(CanvasItem t, Vector2[] points, Color tint, Vector2[]? uv, Texture2D? original)
+    {
+        if (points.Length == 0) return;
+        Vector2 min = points[0], max = points[0];
+        foreach (var p in points) { min = min.Min(p); max = max.Max(p); }
+        Place(t, "glow", 10, new Rect2(min, max - min), tint);
+    }
+
+    public static void FxShield(CanvasItem t, Vector2 center, float r, float start, float end,
+        int count, Color tint, float width, bool aa)
+    {
+        if (Mathf.Abs(end - start) >= Mathf.Tau - .02f)
+        {
+            Place(t, "glow", 12, FxArea(center, r), tint);
+            return;
+        }
+        float span = Mathf.Clamp(Mathf.Abs(end - start) * r, 5, Math.Max(8, r));
+        var hit = center + Vector2.FromAngle((start + end) * .5f) * r;
+        Place(t, "fx", 8 + FxStep(1 - tint.A), FxArea(hit, span * .68f), tint);
+    }
+
+    static void FxRibbon(CanvasItem t, Vector2 a, Vector2 b, Color tint, float thickness, int cell)
+    {
+        var delta = b - a;
+        float length = delta.Length();
+        if (length < .1f || tint.A <= .001f) return;
+        t.DrawSetTransform(a, delta.Angle(), Vector2.One);
+        Place(t, "glow", cell, new Rect2(0, -.5f * thickness, length, thickness), tint);
+        t.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+    }
+
+    public static void FxBeam(CanvasItem t, Vector2 a, Vector2 b, Color tint, float width, bool aa) =>
+        FxRibbon(t, a, b, tint, Mathf.Max(3, width * 3f), width > 2 ? 3 : 2);
+
+    public static void FxArc(CanvasItem t, Vector2[] points, Color tint, float width, bool aa)
+    {
+        if (points.Length >= 2)
+            FxRibbon(t, points[0], points[^1], tint, Mathf.Max(12, width * 7), 15);
+    }
+}

@@ -6,6 +6,11 @@ Sürüm sabiti `game/scripts/Main.cs` içindeki `Main.Version` değeridir. Ne ya
 
 **EN:** Uzay (working title) is a top-down, real-time-with-pause space game for PC, built with Godot 4.7 + C#. Explore a generated galaxy through ancient gates, mine, trade, design your ship cell by cell, build a fleet and fight large battles. This is an open-source project.
 
+
+## Güncel oynanabilir çalışma — A196 RC7
+
+A196 RC7 için sanat atlasları, dışa aktarım üretim kaynakları ve doğrulama araçları [`tools/rc7/`](tools/rc7/README.md) altında. Oyuncu paketi A195 kurulumu gerektirmez. Üretim aracının girdisi doğrulanmış A195 RC6 arşividir. A196 değişiklikleri şu anda dışa aktarım katmanındadır; `game/` editör kaynağı ile birleştirme tamamlanmamıştır. Önceki `oynanabilir` dalı A196 paketi olarak değerlendirilmemelidir.
+
 ## Lisans / License
 
 - **Kod / Code:** MIT — [LICENSE](LICENSE)

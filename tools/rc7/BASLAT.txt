@@ -1,0 +1,14 @@
+UZAY — A196 RC7 / Windows x64
+
+Yeni ve boş bir klasöre arşivin tamamını çıkarın.
+Uzay.exe'yi çalıştırın. Uzay.pck ve data_Uzay_windows_x86_64 klasörü exe ile aynı yerde kalmalıdır.
+A195 veya önceki bir oyun kurulumu gerekmez. Mevcut kayıtlarınız için önceden yedek alın.
+
+A196: yeni gemi, parça, istasyon, asteroit, gezegen, uzay arka planı, güverte, tayfa,
+portre, simge ve savaş efektleri atlasları. A195 simülasyon DLL'si değişmedi.
+Ayarlar / Genel: Otomatik efekt ayarı (60 FPS). F3 ile FPS göstergesi.
+60 FPS bir hedeftir, donanım ve sahne yoğunluğuna bağlıdır.
+
+Not: Linux Godot .NET çalışma zamanında grafik testleri yapıldı. Windows
+çalıştırılabilir paketinin içerik ve CRC doğrulaması yapıldı; Windows üzerinde
+gerçek oyun oturumu bu ortamda çalıştırılamadı.
