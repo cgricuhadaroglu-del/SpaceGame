@@ -28,7 +28,7 @@ Karar dayanağı: 374-376 (önce ücretsiz demo; demo = küçük galaksi, temel 
 - **Genre:** Simulation (ikinci: Strategy). **Tags:** space, spaceship, ship-builder, trading, mining, real-time-with-pause, top-down, sandbox, singleplayer, procedural-generation
 - **Languages:** English, Turkish. **Inputs:** Keyboard, Mouse.
 - **Community:** Comments açık (karar 379 geri bildirim).
-- **Cover image:** 630×500. Geçici: `docs/itch/kapak-630x500.png` (eski Steam kapsülünden kırpıldı, eski görünüm). Yenisi önerilir.
+- **Kapak görseli** 630 × 500 olmalı. A196 için yeni kapak hazırlanacak. Önceki geçici kapak kullanım dışıdır.
 - **AI disclosure (zorunlu):** aşağıdaki metin + formdaki kutular dürüstçe işaretlenir.
 
 ### Kısa açıklama (Short description)
