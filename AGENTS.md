@@ -34,6 +34,10 @@ Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı a
 8. Çıktın her zaman **teslim paketi**: depoyla aynı klasör yapısı, tam dosyalar, `TESLIM.md` (`docs/astra/teslim-bicimi.md`).
    İşi küçük adımlarla yap, her adımdan sonra dur ve kontrol sonucunu yaz (`docs/astra/adimlar.md`).
 
+## Windows oyun teslimi
+
+Çağrı her yeni oyun sürümünde güncel, tam Windows x64 ZIP paketini ister. ZIP kökünde `Uzay.exe`, `Uzay.pck` ve `data_Uzay_windows_x86_64/` birlikte bulunur. Önceki sürümler gerekmeden oynanabilmelidir. Güncel Windows dışa aktarımını `python3 tools/win64-paket.py <oyun-klasörü> <çıktı-Win64.zip>` ile paketle ve doğrula. Oyun ZIP’ini ayrı indirme bağlantısıyla teslim et. Kaynak teslimi ve Git kuralları geçerlidir. ZIP ve çalıştırılabilir dosyalar Git’e eklenmez.
+
 ## Komutlar (depo kökünden)
 
 ```
