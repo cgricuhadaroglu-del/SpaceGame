@@ -1,0 +1,59 @@
+# AGENTS.md: Uzay projesinde çalışan yapay zekâ için giriş (Astra)
+
+Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı atlama.
+
+## Proje bir bakışta
+
+- **Uzay** (çalışma adı; aday ad "Kadim Kapılar"): Steam PC için yukarıdan bakışlı, duraklatmalı gerçek zamanlı uzay oyunu.
+  Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
+- Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
+- Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
+- Sürüm: `game/scripts/Main.cs` içinde `Main.Version` (16.12'de `0.72`).
+
+## Okuma sırası
+
+1. `docs/astra-kurallari.md`: kesin kurallar (altın kurallar, kod, görsel, git, kontrol listesi). **Zorunlu.**
+2. `docs/astra/teslim-bicimi.md`: çıktını hangi yapıda vereceğin (teslim paketi). **Zorunlu.**
+3. `docs/astra/adimlar.md`: işi küçük numaralı adımlara bölme ve hazır adım tarifleri. **Zorunlu.**
+4. `docs/mimari.md`: kod yapısı, modüller, veri akışı, kayıt sistemi, dosya yükleme noktaları.
+5. Görsel iş: `docs/astra/gorsel-sozlesmesi.md` (dosya adı/yeri/boyut/katman), `docs/astra/irk-dilleri.md` (biçim ve renk),
+   `docs/astra/varlik-listesi.md` (çizilecek her kimlik, otomatik liste).
+6. Hazır istemler: `docs/astra/promptlar.md` (P = kod, G = görsel, K = denetim/rapor).
+7. Oyun kuralları: `docs/GDD.md` (tam tasarım belgesi). Hikâye: `docs/hikaye.md` (anlatım) + `docs/hikaye-veri.md` (otomatik tablo).
+8. Geliştirme geçmişi notları: `CLAUDE.md` (önceki geliştiricinin kısa notları; kural çakışırsa **bu dosya ve `docs/astra-kurallari.md` geçerli**).
+
+## En önemli 8 kural
+
+1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
+2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
+3. Eski kodla çizim yedektir: dosya varsa dosya, yoksa eski kod. Eski kodu silme.
+4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
+5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
+6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.
+7. Tahmin etme: yolu, sınıfı, komutu `grep` ile doğrula; bilmediğini "doğrulanmadı" diye yaz.
+8. Çıktın her zaman **teslim paketi**: depoyla aynı klasör yapısı, tam dosyalar, `TESLIM.md` (`docs/astra/teslim-bicimi.md`).
+   İşi küçük adımlarla yap, her adımdan sonra dur ve kontrol sonucunu yaz (`docs/astra/adimlar.md`).
+
+## Komutlar (depo kökünden)
+
+```
+dotnet build src/Uzay.Sim/Uzay.Sim.csproj        # çekirdek
+dotnet build game/Uzay.csproj                     # Godot katmanı (C#)
+dotnet test Uzay.sln                              # tüm testler
+python3 tools/astra/astra.py liste                # görsel varlık listesini yenile
+python3 tools/astra/astra.py kontrol <klasör>     # yalnız görsel denetimi (klasör = game/assets gibi)
+python3 tools/astra/astra.py paket <çıkış>        # git değişikliklerinden teslim paketi kur (Astra)
+python3 tools/astra/astra.py teslim <paket>       # teslim paketini denetle; --uygula ile depoya yerleştir (Çağrı)
+python3 tools/astra/hikaye.py                     # docs/hikaye-veri.md yenile (hikâye değişince)
+godot --headless --path game --import             # Godot içe aktarma (yeni dosya / metin sonrası)
+godot --path game                                 # oyunu aç
+sh tools/github-gonder.sh                         # main dalını GitHub'a gönder
+```
+
+`godot` = Godot 4.7.2 .NET (mono) çalıştırılabiliri; adı ve yolu makineye göre değişir.
+
+## Dur ve sor
+
+Şu durumlarda kendin karar verme, Çağrı'ya sor: bir kural başka bir kuralla çelişiyor; istenen iş mekaniği değiştiriyor; kayıt uyumu
+bozulacak (`generatorVersion`); yeni NuGet paketi, yeni yazı tipi ya da lisanslı dış dosya gerekiyor; bir ırkın görsel dilini değiştirmek
+gerekiyor; testi geçirmek için beklentiyi değiştirmen gerekiyor.

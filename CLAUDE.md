@@ -1,5 +1,7 @@
 # Uzay: geliştirici notları (Claude için)
 
+- **16.12 YENİ DÜZEN:** geliştirmeyi Astra da yapar; görselleri Astra dosya olarak çizer, kod yalnız yükler (eski kod çizimi yedek). Kesin kurallar `AGENTS.md` + `docs/astra-kurallari.md`; çıktı biçimi `docs/astra/teslim-bicimi.md` (teslim paketi, `tools/astra/astra.py teslim`); adım düzeni `docs/astra/adimlar.md`; mimari `docs/mimari.md`; tasarım `docs/GDD.md`; hikâye `docs/hikaye.md`. Sanat üreten araçlar (artgen, blender, ShipGen, ArtTool export/hd, audiogen) DONDURULDU. Aşağıdaki sürüm notları geçmiştir; çakışırsa bu satır ve astra-kurallari geçerli.
+
 - Sahip Çağrı, Türkçe yazar; kodu Claude yazar, Çağrı karar verir ve test eder.
 - Motor: Godot 4.7 + C# (Godot.NET.Sdk 4.7.2, net8.0). GDScript yalnız küçük UI yapıştırması için.
 - Oyun kuralları `src/Uzay.Sim` içinde, Godot'a referans vermez, `dotnet test Uzay.sln` ile testlenir. `game/` ince katman.

@@ -1,0 +1,281 @@
+# Uzay: mimari (tüm proje haritası)
+
+16.12.2026, kod sürümü **v0.72** (`game/scripts/Main.cs` içinde `Main.Version`). Bu belge kodu okuyan biri (Astra ya da insan) için projenin
+nasıl kurulduğunu, verinin nereden nereye aktığını ve bir şeyi değiştirmek için hangi dosyaya gidileceğini anlatır.
+Kurallar ayrı belgede: `docs/astra-kurallari.md`. Oyun tasarımı: `docs/GDD.md`.
+
+Belgedeki her yol depoda var (16.12'de denetlendi). Bir yol bulamazsan belge eskimiştir: `git log -- <yol>` ile ne olduğuna bak, tahminle yeni yol uydurma.
+
+---
+
+## 1. Tek cümlede
+
+Oyun **iki katmandır**: oyun kuralları motor bilmeyen saf C# kitaplığında (`src/Uzay.Sim`), Godot projesi (`game/`) yalnız bu kitaplığı
+çalıştırır, sonucu ekrana çizer, sesi çalar ve oyuncunun tuşlarını kitaplığa iletir. Bütün içerik (parça, gövde, gemi, galaksi, ekonomi,
+hikâye, metin) **veri dosyasıdır** (`game/data/*.json`, `game/locale/strings.csv`); görseller **hazır dosyadır** (`game/assets/`).
+
+```
+            game/data/*.json  ──(GameData.Load)──►  GameCatalog, EconomyDef, GalaxyDef ...
+                                                         │
+ oyuncu tuşu ─► Main (Godot) ─► Ship.Control ─► Simulation.Update(dt) ─► SimClock: 60 sabit adım/sn
+                   ▲                                     │
+                   │                                     ▼
+                   └──── ShipView / WorldDecor / HUD ◄── durum (gemiler, mermiler, Events) + Clock.Alpha (ara değer)
+                              │
+                              └─► ShipArt / PlanetTex / ... ─► game/assets/*.png (Astra'nın dosyaları)
+```
+
+---
+
+## 2. Klasörler
+
+| Yol | Ne | Kural |
+|---|---|---|
+| `Uzay.sln` | C# çözümü: `Uzay.Sim`, `Uzay.Sim.Tests`, `Uzay` (Godot), `Uzay.ArtTool`, `Uzay.Balance` | `Uzay.ShipGen` çözümde değil, kendi başına çalışır |
+| `src/Uzay.Sim/` | Oyun kuralları (simülasyon çekirdeği) | **Godot'a referans vermez.** `TreatWarningsAsErrors` açık: tek uyarı derlemeyi kırar |
+| `tests/Uzay.Sim.Tests/` | xUnit testleri; gerçek `game/data` dosyalarını yükler (`TestData.cs`) | Kural değişirse test de değişir |
+| `game/` | Godot 4.7.2 .NET projesi (`game/project.godot`, `game/Uzay.csproj`) | İnce katman: kural yazılmaz |
+| `game/scripts/` | Godot C# betikleri (çizim, arayüz, girdi, ses) | Sınıf adı = dosya adı; büyük sınıflar `partial` ile parçalı |
+| `game/scenes/` | İki sahne: `Main.tscn` (oyun, açılış sahnesi) ve `Editor.tscn` (atölye) | |
+| `game/data/` | Tüm oyun verisi (JSON) | Testler bu dosyaları okur |
+| `game/locale/strings.csv` | Oyuncuya görünen her metin, `keys,en,tr` | Kodda düz metin yazılmaz |
+| `game/assets/` | Görsel, ses, yazı tipi dosyaları | Görseller Astra'nın işi; kurallar `docs/astra/gorsel-sozlesmesi.md` |
+| `game/shaders/` | Godot gölgelendiricileri (ışık, kontur, boya dokusu, duman, arka plan, gezegen) | Bkz. bölüm 9 |
+| `art/source/` | Eski SVG kaynakları (betikle üretilmiş yer tutucular) | DONDURULDU: yeni iş girmez |
+| `tools/` | Araçlar (sanat, denge ölçümü, gemi üretici, hikâye, paket) | Sanat üreten araçlar DONDURULDU (bkz. bölüm 10) |
+| `tools/astra/astra.py` | Astra teslim paketi (kur/denetle/uygula), görsel denetimi, varlık listesi | Çizim üretmez |
+| `tools/astra/hikaye.py` | `docs/hikaye-veri.md` hikâye tablosunu üretir | Yalnız okur |
+| `docs/` | Belgeler | Bu belge, GDD, Astra kuralları ve tur notları |
+
+---
+
+## 3. Simülasyon çekirdeği: `src/Uzay.Sim`
+
+### 3.1 Saat ve adım
+
+- `src/Uzay.Sim/SimClock.cs`: sabit adımlı saat. `TicksPerSecond = 60`, `StepSeconds = 1/60`. Hızlar `AllowedSpeeds = { 0.5, 1.0, 2.0, 4.0 }`.
+  Duraklatma `Paused`. Tek karede en çok `MaxStepsPerFrame = 16` adım. `Alpha` = iki adım arasındaki oran; çizim bununla ara değer alır.
+- `src/Uzay.Sim/Simulation.cs`: dünyanın tamamı. `Update(double realDeltaSeconds)` saati ilerletir ve her adımda `Step(tick)` koşar.
+  Önemli üyeler: `Clock`, `Galaxy`, `CurrentSystem`, `PlayerShip`, `Spawn(...)`, `Jump(gate)`, `Events` (o karedeki savaş olayları:
+  atış, vuruş, patlama; görüntü katmanı efektleri bundan üretir), `Credits`, `Inventory`, `Reputation`, `Contracts`, `Officers`.
+- Belirlenimcilik: aynı tohum + aynı girdi = aynı sonuç. Rastgelelik `System.Random(seed)` ile, kare süresine bağlı değil.
+  **Kural kodunda `DateTime.Now`, `Guid`, kare süresi ya da Godot rastgeleliği kullanma.**
+
+### 3.2 Alt klasörler
+
+| Klasör | Ne var | Başlıca dosyalar |
+|---|---|---|
+| `Data/` | Veri kayıtlarının C# karşılıkları ve okuyucu | `PartDef.cs` (parça; `Category`, `Width`, `Height`, `Sprite`, `Art => Sprite ?? Id`, `Shape`, silah alanları), `HullDef.cs` (gövde, `layout`), `Blueprint.cs` (hazır gemi: gövde + parça yerleşimi, `Race`, `Role`, `Look`), `GameCatalog.cs` (`AddPartJson`, `AddHullJson`, `Parse<T>`, `ToJson`), `EconomyDef.cs`, `GalaxyDef.cs` (`FactionKind { None, Republic, Pirate, Closed }`), `Variants.cs` |
+| `Ships/` | Gemi tasarımı kuralları | `ShipBuilder.cs` (`CheckPlacement`: destek/çakışma), `ShipDesign.cs`, `CustomHull.cs` (kare kare gövde), `CellShapes.cs` (biçimli kare: kama/üçgen/pah/yuvarlak), `PlacementSnapper.cs`, `Workbench.cs` (tersane kuralı), `DesignTools.cs`, `BlueprintShare.cs`, `BuildSettings.cs` |
+| `Flight/` | Uçuş | `Ship.cs` (canlı gemi durumu), `FlightModel.cs`, `FlightPerformance.cs`, `FlightSettings.cs` (`game/data/flight.json`), `ShipControl.cs` |
+| `Combat/` | Savaş | `Arsenal.cs` (silah aileleri, dönen namlu, darbe, menzil hasarı, zırh direnci), `CombatModel.cs`, `HullCells.cs` (kare kare gövde canı, `HullDamage.Apply/Fate`), `Projectile.cs`, `CombatSettings.cs` (`game/data/combat.json`) |
+| `AI/` | Yapay zekâ | `PirateAi.cs`, `TraderAi.cs`, `FleetAi.cs` |
+| `World/` | Dünya sistemleri (~100 dosya) | Galaksi, ekonomi, istasyon, filo, tayfa, hikâye, kayıt... Tablo aşağıda |
+| `Platform/` | Steam gibi platform soyutlaması | `Platform.cs` (`PlatformSync`, yoksa boş platform) |
+
+### 3.3 `World/` içinde ne nerede
+
+Dosya adı çoğu zaman sistemin adıdır. **Dikkat:** `Round7.cs` … `Round36.cs` dosyaları geliştirme turlarında yazılmış ve **birden çok
+sınıf** taşır. Bir sınıfı bulmak için dosya adına değil koda bak:
+
+```
+grep -rn "class Logistics" src/Uzay.Sim     # sınıf hangi dosyada
+```
+
+| Konu | Dosya → sınıflar |
+|---|---|
+| Galaksi | `Galaxy.cs` (`Galaxy`, `StarSystem`; `Seed`, `GeneratorVersion`, `WorldRev`), `GalaxyGenerator.cs` (`Generate`, `CurrentRev = 2`, `PlaceElders`), `GateClosure.cs`, `Route.cs`, `Nebulae.cs`, `Hazards.cs`, `Moons.cs`, `SystemTraits.cs`, `Round35.cs` (`Celestials`) |
+| Ekonomi | `Economy.cs`, `Station.cs`, `StationGrowth.cs`, `PriceBook.cs`, `PriceTrend.cs`, `Deposits.cs`, `Contracts.cs`, `Law.cs` (yasak mal, tarama), `Salvage.cs` |
+| Taraflar | `Reputation.cs`, `Espionage.cs`, `Elders.cs` (Kül kapalı güç, Sayıcılar tersane kilidi), `Warbands.cs`, `KeeperHouses.cs`, `Round9.cs` (`Fronts`, `PirateCapitals`, `AncientGates`) |
+| Gemi ve filo | `Fleet.cs`, `Command.cs`, `Tactics.cs`, `Prize.cs` (ele geçirme), `ShipLoss.cs`, `RaceKit.cs` (ırk gemisi seçimi), `Round7.cs` (`Shipyard`, `TaskGroups`, `Morale`...), `Round26.cs` (`Heat`, `Arena`, `SoftStart`, `SimLod`) |
+| Gemi içi ve tayfa | `Interior.cs`, `InteriorFit.cs`, `Doors.cs`, `Crew.cs`, `Round27.cs` (`Logistics`, `DamageControl`), `Round33.cs` (`Roster`, `CrewMember`) |
+| Kaptan, subay | `Captain.cs`, `Officers.cs` (`OfficerRole { Pilot, Gunner, Engineer, Commander }`), `Training.cs`, `Legacy.cs` |
+| Araştırma | `Research.cs` (`MaxEra = 5`), `TechWeb.cs` (`game/data/techweb.json`) |
+| Hikâye ve olay | `MainStory.cs` (`StoryBook`), `Story.cs`, `Events.cs`, `Uniques.cs`, `Lore.cs`, `Signals.cs`, `Rescue.cs`, `Tutorial.cs`, `Tips.cs` |
+| Üs, koloni, cumhuriyet | `Round25.cs` (`BaseState`, `ColonyState`, `SiteAlert`, `ModuleDef`), `Defense.cs` |
+| Oyun ayarı | `Difficulty.cs` (`DIFF_EASY/NORMAL/HARD`), `Scenarios.cs`, `DemoMode.cs`, `Cheats.cs`, `Achievements.cs`, `Career.cs` |
+| Kayıt | `SaveGame.cs` (`SaveGame` kaydı, `SaveSystem.Capture/Restore`), `Backups.cs` |
+| Modlar | `Round34.cs` (`Mods`, `ModReport`): `user://mods/<mod>/{hulls,parts,ships}/*.json` + sprite |
+
+---
+
+## 4. Veri: `game/data`
+
+| Dosya / klasör | İçerik | C# karşılığı |
+|---|---|---|
+| `parts/*.json` | Her parça bir dosya (185 dosya). Zorunlu: `id`, `category`, `width`, `height`, `mass`, `hp`, `price`. İsteğe bağlı `sprite` (başka parçanın çizimini kullan), `shape`, `tags` | `PartDef` |
+| `variants.json` | Parça varyantları (`<temel>@<varyant>`: hardened, light...). Dosya `//` yorum satırıyla başlar, düz JSON okuyucuyla açılmaz | `Variants` |
+| `hulls/*.json` | Hazır gövde şablonları (15). `layout` satırları: `#` dolu kare, `.` boş, `a`..`p` biçimli kare | `HullDef` |
+| `ships/*.json` | Hazır gemiler (81): gövde + parça yerleşimi. Irk gemileri `<ırk>_<sınıf>.json` | `Blueprint` |
+| `flight.json`, `combat.json`, `editor.json` | Uçuş, savaş, atölye sabitleri | `FlightSettings`, `CombatSettings`, `BuildSettings` |
+| `economy.json` | Mallar (15), istasyon şablonları, alanlar, başlangıç, korsan/tüccar ayarları, 4 senaryo, 12 olay türü | `EconomyDef` |
+| `galaxy.json` | Galaksi üretimi: `generatorVersion`, `systemCount` (24), yıldız (5) ve gezegen (6) türleri, taraflar (8), istasyon arketipleri (8), alan türleri (5), türler | `GalaxyDef` |
+| `techweb.json` | Doktrin ağı: 7 dal, 49 düğüm | `TechWeb` |
+| `story/main.json`, `story/side.json` | Ana hikâye ve yan hikâyeler | `StoryBook` |
+| `audio.json` | Ses kimliği → dosya, ses düzeyi, kanal | Godot `AudioDirector.cs` |
+| `changelog.json` | Sürüm kanalı + "Neler yeni" | `ChangelogFile` |
+
+Yükleme sırası (`game/scripts/GameData.cs`, `GameData.Load`): parçalar → varyantlar → gövdeler → gemiler → flight/combat/editor/economy/galaxy →
+hikâye → doktrin ağı → sürüm notu → oyuncunun kayıtlı şablonları (`user://blueprints`) → modlar (`user://mods`). Dosyalar ad sırasıyla okunur.
+
+---
+
+## 5. Godot katmanı: `game/scripts`
+
+### 5.1 Akış
+
+1. `game/project.godot` açılış sahnesi `res://scenes/Main.tscn` → `Main.cs` (`public partial class Main : Node2D`).
+2. `Main._Ready` ayarları yükler (`Settings.LoadAndApply`), sahne düğümlerini bağlar; veri `_data = Session.Data ??= GameData.Load()`
+   ile bir kez okunur. Dünya `Session.Sim` içinde yoksa kurulur (yeni oyun / kayıttan).
+3. `Main._Process(delta)`: girdi → `_sim.Update(...)` → görünüm düğümleri (`ShipView`, `WorldDecor`, HUD) durumu okur ve çizer.
+4. Atölyeye geçiş: `Editor.tscn` (`EditorScreen.cs`). Dünya `Session.Sim` içinde yaşadığı için sahne değişince kaybolmaz (`Session.cs`).
+
+`Main` 24 dosyaya bölünmüş `partial` sınıftır: `Main.cs`, `MainHud.cs`, `MainGfx.cs`, `MainCheats.cs`, `MainFilm.cs`, `MainStoryUi.cs`,
+`MainUiDemo.cs`, `MainArsenalDemo.cs`, `MainCellDemo.cs`, `MainInteriorDemo.cs` ve `MainRound<N>.cs` dosyaları.
+
+### 5.2 Dosya grupları
+
+| Grup | Dosyalar |
+|---|---|
+| Oturum, veri, ayar | `Session.cs`, `GameData.cs`, `Settings.cs` (`user://settings.cfg`; `NewArt`, `PanelLook`, kalite), `Keybinds.cs`, `SaveService.cs` (`user://saves/{auto,manual}.json`, yedekler `user://saves/backups`), `LegacyStore.cs`, `CrashReporter.cs` |
+| Gemi çizimi | `ShipView.cs` + `ShipView.*.cs` (Damage, Doors, Fire, GunCuts, Interior, InteriorLife, Materials, RaceForm, RaceMarks, Shapes, Turret), `ShipArt.cs` (dosya bulucu), `HullPieceLayer.cs`, `ShipFx.cs`, `ShipCard.cs` |
+| Dünya çizimi | `WorldDecor.cs` + `WorldDecor.*.cs` (Asteroids, Fx, Moons, StationKind, StationKindOrganic, StationRace, Stations, Wrecks), `WorldDecorLore.cs`, `Background.cs`, `PlanetArt.cs`, `PlanetTex.cs`, `MoonArt.cs`, `AsteroidArt.cs` |
+| Efekt | `CombatFx.cs`, `EngineFx.cs`, `SmokeFx.cs`, `GpuFx.cs`, `Glow.cs`, `Gfx.cs`, `DamageFlash.cs`, `JumpSequence.cs`, `UiFx.cs` |
+| Kamera | `CameraRig.cs` |
+| Arayüz | `UiTheme.cs` (renk, yazı tipi, panel stili), `Paper.cs`, `HudBar.cs`, `TradePanel.cs`, `FleetUi.cs`, `CrewPanel.cs`, `CaptainPanel.cs`, `EmpirePanel.cs`, `ResearchPanel.cs`, `CodexScreen.cs`, `GalaxyMap.cs`, `PauseMenu.cs`, `TitleScreen.cs`, `NotificationLog.cs`, `QuestTracker.cs`, `ObjectivePanel.cs`, `EventCard.cs`, `BattleCard.cs`, `BattleOverlay.cs`, `TipCard.cs`, `StoryUi.cs`, `Sparkline.cs`, `PartNames.cs` |
+| Portre | `PortraitArt.cs` (kodla çizilen yer tutucu portre), `PortraitView.cs` |
+| Atölye | `EditorScreen.cs` (çekirdek), `EditorTools.cs` (fare/klavye), `EditorUi.cs` (palet, araç çubuğu, istatistik), `EditorOverlay.cs`, `EditorSkin.cs` (renkler), `WorkshopTable.cs` |
+| Ses | `AudioDirector.cs` (`game/data/audio.json`) |
+| Platform | `GodotSteamPlatform.cs` |
+| Birim | `Convert.cs`: `Units.PixelsPerUnit = 16` (1 kare = 1 dünya birimi = 16 piksel) |
+
+### 5.3 Çizim katmanları (gemi)
+
+`ShipView` (bkz. `ShipView.cs` başı) bir gemiyi birkaç katmanda çizer: gövde + parçalar (ana `_Draw`, ışıklı, önbellekli), `Rooms`
+(oda/kamara/koridor, ışıksız), `RoomLife` (oda canlılığı), `Guns` (geri tepen namlu dilimleri). Sprite'ın normal haritası `CanvasTexture`
+ile ışık alır; ışık katmanı (`_emit`) üstüne toplanarak parlar; konturu ve boya dokusunu `game/shaders/ship_outline.gdshader` +
+`game/shaders/paint.gdshaderinc` ekler.
+
+---
+
+## 6. Görsel dosyaları nasıl yükleniyor
+
+Bu bölüm kısa özet; ayrıntı ve tam liste `docs/astra/gorsel-sozlesmesi.md`.
+
+- **Parça ve gövde:** `ShipArt.Part(id, ırk)`, `ShipArt.Hull(id, ırk)` (`game/scripts/ShipArt.cs`). Arama sırası: önce ırk klasörü
+  `variants/<ırk>/`, yoksa varsayılan. Her biri için: parçada `sprites_hd` → (`Settings.NewArt` açıksa) `sprites_bl` → `sprites`.
+  Gövdede `sprites_bl` (NewArt açıksa) → `sprites`. Yüklenen: `<ad>@2x.png` (ana), `<ad>_n@2x.png` (normal), `<ad>_emit@2x.png` (ışık),
+  `<ad>_dmg@2x.png` (hasar). Ana dosya yoksa `null` döner ve çizen kod yer tutucu kutu çizer.
+- Görsel, oyun içinde **kendi alanına gerilerek** çizilir: alan = parça/gövde dikdörtgeni + her yanda `ShipArt.PadPx = 4` dünya pikseli.
+  Bu yüzden en-boy oranı doğru olmalı; çözünürlük kalite belirler.
+- **İstasyon, kapı, enkaz:** `ShipArt.World("stations"|"gates"|"wrecks", ad)`. **İkon:** `ShipArt.Icon(ad)` yalnız `@1x` okur.
+  **Kaplama dokusu:** `ShipArt.Tile("plate"|"ceramic"|"organic"|"deck")`.
+- **Gezegen:** `PlanetTex.Get` → `sprites_bl/planets/planet_<tür>_<0-2>.jpg` (+ `_n.png`, isteğe bağlı `_emit.jpg`).
+  **Ay:** `MoonArt` → `sprites_bl/moons/moon_<tür>_<0-2>.png` + `_n.png`. **Asteroit:** `AsteroidArt` → `sprites_bl/asteroids/asteroid_<0-7>.png` + `_n.png`.
+- **Logo:** `TitleScreen.cs` → `sprites/ui/logo_uzay.png`. **Yazı tipi:** `UiTheme.cs` → `assets/fonts/*.ttf`.
+- **Mod sprite:** `user://mods/*/sprites/<id>.png` (`ShipArt.ModSprites`).
+- Önbellek: `ShipArt.Clear()` önbelleği boşaltır (oyunda dosya yenileme için).
+
+---
+
+## 7. Kayıt sistemi ve uyum
+
+- Dosya: `user://saves/auto.json`, `user://saves/manual.json` (Windows: `%APPDATA%/Godot/app_userdata/Uzay/saves`), yedekler `user://saves/backups`.
+- `src/Uzay.Sim/World/SaveGame.cs`: kayıt **dünyanın tamamını değil, tohumu ve değişen durumu** tutar. Yüklerken dünya aynı tohumla
+  yeniden üretilir, sonra kayıttaki değişiklikler uygulanır (`SaveSystem.Restore`).
+- Uyum kontrolleri (`Restore` içinde): `SimInfo.SaveFormatVersion` (şu an 2; `src/Uzay.Sim/SimInfo.cs`), `Seed`, `GeneratorVersion`
+  (`game/data/galaxy.json` → `generatorVersion`, şu an 1), `WorldRev` (`GalaxyGenerator.CurrentRev`, şu an 2), `SystemCount`.
+- **Kural (çok önemli):**
+  - Galaksi üretimini değiştiren her şey (sistem yerleşimi, istasyon, gezegen, taraf yerleşimi) eski kayıtları bozar.
+  - Küçük, geriye uyumlu dünya düzeltmesi: `GalaxyGenerator.CurrentRev` bir artır ve yeni davranışı `rev >= <yeni sayı>` koşuluna bağla.
+    Böylece eski kayıt kendi `WorldRev` değeriyle eski dünyayı kurar.
+  - Büyük değişiklik: `galaxy.json` içindeki `generatorVersion` artar; eski kayıtlar bilerek reddedilir. Bunu kullanıcıya sormadan yapma.
+  - Kayda yeni alan eklerken `SaveGame` kaydına varsayılan değerli alan ekle (eski dosyada alan yoksa varsayılan kullanılır).
+    Alan silme ya da yeniden adlandırma eski kayıtları bozar.
+- Oyuncunun gemisi şablonuyla birlikte gömülür (`ShipSave`); veri değişip şablon kurulamazsa temel gemi verilir.
+- Görsel dosyalar kayda girmez: görsel değiştirmek kayıt uyumunu etkilemez.
+
+---
+
+## 8. Metin ve dil
+
+- `game/locale/strings.csv`: ilk satır `keys,en,tr`. Her metin bir anahtar (ör. `GAME_TITLE`). Kodda `Tr("ANAHTAR")`.
+- Godot bu CSV'yi `game/locale/strings.en.translation` ve `strings.tr.translation` dosyalarına çevirir (içe aktarma sırasında).
+  CSV'ye satır ekledikten sonra Godot içe aktarması yapılmazsa yeni metin oyunda anahtar adıyla görünür.
+- Test: `tests/Uzay.Sim.Tests/LocaleTests.cs` eksik/boş çeviriyi yakalar.
+
+---
+
+## 9. Gölgelendiriciler: `game/shaders`
+
+| Dosya | İş |
+|---|---|
+| `ship_outline.gdshader`, `ship_paint.gdshader`, `paint.gdshaderinc` | Gemi konturu ve boya dokusu (`--no-paint` kapatır) |
+| `deep_space.gdshader`, `nebula_bg.gdshader` | Arka plan uzayı ve bulutsu |
+| `planet_weather.gdshader`, `atmosphere.gdshader`, `star_surface.gdshader`, `moon_surface.gdshader` | Gezegen, atmosfer, yıldız, ay |
+| `gate_vortex.gdshader`, `jump_tunnel.gdshader` | Kapı girdabı, atlama tüneli |
+| `smoke.gdshader` | Duman (`SmokeFx.cs` tek duman sistemi) |
+| `postfx.gdshader` | Ekran sonrası efekt |
+
+Gölgelendiriciler **efekttir** (ışık, kontur, duman). Yeni kural: gölgelendirici bir nesnenin görüntüsünü **üretmez**; Astra'nın
+dosyasını ışıklandırır ya da üstüne efekt ekler (bkz. `docs/astra-kurallari.md`).
+
+---
+
+## 10. Araçlar: `tools`
+
+| Araç | Durum | Not |
+|---|---|---|
+| `tools/astra/astra.py` | KULLAN | `liste` (varlık listesi), `kontrol <klasör> [--kopyala]`, `paket <çıkış>`, `teslim <paket> [--uygula]` (`docs/astra/teslim-bicimi.md`) |
+| `tools/astra/hikaye.py` | KULLAN | `docs/hikaye-veri.md` yeniden üretir |
+| `tools/github-gonder.sh` | KULLAN | Yerel `main` → GitHub `main` (zorla gönderme yok) |
+| `tools/paket-sikistir.py` | KULLAN | Yeni doku eklenince `.import` sıkıştırma ayarı |
+| `tools/Uzay.Balance` | KULLAN | Denge ölçümü (`dotnet run --project tools/Uzay.Balance -- --race-table --duels`) |
+| `tools/windows-surum.sh`, `tools/demo-surum.sh`, `tools/kurulum/` | KULLAN | Windows paketi ve demo kurulumu |
+| `tools/storygen` | KULLAN (metin) | Hikâye verisi üreticisi; görsel değil |
+| `tools/artgen/*.py` | DONDURULDU | Betikle sanat üretimi. Çalıştırma: depodaki PNG'lerin üstüne yazar |
+| `tools/blender/` | DONDURULDU | Blender ile görsel üretimi |
+| `tools/Uzay.ArtTool` | DONDURULDU (çizim) | SVG → PNG. Yalnız eski SVG yer tutucular için |
+| `tools/Uzay.ShipGen` | DONDURULDU | Irk gemisi JSON üreticisi. Çalıştırma: 36 hazır gemiyi yeniden yazar |
+| `tools/audiogen` | DONDURULDU | Betikle yer tutucu ses |
+
+---
+
+## 11. Derleme, test, çalıştırma
+
+Depo kökünden (gerekenler: .NET 8 SDK; oyunu açmak için Godot 4.7.2 .NET):
+
+```
+dotnet build src/Uzay.Sim/Uzay.Sim.csproj          # yalnız çekirdek
+dotnet test Uzay.sln                                # tüm testler (Godot gerekmez)
+dotnet test Uzay.sln --filter "FullyQualifiedName~SaveTests"   # tek test sınıfı
+dotnet build game/Uzay.csproj                       # Godot katmanının C# derlemesi
+```
+
+Godot ile (komut satırı, `godot` = Godot 4.7.2 mono çalıştırılabiliri):
+
+```
+godot --headless --path game --import                                   # içe aktarma (yeni dosya/CSV sonrası)
+godot --path game                                                        # oyunu aç
+godot --path game -- --autopilot                                         # kendi kendine oynayan kontrol koşusu
+godot --path game res://scenes/Editor.tscn -- --editor-demo              # atölye gösterimi
+```
+
+`--` sonrasındaki bayraklar oyunun kendi bayraklarıdır (`OS.GetCmdlineUserArgs`), Godot'a değil. Kendi görüntüsünü almak için
+`CLAUDE.md` içindeki `--write-movie` satırına bak. Son tam koşu (v0.72): testlerin hepsi geçti (proje belleğinde 753).
+
+---
+
+## 12. Bir değişiklik için nereye gidilir (hızlı tablo)
+
+| İstek | Dosya |
+|---|---|
+| Parça değerini değiştir | `game/data/parts/<id>.json` (+ testler: `dotnet test`) |
+| Yeni parça | yeni `game/data/parts/<id>.json` + `strings.csv` adı + Astra çizimi (`docs/astra/gorsel-sozlesmesi.md`) |
+| Gemi parçası çizimini değiştir | yalnız dosya: `game/assets/sprites_hd/parts/<çizim>@2x.png` (kod yok) |
+| Savaş kuralı | `src/Uzay.Sim/Combat/` + test |
+| Galaksi üretimi | `src/Uzay.Sim/World/GalaxyGenerator.cs` + `WorldRev` kuralı (bölüm 7) |
+| Yeni metin | `game/locale/strings.csv` (en + tr) |
+| Arayüz rengi | `game/scripts/UiTheme.cs` (kehribar sabiti yazma: `CLAUDE.md` 15.12 notu) |
+| Tuş | `game/scripts/Keybinds.cs` |
+| Kayıt alanı | `src/Uzay.Sim/World/SaveGame.cs` (+ `SaveTests`) |
