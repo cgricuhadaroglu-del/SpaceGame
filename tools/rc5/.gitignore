@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/ref/
+**/__pycache__/
+*.nupkg
+*.log
+Results/frames/
+Results/cpu/
+Results/saves/

@@ -1,0 +1,28 @@
+UZAY  •  A194 RC5  /  Windows x64
+
+Başlarken
+Arşivin tamamını yeni ve boş bir klasöre çıkarın. Uzay.exe’yi açın.
+Uzay.pck ve data_Uzay_windows_x86_64 klasörü aynı yerde kalmalıdır.
+Bu sürüm önceki kayıt profilini kullanır. İlk denemeden önce kayıtlarınızı yedekleyin.
+
+Performans
+Ayarlar → Genel → Otomatik efekt ayarı (60 FPS) varsayılan olarak açıktır.
+F3 ile FPS göstergesini açabilirsiniz. 60 FPS hedef değerdir. Ekran kartı,
+işlemci ve sahne yoğunluğuna bağlı olarak daha düşük değerler görülebilir.
+
+Arka arkaya yavaş kareler oluştuğunda oyun önce dinamik ışık, gölge, duman
+ve parçacık miktarını azaltır. Yoğunluk sürerse parlama ve ekran bozulması
+geçici olarak kapanır. Kalabalık filolarda bazı gemilerin dış kaplaması
+görünür ve küçük ayrıntılar sadeleşir. Oyuncu, seçili hedef ve kanat
+arkadaşları ek sadeleştirmenin dışındadır. Hız toparlanınca ayrıntılar
+kademeli olarak geri gelir. Çözünürlük ve simülasyon hızı değişmez.
+
+Sabit görsel ayarları tercih ediyorsanız otomatik efekt ayarını kapatın.
+Bu tercih sonraki açılışta korunur.
+
+RC5, yoğun filolardaki uygun gemilerin dışını ortak dokudan çizer.
+Hedef ve oyuncu görünümleri ayrıntılı kalır. Bazı gövdelerde ışık
+yansımaları ile ince çizgiler farklı görünebilir. Motor izleri toplu
+işlenir. Bu sürümde simülasyonun adım hızı korunmuştur.
+
+Ölçüm için aynı sürümün Ek paketinde Windows/Baslat.cmd bulunur.
