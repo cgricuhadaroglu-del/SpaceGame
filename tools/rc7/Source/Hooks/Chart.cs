@@ -130,6 +130,11 @@ public static partial class Hooks
                 var s=sim.Galaxy[g.ToSystem];
                 Add(g.Position,"gate",s.Known||s.Visited?s.Name:"?");
             }
+            if(sim.MainStory.Echo is {Active:true,Pinned:true} echo && EchoLog.Destination(sim)==sys.Id)
+            {
+                Caption(list,L("E_TITLE"),18,gold);
+                Add(EchoLog.Point(sim),"echo",L(EchoLog.Key(echo)));
+            }
             Pick(marks.Count-1);
             if(Args().Contains("--autopilot") && Args().Contains("--chart-demo"))
             {

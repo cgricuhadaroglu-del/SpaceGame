@@ -89,13 +89,15 @@ public static class Salvage
         var list = sim.CurrentSystem.Wrecks;
         if (list.Count == 0) return;
         var player = sim.PlayerShip;
+        float range=player==null?0:Round19.PickupRange(player)+player.Design.Radius+
+            (BridgeOrders.Active(sim.Mech,4)?5:0);
         foreach (var w in list)
         {
             w.Life -= dt;
             if (w.FromPlayer && sim.Ships.Any(s => s.Ai == AiKind.Pirate && Vector2.Distance(s.Position, w.Position) < PirateLootRange))
                 Take(w, PirateLootRate * dt);
             if (player is null || player.Destroyed) continue;
-            if (Vector2.Distance(player.Position, w.Position) > Round19.PickupRange(player) + player.Design.Radius) continue; // çekici ışın (görev 433)
+            if (Vector2.DistanceSquared(player.Position,w.Position)>range*range)continue;
             foreach (var g in w.Cargo.Keys.ToList())
             {
                 float n = MathF.Min(w.Cargo[g], player.CargoFree);

@@ -65,6 +65,7 @@ public static class Hazards
                 float d = Vector2.DistanceSquared(ship.Position,zone.Center);
                 if (d >= zone.Radius * zone.Radius || SpaceWeather.Safe(sim.CurrentSystem,ship.Position)) continue;
                 float dose = dt * (1f - MathF.Sqrt(d) / zone.Radius) * 2;
+                if(ship.Id==sim.PlayerShipId&&sim.Mech.CommandSkills[8]>0)dose*=.75f;
                 if (ship.Shield > 0) ship.Shield = Math.Max(0,ship.Shield - RadiationShield * dose);
                 else if (ship.HullHp > ship.HullMax * RadiationFloor)
                     ship.HullHp = Math.Max(ship.HullMax * RadiationFloor,ship.HullHp - RadiationHull * dose);

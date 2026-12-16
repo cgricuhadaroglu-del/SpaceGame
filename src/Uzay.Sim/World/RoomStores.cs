@@ -111,6 +111,7 @@ public sealed class RoomCargo
     readonly Ship ship;
     int producingRoom=-1;
     readonly List<Slot> slots=new();
+    readonly Dictionary<(int,int),Slot> cellsByPosition=new();
     public IReadOnlyList<Slot> Slots=>slots;
     static readonly ConditionalWeakTable<Ship,RoomCargo> Cache=new();
     public static RoomCargo For(Ship s)=>Cache.GetValue(s,k=>new(k));
@@ -126,12 +127,14 @@ public sealed class RoomCargo
             foreach(var (x,y) in cells)
             {
                 var good=d.Blueprint.Deck?.Bins.FirstOrDefault(b=>b.X==x&&b.Y==y).Good;
-                slots.Add(new Slot(i,x,y,p.Def.Cargo/cells.Length,good));
+                var slot=new Slot(i,x,y,p.Def.Cargo/cells.Length,good);
+                slots.Add(slot);
+                cellsByPosition.TryAdd((x,y),slot);
             }
         }
         foreach(var (id,n) in s.Cargo)Add(id,n);
     }
-    public Slot? At(int x,int y)=>slots.FirstOrDefault(p=>p.X==x&&p.Y==y);
+    public Slot? At(int x,int y)=>cellsByPosition.GetValueOrDefault((x,y));
     public float Unassigned(string id)=>Math.Max(0,ship.CargoOf(id)-slots.Where(p=>p.Good==id).Sum(p=>p.Count));
     public float Loose=>Math.Max(0,ship.CargoUsed-slots.Sum(s=>s.Count));
     public bool Accessible(Slot cell,int room=-1)
@@ -141,8 +144,14 @@ public sealed class RoomCargo
         var position=new System.Numerics.Vector2(cell.X+.5f,cell.Y+.5f);
         return map.Accessible(position) && (room<0 || map.Connected(position,ship.Design.Parts[room].CellCenter));
     }
-    public float Available(string id,int room=-1) => Unassigned(id)+
-        slots.Where(p=>p.Good==id&&Accessible(p,room)).Sum(p=>p.Count);
+    public float Available(string id,int room=-1)
+    {
+        float total=ship.CargoOf(id);
+        if(total<=0)return 0;
+        foreach(var slot in slots)
+            if(slot.Good==id&&!Accessible(slot,room))total-=slot.Count;
+        return Math.Max(0,total);
+    }
     internal void Consume(string id,float count,int room=-1)
     {
         float left=count;
@@ -225,12 +234,13 @@ public sealed class RoomCargo
     public void Restore(Stowed[] saved)
     {
         Clear(ship);
+        var left=new Dictionary<string,float>(ship.Cargo);
         foreach(var s in saved)
         {
-            if(string.IsNullOrEmpty(s.Good)||!float.IsFinite(s.Count)||s.Count<=0)continue;
+            if(string.IsNullOrEmpty(s.Good)||!float.IsFinite(s.Count)||s.Count<=0||!left.TryGetValue(s.Good,out var n)||n<=0)continue;
             var p=At(s.X,s.Y);
-            if(p!=null && ship.IsPartAlive(p.Part))p.Put(s.Good,Math.Min(s.Count,Unassigned(s.Good)));
+            if(p!=null && ship.IsPartAlive(p.Part))left[s.Good]=n-p.Put(s.Good,Math.Min(s.Count,n));
         }
-        foreach(string id in ship.Cargo.Keys)Add(id,Unassigned(id));
+        foreach(var (id,n) in left)if(n>0)Add(id,n);
     }
 }

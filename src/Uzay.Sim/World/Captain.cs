@@ -28,9 +28,9 @@ public static class Captain
         return l;
     }
 
-    public static float SellFactor(Simulation sim) => 1f + 0.01f * (Level(sim) - 1);
-    public static float RepairFactor(Simulation sim) => 1f - 0.02f * (Level(sim) - 1);
-    public static int FleetBonus(Simulation sim) => Level(sim) >= 6 ? 2 : Level(sim) >= 3 ? 1 : 0;
+    public static float SellFactor(Simulation sim) => 1f + 0.01f * (Level(sim) - 1)+.02f*sim.Mech.CommandSkills[7];
+    public static float RepairFactor(Simulation sim) => 1f - 0.02f * (Level(sim) - 1)-.03f*sim.Mech.CommandSkills[6];
+    public static int FleetBonus(Simulation sim) => (Level(sim) >= 6 ? 2 : Level(sim) >= 3 ? 1 : 0)+sim.Mech.CommandSkills[13];
 
     public static void Step(Simulation sim)
     {

@@ -288,4 +288,28 @@ foreach(var (name,hook) in new[]{("_UnhandledInput","DeckInput200"),("PollMouse"
     il.InsertBefore(entry,Instruction.Create(OpCodes.Brfalse,entry));
     il.InsertBefore(entry,Instruction.Create(OpCodes.Ret));
 }
+// Preserve the built-in captain page and the normal quest formatting.
+var captain=Method("CaptainPanel","Refresh");
+var capIl=captain.Body.GetILProcessor();
+var capFirst=captain.Body.Instructions.First();
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldarg_0));
+foreach(string fieldName in new[]{"_root","_sim"})
+{
+    capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldarg_0));
+    capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldfld,Field("CaptainPanel",fieldName)));
+}
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Call,Hook("CaptainMenu201")));
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Brfalse,capFirst));
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ret));
+var quest=Method("QuestTracker","Base");
+var qIl=quest.Body.GetILProcessor();
+var qFirst=quest.Body.Instructions.First();
+var qPop=Instruction.Create(OpCodes.Pop);
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ldarg_1));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ldarg_2));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Call,Hook("EchoLine201")));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Dup));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Brfalse,qPop));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ret));
+qIl.InsertBefore(qFirst,qPop);
 mod.Write(args[0]);

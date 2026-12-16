@@ -48,7 +48,13 @@ public static class Manufacturing
     }
 
     public const int MaxOrders=48;
-    public static Recipe? Current(MechState m)=>m.WorkOrders.Count==0?null:Recipes.FirstOrDefault(r=>r.Output==m.WorkOrders[0]);
+    public static Recipe? Current(MechState m)
+    {
+        if(m.WorkOrders.Count==0)return null;
+        for(int i=0;i<Recipes.Count;i++)
+            if(Recipes[i].Output==m.WorkOrders[0])return Recipes[i];
+        return null;
+    }
 
     public static bool Enqueue(MechState m,Recipe recipe)
     {
@@ -130,7 +136,8 @@ public static class Manufacturing
     public static float Duration(Recipe recipe)=>recipe.Room=="refinery"?3:5;
     internal static bool Valid(MechState m,Ship ship,Shipment job)
     {
-        if(job.ShipId!=ship.Id||!m.WorkPending.Contains(job)||!ship.IsPartAlive(job.Room))return false;
+        if(job.ShipId!=ship.Id||job.Revision!=m.WorkRevision||(uint)job.Room>=ship.Design.Parts.Count||
+            !ship.IsPartAlive(job.Room)||!m.WorkPending.Contains(job))return false;
         var hold=RoomCargo.For(ship);
         var slot=hold.At(job.X,job.Y);
         return slot!=null&&slot.Part==job.Source&&slot.Good==job.Good&&slot.Count>=job.Count&&hold.Accessible(slot,job.Room);

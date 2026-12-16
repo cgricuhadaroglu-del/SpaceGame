@@ -146,6 +146,7 @@ public static class Thrusters
 /// </summary>
 public static class Fabricator
 {
+    public static float Rate(MechState m)=>1+.08f*m.CommandSkills[5]+(BridgeOrders.Active(m,9)?.5f:0);
     public const float Interval = 12f;
     public const int MissilesPerAlloy = 4, RoundsPerAlloy = 20, KitStock = 4;
 
@@ -156,9 +157,11 @@ public static class Fabricator
         if (sim.PlayerShip is not { } p) return;
         var m = sim.Mech;
         bool manual=m.WorkOrders.Count!=0;
-        Manufacturing.Advance(sim,p,dt);
+        float rate=Rate(m);
+        BridgeOrders.Tick(m,dt);
+        Manufacturing.Advance(sim,p,dt*rate);
         if(m.AutoFactoryPaused || manual)return;
-        m.FabTimer += dt;
+        m.FabTimer += dt*rate;
         if (m.FabTimer < Interval) return;
         m.FabTimer = 0;
         var fleet = sim.Ships.Where(s => !s.Destroyed && (s.Id == p.Id || s.Ai == AiKind.Wingman)).ToList();

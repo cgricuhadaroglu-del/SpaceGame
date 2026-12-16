@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><radialGradient id="pulse"><stop stop-color="#fff" stop-opacity=".52"/><stop offset=".48" stop-color="#b1d4e1" stop-opacity=".02"/><stop offset=".92" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".21"/></radialGradient></defs>
+<circle cx="128" cy="128" r="124" fill="url(#pulse)" stroke="#fff" stroke-width="2" stroke-dasharray="21 6"/>
+<g stroke="#fff" fill="none"><circle cx="128" cy="128" r="81" stroke-width="2" stroke-dasharray="2 8"/>
+<path stroke-width="6" d="M44 52A112 112 0 0 1 114 17M212 204A112 112 0 0 1 142 239M17 142A112 112 0 0 0 52 212M239 114A112 112 0 0 0 204 44"/>
+<path stroke-width="3" d="M83 91Q55 128 83 165M173 91Q201 128 173 165M96 103Q79 128 96 153M160 103Q177 128 160 153"/></g>
+<path fill="#152431" stroke="#fff" stroke-width="4" d="M128 97L152 128L128 159L104 128Z"/><circle fill="#fff" cx="128" cy="128" r="8"/>
+</svg>

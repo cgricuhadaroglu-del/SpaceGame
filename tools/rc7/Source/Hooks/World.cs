@@ -218,6 +218,18 @@ public static partial class Hooks
         }
         var star = WorldPoint(system.StarPosition);
         float seconds = WorldSeconds(sim);
+        if(sim.MainStory.Echo is {Active:true,Pinned:true} echo && EchoLog.Destination(sim)==system.Id&&!echo.Returning)
+        {
+            var target=EchoLog.Point(sim);
+            var signal=WorldPoint(target);
+            var span=EchoLog.Radius*DecorUnit;
+            if(!OutsideDecor(world,signal,span,span))
+            {
+                Mount197(world,"echo",Square196(signal,2*span),seconds*.12f,
+                    sim.PlayerShip is {Destroyed:false} ship&&System.Numerics.Vector2.DistanceSquared(ship.Position,target)<=EchoLog.Radius*EchoLog.Radius?mint:gold);
+                WorldCaption(world,signal+Vector2.Up*(span+18),L(EchoLog.Key(echo)),gold,17);
+            }
+        }
         foreach(var z in system.Weather)
         {
             bool solar=z.Kind=="solar";

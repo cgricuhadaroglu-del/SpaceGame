@@ -3,6 +3,26 @@
   "channel": "test",
   "entries": [
     {
+      "version": "A201", "date": "2026-12-16",
+      "tr": [
+        "Windows sürümünde I ile kaptan paneline gir. Kayıp dokuz saniye dört perde boyunca izini sürebileceğin dört isteğe bağlı dosya sunuyor. Sinyalleri birleştir, röleyi onar ve Bekçi’ye nasıl cevap vereceğini seç.",
+        "Kaptan ve tayfa için 30 beceri eklendi. Her tayfa üyesi kendi puanlarını harcar. Kaptan bir ustalık seçip keşif, üretim veya komutada uzmanlaşabilir."
+      ],
+      "en": [
+        "On Windows open the captain panel with I. The missing nine seconds spans four optional investigations over four acts. Match signals, repair a relay and choose how to answer the Keeper.",
+        "Added 30 captain and crew skills. Each crew member has a separate point pool. The captain can pick a mastery in reconnaissance, industry or command."
+      ]
+    },
+    {
+      "version": "A200", "date": "2026-12-16",
+      "tr": [
+        "Windows atölyesine yeni gemi planları, kapı düzenleme ve katmanlı boya eklendi. Tayfa stok hücrelerinden üretim odalarına malzeme taşıyor. Yeni sistemlerde sis ve yıldız radyasyonu yolculuğu etkiliyor."
+      ],
+      "en": [
+        "Added ship plans, editable doors and layered paint to the Windows workshop. Crew haul stock to production rooms. Fog and solar radiation affect travel in new systems."
+      ]
+    },
+    {
       "version": "0.72", "date": "2026-12-15",
       "tr": [
         "Küçük gemiler de oda alır: 30 kareden küçük gövdede 1×2 Ranza Bölmesi (3 tayfa). Atölyedeki İç düzeni tamamla düğmesi küçük gövdede ranza ve koridor ekler, ne eklediğini ya da neden ekleyemediğini söyler.",

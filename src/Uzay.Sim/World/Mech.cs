@@ -59,6 +59,10 @@ public sealed class MechState
     public float RepairKitTimer { get; set; }
     public Dictionary<string, float> OfficerXp { get; set; } = new();
     public int CaptainLevelSeen { get; set; } = 1;
+    public SkillTree CommandSkills { get; set; } = new();
+    public int CommandId { get; set; } = -1;
+    public float OrderSeconds { get; set; }
+    public float OrderCooldown { get; set; }
     /// <summary>Filo dizilişi (görev 100): 0 kama, 1 sıra, 2 halka.</summary>
     public int Formation { get; set; }
     /// <summary>Odak ateşi (görev 95): filo oyuncunun hedefine saldırır.</summary>

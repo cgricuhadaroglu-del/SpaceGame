@@ -38,7 +38,15 @@ public static class QuestLog
             list.Add(new QuestEntry("unique", u.Id, u.System, J(u.System), u.Step, def.Steps.Length, def.Credits, def.Steps[Math.Min(u.Step, def.Steps.Length - 1)].Kind));
         }
         list.AddRange(MainStory.Entries(sim).Where(e => e.Kind != "main")); // bölge hikâyeleri ve söylentiler
-        return Rank(sim, list);
+        list=Rank(sim,list);
+        if(sim.MainStory.Echo is { Active:true, Pinned:true } echo)
+        {
+            int target=EchoLog.Destination(sim);
+            var entry=new QuestEntry("echo",EchoLog.Key(echo),target,J(target),(int)echo.Elapsed,
+                (int)EchoLog.Seconds(echo),EchoLog.Reward(echo));
+            list.Insert(list.Count>0&&list[0].Kind=="main"?1:0,entry);
+        }
+        return list;
     }
 
     // ------------------------------------------------------------------ öneri, tehlike, tahmini ödül (14.12)

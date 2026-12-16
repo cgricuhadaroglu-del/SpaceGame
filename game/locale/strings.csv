@@ -5165,3 +5165,154 @@ GRID_EXTERIOR,Exterior,Dış kaplama
 GRID_GRADIENT,Gradient,Geçiş
 GRID_STROKE,Line,Çizgi
 GRID_ENDINK,End colour for a line or rectangle,Çizgi veya dikdörtgenin bitiş rengi
+GRID_E_CAP,Captain,Kaptan
+GRID_E_TITLE,The missing nine seconds,Kayıp dokuz saniye
+GRID_E_NAME0,01   /   A second heartbeat,01   /   İkinci nabız
+GRID_E_NAME1,02   /   A cup on the bench,02   /   Tezgâhtaki fincan
+GRID_E_NAME2,03   /   The missing passenger,03   /   Eksik yolcu
+GRID_E_NAME3,04   /   Who keeps the silence,04   /   Sessizliği kim tutar
+GRID_E_STORY0,The courier went silent for nine seconds. Two receivers kept different halves of the sound. Bring them together for Tarık's family.,Kurye dokuz saniye sustu. İki alıcı o sesin ayrı yarılarını saklıyor. Tarık’ın ailesi için kayıtları birleştir.
+GRID_E_STORY1,The coffee in the old yard is cold. A burn on the relay matches the ring under the cup. Listen before you replace it.,Usta’nın kahvesi soğumuş. Rölenin üzerinde fincanın tabanıyla aynı çapta bir yanık var. Parçayı değiştirmeden önce dinle.
+GRID_E_STORY2,One counted the courier twice. Read the three returns in order. Watch which number survives the silence.,Bir kuryeyi iki kez saydı. Üç yankıyı sırayla oku. Sessizlikten sonra hangi sayının kaldığına dikkat et.
+GRID_E_STORY3,A Keeper has left a space in the recording. Play the two voices through separate receivers. Someone has been waiting for an answer.,Bir Bekçi kayıtta boşluk bırakmış. İki sesi ayrı alıcılardan dinle. Biri yıllardır cevap bekliyor.
+GRID_E_0_0,Record the courier,Kuryenin kaydını al
+GRID_E_0_1,Match the return pulse,Dönüş sinyalini eşleştir
+GRID_E_1_0,Trace the burn,Yanık izini tara
+GRID_E_1_1,Repair the relay,Röleyi onar
+GRID_E_2_0,Read the first tally,İlk sayımı oku
+GRID_E_2_1,Isolate the duplicate,Çift kaydı ayır
+GRID_E_2_2,Listen to the interval,Aralığı dinle
+GRID_E_3_0,Tune the far receiver,Uzak alıcıyı ayarla
+GRID_E_3_1,Answer the Keeper,Bekçi’ye yanıt ver
+GRID_E_LOCK,Continue the main story to act,Ana hikâyede şu perdeye ulaş
+GRID_E_ACCEPT,Accept this investigation,Araştırmayı üstlen
+GRID_E_MARK,Mark destination,Hedefi işaretle
+GRID_E_PIN0,Track,İzlemeye al
+GRID_E_PIN1,Hide marker,İşareti gizle
+GRID_E_INSTR,Stay inside each signal ring. Leaving pauses the recording. Open the system chart for local markers.,Her sinyal halkasının içinde kal. Dışarı çıkarsan kayıt bekler. Yerel işaretleri sistem haritasında görebilirsin.
+GRID_E_RANGE,Distance / required range,Uzaklık / gerekli menzil
+GRID_E_FIX,Install parts now · +150 credits,Parçaları hemen tak · +150 kredi
+GRID_E_OPTION,Recover the faint echo,Zayıf yankıyı kaydet
+GRID_E_OPTIN,Optional · Find one more signal for 8 research,İsteğe bağlı · 8 araştırma için bir sinyal daha bul
+GRID_E_SKIP,Stop extra scan and return,Ek taramayı bırak ve dön
+GRID_E_HOME,Dock at the home port,Ana limana yanaş
+GRID_E_REWARD,Delivery reward,Teslim ödülü
+GRID_E_BONUS,8 research,8 araştırma
+GRID_E_CHOICE0,Under the static you hear two breaths. Who should keep this copy?,Parazitin altında iki nefes var. Kayıt kimde kalsın?
+GRID_E_CHOICE1,The relay repeated a familiar whistle just before it failed. Where will the evidence go?,Röle bozulmadan hemen önce tanıdık bir ıslık çalmış. Delili kime bırakalım?
+GRID_E_CHOICE2,The missing passenger was listening from inside the gate. Who should see the count?,Eksik yolcu kapının içinden dinliyormuş. Sayımı kime gösterelim?
+GRID_E_CHOICE3,The Keeper asks to be remembered by name. Who will remember?,Bekçi adının unutulmamasını istiyor. Onu kim hatırlayacak?
+GRID_E_ARCHIVE,Archive · +12 research,Arşive aç · +12 araştırma
+GRID_E_CREW,Keep aboard · +8 morale,Tayfaya bırak · +8 moral
+GRID_E_RECORD,Decisions and consequences,Kararlar ve sonuçları
+GRID_E_archive0,Noor cleaned the signal. Each next relay scan is one second shorter.,Noor paraziti temizledi. Röle görevinde her ölçüm bir saniye kısalacak.
+GRID_E_crew0,The watch pooled its tips for the next delivery. +80 credits.,Vardiya bahşişlerini birleştirdi. Sonraki teslimde +80 kredi.
+GRID_E_archive1,The waveform helps One compare each tally one second faster.,Ses izi Bir’in her sayımı bir saniye erken tamamlamasını sağlıyor.
+GRID_E_crew1,The crew sold the old relay casing. +80 credits on the next delivery.,Tayfa eski rölenin kutusunu sattı. Sonraki teslimde +80 kredi.
+GRID_E_archive2,A precise interval shortens each Keeper recording by one second.,Ölçülen aralık Bekçi’nin her kaydını bir saniye kısaltıyor.
+GRID_E_crew2,The deck paid for the last journey. +80 credits on delivery.,Güverte son yolculuğun masrafına katıldı. Teslimde +80 kredi.
+GRID_E_archive3,The Keeper has a name in the public register.,Bekçi’nin adı artık açık sicilde.
+GRID_E_crew3,The Keeper’s name is painted above the mess table.,Tayfa Bekçi’nin adını yemek masasının üstüne yazdı.
+GRID_T_TITLE,Captain skills,Kaptan becerileri
+GRID_T_TEAM,Crew skills,Tayfa becerileri
+GRID_T_LV,Level,Seviye
+GRID_T_CASES,Reports,Dosyalar
+GRID_T_POOL,Available points,Kalan puan
+GRID_T_RESET,Refund all,Tümünü iade et
+GRID_T_CHELP,+1 per level and report. Unlock a single mastery after spending 4 points. Orders last 15 s and recharge in 90 s.,Seviye ve dosya başına +1 puan. 4 puan harcayınca tek ustalık seçebilirsin. Emir süresi 15 sn ve bekleme 90 sn.
+GRID_T_RHELP,Each crew member starts with 1 point and gains 2 per level. Spend 4 points to unlock a single mastery.,Her tayfa üyesi 1 puanla başlar ve her seviyede 2 puan kazanır. 4 puan harcayınca tek ustalık seçebilirsin.
+GRID_T_NONE,No crew assigned yet.,Henüz kimse görevlendirilmedi.
+GRID_T_ON,Active (s),Etkin (sn)
+GRID_T_WAIT,Ready in (s),Bekleme (sn)
+GRID_T_READY,Order ready,Emir hazır
+GRID_T_BUY,Invest 1 point,1 puan ver
+GRID_T_REFUND,Refund 1 point,1 puan iade et
+GRID_T_GO,Issue order,Emri ver
+GRID_T_NEED,Requires,Gereken
+GRID_T_ONLY,Refund your current mastery first,Önce seçili ustalığı geri al
+GRID_T_Ready,Rank up for 1 point.,1 puanla yükseltebilirsin.
+GRID_T_Full,Maximum rank.,En yüksek rütbe.
+GRID_T_Spend,Spend 4 points before choosing a mastery.,Ustalık seçmeden önce toplam 4 puan harca.
+GRID_T_Points,No points left.,Kullanılabilir puan kalmadı.
+GRID_T_Dependent,Refund dependent ranks first.,Önce bağlı becerilerden puan iade et.
+GRID_T_PATH0,Reconnaissance,Keşif
+GRID_T_PATH1,Industry,Sanayi
+GRID_T_PATH2,Command,Komuta
+GRID_T_PATH3,Logistics,Lojistik
+GRID_T_PATH4,Maintenance,Bakım
+GRID_T_PATH5,Station duty,Nöbet
+GRID_T_C0,Sweep,Tarama
+GRID_T_CD0,System scan rate +10% per rank.,Sistem tarama hızı rütbe başına +%10.
+GRID_T_C1,Long view,Ufuk
+GRID_T_CD1,Sensor range +5% per rank.,Algılayıcı menzili rütbe başına +%5.
+GRID_T_C2,Echo trace,Yankı izi
+GRID_T_CD2,Investigation progress +12% per rank.,Yankı araştırmaları rütbe başına %12 hızlanır.
+GRID_T_C3,Clear sight,Berraklık
+GRID_T_CD3,Halves visibility loss for sensors and scans.,Sis yüzünden kaybolan görüşün yarısını tarama ve algılamada geri kazan.
+GRID_T_C4,Recovery,Kurtarma
+GRID_T_CD4,Order grants 5 m of additional salvage reach.,Emir sırasında hurda toplama menzili 5 m artar.
+GRID_T_C5,Assembly,Montaj
+GRID_T_CD5,Queue and automatic production rate +8% per rank.,Sıradaki işler ve otomatik üretim rütbe başına %8 hızlanır.
+GRID_T_C6,Refit,Tersane
+GRID_T_CD6,Station repair cost factor −3 points per rank.,İstasyon onarım indirimi rütbe başına 3 puan artar.
+GRID_T_C7,Broker,Aracı
+GRID_T_CD7,Sale price factor +2 points per rank.,Satış fiyatı çarpanı rütbe başına 2 puan artar.
+GRID_T_C8,Shielding,Yalıtım
+GRID_T_CD8,Solar radiation dose −25% on the flagship.,Amiral gemisinin aldığı yıldız radyasyonu %25 azalır.
+GRID_T_C9,Overtime,Ek mesai
+GRID_T_CD9,Order grants +50% production rate.,Emir sırasında üretim hızına +%50 eklenir.
+GRID_T_C10,Mentor,Rehber
+GRID_T_CD10,All crew earn +6% experience per rank.,Tüm tayfanın kazandığı deneyim rütbe başına %6 artar.
+GRID_T_C11,Drill,Talim
+GRID_T_CD11,Entire crew walks 4% faster per rank.,Tüm tayfa rütbe başına %4 hızlı yürür.
+GRID_T_C12,Triage,Öncelik
+GRID_T_CD12,Onboard repair work rate +6% per rank.,Gemideki onarım hızı rütbe başına %6 artar.
+GRID_T_C13,Flotilla,Filo
+GRID_T_CD13,Gain 4 fleet command points.,Filo komuta sınırı 4 puan artar.
+GRID_T_LIMIT,Free the extra fleet command points before refunding this mastery.,Bu ustalığı iade etmek için ek komuta puanlarını kullanan gemileri filodan çıkar.
+GRID_T_C14,All hands,Seferberlik
+GRID_T_CD14,Order grants +35% walking speed to all crew.,Emir sırasında tüm tayfanın yürüme hızına +%35 eklenir.
+GRID_T_R0,Footwork,Çeviklik
+GRID_T_RD0,Walk 5% faster per rank.,Her rütbede %5 daha hızlı yürü.
+GRID_T_R1,Packing,İstif
+GRID_T_RD1,Add 10% of a base supply load per rank.,Her rütbede ikmal yüküne temel miktarın %10 kadarını ekle.
+GRID_T_R2,Porter,Hamal
+GRID_T_RD2,Walk 8% faster while carrying goods per rank.,Yük taşırken rütbe başına %8 hızlı yürü.
+GRID_T_R3,Quick lift,Seri yükle
+GRID_T_RD3,Halve pickup time for supplies and factory cargo.,İkmal ve üretim yüklerini yarı sürede al.
+GRID_T_R4,Courier,Kurye
+GRID_T_RD4,Walk 20% faster on the way to the factory with goods.,Üretim odasına yük götürürken %20 hızlı yürü.
+GRID_T_R5,Repair crew,Teknisyen
+GRID_T_RD5,Work 10% faster during damage control per rank.,Hasar giderirken rütbe başına %10 hızlı çalış.
+GRID_T_R6,Welding,Kaynak
+GRID_T_RD6,Restore an extra 12% of base repair per rank.,Her rütbede onarım başına temel miktarın %12 kadarını ekle.
+GRID_T_R7,Fire watch,Yangıncı
+GRID_T_RD7,Add 12% of base suppression per action per rank.,Her rütbede yangına müdahale gücüne temel miktarın %12 kadarını ekle.
+GRID_T_R8,Sealing,Yama
+GRID_T_RD8,Make 50% more progress when sealing breaches.,Gövde gediklerini kapatırken %50 daha çok ilerle.
+GRID_T_R9,Responder,İlk yardım
+GRID_T_RD9,Walk 25% faster on damage control calls.,Hasar yerine giderken %25 hızlı yürü.
+GRID_T_R10,Practice,Pratik
+GRID_T_RD10,Earn 8% more experience per rank.,Rütbe başına %8 daha çok deneyim kazan.
+GRID_T_R11,Focus,Odak
+GRID_T_RD11,Staffed station bonus +3 points per rank.,Görev yerindeki verim bonusu rütbe başına 3 puan artar.
+GRID_T_R12,Relief,Devir
+GRID_T_RD12,Walk 12% faster to watch stations per rank.,Nöbete giderken rütbe başına %12 hızlı yürü.
+GRID_T_R13,Steady hand,Usta el
+GRID_T_RD13,Staffed station bonus +5 points.,Görev yerindeki verim bonusu 5 puan artar.
+GRID_T_R14,Veteran,Kıdem
+GRID_T_RD14,Earn 35% more experience from station fire.,Atış nöbetinden %35 daha çok deneyim kazan.
+GRID_E_COMPARE,Compare tapes in the captain panel,Kaptan panelinde kayıtları karşılaştır
+GRID_E_ANSWER,Choose a reply in the captain panel,Kaptan panelinde yanıtı seç
+GRID_E_OFF,Investigations require a story campaign.,Araştırma dosyaları hikâye açıkken kullanılabilir.
+GRID_E_TAPE,Which copy starts exactly one missing interval later? First signal,Bir kayıp aralık sonra başlayan kopya hangisi? İlk sinyal
+GRID_E_FIVE,Identify the echo on the first try to gain 5 research at delivery.,Yankıyı ilk denemede bulursan teslimde 5 araştırma kazanırsın.
+GRID_E_HINT,That gap is wrong. Add nine seconds to the first timestamp.,Aralık tutmadı. İlk sinyalin zamanına dokuz saniye ekle.
+GRID_E_MATCH,The two voices coincide. The last receiver is now marked.,İki ses üst üste geldi. Son alıcı işaretlendi.
+GRID_E_FIRST,The voices match. Gain 5 research at delivery.,Sesler eşleşti. Teslimde 5 araştırma kazanacaksın.
+GRID_E_BROADCAST,Your voice can reach the far receiver. The crew asks for nine seconds of silence on the local channel. Which will you send?,Uzak alıcıya kendi sesini ulaştırabilirsin. Tayfa yerel kanalda dokuz saniyelik sessizlik istiyor. Hangisini göndereceksin?
+GRID_E_VOICE,Transmit voice · +6 s · +10 research,Sesini gönder · +6 sn · +10 araştırma
+GRID_E_QUIET,Keep silence · +4 morale,Sessiz kal · +4 moral
+GRID_E_SPOKEN,The log ends with two voices. One is yours.,Kayıt iki sesle bitiyor. Biri senin.
+GRID_E_SILENT,The entire watch signed the silent interval.,Vardiyadaki herkes sessizliğin altına imzasını attı.
+GRID_E_POINT,1 captain skill point,1 kaptan beceri puanı

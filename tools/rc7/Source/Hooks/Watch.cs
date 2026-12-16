@@ -366,7 +366,7 @@ public static partial class Hooks
                             hauls[job]=Logistics.Path(Ship.Design,job.Point,Parts[workshop].CellCenter,true);
                     }
                     float seconds=Manufacturing.Duration(recipe);
-                    progress=jobs.Count==0?$"{Math.Max(0,seconds-m.WorkSeconds):0.0} "+L("QSEC"):
+                    progress=jobs.Count==0?$"{Math.Max(0,seconds-m.WorkSeconds)/Fabricator.Rate(m):0.0} "+L("QSEC"):
                         L("QHAUL")+$" {delivered}/{jobs.Count+delivered}";
                     if(jobs.Count>0&&Ship.Agents is {} team&&!team.Any(a=>
                         (Roster.Member(Sim,a.Member)?.Orders??CrewOrders.Default(a.Role)).Supply>0&&

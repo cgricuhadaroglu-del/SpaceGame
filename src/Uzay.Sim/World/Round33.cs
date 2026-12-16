@@ -18,6 +18,7 @@ public sealed class CrewMember
     public CrewRole Role { get; set; }
     // Null keeps pre-A198 saves and automatic roles on the default schedule.
     public CrewOrders? Orders { get; set; }
+    public SkillTree Skills { get; set; } = new();
     public float Xp { get; set; }
     public int Hauls { get; set; }
     public int Repairs { get; set; }
@@ -104,7 +105,11 @@ public static class Roster
     public static bool NehirAboard(Simulation sim) => MainStory.HasFlag(sim, "nehir_aboard");
     public static float NavFactor(Simulation sim) => NehirAboard(sim) ? NehirFactor : 1f;
 
-    public static CrewMember? Member(Simulation sim, int id) => id < 0 ? null : sim.Mech.Roster.FirstOrDefault(c => c.Id == id);
+    public static CrewMember? Member(Simulation sim, int id)
+    {
+        if(id>=0)foreach(var c in sim.Mech.Roster)if(c.Id==id)return c;
+        return null;
+    }
 
     public static void SetRole(Simulation sim, int id, CrewRole role)
     {
@@ -138,7 +143,7 @@ public static class Roster
     {
         if (Member(sim, a.Member) is not { } c) return;
         int before = c.Level;
-        c.Xp += xp;
+        c.Xp += xp*(1+.06f*sim.Mech.CommandSkills[10]+.08f*c.Skills[10]+(kind==3?.35f*c.Skills[14]:0));
         if (kind == 0) c.Hauls++; else if (kind == 1) c.Repairs++; else if (kind == 2) c.Fires++; else c.Shots++;
         if (c.Level > before) sim.Mech.LastCrewLevel = $"{c.Name}|{c.Level}";
     }
@@ -252,6 +257,7 @@ public static class Roster
         float scale = MathF.Max(1f, info.Runners / agents.Count) * s.CrewFactor * (1f - 0.12f * c.Breaches);
         float speed = Logistics.Speed;
         bool flag = s.Id == sim.PlayerShipId;
+        if(flag)speed*=1+.04f*sim.Mech.CommandSkills[11]+(BridgeOrders.Active(sim.Mech,14)?.35f:0);
         foreach (var a in agents)
         {
             if(a.Freight is {} cargo&&(!flag||!Manufacturing.Valid(sim.Mech,s,cargo)))
@@ -267,7 +273,14 @@ public static class Roster
                 continue;
             }
             if (a.Task == 0) PickTask(sim, s, c, a);
-            if (Move(a, speed * dt * Logistics.WalkFactor(s.Design, a.Pos))) continue; // yolda (koridorda hızlı, parça içinde yavaş)
+            var skills=flag?Member(sim,a.Member)?.Skills:null;
+            float pace=1;
+            if(skills!=null&&a.Path!=null)
+            {
+                pace+=.05f*skills[0]+(a.Carry!=0?.08f*skills[2]:0);
+                pace+=a.Task switch{6=>.20f*skills[4],3=>.25f*skills[9],4=>.12f*skills[12],_=>0};
+            }
+            if (a.Path!=null&&Move(a, pace*speed*dt*Logistics.WalkFactor(s.Design,a.Pos)))continue;
             switch (a.Task)
             {
                 case 1: // kaynağa vardı: yükü al
@@ -275,27 +288,31 @@ public static class Roster
                     if (!Doors.For(s.Design).Connected(a.Pos,parts[a.Part].CellCenter)) { Drop(c,a); break; }
                     a.Carry = CrewDispatch.LoadKind(parts[a.Part].Def);
                     if (!RoomStores.Take(s,a.Source,a.Carry)) { Drop(c,a); break; }
-                    a.Task = 2; Go(s, a, parts[a.Part].CellCenter); a.Wait = 0.15f;
+                    a.Task = 2; Go(s, a, parts[a.Part].CellCenter); a.Wait = skills?[3]>0?.075f:.15f;
                     break;
                 case 2: // silaha vardı: teslim et
                     if (a.Part >= 0 && s.IsPartAlive(a.Part))
                     {
                         float lvl = Member(sim, a.Member)?.Level ?? 1;
-                        c.Buffer[a.Part] = MathF.Min(Logistics.BufferShots, c.Buffer[a.Part] + Logistics.Load * scale * (1f + HaulBonus * (lvl - 1)));
+                        c.Buffer[a.Part] = MathF.Min(Logistics.BufferShots, c.Buffer[a.Part] + Logistics.Load * scale * (1f + HaulBonus * (lvl - 1)+.1f*(skills?[1]??0)));
                         s.Deliveries++;
                         if (flag) Credit(sim, a, XpHaul, 0);
                     }
                     Drop(c, a);
                     break;
-                case 3: a.Wait = WorkTime; break;
+                case 3: a.Wait = WorkTime/(1+.1f*(skills?[5]??0)+(flag?.06f*sim.Mech.CommandSkills[12]:0)); break;
                 case 5:
                     a.Carry=4;
                     a.Task=6;
                     Go(s,a,parts[a.Part].CellCenter);
-                    a.Wait=.15f;
+                    a.Wait=skills?[3]>0?.075f:.15f;
                     break;
                 case 6:
-                    if(a.Freight is {} job)Manufacturing.Deliver(sim.Mech,job);
+                    if(a.Freight is {} job)
+                    {
+                        Manufacturing.Deliver(sim.Mech,job);
+                        if(flag)Credit(sim,a,XpHaul,0);
+                    }
                     Drop(c,a);
                     break;
                 case 4:
@@ -322,19 +339,20 @@ public static class Roster
     private static void FinishWork(Simulation sim, Ship s, CrewState c, CrewAgent a)
     {
         bool flag = s.Id == sim.PlayerShipId;
+        var skills=flag?Member(sim,a.Member)?.Skills:null;
         if (a.Part >= 0 && a.Part < c.Fire.Length && c.Fire[a.Part] > 0)
         {
             float lvl = Member(sim, a.Member)?.Level ?? 1;
-            c.Fire[a.Part] = MathF.Max(0.01f, c.Fire[a.Part] - WorkTime * (1f + EngineerBonus * lvl));
+            c.Fire[a.Part] = MathF.Max(0.01f, c.Fire[a.Part] - WorkTime * (1f + EngineerBonus * lvl+.12f*(skills?[7]??0)));
             if (flag) Credit(sim, a, XpFire, 2);
         }
         else if (a.Part >= 0 && s.IsPartAlive(a.Part))
         {
             float max = s.Design.Parts[a.Part].Def.Hp;
             float lvl = Member(sim, a.Member)?.Level ?? 1;
-            if (s.PartHp[a.Part] < max) { s.PartHp[a.Part] = MathF.Min(max, s.PartHp[a.Part] + max * 0.04f * (1f + EngineerBonus * lvl)); if (flag) Credit(sim, a, XpRepair, 1); }
+            if (s.PartHp[a.Part] < max) { s.PartHp[a.Part] = MathF.Min(max, s.PartHp[a.Part] + max * 0.04f * (1f + EngineerBonus * lvl+.12f*(skills?[6]??0))); if (flag) Credit(sim, a, XpRepair, 1); }
         }
-        else if (a.Part == -2 && c.Breaches > 0) { c.BreachWork -= WorkTime * 0.5f; if (flag) Credit(sim, a, XpRepair, 1); }
+        else if (a.Part == -2 && c.Breaches > 0) { c.BreachWork -= WorkTime * (skills?[8]>0?.75f:.5f); if (flag) Credit(sim, a, XpRepair, 1); }
         a.Task = 0; a.Part = -1;
     }
 
@@ -470,7 +488,10 @@ public static class Roster
         if (s.Agents is not { } list) return 1f;
         foreach (var a in list)
             if (a.Task == 4 && a.Part == part && Manhattan(a.Pos, a.Dest) < 0.1f)
-                return 1f + GunnerBonus * (Member(sim, a.Member)?.Level ?? 1);
+            {
+                var member=Member(sim,a.Member);
+                return 1f+GunnerBonus*(member?.Level??1)+.03f*(member?.Skills[11]??0)+.05f*(member?.Skills[13]??0);
+            }
         return 1f;
     }
 

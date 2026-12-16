@@ -1,8 +1,22 @@
-UZAY • A200 • Windows x64
+UZAY • A201 • Windows x64
 
 Arşivi yeni bir klasöre tamamen çıkar ve Uzay.exe dosyasını çalıştır.
 Grid, data_Uzay_windows_x86_64 ve Uzay.pck aynı klasörde kalmalı.
 Önceki kurulum gerekmez. Kariyer kayıtlarını yedeklemen önerilir.
+
+GÖREVLER VE EĞİTİM
+
+I ile kaptan panelini aç. Kayıp dokuz saniye sekmesinde ilk dosyayı üstlen.
+Tab ile haritayı aç ve Sistem haritası sekmesine geç. F4 ile görevleri izle.
+Sinyalin içinde kal. Uzaklaştığında kaydın durur.
+Ana limana yanaşıp dosyayı arşive açabilir veya tayfaya bırakabilirsin.
+Her perde bir dosya açar. Bir önceki dosyayı bitirince sıradakini alabilirsin.
+
+Kaptan becerileri ve Tayfa becerileri aynı panelde. Bir düğüm seçip puan ver.
+Tayfada ismin yanındaki sayı harcanmamış puandır. Ustalık için toplam dört
+puan ve ilgili geliştirmede iki rütbe gerekir. Her kişi tek ustalık seçebilir.
+Kaptanın Kurtarma, Ek mesai ve Seferberlik emirleri beceri ekranından
+başlatılır. Oyun süresiyle 15 saniye çalışır ve 90 saniyede yenilenir.
 
 GEMİ TASARIMI
 
@@ -54,6 +68,6 @@ kaynak devre dışı kalırsa taşıyıcı uygun başka bir kaynağa yönelir.
 Koğuşa uygula düğmesi seçilen ayarları bir kez kopyalar.
 Rota temizlendiğinde otomatik oda seçimine dönülür.
 
-M ile haritayı aç ve Sistem haritası sekmesine geç. Tekerlekle yakınlaştır,
+Tab ile haritayı aç ve Sistem haritası sekmesine geç. Tekerlekle yakınlaştır,
 sürükleyerek kaydır, çift tıkla sıfırla. İstasyon veya geçit seçip hedefi
 uçuş ekranına işaretle. İşaretleme otomatik uçuş başlatmaz.

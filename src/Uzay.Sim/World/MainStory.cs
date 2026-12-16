@@ -85,6 +85,7 @@ public sealed class ArcState
 /// <summary>Ana hikâyenin kayıttaki durumu (Simulation.MainStory).</summary>
 public sealed class MainStoryState
 {
+    public EchoState Echo { get; set; } = new();
     public bool On { get; set; }
     /// <summary>Ana yayın açtığı çağ tavanı (1-5).</summary>
     public int Era { get; set; } = 1;
@@ -505,6 +506,7 @@ public static class MainStory
     {
         var st = sim.MainStory;
         if (!st.On || sim.PlayerShip is not { } p) return;
+        EchoLog.Step(sim,dt);
         if (st.Owed.Count > 0) PayOwed(sim);
         foreach (var s in st.Arcs)
         {

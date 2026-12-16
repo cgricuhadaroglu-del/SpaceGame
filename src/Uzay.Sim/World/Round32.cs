@@ -207,7 +207,8 @@ public static class Sensors
             r += parts[i].Def.HasTag("longscan") ? PerLong : PerScanner;
         }
         if (s.Faction == 0 && Research.Has(sim, "t_sensors")) r += TechBonus;
-        return r * Round21.StarSensor(sim) * Celestials.SensorFactor(sim) * SpaceWeather.Visibility(sim.CurrentSystem,s.Position);
+        if(s.Id==sim.PlayerShipId)r*=1+.05f*sim.Mech.CommandSkills[1];
+        return r * Round21.StarSensor(sim) * Celestials.SensorFactor(sim) * BridgeOrders.Visibility(sim,s);
     }
 
     /// <summary>Tasarımın kâğıt üstü algılayıcı menzili (editör).</summary>
