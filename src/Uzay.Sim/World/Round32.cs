@@ -207,7 +207,7 @@ public static class Sensors
             r += parts[i].Def.HasTag("longscan") ? PerLong : PerScanner;
         }
         if (s.Faction == 0 && Research.Has(sim, "t_sensors")) r += TechBonus;
-        return r * Round21.StarSensor(sim) * Celestials.SensorFactor(sim);
+        return r * Round21.StarSensor(sim) * Celestials.SensorFactor(sim) * SpaceWeather.Visibility(sim.CurrentSystem,s.Position);
     }
 
     /// <summary>Tasarımın kâğıt üstü algılayıcı menzili (editör).</summary>
@@ -217,7 +217,8 @@ public static class Sensors
     public static bool Sees(Simulation sim, Ship s, Ship target)
     {
         float d2 = Vector2.DistanceSquared(s.Position, target.Position);
-        float own = Range(sim, s) * Nebulae.DetectFactor(sim, target) * Celestials.DetectFactor(sim, target);
+        float conceal = SpaceWeather.Visibility(sim.CurrentSystem,target.Position);
+        float own = Range(sim, s) * Nebulae.DetectFactor(sim, target) * Celestials.DetectFactor(sim, target) * conceal;
         if (d2 <= own * own) return true;
         if (d2 > (own + ShareRange) * (own + ShareRange)) return false;
         // paylaşılan görüş: hedefi gören yakın dost
@@ -225,7 +226,7 @@ public static class Sensors
         {
             if (o == s || o.Faction != s.Faction || o.Destroyed || o.Disabled) continue;
             if (Vector2.DistanceSquared(o.Position, s.Position) > ShareRange * ShareRange) continue;
-            float r = Range(sim, o);
+            float r = Range(sim, o) * conceal;
             if (Vector2.DistanceSquared(o.Position, target.Position) <= r * r) return true;
         }
         return false;

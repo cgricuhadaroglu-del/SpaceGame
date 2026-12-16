@@ -11,6 +11,7 @@ namespace Uzay.Sim.World;
 /// <summary>Gemi içi mürettebat durumu (C11/C12): silah tamponları, yangınlar, yırtılmalar. Yalnız yakın (tam) simde kullanılır.</summary>
 public sealed class CrewState
 {
+    public float[]? Prepared;
     public float[] Buffer = Array.Empty<float>();
     /// <summary>Parça başına yangın: 0 yok, &gt;0 söndürmeye kalan iş (sn).</summary>
     public float[] Fire = Array.Empty<float>();
@@ -37,9 +38,7 @@ public static class Logistics
 {
     public const float Speed = 6f, Load = 3f, CorridorCost = 0.4f, FreeCost = 1f, PartCost = 1.6f, BufferShots = 4f;
     /// <summary>Kapı hücresi (zırhtan geçiş) ve zırh: zırh tayfayı keser (Cosmoteer), yürüyüş yalnız kapıdan.</summary>
-    public const float DoorCost = 1f, Blocked = -2f, ArmorDetour = 10f, OutsideDetour = 6f, BlockedPenalty = 1.5f;
-    /// <summary>Kapısız oda duvarından geçmenin ek bedeli (v0.70): tayfa kapıya dolanır, yalnız kapı yoksa duvardan geçer.</summary>
-    public const float WallDetour = 60f;
+    public const float DoorCost = 1f, Blocked = -2f, ArmorDetour = 10f, OutsideDetour = 100000f, BlockedPenalty = 1.5f;
     public const int QuartersCrew = 6, BridgeCrew = 2, CellsPerCrew = 6;
     /// <summary>Standart yaşam odası alanı (2×2); büyük oda alanı oranında çok tayfa barındırır.</summary>
     public const float QuartersArea = 4f;
@@ -96,8 +95,8 @@ public static class Logistics
         return cost;
     }
 
-    /// <summary>Hücreden hücreye en ucuz yürüyüş yolu (hücre merkezleri, hedef dahil). Yol yoksa yalnız hedef.</summary>
-    /// <param name="doors">true: oda duvarından yalnız kapıdan geçilir (<see cref="Doors"/>); duvar <see cref="WallDetour"/> ile son çaredir.</param>
+    /// <summary>Hücreden hücreye en ucuz yürüyüş yolu. Geçiş yoksa fiziksel rota boştur.</summary>
+    /// <param name="doors">Fiziksel hareket yalnız kapılardan geçer. İlk otomatik kapı planı duvarsız hesaplanır.</param>
     public static List<Vector2> Path(ShipDesign d, Vector2 from, Vector2 to, bool doors = false)
     {
         var cost = Costs(d);
@@ -106,6 +105,7 @@ public static class Logistics
         int sx = Math.Clamp((int)from.X, 0, w - 1), sy = Math.Clamp((int)from.Y, 0, h - 1);
         int tx = Math.Clamp((int)to.X, 0, w - 1), ty = Math.Clamp((int)to.Y, 0, h - 1);
         var path = new List<Vector2>();
+        if (walls != null && !walls.Connected(from,to)) return path;
         if (sx == tx && sy == ty) { path.Add(to); return path; }
         var dist = new float[w, h];
         var prev = new int[w, h];
@@ -122,12 +122,17 @@ public static class Logistics
                 int nx = c.Item1 + dx, ny = c.Item2 + dy;
                 if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
                 float step = cost[nx, ny] == Blocked ? ArmorDetour : cost[nx, ny] < 0 ? OutsideDetour : cost[nx, ny]; // zırh / gövde dışı: son çare
-                if (walls is not null && walls.Wall(c.Item1, c.Item2, nx, ny)) step += WallDetour;
+                if (walls != null && (cost[nx,ny]<=0 || walls.Wall(c.Item1,c.Item2,nx,ny))) continue;
                 float nd = dc + step;
                 if (nd < dist[nx, ny]) { dist[nx, ny] = nd; prev[nx, ny] = c.Item1 + c.Item2 * w; pq.Enqueue((nx, ny), nd); }
             }
         }
+        if (prev[tx,ty]<0) return path;
         path.Add(to);
+        // Hücre dışına çapraz çıkma. Oda içindeki serbest konumlardan bile
+        // ilk ve son kapının tam ortasından geç.
+        var exit = new Vector2(tx+.5f,ty+.5f);
+        if (walls!=null && exit!=to) path.Add(exit);
         int cx = tx, cy = ty;
         while (prev[cx, cy] >= 0)
         {
@@ -136,8 +141,23 @@ public static class Logistics
             if (cx == sx && cy == sy) break;
             path.Add(new Vector2(cx + 0.5f, cy + 0.5f));
         }
+        var entry = new Vector2(sx+.5f,sy+.5f);
+        if (walls!=null && entry!=from) path.Add(entry);
         path.Reverse();
         return path;
+    }
+
+    public static float TravelSeconds(ShipDesign design,Vector2 from,IReadOnlyList<Vector2> path)
+    {
+        if(path.Count==0)return float.PositiveInfinity;
+        float seconds=0;
+        foreach(var to in path)
+        {
+            float distance=Vector2.Distance(from,to);
+            seconds+=distance*.5f*(1/WalkFactor(design,from)+1/WalkFactor(design,to))/Speed;
+            from=to;
+        }
+        return seconds;
     }
 
     private static Info Compute(ShipDesign d)
@@ -188,7 +208,7 @@ public static class Logistics
     }
 
     /// <summary>Hücreler (Interior için).</summary>
-    internal static IEnumerable<(int x, int y)> CellsOf(PlacedPart p, int w, int h) => Cells(p, w, h);
+    public static IEnumerable<(int x, int y)> CellsOf(PlacedPart p, int w, int h) => Cells(p, w, h);
 
     /// <summary>Çok kaynaklı yürüme mesafesi alanı (Interior için).</summary>
     internal static float[,] Field(ShipDesign d, Func<PlacedPart, bool> source) => Bfs(d, Costs(d), source);
@@ -374,6 +394,7 @@ public static class DamageControl
             {
                 s.PartHp[i] = 0; c.Fire[i] = 0; c.Lost += 1;
                 s.OnPartDestroyed(i);
+                Salvage.Spill(sim,s,i);
                 sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, s.Position, s.Id, i));
                 continue;
             }

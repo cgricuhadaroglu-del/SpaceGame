@@ -1,0 +1,42 @@
+# sprite • hand-selected module families
+bridge admiral_bridge
+lab analysis_lab research_lab xeno_decoder
+sensor archaeology_kit market_link beacon_core dust_cloak ecm_suite phase_cloak prospector scanner siren_beacon whisper_array
+quarters quarters_large
+berth bunk
+cell capacitor capacitor_bank capacitor_large
+workshop fabricator repair_bay
+smelter refinery
+plasma nanite_beam repair_beam repair_beam_t4 tractor_beam disruptor graviton_cannon kul_dust leviathan_maw orgu_pulse orun_chime plasma_t4 plasma_thrower
+rack probe_launcher missile_rack missile_t3 missile_t4 missile_t5 rocket_salvo torpedo_launcher
+vent radiator radiator_large
+cargo supply_bay cargo_bay cargo_bay_t3 cargo_hold_capital ore_hold smuggler_hold
+core reactor_core
+plate armor_plate armor_plate_wide armor_block
+material_dense armor_bulkhead armor_t5 armor_wide_t4 titan_plate vault_plating armor_dense
+material_crystal armor_nanite comet_armor armor_crystal
+material_bio living_hull armor_bio
+material_composite armor_reactive phoenix_plating armor_composite
+material_ceramic armor_ceramic
+wedge armor_wedge armor_wedge_t4
+tri armor_tri armor_tri_t4
+round armor_round armor_round_t4
+bevel armor_bevel armor_bevel_t4
+cannon kor_cannon
+scatter flak_cannon flak_t3 gatling_t4 scatter_cannon scatter_t3
+rail frost_lance pulsar_lance sniper_cannon sniper_t4 spinal_lance thermal_lance void_lance warden_lance
+twin comet_drive corsair_engine engine_afterburner engine_fusion engine_heavy engine_large engine_medium_t3
+ion drift_engine engine_antimatter engine_grav engine_ion engine_ion_array engine_mavi engine_orgu engine_orun engine_plasma skip_drive
+motor engine_kul engine_pulse engine_small_t3 engine_torch engine_vector thruster_large
+drill drill_heavy mining_laser mining_laser_t2 mining_laser_t4
+shield_generator eater_shield mirror_shield shield_capital shield_projector shield_t2 shield_t3 shield_t4 tide_shield
+bay hangar hangar_capital hive_hangar swarm_bay
+turret hoard_cannon orgu_lance reef_turret storm_turret turret_light turret_light_t3 turret_nova turret_plasma
+flak pd_battery pd_heavy point_defense turret_gatling
+bastion turret_heavy turret_siege turret_t4 warlord_cannon
+prism pulse_laser pulse_laser_t4 laser_t4 mavi_beam
+fusion reactor_fusion reactor_large titan_reactor
+capital engine_colossus engine_titan thruster_capital engine_nuclear
+magazine missile_magazine missile_silo
+panel solar_sail
+array scanner_long survey_scanner choir_array

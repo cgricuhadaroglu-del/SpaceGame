@@ -155,20 +155,31 @@ public static class Fabricator
     {
         if (sim.PlayerShip is not { } p) return;
         var m = sim.Mech;
+        bool manual=m.WorkOrders.Count!=0;
+        Manufacturing.Advance(sim,p,dt);
+        if(m.AutoFactoryPaused || manual)return;
         m.FabTimer += dt;
         if (m.FabTimer < Interval) return;
         m.FabTimer = 0;
         var fleet = sim.Ships.Where(s => !s.Destroyed && (s.Id == p.Id || s.Ai == AiKind.Wingman)).ToList();
-        int fabs = fleet.Count(Has);
-        for (int k = 0; k < fabs; k++)
+        var cargo=RoomCargo.For(p);
+        foreach(var factory in fleet.Where(Has))
         {
-            if (p.CargoOf("alloy") < 1) return;
+            int room=-1;
+            if(factory==p)
+            {
+                room=Enumerable.Range(0,p.Design.Parts.Count).FirstOrDefault(i=>p.IsPartAlive(i) &&
+                    p.Design.Parts[i].Def.HasTag("fabricator")&&Doors.For(p.Design).Accessible(p.Design.Parts[i].CellCenter)
+                    &&cargo.Available("alloy",i)>=1,-1);
+                if(room<0)continue;
+            }
+            if (cargo.Available("alloy",room)<1)continue;
             if (fleet.FirstOrDefault(s => s.MissileMax > 0 && s.Missiles < Missiles.Max(sim, s)) is { } ms)
-            { p.AddCargo("alloy", -1); ms.Missiles = Math.Min(Missiles.Max(sim, ms), ms.Missiles + MissilesPerAlloy); m.LastFab = "missile"; }
+            { cargo.Consume("alloy",1,room); ms.Missiles = Math.Min(Missiles.Max(sim, ms), ms.Missiles + MissilesPerAlloy); m.LastFab = "missile"; }
             else if (fleet.FirstOrDefault(s => s.AmmoMax > 0 && s.Ammo < s.AmmoMax) is { } am)
-            { p.AddCargo("alloy", -1); am.Ammo = Math.Min(am.AmmoMax, am.Ammo + RoundsPerAlloy); m.LastFab = "ammo"; }
-            else if (p.CargoOf(FieldRepair.Good) < KitStock && p.CargoOf("electronics") >= 1)
-            { p.AddCargo("alloy", -1); p.AddCargo("electronics", -1); p.AddCargo(FieldRepair.Good, 1); m.LastFab = "kit"; }
+            { cargo.Consume("alloy",1,room); am.Ammo = Math.Min(am.AmmoMax, am.Ammo + RoundsPerAlloy); m.LastFab = "ammo"; }
+            else if (p.CargoOf(FieldRepair.Good) < KitStock && cargo.Available("electronics",room) >= 1)
+            { cargo.Consume("alloy",1,room); cargo.Consume("electronics",1,room); cargo.StoreOutput(FieldRepair.Good,room); m.LastFab = "kit"; }
             else return;
             Career.Add(sim, "fabricated");
         }
@@ -260,6 +271,7 @@ public static class Jettison
         if (s.CrewLog is { } c) c.Fire[part] = 0;
         s.PartHp[part] = 0;
         s.OnPartDestroyed(part);
+        Salvage.Spill(sim,s,part);
         var pos = s.Position + FlightModel.Rotate(s.Design.PartCenterLocal(part), s.Angle);
         sim.Emit(new CombatEvent(CombatEventKind.PartDestroyed, pos, s.Id, part));
         Career.Add(sim, "jettisoned");

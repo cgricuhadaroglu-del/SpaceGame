@@ -21,7 +21,7 @@ public static class CombatModel
         {
             ship.ShieldRegenTimer -= dt;
             if (ship.ShieldRegenTimer <= 0 && ship.PowerRatio > 0.05f)
-                ship.Shield = MathF.Min(ship.ShieldMax, ship.Shield + ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * World.Round21.StarShield(sim) * sim.Combat.DamageScale * ship.PowerRatio * dt);
+                ship.Shield += World.CrewDispatch.Recharge(ship, ship.CurrentStats.ShieldRegen * ship.ShieldBonus * ship.ShieldRegenFactor * World.Round21.StarShield(sim) * sim.Combat.DamageScale * ship.PowerRatio * dt);
         }
 
         // Hedef: elle seçilen (karar 347) yoksa en yakın düşman
@@ -235,7 +235,9 @@ public static class CombatModel
                 ship.LastHitBy = p.OwnerId;
                 if (sim.Battle is not null && ship.Faction != 0 && sim.FindShip(p.OwnerId) is { } shooter) World.Battle.OnHit(sim, shooter, dmg);
                 if (p.Ion) World.Gunnery.IonHit(ship, dmg);
+                float before=ship.ImpactReceived;
                 ApplyHit(sim, ship, pt, part, dmg, p.Type, p.WeaponId, p.Gun);
+                if(sim.FindShip(p.OwnerId) is {} owner)owner.ImpactDealt+=ship.ImpactReceived-before;
                 World.Round12.TorpedoSplashAt(sim, p, ship, pt, dmg);
                 World.Round13.AfterHit(sim, p, ship, pt, dmg);
                 if (p.OwnerId == sim.PlayerShipId && ship.Faction != 0) World.OfficerXp.OnPlayerHit(sim);
@@ -263,6 +265,7 @@ public static class CombatModel
             float effective = damage * mul;
             float absorbed = MathF.Min(ship.Shield, effective);
             ship.Shield -= absorbed;
+            ship.ImpactReceived+=absorbed;
             if (ship.Shield <= 0.0001f && absorbed > 0 && ship.ShieldMax > 0) World.Round15.OnShieldBreak(sim, ship, worldPoint); // kalkan çöküşü (görev 333)
             damage = mul > 0 ? (effective - absorbed) / mul : damage;
             sim.Emit(new CombatEvent(CombatEventKind.ShieldHit, worldPoint, ship.Id, partIndex, type, weaponId));
@@ -286,6 +289,7 @@ public static class CombatModel
             }
             float dealt = damage * mul;
             partDealt = dealt;
+            ship.ImpactReceived+=Math.Min(dealt,Math.Max(0,ship.PartHp[partIndex]));
             float before = ship.PartHp[partIndex];
             ship.PartHp[partIndex] = before - dealt;
             if (ship.PartHp[partIndex] <= 0)
@@ -310,9 +314,11 @@ public static class CombatModel
         if (hullDamage > 0)
         {
             float dealt = hullDamage * cs.Multiplier(type, DamageLayer.Hull) * vsHullOnly;
+            float hpBefore=ship.HullHp;
             if (HullDamage.Applies(ship)) HullDamage.Apply(sim, ship, worldPoint, dealt, type, weaponId);
             else ship.HullHp -= dealt;
             if (ship.HullHp <= 0) ship.HullHp = 0;
+            ship.ImpactReceived+=Math.Max(0,hpBefore-ship.HullHp);
         }
         if (hullDamage > 0 || partDealt > 0) HullDamage.Fate(sim, ship);
     }

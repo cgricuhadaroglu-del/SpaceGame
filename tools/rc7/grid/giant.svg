@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="atmo" cx=".28" cy=".25" r=".78">
+<stop stop-color="#ffe7b6"/>
+<stop offset=".54" stop-color="#dd865d"/>
+<stop offset=".88" stop-color="#773d50"/>
+<stop offset="1" stop-color="#361831"/>
+</radialGradient>
+</defs>
+<path fill="url(#atmo)" d="M83 9H172L218 39L249 91V166L216 219L165 248H91L34 212L7 160V93L38 41Z"/>
+<path fill="#ffdb9c" opacity=".52" d="M11 87L62 79L140 85L238 73L248 92L107 109L7 100ZM8 132L140 148L249 130V156L142 166L54 160L7 152ZM22 189L126 198L206 187L240 181L236 191L153 211H92L30 203Z"/>
+<path fill="#762f33" opacity=".58" d="M8 115L133 123L249 105V112L122 137L8 122ZM35 211L111 228L199 217L226 207L210 220L127 239L65 230Z"/>
+<path fill="#b9523d" d="M56 153L84 147L111 153L97 163L67 161Z"/>
+<path fill="#ffffff" opacity=".44" d="M27 72L99 47L164 49L94 58ZM8 140L64 142L19 145Z"/>
+<path fill="#241328" opacity=".5" d="M204 31L218 39L249 91V166L216 219L165 248H91L63 231L157 216L205 171L224 95Z"/>
+</svg>

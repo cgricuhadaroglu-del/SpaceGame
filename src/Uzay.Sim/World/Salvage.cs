@@ -36,6 +36,27 @@ public static class Salvage
     public const float LootLife = 180f;
     public const float PlayerWreckLife = 900f;
 
+    public static void Spill(Simulation sim,Ship ship,int part)
+    {
+        if((uint)part>=ship.Design.Parts.Count || ship.IsPartAlive(part) ||
+           ship.Design.Parts[part].Def.Cargo<=0 || ship.CargoUsed<=0)return;
+        float angle=ship.Angle+part*2.399963f;
+        foreach(var (id,n) in RoomCargo.For(ship).UnloadDestroyed(part))
+        {
+            int count=Math.Clamp((int)MathF.Ceiling(n/6),1,5);
+            for(int i=0;i<count;i++)
+            {
+                angle+=2.399963f;
+                var dir=new Vector2(MathF.Cos(angle),MathF.Sin(angle));
+                sim.CurrentSystem.Wrecks.Add(new Wreck {
+                    Id=sim.NextWreckId++, FromPlayer=ship.Id==sim.PlayerShipId,
+                    Position=ship.Position+dir*(ship.Design.Radius+Round19.PickupRange(ship)+3+i),
+                    Fragment=true, Life=LootLife, Cargo=new(){[id]=n/count}
+                });
+            }
+        }
+    }
+
     /// <summary>Düşen gemiden enkaz bırak: oyuncunun ambarı, tüccarın taşıdığı mal, korsanın ganimet tablosu.</summary>
     public static Wreck? Drop(Simulation sim, Ship ship, bool isPlayer, Random rng)
     {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="plate" x2=".2" y2="1"><stop stop-color="#c9d4d7"/><stop offset=".21" stop-color="#8497a8"/><stop offset=".72" stop-color="#51677c"/><stop offset="1" stop-color="#2a3c4c"/></linearGradient>
+<radialGradient id="rim"><stop stop-color="#eefaff"/><stop offset=".26" stop-color="#57e0fa"/><stop offset=".56" stop-color="#187baa"/><stop offset=".8" stop-color="#214762"/><stop offset="1" stop-color="#0b1725"/></radialGradient>
+</defs>
+<rect width="128" height="128" fill="#1a2939"/>
+<path fill="url(#plate)" stroke="#0b1d29" stroke-width="2" d="M1 0H43L57 17V48L28 64H0ZM127 0H85L71 17V48L100 64H128ZM1 128H43L57 111V80L28 64H0ZM127 128H85L71 111V80L100 64H128Z"/>
+<path fill="none" stroke="#cfdae0" stroke-width="2" d="M0 7H38L50 19M128 7H90L78 19M0 70H24M128 70H104"/>
+<path stroke="#273844" stroke-width="3" d="M6 14H29M6 19H25M6 24H21M122 14H99M122 19H103M122 24H107M6 114H29M6 109H25M6 104H21M122 114H99M122 109H103M122 104H107"/>
+<circle cx="64" cy="66" r="48" fill="#172534" stroke="#0e1921" stroke-width="4"/>
+<circle cx="64" cy="64" r="46" fill="url(#plate)" stroke="#94acbf" stroke-width="2"/>
+<circle cx="64" cy="64" r="40" fill="#172636" stroke="#374e60" stroke-width="4"/>
+<circle cx="64" cy="64" r="34" stroke="#738c9f" stroke-width="8" stroke-dasharray="14 4" fill="none"/>
+<circle cx="64" cy="64" r="25" fill="url(#rim)" stroke="#0b1725" stroke-width="5"/>
+<path stroke="#aac5d5" stroke-width="3" d="M44 51H84M40 58H88M40 65H88M40 72H88M45 79H83"/>
+<path fill="#e1ac58" d="M52 10H76L70 19H58ZM52 118H76L70 109H58Z"/>
+<path stroke="#92f8ff" stroke-width="2" d="M12 46V59M116 46V59M12 74V87M116 74V87"/>
+</svg>

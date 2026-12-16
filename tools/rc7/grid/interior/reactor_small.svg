@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<radialGradient id="well"><stop stop-color="#e8fffc"/><stop offset=".18" stop-color="#9afbd9"/><stop offset=".35" stop-color="#337784"/><stop offset=".65" stop-color="#224449"/><stop offset="1" stop-color="#131c26"/></radialGradient>
+<radialGradient id="light"><stop stop-color="#eaffce"/><stop offset=".37" stop-color="#85ffb2"/><stop offset="1" stop-color="#00ddad" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#e1e6df"/><stop offset=".22" stop-color="#8b9ba1"/><stop offset=".49" stop-color="#485557"/><stop offset=".83" stop-color="#81939b"/><stop offset="1" stop-color="#334351"/></linearGradient>
+</defs>
+<rect width="128" height="128" rx="9" fill="#0c171d"/>
+<rect x="4" y="4" width="120" height="120" rx="7" fill="url(#well)" stroke="#677c80" stroke-width="3"/>
+<path fill="#394749" stroke="#131e22" stroke-width="2" d="M7 8H43L8 43ZM120 8V43L85 8ZM7 120V85L43 120ZM120 120H85L120 85Z"/>
+<path stroke="#b58a52" stroke-width="3" fill="none" d="M13 39V13H36M92 13H114V38M13 89V114H36M114 88V114H92M21 19V29M106 19V29M21 100V110M106 100V110"/>
+<circle cx="64" cy="65" r="53" fill="#0c161c" stroke="#81918a" stroke-width="2"/>
+<circle cx="64" cy="64" r="48" fill="url(#well)" stroke="url(#rim)" stroke-width="7"/>
+<circle cx="64" cy="64" r="39" fill="none" stroke="#111b21" stroke-width="15" stroke-dasharray="17 3.42"/>
+<circle cx="64" cy="64" r="39" fill="none" stroke="#658880" stroke-width="11" stroke-dasharray="15 5.42"/>
+<circle cx="64" cy="64" r="39" fill="none" stroke="#b7ffd2" stroke-width="6" stroke-dasharray="2 3.1"/>
+<circle cx="64" cy="64" r="28" fill="url(#well)" stroke="url(#rim)" stroke-width="5"/>
+<path fill="url(#rim)" stroke="#1a2933" stroke-width="2" d="M56 7H72L70 32L64 38L58 32ZM56 121H72L70 96L64 90L58 96ZM7 56V72L32 70L38 64L32 58ZM121 56V72L96 70L90 64L96 58Z"/>
+<path fill="#112828" d="M61 11H67V28H61ZM61 100H67V117H61ZM10 61H28V67H10ZM100 61H118V67H100Z"/>
+<path fill="#b7ffcf" d="M63 12H65V22H63ZM63 106H65V116H63ZM11 63H21V65H11ZM107 63H117V65H107Z"/>
+<circle cx="64" cy="64" r="22" fill="none" stroke="#83d5be" stroke-width="5" stroke-dasharray="8 3.52"/>
+<circle cx="64" cy="64" r="33" fill="url(#light)"/>
+<circle cx="64" cy="64" r="12" fill="#f7fff0" stroke="#94ecc7" stroke-width="2"/>
+<path stroke="#ffcb8b" stroke-width="2" d="M42 8H51M77 8H86M43 120H51M77 120H86"/>
+</svg>

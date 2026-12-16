@@ -7,12 +7,12 @@ namespace Uzay.Sim.World;
 
 /// <summary>
 /// Kapı yerleri (v0.70; önceden yalnız çizimde, ShipView.Doors.cs içinde hesaplanıyordu ve tayfa kapısız duvardan geçebiliyordu).
-/// Oda = iç hacimli parça (reaktör, ambar, köprü, yaşam odası...): koridor, kapı parçası ve dış donanım (<see cref="Interior.Mount"/>) oda değildir.
+/// Yürünebilir modüller birer odadır. Koridorlar ve kapı hücreleri açık geçişlerdir.
 /// Odanın başka bir parçaya ya da boş zemine bakan her kenarı duvardır; geçiş yalnız kapıdan olur:
 /// 1. yol kapıları: tayfa yollarının (<see cref="Interior.Report.Doors"/>) oda sınırını geçtiği kenarlar; aynı odanın aynı yüzünde
 ///    (aynı komşu odaya, ya da koridora bakan aynı yüzde) tek kapı kalır: oda merkezine en yakın olan;
 /// 2. hiç kapısı olmayan odaya tek kapı: önce koridora/boş zemine, yoksa başka bir odaya, oda merkezine en yakın kenar.
-/// Tayfa ajanları <see cref="Logistics.Path"/> ile <c>doors: true</c> yürür: duvardan geçmek son çaredir (kapalı kalmasınlar diye yasak değil, çok pahalı).
+/// Tayfa ajanları <see cref="Logistics.Path"/> ile <c>doors: true</c> yürür. Kapısız duvar ve zırh geçit vermez.
 /// Görüntü (ShipView.Doors.cs) aynı listeyi çizer.
 /// </summary>
 public static class Doors
@@ -29,8 +29,54 @@ public static class Doors
         public required Site[] Sites { get; init; }
         /// <summary>Hücre sahibi: parça indeksi, boş zemin -1, gövde dışı -2.</summary>
         public required int[,] Owner { get; init; }
+        internal float[,] Floor { get; init; } = new float[0,0];
         public required bool[] Room { get; init; }
         public required HashSet<long> Edges { get; init; }
+        private int[,] zones = new int[0,0];
+        private readonly HashSet<int> staffed = new();
+
+        public bool Walkable(int x,int y) => (uint)x < (uint)Floor.GetLength(0) &&
+            (uint)y < (uint)Floor.GetLength(1) && Floor[x,y] > 0;
+
+        private int Zone(Vector2 point)
+        {
+            int x=(int)MathF.Floor(point.X),y=(int)MathF.Floor(point.Y);
+            return Walkable(x,y) ? zones[x,y] : 0;
+        }
+
+        public bool Connected(Vector2 a,Vector2 b) => Zone(a) is var z && z>0 && z==Zone(b);
+        public bool Accessible(Vector2 point) => staffed.Contains(Zone(point));
+
+        // Cache connected areas after the final door edits. Crew from different
+        // cabins can work in separate areas, but cannot exchange deliveries.
+        internal void Index(ShipDesign d)
+        {
+            int w=Floor.GetLength(0),h=Floor.GetLength(1),zone=0;
+            zones=new int[w,h];
+            var q=new Queue<(int,int)>();
+            for(int y=0;y<h;y++)
+            for(int x=0;x<w;x++)
+            {
+                if(!Walkable(x,y)||zones[x,y]!=0)continue;
+                zones[x,y]=++zone;
+                q.Enqueue((x,y));
+                while(q.TryDequeue(out var cell))
+                {
+                    var (a,b)=cell;
+                    foreach(var (dx,dy) in Steps)
+                    {
+                        int u=a+dx,v=b+dy;
+                        if(!Walkable(u,v)||zones[u,v]!=0||Wall(a,b,u,v))continue;
+                        zones[u,v]=zone;
+                        q.Enqueue((u,v));
+                    }
+                }
+            }
+            foreach(var p in d.Parts)
+                if(Logistics.IsQuarters(p.Def)||p.Def.Category==PartCategory.Bridge)
+                    staffed.Add(Zone(p.CellCenter));
+            staffed.Remove(0);
+        }
 
         /// <summary>Komşu iki hücre arasında duvar var mı (kapısız oda kenarı)?</summary>
         public bool Wall(int ax, int ay, int bx, int by)
@@ -51,7 +97,44 @@ public static class Doors
         return Math.Min(a, b) * 1_000_000L + Math.Max(a, b);
     }
 
-    public static bool IsRoom(PartDef d) => !Interior.Mount(d) && !Logistics.IsCorridor(d) && !Logistics.IsDoor(d);
+    public static bool IsRoom(PartDef d) => !Logistics.BlocksCrew(d) && !Logistics.IsCorridor(d) && !Logistics.IsDoor(d);
+
+    public static bool CanPlace(Map map,Bulkhead edge)
+    {
+        int w=map.Owner.GetLength(0),h=map.Owner.GetLength(1);
+        if((uint)edge.X>=(uint)w||(uint)edge.Y>=(uint)h||edge.X2>=w||edge.Y2>=h)return false;
+        int a=map.Owner[edge.X,edge.Y],b=map.Owner[edge.X2,edge.Y2];
+        return a!=-2 && b!=-2 && a!=b && (a>=0&&map.Room[a]||b>=0&&map.Room[b]) &&
+            map.Floor[edge.X,edge.Y]>0 && map.Floor[edge.X2,edge.Y2]>0;
+    }
+
+    public static bool Has(Map map,Bulkhead edge)=>map.Edges.Contains(Key(edge.X,edge.Y,edge.X2,edge.Y2));
+
+    // Removing a bridge in the walkable graph would strand the crew.
+    public static bool CanClose(Map map,Bulkhead edge)
+    {
+        if(!CanPlace(map,edge)||!Has(map,edge))return false;
+        var seen=new bool[map.Owner.GetLength(0),map.Owner.GetLength(1)];
+        var q=new Queue<(int,int)>();
+        q.Enqueue((edge.X,edge.Y));
+        seen[edge.X,edge.Y]=true;
+        long blocked=Key(edge.X,edge.Y,edge.X2,edge.Y2);
+        while(q.TryDequeue(out var cell))
+        {
+            var (x,y)=cell;
+            foreach(var (dx,dy) in Steps)
+            {
+                int u=x+dx,v=y+dy;
+                if((uint)u>=(uint)seen.GetLength(0)||(uint)v>=(uint)seen.GetLength(1)||seen[u,v]||
+                    map.Floor[u,v]<=0||Key(x,y,u,v)==blocked||map.Wall(x,y,u,v))continue;
+                if(u==edge.X2 && v==edge.Y2)return true;
+                seen[u,v]=true;
+                q.Enqueue((u,v));
+            }
+        }
+        return false;
+    }
+    static readonly (int,int)[] Steps=[(1,0),(-1,0),(0,1),(0,-1)];
 
     private static Map Compute(ShipDesign d)
     {
@@ -108,14 +191,14 @@ public static class Doors
                 {
                     int o = At(x + ox, y + oy);
                     if (o == -2 || o == i) continue;
-                    if (o >= 0 && (Interior.Mount(d.Parts[o].Def) || Logistics.IsDoor(d.Parts[o].Def))) continue;
+                    if (o >= 0 && Logistics.BlocksCrew(d.Parts[o].Def)) continue;
                     float score = new Vector2(x + 0.5f + ox * 0.5f - p.CX, y + 0.5f + oy * 0.5f - p.CY).LengthSquared() + (Open(o) ? 0f : 100f);
                     if (score < bestS) { bestS = score; pick = (x, y, x + ox, y + oy); found = true; }
                 }
             if (found) Add(pick.Item1, pick.Item2, pick.Item3, pick.Item4);
         }
         // 3. bağlantı: kapılarla birbirine açılan ama koridora çıkmayan oda kümesi kalmasın (yoksa tayfa duvardan geçmek zorunda kalır)
-        var map = new Map { Sites = Array.Empty<Site>(), Owner = owner, Room = room, Edges = edges };
+        var map = new Map { Floor=cost, Sites = Array.Empty<Site>(), Owner = owner, Room = room, Edges = edges };
         var comp = new int[w, h];
         var dirs = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
         for (int guard = 0; guard < 64; guard++)
@@ -148,13 +231,14 @@ public static class Doors
                 for (int x = 0; x < w; x++)
                 {
                     int o = owner[x, y];
-                    if (comp[x, y] < 0 || comp[x, y] == main || o < 0 || !room[o]) continue;
+                    // A stranded corridor may border a room in the main component only.
+                    if (comp[x, y] < 0 || o < 0 || !room[o]) continue;
                     foreach (var (dx, dy) in dirs)
                     {
                         int nx = x + dx, ny = y + dy;
                         if (nx < 0 || ny < 0 || nx >= w || ny >= h || comp[nx, ny] < 0 || comp[nx, ny] == comp[x, y]) continue;
                         int on = owner[nx, ny];
-                        if (on >= 0 && Logistics.IsDoor(d.Parts[on].Def)) continue;
+                        if (!map.Wall(x,y,nx,ny)) continue;
                         float score = (comp[nx, ny] == main ? 0f : 1000f) + (Open(on) ? 0f : 100f)
                             + new Vector2(x + 0.5f + dx * 0.5f - d.Parts[o].CX, y + 0.5f + dy * 0.5f - d.Parts[o].CY).LengthSquared() + 0.001f * (y * w + x);
                         if (score < bestS) { bestS = score; pick = (x, y, nx, ny); found = true; }
@@ -163,6 +247,18 @@ public static class Doors
             if (!found) break; // kalan kümeler oda değil (zırhla çevrili boş zemin gibi)
             Add(pick.Item1, pick.Item2, pick.Item3, pick.Item4);
         }
-        return new Map { Sites = list.ToArray(), Owner = owner, Room = room, Edges = edges };
+        if(d.Blueprint.Deck?.Doors is {Length:>0} changes)
+        {
+            // Apply openings first. Revalidate closures after every hull refit.
+            foreach(var e in changes)
+                if(e.Open&&CanPlace(map,e))Add(e.X,e.Y,e.X2,e.Y2);
+            foreach(var e in changes)
+                if(!e.Open && CanClose(map,e))
+                    edges.Remove(Key(e.X,e.Y,e.X2,e.Y2));
+            list.RemoveAll(p=>!edges.Contains(Key(p.Ax,p.Ay,p.Bx,p.By)));
+        }
+        var result = new Map { Floor=cost, Sites = list.ToArray(), Owner = owner, Room = room, Edges = edges };
+        result.Index(d);
+        return result;
     }
 }

@@ -112,6 +112,9 @@ public sealed record ShipSave
     public Dictionary<string, float> Cargo { get; init; } = new();
     /// <summary>-1 = eski kayıt, dolu depo.</summary>
     public int Ammo { get; init; } = -1;
+    public float[]? Prepared {get;init;}
+    public float[]? RoomBuffer {get;init;}
+    public Stowed[]? Stowed {get;init;}
 }
 
 public sealed record StationSave(string Id, Dictionary<string, float> Stock);
@@ -138,6 +141,9 @@ public static class SaveSystem
                 CellHp = p.Cells?.Hp.ToArray(),
                 Cargo = p.Cargo.ToDictionary(kv => kv.Key, kv => kv.Value),
                 Ammo = p.Ammo,
+                Stowed = RoomCargo.For(p).Capture(),
+                Prepared = p.CrewLog?.Prepared?.ToArray(),
+                RoomBuffer = p.CrewLog?.Buffer.ToArray(),
             };
         }
         var g = sim.Galaxy;
@@ -285,6 +291,8 @@ public static class SaveSystem
                 Uzay.Sim.Combat.HullDamage.Load(ship, ps.CellHp);
                 ship.Shield = Math.Clamp(ps.Shield, 0, ship.ShieldMax);
                 foreach (var (g, a) in ps.Cargo) ship.AddCargo(g, a);
+                if(ps.Stowed!=null)RoomCargo.For(ship).Restore(ps.Stowed);
+                RoomStores.Load(ship,ps.Prepared,ps.RoomBuffer);
                 if (ps.Ammo >= 0) ship.Ammo = Math.Min(ps.Ammo, ship.AmmoMax);
             }
         }

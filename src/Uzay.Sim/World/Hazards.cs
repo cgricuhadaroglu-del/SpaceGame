@@ -56,6 +56,20 @@ public static class Hazards
     /// <summary>Her adım (uçuştan sonra): bölgedeki gemilere etki.</summary>
     public static void Step(Simulation sim, float dt)
     {
+        foreach (var zone in sim.CurrentSystem.Weather)
+        {
+            if (zone.Kind != "solar") continue;
+            foreach (var ship in sim.Ships)
+            {
+                if (ship.Destroyed) continue;
+                float d = Vector2.DistanceSquared(ship.Position,zone.Center);
+                if (d >= zone.Radius * zone.Radius || SpaceWeather.Safe(sim.CurrentSystem,ship.Position)) continue;
+                float dose = dt * (1f - MathF.Sqrt(d) / zone.Radius) * 2;
+                if (ship.Shield > 0) ship.Shield = Math.Max(0,ship.Shield - RadiationShield * dose);
+                else if (ship.HullHp > ship.HullMax * RadiationFloor)
+                    ship.HullHp = Math.Max(ship.HullMax * RadiationFloor,ship.HullHp - RadiationHull * dose);
+            }
+        }
         if (sim.CurrentSystem.Hazard is not { } h) return;
         foreach (var s in sim.Ships)
         {

@@ -196,6 +196,8 @@ public sealed class Ship
     public float MaxWeaponRange { get; private set; }
     public float MainProjectileSpeed { get; private set; } = 40f;
     public bool PowerOk => CurrentStats.PowerBalance >= 0;
+    public float ImpactReceived { get; internal set; }
+    public float ImpactDealt { get; internal set; }
     /// <summary>Kademeli güç (görev 171): üretim / tüketim, 0-1. Reaktör kaybında silahlar yavaşlar, hemen susmaz.</summary>
     public float PowerRatio => CurrentStats.PowerDraw <= 0 ? 1f : Math.Clamp((CurrentStats.PowerOutput + CapFeed) / CurrentStats.PowerDraw, 0f, 1f);
 
@@ -215,9 +217,10 @@ public sealed class Ship
         float v = _cargo.GetValueOrDefault(good) + amount;
         if (v <= 0.0001f) _cargo.Remove(good);
         else _cargo[good] = v;
+        World.RoomCargo.Changed(this,good);
     }
 
-    public void ClearCargo() => _cargo.Clear();
+    public void ClearCargo() { _cargo.Clear(); World.RoomCargo.Clear(this); }
 
     /// <summary>Bir önceki adımdaki değerler; görüntü katmanı Alpha ile ara değer bulur.</summary>
     public Vector2 PrevPosition { get; internal set; }

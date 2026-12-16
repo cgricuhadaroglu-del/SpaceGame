@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<path fill="#101922" d="M0 0H64V64H0Z"/>
+<path stroke="#445667" stroke-width="4" fill="none" d="M0 0L64 64M64 0L0 64M0 2H64M0 62H64M2 0V64M62 0V64M32 0V64M0 32H64"/>
+<path stroke="#a8bdc4" stroke-width="1.4" fill="none" d="M1 0L64 63M63 0L0 63M0 1H64M0 61H64M1 0V64M61 0V64M31 0V64M0 31H64M0 32L32 0L64 32L32 64Z"/>
+<path fill="#738c97" stroke="#152533" stroke-width="2" d="M26 26H38V38H26Z"/><circle cx="32" cy="32" r="2" fill="#f1ae63"/>
+</svg>

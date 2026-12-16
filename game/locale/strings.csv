@@ -4976,3 +4976,192 @@ ARMOR_MAT_BIO,Living plate,Canlı plaka
 ARMOR_MAT_REACTIVE,Reactive,Reaktif
 ARMOR_MAT_NANITE,Nanite,Nanit
 EDITOR_HINT_SHAPE_TAKEN,This tile already holds a shaped piece: one shape per tile (remove it first),Bu karede zaten biçimli bir parça var: kare başına tek biçim (önce onu sök)
+
+GRID_SUPPLY,Supply,İkmal
+GRID_REPAIR,Repair,Onarım
+GRID_OPERATE,Operate,İşlet
+GRID_AUTO,Auto target,Otomatik hedef
+GRID_TARGET,Preferred room • click to change,Öncelikli oda • tıkla ve değiştir
+GRID_PRIORITY,0 off • 1 low • 2 normal • 3 first • click role to reset,0 kapalı • 1 düşük • 2 normal • 3 yüksek • role tıklayarak sıfırla
+GRID_IDLE,Resting,Dinleniyor
+GRID_PICKUP,Collecting,Yük alıyor
+GRID_AMMO,Ammo,Mühimmat
+GRID_POWER,Energy,Enerji
+GRID_MISSILE,Missile,Füze
+GRID_WORK,Damage control,Hasar kontrolü
+GRID_STATION,On duty,Görevde
+GRID_RESERVE,Reserve,Yedek
+GRID_ROUTE,Supply route,İkmal rotası
+GRID_WATCH,Crew assignments,Tayfa görevleri
+GRID_DECK,Deck assignments,Güverte görevleri
+GRID_BERTH,Apply orders to cabin,Koğuşa uygula
+GRID_COPIED,Orders copied to,Görevlerin kopyalandığı kişi sayısı
+GRID_ROUTE_HINT,Choose a crew member. Select a destination or a supply room on the deck.,Tayfadan birini seç. Plandan hedef veya ikmal odası belirle.
+GRID_DEST,Destination,Hedef
+GRID_DEPOT,Source,Kaynak
+GRID_CLEAR,Clear route,Rotayı kaldır
+GRID_AUTO_SHORT,Auto,Otomatik
+GRID_CELL,Charge,Doluluk
+GRID_FROM,From,Çıkış
+GRID_GROUP,Cabin,Koğuş
+GRID_PEOPLE,Crew,Tayfa
+GRID_NO_TARGET,Select a compatible room,Uygun bir oda seç
+GRID_LOADS,Deliveries,Teslimat
+GRID_SQUAD,Copy priorities and route to everyone in the same cabin,Aynı koğuştaki herkese öncelikleri ve rotayı kopyala
+GRID_NONE,No source,Kaynak yok
+GRID_ORBIT,System chart,Sistem haritası
+GRID_PLOT,Mark on HUD,Uçuşta işaretle
+GRID_LOCAL_GUIDE,Select a port or gate to mark it during flight.,Uçuşta işaretlemek için istasyon veya kapı seç.
+GRID_PORT,Stations,İstasyonlar
+GRID_GATES,Jump gates,Atlama kapıları
+GRID_SHIP,Your ship,Gemin
+GRID_DISTANCE,Distance,Mesafe
+GRID_EXIT_CHART,Galaxy,Galaksi
+GRID_ORBITS,Orbits,Yörüngeler
+GRID_HISTORY,Undo steps • Redo steps,Geri alma • Yineleme
+GRID_FEED,Supply lines,İkmal hatları
+GRID_FEED_TIP,Show the route from each supply room to its consumers,Her ikmal odasından tüketicilere giden yolu göster
+GRID_DRY,Missing source,Kaynak eksik
+GRID_SPEED,Travel time,Yol süresi
+GRID_ORIGIN,Home,Koğuş
+GRID_WALK,Walking,Yürüyor
+GRID_LOCK,Preferred source for compatible jobs,Uyumlu işler için tercih edilen kaynak
+GRID_PLAN,Blueprint,Plan modu
+GRID_PLAN_TIP,Place separate sections now and join before flight. Marked in blue.,Bölümleri ayrı kurup uçuştan önce birleştir. Plan mavi gösterilir.
+GRID_SEED,Start with part,Parçayla başla
+GRID_SEED_TIP,Choose one part from the palette and start a new hull from that part.,Listeden bir parça seç ve yeni gövdeye o parçayla başla.
+GRID_SEED_PICK,Pick the first module from the palette. Click again to cancel.,Listeden ilk modülü seç. İptal için tekrar tıkla.
+GRID_PACK,Fit to parts,Parçalara uydur
+GRID_PACK_TIP,Remove empty tiles. Corridors and installed parts keep their positions.,Boş hücreleri kaldır. Koridorlar ve takılı parçalar yerini korur.
+GRID_PACK_FAIL,Align parts to the grid without overlapping first.,Önce parçaları çakışmadan ızgaraya hizala.
+GRID_REVERT,Revert plan,Planı geri al
+GRID_REVERT_TIP,Restore the layout from the start of blueprint mode,Plan modunun başındaki yerleşime dön
+GRID_JOIN,Connect all sections before saving or flying,Kayıt ve uçuş için tüm bölümleri bağla
+GRID_BUILT,Layout updated,Yerleşim güncellendi
+GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
+GRID_BUILD_TITLE,Design a ship,Gemi tasarla
+GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A200,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A200
+GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
+GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
+GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
+GRID_HOW4,Box select and duplicate with Ctrl+D. Undo with Ctrl+Z. F5 launches a test fight in Free workshop. In career it pays for the refit.,Kutu çizerek seç. Ctrl+D ile çoğalt ve Ctrl+Z ile geri al. F5 serbest atölyede test savaşı başlatır. Kariyerde masrafı ödeyip değişiklikleri uygular.
+GRID_HOW5,Open U in flight. Choose the courier and click a destination on the plan. Select Source and click a reactor or cargo hold.,Uçuşta U tuşuna bas. Taşıyıcıyı seç ve planda hedef odaya tıkla. Kaynak düğmesine basarak reaktör veya ambar seç.
+GRID_BACK,Back to menu,Menüye dön
+GRID_STUDIO,Free workshop,Serbest atölye
+GRID_STUDIO_TRY,Test flight (F5),Deneme uçuşu (F5)
+GRID_STUDIO_INFO,Free design • Save to library • F5 for a test fight,Serbest tasarım • Kitaplığa kaydet • F5 ile test savaşı
+GRID_STUDIO_TIP,Design ships outside your career and test them without spending credits,Kariyerden ayrı gemiler tasarla ve kredi harcamadan uçuş denemesi yap
+GRID_DOCKTOOLS,Build,İnşa
+GRID_DOORS,Doors,Kapılar
+GRID_DYE,Paint,Boya
+GRID_STOCK,Stocks,Stoklar
+GRID_DHINT,Click a shared wall • right click removes • Shift resets,Ortak duvara tıkla • sağ tıkla sök • Shift ile sıfırla
+GRID_DFAIL,Keep a route open. Add another door first.,Önce başka bir kapı aç. Bu geçiş son çıkış.
+GRID_DWALL,Choose a shared room edge on the deck,Güvertede bir odanın ortak kenarını seç
+GRID_DAUTO,Auto doors,Otomatik kapı
+GRID_DPAINT,Drag to paint • Shift fills a room • right click erases • Alt samples,Sürükle ve boya • Shift odayı doldurur • sağ tık siler • Alt renk alır
+GRID_DSLOT,Select a hold cell • Shift assigns a room • right click clears,Ambar hücresi seç • Shift odayı atar • sağ tık temizler
+GRID_DSUPPLY,Click a reactor or supply room • right click resets,Reaktöre veya ikmal odasına tıkla • sağ tık sıfırlar
+GRID_DRESET,Clear layer,Katmanı sil
+GRID_BASE,Base paint,Zemin
+GRID_MARK,Decal,Desen
+GRID_FULL,Whole hull,Tüm gövde
+GRID_DRACK,Cargo cells,Ambar hücreleri
+GRID_DKIND,Supply rooms,İkmal odaları
+GRID_ANY,Automatic,Otomatik
+GRID_SUP1,Ammo,Mühimmat
+GRID_SUP2,Battery,Pil
+GRID_SUP3,Missile,Füze
+GRID_SUP4,Disabled,Kapalı
+GRID_DGOOD,Select a cargo cell,Ambar hücresi seç
+GRID_BADKIND,Incompatible supply room,Bu oda seçilen yükü hazırlayamıyor
+GRID_BINSEL,Select a loaded cell then a destination. Right click to cancel.,Dolu hücreyi ve ardından hedefi seç. Sağ tıkla iptal et.
+GRID_EMPTY,Empty,Boş
+GRID_HOLD,Hull reserve,Gövde deposu
+GRID_MOVED,Transferred,Aktarılan
+GRID_BLOCKED,Incompatible or full cell,Hücre uyumsuz veya dolu
+GRID_ONHAND,Ready loads,Hazır yükler
+GRID_DCREW,Crew routes,Tayfa yolları
+GRID_ASSIGN,Reserved,Ayrılan
+GRID_FLIP,Flip,Yansıt
+GRID_TURN,Rotate,Döndür
+GRID_DTOTAL,Total cargo,Toplam yük
+GRID_DNOSLOTS,No cargo bay installed. Cargo stays in the hull reserve.,Ambar takılı değil. Yük gövde deposunda kalır.
+GRID_DCHECK,Select a supply room to inspect its ready loads.,Hazır yükleri görmek için bir ikmal odası seç.
+GRID_DFULL,Choose a loaded cell first.,Önce dolu bir hücre seç.
+GRID_DLOST,Room out of service,Oda devre dışı
+GRID_DNOSOURCE,No supply rooms available,Kullanılabilir ikmal odası yok
+GRID_DREADY,Available,Mevcut
+GRID_DTYPES,Allowed loads,İzin verilen yükler
+GRID_DTRANSFER,Select a destination or click the source again to cancel.,Hedefi seç veya iptal için kaynağa yeniden tıkla.
+GRID_DGUIDE,Use Doors and Paint in the workshop. Set cargo and supply rules in Stocks. Press U in flight to move cargo and inspect supplies.,Atölyede Kapılar ve Boya araçlarını kullan. Stoklar ile ambar ve ikmal kurallarını belirle. Uçuşta U ile yük taşı ve ikmali incele.
+GRID_WTEST,Test route,Yolu dene
+GRID_WPICK,Click two walkable cells. Right click clears the route.,Yürünebilen iki hücreye tıkla. Sağ tık rotayı siler.
+GRID_WBLOCK,No passage,Geçiş yok
+GRID_WLOST,Rooms cut off from bridge and cabins,Köprü ve koğuşlardan ulaşılamayan oda
+GRID_WACCESS,All rooms reachable,Tüm odalara erişim var
+GRID_WDRY,No supply route,İkmal rotası yok
+GRID_WSEC,sec,sn
+GRID_WROOM,Paint selection,Seçimi boya
+GRID_WBOX,Rectangle,Dikdörtgen
+GRID_WCLEAR,Erase selection,Seçimi sil
+GRID_WPICKSEL,Select parts in Build first.,Önce İnşa sekmesinde parçaları seç.
+GRID_WSETS,Part groups,Parça grupları
+GRID_WSAVE,Save selection,Seçimi sakla
+GRID_WLOAD,Use group,Grubu al
+GRID_WTIP,Select parts in Build. Save in one of six slots. Use the group in any design.,İnşa modunda parçaları seç. Altı yuvadan birine kaydet ve istediğin gemide kullan.
+GRID_WSTORED,Group saved,Grup kaydedildi
+GRID_WERR,Group unavailable,Grup kullanılamıyor
+GRID_WCLASS,Designs,Tasarımlar
+GRID_WBRUSH,Brush,Fırça
+GRID_WPANEL,Hold Ctrl and drag to paint a rectangle. Shift fills a room. Alt samples.,Ctrl ile dikdörtgen çiz. Shift odayı doldurur. Alt örnek alır.
+GRID_WHULL,Paint the entire hull,Tüm gövdeyi boya
+GRID_WGROUP,Choose a saved group,Kayıtlı grubu seç
+GRID_WTURN,Turn paint counterclockwise,Deseni sola döndür
+GRID_WSTEP,Step through rooms using doors. Red rooms have no route to a bridge or cabin.,Kapılarla odalardan geç. Kırmızı odaların köprü veya koğuşa yolu yok.
+GRID_DESIGNS,Specialist designs,Özel gemi planları
+GRID_KESTREL,Kestrel · Courier,Kerkenez · Kurye
+GRID_GRAB,Claw · Miner,Kıskaç · Madenci
+GRID_SPINDLE,Spindle · Freighter,İğ · Yük gemisi
+GRID_CINDER,Cinder · Refinery,Köz · Rafineri
+GRID_HALO,Halo · Rescue,Hale · Kurtarma
+GRID_DART,Dart · Escort,Temren · Eskort
+GRID_LOOM,Loom · Production,Tezgâh · Üretim
+GRID_WHALE,Whale · Convoy,Balina · Konvoy
+GRID_SKATE,Stingray · Wing,Vatoz · Kanat
+GRID_CRESCENT,Crown · Ring station,Taç · Halka gemi
+GRID_FORK,Crane · Industrial,Torna · Sanayi
+GRID_FOG,Fog · Reduced sight,Sis · Düşük görüş
+GRID_SOLAR,Stellar radiation,Yıldız radyasyonu
+GRID_WORKS,Production & damage,Üretim ve hasar
+GRID_WORKHELP,Select a recipe to make one. Turn on Queue to schedule production. Hover for blocked stock.,Tek ürün için tarife bas. Sıralamak için Kuyruğa ekle seçeneğini aç. Erişilemeyen stok için tarifin üzerinde bekle.
+GRID_MADE,Made,Üretildi
+GRID_MAKEReady,Make one,1 adet üret
+GRID_MAKEMissingRoom,Working module required,Çalışır modül gerekli
+GRID_MAKEOffline,No power or ship disabled,Enerji yok veya gemi devre dışı
+GRID_MAKEMissingStock,Missing inputs,Eksik malzeme
+GRID_MAKENoPath,Crew route blocked,Tayfa yolu kapalı
+GRID_MAKEFull,Cargo full,Ambar dolu
+GRID_DMG,Hits · received / dealt,İsabet · alınan / verilen
+GRID_DAMAGED,Damaged parts,Hasarlı parçalar
+GRID_QMODE,Queue,Kuyruğa ekle
+GRID_QCHAIN,Chain,Zincir
+GRID_QCHAINHELP,Queue missing intermediate products first. Existing orders count towards stock.,Eksik ara ürünleri önce sıraya koyar. Önceki siparişleri hesaba katar.
+GRID_QCOMPOSE,Queue with inputs,Ara ürünlerle sırala
+GRID_QADD,Add one to queue,Sıraya bir adet ekle
+GRID_QEMPTY,Queue empty · Select a recipe,Kuyruk boş · Bir tarif seç
+GRID_QADDED,Queued,Sıraya alındı
+GRID_QFULL,Queue full,Kuyruk dolu
+GRID_QCANCEL,Cancel first,İlkini iptal et
+GRID_QAUTO,Pause automatic production,Otomatik üretimi duraklat
+GRID_QRESUME,Resume automatic production,Otomatik üretimi sürdür
+GRID_QHELP,Automatic production waits for all queued orders to finish.,Otomatik üretim sıradaki tüm işlerin bitmesini bekler.
+GRID_QLOCK,Unreachable stock,Erişilemeyen stok
+GRID_QSEC,s,sn
+GRID_QHAUL,Hauling inputs,Malzeme taşınıyor
+GRID_QNOCREW,Assign a hauler,İkmalci ata
+GRID_EXTERIOR,Exterior,Dış kaplama
+GRID_GRADIENT,Gradient,Geçiş
+GRID_STROKE,Line,Çizgi
+GRID_ENDINK,End colour for a line or rectangle,Çizgi veya dikdörtgenin bitiş rengi

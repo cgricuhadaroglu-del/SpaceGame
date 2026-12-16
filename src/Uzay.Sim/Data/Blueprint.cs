@@ -13,6 +13,7 @@ public sealed record Blueprint
     public List<PartPlacement> Parts { get; init; } = new();
     /// <summary>İsteğe bağlı çizilmiş gövde şekli ('#' dolu, '.' boş); null = şablon gövdenin kendi şekli (C13).</summary>
     public string[]? Shape { get; init; }
+    public DeckPlan? Deck { get; init; }
     /// <summary>Savaş duruşu (tur 34, Cosmoteer GAP 2); null = varsayılan (orta mesafe, burun, yörüngesiz).</summary>
     public StanceDef? Stance { get; init; }
     /// <summary>Karo gövde görünümü (v0.44): benzersiz gemilerin kendi paleti (kor, yolcu, filiz, sur, gri); null = sahibinin stili.</summary>

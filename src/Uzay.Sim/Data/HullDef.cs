@@ -7,6 +7,8 @@ namespace Uzay.Sim.Data;
 /// </summary>
 public sealed record HullDef
 {
+    // Editor snapshots hold the current layer data without changing the catalog.
+    [System.Text.Json.Serialization.JsonIgnore] public DeckPlan? DraftDeck { get; init; }
     public required string Id { get; init; }
     /// <summary>Teknoloji kademesi 1-5.</summary>
     public int Tier { get; init; } = 1;

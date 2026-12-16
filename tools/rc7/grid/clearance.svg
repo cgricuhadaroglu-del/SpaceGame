@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="48" viewBox="0 0 120 48">
+<path fill="#fbb265" opacity=".16" d="M0 0H120V48H0Z"/>
+<path fill="#ffc777" opacity=".45" d="M0 0H9L0 9ZM0 19L19 0H29L0 29ZM0 39L39 0H49L1 48H0ZM11 48L59 0H69L21 48ZM31 48L79 0H89L41 48ZM51 48L99 0H109L61 48ZM71 48L119 0H120V9L81 48ZM91 48L120 19V29L101 48ZM111 48L120 39V48Z"/>
+<path stroke="#ffa751" stroke-width="2" fill="none" d="M1 1H119V47H1Z"/>
+</svg>

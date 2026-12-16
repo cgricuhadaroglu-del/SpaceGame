@@ -16,6 +16,8 @@ public sealed class CrewMember
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public CrewRole Role { get; set; }
+    // Null keeps pre-A198 saves and automatic roles on the default schedule.
+    public CrewOrders? Orders { get; set; }
     public float Xp { get; set; }
     public int Hauls { get; set; }
     public int Repairs { get; set; }
@@ -29,10 +31,11 @@ public sealed class CrewMember
 public sealed class CrewAgent
 {
     public Vector2 Pos, Dest;
-    /// <summary>0 boşta, 1 kaynağa gidiyor, 2 silaha taşıyor, 3 onarım/yangın/yama başında, 4 silah başında (topçu).</summary>
+    /// <summary>0 boşta, 1 ikmal, 2 teslimat, 3 onarım, 4 görev yeri, 5 ambar yolunda, 6 üretime taşıyor.</summary>
     public int Task;
+    internal Manufacturing.Shipment? Freight;
     public int Part = -1, Source = -1;
-    /// <summary>0 yok, 1 mermi, 2 enerji, 3 füze.</summary>
+    /// <summary>0 yok, 1 mermi, 2 enerji, 3 füze, 4 üretim malzemesi.</summary>
     public int Carry;
     public float Wait;
     public CrewRole Role;
@@ -107,8 +110,21 @@ public static class Roster
     {
         if (Member(sim, id) is not { } c) return;
         c.Role = role;
+        SetOrders(sim, id, null);
+    }
+
+    public static void SetOrders(Simulation sim, int id, CrewOrders? orders)
+    {
+        if (Member(sim, id) is not { } c) return;
+        c.Orders = orders;
         if (sim.PlayerShip?.Agents is { } list)
-            foreach (var a in list) if (a.Member == id) { a.Role = role; a.Task = 0; a.Carry = 0; a.Part = -1; }
+            foreach (var a in list) if (a.Member == id)
+            {
+                if (sim.PlayerShip.CrewLog is { } log) Drop(log, a);
+                a.Role = c.Role;
+                a.Task = 0; a.Part = a.Source = -1; a.Carry = 0;
+                a.Wait = 0; a.Path = null; a.Dest = a.Pos;
+            }
     }
 
     public static CrewRole CycleRole(Simulation sim, int id)
@@ -149,6 +165,7 @@ public static class Roster
         if (flag) Sync(sim);
         int n = CountFor(s.Design, flag);
         var list = new List<CrewAgent>(n);
+        if (s.CrewLog?.Incoming is { } pending) Array.Clear(pending);
         s.Agents = list; // HomeOf sayıyı buradan değil parametreden alır; liste aşağıda dolar
         for (int i = 0; i < n; i++)
         {
@@ -221,31 +238,13 @@ public static class Roster
         sim.Mech.AgentCount = count;
     }
 
-    private static int CarryKind(PartDef d) => Missiles.IsLauncher(d) ? 3 : d.Magazine > 0 ? 1 : 2;
-
-    private static int NearestSource(Ship s, Vector2 from, int kind)
-    {
-        var parts = s.Design.Parts;
-        int best = -1; float bd = float.MaxValue;
-        for (int i = 0; i < parts.Count; i++)
-        {
-            if (!s.IsPartAlive(i)) continue;
-            var d = parts[i].Def;
-            bool ok = kind == 2 ? d.Category == PartCategory.Reactor || d.Capacity > 0
-                : d.Category == PartCategory.Cargo || d.HasTag("supply") || d.HasTag("ammo") || d.Category == PartCategory.Reactor;
-            if (!ok) continue;
-            float dist = Manhattan(parts[i].CellCenter, from) + (kind != 2 && d.Category == PartCategory.Reactor ? 4f : 0f);
-            if (dist < bd) { bd = dist; best = i; }
-        }
-        return best;
-    }
-
     private static float Manhattan(Vector2 a, Vector2 b) => MathF.Abs(a.X - b.X) + MathF.Abs(a.Y - b.Y);
 
     /// <summary>Fiziksel taşıma ve müdahale adımı (Logistics.Supply yerine). Tampon yalnız teslimatla dolar.</summary>
     public static void Step(Simulation sim, Ship s, CrewState c, float dt)
     {
         var agents = s.Agents!;
+        RoomStores.Tick(s,dt);
         var parts = s.Design.Parts;
         if (c.Incoming is null || c.Incoming.Length != parts.Count) c.Incoming = new float[parts.Count];
         var info = Logistics.For(s.Design);
@@ -255,6 +254,12 @@ public static class Roster
         bool flag = s.Id == sim.PlayerShipId;
         foreach (var a in agents)
         {
+            if(a.Freight is {} cargo&&(!flag||!Manufacturing.Valid(sim.Mech,s,cargo)))
+            {
+                Drop(c,a);
+                a.Path=null;
+                a.Dest=a.Pos;
+            }
             if (a.Wait > 0)
             {
                 a.Wait -= dt;
@@ -266,8 +271,10 @@ public static class Roster
             switch (a.Task)
             {
                 case 1: // kaynağa vardı: yükü al
-                    if (a.Part < 0 || !s.IsPartAlive(a.Part)) { Drop(c, a); break; }
-                    a.Carry = CarryKind(parts[a.Part].Def);
+                    if (a.Part < 0 || !s.IsPartAlive(a.Part) || a.Source < 0 || !s.IsPartAlive(a.Source)) { Drop(c, a); break; }
+                    if (!Doors.For(s.Design).Connected(a.Pos,parts[a.Part].CellCenter)) { Drop(c,a); break; }
+                    a.Carry = CrewDispatch.LoadKind(parts[a.Part].Def);
+                    if (!RoomStores.Take(s,a.Source,a.Carry)) { Drop(c,a); break; }
                     a.Task = 2; Go(s, a, parts[a.Part].CellCenter); a.Wait = 0.15f;
                     break;
                 case 2: // silaha vardı: teslim et
@@ -281,8 +288,25 @@ public static class Roster
                     Drop(c, a);
                     break;
                 case 3: a.Wait = WorkTime; break;
+                case 5:
+                    a.Carry=4;
+                    a.Task=6;
+                    Go(s,a,parts[a.Part].CellCenter);
+                    a.Wait=.15f;
+                    break;
+                case 6:
+                    if(a.Freight is {} job)Manufacturing.Deliver(sim.Mech,job);
+                    Drop(c,a);
+                    break;
                 case 4:
-                    if (a.Part < 0 || !s.IsPartAlive(a.Part)) { a.Task = 0; a.Part = -1; }
+                    if (a.Part < 0 || !s.IsPartAlive(a.Part))
+                    { a.Task = 0; a.Part = -1; }
+                    else if (flag && Member(sim,a.Member)?.Orders is { } pref &&
+                             (pref.Repair >= pref.Operate || pref.Supply >= pref.Operate))
+                    {
+                        PickTask(sim, s, c, a);
+                        if (a.Task == 4) a.Wait = 0.2f;
+                    }
                     break;
             }
         }
@@ -292,6 +316,7 @@ public static class Roster
     {
         if (a.Part >= 0 && a.Task is 1 or 2 && c.Incoming is { } inc) inc[a.Part] = MathF.Max(0, inc[a.Part] - 1);
         a.Task = 0; a.Carry = 0; a.Part = -1; a.Source = -1;
+        a.Freight=null;
     }
 
     private static void FinishWork(Simulation sim, Ship s, CrewState c, CrewAgent a)
@@ -317,63 +342,110 @@ public static class Roster
     {
         var parts = s.Design.Parts;
         var inc = c.Incoming!;
-        if (a.Role == CrewRole.Engineer)
+        var orders = Member(sim, a.Member)?.Orders ?? CrewOrders.Default(a.Role);
+        var deck=Doors.For(s.Design);
+        bool CanVisit(Vector2 point)=>deck.Connected(a.Pos,point);
+        int assigned = orders.Resolve(s);
+        int priority = 0;
+        // Higher priorities win, ties favor emergency work, then supply.
+        int gun = -1, src = -1;
+        float low = Logistics.BufferShots - 0.5f;
+        if (orders.Supply > 0)
+        {
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (!CrewDispatch.Consumer(parts[i].Def) || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter)) continue;
+                float fill = c.Buffer[i] + inc[i] * Logistics.Load;
+                if (fill >= Logistics.BufferShots - 0.5f || (i != assigned && fill >= low)) continue;
+                int source = CrewDispatch.FindSource(s.Design, i, s, orders.ResolveDepot(s));
+                if (source < 0) continue;
+                gun = i; src = source; low = fill; priority = orders.Supply;
+                if (i == assigned) break;
+            }
+        }
+        int station = -1;
+        if (orders.Operate > priority)
+        {
+            float bestValue = 0;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                var d = parts[i].Def;
+                if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter) ||
+                    s.Agents!.Any(o => o != a && o.Task == 4 && o.Part == i)) continue;
+                float v = d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
+                if (i == assigned || v > bestValue)
+                {
+                    bestValue = v; station = i; priority = orders.Operate;
+                    if (i == assigned) break;
+                }
+            }
+        }
+        if (orders.Repair > 0 && orders.Repair >= priority)
         {
             // önce yangın, sonra yırtılma, sonra hasarlı parça
             int best = -1; float bd = float.MaxValue;
             for (int i = 0; i < parts.Count; i++)
             {
-                if (c.Fire[i] <= 0 || !s.IsPartAlive(i)) continue;
+                if (c.Fire[i] <= 0 || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter)) continue;
                 float d = Manhattan(parts[i].CellCenter, a.Pos);
                 if (d < bd) { bd = d; best = i; }
             }
             if (best >= 0) { a.Task = 3; a.Part = best; Go(s, a, parts[best].CellCenter); return; }
-            if (c.Breaches > 0 && c.Holes.Count > 0) { a.Task = 3; a.Part = -2; Go(s, a, c.Holes[0]); return; }
+            if (c.Breaches > 0 && c.Holes.Count > 0 && CanVisit(c.Holes[0])) { a.Task = 3; a.Part = -2; Go(s, a, c.Holes[0]); return; }
             for (int i = 0; i < parts.Count; i++)
             {
-                if (!s.IsPartAlive(i) || s.PartHp[i] >= parts[i].Def.Hp * 0.98f) continue;
-                float d = Manhattan(parts[i].CellCenter, a.Pos) + s.PartHp[i] / parts[i].Def.Hp * 6f;
+                if (!s.IsPartAlive(i) || s.PartHp[i] >= parts[i].Def.Hp * 0.98f || !CanVisit(parts[i].CellCenter)) continue;
+                float d = (i == assigned ? -1000f : 0f) + Manhattan(parts[i].CellCenter, a.Pos) + s.PartHp[i] / parts[i].Def.Hp * 6f;
                 if (d < bd) { bd = d; best = i; }
             }
             if (best >= 0) { a.Task = 3; a.Part = best; Go(s, a, parts[best].CellCenter); return; }
         }
-        if (a.Role == CrewRole.Gunner)
+        if (s.Id==sim.PlayerShipId && orders.Supply>0 && gun<0 && orders.Supply>=priority &&
+            Manufacturing.Next(sim.Mech,s,a) is {} job)
         {
-            // başında kimse olmayan en büyük silah
-            int best = -1; float bv = 0;
-            for (int i = 0; i < parts.Count; i++)
-            {
-                var d = parts[i].Def;
-                if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || s.Agents!.Any(o => o != a && o.Task == 4 && o.Part == i)) continue;
-                float v = d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
-                if (v > bv) { bv = v; best = i; }
-            }
-            if (best >= 0) { a.Task = 4; a.Part = best; Go(s, a, parts[best].CellCenter + new Vector2(-0.35f, 0.25f)); return; }
+            a.Task=5;
+            a.Freight=job;
+            a.Source=job.Source;
+            a.Part=job.Room;
+            Go(s,a,job.Point);
+            return;
         }
-        // taşıma: tamponu + yoldaki yükü en az olan silah
-        int gun = -1; float low = Logistics.BufferShots - 0.5f;
-        for (int i = 0; i < parts.Count; i++)
+        if (station >= 0)
         {
-            if (!Logistics.IsSupplied(parts[i].Def) || !s.IsPartAlive(i)) continue;
-            float v = c.Buffer[i] + inc[i] * Logistics.Load;
-            if (v < low) { low = v; gun = i; }
+            if (a.Task == 4 && a.Part == station) return;
+            a.Task = 4; a.Part = station;
+            var post=parts[station].CellCenter + new Vector2(-0.35f, 0.25f);
+            Go(s, a, CanVisit(post)?post:parts[station].CellCenter);
+            return;
         }
         if (gun < 0)
         {
             // iş yok: evine döner, dinlenir
             if (a.Path is not null) return; // eve yürüyor
             var home = HomeOf(s, s.Agents!.IndexOf(a), s.Agents.Count);
-            if (Manhattan(a.Pos, home) > 0.3f) Go(s, a, home);
+            if (Manhattan(a.Pos, home) > 0.3f && CanVisit(home)) Go(s, a, home);
             else a.Wait = 0.4f;
             return;
         }
-        int src = NearestSource(s, parts[gun].CellCenter, CarryKind(parts[gun].Def));
         a.Part = gun; a.Source = src; inc[gun] += 1;
-        if (src < 0) { a.Task = 2; a.Carry = CarryKind(parts[gun].Def); Go(s, a, parts[gun].CellCenter); return; }
         a.Task = 1; Go(s, a, parts[src].CellCenter);
     }
 
-    private static void Go(Ship s, CrewAgent a, Vector2 dest) { a.Dest = dest; a.Path = Logistics.Path(s.Design, a.Pos, dest, doors: true); a.PathAt = 0; }
+    private static void Go(Ship s, CrewAgent a, Vector2 dest)
+    {
+        var path=Logistics.Path(s.Design,a.Pos,dest,doors:true);
+        if(path.Count==0)
+        {
+            Drop(Logistics.State(s),a);
+            a.Path=null;
+            a.Dest=a.Pos;
+            a.Wait=.4f;
+            return;
+        }
+        a.Dest=dest;
+        a.Path=path;
+        a.PathAt=0;
+    }
 
     /// <summary>Yol noktalarını izler (koridor ucuz olduğu için yol koridordan geçer). Döner: hâlâ yolda mı.</summary>
     private static bool Move(CrewAgent a, float step)
@@ -411,6 +483,7 @@ public static class Roster
     /// <summary>Parça yok olunca içindeki tayfa: amiral gemisinde %25 kayıp (adlı tayfa ölür), diğerleri kaçar.</summary>
     public static void OnPartDestroyed(Simulation sim, Ship s, int part)
     {
+        Salvage.Spill(sim,s,part);
         if (s.Agents is not { } list || part < 0 || part >= s.Design.Parts.Count) return;
         var center = s.Design.Parts[part].CellCenter;
         for (int i = list.Count - 1; i >= 0; i--)

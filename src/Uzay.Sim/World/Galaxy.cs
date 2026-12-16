@@ -35,6 +35,7 @@ public sealed class StarSystem
     public Nebula? Nebula { get; set; }
     /// <summary>Tehlike bölgesi (World.Hazards), yoksa null.</summary>
     public Hazard? Hazard { get; set; }
+    public List<Hazard> Weather { get; } = new();
     /// <summary>Megayapı (World.Lore): silent_gate, broken_ring, sun_cage; yoksa null.</summary>
     public string? Mega { get; set; }
     public Vector2 MegaPosition { get; set; }

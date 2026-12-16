@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="deep">
+<stop stop-color="#092344"/>
+<stop offset="1" stop-color="#050615"/>
+</radialGradient>
+<radialGradient id="blue">
+<stop stop-color="#32617d" stop-opacity=".72"/>
+<stop offset="1" stop-color="#123958" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="rose">
+<stop stop-color="#8b426f" stop-opacity=".53"/>
+<stop offset="1" stop-color="#481d50" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="dust"><stop stop-color="#926385" stop-opacity=".72"/><stop offset=".64" stop-color="#603860" stop-opacity=".46"/><stop offset="1" stop-color="#291c56" stop-opacity="0"/></radialGradient>
+<radialGradient id="cobalt"><stop stop-color="#32658a" stop-opacity=".8"/><stop offset=".7" stop-color="#162e67" stop-opacity=".38"/><stop offset="1" stop-color="#122449" stop-opacity="0"/></radialGradient>
+<radialGradient id="hollow"><stop stop-color="#030815" stop-opacity=".92"/><stop offset=".72" stop-color="#060819" stop-opacity=".62"/><stop offset="1" stop-color="#09091e" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#deep)" d="M0 0H1920V1080H0Z"/>
+<ellipse fill="url(#blue)" cx="1570" cy="286" rx="1030" ry="243" transform="rotate(-24 1570 286)"/>
+<ellipse fill="url(#rose)" cx="451" cy="817" rx="870" ry="335" transform="rotate(-26 451 817)"/>
+<ellipse fill="url(#blue)" cx="252" cy="921" rx="750" ry="143" transform="rotate(-41 252 921)"/>
+<path fill="#37597b" opacity=".16" d="M0 966L319 763L273 857L597 673L343 911L518 885L0 1080ZM1920 0H1702L1110 443L1473 232L1522 227L1354 388L1920 89Z"/>
+<ellipse fill="url(#dust)" cx="1666" cy="610" rx="713" ry="228" transform="rotate(-51 1666 610)"/>
+<ellipse fill="url(#cobalt)" cx="1470" cy="860" rx="498" ry="204" transform="rotate(-27 1470 860)"/>
+<ellipse fill="url(#dust)" cx="1844" cy="165" rx="310" ry="125" transform="rotate(-33 1844 165)"/>
+<ellipse fill="url(#hollow)" cx="1540" cy="396" rx="660" ry="228" transform="rotate(-28 1540 396)"/>
+<ellipse fill="url(#hollow)" cx="1722" cy="733" rx="357" ry="108" transform="rotate(-43 1722 733)"/>
+<ellipse fill="url(#cobalt)" cx="440" cy="310" rx="620" ry="239" transform="rotate(-31 440 310)"/>
+<ellipse fill="url(#hollow)" cx="600" cy="424" rx="920" ry="188" transform="rotate(-38 600 424)"/>
+<path stroke="#86bde4" stroke-width="2" d="M1314 594h3M1371 633h2M1410 609h3M1510 682h2M1556 686h2M1467 672h2M1499 692h4M1532 657h2M1558 609h3M1605 688h3M1522 718h2M1641 620h2M1721 489h3M1692 445h3M1707 473h1M1722 427h3M1693 510h2M1799 531h2M1712 501h2M1776 455h3M1771 420h2M1895 187h2M1841 245h3M1832 200h3M1739 199h2M1570 102h2M1170 711h3M1204 791h2M1302 816h2M1290 771h2M1278 767h1M1331 810h2M1359 841h3M1271 713h2M1392 760h2M1402 829h2M1419 811h3M1467 844h3M1355 894h2M1342 938h2M1300 903h2M1278 906h1M1222 958h3M1175 969h2M1112 964h3M1150 920h3M1170 975h2M1081 935h3M398 269h2M426 256h3M461 219h2M449 239h2M470 250h3M472 286h3M459 306h3M543 198h3M635 217h2M685 156h3M597 214h2M717 340h2M510 598h2M1031 230h3M945 415h2M933 377h2M1137 382h3M988 602h2"/>
+<path stroke="#e4faff" stroke-width="2" d="M45 55h3M166 71h2M271 165h3M529 71h3M607 129h2M833 63h2M936 89h3M1136 134h2M1411 53h2M1596 88h4M1778 38h2M1851 127h3M82 351h2M149 419h3M340 285h2M493 372h2M667 280h3M772 342h2M915 282h2M1068 321h3M1217 221h3M1438 314h2M1575 204h3M1720 315h2M1900 268h3M49 615h2M172 532h3M215 589h2M338 496h3M543 526h3M690 607h3M832 442h2M953 539h4M1044 477h3M1256 578h2M1426 454h3M1579 534h2M1831 472h4M58 786h3M203 770h2M355 705h2M410 788h3M564 656h3M623 740h3M787 799h2M947 685h3M1183 750h2M1343 648h2M1490 702h3M1659 680h2M1846 785h3M19 973h2M227 1016h3M268 939h4M451 928h2M591 1032h3M699 896h2M832 953h3M1089 987h2M1242 885h3M1315 1028h2M1502 939h3M1726 911h2M1844 1037h2"/>
+<path stroke="#a0d0ff" stroke-width="3" d="M374 82h5M720 450h4M1163 879h5M1475 144h5M1658 188h3M1703 234h3M1521 318h4M429 886h3M191 834h4M665 676h4M806 728h4M1536 794h4M1817 673h4M319 459h4M852 619h3M1580 978h3M1604 965h3M1616 955h3"/>
+<path fill="#d5eeff" d="M380 312L382 325L395 327L382 329L380 342L378 329L365 327L378 325ZM1515 263L1517 272L1527 274L1517 276L1515 287L1513 276L1504 274L1513 272ZM699 831L701 838L710 840L701 842L699 851L697 842L688 840L697 838Z"/>
+</svg>

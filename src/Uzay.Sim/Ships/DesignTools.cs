@@ -12,6 +12,8 @@ public sealed class EditHistory<T>
     private readonly List<T> _redo = new();
     public int Limit { get; init; } = 100;
 
+    public int UndoCount => _undo.Count;
+    public int RedoCount => _redo.Count;
     public bool CanUndo => _undo.Count > 0;
     public bool CanRedo => _redo.Count > 0;
 

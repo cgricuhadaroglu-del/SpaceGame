@@ -11,7 +11,7 @@ namespace Uzay.Sim.World;
 public static class GalaxyGenerator
 {
     /// <summary>Güncel dünya düzeltme adımı (yeni oyunlar bununla kurulur; eski kayıt kendi adımıyla).</summary>
-    public const int CurrentRev = 2;
+    public const int CurrentRev = 3;
 
     public static Galaxy Generate(GalaxyDef def, EconomyDef start, int seed, int rev = CurrentRev)
     {
@@ -98,6 +98,7 @@ public static class GalaxyGenerator
         Lore.Place(galaxy, seed);
         Hazards.Place(galaxy, seed);
         if (rev >= 1) PlaceElders(galaxy, adj, seed, rev);
+        if (rev >= 3) SpaceWeather.Place(galaxy);
         return galaxy;
     }
 

@@ -177,6 +177,14 @@ public sealed class MechState
     [JsonIgnore] public string? LastCelestial { get; set; }
     // tur 34
     [JsonIgnore] public float FabTimer { get; set; }
+    public bool AutoFactoryPaused { get; set; }
+    public List<string> WorkOrders { get; set; } = new();
+    public float WorkSeconds { get; set; }
+    public int WorkRevision { get; set; }
+    public List<Manufacturing.Shipment> WorkDelivered { get; set; } = new();
+    [JsonIgnore] internal List<Manufacturing.Shipment> WorkPending { get; } = new();
+    [JsonIgnore] internal float WorkRefresh { get; set; }
+    [JsonIgnore] internal bool WorkReady { get; set; }
     [JsonIgnore] public string? LastFab { get; set; }
     [JsonIgnore] public List<HullChunk> Chunks { get; set; } = new();
     [JsonIgnore] public float RallyTimer { get; set; }
