@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 16 16">
+  <!-- Hinged wrist display. The cuff stays under the palm. -->
+  <g fill="#101b2a">
+    <rect x="1" y="5" width="9" height="9"/>
+    <rect x="4" y="2" width="11" height="11"/>
+    <polygon points="1,5 4,2 4,5"/>
+    <polygon points="10,13 10,15 12,13"/>
+  </g>
+  <rect x="2" y="5" width="7" height="7" fill="#8899a9"/>
+  <rect x="3" y="6" width="5" height="5" fill="#3c5266"/>
+  <rect x="4" y="3" width="10" height="10" fill="#a7b5ba"/>
+  <polygon points="4,3 14,3 4,13" fill="#e2e6e2"/>
+  <rect x="5" y="4" width="8" height="8" fill="#243a4e"/>
+  <rect x="6" y="5" width="6" height="6" fill="#006278"/>
+  <polygon points="6,5 11,5 6,10" fill="#218b96"/>
+  <rect x="3" y="10" width="2" height="2" fill="#f4a142"/>
+  <rect x="12" y="11" width="1" height="1" fill="#b4ffbd"/>
+</svg>

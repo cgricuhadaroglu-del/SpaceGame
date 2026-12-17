@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="fastlock">
+      <rect x="1" y="1" width="8" height="8" fill="#142d41" opacity=".73"/>
+      <rect width="8" height="8" fill="#384c5a"/>
+      <rect x=".5" y=".5" width="7" height="7" fill="#819595"/>
+      <polygon points=".5,.5 7.5,.5 .5,7.5" fill="#f7f8df"/>
+      <rect x="2" y="2" width="4" height="4" fill="#1b2d3c"/>
+      <rect x="2.5" y="2.5" width="3" height="3" fill="#ad6835"/>
+      <polygon points="2.5,2.5 5.5,2.5 2.5,5.5" fill="#ffcf6b"/>
+    </g>
+    <g id="shell">
+      <rect x="10" width="100" height="118"/>
+      <rect y="10" width="120" height="98"/>
+      <polygon points="0,10 10,0 10,10"/>
+      <polygon points="110,0 110,10 120,10"/>
+      <polygon points="0,108 10,108 10,118"/>
+      <polygon points="110,118 110,108 120,108"/>
+    </g>
+    <g id="glass">
+      <rect width="11" height="18" fill="#a0afb1"/>
+      <rect x="1" y="1" width="9" height="15" fill="#0f202d"/>
+      <rect x="2" y="2" width="7" height="13" fill="#146b8a"/>
+      <rect x="2" y="2" width="7" height="7" fill="#19bac4"/>
+      <polygon points="2,2 9,2 2,9" fill="#69f3ea"/>
+      <polygon points="2,2 7,2 2,7" fill="#dcfff7"/>
+      <polygon points="2,12 9,5 9,12" fill="#0d3149"/>
+      <rect x="2" y="13" width="7" height="1" fill="#69d5e6"/>
+      <rect x="2" y="2" width="7" height="1" fill="#b9fff1"/>
+      <rect x="1" y="16" width="9" height="1" fill="#c2cdcb"/>
+      <rect x="3" y="9" width="2" height="2" fill="#82eeee" opacity=".71"/>
+      <rect x="6" y="9" width="2" height="2" fill="#132f46" opacity=".84"/>
+      <polygon points="3,5 7,5 3,9" fill="#ecffe7" opacity=".48"/>
+    </g>
+    <g id="skylights">
+      <rect x="3" y="4" width="43" height="27" fill="#0b1c32" opacity=".71"/>
+      <rect x="6" y="31" width="38" height="2" fill="#385570" opacity=".62"/>
+      <rect x="4" width="36" height="31" fill="#667f90"/>
+      <rect y="4" width="44" height="23" fill="#667f90"/>
+      <polygon points="0,4 4,4 4,0" fill="#f7f8ed"/>
+      <polygon points="40,0 40,4 44,4" fill="#f7f8ed"/>
+      <polygon points="0,27 4,27 4,31" fill="#7a898f"/>
+      <polygon points="40,31 40,27 44,27" fill="#7a898f"/>
+      <rect x="4" width="36" height="3" fill="#fffff3"/>
+      <rect x="2" y="4" width="40" height="23" fill="#394b59"/>
+      <rect x="4" y="2" width="36" height="3" fill="#627681"/>
+      <rect x="4" y="5" width="36" height="20" fill="#0b1728"/>
+      <use xlink:href="#glass" x="4" y="6"/>
+      <use xlink:href="#glass" x="17" y="6"/>
+      <use xlink:href="#glass" x="30" y="6"/>
+      <rect x="3" y="4" width="39" height="9" fill="#38e2e6" opacity=".13"/>
+      <rect x="4" y="4" width="34" height="1" fill="#46b6bd"/>
+      <rect x="6" y="27" width="32" height="2" fill="#e5e7db"/>
+      <rect x="17" y="27" width="10" height="1" fill="#7a8b92"/>
+    </g>
+    <g id="pipe">
+      <rect width="82" height="9" fill="#0c1c2c"/>
+      <rect x="2" y="1" width="78" height="5" fill="#8798a2"/>
+      <rect x="2" y="2" width="78" height="2" fill="#f5fcf2"/>
+      <rect x="2" y="4" width="78" height="1" fill="#a8b6b8"/>
+      <rect x="2" y="6" width="78" height="1" fill="#46627a"/>
+      <rect x="2" width="7" height="8" fill="#16304a" opacity=".66"/>
+      <rect x="45" width="5" height="8" fill="#16304a" opacity=".60"/>
+      <rect x="12" y="1" width="2" height="6" fill="#795036"/>
+      <rect x="13" y="1" width="1" height="3" fill="#ffcd89"/>
+      <rect x="69" y="1" width="2" height="6" fill="#795036"/>
+      <rect x="70" y="1" width="1" height="3" fill="#ffcd89"/>
+    </g>
+    <g id="strap">
+      <rect width="11" height="25" fill="#243746"/>
+      <rect x="1" y="1" width="9" height="21" fill="#91a2aa"/>
+      <rect x="1" y="1" width="9" height="3" fill="#edf0e6"/>
+      <rect x="2" y="4" width="7" height="14" fill="#d6dbd4"/>
+      <rect x="4" y="8" width="3" height="6" fill="#6c7e88"/>
+      <rect x="4" y="8" width="3" height="2" fill="#475a64"/>
+    </g>
+    <g id="fastener">
+      <rect width="13" height="5" fill="#a5b1b1"/>
+      <rect x="1" y="1" width="11" height="3" fill="#566870"/>
+      <rect x="3" y="2" width="7" height="2" fill="#c0c8c3"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#465561"/>
+  <rect x="1" y="1" width="126" height="126" fill="#9fadaf"/>
+  <rect x="3" y="3" width="122" height="122" fill="#223441"/>
+  <polygon points="3,3 15,3 3,15" fill="#73838b"/>
+  <polygon points="125,3 113,3 125,15" fill="#73838b"/>
+  <use xlink:href="#shell" x="6" y="8" fill="#1a2a3e"/>
+  <use xlink:href="#shell" x="5" y="6" fill="#526b82"/>
+  <use xlink:href="#shell" x="4" y="3" fill="#fcfbef"/>
+  <use xlink:href="#shell" transform="translate(6 6) scale(.97)" fill="#8098a9"/>
+  <use xlink:href="#shell" transform="translate(6 5) scale(.93)" fill="#c2ccd0"/>
+  <use xlink:href="#shell" transform="translate(7 6) scale(.90)" fill="#dfdfd4"/>
+  <polygon points="8,15 40,15 8,47" fill="#fffdf0" opacity=".49"/>
+  <polygon points="85,49 116,18 116,49" fill="#708ca3" opacity=".26"/>
+  <rect x="8" y="43" width="108" height="6" fill="#a7b9c5" opacity=".27"/>
+  <rect x="10" y="15" width="105" height="2" fill="#fffef1" opacity=".82"/>
+  <use xlink:href="#fastener" x="19" y="8"/>
+  <use xlink:href="#fastener" x="96" y="8"/>
+  <rect x="38" y="10" width="52" height="1" fill="#adb5b1"/>
+  <rect x="38" y="11" width="52" height="1" fill="#f4f4e8"/>
+  <rect x="42" y="8" width="4" height="1" fill="#a6b2b4"/>
+  <rect x="48" y="8" width="4" height="1" fill="#a6b2b4"/>
+  <!-- The band above the glass stays clear for the ship's livery. -->
+  <rect x="7" y="49" width="111" height="3" fill="#536e84"/>
+  <rect x="7" y="52" width="111" height="2" fill="#faf9ed"/>
+  <polygon points="9,54 32,54 9,77" fill="#edeee1"/>
+  <polygon points="118,54 103,54 118,69" fill="#eceee2"/>
+  <rect x="10" y="56" width="106" height="36" fill="#68849a"/>
+  <rect x="11" y="56" width="104" height="33" fill="#263e51"/>
+  <rect x="12" y="56" width="100" height="30" fill="#081927"/>
+  <rect x="9" y="92" width="108" height="20" fill="#45647d"/>
+  <rect x="9" y="112" width="108" height="3" fill="#7190a3"/>
+  <use xlink:href="#skylights" x="14" y="57"/>
+  <use xlink:href="#skylights" x="70" y="57"/>
+  <rect x="61" y="54" width="6" height="37" fill="#597791"/>
+  <rect x="61" y="54" width="4" height="34" fill="#c8d3d6"/>
+  <rect x="61" y="54" width="2" height="32" fill="#fffdee"/>
+  <rect x="62" y="58" width="2" height="4" fill="#4d657c"/>
+  <rect x="62" y="82" width="2" height="4" fill="#4d657c"/>
+  <rect x="14" y="93" width="100" height="19" fill="#87999e"/>
+  <rect x="15" y="94" width="98" height="16" fill="#243644"/>
+  <rect x="12" y="98" width="104" height="9" fill="#394c5b"/>
+  <use xlink:href="#pipe" x="23" y="93"/>
+  <use xlink:href="#pipe" x="23" y="102"/>
+  <use xlink:href="#strap" x="14" y="90"/>
+  <use xlink:href="#strap" x="103" y="90"/>
+  <use xlink:href="#strap" x="58" y="90"/>
+  <use xlink:href="#fastlock" x="15.5" y="91"/>
+  <use xlink:href="#fastlock" x="59.5" y="91"/>
+  <use xlink:href="#fastlock" x="104.5" y="91"/>
+  <polygon points="24,107 28,107 24,111" fill="#b79451"/>
+  <polygon points="29,107 33,107 29,111" fill="#e5b567"/>
+  <polygon points="95,107 99,107 99,111" fill="#e5b567"/>
+  <polygon points="100,107 104,107 104,111" fill="#b79451"/>
+  <rect x="32" y="115" width="64" height="2" fill="#b6c1c0"/>
+  <rect x="32" y="117" width="64" height="1" fill="#f2f4e9"/>
+  <polygon points="8,103 8,112 17,112" fill="#c4ccc9"/>
+  <polygon points="120,103 120,112 111,112" fill="#93a3a7"/>
+</svg>

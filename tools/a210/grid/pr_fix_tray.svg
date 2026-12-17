@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+  <!-- Roll-out orange tool case, spare cells and lock pins. -->
+  <rect x="4" y="4" width="28" height="28" fill="#080e18" opacity=".72"/>
+  <rect x="1" y="1" width="29" height="29" fill="#131c2b"/>
+  <rect x="3" y="3" width="25" height="25" fill="#b25428"/>
+  <polygon points="3,3 28,3 3,28" fill="#ffaf36"/>
+  <rect x="5" y="5" width="21" height="21" fill="#182331"/>
+  <rect x="6" y="6" width="19" height="19" fill="#344050"/>
+  <rect x="7" y="8" width="16" height="15" fill="#121c26"/>
+  <rect x="5" y="1" width="5" height="4" fill="#647985"/>
+  <rect x="6" y="1" width="2" height="3" fill="#d2dbce"/>
+  <rect x="21" y="1" width="5" height="4" fill="#647985"/>
+  <rect x="22" y="1" width="2" height="3" fill="#d2dbce"/>
+  <rect x="2" y="9" width="4" height="5" fill="#1b2a38"/>
+  <rect x="2" y="17" width="4" height="5" fill="#1b2a38"/>
+  <rect x="25" y="9" width="4" height="5" fill="#1b2a38"/>
+  <rect x="25" y="17" width="4" height="5" fill="#1b2a38"/>
+  <rect x="3" y="10" width="2" height="2" fill="#8acbda"/>
+  <rect x="3" y="18" width="2" height="2" fill="#8acbda"/>
+  <rect x="26" y="10" width="2" height="2" fill="#8acbda"/>
+  <rect x="26" y="18" width="2" height="2" fill="#8acbda"/>
+  <rect x="10" y="6" width="2" height="5" fill="#e58c47"/>
+  <rect x="14" y="6" width="2" height="5" fill="#ffd57d"/>
+  <rect x="18" y="6" width="2" height="5" fill="#e58c47"/>
+  <rect x="10" y="26" width="11" height="3" fill="#27394a"/>
+  <rect x="11" y="26" width="9" height="1" fill="#d8e0d7"/>
+</svg>

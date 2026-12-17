@@ -2,21 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.209",
+      "version": "0.210",
       "date": "2026-12-17",
       "tr": [
-        "Reaktör ve mühimmat bölmeleri farklı renklerde, farklı evrelerle patlar. Şarapnel dağıldıktan sonra duman kalır.",
-        "Mermi, roket ve enerji atışlarının izleri silaha göre değişir. Lazerin ısıttığı plaka hareket ederken iz de onunla döner.",
-        "Kalkan dalgası isabet noktasından yayılır. Tükendiğinde kırılır, enerji geri geldiğinde yeniden örülür.",
-        "Yanan odalarda duman ve elektrik arkları görülür. Tayfanın söndürme işlemini güverte görünümünde izle.",
-        "Gemi dağıldığında kopan gövde parçaları sürüklenir. Açıkta kalan bağlantılar zamanla soğur."
+        "Taşıyıcıları kehribar, mühendisleri mavi ve topçuları kırmızı donanımlarından tanıyabilirsin. Dinlenen tayfa oda arkadaşına döner ve bilek ekranına bakar.",
+        "Kamaralarda kişisel eşyalar, köprüde çalışan radar ve görev ışıkları var. Kapı kilitleri, sensörler ve kılavuz ışıklar tayfa geçerken hareket eder.",
+        "Yeşil enerji hücrelerini ve turuncu mühimmatı yükleme kızağından silahın teslimat yuvasına kadar izle. Depo ışıkları hazır yükleri gösterir.",
+        "Bakım sırasında servis kapağı açılır. Birlikte çalışan mühendisler aynı bağlantıya iki yönden erişir. Onarım bitince kapak kapanır."
       ],
       "en": [
-        "Reactors and magazines explode in different stages and colors. Smoke lingers after the shrapnel disperses.",
-        "Rounds, rockets and energy weapons have distinct trails. Hot laser marks turn with the plate they struck.",
-        "Shield waves travel from the impact site. A depleted field fractures and rebuilds as its energy returns.",
-        "Burning compartments emit smoke and electrical arcs. Watch the crew put out fires in deck view.",
-        "Broken sections drift after a ship is destroyed. Exposed connections cool over time."
+        "Identify haulers by amber packs, engineers by blue and gunners by red. Resting crew look toward bunkmates and consult wrist displays.",
+        "Quarters have personal belongings, and the bridge has a live scope and task lights. Locks, sensors and sill lights respond as crew pass.",
+        "Follow green energy cells and orange ammunition from the loading carriage to the weapon. Lights indicate ready loads.",
+        "Service covers open during maintenance. Two engineers can reach the same socket from opposite sides. Covers close once work ends."
       ]
     }
   ]

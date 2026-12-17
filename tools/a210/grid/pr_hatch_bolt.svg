@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <!-- Sliding pawl on the outer guide. The top facet stays lit on both leaves. -->
+  <g fill="#101d2b">
+    <rect x="2" y="0" width="8" height="8"/>
+    <rect x="2" y="4" width="8" height="8"/>
+    <rect x="0" y="2" width="8" height="8"/>
+    <rect x="4" y="2" width="8" height="8"/>
+    <polygon points="2,0 2,2 0,2"/>
+    <polygon points="10,0 10,2 12,2"/>
+    <polygon points="0,10 2,10 2,12"/>
+    <polygon points="10,10 12,10 10,12"/>
+  </g>
+  <rect x="1" y="2" width="9" height="9" fill="#405569"/>
+  <rect x="2" y="2" width="8" height="8" fill="#afc6c9"/>
+  <polygon points="10,2 10,10 2,10" fill="#647f90"/>
+  <g fill="#eef4e6">
+    <rect x="2" y="1" width="2" height="2"/>
+    <rect x="4" y="1" width="2" height="2"/>
+    <rect x="6" y="1" width="2" height="2"/>
+    <polygon points="8,1 8,3 10,3"/>
+  </g>
+  <rect x="3" y="3" width="6" height="6" fill="#304357"/>
+  <polygon points="3,3 9,3 3,9" fill="#142436"/>
+  <rect x="4" y="4" width="4" height="4" fill="#d78a3e"/>
+  <polygon points="4,4 8,4 4,8" fill="#ffd18a"/>
+  <rect x="4" y="4" width="2" height="2" fill="#fff2c6"/>
+  <rect x="9" y="8" width="1" height="1" fill="#d9e4e1"/>
+</svg>

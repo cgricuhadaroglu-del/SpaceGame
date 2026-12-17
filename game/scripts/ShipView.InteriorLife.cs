@@ -52,7 +52,7 @@ public partial class ShipView
         if (Ship is null || _lod) return;
         var design = Ship.Design;
         _t = target;
-        float t = Time.GetTicksMsec() * 0.001f;
+        float t = SimTime;
         bool lost = HasLostCells;
         if (!Ship.Disabled)
             for (int i = 0; i < design.Parts.Count; i++)

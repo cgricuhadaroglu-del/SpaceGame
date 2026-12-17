@@ -1,6 +1,14 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A209 savaş efektleri
+## A210 gemi içi yaşam
+
+`Roster` ve `Logistics` tayfanın yolunu, varışını, görevini ve yükünü yönetir. `DeckLife` bu değerleri değiştirmeden kamara bakışını, bilek ekranını, koridorda karşılaşmayı ve bakım sırasında kullanılacak konumu hesaplar. `Crew` gölge, kişi ve yük katmanlarını aynı konumdan çizer. `CourierArt` el ve taşınan nesne için aynı tutuş noktasını kullanır.
+
+`Habitat` köprü ve kamaralarda güç ile görev göstergelerini, `Stowage` depolardaki hazır miktarı ve yükleme kızağını, `Maintenance` ise çalışma süresi ile parça sağlığına göre servis takımını yönetir. Bir adımlık görev yenilemesi sırasında geçici duruş korunur. Sipariş değişince bu duruş bırakılır. Bu görsel durum kaydedilmez.
+
+`ShipView.DrawInteriorLive` kapı kanatları için `ShipView.SimTime` değerini kullanır. Windows paketinde aynı saat `Upgrade.LinkDeckClock` ile bağlanır. `DeckDemo` yalnızca seçilen otomatik güverte uçuşunda çalışır.
+
+## Savaş efektleri
 
 `CombatLayer`, her simülasyon adımında `CombatFx.Sync` üzerinden olayları okur. Ses ve gövde aydınlatması aynı olay listesini kullanmaya devam eder. `BattleTimeline` en fazla 80 görsel olay tutar. Büyük patlamalar ve gemi kaybı, küçük darbelere göre önceliklidir. İsabetin plaka üzerindeki konumu gemi koordinatında, serbest parçaların konumu dünya koordinatında izlenir. Onarılan ve ayrılan yüzeylerin izleri silinir.
 
@@ -12,21 +20,21 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A209 yüzeyleri
+## A210 yüzeyleri
 
-`tools/a209/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A209 derleme kılavuzunda](../tools/a209/README.md) yer alır.
+`tools/a210/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A210 derleme kılavuzunda](../tools/a210/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A209
+## Windows dağıtımı A210
 
-Windows dağıtımı `tools/a209/grid_build.py` ile hazırlanır. `tools/a209/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a209/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a209/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a209/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a210/grid_build.py` ile hazırlanır. `tools/a210/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a210/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a210/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a210/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A209 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A209 dünya üretim sürümünü değiştirmez.
+- A210 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A210 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a209-gorev-plani.md) · [Beceri kararları](astra/a209-beceriler.md) · [Gemi sanatı ve derleme](../tools/a209/README.md)
+[Görev planı](astra/a210-gorev-plani.md) · [Beceri kararları](astra/a210-beceriler.md) · [Gemi sanatı ve derleme](../tools/a210/README.md)
 
 ## Temel Godot projesi
 

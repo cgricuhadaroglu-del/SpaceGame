@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24">
+  <!-- Visor and temple lamp, pivot with the helmet. -->
+  <rect x="13" y="7" width="4" height="4" fill="#e5fff7"/>
+  <polygon points="13,11 17,11 13,15" fill="#82f2ff"/>
+  <polygon points="17,8 17,11 20,8" fill="#87fff6"/>
+  <rect x="19" y="11" width="1" height="1" fill="#ffffff"/>
+  <rect x="19" y="5" width="3" height="3" fill="#74ffff"/>
+  <rect x="20" y="5" width="2" height="2" fill="#ffffff"/>
+</svg>

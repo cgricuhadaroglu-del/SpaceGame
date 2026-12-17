@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="notch">
+      <rect y="1" width="4" height="4" fill="#fdfaec"/>
+      <rect width="4" height="4" fill="#9ca4a3"/>
+      <polygon points="0,0 4,0 0,4" fill="#677984"/>
+      <rect x="2" y="2" width="2" height="2" fill="#c3c7be"/>
+    </g>
+    <g id="clasp">
+      <rect width="5" height="5" fill="#909a9c"/>
+      <rect x="1" y="1" width="3" height="3" fill="#fbf7e8"/>
+      <polygon points="1,4 4,1 4,4" fill="#c3bfb2"/>
+    </g>
+  </defs>
+  <rect x="8" y="55" width="48" height="8" fill="#fffbed"/>
+  <rect x="8" y="54" width="48" height="8" fill="#a7aea9"/>
+  <rect x="9" y="55" width="46" height="6" fill="#c7c9c0"/>
+  <use xlink:href="#clasp" x="10" y="55"/>
+  <use xlink:href="#notch" x="18" y="56"/>
+  <use xlink:href="#notch" x="24" y="56"/>
+  <use xlink:href="#notch" x="30" y="56"/>
+  <use xlink:href="#notch" x="36" y="56"/>
+  <use xlink:href="#notch" x="42" y="56"/>
+  <use xlink:href="#clasp" x="49" y="55"/>
+  <polygon points="14,47 19,52 14,52" fill="#c39b54"/>
+  <polygon points="20,47 25,52 20,52" fill="#c39b54"/>
+  <polygon points="26,47 31,52 26,52" fill="#c39b54"/>
+  <rect x="39" y="50" width="12" height="2" fill="#b2b6ac"/>
+  <rect x="39" y="49" width="12" height="1" fill="#fcfaef"/>
+</svg>

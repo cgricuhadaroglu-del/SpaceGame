@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24">
+  <!-- Two opposing sprung jaws and a work lamp. -->
+  <rect x="0" y="8" width="8" height="9" fill="#132033"/>
+  <rect x="16" y="8" width="8" height="9" fill="#132033"/>
+  <rect x="1" y="9" width="6" height="6" fill="#bcd8ec"/>
+  <rect x="17" y="9" width="6" height="6" fill="#bcd8ec"/>
+  <rect x="2" y="10" width="4" height="4" fill="#436078"/>
+  <rect x="18" y="10" width="4" height="4" fill="#436078"/>
+  <rect x="3" y="11" width="2" height="2" fill="#ffffff"/>
+  <rect x="19" y="11" width="2" height="2" fill="#ffffff"/>
+  <polygon points="7,9 7,14 12,14" fill="#ffffff"/>
+  <polygon points="17,9 17,14 12,14" fill="#ffffff"/>
+  <rect x="7" y="14" width="10" height="2" fill="#557f94"/>
+  <rect x="10" y="8" width="4" height="4" fill="#ffffff"/>
+</svg>

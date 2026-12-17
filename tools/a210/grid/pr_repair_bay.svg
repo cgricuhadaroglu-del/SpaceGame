@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+<defs>
+  <g id="rib">
+    <rect width="5" height="8" fill="#123240"/>
+    <rect y="1" width="4" height="5" fill="#577789"/>
+    <rect y="1" width="2" height="4" fill="#98b8b8"/>
+    <polygon points="0,1 3,1 0,4" fill="#e0ead6"/>
+  </g>
+  <g id="coupler">
+    <rect y="1" width="10" height="10" fill="#12202c"/>
+    <rect width="9" height="8" fill="#305464"/>
+    <rect x="1" width="7" height="6" fill="#c6cbbd"/>
+    <rect x="1" width="6" height="2" fill="#ffedd0"/>
+    <rect x="3" y="2" width="4" height="4" fill="#25303a"/>
+    <polygon points="6,2 3,2 3,5" fill="#779492"/>
+  </g>
+  <g id="chevron">
+    <rect width="9" height="7" fill="#263846"/>
+    <polygon points="1,1 1,6 6,1" fill="#ffb12c"/>
+    <polygon points="7,1 7,6 2,6" fill="#ffd464"/>
+    <rect y="6" width="8" height="1" fill="#bb7132"/>
+  </g>
+  <g id="frame">
+    <rect x="-25" y="-17" width="50" height="34"/>
+    <rect x="-17" y="-25" width="34" height="50"/>
+    <polygon points="-17,-17 -25,-17 -17,-25"/>
+    <polygon points="17,-17 25,-17 17,-25"/>
+    <polygon points="-17,17 -25,17 -17,25"/>
+    <polygon points="17,17 25,17 17,25"/>
+  </g>
+  <g id="rail">
+    <rect width="18" height="109" fill="#1e303c"/>
+    <rect x="1" y="1" width="15" height="106" fill="#62747e"/>
+    <rect x="2" y="2" width="10" height="104" fill="#b6c3c6"/>
+    <rect x="3" y="3" width="4" height="103" fill="#e6e9d9"/>
+    <rect x="6" y="2" width="6" height="104" fill="#2d4858"/>
+    <rect x="7" y="3" width="2" height="102" fill="#66878c"/>
+    <rect x="-2" y="92" width="22" height="17" fill="#2a3b44"/>
+    <rect x="-1" y="93" width="20" height="12" fill="#496b75"/>
+    <rect x="-1" y="93" width="17" height="8" fill="#69a0a3"/>
+    <rect x="-1" y="93" width="16" height="2" fill="#b0d7cf"/>
+    <rect x="4" y="97" width="10" height="5" fill="#284554"/>
+    <rect x="5" y="98" width="8" height="2" fill="#87eddb"/>
+  </g>
+  <g id="lamp">
+    <rect width="19" height="8" fill="#243747"/>
+    <rect x="2" y="1" width="15" height="5" fill="#3e757f"/>
+    <rect x="3" y="2" width="13" height="3" fill="#83e5de"/>
+    <rect x="4" y="2" width="9" height="2" fill="#d3fff2"/>
+  </g>
+  <g id="spare">
+    <rect width="21" height="25" fill="#253847"/>
+    <rect x="1" y="1" width="18" height="21" fill="#4a6975"/>
+    <rect x="2" y="1" width="16" height="3" fill="#8ca4a6"/>
+    <rect x="4" y="6" width="13" height="13" fill="#1b2b36"/>
+    <rect x="5" y="6" width="11" height="11" fill="#a6b5b5"/>
+    <polygon points="5,6 15,6 5,16" fill="#d4ddd7"/>
+    <rect x="8" y="9" width="6" height="6" fill="#354858"/>
+    <rect x="9" y="9" width="4" height="4" fill="#62838b"/>
+  </g>
+  <g id="hoist">
+    <rect x="-16" y="3" width="32" height="25" fill="#2d3435"/>
+    <rect x="-14" y="4" width="28" height="20" fill="#ac642b"/>
+    <rect x="-14" y="4" width="25" height="17" fill="#e9a433"/>
+    <rect x="-13" y="4" width="22" height="4" fill="#ffd973"/>
+    <polygon points="-13,10 -2,10 -13,21" fill="#ffcd55"/>
+    <rect x="-8" y="9" width="16" height="13" fill="#46545b"/>
+    <rect x="-6" y="10" width="12" height="9" fill="#223642"/>
+    <rect x="-4" y="11" width="8" height="6" fill="#76979b"/>
+    <rect x="-4" y="11" width="8" height="2" fill="#c0d1cb"/>
+    <rect x="-5" y="22" width="10" height="14" fill="#21333e"/>
+    <rect x="-3" y="23" width="6" height="12" fill="#9aabb1"/>
+    <rect x="-3" y="24" width="2" height="11" fill="#ebf1e5"/>
+    <rect x="-7" y="31" width="14" height="8" fill="#354851"/>
+    <rect x="-6" y="31" width="11" height="5" fill="#d5872a"/>
+    <rect x="-6" y="31" width="10" height="2" fill="#ffdd80"/>
+  </g>
+  <g id="wrench">
+    <rect x="3" y="7" width="12" height="9" fill="#6f8895"/>
+    <rect y="2" width="6" height="11" fill="#e2e7db"/>
+    <rect x="12" y="2" width="6" height="11" fill="#a5b9c0"/>
+    <rect x="1" y="9" width="16" height="5" fill="#b9cacf"/>
+    <polygon points="1,14 7,20 7,14" fill="#dce5dc"/>
+    <polygon points="17,14 11,14 11,20" fill="#889ba7"/>
+    <rect x="6" y="13" width="6" height="25" fill="#9cabb5"/>
+    <rect x="6" y="13" width="3" height="25" fill="#e0e7dc"/>
+    <rect x="4" y="34" width="10" height="11" fill="#829aa5"/>
+    <rect x="4" y="34" width="9" height="8" fill="#c3d0ce"/>
+    <rect x="7" y="36" width="4" height="5" fill="#253c4a"/>
+  </g>
+</defs>
+<rect width="128" height="128" fill="#313e4b"/>
+<rect x="2" y="2" width="124" height="124" fill="#cbc5b7"/>
+<rect x="8" y="8" width="112" height="112" fill="#c1bcae"/>
+<rect x="10" y="10" width="108" height="108" fill="#ded8ca"/>
+<rect y="125" width="128" height="3" fill="#313e4b"/>
+<rect x="14" y="16" width="103" height="106" fill="#35464c" opacity=".31"/>
+<rect x="20" y="19" width="88" height="98" fill="#273947"/>
+<rect x="24" y="20" width="80" height="93" fill="#59757d"/>
+<rect x="26" y="22" width="76" height="87" fill="#34545e"/>
+<rect x="34" y="26" width="60" height="81" fill="#263d49"/>
+<use xlink:href="#rail" x="9" y="9"/>
+<use xlink:href="#rail" x="101" y="9"/>
+<rect x="8" y="10" width="112" height="23" fill="#202e3e"/>
+<rect x="9" y="11" width="110" height="17" fill="#436374"/>
+<rect x="9" y="11" width="110" height="12" fill="#669399"/>
+<rect x="10" y="11" width="107" height="3" fill="#b6d4cd"/>
+<rect x="11" y="17" width="106" height="5" fill="#2c4b56"/>
+<rect x="11" y="17" width="106" height="2" fill="#20323a"/>
+<use xlink:href="#lamp" x="14" y="18"/><use xlink:href="#lamp" x="95" y="18"/>
+<use xlink:href="#hoist" x="64" y="4"/>
+<use xlink:href="#spare" x="12" y="39"/>
+<use xlink:href="#spare" x="12" y="66"/>
+<rect x="95" y="38" width="22" height="55" fill="#182e3b"/>
+<rect x="96" y="39" width="20" height="50" fill="#344e5a"/>
+<use xlink:href="#wrench" x="97" y="41"/>
+<use xlink:href="#rib" x="97" y="81"/><use xlink:href="#rib" x="104" y="81"/>
+<use xlink:href="#rib" x="111" y="81"/>
+<!-- A raised service cassette is locked between the return rails. -->
+<g transform="translate(64 68)">
+  <use xlink:href="#frame" transform="translate(1 4) scale(1.13)" fill="#182936"/>
+  <use xlink:href="#frame" transform="scale(1.1)" fill="#6a8388"/>
+  <use xlink:href="#frame" transform="translate(-1 -1) scale(1.04)" fill="#e1e4d7"/>
+  <use xlink:href="#frame" fill="#a9b7b2"/>
+  <use xlink:href="#frame" transform="translate(-1 -2) scale(.92)" fill="#f6f2de"/>
+  <polygon points="21,14 13,14 13,22" fill="#d5d9c9"/>
+  <rect x="-7" y="-19" width="14" height="36" fill="#0d484a"/>
+  <rect x="-18" y="-8" width="36" height="14" fill="#0d484a"/>
+  <rect x="-7" y="-19" width="13" height="34" fill="#079d86"/>
+  <rect x="-18" y="-8" width="35" height="12" fill="#079d86"/>
+  <rect x="-6" y="-19" width="11" height="2" fill="#41e0be"/>
+  <rect x="-17" y="-8" width="10" height="2" fill="#41e0be"/>
+  <rect x="-27" y="-8" width="6" height="14" fill="#3f626a"/>
+  <rect x="21" y="-8" width="6" height="14" fill="#3f626a"/>
+  <use xlink:href="#coupler" x="-20" y="-20"/><use xlink:href="#coupler" x="10" y="-20"/>
+  <use xlink:href="#coupler" x="-20" y="9"/><use xlink:href="#coupler" x="10" y="9"/>
+  <rect x="3" y="-15" width="2" height="8" fill="#08715f"/>
+  <rect x="-5" y="5" width="2" height="9" fill="#55d9b2"/>
+  <polygon points="-4,-4 3,-4 -4,3" fill="#2ac79e"/>
+  <rect x="8" y="1" width="6" height="2" fill="#08715f"/>
+</g>
+<rect x="34" y="98" width="60" height="18" fill="#243846"/>
+<rect x="35" y="99" width="58" height="12" fill="#59848a"/>
+<rect x="35" y="99" width="56" height="3" fill="#9cbeb9"/>
+<rect x="45" y="102" width="38" height="6" fill="#293e4a"/>
+<rect x="50" y="102" width="28" height="4" fill="#acbab7"/>
+<rect x="51" y="102" width="26" height="2" fill="#f1eddf"/>
+<use xlink:href="#chevron" x="29" y="27"/><use xlink:href="#chevron" x="38" y="27"/>
+<use xlink:href="#chevron" x="81" y="27"/><use xlink:href="#chevron" x="90" y="27"/>
+<use xlink:href="#rib" x="38" y="102"/><use xlink:href="#rib" x="85" y="102"/>
+<rect x="51" y="112" width="26" height="3" fill="#101d29"/>
+<rect x="53" y="112" width="5" height="2" fill="#ffa132"/>
+<rect x="60" y="112" width="5" height="2" fill="#ffa132"/>
+<rect x="67" y="112" width="5" height="2" fill="#ffa132"/>
+</svg>

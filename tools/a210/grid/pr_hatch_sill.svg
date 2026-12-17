@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="14" viewBox="0 0 96 14">
+  <!-- Recessed status strip exposed as the two leaves slide apart. -->
+  <defs>
+    <g id="glass">
+      <rect x="4" y="1" width="12" height="12" fill="#ffffff" opacity=".13"/>
+      <g fill="#ffffff" opacity=".46">
+        <rect x="3" y="4" width="6" height="6"/>
+        <rect x="9" y="4" width="6" height="6"/>
+        <rect x="15" y="4" width="6" height="6"/>
+      </g>
+      <g fill="#ffffff">
+        <rect x="6" y="5" width="4" height="4"/>
+        <rect x="10" y="5" width="4" height="4"/>
+        <rect x="14" y="5" width="4" height="4"/>
+        <polygon points="2,9 6,9 6,5"/>
+        <polygon points="18,5 22,5 18,9"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#glass"/>
+  <use xlink:href="#glass" x="24" y="0"/>
+  <use xlink:href="#glass" x="48" y="0"/>
+  <use xlink:href="#glass" x="72" y="0"/>
+</svg>

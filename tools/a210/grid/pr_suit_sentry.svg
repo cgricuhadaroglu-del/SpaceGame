@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="72" viewBox="0 0 12 24">
+  <!-- Gunnery uplink. Raised aerial, red rail and two metallic fasteners. -->
+  <g fill="#091222">
+    <rect x="0" y="4" width="12" height="12"/>
+    <rect x="0" y="10" width="12" height="12"/>
+    <rect x="4" y="0" width="5" height="5"/>
+    <polygon points="1,4 4,1 4,4"/>
+    <polygon points="2,22 4,22 4,24"/>
+    <polygon points="8,22 8,24 10,22"/>
+  </g>
+  <rect x="5" y="1" width="2" height="2" fill="#ffd487"/>
+  <rect x="2" y="6" width="8" height="8" fill="#b9342c"/>
+  <rect x="2" y="12" width="8" height="8" fill="#902a2b"/>
+  <polygon points="2,6 10,6 2,14" fill="#ff7355"/>
+  <polygon points="2,12 10,12 2,20" fill="#ef4937"/>
+  <rect x="3" y="7" width="3" height="3" fill="#ffedca"/>
+  <rect x="3" y="15" width="3" height="3" fill="#bfc4bf"/>
+  <g fill="#142336">
+    <rect x="7" y="7" width="3" height="3"/>
+    <rect x="7" y="11" width="3" height="3"/>
+    <rect x="7" y="15" width="3" height="3"/>
+  </g>
+</svg>
