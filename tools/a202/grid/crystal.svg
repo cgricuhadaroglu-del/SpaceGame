@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <defs>
+    <g id="amethyst">
+      <polygon points="0,6 6,6 6,0" fill="#ffefff"/>
+      <polygon points="6,0 6,6 12,6" fill="#d0a0ff"/>
+      <rect y="6" width="6" height="14" fill="#c979f5"/>
+      <rect x="6" y="6" width="6" height="14" fill="#783fc4"/>
+      <polygon points="0,6 6,6 6,12" fill="#f1afff"/>
+      <polygon points="6,6 12,6 6,12" fill="#ac60fb"/>
+      <polygon points="0,20 6,20 6,26" fill="#8a42cf"/>
+      <polygon points="6,20 12,20 6,26" fill="#4d2a95"/>
+      <polygon points="0,14 6,20 0,20" fill="#a451ea"/>
+      <polygon points="6,20 12,14 12,20" fill="#542592"/>
+      <rect x="1" y="7" width="1" height="9" fill="#ffe0ff"/>
+      <rect x="5" y="4" width="1" height="15" fill="#ffd0fd"/>
+      <polygon points="9,8 12,8 9,11" fill="#f6e3ff"/>
+    </g>
+  </defs>
+  <polygon points="0,10 10,0 10,10" fill="#807699"/>
+  <polygon points="3,7 17,7 3,21" fill="#605579"/>
+  <polygon points="14,4 30,20 14,20" fill="#74468e"/>
+  <rect x="7" y="9" width="20" height="19" fill="#382b52"/>
+  <polygon points="0,18 0,26 8,26" fill="#776590"/>
+  <polygon points="0,26 6,26 6,32" fill="#5d4f74"/>
+  <polygon points="7,16 7,31 22,31" fill="#4e396c"/>
+  <polygon points="19,31 31,19 19,19" fill="#27223b"/>
+  <polygon points="20,31 29,31 29,22" fill="#674879"/>
+  <use href="#amethyst" transform="translate(1 4) scale(.75)"/>
+  <use href="#amethyst" transform="translate(21 2) scale(.75)"/>
+  <use href="#amethyst" x="9" y="1"/>
+  <use href="#amethyst" transform="translate(20 15) scale(.5)"/>
+  <polygon points="13,23 13,31 5,23" fill="#b86af2"/>
+  <polygon points="5,23 13,23 5,15" fill="#e8c1ff"/>
+  <polygon points="5,15 5,20 10,20" fill="#fff2ff"/>
+  <polygon points="14,29 23,20 23,29" fill="#c493ed"/>
+  <polygon points="14,29 20,23 20,29" fill="#9655d2"/>
+  <polygon points="24,26 31,19 24,19" fill="#a06acb"/>
+  <rect x="26" y="10" width="2" height="2" fill="#f1e0ff"/>
+  <rect x="2" y="23" width="2" height="2" fill="#f8ccff"/>
+</svg>

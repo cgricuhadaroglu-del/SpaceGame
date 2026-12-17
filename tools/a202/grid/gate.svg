@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+  <g id="module">
+    <rect width="16" height="16" fill="#202c36"/>
+    <rect x="1" y="1" width="14" height="14" fill="#465460"/>
+    <rect x="2" y="2" width="12" height="11" fill="#a0acb2"/>
+    <rect x="2" y="2" width="12" height="3" fill="#c7d1d0"/>
+    <rect x="4" y="7" width="8" height="4" fill="#74828c"/>
+    <polygon points="2,2 9,2 2,9" fill="#e1e5de"/>
+    <polygon points="14,13 7,13 14,6" fill="#44535e"/>
+    <polygon points="13,12 10,12 13,9" fill="#f1b660"/>
+    <rect x="4" y="7" width="4" height="2" fill="#293c47"/>
+    <rect x="10" y="3" width="2" height="2" fill="#455c66"/>
+  </g>
+  <g id="lens">
+    <polygon points="0,0 0,-10 10,0" fill="#16adaf"/>
+    <polygon points="0,0 0,-7 7,0" fill="#57ffe5"/>
+    <polygon points="0,0 0,-4 4,0" fill="#f1ffff"/>
+    <polygon points="10,-9 6,-9 10,-5" fill="#e0ac57"/>
+  </g>
+  <g id="strut">
+    <polygon points="48,12 48,34 26,34" fill="#172631"/>
+    <polygon points="47,15 47,32 30,32" fill="#e1e7dd"/>
+    <polygon points="47,20 47,32 35,32" fill="#395363"/>
+    <polygon points="47,24 47,32 39,32" fill="#4cf6e2"/>
+    <polygon points="47,29 47,32 44,32" fill="#1b7d89"/>
+  </g>
+  <g id="quarter">
+    <use xlink:href="#strut"/><use xlink:href="#strut" transform="translate(128 0) scale(-1 1)"/>
+    <use xlink:href="#module" x="80" y="32"/>
+    <rect x="48" y="4" width="32" height="28" fill="#202c36"/>
+    <rect x="50" y="6" width="28" height="24" fill="#a0acb2"/>
+    <rect x="53" y="8" width="22" height="20" fill="#142732"/>
+    <polygon points="50,6 57,6 50,13" fill="#e1e5de"/>
+    <polygon points="78,6 71,6 78,13" fill="#e1e5de"/>
+    <polygon points="48,4 58,4 48,14" fill="#1c303c"/>
+    <polygon points="80,4 70,4 80,14" fill="#1c303c"/>
+    <g transform="translate(64 18) scale(1.25)">
+      <use xlink:href="#lens"/><use xlink:href="#lens" transform="rotate(90)"/>
+      <use xlink:href="#lens" transform="rotate(180)"/><use xlink:href="#lens" transform="rotate(270)"/>
+    </g>
+    <rect x="50" y="15" width="2" height="8" fill="#465460"/>
+    <rect x="76" y="15" width="2" height="8" fill="#465460"/>
+    <rect x="48" y="32" width="32" height="5" fill="#6efff2"/>
+    <rect x="53" y="32" width="3" height="5" fill="#465460"/>
+    <rect x="72" y="32" width="3" height="5" fill="#465460"/>
+    <polygon points="60,37 64,37 64,41" fill="#25ced4"/>
+    <polygon points="68,37 64,37 64,41" fill="#59f5d8"/>
+    <rect x="42" y="36" width="6" height="6" fill="#29bfc5"/>
+    <polygon points="80,32 96,32 80,48" fill="#315464"/>
+    <polygon points="82,34 93,34 82,45" fill="#58fff2"/>
+    <polygon points="84,36 90,36 84,42" fill="#e7ffff"/>
+  </g>
+</defs>
+<use xlink:href="#quarter"/>
+<use xlink:href="#quarter" transform="rotate(90 64 64)"/>
+<use xlink:href="#quarter" transform="rotate(180 64 64)"/>
+<use xlink:href="#quarter" transform="rotate(270 64 64)"/>
+</svg>

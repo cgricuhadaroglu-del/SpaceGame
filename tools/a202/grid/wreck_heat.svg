@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <g fill="#df4114" opacity=".24">
+    <polygon points="0,17 17,0 17,17"/>
+    <polygon points="17,2 17,17 32,17"/>
+    <polygon points="2,17 17,17 17,32"/>
+    <polygon points="17,17 17,30 30,17"/>
+    <polygon points="5,27 5,6 26,6"/>
+  </g>
+  <polygon points="4,5 16,5 16,17" fill="#ea4210" opacity=".62"/>
+  <polygon points="5,20 21,20 21,4" fill="#ff6011" opacity=".53"/>
+  <polygon points="8,14 25,14 8,31" fill="#f94f17" opacity=".58"/>
+  <polygon points="13,15 25,15 25,27" fill="#ff6110" opacity=".48"/>
+  <polygon points="4,20 18,20 18,6" fill="#ff781c"/>
+  <polygon points="10,16 24,16 10,30" fill="#fc670c"/>
+  <polygon points="12,12 24,12 12,24" fill="#ff9d12"/>
+  <polygon points="9,18 18,18 18,9" fill="#ffc23d"/>
+  <polygon points="12,16 20,16 12,24" fill="#ffd570"/>
+  <polygon points="14,17 19,17 19,12" fill="#fff5b7"/>
+  <polygon points="15,16 21,16 15,22" fill="#fff9dd"/>
+  <polygon points="7,7 13,7 13,13" fill="#ff9b18"/>
+  <polygon points="19,22 24,22 24,27" fill="#ffd570"/>
+  <polygon points="21,10 27,10 27,4" fill="#ff8127"/>
+  <polygon points="4,24 9,24 4,29" fill="#ffac36"/>
+  <rect x="28" y="13" width="2" height="2" fill="#ffb343"/>
+  <rect x="22" y="2" width="2" height="2" fill="#ffd772"/>
+  <rect x="4" y="13" width="2" height="2" fill="#ffc84c"/>
+  <rect x="14" y="27" width="2" height="2" fill="#ffca62"/>
+  <rect x="7" y="3" width="1" height="1" fill="#ffdc85"/>
+  <rect x="25" y="19" width="2" height="2" fill="#ffdf9c"/>
+</svg>

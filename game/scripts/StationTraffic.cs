@@ -91,7 +91,8 @@ internal static class StationTraffic
             // Both drive cells start at x=0, with centres at y=24 and y=72.
             var exhaust = GridArt.Get("traffic_jet");
             float length = 8f + throttle * (36f + 4f * Mathf.Sin(seconds * 9f + index));
-            var jet = new Rect2(-79f - length, -24f - 11f, length, 22f);
+            var size = exhaust.GetSize() * (length / exhaust.GetWidth());
+            var jet = new Rect2(new Vector2(-79f - length, -24f - size.Y * .5f), size);
             var tint = new Color(Colors.White, throttle);
             layer.DrawTextureRect(exhaust, jet, false, tint);
             jet.Position += new Vector2(0f, 48f);

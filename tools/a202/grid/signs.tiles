@@ -1,0 +1,213 @@
+door 128 128
+JHHHHHHHHHHHHHHJ
+IABBCCCCCCCCBBAI
+IbbbaaaaaaaabbbI
+ICCbbbbbbbbbbCCI
+ICCCGGGCCGGGCCCI
+IBBBBBBBBBBBBBBI
+CCCCCCCCCCCCCCCC
+KSCOCOBWWBOCOCSK
+KSCHHHHAAHHHHCSK
+CCCCCCCCCCCCCCCC
+IBBBBBBBBBBBBBBI
+ICCCGGGCCGGGCCCI
+ICCbbbbbbbbbbCCI
+IbbbaaaaaaaabbbI
+IABBCCCCCCCCBBAI
+JHHHHHHHHHHHHHHJ
+
+arrow 16 16
+..nq....
+..lQq...
+...QQq..
+nQQQQQQq
+lQQQQQQk
+...QQk..
+..nQk...
+...k....
+
+hullmark 48 48
+CCCCCCCC
+CtttDttC
+CtxtDttC
+CtttDttC
+CDDDDDDC
+CtttDssC
+CtttDssC
+CCCCCCCC
+
+coin 48 48
+..oooo..
+.oyyyyo.
+oyooooyo
+oyoyyyyo
+oyoyyyyo
+oyooooyo
+.oyyyyo.
+..oooo..
+
+navalert 48 48
+.oyyyyo.
+oKKKKKKo
+yKKyyKKy
+yKKyyKKy
+yKKKKKKy
+yKKyyKKy
+oKKKKKKo
+.oyyyyo.
+
+warning 48 48
+..oooo..
+..oyyo..
+.ooyyoo.
+.ooyyoo.
+ooouuooo
+oooyyooo
+oooooooo
+uuuuuuuu
+
+pointer 48 48
+...ss...
+..ssss..
+..swws..
+.swwwws.
+.sswwss.
+ssswwsss
+ss.ss.ss
+s......s
+
+sos 48 48
+..rrrr..
+.rwwwwr.
+rwwrrwwr
+rwrrrrwr
+rwrrrrwr
+rwwrrwwr
+.rwwwwr.
+..rrrr..
+
+coat 64 64
+QQQQ
+QQQQ
+QQQQ
+QQQQ
+
+barpaint 64 64
+........
+...nq...
+QQQlkQQQ
+QQQQQQQQ
+QQQQQQQQ
+QQQnqQQQ
+...lk...
+........
+
+cutpaint 64 64
+q.......
+Qq......
+QQq.....
+..nq....
+QQlQq...
+Ql.nQq..
+Q.nQQQq.
+QQQQQQQq
+
+slashpaint 64 64
+.....nQQ
+....nQQl
+...nQQl.
+..nQll.n
+q.kkQk..
+.lQQk...
+lQQk....
+QQk.....
+
+wingpaint 64 64
+q......n
+Qq....nQ
+lQq..nQk
+.lQqnQk.
+q.lQQk.n
+Qq.lk.nQ
+lQQqqQQk
+.lQQQQk.
+
+twopaint 64 64
+...nq...
+QQQlkQQQ
+QQk..lQQ
+..nq....
+....nq..
+QQq..nQQ
+QQQnqQQQ
+...lk...
+
+starpaint 64 64
+q..nq..n
+.q.QQ.n.
+..nQQq..
+nQQlkQQq
+lQQnqQQk
+..lQQk..
+.n.QQ.q.
+k..lk..l
+
+trimpaint 64 64
+QQQQQQQQ
+QQQlkQQQ
+lk.nq.lk
+...lk...
+........
+........
+........
+........
+
+bendpaint 64 64
+QQn.....
+QQl.....
+QQ......
+QQq.....
+lQQq...n
+.lQQqqqQ
+q.lQQQQQ
+Qq.lkkkl
+
+taperpaint 64 64
+Qq......
+..nq....
+lQQQQq..
+n.lQQQQq
+l.nQQQQk
+nQQQQk..
+QQQk....
+Qk......
+
+splitpaint 64 64
+QQ....QQ
+QQq..nQQ
+lQQqnQQk
+.lQlkQk.
+.nQnqQq.
+nQQklQQq
+QQk..lQQ
+QQ....QQ
+
+crestpaint 64 64
+q..nq..n
+Qq.QQ.nQ
+QQqQQnQQ
+QQQlkQQQ
+lQQnqQQk
+.lQQQQk.
+..lQQk..
+...lk...
+
+focus 64 64
+QQQk.lQQ
+Qk....lQ
+Q......Q
+k.......
+.......n
+Q......Q
+Qq....nQ
+QQq.lQQQ

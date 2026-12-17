@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="48" viewBox="0 0 120 48">
+  <defs>
+  <g id="lane">
+  <g fill="#ffbd69" opacity=".24">
+    <rect x="0" y="0" width="8" height="8"/>
+    <rect x="8" y="8" width="8" height="8"/>
+    <rect x="0" y="16" width="8" height="8"/>
+    <rect x="8" y="24" width="8" height="8"/>
+    <rect x="0" y="32" width="8" height="8"/>
+    <rect x="8" y="40" width="8" height="8"/>
+  </g>
+  <g fill="#ffe099" opacity=".13">
+    <polygon points="0,0 8,0 0,8"/>
+    <polygon points="8,8 16,8 8,16"/>
+    <polygon points="0,16 8,16 0,24"/>
+    <polygon points="8,24 16,24 8,32"/>
+    <polygon points="0,32 8,32 0,40"/>
+    <polygon points="8,40 16,40 8,48"/>
+  </g>
+  <g fill="#ffd283" opacity=".55">
+    <polygon points="24,24 16,24 24,16"/>
+    <polygon points="24,24 16,24 24,32"/>
+  </g>
+  <g fill="#ffb951" opacity=".78">
+    <polygon points="19,24 16,24 19,21"/>
+    <polygon points="19,24 16,24 19,27"/>
+  </g>
+  <g fill="#ffdc8b">
+    <rect x="20" y="2" width="2" height="3"/>
+    <rect x="20" y="43" width="2" height="3"/>
+  </g>
+  </g>
+  <g id="bracket">
+  <g fill="#d7722c">
+    <rect x="0" y="0" width="12" height="4"/>
+    <rect x="0" y="4" width="4" height="8"/>
+  </g>
+  <g fill="#ffbc5b">
+    <rect x="1" y="1" width="10" height="2"/>
+    <rect x="1" y="3" width="2" height="8"/>
+    <polygon points="3,3 6,3 3,6"/>
+  </g>
+  <polygon points="1,1 5,1 1,5" fill="#fff1b9"/>
+  </g>
+  </defs>
+  <rect x="0" y="0" width="120" height="48" fill="#ffaf5b" opacity=".16"/>
+  <use xlink:href="#lane" x="0" y="0"/>
+  <use xlink:href="#lane" x="24" y="0"/>
+  <use xlink:href="#lane" x="48" y="0"/>
+  <use xlink:href="#lane" x="72" y="0"/>
+  <use xlink:href="#lane" x="96" y="0"/>
+  <g fill="#ffa751">
+    <rect x="0" y="0" width="120" height="2"/>
+    <rect x="0" y="46" width="120" height="2"/>
+    <rect x="0" y="2" width="2" height="44"/>
+    <rect x="118" y="2" width="2" height="44"/>
+  </g>
+  <g fill="#ffedbd">
+    <rect x="56" y="1" width="8" height="1"/>
+    <rect x="56" y="46" width="8" height="1"/>
+    <rect x="0" y="21" width="2" height="6"/>
+    <rect x="118" y="21" width="2" height="6"/>
+  </g>
+  <use xlink:href="#bracket" x="0" y="0"/>
+  <use xlink:href="#bracket" transform="translate(120 0) rotate(90)"/>
+  <use xlink:href="#bracket" transform="translate(120 48) rotate(180)"/>
+  <use xlink:href="#bracket" transform="translate(0 48) rotate(270)"/>
+
+  <defs>
+  <g id="exhaust">
+  <g fill="#ffac48" opacity=".8">
+    <polygon points="16,16 0,16 16,0"/>
+    <polygon points="16,16 0,16 16,32"/>
+  </g>
+  <g fill="#673e30" opacity=".78">
+    <polygon points="23,16 7,16 23,0"/>
+    <polygon points="23,16 7,16 23,32"/>
+  </g>
+  <g fill="#ffc469" opacity=".88">
+    <polygon points="27,16 11,16 27,0"/>
+    <polygon points="27,16 11,16 27,32"/>
+  </g>
+  <g fill="#fff1b5" opacity=".55">
+    <polygon points="8,16 0,16 8,8"/>
+    <polygon points="8,16 0,16 8,24"/>
+  </g>
+  </g>
+  </defs>
+  <use xlink:href="#exhaust" x="11" y="8"/>
+  <use xlink:href="#exhaust" x="46" y="8"/>
+  <use xlink:href="#exhaust" x="81" y="8"/>
+  <g fill="#ffe4ab">
+    <polygon points="2,2 11,2 2,11"/>
+    <polygon points="118,2 109,2 118,11"/>
+    <polygon points="2,46 11,46 2,37"/>
+    <polygon points="118,46 109,46 118,37"/>
+    <rect x="11" y="2" width="98" height="1"/>
+    <rect x="11" y="45" width="98" height="1"/>
+  </g>
+</svg>

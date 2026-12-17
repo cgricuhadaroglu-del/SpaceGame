@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <defs>
+    <g id="copper">
+      <polygon points="0,8 8,0 8,8" fill="#ffcb65"/>
+      <polygon points="8,0 8,8 16,8" fill="#f38637"/>
+      <polygon points="0,8 8,8 8,16" fill="#c04e24"/>
+      <polygon points="8,8 8,16 16,8" fill="#74321f"/>
+      <polygon points="2,8 8,2 8,8" fill="#fff4b7"/>
+      <polygon points="8,2 8,8 14,8" fill="#ffb441"/>
+      <polygon points="2,8 8,8 8,14" fill="#ee7326"/>
+      <polygon points="8,8 8,14 14,8" fill="#a4492a"/>
+      <rect x="6" y="6" width="4" height="4" fill="#fa9c25"/>
+      <polygon points="6,6 10,6 6,10" fill="#ffe695"/>
+    </g>
+  </defs>
+  <rect x="5" y="2" width="18" height="28" fill="#524543"/>
+  <rect x="1" y="7" width="29" height="17" fill="#524543"/>
+  <polygon points="0,7 7,7 7,0" fill="#af937a"/>
+  <polygon points="20,0 20,11 31,11" fill="#7b6055"/>
+  <polygon points="0,23 9,23 9,32" fill="#966956"/>
+  <polygon points="20,32 32,20 20,20" fill="#3f3338"/>
+  <polygon points="0,7 19,7 0,26" fill="#79685d"/>
+  <polygon points="7,0 20,0 7,13" fill="#c4a687"/>
+  <polygon points="1,9 11,9 1,19" fill="#d7c1a7"/>
+  <polygon points="21,1 21,21 1,21" fill="#433638"/>
+  <polygon points="10,31 24,17 10,17" fill="#6f4938"/>
+  <polygon points="31,10 31,21 20,21" fill="#948274"/>
+  <polygon points="31,15 31,21 25,21" fill="#c5a07c"/>
+  <polygon points="0,24 8,24 8,16" fill="#443937"/>
+  <polygon points="20,29 28,21 28,29" fill="#885a40"/>
+  <use href="#copper" x="1" y="12"/>
+  <use href="#copper" x="10" y="5"/>
+  <use href="#copper" transform="translate(21 0) scale(.5)"/>
+  <use href="#copper" transform="translate(13 20) scale(.75)"/>
+  <use href="#copper" transform="translate(24 15) scale(.5)"/>
+  <polygon points="8,7 13,7 8,12" fill="#ffa443"/>
+  <polygon points="5,10 8,10 8,7" fill="#fff5c6"/>
+  <polygon points="21,22 25,22 21,26" fill="#ffc54c"/>
+  <rect x="12" y="3" width="2" height="2" fill="#fff5c2"/>
+  <rect x="5" y="24" width="1.5" height="1.5" fill="#fff1a9"/>
+  <rect x="27" y="10" width="2" height="2" fill="#ffb156"/>
+</svg>

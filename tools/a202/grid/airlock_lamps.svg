@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="24" viewBox="0 0 128 24">
+  <defs>
+  <g id="pilot">
+  <g fill="#ffffff" opacity=".2">
+    <rect x="2" y="8" width="13" height="8"/>
+    <rect x="4" y="6" width="9" height="12"/>
+  </g>
+  <g fill="#ffffff" opacity=".45">
+    <rect x="3" y="7" width="11" height="10"/>
+    <rect x="5" y="5" width="7" height="14"/>
+  </g>
+  <g fill="#ffffff">
+    <polygon points="8.5,12 3,12 8.5,6.5"/>
+    <polygon points="8.5,12 14,12 8.5,6.5"/>
+    <polygon points="8.5,12 3,12 8.5,17.5"/>
+    <polygon points="8.5,12 14,12 8.5,17.5"/>
+    <rect x="6" y="6" width="5" height="2"/>
+    <rect x="6" y="16" width="5" height="2"/>
+  </g>
+  <g fill="#ffffff" opacity=".65">
+    <polygon points="3,8 5,8 3,10"/>
+    <polygon points="14,16 12,16 14,14"/>
+    <polygon points="3,16 5,16 3,14"/>
+    <polygon points="14,8 12,8 14,10"/>
+  </g>
+  </g>
+  </defs>
+  <use xlink:href="#pilot" x="0" y="0"/>
+  <use xlink:href="#pilot" x="111" y="0"/>
+</svg>

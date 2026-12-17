@@ -1,0 +1,269 @@
+<details>
+  <!-- Dimensions match the corresponding maps before any rotation or padding. -->
+  <g id="quarters">
+    <use href="#sleeper" x="16" y="16"/><use href="#sleeper" x="56" y="16"/><use href="#sleeper" x="96" y="16"/>
+    <g transform="translate(0 128) scale(1 -1)">
+      <use href="#sleeper" x="16" y="16"/><use href="#sleeper" x="56" y="16"/><use href="#sleeper" x="96" y="16"/>
+    </g>
+    <use href="#readout" transform="translate(39 43) scale(.65)"/><use href="#readout" transform="translate(80 76) scale(.65)"/>
+    <rect x="9" y="56" width="110" height="1" fill="#c5d2d0"/><rect x="9" y="71" width="110" height="1" fill="#415364"/>
+    <use href="#strap" x="48" y="39"/><use href="#strap" transform="translate(80 89) rotate(180)"/>
+  </g>
+  <g id="reactor_small" fill="#65fac3">
+    <use href="#chassis" transform="translate(20 20) scale(1.375)"/>
+    <use href="#emitter" transform="translate(40 40) scale(1.5)"/>
+    <use href="#manifold" x="48" y="14"/><use href="#manifold" x="48" y="106"/>
+    <use href="#readout" x="54" y="91"/><use href="#clamp" x="56" y="26"/>
+    <use href="#braces"/><use href="#spine" x="0" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/>
+  </g>
+  <g id="workshop">
+    <use href="#clamp" x="40" y="24"/><use href="#clamp" x="72" y="24"/>
+    <use href="#readout" x="84" y="81"/><use href="#manifold" x="48" y="101"/>
+    <use href="#baffle" x="26" y="34"/>
+    <g transform="translate(89 36) rotate(90)"><use href="#manifold"/><use href="#clamp" x="14" y="8"/></g>
+    <polygon points="46,64 46,46 64,64" fill="#283748"/><polygon points="48,61 48,50 59,61" fill="#ffb453"/>
+    <rect x="55" y="60" width="9" height="7" fill="#db7835"/><rect x="57" y="60" width="6" height="2" fill="#ffe590"/>
+    <use href="#bracepair"/><use href="#strap" x="85" y="13"/><use href="#strap" transform="translate(44 116) rotate(180)"/>
+  </g>
+  <g id="smelter">
+    <use href="#chassis" transform="translate(24 16) scale(1.25)"/>
+    <use href="#emitter" transform="translate(44 32) scale(1.25)" fill="#ff731c"/>
+    <rect x="56" y="44" width="16" height="16" fill="#ffc23c"/>
+    <polygon points="56,60 72,60 72,44" fill="#fff0a8"/>
+    <use href="#manifold" x="48" y="75"/><use href="#clamp" x="56" y="86"/><use href="#readout" x="91" y="96"/>
+    <use href="#braces"/><use href="#strap" transform="translate(32 68) scale(2)"/>
+  </g>
+  <g id="cargo">
+    <use href="#pallet" x="16" y="16"/><use href="#pallet" x="80" y="16"/>
+    <use href="#pallet" x="16" y="80"/><use href="#pallet" x="80" y="80"/>
+    <use href="#clamp" x="56" y="10"/><use href="#clamp" x="56" y="110"/>
+    <use href="#readout" transform="translate(58 49) scale(.6)"/>
+    <use href="#spine" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/><use href="#braces" transform="translate(8 8) scale(.875)"/>
+  </g>
+  <g id="shield_generator">
+    <use href="#baffle" x="36" y="36"/><use href="#baffle" transform="translate(92 92) rotate(180)"/>
+    <use href="#emitter" x="48" y="48" fill="#4bd8fb"/>
+    <use href="#readout" x="54" y="14"/><use href="#readout" x="54" y="102"/>
+    <polygon points="21,52 33,52 21,64" fill="#a0fff3"/><polygon points="21,76 21,64 33,76" fill="#6cc9e3"/>
+    <polygon points="107,52 95,52 107,64" fill="#a0fff3"/><polygon points="107,76 107,64 95,76" fill="#6cc9e3"/>
+    <use href="#braces"/><use href="#spine" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/>
+  </g>
+  <g id="bridge">
+    <use href="#scope" transform="translate(57 33) scale(1.25)"/>
+    <use href="#readout" x="51" y="10"/><use href="#readout" x="51" y="74"/>
+    <use href="#readout" x="125" y="36"/><use href="#readout" x="125" y="49"/>
+    <use href="#readout" transform="translate(182 12) rotate(90)"/><use href="#readout" transform="translate(182 64) rotate(90)"/>
+    <use href="#baffle" x="90" y="8"/><use href="#baffle" transform="translate(90 88) scale(1 -1)"/>
+    <polygon points="95,38 95,58 115,58" fill="#9bb6bf"/><polygon points="95,38 115,38 115,58" fill="#627888"/>
+    <rect x="107" y="42" width="8" height="12" fill="#30414a"/><rect x="108" y="43" width="3" height="10" fill="#77c2cc"/>
+    <use href="#bracepair" transform="scale(.75)"/><use href="#braces" transform="translate(96 0) scale(.75)"/><use href="#spine" transform="translate(6 18) scale(1.5)"/>
+  </g>
+  <g id="corridor">
+    <rect x="6" y="11" width="52" height="2" fill="#c0cccb"/><rect x="6" y="51" width="52" height="2" fill="#627787"/>
+    <polygon points="7,14 16,14 7,23" fill="#6c838f"/><polygon points="57,14 48,14 57,23" fill="#6c838f"/>
+    <polygon points="7,50 16,50 7,41" fill="#738690"/><polygon points="57,50 48,50 57,41" fill="#738690"/>
+    <rect x="7" y="26" width="1" height="12" fill="#b9c6c5"/><rect x="56" y="26" width="1" height="12" fill="#b9c6c5"/>
+    <rect x="28" y="10" width="8" height="2" fill="#82dbdd"/><rect x="28" y="52" width="8" height="2" fill="#82dbdd"/>
+    <polygon points="12,15 52,15 12,55" fill="#deedf0" opacity=".05"/>
+    <use href="#spine" transform="translate(3 22) scale(.5)"/><use href="#spine" transform="translate(61 42) scale(-.5)"/>
+    <polygon points="16,15 32,15 32,31" fill="#93aab4"/>
+    <polygon points="32,31 32,15 48,15" fill="#667e90"/>
+    <polygon points="22,15 32,15 32,25" fill="#465f70"/>
+    <polygon points="32,25 32,15 42,15" fill="#50697c"/>
+    <polygon points="26,15 32,15 32,21" fill="#a7e5e8"/>
+    <polygon points="32,21 32,15 38,15" fill="#83bac9"/>
+    <rect x="23" y="46" width="18" height="2" fill="#475e70"/>
+    <rect x="27" y="46" width="10" height="2" fill="#96e7e9"/>
+  </g>
+  <g id="berth">
+    <use href="#sleeper" transform="translate(16 16) scale(1.5)"/><use href="#sleeper" transform="translate(56 16) scale(1.5)"/>
+    <use href="#readout" x="38" y="63"/>
+    <use href="#braces" transform="scale(.75)"/>
+  </g>
+  <g id="sensor">
+    <use href="#scope" transform="translate(30 30) scale(1.5)"/>
+    <use href="#readout" x="38" y="10"/><use href="#readout" x="38" y="74"/>
+    <use href="#ventbank" transform="translate(14 42) scale(.6)"/><use href="#ventbank" transform="translate(68 42) scale(.6)"/>
+    <use href="#braces" transform="scale(.75)"/>
+  </g>
+  <g id="lab">
+    <use href="#readout" transform="translate(10 17) scale(.75)"/><use href="#emitter" transform="translate(31 21) scale(.7)" fill="#ad95ff"/>
+    <use href="#manifold" transform="translate(9 47) scale(.75)"/>
+    <use href="#spine" transform="translate(64 47) rotate(180) scale(.75)"/>
+  </g>
+  <g id="magazine">
+    <use href="#clamp" x="10" y="32"/><use href="#clamp" x="38" y="32"/>
+    <use href="#pallet" transform="translate(16 40) scale(.5)"/><use href="#pallet" transform="translate(32 40) scale(.5)"/>
+    <polygon points="8,16 16,16 16,8" fill="#ffe994"/><polygon points="24,16 32,16 32,8" fill="#ffe994"/><polygon points="40,16 48,16 48,8" fill="#ffe994"/>
+    <use href="#strap" transform="translate(16 15)"/>
+  </g>
+  <g id="cell">
+    <use href="#manifold" x="16" y="9"/><use href="#manifold" x="16" y="47"/>
+    <polygon points="14,22 26,22 14,34" fill="#b4f6d2"/><polygon points="38,22 50,22 38,34" fill="#b4f6d2"/>
+    <rect x="17" y="37" width="6" height="3" fill="#d0fcdc"/><rect x="41" y="37" width="6" height="3" fill="#d0fcdc"/>
+    <use href="#spine" transform="translate(1 22) scale(.5)"/><use href="#spine" transform="translate(63 42) scale(-.5)"/>
+  </g>
+  <g id="vent"><use href="#ventbank" x="8" y="14"/><use href="#ventbank" x="32" y="14"/><use href="#ventbank" x="8" y="32"/><use href="#ventbank" x="32" y="32"/><use href="#clamp" x="24" y="47"/>
+    <use href="#bracepair" transform="scale(.5)"/>
+  </g>
+  <g id="panel"><use href="#seal"/><polygon points="9,9 52,9 9,52" fill="#83e7ff" opacity=".26"/><polygon points="53,53 27,53 53,27" fill="#243c6c" opacity=".34"/><use href="#readout" transform="translate(25 47) scale(.75)"/>
+    <use href="#strap" x="16" y="41"/>
+  </g>
+  <g id="bay"><use href="#clamp" x="38" y="15"/><use href="#clamp" x="38" y="41"/><use href="#readout" transform="translate(12 42) scale(.65)"/><polygon points="31,25 38,32 31,32" fill="#ffcc7a"/><polygon points="31,39 38,32 31,32" fill="#fb912d"/>
+    <use href="#braces" transform="scale(.5)"/>
+  </g>
+  <g id="array"><use href="#scope" x="36" y="36"/><use href="#baffle" x="8" y="8"/><use href="#baffle" transform="translate(88 8) rotate(90)"/><use href="#baffle" transform="translate(8 88) rotate(270)"/><use href="#baffle" transform="translate(88 88) rotate(180)"/>
+    <use href="#spine" y="28"/><use href="#spine" transform="translate(96 68) rotate(180)"/>
+  </g>
+  <g id="habitat">
+    <use href="#sleeper" x="40" y="16"/><use href="#sleeper" x="72" y="16"/>
+    <g transform="translate(0 128) scale(1 -1)"><use href="#sleeper" x="40" y="16"/><use href="#sleeper" x="72" y="16"/></g>
+    <use href="#readout" x="16" y="24"/><use href="#readout" x="92" y="92"/><use href="#scope" x="52" y="52"/>
+    <use href="#braces"/><use href="#baffle" transform="translate(22 64) rotate(270)"/>
+  </g>
+  <g id="core"><use href="#chassis" x="16" y="16"/><use href="#emitter" x="32" y="32" fill="#68e2a2"/><use href="#manifold" x="32" y="71"/>
+    <use href="#braces" transform="scale(.75)"/>
+  </g>
+  <g id="fusion"><use href="#chassis" x="16" y="16"/><use href="#emitter" transform="translate(28 28) scale(1.25)" fill="#61c9fa"/><use href="#readout" x="38" y="10"/><use href="#readout" x="38" y="74"/>
+    <use href="#bracepair" transform="translate(96 0) rotate(90) scale(.75)"/>
+  </g>
+  <g id="ancient_core"><use href="#seal"/><use href="#emitter" x="16" y="16" fill="#c181ff"/>
+    <use href="#braces" transform="scale(.5)"/>
+  </g>
+  <g id="ark_reactor"><use href="#seal"/><use href="#seal" x="64"/><use href="#emitter" x="16" y="16" fill="#a6ff95"/><use href="#emitter" x="80" y="16" fill="#89ece8"/><use href="#manifold" x="48" y="28"/>
+    <use href="#braces" transform="scale(.5)"/><use href="#braces" transform="translate(64 0) scale(.5)"/>
+  </g>
+  <g id="chrono_reactor"><use href="#chassis" x="16" y="16"/><use href="#scope" x="36" y="36"/><use href="#emitter" transform="translate(41 41) scale(.4375)" fill="#d4b8fc"/><use href="#manifold" x="32" y="12"/>
+    <use href="#spine" y="28"/><use href="#spine" transform="translate(96 68) rotate(180)"/>
+  </g>
+  <g id="reactor_capital">
+    <use href="#seal"/><use href="#seal" x="64"/><use href="#seal" y="64"/><use href="#seal" x="64" y="64"/>
+    <use href="#emitter" x="20" y="20" fill="#56fbac"/><use href="#emitter" x="76" y="20" fill="#56fbac"/>
+    <use href="#emitter" x="20" y="76" fill="#56fbac"/><use href="#emitter" x="76" y="76" fill="#56fbac"/>
+    <use href="#manifold" x="48" y="60"/><use href="#readout" x="54" y="15"/><use href="#readout" x="54" y="101"/>
+    <use href="#braces"/><use href="#spine" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/>
+  </g>
+  <g id="drone"><use href="#glint" x="32" y="24"/><polygon points="32,8 32,16 40,16" fill="#a2adb0"/><polygon points="32,56 32,48 40,48" fill="#586877"/><use href="#readout" transform="translate(30 28) scale(.6)"/>
+    <use href="#spine" transform="translate(39 20) scale(.6)"/>
+  </g>
+  <!-- Exterior customisations, each edge clips to the occupied side of the cell. -->
+  <g id="deck"><use href="#seal"/><use href="#ventbank" transform="translate(26 53) scale(.5)"/><use href="#glint" x="10" y="10"/>
+    <use href="#braces" transform="scale(.5)"/><use href="#strap" transform="translate(20 6) scale(.75)"/>
+  </g>
+  <g id="plate">
+    <use href="#chassis" x="16" y="16"/>
+    <polygon points="31,31 65,31 31,65" fill="#cad3d3" opacity=".4"/>
+    <rect x="36" y="73" width="24" height="2" fill="#434e59"/>
+    <rect x="42" y="74" width="12" height="1" fill="#9bbec4"/>
+    <use href="#lip"/><use href="#lip" transform="translate(96 0) rotate(90)"/>
+    <use href="#braces" transform="scale(.75)"/><use href="#spine" y="28"/><use href="#spine" transform="translate(96 68) rotate(180)"/>
+  </g>
+  <g id="truss"><use href="#seal"/><use href="#lip" x="24" y="24"/><use href="#lip" transform="translate(40 40) rotate(180)"/>
+    <use href="#bracepair" transform="scale(.5)"/><use href="#glint" x="28" y="28"/>
+  </g>
+  <g id="plating"><use href="#seal" transform="translate(8 8) scale(1.25)"/><use href="#ventbank" x="36" y="16"/><use href="#clamp" x="40" y="68"/><polygon points="8,37 63,37 8,92" fill="#bbd0cd" opacity=".24"/>
+    <use href="#braces" transform="scale(.75)"/><use href="#spine" transform="translate(8 28)"/><use href="#spine" transform="translate(88 68) scale(-1)"/>
+  </g>
+  <g id="roof"><use href="#seal" x="0" y="0"/><use href="#seal" x="64"/><use href="#seal" y="64"/><use href="#seal" x="64" y="64"/><use href="#ventbank" x="20" y="22"/><use href="#ventbank" x="84" y="22"/><use href="#ventbank" x="20" y="86"/><use href="#ventbank" x="84" y="86"/><use href="#clamp" x="56" y="60"/>
+    <use href="#braces"/><use href="#chassis" transform="translate(24 24) scale(1.25)"/><use href="#strap" x="48" y="20"/>
+  </g>
+  <g id="coreroof"><use href="#chassis" transform="translate(12 12) scale(1.625)"/><use href="#emitter" x="48" y="48" fill="#85dac1"/><use href="#manifold" x="48" y="25"/><use href="#manifold" x="48" y="95"/>
+    <use href="#braces"/><use href="#spine" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/>
+  </g>
+  <g id="freightroof"><use href="#seal"/><use href="#seal" x="64"/><use href="#seal" y="64"/><use href="#seal" x="64" y="64"/><use href="#pallet" x="20" y="20"/><use href="#pallet" x="76" y="20"/><use href="#pallet" x="20" y="76"/><use href="#pallet" x="76" y="76"/>
+    <use href="#braces"/><use href="#strap" transform="translate(32 3) scale(2)"/><use href="#strap" transform="translate(96 125) scale(-2)"/>
+  </g>
+  <g id="wedge"><use href="#baffle" transform="translate(7 89) rotate(270)"/><use href="#ventbank" transform="translate(22 57) scale(.88)"/><polygon points="12,36 12,47 23,47" fill="#ced6d1"/><rect x="8" y="58" width="3" height="7" fill="#ffbf76"/>
+    <use href="#shoulder" transform="translate(1 95) rotate(270) scale(1.25)"/><polygon points="19,27 52,60 19,60" fill="#d8eaec" opacity=".45"/><polygon points="25,35 25,52 42,52" fill="#3a5464"/>
+  </g>
+  <g id="round"><use href="#baffle" transform="translate(8 88) rotate(270)"/><use href="#ventbank" x="18" y="26"/><use href="#manifold" x="32" y="62"/><use href="#glint" x="12" y="10"/>
+    <use href="#shoulder" transform="translate(0 96) rotate(270) scale(1.5)"/><use href="#spine" transform="translate(66 90) rotate(180) scale(.75)"/>
+  </g>
+  <g id="tri"><use href="#glint" x="28" y="17"/><use href="#ventbank" transform="translate(23 31) scale(.75)"/><polygon points="32,16 32,28 20,28" fill="#adbcc0" opacity=".65"/>
+    <use href="#shoulder" transform="translate(32 43) rotate(180) scale(.35)"/><polygon points="32,16 20,28 32,28" fill="#dbebea"/>
+  </g>
+  <g id="bevel"><use href="#lip"/><use href="#lip" transform="translate(0 64) rotate(270)"/><use href="#ventbank" transform="translate(15 17) scale(.75)"/><use href="#lip" transform="translate(64 64) rotate(180)"/>
+    <use href="#shoulder" transform="translate(0 64) rotate(270)"/><use href="#strap" transform="translate(30 57) rotate(270) scale(.75)"/>
+  </g>
+  <g id="material_dense"><use href="#chassis"/><use href="#ventbank" x="20" y="23"/>
+    <use href="#braces" transform="scale(.5)"/>
+  </g>
+  <g id="material_ceramic"><use href="#seal"/><use href="#glint" x="10" y="10"/><use href="#glint" x="42" y="10"/><use href="#glint" x="10" y="42"/><use href="#glint" x="42" y="42"/>
+    <use href="#bracepair" transform="scale(.5)"/>
+  </g>
+  <g id="material_bio"><use href="#seal"/><use href="#emitter" transform="translate(18 18) scale(.875)" fill="#98d574"/>
+    <use href="#spine" transform="translate(2 17) scale(.75)"/><use href="#spine" transform="translate(62 47) scale(-.75)"/>
+  </g>
+  <g id="material_crystal"><use href="#glint" x="18" y="12"/><polygon points="32,9 12,29 32,29" fill="#dfd3ff" opacity=".8"/><polygon points="32,9 52,29 32,29" fill="#a694d3"/><polygon points="32,49 12,29 32,29" fill="#856cab"/><polygon points="32,49 52,29 32,29" fill="#5a5492"/>
+    <polygon points="32,20 20,32 32,32" fill="#fffbfa"/><polygon points="32,20 44,32 32,32" fill="#dfc4fd"/><polygon points="32,44 44,32 32,32" fill="#744cbf"/>
+  </g>
+  <g id="material_composite"><use href="#seal"/><use href="#manifold" x="16" y="30"/><use href="#clamp" x="24" y="11"/>
+    <use href="#braces" transform="scale(.5)"/>
+  </g>
+  <g id="fracture"><polygon points="48,46 48,66 28,46" fill="#1a2834"/><polygon points="58,62 75,62 75,79" fill="#4b2421"/><polygon points="53,57 65,57 65,69" fill="#d55732"/><polygon points="66,66 66,59 59,59" fill="#ffbd6b"/>
+    <polygon points="18,84 43,84 18,109" fill="#1c2230"/><polygon points="18,84 32,84 18,98" fill="#fa8344"/><polygon points="80,46 80,20 106,20" fill="#1e2831"/><polygon points="80,38 80,22 96,22" fill="#934330"/>
+  </g>
+  <!-- Direction keys and inventory silhouettes stay legible at 24 pixels. -->
+  <g id="door"><use href="#seal" transform="scale(2)"/><use href="#clamp" x="40" y="51"/><use href="#clamp" x="72" y="51"/><use href="#readout" x="54" y="77"/>
+    <use href="#braces"/><use href="#spine" y="44"/><use href="#spine" transform="translate(128 84) rotate(180)"/>
+  </g>
+  <g id="hullmark"><use href="#seal" transform="scale(.75)"/><use href="#glint" x="14" y="12"/><use href="#glint" x="33" y="32"/></g>
+  <g id="coin"><polygon points="12,6 32,6 12,26" fill="#fff5ae" opacity=".72"/><polygon points="36,42 36,30 24,42" fill="#c56830"/><rect x="30" y="18" width="8" height="3" fill="#fff6bd"/><rect x="13" y="29" width="15" height="2" fill="#ad5724"/>
+    <polygon points="16,15 16,30 31,15" fill="#ffdf77"/><polygon points="32,31 32,16 17,31" fill="#cd7036"/>
+  </g>
+  <g id="navalert"><use href="#glint" x="7" y="3"/><polygon points="48,36 36,48 36,36" fill="#e47937"/><rect x="18" y="12" width="12" height="3" fill="#fff9cf"/>
+    <polygon points="6,22 6,7 21,7" fill="#79412e"/><polygon points="42,26 42,41 27,41" fill="#cd6333"/>
+  </g>
+  <g id="warning"><polygon points="12,3 12,15 0,15" fill="#ffab3e"/><polygon points="36,3 36,15 48,15" fill="#ce6431"/><polygon points="36,39 48,39 48,27" fill="#ffb945"/><rect x="18" y="7" width="4" height="16" fill="#fff3b0"/><rect x="18" y="30" width="4" height="4" fill="#fff3b0"/>
+    <rect x="21" y="10" width="6" height="18" fill="#39192a"/><rect x="21" y="31" width="6" height="6" fill="#39192a"/>
+  </g>
+  <g id="pointer"><polygon points="24,0 24,18 6,18" fill="#a8f7ff"/><polygon points="24,12 36,24 24,24" fill="#5999c8"/><polygon points="9,37 19,37 19,27" fill="#d5fbff"/>
+    <polygon points="24,18 15,27 24,27" fill="#3a718c"/><polygon points="24,18 33,27 24,27" fill="#87daeb"/>
+  </g>
+  <g id="sos"><use href="#glint" x="9" y="8"/><polygon points="17,8 25,8 17,16" fill="#ffc8aa"/><polygon points="39,38 31,38 39,30" fill="#912e34"/><rect x="21" y="18" width="6" height="12" fill="#451e2b"/><rect x="21" y="32" width="6" height="4" fill="#451e2b"/>
+    <polygon points="8,8 19,8 8,19" fill="#fff8d9"/><polygon points="40,40 29,40 40,29" fill="#85383a"/><rect x="17" y="22" width="14" height="4" fill="#fff8d9"/><rect x="22" y="17" width="4" height="14" fill="#fff8d9"/>
+  </g>
+  <g id="coat"><polygon points="0,0 40,0 0,40" fill="#d3e6fa" opacity=".23"/><polygon points="64,64 44,64 64,44" fill="#64758f" opacity=".17"/>
+    <polygon points="0,64 0,38 26,64" fill="#b3c2d2" opacity=".45"/><polygon points="64,0 64,21 43,0" fill="#dce8f2" opacity=".7"/>
+  </g>
+  <g id="calendar"><use href="#glint" x="6" y="8"/><rect x="6" y="18" width="34" height="2" fill="#b7dcda"/><polygon points="40,40 32,40 40,32" fill="#405464"/>
+    <polygon points="4,20 15,20 4,31" fill="#deecde"/><rect x="28" y="21" width="9" height="9" fill="#ae4127"/><polygon points="28,21 37,21 28,30" fill="#ff9361"/>
+  </g>
+  <g id="medical_case"><use href="#glint" x="5" y="12"/><polygon points="14,18 21,18 14,25" fill="#ed8e78"/><polygon points="42,38 42,26 30,38" fill="#766577" opacity=".5"/><rect x="9" y="11" width="5" height="5" fill="#738591"/>
+    <polygon points="6,15 6,29 20,15" fill="#fffde4"/><polygon points="42,24 42,38 28,38" fill="#788d9a"/><polygon points="20,21 28,21 20,29" fill="#ff8272"/>
+  </g>
+  <g id="ingot"><polygon points="12,10 24,10 12,22" fill="#f0f3df"/><polygon points="20,39 20,27 8,39" fill="#576977"/><use href="#glint" x="29" y="25"/>
+    <polygon points="6,27 18,27 6,39" fill="#e2eee2"/><polygon points="41,39 41,27 29,39" fill="#4c606e"/>
+  </g>
+  <g id="fuel_can"><use href="#glint" x="6" y="12"/><polygon points="28,14 28,26 16,26" fill="#fff092"/><polygon points="38,40 38,28 26,40" fill="#732f2a"/><rect x="5" y="33" width="16" height="3" fill="#e47d56"/>
+    <polygon points="24,11 13,22 24,22" fill="#fff699"/><polygon points="24,34 24,22 36,22" fill="#ffc233"/><polygon points="0,33 0,42 9,42" fill="#451f2d"/>
+  </g>
+  <g id="chart"><use href="#glint" x="4" y="8"/><polygon points="20,16 30,16 20,26" fill="#ffd681"/><polygon points="43,35 36,35 43,28" fill="#5fc0bf"/><rect x="25" y="12" width="9" height="2" fill="#7199b8"/>
+    <polygon points="4,10 15,10 4,21" fill="#80dceb"/><polygon points="40,34 28,34 40,22" fill="#285573"/><polygon points="24,28 24,19 33,19" fill="#ffe071"/>
+  </g>
+  <g id="ration"><polygon points="5,13 27,13 5,35" fill="#c4d989" opacity=".58"/><polygon points="21,12 21,3 30,3" fill="#d7fcb4"/><polygon points="37,35 37,19 21,35" fill="#284039" opacity=".67"/><rect x="11" y="34" width="13" height="2" fill="#fabb72"/></g>
+  <g id="service_case"><use href="#glint" x="4" y="12"/><polygon points="20,20 27,20 20,27" fill="#8399a3"/><use href="#clamp" transform="translate(32 35) scale(.6)"/>
+    <use href="#strap" x="8" y="22"/><polygon points="4,12 16,12 4,24" fill="#fff2a5"/>
+  </g>
+  <g id="gas_tank"><use href="#glint" x="12" y="9"/><use href="#glint" x="27" y="9"/><rect x="8" y="23" width="32" height="4" fill="#566672"/><rect x="8" y="23" width="32" height="1" fill="#bfcfca"/><rect x="21" y="22" width="6" height="6" fill="#1e3241"/>
+    <polygon points="10,12 21,12 10,23" fill="#fff4bf"/><polygon points="26,12 37,12 26,23" fill="#ffda98"/>
+  </g>
+  <g id="water_can"><polygon points="13,12 31,12 13,30" fill="#d0fafe" opacity=".6"/><polygon points="25,30 25,17 12,30" fill="#fbfff3"/><polygon points="36,39 24,39 36,27" fill="#234d79"/>
+    <polygon points="17,38 31,38 31,24" fill="#17548a"/><polygon points="25,36 29,36 29,32" fill="#8bf3ff"/>
+  </g>
+  <g id="electronics"><use href="#scope" transform="translate(14 11) scale(.75)"/><use href="#glint" x="9" y="28"/><rect x="17" y="34" width="12" height="2" fill="#7cebc7"/>
+    <polygon points="7,31 19,31 7,19" fill="#255441"/><polygon points="40,13 40,25 28,13" fill="#89da97"/>
+  </g>
+  <g id="machinery"><polygon points="5,15 21,15 5,31" fill="#c9d9d1" opacity=".6"/><use href="#glint" x="20" y="20"/><polygon points="36,36 20,36 36,20" fill="#233141" opacity=".36"/>
+    <use href="#strap" transform="translate(12 27) scale(.75)"/>
+  </g>
+  <g id="sealed_case"><use href="#glint" x="5" y="12"/><polygon points="25,26 36,26 36,15" fill="#d6b1ff" opacity=".53"/><polygon points="40,39 28,39 40,27" fill="#513c70"/><rect x="22" y="22" width="5" height="5" fill="#fff0ad"/>
+    <polygon points="6,13 18,13 6,25" fill="#e4b8ff"/><polygon points="42,26 42,38 30,38" fill="#493463"/><use href="#strap" transform="translate(16 21) scale(.5)"/>
+  </g>
+  <g id="void_shard"><polygon points="20,4 20,24 40,24" fill="#c4ffed"/><polygon points="20,4 8,16 20,16" fill="#6fd8b0"/><polygon points="20,24 20,40 36,24" fill="#357480"/><polygon points="15,28 28,28 15,15" fill="#8ddaf7"/>
+    <polygon points="20,12 20,24 32,24" fill="#f6fff5"/><polygon points="20,36 20,24 32,24" fill="#469a92"/>
+  </g>
+  <g id="copper"><polygon points="8,10 26,10 8,28" fill="#ffbe83"/><polygon points="20,21 20,9 32,21" fill="#fff3ae"/><polygon points="40,34 22,34 40,16" fill="#7d3631" opacity=".48"/><rect x="5" y="24" width="7" height="3" fill="#ec9b6e"/>
+    <polygon points="9,24 9,36 21,24" fill="#ffe6bd"/><polygon points="37,40 37,29 26,40" fill="#7f3c37"/>
+  </g>
+</details>

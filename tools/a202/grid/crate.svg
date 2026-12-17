@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <g id="rib">
+      <rect width="10" height="2.5" fill="#61717b"/>
+      <rect width="9.5" height="1.5" fill="#a0acb2"/>
+      <rect width="9" height="0.5" fill="#d9e1dd"/>
+      <polygon points="0,0 1.5,0 0,1.5" fill="#eef6ed"/>
+      <polygon points="10,2.5 10,0.5 8,2.5" fill="#465460"/>
+    </g>
+    <g id="lock">
+      <rect width="2.5" height="2.5" fill="#202c36"/>
+      <rect x="0.25" y="0.25" width="2" height="2" fill="#a0acb2"/>
+      <polygon points="0.25,0.25 2.25,0.25 0.25,2.25" fill="#dee8e3"/>
+      <rect x="1" y="1" width="0.75" height="0.75" fill="#465460"/>
+    </g>
+  </defs>
+  <rect x="0" y="1" width="16" height="14" fill="#15232c"/>
+  <rect x="1" y="0" width="14" height="16" fill="#15232c"/>
+  <rect x="1" y="1" width="14" height="14" fill="#74828c"/>
+  <rect x="1" y="1" width="14" height="1.5" fill="#c7d1d0"/>
+  <rect x="1" y="13" width="14" height="2" fill="#465460"/>
+  <rect x="2" y="2.5" width="12" height="11" fill="#202c36"/>
+  <use xlink:href="#rib" x="3" y="3.5"/>
+  <use xlink:href="#rib" x="3" y="6.75"/>
+  <use xlink:href="#rib" x="3" y="10"/>
+  <use xlink:href="#lock" x="1" y="1"/>
+  <use xlink:href="#lock" x="12.5" y="1"/>
+  <use xlink:href="#lock" x="1" y="12"/>
+  <use xlink:href="#lock" x="12.5" y="12"/>
+  <rect x="6" y="1" width="4" height="14" fill="#283740"/>
+  <rect x="6.5" y="1" width="3" height="14" fill="#65757d"/>
+  <rect x="6.5" y="1" width="0.5" height="14" fill="#a0acb2"/>
+  <polygon points="7,1 9,1 7,3" fill="#ffd777"/>
+  <polygon points="9,3 9,5 7,5" fill="#e39238"/>
+  <polygon points="7,10 9,10 7,12" fill="#f6ae4c"/>
+  <polygon points="9,12 9,14 7,14" fill="#b56b34"/>
+  <rect x="5" y="5.5" width="6" height="5" fill="#202c36"/>
+  <rect x="5.5" y="6" width="5" height="3.5" fill="#627c84"/>
+  <rect x="6" y="6.5" width="4" height="2.5" fill="#dbf5e8"/>
+  <rect x="6.5" y="7" width="0.5" height="1.5" fill="#327070"/>
+  <rect x="7.5" y="7" width="1" height="1.5" fill="#48827d"/>
+  <rect x="9" y="7" width="0.5" height="1.5" fill="#327070"/>
+  <rect x="13.5" y="6.5" width="1" height="2.5" fill="#63d9c5"/>
+  <g id="latch">
+    <polygon points="1,1 7,1 1,7" fill="#212f40"/>
+    <polygon points="1,1 6,1 1,6" fill="#c7dce1"/>
+    <polygon points="1,2 5,2 1,6" fill="#50717b"/>
+    <rect x="2" y="2" width="1.5" height="1.5" fill="#253a4a"/>
+    <polygon points="2,2 3.5,2 2,3.5" fill="#ffe5ac"/>
+  </g>
+  <use href="#latch" transform="translate(16 0) rotate(90)"/>
+  <use href="#latch" transform="translate(16 16) rotate(180)"/>
+  <use href="#latch" transform="translate(0 16) rotate(270)"/>
+  <polygon points="4,11 4,14 7,14" fill="#ffb454"/>
+  <polygon points="12,11 12,14 9,14" fill="#ffb454"/>
+</svg>

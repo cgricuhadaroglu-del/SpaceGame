@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+  <rect fill="#202c36" x="0" y="5" width="13" height="6"/>
+  <rect fill="#202c36" x="1" y="2" width="3" height="12"/>
+  <rect fill="#202c36" x="4" y="3" width="2" height="10"/>
+  <rect fill="#202c36" x="6" y="4" width="5" height="8"/>
+  <rect fill="#202c36" x="13" y="6" width="2" height="4"/>
+  <rect fill="#202c36" x="15" y="7" width="1" height="2"/>
+  <rect fill="#f44836" x="2" y="3" width="1" height="10"/>
+  <rect fill="#ff7954" x="3" y="4" width="2" height="8"/>
+  <rect fill="#465460" x="0" y="6" width="2" height="4"/>
+  <rect fill="#a0acb2" x="1" y="6" width="1" height="3"/>
+  <rect fill="#a0acb2" x="3" y="5" width="8" height="6"/>
+  <rect fill="#e7f3ed" x="3" y="5" width="8" height="3"/>
+  <rect fill="#465460" x="3" y="10" width="8" height="1"/>
+  <rect fill="#eb3a27" x="5" y="5" width="2" height="5"/>
+  <rect fill="#ff8f58" x="5" y="5" width="2" height="1"/>
+  <rect fill="#c32c20" x="10" y="5" width="2" height="6"/>
+  <rect fill="#f54830" x="10" y="5" width="2" height="4"/>
+  <rect fill="#ff5b37" x="12" y="6" width="2" height="4"/>
+  <rect fill="#ffbe85" x="10" y="5" width="2" height="1"/>
+  <rect fill="#ff8964" x="13" y="7" width="2" height="2"/>
+  <g fill="#202c36">
+    <polygon points="2,1 2,5 6,5"/>
+    <polygon points="2,15 2,11 6,11"/>
+    <polygon points="11,4 11,8 15,8"/>
+    <polygon points="11,12 11,8 15,8"/>
+    <polygon points="15,7 15,8 16,8"/>
+    <polygon points="15,9 15,8 16,8"/>
+  </g>
+  <polygon points="2,2.5 2,5.5 5,5.5" fill="#ff6941"/>
+  <polygon points="2,13.5 2,10.5 5,10.5" fill="#c5321f"/>
+  <polygon points="2.5,4 2.5,5.5 4,5.5" fill="#ffd78c"/>
+  <polygon points="2.5,12 2.5,10.5 4,10.5" fill="#ff7646"/>
+  <rect x="2" y="5.5" width="1" height="5" fill="#314351"/>
+  <rect x="2" y="6" width="1" height="1" fill="#7e93a0"/>
+  <rect x="0" y="7" width="1" height="2" fill="#ff9b47"/>
+  <rect x="0" y="7.5" width="1" height="1" fill="#ffecac"/>
+  <rect x="3" y="8.5" width="7" height=".5" fill="#74828c"/>
+  <rect x="4.5" y="5.5" width=".5" height="4" fill="#465460"/>
+  <rect x="7" y="5.5" width=".5" height="4" fill="#465460"/>
+  <rect x="5" y="6" width="2" height="1" fill="#ffaf71"/>
+  <rect x="8" y="6" width="1.5" height=".75" fill="#21708e"/>
+  <rect x="8" y="6" width=".75" height=".5" fill="#80e6f2"/>
+  <rect x="11" y="6" width="2" height="4" fill="#f0442a"/>
+  <polygon points="11,5 11,8 14,8" fill="#ff7845"/>
+  <polygon points="11,11 11,8 14,8" fill="#c62b21"/>
+  <polygon points="13,6 13,8 15,8" fill="#ff6639"/>
+  <polygon points="13,10 13,8 15,8" fill="#f0442a"/>
+  <rect x="10.5" y="5.75" width="1.5" height=".75" fill="#ffe0ac"/>
+  <rect x="12" y="6.5" width="1" height=".5" fill="#ffb57c"/>
+  <rect x="14" y="7.5" width="1" height="1" fill="#dce7e2"/>
+  <polygon points="1,0 1,6 7,6" fill="#1c2936"/>
+  <polygon points="1,16 1,10 7,10" fill="#1c2936"/>
+  <polygon points="2,2 2,6 6,6" fill="#ff5d2f"/>
+  <polygon points="2,14 2,10 6,10" fill="#e03928"/>
+  <polygon points="2,3 2,5 4,5" fill="#ffdb95"/>
+  <polygon points="2,13 2,11 4,11" fill="#ff7644"/>
+  <polygon points="10,4 10,8 14,8" fill="#ff875a"/>
+  <polygon points="10,12 10,8 14,8" fill="#b22b26"/>
+  <polygon points="12,5 12,8 15,8" fill="#ffcf8a"/>
+  <polygon points="12,11 12,8 15,8" fill="#f24927"/>
+  <polygon points="6,5 6,9 10,9" fill="#ebf4fc"/>
+  <polygon points="6,5 10,5 10,9" fill="#9aaaba"/>
+  <rect x="7" y="6" width="2" height="1" fill="#324452"/>
+</svg>

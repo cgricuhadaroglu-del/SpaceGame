@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="256" viewBox="0 0 64 128">
+<defs>
+  <g id="stud">
+    <rect width="4" height="4" fill="#25323d"/>
+    <rect x="0.5" y="0.5" width="3" height="3" fill="#74828c"/>
+    <polygon points="0.5,0.5 3.5,0.5 0.5,3.5" fill="#c7d1d0"/>
+    <rect x="1.5" y="1.5" width="1" height="1" fill="#182630"/>
+  </g>
+  <g id="keel">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="30" height="29" fill="#465460"/>
+    <rect x="2" y="3" width="27" height="23" fill="#18232b"/>
+    <rect x="1" y="2" width="30" height="2" fill="#a0acb2"/>
+    <rect x="1" y="27" width="30" height="2" fill="#74828c"/>
+    <rect x="5" y="0" width="5" height="32" fill="#74828c"/>
+    <rect x="20" y="0" width="6" height="32" fill="#74828c"/>
+    <rect x="6" y="1" width="2" height="30" fill="#a0acb2"/>
+    <rect x="21" y="1" width="2" height="30" fill="#c7d1d0"/>
+    <rect x="13" y="0" width="3" height="32" fill="#9e5e38"/>
+    <rect x="2" y="12" width="28" height="7" fill="#465460"/>
+    <rect x="2" y="12" width="28" height="2" fill="#a0acb2"/>
+    <rect x="9" y="15" width="12" height="2" fill="#202c36"/>
+    <polygon points="2,4 5,4 5,7" fill="#6e818c"/>
+    <polygon points="30,4 26,4 26,8" fill="#74828c"/>
+    <polygon points="10,4 10,7 13,4" fill="#465460"/>
+    <polygon points="20,4 20,8 16,4" fill="#33404c"/>
+    <polygon points="2,27 5,27 5,24" fill="#465460"/>
+    <polygon points="30,27 26,27 26,23" fill="#384451"/>
+    <rect x="13" y="0" width="1" height="12" fill="#ef9c4c"/>
+    <rect x="13" y="19" width="1" height="13" fill="#d89555"/>
+    <rect x="17" y="0" width="1" height="12" fill="#69969c"/>
+    <rect x="17" y="19" width="1" height="13" fill="#69969c"/>
+    <rect x="12" y="7" width="7" height="3" fill="#465460"/>
+    <rect x="12" y="7" width="7" height="1" fill="#a0acb2"/>
+    <rect x="12" y="23" width="7" height="3" fill="#465460"/>
+    <rect x="12" y="23" width="7" height="1" fill="#a0acb2"/>
+    <rect x="10" y="15" width="3" height="2" fill="#c58c46"/>
+    <rect x="15" y="15" width="3" height="2" fill="#c58c46"/>
+    <polygon points="11,15 13,15 13,17" fill="#3d4447"/>
+    <polygon points="16,15 18,15 18,17" fill="#3d4447"/>
+    <use xlink:href="#stud" x="5" y="14"/>
+    <use xlink:href="#stud" x="22" y="14"/>
+  </g>
+  <g id="torn">
+    <polygon points="0,0 14,0 0,14" fill="#16232c"/>
+    <polygon points="7,0 15,0 15,8" fill="#613d2d"/>
+    <polygon points="12,0 15,0 15,3" fill="#e9ad60"/>
+    <polygon points="4,0 10,0 10,6" fill="#82939c"/>
+    <polygon points="7,0 10,0 10,3" fill="#d8dfda"/>
+    <polygon points="3,7 3,14 10,14" fill="#74828c"/>
+    <polygon points="5,9 5,14 10,14" fill="#4e626e"/>
+    <polygon points="30,0 30,11 19,0" fill="#1b2329"/>
+    <polygon points="22,1 22,7 28,7" fill="#5e4738"/>
+    <rect x="13" y="5" width="3" height="6" fill="#782e21"/>
+    <rect x="13" y="5" width="1" height="5" fill="#ca6f35"/>
+    <rect x="10" y="5" width="4" height="2" fill="#dc8d44"/>
+    <rect x="10" y="5" width="1" height="2" fill="#ffcc78"/>
+    <rect x="18" y="4" width="5" height="2" fill="#58747b"/>
+    <rect x="22" y="4" width="2" height="2" fill="#a9d2cb"/>
+    <rect x="1" y="2" width="2" height="2" fill="#516976"/>
+  </g>
+  <g id="core">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="29" height="28" fill="#74828c"/>
+    <rect x="1" y="1" width="29" height="3" fill="#c7d1d0"/>
+    <rect x="4" y="5" width="23" height="21" fill="#202c36"/>
+    <rect x="7" y="7" width="18" height="17" fill="#465460"/>
+    <rect x="10" y="9" width="12" height="12" fill="#24272a"/>
+    <rect x="12" y="11" width="9" height="8" fill="#98532b"/>
+    <rect x="13" y="12" width="5" height="5" fill="#cf8245"/>
+    <rect x="5" y="6" width="6" height="6" fill="#a0acb2"/>
+    <rect x="19" y="19" width="7" height="6" fill="#a0acb2"/>
+    <polygon points="6,6 11,6 6,11" fill="#dfe6dc"/>
+    <polygon points="26,25 26,19 20,25" fill="#465460"/>
+    <polygon points="19,6 26,6 26,13" fill="#75858d"/>
+    <polygon points="5,25 5,18 12,25" fill="#465460"/>
+    <polygon points="25,7 25,11 21,7" fill="#a0acb2"/>
+    <polygon points="7,23 7,20 10,23" fill="#9facb2"/>
+    <rect x="13" y="5" width="3" height="5" fill="#25303b"/>
+    <rect x="13" y="6" width="1" height="3" fill="#a75935"/>
+    <rect x="16" y="20" width="2" height="5" fill="#14212a"/>
+    <rect x="16" y="22" width="1" height="3" fill="#a75935"/>
+    <rect x="5" y="14" width="6" height="3" fill="#212b36"/>
+    <rect x="5" y="14" width="5" height="1" fill="#7cb6b0"/>
+    <rect x="21" y="14" width="6" height="3" fill="#212b36"/>
+    <rect x="22" y="14" width="5" height="1" fill="#537a82"/>
+    <polygon points="12,11 16,11 12,15" fill="#ffab5d"/>
+    <polygon points="21,19 21,12 14,19" fill="#733b25"/>
+    <rect x="15" y="13" width="3" height="3" fill="#ffc371"/>
+    <polygon points="15,13 18,13 15,16" fill="#ffdfa2"/>
+    <use xlink:href="#stud" x="6" y="7"/>
+    <use xlink:href="#stud" x="20" y="20"/>
+    <rect x="0" y="12" width="5" height="7" fill="#465460"/>
+    <rect x="0" y="12" width="5" height="2" fill="#a0acb2"/>
+    <rect x="0" y="15" width="5" height="2" fill="#22303b"/>
+    <rect x="12" y="26" width="7" height="6" fill="#202c36"/>
+    <rect x="13" y="26" width="3" height="6" fill="#9e5e38"/>
+    <rect x="13" y="26" width="1" height="6" fill="#df9650"/>
+    <rect x="17" y="26" width="1" height="6" fill="#69969c"/>
+  </g>
+  <g id="girder">
+    <polygon points="0,32 32,32 32,0" fill="#263039"/>
+    <polygon points="1,30 30,30 30,1" fill="#93a8b1"/>
+    <polygon points="3,29 29,29 29,3" fill="#d8e5e2"/>
+    <polygon points="6,29 29,29 29,6" fill="#34424e"/>
+    <polygon points="9,29 26,29 26,12" fill="#1b2631"/>
+    <polygon points="18,26 26,26 26,18" fill="#99633a"/>
+    <rect x="4" y="2" width="5" height="30" fill="#536672"/>
+    <rect x="5" y="2" width="2" height="27" fill="#c1d0d1"/>
+    <rect x="12" y="7" width="3" height="25" fill="#ac5c33"/>
+    <rect x="12" y="8" width="1" height="23" fill="#ffb65b"/>
+    <rect x="10" y="4" width="5" height="4" fill="#34424e"/>
+    <rect x="10" y="4" width="4" height="2" fill="#ffeeb4"/>
+    <rect x="17" y="21" width="1" height="11" fill="#79a9ae"/>
+    <rect x="4" y="26" width="25" height="4" fill="#74828c"/>
+    <rect x="4" y="26" width="20" height="1" fill="#c7d1d0"/>
+    <use xlink:href="#stud" x="5" y="23"/>
+    <use xlink:href="#stud" x="23" y="25"/>
+    <polygon points="8,1 14,1 8,7" fill="#738795"/>
+    <polygon points="19,1 19,6 24,6" fill="#c9e6e0"/>
+  </g>
+  <g id="wreckReactor">
+    <use xlink:href="#core"/>
+    <polygon points="0,0 16,0 0,16" fill="#617481"/>
+    <polygon points="2,1 13,1 2,12" fill="#c7d1d0"/>
+    <polygon points="32,16 32,32 16,32" fill="#182630"/>
+    <polygon points="30,19 30,30 19,30" fill="#6e8493"/>
+    <polygon points="4,17 17,17 17,4" fill="#531f1d"/>
+    <polygon points="9,15 17,15 17,7" fill="#ff8135"/>
+    <polygon points="14,18 28,18 14,32" fill="#3e2927"/>
+    <polygon points="14,18 24,18 14,28" fill="#e86730"/>
+    <polygon points="14,18 21,18 14,25" fill="#ffc158"/>
+    <polygon points="17,10 17,18 25,18" fill="#ca4d25"/>
+    <rect x="13" y="13" width="6" height="7" fill="#ffb04a"/>
+    <polygon points="13,13 19,13 13,19" fill="#fff5c7"/>
+    <rect x="24" y="9" width="4" height="2" fill="#88d4c9"/>
+    <use xlink:href="#stud" x="3" y="3"/>
+    <use xlink:href="#stud" x="24" y="24"/>
+  </g>
+</defs>
+<use xlink:href="#girder"/>
+<use xlink:href="#keel" y="32"/>
+<use xlink:href="#torn" transform="translate(32 64) rotate(180)"/>
+<use xlink:href="#wreckReactor" x="32" y="32"/>
+<use xlink:href="#keel" x="32" y="64"/>
+<use xlink:href="#girder" transform="translate(64 128) rotate(180)"/>
+<polygon points="32,14 32,32 50,32" fill="#72858f"/>
+<polygon points="32,14 32,27 45,27" fill="#c7d1d0"/>
+<polygon points="19,64 32,64 32,77" fill="#475b68"/>
+<polygon points="24,64 32,64 32,72" fill="#929998"/>
+<polygon points="48,63 64,63 48,79" fill="#172129"/>
+<polygon points="47,63 55,63 47,71" fill="#c85a2b"/>
+<polygon points="47,63 51,63 47,67" fill="#ffe399"/>
+<polygon points="7,77 19,77 7,89" fill="#728391"/>
+<polygon points="7,77 14,77 7,84" fill="#d8e0d8"/>
+<rect x="21" y="84" width="5" height="5" fill="#a35733"/>
+<rect x="45" y="13" width="3" height="3" fill="#ca8248"/>
+<rect x="52" y="22" width="5" height="5" fill="#96c6c4"/>
+</svg>

@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <g fill="#101c29">
+    <rect x="6" y="0" width="2" height="1"/><rect x="24" y="0" width="2" height="1"/><rect x="5" y="1" width="1" height="1"/>
+    <rect x="8" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/><rect x="26" y="1" width="1" height="1"/>
+    <rect x="4" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/>
+    <rect x="25" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/>
+    <rect x="11" y="3" width="8" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="25" y="3" width="1" height="1"/>
+    <rect x="4" y="4" width="1" height="1"/><rect x="8" y="4" width="3" height="1"/><rect x="19" y="4" width="3" height="1"/>
+    <rect x="25" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="25" y="5" width="1" height="1"/>
+    <rect x="5" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/>
+    <rect x="24" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/>
+    <rect x="4" y="9" width="2" height="1"/><rect x="24" y="9" width="2" height="1"/><rect x="4" y="10" width="1" height="1"/>
+    <rect x="6" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="25" y="10" width="1" height="1"/>
+    <rect x="3" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/>
+    <rect x="26" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/>
+    <rect x="23" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+    <rect x="6" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/>
+    <rect x="3" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/>
+    <rect x="27" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/>
+    <rect x="27" y="15" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/>
+    <rect x="6" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/>
+    <rect x="25" y="18" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/>
+    <rect x="7" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="8" y="21" width="1" height="1"/>
+    <rect x="24" y="21" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/>
+    <rect x="9" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="7" y="24" width="2" height="1"/>
+    <rect x="24" y="24" width="2" height="1"/><rect x="5" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/>
+    <rect x="22" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/>
+    <rect x="10" y="26" width="1" height="1"/><rect x="21" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/>
+    <rect x="3" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/>
+    <rect x="27" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="10" y="28" width="2" height="1"/>
+    <rect x="18" y="28" width="2" height="1"/><rect x="27" y="28" width="1" height="1"/><rect x="1" y="29" width="1" height="1"/>
+    <rect x="11" y="29" width="6" height="1"/><rect x="28" y="29" width="2" height="1"/><rect x="0" y="30" width="1" height="1"/>
+    <rect x="30" y="30" width="2" height="1"/><rect x="0" y="31" width="1" height="1"/><rect x="31" y="31" width="1" height="1"/>
+  </g>
+  <g fill="#8aefef">
+    <rect x="6" y="1" width="1" height="1"/><rect x="25" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+    <rect x="24" y="2" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="14" y="4" width="2" height="1"/>
+    <rect x="23" y="4" width="1" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/>
+    <rect x="14" y="5" width="2" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="20" y="5" width="2" height="1"/>
+    <rect x="6" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="14" y="7" width="2" height="1"/>
+    <rect x="12" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/>
+    <rect x="16" y="10" width="1" height="1"/><rect x="14" y="11" width="2" height="1"/><rect x="3" y="12" width="1" height="1"/>
+    <rect x="26" y="12" width="1" height="1"/><rect x="15" y="17" width="2" height="1"/><rect x="10" y="20" width="1" height="1"/>
+    <rect x="16" y="23" width="2" height="1"/><rect x="8" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/>
+    <rect x="9" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="10" y="31" width="2" height="1"/>
+    <rect x="14" y="31" width="2" height="1"/>
+  </g>
+  <g fill="#aca2ec">
+    <rect x="7" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/>
+    <rect x="22" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/>
+    <rect x="7" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/>
+    <rect x="24" y="11" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/>
+    <rect x="6" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="5" y="26" width="1" height="1"/>
+    <rect x="26" y="26" width="1" height="1"/><rect x="4" y="27" width="2" height="1"/><rect x="25" y="27" width="2" height="1"/>
+    <rect x="3" y="28" width="2" height="1"/><rect x="25" y="28" width="2" height="1"/><rect x="2" y="29" width="2" height="1"/>
+    <rect x="6" y="29" width="2" height="1"/><rect x="20" y="29" width="2" height="1"/><rect x="26" y="29" width="2" height="1"/>
+    <rect x="1" y="30" width="2" height="1"/><rect x="4" y="30" width="2" height="1"/><rect x="11" y="30" width="4" height="1"/>
+    <rect x="18" y="30" width="2" height="1"/><rect x="25" y="30" width="2" height="1"/><rect x="28" y="30" width="2" height="1"/>
+    <rect x="1" y="31" width="1" height="1"/><rect x="12" y="31" width="2" height="1"/><rect x="30" y="31" width="1" height="1"/>
+  </g>
+  <g fill="#4cbea4">
+    <rect x="6" y="2" width="1" height="1"/><rect x="23" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/>
+    <rect x="23" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="11" y="4" width="3" height="1"/>
+    <rect x="16" y="4" width="3" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="5" y="5" width="2" height="1"/>
+    <rect x="10" y="5" width="1" height="1"/><rect x="12" y="5" width="2" height="1"/><rect x="16" y="5" width="2" height="1"/>
+    <rect x="19" y="5" width="1" height="1"/><rect x="23" y="5" width="2" height="1"/><rect x="7" y="6" width="1" height="1"/>
+    <rect x="9" y="6" width="2" height="1"/><rect x="14" y="6" width="2" height="1"/><rect x="20" y="6" width="2" height="1"/>
+    <rect x="6" y="7" width="2" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/>
+    <rect x="16" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="22" y="7" width="2" height="1"/>
+    <rect x="7" y="8" width="2" height="1"/><rect x="12" y="8" width="2" height="1"/><rect x="16" y="8" width="2" height="1"/>
+    <rect x="21" y="8" width="2" height="1"/><rect x="7" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/>
+    <rect x="18" y="9" width="2" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/>
+    <rect x="8" y="10" width="1" height="1"/><rect x="10" y="10" width="3" height="1"/><rect x="17" y="10" width="3" height="1"/>
+    <rect x="21" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="10" y="11" width="4" height="1"/>
+    <rect x="16" y="11" width="4" height="1"/><rect x="4" y="12" width="2" height="1"/><rect x="13" y="12" width="4" height="1"/>
+    <rect x="24" y="12" width="2" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/>
+    <rect x="4" y="14" width="1" height="1"/><rect x="15" y="14" width="2" height="1"/><rect x="16" y="15" width="2" height="1"/>
+    <rect x="16" y="16" width="2" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/>
+    <rect x="7" y="18" width="1" height="1"/><rect x="12" y="18" width="8" height="1"/><rect x="24" y="18" width="1" height="1"/>
+    <rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="3" height="1"/>
+    <rect x="18" y="19" width="3" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/>
+    <rect x="11" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="16" y="20" width="2" height="1"/>
+    <rect x="20" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/>
+    <rect x="13" y="21" width="2" height="1"/><rect x="19" y="21" width="2" height="1"/><rect x="22" y="21" width="1" height="1"/>
+    <rect x="12" y="22" width="9" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="14" y="23" width="2" height="1"/>
+    <rect x="18" y="23" width="2" height="1"/><rect x="15" y="24" width="4" height="1"/><rect x="7" y="25" width="1" height="1"/>
+    <rect x="12" y="25" width="2" height="1"/><rect x="18" y="25" width="2" height="1"/><rect x="24" y="25" width="1" height="1"/>
+    <rect x="7" y="26" width="2" height="1"/><rect x="14" y="26" width="4" height="1"/><rect x="23" y="26" width="2" height="1"/>
+    <rect x="9" y="27" width="1" height="1"/><rect x="14" y="27" width="2" height="1"/><rect x="20" y="27" width="2" height="1"/>
+    <rect x="14" y="28" width="2" height="1"/>
+  </g>
+  <g fill="#5ca8c7">
+    <rect x="5" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/>
+    <rect x="22" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/>
+    <rect x="4" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="20" y="11" width="1" height="1"/>
+    <rect x="25" y="11" width="1" height="1"/><rect x="10" y="12" width="3" height="1"/><rect x="17" y="12" width="3" height="1"/>
+    <rect x="5" y="15" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/>
+    <rect x="11" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/>
+    <rect x="12" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/>
+    <rect x="12" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/>
+    <rect x="13" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/>
+    <rect x="19" y="24" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/>
+    <rect x="6" y="27" width="3" height="1"/><rect x="22" y="27" width="3" height="1"/><rect x="9" y="28" width="1" height="1"/>
+    <rect x="20" y="28" width="1" height="1"/><rect x="10" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/>
+    <rect x="8" y="30" width="3" height="1"/><rect x="15" y="30" width="3" height="1"/><rect x="8" y="31" width="2" height="1"/>
+    <rect x="16" y="31" width="2" height="1"/>
+  </g>
+  <g fill="#2a625f">
+    <rect x="11" y="6" width="3" height="1"/><rect x="16" y="6" width="4" height="1"/><rect x="8" y="7" width="2" height="1"/>
+    <rect x="11" y="7" width="2" height="1"/><rect x="17" y="7" width="2" height="1"/><rect x="20" y="7" width="2" height="1"/>
+    <rect x="6" y="8" width="1" height="1"/><rect x="9" y="8" width="3" height="1"/><rect x="18" y="8" width="3" height="1"/>
+    <rect x="23" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/>
+    <rect x="20" y="9" width="1" height="1"/><rect x="22" y="9" width="2" height="1"/><rect x="7" y="10" width="1" height="1"/>
+    <rect x="9" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/>
+    <rect x="7" y="11" width="2" height="1"/><rect x="21" y="11" width="2" height="1"/><rect x="7" y="12" width="3" height="1"/>
+    <rect x="20" y="12" width="3" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="12" y="13" width="6" height="1"/>
+    <rect x="24" y="13" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/>
+    <rect x="17" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/>
+    <rect x="18" y="15" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/>
+    <rect x="18" y="16" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/>
+    <rect x="19" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="8" y="18" width="3" height="1"/>
+    <rect x="21" y="18" width="3" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="16" y="19" width="2" height="1"/>
+    <rect x="8" y="20" width="1" height="1"/><rect x="14" y="20" width="2" height="1"/><rect x="18" y="20" width="2" height="1"/>
+    <rect x="9" y="21" width="2" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/>
+    <rect x="23" y="21" width="1" height="1"/><rect x="9" y="22" width="3" height="1"/><rect x="21" y="22" width="3" height="1"/>
+    <rect x="11" y="23" width="2" height="1"/><rect x="21" y="23" width="2" height="1"/><rect x="9" y="24" width="5" height="1"/>
+    <rect x="20" y="24" width="4" height="1"/><rect x="10" y="25" width="2" height="1"/><rect x="14" y="25" width="4" height="1"/>
+    <rect x="20" y="25" width="2" height="1"/><rect x="11" y="26" width="3" height="1"/><rect x="18" y="26" width="3" height="1"/>
+    <rect x="11" y="27" width="3" height="1"/><rect x="16" y="27" width="3" height="1"/><rect x="12" y="28" width="2" height="1"/>
+    <rect x="16" y="28" width="2" height="1"/>
+  </g>
+  <g fill="#f7f1df">
+    <rect x="14" y="8" width="2" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/>
+    <rect x="14" y="10" width="2" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/>
+    <rect x="21" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="10" y="16" width="2" height="1"/>
+    <rect x="22" y="16" width="2" height="1"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="14" y="9" width="2" height="1"/><rect x="10" y="15" width="2" height="1"/><rect x="22" y="15" width="2" height="1"/>
+  </g>
+  <g fill="#202f3b">
+    <rect x="7" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/>
+    <rect x="13" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/>
+    <rect x="7" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/>
+    <rect x="26" y="15" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="13" y="16" width="2" height="1"/>
+    <rect x="19" y="16" width="2" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="8" y="17" width="4" height="1"/>
+    <rect x="20" y="17" width="4" height="1"/><rect x="15" y="21" width="4" height="1"/>
+  </g>
+  <g fill="#354957">
+    <rect x="8" y="13" width="4" height="1"/><rect x="18" y="13" width="4" height="1"/>
+  </g>
+  <g fill="#ffe298">
+    <rect x="8" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/>
+    <rect x="23" y="14" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/>
+    <rect x="20" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="8" y="16" width="2" height="1"/>
+    <rect x="12" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="24" y="16" width="2" height="1"/>
+  </g>
+  <g fill="#d2dbd5">
+    <rect x="9" y="14" width="3" height="1"/><rect x="20" y="14" width="3" height="1"/>
+  </g>
+  <g fill="#255173">
+    <rect x="5" y="28" width="4" height="1"/><rect x="21" y="28" width="4" height="1"/><rect x="4" y="29" width="2" height="1"/>
+    <rect x="8" y="29" width="2" height="1"/><rect x="18" y="29" width="2" height="1"/><rect x="22" y="29" width="4" height="1"/>
+    <rect x="3" y="30" width="1" height="1"/><rect x="6" y="30" width="2" height="1"/><rect x="20" y="30" width="5" height="1"/>
+    <rect x="27" y="30" width="1" height="1"/><rect x="2" y="31" width="6" height="1"/><rect x="18" y="31" width="12" height="1"/>
+  </g>
+
+  <!-- Bioluminescent crown and symmetrical gill plates -->
+  <g fill="#47437f">
+    <polygon points="8,6 5,6 8,3"/>
+    <polygon points="22,6 25,6 22,3"/>
+    <polygon points="6,15 3,15 6,12"/>
+    <polygon points="24,15 27,15 24,12"/>
+    <polygon points="9,28 7,28 9,26"/>
+    <polygon points="21,28 23,28 21,26"/>
+  </g>
+  <g fill="#8b83db">
+    <polygon points="8,4 6,4 8,2"/>
+    <polygon points="22,4 24,4 22,2"/>
+    <polygon points="6,13 4,13 6,11"/>
+    <polygon points="24,13 26,13 24,11"/>
+    <polygon points="4,15.5 5.5,15.5 4,14"/>
+    <polygon points="25.5,15.5 24,15.5 25.5,14"/>
+  </g>
+  <g fill="#98f9e1">
+    <polygon points="7,3 5,3 7,1"/>
+    <polygon points="23,3 25,3 23,1"/>
+    <polygon points="5,4 6.5,4 5,5.5"/>
+    <polygon points="24.5,4 23,4 24.5,5.5"/>
+    <polygon points="6,5 8,5 6,7"/>
+    <polygon points="24,5 22,5 24,7"/>
+    <polygon points="3,12 5,12 3,14"/>
+    <polygon points="27,12 25,12 27,14"/>
+    <polygon points="10,5 13,5 10,8"/>
+    <polygon points="20,5 17,5 20,8"/>
+  </g>
+  <g fill="#1b5361">
+    <polygon points="7,6 10,6 7,9"/>
+    <polygon points="23,6 20,6 23,9"/>
+    <polygon points="8,13 11,13 8,10"/>
+    <polygon points="22,13 19,13 22,10"/>
+    <polygon points="14,12 12,12 14,10"/>
+    <polygon points="16,12 18,12 16,10"/>
+  </g>
+  <g fill="#289689">
+    <polygon points="9,6 11,6 9,8"/>
+    <polygon points="21,6 19,6 21,8"/>
+    <polygon points="9,11 11,11 9,9"/>
+    <polygon points="21,11 19,11 21,9"/>
+    <polygon points="13,6 15,6 13,8"/>
+    <polygon points="17,6 15,6 17,8"/>
+  </g>
+  <g fill="#b2ecf7">
+    <polygon points="15,10 12,10 15,7"/>
+    <polygon points="15,10 18,10 15,7"/>
+    <polygon points="15,10 12,10 15,13"/>
+    <polygon points="15,10 18,10 15,13"/>
+  </g>
+  <g fill="#fff3dd">
+    <polygon points="15,10 13,10 15,8"/>
+    <polygon points="15,10 17,10 15,8"/>
+    <polygon points="15,10 13,10 15,12"/>
+    <polygon points="15,10 17,10 15,12"/>
+  </g>
+  <rect x="14.5" y="8" width="1" height="3" fill="#5fccca"/>
+  <g fill="#413458">
+    <polygon points="8,17 12,17 8,13"/>
+    <polygon points="22,17 18,17 22,13"/>
+    <polygon points="14,14 12,14 14,16"/>
+    <polygon points="16,14 18,14 16,16"/>
+  </g>
+  <g fill="#ffc97b">
+    <polygon points="10,16 8,16 10,14"/>
+    <polygon points="10,16 12,16 10,14"/>
+    <polygon points="21,16 19,16 21,14"/>
+    <polygon points="21,16 23,16 21,14"/>
+  </g>
+  <g fill="#fff8d6">
+    <polygon points="9,17 11,17 9,15"/>
+    <polygon points="11,15 13,15 11,17"/>
+    <polygon points="20,15 18,15 20,17"/>
+    <polygon points="22,17 20,17 22,15"/>
+  </g>
+  <g fill="#244352">
+    <rect x="10" y="14.25" width="0.75" height="2.5"/>
+    <rect x="20" y="14.25" width="0.75" height="2.5"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="9.5" y="14.5" width="0.75" height="0.75"/>
+    <rect x="19.5" y="14.5" width="0.75" height="0.75"/>
+  </g>
+  <g fill="#236071">
+    <polygon points="8,18 10,18 8,20"/>
+    <polygon points="22,18 20,18 22,20"/>
+    <polygon points="9,20 11,20 9,22"/>
+    <polygon points="21,20 19,20 21,22"/>
+    <polygon points="12,24 14,24 12,22"/>
+    <polygon points="19,24 17,24 19,22"/>
+  </g>
+  <g fill="#84f1d5">
+    <polygon points="9,18 10.5,18 9,19.5"/>
+    <polygon points="21.5,18 20,18 21.5,19.5"/>
+    <polygon points="11,19 12,19 11,20"/>
+    <polygon points="19,19 18,19 19,20"/>
+    <polygon points="15,18 14,18 15,17"/>
+    <polygon points="15,18 16,18 15,17"/>
+    <polygon points="15,24 14,24 15,23"/>
+    <polygon points="15,24 16,24 15,23"/>
+  </g>
+  <g fill="#b9a5ff">
+    <rect x="7" y="19" width="0.75" height="0.75"/>
+    <rect x="8" y="20" width="0.75" height="0.75"/>
+    <rect x="9" y="21" width="0.75" height="0.75"/>
+    <rect x="22" y="19" width="0.75" height="0.75"/>
+    <rect x="21" y="20" width="0.75" height="0.75"/>
+    <rect x="20" y="21" width="0.75" height="0.75"/>
+    <rect x="11" y="23" width="0.5" height="0.5"/>
+    <rect x="18" y="23" width="0.5" height="0.5"/>
+  </g>
+  <g fill="#233456">
+    <polygon points="5,29 8,29 5,26"/>
+    <polygon points="25,29 22,29 25,26"/>
+    <polygon points="6,31 9,31 6,28"/>
+    <polygon points="24,31 21,31 24,28"/>
+    <rect x="12" y="29" width="6" height="2.75"/>
+  </g>
+  <g fill="#8a73ba">
+    <polygon points="4,27 7,27 4,30"/>
+    <polygon points="26,27 23,27 26,30"/>
+    <polygon points="7,29 9,29 7,31"/>
+    <polygon points="23,29 21,29 23,31"/>
+  </g>
+  <g fill="#8bf0dc">
+    <polygon points="6,28 8,28 6,26"/>
+    <polygon points="24,28 22,28 24,26"/>
+    <polygon points="10,29 8,29 10,27"/>
+    <polygon points="20,29 22,29 20,27"/>
+    <polygon points="15,31.5 13,31.5 15,29.5"/>
+    <polygon points="15,31.5 17,31.5 15,29.5"/>
+  </g>
+
+  <!-- Translucent crown, faceted outer pinnae and twin dorsal spines -->
+  <g fill="#162940">
+    <polygon points="1,9 10,9 1,0"/>
+    <polygon points="9,9 1,9 9,17"/>
+    <polygon points="30,9 21,9 30,0"/>
+    <polygon points="22,9 30,9 22,17"/>
+    <polygon points="0,17 7,17 0,10"/>
+    <polygon points="31,17 24,17 31,10"/>
+    <polygon points="7,17 0,17 7,24"/>
+    <polygon points="24,17 31,17 24,24"/>
+  </g>
+  <g fill="#5d529f">
+    <polygon points="1.5,9 9.5,9 1.5,1"/>
+    <polygon points="8.5,9 1.5,9 8.5,16"/>
+    <polygon points="29.5,9 21.5,9 29.5,1"/>
+    <polygon points="22.5,9 29.5,9 22.5,16"/>
+    <polygon points="0,17 6,17 0,11"/>
+    <polygon points="31,17 25,17 31,11"/>
+    <polygon points="6,17 0,17 6,23"/>
+    <polygon points="25,17 31,17 25,23"/>
+  </g>
+  <g fill="#b098e6">
+    <polygon points="2,9 9,9 2,2"/>
+    <polygon points="8,9 2,9 8,15"/>
+    <polygon points="29,9 22,9 29,2"/>
+    <polygon points="23,9 29,9 23,15"/>
+    <polygon points="1,17 5,17 1,13"/>
+    <polygon points="30,17 26,17 30,13"/>
+  </g>
+  <g fill="#58dbc6">
+    <polygon points="2,11 8,11 2,5"/>
+    <polygon points="6,11 2,11 6,15"/>
+    <polygon points="29,11 23,11 29,5"/>
+    <polygon points="25,11 29,11 25,15"/>
+    <polygon points="1,17 4,17 1,14"/>
+    <polygon points="30,17 27,17 30,14"/>
+  </g>
+  <g fill="#d8fbef">
+    <polygon points="2,7 8,7 2,1"/>
+    <polygon points="29,7 23,7 29,1"/>
+    <polygon points="2,10 5,10 2,7"/>
+    <polygon points="29,10 26,10 29,7"/>
+  </g>
+  <g fill="#214a64">
+    <polygon points="14,6 8,6 14,0"/>
+    <polygon points="17,6 23,6 17,0"/>
+    <polygon points="15,6 10,6 15,11"/>
+    <polygon points="16,6 21,6 16,11"/>
+  </g>
+  <g fill="#589daa">
+    <polygon points="15,5 10,5 15,0"/>
+    <polygon points="16,5 21,5 16,0"/>
+    <polygon points="15,5 11,5 15,9"/>
+    <polygon points="16,5 20,5 16,9"/>
+  </g>
+  <g fill="#b4fff0">
+    <polygon points="14,5 11,5 14,2"/>
+    <polygon points="17,5 20,5 17,2"/>
+  </g>
+  <g fill="#3b5083">
+    <polygon points="15,9 11,9 15,5"/>
+    <polygon points="15,9 19,9 15,5"/>
+    <polygon points="15,9 11,9 15,13"/>
+    <polygon points="15,9 19,9 15,13"/>
+  </g>
+  <g fill="#f8d589">
+    <polygon points="15,9 12,9 15,6"/>
+    <polygon points="15,9 18,9 15,6"/>
+    <polygon points="15,9 12,9 15,12"/>
+    <polygon points="15,9 18,9 15,12"/>
+  </g>
+  <g fill="#ffffff">
+    <polygon points="15,9 13,9 15,7"/>
+    <polygon points="15,9 17,9 15,7"/>
+    <polygon points="15,9 13,9 15,11"/>
+    <polygon points="15,9 17,9 15,11"/>
+  </g>
+  <g fill="#2d4f68">
+    <polygon points="6,17 11,17 6,22"/>
+    <polygon points="25,17 20,17 25,22"/>
+  </g>
+  <g fill="#6cdabb">
+    <polygon points="6,18 10,18 6,22"/>
+    <polygon points="25,18 21,18 25,22"/>
+  </g>
+  <g fill="#9287ee">
+    <polygon points="8,32 0,32 8,24"/>
+    <polygon points="24,32 32,32 24,24"/>
+    <rect x="1" y="28" width="6" height="4"/>
+    <rect x="25" y="28" width="6" height="4"/>
+  </g>
+  <g fill="#494480">
+    <polygon points="5,32 0,32 5,27"/>
+    <polygon points="27,32 32,32 27,27"/>
+  </g>
+  <g fill="#a7f1e5">
+    <polygon points="7,30 3,30 7,26"/>
+    <polygon points="25,30 29,30 25,26"/>
+  </g>
+</svg>

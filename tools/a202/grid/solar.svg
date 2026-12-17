@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="-32 -32 64 64">
+  <defs>
+    <g id="belt">
+      <rect x="-6" y="-32" width="12" height="64"/><rect x="-10" y="-30" width="20" height="60"/>
+      <rect x="-14" y="-28" width="28" height="56"/><rect x="-18" y="-26" width="36" height="52"/>
+      <rect x="-21" y="-24" width="42" height="48"/><rect x="-24" y="-21" width="48" height="42"/>
+      <rect x="-26" y="-18" width="52" height="36"/><rect x="-28" y="-14" width="56" height="28"/>
+      <rect x="-30" y="-10" width="60" height="20"/><rect x="-32" y="-6" width="64" height="12"/>
+    </g>
+    <g id="corona">
+      <polygon points="0,-30 0,-10 20,-10" fill="#ff6727" opacity=".22"/>
+      <polygon points="-4,-25 -4,-9 -20,-9" fill="#ffae41" opacity=".24"/>
+      <polygon points="0,-24 0,-8 16,-8" fill="#ffd067" opacity=".32"/>
+      <polygon points="0,-22 0,-8 -14,-8" fill="#e75120" opacity=".29"/>
+      <polygon points="12,-18 12,-30 24,-18" fill="#ed571d" opacity=".2"/>
+      <polygon points="0,-30 0,-20 -10,-20" fill="#f86b39" opacity=".12"/>
+      <polygon points="0,-30 0,-20 10,-20" fill="#ff9956" opacity=".10"/>
+      <polygon points="4,-18 4,-10 12,-18" fill="#f46132" opacity=".25"/>
+      <polygon points="12,-18 12,-10 4,-10" fill="#ffb251" opacity=".18"/>
+      <polygon points="13,-23 13,-15 21,-15" fill="#ff9955" opacity=".19"/>
+      <polygon points="18,-20 18,-14 24,-14" fill="#ffc264" opacity=".14"/>
+      <polygon points="0,-17 0,-7 -10,-7" fill="#ffd685" opacity=".22"/>
+      <polygon points="0,-17 0,-7 10,-7" fill="#ffde94" opacity=".17"/>
+      <polygon points="0,-11 0,-4 7,-4" fill="#ffefa9" opacity=".35"/>
+      <polygon points="0,-8 0,0 8,0" fill="#ffedba" opacity=".32"/>
+      <rect x="5" y="-21" width="3" height="3" fill="#ffde8c" opacity=".192"/>
+      <rect x="9" y="-25" width="1" height="1" fill="#ffc06f" opacity=".42"/>
+      <rect x="15" y="-12" width="2" height="2" fill="#ffc678" opacity=".28"/>
+      <rect x="19" y="-8" width="2" height="2" fill="#ffe399" opacity=".17"/>
+    </g>
+    <g id="flare">
+      <rect y="-31" width="3" height="1"/><rect x="4" y="-31" width="2" height="1"/>
+      <rect x="7" y="-30" width="3" height="1"/><rect x="11" y="-29" width="2" height="1"/>
+      <rect x="14" y="-28" width="2" height="1"/><rect x="17" y="-26" width="2" height="1"/>
+      <rect x="20" y="-24" width="2" height="1"/><rect x="22" y="-22" width="1" height="2"/>
+      <rect x="24" y="-19" width="2" height="2"/><rect x="26" y="-16" width="1" height="2"/>
+      <rect x="28" y="-13" width="1" height="2"/><rect x="29" y="-10" width="1" height="3"/>
+      <rect x="30" y="-6" width="1" height="2"/><rect x="30" y="-3" width="1" height="2"/>
+    </g>
+  </defs>
+<g opacity=".81">
+  <use xlink:href="#belt" fill="#ff5627" opacity=".09"/>
+  <use xlink:href="#belt" transform="scale(.91)" fill="#ff7438" opacity=".092"/>
+  <use xlink:href="#belt" transform="scale(.77)" fill="#ff924d" opacity=".046"/>
+  <use xlink:href="#belt" transform="scale(.63)" fill="#ffb65b" opacity=".093"/>
+  <use xlink:href="#belt" transform="scale(.51)" fill="#ffbd72" opacity=".192"/>
+  <use xlink:href="#belt" transform="scale(.38)" fill="#ffcf85" opacity=".3"/>
+  <use xlink:href="#belt" transform="scale(.25)" fill="#ffdd8b" opacity=".39"/>
+  <use xlink:href="#belt" transform="scale(.125)" fill="#ffefa8" opacity=".58"/>
+  <rect x="-2" y="-2" width="4" height="4" fill="#fff3af" opacity=".72"/>
+  <g fill="#ff9b62" opacity=".39">
+    <use xlink:href="#flare"/><use xlink:href="#flare" transform="rotate(90)"/>
+    <use xlink:href="#flare" transform="rotate(180)"/><use xlink:href="#flare" transform="rotate(270)"/>
+  </g>
+  <use xlink:href="#corona"/><use xlink:href="#corona" transform="rotate(90)"/>
+  <use xlink:href="#corona" transform="rotate(180)"/><use xlink:href="#corona" transform="rotate(270)"/>
+</g>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <g fill="#101c29">
+    <rect x="22" y="9" width="6" height="1"/><rect x="21" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/>
+    <rect x="20" y="11" width="1" height="1"/><rect x="23" y="11" width="3" height="1"/><rect x="28" y="11" width="1" height="1"/>
+    <rect x="19" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/>
+    <rect x="28" y="12" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/>
+    <rect x="27" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/>
+    <rect x="20" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="29" y="14" width="1" height="1"/>
+    <rect x="18" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/>
+    <rect x="29" y="15" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/>
+    <rect x="27" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/>
+    <rect x="21" y="17" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="28" y="17" width="1" height="1"/>
+    <rect x="20" y="18" width="1" height="1"/><rect x="23" y="18" width="3" height="1"/><rect x="28" y="18" width="1" height="1"/>
+    <rect x="21" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="22" y="20" width="6" height="1"/>
+  </g>
+  <g fill="#d2dbd5">
+    <rect x="22" y="10" width="2" height="1"/><rect x="19" y="14" width="1" height="1"/>
+  </g>
+  <g fill="#81919a">
+    <rect x="24" y="10" width="2" height="1"/><rect x="22" y="18" width="1" height="1"/>
+  </g>
+  <g fill="#576c79">
+    <rect x="26" y="10" width="2" height="1"/><rect x="26" y="11" width="2" height="1"/><rect x="20" y="12" width="1" height="1"/>
+    <rect x="27" y="12" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/>
+    <rect x="19" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/>
+    <rect x="28" y="16" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/>
+    <rect x="21" y="18" width="1" height="1"/><rect x="26" y="18" width="2" height="1"/><rect x="22" y="19" width="6" height="1"/>
+  </g>
+  <g fill="#a8b9bc">
+    <rect x="21" y="11" width="2" height="1"/><rect x="19" y="13" width="1" height="1"/>
+  </g>
+  <g fill="#2a625f">
+    <rect x="22" y="12" width="4" height="1"/><rect x="21" y="13" width="2" height="1"/><rect x="25" y="13" width="2" height="1"/>
+    <rect x="21" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/>
+    <rect x="24" y="15" width="3" height="1"/><rect x="21" y="16" width="6" height="1"/><rect x="22" y="17" width="2" height="1"/>
+  </g>
+  <g fill="#8aefef">
+    <rect x="23" y="13" width="2" height="1"/><rect x="22" y="14" width="4" height="1"/><rect x="22" y="15" width="2" height="1"/>
+  </g>
+  <g fill="#4cbea4">
+    <rect x="24" y="17" width="2" height="1"/>
+  </g>
+
+  <!-- Ceramic objective bezel and three-axis targeting reticle -->
+  <g fill="#a7c2cc">
+    <polygon points="22,13 20,13 22,11"/>
+    <polygon points="23,12 21,12 23,10"/>
+    <polygon points="25,12 27,12 25,10"/>
+    <polygon points="26,13 28,13 26,11"/>
+    <rect x="18.5" y="14" width="1" height="2"/>
+    <rect x="27" y="14" width="1" height="2"/>
+  </g>
+  <g fill="#3e586f">
+    <polygon points="21.5,13.5 20,13.5 21.5,12"/>
+    <polygon points="25,13.5 26.5,13.5 25,12"/>
+    <polygon points="21.5,16 20,16 21.5,17.5"/>
+    <polygon points="25,16 26.5,16 25,17.5"/>
+  </g>
+  <g fill="#b2eff1">
+    <polygon points="21,11 22,11 21,12"/>
+    <rect x="22" y="10" width="2.5" height="0.5"/>
+    <polygon points="19.5,13 20.5,13 19.5,14"/>
+  </g>
+  <g fill="#efaa4d">
+    <rect x="19" y="14" width="1" height="1"/>
+    <rect x="27" y="14" width="1" height="1"/>
+    <rect x="23" y="10" width="1" height="1"/>
+    <rect x="23" y="19" width="1" height="1"/>
+  </g>
+  <g fill="#144154">
+    <polygon points="23,14 21,14 23,12"/>
+    <polygon points="23,14 25,14 23,12"/>
+    <polygon points="23,16 21,16 23,18"/>
+    <polygon points="23,16 25,16 23,18"/>
+  </g>
+  <g fill="#419bb0">
+    <polygon points="23,15 21,15 23,13"/>
+    <polygon points="23,15 25,15 23,13"/>
+    <polygon points="23,15 21,15 23,17"/>
+    <polygon points="23,15 25,15 23,17"/>
+  </g>
+  <g fill="#8ef4f0">
+    <rect x="20.5" y="14.75" width="2" height="0.5"/>
+    <rect x="23.5" y="14.75" width="2" height="0.5"/>
+    <rect x="22.75" y="12.25" width="0.5" height="2"/>
+    <rect x="22.75" y="15.75" width="0.5" height="2"/>
+  </g>
+  <g fill="#fff6cd">
+    <rect x="22.5" y="14.5" width="1" height="1"/>
+    <polygon points="21,13 22,13 21,14"/>
+  </g>
+  <g fill="#9fb9c6">
+    <polygon points="21,18 22,18 21,19"/>
+    <polygon points="26,18 25,18 26,19"/>
+  </g>
+
+  <!-- Amber precision targeting optic -->
+  <g fill="#092537">
+    <polygon points="24,15 17,15 24,8"/>
+    <polygon points="24,15 31,15 24,8"/>
+    <polygon points="24,15 17,15 24,22"/>
+    <polygon points="24,15 31,15 24,22"/>
+  </g>
+  <g fill="#c1772f">
+    <polygon points="24,15 18,15 24,9"/>
+    <polygon points="24,15 30,15 24,9"/>
+    <polygon points="24,15 18,15 24,21"/>
+    <polygon points="24,15 30,15 24,21"/>
+  </g>
+  <g fill="#ffe5a0">
+    <polygon points="24,15 18,15 24,9"/>
+    <polygon points="24,15 30,15 24,9"/>
+  </g>
+  <g fill="#432139">
+    <polygon points="24,15 19,15 24,10"/>
+    <polygon points="24,15 29,15 24,10"/>
+    <polygon points="24,15 19,15 24,20"/>
+    <polygon points="24,15 29,15 24,20"/>
+  </g>
+  <g fill="#c82e39">
+    <polygon points="24,15 20,15 24,11"/>
+    <polygon points="24,15 28,15 24,11"/>
+    <polygon points="24,15 20,15 24,19"/>
+    <polygon points="24,15 28,15 24,19"/>
+  </g>
+  <g fill="#fc923c">
+    <polygon points="24,15 21,15 24,12"/>
+    <polygon points="24,15 27,15 24,12"/>
+    <polygon points="24,15 21,15 24,18"/>
+    <polygon points="24,15 27,15 24,18"/>
+  </g>
+  <g fill="#f9f7d6">
+    <polygon points="24,15 22,15 24,13"/>
+    <polygon points="24,15 26,15 24,13"/>
+    <polygon points="24,15 22,15 24,17"/>
+    <polygon points="24,15 26,15 24,17"/>
+    <rect x="18" y="14.5" width="3" height="1"/>
+    <rect x="27" y="14.5" width="3" height="1"/>
+    <rect x="23.5" y="9" width="1" height="3"/>
+    <rect x="23.5" y="18" width="1" height="3"/>
+  </g>
+</svg>

@@ -2,25 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.201",
+      "version": "0.202",
       "date": "2026-12-17",
       "tr": [
-        "Kareler ve köşegenden kesilmiş yarım kareler artık bütün nesnelerin yapı taşları. Zırh yüzeyleri, silahlar, istasyonlar ve odalar daha ayrıntılı. Dikdörtgen bölmelerde kaplama ve yükler oranlarını koruyor.",
-        "İnce sürgüler tayfa geçerken duvara çekiliyor. Tayfanın taşıdığı enerji hücresini, top mermisini ve füzeyi teslimata kadar izleyebilirsin.",
-        "Yıldız kapısında şarj ışıkları kare basamaklar boyunca ilerler. Kırmızı mühür geçidin kapalı olduğunu gösterir.",
-        "Kurye, römorkör ve yük gemisi istasyonun iskelelerine yanaşıyor. Maden topladıkça asteroit dıştan içe küçülüyor. Savaşta kopan gövde parçaları ayrılıp soğuyor.",
-        "Büyük gemi planlarında otomatik kapı yerleşimi artık 64 bağlantıdan sonra durmuyor. Tayfa daha önce yolu eksik kalan odalara da ulaşabiliyor.",
-        "Windows sürümünde I ile kaptan paneline gir. Kayıp dokuz saniye dört perde boyunca izini sürebileceğin dört isteğe bağlı dosya sunuyor. Sinyalleri birleştir, röleyi onar ve Bekçi’ye nasıl cevap vereceğini seç.",
-        "Kaptan ve tayfa için 30 beceri eklendi. Her tayfa üyesi kendi puanlarını harcar. Kaptan bir ustalık seçip keşif, üretim veya komutada uzmanlaşabilir."
+        "Gemi gövdeleri, zırhlar ve ekipmanlar karelerle köşegenden kesilmiş yarım karelerden oluşuyor. Atölyede dış kaplamaları ve eğimli köşeleri yakından inceleyebilirsin.",
+        "Yıldız kapılarında çapraz taşıyıcılar, istasyonlarda açılı bağlantılar var. Yanaşan gemileri burunlarından ve motorlarından ayırt edebilirsin.",
+        "Gemi içinde reaktörleri, yatakları, kapıları ve tayfanın taşıdığı yükleri daha kolay seçebilirsin. Gezegenler, madenler, enkaz ve portreler de yenilendi."
       ],
       "en": [
-        "All object art now uses squares and diagonal half-squares. Hulls, weapons, stations and rooms have finer mechanical details. Panels and cargo keep their proportions in rectangular rooms.",
-        "Slim doors slide into the wall as crew pass. Follow power cells, cannon shells and missiles from pickup to delivery.",
-        "Charging lights move along the stepped rails of the star gate. A red seal marks a blocked gate.",
-        "Couriers, tugs and freighters approach station berths. Mining removes asteroid cells from the outside in. Broken hull sections drift apart and cool after a battle.",
-        "Automatic door placement on large decks now continues past 64 connections. Crew can reach rooms that the previous limit left cut off.",
-        "On Windows open the captain panel with I. The missing nine seconds spans four optional investigations over four acts. Match signals, repair a relay and choose how to answer the Keeper.",
-        "Added 30 captain and crew skills. Each crew member has a separate point pool. The captain can pick a mastery in reconnaissance, industry or command."
+        "Hulls, armor and equipment are built from squares and diagonal half-squares. Inspect the outer plating and sloped corners in the workshop.",
+        "Star gates have diagonal braces and stations have angled connectors. Docking ships have distinctive bows and drives.",
+        "Reactors, bunks, doors and carried supplies are easier to identify. Planets, asteroids, wreckage and portraits have new detailing."
       ]
     }
   ]

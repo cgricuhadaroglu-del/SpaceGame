@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="-384 -384 768 768">
+  <defs>
+    <g id="ticks" opacity=".57">
+      <rect x="17" y="-381" width="10" height="3"/>
+      <rect x="39" y="-379" width="10" height="3"/>
+      <rect x="61" y="-376" width="5" height="3"/><rect x="66" y="-375" width="5" height="3"/>
+      <rect x="83" y="-372" width="5" height="3"/><rect x="88" y="-371" width="5" height="3"/>
+      <rect x="104" y="-366" width="5" height="3"/><rect x="109" y="-365" width="5" height="3"/>
+      <rect x="125" y="-360" width="5" height="3"/><rect x="130" y="-358" width="5" height="3"/>
+      <rect x="146" y="-352" width="5" height="3"/><rect x="151" y="-350" width="5" height="3"/>
+      <rect x="167" y="-343" width="4" height="3"/><rect x="171" y="-341" width="4" height="3"/>
+      <rect x="186" y="-333" width="3" height="3"/><rect x="189" y="-331" width="3" height="3"/>
+      <rect x="192" y="-329" width="3" height="3"/>
+      <rect x="205" y="-321" width="3" height="3"/><rect x="208" y="-319" width="3" height="3"/>
+      <rect x="211" y="-317" width="3" height="3"/>
+      <rect x="223" y="-309" width="3" height="3"/><rect x="226" y="-307" width="3" height="3"/>
+      <rect x="229" y="-305" width="3" height="3"/>
+      <rect x="240" y="-295" width="3" height="3"/><rect x="243" y="-293" width="3" height="3"/>
+      <rect x="246" y="-291" width="3" height="3"/>
+      <rect x="257" y="-280" width="3" height="3"/><rect x="260" y="-278" width="3" height="3"/>
+      <rect x="263" y="-276" width="3" height="3"/>
+    </g>
+    <g id="sector">
+      <polygon points="0,-381 0,-359 22,-359" opacity=".27"/>
+      <polygon points="0,-381 0,-359 -22,-359" opacity=".27"/>
+      <polygon points="250,-250 250,-274 274,-250" opacity=".32"/>
+      <polygon points="-137,-349 -137,-334 -152,-334" opacity=".26"/>
+      <polygon points="137,-349 137,-334 152,-334" opacity=".26"/>
+      <polygon points="349,-137 334,-137 334,-152" opacity=".26"/>
+      <polygon points="349,137 334,137 334,152" opacity=".26"/>
+      <polygon points="0,-382 0,-371 -11,-382"/>
+      <polygon points="0,-382 0,-371 11,-382"/>
+      <rect x="-10" y="-384" width="20" height="2" opacity=".81"/>
+      <rect x="-2" y="-369" width="4" height="4" opacity=".81"/>
+      <polygon points="267,-267 267,-276 276,-267" opacity=".93"/>
+      <rect x="263" y="-265" width="3" height="3" opacity=".81"/>
+      <g opacity=".64">
+        <polygon points="144,-351 144,-345 150,-351"/><polygon points="144,-351 144,-345 138,-351"/>
+        <polygon points="351,-144 345,-144 351,-150"/><polygon points="351,-144 345,-144 351,-138"/>
+        <polygon points="-144,-351 -144,-345 -150,-351"/><polygon points="-144,-351 -144,-345 -138,-351"/>
+        <polygon points="351,144 345,144 351,150"/><polygon points="351,144 345,144 351,138"/>
+      </g>
+      <g opacity=".58">
+        <rect x="-47" y="-372" width="6" height="2"/><rect x="41" y="-372" width="6" height="2"/>
+        <rect x="-111" y="-359" width="6" height="2"/><rect x="105" y="-359" width="6" height="2"/>
+        <rect x="-172" y="-334" width="5" height="2"/><rect x="167" y="-334" width="5" height="2"/>
+      </g>
+      <use xlink:href="#ticks"/><use xlink:href="#ticks" transform="scale(-1 1)"/>
+    </g>
+  </defs>
+  <g fill="#fff">
+    <use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(90)"/>
+    <use xlink:href="#sector" transform="rotate(180)"/><use xlink:href="#sector" transform="rotate(270)"/>
+  </g>
+</svg>

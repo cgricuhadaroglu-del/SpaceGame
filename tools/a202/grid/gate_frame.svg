@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 512 512">
+<defs>
+  <g id="pin">
+    <rect width="2" height="2" fill="#202c36"/>
+    <polygon points="0,0 2,0 0,2" fill="#7d9099"/>
+    <rect x=".5" y=".5" width="1" height="1" fill="#b7c7c8"/>
+  </g>
+  <g id="hull">
+    <rect width="16" height="16" fill="#202c36"/>
+    <rect x="1" y="1" width="14" height="14" fill="#465460"/>
+    <rect x="1" y="1" width="13" height="12" fill="#74828c"/>
+    <rect x="2" y="2" width="11" height="9" fill="#a0acb2"/>
+    <rect x="1" y="1" width="13" height="2" fill="#c7d1d0"/>
+    <rect x="2" y="4" width="1" height="6" fill="#b8c6c7"/>
+    <rect x="10" y="8" width="2" height="2" fill="#465460"/>
+    <rect x="3" y="11" width="6" height="1" fill="#465460"/>
+    <polygon points="1,1 6,1 1,6" fill="#465460"/>
+    <polygon points="2,2 5,2 2,5" fill="#8ea0a9"/>
+    <polygon points="14,13 7,13 14,6" fill="#536674"/>
+    <polygon points="14,13 9,13 14,8" fill="#293b46"/>
+    <polygon points="13,11 11,11 13,9" fill="#d49b53"/>
+    <polygon points="2,2 13,2 2,13" fill="#d4dbd7"/>
+    <polygon points="3,3 11,3 3,11" fill="#8fa3a8"/>
+    <polygon points="14,14 14,3 3,14" fill="#233641"/>
+    <polygon points="13,13 13,6 6,13" fill="#50646f"/>
+    <polygon points="13,13 13,10 10,13" fill="#e6a751"/>
+    <rect x="6" y="2" width="5" height="1" fill="#ebeee0"/>
+    <rect x="4" y="7" width="3" height="1" fill="#8796a1"/>
+    <rect x="4" y="9" width="2" height="1" fill="#8796a1"/>
+    <use xlink:href="#pin" x="12" y="2"/><use xlink:href="#pin" x="2" y="12"/>
+  </g>
+  <g id="vent">
+    <use xlink:href="#hull"/>
+    <rect x="3" y="3" width="10" height="10" fill="#202c36"/>
+    <g fill="#74828c">
+      <rect x="4" y="4" width="8" height="1"/>
+      <rect x="4" y="7" width="8" height="1"/>
+      <rect x="4" y="10" width="8" height="1"/>
+    </g>
+    <rect x="10" y="11" width="2" height="1" fill="#d49b53"/>
+    <g fill="#a9bac0">
+      <polygon points="4,4 6,4 4,6"/><polygon points="4,7 6,7 4,9"/>
+      <polygon points="4,10 6,10 4,12"/>
+    </g>
+    <g fill="#412a24">
+      <polygon points="12,4 12,6 10,6"/><polygon points="12,7 12,9 10,9"/>
+    </g>
+    <rect x="7" y="5" width="4" height=".75" fill="#bc7949"/>
+    <rect x="6" y="8" width="4" height=".75" fill="#e1ab69"/>
+  </g>
+  <g id="bridge">
+    <rect width="16" height="16" fill="#202c36"/>
+    <rect x="1" width="14" height="16" fill="#465460"/>
+    <rect x="2" width="2" height="16" fill="#a0acb2"/>
+    <rect x="12" width="2" height="16" fill="#74828c"/>
+    <rect x="5" width="6" height="16" fill="#202c36"/>
+    <rect x="7" width="2" height="16" fill="#ae764a"/>
+    <rect x="1" y="5" width="14" height="6" fill="#202c36"/>
+    <rect x="2" y="6" width="12" height="3" fill="#74828c"/>
+    <rect x="2" y="6" width="12" height="1" fill="#c7d1d0"/>
+    <rect x="7" width="1" height="5" fill="#dda15b"/>
+    <rect x="7" y="11" width="1" height="5" fill="#c89151"/>
+    <polygon points="4,1 4,5 8,5" fill="#a0acb2"/>
+    <polygon points="12,1 12,5 8,5" fill="#72818b"/>
+    <polygon points="4,15 4,11 8,11" fill="#71808c"/>
+    <polygon points="12,15 12,11 8,11" fill="#91a2ab"/>
+    <use xlink:href="#pin" x="3" y="7"/><use xlink:href="#pin" x="11" y="7"/>
+    <rect x="6" y="7" width="4" height="2" fill="#393d40"/>
+    <polygon points="1,1 1,15 15,1" fill="#263b47"/>
+    <polygon points="1,1 1,12 12,1" fill="#db9e53"/>
+    <polygon points="1,1 1,8 8,1" fill="#3e505a"/>
+    <polygon points="15,15 15,4 4,15" fill="#8fa1a7"/>
+    <polygon points="15,15 15,7 7,15" fill="#283740"/>
+    <use xlink:href="#pin" x="2" y="2"/><use xlink:href="#pin" x="12" y="12"/>
+  </g>
+  <g id="iris">
+    <polygon points="2,2 10,2 2,10" fill="#465460"/>
+    <polygon points="2,2 7,2 2,7" fill="#b6c6c9"/>
+    <use xlink:href="#pin" x="3" y="3"/>
+    <polygon points="6,6 14,6 6,14" fill="#728592"/>
+    <polygon points="6,6 12,6 6,12" fill="#384653"/>
+    <polygon points="7,7 10,7 7,10" fill="#f2b568"/>
+    <polygon points="9,9 16,9 9,16" fill="#123640"/>
+    <polygon points="16,9 16,16 9,16" fill="#1ea8ac"/>
+    <polygon points="16,11 16,16 11,16" fill="#77fff1"/>
+    <polygon points="16,13 16,16 13,16" fill="#f1fff1"/>
+    <rect x="15" y="2" width="2" height="6" fill="#283a45"/>
+    <rect x="15.5" y="3" width="1" height="4" fill="#67c7c0"/>
+    <rect x="17" y="2" width="7" height="1" fill="#c7d1d0"/>
+  </g>
+  <g id="coil">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="30" height="30" fill="#465460"/>
+    <rect x="1" y="1" width="29" height="28" fill="#74828c"/>
+    <rect x="2" y="2" width="27" height="25" fill="#a0acb2"/>
+    <rect x="2" y="2" width="27" height="2" fill="#c7d1d0"/>
+    <rect x="5" y="5" width="22" height="22" fill="#202c36"/>
+    <rect x="7" y="7" width="18" height="18" fill="#465460"/>
+    <rect x="8" y="8" width="16" height="16" fill="#1f3540"/>
+    <rect x="10" y="10" width="12" height="12" fill="#21878e"/>
+    <rect x="12" y="12" width="8" height="8" fill="#4df2dc"/>
+    <rect x="14" y="14" width="4" height="4" fill="#eaffef"/>
+    <g fill="#202c36">
+      <rect x="3" y="3" width="2" height="2"/><rect x="27" y="3" width="2" height="2"/>
+      <rect x="3" y="26" width="2" height="2"/><rect x="27" y="26" width="2" height="2"/>
+    </g>
+    <g fill="#d9a459">
+      <rect x="10" y="5" width="4" height="2"/><rect x="18" y="5" width="4" height="2"/>
+      <rect x="10" y="25" width="4" height="2"/><rect x="18" y="25" width="4" height="2"/>
+    </g>
+    <use xlink:href="#iris"/><use xlink:href="#iris" transform="rotate(90 16 16)"/>
+    <use xlink:href="#iris" transform="rotate(180 16 16)"/><use xlink:href="#iris" transform="rotate(270 16 16)"/>
+  </g>
+  <g id="clamp">
+    <rect x="4" y="12" width="12" height="6" fill="#1b2831"/>
+    <rect x="5" y="13" width="10" height="3" fill="#ac7846"/>
+    <polygon points="16,8 16,18 6,18" fill="#202c36"/>
+    <polygon points="16,10 16,16 10,16" fill="#d49b53"/>
+    <polygon points="16,12 16,16 12,16" fill="#f4ce83"/>
+    <use xlink:href="#pin" x="6" y="14"/>
+    <rect x="17" y="12" width="5" height="7" fill="#263641"/>
+    <rect x="18" y="13" width="3" height="5" fill="#8898a2"/>
+    <rect x="18" y="13" width="3" height="1" fill="#d9e6df"/>
+    <polygon points="23,13 29,13 23,19" fill="#576775"/>
+    <polygon points="23,13 27,13 23,17" fill="#c7d1d0"/>
+  </g>
+  <g id="shoulder">
+    <polygon points="16,0 16,16 0,16" fill="#18222b"/>
+    <polygon points="16,2 16,16 2,16" fill="#e6ebe6"/>
+    <polygon points="16,5 16,16 5,16" fill="#74828c"/>
+    <polygon points="16,8 16,16 8,16" fill="#34454f"/>
+    <polygon points="16,11 16,16 11,16" fill="#e4ae59"/>
+    <polygon points="0,16 16,16 0,32" fill="#465460"/>
+    <polygon points="0,16 12,16 0,28" fill="#8497a1"/>
+    <polygon points="0,16 6,16 0,22" fill="#b0c0c3"/>
+    <use xlink:href="#pin" x="7" y="15"/>
+  </g>
+  <g id="power">
+    <polygon points="32,32 32,6 6,32" fill="#172834"/>
+    <polygon points="32,32 32,9 9,32" fill="#afc1c1"/>
+    <polygon points="32,32 32,11 11,32" fill="#536b76"/>
+    <polygon points="32,32 32,14 14,32" fill="#10232d"/>
+    <polygon points="32,32 32,17 17,32" fill="#1c7f95"/>
+    <polygon points="32,32 32,20 20,32" fill="#2ce9d0"/>
+    <polygon points="32,32 32,23 23,32" fill="#e0ffea"/>
+    <rect x="29" y="9" width="6" height="5" fill="#152531"/>
+    <rect x="30" y="10" width="4" height="3" fill="#f0b36a"/>
+    <use xlink:href="#pin" x="19" y="19"/>
+  </g>
+  <g id="generator">
+    <rect y="16" width="64" height="48" fill="#202c36"/>
+    <use xlink:href="#vent" x="16"/><use xlink:href="#vent" x="32"/>
+    <use xlink:href="#bridge" y="16"/><use xlink:href="#bridge" y="32"/>
+    <use xlink:href="#coil" x="16" y="16"/>
+    <use xlink:href="#bridge" x="48" y="16"/><use xlink:href="#bridge" x="48" y="32"/>
+    <use xlink:href="#hull" y="48"/><use xlink:href="#hull" x="16" y="48"/>
+    <use xlink:href="#hull" x="32" y="48"/><use xlink:href="#hull" x="48" y="48"/>
+    <rect x="11" y="49" width="42" height="14" fill="#465460"/>
+    <rect x="12" y="50" width="40" height="11" fill="#202c36"/>
+    <rect x="14" y="52" width="36" height="7" fill="#327479"/>
+    <rect x="15" y="53" width="34" height="3" fill="#7ff6db"/>
+    <rect x="22" y="50" width="3" height="11" fill="#465460"/>
+    <rect x="39" y="50" width="3" height="11" fill="#465460"/>
+    <use xlink:href="#clamp"/><use xlink:href="#clamp" transform="rotate(90 32 32)"/>
+    <use xlink:href="#clamp" transform="rotate(180 32 32)"/><use xlink:href="#clamp" transform="rotate(270 32 32)"/>
+    <rect x="14" y="52" width="36" height="8" fill="#1c404a"/>
+    <rect x="16" y="53" width="32" height="4" fill="#41cabc"/>
+    <rect x="17" y="53" width="30" height="2" fill="#b3fff1"/>
+    <polygon points="16,53 16,57 20,57" fill="#187880"/>
+    <polygon points="48,53 48,57 44,57" fill="#187880"/>
+    <rect x="22" y="51" width="2" height="8" fill="#465460"/>
+    <rect x="40" y="51" width="2" height="8" fill="#465460"/>
+    <rect x="26" y="58" width="12" height="1" fill="#429ba0"/>
+    <polygon points="32,60 32,64 28,60" fill="#e8b86d"/>
+    <polygon points="32,60 32,64 36,60" fill="#d49b53"/>
+    <use xlink:href="#shoulder"/><use xlink:href="#shoulder" transform="translate(64 0) scale(-1 1)"/>
+    <use xlink:href="#power"/><use xlink:href="#power" transform="rotate(90 32 32)"/>
+    <use xlink:href="#power" transform="rotate(180 32 32)"/><use xlink:href="#power" transform="rotate(270 32 32)"/>
+  </g>
+  <g id="bank">
+    <use xlink:href="#generator" x="224" y="16"/>
+    <use xlink:href="#hull" x="208" y="32"/><use xlink:href="#hull" x="288" y="32"/>
+    <use xlink:href="#bridge" x="208" y="48"/><use xlink:href="#bridge" x="288" y="48"/>
+    <use xlink:href="#bridge" x="208" y="64"/><use xlink:href="#bridge" x="288" y="64"/>
+    <use xlink:href="#vent" x="192" y="48"/><use xlink:href="#vent" x="304" y="48"/>
+    <use xlink:href="#hull" x="192" y="64"/><use xlink:href="#hull" x="304" y="64"/>
+    <use xlink:href="#hull" x="176" y="48"/><use xlink:href="#hull" x="320" y="48"/>
+    <use xlink:href="#hull" x="160" y="64"/><use xlink:href="#hull" x="336" y="64"/>
+    <use xlink:href="#bridge" x="176" y="64"/><use xlink:href="#bridge" x="320" y="64"/>
+    <use xlink:href="#hull" x="144" y="80"/><use xlink:href="#hull" x="352" y="80"/>
+    <use xlink:href="#vent" x="160" y="80"/><use xlink:href="#vent" x="336" y="80"/>
+    <use xlink:href="#bridge" x="176" y="80"/><use xlink:href="#bridge" x="320" y="80"/>
+    <use xlink:href="#hull" x="192" y="80"/><use xlink:href="#hull" x="304" y="80"/>
+    <use xlink:href="#hull" x="208" y="80"/><use xlink:href="#hull" x="288" y="80"/>
+    <use xlink:href="#vent" x="224" y="80"/><use xlink:href="#vent" x="272" y="80"/>
+    <use xlink:href="#hull" x="240" y="80"/><use xlink:href="#hull" x="256" y="80"/>
+    <use xlink:href="#hull" x="160" y="96"/><use xlink:href="#hull" x="336" y="96"/>
+    <use xlink:href="#hull" x="176" y="96"/><use xlink:href="#hull" x="320" y="96"/>
+    <use xlink:href="#vent" x="192" y="96"/><use xlink:href="#vent" x="304" y="96"/>
+    <use xlink:href="#hull" x="160" y="112"/><use xlink:href="#hull" x="336" y="112"/>
+    <use xlink:href="#hull" x="352" y="96"/><use xlink:href="#vent" x="368" y="96"/>
+    <use xlink:href="#hull" x="384" y="96"/>
+    <use xlink:href="#bridge" x="352" y="112"/><use xlink:href="#bridge" x="352" y="128"/>
+    <use xlink:href="#coil" x="368" y="112"/>
+    <use xlink:href="#hull" x="400" y="112"/><use xlink:href="#vent" x="400" y="128"/>
+    <use xlink:href="#bridge" x="368" y="144"/><use xlink:href="#hull" x="384" y="144"/>
+    <use xlink:href="#hull" x="400" y="144"/>
+  </g>
+</defs>
+<use xlink:href="#bank"/>
+<use xlink:href="#bank" transform="rotate(90 256 256)"/>
+<use xlink:href="#bank" transform="rotate(180 256 256)"/>
+<use xlink:href="#bank" transform="rotate(270 256 256)"/>
+</svg>

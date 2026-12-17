@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="14" viewBox="0 0 96 14">
+  <defs>
+  <g id="slide">
+  <rect x="0" y="0" width="48" height="14" fill="#0d1b26"/>
+  <rect x="1" y="1" width="45" height="12" fill="#7896a6"/>
+  <rect x="1" y="1" width="44" height="8" fill="#a7bcc2"/>
+  <g fill="#e6efe9">
+    <rect x="1" y="1" width="43" height="2"/>
+    <rect x="1" y="3" width="1" height="8"/>
+  </g>
+  <g fill="#536b7d">
+    <rect x="1" y="10" width="44" height="2"/>
+    <polygon points="45,11 39,11 45,5"/>
+  </g>
+  <g fill="#354558">
+    <rect x="1" y="12" width="44" height="1"/>
+    <rect x="2" y="3" width="16" height="8"/>
+    <polygon points="18,3 26,3 18,11"/>
+  </g>
+  <g fill="#142435">
+    <rect x="3" y="3" width="14" height="7"/>
+    <polygon points="17,3 24,3 17,10"/>
+  </g>
+  <g fill="#ffb742">
+    <polygon points="10,10 3,10 10,3"/>
+    <polygon points="10,3 17,3 10,10"/>
+    <polygon points="20,10 13,10 20,3"/>
+    <polygon points="20,3 27,3 20,10"/>
+  </g>
+  <g fill="#ffd677">
+    <polygon points="10,6 7,6 10,3"/>
+    <rect x="10" y="3" width="4" height="2"/>
+    <polygon points="14,3 17,3 14,6"/>
+    <polygon points="20,6 17,6 20,3"/>
+    <rect x="20" y="3" width="4" height="2"/>
+    <polygon points="24,3 27,3 24,6"/>
+  </g>
+  <g fill="#253e50">
+    <polygon points="32,7 27,7 32,2"/>
+    <polygon points="32,7 27,7 32,12"/>
+    <polygon points="39,7 34,7 39,2"/>
+    <polygon points="39,7 34,7 39,12"/>
+  </g>
+  <g fill="#c7dadd">
+    <polygon points="36,7 31,7 36,2"/>
+    <polygon points="36,7 31,7 36,12"/>
+    <polygon points="43,7 38,7 43,2"/>
+    <polygon points="43,7 38,7 43,12"/>
+  </g>
+  <g fill="#f3f4dd">
+    <polygon points="37,7 32,7 37,2"/>
+    <polygon points="37,7 32,7 37,12"/>
+    <polygon points="44,7 39,7 44,2"/>
+    <polygon points="44,7 39,7 44,12"/>
+  </g>
+  <rect x="44" y="1" width="2" height="12" fill="#52697b"/>
+  <rect x="46" y="2" width="1" height="10" fill="#ecf3db"/>
+  <g fill="#0f2133">
+    <rect x="2" y="11" width="4" height="1"/>
+    <rect x="9" y="11" width="4" height="1"/>
+    <rect x="16" y="11" width="4" height="1"/>
+    <polygon points="24,13 21,13 24,10"/>
+  </g>
+  <g fill="#b5cdcf">
+    <rect x="3" y="10" width="3" height="1"/>
+    <rect x="10" y="10" width="3" height="1"/>
+    <rect x="17" y="10" width="3" height="1"/>
+  </g>
+  </g>
+  </defs>
+  <use xlink:href="#slide" x="0" y="0"/>
+  <use xlink:href="#slide" transform="translate(96 14) rotate(180)"/>
+</svg>

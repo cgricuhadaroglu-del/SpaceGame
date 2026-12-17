@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <g fill="#101c29">
+    <rect x="3" y="24" width="6" height="1"/><rect x="21" y="24" width="6" height="1"/><rect x="2" y="25" width="1" height="1"/>
+    <rect x="9" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+    <rect x="1" y="26" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/>
+    <rect x="26" y="26" width="1" height="1"/><rect x="1" y="27" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/>
+    <rect x="18" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="1" y="28" width="8" height="1"/>
+    <rect x="19" y="28" width="8" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="7" y="29" width="1" height="1"/>
+    <rect x="21" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/>
+    <rect x="7" y="30" width="1" height="1"/><rect x="21" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/>
+    <rect x="3" y="31" width="4" height="1"/><rect x="22" y="31" width="4" height="1"/>
+  </g>
+  <g fill="#ffe298">
+    <rect x="3" y="25" width="4" height="1"/><rect x="8" y="25" width="1" height="1"/><rect x="21" y="25" width="1" height="1"/>
+    <rect x="23" y="25" width="4" height="1"/><rect x="2" y="26" width="3" height="1"/><rect x="23" y="26" width="3" height="1"/>
+    <rect x="3" y="29" width="3" height="1"/><rect x="22" y="29" width="3" height="1"/>
+  </g>
+  <g fill="#e69441">
+    <rect x="7" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="5" y="26" width="4" height="1"/>
+    <rect x="19" y="26" width="4" height="1"/><rect x="2" y="27" width="4" height="1"/><rect x="22" y="27" width="4" height="1"/>
+    <rect x="6" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="3" y="30" width="3" height="1"/>
+    <rect x="22" y="30" width="3" height="1"/>
+  </g>
+  <g fill="#91503c">
+    <rect x="6" y="27" width="3" height="1"/><rect x="19" y="27" width="3" height="1"/><rect x="6" y="30" width="1" height="1"/>
+    <rect x="25" y="30" width="1" height="1"/>
+  </g>
+
+  <!-- Gold woven epaulets and twin command bars -->
+  <g fill="#6f4029">
+    <polygon points="4,28 2,28 4,26"/>
+    <polygon points="25,28 27,28 25,26"/>
+    <polygon points="6,29 8,29 6,27"/>
+    <polygon points="22,29 20,29 22,27"/>
+  </g>
+  <g fill="#f8b94d">
+    <polygon points="4,27 2,27 4,25"/>
+    <polygon points="24,27 26,27 24,25"/>
+    <rect x="3" y="28" width="3" height="0.5"/>
+    <rect x="22" y="28" width="3" height="0.5"/>
+  </g>
+  <g fill="#fff1b5">
+    <rect x="3" y="25" width="5" height="0.5"/>
+    <rect x="20" y="25" width="5" height="0.5"/>
+    <rect x="3" y="29" width="3" height="0.5"/>
+    <rect x="22" y="29" width="3" height="0.5"/>
+  </g>
+  <g fill="#352b34">
+    <polygon points="5,27 3.5,27 5,25.5"/>
+    <polygon points="5,27 6.5,27 5,25.5"/>
+    <polygon points="5,27 3.5,27 5,28.5"/>
+    <polygon points="5,27 6.5,27 5,28.5"/>
+    <polygon points="23,27 21.5,27 23,25.5"/>
+    <polygon points="23,27 24.5,27 23,25.5"/>
+    <polygon points="23,27 21.5,27 23,28.5"/>
+    <polygon points="23,27 24.5,27 23,28.5"/>
+  </g>
+  <g fill="#ffe6a1">
+    <rect x="4.5" y="26.5" width="1" height="1"/>
+    <rect x="22.5" y="26.5" width="1" height="1"/>
+    <rect x="3" y="30" width="0.5" height="1"/>
+    <rect x="4" y="30" width="0.5" height="1"/>
+    <rect x="5" y="30" width="0.5" height="1"/>
+    <rect x="22" y="30" width="0.5" height="1"/>
+    <rect x="23" y="30" width="0.5" height="1"/>
+    <rect x="24" y="30" width="0.5" height="1"/>
+  </g>
+
+  <!-- Gold admiral's braid -->
+  <g fill="#1b2c43">
+    <polygon points="8,30 0,30 8,22"/>
+    <polygon points="22,30 30,30 22,22"/>
+    <polygon points="8,32 16,32 8,24"/>
+    <polygon points="22,32 14,32 22,24"/>
+  </g>
+  <g fill="#be713a">
+    <polygon points="7,30 0,30 7,23"/>
+    <polygon points="23,30 30,30 23,23"/>
+    <polygon points="7,32 14,32 7,25"/>
+    <polygon points="23,32 16,32 23,25"/>
+  </g>
+  <g fill="#f7c757">
+    <polygon points="7,30 1,30 7,24"/>
+    <polygon points="23,30 29,30 23,24"/>
+    <polygon points="7,32 13,32 7,26"/>
+    <polygon points="23,32 17,32 23,26"/>
+  </g>
+  <g fill="#ffefbd">
+    <polygon points="7,30 2,30 7,25"/>
+    <polygon points="23,30 28,30 23,25"/>
+  </g>
+  <g fill="#234255">
+    <polygon points="7,30 3,30 7,26"/>
+    <polygon points="23,30 27,30 23,26"/>
+    <polygon points="7,32 12,32 7,27"/>
+    <polygon points="23,32 18,32 23,27"/>
+  </g>
+  <g fill="#ffda83">
+    <polygon points="7,30 5,30 7,28"/>
+    <polygon points="23,30 25,30 23,28"/>
+    <polygon points="7,32 10,32 7,29"/>
+    <polygon points="23,32 20,32 23,29"/>
+    <rect x="0" y="30" width="7" height="1"/>
+    <rect x="23" y="30" width="7" height="1"/>
+  </g>
+  <g fill="#4d4560">
+    <rect x="0" y="31" width="7" height="1"/>
+    <rect x="23" y="31" width="7" height="1"/>
+  </g>
+  <g fill="#e2a45a">
+    <rect x="2" y="29" width="4" height="1"/>
+    <rect x="24" y="29" width="4" height="1"/>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<use href="#deck" x="64"/><use href="#deck" x="64" y="32"/><use href="#deck" x="64" y="64"/>
+<use href="#deck" y="64"/><use href="#deck" x="32" y="64"/>
+<defs>
+  <g id="jet">
+    <rect width="54" height="24" fill="#202c36"/>
+    <rect x="1" y="1" width="24" height="22" fill="#74828c"/>
+    <rect x="1" y="1" width="24" height="3" fill="#c7d1d0"/>
+    <rect y="5" width="20" height="14" fill="#95452c"/>
+    <rect y="7" width="22" height="10" fill="#f38e35"/>
+    <rect y="9" width="13" height="6" fill="#ffe1a1"/>
+    <rect y="10" width="5" height="4" fill="#fff7d5"/>
+    <rect x="17" y="10" width="34" height="4" fill="#ffb652"/>
+    <rect x="26" y="2" width="5" height="18" fill="#a0acb2"/>
+    <rect x="33" y="3" width="5" height="17" fill="#74828c"/>
+    <rect x="40" y="3" width="5" height="17" fill="#74828c"/>
+    <rect x="47" y="2" width="5" height="18" fill="#a0acb2"/>
+    <rect x="26" y="2" width="5" height="4" fill="#c7d1d0"/>
+    <rect x="47" y="2" width="5" height="4" fill="#c7d1d0"/>
+  </g>
+  <g id="control">
+    <rect width="14" height="22" fill="#202c36"/>
+    <rect x="2" y="2" width="10" height="17" fill="#74828c"/>
+    <rect x="2" y="2" width="10" height="3" fill="#c7d1d0"/>
+    <rect x="3" y="6" width="8" height="10" fill="#202c36"/>
+    <rect x="4" y="7" width="6" height="3" fill="#62d6d1"/>
+    <rect x="4" y="12" width="3" height="2" fill="#62d6d1"/>
+  </g>
+</defs>
+<rect x="9" y="3" width="81" height="90" fill="#202c36"/>
+<rect x="12" y="5" width="74" height="84" fill="#74828c"/>
+<rect x="12" y="5" width="71" height="5" fill="#c7d1d0"/>
+<rect x="41" y="12" width="32" height="71" fill="#465460"/>
+<rect x="49" y="16" width="19" height="62" fill="#202c36"/>
+<rect x="55" y="17" width="8" height="59" fill="#ef9b46"/>
+<use href="#jet" y="8"/><use href="#jet" y="36"/><use href="#jet" y="64"/>
+<use href="#control" x="72" y="9"/><use href="#control" x="72" y="37"/><use href="#control" x="72" y="65"/>
+<rect x="17" y="32" width="50" height="3" fill="#a0acb2"/>
+<rect x="17" y="60" width="50" height="3" fill="#a0acb2"/>
+<defs>
+  <g id="exhaust">
+    <polygon points="0,0 12,0 0,12" fill="#465460"/>
+    <polygon points="0,0 8,0 0,8" fill="#a0acb2"/>
+    <polygon points="0,12 0,24 12,24" fill="#34424d"/>
+    <polygon points="0,16 0,24 8,24" fill="#74828c"/>
+    <polygon points="6,6 15,6 15,15" fill="#c46729"/>
+    <polygon points="6,18 15,18 15,9" fill="#ae4928"/>
+    <rect x="0" y="10" width="20" height="4" fill="#ffe38e"/>
+    <rect x="0" y="11" width="9" height="2" fill="#fffbd5"/>
+    <rect x="19" y="3" width="4" height="18" fill="#202c36"/>
+    <rect x="20" y="5" width="2" height="6" fill="#c7d1d0"/>
+    <rect x="20" y="13" width="2" height="5" fill="#74828c"/>
+    <rect x="27" y="9" width="3" height="4" fill="#ffac51"/>
+    <rect x="34" y="9" width="3" height="4" fill="#e18d42"/>
+    <rect x="41" y="9" width="3" height="4" fill="#ca7339"/>
+  </g>
+  <g id="fin">
+    <polygon points="0,0 12,0 0,12" fill="#202c36"/>
+    <polygon points="0,0 10,0 0,10" fill="#a0acb2"/>
+    <polygon points="0,0 6,0 0,6" fill="#c7d1d0"/>
+    <rect x="2" y="2" width="2" height="2" fill="#465460"/>
+  </g>
+</defs>
+<use href="#exhaust" y="8"/><use href="#exhaust" y="36"/><use href="#exhaust" y="64"/>
+<use href="#fin" x="52" y="6"/><use href="#fin" x="52" y="34"/><use href="#fin" x="52" y="62"/>
+<polygon points="78,3 90,3 90,15" fill="#465460"/>
+<polygon points="78,93 90,81 90,93" fill="#34424d"/>
+<rect x="56" y="22" width="6" height="5" fill="#fff4b4"/>
+<rect x="56" y="50" width="6" height="5" fill="#fff4b4"/>
+<rect x="56" y="71" width="6" height="5" fill="#fff4b4"/>
+<rect x="64" y="13" width="4" height="66" fill="#34424d"/>
+<rect x="66" y="17" width="3" height="49" fill="#74828c"/>
+<rect x="72" y="31" width="12" height="4" fill="#202c36"/>
+<rect x="72" y="59" width="12" height="4" fill="#202c36"/>
+<rect x="74" y="32" width="7" height="2" fill="#f09f5a"/>
+<rect x="74" y="60" width="7" height="2" fill="#f09f5a"/>
+<defs>
+<g id="collar">
+  <polygon points="0,16 16,0 16,16" fill="#152833"/>
+  <polygon points="3,15 15,3 15,15" fill="#daece9"/>
+  <polygon points="5,15 15,5 15,15" fill="#90a6ae"/>
+  <polygon points="9,15 15,9 15,15" fill="#3b505e"/>
+  <rect x="11" y="12" width="3" height="2" fill="#21333d"/>
+</g>
+<g id="sink">
+  <polygon points="0,0 24,0 24,24" fill="#192630"/>
+  <polygon points="4,2 22,2 22,20" fill="#8196a0"/>
+  <polygon points="6,2 22,2 22,18" fill="#384e5d"/>
+  <polygon points="9,2 22,2 22,15" fill="#0f222e"/>
+  <polygon points="13,2 22,2 22,11" fill="#395860"/>
+  <rect x="14" y="3" width="7" height="2" fill="#70dbd9"/>
+  <rect x="17" y="6" width="4" height="1" fill="#4dabae"/>
+  <rect x="7" y="2" width="5" height="1" fill="#eef3dd"/>
+</g>
+</defs>
+<use href="#sink" transform="translate(95 1) scale(-1.25 1.25)"/>
+<use href="#sink" transform="translate(95 95) scale(-1.25)"/>
+<use href="#collar" transform="translate(1 1) scale(1.25)"/>
+<use href="#collar" transform="translate(1 95) scale(1.25 -1.25)"/>
+<polygon points="44,3 65,3 44,24" fill="#192733"/>
+<polygon points="44,3 60,3 44,19" fill="#e0ece6"/>
+<polygon points="44,6 55,6 44,17" fill="#718793"/>
+<polygon points="44,93 65,93 44,72" fill="#1e303a"/>
+<polygon points="44,91 60,91 44,75" fill="#6e818d"/>
+<rect x="45" y="85" width="5" height="2" fill="#ffb455"/>
+</svg>
