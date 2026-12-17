@@ -301,7 +301,7 @@ public sealed class Simulation
     /// <summary>Gemi bu kapıdan geçebilir mi: halkanın içinde ve yavaş.</summary>
     public bool CanUseGate(Ship ship, Gate gate) =>
         gate.System == CurrentSystem.Id &&
-        Vector2.Distance(ship.Position, gate.Position) <= Galaxy.Def.GateRadius &&
+        StructureGrid.Gate.InOpening(ship.Position - gate.Position, Galaxy.Def.GateRadius) &&
         ship.Velocity.Length() <= Galaxy.Def.GateSpeed;
 
     /// <summary>Oyuncunun şu an kullanabildiği kapı (yoksa null).</summary>
@@ -400,7 +400,7 @@ public sealed class Simulation
         if (ship.Velocity.Length() > Economy.DockSpeed) return null;
         if (World.Elders.ClosedHere(this)) return null; // Kül istasyonu yanıt vermez
         foreach (var st in Stations)
-            if (Vector2.Distance(st.Position, ship.Position) <= st.Def.Radius) return st;
+            if (st.TryDock(ship.Position, out _)) return st;
         return null;
     }
 
@@ -737,9 +737,11 @@ public sealed class Simulation
         foreach (var s in _ships)
         {
             if (s.Ai != AiKind.Trader || s.Trade is not { } run || s.Destroyed) continue;
-            float reach = run.Station is not null ? (FindStation(run.Station)?.Def.Radius ?? 10f) * 0.6f : Galaxy.Def.GateRadius * 0.6f;
-            if (Vector2.Distance(s.Position, run.Destination) > reach || s.Velocity.Length() > Economy.DockSpeed * 1.5f) continue;
-            if (run.Station is not null && run.Good is not null && FindStation(run.Station)?.Entry(run.Good) is { } e)
+            var port = run.Station is null ? null : FindStation(run.Station);
+            float reach = (port?.Def.Radius ?? Galaxy.Def.GateRadius) * 0.6f;
+            if (Vector2.Distance(s.Position, port?.Position ?? run.Destination) > reach || s.Velocity.Length() > Economy.DockSpeed * 1.5f) continue;
+            if (run.Station is not null && (port is null || !port.TryDock(s.Position, out _))) continue;
+            if (run.Good is not null && port?.Entry(run.Good) is { } e)
                 e.Stock += run.Amount;
             s.Trade = null; // kaldırılacak
             TradeRunsCompleted++;
@@ -837,6 +839,10 @@ public sealed class Simulation
         if (World.RaceKit.Ship(this, tstyle, "hauler") is { } rh && (tstyle is "orun" or "kul" or "orgu" || _nextId % 2 == 0)) design = rh;
         var ship = Spawn(design, pos, MathF.Atan2(unit.Y, unit.X), 0, AiKind.Trader);
         if (midRoute) ship.Velocity = unit * ship.Performance.TopSpeed * TraderAi.CruiseFactor * 0.8f;
+        // Başlangıç ve teslim eşiği sabit. İstasyonun geliş yönüne bakan iskelesinden
+        // içeri ilerle, merkezdeki gemilerle aynı noktaya yönelme.
+        if (toStation is not null && FindStation(toStation) is { } port)
+            to += port.Grid.Approach(from - to, port.Def.Radius, port.Level);
         ship.Trade = new TradeRun { Destination = to, Station = toStation, Gate = toGate, Good = good, Amount = amount };
         ship.Style = tstyle;
         return ship;

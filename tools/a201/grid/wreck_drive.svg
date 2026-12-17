@@ -1,23 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="288" viewBox="0 0 160 144">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="384" viewBox="0 0 128 192">
 <defs>
-<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#516377"/><stop offset=".15" stop-color="#bccdd0"/><stop offset=".35" stop-color="#677f92"/><stop offset=".55" stop-color="#405568"/><stop offset=".86" stop-color="#182736"/><stop offset="1" stop-color="#0b141e"/></linearGradient>
-<linearGradient id="nozzle" x2="1" y2="0"><stop stop-color="#0a101c"/><stop offset=".6" stop-color="#221922"/><stop offset="1" stop-color="#844020"/></linearGradient>
+  <g id="cast">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="30" height="29" fill="#465460"/>
+    <rect x="1" y="1" width="28" height="26" fill="#74828c"/>
+    <rect x="2" y="2" width="26" height="2" fill="#c7d1d0"/>
+    <rect x="2" y="4" width="2" height="22" fill="#a0acb2"/>
+    <rect x="5" y="6" width="22" height="19" fill="#202c36"/>
+  </g>
+  <g id="drive">
+    <use xlink:href="#cast"/>
+    <rect y="5" width="10" height="22" fill="#14202a"/>
+    <rect x="1" y="7" width="12" height="4" fill="#74828c"/>
+    <rect x="1" y="13" width="12" height="6" fill="#5f392c"/>
+    <rect x="1" y="21" width="12" height="4" fill="#465460"/>
+    <rect x="6" y="14" width="6" height="3" fill="#c4753a"/>
+    <rect x="12" y="6" width="4" height="20" fill="#a0acb2"/>
+    <rect x="12" y="6" width="4" height="5" fill="#c7d1d0"/>
+    <rect x="12" y="21" width="4" height="5" fill="#465460"/>
+    <rect x="18" y="8" width="3" height="16" fill="#74828c"/>
+    <rect x="23" y="8" width="3" height="16" fill="#a0acb2"/>
+    <rect x="28" y="12" width="4" height="8" fill="#465460"/>
+  </g>
+  <g id="pump">
+    <use xlink:href="#cast"/>
+    <rect x="8" y="8" width="16" height="15" fill="#465460"/>
+    <rect x="9" y="8" width="14" height="4" fill="#a0acb2"/>
+    <rect x="11" y="12" width="10" height="9" fill="#202c36"/>
+    <rect x="13" y="13" width="6" height="6" fill="#925233"/>
+    <rect x="14" y="13" width="4" height="3" fill="#cc7840"/>
+    <rect x="0" y="13" width="9" height="6" fill="#465460"/>
+    <rect x="0" y="13" width="9" height="2" fill="#a0acb2"/>
+    <rect x="23" y="13" width="9" height="6" fill="#465460"/>
+    <rect x="23" y="13" width="9" height="2" fill="#a0acb2"/>
+  </g>
+  <g id="plate">
+    <use xlink:href="#cast"/>
+    <rect x="6" y="7" width="20" height="17" fill="#a0acb2"/>
+    <rect x="6" y="7" width="20" height="3" fill="#c7d1d0"/>
+    <rect x="6" y="20" width="20" height="4" fill="#74828c"/>
+    <rect x="11" y="12" width="3" height="7" fill="#465460"/>
+    <rect x="17" y="12" width="3" height="7" fill="#465460"/>
+  </g>
+  <g id="break">
+    <rect width="16" height="32" fill="#202c36"/>
+    <rect x="16" y="8" width="8" height="16" fill="#202c36"/>
+    <rect x="3" y="2" width="21" height="5" fill="#74828c"/>
+    <rect x="3" y="2" width="15" height="2" fill="#c7d1d0"/>
+    <rect x="2" y="6" width="5" height="23" fill="#465460"/>
+    <rect x="2" y="24" width="28" height="5" fill="#74828c"/>
+    <rect x="11" y="19" width="4" height="6" fill="#465460"/>
+    <rect x="9" y="10" width="12" height="7" fill="#141e27"/>
+    <rect x="12" y="14" width="13" height="4" fill="#a05832"/>
+    <rect x="21" y="17" width="5" height="4" fill="#d27a36"/>
+  </g>
 </defs>
-<!-- Asymmetric dual propulsion frame, missing one exhaust cowling. -->
-<path fill="none" stroke="#905636" stroke-width="2" d="M77 71C128 63 115 109 153 94M83 48Q142 66 139 43T155 25M91 102Q123 99 121 124L137 129"/>
-<path fill="#0a131e" d="M13 14L54 11L69 20L84 18L89 9L107 7L104 16L133 18L113 32L127 45L99 43L119 53L104 73L121 83L137 76L126 91L108 100L118 117L104 112L109 133L77 127L73 117L55 130L21 117L30 103L17 84L49 80L55 66L17 68L5 57L14 34Z"/>
-<path stroke="#425461" stroke-width="5" fill="none" d="M59 32L138 21M86 39L137 53M87 58L148 66M87 71L135 81M77 109L137 103M107 22L95 99L125 120"/>
-<path stroke="#9b927d" stroke-width="1.6" fill="none" d="M73 28L130 20L139 22M111 60L144 64L149 63M108 105L141 100"/>
-<path fill="url(#steel)" stroke="#0e1823" stroke-width="2" d="M8 19L47 14L65 25L88 22L95 13L107 13L100 27L108 39L92 43L93 55L79 59L49 56L32 66L6 62L14 40ZM16 88L48 79L80 81L90 77L113 89L103 97L108 112L97 108L103 124L80 123L72 112L60 124L24 115L29 105Z"/>
-<path fill="url(#nozzle)" stroke="#7b7163" stroke-width="2" d="M9 24L40 30L40 50L10 58L16 37ZM20 93L51 91L41 101L52 108L26 110L32 105Z"/>
-<path fill="#182532" d="M42 25L54 24L82 30L80 51L42 53ZM51 86L76 83L85 93L74 108L55 107L48 102L59 95Z"/>
-<path fill="url(#steel)" stroke="#08111c" stroke-width="1.8" d="M35 17L43 18V61L33 65ZM48 22L54 23V55L47 57ZM60 25L67 26L66 54H59ZM74 24L86 22L83 55L72 59ZM56 78L66 76L59 96L65 102L60 119L51 117L57 103L48 98ZM73 82L79 86L71 115L65 111L71 100L67 98Z"/>
-<path fill="#c37b43" d="M13 18L25 16V22L13 23ZM12 59L23 57L24 65L10 63ZM27 86L35 84L40 91L32 92ZM29 114L39 113L38 120L31 118ZM81 26L85 23L82 54L78 54Z"/>
-<path fill="#758896" d="M55 60L89 57L111 67L100 71L108 78L85 74L56 78Z"/>
-<path fill="#162636" d="M60 64L87 61L98 65L94 69L61 73Z"/>
-<path stroke="#8c755e" stroke-width="2" stroke-dasharray="2 3" d="M63 69L87 65"/>
-<path fill="#180f16" d="M102 17L99 32L87 37L98 43L91 54L110 50L124 44L111 37L116 31ZM87 84L94 91L89 99L98 97L99 110L111 104L104 90L111 86L101 84Z"/>
-<path fill="none" stroke="#b25632" stroke-width="3" d="M103 18L99 30L90 37L97 42M87 84L94 92L90 100M23 88L33 104L25 112"/>
-<path fill="#ea8e40" d="M93 35L98 32L94 38ZM104 42L111 41L112 44ZM119 72L125 73L119 76ZM79 97L89 95L86 99ZM37 38L40 37V48L36 44ZM104 108L111 111L106 112Z"/>
-<path fill="#b4c1bf" d="M9 17L41 13L27 17L11 21ZM53 18L68 22L88 18L65 26ZM63 77L84 77L80 81ZM21 85L44 79L43 83L30 85ZM129 14L140 10L137 15ZM143 109L152 102L151 110Z"/>
+<use xlink:href="#plate" x="32"/>
+<use xlink:href="#plate" x="64"/>
+<use xlink:href="#drive" y="32"/>
+<use xlink:href="#pump" x="32" y="32"/>
+<use xlink:href="#pump" x="64" y="32"/>
+<use xlink:href="#break" x="96" y="32"/>
+<use xlink:href="#drive" y="64"/>
+<use xlink:href="#plate" x="32" y="64"/>
+<use xlink:href="#pump" x="64" y="64"/>
+<use xlink:href="#pump" x="32" y="96"/>
+<use xlink:href="#pump" x="64" y="96"/>
+<use xlink:href="#break" x="96" y="96"/>
+<use xlink:href="#drive" y="128"/>
+<use xlink:href="#pump" x="32" y="128"/>
+<use xlink:href="#plate" x="96" y="128"/>
+<use xlink:href="#plate" x="32" y="160"/>
+<use xlink:href="#plate" x="64" y="160"/>
 </svg>

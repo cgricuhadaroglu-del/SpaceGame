@@ -11,37 +11,41 @@ internal static class StarGates
     private static readonly Color Locked = new("ff5447");
     private static readonly Color Permit = new("ffbe55");
 
-    private static void Layer(CanvasItem canvas, string name, Vector2 center, float span, float angle, Color tint)
+    private static Rect2 Bounds(Vector2 center, float span) =>
+        new(center - Vector2.One * (span * .5f), Vector2.One * span);
+
+    // Each quadrant of the atlas is a complete stage of the light travelling
+    // along the stepped rail. The hull and all emitters stay fixed to their cells.
+    private static void Flux(CanvasItem canvas, Vector2 center, float span, int frame, Color tint)
     {
-        var texture = GridArt.Get(name);
-        canvas.DrawSetTransform(center, angle, Vector2.One);
-        canvas.DrawTextureRect(texture, new Rect2(-span * .5f, -span * .5f, span, span), false, tint);
-        canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        var texture = GridArt.Get("gate_flux");
+        var size = texture.GetSize() * .5f;
+        var source = new Rect2(new Vector2(frame & 1, (frame >> 1) & 1) * size, size);
+        canvas.DrawTextureRectRegion(texture, Bounds(center, span), source, tint);
     }
 
     private static void Assembly(CanvasItem canvas, Vector2 center, float span, float phase, Color metal,
                                  Color glow, float power, bool blocked, float charge = 0, float pulse = 0)
     {
-        // The six emitters stay fixed to the frame. The inner rail and the field counter-rotate.
-        if (blocked) phase = 0;
-        float orientation = -.055f * phase;
+        var rect = Bounds(center, span);
         float energy = Mathf.Clamp(power + .42f * charge + .28f * pulse, 0, 1);
-        if (!blocked && energy > 0)
-        {
-            Layer(canvas, "gate_flux", center, span, phase * .51f, new Color(Colors.White, energy));
-            if (charge > 0)
-                Layer(canvas, "gate_flux", center, span * (1 - .56f * charge), -phase * .8f,
-                      new Color(Cyan, charge));
-        }
-        Layer(canvas, "gate_frame", center, span, orientation, metal);
-        Layer(canvas, "gate_rotor", center, span, -phase * .18f, glow.Lightened(.28f));
+        int frame = Mathf.FloorToInt(phase * 4);
+        canvas.DrawTextureRect(GridArt.Get("gate_frame"), rect, false, metal);
+        canvas.DrawTextureRect(GridArt.Get("gate_rotor"), rect, false, glow.Lightened(.28f));
         if (energy > 0)
-            Layer(canvas, "gate_lamps", center, span, orientation, new Color(glow, .57f + .43f * energy));
+            canvas.DrawTextureRect(GridArt.Get("gate_lamps"), rect, false, new Color(glow, .65f + .35f * energy));
         if (blocked)
-            Layer(canvas, "gate_seal", center, span, 0, Locked);
+        {
+            canvas.DrawTextureRect(GridArt.Get("gate_seal"), rect, false, Locked);
+            return;
+        }
+        if (energy > 0)
+            Flux(canvas, center, span, frame, new Color(Colors.White, energy));
+        if (charge > 0)
+            Flux(canvas, center, span * (16 - Mathf.Round(charge * 9)) / 16, frame + 1, new Color(Cyan, charge));
         if (pulse > 0)
-            Layer(canvas, "gate_flux", center, span * (2.4f - 1.4f * pulse), phase * .31f,
-                  new Color(Colors.White, pulse));
+            Flux(canvas, center, span * (16 + Mathf.Round((1 - pulse) * 20)) / 16, frame + 2,
+                 new Color(Colors.White, pulse));
     }
 
     internal static (string, Color) Flight(WorldDecor world, Gate gate, Simulation sim, Vector2 center,
@@ -57,14 +61,13 @@ internal static class StarGates
         bool closed = GateClosure.IsClosed(sim, gate);
         bool blocked = closed && GateClosure.Blocks(sim, gate);
         Color faction = ancient ? Cyan : Color.FromString(sim.Galaxy.Faction(sim.CurrentSystem.Owner).Color, Colors.Gray);
-        Color metal = faction.Lightened(.78f).Darkened(near ? 0f : .14f);
-        Color glow = blocked ? Locked : closed ? Permit : active || ancient ? Cyan : faction.Lightened(.45f);
+        Color metal = Colors.White.Darkened(near ? 0f : .14f);
+        Color glow = blocked ? Locked : closed ? Permit : active || ancient ? Cyan : Cyan.Lerp(faction, .17f);
         string label = (ancient ? "◈ " : "→ ") + (dest.Visited ? dest.Name : "?");
         if (closed)
             label += "  " + string.Format(TranslationServer.Translate(blocked ? "GATE_CLOSED" : "GATE_CLOSED_PASS"),
                                          sim.ClosedGates[gate.Id] / 60f);
-        // The inner lip sits 165 units from the center on a 512-unit artboard.
-        Assembly(world, center, radius * (512f / 165f), phase, metal, glow,
+        Assembly(world, center, StructureGrid.Gate.Span(radius), phase, metal, glow,
                  active ? .86f : near ? .65f : .42f, blocked, charge, pulse);
         return (label, closed || active ? glow : new Color(1, .92f, .8f));
     }
@@ -82,11 +85,11 @@ internal static class StarGates
     internal static void Chart(CanvasItem canvas, Vector2 center, Simulation sim, Gate gate, bool selected, float phase)
     {
         var color = ChartColor(sim, gate);
-        // Small dedicated silhouette keeps the six emitters visible on the chart.
-        Layer(canvas, "gate", center, 46, 0, color.Lightened(.18f));
+        var rect = Bounds(center, 46);
+        canvas.DrawTextureRect(GridArt.Get("gate"), rect, false, color.Lightened(.18f));
         if (GateClosure.Blocks(sim, gate))
-            Layer(canvas, "gate_seal", center, 46, 0, Locked);
+            canvas.DrawTextureRect(GridArt.Get("gate_seal"), rect, false, Locked);
         else if (selected)
-            Layer(canvas, "gate_flux", center, 39, phase, color);
+            Flux(canvas, center, 36, Mathf.FloorToInt(phase * 4), color);
     }
 }

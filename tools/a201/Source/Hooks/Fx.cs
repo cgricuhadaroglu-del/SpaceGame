@@ -38,7 +38,7 @@ public static partial class Hooks
             {
                 var center = -Units.ToPixels(design.Stats.CenterOfMass);
                 float radius = (design.Radius - design.Stats.CenterOfMass.Length()) * unit + 6;
-                layer.DrawArc(center,radius,0,Mathf.Tau,96,new Color(.23f,.88f,1,.25f+.65f*strength),2,true);
+                Boundary(layer, center, radius, new Color(.23f, .88f, 1, .25f + .65f * strength), "shield");
             }
         }
         if (ship.Disabled) return;
@@ -225,12 +225,17 @@ public static partial class Hooks
         Place(t, "glow", 10, new Rect2(min, max - min), tint);
     }
 
+    static void Boundary(CanvasItem target, Vector2 center, float radius, Color tint, string id = "range")
+    {
+        if (radius > 0) target.DrawTextureRect(GridTexture(id), FxArea(center, radius), false, tint);
+    }
+
     public static void FxShield(CanvasItem t, Vector2 center, float r, float start, float end,
         int count, Color tint, float width, bool aa)
     {
         if (Mathf.Abs(end - start) >= Mathf.Tau - .02f)
         {
-            t.DrawArc(center,r,start,end,count,tint,width,aa);
+            Boundary(t, center, r, tint, "shield");
             return;
         }
         float span = Mathf.Clamp(Mathf.Abs(end - start) * r, 5, Math.Max(8, r));

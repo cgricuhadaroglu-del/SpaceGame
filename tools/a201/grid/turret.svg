@@ -1,9 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#101e33" d="M13 2H51L62 13V51L51 62H13L2 51V13Z"/>
-<path fill="#718298" d="M15 6H49L58 15V49L49 58H15L6 49V15Z"/>
-<path fill="#2c3344" d="M20 8H42L55 21V43L42 56H20L8 44V20Z"/>
-<path fill="#92989d" d="M12 19H36L42 25H64V39H42L36 45H12Z"/>
-<path fill="#eb8652" d="M15 22H32V42H15ZM46 24H51V40H46Z"/>
-<path fill="#472b2d" d="M18 25H29V39H18ZM35 32H64V37H35Z"/>
-<path fill="#e1efef" d="M36 26H64V30H36ZM17 11H43V14H17Z"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<defs>
+  <g id="pivot">
+    <rect width="14" height="14" fill="#202c36"/>
+    <rect x="1" y="1" width="11" height="10" fill="#a0acb2"/>
+    <rect x="4" y="4" width="5" height="5" fill="#465460"/>
+  </g>
+</defs>
+<use href="#pivot" x="3" y="3"/><use href="#pivot" x="47" y="3"/>
+<use href="#pivot" x="3" y="47"/><use href="#pivot" x="47" y="47"/>
+<rect x="13" y="10" width="37" height="44" fill="#202c36"/>
+<rect x="7" y="17" width="45" height="30" fill="#202c36"/>
+<rect x="15" y="12" width="32" height="38" fill="#74828c"/>
+<rect x="15" y="12" width="32" height="6" fill="#c7d1d0"/>
+<rect x="10" y="20" width="36" height="22" fill="#a0acb2"/>
+<rect x="15" y="23" width="15" height="16" fill="#465460"/>
+<rect x="17" y="25" width="10" height="10" fill="#ef9b46"/>
+<rect x="33" y="24" width="31" height="16" fill="#202c36"/>
+<rect x="35" y="26" width="26" height="9" fill="#74828c"/>
+<rect x="35" y="26" width="26" height="3" fill="#c7d1d0"/>
+<rect x="39" y="20" width="7" height="23" fill="#ef9b46"/>
 </svg>

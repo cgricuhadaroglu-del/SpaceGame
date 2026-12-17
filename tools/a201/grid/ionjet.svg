@@ -1,12 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64">
-<defs>
-<linearGradient id="p">
-<stop stop-color="#fff" stop-opacity="0"/>
-<stop offset=".72" stop-color="#fff" stop-opacity=".33"/>
-<stop offset="1" stop-color="#fff"/>
-</linearGradient>
-</defs>
-<path fill="url(#p)" d="M0 15L160 9V55L0 49ZM0 27H160V37H0Z"/>
-<path fill="white" d="M42 32L134 26H160V38H134ZM84 16L156 14V19ZM84 48L156 50V45Z"/>
-<path fill="#fff" opacity=".45" d="M111 19L116 32L111 45L120 32ZM125 18L130 32L125 46L136 32Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="64" viewBox="0 0 40 16">
+  <defs>
+    <g id="guide">
+      <rect x="19" y="4" width="6" height="1" opacity=".36"/>
+      <rect x="25" y="4" width="14" height="1" opacity=".89"/>
+      <rect x="27" y="5" width="1" height="2" opacity=".55"/>
+      <rect x="28" y="6" width="1" height="2" opacity=".73"/>
+      <rect x="30" y="5" width="2" height="1" opacity=".48"/>
+      <rect x="32" y="6" width="1" height="2" opacity=".67"/>
+    </g>
+  </defs>
+  <g fill="#fff">
+    <rect y="4" width="7" height="8" opacity=".035"/><rect x="7" y="4" width="7" height="8" opacity=".11"/>
+    <rect x="14" y="3" width="7" height="10" opacity=".17"/><rect x="21" y="3" width="6" height="10" opacity=".23"/>
+    <rect x="27" y="3" width="4" height="10" opacity=".30"/><rect x="31" y="2" width="4" height="12" opacity=".47"/>
+    <rect x="35" y="2" width="3" height="12" opacity=".68"/><rect x="38" y="2" width="2" height="12" opacity=".88"/>
+    <use xlink:href="#guide"/><use xlink:href="#guide" transform="translate(0 16) scale(1 -1)"/>
+    <rect x="11" y="7" width="7" height="2" opacity=".36"/><rect x="19" y="7" width="21" height="2"/>
+    <rect x="34" y="6" width="6" height="4"/>
+  </g>
 </svg>

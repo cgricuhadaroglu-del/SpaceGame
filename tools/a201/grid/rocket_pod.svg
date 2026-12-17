@@ -1,9 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#0c1d30" d="M2 2H49L62 15V49L49 62H2Z"/>
-<path fill="#7189a2" d="M6 6H47L58 17V47L47 58H6Z"/>
-<path fill="#d4e8ed" d="M6 6H47L52 11H10V51L6 55Z"/>
-<path fill="#152942" d="M13 14H45L54 23V41L45 50H13Z"/>
-<path fill="#d35043" d="M18 18H27V29H18ZM18 35H27V46H18ZM30 18H40L48 24L40 29H30ZM30 35H40L48 40L40 46H30Z"/>
-<path fill="#ffe0a3" d="M30 20H40V27H30ZM30 37H40V44H30Z"/>
-<path stroke="#232d47" stroke-width="3" d="M21 8H36M21 55H36"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<defs>
+  <g id="pod">
+    <rect width="60" height="24" fill="#202c36"/>
+    <rect x="1" y="1" width="50" height="3" fill="#a0acb2"/>
+    <rect x="1" y="20" width="50" height="2" fill="#74828c"/>
+    <rect x="6" y="5" width="8" height="14" fill="#ce5247"/>
+    <rect x="14" y="7" width="27" height="10" fill="#74828c"/>
+    <rect x="14" y="7" width="27" height="6" fill="#c7d1d0"/>
+    <rect x="23" y="6" width="5" height="12" fill="#d2793c"/>
+    <rect x="41" y="6" width="8" height="12" fill="#ce5247"/>
+    <rect x="49" y="9" width="5" height="6" fill="#ff9676"/>
+    <rect x="54" y="10" width="4" height="4" fill="#c7d1d0"/>
+  </g>
+</defs>
+<use href="#pod" x="2" y="6"/><use href="#pod" x="2" y="34"/>
+<rect x="31" y="5" width="6" height="54" fill="#465460"/>
+<rect x="31" y="5" width="4" height="50" fill="#a0acb2"/>
 </svg>

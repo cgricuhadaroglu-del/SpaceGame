@@ -10,7 +10,7 @@ public static partial class Hooks
 {
     [UnsafeAccessor(UnsafeAccessorKind.Field,Name="_nav")]
     static extern ref Cell? Navigator(Main main);
-    static string PortType(Station st) => st.Def.Id=="station_outpost" ? "frontier" : WorldDecor.StationArtKind(st);
+    static string PortType(Station st) => WorldDecor.DemoStationKind ?? st.Grid.Kind;
     static readonly ConditionalWeakTable<Control,SystemChart> charts=new();
     public static void Chart199(GalaxyMap map,Control canvas,Simulation sim)
     {
@@ -247,7 +247,7 @@ public static partial class Hooks
                 sky.DrawLine(new(0,center.Y),new(size.X,center.Y),ink);
                 sky.DrawLine(new(center.X,0),new(center.X,size.Y),ink);
                 foreach(var p in sys.Planets)
-                    sky.DrawArc(center,p.Orbit*scale,0,Mathf.Tau,160,ink,1.4f,true);
+                    Boundary(sky, center, p.Orbit * scale, ink);
                 sky.DrawTextureRect(GridTexture("range"),Square196(center,reach*scale*2),false,new Color("87b6d69d"));
             }
             foreach(var p in sys.Planets)

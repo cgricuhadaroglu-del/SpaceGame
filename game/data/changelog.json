@@ -6,16 +6,16 @@
       "date": "2026-12-17",
       "tr": [
         "İnce sürgüler tayfa geçerken duvara çekiliyor. Tayfanın taşıdığı enerji hücresini, top mermisini ve füzeyi teslimata kadar izleyebilirsin.",
-        "Sistem haritasındaki yıldız kapılarını halka simgesinden tanıyabilirsin. Uçuşta iç halka döner, geçiş alanı şarj olur ve kapalı geçit kırmızı işaretlenir.",
-        "İstasyon çevresinde kurye, römorkör ve yük gemisi görebilirsin. Savaşta kopan gövde parçaları ayrılıp soğuyor.",
+        "Yıldız kapısında şarj ışıkları kare basamaklar boyunca ilerler. Kırmızı mühür geçidin kapalı olduğunu gösterir.",
+        "Kurye, römorkör ve yük gemisi istasyonun iskelelerine yanaşıyor. Maden topladıkça asteroit dıştan içe küçülüyor. Savaşta kopan gövde parçaları ayrılıp soğuyor.",
         "Büyük gemi planlarında otomatik kapı yerleşimi artık 64 bağlantıdan sonra durmuyor. Tayfa daha önce yolu eksik kalan odalara da ulaşabiliyor.",
         "Windows sürümünde I ile kaptan paneline gir. Kayıp dokuz saniye dört perde boyunca izini sürebileceğin dört isteğe bağlı dosya sunuyor. Sinyalleri birleştir, röleyi onar ve Bekçi’ye nasıl cevap vereceğini seç.",
         "Kaptan ve tayfa için 30 beceri eklendi. Her tayfa üyesi kendi puanlarını harcar. Kaptan bir ustalık seçip keşif, üretim veya komutada uzmanlaşabilir."
       ],
       "en": [
         "Slim doors slide into the wall as crew pass. Follow power cells, cannon shells and missiles from pickup to delivery.",
-        "Look for ring icons on the system map. In flight the inner ring turns, the jump field charges and a red seal marks blocked gates.",
-        "Couriers, tugs and freighters approach stations. Broken hull sections drift apart and cool after a battle.",
+        "Charging lights move along the stepped rails of the star gate. A red seal marks a blocked gate.",
+        "Couriers, tugs and freighters approach station berths. Mining removes asteroid cells from the outside in. Broken hull sections drift apart and cool after a battle.",
         "Automatic door placement on large decks now continues past 64 connections. Crew can reach rooms that the previous limit left cut off.",
         "On Windows open the captain panel with I. The missing nine seconds spans four optional investigations over four acts. Match signals, repair a relay and choose how to answer the Keeper.",
         "Added 30 captain and crew skills. Each crew member has a separate point pool. The captain can pick a mastery in reconnaissance, industry or command."

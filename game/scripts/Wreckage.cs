@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Uzay.Sim;
 using Uzay.Sim.Combat;
@@ -7,57 +8,35 @@ using Uzay.Sim.World;
 
 namespace Uzay.Game;
 
-/// <summary>Uçuşta ve editörün test savaşında aynı kırık gövde resimleri kullanılır.</summary>
+/// <summary>Enkaz atlaslarındaki her 64 × 64 alan bir gövde hücresidir.</summary>
 internal static class Wreckage
 {
     private const float Unit = Units.PixelsPerUnit;
+    private const float TexelSpan = 64f;
 
     private static Color Metal(string? style, float opacity) => style switch
     {
-        "mavi" => new(.78f, .93f, 1.12f, opacity),
-        "korsan" => new(1.08f, .81f, .73f, opacity),
-        "orun" => new(.76f, 1.05f, .87f, opacity),
-        "kul" => new(.91f, .73f, .71f, opacity),
-        "orgu" => new(.97f, .84f, 1.09f, opacity),
-        _ => new(1f, .97f, .9f, opacity)
+        "mavi" => new(.85f, .96f, 1.09f, opacity),
+        "korsan" => new(1.08f, .87f, .81f, opacity),
+        "orun" => new(.82f, 1.06f, .89f, opacity),
+        "kul" => new(.93f, .78f, .76f, opacity),
+        "orgu" => new(.98f, .87f, 1.09f, opacity),
+        _ => new(1f, 1f, 1f, opacity)
     };
-
-    // Genişlik ve yükseklik her zaman aynı oranda ölçeklenir.
-    private static void Sprite(CanvasItem layer, string name, Vector2 center, float angle,
-                               float width, Color tint, float heat = 0)
-    {
-        var texture = GridArt.Get(name);
-        var size = texture.GetSize() * (width / texture.GetWidth());
-        layer.DrawSetTransform(center, angle, Vector2.One);
-        layer.DrawTextureRect(texture, new Rect2(-size * .5f, size), false, tint);
-        if (heat > .01f)
-        {
-            // Kırılma noktası her resimde ayrı bir yerde.
-            var tear = name switch
-            {
-                "wreck" => new Vector2(-.16f, -.08f),
-                "wreck_drive" => new Vector2(.105f, -.22f),
-                _ => Vector2.Zero
-            };
-            var extent = new Vector2(.52f, .52f) * width;
-            layer.DrawTextureRect(GridArt.Get("wreck_heat"), new Rect2(tear * size - extent * .5f, extent),
-                                  false, new Color(Colors.White, heat * tint.A));
-        }
-        layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-    }
 
     internal static float SalvageHull(CanvasItem layer, Wreck wreck)
     {
         uint seed = unchecked((uint)(wreck.Id * 7919 + 13));
         float radius = (wreck.Radius > 0 ? wreck.Radius : 3.2f + seed % 3) * Unit;
         float age = (wreck.FromPlayer ? Salvage.PlayerWreckLife : Salvage.LootLife) - wreck.Life;
-        // Eski kayıtlarda yön ve boyut tutulmuyor. Varsa geminin son yönünü koru.
         float angle = wreck.Radius > 0 ? wreck.Angle : seed % 7;
         Hull(layer, Units.ToPixels(wreck.Position), radius, angle, seed, age,
              Mathf.Clamp(wreck.Life / 4f, 0f, 1f), wreck.Style, radius > 6 * Unit, player: wreck.FromPlayer);
         return radius;
     }
 
+    // Kalıcı enkaz kayıtlarında hücre listesi bulunmuyor. Üç ayrı karo grubu aynı
+    // ızgarada başlar. Her grubun genişliği, yüksekliği ve ısı konumu hücre cinsinden.
     internal static void Hull(CanvasItem layer, Vector2 center, float radius, float angle,
                               uint seed, float age, float opacity, string? style, bool splitKeel,
                               float spread = 1f, float heatScale = 1f, bool player = false)
@@ -67,84 +46,105 @@ internal static class Wreckage
         float drift = (1 - Mathf.Exp(-age * .16f)) * spread;
         float sign = (seed & 1) == 0 ? 1f : -1f;
         float heat = Mathf.Clamp(1 - age / 17f, 0f, 1f) * heatScale * (.85f + .15f * Mathf.Cos(age * 8));
-        var tint = player ? new Color(1.16f, 1f, .75f, opacity) : Metal(style, opacity);
-        Vector2 Offset(float x, float y) => center + new Vector2(x, y * sign).Rotated(angle) * radius;
+        var tint = player ? new Color(1.1f, 1f, .82f, opacity) : Metal(style, opacity);
+        float pitch = radius * 1.88f / (splitKeel ? 11 : 9);
 
-        // İki ağır uç birbirinden yavaşça ayrılır. Bağlantı parçaları daha hızlı savrulur.
-        float gap = .45f + .24f * drift;
-        if (splitKeel)
-            Sprite(layer, "wreck_keel", Offset(.02f, -.24f * drift), angle + sign * drift * .83f,
-                   radius * .8f, tint, heat);
-        Sprite(layer, "wreck_drive", Offset(-gap, .12f * drift), angle - sign * drift * .43f,
-               radius, tint, heat);
-        Sprite(layer, "wreck", Offset(gap, .21f * drift), angle + sign * drift * .24f,
-               radius * 1.14f, tint, heat);
-
-        if (spread < .2f) return;
-        int count = splitKeel ? 6 : 4;
-        for (int i = 0; i < count; i++)
+        void Group(string atlas, float x, float y, float turn, int hotX = -1, int hotY = -1)
         {
-            float direction = (seed % 37) * .17f + i * 2.4f;
-            float distance = .48f + (.37f + .14f * (i % 3)) * drift;
-            var pos = center + Vector2.FromAngle(direction + angle) * (distance * radius);
-            Sprite(layer, i == 0 ? "wreck_keel" : "wreck_shard", pos,
-                   direction + age * (.13f + .041f * i) * ((i & 1) == 0 ? 1 : -1),
-                   radius * (i == 0 ? .34f : .12f + .045f * (i % 3)), tint);
+            var texture = GridArt.Get(atlas);
+            var size = texture.GetSize() / TexelSpan;
+            var pos = center + new Vector2(x, y * sign).Rotated(angle) * pitch;
+            layer.DrawSetTransform(pos, angle + turn * sign, Vector2.One * pitch);
+            layer.DrawTextureRect(texture, new Rect2(-size / 2, size), false, tint);
+            if (hotX >= 0 && heat > .01f)
+                layer.DrawTextureRect(GridArt.Get("wreck_heat"),
+                    new Rect2(new Vector2(hotX, hotY) - size / 2, Vector2.One), false,
+                    new Color(Colors.White, heat * opacity));
         }
+
+        float gap = (splitKeel ? 1 : 0) + 1.5f * drift;
+        if (splitKeel) Group("wreck_keel", -.5f, -1.6f * drift, .53f * drift, 1, 1);
+        Group("wreck_drive", -2.5f - gap, .72f * drift, -.24f * drift, 3, 1);
+        Group("wreck", 2f + gap, 1.1f * drift, .18f * drift, 0, 3);
+        if (spread > .2f)
+        {
+            Group("wreck_shard", -1f - gap, -2.5f - 2f * drift, -.4f * age);
+            Group("wreck_shard", gap, 2.5f + 1.2f * drift, .23f * age);
+        }
+        layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 
-    // Görünüm kopma anında sabitlenir. Çevrim başına hücre sayısı kadar çizim yapılmaz.
-    private static readonly ConditionalWeakTable<HullPiece, Fragment> Fragments = new();
-    private sealed class Fragment
-    {
-        internal readonly Vector2 Offset;
-        internal readonly float Width, Turn;
-        internal readonly string Art;
+    private readonly record struct Tile(Vector2 Position, Texture2D Texture, Rect2 Source, float Rotation, bool Hot);
+    private static readonly ConditionalWeakTable<HullPiece, Tile[]> Fragments = new();
 
-        internal Fragment(HullPiece piece)
+    // Kopan parçanın yalnızca gerçekten ayrılan karelerini sakla. Kesilen odanın
+    // eksik yarısını doldurma, boşlukları ve başlangıçtaki dönme merkezini koru.
+    private static Tile[] GetTiles(HullPiece piece)
+    {
+        var design = DesignCells.For(piece.Design);
+        var cells = new HashSet<int>(piece.Cells);
+        var parts = new HashSet<int>(piece.Parts);
+        var result = new Tile[piece.Cells.Length];
+        int heated = 0;
+        for (int i = 0; i < result.Length; i++)
         {
-            var hull = piece.Design.Hull;
-            int w = hull.Width, left = w, top = hull.Height, right = 0, bottom = 0;
-            foreach (int cell in piece.Cells)
+            int cell = piece.Cells[i];
+            int x = cell % design.W, y = cell / design.W;
+            bool Cut(int n) => design.Hull[n] && !cells.Contains(n);
+            bool torn = x > 0 && Cut(cell - 1) || x + 1 < design.W && Cut(cell + 1) ||
+                        y > 0 && Cut(cell - design.W) || y + 1 < design.H && Cut(cell + design.W);
+            PartCategory? category = null;
+            int rotation = 0;
+            if (design.CellParts[cell] is { } candidates)
+                foreach (int index in candidates)
+                {
+                    if (!parts.Contains(index)) continue;
+                    var part = piece.Design.Parts[index];
+                    category = part.Def.Category;
+                    rotation = part.Rot;
+                    break;
+                }
+            // Kaynak koordinatları, ana enkazda görünen aynı odalardan alınır.
+            var (name, col, row) = category switch
             {
-                left = Mathf.Min(left, cell % w);
-                right = Mathf.Max(right, cell % w + 1);
-                top = Mathf.Min(top, cell / w);
-                bottom = Mathf.Max(bottom, cell / w + 1);
-            }
-            Offset = new Vector2((left + right) * .5f - piece.Pivot.X,
-                                 (top + bottom) * .5f - piece.Pivot.Y) * Unit;
-            int dx = right - left, dy = bottom - top;
-            int span = Mathf.Max(dx, dy);
-            Width = Unit * (span + .18f);
-            Turn = dy > dx ? Mathf.Pi / 2 : 0;
-            Art = piece.Cells.Length < 3 ? "wreck_shard" : "wreck_keel";
-            if (span > 2 * Mathf.Min(dx, dy)) return;
-            foreach (int index in piece.Parts)
-            {
-                var part = piece.Design.Parts[index];
-                if (part.Def.Category is not (PartCategory.Engine or PartCategory.Bridge)) continue;
-                Art = part.Def.Category == PartCategory.Engine ? "wreck_drive" : "wreck";
-                Turn = Mathf.DegToRad(part.Rot);
-                break;
-            }
+                PartCategory.Engine => ("wreck_drive", 0, 1),
+                PartCategory.Reactor => ("wreck_keel", 1, 1),
+                PartCategory.Bridge => ("wreck", 3, 1),
+                PartCategory.Armor when !torn => ("wreck", 2, 0),
+                _ when torn => ("wreck", 0, 2),
+                null => ("wreck_keel", 0, 0),
+                _ => ("wreck", 2, 1)
+            };
+            bool hot = torn && heated < 3 && (heated == 0 || (cell + piece.Id) % 4 == 0);
+            if (hot) heated++;
+            var offset = (new Vector2(x + .5f, y + .5f) - new Vector2(piece.Pivot.X, piece.Pivot.Y)) * Unit;
+            var source = new Rect2(col * TexelSpan, row * TexelSpan, TexelSpan, TexelSpan);
+            result[i] = new Tile(offset, GridArt.Get(name), source, Mathf.DegToRad(rotation), hot);
         }
+        return result;
     }
 
     internal static void Debris(CanvasItem layer, Simulation? sim)
     {
-        if (sim == null) return;
+        if (sim == null || sim.Chunks.Count == 0) return;
         float alpha = (float)sim.Clock.Alpha;
+        var box = new Rect2(-Unit / 2, -Unit / 2, Unit, Unit);
         foreach (var piece in sim.Chunks)
         {
-            if (piece.Cells.Length == 0 || piece.Design.Hull.Width <= 0) continue;
-            var fragment = Fragments.GetValue(piece, static p => new Fragment(p));
+            var tiles = Fragments.GetValue(piece, GetTiles);
             var pos = Units.ToPixels(System.Numerics.Vector2.Lerp(piece.PrevPosition, piece.Position, alpha));
             float angle = Mathf.LerpAngle(piece.PrevAngle, piece.Angle, alpha);
             float heat = Mathf.Clamp(1 - (piece.MaxLife - piece.Life) / 8f, 0, 1);
             var tint = Metal(piece.Style, Mathf.Clamp(piece.Life / 6f, 0, 1));
-            Sprite(layer, fragment.Art, pos + fragment.Offset.Rotated(angle), angle + fragment.Turn,
-                   fragment.Width, tint, heat);
+            var transform = new Transform2D(angle, pos);
+            foreach (var tile in tiles)
+            {
+                layer.DrawSetTransform(transform * tile.Position, angle + tile.Rotation, Vector2.One);
+                layer.DrawTextureRectRegion(tile.Texture, box, tile.Source, tint);
+                if (heat > .01f && tile.Hot)
+                    layer.DrawTextureRect(GridArt.Get("wreck_heat"), box, false, new Color(Colors.White, heat * tint.A));
+            }
         }
+        layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 }

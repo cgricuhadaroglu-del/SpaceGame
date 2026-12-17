@@ -1,7 +1,7 @@
 <badges>
-<g id="hardened"><path fill="#252b37" d="M9 23H21V28H9Z"/><path fill="#f79348" d="M10 24H14V27H10ZM16 24H20V27H16Z"/></g>
-<g id="light"><path fill="#162638" d="M9 22H21V28H9Z"/><path fill="#81e8e7" d="M9 27L13 23H16L12 27ZM14 27L18 23H21L17 27Z"/></g>
-<g id="longrange"><path fill="#131b21" d="M18 3H28V9H18Z"/><path fill="#e5f5b8" d="M19 4L23 6L19 8ZM23 4L27 6L23 8Z"/></g>
-<g id="overcharged"><path fill="#1a1c30" d="M17 2H28V8H17Z"/><path fill="#ff7470" d="M18 3H20V7H18ZM21 3H23V7H21ZM24 3H26V7H24Z"/></g>
-<g id="relic"><path fill="#34224a" d="M18 5L23 1L28 5L23 9Z"/><path fill="#fcca62" d="M20 5L23 3L26 5L23 7Z"/></g>
+ <g id="hardened"><rect fill="#252b37" x="9" y="23" width="12" height="6"/><rect fill="#f79348" x="10" y="24" width="4" height="4"/><rect fill="#f79348" x="16" y="24" width="4" height="4"/></g>
+ <g id="light"><rect fill="#162638" x="9" y="23" width="12" height="6"/><rect fill="#81e8e7" x="10" y="24" width="2" height="4"/><rect fill="#81e8e7" x="14" y="24" width="2" height="4"/><rect fill="#81e8e7" x="18" y="24" width="2" height="4"/></g>
+ <g id="longrange"><rect fill="#131b21" x="18" y="3" width="10" height="6"/><rect fill="#e5f5b8" x="19" y="5" width="8" height="2"/></g>
+ <g id="overcharged"><rect fill="#1a1c30" x="17" y="2" width="11" height="6"/><rect fill="#ff7470" x="18" y="3" width="2" height="4"/><rect fill="#ff7470" x="21" y="3" width="2" height="4"/><rect fill="#ff7470" x="24" y="3" width="2" height="4"/></g>
+ <g id="relic"><rect fill="#34224a" x="19" y="1" width="8" height="8"/><rect fill="#fcca62" x="21" y="3" width="4" height="4"/></g>
 </badges>

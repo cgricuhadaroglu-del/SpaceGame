@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#fff6bb" d="M3 6L26 22L24 26ZM11 55L27 36L30 39ZM42 31L63 25L42 35ZM36 20L47 2L40 23ZM32 39L36 62L27 42Z"/>
-<path fill="#ff9843" d="M5 34L23 29V34ZM39 37L60 55L43 35ZM19 4L33 15L28 18Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <g fill="#fff6bb">
+    <rect x="3" y="4" width="2" height="2"/><rect x="6" y="7" width="2" height="2"/>
+    <rect x="8" y="9" width="2" height="2"/><rect x="10" y="10" width="2" height="3"/>
+    <rect x="21" y="3" width="1" height="2"/><rect x="19" y="6" width="2" height="2"/>
+    <rect x="18" y="8" width="2" height="3"/><rect x="21" y="15" width="5" height="2"/>
+    <rect x="27" y="14" width="2" height="2"/><rect x="30" y="13" width="1" height="1"/>
+    <rect x="16" y="20" width="2" height="3"/><rect x="16" y="23" width="2" height="4"/>
+    <rect x="17" y="29" width="1" height="2"/><rect x="10" y="19" width="2" height="3"/>
+    <rect x="8" y="22" width="2" height="2"/><rect x="6" y="26" width="1" height="1"/>
+  </g>
+  <g fill="#ff9843">
+    <rect x="7" y="15" width="4" height="2"/><rect x="3" y="16" width="2" height="1"/>
+    <rect x="20" y="18" width="3" height="2"/><rect x="23" y="20" width="2" height="2"/>
+    <rect x="26" y="23" width="2" height="2"/><rect x="13" y="5" width="2" height="3"/>
+    <rect x="11" y="2" width="2" height="2"/>
+  </g>
 </svg>

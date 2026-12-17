@@ -3,15 +3,7 @@ using Uzay.Sim.World;
 
 namespace Uzay.Game;
 
-/// <summary>
-/// 14.12 sanat eleştirisi 1: istasyonlar "çok basit". İstasyon artık katmanlı bir yapı:
-/// gölge → güneş panelleri ve radyatörler → yanaşma kolları ve iniş pistleri (kovalayan yaklaşma ışıkları,
-/// rıhtımda gemiler) → dönen yaşam halkası (ışıklı pencere sıraları) → çekirdek sprite → anten, fener,
-/// mekik trafiği. Seviye 1-4 yapıyı büyütür (1. seviyede iskele/vinç: istasyon büyüyor), ırk (sistem sahibi
-/// stili) mimari dili değiştirir: kehribar köşeli, mavi yuvarlak, korsan pürüzlü + tehlike şeridi,
-/// orun/uzaylı organik kıvrım, kül koyu + kor çatlak, örgü dama küp + kırmızı tarama.
-/// Işık yönü yıldızdan gelir (aydınlık kenar / gölge kenar). Yalnız ekrandaki istasyon ayrıntılı çizilir.
-/// </summary>
+/// <summary>İstasyon ve ziyaretçileri, simülasyonda kullanılan kare iskele yerleşimine uyar.</summary>
 public partial class WorldDecor
 {
     /// <summary>Kameranın gördüğü dünya dikdörtgeni (Main her kare yazar); ekran dışı ayrıntı atlanır.</summary>
@@ -83,187 +75,38 @@ public partial class WorldDecor
         DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 
-    /// <summary>
-    /// Ayrıntılı istasyon. c merkez, r yanaşma yarıçapı (px). v0.55: Blender seviye sprite'ı artık tek başına değil,
-    /// ırk rengine boyanmış ÇEKİRDEK; çevresine kodla çizilen kollar, pistler, halkalar, paneller ve ırk imzası
-    /// (WorldDecor.StationRace.cs) eklenir. Yapı yanaşma halkasının dışına taşar (yaklaşık 1,7 r).
-    /// </summary>
     private void DrawStationRich(Station st, Vector2 c, float r, float t)
     {
-        if (DemoStationGrid == 0 && !View.Grow(r * 2.6f).HasPoint(c)) return;
-        var lk = LookFor(st);
-        int L = Mathf.Clamp(st.Level, 1, 4);
-        uint seed = (uint)st.Id.GetHashCode();
-        var rng = new RandomNumberGenerator { Seed = seed };
-        float baseRot = rng.Randf() * Mathf.Tau;
-        var star = Units.ToPixels(_sim!.CurrentSystem.StarPosition);
-        var lightDir = (c - star).LengthSquared() > 1 ? (c - star).Normalized() : new Vector2(1, 1).Normalized();
-        bool close = ZoomTier <= 1 || DemoStationGrid > 0;
-
-        var lvArt = StationLevelArt(st);
-        bool big = lvArt is not null;
-        float hubR = r * (big ? 0.6f : 0.46f);
-        float ring1 = r * (big ? 0.98f : 0.66f);
-        float ring2 = r * (big ? 1.5f : 1.12f);
-        string kind = StationArtKind(st);
-        var kp = PlanFor(kind, L);                 // v0.57: tür dış yapıyı belirler (WorldDecor.StationKind.cs)
-        int arms = kp.Arms;
-        float armLen = r * ((big ? 1.2f : 0.92f) + 0.06f * L);
-
-        // 0) gölge: yapının yıldızdan uzağa düşen yumuşak gölgesi
-        Glow.Disc(this, c + lightDir * r * 0.2f, r * (big ? 1.75f : 1.25f), new Color(0, 0, 0, 0.38f), Glow.Soft);
-
-        // 1) ırk imzası, arka katman (kül dikenleri, sayıcı kare çerçevesi, korsan hurda levhaları, mavi yörünge yayları...)
-        DrawRaceBack(st, c, r, L, lk, lightDir, t, baseRot, close);
-        DrawKindBack(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close);
-
-        // 1b) güneş panelleri / organik yapraklar ve radyatörler: kollar arasında
-        int wings = lk.Organic ? 1 + L : kp.Wings;
-        for (int i = 0; i < wings; i++)
+        if (DemoStationGrid == 0 && !View.Grow(r * 2.7f).HasPoint(c)) return;
+        int level = Mathf.Clamp(st.Level, 1, 4);
+        uint seed = 23;
+        foreach (char ch in st.Id) seed = unchecked(seed * 37 + ch);
+        float width = st.Grid.Span(r, level);
+        var area = new Rect2(c - Vector2.One * (width * .5f), Vector2.One * width);
+        var kind = DemoStationKind ?? st.Grid.Kind;
+        var style = DemoStationStyle ?? (kind == "alien" ? "orun" : _sim!.Galaxy.Faction(_sim.CurrentSystem.Owner).ArtStyle);
+        var tint = HighlightStation == st.Id ? new Color(.83f, 1.15f, .95f) : style switch
         {
-            float a = baseRot + Mathf.Pi / arms + i * Mathf.Tau / wings;
-            var dir = Vector2.FromAngle(a);
-            if (lk.Organic) { DrawOrganicFrond(c, dir, hubR * 0.9f, r * (0.55f + 0.08f * L), lk, t + i); continue; }
-            if (lk.Ember || lk.Checker) continue; // kül ve sayıcılar panel kullanmaz (kor / küp enerji)
-            DrawSolarWing(c + dir * hubR * 0.85f, dir, r * 0.62f, r * 0.17f, lk, lightDir, t);
-        }
-        if (!lk.Organic)
-            for (int i = 0; i < kp.Radiators; i++)
-            {
-                var dir = Vector2.FromAngle(baseRot + Mathf.Pi * 0.5f + i * Mathf.Tau / kp.Radiators + 0.35f);
-                DrawRadiator(c + dir * hubR * 0.8f, dir, r * 0.42f * kp.RadLen, r * 0.07f * (kp.RadLen > 1.2f ? 1.3f : 1f), lk, t, i);
-            }
+            "mavi" or "yolcu" => new Color("80caff"),
+            "korsan" => new Color("ff8d73"),
+            "orun" or "filiz" => new Color("97efaf"),
+            "kul" or "kor" or "gri" => new Color("ffc482"),
+            "orgu" => new Color("c0a4ff"),
+            _ => Colors.White
+        };
+        var ink = Colors.White.Lerp(tint, .32f);
+        var frame = (seed + (uint)_sim!.CurrentSystem.Id) % 4;
+        if (frame > 0)
+            DrawTextureRect(GridArt.Get(frame switch { 1 => "outrigger", 2 => "orbital", _ => "garden" }), area, false, ink);
+        if (level >= 2) DrawTextureRect(GridArt.Get("dock"), area, false, ink);
+        if (level >= 3) DrawTextureRect(GridArt.Get("dock"), area, false, ink, true);
+        DrawTextureRect(GridArt.Get("station_" + kind), area, false, ink);
+        if (level >= 4) DrawTextureRect(GridArt.Get("hub"), area, false, ink);
 
-        // 2) yanaşma kolları + iniş pistleri + rıhtımdaki gemiler (korsanda kol boyları düzensiz)
-        for (int i = 0; i < arms; i++)
+        if (DemoStationGrid == 0 && ZoomTier <= 1 && kind == st.Grid.Kind)
         {
-            float a = baseRot + i * Mathf.Tau / arms + (lk.Jagged ? 0.22f * Mathf.Sin(i * 2.7f + seed % 7) : 0f);
-            var dir = Vector2.FromAngle(a);
-            float len = armLen * (lk.Jagged ? 0.82f + 0.3f * Mathf.PosMod(i * 0.37f + (seed % 10) * 0.1f, 1f) : 1f);
-            var from = c + dir * hubR * 0.65f;
-            var pad = c + dir * len;
-            DrawArm(from, pad, r * 0.075f, lk, lightDir, t, i);
-            if (close && !lk.Organic) DrawArmCargo(from.Lerp(pad, 0.35f), pad.Lerp(from, 0.22f), r * 0.075f, lk, i + (int)(seed % 9), t);
-            bool docked = (i * 7 + (int)(seed % 5)) % 3 != 0 && i < arms - (L == 1 ? 1 : 0);
-            DrawPad(pad, dir, r * 0.16f, lk, lightDir, t, i, docked && close, st);
-        }
-
-        // 3) yaşam halkası (seviye 2+, 4'te ikinci dış halka); seviye 1'de yarım iskele (büyüyor)
-        float ringSpin = t * 0.035f * (seed % 2 == 0 ? 1 : -1);
-        if (!lk.Organic && !lk.Checker)
-        {
-            if (kp.Ring1 && L >= 2) DrawHabitatRing(c, ring1, r * 0.11f, ringSpin, L >= 3 ? 18 : 14, lk, lightDir, t, close);
-            else if (L == 1) DrawScaffold(c, ring1, r * 0.08f, baseRot, lk, t);
-            if (kp.Ring2 && L >= 4) DrawHabitatRing(c, ring2, r * 0.085f, -ringSpin * 0.7f, 28, lk, lightDir, t, close);
-            else if (kp.Ring2 && L == 3) DrawScaffold(c, ring2, r * 0.06f, baseRot + 1.3f, lk, t);
-        }
-
-        // 4) çekirdek: ırk rengine boyanmış seviye sprite'ı (yoksa eski tür sprite'ı + kabuk)
-        if (big)
-        {
-            var hub = RaceTinted(lvArt!, $"station_{StationArtKind(st)}_l{Mathf.Clamp(st.Level, 1, 3)}", lk.Style);
-            float sz = hubR * 2.45f;
-            DrawSetTransform(c, t * 0.012f + baseRot, Vector2.One);
-            var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
-            DrawTextureRect(hub.Lit, rect, false);
-            if (hub.Emit is not null) DrawTextureRect(hub.Emit, rect, false, Gfx.Hot(lk.Window.Lerp(Colors.White, 0.35f), 1.3f));
-            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-        }
-        else
-        {
-            var art = ShipArt.World("stations", "station_" + StationArtKind(st));
-            DrawCircle(c, hubR * 0.98f, lk.Ink);
-            if (art is not null)
-            {
-                float sz = hubR * 2.25f;
-                DrawSetTransform(c, t * 0.012f + baseRot, Vector2.One);
-                var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
-                DrawTextureRect(art.Lit, rect, false, lk.Hull.Lerp(Colors.White, 0.3f));
-                if (art.Emit is not null) DrawTextureRect(art.Emit, rect, false, new Color(1.4f, 1.3f, 1.2f, 0.9f));
-                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-            }
-            DrawArc(c, hubR, 0, Mathf.Tau, 48, lk.Ink, r * 0.05f, true);
-            for (int k = 0; k < 12; k++)
-            {
-                float a = baseRot + k * Mathf.Tau / 12f;
-                var p = c + Vector2.FromAngle(a) * hubR;
-                float lit = Mathf.Clamp(-Vector2.FromAngle(a).Dot(lightDir), 0, 1);
-                DrawArc(c, hubR, a + 0.04f, a + Mathf.Tau / 12f - 0.04f, 6, lk.Hull.Lerp(Colors.White, 0.35f * lit).Darkened(0.35f * (1 - lit)), r * 0.03f, true);
-                if (close && k % 2 == 0) DrawCircle(p, r * 0.012f, Gfx.Hot(lk.Window, 1.6f));
-            }
-        }
-        if (lk.Ember)
-            for (int k = 0; k < 5; k++)
-            {
-                float a = baseRot + k * 1.3f;
-                DrawLine(c + Vector2.FromAngle(a) * hubR * 0.5f, c + Vector2.FromAngle(a + 0.25f) * hubR * 0.85f, Gfx.Hot(new Color(1f, 0.45f, 0.12f), 1.4f + 0.4f * Mathf.Sin(t * 2 + k)), 2f);
-            }
-        if (lk.Checker)
-        {
-            float scan = Mathf.PosMod(t * 0.6f, 1f);
-            DrawArc(c, hubR * (0.3f + 0.7f * scan), 0, Mathf.Tau, 48, Gfx.Hot(new Color(1f, 0.2f, 0.15f, 0.6f * (1 - scan)), 1.5f), 2f, true);
-        }
-
-        // 5) antenler ve sensör direkleri: yanıp sönen uç ışığı, dönen çanak
-        if (!lk.Organic)
-            for (int k = 0; k < 2 + L / 2; k++)
-            {
-                float a = baseRot + 0.6f + k * 2.1f;
-                var d = Vector2.FromAngle(a);
-                var b = c + d * hubR * 0.8f;
-                var e = b + d * r * (0.34f + 0.09f * (k % 2));
-                DrawLine(b, e, lk.Ink, r * 0.028f);
-                DrawLine(b, e, lk.Hull.Lightened(0.15f), r * 0.014f);
-                for (int s = 1; s < 4; s++) { var q = b.Lerp(e, s / 4f); DrawLine(q - d.Orthogonal() * r * 0.03f, q + d.Orthogonal() * r * 0.03f, lk.Ink, 1.5f); }
-                if (k == 0)
-                {
-                    float da = a + 0.9f * Mathf.Sin(t * 0.35f); // çanak ağır ağır tarar
-                    DrawArc(e, r * 0.07f, da - 1.2f + Mathf.Pi, da + 1.2f + Mathf.Pi, 10, lk.Ink, r * 0.03f);
-                    DrawArc(e, r * 0.07f, da - 1.1f + Mathf.Pi, da + 1.1f + Mathf.Pi, 10, lk.Hull.Lightened(0.3f), r * 0.015f);
-                    DrawLine(e, e + Vector2.FromAngle(da) * r * 0.06f, lk.Ink, 1.5f);
-                }
-                bool on = Mathf.PosMod(t * 0.8f + k * 0.37f, 1f) < 0.12f;
-                DrawCircle(e, r * 0.018f, on ? Gfx.Hot(new Color(1f, 0.25f, 0.2f), 3f) : new Color(0.35f, 0.08f, 0.06f));
-                if (on) Glow.Disc(this, e, r * 0.12f, new Color(1f, 0.25f, 0.2f, 0.55f), Glow.Hot);
-            }
-
-        // 5b) ırk imzası, ön katman (hareketli ışıklar, sporlar, korlar, sayaç küpü)
-        DrawKindFront(kind, st, c, r, L, lk, lightDir, t, baseRot, arms, hubR, close);
-        DrawRaceFront(st, c, r, L, lk, lightDir, t, baseRot, close);
-
-        // 6) mekik trafiği: piste inen / pistten kalkan küçük mekikler, motor izi
-        for (int k = 0; k < 1 + L; k++)
-        {
-            int padI = (k * 5 + 1) % arms;
-            var dir = Vector2.FromAngle(baseRot + padI * Mathf.Tau / arms);
-            var pad = c + dir * armLen;
-            float u = Mathf.PosMod(t * 0.045f + k * 0.31f, 1f);
-            bool outbound = k % 2 == 0;
-            float s = outbound ? u : 1 - u;
-            var side = dir.Orthogonal() * (k % 3 - 1) * r * 0.9f;
-            var far = pad + dir * r * 2.4f + side;
-            var mid = pad + dir * r * 0.9f;
-            var p0 = pad.Lerp(mid, s); var p1 = mid.Lerp(far, s); var p = p0.Lerp(p1, s);
-            var ahead = (mid.Lerp(far, s) - pad.Lerp(mid, s)).Normalized() * (outbound ? 1 : -1);
-            float fade = Mathf.Clamp(Mathf.Min(s * 5f, (1 - s) * 4f), 0, 1);
-            if (fade <= 0.01f) continue;
-            StationTraffic.Draw(this, p, ahead.Angle(), r, k, t, 0f, fade);
-        }
-
-        // 7) yakın plan: çekirdek ve pist ışıkları gerçek ışık kaynağı (madde 7), en yakın istasyon
-        if (close && Gfx.Director is { } gd)
-        {
-            gd.Lights.Steady(c, lk.Checker ? lk.Window.Lerp(Colors.White, 0.7f) : lk.Window, 0.3f, r * 1.6f);
-            if (L >= 3) gd.Lights.Steady(c + Vector2.FromAngle(baseRot) * armLen, lk.Accent, 0.35f, r * 0.6f);
-        }
-
-        // 8) seviye 4: hafif kalkan kabarcığı ışıltısı
-        if (L >= 4)
-        {
-            float sh = 0.5f + 0.5f * Mathf.Sin(t * 0.7f);
-            float sr = ring2 * 1.16f;
-            DrawArc(c, sr, 0, Mathf.Tau, 96, new Color(lk.Accent.Lerp(new Color(0.6f, 0.9f, 1f), 0.6f), 0.08f + 0.05f * sh), r * 0.03f, true);
-            Glow.Shock(this, c, sr * 1.03f, new Color(0.6f, 0.9f, 1f, 0.06f + 0.04f * sh));
+            float clock = Settings.ScreenShake ? (float)(_sim.Clock.SimSeconds + _sim.Clock.Alpha * Uzay.Sim.SimClock.StepSeconds) : 0f;
+            StationTraffic.DrawApproaches(this, c, r, clock, (seed % 3141) * .002f, st, Gfx.Q >= 2 ? 3 : 1);
         }
     }
 

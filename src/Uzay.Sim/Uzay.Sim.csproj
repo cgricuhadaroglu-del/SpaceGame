@@ -7,4 +7,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <!-- Aynı modül yerleşimleri Grid'e de paketlenir. Simülasyon sadece hücreleri okur. -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../tools/a201/grid/station_*.svg;../../tools/a201/grid/gate_frame.svg"
+                      LogicalName="Structure.%(Filename)" />
+  </ItemGroup>
 </Project>

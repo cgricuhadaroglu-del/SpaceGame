@@ -1,8 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="64" viewBox="0 0 192 64">
-<path fill="#0a1725" d="M0 1H66L79 14H185V50H79L66 63H0Z"/>
-<path fill="#667593" d="M6 6H59L72 19H177V45H72L59 58H6Z"/>
-<path fill="#172644" d="M15 12H52L70 26H192V38H70L52 52H15Z"/>
-<path fill="#6ae9ff" d="M32 17L49 32L32 47L17 32ZM42 30H192V34H42Z"/>
-<path fill="#d6e3e7" d="M72 15H168V20H72ZM72 44H168V49H72ZM26 27H37V37H26Z"/>
-<path stroke-width="6" stroke="#457ca2" d="M79 11V27M102 11V27M125 11V27M148 11V27M171 11V27M79 37V53M102 37V53M125 37V53M148 37V53M171 37V53"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<use href="#bay" x="64"/>
+<defs>
+  <g id="breech">
+    <rect width="52" height="42" fill="#202c36"/>
+    <rect x="2" y="2" width="47" height="36" fill="#74828c"/>
+    <rect x="2" y="2" width="47" height="3" fill="#c7d1d0"/>
+    <rect x="6" y="7" width="38" height="27" fill="#465460"/>
+    <rect x="10" y="10" width="34" height="20" fill="#202c36"/>
+    <rect x="5" y="14" width="8" height="12" fill="#a0acb2"/>
+    <rect x="5" y="14" width="8" height="3" fill="#c7d1d0"/>
+    <rect x="14" y="12" width="18" height="16" fill="#ac6239"/>
+    <rect x="14" y="12" width="18" height="10" fill="#ef9b46"/>
+    <rect x="16" y="13" width="12" height="3" fill="#ffd896"/>
+    <rect x="32" y="15" width="6" height="10" fill="#c7d1d0"/>
+    <rect x="38" y="17" width="4" height="6" fill="#74828c"/>
+  </g>
+</defs>
+<defs>
+  <g id="coil">
+    <rect width="14" height="32" fill="#202c36"/>
+    <rect x="2" y="2" width="10" height="26" fill="#74828c"/>
+    <rect x="2" y="2" width="10" height="4" fill="#c7d1d0"/>
+    <rect x="4" y="8" width="6" height="16" fill="#2e7883"/>
+    <rect x="4" y="9" width="6" height="10" fill="#64e1d9"/>
+  </g>
+  <g id="fork">
+    <rect width="84" height="14" fill="#202c36"/>
+    <rect x="2" y="2" width="79" height="9" fill="#74828c"/>
+    <rect x="2" y="2" width="79" height="3" fill="#c7d1d0"/>
+    <rect x="8" y="7" width="54" height="3" fill="#465460"/>
+    <rect x="66" y="6" width="12" height="4" fill="#64e1d9"/>
+  </g>
+</defs>
+<use href="#bay" x="128"/>
+<rect x="4" y="4" width="87" height="56" fill="#74828c"/>
+<rect x="5" y="5" width="83" height="4" fill="#c7d1d0"/>
+<use href="#breech" x="6" y="12"/>
+<rect x="56" y="15" width="136" height="34" fill="#202c36"/>
+<rect x="59" y="28" width="125" height="7" fill="#2e7883"/>
+<rect x="69" y="30" width="123" height="3" fill="#64e1d9"/>
+<use href="#fork" x="55" y="13"/><use href="#fork" x="108" y="13"/>
+<use href="#fork" x="55" y="37"/><use href="#fork" x="108" y="37"/>
+<use href="#coil" x="54" y="16"/><use href="#coil" x="73" y="16"/>
+<use href="#coil" x="92" y="16"/><use href="#coil" x="111" y="16"/>
+<rect x="155" y="12" width="12" height="40" fill="#74828c"/>
+<rect x="158" y="13" width="5" height="35" fill="#a0acb2"/>
 </svg>

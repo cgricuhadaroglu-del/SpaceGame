@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32">
-<defs>
-<linearGradient id="a" x2="0" y2="1">
-<stop stop-color="#fff" stop-opacity="0"/>
-<stop offset=".36" stop-color="#fff" stop-opacity=".36"/>
-<stop offset=".48" stop-color="#fff"/>
-<stop offset=".52" stop-color="#fff"/>
-<stop offset=".64" stop-color="#fff" stop-opacity=".36"/>
-<stop offset="1" stop-color="#fff" stop-opacity="0"/>
-</linearGradient>
-</defs>
-<path fill="url(#a)" d="M0 0H128V32H0Z"/>
+<g fill="#ffffff">
+  <rect width="128" height="32" opacity=".025"/>
+  <rect y="4" width="128" height="24" opacity=".045"/>
+  <rect y="7" width="128" height="18" opacity=".08"/>
+  <rect y="10" width="128" height="12" opacity=".17"/>
+  <rect y="12" width="128" height="8" opacity=".31"/>
+  <rect y="14" width="128" height="4" opacity=".56"/>
+  <rect y="15" width="128" height="2"/>
+</g>
 </svg>

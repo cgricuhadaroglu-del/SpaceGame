@@ -30,6 +30,10 @@ def update_notes(pck_path, notes_path):
             out.write(header)
             records = {}
             for name, entry in old.items():
+                # A linked A201 package reads all object art from the adjacent Grid.
+                # Do not ship embedded raster frames from the input template.
+                if name.startswith("art196/"):
+                    continue
                 data = pack.payload(source, name, entry)
                 if name == NOTES:
                     data = notes

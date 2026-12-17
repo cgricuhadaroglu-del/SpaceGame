@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<defs>
-<radialGradient id="p">
-<stop stop-color="#fff"/>
-<stop offset=".23" stop-color="#e3fbff" stop-opacity=".7"/>
-<stop offset="1" stop-color="#aff3ff" stop-opacity="0"/>
-</radialGradient>
-</defs>
-<path fill="url(#p)" d="M0 0H64V64H0Z"/>
+<g fill="#aff3ff" opacity=".075">
+  <rect x="18" width="28" height="64"/><rect y="18" width="64" height="28"/>
+  <rect x="8" y="8" width="48" height="48"/>
+</g>
+<g fill="#d6f7ff">
+  <rect x="20" y="4" width="24" height="56" opacity=".09"/>
+  <rect x="4" y="20" width="56" height="24" opacity=".09"/>
+  <rect x="12" y="12" width="40" height="40" opacity=".13"/>
+  <rect x="16" y="16" width="32" height="32" opacity=".19"/>
+  <rect x="20" y="20" width="24" height="24" opacity=".28"/>
+</g>
+<g fill="#ffffff">
+  <rect x="22" y="22" width="20" height="20" opacity=".43"/>
+  <rect x="25" y="25" width="14" height="14" opacity=".73"/>
+  <rect x="28" y="28" width="8" height="8"/>
+</g>
 </svg>

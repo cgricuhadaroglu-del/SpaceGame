@@ -1,10 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96">
-<path fill="#0c1a2a" d="M2 3H76L93 20H135L148 9H190V87H148L135 76H93L76 93H2Z"/>
-<path fill="#4f6377" d="M8 9H71L93 31V65L71 87H8ZM99 25H161V71H99ZM158 15H184V81H158Z"/>
-<path fill="#b5c7cc" d="M8 9H71L83 21H19V69L8 80ZM99 25H157V35H99ZM158 15H184V25H158Z"/>
-<path fill="#1a2837" d="M23 27H58L81 48L58 69H23ZM97 47H165V66H97ZM166 29H186V68H166Z"/>
-<path fill="#eb6d30" d="M29 33H42V63H29ZM48 33L68 48L48 63ZM87 17H119V79H87ZM143 16H157V80H143ZM164 35H181V43H164ZM164 54H181V62H164Z"/>
-<path fill="#ffe6a0" d="M30 34H41V44H30ZM89 20H117V31H89ZM145 19H155V30H145Z"/>
-<path stroke="#553333" stroke-width="6" d="M93 41H113M93 51H113M93 61H113M93 71H113"/>
-<path stroke="#161c2c" stroke-width="4" d="M128 22V74M135 22V74M33 78H66M33 15H66"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<use href="#bay" x="64"/>
+<defs>
+  <g id="breech">
+    <rect width="52" height="42" fill="#202c36"/>
+    <rect x="2" y="2" width="47" height="36" fill="#74828c"/>
+    <rect x="2" y="2" width="47" height="3" fill="#c7d1d0"/>
+    <rect x="6" y="7" width="38" height="27" fill="#465460"/>
+    <rect x="10" y="10" width="34" height="20" fill="#202c36"/>
+    <rect x="5" y="14" width="8" height="12" fill="#a0acb2"/>
+    <rect x="5" y="14" width="8" height="3" fill="#c7d1d0"/>
+    <rect x="14" y="12" width="18" height="16" fill="#ac6239"/>
+    <rect x="14" y="12" width="18" height="10" fill="#ef9b46"/>
+    <rect x="16" y="13" width="12" height="3" fill="#ffd896"/>
+    <rect x="32" y="15" width="6" height="10" fill="#c7d1d0"/>
+    <rect x="38" y="17" width="4" height="6" fill="#74828c"/>
+  </g>
+</defs>
+<defs>
+  <g id="tube">
+    <rect width="76" height="10" fill="#202c36"/>
+    <rect x="2" y="1" width="71" height="6" fill="#74828c"/>
+    <rect x="2" y="1" width="71" height="2" fill="#c7d1d0"/>
+    <rect x="58" width="7" height="8" fill="#a0acb2"/>
+  </g>
+  <g id="belt">
+    <rect width="30" height="10" fill="#202c36"/>
+    <rect x="2" y="2" width="22" height="6" fill="#c27d41"/>
+    <rect x="4" y="2" width="17" height="2" fill="#ffbf68"/>
+    <rect x="24" y="3" width="4" height="4" fill="#c7d1d0"/>
+  </g>
+  <g id="clamp">
+    <rect width="14" height="52" fill="#202c36"/>
+    <rect x="2" y="2" width="10" height="46" fill="#74828c"/>
+    <rect x="2" y="2" width="10" height="5" fill="#c7d1d0"/>
+    <rect x="2" y="11" width="10" height="7" fill="#ef9b46"/>
+    <rect x="2" y="33" width="10" height="7" fill="#ef9b46"/>
+  </g>
+</defs>
+<use href="#bay" x="128"/>
+<use href="#deck" y="64"/><use href="#deck" x="32" y="64"/><use href="#deck" x="64" y="64"/>
+<use href="#deck" x="96" y="64"/><use href="#deck" x="128" y="64"/><use href="#deck" x="160" y="64"/>
+<defs>
+  <g id="piston">
+    <rect width="129" height="16" fill="#202c36"/>
+    <rect x="2" y="2" width="65" height="10" fill="#74828c"/>
+    <rect x="2" y="2" width="65" height="3" fill="#c7d1d0"/>
+    <rect x="68" y="5" width="46" height="5" fill="#c7d1d0"/>
+    <rect x="115" y="2" width="10" height="10" fill="#ef9b46"/>
+  </g>
+</defs>
+<rect x="6" y="8" width="94" height="80" fill="#202c36"/>
+<rect x="9" y="10" width="86" height="72" fill="#a0acb2"/>
+<use href="#piston" x="24" y="4"/><use href="#piston" x="24" y="76"/>
+<use href="#breech" x="12" y="28"/>
+<use href="#belt" x="12" y="17"/><use href="#belt" x="12" y="69"/>
+<rect x="60" y="21" width="132" height="54" fill="#202c36"/>
+<rect x="61" y="23" width="125" height="46" fill="#74828c"/>
+<rect x="61" y="23" width="125" height="7" fill="#c7d1d0"/>
+<rect x="62" y="54" width="124" height="14" fill="#465460"/>
+<rect x="68" y="35" width="108" height="12" fill="#465460"/>
+<rect x="70" y="37" width="100" height="4" fill="#a0acb2"/>
+<use href="#clamp" x="61" y="22"/><use href="#clamp" x="82" y="22"/>
+<use href="#clamp" x="103" y="22"/>
+<rect x="151" y="15" width="36" height="66" fill="#202c36"/>
+<rect x="154" y="18" width="30" height="57" fill="#a0acb2"/>
+<rect x="154" y="18" width="30" height="6" fill="#c7d1d0"/>
+<rect x="157" y="28" width="7" height="38" fill="#202c36"/>
+<rect x="166" y="28" width="7" height="38" fill="#202c36"/>
+<rect x="175" y="28" width="7" height="38" fill="#202c36"/>
+<rect x="157" y="34" width="7" height="17" fill="#d9843d"/>
+<rect x="166" y="34" width="7" height="17" fill="#d9843d"/>
+<rect x="175" y="34" width="7" height="17" fill="#d9843d"/>
 </svg>

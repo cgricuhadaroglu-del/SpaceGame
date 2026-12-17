@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<path fill="#ff943d" opacity=".46" d="M4 43L28 34L16 8L42 26L56 0L60 25L88 12L70 42L96 51L63 56L81 86L53 67L37 96L33 68L5 81L26 54Z"/>
-<path fill="#ffb75c" d="M12 48L39 37L31 14L49 35L74 23L60 43L87 48L58 54L64 78L46 59L21 75L36 53Z"/>
-<path fill="#ffffd7" d="M48 22L56 41L77 48L56 54L48 74L41 54L21 48L41 41Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 24 24">
+  <defs>
+    <g id="ray">
+      <g fill="#ff943d" opacity=".166">
+        <rect x="10" y="3" width="4" height="9"/><rect x="11" width="2" height="6"/>
+        <rect x="14" y="5" width="4" height="5"/><rect x="16" y="4" width="4" height="3"/>
+        <rect x="19" y="2" width="2" height="2"/>
+      </g>
+      <g fill="#ffb75c" opacity=".68">
+        <rect x="10" y="6" width="4" height="6"/><rect x="11" y="3" width="2" height="5"/>
+        <rect x="14" y="7" width="3" height="3"/><rect x="16" y="6" width="2" height="2"/>
+      </g>
+      <g fill="#ffffd7">
+        <rect x="11" y="6" width="2" height="6"/><rect x="10" y="9" width="4" height="3"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(90 12 12)"/>
+  <use xlink:href="#ray" transform="rotate(180 12 12)"/><use xlink:href="#ray" transform="rotate(270 12 12)"/>
+  <rect x="10" y="10" width="4" height="4" fill="#ffffd7"/>
 </svg>

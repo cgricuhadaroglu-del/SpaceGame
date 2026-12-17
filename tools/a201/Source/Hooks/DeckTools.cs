@@ -309,9 +309,9 @@ public static partial class Hooks
             if(start is {} first)
             {
                 var prev=At(first);
-                overlay.DrawArc(prev,U*.32f,0,Mathf.Tau,20,mint,1.3f);
+                Boundary(overlay, prev, U * .32f, mint, "focus");
                 foreach(var p in path){Route199(overlay,prev,At(p),mint,1);prev=At(p);}
-                if(end is {} goal)overlay.DrawArc(At(goal),U*.32f,0,Mathf.Tau,20,path.Count>0?gold:Colors.Red,1.3f);
+                if(end is {} goal)Boundary(overlay, At(goal), U * .32f, path.Count > 0 ? gold : Colors.Red, "focus");
                 if(path.Count>0)
                 {
                     previewTime += (float)overlay.GetProcessDeltaTime();
@@ -337,7 +337,7 @@ public static partial class Hooks
             }
             Walls200(overlay,d,origin,U,true,walker);
             if (walker is {} here)
-                Mount197(overlay,"suit",Square196(here,U*.50f),heading,Colors.White);
+                CourierArt.DrawSuit(overlay, here, U * .50f, heading, gold);
             if(testRoute.ButtonPressed)return;
             foreach(var edge in Copies(Nearest(Cell200(e),true)))
             {

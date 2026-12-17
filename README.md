@@ -11,8 +11,9 @@ Serbest atölyede **Kapılar** sekmesini aç. İki odanın ortak duvarına sol t
 A201 ile büyük gemilerde otomatik kapı yerleşimindeki 64 bağlantı sınırı kaldırıldı. 27 parça ve 26 varyantın görselleri hücre ölçülerine göre ortalandı.
 
 - Gemiye yaklaştığında tayfanın taşıdığı top mermilerini, enerji hücrelerini ve füzeleri görebilirsin. Teslimatın ardından tayfa eli boş döner.
-- Sistem haritasında kırmızı halka kapalı geçidi gösterir. Uçuşta yıldız kapısının altı bağlantı noktasını ve şarj olan iç halkayı izleyebilirsin.
-- Karakola yaklaşırken kurye, yük gemisi ve römorkörlere dikkat et. Yanaşırken motor izleri kısalır.
+- Sistem haritasında kırmızı halka kapalı geçidi gösterir. Uçuşta 32×32 hücrelik kapının iç basamakları boyunca ilerleyen şarj ışıklarını izle.
+- Sekiz istasyonun her biri 16×16 hücrelik bir plana sahip. Kurye, yük gemisi ve römorkörler plandaki iskeleleri kullanır. Yanaşırken motor izleri kısalır.
+- Madencilik sırasında asteroitin dış kareleri önce eksilir. Kaydı açtığında aynı damarları görürsün.
 - Çatışmadan sonra kırılmış pruvalar, omurgalar ve motorlar enkaz alanında ayrı görünür. Sıcak metalin parıltısı zamanla söner.
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.

@@ -1,8 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
-<path fill="#101c2b" d="M2 3H55L67 15H104V9H126V55H104V49H67L55 61H2Z"/>
-<path fill="#8694a2" d="M7 8H50L63 21H108V43H63L50 56H7Z"/>
-<path fill="#d1e2e2" d="M7 8H50L57 15H14V47H7ZM66 21H104V27H66Z"/>
-<path fill="#35455c" d="M17 18H47L59 30V36L47 48H17ZM64 34H103V42H64Z"/>
-<path fill="#f4aa43" d="M22 22H33V44H22ZM39 22L51 32L39 43ZM71 18H79V46H71ZM85 18H93V46H85ZM108 13H121V51H108Z"/>
-<path fill="#fff1c2" d="M109 14H120V22H109Z"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<use href="#bay" x="64"/>
+<defs>
+  <g id="breech">
+    <rect width="52" height="42" fill="#202c36"/>
+    <rect x="2" y="2" width="47" height="36" fill="#74828c"/>
+    <rect x="2" y="2" width="47" height="3" fill="#c7d1d0"/>
+    <rect x="6" y="7" width="38" height="27" fill="#465460"/>
+    <rect x="10" y="10" width="34" height="20" fill="#202c36"/>
+    <rect x="5" y="14" width="8" height="12" fill="#a0acb2"/>
+    <rect x="5" y="14" width="8" height="3" fill="#c7d1d0"/>
+    <rect x="14" y="12" width="18" height="16" fill="#ac6239"/>
+    <rect x="14" y="12" width="18" height="10" fill="#ef9b46"/>
+    <rect x="16" y="13" width="12" height="3" fill="#ffd896"/>
+    <rect x="32" y="15" width="6" height="10" fill="#c7d1d0"/>
+    <rect x="38" y="17" width="4" height="6" fill="#74828c"/>
+  </g>
+</defs>
+<use href="#breech" x="4" y="12"/>
+<rect x="52" y="20" width="72" height="24" fill="#202c36"/>
+<rect x="54" y="22" width="65" height="17" fill="#74828c"/>
+<rect x="54" y="22" width="65" height="4" fill="#c7d1d0"/>
+<rect x="56" y="34" width="60" height="6" fill="#465460"/>
+<rect x="56" y="14" width="15" height="36" fill="#202c36"/>
+<rect x="58" y="16" width="11" height="29" fill="#a0acb2"/>
+<rect x="58" y="20" width="11" height="6" fill="#ef9b46"/>
+<rect x="58" y="36" width="11" height="6" fill="#ef9b46"/>
+<rect x="106" y="16" width="22" height="32" fill="#202c36"/>
+<rect x="108" y="18" width="16" height="26" fill="#a0acb2"/>
+<rect x="108" y="18" width="16" height="4" fill="#c7d1d0"/>
+<rect x="112" y="24" width="4" height="16" fill="#465460"/>
+<rect x="118" y="24" width="4" height="16" fill="#465460"/>
+<rect x="13" y="6" width="26" height="6" fill="#a0acb2"/>
+<rect x="13" y="54" width="26" height="5" fill="#74828c"/>
 </svg>

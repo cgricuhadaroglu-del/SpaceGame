@@ -1,0 +1,41 @@
+bridge 92ddd9 link
+lab 92ddd9 relay dual matrix
+sensor 92ddd9 single link relay dual sensor dock rail socket three matrix
+quarters e8b6a8 dual
+berth e8b6a8 single
+cell 74dec3 single three dual
+workshop f0bf67 link rail
+smelter f0bf67 relay
+plasma a4d8f1 single dual matrix sensor relay rail three bar dock link socket bank
+rack d39876 sensor link three matrix bank socket dual
+vent b7c5cc relay link
+cargo e8b26e relay single three matrix bank dock
+core 7fdeb0 sensor
+plate b2c0c6 single dual matrix
+material_dense a0b2ba link three dual relay dock socket
+material_crystal caa6ee single link sensor
+material_bio 8ebd9e relay dual
+material_composite d8ad73 link rail three
+material_ceramic d5d9bf single
+wedge b9c3c3 single link
+tri b9c3c3 single link
+round b9c3c3 single link
+bevel b9c3c3 single link
+cannon de8c55 single
+scatter e99870 dual three matrix single rail
+rail e5a58a link sensor rail three matrix dual single relay
+twin 85d9ff relay dual socket sensor link rail three
+ion 85d9ff single sensor link dual three matrix bar rail socket dock
+motor 85d9ff single dual three link socket relay
+drill e9bb70 single dual three matrix
+shield_generator 96c4ee sensor link matrix single dual three rail socket
+bay a6c6cf single matrix dual three
+turret ca9279 link sensor matrix rail single three relay dual
+flak ce9975 single dual link three
+bastion ce9975 dual rail three matrix
+prism 9bd5e8 single link matrix dual
+fusion 83cead dual three bank
+capital c8dfea link three matrix dual
+magazine d3a16f single link
+panel b0c9db relay
+array 95dddd dual single three

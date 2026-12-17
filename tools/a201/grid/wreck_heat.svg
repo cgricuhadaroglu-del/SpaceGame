@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 96 96">
-<defs>
-<radialGradient id="fire">
-<stop stop-color="#fff9c5"/><stop offset=".1" stop-color="#ffbc45" stop-opacity=".94"/><stop offset=".3" stop-color="#f45e1f" stop-opacity=".68"/><stop offset=".6" stop-color="#f14c12" stop-opacity=".24"/><stop offset="1" stop-color="#b7271a" stop-opacity="0"/>
-</radialGradient>
-</defs>
-<circle fill="url(#fire)" cx="48" cy="48" r="48"/>
-<path fill="#ffac42" d="M11 43L31 47L25 48ZM33 74L41 60L40 66ZM39 32L26 18L38 28ZM59 38L68 29L65 35ZM77 57L62 51L66 56Z"/>
-<path fill="#ffeaaa" d="M40 51L50 41L49 47L55 46L44 55L47 50ZM20 65L24 60L23 65ZM56 25L58 19L59 24Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+<rect x="4" y="4" width="24" height="24" fill="#e0450c" fill-opacity=".24"/>
+<rect x="7" y="7" width="18" height="18" fill="#f86119" fill-opacity=".46"/>
+<rect x="9" y="10" width="13" height="13" fill="#ff8025"/>
+<rect x="12" y="13" width="8" height="8" fill="#ffb839"/>
+<rect x="13" y="13" width="5" height="5" fill="#fff1ab"/>
+<rect x="22" y="5" width="5" height="5" fill="#ffac43"/>
+<rect x="3" y="20" width="4" height="4" fill="#ff8832"/>
+<rect x="17" y="26" width="4" height="4" fill="#e87828"/>
 </svg>

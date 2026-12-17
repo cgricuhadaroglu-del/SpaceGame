@@ -1,12 +1,12 @@
 using Godot;
+using Uzay.Sim.World;
 
 namespace Uzay.Game;
 
-/// <summary>Decorative port vessels. The station owns the path, timing and clearance.</summary>
+/// <summary>Small port vessels use the same grid and docking cells as station visitors.</summary>
 internal static class StationTraffic
 {
-    // WorldDecor uses nearest filtering to preserve pixel art. Select a cached
-    // downsample for these small moving hulls without changing the whole canvas.
+    // WorldDecor uses nearest filtering. Cache smaller hulls to keep moving details stable.
     private static readonly ImageTexture?[,] Hulls = new ImageTexture?[3, 5];
 
     private static ImageTexture Hull(int index, string name, float width)
@@ -20,34 +20,84 @@ internal static class StationTraffic
         return Hulls[index, level] = ImageTexture.CreateFromImage(image);
     }
 
-    // All three 160 × 96 illustrations face +X. Outlet coordinates refer to
-    // the authored SVG viewBox, so the plumes stay seated while turning.
-    internal static void Draw(CanvasItem layer, Vector2 center, float heading, float radius,
-                              int lane, float seconds, float docked, float opacity = 1f)
+    internal static void DrawApproaches(CanvasItem layer, Vector2 center, float radius, float clock,
+                                         float phase, Station station, int count)
     {
-        int index = lane % 3;
-        var (name, span, outlet, offset) = index switch
+        System.Span<Vector2> occupied = stackalloc Vector2[3];
+        for (int i = 0; i < count; i++)
         {
-            1 => ("traffic_freighter", .485f, 8f, 26f),
-            2 => ("traffic_tug",       .390f, 8f, 18f),
-            _ => ("traffic_courier",   .425f, 12f, 24f)
-        };
-        float pixels = radius * span * layer.GetGlobalTransformWithCanvas().X.Length();
+            if (!TryBerth(station, radius, phase + i * Mathf.Tau / 3, occupied[..i], out var berth)) break;
+            occupied[i] = berth;
+            // Bow distances from the origin of the 160 × 96 hull textures.
+            var (name, width, bow) = i switch
+            {
+                1 => ("traffic_freighter", .485f, 64f),
+                2 => ("traffic_tug",       .390f, 80f),
+                _ => ("traffic_courier",   .425f, 64f)
+            };
+            float span = width * radius;
+            var lane = Lane(station, radius, berth, span * bow / 160f, clock, i);
+            Draw(layer, center + lane.Pos, lane.Heading, span, name, i, clock, lane.Throttle);
+        }
+    }
+
+    // Select from a fixed direction, independent of time. Adjacent lock cells form one berth.
+    internal static bool TryBerth(Station station, float radius, float angle, System.ReadOnlySpan<Vector2> occupied,
+                                  out Vector2 berth)
+    {
+        var grid = station.Grid;
+        float pitch = grid.Span(radius, station.Level) / grid.Size;
+        for (int j = 0; j < 8; j++)
+        {
+            var probe = Vector2.FromAngle(angle + j * Mathf.Tau / 8) * (radius * 2.46f);
+            var dock = grid.NearestDock(new System.Numerics.Vector2(probe.X, probe.Y), radius, station.Level);
+            berth = new Vector2(dock.X, dock.Y);
+            bool free = true;
+            foreach (var other in occupied)
+                if (berth.DistanceSquaredTo(other) < 4f * pitch * pitch) { free = false; break; }
+            if (free) return true;
+        }
+        berth = default;
+        return false;
+    }
+
+    internal static (Vector2 Pos, float Heading, float Throttle) Lane(Station station, float radius,
+        Vector2 berth, float bow, float clock, int index)
+    {
+        var grid = station.Grid;
+        float pitch = grid.Span(radius, station.Level) / grid.Size;
+        var (x, y) = grid.CellAt(new System.Numerics.Vector2(berth.X, berth.Y), radius, station.Level);
+        bool horizontal = grid[x - 1, y] == "lock" || grid[x + 1, y] == "lock";
+        var outward = horizontal ? Vector2.Down * Mathf.Sign(berth.Y) : Vector2.Right * Mathf.Sign(berth.X);
+        var parked = berth + outward * (.5f * pitch + bow);
+        float p = Mathf.PosMod(clock / (15f + index * 2) + .31f * index, 1f);
+        float inbound = 1f - Mathf.SmoothStep(0f, .36f, p);
+        float outbound = Mathf.SmoothStep(.55f, .93f, p);
+        // Reverse clear of the lock before rotating. Both engines stay dark at rest.
+        float turn = Mathf.SmoothStep(.64f, .76f, p);
+        float heading = outward.Angle() + Mathf.Pi * (1f - turn + Mathf.SmoothStep(.93f, 1f, p));
+        float travel = (radius * 2.46f - parked.Dot(outward)) * (inbound + outbound);
+        return (parked + outward * travel, heading, inbound + outbound * turn);
+    }
+
+    private static void Draw(CanvasItem layer, Vector2 center, float heading, float span, string name,
+                             int index, float seconds, float throttle)
+    {
+        float pixels = span * layer.GetGlobalTransformWithCanvas().X.Length();
         var hull = Hull(index, name, pixels);
-        var exhaust = GridArt.Get("traffic_jet");
-        var throttle = Mathf.Clamp(1f - docked, 0f, 1f);
-        var scale = Vector2.One * (radius * span / 160f);
-        layer.DrawSetTransform(center, heading, scale);
+        layer.DrawSetTransform(center, heading, Vector2.One * (span / 160f));
         if (throttle > .01f)
         {
-            float length = 8f + throttle * (36f + 4f * Mathf.Sin(seconds * 9f + lane));
-            var jet = new Rect2(outlet - 79f - length, -offset - 11f, length, 22f);
-            var tint = new Color(Colors.White, opacity * throttle);
+            // Both drive cells start at x=0, with centres at y=24 and y=72.
+            var exhaust = GridArt.Get("traffic_jet");
+            float length = 8f + throttle * (36f + 4f * Mathf.Sin(seconds * 9f + index));
+            var jet = new Rect2(-79f - length, -24f - 11f, length, 22f);
+            var tint = new Color(Colors.White, throttle);
             layer.DrawTextureRect(exhaust, jet, false, tint);
-            jet.Position += new Vector2(0f, 2f * offset);
+            jet.Position += new Vector2(0f, 48f);
             layer.DrawTextureRect(exhaust, jet, false, tint);
         }
-        layer.DrawTextureRect(hull, new Rect2(-80, -48, 160, 96), false, new Color(Colors.White, opacity));
+        layer.DrawTextureRect(hull, new Rect2(-80, -48, 160, 96), false);
         layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 }

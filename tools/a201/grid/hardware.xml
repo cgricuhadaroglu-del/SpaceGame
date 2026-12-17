@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tiles>
+  <!-- One 8 × 8 equipment tile, top edge faces the main light. -->
+  <g id="A"><rect width="8" height="8" fill="#697982"/><rect width="8" height="1" fill="#b6c5c8"/><rect y="1" width="7" height="6" fill="#929fa5"/><rect x="1" y="2" width="1" height="1" fill="#c9d2d1"/></g>
+  <g id="B"><rect width="8" height="8" fill="#424f5b"/><rect width="7" height="7" fill="#73828a"/><rect width="7" height="1" fill="#a2b2b9"/></g>
+  <g id="C"><rect width="8" height="8" fill="#253440"/><rect width="7" height="7" fill="#475865"/><rect width="7" height="1" fill="#778a94"/><rect x="5" y="5" width="1" height="1" fill="#243541"/></g>
+  <g id="D"><rect width="8" height="8" fill="#1a2833"/><rect x="1" y="2" width="6" height="6" fill="#303e48"/></g>
+  <g id="E"><rect width="8" height="8" fill="#364654"/><rect x="1" y="1" width="6" height="6" fill="#c5d0cd"/><rect x="1" y="5" width="6" height="2" fill="#829399"/></g>
+  <g id="F"><rect width="8" height="8" fill="#74818a"/><rect width="8" height="1" fill="#818f98"/><rect width="1" height="8" fill="#67757e"/></g>
+  <g id="G"><rect width="8" height="8" fill="#243440"/><rect x="1" y="1" width="6" height="1" fill="#74848c"/><rect x="1" y="3" width="6" height="1" fill="#627482"/><rect x="1" y="5" width="6" height="1" fill="#526774"/></g>
+  <g id="H"><rect width="8" height="8" fill="#263640"/><rect y="1" width="8" height="5" fill="#707e88"/><rect y="1" width="8" height="1" fill="#b1bfbf"/><rect y="4" width="8" height="1" fill="#87939a"/></g>
+  <g id="I"><rect width="8" height="8" fill="#263640"/><rect x="1" width="5" height="8" fill="#758792"/><rect x="1" width="1" height="8" fill="#a4b3b9"/></g>
+  <g id="J"><rect width="8" height="8" fill="#242f37"/><rect x="1" y="1" width="6" height="6" fill="#657782"/><rect x="2" y="2" width="4" height="4" fill="#344650"/><rect x="3" y="3" width="2" height="2" fill="#b9c5c4"/></g>
+  <g id="K"><rect width="8" height="8" fill="#13202b"/></g>
+  <g id="L"><rect width="8" height="8" fill="#1e3241"/><rect x="1" y="1" width="6" height="5" fill="#40778a"/><rect x="1" y="1" width="6" height="1" fill="#8ad5db"/><rect x="2" y="3" width="3" height="1" fill="#6fc0d0"/></g>
+  <g id="M"><rect width="8" height="8" fill="#202c36"/><rect x="1" width="6" height="7" fill="#6c8392"/><rect x="2" y="1" width="4" height="5" fill="#9eb1b7"/><rect x="2" y="1" width="4" height="1" fill="#d7ddcd"/></g>
+  <g id="N"><rect width="8" height="8" fill="#27313b"/><rect x="1" y="1" width="6" height="6" fill="#885637"/><rect x="1" y="1" width="6" height="1" fill="#c19b6c"/><rect x="3" y="2" width="2" height="5" fill="#4e4745"/></g>
+  <g id="O"><rect width="8" height="8" fill="#834d31"/><rect width="7" height="6" fill="#d78040"/><rect width="7" height="1" fill="#ffd081"/></g>
+  <g id="P"><rect width="8" height="8" fill="#27303c"/><rect x="1" y="1" width="6" height="6" fill="#b87e49"/><rect x="1" y="1" width="6" height="1" fill="#e6b872"/><rect x="3" y="1" width="2" height="6" fill="#6d5446"/><rect x="1" y="3" width="6" height="1" fill="#3a4142"/></g>
+  <g id="R"><rect width="8" height="8" fill="#733f39"/><rect width="7" height="7" fill="#b35645"/><rect width="7" height="1" fill="#ed9880"/></g>
+  <g id="S"><rect width="8" height="8" fill="#264453"/><rect x="1" width="6" height="7" fill="#4e7793"/><rect x="1" width="6" height="1" fill="#8bbfd1"/><rect y="4" width="8" height="1" fill="#325471"/></g>
+  <g id="T"><rect width="8" height="8" fill="#255a59"/><rect x="1" y="1" width="6" height="6" fill="#66bea9"/><rect x="1" y="1" width="6" height="2" fill="#a2e4c8"/></g>
+  <g id="U"><rect width="8" height="8" fill="#273740"/><rect x="1" y="1" width="6" height="3" fill="#5c737b"/><rect x="2" y="4" width="4" height="2" fill="#e2ae60"/></g>
+  <g id="V"><rect width="8" height="8" fill="#272e37"/><rect width="8" height="2" fill="#8d6755"/><rect y="2" width="8" height="3" fill="#c18852"/><rect y="2" width="8" height="1" fill="#ecc59b"/></g>
+  <g id="W"><rect width="8" height="8" fill="#bbc1bc"/><rect width="8" height="2" fill="#e9e5ce"/></g>
+  <g id="X"><rect width="8" height="8" fill="#27343c"/><rect x="1" y="1" width="6" height="6" fill="#50736a"/><rect x="2" y="2" width="4" height="4" fill="#c3ffcf"/></g>
+  <g id="Y"><rect width="8" height="8" fill="#84612f"/><rect x="1" y="1" width="6" height="6" fill="#efbb58"/><rect x="2" y="2" width="4" height="2" fill="#ffe7a0"/></g>
+  <g id="Z"><rect width="8" height="8" fill="#233244"/><rect x="1" y="1" width="6" height="6" fill="#5e5374"/><rect x="2" y="2" width="4" height="4" fill="#b99fd7"/></g>
+  <g id="a"><rect width="8" height="8" fill="#9eabaf"/></g>
+  <g id="b"><rect width="8" height="8" fill="#8898a0"/></g>
+  <g id="c"><rect width="8" height="8" fill="#65757f"/></g>
+  <g id="d"><rect width="8" height="8" fill="#475862"/></g>
+  <g id="e"><rect width="8" height="8" fill="#303f48"/></g>
+  <g id="g"><rect width="8" height="8" fill="#4a7164"/></g>
+  <g id="h"><rect width="8" height="8" fill="#637b95"/></g>
+  <g id="i"><rect width="8" height="8" fill="#4e657c"/></g>
+  <g id="j"><rect width="8" height="8" fill="#344458"/></g>
+  <g id="m"><rect width="8" height="8" fill="#818a87"/><rect y="7" width="8" height="1" fill="#525f60"/></g>
+  <g id="o"><rect width="8" height="8" fill="#ea853c"/></g>
+  <g id="p"><rect width="8" height="8" fill="#744639"/></g>
+  <g id="r"><rect width="8" height="8" fill="#ba6252"/></g>
+  <g id="s"><rect width="8" height="8" fill="#7bcee1"/></g>
+  <g id="t"><rect width="8" height="8" fill="#55afa0"/></g>
+  <g id="u"><rect width="8" height="8" fill="#963a2a"/></g>
+  <g id="v"><rect width="8" height="8" fill="#9381bc"/></g>
+  <g id="w"><rect width="8" height="8" fill="#dbdcd3"/></g>
+  <g id="x"><rect width="8" height="8" fill="#c0ffce"/></g>
+  <g id="y"><rect width="8" height="8" fill="#ffd490"/></g>
+  <g id="z"><rect width="8" height="8" fill="#667d60"/></g>
+  <g id="Q"><rect width="8" height="8" fill="#ffffff"/></g>
+  <g id="1"><rect width="8" height="8" fill="#ffffff" opacity=".12"/></g>
+  <g id="2"><rect width="8" height="8" fill="#ffffff" opacity=".28"/></g>
+  <g id="3"><rect width="8" height="8" fill="#ffffff" opacity=".55"/></g>
+  <g id="4"><rect width="8" height="8" fill="#ffffff" opacity=".82"/></g>
+</tiles>

@@ -600,7 +600,7 @@ public static partial class Hooks
                         if(worker.Task is not (5 or 6))continue;
                         var here=P(worker.Pos);
                         float r=Mathf.Clamp(u*.68f,12,32);
-                        Mount197(plan,"suit",Square196(here,r),Mathf.Atan2(worker.Facing.Y,worker.Facing.X),gold);
+                        CourierArt.DrawCrew(plan, worker, here, r);
                         CourierArt.DrawLoad(plan, worker, here, r);
                     }
                     return;
@@ -629,8 +629,8 @@ public static partial class Hooks
                 foreach (var a in crew)
                 {
                     var point = P(a.Pos);
-                    if (a.Member == selected) plan.DrawArc(point, r * .72f, 0, Mathf.Tau, 24, Colors.White, 2, true);
-                    Mount197(plan, "suit", Square196(point, r), Mathf.Atan2(a.Facing.Y, a.Facing.X), uniforms[(int)a.Role]);
+                    if (a.Member == selected) Boundary(plan, point, r * .72f, Colors.White, "focus");
+                    CourierArt.DrawCrew(plan, a, point, r);
                 }
                 foreach (var a in crew)
                     if (a.Carry != 0) CourierArt.DrawLoad(plan, a, P(a.Pos), r);

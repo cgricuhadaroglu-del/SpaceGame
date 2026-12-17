@@ -107,23 +107,6 @@ public static partial class Hooks
         return true;
     }
 
-    static void Suit196(CanvasItem target, Vector2 position, float heading, int row, int frame,
-                        int work = 0, float time = 0f)
-    {
-        var uniform=row switch {1=>new Color("ffcd64"),2=>new Color("65ceff"),3=>new Color("ff8271"),_=>Colors.White};
-        target.DrawSetTransform(position,heading,Vector2.One);
-        var size=new Vector2(.39f,.47f)*DeckUnit;
-        float stride=frame==1?.024f:frame==3?-.024f:0;
-        target.DrawTextureRect(GridTexture("suit"),new Rect2(-size*.5f+Vector2.Down*stride*DeckUnit,size),false,uniform);
-        if (work != 0)
-        {
-            int index = ((int)(time * 11f) & 3) + (work == 1 ? 12 : 4);
-            Place(target, "fx", index, DeckSprite(Vector2.Right * (.39f * DeckUnit), DeckUnit * .5f),
-                  work == 1 ? Colors.White : new Color(.45f, .91f, 1.38f));
-        }
-        target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
-    }
-
     public static void Station196(ShipView view, CanvasItem target, PlacedPart p, int room)
     {
         var ship = view.Ship;
@@ -141,7 +124,7 @@ public static partial class Hooks
         // Low-detail simulations have no agent list. Occupy the bridge in this
         // case only, so a simulated crew member is never drawn twice.
         if (kind != CabinType.Bridge || ship.Agents is { Count: > 0 } || ship.Crew <= 0) return;
-        Suit196(target, DeckBounds(ship.Design, p).GetCenter(), Mathf.DegToRad(p.Rot), 0, 0);
+        CourierArt.DrawSuit(target, DeckBounds(ship.Design, p).GetCenter(), .47f * DeckUnit, Mathf.DegToRad(p.Rot), Colors.White);
     }
 
     public static void Interior196(ShipView view, CanvasItem target, float time, bool detail)
@@ -163,12 +146,15 @@ public static partial class Hooks
             foreach (var agent in agents)
             {
                 var pos = Units.ToPixels(design.CellToLocal(agent.Pos));
-                var facing = new Vector2(agent.Facing.X, agent.Facing.Y);
-                float angle = facing.LengthSquared() < .01f ? 0f : facing.Angle();
-                int frame = !detail || agent.Path == null ? 0 : (int)(agent.Walk * (36f / Mathf.Tau)) & 3;
-                int row = (int)agent.Role switch { 0 => 1, 1 => 2, 2 => 3, _ => 0 };
-                int work = detail && agent.Task == 3 && agent.Wait > 0f ? (agent.Part == -2 ? 2 : 1) : 0;
-                Suit196(target, pos, angle, row, frame, work, time);
+                CourierArt.DrawCrew(target, agent, pos, .47f * DeckUnit);
+                if (detail && agent.Task == 3 && agent.Wait > 0f)
+                {
+                    var facing = new Vector2(agent.Facing.X, agent.Facing.Y);
+                    bool breach = agent.Part == -2;
+                    int index = ((int)(time * 11f) & 3) + (breach ? 4 : 12);
+                    Place(target, "fx", index, DeckSprite(pos + facing * (.39f * DeckUnit), DeckUnit * .5f),
+                        breach ? new Color(.45f, .91f, 1.38f) : Colors.White);
+                }
             }
             // Draw loads last so a passing crewmate cannot cover a delivery.
             foreach (var agent in agents)

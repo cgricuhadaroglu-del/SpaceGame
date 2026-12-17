@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+  <g fill="#101c29">
+    <rect x="5" y="13" width="22" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/>
+    <rect x="15" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="25" y="14" width="2" height="1"/>
+    <rect x="5" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/>
+    <rect x="18" y="15" width="1" height="1"/><rect x="25" y="15" width="2" height="1"/><rect x="6" y="16" width="2" height="1"/>
+    <rect x="15" y="16" width="3" height="1"/><rect x="25" y="16" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/>
+    <rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+    <rect x="8" y="18" width="7" height="1"/><rect x="18" y="18" width="7" height="1"/>
+  </g>
+  <g fill="#81919a">
+    <rect x="6" y="14" width="1" height="1"/><rect x="16" y="14" width="2" height="1"/>
+  </g>
+  <g fill="#a8b9bc">
+    <rect x="8" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/>
+  </g>
+  <g fill="#8aefef">
+    <rect x="9" y="14" width="4" height="1"/><rect x="20" y="14" width="3" height="1"/><rect x="8" y="15" width="2" height="1"/>
+    <rect x="19" y="15" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/>
+  </g>
+  <g fill="#5ca8c7">
+    <rect x="13" y="14" width="2" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="10" y="15" width="2" height="1"/>
+    <rect x="14" y="15" width="1" height="1"/><rect x="20" y="15" width="2" height="1"/><rect x="24" y="15" width="1" height="1"/>
+    <rect x="9" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/>
+    <rect x="24" y="16" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/>
+    <rect x="18" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/>
+  </g>
+  <g fill="#576c79">
+    <rect x="6" y="15" width="1" height="1"/><rect x="16" y="15" width="2" height="1"/>
+  </g>
+  <g fill="#255173">
+    <rect x="12" y="15" width="2" height="1"/><rect x="22" y="15" width="2" height="1"/><rect x="10" y="16" width="4" height="1"/>
+    <rect x="20" y="16" width="4" height="1"/><rect x="9" y="17" width="5" height="1"/><rect x="19" y="17" width="5" height="1"/>
+  </g>
+</svg>

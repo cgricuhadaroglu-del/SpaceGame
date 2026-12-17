@@ -16,16 +16,28 @@ public sealed class Station
     public Station(StationDef def)
     {
         Def = def;
+        Grid = StructureGrid.ForStation(def);
         Position = new Vector2(def.X, def.Y);
         Market = def.Market.Select(m => new MarketEntry { Good = m.Good, Stock = m.Stock, Target = m.Target, RatePerMinute = m.Rate }).ToList();
     }
 
     public StationDef Def { get; }
+    public StructureGrid Grid { get; }
     public string Id => Def.Id;
     public Vector2 Position { get; }
     public List<MarketEntry> Market { get; }
     /// <summary>Seviye 1-4 (World.StationGrowth); oyuncunun ticaretiyle büyür.</summary>
     public int Level { get; set; } = 1;
+
+    /// <summary>Yanaşma alanından gemiye en yakın bağlı iskeleyi dünya konumuyla verir.</summary>
+    public bool TryDock(Vector2 position, out Vector2 dock)
+    {
+        var offset = position - Position;
+        dock = default;
+        if (!(offset.Length() <= Def.Radius) || Grid.DockCount == 0) return false;
+        dock = Position + Grid.NearestDock(offset, Def.Radius, Level);
+        return true;
+    }
 
     public MarketEntry? Entry(string good) => Market.FirstOrDefault(m => m.Good == good);
 }

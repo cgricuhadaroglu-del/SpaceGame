@@ -1,9 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
-<path fill="#0c1d30" d="M2 4H46L57 15H124V49H57L46 60H2Z"/>
-<path fill="#526f80" d="M6 8H44L54 18V46L44 56H6Z"/>
-<path fill="#d2e8e8" d="M6 8H44L51 15H12V49L6 55ZM55 17H124V23H55ZM55 28H124V34H55ZM55 39H124V45H55Z"/>
-<path fill="#283850" d="M15 17H40L52 29V35L40 47H15Z"/>
-<path fill="#ff922e" d="M19 21H25V43H19ZM30 21H36V43H30ZM41 25L48 32L41 39ZM55 12H69V52H55ZM97 12H107V52H97Z"/>
-<path fill="#ffe3a9" d="M58 15H66V23H58ZM100 15H104V23H100Z"/>
-<path stroke="#253950" stroke-width="4" d="M59 32H65M59 41H65M100 32H104M100 41H104"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<use href="#bay" x="64"/>
+<defs>
+  <g id="tube">
+    <rect width="76" height="10" fill="#202c36"/>
+    <rect x="2" y="1" width="71" height="6" fill="#74828c"/>
+    <rect x="2" y="1" width="71" height="2" fill="#c7d1d0"/>
+    <rect x="58" width="7" height="8" fill="#a0acb2"/>
+  </g>
+  <g id="belt">
+    <rect width="30" height="10" fill="#202c36"/>
+    <rect x="2" y="2" width="22" height="6" fill="#c27d41"/>
+    <rect x="4" y="2" width="17" height="2" fill="#ffbf68"/>
+    <rect x="24" y="3" width="4" height="4" fill="#c7d1d0"/>
+  </g>
+  <g id="clamp">
+    <rect width="14" height="52" fill="#202c36"/>
+    <rect x="2" y="2" width="10" height="46" fill="#74828c"/>
+    <rect x="2" y="2" width="10" height="5" fill="#c7d1d0"/>
+    <rect x="2" y="11" width="10" height="7" fill="#ef9b46"/>
+    <rect x="2" y="33" width="10" height="7" fill="#ef9b46"/>
+  </g>
+</defs>
+<rect x="5" y="4" width="48" height="56" fill="#202c36"/>
+<rect x="7" y="6" width="42" height="50" fill="#a0acb2"/>
+<use href="#belt" x="11" y="9"/><use href="#belt" x="11" y="21"/>
+<use href="#belt" x="11" y="33"/><use href="#belt" x="11" y="45"/>
+<use href="#tube" x="52" y="9"/><use href="#tube" x="52" y="21"/>
+<use href="#tube" x="52" y="33"/><use href="#tube" x="52" y="45"/>
+<use href="#clamp" x="45" y="6"/><use href="#clamp" x="90" y="6"/>
 </svg>

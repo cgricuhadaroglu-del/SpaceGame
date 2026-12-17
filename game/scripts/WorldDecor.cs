@@ -101,52 +101,30 @@ public partial class WorldDecor : Node2D
         DrawMegaBack(_sim.CurrentSystem);
         foreach (var gate in _sim.CurrentSystem.Gates) DrawGate(gate);
 
-        var outline = new Color(0.08f, 0.07f, 0.08f);
-        AsteroidsBegin();
         foreach (var a in _sim.Asteroids)
         {
             if (a.Amount <= 0) continue;
             if (a.Good == "gas") { DrawGasCloud(a); continue; }
-            float k = 0.45f + 0.55f * Mathf.Sqrt(a.Amount / Mathf.Max(a.StartAmount, 0.01f));
-            float r = a.Radius * U * k;
             var center = Units.ToPixels(a.Position);
-            var unit = Shape(a);
-            var poly = new Vector2[unit.Length + 1];
-            for (int i = 0; i < unit.Length; i++) poly[i] = center + unit[i] * r;
-            poly[^1] = poly[0];
-
-            var ore = GoodColor(a.Good);
-            // 14.12 gerçekçi asteroit (WorldDecor.Asteroids.cs): doku hazırsa eski çokgen çizimin yerine
-            if (DrawRealAsteroid(a, r, center, ore)) continue;
-            var baseCol = new Color(0.33f, 0.3f, 0.28f).Lerp(ore, 0.14f);
-            // sanat turu v0.44: yıldızdan gelen ışık (aydınlık yüz, gölgeli yüz), kraterler, parlayan cevher kristalleri
-            var light = (Units.ToPixels(_sim.CurrentSystem.StarPosition) - center).Normalized();
-            DrawColoredPolygon(poly[..^1], baseCol.Darkened(0.35f));
-            var lit = new Vector2[unit.Length];
-            for (int i = 0; i < unit.Length; i++) lit[i] = center + light * r * 0.16f + unit[i] * r * 0.8f;
-            DrawColoredPolygon(lit, baseCol);
-            for (int i = 0; i < unit.Length; i++) lit[i] = center + light * r * 0.36f + unit[i] * r * 0.48f;
-            DrawColoredPolygon(lit, baseCol.Lightened(0.14f));
-            for (int i = 0; i < 2 + a.Variant % 2; i++)
+            if (!View.Grow(a.Radius * U).HasPoint(center)) continue;
+            float pitch = 2f * a.Radius * U / AsteroidGrid.Size;
+            var matrix = GridArt.Get("rock");
+            var vein = GridArt.Get(a.Good switch
             {
-                var cp = center + unit[(i * 4 + a.Variant + 1) % unit.Length] * r * 0.38f;
-                float cr = r * (0.1f + 0.04f * i);
-                DrawCircle(cp, cr, baseCol.Darkened(0.3f));
-                DrawArc(cp, cr, light.Angle() + Mathf.Pi - 1.2f, light.Angle() + Mathf.Pi + 1.2f, 8, baseCol.Lightened(0.25f), 1.2f, true);
-            }
-            for (int i = 0; i < 3; i++)
+                "ice" => "ice",
+                "crystal" or "void_shard" => "crystal",
+                _ => "ore"
+            });
+            var mineral = a.Good == "iron_ore" ? new Color(.84f, .69f, .61f) : Colors.White.Lerp(GoodColor(a.Good), .14f);
+            foreach (var cell in AsteroidGrid.Remaining(a))
             {
-                var op = center + unit[(i * 3 + a.Variant) % unit.Length] * r * 0.5f;
-                float os = r * (0.13f + 0.03f * i);
-                var dir = unit[(i * 3 + a.Variant) % unit.Length].Normalized(); var sd = dir.Orthogonal();
-                DrawColoredPolygon(new[] { op + dir * os * 1.5f, op + sd * os * 0.7f, op - dir * os * 0.8f, op - sd * os * 0.7f }, ore);
-                DrawColoredPolygon(new[] { op + dir * os * 1.5f, op + sd * os * 0.7f, op }, ore.Lightened(0.35f));
-                Glow.Disc(this, op, os * 2.4f, new Color(ore.Lightened(0.2f), 0.3f + 0.12f * Mathf.Sin((float)Time.GetTicksMsec() / 600f + a.Id + i)));
+                var at = center + new Vector2(cell.X - .5f, cell.Y - .5f) * pitch;
+                var tint = cell.Deposit ? mineral : Colors.White;
+                DrawTextureRect(cell.Deposit ? vein : matrix, new Rect2(at, Vector2.One * pitch), false,
+                                new Color(tint * cell.Light, 1f));
             }
-            DrawPolyline(poly, outline, 2.5f, true);
         }
 
-        AsteroidsEnd();
         foreach (var st in _sim.Stations) DrawStation(st);
         DrawHulks((float)Time.GetTicksMsec() / 1000f);
         foreach (var w in _sim.CurrentSystem.Wrecks) DrawWreck(w);
@@ -869,6 +847,6 @@ public partial class WorldDecor : Node2D
         float phase = (float)(_sim.Clock.SimSeconds + _sim.Clock.Alpha * SimClock.StepSeconds);
         if (ChargeGate == gate.Id) phase += Charge * Charge * 4f;
         var (label, light) = StarGates.Flight(this, gate, _sim, c, r, phase);
-        WorldLabel(c + Vector2.Up * (r * 1.6f + 10), label, light);
+        WorldLabel(c + Vector2.Up * (r * 1.72f + 10), label, light);
     }
 }

@@ -1290,37 +1290,21 @@ public partial class ShipView : Node2D
     public static readonly Color[] RoleColors = { new(0.96f, 0.78f, 0.3f), new(0.38f, 0.8f, 1f), new(1f, 0.45f, 0.36f) };
 
     /// <summary>
-    /// Tek tek tayfa (tur 33): koridordan yürüyen küçük figürler. Rol rengi gövdede, taşıdığı yük önünde
+    /// Tek tek tayfa (tur 33): koridordan yürüyen küçük figürler. Rol rengi kask ve omuzlarda, taşıdığı yük önünde
     /// (mermi sandığı turuncu, enerji hücresi yeşil, füze kırmızı), çalışırken kıvılcım/sprey.
     /// </summary>
     private void DrawAgents(ShipDesign design, System.Collections.Generic.List<Uzay.Sim.World.CrewAgent> agents, float t)
     {
-        var outline = new Color(0.03f, 0.03f, 0.04f);
-        const float U = ShipView.U * 0.95f; // 14.12 kullanıcı: "dev gibi insanlar" -> insan ölçeği: omuz ~0,3 hücre, koridora rahat sığar (v0.44te 2.5 idi)
         foreach (var a in agents)
         {
             var pos = Units.ToPixels(design.CellToLocal(a.Pos));
+            CourierArt.DrawCrew(_t, a, pos, U * .47f);
+            if (!CrewDetail) continue;
             var col = RoleColors[(int)a.Role];
-            if (!CrewDetail) { _t.DrawCircle(pos, U * 0.12f, outline); _t.DrawCircle(pos, U * 0.085f, col); continue; }
             var f = new Vector2(a.Facing.X, a.Facing.Y);
-            if (f.LengthSquared() < 0.01f) f = Vector2.Right;
+            if (f.LengthSquared() < .01f) f = Vector2.Right;
             var side = f.Orthogonal();
             bool moving = a.Path is not null;
-            float swing = moving ? Mathf.Sin(a.Walk * 9f) : 0f;
-            // v0.49: sade figür. Yumuşak gölge, rol renginde yuvarlak tulum, sırt çantası, baş. Yürürken iki ayak sırayla öne çıkar.
-            _t.DrawCircle(pos + new Vector2(U * 0.03f, U * 0.05f), U * 0.2f, new Color(0f, 0f, 0f, 0.3f));
-            if (moving)
-            {
-                _t.DrawCircle(pos + side * U * 0.08f + f * U * 0.12f * swing, U * 0.055f, outline);
-                _t.DrawCircle(pos - side * U * 0.08f - f * U * 0.12f * swing, U * 0.055f, outline);
-            }
-            _t.DrawCircle(pos, U * 0.17f, outline);
-            _t.DrawCircle(pos, U * 0.14f, col);
-            _t.DrawCircle(pos - f * U * 0.03f + new Vector2(-U * 0.04f, -U * 0.05f), U * 0.07f, col.Lightened(0.3f));   // omuz parlaması
-            _t.DrawCircle(pos - f * U * 0.1f, U * 0.065f, col.Darkened(0.5f));                                      // sırt çantası
-            _t.DrawCircle(pos + f * U * 0.04f, U * 0.09f, outline);
-            _t.DrawCircle(pos + f * U * 0.04f, U * 0.072f, new Color(0.95f, 0.8f, 0.66f));                          // yüz
-            _t.DrawCircle(pos + f * U * 0.015f, U * 0.062f, new Color(0.26f, 0.19f, 0.14f));                        // saç (arkada)
             // iş başında: kaynak kıvılcımı / söndürme spreyi
             if (a.Task == 3 && a.Wait > 0)
             {

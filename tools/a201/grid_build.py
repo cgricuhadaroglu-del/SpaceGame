@@ -74,6 +74,11 @@ def fit_module(svg, part):
     return True
 
 def art(out):
+    if __package__:
+        from .tilebook import assemble, compile_cells
+    else:
+        from tilebook import assemble, compile_cells
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     grid = out / 'Grid'
     grid.mkdir(exist_ok=True)
     source = root / 'grid'
@@ -85,12 +90,13 @@ def art(out):
             raise ValueError("Duplicate sprite: " + file.stem)
         sprites.add(file.stem)
         shutil.copyfile(file, grid / file.name)
+    assemble(source, grid, sprites)
     # The renderer consumes these layers directly. Fail before packaging if any
     # is absent, rather than letting a generic hull tile stand in for it.
     required = {
         'gate', 'gate_frame', 'gate_flux', 'gate_lamps', 'gate_rotor', 'gate_seal',
         'traffic_courier', 'traffic_tug', 'traffic_freighter', 'traffic_jet',
-        'station_frontier', 'station_trade', 'carry_ammo', 'carry_missile', 'carry_cell',
+        'station_frontier', 'station_trade', 'suit_trim', 'suit_boot', 'suit_gloves', 'carry_crate', 'carry_ammo', 'carry_missile', 'carry_cell',
         'wreck', 'wreck_drive', 'wreck_keel', 'wreck_shard', 'wreck_heat', 'crate',
         'airlock_frame', 'airlock_lamps', 'airlock_panels',
     }
@@ -116,19 +122,29 @@ def art(out):
         raise ValueError(f'Alias masks a sprite: {aliases.keys() & sprites}')
     # Composite the two authored layers in the distribution. Keep the family for fallback.
     fittings = ET.parse(source/'fittings.xml').getroot()
-    ids = [path.attrib['id'] for group in fittings for path in group]
-    if len(set(ids)) != len(ids) or set(ids) != aliases.keys():
-        raise ValueError(('fittings', set(ids) ^ aliases.keys()))
-    for group in fittings:
-        for path in group:
-            name = path.attrib['id']
-            base = (grid/(aliases[name]+'.svg')).read_text(encoding='utf8')
-            svg = ET.fromstring(base)
-            w, h = (int(svg.attrib[key])/32 for key in ('width','height'))
-            layer = ET.Element('g',group.attrib,transform=f'scale({w} {h}) translate(3 16) scale(.43)' if not name.startswith('armor_') else f'scale({w} {h}) translate(6 11) scale(.49)')
-            layer.append(path)
-            composite = base.replace('</svg>',ET.tostring(layer, encoding='unicode')+'</svg>')
-            (grid/(name+'.svg')).write_text(composite,encoding='utf8')
+    fittings = {piece.attrib['id']: piece for piece in fittings}
+    equipment = {}
+    for row in (source / 'equipment.txt').read_text(encoding='utf8').splitlines():
+        family, color, *ports = row.split()
+        names = [k for k, parent in aliases.items() if parent == family]
+        if len(ports) != len(names) or len(set(ports)) != len(ports):
+            raise ValueError(f'Check equipment on {family}: {len(ports)} for {len(names)}')
+        for name, port in zip(names, ports):
+            equipment[name] = ('#' + color, fittings[port])
+    if equipment.keys() != aliases.keys():
+        raise ValueError(('fittings', equipment.keys() ^ aliases.keys()))
+    for name, (color, port) in equipment.items():
+        base = (grid/(aliases[name]+'.svg')).read_text(encoding='utf8')
+        svg = ET.fromstring(base)
+        x, y, width, height = map(float, svg.attrib['viewBox'].split())
+        # A service socket stays square on long rooms and on tapered armor.
+        unit = min(width, height) / 32
+        px = x + (width / 2 - 6 * unit if name.startswith('armor_') else 3 * unit)
+        py = y + height - 10 * unit
+        layer = ET.Element('g', fill=color, transform=f'translate({px:g} {py:g}) scale({unit:g})')
+        layer.append(port)
+        composite = base.replace('</svg>', ET.tostring(layer, encoding='unicode')+'</svg>')
+        (grid/(name+'.svg')).write_text(composite, encoding='utf8')
     parts = {json.loads(f.read_text(encoding='utf-8-sig'))['id']
              for f in (repo/'game/data/parts').glob('*.json')}
     missing = parts - sprites - aliases.keys()
@@ -153,11 +169,13 @@ def art(out):
         for v in variants:
             if part['category'] not in v['categories'] or part.get('tier',1)>v.get('maxTier',4):
                 continue
-            layer = ET.Element('g',transform=f'scale({w} {h})')
+            side = min(w, h)
+            layer = ET.Element('g', transform=f'translate({(w-side)*16} {(h-side)*16}) scale({side})')
             layer.append(badges[v['id']])
             textured = base.replace('</svg>',ET.tostring(layer,encoding='unicode')+'</svg>')
             (grid/(part['id']+'@'+v['id']+'.svg')).write_text(textured,encoding='utf8')
-    print(len(parts), 'parts,', len(sprites), 'SVGs')
+    cells = sum(compile_cells(path) for path in sorted(grid.glob('*.svg')))
+    print(len(parts), 'parts,', len(sprites), 'base SVGs,', cells, 'square cells')
     shutil.copyfile(source/'modules.txt', grid/'modules.txt')
     strings = (repo/'game/locale/strings.csv').read_text(encoding='utf8')
     labels = [line for line in strings.splitlines() if line.startswith('GRID_')]

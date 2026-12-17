@@ -43,11 +43,6 @@ public static partial class Hooks
             if (image.LoadSvgFromString(File.ReadAllText(path+".svg")) != Error.Ok)
                 throw new InvalidDataException(path);
         }
-        else if (File.Exists(path+".png"))
-        {
-            if (image.LoadPngFromBuffer(File.ReadAllBytes(path+".png")) != Error.Ok)
-                throw new InvalidDataException(path);
-        }
         else
         {
             if(id.Contains('@'))return gridTextures[id]=GridTexture(id.Split('@')[0]);

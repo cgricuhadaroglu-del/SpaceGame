@@ -6,6 +6,8 @@ const LAYERS = [
     "gate", "gate_frame", "gate_rotor", "gate_flux", "gate_lamps", "gate_seal",
     "wreck", "wreck_drive", "wreck_keel", "wreck_heat", "wreck_shard",
     "traffic_courier", "traffic_freighter", "traffic_tug", "traffic_jet",
+    "focus", "shield", "range", "suit_trim", "suit_gloves", "suit_boot", "suit", "carry_crate",
+    "planet", "giant", "lava", "frozen", "star", "rock", "crystal", "ice",
     "station_frontier", "station_trade", "carry_cell", "carry_ammo", "carry_missile"
 ]
 var failures := 0

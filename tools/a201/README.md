@@ -4,6 +4,7 @@ Depo kökünde .NET 8 SDK ve Python 3.10 veya üstünü kullan. Girdiler açılm
 
 ```sh
 dotnet test Uzay.sln
+python3 -m unittest discover -s tools/a201/Tests
 python3 tools/a201/grid_build.py ../girdi/A201 ../lib/Mono.Cecil.dll ../cikti/SpaceGame-A201-Win64 --jit
 ```
 
@@ -11,16 +12,16 @@ Araç, tanıdığı A201 çalışma zamanını doğrular ve mevcut bağlantılar
 
 ## Görseller
 
-- `grid` ve `grid/interior` altında her çizimin tek kaynağı bulunur. Derleme aynı adı taşıyan ikinci çizimi reddeder.
-- `airlock_frame.svg`, `airlock_panels.svg` ve `airlock_lamps.svg` dosyalarını atölye, tayfa ekranı ve uçuş ortak kullanır.
-- `art` altında dağıtımın 13 kaynak atlası bulunur. Atlaslar değiştiğinde Pillow ve NumPy ile `python3 tools/a201/Source/slice_atlases.py` çalıştır. Üretilen kareleri ayrı bir PCK kopyasına yazmak için `python3 tools/a201/Source/pack.py <kaynak.pck> tools/a201/frames <yeni.pck>` kullan. Dağıtım derlemesi, girdi PCK'sında bulunan kareleri korur.
-- Oyun ikili dosyalarında kayıtlı işlev adları ve doku yolları uyumluluk için sabittir.
+- A201 bütün nesneleri `grid` ve `grid/interior` içindeki elle düzenlenmiş kare planlardan kurar. Hazır çizim kullanma. `.tiles` haritalarında ilk satır kimlik ve piksel boyutudur. Her harf `hardware.xml` içindeki bir kareye, nokta boşluğa karşılık gelir.
+- SVG kaynağında düz renkli satırlar diğer hücrelerle aynı kurala tabidir. `tilebook.py` her şeridi farklı boyutlarda karelere ayırır. Son çıktıda yalnızca kare, grup ve dosya içi hücre bağlantılarına izin verilir. Eğriler, harici resimler ve hücreleri esneten dönüşümler derlemeyi durdurur.
+- 16×16 istasyon ve 32×32 kapı planları simülasyona da gömülür. Plan değişirse simülasyon ve paketi birlikte derle. `airlock_frame`, `airlock_panels` ve `airlock_lamps` katmanlarını atölye, tayfa ekranı ve uçuş ortak kullanır.
+- Paketleme eski görsel atlaslarını PCK kopyasından çıkarır. Ses ve yazı tipi kayıtları korunur. Uygulama imzaları ve simge sıra numaraları sabittir.
 
 ## Oyun içi kontrol
 
 Serbest atölyede Kapılar sekmesini aç. Ortak duvarda kapı ekle, kaldır ve geri al. Yolu dene ile iki nokta seç. F5 ile uçuşa geçip B ile döndüğünde kapının kaldığını doğrula. Kariyer kaydını yükledikten sonra gemi konumu ile krediyi karşılaştır.
 
-Paketleme sonrası Godot 4.7.2 ile depo kökünden şu denetimi çalıştır. Betik, Grid çizimlerini yükler, dört yönde döndürür ve 24 katmanın birbirinden farklı olduğunu doğrular.
+Paketleme sonrası Godot 4.7.2 ile depo kökünden şu denetimi çalıştır. Betik, Grid çizimlerini yükler, dört yönde döndürür ve 40 katmanın birbirinden farklı olduğunu doğrular.
 
 ```sh
 godot --headless --script "$PWD/tools/a201/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A201-Win64/Grid"

@@ -1,50 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="192" viewBox="0 0 160 96">
-  <defs>
-    <linearGradient id="steel" x2="0" y2="1">
-      <stop stop-color="#f8f6e8"/><stop offset=".25" stop-color="#d2dedc"/>
-      <stop offset=".8" stop-color="#7b919d"/><stop offset="1" stop-color="#40596a"/>
-    </linearGradient>
-    <linearGradient id="rescue" x2="0" y2="1">
-      <stop stop-color="#ffa888"/><stop offset=".23" stop-color="#f15b44"/>
-      <stop offset=".7" stop-color="#c93737"/><stop offset="1" stop-color="#772734"/>
-    </linearGradient>
-    <radialGradient id="canopy" cx=".25" cy=".27" r=".78">
-      <stop stop-color="#c7ffff"/><stop offset=".44" stop-color="#57deef"/>
-      <stop offset=".84" stop-color="#1b7aa1"/><stop offset="1" stop-color="#224a6d"/>
-    </radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="192" viewBox="0 0 160 96">
+<defs>
+    <!-- Every structural cell has a 16 × 16 footprint. -->
+    <g id="frame">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#465460"/>
+      <rect x="1" y="1" width="13" height="12" fill="#74828c"/>
+      <rect x="1" y="1" width="13" height="2" fill="#a0acb2"/>
+      <rect x="1" y="1" width="6" height="1" fill="#c7d1d0"/>
+    </g>
+    <g id="plate">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="2" width="11" height="10" fill="#a0acb2"/>
+      <rect x="2" y="2" width="1" height="10" fill="#c7d1d0"/>
+      <rect x="3" y="3" width="2" height="2" fill="#74828c"/>
+      <rect x="10" y="9" width="2" height="2" fill="#74828c"/>
+      <rect x="5" y="12" width="5" height="2" fill="#465460"/>
+    </g>
+    <g id="vent">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#202c36"/>
+      <rect x="4" y="4" width="8" height="1" fill="#a0acb2"/>
+      <rect x="4" y="7" width="8" height="1" fill="#74828c"/>
+      <rect x="4" y="10" width="8" height="1" fill="#74828c"/>
+    </g>
+    <g id="room">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="4" width="12" height="5" fill="#202c36"/>
+      <rect x="3" y="5" width="4" height="2" fill="#75b1ca"/>
+      <rect x="9" y="5" width="4" height="2" fill="#b1d6dc"/>
+      <rect x="3" y="10" width="8" height="2" fill="#a0acb2"/>
+      <rect x="11" y="10" width="2" height="2" fill="#465460"/>
+    </g>
+    <g id="hold">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#465460"/>
+      <rect x="4" y="3" width="8" height="8" fill="#a0acb2"/>
+      <rect x="4" y="3" width="8" height="3" fill="#d49b5b"/>
+      <rect x="5" y="7" width="2" height="4" fill="#74828c"/>
+      <rect x="9" y="7" width="2" height="4" fill="#74828c"/>
+    </g>
+    <g id="lock">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="3" fill="#74828c"/>
+      <rect x="1" y="12" width="14" height="3" fill="#465460"/>
+      <rect x="3" y="5" width="10" height="6" fill="#465460"/>
+      <rect x="4" y="6" width="8" height="2" fill="#d49b5b"/>
+      <rect x="1" y="1" width="3" height="2" fill="#c7d1d0"/>
+      <rect x="12" y="1" width="3" height="2" fill="#a0acb2"/>
+    </g>
+    <g id="spine">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" width="3" height="16" fill="#74828c"/>
+      <rect x="12" width="3" height="16" fill="#465460"/>
+      <rect x="6" width="4" height="16" fill="#465460"/>
+      <rect x="1" y="3" width="14" height="3" fill="#a0acb2"/>
+      <rect x="1" y="10" width="14" height="2" fill="#74828c"/>
+    </g>
+    <g id="deck">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#374550"/>
+      <rect x="2" y="2" width="2" height="2" fill="#74828c"/>
+      <rect x="12" y="12" width="2" height="2" fill="#465460"/>
+    </g>
+    <g id="drive">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="2" width="4" height="12" fill="#74828c"/>
+      <rect x="0" y="4" width="3" height="8" fill="#98dcf1"/>
+      <rect x="6" y="1" width="9" height="14" fill="#465460"/>
+      <rect x="7" y="1" width="7" height="2" fill="#c7d1d0"/>
+      <rect x="7" y="5" width="2" height="8" fill="#a0acb2"/>
+      <rect x="11" y="5" width="2" height="8" fill="#74828c"/>
+    </g>
+    <g id="bridge">
+      <use xlink:href="#plate"/>
+      <rect x="6" y="2" width="7" height="12" fill="#202c36"/>
+      <rect x="7" y="3" width="4" height="10" fill="#609bba"/>
+      <rect x="7" y="3" width="4" height="4" fill="#a9d9e6"/>
+      <rect x="2" y="6" width="2" height="5" fill="#465460"/>
+    </g>
+    <g id="paint">
+      <use xlink:href="#plate"/>
+      <rect x="3" y="4" width="10" height="7" fill="#b86961"/>
+      <rect x="3" y="4" width="10" height="2" fill="#cc887f"/>
+    </g>
   </defs>
-  <!-- Twin work booms forming a docking yoke, with rubberized bumpers. -->
-  <path fill="#344858" stroke="#091726" stroke-width="5" stroke-linejoin="round"
-        d="M20 19H40L51 9H74L84 16H129L136 9H152V36H133L127 29H108V67H127L133 60H152V87H136L129 80H84L74 87H51L40 77H20Z"/>
-  <path fill="url(#steel)" stroke="#24364a" stroke-width="2"
-        d="M80 15H137V27H80ZM80 69H137V81H80Z"/>
-  <path fill="url(#rescue)" stroke="#172637" stroke-width="3"
-        d="M71 13H112L118 18V30H71ZM71 83H112L118 78V66H71Z"/>
-  <path fill="#f3f1d7" d="M91 14H99V28H91ZM91 68H99V82H91Z"/>
-  <path fill="#ffc350" d="M135 11H145V34H135ZM135 62H145V85H135Z"/>
-  <path fill="#272933" d="M135 14L145 20V25L135 19ZM135 23L145 29V34L135 28ZM135 62L145 68V73L135 67ZM135 71L145 77V82L135 76Z"/>
-  <path fill="#111c2c" d="M146 9H155V36H146ZM146 60H155V87H146Z"/>
-  <path fill="#8c9aab" d="M149 12H152V31H149ZM149 65H152V84H149Z"/>
-  <!-- Paired heavy drives with protruding red service fairings. -->
-  <path fill="url(#steel)" stroke="#0c1c2a" stroke-width="3" d="M10 19H42V41H10ZM10 55H42V77H10Z"/>
-  <path fill="#1c3043" d="M17 20H25V40H17ZM17 56H25V76H17Z"/>
-  <path fill="#2cbfff" d="M7 19H14V41H7ZM7 55H14V77H7Z"/>
-  <path fill="#defeff" d="M8 22H12V38H8ZM8 58H12V74H8Z"/>
-  <path fill="url(#rescue)" stroke="#152335" stroke-width="2.5"
-        d="M28 18L42 7H70L80 22L66 40H35L28 33ZM28 78L42 89H70L80 74L66 56H35L28 63Z"/>
-  <path fill="#19293a" d="M35 20H52V33H35ZM35 63H52V76H35Z"/>
-  <path stroke="#798c93" stroke-width="2" d="M39 21V32M44 21V32M49 21V32M39 64V75M44 64V75M49 64V75"/>
-  <path fill="#ffc852" d="M56 10H68V15H56ZM56 81H68V86H56Z"/>
-  <path fill="#ff6959" d="M41 6H52V11H41Z"/>
-  <path fill="#50ffb0" d="M41 85H52V90H41Z"/>
-  <!-- Pressurized central cabin, external turntable and panoramic glass. -->
-  <path fill="url(#steel)" stroke="#112435" stroke-width="3.5"
-        d="M28 43L53 34L65 20H89L109 32L116 42V54L109 64L89 76H65L53 62L28 53Z"/>
-  <path fill="#3a5262" d="M31 45L62 38V58L31 51Z"/>
-  <circle cx="69" cy="48" r="15" fill="#263b4a" stroke="#172333" stroke-width="2"/>
-  <circle cx="69" cy="48" r="11" fill="url(#rescue)"/>
-  <path fill="#e7eadc" d="M66 40H72V45H77V51H72V56H66V51H61V45H66Z"/>
-  <path fill="url(#canopy)" stroke="#122535" stroke-width="3" d="M88 29L103 36L110 43V53L103 60L88 67L83 58V38Z"/>
-  <path fill="none" stroke="#243b4b" stroke-width="2.6" d="M84 39L109 44M84 57L109 52"/>
-  <path fill="#fcce7c" d="M110 37H116V42H110ZM110 54H116V59H110Z"/>
+  <use xlink:href="#paint" x="32" y="0"/><use xlink:href="#plate" x="48" y="0"/><use xlink:href="#lock" x="144" y="0"/>
+  <use xlink:href="#drive" x="0" y="16"/><use xlink:href="#vent" x="16" y="16"/><use xlink:href="#plate" x="32" y="16"/><use xlink:href="#frame" x="48" y="16"/>
+  <use xlink:href="#paint" x="64" y="16"/><use xlink:href="#paint" x="80" y="16"/><use xlink:href="#spine" x="96" y="16"/><use xlink:href="#spine" x="112" y="16"/>
+  <use xlink:href="#lock" x="128" y="16"/><use xlink:href="#lock" x="144" y="16"/>
+  <use xlink:href="#paint" x="16" y="32"/><use xlink:href="#vent" x="32" y="32"/><use xlink:href="#room" x="48" y="32"/><use xlink:href="#bridge" x="64" y="32"/>
+  <use xlink:href="#plate" x="80" y="32"/>
+  <use xlink:href="#paint" x="16" y="48"/><use xlink:href="#vent" x="32" y="48"/><use xlink:href="#room" x="48" y="48"/><use xlink:href="#bridge" x="64" y="48"/>
+  <use xlink:href="#plate" x="80" y="48"/>
+  <use xlink:href="#drive" x="0" y="64"/><use xlink:href="#vent" x="16" y="64"/><use xlink:href="#plate" x="32" y="64"/><use xlink:href="#frame" x="48" y="64"/>
+  <use xlink:href="#paint" x="64" y="64"/><use xlink:href="#paint" x="80" y="64"/><use xlink:href="#spine" x="96" y="64"/><use xlink:href="#spine" x="112" y="64"/>
+  <use xlink:href="#lock" x="128" y="64"/><use xlink:href="#lock" x="144" y="64"/>
+  <use xlink:href="#paint" x="32" y="80"/><use xlink:href="#plate" x="48" y="80"/><use xlink:href="#lock" x="144" y="80"/>
 </svg>

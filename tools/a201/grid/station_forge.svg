@@ -1,7 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<path fill="#212d3f" d="M5 8H39V45H89V8H123V83H96V111H32V83H5Z"/>
-<path fill="#788495" d="M10 12H34V63H10ZM94 12H118V63H94ZM10 68H118V78H10ZM39 85H89V106H39Z"/>
-<path stroke="#cf653a" stroke-width="8" d="M8 21H36M8 37H36M8 53H36M92 21H120M92 37H120M92 53H120"/>
-<path fill="#562f2c" stroke="#ffba65" stroke-width="3" d="M64 28L94 58L64 88L34 58Z"/>
-<path fill="#fff5b4" d="M64 41L81 58L64 75L47 58ZM44 94H84V99H44Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+<defs>
+    <!-- Every structural cell has a 16 × 16 footprint. -->
+    <g id="frame">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#465460"/>
+      <rect x="1" y="1" width="13" height="12" fill="#74828c"/>
+      <rect x="1" y="1" width="13" height="2" fill="#a0acb2"/>
+      <rect x="1" y="1" width="6" height="1" fill="#c7d1d0"/>
+    </g>
+    <g id="plate">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="2" width="11" height="10" fill="#a0acb2"/>
+      <rect x="2" y="2" width="1" height="10" fill="#c7d1d0"/>
+      <rect x="3" y="3" width="2" height="2" fill="#74828c"/>
+      <rect x="10" y="9" width="2" height="2" fill="#74828c"/>
+      <rect x="5" y="12" width="5" height="2" fill="#465460"/>
+    </g>
+    <g id="vent">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#202c36"/>
+      <rect x="4" y="4" width="8" height="1" fill="#a0acb2"/>
+      <rect x="4" y="7" width="8" height="1" fill="#74828c"/>
+      <rect x="4" y="10" width="8" height="1" fill="#74828c"/>
+    </g>
+    <g id="room">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="4" width="12" height="5" fill="#202c36"/>
+      <rect x="3" y="5" width="4" height="2" fill="#75b1ca"/>
+      <rect x="9" y="5" width="4" height="2" fill="#b1d6dc"/>
+      <rect x="3" y="10" width="8" height="2" fill="#a0acb2"/>
+      <rect x="11" y="10" width="2" height="2" fill="#465460"/>
+    </g>
+    <g id="hold">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#465460"/>
+      <rect x="4" y="3" width="8" height="8" fill="#a0acb2"/>
+      <rect x="4" y="3" width="8" height="3" fill="#d49b5b"/>
+      <rect x="5" y="7" width="2" height="4" fill="#74828c"/>
+      <rect x="9" y="7" width="2" height="4" fill="#74828c"/>
+    </g>
+    <g id="lock">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="3" fill="#74828c"/>
+      <rect x="1" y="12" width="14" height="3" fill="#465460"/>
+      <rect x="3" y="5" width="10" height="6" fill="#465460"/>
+      <rect x="4" y="6" width="8" height="2" fill="#d49b5b"/>
+      <rect x="1" y="1" width="3" height="2" fill="#c7d1d0"/>
+      <rect x="12" y="1" width="3" height="2" fill="#a0acb2"/>
+    </g>
+    <g id="spine">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" width="3" height="16" fill="#74828c"/>
+      <rect x="12" width="3" height="16" fill="#465460"/>
+      <rect x="6" width="4" height="16" fill="#465460"/>
+      <rect x="1" y="3" width="14" height="3" fill="#a0acb2"/>
+      <rect x="1" y="10" width="14" height="2" fill="#74828c"/>
+    </g>
+    <g id="deck">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#374550"/>
+      <rect x="2" y="2" width="2" height="2" fill="#74828c"/>
+      <rect x="12" y="12" width="2" height="2" fill="#465460"/>
+    </g>
+  </defs>
+  <use xlink:href="#plate" x="16" y="16"/><use xlink:href="#lock" x="32" y="16"/><use xlink:href="#lock" x="48" y="16"/><use xlink:href="#plate" x="64" y="16"/>
+  <use xlink:href="#plate" x="176" y="16"/><use xlink:href="#lock" x="192" y="16"/><use xlink:href="#lock" x="208" y="16"/><use xlink:href="#plate" x="224" y="16"/>
+  <use xlink:href="#plate" x="16" y="32"/><use xlink:href="#room" x="32" y="32"/><use xlink:href="#room" x="48" y="32"/><use xlink:href="#plate" x="64" y="32"/>
+  <use xlink:href="#plate" x="176" y="32"/><use xlink:href="#room" x="192" y="32"/><use xlink:href="#room" x="208" y="32"/><use xlink:href="#plate" x="224" y="32"/>
+  <use xlink:href="#vent" x="16" y="48"/><use xlink:href="#hold" x="32" y="48"/><use xlink:href="#hold" x="48" y="48"/><use xlink:href="#vent" x="64" y="48"/>
+  <use xlink:href="#vent" x="176" y="48"/><use xlink:href="#hold" x="192" y="48"/><use xlink:href="#hold" x="208" y="48"/><use xlink:href="#vent" x="224" y="48"/>
+  <use xlink:href="#vent" x="16" y="64"/><use xlink:href="#hold" x="32" y="64"/><use xlink:href="#hold" x="48" y="64"/><use xlink:href="#vent" x="64" y="64"/>
+  <use xlink:href="#vent" x="176" y="64"/><use xlink:href="#hold" x="192" y="64"/><use xlink:href="#hold" x="208" y="64"/><use xlink:href="#vent" x="224" y="64"/>
+  <use xlink:href="#vent" x="16" y="80"/><use xlink:href="#hold" x="32" y="80"/><use xlink:href="#hold" x="48" y="80"/><use xlink:href="#vent" x="64" y="80"/>
+  <use xlink:href="#plate" x="96" y="80"/><use xlink:href="#plate" x="112" y="80"/><use xlink:href="#plate" x="128" y="80"/><use xlink:href="#plate" x="144" y="80"/>
+  <use xlink:href="#vent" x="176" y="80"/><use xlink:href="#hold" x="192" y="80"/><use xlink:href="#hold" x="208" y="80"/><use xlink:href="#vent" x="224" y="80"/>
+  <use xlink:href="#frame" x="16" y="96"/><use xlink:href="#hold" x="32" y="96"/><use xlink:href="#hold" x="48" y="96"/><use xlink:href="#plate" x="64" y="96"/>
+  <use xlink:href="#plate" x="80" y="96"/><use xlink:href="#vent" x="96" y="96"/><use xlink:href="#vent" x="112" y="96"/><use xlink:href="#vent" x="128" y="96"/>
+  <use xlink:href="#vent" x="144" y="96"/><use xlink:href="#plate" x="160" y="96"/><use xlink:href="#plate" x="176" y="96"/><use xlink:href="#hold" x="192" y="96"/>
+  <use xlink:href="#hold" x="208" y="96"/><use xlink:href="#frame" x="224" y="96"/>
+  <use xlink:href="#plate" x="16" y="112"/><use xlink:href="#vent" x="32" y="112"/><use xlink:href="#vent" x="48" y="112"/><use xlink:href="#frame" x="64" y="112"/>
+  <use xlink:href="#room" x="80" y="112"/><use xlink:href="#hold" x="96" y="112"/><use xlink:href="#room" x="112" y="112"/><use xlink:href="#room" x="128" y="112"/>
+  <use xlink:href="#hold" x="144" y="112"/><use xlink:href="#room" x="160" y="112"/><use xlink:href="#frame" x="176" y="112"/><use xlink:href="#vent" x="192" y="112"/>
+  <use xlink:href="#vent" x="208" y="112"/><use xlink:href="#plate" x="224" y="112"/>
+  <use xlink:href="#plate" x="16" y="128"/><use xlink:href="#plate" x="32" y="128"/><use xlink:href="#plate" x="48" y="128"/><use xlink:href="#frame" x="64" y="128"/>
+  <use xlink:href="#room" x="80" y="128"/><use xlink:href="#hold" x="96" y="128"/><use xlink:href="#room" x="112" y="128"/><use xlink:href="#room" x="128" y="128"/>
+  <use xlink:href="#hold" x="144" y="128"/><use xlink:href="#room" x="160" y="128"/><use xlink:href="#frame" x="176" y="128"/><use xlink:href="#plate" x="192" y="128"/>
+  <use xlink:href="#plate" x="208" y="128"/><use xlink:href="#plate" x="224" y="128"/>
+  <use xlink:href="#plate" x="16" y="144"/><use xlink:href="#plate" x="32" y="144"/><use xlink:href="#plate" x="48" y="144"/><use xlink:href="#plate" x="64" y="144"/>
+  <use xlink:href="#plate" x="80" y="144"/><use xlink:href="#vent" x="96" y="144"/><use xlink:href="#vent" x="112" y="144"/><use xlink:href="#vent" x="128" y="144"/>
+  <use xlink:href="#vent" x="144" y="144"/><use xlink:href="#plate" x="160" y="144"/><use xlink:href="#plate" x="176" y="144"/><use xlink:href="#plate" x="192" y="144"/>
+  <use xlink:href="#plate" x="208" y="144"/><use xlink:href="#plate" x="224" y="144"/>
+  <use xlink:href="#vent" x="80" y="160"/><use xlink:href="#spine" x="96" y="160"/><use xlink:href="#spine" x="112" y="160"/><use xlink:href="#spine" x="128" y="160"/>
+  <use xlink:href="#spine" x="144" y="160"/><use xlink:href="#vent" x="160" y="160"/>
+  <use xlink:href="#plate" x="64" y="176"/><use xlink:href="#plate" x="80" y="176"/><use xlink:href="#hold" x="96" y="176"/><use xlink:href="#hold" x="112" y="176"/>
+  <use xlink:href="#hold" x="128" y="176"/><use xlink:href="#hold" x="144" y="176"/><use xlink:href="#plate" x="160" y="176"/><use xlink:href="#plate" x="176" y="176"/>
+  <use xlink:href="#frame" x="64" y="192"/><use xlink:href="#hold" x="80" y="192"/><use xlink:href="#hold" x="96" y="192"/><use xlink:href="#vent" x="112" y="192"/>
+  <use xlink:href="#vent" x="128" y="192"/><use xlink:href="#hold" x="144" y="192"/><use xlink:href="#hold" x="160" y="192"/><use xlink:href="#frame" x="176" y="192"/>
+  <use xlink:href="#plate" x="64" y="208"/><use xlink:href="#room" x="80" y="208"/><use xlink:href="#room" x="96" y="208"/><use xlink:href="#hold" x="112" y="208"/>
+  <use xlink:href="#hold" x="128" y="208"/><use xlink:href="#room" x="144" y="208"/><use xlink:href="#room" x="160" y="208"/><use xlink:href="#plate" x="176" y="208"/>
+  <use xlink:href="#plate" x="96" y="224"/><use xlink:href="#lock" x="112" y="224"/><use xlink:href="#lock" x="128" y="224"/><use xlink:href="#plate" x="144" y="224"/>
 </svg>

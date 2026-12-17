@@ -1,6 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<path fill="#284660" stroke="#111f32" stroke-width="2" d="M3 17H14V10H29V30H36V37H21V29H3ZM125 111H114V118H99V98H92V91H107V99H125Z"/>
-<path fill="#b4cbd6" d="M4 18H16V12H27V25H4ZM124 110H112V116H101V103H124Z"/>
-<path fill="#466276" d="M8 18H12V25H8ZM16 18H20V25H16ZM120 110H116V103H120ZM112 110H108V103H112Z"/>
-<path fill="#fca74b" d="M27 31H33V35H27ZM101 97H95V93H101Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+<defs>
+    <!-- Every structural cell has a 16 × 16 footprint. -->
+    <g id="frame">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#465460"/>
+      <rect x="1" y="1" width="13" height="12" fill="#74828c"/>
+      <rect x="1" y="1" width="13" height="2" fill="#a0acb2"/>
+      <rect x="1" y="1" width="6" height="1" fill="#c7d1d0"/>
+    </g>
+    <g id="plate">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="2" width="11" height="10" fill="#a0acb2"/>
+      <rect x="2" y="2" width="1" height="10" fill="#c7d1d0"/>
+      <rect x="3" y="3" width="2" height="2" fill="#74828c"/>
+      <rect x="10" y="9" width="2" height="2" fill="#74828c"/>
+      <rect x="5" y="12" width="5" height="2" fill="#465460"/>
+    </g>
+    <g id="vent">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#202c36"/>
+      <rect x="4" y="4" width="8" height="1" fill="#a0acb2"/>
+      <rect x="4" y="7" width="8" height="1" fill="#74828c"/>
+      <rect x="4" y="10" width="8" height="1" fill="#74828c"/>
+    </g>
+    <g id="room">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="4" width="12" height="5" fill="#202c36"/>
+      <rect x="3" y="5" width="4" height="2" fill="#75b1ca"/>
+      <rect x="9" y="5" width="4" height="2" fill="#b1d6dc"/>
+      <rect x="3" y="10" width="8" height="2" fill="#a0acb2"/>
+      <rect x="11" y="10" width="2" height="2" fill="#465460"/>
+    </g>
+    <g id="hold">
+      <use xlink:href="#frame"/>
+      <rect x="3" y="3" width="10" height="10" fill="#465460"/>
+      <rect x="4" y="3" width="8" height="8" fill="#a0acb2"/>
+      <rect x="4" y="3" width="8" height="3" fill="#d49b5b"/>
+      <rect x="5" y="7" width="2" height="4" fill="#74828c"/>
+      <rect x="9" y="7" width="2" height="4" fill="#74828c"/>
+    </g>
+    <g id="lock">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="3" fill="#74828c"/>
+      <rect x="1" y="12" width="14" height="3" fill="#465460"/>
+      <rect x="3" y="5" width="10" height="6" fill="#465460"/>
+      <rect x="4" y="6" width="8" height="2" fill="#d49b5b"/>
+      <rect x="1" y="1" width="3" height="2" fill="#c7d1d0"/>
+      <rect x="12" y="1" width="3" height="2" fill="#a0acb2"/>
+    </g>
+    <g id="spine">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" width="3" height="16" fill="#74828c"/>
+      <rect x="12" width="3" height="16" fill="#465460"/>
+      <rect x="6" width="4" height="16" fill="#465460"/>
+      <rect x="1" y="3" width="14" height="3" fill="#a0acb2"/>
+      <rect x="1" y="10" width="14" height="2" fill="#74828c"/>
+    </g>
+    <g id="deck">
+      <rect width="16" height="16" fill="#202c36"/>
+      <rect x="1" y="1" width="14" height="14" fill="#374550"/>
+      <rect x="2" y="2" width="2" height="2" fill="#74828c"/>
+      <rect x="12" y="12" width="2" height="2" fill="#465460"/>
+    </g>
+  </defs>
+  <use xlink:href="#plate" x="32" y="16"/><use xlink:href="#plate" x="48" y="16"/>
+  <use xlink:href="#lock" x="16" y="32"/><use xlink:href="#vent" x="32" y="32"/><use xlink:href="#plate" x="48" y="32"/>
+  <use xlink:href="#lock" x="16" y="48"/><use xlink:href="#hold" x="32" y="48"/><use xlink:href="#plate" x="48" y="48"/><use xlink:href="#spine" x="64" y="48"/>
+  <use xlink:href="#spine" x="48" y="64"/><use xlink:href="#spine" x="64" y="64"/>
+  <use xlink:href="#spine" x="160" y="160"/><use xlink:href="#spine" x="176" y="160"/><use xlink:href="#plate" x="192" y="160"/>
+  <use xlink:href="#plate" x="176" y="176"/><use xlink:href="#hold" x="192" y="176"/><use xlink:href="#room" x="208" y="176"/><use xlink:href="#lock" x="224" y="176"/>
+  <use xlink:href="#plate" x="176" y="192"/><use xlink:href="#vent" x="192" y="192"/>
 </svg>

@@ -1,9 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#0e1928" d="M1 2H61V62H1Z"/>
-<path fill="#78879c" d="M4 5H51L59 13V51L51 59H4Z"/>
-<path fill="#243657" d="M1 9L18 16H47L54 23V41L47 48H18L1 55Z"/>
-<path fill="#2989ed" d="M2 14L21 22H44L52 32L44 42H21L2 50Z"/>
-<path fill="#6ef3ff" d="M2 19L17 25V39L2 45ZM22 14H26V50H22ZM32 14H36V50H32ZM42 15H46V49H42Z"/>
-<path fill="#f5ffff" d="M0 26H13V38H0ZM17 30H48V34H17Z"/>
-<path fill="#cdd9e2" d="M10 5H47V9H10ZM10 55H47V59H10Z"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<defs>
+  <g id="magnet">
+    <rect width="10" height="36" fill="#202c36"/>
+    <rect x="1" y="2" width="7" height="30" fill="#74828c"/>
+    <rect x="1" y="2" width="7" height="4" fill="#c7d1d0"/>
+    <rect x="2" y="9" width="5" height="16" fill="#57dedb"/>
+  </g>
+</defs>
+<rect x="4" y="5" width="54" height="54" fill="#202c36"/>
+<rect x="6" y="7" width="49" height="46" fill="#74828c"/>
+<rect x="6" y="7" width="49" height="4" fill="#c7d1d0"/>
+<rect x="1" y="12" width="19" height="40" fill="#202c36"/>
+<rect y="16" width="9" height="32" fill="#2b96aa"/>
+<rect y="21" width="15" height="22" fill="#57dedb"/>
+<rect x="5" y="24" width="53" height="16" fill="#2b96aa"/>
+<rect x="0" y="27" width="52" height="10" fill="#57dedb"/>
+<rect y="29" width="15" height="6" fill="#d1ffff"/>
+<use href="#magnet" x="13" y="14"/><use href="#magnet" x="25" y="14"/>
+<use href="#magnet" x="37" y="14"/><use href="#magnet" x="49" y="14"/>
 </svg>

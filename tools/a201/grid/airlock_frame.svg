@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
   <defs>
-    <linearGradient id="rail" x2="0" y2="1">
-      <stop stop-color="#172536"/><stop offset=".18" stop-color="#a3afae"/>
-      <stop offset=".27" stop-color="#687986"/><stop offset=".72" stop-color="#566774"/>
-      <stop offset=".8" stop-color="#abb5b3"/><stop offset="1" stop-color="#131f2d"/>
-    </linearGradient>
-    <linearGradient id="clamp" x2="0" y2="1">
-      <stop stop-color="#f1f6e4"/><stop offset=".17" stop-color="#82959e"/><stop offset=".67" stop-color="#405161"/>
-      <stop offset=".76" stop-color="#263541"/><stop offset="1" stop-color="#738698"/>
-    </linearGradient>
+    <g id="socket">
+      <rect x="1" y="1" width="16" height="22" fill="#182531"/>
+      <rect x="3" y="3" width="12" height="18" fill="#778e9a"/>
+      <rect x="3" y="3" width="12" height="2" fill="#c7d1d0"/>
+      <rect x="4" y="6" width="10" height="12" fill="#223340"/>
+      <rect x="3" y="19" width="12" height="2" fill="#445363"/>
+    </g>
+    <g id="track">
+      <rect width="24" height="14" fill="#334350"/>
+      <rect x="1" y="1" width="23" height="12" fill="#7d8c95"/>
+      <rect x="1" y="1" width="23" height="2" fill="#a7b3b6"/>
+      <rect x="1" y="11" width="23" height="2" fill="#536673"/>
+    </g>
   </defs>
-  <path fill="#07111d" d="M0 6 5 0H15L19 4H109L113 0H123L128 6V19L123 24H113L109 20H19L15 24H5L0 19Z"/>
-  <path fill="url(#rail)" d="M13 5H115V19H13Z"/>
-  <path fill="#233646" d="M22 7H25V17H22ZM103 7H106V17H103ZM38 7H40V17H38ZM88 7H90V17H88Z"/>
-  <path fill="#ccd1c7" d="M60 6H68L64 9ZM60 18H68L64 15Z"/>
-  <path fill="url(#clamp)" d="M2 7 6 2H14L16 5V19L14 22H6L2 18ZM126 7 122 2H114L112 5V19L114 22H122L126 18Z"/>
-  <path fill="#10212e" d="M4 9 7 5H14V19H7L4 16ZM124 9 121 5H114V19H121L124 16Z"/>
-  <path stroke="#d2e1e1" stroke-width="1.5" d="M5 4H13M115 4H123"/>
-  <path fill="#eaaa56" d="M14 4H17V8H14ZM14 16H17V20H14ZM111 4H114V8H111ZM111 16H114V20H111Z"/>
+  <rect x="12" y="4" width="104" height="16" fill="#1e2c35"/>
+  <use href="#track" x="16" y="5"/><use href="#track" x="40" y="5"/>
+  <use href="#track" x="64" y="5"/><use href="#track" x="88" y="5"/>
+  <use href="#socket"/><use href="#socket" x="110"/>
 </svg>

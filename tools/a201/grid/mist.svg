@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<defs><radialGradient id="m"><stop stop-color="#f9ffff" stop-opacity=".74"/><stop offset=".65" stop-color="#dbffff" stop-opacity=".5"/><stop offset="1" stop-color="#98bbff" stop-opacity="0"/></radialGradient></defs>
-<circle cx="64" cy="64" r="64" fill="url(#m)"/><ellipse cx="58" cy="65" rx="54" ry="19" transform="rotate(-35 58 65)" fill="url(#m)"/><ellipse cx="66" cy="65" rx="14" ry="53" transform="rotate(63 66 65)" fill="url(#m)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="-16 -16 32 32">
+  <defs>
+    <g id="haze">
+      <rect x="-4" y="-16" width="8" height="32"/><rect x="-7" y="-14" width="14" height="28"/>
+      <rect x="-10" y="-12" width="20" height="24"/><rect x="-12" y="-10" width="24" height="20"/>
+      <rect x="-14" y="-7" width="28" height="14"/><rect x="-16" y="-4" width="32" height="8"/>
+    </g>
+    <g id="drift">
+      <rect x="-12" y="5" width="4" height="3"/><rect x="-10" y="3" width="6" height="4"/>
+      <rect x="-7" y="1" width="6" height="4"/><rect x="-5" y="-1" width="8" height="4"/>
+      <rect x="-2" y="-4" width="8" height="6"/><rect x="4" y="-6" width="4" height="4"/>
+      <rect x="7" y="-8" width="3" height="3"/><rect x="10" y="-9" width="2" height="2"/>
+    </g>
+  </defs>
+  <use xlink:href="#haze" fill="#afceff" opacity=".09"/>
+  <use xlink:href="#haze" transform="scale(.88)" fill="#c0e7ff" opacity=".19"/>
+  <use xlink:href="#haze" transform="scale(.77)" fill="#d4fbff" opacity=".22"/>
+  <use xlink:href="#haze" transform="scale(.62)" fill="#dcffff" opacity=".28"/>
+  <use xlink:href="#haze" transform="scale(.42)" fill="#e8ffff" opacity=".29"/>
+  <use xlink:href="#drift" x="-1" y="-1" fill="#b8f0ff" opacity=".42"/>
+  <use xlink:href="#drift" x="1" y="1" fill="#d9faff" opacity=".56"/>
+  <use xlink:href="#drift" transform="scale(.61)" fill="#f9ffff" opacity=".65"/>
+  <g fill="#e9ffff" opacity=".45">
+    <rect x="-8" y="7" width="2" height="2"/><rect x="8" y="-3" width="2" height="2"/>
+    <rect x="-7" y="-2" width="1" height="1"/><rect x="10" y="-5" width="1" height="1"/>
+    <rect x="-12" y="3" width="1" height="1"/>
+  </g>
 </svg>

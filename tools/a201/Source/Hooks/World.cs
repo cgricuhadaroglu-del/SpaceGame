@@ -31,26 +31,36 @@ public static partial class Hooks
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "WorldLabel")]
     static extern void WorldCaption(WorldDecor world, Vector2 p, string text, Color color, int size = 22);
 
-    static int RockSlot(string good, int id)
+    static int RockSlot(string good, int id) => good switch
     {
-        // Stable across saves and frame rates. No per-frame RNG or generated rock outlines.
-        uint mix = unchecked((uint)id * 0x9e3779b9u);
-        int variant = (int)(mix >> 30);
-        return good switch
-        {
-            "ice" => variant + 8,
-            "crystal" => variant + 12,
-            "copper" or "copper_ore" => variant + 4,
-            _ => (int)(mix >> 29)
-        };
-    }
+        "ice" => 8,
+        "crystal" or "void_shard" => 12,
+        "copper" or "copper_ore" => 4,
+        _ => 0
+    };
 
     public static bool WorldRock(WorldDecor world, Asteroid rock, float radius, Vector2 center, Color ore)
     {
-        // The caller has already culled the rock and scaled it by its remaining yield.
-        float h = 1.12f * radius;
-        Place(world, "rocks", RockSlot(rock.Good, rock.Id),
-              new Rect2(center.X - h, center.Y - h, 2f * h, 2f * h), Colors.White.Lerp(ore, .13f));
+        // Windows çağrısındaki radius zaten miktara göre küçültülmüş. Burada
+        // başlangıç aralığını sabit tutup yalnızca çıkarılan hücreleri kaldırıyoruz.
+        float span = rock.Radius * DecorUnit;
+        if (OutsideDecor(world, center, span, span)) return true;
+        float pitch = 2f * span / AsteroidGrid.Size;
+        var matrix = GridArt.Get("rock");
+        var vein = GridArt.Get(rock.Good switch
+        {
+            "ice" => "ice",
+            "crystal" or "void_shard" => "crystal",
+            _ => "ore"
+        });
+        var mineral = rock.Good == "iron_ore" ? new Color(.84f, .69f, .61f) : Colors.White.Lerp(ore, .14f);
+        foreach (var cell in AsteroidGrid.Remaining(rock))
+        {
+            var at = center + new Vector2(cell.X - .5f, cell.Y - .5f) * pitch;
+            var tint = cell.Deposit ? mineral : Colors.White;
+            world.DrawTextureRect(cell.Deposit ? vein : matrix, new Rect2(at, Vector2.One * pitch), false,
+                                  new Color(tint * cell.Light, 1f));
+        }
         return true;
     }
 
@@ -79,10 +89,10 @@ public static partial class Hooks
         {
             var icon=GridTexture("station_"+type);
             if(icon==Panel197('#')) icon=GridTexture("station_trade");
-            world.DrawTextureRect(icon,area,false,ink);
             if(frame>0)world.DrawTextureRect(GridTexture(frame switch{1=>"outrigger",2=>"orbital",_=>"garden"}),area,false,ink);
             if(rank>=2) world.DrawTextureRect(GridTexture("dock"),area,false,ink);
             if(rank>=3) world.DrawTextureRect(GridTexture("dock"),area,false,ink,true);
+            world.DrawTextureRect(icon,area,false,ink);
             if(rank>=4) world.DrawTextureRect(GridTexture("hub"),area,false,ink);
         }
         if (WorldDecor.DemoStationGrid > 0)
@@ -103,24 +113,24 @@ public static partial class Hooks
         uint seed = 23;
         foreach (char ch in station.Id) seed = unchecked(seed * 37 + ch);
         float phase = (seed % 3141) * .002f;
-        float half = r * (1.345f + .085f * level);
+        float half = station.Grid.Span(r, level) * .5f;
         string kind = PortType(station);
         var tint = dock ? new Color(.83f,1.15f,.95f) : PortSlot(style) switch
         {
             1 => new Color("80caff"), 2 => new Color("ff8d73"), 3 => new Color("97efaf"),
             4 => new Color("ffc482"), 5 => new Color("c0a4ff"), _ => Colors.White
         };
-        Port(kind,level,Square196(c,half*2),tint,(int)((seed+(uint)sim.CurrentSystem.Id)%4));
+        Port(kind,level,Square196(c,half*2),Colors.White.Lerp(tint,.32f),(int)((seed+(uint)sim.CurrentSystem.Id)%4));
 
         if (world.ZoomTier <= 1 && !OutsideDecor(world, c, 2.7f * r, 2.7f * r))
         {
-            PortTraffic(world, c, r, Settings.ScreenShake ? t : 0f, phase);
+            PortTraffic(world, c, r, Settings.ScreenShake ? t : 0f, phase, station);
         }
 
         // The docking threshold is fixed even as the visible port changes with level.
         if (dock || world.ZoomTier <= 1)
-            world.DrawArc(c, r, 0, Mathf.Tau, 64, dock ? new Color(.5f, 1f, .6f, .88f)
-                : new Color(1, 1, 1, .15f), dock ? 3f : 1.5f, true);
+            Boundary(world, c, r, dock ? new Color(.5f, 1f, .6f, .88f)
+                : new Color(1, 1, 1, .15f));
         string label = WorldDecor.StationName(station);
         if (station.Level > 1) label += "  " + new string('◆', station.Level - 1);
         WorldCaption(world, c + Vector2.Up * (half + 12), label,
@@ -134,7 +144,7 @@ public static partial class Hooks
         float r = sim.Galaxy.Def.GateRadius * DecorUnit;
         // SyncGateClock continues during the jump while the simulation is paused.
         var (label, light) = StarGates.Flight(world, gate, sim, c, r, spins.GetValueOrDefault(gate.Id));
-        WorldCaption(world, c + Vector2.Up * (r * 1.6f + 10), label, light);
+        WorldCaption(world, c + Vector2.Up * (r * 1.72f + 10), label, light);
     }
 
     // Orbit parameters are derived once for a given system. Angle and visibility stay live.
@@ -250,7 +260,7 @@ public static partial class Hooks
         bool ion = nebula.Kind == "ion";
         var tint = ion ? new Color(.45f, .76f, 1f) : new Color(1f, .72f, .42f);
         WorldSprite(world, "fx", 7, c, r * 1.23f, WorldSeconds(sim) * .007f, new Color(tint, .36f));
-        world.DrawArc(c, r, 0, Mathf.Tau, 96, new Color(tint, .23f), 2, true);
+        Boundary(world, c, r, new Color(tint, .23f));
         WorldCaption(world, c + Vector2.Up * (r + 14f), TranslationServer.Translate(ion ? "NEBULA_ION" : "NEBULA_DUST"),
                      tint.Lightened(.3f), 20);
     }
@@ -264,7 +274,7 @@ public static partial class Hooks
         var tint = rad ? new Color(.78f, .95f, .25f) : new Color(.7f, .45f, 1);
         float angle = rad ? WorldSeconds(sim) * .04f : (float)(sim.Clock.Tick * SimClock.StepSeconds * Hazards.StormTurn);
         WorldSprite(world, rad ? "fx" : "world", rad ? 7 : 11, c, r * 1.15f, angle, new Color(tint, .55f));
-        world.DrawArc(c, r, 0, Mathf.Tau, 96, new Color(tint, .5f), 2f, true);
+        Boundary(world, c, r, new Color(tint, .5f));
         WorldCaption(world, c + Vector2.Up * (r + 12f),
                      TranslationServer.Translate(rad ? "HAZARD_RADIATION" : "HAZARD_STORM"), tint.Lightened(.3f), 20);
     }

@@ -1,10 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#101e30" d="M0 0H64V64H0Z"/>
-<path fill="#5e7181" d="M2 3H53L61 11V53L53 61H2Z"/>
-<path fill="#142033" d="M3 6H49V28H3ZM3 36H49V58H3Z"/>
-<path fill="#d87c3f" d="M1 4L22 10H46V24H22L1 30ZM1 34L22 40H46V54H22L1 60Z"/>
-<path fill="#fce694" d="M2 9L20 15H43V19H20L2 25ZM2 39L20 45H43V49H20L2 55Z"/>
-<path fill="#222b39" d="M23 7H28V27H23ZM34 7H39V27H34ZM23 37H28V57H23ZM34 37H39V57H34Z"/>
-<path fill="#bdd1d7" d="M11 30H52V34H11ZM52 13H57V51H52Z"/>
-<path fill="#58e9ea" d="M51 27H58V37H51Z"/>
+<defs>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
+</defs>
+<use href="#bay"/>
+<defs>
+  <g id="jet">
+    <rect width="54" height="24" fill="#202c36"/>
+    <rect x="1" y="1" width="24" height="22" fill="#74828c"/>
+    <rect x="1" y="1" width="24" height="3" fill="#c7d1d0"/>
+    <rect y="5" width="20" height="14" fill="#95452c"/>
+    <rect y="7" width="22" height="10" fill="#f38e35"/>
+    <rect y="9" width="13" height="6" fill="#ffe1a1"/>
+    <rect y="10" width="5" height="4" fill="#fff7d5"/>
+    <rect x="17" y="10" width="34" height="4" fill="#ffb652"/>
+    <rect x="26" y="2" width="5" height="18" fill="#a0acb2"/>
+    <rect x="33" y="3" width="5" height="17" fill="#74828c"/>
+    <rect x="40" y="3" width="5" height="17" fill="#74828c"/>
+    <rect x="47" y="2" width="5" height="18" fill="#a0acb2"/>
+    <rect x="26" y="2" width="5" height="4" fill="#c7d1d0"/>
+    <rect x="47" y="2" width="5" height="4" fill="#c7d1d0"/>
+  </g>
+  <g id="control">
+    <rect width="14" height="22" fill="#202c36"/>
+    <rect x="2" y="2" width="10" height="17" fill="#74828c"/>
+    <rect x="2" y="2" width="10" height="3" fill="#c7d1d0"/>
+    <rect x="3" y="6" width="8" height="10" fill="#202c36"/>
+    <rect x="4" y="7" width="6" height="3" fill="#62d6d1"/>
+    <rect x="4" y="12" width="3" height="2" fill="#62d6d1"/>
+  </g>
+</defs>
+<rect x="9" y="3" width="50" height="58" fill="#74828c"/>
+<rect x="10" y="5" width="46" height="3" fill="#c7d1d0"/>
+<use href="#jet" y="5"/><use href="#jet" y="35"/>
+<rect x="19" y="29" width="38" height="4" fill="#a0acb2"/>
+<use href="#control" x="49" y="21"/>
 </svg>

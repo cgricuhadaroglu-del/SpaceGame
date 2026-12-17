@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#9cc4dd"/><stop offset=".35" stop-color="#fff"/>
-      <stop offset=".6" stop-color="#e0f3fa"/><stop offset="1" stop-color="#586e8f"/>
-    </linearGradient>
-  </defs>
-  <path fill="#131226" d="M28 1H36L48 16V34L58 46V62L41 56V63H23V56L6 62V46L16 34V16Z"/>
-  <path fill="#ff402c" d="M20 18L30 5H34L44 18V22H20ZM10 47L20 36V51L10 56ZM54 47L44 36V51L54 56Z"/>
-  <path fill="#ffad84" d="M21 18L30 6H32L26 18ZM10 47L20 36V41L10 52Z"/>
-  <path fill="url(#steel)" d="M20 23H44V46H20ZM27 54H37V59H27Z"/>
-  <path fill="#ee312e" d="M20 28H44V35H20ZM20 46H44V52H20Z"/>
-  <path fill="#ff9473" d="M25 28H30V35H25ZM25 46H30V52H25Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect fill="#202c36" x="0" y="5" width="13" height="6"/>
+  <rect fill="#202c36" x="1" y="2" width="3" height="12"/>
+  <rect fill="#202c36" x="4" y="3" width="2" height="10"/>
+  <rect fill="#202c36" x="6" y="4" width="5" height="8"/>
+  <rect fill="#202c36" x="13" y="6" width="2" height="4"/>
+  <rect fill="#202c36" x="15" y="7" width="1" height="2"/>
+  <rect fill="#f44836" x="2" y="3" width="1" height="10"/>
+  <rect fill="#ff7954" x="3" y="4" width="2" height="8"/>
+  <rect fill="#465460" x="0" y="6" width="2" height="4"/>
+  <rect fill="#a0acb2" x="1" y="6" width="1" height="3"/>
+  <rect fill="#a0acb2" x="3" y="5" width="8" height="6"/>
+  <rect fill="#e7f3ed" x="3" y="5" width="8" height="3"/>
+  <rect fill="#465460" x="3" y="10" width="8" height="1"/>
+  <rect fill="#eb3a27" x="5" y="5" width="2" height="5"/>
+  <rect fill="#ff8f58" x="5" y="5" width="2" height="1"/>
+  <rect fill="#c32c20" x="10" y="5" width="2" height="6"/>
+  <rect fill="#f54830" x="10" y="5" width="2" height="4"/>
+  <rect fill="#ff5b37" x="12" y="6" width="2" height="4"/>
+  <rect fill="#ffbe85" x="10" y="5" width="2" height="1"/>
+  <rect fill="#ff8964" x="13" y="7" width="2" height="2"/>
 </svg>

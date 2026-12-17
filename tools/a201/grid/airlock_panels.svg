@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="14" viewBox="0 0 96 14">
   <defs>
-    <linearGradient id="metal" x2="0" y2="1">
-      <stop stop-color="#fff4cf"/><stop offset=".18" stop-color="#d7ddd4"/><stop offset=".58" stop-color="#a1afbc"/>
-      <stop offset=".61" stop-color="#798b9b"/><stop offset=".85" stop-color="#485463"/><stop offset="1" stop-color="#92a0a2"/>
-    </linearGradient>
+    <g id="slide">
+      <rect width="48" height="14" fill="#16212e"/>
+      <rect x="1" y="1" width="46" height="12" fill="#687782"/>
+      <rect x="1" y="1" width="46" height="8" fill="#a2afb4"/>
+      <rect x="1" y="1" width="46" height="2" fill="#ccd6d4"/>
+      <rect x="2" y="3" width="23" height="7" fill="#394754"/>
+      <rect x="4" y="4" width="5" height="5" fill="#e6a749"/>
+      <rect x="15" y="4" width="5" height="5" fill="#e6a749"/>
+      <rect x="32" y="3" width="2" height="8" fill="#455868"/>
+      <rect x="38" y="2" width="6" height="7" fill="#e5e5d7"/>
+    </g>
   </defs>
-  <path fill="#08131d" d="M0 0H96V14H0Z"/>
-  <path fill="url(#metal)" d="M0 1H44L47 4V10L44 13H0ZM96 1H52L49 4V10L52 13H96Z"/>
-  <path fill="#3b4a56" d="M0 3H25L30 8H0ZM96 3H71L66 8H96Z"/>
-  <path fill="#ffad43" d="M5 3H12L17 8H10ZM17 3H24L29 8H22ZM91 3H84L79 8H86ZM79 3H72L67 8H74Z"/>
-  <path fill="#fff9de" d="M39 2H43L45 4V10H40ZM57 2H53L51 4V10H56Z"/>
-  <path stroke="#374653" stroke-width="2" d="M34 3V11M62 3V11"/>
-  <path stroke="#dde7e8" d="M2 11H27M69 11H94"/>
+  <use href="#slide"/><use href="#slide" transform="translate(96 0) scale(-1 1)"/>
 </svg>

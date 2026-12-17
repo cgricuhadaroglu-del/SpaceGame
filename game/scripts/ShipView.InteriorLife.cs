@@ -10,7 +10,7 @@ namespace Uzay.Game;
 ///    HDR 2B tonu değiştirmez; iç mekân kendi tavan lambasıyla aydınlanır. Çatı kapanırken katman solar.
 ///  - v0.63'te simge kalan parçalar artık oda: tarayıcı/karıştırıcı, kalkan jeneratörü, hangar, radyatör, onarım/çekici ışın, sonda.
 ///  - Canlılık `RoomLife` katmanında (<see cref="DrawInteriorLive"/>): oda durumu (v0.63 kuralı: yalnız durum anlatan hareket),
-///    kapılar (ShipView.Doors.cs) ve koltuklarda oturan tayfa (sabit durur; arada bir başını çevirir).
+///    kapılar (ShipView.Doors.cs) ve koltuklarda oturan tayfa.
 /// KURAL değişmedi: pasif oda sabit. Yeni hareketler: tarayıcı çanağı (tarıyor), radyatör kanadı (ısı), kalkan bobini (doluluk),
 /// hangar pist ışığı (yalnız dron kalkışında), kapı (tayfa geçerken).
 /// </summary>
@@ -65,46 +65,29 @@ public partial class ShipView
                 float hp = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
                 float flick = hp < 0.5f ? 0.55f + 0.45f * Mathf.Sin(t * 23f + i * 1.7f) * Mathf.Sin(t * 7.3f + i) : 1f;
                 if (room != Room.None) DrawRoomLife(design, p, room, t, t + i * 0.73f, flick);
-                if (CrewDetail && _seats.TryGetValue(p, out var seats) && seats.Length > 0) DrawSitters(design, p, room, seats, t, i);
+                if (CrewDetail && _seats.TryGetValue(p, out var seats) && seats.Length > 0) DrawSitters(design, p, room, seats, i);
             }
         DrawDoorLeaves(design, t);
         _ilifeT = t;
         _t = this;
     }
 
-    /// <summary>
-    /// Koltuktaki tayfa: gövde koltuğa oturur, baş konsola bakar. Hareket yalnız arada bir başın yana dönmesi (10-16 sn'de bir, 2 sn).
-    /// Köprü koltukları hep dolu; diğer odalarda koltukların yaklaşık üçte ikisi. Sayıcılar'da şarj yuvasında duran gövde, tek kırmızı göz.
-    /// </summary>
-    private void DrawSitters(ShipDesign design, PlacedPart p, Room room, Vector3[] seats, float t, int part)
+    /// <summary>Koltukta oturan tayfa, oda merkezine ve parça dönüşüne göre yerleşir.</summary>
+    private void DrawSitters(ShipDesign design, PlacedPart p, Room room, Vector3[] seats, int part)
     {
-        var n = PenFor(_t, design, p, 1f);
-        RoomXf(_t, n, room, design, p);
+        var size = Authored(room) ?? (W: (float)p.Def.Width, H: (float)p.Def.Height);
+        var scale = new Vector2(p.Def.Width / size.W, p.Def.Height / size.H);
+        var origin = PartRect(design, p).GetCenter();
+        float angle = Mathf.DegToRad(p.Rot);
         var role = room switch { Room.Bridge => RoleColors[0], Room.Lab or Room.Sensor or Room.Decoder or Room.Market or Room.Dig => RoleColors[1], Room.None => new Color(0.7f, 0.72f, 0.78f), _ => RoleColors[0] };
         for (int k = 0; k < seats.Length; k++)
         {
             int seed = part * 31 + k * 7;
             if (room != Room.Bridge && Hash(seed, 11) > (room == Room.None ? 0.35f : 0.66f)) continue;
-            float x = seats[k].X, y = seats[k].Y, face = seats[k].Z + Mathf.Pi;
-            float period = 10f + 6f * Hash(seed, 13), ph = (t + Hash(seed, 17) * period) % period;
-            float turn = ph < 2f ? Mathf.Sin(ph / 2f * Mathf.Pi) * (Hash(seed, 19) < 0.5f ? 0.9f : -0.9f) : 0f;
-            var f = Vector2.FromAngle(face); var hd = Vector2.FromAngle(face + turn);
-            if (n.Race == 5)
-            {
-                n.Rect(x - 0.06f, y - 0.06f, 0.12f, 0.12f, n.C(n.Ink)); n.Rect(x - 0.048f, y - 0.048f, 0.096f, 0.096f, n.C(0.78f, 0.79f, 0.82f));
-                n.Disc(x + hd.X * 0.03f, y + hd.Y * 0.03f, 0.016f, new Color(1f, 0.25f, 0.2f));
-                continue;
-            }
-            // kollar konsola uzanır
-            n.Disc(x + f.X * 0.07f - f.Y * 0.055f, y + f.Y * 0.07f + f.X * 0.055f, 0.022f, n.C(role.Darkened(0.2f)));
-            n.Disc(x + f.X * 0.07f + f.Y * 0.055f, y + f.Y * 0.07f - f.X * 0.055f, 0.022f, n.C(role.Darkened(0.2f)));
-            n.Disc(x, y, 0.07f, n.C(n.Ink)); n.Disc(x, y, 0.057f, n.C(role));
-            n.Disc(x - f.X * 0.02f - 0.015f, y - f.Y * 0.02f - 0.02f, 0.026f, n.C(role.Lightened(0.28f)));
-            n.Disc(x + hd.X * 0.02f, y + hd.Y * 0.02f, 0.04f, n.C(n.Ink));
-            n.Disc(x + hd.X * 0.02f, y + hd.Y * 0.02f, 0.031f, n.C(0.95f, 0.8f, 0.66f));
-            n.Disc(x + hd.X * 0.006f, y + hd.Y * 0.006f, 0.027f, n.C(Hash(seed, 23) < 0.5f ? new Color(0.26f, 0.19f, 0.14f) : new Color(0.5f, 0.36f, 0.2f)));
+            var seat = seats[k];
+            var local = new Vector2(seat.X - size.W * .5f, seat.Y - size.H * .5f) * scale * U;
+            CourierArt.DrawSuit(_t, origin + local.Rotated(angle), U * .19f, angle + seat.Z + Mathf.Pi, role);
         }
-        _t.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
     // ------------------------------------------------------------------ tarayıcı / karıştırıcı

@@ -11,11 +11,16 @@
 | Building the Ultimate Armada in COSMOTEER MELTDOWN · [36:37](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2197s) · [38:21](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2301s) · [38:29](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2309s) · [38:38](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2318s) | Dairesel yapı, filonun yanında farklı yoğunluktaki parça kümeleri ve aralarında karanlık boşluklar | Büyük enkazda pruva, omurga ve motoru ayır. Boşlukları koru. Isıyı kırık yüzeylere yerleştir. |
 | EVERSPACE 2 Gameplay Walkthrough · [01:32:55](https://www.youtube.com/watch?v=fozUOqPlXuU&t=5575s) · [06:11:42](https://www.youtube.com/watch?v=fozUOqPlXuU&t=22302s) · [13:55:20](https://www.youtube.com/watch?v=fozUOqPlXuU&t=50120s) | Hangarda konuşma, karanlık bir geçit ve açık alanda bölge adı | Yıldız kapısının ortasını açık bırak. Atlanacak sistemin adını çemberin dışında tut. |
 
+## Kare modül kuralı
+
+Referans kareleri yalnızca mekânın okunması ve hareket sırası için kullan. Dışarıdan hazır çizim alma. Gövde, oda, zemin, ışık, efekt, simge ve tayfa parçalarını farklı büyüklükte karelerden kur. Paketleme sırasında düz renk şeritleri karelere açılır. Eğri, gömülü resim, dış bağlantı veya orantısız ölçekleme denetimi geçemez.
+
 ## Oyun içinde kontrol
 
 - Kapı kasası bir hücrenin %15'i, net geçiş %60'ı kadar. Atölyede **Kapılar → Yolu dene** ile yan yana iki odayı seç. Yatay ve dikey duvarda yolcunun rahatça geçmesini kontrol et.
 - İkmalde mermi, enerji hücresi ve füze yalnızca alım ile teslim arasında tayfanın elinde görünür. Boş dönen tayfa yük taşımamalı.
-- Sistem haritasındaki yıldız kapısı işaretini seç. Uçuşta iç halkanın, altı dış bağlantının ve alanın merkezleri çakışmalı. Mühürlü kapıda geçiş uyarısını kontrol et.
+- Sistem haritasındaki yıldız kapısı işaretini seç. Uçuşta basamaklı gövde 32×32 planda sabit kalmalı. Dört kademeli ışıklar geçişi çevrelemeli. Mühürlü kapıda geçiş uyarısını kontrol et.
+- 16×16 plandaki iskeleyle yanaşma noktasını karşılaştır. Asteroitten maden alıp kaydet ve tekrar yükle. Kalan kareleri karşılaştır.
 - Limana yaklaşan gemilerin burunları hareket yönüne bakmalı. İtki izleri yanaşırken kısalmalı.
 - Savaş sonrası farklı boyutlardaki enkazın yönü ve soğuması okunmalı. Toplanabilen malzeme simgesi gövdenin dışında kalmalı.
 

@@ -1,15 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="288" height="160" viewBox="0 0 144 80">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="256" viewBox="0 0 64 128">
 <defs>
-<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#bdd0d7"/><stop offset=".36" stop-color="#668498"/><stop offset=".68" stop-color="#394c60"/><stop offset="1" stop-color="#101c2a"/></linearGradient>
+  <g id="keel">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="30" height="29" fill="#465460"/>
+    <rect x="2" y="3" width="27" height="23" fill="#18232b"/>
+    <rect x="1" y="2" width="30" height="2" fill="#a0acb2"/>
+    <rect x="1" y="27" width="30" height="2" fill="#74828c"/>
+    <rect x="5" y="0" width="5" height="32" fill="#74828c"/>
+    <rect x="20" y="0" width="6" height="32" fill="#74828c"/>
+    <rect x="6" y="1" width="2" height="30" fill="#a0acb2"/>
+    <rect x="21" y="1" width="2" height="30" fill="#c7d1d0"/>
+    <rect x="13" y="0" width="3" height="32" fill="#9e5e38"/>
+    <rect x="2" y="12" width="28" height="7" fill="#465460"/>
+    <rect x="2" y="12" width="28" height="2" fill="#a0acb2"/>
+    <rect x="9" y="15" width="12" height="2" fill="#202c36"/>
+  </g>
+  <g id="core">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="1" y="1" width="29" height="28" fill="#74828c"/>
+    <rect x="1" y="1" width="29" height="3" fill="#c7d1d0"/>
+    <rect x="4" y="5" width="23" height="21" fill="#202c36"/>
+    <rect x="7" y="7" width="18" height="17" fill="#465460"/>
+    <rect x="10" y="9" width="12" height="12" fill="#24272a"/>
+    <rect x="12" y="11" width="9" height="8" fill="#98532b"/>
+    <rect x="13" y="12" width="5" height="5" fill="#cf8245"/>
+    <rect x="5" y="6" width="6" height="6" fill="#a0acb2"/>
+    <rect x="19" y="19" width="7" height="6" fill="#a0acb2"/>
+  </g>
 </defs>
-<path stroke="#85452b" stroke-width="2" fill="none" d="M5 29Q20 21 24 41T57 51M131 76Q128 55 111 61T83 56M141 8Q126 18 119 10T89 25"/>
-<path fill="#131d28" d="M9 14L55 13L71 6L95 10L89 20L127 12L114 27L137 36L110 38L116 44L106 51L130 64L80 59L64 75L25 67L37 57L6 49L34 42L23 31L42 27Z"/>
-<path fill="none" stroke="#4f606c" stroke-width="5" d="M7 16L126 15M12 52L135 63M26 16L40 55L67 15L98 58L114 17M32 42L129 34"/>
-<path fill="none" stroke="#9ca7a3" stroke-width="1.7" d="M8 13L98 12M112 14L137 10M16 49L45 52M89 54L135 60"/>
-<path fill="#101923" d="M28 25L85 21L102 31L98 54L40 58L29 49Z"/>
-<path fill="url(#metal)" d="M36 28L72 24L78 29L66 35L77 44L63 53L42 54L30 46L30 37ZM91 22L99 26L94 48L85 53L88 42L81 35Z"/>
-<path stroke="#17222f" stroke-width="3" fill="none" d="M43 25L47 55M55 23L58 54M76 20L77 49"/>
-<path fill="#d08042" d="M31 16L48 15L47 23L36 22ZM86 56L105 58L100 63L87 62ZM67 35L77 32L70 37L77 42L69 40Z"/>
-<path fill="#8fa1a6" d="M36 57L66 58L59 69L29 66ZM57 11L74 4L91 8L88 12ZM103 37L112 26L109 45L117 53L107 48Z"/>
-<path fill="#293949" d="M36 60L57 61L54 64L34 63ZM61 36L67 33L63 41L67 44L57 46Z"/>
+<use xlink:href="#keel"/>
+<use xlink:href="#keel" y="32"/>
+<use xlink:href="#core" x="32" y="32"/>
+<use xlink:href="#keel" x="32" y="64"/>
+<use xlink:href="#keel" x="32" y="96"/>
 </svg>

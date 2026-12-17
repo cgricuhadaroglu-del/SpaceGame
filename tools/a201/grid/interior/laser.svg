@@ -1,20 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+<g transform="scale(1.25)">
 <defs>
-<linearGradient id="frame" x2="0" y2="1"><stop stop-color="#516774"/><stop offset=".14" stop-color="#d3e2e3"/><stop offset=".33" stop-color="#8da5b2"/><stop offset=".67" stop-color="#63778b"/><stop offset="1" stop-color="#293844"/></linearGradient>
-<radialGradient id="gem"><stop stop-color="#fff3ee"/><stop offset=".22" stop-color="#ffbac1"/><stop offset=".66" stop-color="#ff4561"/><stop offset="1" stop-color="#b4264a" stop-opacity="0"/></radialGradient>
+  <g id="tile">
+    <rect width="16" height="16" fill="#34424d"/>
+    <rect x="1" y="1" width="15" height="15" fill="#465460"/>
+    <rect x="1" y="1" width="14" height="1" fill="#61707b"/>
+    <rect x="2" y="3" width="2" height="2" fill="#34424d"/>
+    <rect x="12" y="12" width="2" height="2" fill="#34424d"/>
+  </g>
+  <g id="deck">
+    <use href="#tile"/><use href="#tile" x="16"/><use href="#tile" y="16"/><use href="#tile" x="16" y="16"/>
+  </g>
+  <g id="bay">
+    <use href="#deck"/><use href="#deck" x="32"/><use href="#deck" y="32"/><use href="#deck" x="32" y="32"/>
+  </g>
 </defs>
-<path fill="#182738" d="M0 2H66L78 9H95L111 17H141L158 31V49L141 63H111L95 71H78L66 78H0Z"/>
-<path fill="url(#frame)" stroke="#1a2631" stroke-width="2" d="M4 6H61L79 23V57L61 74H4ZM76 12H95L112 20H139L151 31H87ZM76 68H95L112 60H139L151 49H87Z"/>
-<path fill="#1e2634" d="M8 14H54L75 28V52L54 66H8Z"/>
-<path stroke="#73869a" stroke-width="2" d="M10 18H24M10 23H19M10 57H19M10 62H24M80 17H94M80 63H94"/>
-<path fill="#702341" d="M37 30H149L155 40L149 50H37Z"/>
-<path fill="#ff5671" d="M35 36H149L153 40L149 44H35Z"/>
-<path stroke="#ffe2e9" stroke-width="2" d="M37 40H151"/>
-<circle cx="40" cy="42" r="27" fill="#112030"/>
-<circle cx="40" cy="40" r="25" fill="url(#frame)"/>
-<circle cx="40" cy="40" r="20" fill="#351c32"/>
-<circle cx="40" cy="40" r="23" fill="url(#gem)"/>
-<path fill="none" stroke="#ffb8c7" stroke-width="2" d="M31 28L47 26L55 39L48 53L33 54L25 40Z"/>
-<path fill="url(#frame)" stroke="#1a2b39" stroke-width="2" d="M66 24H75V56H66ZM85 26H92V54H85ZM102 26H109V54H102ZM119 26H126V54H119Z"/>
-<path stroke="#ffd9d8" stroke-width="2" d="M138 23L147 30M138 57L147 50"/>
+<use href="#bay"/>
+<use href="#bay" x="64"/>
+<defs>
+  <g id="lens">
+    <rect width="32" height="32" fill="#202c36"/>
+    <rect x="2" y="2" width="28" height="25" fill="#74828c"/>
+    <rect x="2" y="2" width="28" height="4" fill="#c7d1d0"/>
+    <rect x="6" y="6" width="20" height="19" fill="#465460"/>
+    <rect x="8" y="8" width="16" height="15" fill="#763539"/>
+    <rect x="10" y="9" width="12" height="11" fill="#ee5c51"/>
+    <rect x="13" y="11" width="6" height="6" fill="#ffddbc"/>
+  </g>
+  <g id="emitter">
+    <rect width="80" height="16" fill="#202c36"/>
+    <rect x="1" y="2" width="75" height="11" fill="#74828c"/>
+    <rect x="1" y="2" width="75" height="2" fill="#c7d1d0"/>
+    <rect x="2" y="5" width="78" height="6" fill="#ab4241"/>
+    <rect x="2" y="6" width="78" height="3" fill="#ff9b7e"/>
+    <rect x="68" width="6" height="16" fill="#a0acb2"/>
+  </g>
+  <g id="lug">
+    <rect width="10" height="32" fill="#202c36"/>
+    <rect x="2" y="2" width="6" height="26" fill="#a0acb2"/>
+    <rect x="2" y="2" width="6" height="4" fill="#c7d1d0"/>
+    <rect x="2" y="12" width="6" height="8" fill="#ee5c51"/>
+  </g>
+  <g id="cooler">
+    <rect width="23" height="9" fill="#202c36"/>
+    <rect x="2" y="1" width="3" height="6" fill="#74828c"/>
+    <rect x="7" y="1" width="3" height="6" fill="#74828c"/>
+    <rect x="12" y="1" width="3" height="6" fill="#74828c"/>
+    <rect x="17" y="1" width="3" height="6" fill="#74828c"/>
+  </g>
+</defs>
+<rect x="6" y="8" width="52" height="48" fill="#202c36"/>
+<rect x="9" y="10" width="46" height="41" fill="#74828c"/>
+<rect x="9" y="10" width="46" height="4" fill="#c7d1d0"/>
+<use href="#emitter" x="48" y="24"/>
+<use href="#lens" x="16" y="16"/>
+<use href="#lug" x="56" y="16"/>
+<use href="#lug" x="74" y="16"/>
+<use href="#lug" x="92" y="16"/>
+<use href="#cooler" x="99" y="12"/>
+<use href="#cooler" x="99" y="43"/>
+</g>
 </svg>

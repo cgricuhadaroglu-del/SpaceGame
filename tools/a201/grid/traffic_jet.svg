@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 48 22">
-  <defs>
-    <linearGradient id="ion">
-      <stop stop-color="#2278ff" stop-opacity="0"/>
-      <stop offset=".6" stop-color="#28befc" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#69ecff"/>
-    </linearGradient>
-  </defs>
-  <path d="M0 11L37 1H48V21H37Z" fill="url(#ion)" opacity=".58"/>
-  <path d="M6 11L40 5H48V17H40Z" fill="url(#ion)"/>
-  <path d="M23 11L44 7H48V15H44Z" fill="#c4ffff"/>
-  <path d="M34 11L46 9H48V13H46Z" fill="white"/>
+  <rect x="1" y="9" width="7" height="4" fill="#5288b2" opacity=".26"/>
+  <rect x="9" y="8" width="8" height="6" fill="#5288b2" opacity=".45"/>
+  <rect x="18" y="6" width="10" height="10" fill="#6393bc" opacity=".55"/>
+  <rect x="29" y="4" width="19" height="14" fill="#75b1ca" opacity=".68"/>
+  <rect x="33" y="7" width="15" height="8" fill="#98dcf1"/>
+  <rect x="40" y="9" width="8" height="4" fill="#dbf7fc"/>
 </svg>
