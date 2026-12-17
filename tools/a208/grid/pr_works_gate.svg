@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="92" height="36" viewBox="0 0 46 18">
+  <defs>
+    <g id="end">
+      <rect y="1" width="10" height="16" fill="#352a2c"/>
+      <rect x="1" y="1" width="8" height="13" fill="#9c5023"/>
+      <rect x="1" y="1" width="8" height="10" fill="#eb9429"/>
+      <polygon points="1,1 9,1 1,9" fill="#ffdf82"/>
+      <rect x="3" y="5" width="4" height="4" fill="#503632"/>
+      <rect x="3" y="5" width="3" height="2" fill="#ac8c67"/>
+    </g>
+  </defs>
+  <rect x="1" y="5" width="44" height="13" fill="#361625" opacity=".45"/>
+  <rect x="7" y="1" width="32" height="12" fill="#232434"/>
+  <rect x="11" y="1" width="24" height="10" fill="#88402a"/>
+  <rect x="11" y="1" width="24" height="7" fill="#ba8e6d"/>
+  <rect x="11" y="1" width="24" height="3" fill="#f7e2bb"/>
+  <rect x="11" y="10" width="24" height="2" fill="#fe7031"/>
+  <rect x="14" y="3" width="18" height="6" fill="#63352e"/>
+  <rect x="15" y="4" width="16" height="4" fill="#ff8f16"/>
+  <rect x="17" y="4" width="12" height="3" fill="#ffdb47"/>
+  <rect x="19" y="4" width="6" height="2" fill="#ffffb5"/>
+  <use xlink:href="#end"/>
+  <use xlink:href="#end" x="36"/>
+</svg>

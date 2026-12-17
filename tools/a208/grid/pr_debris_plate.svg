@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+  <!-- Bent corner of a pressure panel, clipped at the severed fastener. -->
+  <rect x="4" y="6" width="15" height="21" fill="#101924"/>
+  <polygon points="19,6 30,6 19,17" fill="#101924"/>
+  <polygon points="19,16 26,16 19,23" fill="#101924"/>
+  <rect x="5" y="5" width="13" height="18" fill="#586679"/>
+  <polygon points="18,5 29,5 18,16" fill="#889bac"/>
+  <polygon points="18,14 25,14 18,21" fill="#566578"/>
+  <rect x="5" y="5" width="21" height="2" fill="#d9e7df"/>
+  <rect x="5" y="7" width="2" height="15" fill="#98acb0"/>
+  <rect x="8" y="8" width="10" height="12" fill="#87979b"/>
+  <polygon points="8,8 18,8 8,18" fill="#b6c5c6"/>
+  <rect x="10" y="10" width="4" height="4" fill="#394454"/>
+  <rect x="11" y="10" width="2" height="2" fill="#ebf6ee"/>
+  <rect x="6" y="18" width="12" height="3" fill="#cb7734"/>
+  <polygon points="13,18 16,18 13,21" fill="#543637"/>
+  <polygon points="14,22 18,22 18,18" fill="#312833"/>
+  <rect x="6" y="23" width="10" height="2" fill="#364456"/>
+  <rect x="8" y="23" width="5" height="1" fill="#8597a3"/>
+  <rect x="17" y="16" width="3" height="4" fill="#292c37"/>
+  <rect x="17" y="17" width="1" height="2" fill="#ffbd70"/>
+  <polygon points="21,11 26,11 21,16" fill="#d5d6cb"/>
+  <rect x="4" y="25" width="4" height="3" fill="#566270"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Local chamber reflections followed by the throat's white-hot spine. -->
+  <defs>
+    <g id="lip">
+      <rect x="15" y="20" width="25" height="12" opacity=".26"/>
+      <rect x="16" y="23" width="24" height="9" opacity=".48"/>
+      <rect x="15" y="25" width="25" height="7" opacity=".57"/>
+      <rect x="15" y="27" width="25" height="5" opacity=".83"/>
+      <rect x="16" y="22" width="23" height="1" opacity=".84"/>
+      <rect x="12" y="23" width="2" height="8" opacity=".25"/>
+      <rect x="12" y="25" width="1" height="4" opacity=".76"/>
+      <rect x="40" y="24" width="1" height="8" opacity=".76"/>
+      <polygon points="0,18 0,32 14,32" opacity=".28"/>
+      <polygon points="0,22 0,32 10,32" opacity=".38"/>
+      <polygon points="0,25 0,32 7,32" opacity=".95"/>
+      <rect y="26" width="11" height="6" opacity=".37"/>
+      <rect y="28" width="12" height="4" opacity=".8"/>
+      <rect y="30" width="40" height="2"/>
+      <rect x="13" y="18" width="4" height="1" opacity=".78"/>
+      <rect x="41" y="22" width="4" height="1"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use href="#lip"/>
+    <use href="#lip" transform="translate(0,64) scale(1,-1)"/>
+  </g>
+</svg>

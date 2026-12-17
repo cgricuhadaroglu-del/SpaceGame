@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Counterbored steel straps, bronze lands, and integral piston rods. -->
+  <defs>
+    <g id="rod">
+      <rect x="18" y="17" width="23" height="5" fill="#0d1825"/>
+      <rect x="19" y="18" width="22" height="3" fill="#677b85"/>
+      <rect x="19" y="18" width="22" height="1" fill="#d4f2ef"/>
+      <rect x="19" y="19" width="22" height="1" fill="#94adb0"/>
+      <rect x="26" y="16" width="6" height="7" fill="#2b2426"/>
+      <rect x="27" y="17" width="4" height="5" fill="#ac4a25"/>
+      <rect x="27" y="18" width="4" height="2" fill="#f79b47"/>
+      <rect x="29" y="17" width="1" height="5" fill="#572c20"/>
+      <polygon points="27,17 29,17 27,19" fill="#ffe8a3"/>
+    </g>
+    <g id="ring">
+      <rect width="6" height="32" fill="#0a121f"/>
+      <rect x="1" y="1" width="4" height="30" fill="#314051"/>
+      <rect x="1" y="2" width="4" height="11" fill="#728492"/>
+      <rect x="1" y="3" width="4" height="4" fill="#b4c6c4"/>
+      <rect x="1" y="4" width="4" height="1" fill="#effff3"/>
+      <rect x="1" y="6" width="1" height="11" fill="#a2bec6"/>
+      <rect x="1" y="17" width="1" height="8" fill="#8a5936"/>
+      <rect x="2" y="14" width="3" height="6" fill="#253547"/>
+      <rect x="2" y="21" width="3" height="6" fill="#192739"/>
+      <rect x="1" y="26" width="4" height="2" fill="#526678"/>
+      <rect x="1" y="26" width="4" height="1" fill="#94abb3"/>
+      <rect x="1" y="29" width="4" height="1" fill="#13202c"/>
+      <rect x="2" y="8" width="3" height="2" fill="#485867"/>
+      <rect x="2" y="9" width="3" height="1" fill="#a9c7c4"/>
+      <rect x="2" y="12" width="3" height="7" fill="#0a1825"/>
+      <rect x="3" y="13" width="1" height="4" fill="#ba6031"/>
+      <rect x="3" y="13" width="1" height="2" fill="#e6c392"/>
+      <rect x="5" y="7" width="1" height="10" fill="#b74e23"/>
+      <rect x="5" y="9" width="1" height="4" fill="#fda544"/>
+    </g>
+  </defs>
+  <use href="#rod"/>
+  <use href="#rod" transform="translate(0,64) scale(1,-1)"/>
+  <use href="#ring" x="20" y="16"/>
+  <use href="#ring" x="31" y="16"/>
+</svg>

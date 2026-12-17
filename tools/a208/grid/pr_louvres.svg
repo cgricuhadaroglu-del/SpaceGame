@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <g id="blade">
+      <rect x="21" y="1" width="86" height="8" fill="#0b1b2c"/>
+      <rect x="22" width="84" height="7" fill="#294961"/>
+      <rect x="22" width="84" height="4" fill="#698ba5"/>
+      <rect x="25" width="73" height="2" fill="#abcad6"/>
+      <polygon points="35,2 39,2 39,6" fill="#294961"/>
+      <rect x="28" width="24" height="2" fill="#e4f4ee"/>
+      <rect x="28" y="4" width="9" height="2" fill="#3f617c"/>
+      <rect x="96" y="1" width="7" height="5" fill="#455e6e"/>
+      <rect x="98" y="1" width="3" height="4" fill="#b6844e"/>
+    </g>
+  </defs>
+  <use href="#blade" y="18"/>
+  <use href="#blade" y="31"/>
+  <use href="#blade" y="44"/>
+  <use href="#blade" y="57"/>
+  <use href="#blade" y="70"/>
+  <use href="#blade" y="83"/>
+  <use href="#blade" y="96"/>
+</svg>

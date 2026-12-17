@@ -1,0 +1,101 @@
+extends SceneTree
+
+# Exercise the same Godot SVG decoder as the running game, against the built Grid.
+const LAYERS = [
+    "pr_bearing", "pr_contacts", "pr_crew_arc", "pr_crew_arm",
+    "pr_crew_boot", "pr_crew_console", "pr_crew_driver", "pr_crew_grip",
+    "pr_debris_cinder", "pr_debris_plate", "pr_debris_seam", "pr_debris_strut",
+    "pr_dynamos", "pr_gun_arc", "pr_gun_blast", "pr_gun_bolt",
+    "pr_gun_brass", "pr_gun_cell", "pr_gun_ring", "pr_gun_shutter",
+    "pr_impeller", "pr_jet_collar", "pr_jet_ignition", "pr_jet_knot",
+    "pr_jet_throat", "pr_jet_vane", "pr_jet_wave", "pr_louvres",
+    "pr_socket", "pr_works_billet", "pr_works_bridge", "pr_works_die",
+    "pr_works_gate", "pr_works_grip", "pr_works_heat", "pr_works_louver",
+    "pr_works_roller",
+    "pr_lock", "pr_scuff", "pr_abrade", "pr_torn",
+    "pr_scar_1", "pr_scar_2", "pr_scar_3", "pr_rift_1", "pr_rift_2", "pr_rift_3",
+    "airlock_frame", "airlock_lamps", "airlock_panels", "door",
+    "pr_sill", "pr_skin_b", "pr_skin_c", "raider_plate_b", "raider_plate_c",
+    "pr_aero", "pr_bevel", "pr_cabin", "pr_coil",
+    "pr_drill_light", "pr_fabricator", "pr_foundry", "pr_freight",
+    "pr_mill", "pr_mining_laser", "pr_point_defense", "pr_refinery",
+    "pr_repair_bay", "pr_rescue", "pr_round", "pr_stripe",
+    "pr_tri", "pr_truss",
+    "berth_chevron", "berth_lights", "berth_strip", "nav_focus",
+    "nav_grid", "nav_orbit", "nav_signal", "nav_stars",
+    "raider_bridge", "raider_core", "raider_engine_medium", "raider_engine_small",
+    "raider_gun", "raider_laser", "raider_launcher", "raider_plate",
+    "raider_rim", "raider_vent", "station_alien", "station_factory",
+    "station_farm", "station_forge", "station_mining", "station_refinery",
+    "pr_armor_plate", "pr_band", "pr_barrel", "pr_bridge",
+    "pr_cannon", "pr_canopy", "pr_cargo_bay", "pr_carry_ammo",
+    "pr_carry_cell", "pr_chine", "pr_core_light", "pr_corridor",
+    "pr_edge", "pr_emitter", "pr_engine_medium", "pr_engine_small",
+    "pr_fairing", "pr_hatch", "pr_heat", "pr_jamb",
+    "pr_keel", "pr_laser", "pr_missile_magazine", "pr_quarters",
+    "pr_radiator", "pr_reactor_small", "pr_scanner", "pr_shield_generator",
+    "pr_skin", "pr_suit", "pr_suit_trim", "pr_wall",
+    "gate", "gate_frame", "gate_rotor", "gate_flux", "gate_lamps", "gate_seal",
+    "wreck", "wreck_drive", "wreck_keel", "wreck_heat", "wreck_shard",
+    "traffic_courier", "traffic_freighter", "traffic_tug", "traffic_jet",
+    "focus", "shield", "range", "suit_trim", "suit_gloves", "suit_boot", "suit", "carry_crate",
+    "planet", "giant", "lava", "frozen", "star", "rock", "crystal", "ice",
+    "station_frontier", "station_trade", "carry_cell", "carry_ammo", "carry_missile"
+]
+var failures := 0
+
+func check(ok: bool, detail: String) -> void:
+    if not ok:
+        push_error(detail)
+        failures += 1
+
+func _init() -> void:
+    var args := OS.get_cmdline_user_args()
+    if args.size() != 1 or not DirAccess.dir_exists_absolute(args[0]):
+        push_error("Provide the absolute path of the packaged Grid directory")
+        quit(2)
+        return
+    var grid := args[0]
+    var checked := 0
+    var unique := {}
+    var found := {}
+    for file in DirAccess.get_files_at(grid):
+        if file.get_extension() != "svg":
+            continue
+        var img := Image.new()
+        var name := file.get_basename()
+        var status := img.load_svg_from_string(FileAccess.get_file_as_string(grid.path_join(file)))
+        if status != OK or img.is_empty():
+            check(false, "Decode failed for " + file)
+            continue
+        check(img.get_used_rect().has_area(), "Empty image " + file)
+        var size := img.get_size()
+        var raw := img.get_data()
+        for turn in range(4):
+            img.rotate_90(CLOCKWISE)
+            var expected := Vector2i(size.y, size.x) if turn % 2 == 0 else size
+            check(img.get_size() == expected, "Rotation changed aspect " + file)
+        check(raw == img.get_data(), "Rotation damaged " + file)
+        checked += 1
+        if name not in LAYERS:
+            continue
+        found[name] = true
+        if name == "gate_frame" or name == "gate_rotor" or name == "gate":
+            check(size.x == size.y, "Non-circular gate bounds " + file)
+            check(img.get_pixel(size.x >> 1, size.y >> 1).a < 0.05, "Occluded gate " + file)
+            check(img.get_pixel(0, 0).a == 0, "Opaque gate border " + file)
+        if name in ["traffic_tug", "traffic_courier", "traffic_freighter"]:
+            check(size.x * 3 == size.y * 5, "Ship artwork distorted " + file)
+        if name == "airlock_frame" or name == "airlock_lamps":
+            check(size == Vector2i(128, 24), "Door profile changed " + file)
+        if name == "airlock_panels":
+            check(size == Vector2i(96, 14), "Door opening changed " + file)
+        img.resize(32, 32, Image.INTERPOLATE_LANCZOS)
+        check(img.get_used_rect().has_area(), "Blank at 32 px " + file)
+        var key := hash(img.get_data())
+        check(not unique.has(key), "Matching thumbnail for " + file + " and " + unique.get(key, ""))
+        unique[key] = file
+    for name in LAYERS:
+        check(found.has(name), "Missing " + name)
+    print("SVGs ", checked, " | rotations ", checked * 4, " | distinct layers ", unique.size(), " | errors ", failures)
+    quit(0 if failures == 0 else 1)

@@ -1,10 +1,20 @@
-# Uzay · A207
+# Uzay · A208
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A207-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A208-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A207 zırh ve hasar
+## A208 · Rölantiden çatışmaya
+
+**Filo hangarı** içinde Poyraz’ı seç. F5 ile deneme uçuşuna çık, yaklaş ve F11’i basılı tut. Gaz vermeden birkaç saniye bekle. Kıçtaki turuncu işaretli fanlar döner, soğutma ızgaraları açılır ve pistonlar hareket eder. F11’i bırakarak güverteye bak. Boşluk tuşuyla oyunu duraklatıp hareketi inceleyebilirsin.
+
+- İtki verdiğinde motorun kanatları açılır. Egzozun uzunluğu ve rengi motor ile çekişe göre değişir.
+- Hedefe ateş ederken topların sürgüsünü ve kovanları izle. Lazerin kapakları şarj durumunu gösterir.
+- Tayfanın adımları ve elleri taşıdığı yüke, onarıma ve istasyondaki görevine göre değişir.
+- Köz’de malzemeler teslim edilince rafineri ve pres çalışmaya başlar. Üretim ilerledikçe parça hat boyunca ilerler.
+- İsabetle ayrılan bölümlerdeki plakalar ve kirişler gövdeyle birlikte döner. Sıcak kesitler soğur.
+
+## Zırh ve hasar
 
 Dış kaplamada levhaları birbirine bağlayan metal kilitleri ve kenarlarda boyanın altından görünen çeliği incele. Korsan arşivindeki Hurda Kruvazörü’nün kaynak izleri ile Poyraz’ın açık renkli kaplamasını karşılaştır.
 
@@ -48,15 +58,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a207-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a207-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a207-gorsel-referanslar.md)
+[Görev planı](docs/astra/a208-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a208-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a208-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a207/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a207/Source/Hooks/) · [Özgün görseller](tools/a207/grid/)
+[Oyuncu kılavuzu](tools/a208/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a208/Source/Hooks/) · [Özgün görseller](tools/a208/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a207](tools/a207/) altında. [Derleme ve doğrulama](tools/a207/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A202 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a208](tools/a208/) altında. [Derleme ve doğrulama](tools/a208/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A207 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

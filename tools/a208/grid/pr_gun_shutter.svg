@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Inward edge below the guides. The matching leaf mounts upside down. -->
+  <rect x="11" y="21" width="42" height="25" fill="#071826"/>
+  <polygon points="11,24 11,35 0,35" fill="#071826"/>
+  <polygon points="11,35 0,35 11,46" fill="#071826"/>
+  <polygon points="53,24 53,35 64,35" fill="#071826"/>
+  <polygon points="53,35 64,35 53,46" fill="#071826"/>
+  <rect x="13" y="22" width="38" height="19" fill="#445766"/>
+  <polygon points="13,23 13,33 3,33" fill="#8c9eaa"/>
+  <polygon points="51,23 51,33 61,33" fill="#576d7b"/>
+  <rect x="13" y="22" width="38" height="8" fill="#95aeb9"/>
+  <rect x="13" y="22" width="35" height="3" fill="#edf5ee"/>
+  <rect x="14" y="34" width="36" height="5" fill="#223644"/>
+  <rect x="21" y="24" width="22" height="11" fill="#142736"/>
+  <rect x="22" y="25" width="19" height="5" fill="#365668"/>
+  <rect x="23" y="27" width="11" height="3" fill="#ffac47"/>
+  <rect x="36" y="27" width="3" height="3" fill="#ffe5a2"/>
+  <rect x="11" y="34" width="5" height="5" fill="#182a39"/>
+  <rect x="12" y="34" width="3" height="3" fill="#bed0d7"/>
+  <rect x="48" y="34" width="5" height="5" fill="#182a39"/>
+  <rect x="49" y="34" width="3" height="3" fill="#bed0d7"/>
+  <rect x="18" y="40" width="28" height="2" fill="#8ee7ee"/>
+</svg>

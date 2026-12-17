@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="232" viewBox="0 0 26 116">
+  <defs>
+    <g id="runner">
+      <rect x="3" y="4" width="22" height="17" fill="#0a121a" opacity=".65"/>
+      <rect x="1" y="3" width="24" height="12" fill="#11202c"/>
+      <rect x="4" y="0" width="18" height="18" fill="#182333"/>
+      <rect x="4" y="2" width="18" height="13" fill="#a45b22"/>
+      <polygon points="4,2 4,8 10,2" fill="#fff5bd"/>
+      <rect x="6" y="2" width="14" height="10" fill="#f8b438"/>
+      <polygon points="20,12 12,12 20,4" fill="#e58a26"/>
+      <rect x="6" y="1" width="14" height="2" fill="#ffe8a0"/>
+      <rect x="3" y="5" width="4" height="8" fill="#745233"/>
+      <rect x="3" y="5" width="3" height="5" fill="#e9ebd8"/>
+      <rect x="19" y="5" width="4" height="8" fill="#69432f"/>
+      <rect x="19" y="5" width="3" height="5" fill="#b9c9cc"/>
+      <rect x="9" y="5" width="8" height="6" fill="#22313b"/>
+      <rect x="10" y="6" width="6" height="3" fill="#57ccb5"/>
+      <rect x="10" y="6" width="4" height="2" fill="#ddfff1"/>
+      <rect x="6" y="14" width="14" height="2" fill="#74503c"/>
+    </g>
+    <g id="clamp">
+      <rect width="18" height="6" fill="#132433"/>
+      <rect x="1" y="1" width="16" height="4" fill="#718393"/>
+      <rect x="1" y="1" width="15" height="1" fill="#e0dfcf"/>
+      <rect x="2" y="3" width="2" height="2" fill="#253a46"/>
+      <rect x="14" y="3" width="2" height="2" fill="#253a46"/>
+    </g>
+  </defs>
+  <rect x="9" y="16" width="14" height="86" fill="#070f19" opacity=".55"/>
+  <rect x="5" y="13" width="16" height="90" fill="#172634"/>
+  <rect x="6" y="13" width="5" height="90" fill="#869ba4"/>
+  <rect x="7" y="13" width="2" height="90" fill="#f9efda"/>
+  <rect x="14" y="13" width="5" height="90" fill="#845639"/>
+  <rect x="14" y="13" width="3" height="90" fill="#dc8d3d"/>
+  <rect x="14" y="13" width="1" height="90" fill="#ffd782"/>
+  <use xlink:href="#clamp" x="4" y="25"/>
+  <use xlink:href="#clamp" x="4" y="85"/>
+  <use xlink:href="#runner"/>
+  <use xlink:href="#runner" y="97"/>
+</svg>

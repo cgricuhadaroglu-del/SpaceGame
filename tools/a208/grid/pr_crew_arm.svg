@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="16" viewBox="0 0 20 8">
+  <!-- White pressure sleeve with cuff rings at the wrist. -->
+  <rect x="1" width="17" height="8" fill="#0b1825"/>
+  <rect y="1" width="20" height="6" fill="#0b1825"/>
+  <polygon points="18,0 18,1 19,1" fill="#0b1825"/>
+  <rect x="2" y="1" width="15" height="6" fill="#506375"/>
+  <rect x="1" y="1" width="6" height="5" fill="#889eac"/>
+  <polygon points="1,1 6,1 1,6" fill="#e4e5d9"/>
+  <rect x="4" y="2" width="4" height="4" fill="#32485d"/>
+  <rect x="7" y="2" width="1" height="3" fill="#1a2c3b"/>
+  <rect x="9" y="1" width="6" height="5" fill="#c4cdd0"/>
+  <rect x="9" y="1" width="6" height="2" fill="#fffde5"/>
+  <polygon points="14,3 14,6 11,6" fill="#6e8797"/>
+  <rect x="15" y="1" width="2" height="6" fill="#243b4c"/>
+  <rect x="16" y="1" width="1" height="4" fill="#8da6ae"/>
+  <rect x="17" y="2" width="2" height="4" fill="#455967"/>
+</svg>

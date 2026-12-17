@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Hull-fixed bearing, with copper power contacts at the four flats. -->
+  <rect x="17" y="0" width="30" height="64" fill="#07121d"/>
+  <rect x="0" y="17" width="64" height="30" fill="#07121d"/>
+  <polygon points="17,0 17,17 0,17" fill="#07121d"/>
+  <polygon points="47,0 47,17 64,17" fill="#07121d"/>
+  <polygon points="47,47 47,64 64,47" fill="#07121d"/>
+  <polygon points="17,47 0,47 17,64" fill="#07121d"/>
+  <rect x="18" y="1" width="28" height="61" fill="#3d4c57"/>
+  <rect x="1" y="18" width="61" height="28" fill="#3d4c57"/>
+  <polygon points="18,1 18,18 1,18" fill="#a3b6ba"/>
+  <polygon points="46,1 46,18 63,18" fill="#7b8e98"/>
+  <polygon points="46,46 46,62 62,46" fill="#293646"/>
+  <polygon points="18,46 1,46 18,63" fill="#3d4c57"/>
+  <rect x="18" y="1" width="28" height="3" fill="#bac8cb"/>
+  <rect x="1" y="18" width="3" height="28" fill="#93a2aa"/>
+  <rect x="18" y="4" width="28" height="55" fill="#091724"/>
+  <rect x="4" y="18" width="55" height="28" fill="#091724"/>
+  <polygon points="18,4 18,18 4,18" fill="#091724"/>
+  <polygon points="46,4 46,18 60,18" fill="#091724"/>
+  <polygon points="46,46 46,59 59,46" fill="#091724"/>
+  <polygon points="18,46 4,46 18,60" fill="#091724"/>
+  <rect x="24" y="1" width="16" height="5" fill="#7f3b23"/>
+  <rect x="24" y="1" width="15" height="2" fill="#ffd784"/>
+  <rect x="24" y="58" width="16" height="4" fill="#89391e"/>
+  <rect x="24" y="58" width="15" height="2" fill="#dc7433"/>
+  <rect x="1" y="24" width="4" height="16" fill="#9f5526"/>
+  <rect x="1" y="24" width="2" height="14" fill="#ffd788"/>
+  <rect x="58" y="24" width="4" height="16" fill="#b06631"/>
+  <rect x="58" y="24" width="2" height="14" fill="#f1b261"/>
+  <rect x="12" y="12" width="39" height="39" fill="#203340"/>
+  <rect x="3" y="18" width="4" height="4" fill="#597684"/>
+  <rect x="3" y="18" width="3" height="2" fill="#f4f1e2"/>
+  <rect x="57" y="18" width="4" height="4" fill="#425268"/>
+  <rect x="57" y="18" width="3" height="2" fill="#c1c6c4"/>
+  <rect x="3" y="42" width="4" height="4" fill="#5a7085"/>
+  <rect x="3" y="42" width="3" height="2" fill="#bcc9ce"/>
+  <rect x="57" y="42" width="4" height="4" fill="#425268"/>
+  <rect x="57" y="42" width="3" height="2" fill="#a6b0b8"/>
+</svg>

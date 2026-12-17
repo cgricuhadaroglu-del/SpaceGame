@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="24" viewBox="0 0 42 12">
+  <defs>
+    <g id="wheel">
+      <rect width="8" height="10" fill="#526373"/>
+      <rect y="1" width="8" height="6" fill="#879da5"/>
+      <polygon points="0,7 6,1 0,1" fill="#b8cace"/>
+      <rect y="2" width="8" height="2" fill="#e5ece4"/>
+      <rect x="6" width="2" height="9" fill="#374857"/>
+      <rect x="6" y="2" width="2" height="2" fill="#768b91"/>
+    </g>
+  </defs>
+  <rect y="2" width="42" height="10" fill="#0c1f2e"/>
+  <use xlink:href="#wheel" x="1"/>
+  <use xlink:href="#wheel" x="9"/>
+  <use xlink:href="#wheel" x="17"/>
+  <use xlink:href="#wheel" x="25"/>
+  <use xlink:href="#wheel" x="33"/>
+  <rect x="4" width="4" height="10" fill="#aa5822"/>
+  <rect x="4" y="1" width="4" height="6" fill="#ffb635"/>
+  <rect x="4" y="2" width="4" height="2" fill="#fff0a5"/>
+  <rect x="33" width="4" height="10" fill="#aa5822"/>
+  <rect x="33" y="1" width="4" height="6" fill="#ffb635"/>
+  <rect x="33" y="2" width="4" height="2" fill="#fff0a5"/>
+</svg>

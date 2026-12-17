@@ -13,7 +13,8 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
-    <Compile Include="../../tools/a207/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
+    <Compile Include="../../tools/a208/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
+    <Compile Include="../../tools/a208/Source/Hooks/MachineDrive.cs" Link="Visuals/MachineDrive.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Uzay.Sim\Uzay.Sim.csproj" />

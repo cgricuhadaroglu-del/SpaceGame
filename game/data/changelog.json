@@ -2,17 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.207",
+      "version": "0.208",
       "date": "2026-12-17",
       "tr": [
-        "Hangarda zırh levhalarının bağlantılarını ve boya altından görünen metal yüzeyleri incele.",
-        "Çatışmada isabet alan bölgede oluşan çentikler, yarıklar ve kopan levhaların kırık kenarları hasar düzeyini gösterir.",
-        "Namlu, kalkan ve isabet ışıkları gövdenin farklı noktalarında aynı anda görülebilir."
+        "Poyraz’da reaktörün dönen kanatlarını ve havalandırma kapaklarını izle. İtki verdiğinde motor ağızları açılır.",
+        "Toplar geri teper ve kovan atar. Lazer kapakları şarjla birlikte hareket eder.",
+        "Tayfa enerji ve mühimmat taşır, istasyonlarda çalışır. Köz’ün döküm ve pres hareketleri üretim sırasını izler.",
+        "Kopan bölümler dönerken kırılan kirişler ve soğuyan bağlantılar görünür."
       ],
       "en": [
-        "Inspect the plate fasteners and the metal showing through worn paint in the hangar.",
-        "Dents, fractures and torn edges around missing plates show where a ship took damage.",
-        "Gunfire, shields and impacts can light several areas of the hull at the same time."
+        "Watch the rotor and cooling vanes on Poyraz at idle. The engine nozzles open as thrust builds.",
+        "Cannons recoil and eject cases. Laser shutters move with the charge cycle.",
+        "Crew haul power cells and ammunition and work at consoles. Casting and pressing on Köz follow the production queue.",
+        "Broken spars and cooling joints are visible as detached sections spin away."
       ]
     }
   ]
