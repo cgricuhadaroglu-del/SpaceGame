@@ -122,4 +122,124 @@ public class FleetTacticsTests
         Assert.Equal(FleetTactics.Status(split,1),FleetTactics.Status(batched,1));
         Assert.Equal(split.Ships.Select(s=>s.Position),batched.Ships.Select(s=>s.Position));
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BothWingsAndTheLineConvergeOnARealVulnerableTarget(bool armada)
+    {
+        var sim=Battle(9,armada);
+        var marked=sim.Ships[11]; // Off-centre, within both wings' sensor ranges.
+        marked.HullHp=.45f*marked.HullMax;
+        marked.Shield=0;
+        Think(sim);
+        var state=FleetTactics.Status(sim,0);
+        Assert.Equal(marked.Id,state.FocusId);
+        Assert.Equal(state.Left+state.Right,state.Pincer);
+        Assert.Equal(state.Line,state.Pressure);
+        Assert.True(state.Pincer>0 && state.Pressure>0);
+        Assert.Equal(9,state.Active);
+        Assert.All(sim.Ships.Where(s=>s.Faction==0), s=>Assert.Equal(marked.Id,s.Control.TargetId));
+    }
+
+    [Fact]
+    public void InvalidatedObjectiveIsReassignedOnTheNextStep()
+    {
+        var sim=Battle();
+        sim.Update(SimClock.StepSeconds);
+        var focus=FleetTactics.Status(sim,0).FocusId;
+        Assert.NotNull(focus);
+        sim.FindShip(focus.Value)!.Disabled=true;
+        sim.Update(SimClock.StepSeconds);
+        var next=FleetTactics.Status(sim,0);
+        Assert.NotNull(next.FocusId);
+        Assert.NotEqual(focus,next.FocusId);
+        Assert.DoesNotContain(sim.Ships.Where(s=>s.Faction==0),s=>s.Control.TargetId==focus);
+    }
+
+    [Fact]
+    public void PressureNeverDrivesTheLineIntoACloseTarget()
+    {
+        var sim=Battle();
+        var front=sim.Ships[8];
+        var target=sim.Ships[9];
+        target.Shield=0;
+        target.HullHp=.55f*target.HullMax;
+        front.Position=target.Position-new Vector2(5,0);
+        Think(sim);
+        Assert.Equal(FleetManeuver.Line,FleetTactics.Maneuver(sim,front));
+        Assert.True(FleetTactics.Status(sim,0).Pressure>0);
+        Assert.True(front.Control.Thrust<0);
+        Assert.Equal(target.Id,front.Control.TargetId);
+    }
+
+    [Fact]
+    public void CriticalPilotFallsBackWithGunsTrainedInsteadOfChasingAMate()
+    {
+        var sim=Battle();
+        var injured=sim.Ships[8];
+        injured.HullHp=.06f*injured.HullMax;
+        injured.Position=new Vector2(10,0);
+        Think(sim);
+        Assert.Equal(FleetManeuver.Regroup,FleetTactics.Maneuver(sim,injured));
+        Assert.True(injured.Control.Thrust<0);
+        Assert.NotNull(injured.Control.TargetId);
+        Assert.NotNull(injured.Control.TargetAngle);
+        Assert.False(injured.Regrouped);
+    }
+
+    [Fact]
+    public void PatrolKeepsAnImmediateThreatOverTheSharedObjective()
+    {
+        var sim=Battle(9,true);
+        var patrol=sim.Ships[0];
+        var close=sim.Ships[1];
+        patrol.Position=close.Position-new Vector2(6,0);
+        var marked=sim.Ships[9];
+        marked.HullHp=.4f*marked.HullMax;
+        Think(sim);
+        Assert.Equal(marked.Id,FleetTactics.Status(sim,0).FocusId);
+        Assert.Equal(close.Id,patrol.Control.TargetId);
+    }
+
+    [Fact]
+    public void AnArmadaLeadersOrderWinsOverAWeakTarget()
+    {
+        var sim=Battle(9,true);
+        var leader=sim.Ships[1];
+        leader.Leader=true;
+        leader.Control.TargetId=sim.Ships[0].Id;
+        var weak=sim.Ships[8];
+        weak.HullHp=.4f*weak.HullMax;
+        PirateAi.Think(sim.Ships[11],sim);
+        Assert.Equal(leader.Control.TargetId,sim.Ships[11].Control.TargetId);
+        Assert.NotEqual(FleetManeuver.None,FleetTactics.Maneuver(sim,sim.Ships[11]));
+    }
+
+    [Fact]
+    public void AnEnemyInTheRearBlocksTheDirectRetreatRoute()
+    {
+        var sim=Battle(9,true);
+        var injured=sim.Ships[8];
+        injured.HullHp=.23f*injured.HullMax;
+        sim.Ships[9].Position=injured.Position-new Vector2(5,0);
+        Think(sim);
+        Assert.Equal(FleetManeuver.Regroup,FleetTactics.Maneuver(sim,injured));
+        Assert.Equal(sim.Ships[9].Id,injured.Control.TargetId);
+        Assert.True(injured.Control.Thrust>0);
+    }
+
+    [Fact]
+    public void FleetFocusCannotExtendPatrolSightInDust()
+    {
+        var sim=Battle(9,true);
+        var patrol=sim.Ships[0];
+        var marked=sim.Ships[11];
+        marked.HullHp=.4f*marked.HullMax;
+        sim.CurrentSystem.Nebula=new Nebula("dust",marked.Position,2);
+        Think(sim);
+        Assert.Equal(marked.Id,FleetTactics.Status(sim,0).FocusId);
+        Assert.NotEqual(marked.Id,patrol.Control.TargetId);
+        Assert.Equal(sim.Ships[1].Id,patrol.Control.TargetId);
+    }
 }

@@ -18,6 +18,23 @@ internal static class BerthDrone
         layer.DrawTextureRect(GridArt.Get("pr_bot_rest"), new Rect2(-22,-17,44,34), false,
             Colors.White.Lerp(accent, .25f));
 
+        // The heat stays on the motor after the torch moves. Beam and beads
+        // share one mount function for all three ship profiles and port ranks.
+        if (cycle.Clamp == 1)
+        {
+            layer.DrawSetTransform(origin,heading,scale);
+            for (int i=0; i<DroneCycle.BeadCount; i++)
+            {
+                float heat = DroneCycle.BeadHeat(i,cycle.Transfer);
+                if (heat<=0) continue;
+                var bead = DroneCycle.WeldPoint(cycle.Index,targetX,DroneCycle.BeadPhase(i));
+                float width = (targetX-32)/PortCycle.Bow(cycle.Index)*12;
+                var rect = new Rect2(bead.X-width*.5f,bead.Y-width*.5f,width,width);
+                layer.DrawTextureRect(GridArt.Get("pr_quay_seam"),rect,false,
+                    new Color(Colors.White, (reduced ? .42f : .94f)*heat));
+            }
+        }
+
         // The two jets meet their socket centres, even while turning back to the station.
         var sprite = GridArt.Get("pr_bot_body");
         if (pose.Thrust > 0)
@@ -38,6 +55,9 @@ internal static class BerthDrone
         layer.DrawSetTransform(center, yaw, scale);
         layer.DrawTextureRect(sprite, body, false);
 
+        var eye = center+Vector2.FromAngle(yaw)*(unit*2.5f);
+        layer.DrawSetTransform(eye,yaw-pose.Bend*.58f,scale);
+        layer.DrawTextureRect(GridArt.Get("pr_quay_lens"),new Rect2(-8,-8,16,16),false);
         // The torch and the elbow pivot at (4,4) in their own plans. Both arms
         // rotate symmetrically, so their tip remains on the forward axis.
         var joint = new Rect2(-4,-4,18,8);

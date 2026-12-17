@@ -86,6 +86,7 @@ public static class PirateAi
             return;
         }
 
+        target = FleetTactics.Coordinate(ship,target,sim,out bool formed,obeyLeader: leadTarget != null);
         var role = RoleOf(ship);
         c.TargetId = target.Id;
         var toTarget = target.Position - ship.Position;
@@ -97,7 +98,7 @@ public static class PirateAi
         if (ship.Intent is World.Intent.Hold or World.Intent.Withdraw && World.Tactics.Think(ship, sim, target, dist, range, aim)) return;
 
         float fleeAt = role switch { PirateRole.Brawler => 0.1f, PirateRole.Sniper => 0.3f, _ => 0.2f };
-        if (ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped && ship.Style != "orgu" && ship.Style != "kul")
+        if (!formed && ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped && ship.Style != "orgu" && ship.Style != "kul")
         {
             // yeniden toplanma (görev 145): kaçmayan en yakın dosta git; yanına varınca savaşa döner
             var mate = NearestMate(ship, sim.Ships);
@@ -139,6 +140,6 @@ public static class PirateAi
         }
         float err = MathF.Abs(Angles.Delta(ship.Angle, aim));
         c.Fire = dist < range * 0.95f && err < 0.25f;
-        FleetTactics.Steer(ship, target, sim);
+        if (formed) FleetTactics.Steer(ship, target, sim);
     }
 }

@@ -16,15 +16,28 @@ internal readonly record struct DroneCycle(Vector2 Position, float Yaw, float Be
         return u*u*(3-2*u);
     }
 
+    internal const int BeadCount=5;
+    internal static float BeadPhase(int bead) => .39f+.055f*bead;
+    internal static float BeadHeat(int bead, float transfer)
+    {
+        float age=transfer-BeadPhase(bead);
+        return Ramp(0,.018f,age)-Ramp(.04f,.31f,age);
+    }
+
+    internal static Vector2 WeldPoint(int index, float centerX, float transfer)
+    {
+        float scale = (centerX - 32) / PortCycle.Bow(index);
+        float pass = Ramp(.37f,.63f,transfer);
+        return new Vector2(centerX + (58 + pass*10)*scale, -29*scale);
+    }
+
     // All three visiting hulls mount their second 32×20 drive at (0,62) in a
     // 160×96 plan. While parked, a half-turn puts that drive on the −Y side.
     internal static DroneCycle Sample(int index, float centerX, float transfer)
     {
         const float folded = 1.47f, open = .32f;
         if (transfer <= 0 || transfer >= 1) return new(Pad, 0, folded, 0, 0);
-        float scale = (centerX - 32) / PortCycle.Bow(index);
-        float pass = Ramp(.37f,.63f,transfer);
-        var seam = new Vector2(centerX + (58 + pass*10)*scale, -29*scale);
+        var seam = WeldPoint(index,centerX,transfer);
         float reach = Shoulder + 2 * Link * MathF.Cos(open);
         // Clear both the outer edge of the bay and the hull before turning
         // in. A second, slightly wider arc brings the vehicle back to its pad.

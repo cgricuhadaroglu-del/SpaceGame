@@ -95,6 +95,27 @@ public static class Logistics
         return cost;
     }
 
+    // Door layout construction can itself call Path. Acquire scratch only after
+    // Doors.For returns. No route or design survives here, only numeric buffers.
+    [ThreadStatic] private static SearchBuffers? search;
+    private sealed class SearchBuffers
+    {
+        internal float[] Distance = [];
+        internal int[] Previous = [];
+        internal readonly PriorityQueue<(int, int), float> Frontier = new();
+
+        internal void Reset(int count)
+        {
+            if (Distance.Length < count)
+            {
+                Distance = new float[count];
+                Previous = new int[count];
+            }
+            Frontier.Clear();
+            Array.Fill(Distance, float.PositiveInfinity, 0, count);
+        }
+    }
+
     /// <summary>Hücreden hücreye en ucuz yürüyüş yolu. Geçiş yoksa fiziksel rota boştur.</summary>
     /// <param name="doors">Fiziksel hareket yalnız kapılardan geçer. İlk otomatik kapı planı duvarsız hesaplanır.</param>
     public static List<Vector2> Path(ShipDesign d, Vector2 from, Vector2 to, bool doors = false)
@@ -107,16 +128,20 @@ public static class Logistics
         var path = new List<Vector2>();
         if (walls != null && !walls.Connected(from,to)) return path;
         if (sx == tx && sy == ty) { path.Add(to); return path; }
-        var dist = new float[w, h];
-        var prev = new int[w, h];
-        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { dist[x, y] = float.PositiveInfinity; prev[x, y] = -1; }
-        var pq = new PriorityQueue<(int, int), float>();
-        dist[sx, sy] = 0; pq.Enqueue((sx, sy), 0);
+        var work = search ??= new();
+        work.Reset(w * h);
+        var dist = work.Distance;
+        var prev = work.Previous;
+        var pq = work.Frontier;
+        int start = sx + sy * w, goal = tx + ty * w;
+        dist[start] = 0;
+        pq.Enqueue((sx, sy), 0);
         Span<(int, int)> dirs = stackalloc (int, int)[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
         while (pq.TryDequeue(out var c, out var dc))
         {
             if (c.Item1 == tx && c.Item2 == ty) break;
-            if (dc > dist[c.Item1, c.Item2]) continue;
+            int current = c.Item1 + c.Item2 * w;
+            if (dc > dist[current]) continue;
             foreach (var (dx, dy) in dirs)
             {
                 int nx = c.Item1 + dx, ny = c.Item2 + dy;
@@ -124,23 +149,19 @@ public static class Logistics
                 float step = cost[nx, ny] == Blocked ? ArmorDetour : cost[nx, ny] < 0 ? OutsideDetour : cost[nx, ny]; // zırh / gövde dışı: son çare
                 if (walls != null && (cost[nx,ny]<=0 || walls.Wall(c.Item1,c.Item2,nx,ny))) continue;
                 float nd = dc + step;
-                if (nd < dist[nx, ny]) { dist[nx, ny] = nd; prev[nx, ny] = c.Item1 + c.Item2 * w; pq.Enqueue((nx, ny), nd); }
+                int next = nx + ny * w;
+                if (nd < dist[next]) { dist[next] = nd; prev[next] = current; pq.Enqueue((nx, ny), nd); }
             }
         }
-        if (prev[tx,ty]<0) return path;
+        // Only discovered cells have a current predecessor. Stop at the source.
+        if (float.IsPositiveInfinity(dist[goal])) return path;
         path.Add(to);
         // Hücre dışına çapraz çıkma. Oda içindeki serbest konumlardan bile
         // ilk ve son kapının tam ortasından geç.
         var exit = new Vector2(tx+.5f,ty+.5f);
         if (walls!=null && exit!=to) path.Add(exit);
-        int cx = tx, cy = ty;
-        while (prev[cx, cy] >= 0)
-        {
-            int pv = prev[cx, cy];
-            cx = pv % w; cy = pv / w;
-            if (cx == sx && cy == sy) break;
-            path.Add(new Vector2(cx + 0.5f, cy + 0.5f));
-        }
+        for (int at = prev[goal]; at != start; at = prev[at])
+            path.Add(new Vector2(at % w + 0.5f, at / w + 0.5f));
         var entry = new Vector2(sx+.5f,sy+.5f);
         if (walls!=null && entry!=from) path.Add(entry);
         path.Reverse();
@@ -151,8 +172,9 @@ public static class Logistics
     {
         if(path.Count==0)return float.PositiveInfinity;
         float seconds=0;
-        foreach(var to in path)
+        for(int i=0;i<path.Count;i++)
         {
+            var to=path[i];
             float distance=Vector2.Distance(from,to);
             seconds+=distance*.5f*(1/WalkFactor(design,from)+1/WalkFactor(design,to))/Speed;
             from=to;

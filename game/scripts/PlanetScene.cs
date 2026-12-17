@@ -30,6 +30,13 @@ internal static class PlanetScene
             Lighting = new ShaderMaterial { Shader = Light.Value };
             Sprite.Material = Lighting;
             Lighting.SetShaderParameter("terrain", GridArt.Get(ground));
+            bool giant = ground == "pr_terra_gas";
+            Lighting.SetShaderParameter("relief_map", GridArt.Get("pr_clime_scarp"));
+            Lighting.SetShaderParameter("wind_map", GridArt.Get(giant ? "pr_clime_vortex" : "pr_clime_surge"));
+            Lighting.SetShaderParameter("relief_gain", ground switch
+            {
+                "pr_terra_gas" => 0f, "pr_terra_ocean" => .52f, "pr_terra_ice" => .68f, _ => .92f
+            });
             Lighting.SetShaderParameter("lower_sky", GridArt.Get(lower));
             Lighting.SetShaderParameter("jet_stream", GridArt.Get("pr_clime_cirrus"));
             Lighting.SetShaderParameter("penumbra", GridArt.Get("pr_limb_shadow"));

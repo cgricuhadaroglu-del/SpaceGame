@@ -97,6 +97,8 @@ internal static class RockSurface
                 if (neighbor == 0)
                 {
                     surface.BlendRect(Layer(d is 0 or 3 ? "pr_crag_rim" : "pr_crag_drop", d), CellArea, at);
+                    surface.BlendRect(Layer("pr_crag_ledge", d,
+                        d is 0 or 3 ? new Color(1f,1f,1f,.88f) : new Color(.42f,.44f,.58f,.94f)), CellArea, at);
                     if (d is 0 or 3)
                         surface.BlendRect(Layer("pr_crag_lip", d, new Color(Colors.White, .65f)), CellArea, at);
                     var previous = Steps[(d + 3) % 4];
@@ -107,7 +109,10 @@ internal static class RockSurface
                     surface.BlendRect(Layer("pr_lode_thread", d, light), CellArea, at);
             }
             if (cell.Deposit)
+            {
                 surface.BlendRect(Layer(Lode(rock.Good), face, new Color(Colors.White, cell.Light < .8f ? .76f : 1)), CellArea, at);
+                surface.BlendRect(Layer("pr_lode_filament", face, light), CellArea, at);
+            }
         }
         var rgba = surface.GetData();
         var holes = mask.GetData();

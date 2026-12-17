@@ -135,7 +135,23 @@ internal static class StationIndustry
                 m.Part("pr_orbit_carousel", 48, 128, 28, IndexTable(time * .62f));
                 m.Part("pr_orbit_vent", 112, 128, 26);
                 m.Part("pr_orbit_vent", 144, 128, 26);
-                float step = Mathf.PosMod(IndexTable(time * .71f) / (Mathf.Pi * .5f), 6f);
+                float turns = time*.71f;
+                if (detail)
+                {
+                    // Each assembly line runs in the opposite direction. Heat
+                    // trails stay on the workpiece instead of following the head.
+                    for (int die=0; die<4; die++)
+                    {
+                        float heat = PortCycle.DieHeat(turns,die);
+                        var incandescent = new Color(Colors.White,heat*(reduced ? .43f : 1f));
+                        m.Part("pr_quay_jig",80+32*die,64,32);
+                        m.Part("pr_quay_jig",176-32*die,192,32,Mathf.Pi);
+                        if (heat<=0) continue;
+                        m.Part("pr_quay_anneal",80+32*die,64,32,0,incandescent);
+                        m.Part("pr_quay_anneal",176-32*die,192,32,Mathf.Pi,incandescent);
+                    }
+                }
+                float step = Mathf.PosMod(IndexTable(turns) / (Mathf.Pi * .5f), 6f);
                 float distance = 32f * (3f - Mathf.Abs(step - 3f));
                 m.Part("pr_orbit_inspector", 80 + distance, 64, 42);
                 m.Part("pr_orbit_inspector", 176 - distance, 192, 42, Mathf.Pi);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+  <!-- Lamp cast and pulse reside on the terminals, never outside the glass. -->
+  <rect x="7" y="7" width="15" height="17" fill="#ecff78" opacity=".23"/>
+  <polygon points="7,8 7,14 13,8" fill="#ffffff"/>
+  <polygon points="21,17 21,23 15,23" fill="#ffff85"/>
+  <g fill="#e4ffab">
+    <rect x="26" y="11" width="4" height="2"/>
+    <rect x="26" y="19" width="4" height="2"/>
+    <rect x="12" y="4" width="5" height="2"/>
+    <rect x="12" y="26" width="5" height="2"/>
+  </g>
+</svg>

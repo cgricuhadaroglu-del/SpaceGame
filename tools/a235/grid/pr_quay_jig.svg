@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48">
+ <defs>
+  <g id="jaw">
+   <rect x="3" y="8" width="12" height="32" fill="#040e1d"/>
+   <rect x="2" y="12" width="10" height="24" fill="#617b90"/>
+   <rect x="2" y="12" width="10" height="3" fill="#dae2dc"/>
+   <rect x="3" y="15" width="5" height="20" fill="#283d4e"/>
+   <rect x="4" y="15" width="2" height="18" fill="#89a9c3"/>
+   <rect x="6" y="9" width="8" height="29" fill="#c76c21"/>
+   <rect x="6" y="9" width="8" height="5" fill="#ffb542"/>
+   <rect x="6" y="9" width="8" height="2" fill="#ffe899"/>
+   <rect x="6" y="33" width="8" height="5" fill="#71371f"/>
+   <rect x="9" y="13" width="3" height="19" fill="#432915"/>
+   <rect x="4" y="18" width="12" height="11" fill="#172735"/>
+   <rect x="5" y="19" width="10" height="8" fill="#627c8c"/>
+   <rect x="5" y="19" width="10" height="3" fill="#d8eaec"/>
+   <rect x="7" y="21" width="5" height="4" fill="#183042"/>
+   <rect x="8" y="22" width="3" height="2" fill="#78eaff"/>
+  </g>
+  <g id="pin">
+   <rect x="18" y="4" width="12" height="9" fill="#15293c"/>
+   <rect x="19" y="4" width="10" height="7" fill="#5e8199"/>
+   <rect x="19" y="4" width="10" height="2" fill="#c8d8de"/>
+   <rect x="21" y="6" width="6" height="6" fill="#1f384e"/>
+   <rect x="23" y="6" width="2" height="6" fill="#7499b4"/>
+  </g>
+ </defs>
+ <rect x="5" y="6" width="38" height="37" fill="#081429"/>
+ <rect x="9" y="3" width="30" height="41" fill="#324051"/>
+ <rect x="12" y="7" width="24" height="34" fill="#101e32"/>
+ <use href="#pin"/><use href="#pin" transform="rotate(180 24 24)"/>
+ <rect x="17" y="11" width="14" height="26" fill="#9db0c2"/>
+ <rect x="11" y="17" width="26" height="14" fill="#718ea0"/>
+ <polygon points="11,17 17,11 17,17" fill="#edf2ec"/>
+ <polygon points="31,11 31,17 37,17" fill="#cbdbde"/>
+ <polygon points="11,31 17,31 17,37" fill="#5b7088"/>
+ <polygon points="31,31 31,37 37,31" fill="#445869"/>
+ <rect x="17" y="12" width="14" height="3" fill="#f5f3e5"/>
+ <rect x="17" y="16" width="14" height="16" fill="#152d43"/>
+ <rect x="15" y="19" width="18" height="10" fill="#203a50"/>
+ <rect x="18" y="17" width="12" height="13" fill="#3c5a71"/>
+ <rect x="21" y="17" width="3" height="12" fill="#a5cccf"/>
+ <rect x="25" y="17" width="2" height="12" fill="#80a2b0"/>
+ <rect x="17" y="20" width="14" height="7" fill="#0c1d33"/>
+ <rect x="18" y="21" width="12" height="4" fill="#277da4"/>
+ <rect x="19" y="21" width="7" height="1" fill="#a5ffff"/>
+ <use href="#jaw"/><use href="#jaw" transform="translate(48 0) scale(-1 1)"/>
+</svg>

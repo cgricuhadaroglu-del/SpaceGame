@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 128 64">
+  <!-- Louvered steel sump, pale cap and ceramic anchor. -->
+  <defs>
+    <g id="body">
+      <rect x="23" y="9" width="65" height="45"/>
+      <polygon points="7,25 23,9 23,25"/>
+      <rect x="7" y="25" width="16" height="13"/>
+      <polygon points="7,38 23,38 23,54"/>
+      <polygon points="88,9 100,21 88,21"/>
+      <rect x="88" y="21" width="30" height="21"/>
+      <polygon points="88,42 100,42 88,54"/>
+    </g>
+    <g id="blade">
+      <rect x="4" width="7" height="27" fill="#091422"/>
+      <rect width="7" height="25" fill="#556c7e"/>
+      <rect width="3" height="23" fill="#99adb5"/>
+      <rect width="5" height="6" fill="#c1cfd1"/>
+      <polygon points="0,0 6,0 0,6" fill="#fffff5"/>
+      <rect y="19" width="7" height="6" fill="#324b61"/>
+      <rect x="1" y="21" width="4" height="2" fill="#728599"/>
+    </g>
+  </defs>
+  <use href="#body" x="2" y="4" fill="#102339" opacity=".46"/>
+  <use href="#body" fill="#1e2c3c"/>
+  <use href="#body" transform="translate(4 2) scale(.93)" fill="#667c8b"/>
+  <rect x="24" y="11" width="63" height="3" fill="#eef7f0"/>
+  <polygon points="24,11 24,26 9,26" fill="#aabec4"/>
+  <polygon points="87,11 87,23 99,23" fill="#8498a2"/>
+  <rect x="22" y="15" width="65" height="34" fill="#192b3a"/>
+  <rect x="24" y="17" width="60" height="28" fill="#0d1624"/>
+  <rect x="24" y="49" width="63" height="2" fill="#b2c5c7"/>
+  <use href="#blade" x="26" y="18"/>
+  <use href="#blade" x="38" y="18"/>
+  <use href="#blade" x="50" y="18"/>
+  <use href="#blade" x="62" y="18"/>
+  <use href="#blade" x="74" y="18"/>
+  <rect x="91" y="24" width="23" height="16" fill="#22364a"/>
+  <rect x="92" y="25" width="21" height="12" fill="#0c1926"/>
+  <rect x="92" y="28" width="21" height="6" fill="#aa5233"/>
+  <rect x="92" y="28" width="21" height="2" fill="#feb160"/>
+  <rect x="98" y="21" width="10" height="21" fill="#405465"/>
+  <rect x="99" y="21" width="7" height="17" fill="#8ba2af"/>
+  <rect x="99" y="23" width="7" height="3" fill="#e4efe9"/>
+  <rect x="101" y="29" width="4" height="6" fill="#25374a"/>
+  <rect x="12" y="28" width="7" height="8" fill="#cfdbdc"/>
+  <rect x="12" y="27" width="7" height="8" fill="#192b3d"/>
+  <rect x="14" y="28" width="3" height="4" fill="#8197a3"/>
+</svg>

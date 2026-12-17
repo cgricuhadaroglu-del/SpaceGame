@@ -5054,7 +5054,7 @@ GRID_BUILT,Layout updated,Yerleşim güncellendi
 GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
 GRID_BUILD_TITLE,Design a ship,Gemi tasarla
 GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
-GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A225,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A225
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A235,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A235
 GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
 GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
 GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
@@ -5434,3 +5434,55 @@ GRID_RIGHT_FLANK,Right,Sağ
 GRID_CENTER_FORCE,Line,Merkez
 GRID_REGROUP_FORCE,Rally,Toplanma
 GRID_JUMP_FAILED,Jump failed. You are still in the same system.,Atlama başarısız. Aynı sistemdesin.
+GRID_YARD_REVIEW,Review,Denetim
+GRID_REV_TIP,Check mirror partners with F7. Inspect doors with F8 and supply with F9. Esc closes.,F7 ile simetriyi incele. F8 ile kapıları ve F9 ile ikmali denetle. Esc ile kapat.
+GRID_REV_PAIR,Symmetry,Simetri
+GRID_REV_PAIR_TIP,Select modules or inspect the whole ship. Blue marks open positions and red marks conflicts.,Parça seç veya geminin tümünü incele. Mavi boş yerleri ve kırmızı çakışmaları gösterir.
+GRID_REV_LINK,Access,Bağlantı
+GRID_REV_LINK_TIP,Gold doors have no alternate path. Red rooms are out of crew reach.,Altın kapıların yedek yolu yok. Kırmızı odalara tayfa ulaşamıyor.
+GRID_REV_LOAD,Supply,İkmal
+GRID_REV_LOAD_TIP,Blocked routes first then longest deliveries. Gold marks the busiest shared cells.,Önce kesik yollar ardından en uzun teslimatlar. Altın hücreler en yoğun geçişler.
+GRID_REV_ADD,Add copies,Eşleri ekle
+GRID_REV_ADD_TIP,Add all blue partners as one edit. Existing parts stay in place.,Tüm mavi eşleri tek işlemde ekle. Mevcut parçalar yerinde kalır.
+GRID_REV_NEXT,Next,Sonraki
+GRID_REV_AXIS1,Port / starboard,Borda
+GRID_REV_AXIS2,Bow / stern,Baş / kıç
+GRID_REV_AXIS3,Four-way,Dört yön
+GRID_REV_DONE,Mirrored parts added,Ayna eşleri eklendi
+GRID_REV_WAIT,Finish placing parts to inspect the design.,Denetim için yerleştirmeyi tamamla.
+GRID_REV_OK,Matched,Eşleşen
+GRID_REV_PLUS,Available,Uygun
+GRID_REV_STOP,Blocked,Çakışan
+GRID_REV_LOW,Not enough parts,Parça yetersiz
+GRID_REV_CRIT,Critical gates,Kritik kapı
+GRID_REV_OFF,Isolated rooms,Yalıtılmış oda
+GRID_REV_NONE,No supply consumers on this ship.,Bu gemide ikmal isteyen donanım yok.
+GRID_REV_NOACCESS,Connect a crew path,Tayfa yolu aç
+GRID_REV_SOURCE,Add a supply source,Kaynak ekle
+GRID_REV_PATH,Check doors and supply filters,Kapıları ve ikmal filtresini denetle
+GRID_REV_PEAK,Peak traffic,En yoğun geçiş
+GRID_E_NAME4,05   /   The fifth listener,05   /   Beşinci dinleyici
+GRID_E_STORY4,Four tapes end with the same click. Tarık’s daughter hears a latch. Someone opened the airlock during those nine seconds.,Dört kayıt da aynı tıkırtıyla bitiyor. Tarık’ın kızı sesi tanıdı. O dokuz saniyede biri hava kilidini açmış.
+GRID_E_4_0,Sample the lock relay,Kilit rölesini tara
+GRID_E_4_1,Trace the pressure drop,Basınç kaybının izini sür
+GRID_E_4_2,Recover nine seconds of cabin audio,Kabinden dokuz saniyelik ses al
+GRID_E_TUNE,Tune the receiver in the captain panel,Kaptan panelinde alıcıyı ayarla
+GRID_E_CODEC,Set archived tapes to HIGH and crew tapes to LOW. Select a channel to switch it.,Arşiv kayıtlarını YÜKSEK ve tayfa kayıtlarını DÜŞÜK frekansa al. Kanalı değiştirmek için üzerine bas.
+GRID_E_ARCH,Archive,Arşiv
+GRID_E_HAND,Crew,Tayfa
+GRID_E_HIGH,HIGH,YÜKSEK
+GRID_E_LOW,LOW,DÜŞÜK
+GRID_E_SYNC,Lock signal,Sinyali kilitle
+GRID_E_STATIC,Interference on channel,Parazit gelen kanal
+GRID_E_LINK,Signal locked · Coordinates recovered,Sinyal kilitlendi · Koordinatlar çözüldü
+GRID_E_NEAR,Silent return · Port receiver,Sessiz dönüş · İskele alıcısı
+GRID_E_FAR,Voice return · Starboard receiver,Sesli dönüş · Sancak alıcısı
+GRID_E_PAST,Previous tapes,Önceki kayıtlar
+GRID_E_R,Research,Araştırma
+GRID_E_M,Morale,Moral
+GRID_E_EXTRA4,The last breath on the tape belongs to a child.,Kayıttaki son nefes bir çocuğa ait.
+GRID_E_CHOICE4,Tarık let a fifth passenger through. His daughter wants the recording. Will you publish it or let the crew hand it to her in person?,Tarık beşinci yolcuyu içeri almış. Kızı kaydı istiyor. Herkese mi açalım yoksa tayfa kaydı kendisine mi götürsün?
+GRID_E_archive4,The station rolls now include a fifth survivor. Tarık’s daughter recorded the correction herself.,İstasyonun kurtulanlar listesinde beşinci bir isim var. Düzeltmeyi Tarık’ın kızı kendi sesiyle kaydetti.
+GRID_E_crew4,His daughter plays the tape at the mess table. A fifth cup of coffee waits beside her.,Tarık’ın kızı kaydı yemek masasında çalıyor. Yanında beşinci bir fincan kahve duruyor.
+GRID_TACTIC_PINCER,Pincer,Kuşatma
+GRID_TACTIC_PRESSURE,Pressure,Baskı

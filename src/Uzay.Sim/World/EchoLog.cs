@@ -16,6 +16,11 @@ public sealed class EchoState
     public bool Matched { get; set; }
     public bool Hint { get; set; }
     public int Reply { get; set; } = -1;
+    public int Bands { get; set; }
+    public bool Aligned { get; set; }
+    public bool Interference { get; set; }
+    [JsonIgnore] public bool Tuning => Active && Chapter==4 && Node==1 && !Aligned;
+    [JsonIgnore] public bool Pending => Comparing || Answering || Tuning;
     [JsonIgnore] public int Chapter => Decisions.Count;
     [JsonIgnore] public bool Active => SystemId >= 0 && Chapter < EchoLog.Cases.Length;
     [JsonIgnore] public bool Returning => Active && Node >= EchoLog.Cases[Chapter].Times.Length && !SeekExtra;
@@ -26,7 +31,7 @@ public sealed class EchoState
 public static class EchoLog
 {
     public sealed record Case(int Act,int Credits,float[] Times);
-    public static readonly Case[] Cases=[new(1,220,[4,5]),new(2,380,[5,18]),new(3,540,[3,6,9]),new(4,760,[7,9])];
+    public static readonly Case[] Cases=[new(1,220,[4,5]),new(2,380,[5,18]),new(3,540,[3,6,9]),new(4,760,[7,9]),new(4,980,[6,5,9])];
     static readonly string[][] Instructions=Cases.Select((file,i)=>file.Times.Select((_,j)=>$"E_{i}_{j}").ToArray()).ToArray();
     public const float Radius=10;
 
@@ -75,17 +80,45 @@ public static class EchoLog
         e.Reply=voice?1:0;
         return true;
     }
+    // One channel per original tape. A public copy is carried on the high band.
+    public static int Code(EchoState e)
+    {
+        int code=0;
+        for(int i=0;i<4&&i<e.Chapter;i++)
+            if(e.Decisions[i]=="archive")code|=1<<i;
+        return code;
+    }
+    public static bool SwitchBand(EchoState e,int index)
+    {
+        if(!e.Tuning||(uint)index>=4)return false;
+        e.Bands^=1<<index;
+        e.Interference=false;
+        return true;
+    }
+    public static bool LockSignal(EchoState e)
+    {
+        if(!e.Tuning)return false;
+        e.Interference=e.Bands!=Code(e);
+        e.Aligned=!e.Interference;
+        return e.Aligned;
+    }
+    public static int ArchiveBonus(EchoState e)=>2*BitOperations.PopCount((uint)Code(e));
+    public static int CrewBonus(EchoState e)=>8-ArchiveBonus(e);
+
     public static Vector2 Point(Simulation sim)
     {
         var e=sim.MainStory.Echo;
         if(!e.Active)return default;
         var sys=sim.Galaxy[Destination(sim)];
         if(e.Returning)return sys.Stations[0].Position;
-        int k=e.SeekExtra?3:e.Comparing||e.Answering?e.Node-1:e.Node;
+        int k=e.SeekExtra?3:e.Pending?e.Node-1:e.Node;
         if(e.Chapter==3&&k==1&&e.Reply==1)k=2;
         var center=sys.Stations.Count>0?sys.Stations[0].Position:sys.Gates.Count>0?sys.Gates[0].Position:Vector2.Zero;
         if(e.Chapter==2&&sys.Ruin is {} ruin)center=ruin;
         float offset=(e.Chapter*1.13f+sys.Id*.36f)+k*MathF.PI/2;
+        // The Keeper's reply determines which side of the station catches the echo.
+        // The receiver selected on board keeps its bearing across save and load.
+        if(e.Chapter==4&&k>0)offset+=(e.Reply==1?1:-1)*(.22f+.03f*e.Bands);
         for(int j=0;j<8;j++)
         {
             float angle=offset+j*.31f;
@@ -100,7 +133,7 @@ public static class EchoLog
     }
     public static float Seconds(EchoState e)
     {
-        if(!e.Active||e.Returning||e.Comparing||e.Answering)return 0;
+        if(!e.Active||e.Returning||e.Pending)return 0;
         if(e.SeekExtra)return 6;
         float saved=e.Decisions.Count>0&&e.Decisions[^1]=="archive"?1:0;
         return Cases[e.Chapter].Times[e.Node]-saved+(e.Chapter==3&&e.Node==1&&e.Reply==1?6:0);
@@ -114,7 +147,7 @@ public static class EchoLog
     public static void Step(Simulation sim,float dt)
     {
         var e=sim.MainStory.Echo;
-        if(!e.Active||e.Returning||e.Comparing||e.Answering||dt<=0||!Nearby(sim)||sim.PlayerShip!.Disabled)return;
+        if(!e.Active||e.Returning||e.Pending||dt<=0||!Nearby(sim)||sim.PlayerShip!.Disabled)return;
         e.Elapsed+=dt*(1+.12f*sim.Mech.CommandSkills[2]);
         if(e.Elapsed<Seconds(e))return;
         e.Elapsed=0;
@@ -158,6 +191,11 @@ public static class EchoLog
             else sim.Morale=Math.Min(100,sim.Morale+4);
             MainStory.ApplyFlags(sim,e.Reply==1?"echo_voice":"echo_silence");
         }
+        if(e.Chapter==4)
+        {
+            sim.Mech.ResearchExtra+=ArchiveBonus(e);
+            sim.Morale=Math.Min(100,sim.Morale+CrewBonus(e));
+        }
         if(!archive)sim.Morale=Math.Min(100,sim.Morale+8);
         string decision=archive?"archive":"crew";
         MainStory.ApplyFlags(sim,$"echo_{e.Chapter}_{decision}");
@@ -169,6 +207,6 @@ public static class EchoLog
         Career.Add(sim,"echo_cases");
         return true;
     }
-    public static string Key(EchoState e)=>e.Comparing?"E_COMPARE":e.Answering?"E_ANSWER":
+    public static string Key(EchoState e)=>e.Tuning?"E_TUNE":e.Comparing?"E_COMPARE":e.Answering?"E_ANSWER":
         e.SeekExtra?"E_OPTION":e.Returning?"E_HOME":e.Active?Instructions[e.Chapter][e.Node]:"E_TITLE";
 }

@@ -1,20 +1,22 @@
-# Uzay · A225
+# Uzay · A235
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A225-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A235-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A225 · Kabul testleri ve düzeltmeler
+## A235 · Filo, güverte ve keşif
 
-**Yıldız kapısı** sistem değişmeden varış bildirmiyor. Başarısız atlama, oyun saatini önceki duraklatma durumuna döndürüyor ve yeni kayıt oluşturmuyor.
+**Atölye** – Poyraz’ı aç. F7 ile seçimin simetrisini denetle ve boş eşleri tamamla. F8 ile alternatifi olmayan kapıları, F9 ile ikmal hatlarını gör. N sonraki bulguya geçer. Ctrl+Z son düzenlemeyi geri alır.
 
-**Atölyede** aynı parçaları seçip döndürdüğünde seçimin merkezi kaymıyor. Çakışan bir grup reddediliyor. Kısmen yapıştırılabilen parçaların sayısını önizlemede görebilirsin.
+**Uçuş** – Zırh kuşakları, birleşimler, kapaklar ve servis konsolları gövdenin ve odaların durumunu izler. Yakınlaşınca tayfanın elindeki bataryayı, top mermisini veya füzeyi takip edebilirsin. Lazer odağı, kalkan kırılması ve patlama katmanları aynı kare ve yarım kare kuralına uyar.
 
-**Tayfa ekranında** kopmuş bölmelerin yolları, yükleri ve seçim alanları kaldırılıyor. En zayıf plaka değişince zırh izi de yer değiştiriyor.
+**Keşif** – Haritada geçidi veya maden sahasını seç. Gaz devlerini, kıyıları ve kristal damarlarını yakından incele. Limanda frenleyen gemiyi kilitler tutar. Vinç, bakım dronu ve fabrika kalıpları ayrı aşamalarda çalışır.
 
-**Ticaret rotalarında** toplu satış tahmini kayıtlı stok değişimine göre hesaplanıyor. On dakika ve üzerindeki tekliflerde kayıt yaşını görebilir ve rota çizebilirsin. Bu kayıtlardan toplu satış kazancı hesaplanmıyor. Önceden kaydettiğin fiyatlar korunuyor.
+**Filo** – Kanatlar hareketli hedefi çevrelerken merkez baskı kurar. Ağır hasarlı gemiler çekilir. Uzak gemilerin küçük donanımı ekran boyutuna göre sadeleşir. Görünmeyen mermilerin çizimi atlanır, çarpışmaları işlemeye devam eder.
 
-[Oyun içi kabul planı](docs/astra/a225-plan.md) · [Tekrarlanabilir testler](tools/a225/Tests/acceptance.py)
+**Kaptan** – I ile kaptan panelini aç. Dört kaydı tamamladıktan sonra Beşinci dinleyici dosyasını başlat. Eski kayıtların sahiplerine göre alıcıyı ayarla. Hatalı kilit ilk yanlış kanalı gösterir. Limana dönünce dosyayı arşive açabilir veya tayfaya bırakabilirsin.
+
+[Oyun içi kabul planı](docs/astra/a235-plan.md) · [Tekrarlanabilir testler](tools/a235/Tests/acceptance.py)
 
 ## Filo komutları, ticaret ve ilişkiler
 
@@ -38,11 +40,11 @@ Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. 
 
 ## Uçuşa başlama
 
-[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a225-plan.md)
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a235-plan.md)
 
 **Gemiye yaklaştığında** zırhın birleşme noktalarına, gömülü kanallara ve motor kapaklarına bak. Aynı parçayı altı medeniyetin kruvazörlerinde karşılaştır. Motor yükü değişirken pompa, soğutma ışıkları ve egzoz çevresindeki yansımayı izle.
 
-**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a225/README.md#a225-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
+**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a235/README.md#a235-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
 
 **Ana menü** üzerinde altı armadan birine tıkla. Aynı kruvazörün dış kaplamasını ve güvertesini karşılaştır. Önizlemedeki seçim kayıtlı filonu değiştirmez.
 
@@ -159,15 +161,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a225-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a225-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a225-gorsel-referanslar.md)
+[Görev planı](docs/astra/a235-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a235-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a235-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a225/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a225/Source/Hooks/) · [Özgün görseller](tools/a225/grid/)
+[Oyuncu kılavuzu](tools/a235/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a235/Source/Hooks/) · [Özgün görseller](tools/a235/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a225](tools/a225/) altında. [Derleme ve doğrulama](tools/a225/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a235](tools/a235/) altında. [Derleme ve doğrulama](tools/a235/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

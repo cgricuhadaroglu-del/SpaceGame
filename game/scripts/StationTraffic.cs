@@ -69,6 +69,8 @@ internal static class StationTraffic
             {
                 layer.DrawSetTransform(berth,heading,scale);
                 BerthHangar.Deck(layer,cycle,accent,pixels >= 10 ? grid.Kind : null);
+                if (active && pixels>=10)
+                    BerthHangar.Drives(layer,berth,heading,unit,cycle,reduced);
                 if (!active) BerthHangar.Foreground(layer,cycle,accent);
                 layer.DrawSetTransform(Vector2.Zero,0,Vector2.One);
             }
@@ -82,7 +84,7 @@ internal static class StationTraffic
             {
                 var pos = berth + dir * LaneDistance(cycle,radius,unit);
                 float yaw = heading + Mathf.Pi*(1-cycle.Turn);
-                Draw(layer,pos,yaw,span,Ships[i],i,cycle.Time,cycle.Throttle,cycle.Visibility);
+                Draw(layer,pos,yaw,span,Ships[i],cycle,reduced);
                 if (pixels>=10)
                 {
                     layer.DrawSetTransform(pos-Vector2.FromAngle(yaw)*cargoOffset,yaw+Mathf.Pi,scale);
@@ -136,8 +138,10 @@ internal static class StationTraffic
     }
 
     private static void Draw(CanvasItem layer, Vector2 center, float heading, float span, string name,
-                             int index, float seconds, float throttle, float visible)
+                             PortCycle cycle, bool reduced)
     {
+        int index=cycle.Index;
+        float seconds=cycle.Time, throttle=cycle.Throttle, visible=cycle.Visibility;
         float pixels = span * layer.GetGlobalTransformWithCanvas().X.Length();
         var hull = Hull(index, name, pixels);
         layer.DrawSetTransform(center, heading, Vector2.One * (span / 160f));
@@ -145,7 +149,7 @@ internal static class StationTraffic
         {
             // Both drive cells start at x=0, with centres at y=24 and y=72.
             var exhaust = GridArt.Get("traffic_jet");
-            float length = 8f + throttle * (36f + 4f * Mathf.Sin(seconds * 9f + index));
+            float length = 8f + throttle * (36f + (reduced ? 0f : 4f * Mathf.Sin(seconds * 9f + index)));
             var size = exhaust.GetSize() * (length / exhaust.GetWidth());
             var jet = new Rect2(new Vector2(-79f - length, -24f - size.Y * .5f), size);
             var tint = new Color(Colors.White, throttle*visible);
@@ -154,6 +158,26 @@ internal static class StationTraffic
             layer.DrawTextureRect(exhaust, jet, false, tint);
         }
         layer.DrawTextureRect(hull, new Rect2(-80, -48, 160, 96), false, new Color(Colors.White,visible));
+        if (pixels >= 42)
+        {
+            // Counter-thrusters sit on the two shoulders of each visitor.
+            // The ship turns as one assembly. Its main and reverse jets never overlap.
+            float mount = index switch { 1 => 37f, 2 => 7f, _ => 34f };
+            float shoulder = index switch { 1 => 24f, 2 => 32f, _ => 19f };
+            var reverse = GridArt.Get("pr_quay_brake");
+            var plume = GridArt.Get("traffic_jet");
+            float power = cycle.CounterThrust;
+            float width = 5f + power*(18f+(reduced ? 0 : Mathf.Sin(seconds*11f)));
+            float half = width*plume.GetHeight()/plume.GetWidth()*.5f;
+            for (int side=-1; side<=1; side+=2)
+            {
+                float y = side*shoulder;
+                if (power > 0)
+                    layer.DrawTextureRect(plume, new Rect2(mount-1, y-half, -width, half*2), false,
+                        new Color(Colors.White,visible*power));
+                layer.DrawTextureRect(reverse,new Rect2(mount-24,y-7,24,14),false,new Color(Colors.White,visible));
+            }
+        }
         layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 }

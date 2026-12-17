@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <!-- Soft white locker faces with dark recessed handles and rust coloured ties. -->
+  <defs>
+    <g id="drawer">
+      <rect width="10" height="10" fill="#233348"/>
+      <rect width="9" height="8" fill="#818d91"/>
+      <rect x="1" y="1" width="7" height="6" fill="#c2c5b8"/>
+      <polygon points="1,1 6,1 1,6" fill="#eff1e3"/>
+      <rect x="2" y="1" width="1" height="6" fill="#ab5435"/>
+      <rect x="4" y="2" width="3" height="2" fill="#445466"/>
+      <rect x="5" y="3" width="2" height="1" fill="#869697"/>
+      <rect x="2" y="7" width="6" height="1" fill="#535f69"/>
+    </g>
+  </defs>
+  <rect x="14" y="5" width="36" height="11" fill="#0d2131" opacity=".48"/>
+  <rect x="15" y="14" width="34" height="4" fill="#061528" opacity=".27"/>
+  <rect x="13" y="3" width="38" height="10" fill="#0e2330"/>
+  <rect x="14" y="4" width="36" height="8" fill="#677889"/>
+  <use x="16" y="4" href="#drawer"/><use x="27" y="4" href="#drawer"/><use x="38" y="4" href="#drawer"/>
+  <rect x="14" y="12" width="36" height="2" fill="#243542"/>
+  <rect x="16" y="12" width="32" height="1" fill="#94a6ab"/>
+</svg>

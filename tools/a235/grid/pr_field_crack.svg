@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <!-- Tangent on row 48. Break follows a staggered path across the plate. -->
+  <defs>
+    <g id="chip">
+      <rect x="0" y="-5" width="14" height="12" fill="#557dff" opacity=".27"/>
+      <rect x="-3" y="-4" width="16" height="8" fill="#398dff" opacity=".23"/>
+      <polygon points="0,-4 0,5 -9,5" fill="#52cdfc" opacity=".48"/>
+      <polygon points="14,8 14,-4 26,-4" fill="#4961f4" opacity=".32"/>
+      <rect x="-3" y="-2" width="19" height="2" fill="#7ee8ff"/>
+      <polygon points="0,-5 0,-2 -3,-2" fill="#cbffff"/>
+      <polygon points="17,-5 17,-2 14,-2" fill="#ffffff"/>
+      <rect x="3" y="4" width="6" height="1" fill="#b99aff"/>
+    </g>
+    <g id="fork">
+      <rect x="-2" y="-2" width="5" height="7" opacity=".51"/>
+      <rect x="-1" y="3" width="2" height="8"/>
+      <polygon points="-1,10 -1,15 4,15" opacity=".67"/>
+      <rect x="3" y="15" width="2" height="6"/>
+      <polygon points="5,17 9,17 9,13"/>
+      <rect x="9" y="9" width="1" height="5" opacity=".8"/>
+      <rect x="7" y="11" width="5" height="1"/>
+      <polygon points="2,18 2,22 -2,22" opacity=".58"/>
+      <rect x="-2" y="23" width="2" height="3"/>
+      <rect x="-4" y="29" width="1" height="1"/>
+    </g>
+  </defs>
+  <use href="#chip" x="10" y="53"/><use href="#chip" x="29" y="47"/>
+  <use href="#chip" transform="translate(52 49) scale(.8)"/>
+  <use href="#chip" transform="translate(73 52) scale(.72)"/>
+  <g fill="#84faff">
+    <use href="#fork" x="23" y="49"/><use href="#fork" x="54" y="46"/>
+    <use href="#fork" transform="translate(43 45) scale(.78 -.78)"/>
+    <use href="#fork" transform="translate(76 52) scale(-.64 -.64)"/>
+    <rect x="32" y="26" width="2" height="3" opacity=".62"/>
+    <rect x="60" y="35" width="2" height="4"/>
+    <polygon points="32,68 37,68 37,73" opacity=".72"/>
+    <polygon points="68,28 68,35 61,35" opacity=".63"/>
+  </g>
+</svg>

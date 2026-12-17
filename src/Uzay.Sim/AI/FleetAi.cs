@@ -181,7 +181,14 @@ public static class FleetAi
     public static void PatrolThink(Ship ship, Simulation sim)
     {
         var threat = CombatModel.FindNearestHostile(ship, sim, 400f);
-        if (threat is not null) { Fight(ship, threat); if (sim.Mech.Big != null) FleetTactics.Steer(ship, threat, sim); return; }
+        if (threat is not null)
+        {
+            bool formed = false;
+            if (sim.Mech.Big != null) threat = FleetTactics.Coordinate(ship,threat,sim,out formed);
+            Fight(ship,threat);
+            if (formed) FleetTactics.Steer(ship,threat,sim);
+            return;
+        }
         ship.Control.TargetId = null;
         ship.Control.Fire = false;
         if (sim.PlayerShip is { } p && Vector2.Distance(p.Position, ship.Position) > 40f) Arrive(ship, p.Position + new Vector2(25, 15 * (ship.Id % 3 - 1)), 0);

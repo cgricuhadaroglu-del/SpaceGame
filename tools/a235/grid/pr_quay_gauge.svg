@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="48" viewBox="0 0 20 8">
+ <defs>
+  <g id="led">
+   <rect x="1" y="1" width="3" height="6" fill="#c5f6ff" opacity=".34"/>
+   <rect x="1" y="2" width="3" height="4" fill="#e6ffff"/>
+   <rect x="1" y="2" width="2" height="2" fill="#ffffff"/>
+  </g>
+ </defs>
+ <rect x="2" width="16" height="8" fill="#7ceaff" opacity=".19"/>
+ <use href="#led"/><use href="#led" x="5"/><use href="#led" x="10"/><use href="#led" x="15"/>
+ <polygon points="1,2 4,2 1,5" fill="#ffffff"/>
+</svg>

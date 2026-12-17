@@ -170,6 +170,11 @@ public static class CombatModel
     public static void StepProjectiles(Simulation sim, float dt)
     {
         var list = sim.ProjectileList;
+        if (list.Count == 0) return;
+        var cover = RockCover.For(sim, list.Count);
+        // Resolve hits in the same reverse order. Pack survivors into the tail
+        // in place, then shift just once, preserving the order of the next salvo.
+        int write = list.Count;
         for (int pi = list.Count - 1; pi >= 0; pi--)
         {
             var p = list[pi];
@@ -192,19 +197,16 @@ public static class CombatModel
             p.Position = to;
             p.Life -= dt;
 
-            if (TryHit(sim, p, from, to))
-            {
-                list.RemoveAt(pi);
-                continue;
-            }
-            if (World.Round12.BlockedByRock(sim, to)) // asteroit siper (görev 257)
+            if (TryHit(sim, p, from, to)) continue;
+            if (cover?.Blocks(to) ?? World.Round12.BlockedByRock(sim, to))
             {
                 sim.Emit(new CombatEvent(CombatEventKind.Hit, to, 0, -1, p.Type, p.WeaponId));
-                list.RemoveAt(pi);
                 continue;
             }
-            if (p.Life <= 0) list.RemoveAt(pi);
+            if (p.Life <= 0) continue;
+            if (--write != pi) list[write] = p;
         }
+        if (write != 0) list.RemoveRange(0, write);
     }
 
     private static bool TryHit(Simulation sim, Projectile p, Vector2 from, Vector2 to)

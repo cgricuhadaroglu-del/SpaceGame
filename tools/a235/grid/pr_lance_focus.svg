@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 80 80">
+  <!-- Two beam rails focus in the bore plane. -->
+  <defs>
+    <g id="ring">
+      <rect x="-3" y="-17" width="6" height="34" opacity=".16"/>
+      <rect x="-1" y="-20" width="2" height="40" opacity=".24"/>
+      <rect x="-5" y="-11" width="10" height="22" opacity=".28"/>
+      <rect x="-2" y="-12" width="2" height="24" opacity=".72"/>
+      <polygon points="-2,-13 -2,-9 -6,-9"/>
+      <polygon points="-2,13 -2,9 -6,9"/>
+      <rect x="0" y="-13" width="4" height="2"/>
+      <rect x="0" y="11" width="4" height="2"/>
+      <rect x="2" y="-8" width="1" height="16"/>
+    </g>
+  </defs>
+  <g fill="#2386ff">
+    <rect x="7" y="30" width="64" height="20" opacity=".12"/>
+    <rect x="12" y="33" width="55" height="14" opacity=".28"/>
+    <rect x="19" y="37" width="39" height="6" opacity=".77"/>
+  </g>
+  <g fill="#44e5ff">
+    <use href="#ring" transform="translate(31 40)"/>
+    <use href="#ring" transform="translate(17 40) scale(.55)" opacity=".69"/>
+    <use href="#ring" transform="translate(54 40) scale(.64)" opacity=".83"/>
+    <rect x="6" y="34" width="17" height="2"/>
+    <rect x="6" y="44" width="17" height="2"/>
+    <polygon points="24,34 24,39 29,39"/>
+    <polygon points="24,46 24,41 29,41"/>
+    <rect x="10" y="39" width="64" height="2"/>
+    <rect x="34" y="24" width="11" height="1"/>
+    <rect x="44" y="53" width="16" height="1"/>
+    <rect x="62" y="34" width="6" height="1"/>
+  </g>
+  <rect x="27" y="38" width="34" height="4" fill="#dcffff"/>
+  <rect x="31" y="36" width="5" height="8" fill="#eaffff"/>
+</svg>

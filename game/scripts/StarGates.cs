@@ -32,6 +32,15 @@ internal static class StarGates
         int frame = Mathf.FloorToInt(phase * 4);
         canvas.DrawTextureRect(GridArt.Get("gate_frame"), rect, false, metal);
         canvas.DrawTextureRect(GridArt.Get("gate_rotor"), rect, false, glow.Lightened(.28f));
+        // Four fixed copper induction banks share the chassis footprint.
+        // Only the signal responds to the simulation clock and gate status.
+        canvas.DrawTextureRect(GridArt.Get("pr_portal_bus"), rect, false, metal);
+        if (energy > 0)
+        {
+            float cycle = .68f + .22f * Mathf.Cos(phase * Mathf.Tau);
+            float strength = blocked ? .78f : Mathf.Clamp(energy * cycle + charge + pulse, 0f, 1f);
+            canvas.DrawTextureRect(GridArt.Get("pr_portal_phase"), rect, false, new Color(glow, strength));
+        }
         if (energy > 0)
             canvas.DrawTextureRect(GridArt.Get("gate_lamps"), rect, false, new Color(glow, .65f + .35f * energy));
         if (blocked)

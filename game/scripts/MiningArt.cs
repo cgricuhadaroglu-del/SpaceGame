@@ -95,6 +95,13 @@ internal static class MiningArt
         float phase = reduced ? .5f : .5f + .5f * Mathf.Sin(t * 12.4f + rock.Id);
         if (rock.Good != "gas")
         {
+            float fracture = AsteroidGrid.Progress(rock);
+            if (!reduced && fracture > .1f && rock.Amount > 0)
+            {
+                float pitch = 2 * rock.Radius * U / AsteroidGrid.Size;
+                Place(layer, "pr_bore_rupture", to, pitch * (.51f + .48f * fracture),
+                    (rock.Id % 4) * Mathf.Pi / 2, new Color(Colors.White, fracture * (.64f + .30f * phase)));
+            }
             int count = reduced ? 3 : 11;
             for (int n = 0; n < count; n++)
             {

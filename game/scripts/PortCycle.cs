@@ -9,6 +9,24 @@ internal readonly record struct PortCycle(int Index, float Time, float Phase, fl
 {
     internal const float Arrival = .29f, Departure = .695f;
     internal bool Docked => Phase >= Arrival && Phase <= Departure;
+    // Approaching ships brake before capture, then back away before turning.
+    // Keep the two sets of jets mutually exclusive, even at slow replay rates.
+    internal float CounterThrust => Smooth(Phase,.17f,.195f) - Smooth(Phase,.231f,.278f)
+                                  + Smooth(Phase,Departure,.726f) - Smooth(Phase,.751f,.774f);
+
+    // An assembly carriage indexes 0,1,2,3,2,1. Every jig cools from its own
+    // last visit. Seeking or pausing needs no list of residual hot spots.
+    internal static float DieHeat(float turns, int die)
+    {
+        float Since(float at)
+        {
+            float elapsed=turns-at;
+            return elapsed-6*MathF.Floor(elapsed/6);
+        }
+        float age=MathF.Min(Since(die),Since(6-die));
+        return Smooth(age,.01f,.15f)-Smooth(age,.29f,1.47f);
+    }
+
     // A stable dispatch time separates different stations without touching the simulation RNG.
     internal static double LocalTime(string id, double clock)
     {
@@ -42,7 +60,8 @@ internal readonly record struct PortCycle(int Index, float Time, float Phase, fl
         // approach ends with the lights out, so a new manifest never pops in.
         float range = approach + .44f*reverse + .56f*leave;
         float visible = Smooth(p, .01f, .063f) - Smooth(p, .956f, .998f);
-        float power = Smooth(p, .043f, .094f) - Smooth(p, .16f, .275f)
+        float power = Smooth(p, .043f, .094f) - Smooth(p, .125f, .17f)
+                    + .54f*(Smooth(p,.774f,.79f)-Smooth(p,.799f,.83f))
                     + Smooth(p, .875f, .939f);
         return new(index, (float)seconds, p, range, turn,
             Smooth(p,.153f,.264f) - Smooth(p,.722f,.813f),

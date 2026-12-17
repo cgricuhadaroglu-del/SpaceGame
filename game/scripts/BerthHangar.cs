@@ -27,6 +27,29 @@ internal static class BerthHangar
             new Color(signal, cycle.Docked ? 1f : .68f + .32f * pulse));
     }
 
+    internal static void Drives(CanvasItem layer, Vector2 berth, float heading, float unit,
+                                PortCycle cycle, bool reduced)
+    {
+        var piston = GridArt.Get("pr_quay_lock");
+        var rotor = GridArt.Get("pr_quay_roller");
+        var bulbs = GridArt.Get("pr_quay_gauge");
+        float stroke = 10f*cycle.Door + 7f*cycle.Clamp;
+        var local = Vector2.One*unit;
+        for(int side=-1;side<=1;side+=2)
+        {
+            layer.DrawSetTransform(berth,heading,local);
+            layer.DrawTextureRect(piston,new Rect2(-46+stroke,side*46-10,48,20),false);
+            var hub = berth + new Vector2(-28,side*46).Rotated(heading)*unit;
+            layer.DrawSetTransform(hub,heading+side*stroke*.176f,local);
+            layer.DrawTextureRect(rotor,new Rect2(-12,-12,24,24),false);
+            layer.DrawSetTransform(berth,heading,local);
+            var state = cycle.Clamp==1 ? new Color("76ffac") :
+                        cycle.Door==1 ? new Color("ffb336") : new Color("70ecff");
+            float power = reduced ? .72f : .74f+.21f*Mathf.Sin(cycle.Time*4)*cycle.Door;
+            layer.DrawTextureRect(bulbs,new Rect2(-13,side*57-4,20,8),false,new Color(state,power));
+        }
+    }
+
     internal static void Foreground(CanvasItem layer, PortCycle cycle, Color accent)
     {
         // First extend the rods clear of the pylons, then press the jaws in.

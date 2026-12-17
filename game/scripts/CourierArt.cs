@@ -19,14 +19,21 @@ internal static class CourierArt
         _ => Colors.White
     };
 
-    private static string? Load(CrewAgent courier, bool poyraz) => (courier.Task, courier.Carry) switch
+    internal static string Package(int kind) => kind switch
     {
-        (2, 1) => poyraz ? "pr_carry_ammo" : "carry_ammo",
-        (2, 2) => poyraz ? "pr_carry_cell" : "carry_cell",
-        (2, 3) => "carry_missile",
-        (6, 4) => "carry_crate",
-        _ => null
+        1 => "pr_lift_rounds", 2 => "pr_lift_battery",
+        3 => "pr_lift_rocket", 4 => "carry_crate",
+        _ => throw new System.ArgumentOutOfRangeException(nameof(kind))
     };
+
+    private static bool Loaded(CrewAgent a) =>
+        a.Task == 2 && a.Carry is >= 1 and <= 3 || a.Task == 6 && a.Carry == 4;
+
+    // Both passes turn with the current path segment, including diagonal exits.
+    private static float TravelHeading(CrewAgent a) => Mathf.Atan2(a.Facing.Y, a.Facing.X);
+
+    internal static Vector2 PickupMount(CrewAgent a, float size) =>
+        Vector2.FromAngle(TravelHeading(a)) * (17.75f * size / 16f);
 
     // Distance travelled drives the feet. A pickup wait cannot advance the stride.
     private static float Stride(CrewAgent a) => a.Path == null || a.PathAt >= a.Path.Count || a.Wait > 0f
@@ -41,9 +48,10 @@ internal static class CourierArt
     {
         float lift = Mathf.SmoothStep(0, .15f, a.Wait);
         float extend = Mathf.Max(lift, Arrival(a));
-        float bounce = stride * stride * (1f - extend);
+        float weight = a.Carry switch { 3 => 1f, 1 => .78f, 2 => .52f, _ => .67f };
+        float bounce = stride * stride * (1f - extend) * (1.3f - .65f * weight);
         return new Vector2(8.5f + 3.25f * extend + .58f * bounce,
-                           .70f * stride * (1f - extend));
+                           (.48f + weight * .44f) * stride * (1f - extend));
     }
 
     // Rigid local mounts rotate without stretching individual grid cells.
@@ -101,11 +109,23 @@ internal static class CourierArt
         float swing = stride * (agent.Carry == 0 ? 1f : .73f);
         float plant = moving ? Mathf.Cos(agent.Walk * (Mathf.Tau / 1.75f)) : 0f;
         var boot = GridArt.Get("pr_suit_sole");
-        float step = 7.75f * stride;
+        bool hauling = Loaded(agent);
+        float step = (hauling ? 6.35f : 7.75f) * stride;
         mount.Set(layer, -2.5f + step, -3.38f - .7f * brace, -.12f + .21f * plant);
         layer.DrawTextureRect(boot, new Rect2(-4,-4,8,8),false);
         mount.Set(layer, -2.5f - step, 3.38f + .7f * brace, .12f + .21f * plant);
         layer.DrawTextureRect(boot, new Rect2(-4,-4,8,8),false);
+
+        // The load-bearing hinges pivot around a rigid spine. The signal is
+        // tied to cargo kind and the simulation clock, not a UI timer.
+        if (hauling)
+        {
+            mount.Set(layer, -8.4f - .64f * brace, -.58f * stride, -.12f * swing);
+            var frame = new Rect2(-5, -7.5f, 10, 15);
+            layer.DrawTextureRect(GridArt.Get("pr_lift_yoke"), frame, false);
+            float signal = .62f + effects * (.23f + .15f * Mathf.Sin(phase * 6));
+            layer.DrawTextureRect(GridArt.Get("pr_lift_beacon"), frame, false, new Color(TaskLamp(agent),signal));
+        }
 
         var shoulderL = new Vector2(lean - swing - .67f, -6f - .23f * breath + .35f * stride);
         var shoulderR = new Vector2(lean + swing - .67f, 6f + .23f * breath + .35f * stride);
@@ -178,9 +198,10 @@ internal static class CourierArt
     {
         var trim = Trim(agent);
         float stride = Stride(agent);
-        float heading = fightingFire ? fireHeading : restHeading ?? Axis(Mathf.Atan2(agent.Facing.Y, agent.Facing.X));
+        float heading = fightingFire ? fireHeading :
+            Loaded(agent) || agent.Task is 1 or 5 ? TravelHeading(agent) : restHeading ?? Axis(TravelHeading(agent));
         var mount = new Mount(center, heading, size / 16f);
-        if (Load(agent, poyraz) != null)
+        if (Loaded(agent))
         {
             var grip = Grip(agent, stride);
             Suit(layer, mount, trim, agent, stride, grip.X, grip.X, time, effects, 5.5f, grip.Y);
@@ -262,16 +283,31 @@ internal static class CourierArt
     }
 
     internal static void DrawLoad(CanvasItem layer, CrewAgent courier, Vector2 center, float suitHeight,
-                                  bool poyraz = false)
+                                  bool poyraz = false, float time = 0, float effects = 1)
     {
-        var sprite = Load(courier, poyraz);
-        if (sprite == null) return;
-        var heading = Mathf.Atan2(courier.Facing.Y, courier.Facing.X);
-        layer.DrawSetTransform(center, Axis(heading), Vector2.One * (suitHeight / 16));
+        if (!Loaded(courier)) return;
+        var mount = new Mount(center, TravelHeading(courier), suitHeight / 16);
+        mount.Set(layer);
         var grip = Grip(courier, Stride(courier));
         var sling = new Rect2(grip.X - 2.5f, grip.Y - 8, 6, 16);
         layer.DrawTextureRect(GridArt.Get("pr_hand_sling"), sling, false);
-        layer.DrawTextureRect(GridArt.Get(sprite), new Rect2(grip.X - 2, grip.Y - 8, 16, 16), false);
+        var package = new Rect2(grip.X - 2, grip.Y - 8, 16, 16);
+        layer.DrawTextureRect(GridArt.Get(Package(courier.Carry)), package, false);
+        if (courier.Carry == 2 && effects > 0)
+        {
+            float pulse = .46f + .28f * Mathf.Sin(time * 7 + courier.Member);
+            layer.DrawTextureRect(GridArt.Get("pr_lift_charge"), package, false, new Color(Colors.White, effects * pulse));
+        }
+        // Each metal claw pivots at its own glove as the package is set down.
+        // During transit the two jaws clamp the package edge, never the payload.
+        float release = Mathf.Max(Mathf.SmoothStep(0,.15f,courier.Wait),Arrival(courier));
+        var claw = GridArt.Get("pr_lift_talon");
+        for (int side = -1; side <= 1; side += 2)
+        {
+            mount.Set(layer, grip.X, grip.Y + side * 5.5f, side * (.06f + .36f * release));
+            layer.DrawTextureRect(claw, new Rect2(-2, side < 0 ? -3.5f : -1.5f, 10, side < 0 ? 5 : -5), false);
+        }
+        mount.Set(layer);
         Gloves(layer, Trim(courier), grip.X, grip.X, 5.5f, grip.Y);
         layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }

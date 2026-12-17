@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 512 512">
+<defs>
+ <g id="c">
+  <rect x="238" y="87" width="36" height="4" fill="#93e9ff"/>
+  <rect x="244" y="86" width="24" height="5" fill="#ffffff"/>
+  <polygon points="239,91 254,91 254,106" fill="#89dfff" opacity=".44"/>
+  <polygon points="273,91 258,91 258,106" fill="#89dfff" opacity=".44"/>
+  <rect x="253" y="90" width="6" height="26" fill="#bbffff" opacity=".28"/>
+  <rect x="255" y="90" width="2" height="17" fill="#e6ffff"/>
+  <rect x="254" y="117" width="4" height="4" fill="#afffff" opacity=".65"/>
+  <rect x="185" y="56" width="20" height="3" fill="#d7ffff"/><rect x="307" y="56" width="20" height="3" fill="#d7ffff"/>
+  <rect x="377" y="128" width="16" height="3" fill="#faffff"/>
+  <rect x="366" y="139" width="4" height="8" fill="#bdffff"/>
+  <polygon points="384,145 371,145 371,158" fill="#a1ffff" opacity=".54"/>
+ </g>
+</defs>
+<use xlink:href="#c"/><use xlink:href="#c" transform="rotate(90 256 256)"/>
+<use xlink:href="#c" transform="rotate(180 256 256)"/><use xlink:href="#c" transform="rotate(270 256 256)"/>
+</svg>

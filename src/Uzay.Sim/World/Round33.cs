@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using Uzay.Sim.AI;
 using Uzay.Sim.Data;
@@ -183,6 +184,30 @@ public static class Roster
         sim.Mech.AgentCount += n;
     }
 
+    // Part order breaks ties. Only index the immutable build, never HP, stock,
+    // reservations, door reachability or the player's current assignments.
+    private sealed class Workplaces
+    {
+        public readonly int[] Bunks, Consumers, Guns;
+        public Workplaces(ShipDesign design)
+        {
+            List<int> bunks = [], consumers = [], guns = [];
+            for (int i = 0; i < design.Parts.Count; i++)
+            {
+                var d = design.Parts[i].Def;
+                if (Logistics.IsQuarters(d) || d.Category == PartCategory.Bridge) bunks.Add(i);
+                if (CrewDispatch.Consumer(d)) consumers.Add(i);
+                if (d.IsGun && d.FireRate > 0) guns.Add(i);
+            }
+            Bunks = bunks.ToArray();
+            Consumers = consumers.ToArray();
+            Guns = guns.ToArray();
+        }
+    }
+
+    private static readonly ConditionalWeakTable<ShipDesign, Workplaces> Places = new();
+    private static Workplaces For(ShipDesign design) => Places.GetValue(design, static d => new(d));
+
     /// <summary>
     /// Tayfanın yatağı (v0.48): tayfa yaşam odalarına KAPASİTEYE göre dağılır (2×2 oda 6, 3×3 oda 13 kişi; köprü 2 kişi),
     /// oda içinde de ayrı noktalara yerleşir. Oda yoksa köprü, o da yoksa gövde ortası. Yıkılan oda sayılmaz.
@@ -192,7 +217,8 @@ public static class Roster
     {
         var parts = s.Design.Parts;
         float total = 0;
-        for (int i = 0; i < parts.Count; i++) total += Berths(s, i);
+        var bunks = For(s.Design).Bunks;
+        foreach (int i in bunks) total += Berths(s, i);
         if (total <= 0 || count <= 0)
         {
             var c = new Vector2(s.Design.Hull.Width / 2f, s.Design.Hull.Height / 2f);
@@ -200,7 +226,7 @@ public static class Roster
         }
         // kapasite payı: i. tayfa, toplam yatak şeridinde (i + 0,5) / sayı noktasındaki odaya düşer
         float t = (index + 0.5f) / count * total, acc = 0;
-        for (int i = 0; i < parts.Count; i++)
+        foreach (int i in bunks)
         {
             float cap = Berths(s, i);
             if (cap <= 0) continue;
@@ -370,6 +396,7 @@ public static class Roster
         var orders = Member(sim, a.Member)?.Orders ?? CrewOrders.Default(a.Role);
         var deck=Doors.For(s.Design);
         bool CanVisit(Vector2 point)=>deck.Connected(a.Pos,point);
+        var places = For(s.Design);
         int assigned = orders.Resolve(s);
         int priority = 0;
         // Higher priorities win, ties favor emergency work, then supply.
@@ -377,9 +404,9 @@ public static class Roster
         float low = Logistics.BufferShots - 0.5f;
         if (orders.Supply > 0)
         {
-            for (int i = 0; i < parts.Count; i++)
+            foreach (int i in places.Consumers)
             {
-                if (!CrewDispatch.Consumer(parts[i].Def) || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter)) continue;
+                if (!s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter)) continue;
                 float fill = c.Buffer[i] + inc[i] * Logistics.Load;
                 if (fill >= Logistics.BufferShots - 0.5f || (i != assigned && fill >= low)) continue;
                 int source = CrewDispatch.FindSource(s.Design, i, s, orders.ResolveDepot(s));
@@ -392,10 +419,10 @@ public static class Roster
         if (orders.Operate > priority)
         {
             float bestValue = 0;
-            for (int i = 0; i < parts.Count; i++)
+            foreach (int i in places.Guns)
             {
                 var d = parts[i].Def;
-                if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter) ||
+                if (!s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter) ||
                     StationOccupied(s, a, i)) continue;
                 float v = d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
                 if (i == assigned || v > bestValue)

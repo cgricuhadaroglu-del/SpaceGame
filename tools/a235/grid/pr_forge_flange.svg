@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Outer skirt, recessed copper return line and pinned armour tongue. -->
+  <defs>
+    <g id="clip">
+      <rect width="6" height="11" fill="#0e1e2a"/>
+      <rect x="1" width="4" height="10" fill="#708290"/>
+      <rect x="1" y="2" width="4" height="5" fill="#adbdc3"/>
+      <rect x="1" y="2" width="4" height="2" fill="#ecf3ed"/>
+      <rect x="2" y="5" width="2" height="2" fill="#304557"/>
+    </g>
+  </defs>
+  <rect width="64" height="10" fill="#0a1322"/>
+  <rect y="2" width="64" height="2" fill="#517284"/>
+  <rect y="2" width="39" height="1" fill="#9eb8c9"/>
+  <rect y="6" width="64" height="3" fill="#713b26"/>
+  <rect y="6" width="64" height="1" fill="#ed9948"/>
+  <rect x="6" y="6" width="7" height="1" fill="#ffcf84"/>
+  <rect x="44" y="6" width="8" height="1" fill="#ffe4ab"/>
+  <rect y="10" width="64" height="2" fill="#aabad2"/>
+  <rect x="3" y="10" width="41" height="1" fill="#edf5ea"/>
+  <use href="#clip" x="2" y="1"/>
+  <use href="#clip" x="53" y="1"/>
+  <rect x="19" y="6" width="24" height="13" fill="#0b1422" opacity=".45"/>
+  <rect x="17" y="1" width="25" height="15" fill="#253747"/>
+  <polygon points="17,1 17,10 8,10" fill="#253747"/>
+  <polygon points="42,1 51,10 42,10" fill="#253747"/>
+  <rect x="18" y="3" width="23" height="11" fill="#8296a3"/>
+  <polygon points="18,3 18,10 11,10" fill="#bfd3d5"/>
+  <polygon points="41,3 48,10 41,10" fill="#576d80"/>
+  <rect x="18" y="3" width="23" height="2" fill="#eef7f6"/>
+  <rect x="17" y="12" width="25" height="2" fill="#4e6574"/>
+  <rect x="20" y="6" width="15" height="5" fill="#e4ece7"/>
+  <rect x="20" y="5" width="15" height="5" fill="#132334"/>
+  <rect x="21" y="7" width="4" height="2" fill="#80acbf"/>
+  <rect x="26" y="7" width="4" height="2" fill="#507d93"/>
+  <rect x="31" y="7" width="3" height="2" fill="#345668"/>
+  <rect x="37" y="6" width="3" height="3" fill="#35475a"/>
+  <rect x="38" y="6" width="2" height="1" fill="#d2dfde"/>
+</svg>

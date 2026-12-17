@@ -51,6 +51,11 @@ internal static class NebulaArt
 
         if (!compact)
         {
+            // A current of ion knots follows the gas with slight differential drift.
+            layer.DrawSetTransform(center + offset * 2.25f, bearing + .012f * rise, Vector2.One);
+            var knots = ion ? new Color(.49f, .94f, 1f) : new Color(1f, .73f, .42f);
+            layer.DrawTextureRect(GridArt.Get("pr_drift_shoal"), frame, false,
+                new Color(knots, (.51f + .13f * pulse) * light));
             layer.DrawSetTransform(center + offset * 1.65f, bearing, Vector2.One);
             var tint = ion ? new Color(.64f, .99f, 1f) : new Color(1f, .85f, .52f);
             layer.DrawTextureRect(GridArt.Get("pr_gas_motes"), frame, false,

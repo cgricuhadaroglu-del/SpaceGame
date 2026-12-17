@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <!-- Crater fields and folded ridges. Bright facets indicate relative elevation. -->
+  <defs>
+    <g id="basin">
+      <rect x="-7" y="-10" width="14" height="21" fill="#8d867d"/>
+      <rect x="-11" y="-6" width="22" height="13" fill="#aca494"/>
+      <polygon points="-6,-11 -6,-5 -12,-5" fill="#ddd0b9"/>
+      <polygon points="6,-11 6,-5 12,-5" fill="#a29283"/>
+      <polygon points="-6,11 -6,5 -12,5" fill="#c2b19e"/>
+      <polygon points="6,11 6,5 12,5" fill="#61565e"/>
+      <rect x="-6" y="-11" width="10" height="3" fill="#eee4cc"/>
+      <rect x="-10" y="-7" width="4" height="8" fill="#dfd1bc"/>
+      <rect x="-7" y="-6" width="15" height="12" fill="#524955"/>
+      <rect x="-6" y="-8" width="11" height="2" fill="#786876"/>
+      <rect x="-8" y="-4" width="9" height="7" fill="#443c4a"/>
+      <rect x="1" y="-3" width="5" height="7" fill="#7d7070"/>
+      <polygon points="-6,6 5,6 5,-5" fill="#7b6f73"/>
+      <polygon points="1,6 6,6 6,1" fill="#c4b6a0"/>
+      <polygon points="0,2 0,-1 -3,2" fill="#f5ddaf"/>
+      <rect x="-4" y="7" width="7" height="2" fill="#e5d1b4"/>
+      <rect x="-1" y="10" width="5" height="1" fill="#5b525c"/>
+      <rect x="9" y="-3" width="1" height="6" fill="#77666b"/>
+      <rect x="-9" y="-3" width="2" height="2" fill="#efe8d9"/>
+      <rect x="-13" y="1" width="1" height="4" fill="#f0d5a6" opacity=".68"/>
+      <rect x="8" y="8" width="2" height="2" fill="#45404b"/>
+      <rect x="12" y="4" width="2" height="1" fill="#e0d7cb"/>
+      <polygon points="-4,-13 -1,-13 -1,-16" fill="#dbc6ad"/>
+    </g>
+    <g id="ridge">
+      <polygon points="-8,1 4,1 4,-11" fill="#e8d6b9"/>
+      <polygon points="4,1 4,-11 16,1" fill="#504751"/>
+      <polygon points="-4,1 4,1 4,-7" fill="#ac9c96"/>
+      <polygon points="1,-5 4,-5 4,-8" fill="#fff4cf"/>
+      <polygon points="-4,6 -4,-6 -16,6" fill="#d0c4b0"/>
+      <polygon points="-4,6 -4,-5 7,6" fill="#87787c"/>
+      <polygon points="0,10 0,2 -8,10" fill="#c9b39a"/>
+      <polygon points="0,10 0,2 8,10" fill="#61585e"/>
+      <rect x="-9" y="7" width="4" height="2" fill="#5a5056"/>
+      <rect x="9" y="4" width="4" height="2" fill="#ffefcb"/>
+      <rect x="10" y="7" width="2" height="3" fill="#504955"/>
+    </g>
+    <g id="range">
+      <use href="#ridge" transform="translate(-14 8) scale(.74)"/>
+      <use href="#ridge"/>
+      <use href="#ridge" transform="translate(13 -7) scale(.64)"/>
+      <use href="#basin" transform="translate(10 12) scale(.31)"/>
+      <use href="#basin" transform="translate(18 5) scale(.22)"/>
+    </g>
+  </defs>
+  <use href="#basin" transform="translate(31 72) scale(1.45)"/>
+  <use href="#basin" transform="translate(61 89) scale(.4)"/>
+  <use href="#basin" transform="translate(49 99) scale(.7)"/>
+  <use href="#basin" transform="translate(189 154) scale(1.15)"/>
+  <use href="#basin" x="97" y="140"/><use href="#basin" x="209" y="64"/>
+  <use href="#basin" transform="translate(128 54) scale(1.33)"/>
+  <use href="#basin" transform="translate(228 116) scale(.64)"/>
+  <use href="#basin" transform="translate(23 172) scale(.83)"/>
+  <use href="#basin" transform="translate(116 205) scale(.93)"/>
+  <use href="#basin" transform="translate(215 217) scale(.45)"/>
+  <use href="#range" x="39" y="136"/><use href="#range" x="86" y="56"/>
+  <use href="#range" x="92" y="107"/><use href="#range" x="133" y="85"/>
+  <use href="#range" x="164" y="57"/><use href="#range" x="154" y="117"/>
+  <use href="#range" x="183" y="89"/><use href="#range" x="215" y="178"/>
+  <use href="#range" x="129" y="168"/><use href="#range" x="69" y="194"/>
+  <use href="#range" x="159" y="202"/><use href="#range" x="53" y="219"/>
+  <use href="#range" x="59" y="159"/><use href="#range" x="203" y="132"/>
+</svg>

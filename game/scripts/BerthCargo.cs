@@ -52,6 +52,14 @@ internal static class BerthCargo
         if (pose.Mount != CargoMount.Vessel)
             Parcel(layer, kind, accent, x, pose.Lift, 1f);
         Gripper(layer, pose, x, cycle.Time);
+        if (pose.Scan > 0)
+        {
+            // Detector shoes slide on top of both jaws. The cargo, not the
+            // visitor, controls the inspection pass, including reverse travel.
+            float readHead = x + Mathf.Lerp(-11,11,pose.Reach);
+            layer.DrawTextureRect(GridArt.Get("pr_quay_scanner"),
+                new Rect2(readHead-6,-21,12,42),false,new Color(Colors.White,pose.Scan));
+        }
     }
 
     private static void Rails(CanvasItem layer, float x)

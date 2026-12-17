@@ -62,9 +62,11 @@ public static class Round12
     }
 
     /// <summary>Asteroit mermiyi keser (görev 257): siper olarak kullanılabilir.</summary>
-    public static bool BlockedByRock(Simulation sim, Vector2 at)
+    public static bool BlockedByRock(Simulation sim, Vector2 at) => BlockedByRock(sim.CurrentSystem.Asteroids, at);
+
+    internal static bool BlockedByRock(List<Asteroid> rocks, Vector2 at)
     {
-        foreach (var a in sim.Asteroids)
+        foreach (var a in rocks)
             if (Vector2.DistanceSquared(a.Position, at) < a.Radius * a.Radius * 0.8f) return true;
         return false;
     }

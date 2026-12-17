@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+ <defs>
+  <g id="break">
+   <rect x="-18" y="0" width="30" height="7" fill="#7192ba" opacity=".58"/>
+   <polygon points="-25,7 -15,7 -15,-3" fill="#a9c6dd"/>
+   <polygon points="-21,4 -10,4 -10,-7" fill="#f9fcfa"/>
+   <rect x="-12" y="-6" width="23" height="9" fill="#e9fbff"/>
+   <rect x="-5" y="-10" width="11" height="7" fill="#ffffff"/>
+   <polygon points="5,-11 5,-2 14,-2" fill="#ccd7e8"/>
+   <polygon points="8,0 16,0 8,8" fill="#bfd2e2"/>
+   <polygon points="14,1 14,6 19,1" fill="#ffffff"/>
+   <rect x="-10" y="-7" width="5" height="5" fill="#ffffff"/>
+   <rect x="-4" y="-3" width="15" height="4" fill="#ceddef"/>
+   <rect x="-3" y="-2" width="6" height="2" fill="#8499b6"/>
+   <rect x="1" y="3" width="11" height="2" fill="#fbfcff"/>
+   <polygon points="-4,4 -10,4 -4,-2" fill="#ffffff"/>
+   <rect x="-25" y="8" width="20" height="1" fill="#ffffff"/>
+   <rect x="-31" y="11" width="13" height="1" fill="#dae9fe"/>
+   <rect x="-15" y="-6" width="2" height="2" fill="#e5eef1"/>
+   <rect x="-22" y="-3" width="3" height="1" fill="#f6f6f6"/>
+   <rect x="12" y="-6" width="13" height="2" fill="#dce7ed"/>
+   <rect x="23" y="-9" width="7" height="1" fill="#f6f9fe"/>
+   <rect x="6" y="8" width="4" height="1" fill="#edf2ff"/>
+  </g>
+ </defs>
+ <use href="#break" x="50" y="76"/>
+ <use href="#break" x="80" y="68"/>
+ <use href="#break" x="193" y="47"/>
+ <use href="#break" x="130" y="131"/>
+ <use href="#break" x="101" y="144"/>
+ <use href="#break" x="175" y="182"/>
+ <use href="#break" x="206" y="176"/>
+ <use href="#break" x="63" y="209"/>
+ <g transform="scale(.5)">
+  <use href="#break" x="143" y="113"/>
+  <use href="#break" x="221" y="113"/>
+  <use href="#break" x="285" y="190"/>
+  <use href="#break" x="425" y="232"/>
+  <use href="#break" x="68" y="317"/>
+  <use href="#break" x="273" y="289"/>
+  <use href="#break" x="310" y="277"/>
+  <use href="#break" x="240" y="390"/>
+  <use href="#break" x="376" y="397"/>
+  <use href="#break" x="446" y="391"/>
+ </g>
+</svg>

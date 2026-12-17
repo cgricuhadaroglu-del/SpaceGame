@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="-32 -32 64 64">
+  <defs>
+    <g id="housing">
+      <rect x="-18" y="-31" width="36" height="5" fill="#24384b"/>
+      <rect x="-17" y="-31" width="34" height="1" fill="#8da3af"/>
+      <rect x="-15" y="-30" width="30" height="3" fill="#476277"/>
+      <rect x="-8" y="-30" width="16" height="4" fill="#102131"/>
+      <rect x="-6" y="-29" width="12" height="2" fill="#267d8c"/>
+      <rect x="-4" y="-29" width="8" height="1" fill="#81ffe4"/>
+      <rect x="16" y="-30" width="13" height="13" fill="#192a40"/>
+      <polygon points="16,-30 16,-18 28,-30" fill="#87a5bb"/>
+      <polygon points="18,-29 18,-19 28,-29" fill="#48637b"/>
+      <polygon points="30,-27 30,-17 20,-17" fill="#456176"/>
+      <polygon points="30,-25 30,-17 22,-17" fill="#2b415a"/>
+      <rect x="20" y="-26" width="6" height="6" fill="#122132"/>
+      <rect x="21" y="-25" width="4" height="4" fill="#8d522e"/>
+      <polygon points="21,-25 21,-21 25,-25" fill="#ffb45b"/>
+      <rect x="22" y="-24" width="2" height="2" fill="#ffeaa2"/>
+      <rect x="11" y="-29" width="2" height="2" fill="#13283b"/>
+      <rect x="8" y="-29" width="1" height="2" fill="#13283b"/>
+      <g fill="#527594">
+        <rect x="-8" y="-25" width="16" height="1"/>
+        <rect x="8" y="-24" width="4" height="1"/>
+        <rect x="12" y="-23" width="2" height="1"/>
+        <rect x="14" y="-22" width="2" height="1"/>
+        <rect x="16" y="-21" width="1" height="2"/>
+        <rect x="17" y="-19" width="2" height="2"/>
+        <rect x="19" y="-17" width="2" height="1"/>
+        <rect x="21" y="-16" width="1" height="2"/>
+        <rect x="22" y="-14" width="1" height="2"/>
+        <rect x="23" y="-12" width="1" height="4"/>
+      </g>
+      <g fill="#70e9dd">
+        <rect x="-1" y="-25" width="2" height="5"/>
+        <rect x="5" y="-23" width="1" height="2"/>
+        <rect x="10" y="-22" width="1" height="2"/>
+        <rect x="14" y="-19" width="1" height="2"/>
+        <rect x="17" y="-15" width="2" height="1"/>
+        <rect x="20" y="-11" width="2" height="1"/>
+        <rect x="21" y="-6" width="2" height="1"/>
+      </g>
+      <g fill="#4ec1c1" opacity=".32">
+        <rect x="0" y="-19" width=".5" height="15"/>
+        <rect x="-10" y="-16" width="20" height=".5"/>
+        <rect x="-6" y="-8" width="12" height=".5"/>
+        <rect x="6" y="-7" width="1" height="1"/>
+        <rect x="7" y="-6" width="1" height="1"/>
+        <rect x="11" y="-15" width="1" height="1"/>
+        <rect x="12" y="-14" width="2" height="2"/>
+        <rect x="14" y="-12" width="1" height="1"/>
+      </g>
+    </g>
+    <g id="beacon">
+      <rect x="-2" y="-2" width="4" height="4" fill="#29efcf" opacity=".23"/>
+      <rect x="-1" y="-1" width="2" height="2" fill="#70fff4"/>
+      <rect x="-.5" y="-.5" width="1" height="1" fill="#fff"/>
+    </g>
+  </defs>
+  <rect x="-30" y="-30" width="60" height="60" fill="#061626"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#0b3443"/>
+  <rect x="-13" y="-21" width="26" height="42" fill="#0b3443"/>
+  <rect x="-21" y="-13" width="42" height="26" fill="#0b3443"/>
+  <rect x="-11" y="-11" width="22" height="22" fill="#0e4050"/>
+  <use xlink:href="#housing"/>
+  <use xlink:href="#housing" transform="rotate(90)"/>
+  <use xlink:href="#housing" transform="rotate(180)"/>
+  <use xlink:href="#housing" transform="rotate(270)"/>
+  <use xlink:href="#beacon" x="8" y="-11"/>
+  <use xlink:href="#beacon" x="-12" y="-6"/>
+  <use xlink:href="#beacon" x="5" y="5"/>
+  <use xlink:href="#beacon" x="-6" y="14"/>
+</svg>

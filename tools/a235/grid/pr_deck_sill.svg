@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <!-- Recessed strip on a sealed edge, resting on the inside of the wall. -->
+  <defs>
+    <g id="tab">
+      <rect width="9" height="6" fill="#172330"/>
+      <rect width="8" height="5" fill="#6e8391"/>
+      <polygon points="0,0 4,0 0,4" fill="#abbeca"/>
+      <rect x="2" y="1" width="5" height="3" fill="#364753"/>
+      <rect x="2" y="1" width="4" height="2" fill="#98abb4"/>
+      <rect x="3" y="1" width="1" height="2" fill="#e6eff3"/>
+    </g>
+  </defs>
+  <rect x="8" y="4" width="48" height="6" fill="#0e2130" opacity=".42"/>
+  <rect x="9" y="10" width="46" height="2" fill="#0c2031" opacity=".21"/>
+  <rect x="7" y="3" width="50" height="5" fill="#17293b"/>
+  <rect x="13" y="3" width="38" height="1" fill="#849ba8"/>
+  <rect x="17" y="5" width="30" height="1" fill="#526577"/>
+  <rect x="20" y="6" width="24" height="1" fill="#a6b8bd"/>
+  <rect x="19" y="8" width="26" height="1" fill="#314555"/>
+  <use href="#tab" x="6" y="3"/><use href="#tab" x="49" y="3"/>
+  <rect x="29" y="4" width="6" height="3" fill="#142638"/>
+  <rect x="30" y="4" width="4" height="2" fill="#5c706f"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 80 80">
+  <!-- Exhaust diamonds in a supersonic plume, outlet at (80,40). -->
+  <defs>
+    <g id="plume">
+      <polygon points="0,0 0,-6 -6,0" fill="#ffe894"/>
+      <polygon points="0,0 0,6 -6,0" fill="#ff9c37"/>
+      <polygon points="0,0 0,-6 6,0" fill="#fff1a7"/>
+      <polygon points="0,0 0,6 6,0" fill="#ffd576"/>
+      <rect x="-5" y="-1" width="9" height="2" fill="#ffffff"/>
+      <rect x="-2" y="-5" width="2" height="10" fill="#fffbcf" opacity=".64"/>
+    </g>
+  </defs>
+  <g fill="#ff4010">
+    <rect x="7" y="35" width="71" height="10" opacity=".16"/>
+    <rect x="22" y="32" width="55" height="16" opacity=".16"/>
+    <rect x="26" y="37" width="53" height="6" opacity=".46"/>
+    <rect x="32" y="30" width="13" height="2"/><rect x="22" y="49" width="11" height="1"/>
+    <rect x="12" y="34" width="8" height="1" opacity=".79"/>
+  </g>
+  <rect x="18" y="39" width="62" height="2" fill="#ffb34f"/>
+  <use href="#plume" x="71" y="40"/>
+  <use href="#plume" transform="translate(56 40) scale(.84)" opacity=".91"/>
+  <use href="#plume" transform="translate(43 40) scale(.69)" opacity=".79"/>
+  <use href="#plume" transform="translate(32 40) scale(.54)" opacity=".58"/>
+  <use href="#plume" transform="translate(23 40) scale(.39)" opacity=".52"/>
+  <rect x="75" y="38" width="5" height="4" fill="#fff"/>
+</svg>

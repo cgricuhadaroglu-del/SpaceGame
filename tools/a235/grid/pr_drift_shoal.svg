@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="0 0 256 256">
+<defs>
+ <g id="ember">
+  <rect x="1" y="1" width="6" height="6" fill="#a6bdf1" opacity=".15"/>
+  <polygon points="0,4 4,4 4,0" fill="#bfe3ff" opacity=".37"/>
+  <polygon points="8,4 4,4 4,8" fill="#d2e6fc" opacity=".39"/>
+  <rect x="3" y="3" width="2" height="2" fill="#ffffff"/>
+  <rect x="4" y="7" width="1" height="4" fill="#c6e9ff" opacity=".4"/>
+ </g>
+ <g id="wisps">
+  <g fill="#c0caff" opacity=".23">
+   <polygon points="24,20 8,20 24,4"/><polygon points="42,2 24,2 24,20"/>
+   <rect x="24" y="8" width="13" height="8"/><polygon points="36,25 36,8 53,8"/>
+   <polygon points="36,25 36,15 26,15"/><rect x="16" y="16" width="11" height="5"/>
+   <polygon points="18,20 5,20 5,33"/><rect x="6" y="29" width="5" height="5"/>
+   <polygon points="18,18 18,27 9,27"/>
+  </g>
+  <rect x="23" y="11" width="16" height="2" fill="#f2ffff" opacity=".32"/>
+  <rect x="16" y="16" width="11" height="1" fill="#e8f6ff" opacity=".35"/>
+  <polygon points="30,6 30,15 21,15" fill="#feffff" opacity=".39"/>
+  <polygon points="32,19 32,14 37,14" fill="#f9ffff" opacity=".41"/>
+  <use xlink:href="#ember" x="7" y="22"/><use xlink:href="#ember" x="41" y="8"/>
+  <use xlink:href="#ember" transform="translate(32 3) scale(.5)"/>
+  <use xlink:href="#ember" transform="translate(20 25) scale(.5)"/>
+  <use xlink:href="#ember" transform="translate(54 7) scale(.25)"/>
+ </g>
+</defs>
+<use xlink:href="#wisps" x="36" y="48"/>
+<use xlink:href="#wisps" transform="translate(94 60) scale(1.5)"/>
+<use xlink:href="#wisps" transform="translate(131 38) scale(.5)"/>
+<use xlink:href="#wisps" transform="translate(58 166) scale(1.25)"/>
+<use xlink:href="#wisps" transform="translate(196 192) rotate(180)"/>
+<use xlink:href="#wisps" transform="translate(186 124) rotate(-90) scale(.75)"/>
+<use xlink:href="#wisps" transform="translate(126 146) rotate(90)"/>
+<use xlink:href="#wisps" transform="translate(143 201) scale(.5)"/>
+<use xlink:href="#ember" x="141" y="111"/><use xlink:href="#ember" x="83" y="137"/>
+<use xlink:href="#ember" x="201" y="139"/><use xlink:href="#ember" x="48" y="125"/>
+</svg>

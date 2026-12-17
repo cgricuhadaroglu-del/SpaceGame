@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="128" viewBox="0 0 192 64">
+  <!-- Forged box girder. An open slot exposes two longitudinal pipes. -->
+  <defs>
+    <g id="base">
+      <rect x="18" y="13" width="139" height="38"/>
+      <rect x="6" y="25" width="12" height="14"/>
+      <polygon points="6,25 18,25 18,13"/>
+      <polygon points="6,39 18,39 18,51"/>
+      <rect x="157" y="19" width="22" height="26"/>
+      <polygon points="157,13 163,19 157,19"/>
+      <polygon points="157,45 163,45 157,51"/>
+      <polygon points="179,19 185,25 179,25"/>
+      <rect x="179" y="25" width="6" height="14"/>
+      <polygon points="179,39 185,39 179,45"/>
+    </g>
+    <g id="sleeve">
+      <rect width="13" height="29" fill="#06101b"/>
+      <rect x="1" y="1" width="11" height="26" fill="#4e606c"/>
+      <rect x="2" y="2" width="8" height="23" fill="#8ba2ad"/>
+      <rect x="1" y="2" width="10" height="4" fill="#dfebe9"/>
+      <rect x="2" y="9" width="8" height="12" fill="#202d3a"/>
+      <rect x="4" y="10" width="4" height="9" fill="#091522"/>
+      <rect x="4" y="11" width="4" height="3" fill="#8ab7cb"/>
+      <rect x="2" y="22" width="8" height="2" fill="#bed2d0"/>
+    </g>
+    <g id="wing">
+      <rect x="22" y="12" width="52" height="14"/>
+      <polygon points="8,26 22,26 22,12"/>
+      <polygon points="74,12 74,26 88,26"/>
+    </g>
+    <g id="flute">
+      <rect width="4" height="8" fill="#e3e9dc"/>
+      <rect width="4" height="7" fill="#304657"/>
+      <rect width="4" height="3" fill="#172534"/>
+    </g>
+  </defs>
+  <use href="#base" x="2" y="5" fill="#071628" opacity=".39"/>
+  <use href="#base" fill="#121d2b"/>
+  <use href="#base" transform="translate(4 2) scale(.955)" fill="#617b8d"/>
+  <rect x="13" y="22" width="155" height="21" fill="#0c1623"/>
+  <rect x="21" y="21" width="128" height="22" fill="#1e3340"/>
+  <rect x="14" y="25" width="151" height="8" fill="#5a2921"/>
+  <rect x="14" y="25" width="151" height="5" fill="#b65a32"/>
+  <rect x="14" y="25" width="151" height="2" fill="#ffc77e"/>
+  <rect x="85" y="26" width="21" height="1" fill="#ffecbf"/>
+  <rect x="110" y="27" width="13" height="4" fill="#6b3522"/>
+  <rect x="13" y="35" width="151" height="5" fill="#335162"/>
+  <rect x="13" y="35" width="151" height="2" fill="#92b6c1"/>
+  <use href="#sleeve" x="66" y="18"/>
+  <use href="#sleeve" x="100" y="18"/>
+  <use href="#sleeve" x="128" y="18"/>
+  <use href="#sleeve" x="159" y="18"/>
+  <use href="#wing" y="3" fill="#071422"/>
+  <use href="#wing" fill="#839ba7"/>
+  <rect x="22" y="12" width="52" height="3" fill="#ecf4e9"/>
+  <polygon points="22,12 22,26 8,26" fill="#cedbda"/>
+  <polygon points="74,12 74,26 88,26" fill="#5c7283"/>
+  <rect x="20" y="23" width="55" height="2" fill="#5b717d"/>
+  <use href="#flute" x="27" y="15"/>
+  <use href="#flute" x="34" y="15"/>
+  <use href="#flute" x="41" y="15"/>
+  <use href="#flute" x="48" y="15"/>
+  <rect x="56" y="17" width="14" height="2" fill="#384f60"/>
+  <rect x="56" y="19" width="9" height="1" fill="#bdc7c9"/>
+  <use href="#wing" transform="translate(63 65) scale(1 -1)" fill="#182738"/>
+  <use href="#wing" transform="translate(63 63) scale(1 -1)" fill="#829ba7"/>
+  <rect x="85" y="37" width="52" height="3" fill="#dbe7e5"/>
+  <rect x="85" y="47" width="52" height="4" fill="#43596d"/>
+  <rect x="95" y="41" width="23" height="4" fill="#23394c"/>
+  <rect x="98" y="42" width="8" height="2" fill="#84afbd"/>
+  <rect x="120" y="41" width="12" height="4" fill="#68818f"/>
+  <rect x="19" y="28" width="10" height="16" fill="#132332"/>
+  <rect x="20" y="29" width="8" height="11" fill="#92a3aa"/>
+  <rect x="20" y="30" width="8" height="3" fill="#f2f4e0"/>
+  <rect x="22" y="35" width="4" height="4" fill="#2c4456"/>
+  <rect x="173" y="26" width="7" height="13" fill="#213440"/>
+  <rect x="174" y="27" width="4" height="11" fill="#0f1924"/>
+  <rect x="174" y="27" width="4" height="5" fill="#72919e"/>
+</svg>

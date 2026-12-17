@@ -10,6 +10,10 @@ internal readonly record struct HoistCycle(float Reach, float Grip, float Lift, 
 {
     internal const float Home = -52f;
 
+    // The optical rail checks the tray during the elevated, loaded stroke.
+    internal float Scan => Mount == CargoMount.Claw && Lift == 1 && Grip == 1
+        ? Math.Clamp(MathF.Min(Reach,1-Reach)*8,0,1) : 0;
+
     internal float Carriage(float target) => Home + (target - Home) * Reach;
 
     internal static HoistCycle Sample(int index, float transfer)

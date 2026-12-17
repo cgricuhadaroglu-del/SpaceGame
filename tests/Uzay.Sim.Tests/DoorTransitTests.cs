@@ -62,7 +62,8 @@ public class DoorTransitTests
         var design = Build(deck);
         var a = new Vector2(1.5f, 1.5f);
         var b = new Vector2(edge.X2 + .5f, edge.Y2 + .5f);
-        var site = Assert.Single(Doors.For(design).Sites, s => s.Mid == (a + b) / 2);
+        var midpoint = (a + b) * .5f;
+        var site = Assert.Single(Doors.For(design).Sites, s => s.Mid.X == midpoint.X && s.Mid.Y == midpoint.Y);
         var from = new Vector2(1.1f, 1.2f);
         var to = b + new Vector2(.4f, .3f);
         var outward = Logistics.Path(design, from, to, doors: true);

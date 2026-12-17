@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <!-- Recessed coolant return, copper feeder and ceramic collars. -->
+  <defs>
+    <g id="collar">
+      <rect width="8" height="11" fill="#0d1925"/>
+      <rect width="7" height="10" fill="#516476"/>
+      <rect x="1" width="5" height="9" fill="#849ba4"/>
+      <polygon points="1,0 5,0 1,4" fill="#d6dfd9"/>
+      <rect x="1" y="2" width="5" height="1" fill="#bad1d6"/>
+      <rect x="1" y="6" width="5" height="2" fill="#354653"/>
+      <rect x="2" y="4" width="3" height="2" fill="#182738"/>
+      <rect x="2" y="4" width="2" height="1" fill="#a6bac0"/>
+    </g>
+  </defs>
+  <rect x="10" y="4" width="44" height="11" fill="#07182a" opacity=".69"/>
+  <rect x="12" y="15" width="40" height="2" fill="#001126" opacity=".26"/>
+  <rect x="14" y="4" width="36" height="9" fill="#151f30"/>
+  <rect x="17" y="4" width="30" height="4" fill="#7b3723"/>
+  <rect x="17" y="4" width="30" height="2" fill="#e68b45"/>
+  <rect x="23" y="4" width="9" height="1" fill="#ffe39e"/>
+  <rect x="17" y="9" width="30" height="3" fill="#264453"/>
+  <rect x="17" y="9" width="30" height="2" fill="#4f9b9e"/>
+  <rect x="21" y="9" width="12" height="1" fill="#a7d6c9"/>
+  <rect x="27" y="4" width="1" height="8" fill="#172731"/>
+  <rect x="28" y="4" width="2" height="8" fill="#8a96a4"/>
+  <rect x="29" y="6" width="1" height="5" fill="#48596b"/>
+  <rect x="36" y="4" width="1" height="8" fill="#172731"/>
+  <rect x="37" y="4" width="2" height="8" fill="#8a96a4"/>
+  <rect x="38" y="6" width="1" height="5" fill="#48596b"/>
+  <use href="#collar" x="11" y="3"/><use href="#collar" x="45" y="3"/>
+</svg>

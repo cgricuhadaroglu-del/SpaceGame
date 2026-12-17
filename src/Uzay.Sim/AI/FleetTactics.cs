@@ -9,11 +9,15 @@ public enum FleetManeuver : byte { None, Left, Right, Line, Regroup }
 
 public readonly record struct FleetStatus(int Left, int Right, int Line, int Regroup, Vector2 Center)
 {
+    // Subsets of the flanks and line, never additional ships.
+    public int Pincer { get; init; }
+    public int Pressure { get; init; }
+    public int? FocusId { get; init; }
     public int Active => Left + Right + Line + Regroup;
     public bool Engaged => Active > 0;
 }
 
-/// <summary>One local fleet action per system. Only steering changes; targeting,
+/// <summary>One local fleet action per system. Pilots share an objective, but
 /// detection, fire arcs, scripted orders and weapon cooldowns stay with the pilots.</summary>
 public static class FleetTactics
 {
@@ -42,11 +46,15 @@ public static class FleetTactics
         public Vector2 Center, Forward, Across;
         public float Spread;
         public FleetStatus Status;
+        public Ship? Focus;
+        public float BestCost;
         public void Reset()
         {
             Count = 0;
             Center = default;
             Spread = 0;
+            Focus = null;
+            BestCost = float.PositiveInfinity;
             Status = default;
         }
     }
@@ -114,7 +122,18 @@ public static class FleetTactics
             {
                 var s = local[i];
                 var wing = Wings[s.Faction];
-                wing.Spread += MathF.Abs(Vector2.Dot(wing.Across,s.Position-wing.Center));
+                float lateral = MathF.Abs(Vector2.Dot(wing.Across,s.Position-wing.Center));
+                wing.Spread += lateral;
+                // Mark an exposed ship in the opposing line. Evaluate once per tick,
+                // with a stable tie-break independent of spatial query order.
+                var attacker = Wings[1-s.Faction];
+                float cost = .45f*lateral + .35f*Vector2.Distance(attacker.Center,s.Position)
+                    + 18*s.HullHp/MathF.Max(1,s.HullMax) + 6*s.Shield/MathF.Max(1,s.ShieldMax);
+                if (cost < attacker.BestCost || cost == attacker.BestCost && s.Id < attacker.Focus?.Id)
+                {
+                    attacker.BestCost = cost;
+                    attacker.Focus = s;
+                }
             }
             foreach (var wing in Wings) wing.Spread = MathF.Max(3,wing.Spread/wing.Count);
             InContact = true;
@@ -129,10 +148,10 @@ public static class FleetTactics
         Boards.TryGetValue(sim,out var b) && b.SystemId==sim.CurrentSystem.Id &&
         b.Orders.TryGetValue(ship.Id,out var mode) ? mode : FleetManeuver.None;
 
-    internal static void Steer(Ship ship, Ship target, Simulation sim)
+    static Board? Formation(Ship ship, Ship target, Simulation sim)
     {
         if (sim.Ships.Count < Minimum*2 || !CanJoin(sim,ship) || (uint)target.Faction>1 ||
-            ship.Faction == target.Faction || Vector2.DistanceSquared(ship.Position,target.Position)>120*120) return;
+            ship.Faction == target.Faction || Vector2.DistanceSquared(ship.Position,target.Position)>120*120) return null;
         var board = Boards.GetValue(sim,static s=>new Board(s));
         // An isolated duel may be processed first. Bound the search for another
         // engagement and never replace an established formation mid-step.
@@ -142,7 +161,27 @@ public static class FleetTactics
             board.Prepare(sim,origin);
         if (!board.InContact || board.Orders.Count>=MaxShips ||
             Vector2.DistanceSquared(ship.Position,board.Origin)>Radius*Radius ||
-            board.Orders.ContainsKey(ship.Id)) return;
+            board.Orders.ContainsKey(ship.Id)) return null;
+        return board;
+    }
+
+    // Resolve the objective before the pilot computes lead, fire arcs and range.
+    // An immediate threat or a target outside this pilot's sensors takes priority.
+    internal static Ship Coordinate(Ship ship, Ship target, Simulation sim, out bool formed, bool obeyLeader=false)
+    {
+        var board = Formation(ship,target,sim);
+        formed = board != null;
+        if (obeyLeader || board?.Wings[ship.Faction].Focus is not {} focus || target == focus ||
+            !CanJoin(sim,target) || !CanJoin(sim,focus)) return target;
+        float nearby = MathF.Max(ship.MaxWeaponRange*.35f,ship.Design.Radius+target.Design.Radius+2);
+        if (Vector2.DistanceSquared(ship.Position,target.Position) < nearby*nearby) return target;
+        float sight = 120*Nebulae.DetectFactor(sim,focus)*Celestials.DetectFactor(sim,focus);
+        return Vector2.DistanceSquared(ship.Position,focus.Position) <= sight*sight ? focus : target;
+    }
+
+    internal static void Steer(Ship ship, Ship target, Simulation sim)
+    {
+        if (Formation(ship,target,sim) is not {} board) return;
         var own = board.Wings[ship.Faction];
         var enemy = board.Wings[1-ship.Faction];
         var at = ship.Position-own.Center;
@@ -154,34 +193,68 @@ public static class FleetTactics
         float forward, lateral;
         FleetManeuver mode;
         var status = own.Status;
+        bool coordinated = own.Focus == target;
+        if (coordinated) status = status with { FocusId=target.Id };
+        var relative = target.Position-ship.Position;
+        float gap = Vector2.Dot(own.Forward,relative);
+        float offset = Vector2.Dot(own.Across,relative);
+        float approach = closing-Vector2.Dot(own.Forward,target.Velocity);
+        float slip = drift-Vector2.Dot(own.Across,target.Velocity);
+        float clearance = ship.Design.Radius+target.Design.Radius+3;
+        float range = ship.MaxWeaponRange;
+        var role = PirateAi.RoleOf(ship);
         if (ship.HullHp < ship.HullMax*.35f && ship.Style is not ("kul" or "orgu"))
         {
             // Reverse into separate slots behind the centre, keeping guns trained.
             mode = FleetManeuver.Regroup;
-            forward = (-depth-16-ship.Design.Radius-.67f*closing)/10;
+            float safeGap = MathF.Max(clearance*2,range*.92f);
+            float toReserve = -depth-16-ship.Design.Radius-.67f*closing;
+            forward = MathF.Min(toReserve,gap-safeGap-.6f*approach)/10;
             lateral = (Math.Clamp(side,-own.Spread,own.Spread)-side-.65f*drift)/9;
+            // An enemy that slipped behind the line can block the reserve.
+            // Open a gap away from that ship before trying to return to formation.
+            if (relative.LengthSquared()<safeGap*safeGap && gap<clearance)
+            {
+                float scale = 1/MathF.Max(1,relative.Length());
+                forward = -gap*scale;
+                lateral = -offset*scale;
+            }
             own.Status = status with { Regroup=status.Regroup+1 };
         }
-        else if (MathF.Abs(side) > own.Spread*.82f && PirateAi.RoleOf(ship)!=PirateRole.Sniper)
+        else if (MathF.Abs(side) > own.Spread*.82f && role!=PirateRole.Sniper)
         {
-            // Outside files take the shoulder, then turn in past the enemy flank.
+            // Fan out on approach, then hook inward around the actual moving
+            // objective. Offset the files so the outer ships pass its shoulder.
             float sign = MathF.Sign(side);
-            float gap = Vector2.Dot(own.Forward,enemy.Center-ship.Position);
-            float width = Math.Clamp(enemy.Spread*1.72f + 10,12,62);
-            width *= .56f+.44f*Math.Clamp(gap/18,0,1);
-            lateral = (sign*width-side-.65f*drift)/8;
-            forward = (gap-8-.57f*closing)/15;
+            float file = Math.Clamp(MathF.Abs(side)/own.Spread-1,0,1);
+            float fan = Math.Clamp((gap-8)/24,0,1);
+            float opening = Math.Clamp(enemy.Spread*1.72f+10,12,62);
+            float radius = MathF.Max(clearance,range*(.52f+.22f*file));
+            float width = opening*fan+radius*(1-fan);
+            lateral = (sign*width + offset*(1-fan)-side*fan-.65f*slip)/8;
+            forward = (gap+radius*(file-.5f)*.65f-.57f*approach)/15;
+            if (coordinated) status = status with { Pincer=status.Pincer+1 };
             mode = side<0 ? FleetManeuver.Left : FleetManeuver.Right;
             own.Status = side<0 ? status with { Left=status.Left+1 } : status with { Right=status.Right+1 };
         }
         else
         {
-            // Preserve the role's firing distance in the line. Damp the common
-            // slide caused by alternating actor IDs in two interleaved fleets.
-            c.Strafe = Math.Clamp(-drift*.23f + c.Strafe*.18f,-1f,1f);
-            board.Orders.Add(ship.Id,FleetManeuver.Line);
-            own.Status = status with { Line=status.Line+1 };
-            return;
+            mode = FleetManeuver.Line;
+            // Pin a vulnerable opponent from the front, leaving the edges to
+            // the two wings. Snipers and detached pilots retain role distances.
+            bool push = coordinated && role != PirateRole.Sniper &&
+                (target.Shield<=0 || target.HullHp<target.HullMax*.72f || own.Count>enemy.Count);
+            if (!push)
+            {
+                c.Strafe = Math.Clamp(-drift*.23f+c.Strafe*.18f,-1f,1f);
+                board.Orders.Add(ship.Id,mode);
+                own.Status = status with { Line=status.Line+1 };
+                return;
+            }
+            float standoff = MathF.Max(clearance,range*(role==PirateRole.Brawler ? .36f : .50f));
+            forward = (gap-standoff-.65f*approach)/9;
+            lateral = (offset+side-.65f*slip)/10;
+            own.Status = status with { Line=status.Line+1, Pressure=status.Pressure+1 };
         }
         var desired = own.Forward*Math.Clamp(forward,-1f,1f) + own.Across*Math.Clamp(lateral,-1f,1f);
         var facing = new Vector2(MathF.Cos(ship.Angle),MathF.Sin(ship.Angle));

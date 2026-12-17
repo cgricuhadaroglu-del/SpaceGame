@@ -2,21 +2,15 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.225",
+      "version": "0.235",
       "date": "2026-12-17",
       "tr": [
-        "Başarısız atlamada varış bildirimi ve otomatik kayıt engellendi.",
-        "Atölyede grup döndürme, çakışma denetimi ve yapıştırma önizlemesi düzeltildi.",
-        "Tayfa ekranı kopmuş bölmeleri gizliyor. Zırh izleri isabet noktasını izliyor.",
-        "Geri çağrılan gemiler emirlerini koruyor. Dost gemiler düşman hedefi olarak seçilmiyor.",
-        "Ticaret rotaları son kaydedilen stokla hesaplanıyor. Eski kayıtların yanında uyarı gösteriliyor."
+        "Gövde, güverte, savaş, atölye, keşif, istasyon ve filo güncellemeleri bir arada.",
+        "Çizim ve görev hesapları iyileştirildi."
       ],
       "en": [
-        "Failed jumps no longer announce arrival or trigger an autosave.",
-        "Corrected workshop group rotation, overlap checks and paste previews.",
-        "Crew view hides detached rooms. Armor marks follow the damaged cell.",
-        "Recalled ships retain their orders. Allies are excluded from hostile targets.",
-        "Trade routes estimate sales using recorded stock and flag stale quotes."
+        "Includes the hull, deck, combat, workshop, exploration, station and fleet updates.",
+        "Improved rendering and task processing."
       ]
     }
   ]
