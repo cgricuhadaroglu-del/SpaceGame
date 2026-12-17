@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="flare">
+      <rect x="29" y="2" width="6" height="26" fill="#ff8230" opacity=".22"/>
+      <rect x="31" width="2" height="27" fill="#ffeab4"/>
+      <rect x="19" y="11" width="26" height="20" fill="#ff9725" opacity=".23"/>
+      <polygon points="32,6 32,27 11,27" fill="#ffab36" opacity=".58"/>
+      <polygon points="32,10 32,26 48,26" fill="#ffcf6a" opacity=".9"/>
+      <polygon points="13,12 13,19 20,19" fill="#ffe483"/>
+      <rect x="22" y="16" width="20" height="12" fill="#ffe18a"/>
+      <rect x="26" y="20" width="6" height="9" fill="#fffddd"/>
+    </g>
+  </defs>
+  <use href="#flare"/>
+  <use href="#flare" transform="rotate(90 32 32)"/>
+  <use href="#flare" transform="rotate(180 32 32)"/>
+  <use href="#flare" transform="rotate(270 32 32)"/>
+  <rect x="23" y="23" width="18" height="18" fill="#ffffff"/>
+</svg>

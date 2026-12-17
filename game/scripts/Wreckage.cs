@@ -30,8 +30,11 @@ internal static class Wreckage
         float radius = (wreck.Radius > 0 ? wreck.Radius : 3.2f + seed % 3) * Unit;
         float age = (wreck.FromPlayer ? Salvage.PlayerWreckLife : Salvage.LootLife) - wreck.Life;
         float angle = wreck.Radius > 0 ? wreck.Angle : seed % 7;
+        // Let fragments clear the flash before the remaining salvage becomes
+        // visible. Saved wrecks without initial dimensions have no launch event.
+        float reveal = wreck.Radius > 0 ? Mathf.SmoothStep(0, 1.25f, age) : 1;
         Hull(layer, Units.ToPixels(wreck.Position), radius, angle, seed, age,
-             Mathf.Clamp(wreck.Life / 4f, 0f, 1f), wreck.Style, radius > 6 * Unit, heatScale: heatScale, player: wreck.FromPlayer);
+             reveal * Mathf.Clamp(wreck.Life / 4f, 0f, 1f), wreck.Style, radius > 6 * Unit, heatScale: heatScale, player: wreck.FromPlayer);
         return radius;
     }
 
@@ -115,7 +118,7 @@ internal static class Wreckage
         Cast("pr_debris_cinder", .23f, .95f, age * speed * 3.5f, 4f, ember);
     }
 
-    private readonly record struct Tile(Vector2 Position, Texture2D Texture, Rect2 Source, float Rotation,
+    internal readonly record struct Tile(Vector2 Position, Texture2D Texture, Rect2 Source, float Rotation,
                                         int CutEdges, int EjectSide);
     private static readonly ConditionalWeakTable<HullPiece, Tile[]> Fragments = new();
 
@@ -144,7 +147,7 @@ internal static class Wreckage
 
     // Inverse-rotate each surviving cell into its original module. A fragment
     // of a 2×2 engine retains that quadrant, never a miniature complete engine.
-    private static Tile[] GetTiles(HullPiece piece)
+    internal static Tile[] GetTiles(HullPiece piece)
     {
         var design = DesignCells.For(piece.Design);
         var blueprint = piece.Design.Blueprint;

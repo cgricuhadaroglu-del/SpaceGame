@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="shaft">
+      <rect x="4" y="60" width="64" height="8" fill="#dae4ff" opacity=".13"/>
+      <rect x="1" y="62" width="76" height="4" fill="#ffffff" opacity=".34"/>
+      <rect x="4" y="63" width="70" height="2" fill="#ffffff"/>
+      <polygon points="25,63 51,63 51,37" fill="#c1d6ff" opacity=".19"/>
+      <polygon points="27,65 47,65 47,85" fill="#ffffff" opacity=".21"/>
+      <polygon points="38,64 56,64 56,46" fill="#ffffff" opacity=".94"/>
+      <polygon points="39,64 57,64 57,82" fill="#ffffff"/>
+      <rect x="7" y="57" width="4" height="4" fill="#fffaff"/>
+      <rect x="29" y="68" width="5" height="3" fill="#ffffff" opacity=".64"/>
+    </g>
+    <g id="beam">
+      <polygon points="24,24 36,24 36,36" fill="#f3faff" opacity=".25"/>
+      <polygon points="29,29 29,42 42,42" fill="#f3faff" opacity=".41"/>
+      <rect x="35" y="35" width="6" height="6" fill="#ffffff"/>
+      <rect x="40" y="40" width="8" height="8" fill="#ffffff"/>
+      <rect x="45" y="45" width="13" height="13" fill="#ffffff"/>
+      <rect x="25" y="31" width="2" height="2" fill="#ffffff"/>
+    </g>
+    <g id="burst">
+      <rect x="39" y="53" width="50" height="22"/>
+      <rect x="53" y="39" width="22" height="50"/>
+      <polygon points="39,53 53,53 53,39"/>
+      <polygon points="75,39 75,53 89,53"/>
+      <polygon points="39,75 53,75 53,89"/>
+      <polygon points="75,89 75,75 89,75"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use href="#burst" transform="translate(-64 -64) scale(2)" opacity=".08"/>
+    <use href="#burst" transform="translate(-40 -40) scale(1.625)" opacity=".13"/>
+    <use href="#burst" transform="translate(-24 -24) scale(1.375)" opacity=".27"/>
+    <use href="#burst" transform="translate(-8 -8) scale(1.125)" opacity=".54"/>
+    <use href="#burst"/>
+  </g>
+  <use href="#shaft"/>
+  <use href="#shaft" transform="rotate(90 64 64)"/>
+  <use href="#shaft" transform="rotate(180 64 64)"/>
+  <use href="#shaft" transform="rotate(270 64 64)"/>
+  <use href="#beam"/>
+  <use href="#beam" transform="rotate(180 64 64)"/>
+  <use href="#beam" transform="rotate(90 64 64) translate(16 16) scale(.75)"/>
+  <use href="#beam" transform="rotate(270 64 64) translate(16 16) scale(.75)"/>
+</svg>

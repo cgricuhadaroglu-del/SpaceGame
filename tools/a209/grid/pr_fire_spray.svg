@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Diverging suppressant, anchored at (0,32). -->
+  <polygon points="3,32 25,32 25,10" fill="#88dfff" opacity=".27"/>
+  <polygon points="3,32 25,32 25,54" fill="#88dfff" opacity=".27"/>
+  <rect x="25" y="13" width="24" height="37" fill="#90dcff" opacity=".26"/>
+  <polygon points="49,13 49,28 64,28" fill="#90dcff" opacity=".24"/>
+  <polygon points="49,50 49,35 64,35" fill="#90dcff" opacity=".24"/>
+  <rect x="0" y="29" width="24" height="6" fill="#79ceff"/>
+  <rect x="1" y="31" width="43" height="3" fill="#faffff"/>
+  <polygon points="9,31 17,31 17,23" fill="#b7ffff"/>
+  <rect x="17" y="23" width="14" height="5" fill="#b7ffff"/>
+  <polygon points="22,24 31,24 31,15" fill="#91dcff"/>
+  <rect x="31" y="15" width="6" height="6" fill="#ceffff"/>
+  <rect x="33" y="23" width="5" height="5" fill="#faffff"/>
+  <rect x="42" y="23" width="8" height="5" fill="#8de4ff"/>
+  <polygon points="12,33 21,33 21,42" fill="#c7faff"/>
+  <rect x="21" y="35" width="13" height="6" fill="#aff5ff"/>
+  <polygon points="30,40 38,40 38,48" fill="#92d9ff"/>
+  <rect x="38" y="41" width="9" height="7" fill="#e3ffff"/>
+  <rect x="45" y="33" width="10" height="5" fill="#d2fdff"/>
+  <rect x="48" y="10" width="4" height="4" fill="#a0edf8"/>
+  <rect x="38" y="7" width="3" height="3" fill="#ffffff"/>
+  <rect x="56" y="18" width="4" height="4" fill="#c9f8ff"/>
+  <rect x="53" y="45" width="6" height="6" fill="#8ac3fc"/>
+  <rect x="41" y="52" width="3" height="3" fill="#f3ffff"/>
+</svg>

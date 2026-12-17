@@ -13,8 +13,9 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
-    <Compile Include="../../tools/a208/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
-    <Compile Include="../../tools/a208/Source/Hooks/MachineDrive.cs" Link="Visuals/MachineDrive.cs" />
+    <Compile Include="../../tools/a209/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
+    <Compile Include="../../tools/a209/Source/Hooks/MachineDrive.cs" Link="Visuals/MachineDrive.cs" />
+    <Compile Include="../../tools/a209/Source/Hooks/BattleTimeline.cs" Link="Visuals/BattleTimeline.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Uzay.Sim\Uzay.Sim.csproj" />

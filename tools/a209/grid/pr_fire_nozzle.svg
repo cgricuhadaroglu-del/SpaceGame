@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <!-- Insulated cylinder with a pressure gauge and a flared bell. -->
+  <rect x="1" y="6" width="16" height="20" fill="#111b2a"/>
+  <rect x="0" y="9" width="24" height="14" fill="#111b2a"/>
+  <rect x="2" y="8" width="12" height="16" fill="#9f2624"/>
+  <rect x="3" y="8" width="9" height="10" fill="#f94d34"/>
+  <rect x="4" y="9" width="7" height="3" fill="#ffaa8e"/>
+  <rect x="6" y="8" width="3" height="16" fill="#f3e7b8"/>
+  <rect x="6" y="18" width="3" height="6" fill="#b7704d"/>
+  <rect x="14" y="10" width="9" height="12" fill="#486b85"/>
+  <rect x="14" y="11" width="8" height="4" fill="#abedfe"/>
+  <rect x="15" y="15" width="4" height="4" fill="#44ffaf"/>
+  <rect x="22" y="9" width="10" height="14" fill="#091a29"/>
+  <rect x="24" y="10" width="7" height="10" fill="#5386ad"/>
+  <rect x="24" y="11" width="7" height="4" fill="#89d3e6"/>
+  <polygon points="24,10 29,10 29,5" fill="#153449"/>
+  <polygon points="24,22 29,22 29,27" fill="#153449"/>
+  <rect x="28" y="6" width="4" height="20" fill="#0d2943"/>
+  <rect x="30" y="9" width="2" height="14" fill="#caffff"/>
+</svg>

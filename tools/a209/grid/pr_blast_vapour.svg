@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <!-- The lit edge of the ejecta faces the detonation, on local -X. -->
+  <defs>
+    <g id="roll">
+      <rect x="-12" y="-25" width="24" height="50"/>
+      <rect x="-25" y="-12" width="50" height="24"/>
+      <polygon points="-25,-12 -12,-12 -12,-25"/>
+      <polygon points="12,-25 12,-12 25,-12"/>
+      <polygon points="25,12 12,12 12,25"/>
+      <polygon points="-12,25 -12,12 -25,12"/>
+    </g>
+    <g id="eddy">
+      <use href="#roll" fill="#111726" opacity=".35" transform="scale(1.18)"/>
+      <use href="#roll" fill="#252b39" opacity=".74"/>
+      <use href="#roll" fill="#141a29" opacity=".63" transform="translate(5 5) scale(.76)"/>
+      <use href="#roll" fill="#596174" opacity=".43" transform="translate(-8 -6) scale(.66)"/>
+      <use href="#roll" fill="#9398a0" opacity=".32" transform="translate(-16 -3) scale(.38)"/>
+      <polygon points="-25,-8 -15,-8 -15,-18" fill="#c1bac3" opacity=".36"/>
+      <polygon points="6,19 16,19 16,9" fill="#394252" opacity=".50"/>
+    </g>
+  </defs>
+  <use href="#eddy" transform="translate(58 44) scale(1.25)"/>
+  <use href="#eddy" transform="translate(35 65) scale(.93)"/>
+  <use href="#eddy" transform="translate(72 72) scale(1.28)"/>
+  <use href="#eddy" transform="translate(45 93) scale(.90)"/>
+  <use href="#eddy" transform="translate(96 52) scale(.79)"/>
+  <use href="#eddy" transform="translate(84 29) scale(.45)"/>
+  <use href="#eddy" transform="translate(80 97) scale(.61)"/>
+  <use href="#eddy" transform="translate(55 65) scale(.56)"/>
+  <use href="#eddy" transform="translate(103 90) scale(.33)"/>
+  <use href="#eddy" transform="translate(33 31) scale(.40)"/>
+  <use href="#roll" fill="#768392" opacity=".39" transform="translate(105 24) scale(.19)"/>
+  <use href="#roll" fill="#5f6476" opacity=".37" transform="translate(17 47) scale(.12)"/>
+  <use href="#roll" fill="#353c46" opacity=".46" transform="translate(62 111) scale(.19)"/>
+</svg>

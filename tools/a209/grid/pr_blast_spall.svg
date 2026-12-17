@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
+  <!-- A torn piece of a folded flange. Copper edge faces back into the fire. -->
+  <g fill="#151c26">
+    <rect x="7" y="9" width="25" height="23"/>
+    <polygon points="32,9 32,23 46,23"/>
+    <polygon points="7,32 24,32 24,49" transform="translate(0 -3)"/>
+    <rect x="20" y="22" width="21" height="12"/>
+    <polygon points="17,9 26,9 26,0"/>
+  </g>
+  <g fill="#586479">
+    <rect x="7" y="11" width="24" height="18"/>
+    <polygon points="24,11 24,4 17,11"/>
+    <polygon points="31,11 31,22 42,22"/>
+    <polygon points="8,29 21,29 21,42"/>
+    <rect x="19" y="21" width="13" height="10"/>
+  </g>
+  <polygon points="11,14 29,14 29,32" fill="#8797a0"/>
+  <rect x="8" y="13" width="19" height="3" fill="#c9d5d3"/>
+  <rect x="31" y="25" width="8" height="4" fill="#263244"/>
+  <rect x="20" y="19" width="7" height="8" fill="#243144"/>
+  <rect x="21" y="19" width="5" height="5" fill="#b1bbba"/>
+  <rect x="15" y="11" width="4" height="6" fill="#475566"/>
+  <polygon points="8,36 8,22 22,36" fill="#a4513c"/>
+  <rect x="5" y="9" width="6" height="23" fill="#e56329"/>
+  <polygon points="10,23 10,32 19,32" fill="#ff932b"/>
+  <polygon points="7,8 7,16 15,16" fill="#ffb545"/>
+  <rect x="5" y="11" width="3" height="16" fill="#fff1ae"/>
+  <rect x="12" y="29" width="5" height="3" fill="#ffe09a"/>
+  <rect x="4" y="36" width="5" height="5" fill="#ffc769"/>
+  <rect x="31" y="37" width="4" height="4" fill="#b97852"/>
+  <rect x="37" y="34" width="3" height="3" fill="#c5c3b3"/>
+</svg>

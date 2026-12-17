@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="quarter">
+      <rect x="64" y="3" width="14" height="4" opacity=".78"/>
+      <rect x="64" y="7" width="14" height="5" opacity=".29"/>
+      <rect x="78" y="5" width="9" height="4" opacity=".79"/>
+      <rect x="78" y="9" width="9" height="5" opacity=".26"/>
+      <rect x="87" y="9" width="8" height="4"/>
+      <rect x="87" y="13" width="6" height="4" opacity=".28"/>
+      <rect x="95" y="13" width="6" height="4" opacity=".78"/>
+      <polygon points="95,9 95,13 99,13"/>
+      <polygon points="93,13 93,20 100,20" opacity=".32"/>
+      <polygon points="99,13 99,17 103,17"/>
+      <rect x="100" y="17" width="4" height="4" opacity=".86"/>
+      <polygon points="103,17 103,21 107,21"/>
+      <rect x="104" y="21" width="4" height="4" opacity=".73"/>
+      <polygon points="107,21 107,25 111,25"/>
+      <rect x="108" y="25" width="4" height="4"/>
+      <polygon points="111,25 111,29 115,29"/>
+      <polygon points="108,25 108,29 104,25" opacity=".46"/>
+      <rect x="111" y="29" width="5" height="8" opacity=".76"/>
+      <rect x="115" y="37" width="4" height="6" opacity=".94"/>
+      <rect x="110" y="37" width="5" height="8" opacity=".25"/>
+      <rect x="119" y="43" width="4" height="9" opacity=".74"/>
+      <rect x="113" y="43" width="6" height="9" opacity=".32"/>
+      <rect x="121" y="52" width="4" height="12" opacity=".66"/>
+      <rect x="116" y="52" width="5" height="12" opacity=".21"/>
+      <rect x="69" y="1" width="5" height="1" opacity=".56"/>
+      <rect x="111" y="19" width="2" height="2" opacity=".42"/>
+      <rect x="120" y="32" width="2" height="5" opacity=".64"/>
+      <rect x="86" y="22" width="5" height="2" opacity=".33"/>
+      <polygon points="111,45 106,45 106,40" opacity=".43"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90 64 64)" opacity=".63"/>
+    <use href="#quarter" transform="rotate(180 64 64)"/>
+    <use href="#quarter" transform="rotate(270 64 64)" opacity=".79"/>
+  </g>
+</svg>

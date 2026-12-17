@@ -61,11 +61,13 @@ internal static class CourierArt
     }
 
     internal static void DrawCrew(CanvasItem layer, CrewAgent agent, Vector2 center, float size,
-                                  bool poyraz = false, float time = 0, float effects = 1, bool fightingFire = false)
+                                  bool poyraz = false, float time = 0, float effects = 1, bool fightingFire = false,
+                                  float fireHeading = 0)
     {
         var trim = Trim(agent);
         float stride = Stride(agent);
-        layer.DrawSetTransform(center, Axis(Mathf.Atan2(agent.Facing.Y, agent.Facing.X)), Vector2.One * (size / 16));
+        float heading = fightingFire ? fireHeading : Axis(Mathf.Atan2(agent.Facing.Y, agent.Facing.X));
+        layer.DrawSetTransform(center, heading, Vector2.One * (size / 16));
         if (Load(agent, poyraz) != null)
         {
             float wrist = LoadX(agent) + 2;
@@ -77,10 +79,24 @@ internal static class CourierArt
             float aim = Mathf.Sin(agent.Wait * 10f) * 1.3f;
             float reach = 6.5f + .8f * Mathf.Sin(agent.Wait * 6f);
             Suit(layer, trim, poyraz, 0, reach, reach + 2);
-            layer.DrawTextureRect(GridArt.Get("pr_crew_driver"), new Rect2(reach, aim - 2.5f, 10, 5), false);
+            if (fightingFire)
+            {
+                float tip = reach + 7;
+                float spread = 10 + 3 * Mathf.Sin(agent.Wait * 13f);
+                layer.DrawTextureRect(GridArt.Get("pr_fire_nozzle"), new Rect2(tip-9,aim-4.5f,9,9),false);
+                layer.DrawTextureRect(GridArt.Get("pr_fire_spray"), new Rect2(tip,aim-spread*.5f,spread,spread),
+                                      false, new Color(Colors.White,.6f + .35f*effects));
+            }
+            else
+                layer.DrawTextureRect(GridArt.Get("pr_crew_driver"), new Rect2(reach, aim - 2.5f, 10, 5), false);
             Gloves(layer, trim, reach + 1, reach + 3, 3.6f, aim);
             if (!fightingFire && effects > 0)
             {
+                float progress = (agent.Wait * 4f) % 1;
+                float scatter = 4 + 9 * progress;
+                layer.DrawTextureRect(GridArt.Get("pr_fire_motes"),
+                    new Rect2(reach+10-scatter*.42f,aim-scatter*.5f,scatter,scatter),
+                    false,new Color(Colors.White,effects*Mathf.Sin(progress*Mathf.Pi)));
                 float arc = effects * (.57f + .38f * Mathf.Sin(agent.Wait * 23f));
                 layer.DrawTextureRect(GridArt.Get("pr_crew_arc"), new Rect2(reach + 6, aim - 4, 8, 8),
                                       false, new Color(Colors.White, arc));

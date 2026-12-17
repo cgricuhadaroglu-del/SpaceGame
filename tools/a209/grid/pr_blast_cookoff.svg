@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Slivers of ejected casing, with a hot directional burst. -->
+  <g fill="#ff6d12" opacity=".38">
+    <rect x="5" y="17" width="39" height="32"/>
+    <rect x="12" y="11" width="24" height="42"/>
+    <polygon points="12,26 34,26 34,4"/>
+    <polygon points="17,39 39,39 39,61"/>
+    <rect x="35" y="24" width="23" height="14"/>
+  </g>
+  <g fill="#ffaa1f">
+    <rect x="7" y="23" width="34" height="18"/>
+    <rect x="15" y="15" width="19" height="30"/>
+    <polygon points="26,26 47,26 47,5"/>
+    <polygon points="28,35 43,35 43,50"/>
+    <rect x="39" y="30" width="21" height="4"/>
+    <rect x="50" y="18" width="8" height="4"/>
+    <rect x="41" y="52" width="8" height="4"/>
+  </g>
+  <g fill="#ffeb51">
+    <rect x="11" y="24" width="25" height="15"/>
+    <polygon points="25,29 40,29 40,14"/>
+    <polygon points="26,35 37,35 37,46"/>
+    <rect x="49" y="30" width="10" height="2"/>
+    <rect x="43" y="51" width="5" height="2"/>
+    <rect x="52" y="17" width="6" height="3"/>
+  </g>
+  <rect x="13" y="28" width="31" height="6" fill="#ffffee"/>
+  <rect x="17" y="23" width="14" height="15" fill="#ffffda"/>
+  <polygon points="37,24 37,30 31,30" fill="#ffffff"/>
+</svg>

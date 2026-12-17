@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- A fractured rib with one exposed gear saddle and split side plating. -->
+  <rect x="8" y="5" width="45" height="9" fill="#0c1826"/>
+  <rect x="13" y="11" width="32" height="19" fill="#111b23"/>
+  <rect x="17" y="30" width="14" height="18" fill="#111b23"/>
+  <polygon points="31,30 45,30 31,44" fill="#111b23"/>
+  <rect x="8" y="8" width="44" height="3" fill="#ae7463"/>
+  <rect x="11" y="6" width="17" height="2" fill="#ffd29b"/>
+  <polygon points="15,15 15,28 28,15" fill="#7290a2"/>
+  <rect x="15" y="14" width="14" height="4" fill="#b5c8cf"/>
+  <polygon points="19,29 19,38 28,29" fill="#a0bbc9"/>
+  <rect x="18" y="27" width="12" height="4" fill="#6d7898"/>
+  <rect x="17" y="17" width="3" height="28" fill="#596f81"/>
+  <rect x="17" y="16" width="1" height="31" fill="#c3dcde"/>
+  <rect x="22" y="34" width="5" height="18" fill="#122332"/>
+  <rect x="23" y="35" width="2" height="15" fill="#ada585"/>
+  <rect x="21" y="48" width="3" height="11" fill="#db803d"/>
+  <rect x="24" y="46" width="2" height="8" fill="#bd753d"/>
+  <polygon points="27,31 27,50 46,31" fill="#364659"/>
+  <polygon points="27,31 27,46 42,31" fill="#839ba1"/>
+  <rect x="27" y="10" width="12" height="25" fill="#162538"/>
+  <rect x="30" y="13" width="11" height="20" fill="#c08254"/>
+  <rect x="29" y="16" width="14" height="14" fill="#50697c"/>
+  <rect x="31" y="16" width="10" height="2" fill="#d9ddca"/>
+  <rect x="31" y="20" width="10" height="8" fill="#182b38"/>
+  <rect x="33" y="21" width="6" height="6" fill="#896455"/>
+  <rect x="34" y="22" width="3" height="2" fill="#e5b190"/>
+  <rect x="42" y="11" width="6" height="20" fill="#2c3f55"/>
+  <polygon points="48,11 48,24 61,11" fill="#243443"/>
+  <polygon points="48,12 48,22 58,12" fill="#95aeb4"/>
+  <rect x="43" y="14" width="4" height="11" fill="#bcd0d1"/>
+  <rect x="44" y="21" width="2" height="6" fill="#51637c"/>
+  <rect x="19" y="9" width="4" height="4" fill="#434a55"/>
+</svg>

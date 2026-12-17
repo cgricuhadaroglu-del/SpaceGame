@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="-32 -32 64 64">
+  <defs>
+    <g id="kite">
+      <polygon points="-26,0 0,0 0,-26"/>
+      <polygon points="26,0 0,0 0,-26"/>
+      <polygon points="-26,0 0,0 0,26"/>
+      <polygon points="26,0 0,0 0,26"/>
+    </g>
+    <g id="tip">
+      <rect x="-1" y="-24" width="2" height="13" fill="#42dfff"/>
+      <rect x="-2" y="-18" width="4" height="8" fill="#58feff"/>
+      <rect x="-.5" y="-30" width="1" height="22" fill="#e6ffff"/>
+      <rect x="-12" y="-14" width="3" height="3" fill="#37cdff"/>
+      <polygon points="-17,-13 -17,-17 -13,-17" fill="#a5f6ff"/>
+    </g>
+  </defs>
+  <use href="#kite" fill="#1659f9" opacity=".17"/>
+  <use href="#kite" fill="#037cff" transform="scale(.81)" opacity=".27"/>
+  <use href="#kite" fill="#1cd5ff" transform="scale(.67)" opacity=".52"/>
+  <use href="#kite" fill="#66ffff" transform="scale(.48)" opacity=".77"/>
+  <use href="#tip"/>
+  <use href="#tip" transform="rotate(90)"/>
+  <use href="#tip" transform="rotate(180)"/>
+  <use href="#tip" transform="rotate(270)"/>
+  <use href="#kite" fill="#efffff" transform="scale(.39)"/>
+  <rect x="-7" y="-7" width="14" height="14" fill="#ffffff"/>
+</svg>

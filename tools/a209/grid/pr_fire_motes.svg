@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">
+  <defs>
+    <g id="flake">
+      <rect x="-1" y="-1" width="5" height="5" fill="#ff671b" opacity=".45"/>
+      <rect width="3" height="3" fill="#ffbb26"/>
+      <rect width="2" height="2" fill="#fff7a5"/>
+      <polygon points="3,3 0,3 3,6" fill="#ffa12e"/>
+    </g>
+  </defs>
+  <use href="#flake" x="6" y="8"/>
+  <use href="#flake" x="13" y="11" transform="translate(48 0) scale(-1 1)"/>
+  <use href="#flake" x="28" y="5"/>
+  <use href="#flake" x="40" y="22"/>
+  <use href="#flake" x="20" y="33"/>
+  <use href="#flake" x="39" y="35"/>
+  <rect x="10" y="28" width="2" height="2" fill="#ff7237"/>
+  <rect x="25" y="13" width="2" height="2" fill="#ffffab"/>
+  <rect x="16" y="16" width="2" height="2" fill="#ffa736"/>
+  <rect x="4" y="34" width="3" height="3" fill="#fff9c8"/>
+  <rect x="37" y="7" width="2" height="2" fill="#ff8235"/>
+  <rect x="19" y="27" width="3" height="3" fill="#ffef9e"/>
+  <rect x="32" y="25" width="2" height="2" fill="#ff9143"/>
+</svg>

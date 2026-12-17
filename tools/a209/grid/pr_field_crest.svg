@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="-32 -32 64 64">
+  <!-- White leading edge and separated blue capillaries of an energy pulse. -->
+  <defs>
+    <g id="layer">
+      <rect x="-13" y="-1" width="34" height="2"/>
+      <rect x="-20" width="7" height="2"/>
+      <rect x="-26" y="1" width="6" height="2"/>
+      <rect x="-31" y="2" width="5" height="2"/>
+      <rect x="21" width="4" height="2"/>
+      <polygon points="25,0 25,2 27,2"/>
+    </g>
+    <g id="peak">
+      <polygon points="-10,0 0,0 0,10"/>
+      <polygon points="0,-10 0,0 10,0"/>
+      <polygon points="-10,0 0,0 0,-10"/>
+      <polygon points="0,10 0,0 10,0"/>
+    </g>
+  </defs>
+  <g fill="#107eff">
+    <use href="#layer" y="-6" opacity=".11"/>
+    <use href="#layer" y="-4" opacity=".32"/>
+    <use href="#layer" y="-2" opacity=".57"/>
+    <use href="#layer" y="2" opacity=".74"/>
+    <use href="#layer" y="4" opacity=".41"/>
+    <use href="#layer" y="6" opacity=".24"/>
+    <use href="#layer" y="8" opacity=".11"/>
+    <use href="#peak" transform="translate(10 0) scale(1.75)" opacity=".1"/>
+    <use href="#peak" x="10" opacity=".2"/>
+  </g>
+  <use href="#layer" fill="#7beeff"/>
+  <rect x="-9" y="2" width="24" height="1" fill="#2dfbff"/>
+  <polygon points="15,1 15,5 19,1" fill="#6ffaff"/>
+  <rect x="-16" y="-2" width="35" height="1" fill="#70edff"/>
+  <rect x="-24" y="5" width="9" height="1" fill="#2da1ff"/>
+  <rect x="-10" y="5" width="3" height="1" fill="#49daff"/>
+  <rect x="-3" y="6" width="8" height="1" fill="#42edff" opacity=".48"/>
+  <rect x="28" y="1" width="2" height="2" fill="#89f6ff"/>
+  <rect x="23" y="-3" width="2" height="2" fill="#59d1fb"/>
+  <use href="#peak" transform="translate(10 0) scale(.6)" fill="#64ffff" opacity=".68"/>
+  <use href="#peak" transform="translate(10 0) scale(.35)" fill="#f6ffff"/>
+  <rect x="-5" y="-.5" width="23" height="1" fill="#ffffff"/>
+</svg>

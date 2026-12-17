@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Overlapping octagonal puffs, cool rim and hot reflected base. -->
+  <defs>
+    <g id="puff">
+      <rect x="6" width="13" height="25"/>
+      <rect y="6" width="25" height="13"/>
+      <polygon points="0,6 6,6 6,0"/>
+      <polygon points="19,0 19,6 25,6"/>
+      <polygon points="0,19 6,19 6,25"/>
+      <polygon points="19,25 19,19 25,19"/>
+      <rect x="6" width="11" height="3" fill="#a1abc0" opacity=".54"/>
+      <polygon points="1,7 6,7 6,2" fill="#b7c7d3" opacity=".42"/>
+      <polygon points="24,18 17,18 17,25" fill="#222032" opacity=".38"/>
+      <rect x="7" y="21" width="10" height="4" fill="#393648" opacity=".53"/>
+    </g>
+  </defs>
+  <use href="#puff" x="4" y="20" fill="#575365" opacity=".53"/>
+  <use href="#puff" x="33" y="10" fill="#747c8e" opacity=".61"/>
+  <use href="#puff" x="15" y="5" fill="#777686" opacity=".68"/>
+  <use href="#puff" x="19" y="16" fill="#535268" opacity=".85"/>
+  <use href="#puff" x="33" y="25" fill="#494557" opacity=".78"/>
+  <use href="#puff" x="14" y="29" fill="#392f3c" opacity=".88"/>
+  <use href="#puff" x="25" y="34" fill="#2c242d" opacity=".89"/>
+  <rect x="32" y="55" width="11" height="3" fill="#ca7046" opacity=".55"/>
+  <polygon points="43,58 43,53 48,53" fill="#a24c2f" opacity=".71"/>
+  <rect x="48" y="51" width="5" height="4" fill="#696175" opacity=".69"/>
+  <rect x="7" y="13" width="4" height="4" fill="#64748b" opacity=".51"/>
+</svg>

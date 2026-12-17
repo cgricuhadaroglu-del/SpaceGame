@@ -2,7 +2,7 @@
 
 Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı atlama.
 
-## A208 için kesin sanat kuralı
+## A209 için kesin sanat kuralı
 
 Oyundaki her nesneyi yalnız iki şekille kur. Birincisi istenen boyutta bir kare, ikincisi o karenin köşegeninden kesilmiş yarısı olan dik ikizkenar üçgendir. Üçgenin köşeleri aynı karenin üç ayrı köşesine oturmalı. Dik kenarlar eşit uzunlukta olmalı. Dört yön ve farklı kare boyları kullanılabilir. Hazır çizim, dışarıdan alınan resim, eski atlas veya referanstan kesilmiş parça kullanma. Kaynak planlar elle hazırlanır. Kod hücreleri okur, birleştirir ve oyun durumuna göre gösterir. Aynı yapının görüntüsü ile etkileşimleri aynı hücre planını kullanmalı. Bu kural eski görsel yönergelerden önceliklidir.
 
@@ -12,7 +12,9 @@ Zırh bağlantılarını yalnızca iki bitişik, sağlam plağın ortak kenarın
 
 Hareketli ekipman için de aynı hücre kuralı geçerlidir. Dönen parçayı veya panjuru ayrı bir plan olarak tanımla. Mil, piston, silah ve üretim hareketlerini simülasyon zamanıyla yürüt. Duraklatma, güç kesintisi, yük, ikmal ve parça kopması davranışlarını denetle. Kayıt sahnelerini yalnız açıkça seçilmiş otomatik test uçuşlarında etkinleştir.
 
-A208 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a208/README.md) çalıştır.
+Savaş efektlerinde aynı isabeti yalnız bir kez göster. Darbe yönünü, kalkan yükünü, yanmayı ve söndürmeyi gerçek olaylardan oku. Lazer izini sağlam kalan hasarlı yüzeye bağla. Gövde ayrıldığında veya tam onarıldığında izi kaldır. Enkazda kopmuş bir hücreyi ikinci kez kullanma. Parçalara, dalgalara, dumana ve kıvılcımlara da kare ve yarım kare kuralını uygula.
+
+A209 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a209/README.md) çalıştır.
 
 ## Proje bir bakışta
 
@@ -20,10 +22,10 @@ A208 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlül�
   Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
-- Etkin dağıtım A208. [A208 derleme bilgileri](tools/a208/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
-- Görsel çalışmalarda [A208 video referansları ve zaman kodlarını](docs/astra/a208-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
+- Etkin dağıtım A209. [A209 derleme bilgileri](tools/a209/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Görsel çalışmalarda [A209 video referansları ve zaman kodlarını](docs/astra/a209-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
 
-A208 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
+A209 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 
 ## Okuma sırası
 
@@ -41,7 +43,7 @@ A208 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim
 
 1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
 2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
-3. A208 nesnelerini yalnızca `tools/a208/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
+3. A209 nesnelerini yalnızca `tools/a209/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
 4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
 5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
 6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Broken plate, flux creeping along the vent seam. -->
+  <rect x="9" y="2" width="46" height="14" opacity=".19" fill="#ff7934"/>
+  <polygon points="9,16 9,3 22,16" fill="#ff7334" opacity=".2"/>
+  <polygon points="35,14 47,14 47,26" fill="#ff7733" opacity=".16"/>
+  <rect x="15" y="4" width="23" height="10" fill="#ff6d2c" opacity=".5"/>
+  <polygon points="3,5 11,5 11,13" fill="#ff982a"/>
+  <rect x="10" y="7" width="16" height="5" fill="#ff9f46"/>
+  <polygon points="22,11 30,11 30,19" fill="#ff8137"/>
+  <rect x="26" y="4" width="16" height="5" fill="#ffd580"/>
+  <rect x="29" y="8" width="3" height="12" fill="#ffae53"/>
+  <polygon points="32,20 32,14 38,20" fill="#ffd57b"/>
+  <rect x="13" y="8" width="9" height="2" fill="#fffde1"/>
+  <rect x="26" y="6" width="11" height="2" fill="#fffdec"/>
+  <rect x="29" y="7" width="2" height="9" fill="#fffbc5"/>
+  <rect x="43" y="9" width="9" height="5" fill="#ff994f"/>
+  <rect x="44" y="10" width="4" height="2" fill="#fff1cd"/>
+  <polygon points="52,9 52,4 57,9" fill="#ffa059"/>
+  <rect x="55" y="7" width="4" height="2" fill="#ff8038"/>
+  <rect x="40" y="19" width="2" height="2" fill="#fe9447"/>
+</svg>

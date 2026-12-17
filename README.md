@@ -1,10 +1,18 @@
-# Uzay · A208
+# Uzay · A209
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A208-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A209-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A208 · Rölantiden çatışmaya
+## A209 · Savaşın beş evresi
+
+1. Mühimmat bölmesi hasar aldığında turuncu parçalar saçılır. Reaktör parçalandığında mavi bir parlama ve ardından soğuyan bir duman bulutu görürsün.
+2. Top mermileri, roketler ve enerji atışları farklı izler bırakır. Lazerin ısıttığı nokta, gemi döndüğünde plakayla döner. Güverteyi açınca iz kaplamayla gizlenir. Plaka kopar veya tamamen onarılırsa iz kaybolur.
+3. Kalkanın darbe alan bölgesinde iki yana dalga yayılır. Kalkan çöktüğünde parçalar dağılır. Enerji yeniden geldiğinde alan tekrar oluşur.
+4. Güvertede yangının çıktığı odaya yaklaş. Tayfa söndürme işine başladığında püskürtmenin yönünü ve azalan alevleri izle.
+5. Bir gemi yok olduğunda kırılan kirişleri, dağılan parçaları ve soğuyan bağlantıları görmek için çatışmayı duraklatıp yakınlaş.
+
+## Rölantiden çatışmaya
 
 **Filo hangarı** içinde Poyraz’ı seç. F5 ile deneme uçuşuna çık, yaklaş ve F11’i basılı tut. Gaz vermeden birkaç saniye bekle. Kıçtaki turuncu işaretli fanlar döner, soğutma ızgaraları açılır ve pistonlar hareket eder. F11’i bırakarak güverteye bak. Boşluk tuşuyla oyunu duraklatıp hareketi inceleyebilirsin.
 
@@ -58,15 +66,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a208-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a208-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a208-gorsel-referanslar.md)
+[Görev planı](docs/astra/a209-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a209-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a209-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a208/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a208/Source/Hooks/) · [Özgün görseller](tools/a208/grid/)
+[Oyuncu kılavuzu](tools/a209/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a209/Source/Hooks/) · [Özgün görseller](tools/a209/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a208](tools/a208/) altında. [Derleme ve doğrulama](tools/a208/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A207 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a209](tools/a209/) altında. [Derleme ve doğrulama](tools/a209/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A208 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln
