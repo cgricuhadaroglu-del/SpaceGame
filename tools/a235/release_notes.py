@@ -14,11 +14,16 @@ else:
 NOTES = "data/changelog.json"
 
 
-def update_notes(pck_path, notes_path):
+def update_notes(pck_path, notes_path, core_ship=None):
     """Verify the input and all new entries before atomically replacing the copy."""
     target = Path(pck_path)
     notes = Path(notes_path).read_bytes()
     log = json.loads(notes.decode("utf-8"))
+    replacements = {NOTES: notes}
+    if core_ship is not None:
+        layout = Path(core_ship).read_bytes()
+        pack.require(json.loads(layout)["id"] == "orgu_cekirdek", "Unexpected ship blueprint")
+        replacements["data/ships/orgu_cekirdek.json"] = layout
     pack.require(isinstance(log, dict) and isinstance(log.get("entries"), list)
                  and log["entries"], "Missing changelog entries")
     pack.require(not target.is_symlink(), "Expected a copied PCK")
@@ -26,7 +31,8 @@ def update_notes(pck_path, notes_path):
         temp = Path(work) / target.name
         with target.open("rb") as source, temp.open("wb") as out:
             header, old = pack.index(source)
-            pack.require(NOTES in old and old[NOTES][3] == 0, "Expected plain " + NOTES)
+            for name in replacements:
+                pack.require(name in old and old[name][3] == 0, "Expected plain " + name)
             out.write(header)
             records = {}
             for name, entry in old.items():
@@ -35,8 +41,7 @@ def update_notes(pck_path, notes_path):
                 if name.startswith("art196/"):
                     continue
                 data = pack.payload(source, name, entry)
-                if name == NOTES:
-                    data = notes
+                data = replacements.get(name, data)
                 records[name] = (out.tell(), len(data), hashlib.md5(data).digest(), entry[3])
                 out.write(data)
                 out.write(bytes(-out.tell() % 16))
@@ -56,8 +61,8 @@ def update_notes(pck_path, notes_path):
             pack.require(entries == records, "PCK directory mismatch")
             for name, entry in entries.items():
                 data = pack.payload(result, name, entry)
-                if name == NOTES:
-                    pack.require(data == notes, "Changelog mismatch")
+                if name in replacements:
+                    pack.require(data == replacements[name], "Data mismatch in " + name)
                 else:
                     pack.require(entry[1:] == old[name][1:], "Unexpected change in " + name)
         temp.replace(target)

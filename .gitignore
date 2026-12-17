@@ -39,4 +39,6 @@ __pycache__/
 
 # A235 yerel derleme girdileri ve ara kareler
 /tools/a235/Source/ref/
+/tools/a225/Source/ref/
+/tools/rc7/Source/ref/
 /tools/a235/frames/

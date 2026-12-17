@@ -316,7 +316,7 @@ public static partial class Hooks
                 var prev=At(first);
                 Boundary(overlay, prev, U * .32f, mint, "focus");
                 foreach(var p in path){Route199(overlay,prev,At(p),mint,1);prev=At(p);}
-                if(end is {} goal)Boundary(overlay, At(goal), U * .32f, path.Count > 0 ? gold : Colors.Red, "focus");
+                if(end is {} goal)Boundary(overlay, At(goal), U * .32f, path.Count > 0 ? gold : new Color("ff926c"), "focus");
                 if(path.Count>0)
                 {
                     previewTime += (float)overlay.GetProcessDeltaTime();
@@ -340,7 +340,7 @@ public static partial class Hooks
                     }
                 }
             }
-            Walls200(overlay,d,origin,U,true,walker);
+            Walls200(overlay,d,origin,U,true,walker,showPassages:!testRoute.ButtonPressed);
             if (walker is {} here)
                 CourierArt.DrawSuit(overlay, here, U * .50f, heading, gold, poyraz:HasFleetArt(d));
             if(testRoute.ButtonPressed)return;

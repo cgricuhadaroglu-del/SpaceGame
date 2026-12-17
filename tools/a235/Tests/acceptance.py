@@ -65,7 +65,7 @@ def check(name, log, profile):
     # state is the restored editor, whose lifetime is bounded by --quit-after.
     end = (r"STUDIO ready=True test=False\s+STUDIO returned" if name == "deck"
            else rf"\[Capture\] {frames} frames complete")
-    for pattern in [r"\[SpaceNext\] A235\b", end, *checks]:
+    for pattern in [r"\[SpaceNext\] A236\b", end, *checks]:
         if not re.search(pattern, log):
             errors.append("missing " + pattern)
     if name == "rejected" and list(profile.rglob("saves/auto.json")):
@@ -101,7 +101,7 @@ def run(name, args):
 def check_wing_movie(log):
     """A real rendering pass can play hit audio after the capture callback."""
     before, mark, after = log.partition("[Capture] 227 frames complete, draining playback")
-    return (mark and "[SpaceNext] A235" in before
+    return (mark and "[SpaceNext] A236" in before
             and re.search(r"\[Wing\] action=4 .*affected=4", before)
             and re.search(r"\[Battle\] .*kind=Hit ", after)
             and "Done recording movie" in after

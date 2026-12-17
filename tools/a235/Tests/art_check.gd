@@ -13,6 +13,7 @@ const LAYERS = [
     "pr_wreck_spar", "pr_wreck_pump", "pr_wreck_afterheat", "pr_wreck_sever",
     "pr_suit_pivot", "pr_suit_forearm", "pr_suit_sole", "pr_suit_visor", "pr_suit_lamp",
     "pr_hatch_rail", "pr_hatch_panes", "pr_hatch_guides",
+    "pr_ui_doors", "pr_room_offline", "pr_hatch_passage",
     "pr_feed_well", "pr_feed_leaf", "pr_feed_cell", "pr_feed_shell", "pr_feed_rocket",
     "pr_ord_lens", "pr_ord_ram", "pr_ord_hatch", "pr_ord_sled", "pr_ord_rail", "pr_ord_drum", "pr_ord_rotor",
     "pr_flash_lance", "pr_flash_crown", "pr_flash_inductor", "pr_flash_boost", "pr_flash_spall",

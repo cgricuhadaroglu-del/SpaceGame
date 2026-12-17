@@ -1,4 +1,4 @@
-UZAY • A235 • Windows x64
+UZAY • A236 • Windows x64
 
 Arşivi yeni bir klasöre tamamen çıkar ve Uzay.exe dosyasını çalıştır.
 Grid, data_Uzay_windows_x86_64 ve Uzay.pck aynı klasörde kalmalı.

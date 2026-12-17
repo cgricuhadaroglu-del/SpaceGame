@@ -9,6 +9,26 @@ namespace Uzay.Sim.Tests;
 
 public class DeckPlanTests
 {
+    [Fact]
+    public void StockShipRoomsHaveAReachableWorkPoint()
+    {
+        var catalog = TestData.LoadCatalog();
+        foreach (var id in TestData.BlueprintIds)
+        {
+            var result = ShipBuilder.Build(TestData.LoadBlueprint(id), catalog);
+            Assert.True(result.IsValid, id);
+            var design = result.Design!;
+            var map = Doors.For(design);
+            for (int i = 0; i < design.Parts.Count; i++)
+            {
+                if (!map.Room[i]) continue;
+                var part = design.Parts[i];
+                Assert.True(map.Accessible(part.CellCenter),
+                    $"{id} · {part.Def.Id} [{i}] {part.CellCenter}");
+            }
+        }
+    }
+
     static Blueprint Freighter=>TestData.LoadBlueprint("heavy_hauler");
     static ShipDesign Passage(string link)
     {

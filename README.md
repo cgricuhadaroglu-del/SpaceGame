@@ -1,8 +1,14 @@
-# Uzay · A235
+# Uzay · A236
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A235-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A236-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+
+## A236 · Atölye kapıları ve tayfa erişimi
+
+Serbest atölyede çift kanat simgeli **Kapılar** düğmesini seç. Ortak duvarın iki yanındaki turkuaz işaretler geçiş yönünü gösterir. **Yolu dene** açıkken iki hücreye tıkla. Yön işaretleri kalkar ve tayfanın kapıdan geçişini izleyebilirsin.
+
+Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi görünür. Uçuşta tehlikeli geçitlerin iki ucundaki ışıklar mercan rengine döner. Örgü’nün Çekirdek tasarımındaki küçük reaktör bir hücre sola taşındı. Gemi değerleri korunurken beş reaktörün tamamı onarılabilir hâle geldi.
 
 ## A235 · Filo, güverte ve keşif
 

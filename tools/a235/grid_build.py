@@ -1,4 +1,4 @@
-"""Build the A235 Windows distribution with .NET 8 and Mono.Cecil 0.11.6."""
+"""Build the A236 Windows distribution with .NET 8 and Mono.Cecil 0.11.6."""
 from pathlib import Path
 from hashlib import sha256
 from math import ceil
@@ -134,6 +134,7 @@ def art(out):
         "pr_wreck_spar", "pr_wreck_pump", "pr_wreck_afterheat", "pr_wreck_sever",
         "pr_suit_pivot", "pr_suit_forearm", "pr_suit_sole", "pr_suit_visor", "pr_suit_lamp",
         "pr_hatch_rail", "pr_hatch_panes", "pr_hatch_guides",
+        "pr_ui_doors", "pr_room_offline", "pr_hatch_passage",
         "pr_feed_well", "pr_feed_leaf", "pr_feed_cell", "pr_feed_shell", "pr_feed_rocket",
         "pr_ord_lens", "pr_ord_ram", "pr_ord_hatch", "pr_ord_sled", "pr_ord_rail", "pr_ord_drum", "pr_ord_rotor",
         "pr_flash_lance", "pr_flash_crown", "pr_flash_inductor", "pr_flash_boost", "pr_flash_spall",
@@ -258,7 +259,7 @@ def art(out):
         'airlock_frame', 'airlock_lamps', 'airlock_panels',
     }
     if required - sprites:
-        raise ValueError(f'Missing A235 art: {sorted(required - sprites)}')
+        raise ValueError(f'Missing A236 art: {sorted(required - sprites)}')
     for name, size in {'airlock_frame': (128, 24), 'airlock_lamps': (128, 24),
                        'airlock_panels': (96, 14)}.items():
         svg = ET.parse(grid / (name + '.svg')).getroot()
@@ -444,7 +445,8 @@ def build(base, cecil, out):
         shutil.copyfile(base/name, out/name)
     for name in (runtime, 'Lisanslar'):
         shutil.copytree(base/name, out/name)
-    update_notes(out / 'Uzay.pck', repo / 'game/data/changelog.json')
+    update_notes(out / 'Uzay.pck', repo / 'game/data/changelog.json',
+                 repo / 'game/data/ships/orgu_cekirdek.json')
     for assembly in ('Uzay','GodotSharp'):
         shutil.copyfile(base/runtime/(assembly+'.dll'),ref/(assembly+'.dll'))
     shutil.copyfile(cecil,ref/'Mono.Cecil.dll')

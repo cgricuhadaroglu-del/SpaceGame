@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 32 32">
+  <!-- Only the door tool shows the direction of passage across the wall. -->
+  <defs>
+    <g id="sill">
+      <g fill="#0b2635" opacity=".85">
+        <rect x="10" y="10" width="12" height="3"/>
+        <polygon points="10,10 16,4 16,10"/>
+        <polygon points="16,4 22,10 16,10"/>
+        <polygon points="7,13 10,10 10,13"/>
+        <polygon points="22,10 25,13 22,13"/>
+      </g>
+      <g fill="#67e7d2">
+        <polygon points="11,11 16,6 16,11"/>
+        <polygon points="16,6 21,11 16,11"/>
+        <rect x="12" y="10" width="8" height="2"/>
+      </g>
+      <rect x="14" y="9" width="4" height="2" fill="#dcfff4"/>
+    </g>
+  </defs>
+  <use xlink:href="#sill"/>
+  <use xlink:href="#sill" transform="translate(0 32) scale(1 -1)"/>
+</svg>

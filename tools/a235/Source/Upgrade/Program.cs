@@ -15,7 +15,7 @@ if (args.Contains("--linked"))
         .Where(m => m.DeclaringType.FullName == "SpaceNext.Hooks").Select(m => m.Name).ToHashSet();
     if (!linked.Contains("CaptainMenu201") || !linked.Contains("DrawDeck200") || !linked.Contains("Hatch196"))
         throw new InvalidDataException("Missing required game hooks");
-    if ((string)Field("Main", "Version").Constant != "0.235") WriteRelease();
+    if ((string)Field("Main", "Version").Constant != "0.236") WriteRelease();
     return;
 }
 // Optional arguments are inlined. Retain the save's explicit WorldRev on load.
@@ -345,7 +345,7 @@ void WriteRelease()
     }
     // The menu and feedback text contain the inlined C# version constant.
     var original = (string)Field("Main", "Version").Constant;
-    const string current = "0.235";
+    const string current = "0.236";
     if (string.IsNullOrWhiteSpace(original)) throw new InvalidDataException("Missing game version");
     Field("Main", "Version").Constant = current;
     foreach (var type in mod.GetTypes())

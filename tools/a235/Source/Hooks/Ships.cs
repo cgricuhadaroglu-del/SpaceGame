@@ -151,7 +151,8 @@ public static partial class Hooks
     // to read port, starboard and stern when the deck has closed.
     public static void ShipLights196(ShipView view, CanvasItem lamps, bool distant)
     {
-        if (distant || CompactView(view) || view.Ship is not { } ship ||
+        // The preview uses the same ship view. Running lights can mask door indicators there.
+        if (view.GetParent() is EditorScreen || distant || CompactView(view) || view.Ship is not { } ship ||
             ship.Disabled || ship.Destroyed) return;
         BreachLights(view,lamps,ship);
         var d = ship.Design;

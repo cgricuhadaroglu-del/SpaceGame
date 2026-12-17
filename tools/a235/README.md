@@ -1,20 +1,20 @@
-# A235 · Windows derlemesi
+# A236 · Windows derlemesi
 
 Depo kökünde .NET 8 SDK ve Python 3.10 veya üstünü kullan. Girdiler açılmış ve doğrulanmış Windows çalışma zamanı ve Mono.Cecil 0.11.6 kitaplığıdır. Örnekte çıktı klasörü ile aynı adlı ZIP henüz oluşturulmamış olmalıdır.
 
 ```sh
 dotnet test Uzay.sln
 python3 -m unittest discover -s tools/a235/Tests
-python3 tools/a235/grid_build.py ../girdi/Windows-x64 ../lib/Mono.Cecil.dll ../cikti/SpaceGame-A235-Win64 --jit
+python3 tools/a235/grid_build.py ../girdi/Windows-x64 ../lib/Mono.Cecil.dll ../cikti/SpaceGame-A236-Win64 --jit
 ```
 
-Bu dağıtımın girdi dosyası olan `Uzay.dll` için SHA-256 değeri `74b3c5052a8c4df9f79ed727be48d9123e70a0e13a96687cb12915e504ef46e9`. Araç çalışma zamanını doğrular ve mevcut bağlantıları korur. Simülasyonu ve oyun katmanını yeniden derler. Grid klasörünü baştan kurar, sürüm notunu PCK kopyasına yazar ve diğer girdilerin sağlama değerlerini kontrol eder. Son adımda Windows x64 arşivi ile klasör içeriğini karşılaştırır. Girdi klasörüne yazmaz.
+Bu dağıtımın girdi dosyası olan `Uzay.dll` için SHA-256 değeri `74b3c5052a8c4df9f79ed727be48d9123e70a0e13a96687cb12915e504ef46e9`. Araç çalışma zamanını doğrular ve mevcut bağlantıları korur. Simülasyonu ve oyun katmanını yeniden derler. Grid klasörünü baştan kurar, sürüm notunu ve Çekirdek planını PCK kopyasına yazar ve diğer girdilerin sağlama değerlerini kontrol eder. Son adımda Windows x64 arşivi ile klasör içeriğini karşılaştırır. Girdi klasörüne yazmaz.
 
 ## Arayüzü doğrulama
 
 ```sh
 dotnet test tests/Uzay.Sim.Tests/Uzay.Sim.Tests.csproj --filter FullyQualifiedName~ConsoleLayoutTests
-godot --headless --script "$PWD/tools/a235/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A235-Win64/Grid"
+godot --headless --script "$PWD/tools/a235/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A236-Win64/Grid"
 ```
 
 Açılmış pakette ana menüden Poyraz’ı aç ve bir motoru döndür. Geçerli ve dolu yerleşimlerin alt çubukta farklı gösterildiğini denetle. Deneme uçuşuna geç, geri dön ve planı karşılaştır. Radarın üzerinde mesafe ölç, komutları genişlet ve dar ekranda sağ alt köşeyi kontrol et.
@@ -148,7 +148,7 @@ Gemi başına aynı anda en fazla altı savaş ışığı ve on donanım ışı�
 Grafik ekranı açıkken gerçek çizim testi için şu komutu çalıştır.
 
 ```sh
-godot --rendering-method gl_compatibility --script "$PWD/tools/a235/Tests/lighting_check.gd" -- "$PWD/../cikti/SpaceGame-A235-Win64/Grid"
+godot --rendering-method gl_compatibility --script "$PWD/tools/a235/Tests/lighting_check.gd" -- "$PWD/../cikti/SpaceGame-A236-Win64/Grid"
 ```
 
 Windows'ta `Uzay.exe -- --autopilot --pilot-demo --pilot-run --pilot-exterior --perf-log --clean` ile motor ve ışık kontrolünü başlat. Bu test normal itki ve yön komutlarını simülasyona verir. 17 saniye içinde gemi bir dönüş tamamlar. Motor yansımasını itki varken ve kesildiğinde kontrol et. Farklı bir gövde için `--pilot-ship=crescent` ekle.
@@ -188,7 +188,7 @@ Serbest atölyede Kapılar sekmesini aç. Ortak duvarda kapı ekle, kaldır ve g
 Paketleme sonrası Godot 4.7.2 ile depo kökünden şu denetimi çalıştır. Betik, Grid çizimlerini yükler, dört yönde döndürür ve 523 katmanın birbirinden farklı olduğunu doğrular.
 
 ```sh
-godot --headless --script "$PWD/tools/a235/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A235-Win64/Grid"
+godot --headless --script "$PWD/tools/a235/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A236-Win64/Grid"
 ```
 
 Windows paketinde aşağıdaki senaryoları ayrı ayrı başlatabilirsin. Bunlar yalnızca görsel kontrol ve test içindir.
@@ -213,7 +213,7 @@ Windows paketinde aşağıdaki senaryoları ayrı ayrı başlatabilirsin. Bunlar
 
 [Görsel kararların kaynakları ve oyun içinde kontrol listesi](../../docs/astra/a235-gorsel-referanslar.md)
 
-## A235 çatışma ve görüntü sınaması
+## A236 çatışma ve görüntü sınaması
 
 Windows paketinin klasöründe PowerShell ile aşağıdaki denemeyi çalıştır. 1920 × 1080 pencereyi gösterebilen bir ekran kullan. Çıktılar benzersiz bir geçici klasöre yazılır. Dört deneme de iki karşıt grubu aynı düzende başlatır.
 

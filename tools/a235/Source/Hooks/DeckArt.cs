@@ -88,7 +88,7 @@ public static partial class Hooks
     {
         DeckHatch.Draw(layer, center, down ? 0 : Mathf.Pi * .5f, u * DeckHatch.Width, open, alert, tint);
     }
-    static void Walls200(CanvasItem layer,ShipDesign d,Vector2 origin,float u,bool seams,Vector2? walker=null,Ship? ship=null)
+    static void Walls200(CanvasItem layer,ShipDesign d,Vector2 origin,float u,bool seams,Vector2? walker=null,Ship? ship=null,bool showPassages=false)
     {
         var map=Doors.For(d);
         // Catalogue cutaways have no live ship. Keep the editor and the
@@ -124,6 +124,9 @@ public static partial class Hooks
             bool alert=false;
             if(ship!=null)(opening,alert)=DeckLife.DoorReading(ship,door);
             Door200(layer,center,edge.Down,u,custom?mint:new Color("70d7ff"),opening,alert);
+            if(showPassages)
+                Mount197(layer,"pr_hatch_passage",Square196(center,u*.72f),
+                    edge.Down?0:Mathf.Pi*.5f,custom?Colors.White:new Color("c4e8f2ce"));
         }
     }
     static void CutOff200(CanvasItem layer,ShipDesign d,Vector2 origin,float u,Ship? ship=null)
@@ -134,8 +137,13 @@ public static partial class Hooks
             var p=d.Parts[i];
             if(!map.Room[i] || map.Accessible(p.CellCenter) || ArmorState.Broken(ship?.Cells,i))continue;
             var rect=new Rect2(origin+new Vector2(p.Rect.X,p.Rect.Y)*u,new Vector2(p.W,p.H)*u);
-            GridRuns.Fill(layer,rect,new Color("dc25467a"));
-            GridRuns.Border(layer,rect,new Color("ff596b"),u*.07f);
+            // Keep the equipment visible. Square corner markers also fit narrow rooms.
+            var corner=GridTexture("pr_room_offline");
+            var size=Vector2.One*u*.38f;
+            layer.DrawTextureRect(corner,new Rect2(rect.Position,size),false);
+            layer.DrawTextureRect(corner,new Rect2(rect.End-size,-size),false);
+            layer.DrawTextureRect(corner,new Rect2(rect.End.X-size.X,rect.Position.Y,-size.X,size.Y),false);
+            layer.DrawTextureRect(corner,new Rect2(rect.Position.X,rect.End.Y-size.Y,size.X,-size.Y),false);
             layer.DrawTextureRect(GridTexture("warning"),Square196(rect.GetCenter(),u*.68f),false);
         }
     }

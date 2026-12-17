@@ -171,11 +171,12 @@ public static partial class Hooks
             header.AddThemeConstantOverride("h_separation",5);
             top.AddChild(header);
             tabs.Reparent(header,false);
-            string[] icons=["workshop","port","ship","cargo","fleet"];
+            string[] icons=["workshop","doors","ship","cargo","fleet"];
             for(int i=0;i<modes.Length;i++)
             {
                 var b=modes[i];
-                WorkshopIcon(b,icons[i],17);
+                WorkshopIcon(b,icons[i],i==1?22:17);
+                if(i==1)b.TooltipText=L("DHINT");
                 b.ClipText=false;
                 b.CustomMinimumSize=new(0,33);
                 b.AddThemeFontSizeOverride("font_size",15);

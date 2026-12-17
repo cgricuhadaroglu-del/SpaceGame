@@ -2,6 +2,18 @@
   "channel": "test",
   "entries": [
     {
+      "version": "0.236",
+      "date": "2026-12-17",
+      "tr": [
+        "Atölyede Kapılar düğmesi çift kanat simgesiyle gösteriliyor. Dar geçitlerde eşikler ve durum ışıkları belirginleştirildi.",
+        "Tayfanın ulaşamadığı odalar köşelerinden işaretleniyor. Örgü’nün Çekirdek gemisindeki beş reaktöre de ulaşılabiliyor."
+      ],
+      "en": [
+        "The workshop Doors button now shows a sliding door. Sills and status lights are easier to spot in narrow passages.",
+        "Corner marks indicate rooms the crew cannot reach. All five reactors on the Core ship are now accessible."
+      ]
+    },
+    {
       "version": "0.235",
       "date": "2026-12-17",
       "tr": [
