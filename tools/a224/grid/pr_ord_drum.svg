@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Geared feed wheel with six brass cups. -->
+  <defs>
+    <g id="cup">
+      <rect width="12" height="12" fill="#080e1a"/>
+      <rect x="1" y="1" width="10" height="10" fill="#914725"/>
+      <rect x="1" y="1" width="10" height="5" fill="#f9a232"/>
+      <rect x="2" y="1" width="7" height="2" fill="#fff2a3"/>
+      <rect x="3" y="3" width="6" height="6" fill="#46312a"/>
+      <rect x="4" y="4" width="4" height="4" fill="#f3994d"/>
+    </g>
+  </defs>
+  <rect x="17" y="3" width="30" height="58" fill="#06192b"/>
+  <rect x="3" y="17" width="58" height="30" fill="#06192b"/>
+  <polygon points="17,3 3,17 17,17" fill="#06192b"/>
+  <polygon points="47,3 61,17 47,17" fill="#06192b"/>
+  <polygon points="3,47 17,61 17,47" fill="#06192b"/>
+  <polygon points="47,61 61,47 47,47" fill="#06192b"/>
+  <rect x="19" y="6" width="26" height="52" fill="#667888"/>
+  <rect x="6" y="19" width="52" height="26" fill="#778a98"/>
+  <polygon points="19,6 6,19 19,19" fill="#a1b7c1"/>
+  <polygon points="45,6 58,19 45,19" fill="#a1b7c1"/>
+  <polygon points="6,45 19,58 19,45" fill="#374657"/>
+  <polygon points="45,58 58,45 45,45" fill="#374657"/>
+  <rect x="20" y="6" width="24" height="3" fill="#f6f3e6"/>
+  <rect x="7" y="21" width="50" height="22" fill="#3a4550"/>
+  <rect x="20" y="13" width="24" height="38" fill="#273443"/>
+  <use href="#cup" x="26" y="8"/>
+  <use href="#cup" x="10" y="17"/>
+  <use href="#cup" x="42" y="17"/>
+  <use href="#cup" x="10" y="35"/>
+  <use href="#cup" x="42" y="35"/>
+  <use href="#cup" x="26" y="44"/>
+  <rect x="24" y="24" width="16" height="16" fill="#a7b9c4"/>
+  <rect x="26" y="26" width="12" height="12" fill="#0a2036"/>
+  <rect x="28" y="28" width="8" height="8" fill="#bbcbd4"/>
+  <polygon points="28,28 28,36 36,28" fill="#fff5d6"/>
+</svg>

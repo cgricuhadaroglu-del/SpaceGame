@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Broken load rail on a two-cell deck. The hollow bays between braces
+       are transparent, retaining the damage underneath. -->
+  <defs>
+    <g id="brace">
+      <polygon points="0,0 20,0 0,20" fill="#101923"/>
+      <polygon points="0,0 15,0 0,15" fill="#364958"/>
+      <polygon points="0,0 12,0 0,12" fill="#9faeb2"/>
+      <polygon points="0,0 7,0 0,7" fill="#1c2731"/>
+      <rect x="1" y="1" width="4" height="4" fill="#bf744c"/>
+      <rect x="1" y="1" width="3" height="2" fill="#efd69a"/>
+    </g>
+    <g id="clamp">
+      <rect x="0" y="0" width="7" height="12" fill="#17232f"/>
+      <rect x="1" y="1" width="5" height="9" fill="#698392"/>
+      <rect x="1" y="1" width="2" height="9" fill="#d2d7ce"/>
+      <rect x="2" y="3" width="3" height="3" fill="#293a46"/>
+      <rect x="2" y="8" width="3" height="2" fill="#a55736"/>
+    </g>
+  </defs>
+  <rect x="5" y="13" width="48" height="25" fill="#07121a" opacity=".57"/>
+  <use xlink:href="#brace" transform="translate(7 13)"/>
+  <use xlink:href="#brace" transform="translate(30 36) rotate(180)"/>
+  <use xlink:href="#brace" transform="translate(30 13)"/>
+  <use xlink:href="#brace" transform="translate(53 36) rotate(180)"/>
+  <g fill="#121b24">
+    <rect x="4" y="8" width="49" height="8"/>
+    <polygon points="53,8 61,8 53,16"/>
+    <rect x="9" y="34" width="51" height="7"/>
+    <polygon points="2,41 9,34 9,41"/>
+    <rect x="29" y="11" width="6" height="28"/>
+    <rect x="20" y="41" width="5" height="16"/>
+  </g>
+  <g fill="#7a939c">
+    <rect x="5" y="9" width="47" height="4"/>
+    <polygon points="52,9 57,9 52,14"/>
+    <rect x="11" y="35" width="47" height="4"/>
+    <polygon points="7,39 11,35 11,39"/>
+    <rect x="30" y="12" width="3" height="25"/>
+    <rect x="20" y="41" width="3" height="13"/>
+  </g>
+  <g fill="#d8e1d9">
+    <rect x="6" y="9" width="44" height="1"/>
+    <rect x="12" y="35" width="40" height="1"/>
+    <rect x="30" y="15" width="1" height="19"/>
+    <rect x="20" y="43" width="1" height="10"/>
+  </g>
+  <g fill="#9f5133">
+    <rect x="5" y="14" width="33" height="2"/>
+    <rect x="36" y="14" width="3" height="11"/>
+    <rect x="38" y="23" width="9" height="2"/>
+    <rect x="15" y="41" width="3" height="11"/>
+    <polygon points="49,34 54,29 54,34"/>
+  </g>
+  <rect x="5" y="14" width="26" height="1" fill="#f1b164"/>
+  <rect x="36" y="14" width="1" height="9" fill="#f1b164"/>
+  <rect x="15" y="42" width="1" height="8" fill="#e89b4d"/>
+  <use xlink:href="#clamp" x="8" y="6"/>
+  <use xlink:href="#clamp" x="28" y="6"/>
+  <use xlink:href="#clamp" x="17" y="32"/>
+  <use xlink:href="#clamp" x="47" y="32"/>
+  <polygon points="20,53 25,53 20,58" fill="#cadad8"/>
+  <polygon points="52,9 55,9 52,12" fill="#f8c278"/>
+</svg>

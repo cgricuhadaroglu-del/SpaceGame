@@ -52,7 +52,10 @@ internal static class Wreckage
         float sign = (seed & 1) == 0 ? 1f : -1f;
         float heat = Cooling(age, 17) * Mathf.Clamp(heatScale, 0, 1);
         var tint = player ? new Color(1.1f, 1f, .82f, opacity) : Metal(style, opacity);
-        tint *= Colors.White.Lerp(new Color(1f, .82f, .63f), heat);
+        // Rust and burnt metal remain visible after the wreck goes cold.
+        tint *= new Color(.78f, .84f, .89f).Lerp(new Color(1f, .82f, .63f), heat);
+        float coil = Cooling(age, 24) * Mathf.Clamp(heatScale, 0, 1);
+        var coilLight = new Color(Glow(age * .68f), coil * opacity);
         float pitch = radius * 1.88f / (splitKeel ? 11 : 9);
 
         void Group(string atlas, float x, float y, float turn, int hotX = -1, int hotY = -1)
@@ -62,6 +65,29 @@ internal static class Wreckage
             var pos = center + new Vector2(x, y * sign).Rotated(angle) * pitch;
             layer.DrawSetTransform(pos, angle + turn * sign, Vector2.One * pitch);
             layer.DrawTextureRect(texture, new Rect2(-size / 2, size), false, tint);
+            // Fixed mounts use the same local cell frame as the wreck atlas.
+            // No additional fragments are spawned. Only the two surviving
+            // machinery sockets retain heat longer than the severed edges.
+            void Mount(string id, int col, int row, float span, Color color)
+            {
+                var box = new Rect2(new Vector2(col, row) - size / 2, Vector2.One * span);
+                layer.DrawTextureRect(GridArt.Get(id), box, false, color);
+            }
+            if (atlas == "wreck")
+            {
+                Mount("pr_wreck_spar", 1, 2, 2, tint);
+                Mount("pr_wreck_sever", 1, 1, 1, tint);
+            }
+            else if (atlas is "wreck_drive" or "wreck_keel")
+            {
+                bool drive = atlas == "wreck_drive";
+                int cx = drive ? 2 : 1, cy = drive ? 3 : 1;
+                if (drive)
+                    Mount("pr_wreck_spar", 1, 1, 2, tint);
+                Mount("pr_wreck_pump", cx, cy, 1, tint);
+                if (coil > .01f)
+                    Mount("pr_wreck_afterheat", cx, cy, 1, coilLight);
+            }
             if (hotX >= 0 && heat > .01f)
                 layer.DrawTextureRect(GridArt.Get("wreck_heat"),
                     new Rect2(new Vector2(hotX, hotY) - size / 2, Vector2.One), false,
@@ -69,7 +95,7 @@ internal static class Wreckage
         }
 
         float gap = (splitKeel ? 1 : 0) + 1.5f * drift;
-        if (splitKeel) Group("wreck_keel", -.5f, -1.6f * drift, .53f * drift, 1, 1);
+        if (splitKeel) Group("wreck_keel", -.5f, -1.6f * drift, .53f * drift);
         Group("wreck_drive", -2.5f - gap, .72f * drift, -.24f * drift, 3, 1);
         Group("wreck", 2f + gap, 1.1f * drift, .18f * drift, 0, 3);
         if (spread > .2f)
@@ -257,7 +283,10 @@ internal static class Wreckage
                     if ((tile.CutEdges & (1 << side)) == 0) continue;
                     float edge = angle + side * Mathf.Pi * .5f;
                     layer.DrawSetTransform(center, edge, Vector2.One);
-                    layer.DrawTextureRect(GridArt.Get("pr_torn"), box, false, tint);
+                    // The two severance patterns share one heat mask. Never add
+                    // both patterns to a cut or cover a shaped corner.
+                    string damage = side == tile.EjectSide ? "pr_wreck_sever" : "pr_torn";
+                    layer.DrawTextureRect(GridArt.Get(damage), box, false, tint);
                     if (heat > .01f)
                         layer.DrawTextureRect(GridArt.Get("pr_debris_seam"), box, false,
                                               new Color(Glow(age), heat * tint.A));

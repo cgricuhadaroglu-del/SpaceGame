@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Copper recoil cylinders on polished return rails. -->
+  <rect x="3" y="22" width="58" height="21" fill="#0d1721"/>
+  <rect x="4" y="25" width="55" height="12" fill="#4b626d"/>
+  <rect x="5" y="25" width="54" height="6" fill="#b0c5cb"/>
+  <rect x="5" y="26" width="53" height="2" fill="#f8ffff"/>
+  <rect x="4" y="34" width="54" height="2" fill="#849ba4"/>
+  <rect x="1" y="19" width="29" height="25" fill="#141d2a"/>
+  <polygon points="30,19 38,27 30,27" fill="#172131"/>
+  <rect x="30" y="27" width="8" height="9" fill="#172131"/>
+  <polygon points="30,44 30,36 38,36" fill="#172131"/>
+  <rect x="4" y="21" width="24" height="20" fill="#712623"/>
+  <rect x="4" y="22" width="24" height="12" fill="#d34825"/>
+  <rect x="4" y="23" width="23" height="3" fill="#ffcc84"/>
+  <rect x="4" y="36" width="23" height="2" fill="#f16e2e"/>
+  <rect x="10" y="21" width="4" height="20" fill="#532029"/>
+  <rect x="15" y="23" width="3" height="10" fill="#ff9633"/>
+  <rect x="23" y="21" width="2" height="19" fill="#6b2822"/>
+  <rect x="29" y="25" width="6" height="13" fill="#788997"/>
+  <rect x="29" y="25" width="5" height="4" fill="#f2f9ee"/>
+  <rect x="49" y="20" width="13" height="24" fill="#142535"/>
+  <rect x="51" y="21" width="8" height="18" fill="#8295a4"/>
+  <rect x="51" y="22" width="8" height="4" fill="#eeeeda"/>
+  <rect x="53" y="32" width="4" height="5" fill="#485a61"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Remaining hot ends of coolant runs. Open space starts above row zero. -->
+  <g fill="#ff843b" opacity=".43">
+    <rect x="9" y="0" width="40" height="11"/>
+    <rect x="47" y="0" width="10" height="5"/>
+    <polygon points="15,10 26,10 26,21"/>
+    <polygon points="41,10 52,10 41,21"/>
+  </g>
+  <g fill="#ffda89">
+    <rect x="17" y="1" width="5" height="10"/>
+    <rect x="25" y="6" width="9" height="4"/>
+    <rect x="36" y="3" width="4" height="7"/>
+    <rect x="42" y="1" width="3" height="10"/>
+    <rect x="48" y="2" width="7" height="2"/>
+    <polygon points="16,11 24,11 24,19"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="18" y="1" width="2" height="7"/>
+    <rect x="27" y="7" width="5" height="2"/>
+    <rect x="37" y="5" width="2" height="5"/>
+    <rect x="43" y="1" width="1" height="8"/>
+    <rect x="49" y="3" width="4" height="1"/>
+    <rect x="22" y="12" width="2" height="3"/>
+  </g>
+</svg>

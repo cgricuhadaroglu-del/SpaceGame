@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Opposed recessed guide lamps. A worker or a carried round can pass
+       along the clear centre without a marker covering it. -->
+  <defs>
+    <g id="shoe">
+      <g fill="#ffffff" opacity=".16">
+        <rect x="15" y="40" width="19" height="19"/>
+        <polygon points="15,40 34,40 15,21"/>
+      </g>
+      <g fill="#192839" opacity=".87">
+        <rect x="18" y="37" width="4" height="18"/>
+        <rect x="18" y="44" width="12" height="11"/>
+        <polygon points="22,36 30,44 22,44"/>
+      </g>
+      <g fill="#ffffff">
+        <rect x="20" y="43" width="3" height="10"/>
+        <rect x="20" y="50" width="8" height="3"/>
+        <polygon points="20,39 25,44 20,44"/>
+        <polygon points="23,44 27,44 23,48"/>
+      </g>
+      <rect x="19" y="27" width="4" height="4" fill="#ffffff" opacity=".54"/>
+      <rect x="19" y="33" width="4" height="4" fill="#ffffff" opacity=".84"/>
+      <rect x="19" y="27" width="2" height="2" fill="#ffffff"/>
+      <rect x="19" y="33" width="2" height="2" fill="#ffffff"/>
+    </g>
+    <g id="lane">
+      <use xlink:href="#shoe"/>
+      <use xlink:href="#shoe" transform="translate(128 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <use xlink:href="#lane"/>
+  <use xlink:href="#lane" transform="translate(0 128) scale(1 -1)"/>
+</svg>

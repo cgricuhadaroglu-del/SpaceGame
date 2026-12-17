@@ -1,12 +1,20 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A218 filo performansı
+## A224 kontrol ve veri akışı
+
+- `CourierArt`, `DeckHatch` ve `Stowage` fiziksel personel, kapı ve stok verilerini sunar. `WeaponMotion` ve `Ordnance` silah ailelerini atış durumundan hareket ettirir.
+- `BattleTimeline` isabet türünü korur. `Breach` gemi başına en çok 12 sıcak nokta tutar. `DeathShards` ve `Wreckage` kopma anında kalan hücreleri ve soğumayı işler.
+- `WorkshopBatch` hareketin tamamını denetler. `WorkshopSelection` tek işlemle geri alınabilen değişikliği uygular. `Yard` gerçek tedarik yollarını sayar.
+- `FleetTactics` savaşan iki tarafı yerel ölçekte değerlendirir. Hedef bulma ve silah denetimi gemide kalır. `WingOrders` mevcut oyuncu komutlarını çağırır.
+- `TradeDesk` kayıtlı uzak fiyatlarla rota önerir. `Economy` hem fiyat önizlemesi hem gerçekleşen toplamı hesaplar. Aynı limanda anında alıp satarak kazanç sağlanmaması için primli satış katsayısının tavanı o limanın en düşük alış katsayısıdır. `RelationsDesk` tahmini itibarı `Reputation.TradeDelta` ile okur. Bu ekler kayıt şemasını değiştirmez.
+
+## A224 filo performansı
 
 `SpatialGrid` boş hücreleri atlar. Tasarımın sabit değerleri gemi başına tekrar hesaplanmaz. Sorgu ve hedef sırası, gerçek ekip gereksinimi ve hasar geçişleri simülasyon testlerindedir.
 
 `Fleet` kalabalık görünümünü 22 görünür gemiden itibaren açar ve sayı 16 altına düşünce kapatır. `ShipCache.GateEntry` görüntü ölçeği güncellendikten sonra aynı anahtarlı en az iki uygun gemi için ortak dış gövdeyi hazırlayabilir. Sınırlar 36 kayıt ve 4.194.304 doku pikselidir. 120 kare kullanılmayan gövdeler atılır. Kaplamalar geminin hasarını, kullanıcı boyasını veya iç görünümünü örtemez. `DeepSky` her görünümün sabit uzak katmanlarını ayrı tutar. Kamera hareketi, çözünürlük veya renk değişikliği geçerli görüntüyü hemen iptal eder.
 
-## A218 arayüzü
+## A224 arayüzü
 
 `BridgeMenu` ve `Hangar` aynı medeniyet profillerini ve oyun içindeki gemi planlarını kullanır. `CultureDeck` güverte donanımlarını mevcut odalara yerleştirir. `Workshop` editörün var olan denetimlerini gruplar. `WorkshopInspector` seçim ve yerleştirme sonuçlarını alt satıra yansıtır.
 
@@ -60,23 +68,23 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A218 yüzeyleri
+## A224 yüzeyleri
 
 `HullRelief` plaka bağlantılarını taşıyıcı hücrelerle eşler. `EngineCasing` büyük ve küçük motorun kapaklarını, pompa ve ısı kanallarını ayrı katmanlardan okur. Dört motor ve altı zırh katmanı da hücre planıdır. Yüzey verisi ile kenar farkları iki örneklemeyle okunur. Boya, hareketli makine ve hasar katmanları mevcut gemi durumuyla çizilir.
 
-`tools/a218/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A218 derleme kılavuzunda](../tools/a218/README.md) yer alır.
+`tools/a224/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A224 derleme kılavuzunda](../tools/a224/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A218
+## Windows dağıtımı A224
 
-Windows dağıtımı `tools/a218/grid_build.py` ile hazırlanır. `tools/a218/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a218/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a218/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a218/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a224/grid_build.py` ile hazırlanır. `tools/a224/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a224/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a224/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a224/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A218 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A218 dünya üretim sürümünü değiştirmez.
+- A224 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A224 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a218-gorev-plani.md) · [Beceri kararları](astra/a218-beceriler.md) · [Gemi sanatı ve derleme](../tools/a218/README.md)
+[Görev planı](astra/a224-gorev-plani.md) · [Beceri kararları](astra/a224-beceriler.md) · [Gemi sanatı ve derleme](../tools/a224/README.md)
 
 ## Temel Godot projesi
 

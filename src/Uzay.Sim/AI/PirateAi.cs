@@ -139,5 +139,6 @@ public static class PirateAi
         }
         float err = MathF.Abs(Angles.Delta(ship.Angle, aim));
         c.Fire = dist < range * 0.95f && err < 0.25f;
+        FleetTactics.Steer(ship, target, sim);
     }
 }

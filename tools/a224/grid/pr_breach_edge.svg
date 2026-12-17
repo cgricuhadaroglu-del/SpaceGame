@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Upper edge faces the lost cell. All material stays on this side of the seam. -->
+  <g fill="#060f18">
+    <rect x="11" y="0" width="43" height="8"/>
+    <rect x="17" y="7" width="19" height="7"/>
+    <polygon points="6,1 14,1 14,9"/>
+    <polygon points="17,11 29,11 29,23"/>
+    <polygon points="29,17 46,0 29,0"/>
+    <polygon points="45,0 45,19 64,0"/>
+  </g>
+  <rect x="17" y="0" width="6" height="12" fill="#541f1d"/>
+  <rect x="18" y="1" width="3" height="10" fill="#bd6e40"/>
+  <rect x="18" y="2" width="1" height="5" fill="#ffd191"/>
+  <rect x="16" y="4" width="8" height="3" fill="#273847"/>
+  <rect x="16" y="4" width="6" height="1" fill="#7e99a0"/>
+  <rect x="24" y="3" width="11" height="2" fill="#384657"/>
+  <rect x="25" y="6" width="9" height="5" fill="#382b2b"/>
+  <rect x="26" y="7" width="7" height="1" fill="#9b4a32"/>
+  <rect x="29" y="9" width="4" height="1" fill="#d7743e"/>
+  <polygon points="16,11 28,11 28,23" fill="#697486"/>
+  <polygon points="15,11 25,11 25,21" fill="#242b39"/>
+  <polygon points="16,12 24,12 24,20" fill="#404e59"/>
+  <polygon points="21,12 25,12 25,16" fill="#d6c3ae"/>
+  <rect x="29" y="12" width="7" height="2" fill="#be693c"/>
+  <rect x="29" y="13" width="3" height="1" fill="#ffe29e"/>
+  <polygon points="44,1 44,20 63,1" fill="#282932"/>
+  <polygon points="44,3 44,19 60,3" fill="#bb8058"/>
+  <polygon points="44,2 44,16 58,2" fill="#4a3d3a"/>
+  <polygon points="44,1 44,14 57,1" fill="#0a1019"/>
+  <rect x="42" y="1" width="4" height="10" fill="#a6856a"/>
+  <rect x="43" y="2" width="2" height="7" fill="#6a4741"/>
+  <rect x="39" y="1" width="2" height="4" fill="#bd582d"/>
+  <rect x="38" y="5" width="2" height="7" fill="#7c3c2c"/>
+  <rect x="40" y="10" width="2" height="3" fill="#251d28"/>
+  <rect x="47" y="3" width="7" height="2" fill="#583629"/>
+  <rect x="48" y="3" width="4" height="1" fill="#ab5735"/>
+  <rect x="55" y="10" width="3" height="2" fill="#cfb19b"/>
+  <rect x="57" y="12" width="2" height="2" fill="#684f44"/>
+  <rect x="11" y="11" width="3" height="2" fill="#f7bd85"/>
+  <rect x="9" y="11" width="2" height="2" fill="#363e4c"/>
+</svg>

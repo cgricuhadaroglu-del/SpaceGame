@@ -39,8 +39,8 @@ public static class Reputation
         foreach (var other in Republics(sim))
         {
             if (other == faction) continue;
-            float rel = Law.Relation(sim, faction, other);
-            if (rel != 0) Add(sim, other, amount * rel / 100f * Law.Spill);
+            float change = Spillover(sim, faction, other, amount);
+            if (change != 0) Add(sim, other, change);
         }
     }
 
@@ -67,23 +67,51 @@ public static class Reputation
         foreach (var f in Republics(sim)) Add(sim, f, 20);
     }
 
-    /// <summary>Ticaret: işlem değerinin 1/400'ü kadar (işlem başına en çok 3).</summary>
     /// <summary>Orun parçasını (boşluk mızrağı) satın almak için gereken Orun güveni (görev 83, varsayım).</summary>
     public const float OrunPartTrust = 10f;
 
+    private static float Spillover(Simulation sim, string owner, string other, float amount) =>
+        amount * Law.Relation(sim, owner, other) / 100f * Law.Spill;
+
+    private static float TradeGain(float value) =>
+        float.IsFinite(value) && value > 0 ? MathF.Min(3f, value / 400f) : 0;
+
+    /// <summary>Tek işlemin bu tarafa net etkisi. İtibar sınırları ve dolaylı ilişkiler dahildir.</summary>
+    public static float TradeDelta(Simulation sim, string faction, float value)
+    {
+        float gain = TradeGain(value);
+        if (gain == 0) return 0;
+        if (sim.CurrentSystem.RareZone)
+        {
+            if (faction != "orun") return 0;
+        }
+        else
+        {
+            if (RepublicOf(sim, sim.CurrentSystem) is not { } owner) return 0;
+            if (faction != owner)
+            {
+                if (!Republics(sim).Contains(faction)) return 0;
+                gain = Spillover(sim, owner, faction, gain);
+            }
+        }
+        float previous = Get(sim, faction);
+        return Math.Clamp(previous + gain, Min, Max) - previous;
+    }
+
     public static void OnTrade(Simulation sim, float value)
     {
-        // Orun karakolunda ticaret Orun güvenini artırır (400 ¢ başına 1, işlem başına en çok 3)
-        if (sim.CurrentSystem.RareZone) { Add(sim, "orun", MathF.Min(3f, value / 400f)); return; }
-        if (RepublicOf(sim, sim.CurrentSystem) is { } r) Help(sim, r, MathF.Min(3f, value / 400f));
+        float gain = TradeGain(value);
+        if (gain == 0) return;
+        if (sim.CurrentSystem.RareZone) { Add(sim, "orun", gain); return; }
+        if (RepublicOf(sim, sim.CurrentSystem) is { } r) Help(sim, r, gain);
     }
 
     public static IEnumerable<string> Republics(Simulation sim) =>
         sim.Galaxy.Def.Factions.Where(f => f.Kind == FactionKind.Republic).Select(f => f.Id);
 
-    /// <summary>Şu anki istasyonda fiyat çarpanı: alışta indirim, satışta prim.</summary>
-    public static float BuyFactor(Simulation sim) =>
-        RepublicOf(sim, sim.CurrentSystem) is { } r ? 1f - Math.Clamp(Get(sim, r), 0, Max) * PricePerPoint : 1f;
-    public static float SellFactor(Simulation sim) =>
-        RepublicOf(sim, sim.CurrentSystem) is { } r ? 1f + Math.Clamp(Get(sim, r), 0, Max) * PricePerPoint : 1f;
+    internal static float PriceBonus(Simulation sim, StarSystem system) =>
+        RepublicOf(sim, system) is { } r ? Math.Clamp(Get(sim, r), 0, Max) * PricePerPoint : 0;
+
+    public static float BuyFactor(Simulation sim) => 1 - PriceBonus(sim, sim.CurrentSystem);
+    public static float SellFactor(Simulation sim) => 1 + PriceBonus(sim, sim.CurrentSystem);
 }

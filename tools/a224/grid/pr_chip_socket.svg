@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Broken coolant coupler inside the cut face of a surviving tile. -->
+  <rect x="9" y="1" width="38" height="12" fill="#071622"/>
+  <rect x="21" y="12" width="23" height="7" fill="#071622"/>
+  <polygon points="9,13 21,13 21,25" fill="#14263a"/>
+  <polygon points="47,1 58,12 47,12" fill="#0b1926"/>
+  <rect x="13" y="1" width="5" height="13" fill="#72828b"/>
+  <rect x="14" y="1" width="2" height="9" fill="#eff5d2"/>
+  <rect x="22" y="1" width="18" height="15" fill="#8c442c"/>
+  <rect x="22" y="2" width="18" height="5" fill="#bf8758"/>
+  <rect x="24" y="4" width="13" height="10" fill="#1c1520"/>
+  <rect x="23" y="2" width="8" height="2" fill="#ffeda2"/>
+  <rect x="20" y="12" width="24" height="5" fill="#455867"/>
+  <rect x="21" y="12" width="21" height="2" fill="#97acb3"/>
+  <rect x="43" y="2" width="4" height="11" fill="#79492b"/>
+  <polygon points="47,2 47,9 54,9" fill="#d4b78b"/>
+  <rect x="51" y="9" width="5" height="3" fill="#f3bf6a"/>
+  <rect x="35" y="17" width="4" height="8" fill="#4e2c21"/>
+  <rect x="35" y="17" width="1" height="6" fill="#e89966"/>
+  <rect x="39" y="22" width="5" height="3" fill="#4e2c21"/>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Recessed cassette. The only hardware spanning the opening is a pair
+       of shallow guide grooves. Each jamb sits outside the 96-unit passage. -->
+  <defs>
+    <g id="jamb">
+      <g fill="#0b1521">
+        <rect x="0" y="58" width="16" height="12"/>
+        <rect x="3" y="55" width="11" height="18"/>
+        <polygon points="0,58 3,55 3,58"/>
+        <polygon points="14,56 16,58 14,58"/>
+        <polygon points="0,70 3,70 3,73"/>
+        <polygon points="14,70 16,70 14,72"/>
+      </g>
+      <g fill="#40516a">
+        <rect x="1" y="59" width="14" height="10"/>
+        <rect x="4" y="56" width="9" height="16"/>
+        <polygon points="1,59 4,56 4,59"/>
+        <polygon points="13,57 15,59 13,59"/>
+        <polygon points="1,69 4,69 4,72"/>
+        <polygon points="13,69 15,69 13,71"/>
+      </g>
+      <g fill="#adbac1">
+        <rect x="4" y="56" width="9" height="2"/>
+        <polygon points="1,59 4,56 4,59"/>
+        <rect x="1" y="59" width="2" height="8"/>
+        <rect x="5" y="70" width="7" height="1"/>
+        <rect x="14" y="60" width="1" height="8"/>
+      </g>
+      <rect x="5" y="56" width="4" height="1" fill="#f4fff6"/>
+      <rect x="9" y="56" width="3" height="1" fill="#6e8da3"/>
+      <rect x="4" y="59" width="9" height="10" fill="#131f2b"/>
+      <rect x="5" y="60" width="7" height="8" fill="#020c19"/>
+      <rect x="2" y="66" width="2" height="2" fill="#728199"/>
+      <rect x="3" y="59" width="2" height="2" fill="#edf4eb"/>
+      <rect x="5" y="70" width="2" height="2" fill="#1b3144"/>
+      <rect x="10" y="70" width="2" height="2" fill="#1b3144"/>
+    </g>
+    <g id="groove">
+      <rect x="16" y="58" width="96" height="2" fill="#081120" opacity=".78"/>
+      <rect x="16" y="58" width="15" height="1" fill="#afc6d6"/>
+      <polygon points="31,58 34,58 31,61" fill="#576578"/>
+      <rect x="97" y="58" width="15" height="1" fill="#afc6d6"/>
+      <polygon points="94,58 97,58 97,61" fill="#576578"/>
+      <rect x="40" y="58" width="48" height="1" fill="#58778b"/>
+      <g fill="#c8d6db">
+        <rect x="48" y="58" width="2" height="1"/>
+        <rect x="63" y="58" width="2" height="1"/>
+        <rect x="78" y="58" width="2" height="1"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#groove"/>
+  <use xlink:href="#groove" transform="translate(0 128) scale(1 -1)" opacity=".65"/>
+  <use xlink:href="#jamb"/>
+  <use xlink:href="#jamb" transform="translate(128 0) scale(-1 1)"/>
+</svg>

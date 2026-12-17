@@ -99,7 +99,7 @@ public partial class ShipView
             if (DoorDemo && idx % 5 == 2) locked = true;
             if (!locked && holes is not null) foreach (var hh in holes) if ((hh - s.Mid).LengthSquared() < 1.6f) { locked = true; break; }
             DeckHatch.Draw(_t, (s.A + s.B) * .5f, (s.B - s.A).Angle(),
-                U * (s.Gate ? .96f : DeckHatch.Width), s.Open, locked, DoorClosed);
+                U * (s.Gate ? .96f : DeckHatch.Width), s.Open, locked, DoorClosed, s.Gate);
         }
     }
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Split collimator. The two leaves expose the optical path between them. -->
+  <rect x="7" y="19" width="42" height="27" fill="#081523"/>
+  <polygon points="49,19 49,34 64,34" fill="#081523"/>
+  <rect x="49" y="34" width="15" height="12" fill="#081523"/>
+  <polygon points="7,19 0,26 7,26" fill="#0a1721"/>
+  <rect y="26" width="8" height="12" fill="#0a1721"/>
+  <rect x="8" y="20" width="40" height="16" fill="#fffbe0"/>
+  <polygon points="48,20 48,33 61,33" fill="#b1c6d0"/>
+  <rect x="9" y="23" width="38" height="12" fill="#86a1ae"/>
+  <rect x="15" y="24" width="27" height="10" fill="#1d3247"/>
+  <rect x="16" y="25" width="25" height="3" fill="#0c161f"/>
+  <rect x="17" y="30" width="9" height="2" fill="#b6f8ff"/>
+  <rect x="28" y="30" width="4" height="2" fill="#4bc5d1"/>
+  <rect x="34" y="30" width="5" height="2" fill="#4bc5d1"/>
+  <rect x="3" y="27" width="9" height="9" fill="#ef5031"/>
+  <rect x="3" y="27" width="9" height="2" fill="#ffb793"/>
+  <rect x="3" y="35" width="10" height="2" fill="#78262a"/>
+  <rect x="47" y="33" width="15" height="4" fill="#859ca8"/>
+  <polygon points="47,33 47,37 43,37" fill="#607985"/>
+  <rect x="20" y="37" width="41" height="7" fill="#007480"/>
+  <polygon points="20,37 20,44 13,37" fill="#33c7c3"/>
+  <rect x="21" y="38" width="37" height="4" fill="#40e2dc"/>
+  <rect x="23" y="40" width="31" height="2" fill="#e6fffc"/>
+  <rect x="54" y="37" width="6" height="6" fill="#d9ffff"/>
+  <rect x="41" y="36" width="3" height="8" fill="#264355"/>
+</svg>

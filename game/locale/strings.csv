@@ -5054,7 +5054,7 @@ GRID_BUILT,Layout updated,Yerleşim güncellendi
 GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
 GRID_BUILD_TITLE,Design a ship,Gemi tasarla
 GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
-GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A218,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A218
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A224,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A224
 GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
 GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
 GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
@@ -5375,3 +5375,59 @@ GRID_SIGNATURE_ORGU,Red signals trace a grid of black and ivory modules.,Kırmı
 GRID_BERTH_PAIRS,Paired locks,Çift kilit
 GRID_HANGAR_LOCKS,Dock cells,Yanaşma hücresi
 GRID_HANGAR_GRID,Grid,Izgara
+GRID_BATCH_MATCH,Match,Aynısını seç
+GRID_BATCH_KIND,Category,Türünü seç
+GRID_BATCH_SWAP,Swap,Takas
+GRID_BATCH_MOVE,Move one cell,Bir kare kaydır
+GRID_BATCH_SWAPHINT,Swap adjacent parts of equal size,Aynı ölçüdeki komşu parçaları değiştir
+GRID_BATCH_SWAPPED,Modules swapped,Parçalar yer değiştirdi
+GRID_BATCH_MOVED,Modules moved,Parçalar taşındı
+GRID_BATCH_SWAPFAIL,Choose one part with a same-size neighbor,Aynı ölçüde komşusu olan tek parça seç
+GRID_BATCH_SELECT,Select a part first,Önce bir parça seç
+GRID_DELAY,Longest route,En uzun rota
+GRID_SHARED,Shared cell,Ortak hücre
+GRID_NOSUPPLY,No supply,İkmal yok
+GRID_AMBASSADORS,Relations,İlişkiler
+GRID_TRADE_SAMPLE,Sample trade value,Örnek ticaret tutarı
+GRID_NEUTRAL_PORT,Independent port,Bağımsız liman
+GRID_POLITY,Civilization,Medeniyet
+GRID_LOCAL_LINK,Port ties,Limana bakış
+GRID_STANDING,Your standing,İtibarın
+GRID_TRADE_GAIN,Change,Değişim
+GRID_PURSUE,Wanted,Aranma
+GRID_LOCAL_HOST,Host,Ev sahibi
+GRID_ORUN_ACCESS,Trust needed for Orun equipment,Orun teçhizatı için gereken ek güven
+GRID_PRICE_EDGE,Standing benefit at own ports,Kendi limanlarında itibar avantajı
+GRID_PAY_LOCAL,Pay fine,Cezayı öde
+GRID_PORT_REFUSED,Trade is suspended here until your wanted level falls below 50.,Aranma düzeyin 50 altına düşene kadar bu limanda ticaret durur.
+GRID_POLITICS_NOTE,Select a faction to preview the effect of one trade at this port. Friends can gain standing and rivals can lose it.,Bu limandaki tek işlemin etkisini görmek için bir medeniyet seç. Ev sahibinin dostlarında itibar kazanabilir ve rakiplerinde kaybedebilirsin.
+GRID_TD_TAB,Trade routes,Ticaret rotaları
+GRID_TD_EST,Estimated gross margin,Tahmini brüt fark
+GRID_TD_MARKET,Station and system,İstasyon ve sistem
+GRID_TD_LAST,Last bid,Son teklif
+GRID_TD_AGE,Age,Kayıt yaşı
+GRID_TD_LEGS,Jumps,Atlama
+GRID_TD_ROUTE,Set route,Rota çiz
+GRID_TD_HERE,This system,Bu sistem
+GRID_TD_LOST,No route,Yol yok
+GRID_TD_UNKNOWN,Uncharted,Keşfedilmedi
+GRID_TD_EMPTY,Dock at another station to compare its last recorded prices.,Son fiyatları karşılaştırmak için başka bir istasyona yanaş.
+GRID_TD_NONE,No local market,Yerel pazar yok
+GRID_TD_N,Quantity,Adet
+GRID_TD_DESC,Estimated from the last bid and local purchase total. Excludes travel costs and destination price changes.,Son teklif ile buradaki alış toplamı karşılaştırılır. Yol masrafları ve varıştaki fiyat değişimleri hariçtir.
+GRID_TD_FLAG,Restricted cargo,Kaçak mal
+GRID_TD_REFUSE,Trade suspended,Ticaret kapalı
+GRID_TD_OK,Trading open,Ticaret açık
+GRID_TD_BID,Local purchase,Burada alış
+GRID_TD_ASK,Local sale,Burada satış
+GRID_TD_SOLD,Sold,Satıldı
+GRID_TD_BOUGHT,Purchased,Alındı
+GRID_TD_RISK,Scan risk,Tarama riski
+GRID_TD_MIN,min,dk
+GRID_TD_CHOICES,Recorded prices,Kayıtlı fiyatlar
+GRID_TACTIC_FRIEND,Allied formation,Dost filosu
+GRID_TACTIC_HOSTILE,Opposing formation,Karşı filo
+GRID_LEFT_FLANK,Left,Sol
+GRID_RIGHT_FLANK,Right,Sağ
+GRID_CENTER_FORCE,Line,Merkez
+GRID_REGROUP_FORCE,Rally,Toplanma

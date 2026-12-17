@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Stripped radiator foil with a torn lug and a remnant of its heat sink. -->
+  <rect x="4" y="21" width="49" height="19" fill="#091421"/>
+  <polygon points="53,21 63,21 53,31" fill="#091421"/>
+  <polygon points="32,40 53,40 32,61" fill="#091421"/>
+  <rect x="6" y="19" width="44" height="15" fill="#576b7c"/>
+  <rect x="7" y="20" width="36" height="3" fill="#f4f4dd"/>
+  <rect x="9" y="25" width="38" height="6" fill="#293848"/>
+  <rect x="11" y="25" width="17" height="3" fill="#df6b32"/>
+  <rect x="37" y="25" width="6" height="3" fill="#ffce86"/>
+  <rect x="18" y="33" width="18" height="3" fill="#b0cad5"/>
+  <polygon points="34,37 49,37 34,52" fill="#8499a5"/>
+  <polygon points="34,41 41,41 34,48" fill="#2e3b48"/>
+  <rect x="10" y="11" width="6" height="9" fill="#956440"/>
+  <rect x="12" y="10" width="3" height="8" fill="#ffd578"/>
+  <rect x="18" y="7" width="5" height="14" fill="#b37e4d"/>
+  <rect x="19" y="6" width="2" height="14" fill="#eee5ab"/>
+  <polygon points="46,17 55,17 46,26" fill="#a7c0c8"/>
+</svg>

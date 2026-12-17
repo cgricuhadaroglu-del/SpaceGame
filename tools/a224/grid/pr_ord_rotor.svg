@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Capacitor gate array with concentric diamond socket. -->
+  <defs>
+    <g id="tab">
+      <rect x="19" y="2" width="26" height="20" fill="#071524"/>
+      <polygon points="19,2 19,20 1,20" fill="#071524"/>
+      <rect x="21" y="4" width="22" height="14" fill="#98adbf"/>
+      <rect x="23" y="5" width="18" height="3" fill="#f2feff"/>
+      <rect x="23" y="10" width="18" height="8" fill="#182d49"/>
+      <rect x="25" y="11" width="14" height="5" fill="#97e8ff"/>
+      <rect x="25" y="11" width="6" height="3" fill="#ffffff"/>
+      <polygon points="19,5 19,18 6,18" fill="#86adc2"/>
+      <polygon points="19,8 19,16 11,16" fill="#263653"/>
+      <polygon points="19,15 19,19 15,19" fill="#ecf8ff"/>
+    </g>
+  </defs>
+  <rect x="11" y="11" width="42" height="42" fill="#142038"/>
+  <use href="#tab"/>
+  <use href="#tab" transform="rotate(90 32 32)"/>
+  <use href="#tab" transform="rotate(180 32 32)"/>
+  <use href="#tab" transform="rotate(270 32 32)"/>
+  <polygon points="32,17 32,32 17,32" fill="#c8eafa"/>
+  <polygon points="32,17 47,32 32,32" fill="#7bb8ce"/>
+  <polygon points="17,32 32,32 32,47" fill="#3a5475"/>
+  <polygon points="32,32 47,32 32,47" fill="#3a5475"/>
+  <rect x="25" y="25" width="14" height="14" fill="#14243c"/>
+  <rect x="28" y="28" width="8" height="8" fill="#bdeaff"/>
+  <rect x="28" y="28" width="5" height="5" fill="#f3feff"/>
+</svg>

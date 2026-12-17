@@ -20,8 +20,14 @@ public static class PriceBook
     public static void Record(Simulation sim, Station st, int sys)
     {
         float now = Career.Get(sim, "play_time");
+        var system = sim.Galaxy[sys];
         foreach (var m in st.Market)
-            sim.Prices[Key(st.Id, m.Good)] = new PriceQuote(st.Id, sys, m.Good, Economy.BuyPrice(sim, st, m.Good), Economy.SellPrice(sim, st, m.Good), now);
+        {
+            float buy = Economy.UnitPrice(sim, system, m, true);
+            float sell = Economy.UnitPrice(sim, system, m, false);
+            if (float.IsFinite(buy) && float.IsFinite(sell) && buy > 0 && sell > 0)
+                sim.Prices[Key(st.Id, m.Good)] = new PriceQuote(st.Id, sys, m.Good, buy, sell, now);
+        }
     }
 
     public static void Step(Simulation sim, float dt)

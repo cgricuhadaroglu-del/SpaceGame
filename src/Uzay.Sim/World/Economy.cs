@@ -7,7 +7,7 @@ namespace Uzay.Sim.World;
 public enum TradeResult { Ok, NotDocked, NoMarket, NotEnoughCredits, NotEnoughStock, NotEnoughCargo, NotEnoughSpace, NotSold, NoSpace, WagesOwed, Wanted, NeedsTrust, NeedsResearch, NeedsYard, Busy, NoFuel }
 
 /// <summary>
-/// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.6, sınırlı.
+/// Basit arz-talep fiyatı ve alım-satım (dilim). Fiyat = taban × (hedef stok / stok)^0.45, sınırlı.
 /// Stok az → pahalı, çok → ucuz. İstasyonlar dakikada üretir/tüketir.
 /// </summary>
 public static class Economy
@@ -16,41 +16,87 @@ public static class Economy
     public const float MinFactor = 0.6f;
     public const float MaxFactor = 1.9f;
 
-    public static float MidPrice(GoodDef good, MarketEntry m)
+    public static float MidPrice(GoodDef good, MarketEntry m) => MidPrice(good, m.Target, m.Stock);
+
+    private static float MidPrice(GoodDef good, float target, float stock)
     {
-        float ratio = m.Target / MathF.Max(m.Stock, 1f);
+        float ratio = target / MathF.Max(stock, 1f);
         return good.BasePrice * Math.Clamp(MathF.Pow(ratio, Elasticity), MinFactor, MaxFactor);
     }
 
-    /// <summary>Oyuncunun ödediği (istasyonun sattığı) birim fiyat.</summary>
-    public static float BuyPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) * Reputation.BuyFactor(sim) : float.NaN;
+    private static StarSystem MarketSystem(Simulation sim, Station st)
+    {
+        if (sim.CurrentSystem.Stations.Contains(st)) return sim.CurrentSystem;
+        foreach (var sys in sim.Galaxy.Systems)
+            if (sys.Stations.Contains(st)) return sys;
+        return sim.CurrentSystem;
+    }
 
-    /// <summary>Oyuncunun aldığı (istasyonun ödediği) birim fiyat.</summary>
+    // A reputation gain can lower the next asking price, including after a split sale.
+    // Bound all stacked sale bonuses by the best possible ask in this market.
+    private static float Factor(Simulation sim, StarSystem system, bool buy)
+    {
+        float bonus = Reputation.PriceBonus(sim, system);
+        float ask = 1 + sim.Economy.Spread;
+        if (buy) return ask * (1 - bonus);
+        float bestAsk = Reputation.RepublicOf(sim, system) is null
+            ? ask : ask * (1 - Reputation.Max * Reputation.PricePerPoint);
+        float bid = (1 - sim.Economy.Spread) * (1 + bonus) * Captain.SellFactor(sim)
+                    * TechWeb.SellFactor(sim) * sim.Difficulty.Income;
+        return float.IsFinite(bid) ? MathF.Min(bid, bestAsk) : float.NaN;
+    }
+
+    /// <summary>Sonraki birimin fiyatı. Stokta kalmayan mal için de referans alış fiyatı gösterilir.</summary>
+    public static float BuyPrice(Simulation sim, Station st, string good) =>
+        st.Entry(good) is { } m ? UnitPrice(sim, MarketSystem(sim, st), m, true) : float.NaN;
+
     public static float SellPrice(Simulation sim, Station st, string good) =>
-        st.Entry(good) is { } m ? MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * Captain.SellFactor(sim) * TechWeb.SellFactor(sim) : float.NaN;
+        st.Entry(good) is { } m ? UnitPrice(sim, MarketSystem(sim, st), m, false) : float.NaN;
+
+    internal static float UnitPrice(Simulation sim, StarSystem system, MarketEntry m, bool buy) =>
+        MidPrice(sim.Good(m.Good), m.Target, buy ? m.Stock : m.Stock + 1) * Factor(sim, system, buy);
+
+    /// <summary>Yerel işlem toplamları. Stok değişmez. Geçersiz miktar veya yetersiz stok için NaN döner.</summary>
+    public static float QuoteBuy(Simulation sim, Station st, string good, int amount) =>
+        st.Entry(good) is { } m ? Quote(sim, st, m, amount, true) : float.NaN;
+
+    public static float QuoteSell(Simulation sim, Station st, string good, int amount) =>
+        st.Entry(good) is { } m ? Quote(sim, st, m, amount, false) : float.NaN;
+
+    private static float Quote(Simulation sim, Station st, MarketEntry m, int amount, bool buy)
+    {
+        // Above 2^24 a float can no longer account for individual units.
+        const int unitLimit = 1 << 24;
+        if (amount <= 0 || amount > unitLimit || !float.IsFinite(m.Stock) || m.Stock < 0 ||
+            m.Stock > unitLimit || (buy ? m.Stock < amount : (double)m.Stock + amount > unitLimit) ||
+            !float.IsFinite(m.Target) || m.Target < 0) return float.NaN;
+        float factor = Factor(sim, MarketSystem(sim, st), buy);
+        if (!float.IsFinite(factor) || factor <= 0) return float.NaN;
+        var good = sim.Good(m.Good);
+        // Both directions visit the same stock levels in the same order. Selling
+        // prices each item after its deposit and buying before its withdrawal.
+        double first = buy ? (double)m.Stock - amount + 1 : (double)m.Stock + 1;
+        double total = 0;
+        for (int i = 0; i < amount; i++)
+            total += MidPrice(good, m.Target, (float)(first + i)) * factor;
+        return total > 0 && total <= float.MaxValue ? (float)total : float.NaN;
+    }
 
     public static TradeResult Buy(Simulation sim, Ship ship, Station st, string good, int amount)
     {
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (Law.Refused(sim)) return TradeResult.Wanted;
         var m = st.Entry(good);
-        if (m is null) return TradeResult.NoMarket;
+        if (amount <= 0 || m is null) return TradeResult.NoMarket;
         if (m.Stock < amount) return TradeResult.NotEnoughStock;
-        if (ship.CargoFree < amount) return TradeResult.NotEnoughSpace;
-        float cost = 0;
-        // birim birim: büyük alım fiyatı yükseltir
-        for (int i = 0; i < amount; i++)
-        {
-            cost += MidPrice(sim.Good(good), m) * (1 + sim.Economy.Spread) * Reputation.BuyFactor(sim);
-            m.Stock -= 1;
-        }
-        if (cost > sim.Credits)
-        {
-            m.Stock += amount;
+        if (!(ship.CargoFree >= amount)) return TradeResult.NotEnoughSpace;
+        float cost = Quote(sim, st, m, amount, true);
+        if (!float.IsFinite(cost)) return TradeResult.NoMarket;
+        float balance = sim.Credits - cost;
+        if (!float.IsFinite(balance) || balance < 0 || balance >= sim.Credits)
             return TradeResult.NotEnoughCredits;
-        }
-        sim.Credits -= cost;
+        sim.Credits = balance;
+        m.Stock -= amount;
         ship.AddCargo(good, amount);
         Reputation.OnTrade(sim, cost);
         StationGrowth.OnTrade(sim, st, amount);
@@ -62,15 +108,15 @@ public static class Economy
         if (sim.DockedStation(ship) != st) return TradeResult.NotDocked;
         if (Law.Refused(sim)) return TradeResult.Wanted;
         var m = st.Entry(good);
-        if (m is null) return TradeResult.NoMarket;
-        if (ship.CargoOf(good) < amount - 0.001f) return TradeResult.NotEnoughCargo;
-        float income = 0;
-        for (int i = 0; i < amount; i++)
-        {
-            m.Stock += 1;
-            income += MidPrice(sim.Good(good), m) * (1 - sim.Economy.Spread) * Reputation.SellFactor(sim) * sim.Difficulty.Income;
-        }
-        sim.Credits += income;
+        if (amount <= 0 || m is null) return TradeResult.NoMarket;
+        float cargo = ship.CargoOf(good);
+        if (!float.IsFinite(cargo) || cargo < amount - 0.001f) return TradeResult.NotEnoughCargo;
+        float income = Quote(sim, st, m, amount, false);
+        float balance = sim.Credits + income;
+        if (!float.IsFinite(balance) || balance <= sim.Credits || sim.GoodsSold > int.MaxValue - amount ||
+            !float.IsFinite(Career.Get(sim, "trade_income") + income)) return TradeResult.NoMarket;
+        m.Stock += amount;
+        sim.Credits = balance;
         sim.GoodsSold += amount;
         Career.Add(sim, "trade_income", income);
         Reputation.OnTrade(sim, income);

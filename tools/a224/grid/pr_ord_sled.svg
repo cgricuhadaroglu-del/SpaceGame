@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Removable cradle. The orange nose advances only with supply. -->
+  <rect x="7" y="21" width="40" height="23" fill="#1f111a"/>
+  <polygon points="47,21 58,32 47,32" fill="#1f111a"/>
+  <polygon points="47,43 58,32 47,32" fill="#1f111a"/>
+  <rect x="10" y="24" width="33" height="16" fill="#8e2f1e"/>
+  <rect x="10" y="24" width="33" height="11" fill="#ef6427"/>
+  <rect x="10" y="24" width="32" height="4" fill="#ffe382"/>
+  <rect x="10" y="25" width="30" height="1" fill="#ffffdc"/>
+  <rect x="18" y="23" width="19" height="18" fill="#818d94"/>
+  <rect x="18" y="24" width="19" height="10" fill="#e6e9e4"/>
+  <rect x="19" y="24" width="17" height="3" fill="#ffffff"/>
+  <rect x="22" y="23" width="4" height="18" fill="#cc5036"/>
+  <rect x="32" y="23" width="3" height="18" fill="#28333d"/>
+  <rect x="41" y="24" width="4" height="16" fill="#e64920"/>
+  <polygon points="45,23 54,32 45,32" fill="#ffcc35"/>
+  <polygon points="45,41 54,32 45,32" fill="#dd4027"/>
+  <polygon points="9,17 9,24 16,24" fill="#baced1"/>
+  <polygon points="9,47 9,40 16,40" fill="#617982"/>
+</svg>

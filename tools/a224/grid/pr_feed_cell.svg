@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 20 20">
+  <!-- Terminal pair, insulated cage and a stack of green electrolyte plates. -->
+  <rect x="4" y="4" width="13" height="16" fill="#031319" opacity=".72"/>
+  <rect x="6" y="1" width="3" height="4" fill="#d77b2e"/>
+  <rect x="11" y="1" width="3" height="4" fill="#d77b2e"/>
+  <rect x="6" y="1" width="2" height="2" fill="#fff9bb"/>
+  <rect x="11" y="1" width="2" height="2" fill="#fff9bb"/>
+  <rect x="3" y="3" width="14" height="15" fill="#112838"/>
+  <rect x="4" y="3" width="12" height="4" fill="#a6c9d2"/>
+  <polygon points="4,3 8,3 4,7" fill="#fffde6"/>
+  <rect x="6" y="4" width="9" height="2" fill="#47656b"/>
+  <rect x="7" y="4" width="4" height="1" fill="#aaffda"/>
+  <rect x="4" y="7" width="12" height="8" fill="#038780"/>
+  <rect x="5" y="7" width="9" height="8" fill="#24ee91"/>
+  <rect x="6" y="7" width="4" height="8" fill="#d4ffdc"/>
+  <rect x="11" y="7" width="2" height="8" fill="#7bff7c"/>
+  <rect x="4" y="9" width="12" height="1" fill="#006c5b"/>
+  <rect x="4" y="12" width="12" height="1" fill="#006c5b"/>
+  <rect x="6" y="10" width="7" height="1" fill="#f6ffee"/>
+  <rect x="4" y="15" width="12" height="3" fill="#345162"/>
+  <rect x="4" y="16" width="10" height="1" fill="#a4ceb8"/>
+  <polygon points="13,18 16,15 16,18" fill="#152e40"/>
+</svg>

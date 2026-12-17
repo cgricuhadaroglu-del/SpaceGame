@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Shattered liner, exposed cooling rib and the torn leading lip. -->
+  <g fill="#181621" opacity=".59">
+    <rect x="17" y="20" width="31" height="25"/>
+    <rect x="24" y="15" width="20" height="37"/>
+    <polygon points="17,20 24,13 24,20"/>
+    <polygon points="41,15 53,27 41,27"/>
+    <polygon points="13,30 28,45 13,45"/>
+    <polygon points="53,34 39,34 39,48"/>
+    <polygon points="15,44 24,44 24,53"/>
+  </g>
+  <g fill="#09121c">
+    <rect x="22" y="19" width="17" height="29"/>
+    <rect x="16" y="25" width="31" height="15"/>
+    <polygon points="22,19 22,25 16,25"/>
+    <polygon points="39,22 39,34 51,34"/>
+    <polygon points="47,40 39,40 39,48"/>
+    <polygon points="16,39 25,39 25,48"/>
+    <polygon points="31,20 38,20 31,13"/>
+    <polygon points="8,20 25,20 25,37"/>
+    <polygon points="39,40 56,40 39,57"/>
+  </g>
+  <polygon points="11,21 25,21 25,35" fill="#737581"/>
+  <polygon points="14,22 24,22 24,32" fill="#384152"/>
+  <polygon points="22,21 33,21 22,32" fill="#0e2330"/>
+  <polygon points="32,14 38,20 32,20" fill="#b4754b"/>
+  <rect x="32" y="19" width="5" height="3" fill="#58423b"/>
+  <rect x="20" y="27" width="24" height="10" fill="#121a24"/>
+  <polygon points="22,34 30,34 30,42" fill="#1d2f37"/>
+  <rect x="24" y="27" width="4" height="14" fill="#44505c"/>
+  <rect x="24" y="29" width="1" height="10" fill="#909c9e"/>
+  <rect x="25" y="30" width="3" height="8" fill="#1e2c37"/>
+  <rect x="19" y="31" width="21" height="3" fill="#151921"/>
+  <rect x="21" y="31" width="12" height="1" fill="#77402b"/>
+  <rect x="28" y="34" width="12" height="2" fill="#843a23"/>
+  <rect x="31" y="35" width="7" height="1" fill="#dd6529"/>
+  <rect x="29" y="38" width="10" height="3" fill="#4c2d24"/>
+  <rect x="33" y="38" width="6" height="1" fill="#bb5027"/>
+  <rect x="36" y="25" width="5" height="8" fill="#4b3630"/>
+  <rect x="37" y="26" width="1" height="7" fill="#ad562f"/>
+  <rect x="40" y="28" width="2" height="4" fill="#98512c"/>
+  <polygon points="33,22 26,22 33,29" fill="#7f4635"/>
+  <polygon points="26,22 31,22 31,27" fill="#b17a50"/>
+  <polygon points="20,40 28,40 28,48" fill="#704536"/>
+  <polygon points="14,38 23,38 23,47" fill="#a3b3b2"/>
+  <polygon points="15,39 22,39 22,46" fill="#445662"/>
+  <rect x="23" y="44" width="11" height="2" fill="#cf7e49"/>
+  <rect x="28" y="44" width="4" height="1" fill="#ffce88"/>
+  <polygon points="39,40 53,40 39,54" fill="#67555a"/>
+  <polygon points="39,40 50,40 39,51" fill="#d7b28c"/>
+  <polygon points="39,40 47,40 39,48" fill="#7c4432"/>
+  <polygon points="38,39 45,39 38,46" fill="#342525"/>
+  <polygon points="43,22 50,29 43,29" fill="#f6d195"/>
+  <polygon points="43,24 49,30 43,30" fill="#945130"/>
+  <rect x="45" y="30" width="2" height="6" fill="#cc7445"/>
+  <rect x="45" y="30" width="1" height="4" fill="#ffce89"/>
+  <rect x="41" y="37" width="2" height="2" fill="#e67f45"/>
+  <rect x="18" y="34" width="2" height="3" fill="#925332"/>
+  <rect x="13" y="33" width="3" height="2" fill="#1b1a21"/>
+  <rect x="11" y="30" width="2" height="2" fill="#cb946e"/>
+  <rect x="53" y="33" width="2" height="2" fill="#935e46"/>
+  <rect x="29" y="50" width="2" height="3" fill="#db9462"/>
+</svg>

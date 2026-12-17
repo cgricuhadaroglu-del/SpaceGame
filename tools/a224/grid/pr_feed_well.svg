@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <!-- Stock drawers nest on either side of an open courier channel. -->
+  <defs>
+    <g id="foot">
+      <rect x="1" y="1" width="5" height="5" fill="#1a2a3a"/>
+      <rect x="2" y="2" width="3" height="3" fill="#7e9498"/>
+      <polygon points="2,2 5,2 2,5" fill="#e9edd9"/>
+      <rect x="3" y="3" width="1" height="1" fill="#425b67"/>
+    </g>
+    <g id="slat">
+      <rect x="0" y="5" width="9" height="17" fill="#203544"/>
+      <rect x="0" y="6" width="9" height="15" fill="#0b1c2a"/>
+      <rect x="1" y="6" width="1" height="14" fill="#334858"/>
+      <rect x="2" y="7" width="5" height="10" fill="#172937"/>
+      <rect x="1" y="21" width="8" height="1" fill="#768c93"/>
+      <polygon points="9,18 9,21 6,21" fill="#3a5668"/>
+    </g>
+    <g id="drawer">
+      <rect x="5" y="0" width="54" height="24" fill="#132130"/>
+      <polygon points="0,5 5,0 5,5" fill="#233847"/>
+      <polygon points="59,0 64,5 59,5" fill="#162838"/>
+      <rect x="0" y="5" width="64" height="19" fill="#132130"/>
+      <rect x="5" y="1" width="54" height="2" fill="#a0acac"/>
+      <rect x="5" y="1" width="27" height="1" fill="#f4efdc"/>
+      <rect x="42" y="1" width="16" height="1" fill="#e1eddf"/>
+      <rect x="6" y="4" width="52" height="19" fill="#3c5060"/>
+      <use href="#slat" x="8"/><use href="#slat" x="18"/>
+      <use href="#slat" x="28"/><use href="#slat" x="38"/>
+      <use href="#slat" x="48"/>
+      <rect x="1" y="6" width="4" height="16" fill="#697a84"/>
+      <rect x="1" y="6" width="1" height="15" fill="#ced7ca"/>
+      <rect x="2" y="7" width="2" height="13" fill="#30404e"/>
+      <rect x="59" y="6" width="4" height="16" fill="#4c6270"/>
+      <rect x="59" y="6" width="1" height="15" fill="#9fb8b6"/>
+      <rect x="60" y="8" width="2" height="12" fill="#233744"/>
+      <use href="#foot" x="1" y="2"/><use href="#foot" x="56" y="2"/>
+      <use href="#foot" x="1" y="16"/><use href="#foot" x="56" y="16"/>
+      <rect x="6" y="22" width="50" height="2" fill="#475d6a"/>
+      <rect x="9" y="22" width="38" height="1" fill="#8fa5a8"/>
+      <rect x="11" y="22" width="10" height="2" fill="#293744"/>
+      <rect x="33" y="22" width="4" height="2" fill="#293744"/>
+      <rect x="21" y="1" width="19" height="3" fill="#172731"/>
+      <rect x="22" y="1" width="17" height="1" fill="#acb7ad"/>
+      <rect x="23" y="2" width="15" height="1" fill="#cb8532"/>
+      <rect x="26" y="2" width="2" height="1" fill="#192635"/>
+      <rect x="32" y="2" width="2" height="1" fill="#192635"/>
+    </g>
+  </defs>
+  <rect x="2" y="7" width="61" height="51" fill="#030a15" opacity=".68"/>
+  <rect x="2" y="21" width="51" height="23" fill="#0b1e2a"/>
+  <rect x="3" y="21" width="3" height="22" fill="#5c7484"/>
+  <rect x="3" y="27" width="1" height="13" fill="#cad9cf"/>
+  <use href="#drawer"/>
+  <use href="#drawer" transform="translate(0 64) scale(1 -1)"/>
+</svg>

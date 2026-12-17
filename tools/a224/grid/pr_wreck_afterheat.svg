@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Heat only survives in the three retained vanes. -->
+  <defs>
+    <g id="vane">
+      <rect x="20" y="14" width="16" height="16" fill="#f23b16" opacity=".34"/>
+      <polygon points="23,18 34,18 34,29" fill="#fe831f"/>
+      <polygon points="27,19 33,19 33,25" fill="#fff2b2"/>
+      <rect x="34" y="11" width="5" height="2" fill="#ffb938"/>
+    </g>
+  </defs>
+  <rect x="10" y="10" width="44" height="44" fill="#f14b0e" opacity=".12"/>
+  <use xlink:href="#vane"/>
+  <use xlink:href="#vane" transform="rotate(90 32 32)"/>
+  <use xlink:href="#vane" transform="rotate(270 32 32)"/>
+  <rect x="28" y="28" width="8" height="8" fill="#fff3ca"/>
+  <rect x="40" y="45" width="2" height="10" fill="#ff823e"/>
+  <polygon points="38,32 47,41 38,41" fill="#ff6131"/>
+</svg>

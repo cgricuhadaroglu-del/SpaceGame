@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+  <!-- Magnetic boot, forward toe plate, heel bumpers and footfall sensor. -->
+  <g fill="#06131f">
+    <rect x="2" y="3" width="11" height="10"/>
+    <rect x="0" y="5" width="16" height="6"/>
+    <polygon points="0,5 2,3 2,5"/>
+    <polygon points="13,3 16,6 13,6"/>
+    <polygon points="0,11 2,11 2,13"/>
+    <polygon points="13,13 16,10 13,10"/>
+  </g>
+  <rect x="2" y="5" width="12" height="6" fill="#324a60"/>
+  <rect x="3" y="5" width="7" height="3" fill="#627788"/>
+  <rect x="4" y="9" width="7" height="2" fill="#182838"/>
+  <rect x="1" y="6" width="2" height="4" fill="#151e2d"/>
+  <rect x="2" y="6" width="1" height="3" fill="#ffe996"/>
+  <rect x="4" y="5" width="2" height="5" fill="#324354"/>
+  <rect x="4" y="5" width="2" height="2" fill="#b3c4ce"/>
+  <rect x="7" y="5" width="1" height="6" fill="#0f2232"/>
+  <rect x="9" y="4" width="4" height="7" fill="#899ba7"/>
+  <polygon points="9,4 13,4 9,8" fill="#e9f2ee"/>
+  <polygon points="13,4 15,6 13,6" fill="#a7b3bb"/>
+  <rect x="13" y="6" width="2" height="3" fill="#5d7185"/>
+  <rect x="9" y="9" width="5" height="2" fill="#4d6378"/>
+  <rect x="10" y="6" width="3" height="1" fill="#364458"/>
+</svg>

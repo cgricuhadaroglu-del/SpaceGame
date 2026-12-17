@@ -29,18 +29,21 @@ internal static class CourierArt
     };
 
     // Distance travelled drives the feet. A pickup wait cannot advance the stride.
-    private static float Stride(CrewAgent a) => a.Path == null || a.Wait > 0f
+    private static float Stride(CrewAgent a) => a.Path == null || a.PathAt >= a.Path.Count || a.Wait > 0f
         ? 0f : Mathf.Sin(a.Walk * (Mathf.Tau / 1.75f));
+
+    private static float Arrival(CrewAgent a) => a.Path != null && a.PathAt + 1 >= a.Path.Count
+        ? 1f - Mathf.SmoothStep(0, 1f, (a.Dest - a.Pos).Length()) : 0;
 
     // The pose and the last-pass item share the exact same mount, even at path turns.
     // Only reach out on the last metre of a delivery, not when passing a nearby wall.
     private static Vector2 Grip(CrewAgent a, float stride)
     {
         float lift = Mathf.SmoothStep(0, .15f, a.Wait);
-        float offer = a.Path != null && a.PathAt + 1 >= a.Path.Count
-            ? 1f - Mathf.SmoothStep(0, 1f, (a.Dest - a.Pos).Length()) : 0;
-        float extend = Mathf.Max(lift, offer);
-        return new Vector2(8.5f + 3.25f * extend, .65f * stride * (1f - extend));
+        float extend = Mathf.Max(lift, Arrival(a));
+        float bounce = stride * stride * (1f - extend);
+        return new Vector2(8.5f + 3.25f * extend + .58f * bounce,
+                           .70f * stride * (1f - extend));
     }
 
     // Rigid local mounts rotate without stretching individual grid cells.
@@ -55,20 +58,65 @@ internal static class CourierArt
         }
     }
 
-    private static void Suit(CanvasItem layer, Mount mount, Color trim, CrewAgent? agent,
-                             float stride, float left, float right, float time, float effects,
-                             float offset = 0)
+    // The hand is pinned to a grip or switch. Solve the bend back towards
+    // the elbow. The upper sleeve slides under the shoulder, never scales.
+    private static void Sleeve(CanvasItem layer, Mount mount, Texture2D upper, Texture2D lower,
+                               Vector2 shoulder, Vector2 wrist, float side)
     {
-        mount.Set(layer);
-        var boot = GridArt.Get("pr_crew_boot");
-        layer.DrawTextureRect(boot, new Rect2(-6f + stride * 6f, -5, 8, 4), false);
-        layer.DrawTextureRect(boot, new Rect2(-6f - stride * 6f, 1, 8, 4), false);
-        var arm = GridArt.Get("pr_crew_arm");
-        layer.DrawTextureRect(arm, new Rect2(left - 9, offset - 8.5f, 10, 4), false);
-        layer.DrawTextureRect(arm, new Rect2(right - 9, offset + 4.5f, 10, 4), false);
+        const float reach = 5f;
+        float dy = Mathf.Clamp(wrist.Y - shoulder.Y - side * 1.17f, -4.3f, 4.3f);
+        var hand = new Vector2(Mathf.Sqrt(reach * reach - dy * dy), dy);
+        var elbow = wrist - hand;
+        var segment = elbow - shoulder;
+        // Folded and fully extended configurations share a stable heading.
+        float angle = Mathf.Atan2(segment.Y, Mathf.Max(.7f, segment.X));
+        var joint = shoulder.Lerp(elbow, .50f);
+        mount.Set(layer, joint.X, joint.Y, angle);
+        layer.DrawTextureRect(upper, new Rect2(-5,-2,10,4),false);
+        mount.Set(layer, elbow.X, elbow.Y, hand.Angle());
+        layer.DrawTextureRect(lower, new Rect2(-1.5f,-4,8,8),false);
+    }
+
+    private static Color TaskLamp(CrewAgent agent) => agent.Carry switch
+    {
+        1 => new Color(1f,.65f,.20f),
+        2 => new Color(.65f,1f,.18f),
+        3 => new Color(1f,.29f,.21f),
+        4 => new Color(.95f,.72f,.51f),
+        _ => agent.Task == 3 ? new Color(.54f,.92f,1f) : new Color(.37f,1f,.9f)
+    };
+
+    private static void Suit(CanvasItem layer, Mount mount, Color trim, CrewAgent agent,
+                             float stride, float left, float right, float time, float effects,
+                             float spread, float offset = 0, float wrist = 0)
+    {
+        // Both feet are driven by distance travelled. Weight shifts at the
+        // planted foot. No foot cycling takes place during a pickup wait.
+        float phase = time * 1.1f + agent.Member * 2.4f;
+        bool moving = agent.Path != null && agent.PathAt < agent.Path.Count && agent.Wait <= 0;
+        float breath = !moving && agent.Task == 0 ? Mathf.Sin(phase * 1.64f) : 0;
+        float brace = agent.Carry != 0 ? Mathf.SmoothStep(0, .15f, agent.Wait) :
+                      agent.Task is 1 or 5 ? Arrival(agent) : 0;
+        float lean = .32f * stride * stride + .48f * brace + .22f * breath;
+        float swing = stride * (agent.Carry == 0 ? 1f : .73f);
+        float plant = moving ? Mathf.Cos(agent.Walk * (Mathf.Tau / 1.75f)) : 0f;
+        var boot = GridArt.Get("pr_suit_sole");
+        float step = 7.75f * stride;
+        mount.Set(layer, -2.5f + step, -3.38f - .7f * brace, -.12f + .21f * plant);
+        layer.DrawTextureRect(boot, new Rect2(-4,-4,8,8),false);
+        mount.Set(layer, -2.5f - step, 3.38f + .7f * brace, .12f + .21f * plant);
+        layer.DrawTextureRect(boot, new Rect2(-4,-4,8,8),false);
+
+        var shoulderL = new Vector2(lean - swing - .67f, -6f - .23f * breath + .35f * stride);
+        var shoulderR = new Vector2(lean + swing - .67f, 6f + .23f * breath + .35f * stride);
+        var upper = GridArt.Get("pr_crew_arm");
+        var lower = GridArt.Get("pr_suit_forearm");
+        Sleeve(layer, mount, upper, lower, shoulderL, new(left,offset-spread), -1);
+        Sleeve(layer, mount, upper, lower, shoulderR, new(right,offset+spread), 1);
+        mount.Set(layer, lean, .35f * stride, -.07f * swing);
         layer.DrawTextureRect(GridArt.Get("pr_suit_harness"), Body, false);
         layer.DrawTextureRect(GridArt.Get("pr_suit_band"), Body, false, trim);
-        string kit = agent?.Role switch
+        string kit = agent.Role switch
         {
             CrewRole.Engineer => "pr_suit_technician",
             CrewRole.Gunner => "pr_suit_sentry",
@@ -76,21 +124,33 @@ internal static class CourierArt
         };
         layer.DrawTextureRect(GridArt.Get(kit), new Rect2(-9.5f, -6, 6, 12), false);
 
-        // A glance has a return stroke and a short hold. Walking, welding and
-        // station duty each drive a different pivot without changing pathfinding.
-        float phase = time * 1.1f + (agent?.Member ?? 0) * 2.4f;
-        float turn = agent?.Task switch
+        mount.Set(layer);
+        var cap = GridArt.Get("pr_suit_pivot");
+        var capSize = Vector2.One * 5.9f;
+        var enamel = trim.Lerp(Colors.White, .15f);
+        layer.DrawTextureRect(cap, new Rect2(shoulderL - capSize * .5f,capSize),false,enamel);
+        layer.DrawTextureRect(cap, new Rect2(shoulderR - capSize * .5f,capSize),false,enamel);
+        // A glance has a return stroke and a short hold. The helmet follows
+        // the wrist gradually while the display comes up and lowers again.
+        float turn = agent.Task switch
         {
-            0 => .43f * Mathf.SmoothStep(.25f, .88f, Mathf.Sin(phase))
-               - .31f * Mathf.SmoothStep(.38f, .91f, -Mathf.Sin(phase)),
+            0 => Mathf.Lerp(.43f * Mathf.SmoothStep(.25f, .88f, Mathf.Sin(phase))
+                          - .31f * Mathf.SmoothStep(.38f, .91f, -Mathf.Sin(phase)), .58f, wrist),
             3 when agent.Path == null && agent.Wait > 0 => .13f * Mathf.Sin(agent.Wait * 10f),
             4 when agent.Path == null => .18f * Mathf.Sin(phase * 1.8f),
             _ => -.08f * stride
         };
-        mount.Set(layer, 1.6f + .35f * stride * stride, .45f * stride, turn);
+        mount.Set(layer, 1.6f + lean, .45f * stride + .43f * wrist, turn);
         layer.DrawTextureRect(GridArt.Get("pr_suit_shell"), Helmet, false);
-        if (agent != null && effects > 0)
+        layer.DrawTextureRect(GridArt.Get("pr_suit_visor"), Helmet, false);
+        if (effects > 0)
         {
+            if (agent.Carry != 0 || agent.Task == 3 && agent.Wait > 0f || wrist > 0)
+            {
+                float pulse = .80f + .18f * Mathf.Sin(phase * 5f);
+                layer.DrawTextureRect(GridArt.Get("pr_suit_lamp"), Helmet, false,
+                    new Color(TaskLamp(agent), effects * pulse));
+            }
             float gleam = Mathf.SmoothStep(.45f, .97f, Mathf.Sin(phase + turn));
             if (gleam > 0)
                 layer.DrawTextureRect(GridArt.Get("pr_suit_glint"), Helmet, false,
@@ -107,9 +167,14 @@ internal static class CourierArt
         layer.DrawTextureRect(glove, new Rect2(right - 2.25f, offset + spread - 2.25f, 4.5f, 4.5f), false, tint);
     }
 
+    // The wrist screen and the glove share this position throughout the lift.
+    internal static Vector2 WristGrip(CrewAgent agent, float time, float wrist) =>
+        new(Mathf.Lerp(4 + .48f * Mathf.Sin(time * 2 + agent.Member), 7, wrist),
+            6 - .75f * wrist);
+
     internal static void DrawCrew(CanvasItem layer, CrewAgent agent, Vector2 center, float size,
                                   bool poyraz = false, float time = 0, float effects = 1, bool fightingFire = false,
-                                  float fireHeading = 0, float? restHeading = null)
+                                  float fireHeading = 0, float? restHeading = null, float wrist = 0)
     {
         var trim = Trim(agent);
         float stride = Stride(agent);
@@ -118,14 +183,14 @@ internal static class CourierArt
         if (Load(agent, poyraz) != null)
         {
             var grip = Grip(agent, stride);
-            Suit(layer, mount, trim, agent, stride, grip.X, grip.X, time, effects, grip.Y);
+            Suit(layer, mount, trim, agent, stride, grip.X, grip.X, time, effects, 5.5f, grip.Y);
         }
         else if (agent.Task == 3 && agent.Path == null && agent.Wait > 0)
         {
             // The work clock also freezes the nozzle and repair tools when paused.
             float aim = Mathf.Sin(agent.Wait * 10f) * 1.3f;
             float reach = 6.5f + .8f * Mathf.Sin(agent.Wait * 6f);
-            Suit(layer, mount, trim, agent, 0, reach, reach + 2, time, effects, aim);
+            Suit(layer, mount, trim, agent, 0, reach + 1, reach + 3, time, effects, 3.6f, aim);
             if (fightingFire)
             {
                 float tip = reach + 7;
@@ -152,15 +217,29 @@ internal static class CourierArt
         else if (agent.Task == 4 && agent.Path == null && (agent.Pos - agent.Dest).LengthSquared() < .01f)
         {
             float press = Mathf.Sin(time * 4f + agent.Member * 1.7f) * 1.5f;
-            Suit(layer, mount, trim, agent, 0, 8 + press, 8 - press, time, effects);
+            Suit(layer, mount, trim, agent, 0, 8 + press, 8 - press, time, effects, 4.6f);
             layer.DrawTextureRect(GridArt.Get("pr_crew_console"), new Rect2(8, -5, 6, 10), false);
             Gloves(layer, trim, 8 + press, 8 - press, 4.6f);
         }
         else
         {
-            float left = 4 - stride * 3.8f, right = 4 + stride * 3.8f;
-            Suit(layer, mount, trim, agent, stride, left, right, time, effects);
-            Gloves(layer, trim, left, right, 6);
+            // Reach for the storage rail only at the end of a pickup route.
+            // The item itself appears only once the simulation transfers it.
+            float grab = agent.Task is 1 or 5 ? Arrival(agent) : 0;
+            float relaxed = 1f - grab;
+            float swing = stride * 3.8f;
+            float left = (4 - swing) * relaxed + 11.75f * grab;
+            float right = (4 + swing) * relaxed + 11.75f * grab;
+            float spread = 6 - .5f * grab;
+            if (agent.Task == 0 && agent.Path == null)
+            {
+                var palm = WristGrip(agent,time,wrist);
+                right = palm.X;
+                spread = palm.Y;
+                left -= .48f * Mathf.Sin(time * 2 + agent.Member);
+            }
+            Suit(layer, mount, trim, agent, stride, left, right, time, effects, spread, wrist:wrist);
+            Gloves(layer, trim, left, right, spread);
         }
         layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }

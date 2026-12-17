@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Incandescent liner peeks through the embedded scar. -->
+  <g fill="#ef9330" opacity=".27">
+    <rect x="16" y="20" width="32" height="23"/>
+    <rect x="23" y="13" width="19" height="35"/>
+    <polygon points="16,20 23,13 23,20"/>
+    <polygon points="42,14 48,20 42,20"/>
+    <polygon points="16,43 21,43 21,48"/>
+    <polygon points="42,43 47,43 42,48"/>
+  </g>
+  <g fill="#ffce7e">
+    <rect x="26" y="22" width="8" height="3"/>
+    <polygon points="26,25 33,25 33,32"/>
+    <rect x="23" y="31" width="7" height="2"/>
+    <rect x="28" y="34" width="12" height="3"/>
+    <rect x="35" y="25" width="4" height="8"/>
+    <rect x="25" y="40" width="9" height="3"/>
+    <polygon points="41,30 47,30 41,36"/>
+  </g>
+  <g fill="#fdfefa">
+    <rect x="27" y="22" width="5" height="2"/>
+    <rect x="30" y="34" width="8" height="2"/>
+    <rect x="36" y="26" width="2" height="4"/>
+    <rect x="27" y="40" width="3" height="1"/>
+    <rect x="25" y="31" width="3" height="1"/>
+    <rect x="28" y="19" width="2" height="2"/>
+  </g>
+</svg>

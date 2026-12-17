@@ -2,19 +2,31 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.218",
+      "version": "0.224",
       "date": "2026-12-17",
       "tr": [
-        "Kalabalık savaşlarda aynı modeli kullanan sağlam gemiler ortak gövde çiziminden yararlanır. Hasar alan gemilerin kaplaması ayrı güncellenir.",
-        "Sabit kamerada uzak yıldız katmanlarını yeniden kullanıyoruz. Mürettebat, hedef seçimi ve yakınlık hesapları daha az geçici bellek kullanıyor.",
-        "Altı medeniyetin zırhları ışığı farklı yansıtır. Plaka birleşimlerini, girintileri ve bağlantıları görmek için gemiye yaklaş.",
-        "Motor yükü değiştikçe pompa, soğutma kanalları ve egzoz çevresindeki ışığı izle."
+        "Filo savaşlarında iki kanadı, merkez hattını ve geri çekilen gemileri takip et. Refakatçilerine diziliş, odak ateşi ve toplanma emirleri ver.",
+        "İstasyonda Ticaret rotaları ile geçmiş fiyatları ve uzaklığı karşılaştır. Miktar seçerek işlem tutarını gör ve rota çiz.",
+        "İlişkiler sekmesinde ticaretin ev sahibine, dostlarına ve rakiplerine olası etkisini incele.",
+        "Hasar alan zırhın kenarı açılır. Kopan parçalar savrulur ve enkaz soğur.",
+        "Atölyede Ctrl+J ile aynı parçaları seç. Alt ve I, J, K, L ile bir hücre taşı. Shift ekleyerek komşu parçalarla takas et.",
+        "İkmal görünümünde ortak hücreleri ve en uzun rotayı incele.",
+        "Güvertede mürettebatın adımlarını, yükü kaldırmasını ve istiflere taşımasını izle.",
+        "Kapı kılavuzları ve raf göstergeleri geçişi ve gerçek mühimmat stoklarını gösterir.",
+        "Lazer, top, füze, raylı silah ve döner namlulu topların hareketli parçalarını yakından incele.",
+        "Ateşleme ve isabet efektleri silah türüne göre değişir."
       ],
       "en": [
-        "Intact ships of the same model can share a hull drawing in large battles. Damaged ships update independently.",
-        "Distant sky layers are reused with a stationary camera. Crew, targeting and proximity checks allocate less temporary memory.",
-        "Armour reflects light differently across six cultures. Zoom in to inspect plate joints, recesses and clamps.",
-        "Watch the pumps, cooling channels and light around the exhaust as engine load changes."
+        "Watch two flanks, a central line and regrouping ships. Issue formation, focus fire and recall orders.",
+        "At a station compare prices, quote ages and distances under Trade routes. Check the total for a batch and plot a course.",
+        "Check Relations to preview how a trade affects standing with the host, its friends and rivals.",
+        "Watch damaged plates split, fragments spin away and wreckage cool.",
+        "In the workshop select matches with Ctrl+J. Hold Alt and press I, J, K or L to move. Add Shift to swap neighbors.",
+        "Inspect shared cells and the longest route in the supply overlay.",
+        "Follow crew footsteps, lifting and carrying on the deck.",
+        "Watch hatch guides and see actual ammunition on the racks.",
+        "Zoom in on laser, cannon, missile, railgun and rotary gun mechanisms.",
+        "Firing and impact effects respond to weapon type."
       ]
     }
   ]

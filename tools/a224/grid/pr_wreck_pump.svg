@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Seized impeller with a missing vane and a sheared coolant feed. -->
+  <defs>
+    <g id="jaw">
+      <rect x="20" y="5" width="24" height="16" fill="#111824"/>
+      <polygon points="44,5 44,21 60,21" fill="#121f2b"/>
+      <rect x="21" y="7" width="21" height="9" fill="#5f707c"/>
+      <polygon points="42,7 42,19 54,19" fill="#8d999c"/>
+      <rect x="22" y="7" width="18" height="2" fill="#ced6cf"/>
+      <rect x="24" y="10" width="6" height="6" fill="#2a3843"/>
+      <rect x="25" y="11" width="2" height="2" fill="#a4b6c5"/>
+      <rect x="33" y="10" width="6" height="5" fill="#542e24"/>
+      <rect x="34" y="11" width="5" height="2" fill="#a7623b"/>
+    </g>
+    <g id="vane">
+      <polygon points="23,18 34,18 34,29" fill="#583230"/>
+      <polygon points="25,18 34,18 34,27" fill="#9c5841"/>
+      <rect x="29" y="18" width="5" height="2" fill="#e39a55"/>
+      <polygon points="21,20 21,28 29,28" fill="#415865"/>
+    </g>
+  </defs>
+  <rect x="14" y="13" width="36" height="38" fill="#0d1721"/>
+  <use xlink:href="#jaw"/>
+  <use xlink:href="#jaw" transform="rotate(90 32 32)"/>
+  <use xlink:href="#jaw" transform="rotate(180 32 32)"/>
+  <use xlink:href="#jaw" transform="rotate(270 32 32)"/>
+  <use xlink:href="#vane"/>
+  <use xlink:href="#vane" transform="rotate(90 32 32)"/>
+  <use xlink:href="#vane" transform="rotate(270 32 32)"/>
+  <rect x="25" y="25" width="14" height="14" fill="#283945"/>
+  <rect x="26" y="26" width="11" height="11" fill="#88989f"/>
+  <rect x="28" y="28" width="8" height="8" fill="#251f25"/>
+  <polygon points="28,28 34,28 28,34" fill="#782f24"/>
+  <polygon points="26,26 31,26 26,31" fill="#efd6a3"/>
+  <polygon points="38,32 59,53 38,53" fill="#111822"/>
+  <polygon points="39,38 52,51 39,51" fill="#4d3430"/>
+  <rect x="39" y="45" width="4" height="14" fill="#b15631"/>
+  <rect x="40" y="45" width="1" height="10" fill="#f2b77a"/>
+  <rect x="45" y="48" width="4" height="15" fill="#344754"/>
+  <rect x="45" y="49" width="2" height="9" fill="#c5d4d7"/>
+</svg>

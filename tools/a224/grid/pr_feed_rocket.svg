@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 20 20">
+  <!-- White motor body with split scarlet fins and a capped warhead. -->
+  <rect x="6" y="5" width="9" height="15" fill="#09161f"/>
+  <rect x="5" y="5" width="10" height="12" fill="#331a21"/>
+  <polygon points="5,5 10,0 10,5" fill="#ff5939"/>
+  <polygon points="10,0 15,5 10,5" fill="#bb252e"/>
+  <polygon points="7,5 10,2 10,5" fill="#ffc9a4"/>
+  <rect x="6" y="5" width="8" height="3" fill="#ff444a"/>
+  <rect x="7" y="5" width="3" height="2" fill="#ff9671"/>
+  <rect x="12" y="5" width="2" height="3" fill="#a62330"/>
+  <rect x="6" y="8" width="8" height="8" fill="#8497af"/>
+  <rect x="7" y="8" width="5" height="8" fill="#f5f3da"/>
+  <rect x="6" y="9" width="8" height="1" fill="#28394a"/>
+  <rect x="7" y="10" width="2" height="4" fill="#ffffff"/>
+  <rect x="9" y="12" width="2" height="5" fill="#cf3642"/>
+  <polygon points="2,15 6,11 6,15" fill="#f04431"/>
+  <polygon points="14,11 18,15 14,15" fill="#cc2a3b"/>
+  <rect x="2" y="15" width="4" height="3" fill="#f2413c"/>
+  <rect x="14" y="15" width="4" height="3" fill="#be2432"/>
+  <rect x="2" y="15" width="2" height="2" fill="#ff9371"/>
+  <rect x="7" y="17" width="6" height="2" fill="#426073"/>
+  <rect x="7" y="17" width="3" height="1" fill="#b4d9d1"/>
+</svg>

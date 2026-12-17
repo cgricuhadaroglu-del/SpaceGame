@@ -25,8 +25,8 @@ public static class PriceTrend
             foreach (var st in sim.Galaxy[sid].Stations)
                 foreach (var m in st.Market)
                 {
-                    float price = Economy.SellPrice(sim, st, m.Good);
-                    if (float.IsNaN(price)) continue;
+                    float price = Economy.UnitPrice(sim, sim.Galaxy[sid], m, false);
+                    if (!float.IsFinite(price) || price <= 0) continue;
                     var k = Key(st.Id, m.Good);
                     if (!t.TryGetValue(k, out var l)) { t[k] = l = new List<float>(); sim.Mech.TrendOrder.Add(k); }
                     l.Add(MathF.Round(price, 1));
