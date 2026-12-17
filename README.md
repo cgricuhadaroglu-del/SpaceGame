@@ -2,6 +2,8 @@
 
 Bu dal A201 Windows paketinin sürüm bilgilerini ve doğrulama dosyalarını içerir. Oyun arşivi ayrı dağıtılır. GitHub'dan bu dalı ZIP olarak indirdiğinde yalnızca doğrulama dosyalarını alırsın.
 
+A201 kare modülleri kullanır. Eski görsel atlasları paketten çıkarıldı. İstasyonlar ile yıldız kapılarında geçiş ve yanaşma noktaları yapının hücre planına bağlıdır.
+
 ## Oyunu başlatma
 
 1. `SpaceGame-A201-Win64.zip` arşivinin tamamını boş bir klasöre çıkar.
@@ -18,4 +20,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\SpaceGame-A201-Win64.zip'
 
 Paket içeriği ve bütünlüğü kontrol edildi. Oynanış testleri Linux üzerinde Godot .NET ile yapıldı. Windows'ta doğrudan çalıştırma testi yapılmadı.
 
-[A201 kaynakları ve derleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/f248c3a48fe2130359dd44b02915b1cc31e33a14/tools/a201) · [Sürüm bilgisi](SURUM.txt)
+[A201 kaynakları ve derleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/b1f26c2bcb09035800d74ddfb1c1e7c4413e4596/tools/a201) · [Sürüm bilgisi](SURUM.txt)
