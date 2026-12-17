@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="flute">
+      <rect width="18" height="4" fill="#283d4d"/>
+      <rect x="1" y="1" width="16" height="2" fill="#10222e"/>
+      <rect y="3" width="17" height="1" fill="#718795"/>
+      <rect y="4" width="18" height="1" fill="#d6dfdb"/>
+      <rect x="2" y="4" width="10" height="1" fill="#fffff3"/>
+      <polygon points="15,1 17,1 17,3" fill="#445f71"/>
+    </g>
+  </defs>
+  <!-- Vented enamel. The slot darkens towards the back of each louver. -->
+  <rect width="64" height="64" fill="#617582"/>
+  <rect x="1" y="1" width="62" height="62" fill="#a4b1b6"/>
+  <rect x="1" y="1" width="61" height="61" fill="#eff2e9"/>
+  <rect x="2" y="2" width="60" height="60" fill="#b8c5c5"/>
+  <rect x="2" y="2" width="58" height="58" fill="#d9dfda"/>
+  <polygon points="2,2 58,2 2,58" fill="#e3e7de"/>
+  <polygon points="2,2 40,2 2,40" fill="#ebeee3"/>
+  <polygon points="60,60 60,24 24,60" fill="#ccd5d3"/>
+  <polygon points="60,60 60,38 38,60" fill="#becaca"/>
+  <!-- Floating louver covers have a relieved bottom and a separate retainer. -->
+  <rect x="2" y="33" width="29" height="26" fill="#748894"/>
+  <polygon points="31,33 44,46 31,46" fill="#748894"/>
+  <polygon points="31,46 44,46 31,59" fill="#748894"/>
+  <rect x="2" y="35" width="28" height="22" fill="#f9fbf1"/>
+  <polygon points="30,35 41,46 30,46" fill="#f9fbf1"/>
+  <rect x="2" y="37" width="28" height="20" fill="#bec9c7"/>
+  <polygon points="30,37 39,46 30,46" fill="#aebfc0"/>
+  <rect x="3" y="37" width="3" height="17" fill="#80939f"/>
+  <rect x="4" y="39" width="2" height="10" fill="#acbabb"/>
+  <rect x="2" y="59" width="28" height="2" fill="#f1f6ea"/>
+  <polygon points="30,61 45,46 30,46" fill="#f1f6ea"/>
+  <polygon points="30,59 43,46 30,46" fill="#748894"/>
+  <polygon points="30,57 41,46 30,46" fill="#bfcaca"/>
+  <rect x="5" y="1" width="38" height="2" fill="#fffef4"/>
+  <rect x="1" y="5" width="2" height="25" fill="#fffef4"/>
+  <rect x="8" y="7" width="4" height="2" fill="#a7b5b8"/>
+  <rect x="8" y="9" width="4" height="1" fill="#fcfff8"/>
+  <rect x="43" y="8" width="7" height="2" fill="#bac6c5"/>
+  <rect x="43" y="10" width="5" height="1" fill="#fcfff8"/>
+  <rect x="52" y="8" width="2" height="2" fill="#8397a5"/>
+  <rect x="47" y="2" width="13" height="3" fill="#a1b2b7"/>
+  <polygon points="46,2 60,2 60,16" fill="#5e7786"/>
+  <polygon points="49,2 60,2 60,13" fill="#c6d1d0"/>
+  <polygon points="52,2 60,2 60,10" fill="#a4b5bc"/>
+  <rect x="54" y="3" width="5" height="5" fill="#e2ebe7"/>
+  <rect x="54" y="3" width="5" height="4" fill="#637b86"/>
+  <rect x="55" y="4" width="3" height="2" fill="#c9d6d5"/>
+  <rect x="60" y="14" width="2" height="22" fill="#8fa2aa"/>
+  <rect x="58" y="22" width="4" height="10" fill="#516d7f"/>
+  <rect x="58" y="23" width="3" height="7" fill="#aabbbc"/>
+  <rect x="59" y="23" width="2" height="3" fill="#f3f2e6"/>
+  <rect x="60" y="34" width="2" height="3" fill="#dbe4dd"/>
+  <rect x="9" y="25" width="11" height="1" fill="#c3cdcc"/>
+  <rect x="12" y="26" width="8" height="1" fill="#fffef4"/>
+  <rect x="8" y="40" width="24" height="14" fill="#fafbf1"/>
+  <rect x="8" y="39" width="24" height="14" fill="#8ea0a9"/>
+  <rect x="10" y="40" width="20" height="12" fill="#4d6574"/>
+  <use href="#flute" x="11" y="41"/>
+  <use href="#flute" x="11" y="47"/>
+  <rect x="34" y="41" width="2" height="4" fill="#a2b3b8"/>
+  <rect x="34" y="47" width="2" height="4" fill="#a2b3b8"/>
+  <polygon points="63,63 63,46 46,63" fill="#6c808d"/>
+  <polygon points="63,63 63,49 49,63" fill="#aab9bd"/>
+  <polygon points="63,63 63,52 52,63" fill="#8b9ca4"/>
+  <rect x="57" y="57" width="4" height="4" fill="#dbe3e0"/>
+  <rect x="57" y="56" width="4" height="4" fill="#57707f"/>
+  <rect x="58" y="57" width="2" height="2" fill="#dae2df"/>
+  <!-- A shallow, irregular gouge along the rolled edge. -->
+  <polygon points="1,8 7,8 1,14" fill="#fbfff2"/>
+  <polygon points="1,7 6,7 1,12" fill="#93a6b0"/>
+  <rect x="1" y="7" width="3" height="3" fill="#5d7584"/>
+  <rect x="2" y="14" width="2" height="3" fill="#afbcc0"/>
+  <rect x="23" y="1" width="9" height="1" fill="#91a4aa"/>
+  <polygon points="26,1 30,1 26,5" fill="#8e9fa6"/>
+  <rect x="25" y="1" width="3" height="2" fill="#647d88"/>
+  <rect x="30" y="4" width="5" height="1" fill="#bac6c3"/>
+  <rect x="32" y="5" width="6" height="1" fill="#f7f8eb"/>
+</svg>

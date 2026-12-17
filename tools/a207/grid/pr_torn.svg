@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Edge of an adjacent missing plate, entirely on the surviving tile. -->
+  <rect width="64" height="7" fill="#101927"/>
+  <rect x="2" y="7" width="59" height="2" fill="#73818c"/>
+  <rect x="3" y="9" width="16" height="1" fill="#fbe6c8"/>
+  <polygon points="6,5 18,5 6,17" fill="#404b58"/>
+  <polygon points="7,5 16,5 7,14" fill="#111925"/>
+  <rect x="9" y="3" width="2" height="6" fill="#8f482e"/>
+  <rect x="9" y="4" width="1" height="4" fill="#fda951"/>
+  <rect x="16" y="2" width="11" height="4" fill="#594437"/>
+  <rect x="16" y="4" width="8" height="2" fill="#ac6543"/>
+  <rect x="17" y="5" width="4" height="1" fill="#ffc379"/>
+  <polygon points="20,7 30,7 30,17" fill="#394453"/>
+  <polygon points="22,7 29,7 29,14" fill="#162330"/>
+  <rect x="31" y="1" width="8" height="8" fill="#425260"/>
+  <rect x="32" y="4" width="3" height="7" fill="#82949c"/>
+  <rect x="32" y="4" width="1" height="7" fill="#d3dad3"/>
+  <rect x="41" y="3" width="15" height="6" fill="#342d30"/>
+  <rect x="39" y="5" width="10" height="2" fill="#af5633"/>
+  <rect x="41" y="6" width="6" height="1" fill="#fda556"/>
+  <polygon points="42,8 55,8 42,21" fill="#59616c"/>
+  <polygon points="42,8 53,8 42,19" fill="#151c27"/>
+  <polygon points="42,9 49,9 42,16" fill="#58312d"/>
+  <rect x="43" y="10" width="2" height="3" fill="#fb8134"/>
+  <rect x="38" y="9" width="3" height="4" fill="#a1998e"/>
+  <rect x="56" y="6" width="8" height="2" fill="#adb6b8"/>
+  <rect x="58" y="3" width="3" height="3" fill="#546572"/>
+</svg>

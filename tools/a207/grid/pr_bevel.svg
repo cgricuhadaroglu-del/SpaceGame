@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <g id="recess">
+      <rect width="9" height="9" fill="#f1f3e6"/>
+      <rect width="9" height="8" fill="#657e8c"/>
+      <rect x="1" y="1" width="7" height="7" fill="#374e60"/>
+      <rect x="2" y="2" width="5" height="5" fill="#8ca3ac"/>
+      <polygon points="2,2 7,2 2,7" fill="#d0ddd9"/>
+      <rect x="3" y="3" width="3" height="3" fill="#334959"/>
+    </g>
+  </defs>
+  <rect width="64" height="128" fill="#d6dbd5"/>
+  <rect y="64" width="128" height="64" fill="#d6dbd5"/>
+  <g id="diagonalLip">
+    <polygon points="64,0 64,64 128,64" fill="#0e1925"/>
+    <polygon points="60,0 60,68 128,68" fill="#6d8392"/>
+    <polygon points="57,0 57,71 128,71" fill="#384d5d"/>
+    <polygon points="53,0 53,75 128,75" fill="#2b4050"/>
+    <polygon points="51,0 51,77 128,77" fill="#182b3a"/>
+    <polygon points="47,0 47,81 128,81" fill="#879da6"/>
+    <polygon points="45,0 45,83 128,83" fill="#fffff4"/>
+    <polygon points="42,0 42,86 128,86" fill="#afbfc2"/>
+    <polygon points="38,0 38,90 128,90" fill="#758c99"/>
+    <polygon points="36,0 36,92 128,92" fill="#445b6b"/>
+    <polygon points="32,0 32,96 128,96" fill="#859ca7"/>
+    <polygon points="28,0 28,100 128,100" fill="#b0bdbf"/>
+    <polygon points="24,0 24,104 128,104" fill="#f9f9e9"/>
+    <polygon points="22,0 22,106 128,106" fill="#d6dbd5"/>
+  </g>
+  <g id="lipReturns">
+    <g fill="#0e1925">
+      <polygon points="60,0 64,0 64,4"/><polygon points="124,64 128,64 128,68"/>
+    </g>
+    <g fill="#6d8392">
+      <polygon points="57,0 60,0 60,3"/><polygon points="125,68 128,68 128,71"/>
+    </g>
+    <g fill="#384d5d">
+      <polygon points="53,0 57,0 57,4"/><polygon points="124,71 128,71 128,75"/>
+    </g>
+    <g fill="#2b4050">
+      <polygon points="51,0 53,0 53,2"/><polygon points="126,75 128,75 128,77"/>
+    </g>
+    <g fill="#182b3a">
+      <polygon points="47,0 51,0 51,4"/><polygon points="124,77 128,77 128,81"/>
+    </g>
+    <g fill="#879da6">
+      <polygon points="45,0 47,0 47,2"/><polygon points="126,81 128,81 128,83"/>
+    </g>
+    <g fill="#fffff4">
+      <polygon points="42,0 45,0 45,3"/><polygon points="125,83 128,83 128,86"/>
+    </g>
+    <g fill="#afbfc2">
+      <polygon points="38,0 42,0 42,4"/><polygon points="124,86 128,86 128,90"/>
+    </g>
+    <g fill="#758c99">
+      <polygon points="36,0 38,0 38,2"/><polygon points="126,90 128,90 128,92"/>
+    </g>
+    <g fill="#445b6b">
+      <polygon points="32,0 36,0 36,4"/><polygon points="124,92 128,92 128,96"/>
+    </g>
+    <g fill="#859ca7">
+      <polygon points="28,0 32,0 32,4"/><polygon points="124,96 128,96 128,100"/>
+    </g>
+    <g fill="#b0bdbf">
+      <polygon points="24,0 28,0 28,4"/><polygon points="124,100 128,100 128,104"/>
+    </g>
+    <g fill="#f9f9e9">
+      <polygon points="22,0 24,0 24,2"/><polygon points="126,104 128,104 128,106"/>
+    </g>
+  </g>
+  <g id="inboardPanel">
+    <rect width="22" height="56" fill="#e1e4d9"/>
+    <polygon points="22,0 22,56 78,56" fill="#e1e4d9"/>
+    <polygon points="0,56 22,56 0,78" fill="#e1e4d9"/>
+    <rect x="61" y="106" width="67" height="22" fill="#cdd4cf"/>
+    <polygon points="61,67 61,106 100,106" fill="#cdd4cf"/>
+    <polygon points="39,128 61,106 61,128" fill="#cdd4cf"/>
+    <rect width="22" height="3" fill="#f6f6ea"/>
+    <rect width="3" height="128" fill="#f6f6ea"/>
+    <rect y="125" width="128" height="3" fill="#8197a2"/>
+    <rect x="125" y="106" width="3" height="19" fill="#768e99"/>
+    <polygon points="100,125 125,100 125,125" fill="#afc0c1"/>
+    <polygon points="102,125 125,102 125,125" fill="#92a5ad"/>
+    <polygon points="108,125 125,108 125,125" fill="#768b99"/>
+    <polygon points="112,125 125,112 125,125" fill="#455e6d"/>
+    <polygon points="3,3 19,3 3,19" fill="#ffffef"/>
+    <use xlink:href="#recess" x="25" y="26"/>
+    <use xlink:href="#recess" x="94" y="95"/>
+  </g>
+  <g id="cornerKeeper">
+    <polygon points="80,18 80,32 94,32" fill="#101e2b"/>
+    <polygon points="94,32 94,46 108,46" fill="#101e2b"/>
+    <polygon points="80,32 94,32 94,46" fill="#101e2b"/>
+    <polygon points="82,22 82,32 92,32" fill="#cbd9d7"/>
+    <polygon points="92,32 92,42 102,42" fill="#526b79"/>
+    <polygon points="82,32 92,32 92,42" fill="#718793"/>
+    <rect x="86" y="29" width="6" height="6" fill="#233747"/>
+    <rect x="87" y="30" width="4" height="4" fill="#d7b880"/>
+    <polygon points="87,30 91,30 87,34" fill="#f6e4b8"/>
+    <rect x="94" y="37" width="3" height="3" fill="#233747"/>
+  </g>
+  <g id="accessPlate">
+    <polygon points="3,74 3,125 54,125" fill="#9bafb5"/>
+    <polygon points="3,78 3,125 50,125" fill="#e9ebe4"/>
+    <polygon points="3,83 3,125 45,125" fill="#c7d1ce"/>
+    <polygon points="3,91 3,125 37,125" fill="#d3dad4"/>
+    <rect x="12" y="108" width="12" height="9" fill="#f3f3e6"/>
+    <rect x="12" y="108" width="12" height="7" fill="#7c919b"/>
+    <rect x="14" y="110" width="8" height="5" fill="#b2c3c6"/>
+    <rect x="16" y="110" width="4" height="2" fill="#5a7484"/>
+    <rect x="54" y="59" width="13" height="3" fill="#eff0e6"/>
+    <rect x="54" y="58" width="13" height="2" fill="#96a9af"/>
+    <rect x="54" y="62" width="7" height="2" fill="#acbabd"/>
+    <polygon points="3,47 3,58 14,58" fill="#7b939e"/>
+    <polygon points="3,50 3,58 11,58" fill="#e7eee8"/>
+    <rect x="3" y="58" width="11" height="25" fill="#7b939e"/>
+    <rect x="3" y="58" width="8" height="22" fill="#c3cfcc"/>
+    <rect x="4" y="61" width="6" height="13" fill="#536879"/>
+    <rect x="5" y="63" width="4" height="9" fill="#293a4a"/>
+    <rect x="6" y="63" width="3" height="5" fill="#a6b7bb"/>
+    <rect x="6" y="63" width="3" height="2" fill="#e8ebe0"/>
+    <polygon points="3,83 14,83 14,94" fill="#7b939e"/>
+    <rect x="14" y="59" width="3" height="36" fill="#f7faef"/>
+    <rect x="17" y="63" width="2" height="16" fill="#b5c2c2"/>
+    <rect x="37" y="115" width="2" height="5" fill="#7b919a"/>
+    <rect x="38" y="118" width="4" height="2" fill="#b4c1c4"/>
+    <rect x="42" y="122" width="5" height="2" fill="#8097a1"/>
+    <rect x="48" y="124" width="8" height="2" fill="#f4f4e8"/>
+    <rect x="51" y="125" width="5" height="3" fill="#536b7b"/>
+    <rect x="59" y="125" width="2" height="2" fill="#607e90"/>
+  </g>
+  <g id="wear">
+    <polygon points="54,10 54,19 63,19" fill="#748c99"/>
+    <polygon points="54,13 54,19 60,19" fill="#afc1c3"/>
+    <rect x="56" y="12" width="4" height="4" fill="#778d99"/>
+    <rect x="61" y="17" width="2" height="3" fill="#92a8b3"/>
+    <polygon points="108,51 108,60 117,60" fill="#627884"/>
+    <rect x="112" y="57" width="3" height="3" fill="#acc0c6"/>
+  </g>
+</svg>

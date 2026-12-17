@@ -2,13 +2,15 @@
 
 Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı atlama.
 
-## A206 için kesin sanat kuralı
+## A207 için kesin sanat kuralı
 
 Oyundaki her nesneyi yalnız iki şekille kur. Birincisi istenen boyutta bir kare, ikincisi o karenin köşegeninden kesilmiş yarısı olan dik ikizkenar üçgendir. Üçgenin köşeleri aynı karenin üç ayrı köşesine oturmalı. Dik kenarlar eşit uzunlukta olmalı. Dört yön ve farklı kare boyları kullanılabilir. Hazır çizim, dışarıdan alınan resim, eski atlas veya referanstan kesilmiş parça kullanma. Kaynak planlar elle hazırlanır. Kod hücreleri okur, birleştirir ve oyun durumuna göre gösterir. Aynı yapının görüntüsü ile etkileşimleri aynı hücre planını kullanmalı. Bu kural eski görsel yönergelerden önceliklidir.
 
 **Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
 
-A206 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a206/README.md) çalıştır.
+Zırh bağlantılarını yalnızca iki bitişik, sağlam plağın ortak kenarına oturt. Aşınma konumu gemi kimliğine, ekrana veya kare süresine bağlı olmamalı. Hasarı mevcut hücre ve parça dayanıklılığından oku. Ayrılmış hücrede boya, bağlantı ve hasar izi bırakma. Tam onarımda normal yüzey dokusunu koru. Birden fazla isabet, farklı noktalarda eş zamanlı yansıma oluşturabilmeli. Azaltılmış parlama seçimini koru.
+
+A207 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a207/README.md) çalıştır.
 
 ## Proje bir bakışta
 
@@ -16,10 +18,10 @@ A206 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlül�
   Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
-- Etkin dağıtım A206. [A206 derleme bilgileri](tools/a206/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
-- Görsel çalışmalarda [A206 video referansları ve zaman kodlarını](docs/astra/a206-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
+- Etkin dağıtım A207. [A207 derleme bilgileri](tools/a207/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Görsel çalışmalarda [A207 video referansları ve zaman kodlarını](docs/astra/a207-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
 
-A206 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
+A207 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 
 ## Okuma sırası
 
@@ -37,7 +39,7 @@ A206 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim
 
 1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
 2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
-3. A206 nesnelerini yalnızca `tools/a206/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
+3. A207 nesnelerini yalnızca `tools/a207/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
 4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
 5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
 6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.

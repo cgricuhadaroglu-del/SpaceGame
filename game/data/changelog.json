@@ -2,17 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.206",
+      "version": "0.207",
       "date": "2026-12-17",
       "tr": [
-        "Filo hangarında yeni zırh katmanlarını, çelik kirişleri ve gömme bağlantıları incele.",
-        "Uçuşta gemiyi döndürerek yıldız ışığının değişimini, itki verirken motorların çevredeki metale yansımasını izle.",
-        "Güverte görünümünde reaktörleri, mühimmat raflarını ve ikmal yapan mürettebatı takip et."
+        "Hangarda zırh levhalarının bağlantılarını ve boya altından görünen metal yüzeyleri incele.",
+        "Çatışmada isabet alan bölgede oluşan çentikler, yarıklar ve kopan levhaların kırık kenarları hasar düzeyini gösterir.",
+        "Namlu, kalkan ve isabet ışıkları gövdenin farklı noktalarında aynı anda görülebilir."
       ],
       "en": [
-        "Inspect the new armor layers, steel supports and recessed fittings in the fleet hangar.",
-        "Turn in flight to see starlight move across the hull. Watch the engine light spill onto nearby metal as you accelerate.",
-        "Switch to the deck to see the reactor housings, ammunition racks and crew deliveries."
+        "Inspect the plate fasteners and the metal showing through worn paint in the hangar.",
+        "Dents, fractures and torn edges around missing plates show where a ship took damage.",
+        "Gunfire, shields and impacts can light several areas of the hull at the same time."
       ]
     }
   ]

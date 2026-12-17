@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Riveted black steel. The tongue is inset, the outer sheet sits proud. -->
+  <rect width="128" height="128" fill="#101b27"/>
+  <rect x="2" y="2" width="124" height="123" fill="#223341"/>
+  <rect x="3" y="3" width="120" height="117" fill="#304354"/>
+  <rect x="3" y="3" width="117" height="112" fill="#486171"/>
+  <rect x="4" y="3" width="110" height="5" fill="#79939f"/>
+  <rect x="28" y="3" width="42" height="2" fill="#acc5ca"/>
+  <rect x="3" y="8" width="4" height="94" fill="#617d90"/>
+  <rect x="7" y="8" width="109" height="104" fill="#3f5162"/>
+  <polygon points="7,8 106,8 7,107" fill="#455b6b"/>
+  <polygon points="7,8 68,8 7,69" fill="#4d6474"/>
+  <polygon points="116,112 116,29 33,112" fill="#39495b"/>
+  <polygon points="116,112 116,53 57,112" fill="#354456"/>
+  <polygon points="116,112 116,77 81,112" fill="#2c3c4e"/>
+  <polygon points="3,3 34,3 3,34" fill="#1c2a38"/>
+  <polygon points="4,4 30,4 4,30" fill="#577182"/>
+  <polygon points="7,7 23,7 7,23" fill="#263845"/>
+  <rect x="8" y="8" width="8" height="8" fill="#121e2c"/>
+  <rect x="9" y="9" width="5" height="5" fill="#758c98"/>
+  <rect x="9" y="9" width="3" height="2" fill="#c7d8da"/>
+  <polygon points="34,3 34,34 3,34" fill="#8298a5"/>
+  <polygon points="34,8 34,34 8,34" fill="#4d6474"/>
+  <polygon points="126,125 126,82 83,125" fill="#101c29"/>
+  <polygon points="123,121 123,93 95,121" fill="#293c4a"/>
+  <polygon points="121,119 121,108 110,119" fill="#485964"/>
+  <polygon points="103,105 103,119 117,105" fill="#765044"/>
+  <polygon points="106,106 106,112 112,106" fill="#bd7852"/>
+  <polygon points="116,83 87,112 87,83" fill="#233140"/>
+  <polygon points="116,78 82,112 82,78" fill="#354456"/>
+  <!-- Offset latch and a worn oxide stripe on the owner's side. -->
+  <rect x="1" y="77" width="25" height="30" fill="#536271"/>
+  <rect x="1" y="75" width="25" height="28" fill="#152231"/>
+  <rect x="2" y="78" width="17" height="21" fill="#6b4134"/>
+  <rect x="3" y="78" width="14" height="17" fill="#ac5b3d"/>
+  <rect x="3" y="78" width="14" height="4" fill="#dc9062"/>
+  <rect x="3" y="84" width="10" height="8" fill="#2a343e"/>
+  <rect x="3" y="84" width="8" height="4" fill="#14202a"/>
+  <rect x="20" y="80" width="3" height="15" fill="#344553"/>
+  <rect x="34" y="116" width="44" height="6" fill="#111b28"/>
+  <rect x="38" y="118" width="28" height="2" fill="#496373"/>
+  <rect x="70" y="118" width="4" height="2" fill="#93533c"/>
+  <rect x="99" y="13" width="13" height="4" fill="#28384a"/>
+  <rect x="99" y="17" width="13" height="2" fill="#627786"/>
+  <rect x="105" y="22" width="7" height="3" fill="#243441"/>
+  <rect x="52" y="43" width="16" height="2" fill="#4d6779"/>
+  <rect x="41" y="47" width="20" height="1" fill="#5a7380"/>
+  <rect x="88" y="81" width="14" height="2" fill="#435465"/>
+  <!-- Worn tongue. A long flat field separates the corner welds. -->
+  <polygon points="3,36 3,60 27,36" fill="#61778a" opacity=".42"/>
+  <polygon points="4,35 4,48 17,35" fill="#c3ccd1" opacity=".5"/>
+  <polygon points="20,18 31,18 20,29" fill="#83939c"/>
+  <polygon points="22,20 31,20 22,29" fill="#425665"/>
+  <polygon points="31,7 37,7 31,13" fill="#e0dbbd"/>
+  <rect x="40" y="5" width="6" height="3" fill="#7d604d"/>
+  <rect x="46" y="6" width="11" height="2" fill="#5f5351"/>
+  <rect x="45" y="4" width="4" height="2" fill="#c2afa1"/>
+  <rect x="63" y="3" width="6" height="2" fill="#cbd6d6"/>
+  <polygon points="86,8 92,8 86,14" fill="#7c8b92"/>
+  <polygon points="86,9 89,9 86,12" fill="#545864"/>
+  <rect x="36" y="15" width="13" height="2" fill="#608394"/>
+  <rect x="15" y="46" width="3" height="13" fill="#344858"/>
+  <rect x="16" y="47" width="2" height="7" fill="#78939d"/>
+  <rect x="4" y="60" width="5" height="8" fill="#514d4c"/>
+  <rect x="5" y="60" width="2" height="4" fill="#aa8e73"/>
+  <rect x="6" y="65" width="7" height="2" fill="#3b4b5a"/>
+  <rect x="9" y="68" width="3" height="2" fill="#8b989f"/>
+  <rect x="1" y="76" width="12" height="2" fill="#c8966b"/>
+  <polygon points="17,79 17,86 10,79" fill="#efd3a3"/>
+  <rect x="14" y="78" width="4" height="2" fill="#875749"/>
+  <rect x="25" y="81" width="3" height="18" fill="#243446"/>
+  <rect x="28" y="86" width="4" height="8" fill="#506477"/>
+  <!-- Stepped shadow and oxidized tack welds below the lower splice. -->
+  <polygon points="86,84 110,84 86,108" fill="#1a2939"/>
+  <polygon points="86,84 104,84 86,102" fill="#476071"/>
+  <polygon points="86,84 98,84 86,96" fill="#3d5061"/>
+  <polygon points="117,114 117,71 74,114" fill="#101d29"/>
+  <polygon points="117,113 117,76 80,113" fill="#6c797e"/>
+  <polygon points="117,113 117,80 84,113" fill="#735340"/>
+  <polygon points="117,112 117,88 93,112" fill="#2f3b48"/>
+  <rect x="104" y="91" width="7" height="7" fill="#152634"/>
+  <rect x="105" y="91" width="5" height="4" fill="#a2a7a2"/>
+  <rect x="92" y="104" width="6" height="6" fill="#172634"/>
+  <rect x="93" y="104" width="4" height="3" fill="#c48d60"/>
+  <rect x="114" y="41" width="7" height="21" fill="#243441"/>
+  <rect x="113" y="41" width="5" height="17" fill="#53677a"/>
+  <rect x="113" y="41" width="5" height="4" fill="#8e969a"/>
+  <rect x="115" y="50" width="3" height="8" fill="#364b5c"/>
+  <rect x="38" y="109" width="17" height="2" fill="#687887"/>
+  <rect x="44" y="107" width="7" height="2" fill="#425365"/>
+  <rect x="59" y="109" width="5" height="2" fill="#787c7d"/>
+  <rect x="64" y="116" width="10" height="2" fill="#151f2e"/>
+</svg>

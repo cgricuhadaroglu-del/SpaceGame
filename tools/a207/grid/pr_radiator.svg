@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <g id="vane">
+      <rect x="21" width="86" height="11" fill="#090f16"/>
+      <rect x="22" width="84" height="7" fill="#354f61"/>
+      <rect x="22" width="84" height="4" fill="#829ba8"/>
+      <rect x="24" width="66" height="2" fill="#c1d1d5"/>
+      <rect x="26" width="17" height="2" fill="#ffffee"/>
+      <rect x="43" y="2" width="12" height="3" fill="#a6bdc1"/>
+      <polygon points="43,2 46,2 43,5" fill="#d5dfdc"/>
+      <polygon points="52,5 55,2 55,5" fill="#748d9b"/>
+      <rect x="87" y="2" width="9" height="3" fill="#4c6474"/>
+      <polygon points="22,0 29,0 22,7" fill="#3a4954"/>
+      <polygon points="99,7 106,0 106,7" fill="#202c36"/>
+      <rect x="26" y="7" width="72" height="2" fill="#1a272f"/>
+      <rect x="31" y="9" width="14" height="2" fill="#774129"/>
+      <rect x="77" y="9" width="10" height="2" fill="#633921"/>
+    </g>
+    <g id="lug">
+      <rect width="8" height="12" fill="#1b252e"/>
+      <rect x="1" y="1" width="6" height="8" fill="#738189"/>
+      <polygon points="1,1 7,1 1,7" fill="#adb7b4"/>
+      <rect x="3" y="4" width="2" height="3" fill="#202c36"/>
+      <rect x="1" y="1" width="6" height="2" fill="#e8eadd"/>
+      <rect x="1" y="8" width="6" height="2" fill="#3c5466"/>
+    </g>
+  </defs>
+  <g fill="#1a252e">
+    <rect x="14" y="2" width="100" height="124"/>
+    <rect x="2" y="14" width="124" height="100"/>
+    <polygon points="2,14 14,14 14,2"/>
+    <polygon points="114,2 126,14 114,14"/>
+    <polygon points="2,114 14,114 14,126"/>
+    <polygon points="114,114 126,114 114,126"/>
+  </g>
+  <rect x="14" y="4" width="100" height="117" fill="#56646a"/>
+  <rect x="6" y="14" width="115" height="98" fill="#404d56"/>
+  <rect x="14" y="4" width="98" height="4" fill="#bbc9ca"/>
+  <rect x="19" y="4" width="51" height="2" fill="#fffef0"/>
+  <rect x="5" y="14" width="4" height="98" fill="#9db2ba"/>
+  <rect x="5" y="15" width="2" height="53" fill="#d2deda"/>
+  <polygon points="4,14 14,4 14,14" fill="#e9eeeb"/>
+  <polygon points="112,4 122,14 112,14" fill="#6c7a83"/>
+  <polygon points="6,112 15,112 15,121" fill="#56646a"/>
+  <polygon points="112,112 121,112 112,121" fill="#34424d"/>
+  <rect x="14" y="10" width="100" height="104" fill="#0b131c"/>
+  <rect x="18" y="14" width="92" height="100" fill="#111e25"/>
+  <rect x="19" y="19" width="90" height="89" fill="#080f16"/>
+  <rect x="16" y="112" width="96" height="3" fill="#75828b"/>
+  <rect x="111" y="11" width="3" height="100" fill="#60717e"/>
+  <rect x="26" y="18" width="2" height="86" fill="#303b45"/>
+  <rect x="95" y="18" width="2" height="86" fill="#303b45"/>
+  <use href="#vane" y="18"/><use href="#vane" y="31"/>
+  <use href="#vane" y="44"/><use href="#vane" y="57"/>
+  <use href="#vane" y="70"/><use href="#vane" y="83"/>
+  <use href="#vane" y="96"/>
+  <rect x="22" y="18" width="6" height="89" fill="#0b1925" opacity=".55"/>
+  <rect x="97" y="18" width="10" height="89" fill="#091320" opacity=".48"/>
+  <rect x="21" y="18" width="86" height="6" fill="#06111f" opacity=".42"/>
+  <rect x="45" y="41" width="24" height="3" fill="#b15526"/>
+  <rect x="49" y="42" width="12" height="2" fill="#ef8732"/>
+  <rect x="39" y="53" width="37" height="3" fill="#983b15"/>
+  <rect x="48" y="54" width="19" height="2" fill="#ed8329"/>
+  <rect x="33" y="66" width="46" height="3" fill="#af481b"/>
+  <rect x="39" y="67" width="28" height="2" fill="#ffac46"/>
+  <rect x="45" y="67" width="9" height="2" fill="#ffd587"/>
+  <rect x="39" y="79" width="24" height="3" fill="#ad4118"/>
+  <rect x="45" y="80" width="13" height="2" fill="#ef792d"/>
+  <rect x="37" y="113" width="54" height="10" fill="#243a47"/>
+  <rect x="39" y="113" width="50" height="7" fill="#647e8d"/>
+  <rect x="39" y="113" width="50" height="2" fill="#adc0c5"/>
+  <rect x="45" y="116" width="10" height="4" fill="#243848"/>
+  <rect x="58" y="116" width="10" height="4" fill="#243848"/>
+  <rect x="71" y="116" width="10" height="4" fill="#243848"/>
+  <rect x="115" y="47" width="6" height="28" fill="#1c3243"/>
+  <rect x="116" y="49" width="4" height="23" fill="#763b26"/>
+  <rect x="116" y="52" width="4" height="16" fill="#eb7c30"/>
+  <rect x="116" y="55" width="2" height="8" fill="#ffe084"/>
+  <use href="#lug" x="8" y="22"/><use href="#lug" x="8" y="89"/>
+  <use href="#lug" x="112" y="22"/><use href="#lug" x="112" y="89"/>
+  <!-- Retaining strip with a central split and two captive pins. -->
+  <rect x="46" y="3" width="36" height="8" fill="#1e303c"/>
+  <polygon points="38,3 46,3 46,11" fill="#1e303c"/>
+  <polygon points="82,3 90,3 82,11" fill="#1e303c"/>
+  <rect x="47" y="3" width="34" height="6" fill="#67818d"/>
+  <rect x="47" y="3" width="34" height="2" fill="#c9d6d5"/>
+  <rect x="47" y="3" width="13" height="1" fill="#fffdf1"/>
+  <rect x="62" y="3" width="4" height="6" fill="#253241"/>
+  <rect x="50" y="5" width="3" height="3" fill="#1d3040"/>
+  <rect x="75" y="5" width="3" height="3" fill="#1d3040"/>
+  <rect x="7" y="43" width="10" height="24" fill="#172738"/>
+  <rect x="8" y="44" width="7" height="20" fill="#7d9095"/>
+  <rect x="8" y="44" width="2" height="14" fill="#c6d4cc"/>
+  <rect x="11" y="47" width="3" height="10" fill="#293745"/>
+  <rect x="11" y="49" width="2" height="4" fill="#89705b"/>
+  <rect x="11" y="60" width="4" height="3" fill="#3e5965"/>
+  <!-- Frayed finish on two of the radiator fins. -->
+  <polygon points="50,57 57,57 50,64" fill="#415465"/>
+  <polygon points="50,57 54,57 50,61" fill="#212f3d"/>
+  <rect x="52" y="57" width="4" height="2" fill="#799099"/>
+  <rect x="57" y="58" width="3" height="2" fill="#4e6774"/>
+  <rect x="49" y="61" width="3" height="1" fill="#c9d6d1"/>
+  <rect x="79" y="70" width="6" height="3" fill="#1a2c35"/>
+  <rect x="77" y="70" width="4" height="2" fill="#577186"/>
+  <rect x="81" y="73" width="4" height="2" fill="#d6ded5"/>
+  <rect x="70" y="71" width="5" height="2" fill="#354e5b"/>
+  <rect x="5" y="75" width="5" height="3" fill="#364c59"/>
+  <rect x="5" y="78" width="3" height="2" fill="#d5ded8"/>
+  <rect x="6" y="82" width="4" height="2" fill="#788f9d"/>
+</svg>

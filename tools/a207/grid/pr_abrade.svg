@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Fine chips on the exposed shoulder of a painted panel. -->
+  <g opacity=".74">
+    <polygon points="61,38 61,50 49,50" fill="#c4ccca"/>
+    <polygon points="61,40 61,49 52,49" fill="#647884"/>
+    <polygon points="60,44 60,49 55,49" fill="#35434a"/>
+    <polygon points="57,42 57,47 52,47" fill="#9ba4a1"/>
+    <rect x="57" y="37" width="4" height="6" fill="#657176"/>
+    <rect x="56" y="38" width="2" height="5" fill="#98a6ac"/>
+    <rect x="52" y="42" width="5" height="2" fill="#414c52"/>
+    <rect x="49" y="44" width="5" height="1" fill="#fff2d2"/>
+    <rect x="40" y="47" width="11" height="1" fill="#526370"/>
+    <rect x="45" y="48" width="5" height="1" fill="#ffeccc"/>
+    <rect x="56" y="34" width="2" height="2" fill="#4f5962"/>
+    <rect x="47" y="40" width="3" height="3" fill="#957454"/>
+    <rect x="48" y="41" width="2" height="2" fill="#405362"/>
+    <rect x="40" y="43" width="5" height="1" fill="#776653"/>
+    <rect x="39" y="44" width="3" height="1" fill="#ffecc4"/>
+    <rect x="34" y="47" width="2" height="2" fill="#4e5b61"/>
+    <rect x="58" y="51" width="3" height="2" fill="#555d62"/>
+  </g>
+</svg>

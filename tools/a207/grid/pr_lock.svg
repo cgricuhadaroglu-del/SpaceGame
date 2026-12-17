@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 48 48">
+  <!-- Paired, countersunk fasteners straddle a longitudinal seam. -->
+  <rect x="6" y="18" width="36" height="16" fill="#162231" opacity=".42"/>
+  <rect x="5" y="15" width="38" height="16" fill="#52606b"/>
+  <rect x="6" y="16" width="36" height="15" fill="#14212e"/>
+  <rect x="5" y="31" width="38" height="2" fill="#dfe6e5"/>
+  <g id="lug">
+    <rect x="8" y="17" width="10" height="12" fill="#adbec5"/>
+    <polygon points="8,17 14,17 8,23" fill="#f5faf8"/>
+    <polygon points="18,29 18,23 12,29" fill="#667988"/>
+    <rect x="10" y="20" width="6" height="6" fill="#354755"/>
+    <rect x="11" y="21" width="4" height="4" fill="#101c29"/>
+    <rect x="12" y="21" width="2" height="2" fill="#819099"/>
+  </g>
+  <use xlink:href="#lug" x="22"/>
+  <rect x="18" y="19" width="12" height="9" fill="#6e8391"/>
+  <rect x="19" y="19" width="10" height="2" fill="#e2e9e7"/>
+  <rect x="21" y="21" width="6" height="7" fill="#374856"/>
+  <rect x="22" y="22" width="4" height="4" fill="#c28647"/>
+  <rect x="22" y="22" width="4" height="1" fill="#ffe7af"/>
+</svg>

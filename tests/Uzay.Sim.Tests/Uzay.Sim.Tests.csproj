@@ -13,6 +13,7 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
+    <Compile Include="../../tools/a207/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Uzay.Sim\Uzay.Sim.csproj" />
