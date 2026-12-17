@@ -37,6 +37,6 @@ desktop.ini
 *.log
 __pycache__/
 
-# A202 yerel derleme girdileri ve ara kareler
-/tools/a202/Source/ref/
-/tools/a202/frames/
+# A203 yerel derleme girdileri ve ara kareler
+/tools/a203/Source/ref/
+/tools/a203/frames/

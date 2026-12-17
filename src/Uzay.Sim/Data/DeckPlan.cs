@@ -18,12 +18,15 @@ public readonly record struct Bin(int X,int Y,string Good);
 public readonly record struct FeedRoom(int X,int Y,int Kind);
 public sealed record DeckPlan
 {
+    /// <summary>İsteğe bağlı görsel seri. Düzenlemelerde ve boya silindiğinde gövdede kalır.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Finish {get;init;}
     public Mark[] Paint {get;init;}=[];
     public Bulkhead[] Doors {get;init;}=[];
     public Bin[] Bins {get;init;}=[];
     public FeedRoom[] Stores {get;init;}=[];
     public static readonly DeckPlan Empty=new();
-    public DeckPlan? Compact()=>Paint.Length+Doors.Length+Bins.Length+Stores.Length==0?null:this;
+    public DeckPlan? Compact()=>Finish==null && Paint.Length+Doors.Length+Bins.Length+Stores.Length==0?null:this;
 
     public DeckPlan Brush(Mark mark,bool erase=false)
     {
@@ -49,11 +52,11 @@ public sealed record DeckPlan
     public DeckPlan? Shift(HullDef hull,int dx,int dy)
     {
         bool On(int x,int y)=>x>=0&&y>=0&&x<hull.Width&&y<hull.Height&&hull.CellAt(x,y)!='.';
-        return new DeckPlan{
+        return (this with{
             Paint=Paint.Select(p=>p with{X=p.X+dx,Y=p.Y+dy}).Where(p=>On(p.X,p.Y)).ToArray(),
             Doors=Doors.Select(p=>p with{X=p.X+dx,Y=p.Y+dy}).Where(p=>On(p.X,p.Y)&&On(p.X2,p.Y2)).ToArray(),
             Bins=Bins.Select(p=>p with{X=p.X+dx,Y=p.Y+dy}).Where(p=>On(p.X,p.Y)).ToArray(),
             Stores=Stores.Select(p=>p with{X=p.X+dx,Y=p.Y+dy}).Where(p=>On(p.X,p.Y)).ToArray()
-        }.Compact();
+        }).Compact();
     }
 }

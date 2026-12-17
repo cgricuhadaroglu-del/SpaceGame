@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 128 64">
+  <defs>
+    <g id="capacitor">
+      <rect width="7" height="24" fill="#0a1822"/>
+      <rect x="1" y="1" width="5" height="20" fill="#334c57"/>
+      <rect x="1" y="1" width="5" height="3" fill="#9db8b7"/>
+      <rect x="1" y="6" width="5" height="11" fill="#138786"/>
+      <rect x="1" y="6" width="3" height="8" fill="#54efe1"/>
+      <rect x="1" y="6" width="2" height="5" fill="#c6fff4"/>
+      <rect x="1" y="18" width="5" height="2" fill="#54757a"/>
+    </g>
+    <g id="latch">
+      <rect width="8" height="5" fill="#615e55"/>
+      <rect x="1" y="1" width="6" height="3" fill="#1b2730"/>
+      <rect x="2" y="2" width="4" height="1" fill="#adc4c0"/>
+    </g>
+  </defs>
+  <!-- The backing plate steps in between the two optical forks. -->
+  <rect x="2" y="17" width="55" height="30" fill="#101b26"/>
+  <rect x="17" y="2" width="36" height="60" fill="#101b26"/>
+  <polygon points="2,17 17,2 17,17" fill="#182632"/>
+  <polygon points="2,47 17,47 17,62" fill="#0d1620"/>
+  <polygon points="53,2 69,18 53,18" fill="#17212d"/>
+  <polygon points="53,62 69,46 53,46" fill="#0b131d"/>
+  <rect x="48" y="16" width="67" height="32" fill="#101b27"/>
+  <rect x="6" y="17" width="10" height="30" fill="#723026"/>
+  <rect x="6" y="17" width="7" height="24" fill="#db3922"/>
+  <rect x="6" y="17" width="2" height="20" fill="#ff8054"/>
+  <rect x="8" y="22" width="6" height="19" fill="#252931"/>
+  <rect x="9" y="24" width="3" height="8" fill="#56e3da"/>
+  <rect x="9" y="34" width="3" height="4" fill="#207575"/>
+  <!-- Recessed optical path. -->
+  <rect x="48" y="21" width="77" height="22" fill="#304958"/>
+  <rect x="49" y="24" width="76" height="16" fill="#091820"/>
+  <rect x="49" y="27" width="76" height="10" fill="#095159"/>
+  <rect x="50" y="29" width="74" height="5" fill="#10aaa9"/>
+  <rect x="50" y="30" width="71" height="2" fill="#80f8df"/>
+  <use href="#capacitor" x="60" y="20"/>
+  <use href="#capacitor" x="69" y="20"/>
+  <use href="#capacitor" x="78" y="20"/>
+  <rect x="111" y="20" width="14" height="24" fill="#101e29"/>
+  <rect x="113" y="21" width="7" height="21" fill="#6a7e88"/>
+  <rect x="113" y="22" width="4" height="13" fill="#c7d9d6"/>
+  <rect x="118" y="25" width="10" height="14" fill="#0e252f"/>
+  <rect x="121" y="26" width="6" height="12" fill="#17878a"/>
+  <rect x="122" y="28" width="4" height="8" fill="#55ebd8"/>
+  <rect x="124" y="29" width="2" height="6" fill="#ccfff1"/>
+  <!-- Stepped ceramic housings flank the narrow beam. -->
+  <rect x="55" y="9" width="59" height="11" fill="#35414c"/>
+  <rect x="57" y="9" width="57" height="8" fill="#c3c0ac"/>
+  <rect x="57" y="9" width="57" height="3" fill="#fffae3"/>
+  <polygon points="114,9 126,21 114,21" fill="#192634"/>
+  <polygon points="114,10 123,19 114,19" fill="#e5e0cc"/>
+  <polygon points="84,17 97,17 97,30" fill="#101e29"/>
+  <polygon points="87,16 97,16 97,26" fill="#788b8d"/>
+  <rect x="97" y="13" width="16" height="12" fill="#908c7e"/>
+  <rect x="97" y="11" width="15" height="10" fill="#ebe6cf"/>
+  <rect x="99" y="9" width="5" height="12" fill="#d93d24"/>
+  <rect x="99" y="9" width="5" height="3" fill="#ff7450"/>
+  <rect x="69" y="13" width="14" height="2" fill="#707369"/>
+  <rect x="55" y="44" width="59" height="11" fill="#171e28"/>
+  <rect x="57" y="44" width="57" height="8" fill="#a7a592"/>
+  <rect x="57" y="44" width="57" height="2" fill="#d7d4bf"/>
+  <polygon points="114,55 126,43 114,43" fill="#151e29"/>
+  <polygon points="114,52 123,43 114,43" fill="#7e8078"/>
+  <polygon points="84,47 97,47 97,34" fill="#111e28"/>
+  <polygon points="87,47 97,47 97,37" fill="#526674"/>
+  <rect x="97" y="39" width="16" height="10" fill="#7c817b"/>
+  <rect x="97" y="39" width="16" height="3" fill="#b6c1b8"/>
+  <rect x="99" y="39" width="5" height="13" fill="#962719"/>
+  <rect x="99" y="39" width="5" height="3" fill="#ec603c"/>
+  <rect x="69" y="47" width="14" height="2" fill="#4e5352"/>
+  <!-- Faceted lens cradle, warm ivory above and dark warm shadow below. -->
+  <rect x="18" y="3" width="33" height="56" fill="#99968b"/>
+  <rect x="18" y="3" width="33" height="51" fill="#e7e2cb"/>
+  <polygon points="4,17 18,3 18,17" fill="#fff9de"/>
+  <polygon points="4,47 18,47 18,61" fill="#847f73"/>
+  <polygon points="51,3 66,18 51,18" fill="#afa994"/>
+  <polygon points="51,60 65,46 51,46" fill="#696960"/>
+  <rect x="18" y="3" width="33" height="3" fill="#fffbe9"/>
+  <rect x="18" y="54" width="33" height="3" fill="#beb8a4"/>
+  <polygon points="18,3 32,3 18,17" fill="#df4225"/>
+  <polygon points="9,12 18,3 18,12" fill="#ed512f"/>
+  <rect x="18" y="3" width="12" height="2" fill="#ff9066"/>
+  <polygon points="18,60 32,60 18,46" fill="#9d2d20"/>
+  <polygon points="9,51 18,60 18,51" fill="#742219"/>
+  <use href="#latch" x="40" y="7"/>
+  <use href="#latch" x="40" y="51"/>
+  <rect x="16" y="17" width="42" height="30" fill="#515d61"/>
+  <rect x="24" y="11" width="23" height="42" fill="#131f2a"/>
+  <rect x="16" y="19" width="37" height="25" fill="#152935"/>
+  <polygon points="14,21 24,11 24,21" fill="#1a2d3a"/>
+  <polygon points="14,43 24,53 24,43" fill="#131d29"/>
+  <polygon points="47,11 57,21 47,21" fill="#1b2e38"/>
+  <polygon points="47,53 57,43 47,43" fill="#101a23"/>
+  <polygon points="16,32 36,12 36,32" fill="#91b5b7"/>
+  <polygon points="36,12 56,32 36,32" fill="#536c73"/>
+  <polygon points="16,32 36,52 36,32" fill="#374c5a"/>
+  <polygon points="36,32 56,32 36,52" fill="#687e81"/>
+  <polygon points="20,32 36,16 36,32" fill="#0e4f58"/>
+  <polygon points="36,16 52,32 36,32" fill="#102e3a"/>
+  <polygon points="20,32 36,48 36,32" fill="#0b3545"/>
+  <polygon points="36,32 52,32 36,48" fill="#10616a"/>
+  <polygon points="23,32 36,19 36,32" fill="#7affea"/>
+  <polygon points="36,19 49,32 36,32" fill="#13b1b5"/>
+  <polygon points="23,32 36,45 36,32" fill="#199da1"/>
+  <polygon points="36,32 49,32 36,45" fill="#057482"/>
+  <rect x="30" y="26" width="12" height="12" fill="#3cebd5"/>
+  <polygon points="30,26 42,26 30,38" fill="#dcfff4"/>
+  <rect x="28" y="28" width="4" height="4" fill="#ffffff"/>
+  <rect x="33" y="24" width="3" height="2" fill="#f0fff0"/>
+</svg>

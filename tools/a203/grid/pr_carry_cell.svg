@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+  <g fill="#0b1a20">
+    <rect x="3" y="2" width="9" height="12"/>
+    <rect x="1.75" y="3.25" width="11.25" height="9.5"/>
+    <polygon points="1.75,3.25 3,3.25 3,2"/>
+    <polygon points="1.75,12.75 3,12.75 3,14"/>
+    <polygon points="12,2 12,3 13,3"/>
+    <polygon points="12,14 12,13 13,13"/>
+    <rect x="12" y="3" width="1" height="10"/>
+    <rect x="12" y="5" width="2.25" height="6"/>
+  </g>
+  <rect x="12.5" y="6" width="1" height="4" fill="#c3d2ce"/>
+  <rect x="2.75" y="3.75" width="1.5" height="8.5" fill="#84999e"/>
+  <rect x="2.75" y="3.75" width="1.5" height="1.5" fill="#d9e3df"/>
+  <rect x="4.25" y="3" width="7.5" height="10" fill="#6bb923"/>
+  <rect x="4.25" y="3" width="7.5" height="8.5" fill="#aff527"/>
+  <rect x="4.25" y="3" width="7.5" height="1.25" fill="#e9ff99"/>
+  <polygon points="4.25,4.25 8,4.25 4.25,8" fill="#d7ff56"/>
+  <polygon points="10,4.5 10,8.5 6,8.5" fill="#1c4533"/>
+  <rect x="7.5" y="6.75" width="3.5" height="1.75" fill="#1c4533"/>
+  <polygon points="7,11.75 7,7.75 11,7.75" fill="#1c4533"/>
+</svg>

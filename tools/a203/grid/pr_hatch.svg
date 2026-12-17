@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <g id="lock">
+      <rect width="14" height="22" fill="#34434b"/>
+      <rect x="1" y="1" width="11" height="18" fill="#85939a"/>
+      <rect x="1" y="1" width="9" height="16" fill="#bbc2bf"/>
+      <rect x="2" y="2" width="5" height="14" fill="#eeeede"/>
+      <rect x="0" y="7" width="13" height="3" fill="#5f6b70"/>
+      <rect x="0" y="10" width="12" height="2" fill="#c8d1cb"/>
+    </g>
+    <g id="notch">
+      <rect width="11" height="9" fill="#3a444a"/>
+      <polygon points="1,1 9,1 1,9" fill="#f9ae41"/>
+      <polygon points="5,8 10,8 10,3" fill="#c77929"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#d9dad1"/>
+  <polygon points="0,0 18,0 0,18" fill="#edf0e7"/>
+  <polygon points="110,128 128,110 128,128" fill="#b0b7b5"/>
+  <g fill="#f4f4e8">
+    <rect x="28" y="12" width="72" height="108"/>
+    <rect x="10" y="30" width="108" height="72"/>
+    <polygon points="10,102 28,102 28,120"/>
+    <polygon points="100,102 118,102 100,120"/>
+  </g>
+  <g fill="#394851">
+    <rect x="28" y="10" width="72" height="106"/>
+    <rect x="10" y="28" width="108" height="70"/>
+    <polygon points="10,28 28,10 28,28"/>
+    <polygon points="100,10 118,28 100,28"/>
+    <polygon points="10,98 28,98 28,116"/>
+    <polygon points="100,98 118,98 100,116"/>
+  </g>
+  <g fill="#879399">
+    <rect x="31" y="17" width="66" height="96"/>
+    <rect x="15" y="33" width="98" height="64"/>
+    <polygon points="15,33 31,17 31,33"/>
+    <polygon points="97,17 113,33 97,33"/>
+    <polygon points="15,97 31,97 31,113"/>
+    <polygon points="97,97 113,97 97,113"/>
+  </g>
+  <g fill="#d9dad1">
+    <rect x="30" y="17" width="65" height="91"/>
+    <rect x="15" y="32" width="95" height="61"/>
+    <polygon points="15,33 31,17 31,33"/>
+    <polygon points="95,17 110,32 95,32"/>
+    <polygon points="15,93 30,93 30,108"/>
+    <polygon points="95,93 110,93 95,108"/>
+  </g>
+  <polygon points="15,33 31,17 31,33" fill="#fffef2"/>
+  <polygon points="20,33 31,22 31,33" fill="#d9dad1"/>
+  <rect x="31" y="17" width="63" height="4" fill="#faf9ed"/>
+  <rect x="15" y="33" width="4" height="60" fill="#eff1e5"/>
+  <rect x="31" y="101" width="63" height="7" fill="#b6beba"/>
+  <polygon points="95,93 110,93 95,108" fill="#a5aea9"/>
+  <polygon points="15,93 30,93 30,108" fill="#c3cac6"/>
+  <rect x="102" y="33" width="8" height="60" fill="#bcc3c1"/>
+  <use href="#lock" x="8" y="33"/><use href="#lock" x="8" y="72"/>
+  <!-- Recessed lift handle. -->
+  <rect x="53" y="50" width="42" height="28" fill="#f7f7eb"/>
+  <rect x="53" y="48" width="42" height="27" fill="#889597"/>
+  <rect x="56" y="51" width="36" height="21" fill="#273640"/>
+  <rect x="60" y="55" width="29" height="13" fill="#18262d"/>
+  <rect x="59" y="55" width="6" height="14" fill="#65757d"/>
+  <rect x="83" y="55" width="6" height="14" fill="#65757d"/>
+  <rect x="59" y="54" width="30" height="8" fill="#a0adad"/>
+  <rect x="60" y="54" width="28" height="3" fill="#e2e9e1"/>
+  <use href="#notch" x="64" y="84"/><use href="#notch" x="79" y="84"/>
+  <rect x="31" y="32" width="11" height="4" fill="#b8bebb"/>
+  <rect x="31" y="37" width="11" height="2" fill="#f2f3e7"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g id="bulkhead">
+    <rect width="128" height="7" fill="#0c1622"/>
+    <rect y="2" width="128" height="1" fill="#a8b6ba"/>
+    <rect y="3" width="128" height="3" fill="#536473"/>
+    <rect y="6" width="128" height="1" fill="#1b2834"/>
+    <rect y="7" width="128" height="1" fill="#000000" opacity=".42"/>
+  </g>
+  <g id="splice">
+    <polygon points="53,2 57,2 57,6" fill="#243340"/>
+    <rect x="57" y="2" width="14" height="4" fill="#243340"/>
+    <polygon points="71,2 75,2 71,6" fill="#243340"/>
+    <polygon points="56,2 60,2 60,6" fill="#82949e"/>
+    <rect x="60" y="2" width="8" height="4" fill="#758690"/>
+    <polygon points="68,2 72,2 68,6" fill="#61717c"/>
+    <rect x="58" y="2" width="12" height="1" fill="#d4ded9"/>
+    <rect x="60" y="4" width="2" height="2" fill="#364756"/>
+    <rect x="66" y="4" width="2" height="2" fill="#364756"/>
+  </g>
+</svg>

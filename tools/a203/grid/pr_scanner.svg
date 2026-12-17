@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+<defs>
+  <g id="dish">
+    <rect x="-20" y="-8" width="40" height="16"/>
+    <rect x="-8" y="-20" width="16" height="40"/>
+    <polygon points="-8,-8 -20,-8 -8,-20"/>
+    <polygon points="8,-8 20,-8 8,-20"/>
+    <polygon points="-8,8 -20,8 -8,20"/>
+    <polygon points="8,8 20,8 8,20"/>
+  </g>
+  <g id="bearing">
+    <rect x="1" y="25" width="15" height="13" fill="#23313c"/>
+    <rect x="1" y="26" width="14" height="9" fill="#74848b"/>
+    <rect x="1" y="26" width="14" height="4" fill="#b5bfba"/>
+    <rect x="6" y="18" width="9" height="29" fill="#26303b"/>
+    <rect x="7" y="19" width="6" height="25" fill="#77838a"/>
+    <rect x="7" y="19" width="6" height="9" fill="#b9c3c0"/>
+    <rect x="7" y="19" width="6" height="3" fill="#e7e8dc"/>
+    <rect x="5" y="24" width="13" height="16" fill="#253543"/>
+    <rect x="6" y="25" width="10" height="12" fill="#81563f"/>
+    <rect x="6" y="25" width="9" height="9" fill="#bb7b51"/>
+    <rect x="6" y="25" width="9" height="3" fill="#efb576"/>
+    <rect x="7" y="28" width="3" height="5" fill="#eaa66d"/>
+  </g>
+</defs>
+<rect width="64" height="64" fill="#313e4b"/>
+<rect x="1" y="1" width="62" height="62" fill="#313e4b"/>
+<rect x="2" y="2" width="60" height="60" fill="#cbc5b7"/>
+<rect x="5" y="5" width="54" height="54" fill="#c1bcae"/>
+<rect x="7" y="7" width="50" height="50" fill="#ded8ca"/>
+<rect y="61" width="64" height="3" fill="#313e4b"/>
+<rect x="22" y="8" width="20" height="54" fill="#23313b"/>
+<rect x="24" y="8" width="16" height="54" fill="#738392"/>
+<rect x="26" y="8" width="12" height="54" fill="#304552"/>
+<rect x="28" y="8" width="3" height="54" fill="#72b1c4"/>
+<rect x="33" y="8" width="3" height="54" fill="#608fa6"/>
+<g transform="translate(32 32)">
+  <use xlink:href="#dish" transform="translate(2 4) scale(1.2)" fill="#182d39" opacity=".59"/>
+  <use xlink:href="#dish" transform="translate(0 3) scale(1.15)" fill="#1d2935"/>
+  <use xlink:href="#dish" transform="scale(1.15)" fill="#707e87"/>
+  <use xlink:href="#dish" transform="translate(-1 -1) scale(1.08)" fill="#b4beba"/>
+  <use xlink:href="#dish" transform="scale(1.02)" fill="#435362"/>
+  <use xlink:href="#dish" transform="scale(.89)" fill="#223c49"/>
+</g>
+<use xlink:href="#bearing"/><use xlink:href="#bearing" transform="translate(64 0) scale(-1 1)"/>
+<g transform="translate(32 27)">
+  <use xlink:href="#dish" transform="translate(0 4) scale(.92)" fill="#273946"/>
+  <use xlink:href="#dish" transform="translate(0 2) scale(.9)" fill="#7e8d94"/>
+  <use xlink:href="#dish" transform="scale(.9)" fill="#edf0dc"/>
+  <use xlink:href="#dish" transform="translate(1 1) scale(.84)" fill="#b3c3be"/>
+  <use xlink:href="#dish" transform="scale(.74)" fill="#364f60"/>
+  <use xlink:href="#dish" transform="translate(0 1) scale(.67)" fill="#137380"/>
+  <use xlink:href="#dish" transform="translate(0 2) scale(.58)" fill="#2398a3"/>
+  <use xlink:href="#dish" transform="translate(0 2) scale(.46)" fill="#35cbce"/>
+  <use xlink:href="#dish" transform="translate(-1 3) scale(.33)" fill="#7effee"/>
+  <use xlink:href="#dish" transform="translate(-1 3) scale(.21)" fill="#cffff6"/>
+  <polygon points="-11,-4 -4,-4 -4,-11" fill="#7ee5e2"/>
+  <rect x="-5" y="-11" width="7" height="2" fill="#92fdf1"/>
+  <polygon points="-5,-9 -5,-5 -9,-5" fill="#e5ffff"/>
+  <use xlink:href="#dish" transform="scale(.95)" fill="#41ffed" opacity=".12"/>
+</g>
+<rect x="29" y="33" width="7" height="18" fill="#233545"/>
+<rect x="29" y="32" width="5" height="17" fill="#7b939c"/>
+<rect x="29" y="32" width="2" height="16" fill="#d0d9d4"/>
+<rect x="27" y="29" width="10" height="9" fill="#233545"/>
+<rect x="28" y="29" width="8" height="6" fill="#b8cdc6"/>
+<rect x="29" y="29" width="6" height="3" fill="#ecfff2"/>
+<rect x="22" y="46" width="20" height="10" fill="#233545"/>
+<rect x="23" y="46" width="18" height="8" fill="#798994"/>
+<rect x="23" y="46" width="17" height="3" fill="#bbc9c5"/>
+<rect x="26" y="48" width="12" height="5" fill="#1b4a5b"/>
+<rect x="27" y="49" width="10" height="2" fill="#5df7eb"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g id="diagonalLip">
+    <polygon points="0,0 0,128 128,128" fill="#101923"/>
+    <polygon points="0,4 0,128 124,128" fill="#64717b"/>
+    <polygon points="0,6 0,128 122,128" fill="#34414d"/>
+    <polygon points="0,11 0,128 117,128" fill="#283540"/>
+    <polygon points="0,13 0,128 115,128" fill="#19242e"/>
+    <polygon points="0,16 0,128 112,128" fill="#798790"/>
+    <polygon points="0,18 0,128 110,128" fill="#fffdf0"/>
+    <polygon points="0,21 0,128 107,128" fill="#c6ccc8"/>
+    <polygon points="0,23 0,128 105,128" fill="#98a3a8"/>
+    <polygon points="0,27 0,128 101,128" fill="#bdc4c1"/>
+    <polygon points="0,28 0,128 100,128" fill="#d9dad1"/>
+  </g>
+  <g id="cornerKeeper">
+    <polygon points="76,80 76,90 86,90" fill="#1a2530"/>
+    <polygon points="86,90 86,100 96,100" fill="#1a2530"/>
+    <polygon points="76,90 86,90 86,100" fill="#1a2530"/>
+    <polygon points="78,82 78,89 85,89" fill="#52626f"/>
+    <polygon points="85,89 85,96 92,96" fill="#52626f"/>
+    <polygon points="78,89 85,89 85,96" fill="#52626f"/>
+    <polygon points="78,82 78,87 83,87" fill="#9facb0"/>
+    <polygon points="85,89 85,96 92,96" fill="#455362"/>
+    <rect x="80" y="88" width="4" height="4" fill="#212e38"/>
+    <rect x="81" y="89" width="2" height="2" fill="#e4d9b3"/>
+    <rect x="85" y="93" width="3" height="3" fill="#212e38"/>
+    <rect x="86" y="94" width="1" height="1" fill="#bba87e"/>
+  </g>
+</svg>

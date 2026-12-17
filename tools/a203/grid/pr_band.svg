@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect y="31" width="128" height="66" fill="#d74332"/>
+  <g id="upperPiping">
+    <rect y="31" width="128" height="1" fill="#8e6948"/>
+    <rect y="32" width="128" height="2" fill="#c5a365"/>
+    <rect y="34" width="128" height="2" fill="#fff5d8"/>
+    <rect y="36" width="128" height="1" fill="#9e3026"/>
+    <rect y="37" width="128" height="2" fill="#e0563e"/>
+  </g>
+  <g id="lowerPiping">
+    <rect y="89" width="128" height="2" fill="#cd392e"/>
+    <rect y="91" width="128" height="1" fill="#a63229"/>
+    <rect y="92" width="128" height="2" fill="#f2e7c9"/>
+    <rect y="94" width="128" height="2" fill="#b58e53"/>
+    <rect y="96" width="128" height="1" fill="#efe5c4"/>
+  </g>
+  <g id="paintRegistration">
+    <polygon points="82,39 91,39 82,48" fill="#df4a37"/>
+    <polygon points="87,39 91,39 87,43" fill="#d74332"/>
+    <polygon points="92,39 96,39 92,43" fill="#e76b4a"/>
+    <polygon points="104,89 95,89 104,80" fill="#c93a2d"/>
+    <polygon points="99,89 95,89 99,85" fill="#d74332"/>
+    <polygon points="94,89 90,89 94,85" fill="#eda956"/>
+  </g>
+</svg>
