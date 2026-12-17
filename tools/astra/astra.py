@@ -21,6 +21,7 @@ Kullanım (depo kökünden):
 Kurallar: docs/astra/gorsel-sozlesmesi.md (görsel), docs/astra/teslim-bicimi.md (paket)
 """
 import json, os, re, shutil, struct, sys
+from pathlib import Path
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 GAME = os.path.join(ROOT, "game")
@@ -324,6 +325,13 @@ def _walk(root):
             yield p, os.path.relpath(p, root).replace(os.sep, "/")
 
 
+def deletion_roots(paths):
+    """Godot sidecars are already removed with their owner, even in older installers."""
+    names = set(paths)
+    return sorted(name for name in names
+                  if not (name.endswith((".uid", ".import")) and name.rsplit(".", 1)[0] in names))
+
+
 def cmd_teslim(pkg, apply):
     pkg = os.path.abspath(pkg)
     files_dir = os.path.join(pkg, "dosyalar")
@@ -339,7 +347,7 @@ def cmd_teslim(pkg, apply):
     if not os.path.isfile(rep):
         errors.append("TESLIM.md yok (K3 teslim raporu, docs/astra/promptlar.md)")
     else:
-        report = open(rep, encoding="utf-8", errors="replace").read()
+        report = Path(rep).read_text(encoding="utf-8", errors="replace")
         for h in TESLIM_HEADS:
             if h not in report:
                 errors.append(f"TESLIM.md: '{h}' başlığı yok")
@@ -348,7 +356,7 @@ def cmd_teslim(pkg, apply):
     deletes = []
     dl = os.path.join(pkg, "SILINECEK.txt")
     if os.path.isfile(dl):
-        for line in open(dl, encoding="utf-8").read().splitlines():
+        for line in Path(dl).read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
@@ -359,6 +367,7 @@ def cmd_teslim(pkg, apply):
                 errors.append(f"SILINECEK.txt: '{line}' depoda yok")
                 continue
             deletes.append(line)
+    deletes = deletion_roots(deletes)
     if not os.path.isdir(files_dir) and not deletes:
         errors.append("dosyalar/ klasörü yok ve SILINECEK.txt boş: teslim edilecek bir şey yok")
     plan, new, changed, same = [], 0, 0, 0
@@ -384,7 +393,7 @@ def cmd_teslim(pkg, apply):
             if r.startswith("game/assets/") and name.endswith((".png", ".jpg")):
                 images = True
             if name.endswith(TEXT_EXT) or name in (".gitattributes", ".gitignore"):
-                raw = open(p, "rb").read()
+                raw = Path(p).read_bytes()
                 if raw.startswith(b"\xef\xbb\xbf"):
                     errors.append(f"{r}: UTF-8 BOM var; BOM'suz UTF-8 olmalı")
                 try:
@@ -426,7 +435,7 @@ def cmd_teslim(pkg, apply):
                     errors.append(f"{r}: filter=lfs yasak (Git LFS kullanılmıyor)")
             target = os.path.join(ROOT, r)
             if os.path.exists(target):
-                if open(target, "rb").read() == open(p, "rb").read():
+                if Path(target).read_bytes() == Path(p).read_bytes():
                     same += 1
                     warns.append(f"{r}: depodakiyle birebir aynı (gereksiz; silebilirsin)")
                 else:
@@ -487,6 +496,7 @@ def cmd_paket(out):
         else:
             copied.append(path)
         i += 1
+    deleted = deletion_roots(deleted)
     copied = [c for c in copied if not c.endswith((".import", ".uid"))]
     for c in copied:
         t = os.path.join(out, "dosyalar", c)

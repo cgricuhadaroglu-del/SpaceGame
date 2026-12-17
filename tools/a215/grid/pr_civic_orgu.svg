@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 64 64">
+<defs>
+ <g id="unit">
+  <rect width="16" height="16" fill="#080d15"/>
+  <rect x="1" y="1" width="14" height="14" fill="#828d99"/>
+  <rect x="1" y="1" width="13" height="12" fill="#e8eae3"/>
+  <polygon points="1,1 6,1 1,6" fill="#ffffff"/>
+  <rect x="3" y="3" width="10" height="9" fill="#373844"/>
+  <rect x="4" y="4" width="8" height="7" fill="#0d1019"/>
+  <rect x="5" y="6" width="6" height="2" fill="#b82327"/>
+  <rect x="9" y="6" width="2" height="2" fill="#ff604d"/>
+  <rect x="4" y="13" width="6" height="1" fill="#554849"/>
+ <g id="finishunit">
+
+<g fill="#414955"><rect x="1.5" y="1.5" width="1" height="1"/><rect x="12" y="1.5" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/></g>
+<rect x="6" y="1" width="3" height="2" fill="#949ba9"/>
+<rect x="7" y="1" width="1" height="2" fill="#111728"/>
+<rect x="1" y="7" width="2" height="1" fill="#697584"/>
+<rect x="12" y="8" width="3" height="1" fill="#697584"/>
+<rect x="7" y="5" width="1" height="4" fill="#0e1520"/>
+<g fill="#94969f"><rect x="5" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/></g>
+<rect x="9" y="12" width="4" height="1" fill="#fffcf7"/>
+
+</g>
+</g>
+ <g id="node">
+  <rect width="14" height="14" fill="#090c17"/>
+  <rect x="1" y="1" width="12" height="12" fill="#414456"/>
+  <rect x="2" y="2" width="10" height="10" fill="#181a27"/>
+  <rect x="4" y="4" width="6" height="6" fill="#9e212e"/>
+  <rect x="5" y="5" width="4" height="4" fill="#181721"/>
+  <rect x="6" y="6" width="2" height="2" fill="#ff684b"/>
+ <g id="finishnode">
+
+<rect x="2" y="2" width="6" height="1" fill="#84929e"/>
+<rect x="2" y="3" width="1" height="3" fill="#cecdcd"/>
+<rect x="8" y="11" width="4" height="1" fill="#92857e"/>
+<rect x="11" y="8" width="1" height="3" fill="#70818b"/>
+<rect x="2" y="9" width="2" height="2" fill="#aa2b23"/>
+<rect x="10" y="2" width="2" height="2" fill="#fe3a27"/>
+
+</g>
+</g>
+ <g id="chip">
+  <rect width="6" height="6" fill="#0a0c17"/>
+  <rect x="1" y="1" width="4" height="4" fill="#a7b1b8"/>
+  <rect x="2" y="2" width="2" height="2" fill="#ef523c"/>
+ </g>
+</defs>
+<rect x="4" y="22" width="56" height="16" fill="#161723"/>
+<rect x="10" y="12" width="44" height="4" fill="#7d8897"/>
+<rect x="7" y="32" width="50" height="20" fill="#141622"/>
+<rect x="22" y="11" width="20" height="45" fill="#661826"/>
+<rect x="5" y="28" width="54" height="2" fill="#f34330"/>
+<use xlink:href="#unit" x="24" y="1"/>
+<use xlink:href="#node" x="3" y="7"/><use xlink:href="#node" x="47" y="7"/>
+<use xlink:href="#chip" x="8" y="21"/><use xlink:href="#chip" x="50" y="21"/>
+<use xlink:href="#unit" x="1" y="30"/><use xlink:href="#unit" x="47" y="30"/>
+<use xlink:href="#chip" x="9" y="46"/><use xlink:href="#chip" x="49" y="46"/>
+<rect x="18" y="18" width="28" height="36" fill="#101422"/>
+<rect x="20" y="20" width="24" height="31" fill="#889099"/>
+<rect x="20" y="20" width="23" height="29" fill="#e8e7df"/>
+<rect x="23" y="23" width="18" height="14" fill="#191923"/>
+<rect x="25" y="25" width="14" height="2" fill="#e42d23"/>
+<rect x="25" y="28" width="2" height="6" fill="#ed412b"/>
+<rect x="28" y="32" width="11" height="2" fill="#a72922"/>
+<rect x="35" y="28" width="4" height="4" fill="#fc5947"/>
+<rect x="29" y="29" width="3" height="2" fill="#faaf88"/>
+<rect x="24" y="40" width="16" height="7" fill="#171822"/>
+<rect x="27" y="43" width="10" height="1" fill="#d81e2b"/>
+<use xlink:href="#node" x="15" y="49"/><use xlink:href="#node" x="35" y="49"/>
+<g id="finish">
+
+<g id="bus">
+ <rect x="17" y="13" width="5" height="2" fill="#2e3c50"/>
+ <rect x="19" y="12" width="1" height="4" fill="#fbfbf6"/>
+ <rect x="15" y="22" width="1" height="5" fill="#697c92"/>
+ <rect x="17" y="29" width="1" height="17" fill="#697c92"/>
+ <rect x="18" y="30" width="2" height="4" fill="#b21d22"/>
+ <rect x="20" y="20" width="11" height="1" fill="white"/>
+ <rect x="21" y="21" width="2" height="2" fill="#535661"/>
+ <rect x="27" y="20" width="1" height="3" fill="#3b4251"/>
+ <rect x="21" y="25" width="1" height="9" fill="#a4a8b6"/>
+ <rect x="20" y="28" width="3" height="2" fill="#333746"/>
+ <rect x="24" y="26" width="15" height=".5" fill="#fe9172"/>
+ <rect x="24" y="35" width="6" height="1" fill="#6b6974"/>
+ <rect x="20" y="38" width="10" height="1" fill="#8d8f91"/>
+ <rect x="21" y="40" width="2" height="6" fill="#485163"/>
+ <rect x="21" y="42" width="2" height="1" fill="#aaaab3"/>
+ <rect x="21" y="47" width="2" height="1" fill="#131722"/>
+ <rect x="26" y="47" width="6" height="1" fill="#89919d"/>
+ <rect x="29" y="51" width="2" height="3" fill="#9f2524"/>
+</g>
+<use xlink:href="#bus" transform="translate(64 0) scale(-1 1)"/>
+<rect x="31" y="23" width="1" height="5" fill="#161722"/>
+<rect x="32" y="31" width="1" height="6" fill="#161722"/>
+<rect x="35" y="30" width="4" height="1" fill="#5b151d"/>
+<rect x="29" y="38" width="6" height="1" fill="#c53322"/>
+
+</g>
+</svg>

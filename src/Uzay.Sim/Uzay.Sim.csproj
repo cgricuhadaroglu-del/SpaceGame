@@ -9,7 +9,7 @@
   </PropertyGroup>
   <!-- Aynı modül yerleşimleri Grid'e de paketlenir. Simülasyon sadece hücreleri okur. -->
   <ItemGroup>
-    <EmbeddedResource Include="../../tools/a213/grid/station_*.svg;../../tools/a213/grid/gate_frame.svg"
+    <EmbeddedResource Include="../../tools/a215/grid/station_*.svg;../../tools/a215/grid/gate_frame.svg"
                       LogicalName="Structure.%(Filename)" />
   </ItemGroup>
 </Project>

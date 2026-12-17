@@ -8,6 +8,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../tools/a215/grid/planet_light.gdshader" LogicalName="Uzay.PlanetLight" />
     <ProjectReference Include="..\src\Uzay.Sim\Uzay.Sim.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="128" viewBox="0 0 128 64">
+  <rect x="0" y="0" width="128" height="64" fill="#17141d"/>
+  <g id="spine">
+  <polygon points="1,1 1,31 31,31" fill="#673e54"/>
+  <polygon points="1,1 31,1 31,31" fill="#3a303d"/>
+  <polygon points="10,7 10,29 32,29" fill="#974160"/>
+  <polygon points="24,3 53,3 53,32" fill="#7d6578"/>
+  <rect x="53" y="3" width="39" height="29" fill="#4a454a"/>
+  <polygon points="92,3 92,32 121,32" fill="#6a5a6c"/>
+  <polygon points="71,8 95,8 95,32" fill="#d96699"/>
+  <polygon points="80,8 95,8 95,23" fill="#382d3a"/>
+  <rect x="40" y="16" width="34" height="13" fill="#1f1a21"/>
+  <polygon points="40,16 40,29 27,29" fill="#251e27"/>
+  <polygon points="74,16 74,29 87,29" fill="#251e27"/>
+  <rect x="43" y="18" width="28" height="7" fill="#dd4820"/>
+  <polygon points="71,18 71,25 78,25" fill="#ff8421"/>
+  <rect x="49" y="20" width="19" height="3" fill="#ffdb6e"/>
+  <polygon points="96,9 96,31 118,31" fill="#191523"/>
+  <polygon points="96,16 96,31 111,31" fill="#f85722"/>
+  <polygon points="96,20 96,31 107,31" fill="#342736"/>
+  <rect x="4" y="30" width="120" height="2" fill="#29161e"/>
+  <rect x="30" y="31" width="91" height="1" fill="#ff8c28"/>
+  </g>
+  <use xlink:href="#spine" transform="translate(0 64) scale(1 -1)"/>
+</svg>

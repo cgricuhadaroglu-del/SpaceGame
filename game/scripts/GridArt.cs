@@ -5,13 +5,13 @@ using System.IO;
 
 namespace Uzay.Game;
 
-/// <summary>Single source for authored A213 sprites in the editor and the packaged game.</summary>
+/// <summary>Single source for authored A215 sprites in the editor and the packaged game.</summary>
 internal static class GridArt
 {
     private static readonly Dictionary<string, ImageTexture> Textures = new(StringComparer.Ordinal);
     private static readonly string Grid = Path.Combine(Path.GetDirectoryName(OS.GetExecutablePath())!, "Grid");
     private static readonly string Source = Path.GetFullPath(Path.Combine(
-        ProjectSettings.GlobalizePath("res://"), "..", "tools", "a213", "grid"));
+        ProjectSettings.GlobalizePath("res://"), "..", "tools", "a215", "grid"));
 
     internal static ImageTexture Get(string name)
     {
@@ -21,10 +21,10 @@ internal static class GridArt
         var path = Path.Combine(Source, file);
         if (!File.Exists(path)) path = Path.Combine(Source, "interior", file);
         if (!File.Exists(path)) path = Path.Combine(Grid, file);
-        if (!File.Exists(path)) throw new FileNotFoundException($"Missing A213 sprite '{name}'", path);
+        if (!File.Exists(path)) throw new FileNotFoundException($"Missing A215 sprite '{name}'", path);
         using var image = new Image();
         if (image.LoadSvgFromString(File.ReadAllText(path)) != Error.Ok || image.IsEmpty())
-            throw new InvalidDataException($"Invalid A213 sprite '{path}'");
+            throw new InvalidDataException($"Invalid A215 sprite '{path}'");
         image.FixAlphaEdges();
         image.GenerateMipmaps();
         return Textures[name] = ImageTexture.CreateFromImage(image);

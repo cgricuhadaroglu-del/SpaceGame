@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="-128 -128 256 256">
+  <defs>
+    <!-- Limb scattering. The principal band is centred on the planetary edge
+         at a radius of 98.5 units; the farthest grains are deliberately faint. -->
+    <g id="arc">
+      <rect x="0" y="-12.75" width="1" height="1"/>
+      <rect x="1" y="-12.75" width="1" height="1"/>
+      <rect x="2" y="-12.5" width="1" height="1"/>
+      <rect x="3" y="-12.25" width="1" height="1"/>
+      <rect x="4" y="-12" width="1" height="1"/>
+      <rect x="5" y="-11.75" width="1" height="1"/>
+      <polygon points="5.75,-11.75 6.75,-10.75 5.75,-10.75"/>
+      <rect x="5.5" y="-11" width=".75" height=".75"/>
+      <rect x="6" y="-11.25" width="1" height="1"/>
+      <polygon points="7,-11.25 8,-10.25 7,-10.25"/>
+      <polygon points="6,-10.25 7,-10.25 7,-9.25"/>
+      <rect x="6.75" y="-10.25" width=".75" height=".75"/>
+      <rect x="7.25" y="-10.25" width=".75" height=".75"/>
+      <polygon points="8,-10.25 9.5,-8.75 8,-8.75"/>
+      <polygon points="6.75,-9.75 8.5,-9.75 8.5,-8"/>
+      <rect x="8.25" y="-9" width=".75" height=".75"/>
+      <rect x="8.75" y="-8.75" width=".5" height=".5"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(90) scale(-1 1)"/>
+    </g>
+    <g id="rim">
+      <use xlink:href="#quarter"/>
+      <use xlink:href="#quarter" transform="rotate(90)"/>
+      <use xlink:href="#quarter" transform="rotate(180)"/>
+      <use xlink:href="#quarter" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use xlink:href="#rim" transform="scale(10)" opacity=".012"/>
+    <use xlink:href="#rim" transform="scale(9.75)" opacity=".023"/>
+    <use xlink:href="#rim" transform="scale(9.5)" opacity=".035"/>
+    <use xlink:href="#rim" transform="scale(9.25)" opacity=".056"/>
+    <use xlink:href="#rim" transform="scale(9)" opacity=".095"/>
+    <use xlink:href="#rim" transform="scale(8.75)" opacity=".135"/>
+    <use xlink:href="#rim" transform="scale(8.5)" opacity=".21"/>
+    <use xlink:href="#rim" transform="scale(8.25)" opacity=".33"/>
+    <use xlink:href="#rim" transform="scale(8)" opacity=".64"/>
+    <use xlink:href="#rim" transform="scale(7.75)" opacity=".32"/>
+    <use xlink:href="#rim" transform="scale(7.5)" opacity=".16"/>
+    <use xlink:href="#rim" transform="scale(7.25)" opacity=".077"/>
+    <use xlink:href="#rim" transform="scale(7)" opacity=".03"/>
+    <use xlink:href="#rim" transform="scale(6.75)" opacity=".016"/>
+  </g>
+</svg>

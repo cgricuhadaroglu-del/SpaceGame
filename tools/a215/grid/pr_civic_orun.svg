@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 64 64">
+<defs>
+ <g id="bud">
+  <rect x="3" width="8" height="18" fill="#102636"/>
+  <rect x="1" y="3" width="12" height="12" fill="#213d41"/>
+  <rect x="3" y="2" width="8" height="14" fill="#6c53a0"/>
+  <rect x="2" y="5" width="10" height="8" fill="#9776d9"/>
+  <polygon points="3,6 3,12 9,6" fill="#e9a9ff"/>
+  <polygon points="11,12 11,6 5,12" fill="#c577e9"/>
+  <rect x="5" y="3" width="4" height="3" fill="#f5ddff"/>
+  <rect x="4" y="14" width="6" height="2" fill="#5a406c"/>
+ <g id="finishbud">
+
+<polygon points="4,11 7,11 7,8" fill="#a86dc1"/>
+<polygon points="8,11 11,11 11,8" fill="#fcb4ff"/>
+<rect x="3" y="12" width="8" height="1" fill="#653c83"/>
+<rect x="6" y="13" width="2" height="2" fill="#d090fd"/>
+<rect x="4" y="4" width="2" height="2" fill="#e6afff"/>
+<rect x="8" y="4" width="2" height="2" fill="#ffefff"/>
+<rect x="6" y="7" width="2" height="2" fill="#ffffff"/>
+
+</g>
+</g>
+ <g id="horn">
+  <polygon points="3,22 19,22 19,6" fill="#0c2732"/>
+  <rect x="3" y="22" width="12" height="16" fill="#092332"/>
+  <rect x="7" y="17" width="11" height="28" fill="#152b3a"/>
+  <rect x="12" y="23" width="11" height="26" fill="#164744"/>
+  <polygon points="13,49 32,49 32,30" fill="#123935"/>
+  <polygon points="8,38 19,38 19,49" fill="#328268"/>
+  <polygon points="5,22 18,22 18,9" fill="#50a885"/>
+  <polygon points="8,22 18,22 18,12" fill="#2e6663"/>
+  <rect x="5" y="22" width="9" height="13" fill="#368575"/>
+  <rect x="6" y="22" width="3" height="9" fill="#87dbac"/>
+  <polygon points="8,31 8,37 14,37" fill="#6dc197"/>
+  <polygon points="13,40 18,40 13,35" fill="#73ded4"/>
+  <polygon points="15,14 21,14 21,8" fill="#f3b4ff"/>
+  <polygon points="21,14 21,8 27,8" fill="#9666c9"/>
+  <polygon points="10,11 20,11 20,1" fill="#cc93ec"/>
+  <polygon points="15,11 20,11 20,6" fill="#f5d2ff"/>
+  <use xlink:href="#bud" x="10" y="22"/>
+  <rect x="17" y="42" width="13" height="9" fill="#4da899"/>
+  <polygon points="16,47 24,47 24,55" fill="#4a8b78"/>
+  <polygon points="24,51 32,51 32,59" fill="#154b49"/>
+ <g id="finishhorn">
+
+<polygon points="13,20 17,20 17,16" fill="#a0e5bb"/>
+<polygon points="10,21 13,21 13,18" fill="#144048"/>
+<rect x="5" y="23" width="4" height="1" fill="#234f50"/>
+<rect x="6" y="26" width="3" height="1" fill="#234f50"/>
+<rect x="7" y="30" width="2" height="3" fill="#4eaa8a"/>
+<rect x="10" y="37" width="2" height="2" fill="#b9fbd9"/>
+<polygon points="12,40 17,40 17,45" fill="#18404a"/>
+<polygon points="19,42 25,42 25,48" fill="#1c5b59"/>
+<polygon points="17,44 21,44 21,48" fill="#abeec0"/>
+<polygon points="18,47 23,47 23,52" fill="#225157"/>
+<rect x="21" y="48" width="2" height="2" fill="#76cc9d"/>
+<polygon points="25,51 30,51 30,56" fill="#7ed6a3"/>
+
+</g>
+</g>
+</defs>
+<rect x="20" y="34" width="24" height="18" fill="#0f2f42"/>
+<rect x="24" y="28" width="16" height="29" fill="#26625c"/>
+<use xlink:href="#horn"/><use xlink:href="#horn" transform="translate(64 0) scale(-1 1)"/>
+<g fill="#549f83">
+ <rect x="22" y="28" width="20" height="16"/><rect x="25" y="22" width="14" height="30"/>
+ <polygon points="25,23 32,23 32,16"/><polygon points="39,23 32,23 32,16"/>
+</g>
+<use xlink:href="#bud" x="25" y="22"/>
+<rect x="23" y="41" width="18" height="6" fill="#143a4a"/>
+<rect x="26" y="42" width="12" height="3" fill="#32ab94"/>
+<rect x="29" y="48" width="6" height="7" fill="#163e49"/>
+<rect x="31" y="48" width="2" height="6" fill="#7cdebd"/>
+<g fill="#91e0c2"><rect x="4" y="15" width="2" height="2"/><rect x="10" y="7" width="2" height="2"/><rect x="57" y="14" width="2" height="2"/></g>
+</svg>

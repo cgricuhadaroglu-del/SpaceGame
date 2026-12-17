@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 64 64">
+<defs>
+ <g id="pipe">
+  <rect x="1" width="6" height="25" fill="#151820"/>
+  <rect x="2" y="1" width="4" height="22" fill="#71645b"/>
+  <rect x="2" y="4" width="1" height="16" fill="#b5ab92"/>
+  <rect y="1" width="8" height="6" fill="#483735"/>
+  <rect x="1" y="2" width="6" height="2" fill="#a99375"/>
+  <rect y="9" width="8" height="3" fill="#d44624"/>
+ </g>
+ <g id="teeth">
+  <polygon points="0,0 6,0 6,6" fill="#decaa7"/>
+  <polygon points="0,0 0,6 6,6" fill="#531f19"/>
+ </g>
+ <g id="nails" fill="#c5b29d"><rect width="2" height="2"/><rect x="6" width="2" height="2"/><rect x="12" width="2" height="2"/></g>
+</defs>
+<g fill="#15141c">
+ <rect x="5" y="21" width="23" height="29"/><rect x="16" y="25" width="32" height="30"/>
+ <rect x="31" y="18" width="21" height="26"/><rect x="45" y="35" width="16" height="21"/>
+ <polygon points="5,38 5,33 0,38"/>
+ <polygon points="52,38 52,26 64,26"/>
+</g>
+<use xlink:href="#pipe" x="7" y="8"/><use xlink:href="#pipe" x="15" y="2"/>
+<use xlink:href="#pipe" x="34" y="14"/>
+<rect x="11" y="18" width="15" height="25" fill="#3f3130"/>
+<rect x="7" y="23" width="17" height="16" fill="#982e21"/>
+<polygon points="7,23 7,35 19,23" fill="#d85132"/>
+<rect x="8" y="24" width="15" height="2" fill="#fa9060"/>
+<rect x="6" y="36" width="14" height="15" fill="#776358"/>
+<polygon points="6,36 6,48 18,36" fill="#957c63"/>
+<rect x="9" y="38" width="4" height="9" fill="#392b2d"/>
+<rect x="15" y="38" width="2" height="9" fill="#433039"/>
+<polygon points="46,30 46,19 57,19" fill="#b5a381"/>
+<polygon points="46,30 57,30 57,19" fill="#714b3b"/>
+<polygon points="38,20 49,20 49,9" fill="#312627"/>
+<rect x="31" y="20" width="18" height="17" fill="#645149"/>
+<rect x="36" y="22" width="9" height="6" fill="#30232a"/>
+<g fill="#ff612a"><rect x="37" y="23" width="3" height="3"/><rect x="41" y="23" width="3" height="3"/></g>
+<rect x="19" y="28" width="26" height="22" fill="#241a1d"/>
+<rect x="21" y="29" width="22" height="13" fill="#6a6057"/>
+<polygon points="43,29 43,42 30,42" fill="#504138"/>
+<use xlink:href="#nails" x="23" y="30"/>
+<rect x="23" y="34" width="17" height="5" fill="#181627"/>
+<rect x="24" y="35" width="8" height="2" fill="#ffba58"/><rect x="34" y="35" width="4" height="2" fill="#ff5c16"/>
+<rect x="25" y="40" width="14" height="8" fill="#972f24"/><rect x="26" y="41" width="12" height="5" fill="#351d20"/>
+<rect x="45" y="34" width="14" height="19" fill="#7b3025"/>
+<polygon points="45,34 57,34 45,46" fill="#cd452b"/>
+<rect x="49" y="39" width="8" height="13" fill="#514343"/>
+<rect x="50" y="41" width="5" height="2" fill="#b6ad91"/><rect x="50" y="46" width="5" height="2" fill="#161823"/>
+<use xlink:href="#teeth" x="19" y="49"/><use xlink:href="#teeth" x="25" y="49"/><use xlink:href="#teeth" x="31" y="49"/><use xlink:href="#teeth" x="37" y="49"/>
+<use xlink:href="#nails" x="19" y="55"/>
+<polygon points="8,50 19,50 19,61" fill="#312725"/>
+<polygon points="42,55 46,55 42,59" fill="#dc4d33"/>
+<g id="finish">
+
+<rect x="12" y="19" width="12" height="1" fill="#746251"/>
+<rect x="12" y="21" width="9" height="1" fill="#231d22"/>
+<polygon points="10,26 18,26 10,34" fill="#833523"/>
+<polygon points="10,27 14,27 10,31" fill="#d7844f"/>
+<rect x="9" y="29" width="1" height="5" fill="#e0ae76"/>
+<rect x="13" y="32" width="6" height="2" fill="#2b2425"/>
+<rect x="14" y="32" width="4" height="1" fill="#ebc9a7"/>
+<rect x="7" y="36" width="12" height="1" fill="#cdad8a"/>
+<g fill="#a8927f"><rect x="10" y="39" width="2" height="1"/><rect x="10" y="41" width="2" height="1"/><rect x="10" y="43" width="2" height="1"/></g>
+<rect x="7" y="48" width="11" height="1" fill="#3c2a2b"/>
+<rect x="32" y="21" width="2" height="6" fill="#322822"/>
+<rect x="32" y="21" width="2" height="2" fill="#cfb18c"/>
+<rect x="46" y="22" width="1" height="5" fill="#3e3533"/>
+<rect x="21" y="33" width="21" height="1" fill="#c2a77c"/>
+<rect x="28" y="35" width="1" height="3" fill="#403339"/>
+<rect x="21" y="43" width="3" height="4" fill="#785953"/>
+<rect x="41" y="44" width="3" height="4" fill="#705039"/>
+<rect x="46" y="35" width="10" height="1" fill="#ebad6c"/>
+<rect x="46" y="38" width="2" height="2" fill="#191512"/>
+<rect x="49" y="39" width="8" height="1" fill="#bba187"/>
+<rect x="50" y="44" width="5" height="1" fill="#cca876"/>
+<rect x="54" y="46" width="1" height="2" fill="#ffa42e"/>
+<rect x="51" y="50" width="5" height="1" fill="#2f2422"/>
+
+</g>
+</svg>

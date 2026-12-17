@@ -103,6 +103,7 @@ public partial class WorldDecor
         DrawTextureRect(GridArt.Get("station_" + kind), area, false, ink);
         if (level >= 4) DrawTextureRect(GridArt.Get("hub"), area, false, ink);
 
+        CivicPort.Draw(this,c,width*.5f,style ?? "kehribar",SkySeconds,Settings.VfxScale < .45f,kind);
         if (DemoStationGrid == 0 && ZoomTier <= 1)
         {
             double clock = _sim.Clock.SimSeconds + _sim.Clock.Alpha * Uzay.Sim.SimClock.StepSeconds;

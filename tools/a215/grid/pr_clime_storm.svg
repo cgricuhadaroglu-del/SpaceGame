@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <!-- Cumulonimbus towers and descending rain shafts in a turning front. -->
+    <g id="tower">
+      <rect x="-4" y="-4" width="8" height="8" opacity=".25"/>
+      <polygon points="-6,0 0,0 0,-6" opacity=".42"/>
+      <polygon points="6,0 0,0 0,-6" opacity=".3"/>
+      <polygon points="6,0 0,0 0,6" opacity=".29"/>
+      <polygon points="-6,0 0,0 0,6" opacity=".24"/>
+      <rect x="-3" y="-3" width="5" height="5" opacity=".69"/>
+      <rect x="1" y="-2" width="3" height="3" opacity=".58"/>
+      <rect x="-2" y="-5" width="3" height="3" opacity=".32"/>
+      <rect x="-1" y="2" width="2" height="2" opacity=".62"/>
+      <polygon points="2,2 2,-1 5,2" opacity=".38"/>
+    </g>
+    <g id="bank">
+      <use xlink:href="#tower" transform="translate(-2 -5) scale(.68)"/>
+      <use xlink:href="#tower" transform="translate(1 -3) scale(.56)"/>
+      <use xlink:href="#tower"/>
+      <use xlink:href="#tower" transform="translate(-1 5) scale(.76)"/>
+      <use xlink:href="#tower" transform="translate(3 3) scale(.53)"/>
+      <use xlink:href="#tower" transform="translate(3 8) scale(.36)"/>
+      <polygon points="-6,7 -3,7 -3,10" opacity=".62"/>
+      <rect x="-4" y="3" width="2" height="2" opacity=".44"/>
+    </g>
+    <g id="arm">
+      <use xlink:href="#bank" transform="translate(-5 2) scale(.32)"/>
+      <use xlink:href="#bank" transform="translate(-5 -4) scale(.48)"/>
+      <use xlink:href="#bank" transform="translate(-2 -9) scale(.58)"/>
+      <use xlink:href="#bank" transform="translate(2 -10) scale(.63)"/>
+      <use xlink:href="#bank" transform="translate(6 -8) scale(.78)"/>
+      <use xlink:href="#bank" transform="translate(10 -1) scale(.87)"/>
+      <use xlink:href="#bank" transform="translate(12 9) scale(.96)"/>
+      <use xlink:href="#bank" transform="translate(10 21) scale(.86)"/>
+      <use xlink:href="#bank" transform="translate(5 29) scale(.82)"/>
+      <use xlink:href="#bank" transform="translate(-2 34) scale(.6)"/>
+      <use xlink:href="#bank" transform="translate(-7 36) scale(.48)"/>
+      <use xlink:href="#tower" transform="translate(-13 36) scale(.45)"/>
+      <use xlink:href="#tower" transform="translate(-17 33) scale(.27)"/>
+    </g>
+    <g id="swirl">
+      <use xlink:href="#arm" transform="scale(.94)" opacity=".84"/>
+      <use xlink:href="#arm" transform="rotate(180)"/>
+      <use xlink:href="#arm" transform="scale(1.52)" opacity=".37"/>
+      <use xlink:href="#bank" transform="translate(-14 -20) scale(.93)" opacity=".54"/>
+      <use xlink:href="#bank" transform="translate(-8 -35) scale(.83)" opacity=".43"/>
+      <use xlink:href="#bank" transform="translate(-11 -27) scale(.64)" opacity=".81"/>
+      <use xlink:href="#bank" transform="translate(4 6) scale(.63)"/>
+      <use xlink:href="#bank" transform="translate(-5 -2) scale(.55)"/>
+      <use xlink:href="#tower" transform="translate(-3 5) scale(.77)"/>
+      <use xlink:href="#tower" transform="translate(3 -5) scale(.61)"/>
+    </g>
+    <g id="front">
+      <use xlink:href="#tower" transform="translate(-21 10) scale(.33)"/>
+      <use xlink:href="#bank" transform="translate(-14 8) scale(.58)"/>
+      <use xlink:href="#bank" transform="translate(-9 4) scale(.77)"/>
+      <use xlink:href="#bank" transform="translate(-4 6) scale(.64)"/>
+      <use xlink:href="#bank"/>
+      <use xlink:href="#bank" transform="translate(7 -3) scale(.84)"/>
+      <use xlink:href="#bank" transform="translate(11 -8) scale(.49)"/>
+      <use xlink:href="#tower" transform="translate(17 -11) scale(.58)"/>
+      <use xlink:href="#tower" transform="translate(23 -10) scale(.31)"/>
+      <use xlink:href="#tower" transform="translate(29 -17) scale(.18)"/>
+    </g>
+    <g id="hurricane">
+      <use xlink:href="#arm" transform="translate(1 3)" fill="#577a9f" opacity=".66"/>
+      <use xlink:href="#bank" transform="translate(-9 5) scale(1.43)" fill="#799ec5" opacity=".73"/>
+      <use xlink:href="#bank" transform="translate(-10 -9) scale(1.28)" fill="#567da2" opacity=".61"/>
+      <use xlink:href="#swirl" fill="#f5fcff"/>
+      <use xlink:href="#bank" transform="translate(3 -8) scale(.37)" fill="#ffffff"/>
+      <use xlink:href="#front" transform="translate(20 -12) scale(.87)" fill="#b3d6ec" opacity=".78"/>
+      <use xlink:href="#front" transform="translate(-18 17) scale(.74)" fill="#e3efff" opacity=".86"/>
+      <use xlink:href="#front" transform="translate(11 29) scale(.68)" fill="#effbff" opacity=".6"/>
+    </g>
+    <g id="belts" fill="#ecfaff">
+      <use xlink:href="#front" transform="translate(-2 25) scale(1.04)"/>
+      <use xlink:href="#front" transform="translate(5 93) scale(.92 -.92)"/>
+      <use xlink:href="#front" transform="translate(-6 129) scale(.75)"/>
+      <use xlink:href="#front" transform="translate(0 192) scale(1.26 -1.26)"/>
+      <use xlink:href="#front" transform="translate(8 243) scale(.83)"/>
+    </g>
+  </defs>
+  <use xlink:href="#belts"/>
+  <use xlink:href="#belts" x="256"/>
+  <g fill="#d2e8f6">
+    <use xlink:href="#front" transform="translate(41 11) scale(.89 -.89)"/>
+    <use xlink:href="#front" transform="translate(74 28) scale(1.16)"/>
+    <use xlink:href="#front" transform="translate(128 22) scale(.92 -.92)"/>
+    <use xlink:href="#front" transform="translate(159 33) scale(.79)"/>
+    <use xlink:href="#front" transform="translate(202 47) scale(1.2)"/>
+    <use xlink:href="#front" transform="translate(42 81) scale(.73)"/>
+    <use xlink:href="#front" transform="translate(91 90) scale(1.23 -1.23)"/>
+    <use xlink:href="#front" transform="translate(147 116) scale(1.12 -1.12)"/>
+    <use xlink:href="#front" transform="translate(203 120) scale(1.38)"/>
+    <use xlink:href="#front" transform="translate(52 188) scale(.82 -.82)"/>
+    <use xlink:href="#front" transform="translate(93 205) scale(1.23)"/>
+    <use xlink:href="#front" transform="translate(163 185) scale(1.04 -1.04)"/>
+    <use xlink:href="#front" transform="translate(207 205) scale(.78)"/>
+    <use xlink:href="#front" transform="translate(43 230) scale(.96)"/>
+    <use xlink:href="#front" transform="translate(103 238) scale(1.23 -1.23)"/>
+    <use xlink:href="#front" transform="translate(152 228) scale(.9)"/>
+    <use xlink:href="#front" transform="translate(197 231) scale(1.12 -1.12)"/>
+  </g>
+  <use xlink:href="#hurricane" transform="translate(59 143) scale(1.18)"/>
+  <use xlink:href="#hurricane" transform="translate(134 73) scale(-.92 .92)"/>
+  <use xlink:href="#hurricane" transform="translate(198 165) scale(.78)"/>
+  <g fill="#f2faff">
+    <use xlink:href="#swirl" transform="translate(212 72) scale(-.56 .56)"/>
+    <use xlink:href="#front" transform="translate(192 79) scale(-.71)"/>
+    <use xlink:href="#arm" transform="translate(53 50) scale(-.61 .61)"/>
+    <use xlink:href="#front" transform="translate(36 51) scale(-.78)"/>
+    <use xlink:href="#front" transform="translate(115 178) scale(.61 -.61)"/>
+    <use xlink:href="#arm" transform="translate(115 175) scale(.49)"/>
+    <use xlink:href="#front" transform="translate(180 91) scale(.5 -.5)" opacity=".63"/>
+    <use xlink:href="#front" transform="translate(47 199) scale(.55)" opacity=".67"/>
+  </g>
+</svg>

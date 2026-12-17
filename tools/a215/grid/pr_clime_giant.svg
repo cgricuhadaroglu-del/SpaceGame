@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <g id="pair">
+      <rect width="8" height="8"/>
+      <rect x="8" width="8" height="8"/>
+    </g>
+    <g id="thirtytwo">
+      <use xlink:href="#pair"/>
+      <use xlink:href="#pair" x="16"/>
+    </g>
+    <g id="belt">
+      <use xlink:href="#thirtytwo"/>
+      <use xlink:href="#thirtytwo" x="32"/>
+      <use xlink:href="#thirtytwo" x="64"/>
+      <use xlink:href="#thirtytwo" x="96"/>
+      <use xlink:href="#thirtytwo" x="128"/>
+      <use xlink:href="#thirtytwo" x="160"/>
+      <use xlink:href="#thirtytwo" x="192"/>
+      <use xlink:href="#thirtytwo" x="224"/>
+    </g>
+    <g id="eddy">
+      <rect x="-8" y="-5" width="10" height="10"/>
+      <rect x="-4" y="-8" width="10" height="10"/>
+      <rect x="-3" y="0" width="8" height="8"/>
+      <rect x="1" y="-4" width="7" height="7"/>
+      <polygon points="-8,-5 -4,-5 -4,-9"/>
+      <polygon points="5,-9 5,-5 9,-5"/>
+      <polygon points="8,3 3,3 3,8"/>
+      <polygon points="-8,5 -5,5 -5,8"/>
+    </g>
+    <g id="crest">
+      <use xlink:href="#eddy" opacity=".17"/>
+      <use xlink:href="#eddy" transform="translate(-1 1) scale(.7)" opacity=".14"/>
+      <use xlink:href="#eddy" transform="translate(-3 1) scale(.41)" opacity=".24"/>
+      <polygon points="4,-4 4,3 11,3" opacity=".29"/>
+      <polygon points="9,0 16,0 9,7" opacity=".29"/>
+      <polygon points="9,-4 9,0 13,0" opacity=".34"/>
+      <rect x="11" y="-5" width="4" height="4" opacity=".34"/>
+      <rect x="15" y="-4" width="3" height="3" opacity=".3"/>
+      <polygon points="17,-4 20,-4 20,-7" opacity=".22"/>
+      <polygon points="19,-6 24,-6 19,-1" opacity=".3"/>
+      <rect x="24" y="-6" width="2" height="2" opacity=".32"/>
+      <rect x="26" y="-6" width="1" height="1" opacity=".36"/>
+    </g>
+    <g id="wind">
+      <use xlink:href="#crest" transform="translate(-16 4) scale(.53 -.53)"/>
+      <use xlink:href="#crest"/>
+      <use xlink:href="#crest" transform="translate(18 -3) scale(.76)"/>
+      <use xlink:href="#crest" transform="translate(38 -6) scale(.47)"/>
+      <use xlink:href="#crest" transform="translate(12 7) scale(.65)"/>
+      <use xlink:href="#thirtytwo" transform="translate(-19 8) scale(.45)" opacity=".29"/>
+      <use xlink:href="#thirtytwo" transform="translate(1 -9) scale(.71)" opacity=".23"/>
+    </g>
+    <g id="flow">
+      <use xlink:href="#wind" transform="translate(9 -4) scale(.93)"/>
+      <use xlink:href="#wind" transform="translate(67 -8) scale(-1.14 1.14)"/>
+      <use xlink:href="#wind" transform="translate(104 -4) scale(.86 -.86)"/>
+      <use xlink:href="#wind" transform="translate(148 2) scale(.71)"/>
+      <use xlink:href="#wind" transform="translate(202 0) scale(-1.02)"/>
+      <use xlink:href="#wind" transform="translate(229 -3) scale(.56)"/>
+      <use xlink:href="#wind" transform="translate(265 -4) scale(.93)"/>
+      <use xlink:href="#belt" y="-7" opacity=".14"/>
+      <use xlink:href="#belt" y="-13" opacity=".1"/>
+    </g>
+    <g id="oval">
+      <use xlink:href="#eddy"/>
+      <use xlink:href="#eddy" transform="translate(-4 0) scale(.74)"/>
+      <use xlink:href="#eddy" transform="translate(4 0) scale(.77)"/>
+      <polygon points="-8,5 0,5 0,-3"/>
+    </g>
+    <g id="curl">
+      <use xlink:href="#crest" transform="translate(-6 -6) scale(.64)"/>
+      <use xlink:href="#crest" transform="translate(4 -8) scale(.88 -.88)"/>
+      <use xlink:href="#crest" transform="translate(9 -4) scale(.55)"/>
+      <use xlink:href="#crest" transform="translate(16 -2) scale(.82)"/>
+      <use xlink:href="#crest" transform="translate(5 -9) scale(.62)"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use xlink:href="#flow" y="18" opacity=".85"/>
+    <use xlink:href="#belt" y="29" opacity=".23"/>
+    <use xlink:href="#flow" transform="translate(256 35) rotate(180)"/>
+    <use xlink:href="#flow" transform="translate(0 58) scale(1 -1)" opacity=".84"/>
+    <use xlink:href="#belt" y="64" opacity=".23"/>
+    <use xlink:href="#flow" y="77"/>
+    <use xlink:href="#belt" y="91" opacity=".22"/>
+    <use xlink:href="#flow" transform="translate(256 97) scale(-1 1)"/>
+    <use xlink:href="#flow" transform="translate(0 113) scale(1 -1)" opacity=".81"/>
+    <use xlink:href="#belt" y="120" opacity=".39"/>
+    <use xlink:href="#flow" y="133"/>
+    <use xlink:href="#flow" transform="translate(256 145) scale(-1 1)" opacity=".7"/>
+    <use xlink:href="#wind" transform="translate(33 158) scale(1.2)"/>
+    <use xlink:href="#wind" transform="translate(108 156) scale(-1.1 1.1)"/>
+    <use xlink:href="#wind" transform="translate(206 163) scale(.93)"/>
+    <use xlink:href="#flow" transform="translate(256 177) rotate(180)"/>
+    <use xlink:href="#belt" y="181" opacity=".29"/>
+    <use xlink:href="#flow" y="197" opacity=".76"/>
+    <use xlink:href="#flow" transform="translate(256 220) scale(-1 1)"/>
+    <use xlink:href="#flow" transform="translate(0 232) scale(1 -1)" opacity=".73"/>
+    <use xlink:href="#belt" y="243" opacity=".26"/>
+  </g>
+  <g transform="translate(161 160)">
+    <use xlink:href="#oval" transform="scale(2.47)" fill="#ffcf9e" opacity=".42"/>
+    <use xlink:href="#oval" transform="scale(2.04)" fill="#ffe2be" opacity=".59"/>
+    <use xlink:href="#curl" transform="scale(1.48)" fill="#fff0ca"/>
+    <use xlink:href="#curl" transform="scale(-1.73)" fill="#f7dcc4"/>
+    <use xlink:href="#oval" transform="scale(1.78)" fill="#a34c36" opacity=".83"/>
+    <use xlink:href="#oval" transform="translate(-1 0) scale(1.55)" fill="#ec7652"/>
+    <use xlink:href="#curl" transform="scale(.99)" fill="#ffcf98"/>
+    <use xlink:href="#curl" transform="scale(-1.19)" fill="#a8392f"/>
+    <use xlink:href="#oval" transform="translate(1 0) scale(.94)" fill="#c3452e"/>
+    <use xlink:href="#curl" transform="scale(.62)" fill="#aa4536"/>
+    <use xlink:href="#curl" transform="scale(-.53)" fill="#ffb671"/>
+    <use xlink:href="#oval" transform="translate(-1 -1) scale(.49)" fill="#f69356"/>
+    <use xlink:href="#oval" transform="translate(1 -1) scale(.3)" fill="#a84632"/>
+  </g>
+</svg>

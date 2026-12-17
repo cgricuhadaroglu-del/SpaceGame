@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <!-- Narrow meridional basins become round on the sphere. -->
+    <g id="bed">
+      <rect x="-8" y="-10" width="16" height="16"/>
+      <rect x="-8" y="-6" width="16" height="16"/>
+      <rect x="-6" y="-14" width="12" height="12"/>
+      <rect x="-6" y="2" width="12" height="12"/>
+      <rect x="-4" y="-16" width="8" height="8"/>
+      <rect x="-4" y="8" width="8" height="8"/>
+      <polygon points="-8,-10 -4,-10 -4,-14"/>
+      <polygon points="8,-10 4,-10 4,-14"/>
+      <polygon points="-8,10 -4,10 -4,14"/>
+      <polygon points="8,10 4,10 4,14"/>
+    </g>
+    <g id="crater">
+      <use xlink:href="#bed" transform="scale(1.19)" fill="#807877" opacity=".56"/>
+      <use xlink:href="#bed" fill="#ded9c9"/>
+      <use xlink:href="#bed" transform="scale(.84)" fill="#655e61"/>
+      <use xlink:href="#bed" transform="scale(.67)" fill="#8c898b"/>
+      <use xlink:href="#bed" transform="scale(.42)" fill="#77757b"/>
+      <rect x="-1.5" y="-1" width="3" height="3" fill="#a5a09b"/>
+      <polygon points="-2,0 1,0 1,-3" fill="#d1cbc1"/>
+      <polygon points="-8,-3 -6,-3 -6,-1" fill="#a5a098"/>
+      <polygon points="6,6 9,6 6,9" fill="#adaba2"/>
+      <rect x="-4" y="12" width="2" height="2" fill="#ebe2d1"/>
+      <rect x="3" y="-14" width="2" height="2" fill="#fbf0dd"/>
+      <rect x="-9" y="-8" width="2" height="2" fill="#cfc7bf"/>
+      <rect x="6" y="-10" width="2" height="2" fill="#b9b6aa"/>
+    </g>
+    <g id="chain">
+      <use xlink:href="#crater" transform="translate(-4 3) scale(.37)"/>
+      <use xlink:href="#crater" transform="translate(4 -4) scale(.25)"/>
+      <use xlink:href="#crater" transform="translate(4 -11) scale(.14)"/>
+      <use xlink:href="#crater" transform="translate(-9 11) scale(.15)"/>
+      <use xlink:href="#crater" transform="translate(1 11) scale(.13)"/>
+    </g>
+    <g id="ridge">
+      <polygon points="-9,6 -1,6 -1,-2" fill="#766e71"/>
+      <polygon points="-7,7 0,7 0,0" fill="#d4ccbc"/>
+      <polygon points="-2,7 3,7 3,2" fill="#7b7471"/>
+      <rect x="0" y="-4" width="4" height="4" fill="#8f8987"/>
+      <polygon points="0,0 0,-8 8,-8" fill="#817d7a"/>
+      <polygon points="0,2 0,-5 7,-5" fill="#c1bdaf"/>
+      <polygon points="5,-6 5,-10 9,-10" fill="#d9d3c7"/>
+      <rect x="8" y="-13" width="3" height="3" fill="#918e87"/>
+      <rect x="9" y="-14" width="2" height="2" fill="#cdc9bd"/>
+      <rect x="-9" y="10" width="2" height="2" fill="#ebe6d3"/>
+      <rect x="-6" y="9" width="3" height="3" fill="#8f8b88"/>
+    </g>
+    <g id="sea">
+      <use xlink:href="#bed" transform="scale(2.2)" fill="#797776" opacity=".49"/>
+      <use xlink:href="#bed" transform="translate(1 -8) scale(1.97)" fill="#807d80"/>
+      <use xlink:href="#bed" transform="translate(8 7) scale(1.39)" fill="#7a787d"/>
+      <use xlink:href="#bed" transform="translate(14 10) scale(.88)" fill="#747478"/>
+      <use xlink:href="#bed" transform="translate(6 -7) scale(1.49)" fill="#706f74"/>
+      <use xlink:href="#bed" transform="translate(-9 14) scale(.92)" fill="#767577"/>
+      <use xlink:href="#bed" transform="translate(-17 12) scale(.81)" fill="#888583"/>
+      <use xlink:href="#bed" transform="translate(-16 7) scale(.6)" fill="#79797d"/>
+      <use xlink:href="#ridge" transform="translate(-8 28) scale(.9 -.9)" opacity=".64"/>
+      <use xlink:href="#ridge" transform="translate(-12 -20) scale(.71)" opacity=".59"/>
+      <use xlink:href="#ridge" transform="translate(12 -26) scale(.48 -.48)" opacity=".62"/>
+      <use xlink:href="#chain" transform="translate(7 3) scale(.68)" opacity=".59"/>
+    </g>
+    <g id="ejecta" fill="#f0e0cd">
+      <rect x="-1" y="-25" width="2" height="2"/>
+      <rect x="-1" y="-23" width="3" height="3"/>
+      <polygon points="-4,-20 1,-20 1,-15"/>
+      <polygon points="1,-21 1,-17 5,-21"/>
+      <polygon points="6,-14 6,-21 13,-21"/>
+      <polygon points="8,-18 8,-12 14,-18"/>
+      <rect x="13" y="-24" width="2" height="2"/>
+      <rect x="14" y="-27" width="1" height="1"/>
+      <rect x="16" y="-31" width="1" height="1"/>
+      <polygon points="9,-7 15,-7 9,-1"/>
+      <polygon points="16,-6 16,-10 20,-10"/>
+      <rect x="13" y="3" width="2" height="2"/>
+      <rect x="15" y="5" width="1" height="1"/>
+    </g>
+    <g id="strike">
+      <use xlink:href="#ejecta" opacity=".55"/>
+      <use xlink:href="#ejecta" transform="scale(-1.12)" opacity=".54"/>
+      <use xlink:href="#ejecta" transform="scale(-.8 .8)" opacity=".56"/>
+      <use xlink:href="#ejecta" transform="scale(.95 -.95)" opacity=".32"/>
+      <use xlink:href="#crater"/>
+      <use xlink:href="#chain" transform="translate(-12 -6) scale(.53)"/>
+      <use xlink:href="#chain" transform="translate(13 6) scale(.35)"/>
+    </g>
+    <g id="upland">
+      <use xlink:href="#bed" transform="translate(7 -8) scale(1.1)" fill="#c0b8ac" opacity=".62"/>
+      <use xlink:href="#ridge" transform="translate(5 8) scale(.75)"/>
+      <use xlink:href="#ridge" transform="translate(15 -5) scale(.53)"/>
+      <use xlink:href="#ridge" transform="translate(9 12) scale(.43)"/>
+      <use xlink:href="#chain" transform="translate(-3 -6) scale(.73)"/>
+      <use xlink:href="#chain" transform="translate(16 11) scale(-.62)"/>
+      <use xlink:href="#crater" transform="translate(9 -13) scale(.34)"/>
+    </g>
+    <g id="seam">
+      <use xlink:href="#upland" transform="translate(-2 17)"/>
+      <use xlink:href="#chain" transform="translate(5 46)"/>
+      <use xlink:href="#sea" transform="translate(-8 91) scale(1.12)"/>
+      <use xlink:href="#ridge" transform="translate(2 94)"/>
+      <use xlink:href="#upland" transform="translate(-7 134) scale(.77)"/>
+      <use xlink:href="#crater" transform="translate(2 168) scale(1.08)"/>
+      <use xlink:href="#chain" transform="translate(-3 194)"/>
+      <use xlink:href="#sea" transform="translate(7 238) scale(.86)"/>
+    </g>
+    <!-- Match relief at the wrap meridian, with stepped rims on both sides. -->
+    <g id="saddle">
+      <rect x="-14" y="-14" width="28" height="28" fill="#a9a49d"/>
+      <rect x="-9" y="-6" width="16" height="16" fill="#aba69f"/>
+      <rect x="-3" y="-9" width="8" height="8" fill="#afa9a3"/>
+      <rect x="-4" y="8" width="6" height="6" fill="#a39f99"/>
+    </g>
+    <g id="join">
+      <use xlink:href="#saddle" y="11"/>
+      <use xlink:href="#saddle" transform="translate(0 33) scale(-.64 .64)"/>
+      <use xlink:href="#saddle" transform="translate(0 51) scale(.76)"/>
+      <rect x="-7" y="60" width="14" height="14" fill="#888583"/>
+      <rect x="-4" y="64" width="10" height="10" fill="#79797d"/>
+      <rect x="-14" y="71" width="24" height="24" fill="#706f74"/>
+      <rect x="-11" y="90" width="28" height="28" fill="#7a787d"/>
+      <rect x="-5" y="102" width="12" height="12" fill="#747478"/>
+      <rect x="-6" y="112" width="12" height="12" fill="#888583"/>
+      <use xlink:href="#saddle" transform="translate(0 130) scale(.6)"/>
+      <use xlink:href="#saddle" transform="translate(0 150) scale(-.92 .92)"/>
+      <rect x="-6" y="161" width="12" height="12" fill="#797776"/>
+      <rect x="-5" y="172" width="9" height="9" fill="#888583"/>
+      <use xlink:href="#saddle" transform="translate(0 188) scale(.68)"/>
+      <use xlink:href="#saddle" transform="translate(0 210) scale(-1 1)"/>
+      <rect x="-6" y="222" width="12" height="12" fill="#888583"/>
+      <rect x="-9" y="230" width="24" height="24" fill="#807d80"/>
+      <rect x="-7" y="243" width="16" height="16" fill="#79797d"/>
+    </g>
+  </defs>
+  <rect width="256" height="256" fill="#a9a49d"/>
+  <use xlink:href="#seam"/>
+  <use xlink:href="#seam" x="256"/>
+  <use xlink:href="#sea" transform="translate(72 59) scale(1.39)"/>
+  <use xlink:href="#sea" transform="translate(181 18) scale(.81)"/>
+  <use xlink:href="#sea" transform="translate(166 134) scale(-1.71 1.71)"/>
+  <use xlink:href="#sea" transform="translate(184 112) scale(1.29)"/>
+  <use xlink:href="#sea" transform="translate(62 190) scale(-1.04)"/>
+  <use xlink:href="#sea" transform="translate(132 247) scale(1.21)"/>
+  <use xlink:href="#upland" transform="translate(27 26)"/>
+  <use xlink:href="#upland" transform="translate(93 12) scale(-.96 .96)"/>
+  <use xlink:href="#upland" transform="translate(123 28) scale(1.21)"/>
+  <use xlink:href="#upland" transform="translate(207 25) scale(1.2 -1.2)"/>
+  <use xlink:href="#upland" transform="translate(39 70) scale(-1.24 1.24)"/>
+  <use xlink:href="#upland" transform="translate(135 76) scale(-1.29)"/>
+  <use xlink:href="#upland" transform="translate(185 72)"/>
+  <use xlink:href="#upland" transform="translate(228 82) scale(-.8)"/>
+  <use xlink:href="#upland" transform="translate(54 122) scale(.88)"/>
+  <use xlink:href="#upland" transform="translate(95 136) scale(1.12 -1.12)"/>
+  <use xlink:href="#upland" transform="translate(224 156) scale(1.22)"/>
+  <use xlink:href="#upland" transform="translate(22 169)"/>
+  <use xlink:href="#upland" transform="translate(88 194) scale(.96)"/>
+  <use xlink:href="#upland" transform="translate(135 197) scale(-.71)"/>
+  <use xlink:href="#upland" transform="translate(184 204) scale(1.34)"/>
+  <use xlink:href="#upland" transform="translate(218 209) scale(-1.2 1.2)"/>
+  <use xlink:href="#upland" transform="translate(34 237) scale(.96)"/>
+  <use xlink:href="#upland" transform="translate(74 244) scale(-1.02)"/>
+  <use xlink:href="#upland" transform="translate(171 240) scale(-1.13)"/>
+  <use xlink:href="#upland" transform="translate(206 247)"/>
+  <use xlink:href="#strike" transform="translate(111 45) scale(.81)"/>
+  <use xlink:href="#strike" transform="translate(151 54) scale(.91)"/>
+  <use xlink:href="#strike" transform="translate(205 48) scale(.55)"/>
+  <use xlink:href="#strike" transform="translate(38 104) scale(1.21)"/>
+  <use xlink:href="#strike" transform="translate(91 89) scale(.65)"/>
+  <use xlink:href="#strike" transform="translate(118 110) scale(.71)"/>
+  <use xlink:href="#strike" transform="translate(218 108) scale(.74)"/>
+  <use xlink:href="#strike" transform="translate(74 153) scale(.89)"/>
+  <use xlink:href="#strike" transform="translate(114 161) scale(1.34)"/>
+  <use xlink:href="#strike" transform="translate(196 156) scale(.77)"/>
+  <use xlink:href="#strike" transform="translate(31 202) scale(.7)"/>
+  <use xlink:href="#strike" transform="translate(91 230) scale(.96)"/>
+  <use xlink:href="#strike" transform="translate(150 206) scale(.83)"/>
+  <use xlink:href="#strike" transform="translate(169 173) scale(.46)"/>
+  <use xlink:href="#strike" transform="translate(228 201) scale(.77)"/>
+  <use xlink:href="#chain" transform="translate(231 30)"/>
+  <use xlink:href="#chain" transform="translate(80 52)"/>
+  <use xlink:href="#chain" transform="translate(188 117)"/>
+  <use xlink:href="#chain" transform="translate(24 135)"/>
+  <use xlink:href="#chain" transform="translate(40 147) scale(-.72)"/>
+  <use xlink:href="#chain" transform="translate(64 212) scale(.55)"/>
+  <use xlink:href="#chain" transform="translate(117 211) scale(.87)"/>
+  <use xlink:href="#chain" transform="translate(221 232) scale(.75)"/>
+  <use xlink:href="#join"/>
+  <use xlink:href="#join" x="256"/>
+</svg>

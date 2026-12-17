@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <g id="row">
+      <rect width="8" height="8"/>
+      <rect x="8" width="8" height="8"/>
+      <rect x="16" width="8" height="8"/>
+      <rect x="24" width="8" height="8"/>
+    </g>
+    <g id="band">
+      <use xlink:href="#row"/>
+      <use xlink:href="#row" x="32"/>
+      <use xlink:href="#row" x="64"/>
+      <use xlink:href="#row" x="96"/>
+    </g>
+    <g id="plait">
+      <polygon points="0,3 3,0 3,3"/>
+      <rect x="3" width="4" height="4"/>
+      <polygon points="7,0 11,4 7,4"/>
+      <rect x="9" y="3" width="3" height="3"/>
+      <polygon points="11,3 11,7 15,7"/>
+      <rect x="14" y="6" width="2" height="2"/>
+      <polygon points="16,6 16,8 18,6"/>
+      <polygon points="15,6 19,6 19,2"/>
+      <rect x="19" y="2" width="4" height="4"/>
+      <polygon points="23,2 23,6 27,6"/>
+      <rect x="26" y="4" width="2" height="2"/>
+      <polygon points="28,4 30,4 28,6"/>
+    </g>
+    <g id="jet">
+      <use xlink:href="#plait" transform="translate(2 1)" fill="#f8c993"/>
+      <use xlink:href="#plait" fill="#9d4256"/>
+      <use xlink:href="#plait" transform="translate(19 3) scale(.61)" fill="#8e445b"/>
+      <use xlink:href="#plait" transform="translate(17 1) scale(.66)" fill="#ffe3a5"/>
+      <use xlink:href="#plait" transform="translate(10 4) scale(.52)" fill="#d6765e"/>
+    </g>
+    <g id="lens">
+      <use xlink:href="#row" transform="translate(-16 -4)"/>
+      <polygon points="-16,-4 -22,2 -16,2"/>
+      <polygon points="-16,-4 -10,-10 -10,-4"/>
+      <polygon points="-18,1 -11,8 -11,1"/>
+      <rect x="-11" y="-11" width="12" height="12"/>
+      <rect x="-11" width="10" height="10"/>
+      <rect x="-2" y="-11" width="12" height="12"/>
+      <rect x="-1" width="10" height="10"/>
+      <polygon points="9,-11 9,-3 17,-3"/>
+      <polygon points="9,10 9,2 17,2"/>
+      <polygon points="15,4 15,-2 21,-2"/>
+      <polygon points="15,-6 15,0 21,0"/>
+    </g>
+    <g id="eye">
+      <use xlink:href="#lens" fill="#703549"/>
+      <use xlink:href="#lens" transform="translate(-1 1) scale(.93)" fill="#ffb075"/>
+      <use xlink:href="#lens" transform="translate(1 0) scale(.85)" fill="#ffe1ac"/>
+      <use xlink:href="#lens" transform="translate(0 -1) scale(.72)" fill="#d16446"/>
+      <use xlink:href="#lens" transform="translate(-1 1) scale(.62)" fill="#96334a"/>
+      <use xlink:href="#lens" transform="translate(-2 0) scale(.52)" fill="#d94d35"/>
+      <use xlink:href="#lens" transform="translate(-1 -1) scale(.39)" fill="#ff9252"/>
+      <use xlink:href="#lens" transform="translate(2 0) scale(.29)" fill="#e55731"/>
+      <use xlink:href="#lens" transform="translate(1 0) scale(.16)" fill="#812e49"/>
+      <use xlink:href="#plait" transform="translate(-17 -6) scale(.41)" fill="#fff4c5"/>
+      <use xlink:href="#plait" transform="translate(10 6) rotate(180) scale(.32)" fill="#ff9e5e"/>
+      <use xlink:href="#plait" transform="translate(-7 -8) scale(.53)" fill="#ffb271"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#592f60"/>
+  <use xlink:href="#band" y="4" fill="#925774"/>
+  <use xlink:href="#band" y="6" fill="#e9a984"/>
+  <use xlink:href="#band" y="11" fill="#da7f60"/>
+  <use xlink:href="#band" y="14" fill="#996878"/>
+  <use xlink:href="#band" y="20" fill="#b56f64"/>
+  <use xlink:href="#band" y="22" fill="#eb9165"/>
+  <use xlink:href="#band" y="30" fill="#ffc67d"/>
+  <use xlink:href="#band" y="31" fill="#f4ab70"/>
+  <use xlink:href="#band" y="33" fill="#a2484b"/>
+  <use xlink:href="#band" y="41" fill="#ffb861"/>
+  <use xlink:href="#band" y="44" fill="#ffdda3"/>
+  <use xlink:href="#band" y="50" fill="#fbaf6d"/>
+  <use xlink:href="#band" y="55" fill="#d96c4a"/>
+  <use xlink:href="#band" y="62" fill="#f59055"/>
+  <use xlink:href="#band" y="64" fill="#ffcd84"/>
+  <use xlink:href="#band" y="69" fill="#ffe5b8"/>
+  <use xlink:href="#band" y="74" fill="#f7b56c"/>
+  <use xlink:href="#band" y="75" fill="#c85540"/>
+  <use xlink:href="#band" y="78" fill="#963348"/>
+  <use xlink:href="#band" y="86" fill="#d9684b"/>
+  <use xlink:href="#band" y="88" fill="#f99757"/>
+  <use xlink:href="#band" y="91" fill="#fea871"/>
+  <use xlink:href="#band" y="95" fill="#f5bc95"/>
+  <use xlink:href="#band" y="99" fill="#da7165"/>
+  <use xlink:href="#band" y="101" fill="#a2616b"/>
+  <use xlink:href="#band" y="109" fill="#744768"/>
+  <use xlink:href="#band" y="112" fill="#ae676d"/>
+  <use xlink:href="#band" y="116" fill="#764266"/>
+  <use xlink:href="#jet" transform="translate(5 9) scale(.63)"/>
+  <use xlink:href="#jet" transform="translate(45 17) scale(1 -1)"/>
+  <use xlink:href="#jet" transform="translate(113 7) scale(-.73 .73)"/>
+  <use xlink:href="#jet" transform="translate(36 22) scale(-.88 .88)"/>
+  <use xlink:href="#jet" transform="translate(20 20) scale(1.37)"/>
+  <use xlink:href="#jet" transform="translate(80 25) scale(.89)"/>
+  <use xlink:href="#jet" transform="translate(125 31) scale(-.82 -.82)"/>
+  <use xlink:href="#jet" transform="translate(2 33) scale(1.19)"/>
+  <use xlink:href="#jet" transform="translate(111 33) scale(-1 1)"/>
+  <use xlink:href="#jet" transform="translate(49 48) scale(.64)"/>
+  <use xlink:href="#jet" transform="translate(109 56) scale(-1.31 -1.31)"/>
+  <use xlink:href="#jet" transform="translate(4 52) scale(1.49)"/>
+  <use xlink:href="#jet" transform="translate(43 56) scale(.81)"/>
+  <use xlink:href="#jet" transform="translate(39 74) scale(-.97 -.97)"/>
+  <use xlink:href="#jet" transform="translate(67 76) scale(1.46)"/>
+  <use xlink:href="#jet" transform="translate(120 70) scale(-.71 -.71)"/>
+  <use xlink:href="#jet" transform="translate(43 87) scale(-1.08 -1.08)"/>
+  <use xlink:href="#jet" transform="translate(4 91) scale(.81)"/>
+  <use xlink:href="#jet" transform="translate(43 105) scale(-.87 -.87)"/>
+  <use xlink:href="#jet" transform="translate(69 92) scale(1.44)"/>
+  <use xlink:href="#jet" transform="translate(123 113) scale(-1.17 -1.17)"/>
+  <use xlink:href="#jet" transform="translate(40 109) scale(.68)"/>
+  <use xlink:href="#eye" transform="translate(56 79) scale(1.23)"/>
+  <use xlink:href="#eye" transform="translate(21 47) scale(.43)"/>
+  <use xlink:href="#eye" transform="translate(58 34) scale(.53)"/>
+  <use xlink:href="#eye" transform="translate(109 56) scale(.61)"/>
+  <use xlink:href="#eye" transform="translate(93 93) scale(.37)"/>
+  <use xlink:href="#eye" transform="translate(77 21) scale(.26)"/>
+  <use xlink:href="#eye" transform="translate(24 106) scale(.21)"/>
+  <use xlink:href="#eye" transform="translate(117 73) scale(.23)"/>
+</svg>

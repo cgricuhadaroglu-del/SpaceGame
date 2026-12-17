@@ -28,7 +28,7 @@ Karar dayanağı: 374-376 (önce ücretsiz demo; demo = küçük galaksi, temel 
 - **Genre:** Simulation (ikinci: Strategy). **Tags:** space, spaceship, ship-builder, trading, mining, real-time-with-pause, top-down, sandbox, singleplayer, procedural-generation
 - **Languages:** English, Turkish. **Inputs:** Keyboard, Mouse.
 - **Community:** Comments açık (karar 379 geri bildirim).
-- **Kapak görseli** 630 × 500 olmalı. A213 kapak görselini bu ölçüde doğrula.
+- **Kapak görseli** 630 × 500 olmalı. A215 kapak görselini bu ölçüde doğrula.
 - **AI disclosure (zorunlu):** aşağıdaki metin + formdaki kutular dürüstçe işaretlenir.
 
 ### Kısa açıklama (Short description)

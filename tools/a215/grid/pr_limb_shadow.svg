@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="-128 -128 256 256">
+  <defs>
+    <!-- Umbra and penumbra, in silhouette only. -->
+    <g id="edge">
+      <rect x="-1" y="-16" width="5" height="5"/>
+      <rect x="2" y="-15.5" width="4" height="4"/>
+      <rect x="4" y="-15" width="3" height="3"/>
+      <rect x="5" y="-14.5" width="3" height="3"/>
+      <rect x="6" y="-14" width="3" height="3"/>
+      <polygon points="8,-14 12,-10 8,-10"/>
+      <polygon points="9.25,-13.25 12,-10.5 9.25,-10.5"/>
+      <rect x="8" y="-12.25" width="2.5" height="2.5"/>
+      <rect x="10" y="-11.25" width="1.25" height="1.25"/>
+      <rect x="-1" y="-13" width="10" height="10"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#edge"/>
+      <use xlink:href="#edge" transform="rotate(90) scale(-1 1)"/>
+    </g>
+    <g id="shade">
+      <rect x="-10.5" y="-10.5" width="21" height="21"/>
+      <use xlink:href="#quarter"/>
+      <use xlink:href="#quarter" transform="rotate(90)"/>
+      <use xlink:href="#quarter" transform="rotate(180)"/>
+      <use xlink:href="#quarter" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <g fill="#000000">
+    <use xlink:href="#shade" transform="scale(7.75)" opacity=".016"/>
+    <use xlink:href="#shade" transform="scale(7.5)" opacity=".022"/>
+    <use xlink:href="#shade" transform="scale(7.25)" opacity=".033"/>
+    <use xlink:href="#shade" transform="scale(7)" opacity=".045"/>
+    <use xlink:href="#shade" transform="scale(6.75)" opacity=".059"/>
+    <use xlink:href="#shade" transform="scale(6.5)" opacity=".074"/>
+    <use xlink:href="#shade" transform="scale(6.25)" opacity=".085"/>
+    <use xlink:href="#shade" transform="scale(6)" opacity=".097"/>
+    <use xlink:href="#shade" transform="scale(5.75)" opacity=".113"/>
+    <use xlink:href="#shade" transform="scale(5.5)" opacity=".13"/>
+    <use xlink:href="#shade" transform="scale(5.25)" opacity=".15"/>
+    <use xlink:href="#shade" transform="scale(5)" opacity=".18"/>
+    <use xlink:href="#shade" transform="scale(4.75)" opacity=".21"/>
+    <use xlink:href="#shade" transform="scale(4.5)" opacity=".25"/>
+    <use xlink:href="#shade" transform="scale(4.25)" opacity=".28"/>
+    <use xlink:href="#shade" transform="scale(4)" opacity=".32"/>
+    <use xlink:href="#shade" transform="scale(3.75)" opacity=".35"/>
+    <use xlink:href="#shade" transform="scale(3.5)" opacity=".4"/>
+    <use xlink:href="#shade" transform="scale(3.25)" opacity=".47"/>
+    <use xlink:href="#shade" transform="scale(3)" opacity=".54"/>
+    <use xlink:href="#shade" transform="scale(2.75)" opacity=".75"/>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="384" height="384" viewBox="0 0 128 128">
+<defs>
+ <g id="petal">
+  <rect x="39" y="12" width="50" height="21" fill="#092931"/>
+  <rect x="34" y="18" width="58" height="14" fill="#29615c"/>
+  <rect x="39" y="19" width="47" height="6" fill="#33756b"/>
+  <polygon points="12,38 38,38 38,12" fill="#0b3939"/>
+  <polygon points="17,38 38,38 38,17" fill="#287460"/>
+  <polygon points="27,39 42,39 42,24" fill="#62bd94"/>
+  <polygon points="25,37 25,23 39,23" fill="#8cecb5"/>
+  <polygon points="29,34 29,25 38,25" fill="#549f84"/>
+  <rect x="46" y="10" width="36" height="18" fill="#489073"/>
+  <rect x="50" y="6" width="28" height="21" fill="#77c5a0"/>
+  <rect x="56" y="3" width="16" height="28" fill="#24514c"/>
+  <polygon points="39,25 39,13 51,25" fill="#89e9b3"/>
+  <polygon points="89,25 89,13 77,25" fill="#5db38e"/>
+  <rect x="54" y="9" width="20" height="14" fill="#663896"/>
+  <rect x="57" y="6" width="14" height="19" fill="#8b5cca"/>
+  <polygon points="57,21 57,8 70,8" fill="#d497fc"/>
+  <polygon points="71,8 71,22 57,22" fill="#bd80ec"/>
+  <rect x="59" y="10" width="8" height="3" fill="#f7e1ff"/>
+  <rect x="62" y="25" width="4" height="5" fill="#9bf6ce"/>
+  <rect x="30" y="31" width="8" height="8" fill="#186559"/>
+  <rect x="32" y="33" width="4" height="4" fill="#8cffe3"/>
+ <g id="finishpetal">
+
+<polygon points="21,36 25,36 25,32" fill="#75ddb7"/>
+<polygon points="30,26 36,26 30,32" fill="#285b5a"/>
+<polygon points="31,26 34,26 31,29" fill="#99efb8"/>
+<rect x="33" y="33" width="2" height="2" fill="#eefff6"/>
+<rect x="39" y="32" width="2" height="4" fill="#225659"/>
+<g id="vein">
+ <polygon points="40,18 40,24 46,24" fill="#3a8d79"/>
+ <polygon points="40,21 40,24 43,24" fill="#d5fcd2"/>
+ <polygon points="43,17 49,17 49,23" fill="#183f44"/>
+ <polygon points="45,17 49,17 49,21" fill="#69bd90"/>
+ <polygon points="47,13 53,13 53,19" fill="#3d7965"/>
+ <polygon points="49,13 53,13 53,17" fill="#8ceaae"/>
+ <rect x="52" y="7" width="2" height="4" fill="#185e52"/>
+ <rect x="51" y="19" width="2" height="5" fill="#246251"/>
+ <rect x="49" y="26" width="7" height="2" fill="#123c46"/>
+ <rect x="52" y="26" width="2" height="1" fill="#a4f9dc"/>
+ <rect x="45" y="28" width="2" height="2" fill="#75f7b2"/>
+ <rect x="58" y="27" width="2" height="3" fill="#478b6f"/>
+</g>
+<use xlink:href="#vein" transform="translate(128 0) scale(-1 1)"/>
+<polygon points="57,16 63,16 57,22" fill="#7e51ac"/>
+<polygon points="64,21 70,21 70,15" fill="#844aac"/>
+<polygon points="65,20 69,20 69,16" fill="#fff0ff"/>
+<rect x="61" y="14" width="4" height="2" fill="#eebbfe"/>
+<rect x="60" y="23" width="8" height="1" fill="#452670"/>
+<rect x="63" y="8" width="2" height="3" fill="#fff8ff"/>
+
+</g>
+</g>
+</defs>
+<use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(90 64 64)"/>
+<use xlink:href="#petal" transform="rotate(180 64 64)"/><use xlink:href="#petal" transform="rotate(270 64 64)"/>
+</svg>

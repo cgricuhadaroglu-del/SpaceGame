@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="128" viewBox="0 0 128 64">
+  <rect x="0" y="0" width="128" height="64" fill="#18283c"/>
+  <g id="wing">
+  <rect x="3" y="13" width="115" height="19" fill="#7797b9"/>
+  <rect x="10" y="5" width="92" height="17" fill="#f7fbff"/>
+  <polygon points="10,6 10,13 3,13" fill="#d2e1e8"/>
+  <polygon points="102,5 102,22 119,22" fill="#baccdc"/>
+  <rect x="12" y="3" width="75" height="4" fill="#b8ccd4"/>
+  <rect x="12" y="10" width="69" height="8" fill="#4a8fd9"/>
+  <rect x="8" y="16" width="30" height="16" fill="#c7d6df"/>
+  <rect x="13" y="15" width="6" height="17" fill="#fdfefe"/>
+  <rect x="22" y="17" width="9" height="15" fill="#507299"/>
+  <rect x="23" y="19" width="5" height="3" fill="#133258"/>
+  <rect x="23" y="25" width="5" height="3" fill="#133258"/>
+  <rect x="41" y="14" width="47" height="18" fill="#224666"/>
+  <rect x="33" y="22" width="72" height="10" fill="#1c344b"/>
+  <polygon points="41,14 41,22 33,22" fill="#224666"/>
+  <polygon points="88,14 88,31 105,31" fill="#224666"/>
+  <rect x="48" y="17" width="35" height="15" fill="#417ed2"/>
+  <rect x="40" y="25" width="55" height="7" fill="#155588"/>
+  <polygon points="48,17 48,25 40,25" fill="#417ed2"/>
+  <polygon points="83,17 83,29 95,29" fill="#4092e3"/>
+  <rect x="51" y="18" width="24" height="3" fill="#bcefff"/>
+  <polygon points="51,18 51,24 45,24" fill="#bcefff"/>
+  <rect x="75" y="16" width="3" height="16" fill="#123048"/>
+  <rect x="104" y="21" width="14" height="11" fill="#f5fbff"/>
+  <rect x="118" y="26" width="6" height="6" fill="#4a8fd9"/>
+  <polygon points="118,20 118,26 124,26" fill="#4a8fd9"/>
+  </g>
+  <use xlink:href="#wing" transform="translate(0 64) scale(1 -1)"/>
+  <rect x="38" y="30" width="60" height="4" fill="#2880b5"/>
+  <rect x="83" y="27" width="8" height="2" fill="#ddfbff"/>
+</svg>

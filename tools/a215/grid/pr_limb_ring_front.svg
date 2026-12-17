@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="-520 -520 1040 1040">
+  <defs>
+    <!-- The shoulder of each belt descends to a flat join at the equator. -->
+    <g id="belt">
+      <rect x="0" y="-10.25" width="6" height="1"/>
+      <rect x="5.75" y="-10" width="3.75" height="1"/>
+      <rect x="9.25" y="-9.75" width="2.25" height="1"/>
+      <rect x="11.25" y="-9.5" width="2" height="1"/>
+      <rect x="13" y="-9.25" width="2" height="1"/>
+      <rect x="14.75" y="-9" width="1.5" height="1"/>
+      <rect x="16" y="-8.75" width="1.5" height="1"/>
+      <rect x="17.25" y="-8.5" width="1.5" height="1"/>
+      <rect x="18.5" y="-8.25" width="1.5" height="1"/>
+      <rect x="19.5" y="-8" width="1.5" height="1"/>
+      <rect x="20.5" y="-7.75" width="1.5" height="1"/>
+      <rect x="21.5" y="-7.5" width="1.25" height="1"/>
+      <rect x="22.25" y="-7.25" width="1.25" height="1"/>
+      <rect x="23" y="-7" width="1.25" height="1"/>
+      <rect x="23.75" y="-6.75" width="1.25" height="1"/>
+      <rect x="24.5" y="-6.5" width="1.25" height="1"/>
+      <rect x="25" y="-6.25" width="1.25" height="1"/>
+      <rect x="25.5" y="-6" width="1.5" height="1"/>
+      <rect x="26" y="-5.75" width="1.5" height="1"/>
+      <rect x="26.5" y="-5.5" width="1.5" height="1"/>
+      <rect x="27" y="-5.25" width="1.5" height="1"/>
+      <rect x="27.5" y="-5" width="1.5" height="1"/>
+      <rect x="28" y="-4.75" width="1.5" height="1"/>
+      <polygon points="29.25,-4.75 30.5,-3.5 29.25,-3.5"/>
+      <polygon points="28,-4.25 29.5,-4.25 29.5,-2.75"/>
+      <rect x="29" y="-4" width="1.5" height="1.5"/>
+      <polygon points="30,-4 31.5,-2.5 30,-2.5"/>
+      <polygon points="29.25,-2.75 30.25,-2.75 30.25,-1.75"/>
+      <rect x="30" y="-3" width="1.25" height="1.25"/>
+      <rect x="30.25" y="-2.5" width="1.5" height="1.5"/>
+      <rect x="30.5" y="-1.5" width="1.5" height="1.5"/>
+    </g>
+    <g id="dust">
+      <rect x="2" y="-9.5" width=".25" height=".25"/>
+      <rect x="3" y="-10.25" width=".25" height=".25"/>
+      <rect x="6" y="-10.25" width=".5" height=".5"/>
+      <rect x="7" y="-10" width=".25" height=".25"/>
+      <rect x="8.5" y="-9.25" width=".25" height=".25"/>
+      <rect x="12.5" y="-9.5" width=".25" height=".25"/>
+      <rect x="15" y="-9.25" width=".25" height=".25"/>
+      <rect x="16" y="-8.75" width=".5" height=".5"/>
+      <rect x="17.5" y="-8" width=".25" height=".25"/>
+      <rect x="18.75" y="-8.5" width=".25" height=".25"/>
+      <rect x="20.5" y="-7.5" width=".25" height=".25"/>
+      <rect x="22.5" y="-6.75" width=".25" height=".25"/>
+      <rect x="23" y="-7.25" width=".25" height=".25"/>
+      <rect x="25" y="-6" width=".25" height=".25"/>
+      <rect x="26.5" y="-6" width=".5" height=".5"/>
+      <rect x="27.25" y="-5" width=".25" height=".25"/>
+      <rect x="28.75" y="-5" width=".25" height=".25"/>
+      <rect x="29.5" y="-4.5" width=".25" height=".25"/>
+      <rect x="30.25" y="-3.5" width=".5" height=".5"/>
+      <rect x="30.5" y="-2" width=".25" height=".25"/>
+      <rect x="31.75" y="-1.5" width=".25" height=".25"/>
+      <rect x="31" y="-.75" width=".25" height=".25"/>
+    </g>
+    <g id="rings">
+      <use xlink:href="#belt" transform="scale(16)" fill="#a8bed0" opacity=".28"/>
+      <use xlink:href="#belt" transform="scale(15.75)" fill="#a79581" opacity=".48"/>
+      <use xlink:href="#belt" transform="scale(15.5)" fill="#dbc494" opacity=".7"/>
+      <use xlink:href="#belt" transform="scale(15.25)" fill="#827f82" opacity=".85"/>
+      <use xlink:href="#belt" transform="scale(15)" fill="#e7c695" opacity=".87"/>
+      <use xlink:href="#belt" transform="scale(14.75)" fill="#b8a287" opacity=".72"/>
+      <use xlink:href="#belt" transform="scale(14.5)" fill="#70686a" opacity=".63"/>
+      <use xlink:href="#belt" transform="scale(14.25)" fill="#454960" opacity=".47"/>
+      <use xlink:href="#belt" transform="scale(14)" fill="#393d50" opacity=".38"/>
+      <use xlink:href="#belt" transform="scale(13.75)" fill="#222632" opacity=".69"/>
+      <use xlink:href="#belt" transform="scale(13.5)" fill="#312f41" opacity=".42"/>
+      <use xlink:href="#belt" transform="scale(13.25)" fill="#93a6bc" opacity=".8"/>
+      <use xlink:href="#belt" transform="scale(13)" fill="#ffedbe" opacity=".95"/>
+      <use xlink:href="#belt" transform="scale(12.75)" fill="#d4a56b" opacity=".8"/>
+      <use xlink:href="#belt" transform="scale(12.5)" fill="#be9368" opacity=".87"/>
+      <use xlink:href="#belt" transform="scale(12.25)" fill="#f1d6a7" opacity=".85"/>
+      <use xlink:href="#belt" transform="scale(12)" fill="#a78e7f" opacity=".8"/>
+      <use xlink:href="#belt" transform="scale(11.75)" fill="#ebcf9d" opacity=".68"/>
+      <use xlink:href="#belt" transform="scale(11.5)" fill="#b6af9f" opacity=".77"/>
+      <use xlink:href="#belt" transform="scale(11.25)" fill="#6b6b77" opacity=".47"/>
+      <use xlink:href="#belt" transform="scale(11)" fill="#454b60" opacity=".67"/>
+      <use xlink:href="#belt" transform="scale(10.75)" fill="#d7e3e6" opacity=".42"/>
+      <use xlink:href="#belt" transform="scale(10.5)" fill="#86786f" opacity=".31"/>
+      <use xlink:href="#belt" transform="scale(10.25)" fill="#b19f8e" opacity=".26"/>
+      <use xlink:href="#belt" transform="scale(10)" fill="#7289a5" opacity=".11"/>
+      <use xlink:href="#dust" transform="scale(16)" fill="#dcf4ff" opacity=".57"/>
+      <use xlink:href="#dust" transform="scale(14.75)" fill="#ffe3ae" opacity=".68"/>
+      <use xlink:href="#dust" transform="scale(13.75)" fill="#f3e9d4" opacity=".31"/>
+      <use xlink:href="#dust" transform="scale(12.75)" fill="#fff5ca" opacity=".89"/>
+      <use xlink:href="#dust" transform="scale(11.5)" fill="#ffe4af" opacity=".43"/>
+      <use xlink:href="#dust" transform="scale(10.75)" fill="#ebf3ff" opacity=".38"/>
+    </g>
+  </defs>
+  <g id="near-side" transform="scale(1 -1)">
+    <use xlink:href="#rings"/>
+    <use xlink:href="#rings" transform="scale(-1 1)"/>
+    <use xlink:href="#dust" transform="scale(-15.5 15.5)" fill="#ffebc3" opacity=".62"/>
+    <use xlink:href="#dust" transform="scale(12.25)" fill="#ffe3a8" opacity=".43"/>
+    <use xlink:href="#dust" transform="scale(13)" fill="#dbf5ff" opacity=".62"/>
+    <use xlink:href="#dust" transform="scale(-11.25 11.25)" fill="#ffebc3" opacity=".33"/>
+  </g>
+</svg>

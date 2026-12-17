@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <g id="bank">
+      <polygon points="-11,-1 -1,-11 -1,-1"/>
+      <rect x="-9" y="-4" width="9" height="9"/>
+      <rect x="-4" y="-8" width="12" height="12"/>
+      <polygon points="6,-6 13,1 6,1"/>
+      <polygon points="-7,1 4,12 4,1"/>
+      <polygon points="1,-2 11,-2 1,8"/>
+      <polygon points="-5,-5 -2,-8 -5,-8"/>
+      <rect x="-10" y="3" width="3" height="3"/>
+      <rect x="7" y="-4" width="3" height="3"/>
+      <rect x="3" y="7" width="3" height="3"/>
+      <rect x="-8" y="-8" width="1" height="1"/>
+    </g>
+    <g id="bight">
+      <use xlink:href="#bank" transform="scale(1.5)" fill="#0e5e9c"/>
+      <use xlink:href="#bank" transform="scale(1.25)" fill="#0e8dad"/>
+      <use xlink:href="#bank" transform="scale(1.07)" fill="#2bc6ba"/>
+    </g>
+    <g id="spur">
+      <use xlink:href="#bank" fill="#ddcd86"/>
+      <use xlink:href="#bank" transform="scale(.93)" fill="#70af56"/>
+      <use xlink:href="#bank" transform="translate(1 -1) scale(.75)" fill="#2b9060"/>
+      <use xlink:href="#bank" transform="translate(-2 1) scale(.33)" fill="#25765d"/>
+      <use xlink:href="#bank" transform="translate(5 -2) scale(.21)" fill="#81b758"/>
+      <polygon points="-1,-6 -6,-1 -1,-1" fill="#b1c463"/>
+      <polygon points="-1,-6 -1,-1 4,-1" fill="#597b49"/>
+      <polygon points="2,0 6,4 2,4" fill="#33975d"/>
+      <polygon points="-2,2 2,2 2,6" fill="#b4bb61"/>
+      <rect x="-7" y="2" width="2" height="2" fill="#abe087"/>
+    </g>
+    <g id="islet">
+      <use xlink:href="#bight"/>
+      <use xlink:href="#spur"/>
+    </g>
+    <g id="shoal">
+      <use xlink:href="#islet" transform="scale(.33)"/>
+      <use xlink:href="#islet" transform="translate(4 -5) scale(.19)"/>
+      <use xlink:href="#islet" transform="translate(-3 6) scale(.14)"/>
+      <use xlink:href="#islet" transform="translate(-6 5) scale(.07)"/>
+      <use xlink:href="#islet" transform="translate(5 2) scale(.1)"/>
+      <rect x="-3" y="-4" width="1" height="1" fill="#6fd7c9"/>
+      <rect x="-5" y="-6" width=".5" height=".5" fill="#f3ffc9"/>
+      <rect x="2" y="5" width=".5" height=".5" fill="#84cdd9"/>
+    </g>
+    <g id="peak">
+      <polygon points="-5,3 0,-2 0,3" fill="#dfc07b"/>
+      <polygon points="0,-2 5,3 0,3" fill="#6e5e4b"/>
+      <polygon points="-2,0 0,-2 0,0" fill="#fff5cd"/>
+      <polygon points="0,-2 2,0 0,0" fill="#9fa6ae"/>
+      <polygon points="-3,4 -1,2 -1,4" fill="#9c904f"/>
+    </g>
+    <g id="ridge">
+      <use xlink:href="#peak" transform="translate(3 -7) scale(.85)"/>
+      <use xlink:href="#peak" transform="translate(-2 -5) scale(.75)"/>
+      <use xlink:href="#peak" transform="translate(2 -2)"/>
+      <use xlink:href="#peak" transform="translate(-2 1) scale(1.13)"/>
+      <use xlink:href="#peak" transform="translate(-5 4) scale(.75)"/>
+      <use xlink:href="#peak" transform="translate(3 3) scale(.65)"/>
+      <use xlink:href="#peak" transform="translate(-6 7) scale(.45)"/>
+    </g>
+    <g id="shelf">
+      <use xlink:href="#bight" transform="translate(-4 -13) scale(1.24)"/>
+      <use xlink:href="#bight" transform="translate(5 -16) scale(.75)"/>
+      <use xlink:href="#bight" transform="translate(4 2) scale(.94)"/>
+      <use xlink:href="#bight" transform="translate(-3 14) scale(.79)"/>
+      <use xlink:href="#bight" transform="translate(-7 21) scale(.41)"/>
+      <use xlink:href="#spur" transform="translate(-4 -13) scale(1.24)"/>
+      <use xlink:href="#spur" transform="translate(5 -16) scale(.75)"/>
+      <use xlink:href="#spur" transform="translate(4 2) scale(.94)"/>
+      <use xlink:href="#spur" transform="translate(-3 14) scale(.79)"/>
+      <use xlink:href="#spur" transform="translate(-7 21) scale(.41)"/>
+      <use xlink:href="#ridge" transform="translate(-3 -12)"/>
+      <use xlink:href="#ridge" transform="translate(1 7) scale(.75)"/>
+      <g fill="#48d8cf">
+        <rect x="-2" y="-10" width="2" height="2"/>
+        <rect x="-1" y="-9" width="2" height="2"/>
+        <rect x="0" y="-8" width="1" height="1"/>
+        <rect x="1" y="-7" width="1" height="1"/>
+        <rect x="2" y="-6" width="1" height="1"/>
+        <rect x="2" y="-5" width="1" height="1"/>
+        <rect x="3" y="-4" width="2" height="2"/>
+        <rect x="2" y="-3" width="1" height="1"/>
+        <rect x="1" y="-3" width="1" height="1"/>
+        <rect x="0" y="-2" width="1.5" height="1.5"/>
+        <rect x="-1" y="-1" width="1.5" height="1.5"/>
+      </g>
+    </g>
+    <g id="trough">
+      <use xlink:href="#bank" transform="scale(2)" fill="#122e75"/>
+      <use xlink:href="#bank" transform="translate(7 -3) scale(1.2)" fill="#092666"/>
+      <use xlink:href="#bank" transform="translate(-3 -12) scale(.88)" fill="#0c3878"/>
+      <use xlink:href="#bank" transform="translate(-11 4) scale(.53)" fill="#0c4b89"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#104786"/>
+  <use xlink:href="#trough" transform="translate(41 30)"/>
+  <use xlink:href="#trough" transform="translate(89 36) rotate(90)"/>
+  <use xlink:href="#trough" transform="translate(46 73) rotate(180)"/>
+  <use xlink:href="#trough" transform="translate(90 98)"/>
+  <use xlink:href="#trough" transform="translate(28 100) scale(.78)"/>
+  <use xlink:href="#shoal" transform="translate(12 77) scale(1.2)"/>
+  <use xlink:href="#shoal" transform="translate(47 61) rotate(90)"/>
+  <use xlink:href="#shoal" transform="translate(42 94) scale(.66)"/>
+  <use xlink:href="#shoal" transform="translate(95 24) scale(.9)"/>
+  <use xlink:href="#shoal" transform="translate(80 41) rotate(90)"/>
+  <use xlink:href="#shoal" transform="translate(109 58) scale(.84)"/>
+  <use xlink:href="#shoal" transform="translate(117 44) scale(.74)"/>
+  <use xlink:href="#shoal" transform="translate(82 82) scale(-1 1)"/>
+  <use xlink:href="#shelf" transform="translate(26 44) scale(.92)"/>
+  <use xlink:href="#shelf" transform="translate(65 78) scale(-1 1)"/>
+  <use xlink:href="#shelf" transform="translate(100 87) scale(.79) rotate(90)"/>
+  <use xlink:href="#shelf" transform="translate(59 25) scale(.6) rotate(90)"/>
+  <use xlink:href="#islet" transform="translate(23 87) scale(.55)"/>
+  <use xlink:href="#islet" transform="translate(99 44) scale(.7)"/>
+  <use xlink:href="#ridge" transform="translate(99 44) scale(.56)"/>
+  <use xlink:href="#shoal" transform="translate(55 45) scale(.66)"/>
+  <use xlink:href="#shoal" transform="translate(42 35) scale(.48)"/>
+  <use xlink:href="#shoal" transform="translate(42 77) scale(.61)"/>
+  <use xlink:href="#shoal" transform="translate(34 106) scale(.65)"/>
+  <use xlink:href="#shoal" transform="translate(16 103) scale(1.2)"/>
+  <use xlink:href="#shoal" transform="translate(82 103) scale(.7)"/>
+  <use xlink:href="#shoal" transform="translate(115 68)"/>
+  <use xlink:href="#shoal" transform="translate(26 24)"/>
+  <use xlink:href="#shoal" transform="translate(83 64) scale(.78)"/>
+  <g fill="#73d1df">
+    <use xlink:href="#bank" transform="translate(40 0) scale(1.37)"/>
+    <use xlink:href="#bank" transform="translate(106 4) scale(1.14)"/>
+    <use xlink:href="#bank" transform="translate(36 125) scale(1.12)"/>
+    <use xlink:href="#bank" transform="translate(98 126) scale(1.39)"/>
+  </g>
+  <g fill="#e2ffec">
+    <use xlink:href="#bank" transform="translate(27 0) scale(.85)"/>
+    <use xlink:href="#bank" transform="translate(42 0) scale(.99)"/>
+    <use xlink:href="#bank" transform="translate(109 0) scale(.94)"/>
+    <use xlink:href="#bank" transform="translate(41 128)"/>
+    <use xlink:href="#bank" transform="translate(99 128) scale(1.23)"/>
+  </g>
+</svg>

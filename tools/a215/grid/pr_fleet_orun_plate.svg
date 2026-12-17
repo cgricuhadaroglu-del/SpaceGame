@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" fill="#153635"/>
+  <g id="leaf">
+  <rect x="11" y="5" width="31" height="14" fill="#29615c"/>
+  <polygon points="11,5 11,15 1,15" fill="#33756b"/>
+  <rect x="4" y="15" width="46" height="17" fill="#33756b"/>
+  <polygon points="42,5 42,26 63,26" fill="#438f78"/>
+  <rect x="10" y="9" width="23" height="7" fill="#65b193"/>
+  <polygon points="33,9 33,29 53,29" fill="#66b097"/>
+  <rect x="8" y="12" width="15" height="6" fill="#8dd2ac"/>
+  <rect x="14" y="21" width="15" height="11" fill="#214f4f"/>
+  <polygon points="29,21 29,32 40,32" fill="#214f4f"/>
+  <rect x="18" y="26" width="10" height="6" fill="#835bac"/>
+  <polygon points="28,26 28,32 34,32" fill="#bb81dc"/>
+  </g>
+  <use xlink:href="#leaf" transform="translate(0 64) scale(1 -1)"/>
+  <rect x="20" y="27" width="5" height="5" fill="#facdff"/>
+  <rect x="42" y="30" width="15" height="4" fill="#7dbea4"/>
+  <polygon points="13,28 13,18 3,28" fill="#2c5e4c"/>
+  <polygon points="13,36 13,46 3,36" fill="#2c5e4c"/>
+  <rect x="5" y="28" width="6" height="8" fill="#7eb478"/>
+  <rect x="6" y="30" width="4" height="4" fill="#d3eba4"/>
+  <polygon points="32,12 42,22 32,22" fill="#428766"/>
+  <polygon points="32,42 42,42 32,52" fill="#428766"/>
+  <rect x="44" y="23" width="4" height="4" fill="#a7d2a1"/>
+  <rect x="44" y="37" width="4" height="4" fill="#67966b"/>
+</svg>

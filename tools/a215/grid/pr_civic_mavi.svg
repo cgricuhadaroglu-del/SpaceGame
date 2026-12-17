@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 64 64">
+<defs>
+  <!-- A pressure vessel, with a double blue ceramic band and three light wells. -->
+  <g id="float">
+    <rect x="3" width="6" height="28" fill="#071629"/>
+    <rect x="1" y="2" width="10" height="24" fill="#071629"/>
+    <rect y="5" width="12" height="18" fill="#13283c"/>
+    <rect x="3" y="2" width="6" height="24" fill="#c8dcea"/>
+    <rect x="2" y="4" width="8" height="19" fill="#91abc3"/>
+    <rect x="3" y="3" width="5" height="21" fill="#e8edf3"/>
+    <polygon points="3,4 6,4 3,7" fill="white"/>
+    <rect x="2" y="8" width="8" height="10" fill="#204a89"/>
+    <rect x="4" y="8" width="4" height="10" fill="#3f8edf"/>
+    <rect x="4" y="10" width="3" height="6" fill="#143060"/>
+    <rect x="5" y="10" width="2" height="2" fill="#d7ffff"/>
+    <rect x="5" y="13" width="2" height="2" fill="#73e0ff"/>
+    <rect x="3" y="19" width="6" height="2" fill="#4279ae"/>
+  <g id="finishfloat">
+
+<rect x="3" y="6" width="6" height="1" fill="#577496"/>
+<rect x="4" y="5" width="4" height="1" fill="#fbffff"/>
+<rect x="8" y="10" width="1" height="6" fill="#87b3dd"/>
+<rect x="3" y="17" width="6" height="1" fill="#10335a"/>
+<rect x="4" y="22" width="4" height="2" fill="#637e96"/>
+<rect x="5" y="22" width="2" height="1" fill="#263950"/>
+
+</g>
+</g>
+  <g id="flank">
+    <rect x="17" y="25" width="16" height="28" fill="#13243d"/>
+    <polygon points="17,25 33,25 33,9" fill="#13243d"/>
+    <rect x="12" y="36" width="20" height="16" fill="#183550"/>
+    <use xlink:href="#float" x="4" y="24"/>
+    <use xlink:href="#float" x="13" y="15"/>
+    <rect x="20" y="41" width="10" height="18" fill="#10263f"/>
+    <polygon points="20,59 25,59 25,64" fill="#10263f"/>
+    <rect x="22" y="39" width="5" height="19" fill="#7b9aba"/>
+    <rect x="23" y="42" width="2" height="13" fill="#e3f4ff"/>
+  </g>
+</defs>
+<use xlink:href="#flank"/><use xlink:href="#flank" transform="translate(64 0) scale(-1 1)"/>
+<g fill="#071932">
+  <rect x="17" y="20" width="30" height="21"/>
+  <rect x="20" y="12" width="24" height="33"/>
+  <rect x="24" y="7" width="16" height="40"/>
+  <polygon points="24,8 32,8 32,0"/><polygon points="40,8 32,8 32,0"/>
+  <rect x="23" y="44" width="18" height="8"/>
+</g>
+<g fill="#b2c6d7">
+  <rect x="20" y="20" width="24" height="20"/><rect x="22" y="13" width="20" height="29"/>
+  <rect x="25" y="10" width="14" height="35"/>
+  <polygon points="25,10 32,10 32,3"/><polygon points="39,10 32,10 32,3"/>
+</g>
+<rect x="25" y="12" width="11" height="28" fill="#f6ffff"/>
+<rect x="20" y="28" width="24" height="8" fill="#397cc8"/>
+<rect x="23" y="17" width="18" height="20" fill="#123769"/>
+<rect x="26" y="13" width="12" height="26" fill="#0d345e"/>
+<rect x="25" y="19" width="14" height="15" fill="#226fc3"/>
+<rect x="28" y="16" width="8" height="20" fill="#378fe9"/>
+<rect x="29" y="15" width="6" height="13" fill="#65ccf8"/>
+<polygon points="25,24 25,19 30,19" fill="#b3faff"/>
+<rect x="29" y="16" width="4" height="2" fill="#efffff"/>
+<g fill="#9df2ff"><rect x="26" y="29" width="2" height="3"/><rect x="30" y="29" width="4" height="3"/><rect x="36" y="29" width="2" height="3"/></g>
+<rect x="24" y="40" width="16" height="7" fill="#f8ffff"/>
+<rect x="26" y="41" width="12" height="5" fill="#2467a9"/>
+<rect x="28" y="42" width="8" height="3" fill="#052242"/>
+<rect x="28" y="49" width="8" height="6" fill="#3771a2"/>
+<rect x="29" y="50" width="6" height="2" fill="#90f5ff"/>
+<g id="finish">
+
+<!-- Recessed laminated observatory glass, pressure bands and paired air intakes. -->
+<g id="bezel">
+ <polygon points="27,9 31,9 31,5" fill="#728fa8"/>
+ <rect x="26" y="10" width="6" height="1" fill="#536d8c"/>
+ <rect x="27" y="11" width="4" height="1" fill="#f7ffff"/>
+ <rect x="22" y="16" width="3" height="1" fill="#7698ae"/>
+ <rect x="21" y="21" width="1" height="4" fill="#fafafa"/>
+ <rect x="20" y="26" width="3" height="1" fill="#193755"/>
+ <rect x="21" y="29" width="1" height="5" fill="#9dd3ff"/>
+ <rect x="19" y="36" width="4" height="2" fill="#809baf"/>
+ <rect x="20" y="36" width="2" height="1" fill="#efffff"/>
+ <rect x="24" y="18" width="2" height="1" fill="#5aa8e3"/>
+ <rect x="27" y="14" width="1" height="4" fill="#83c1ef"/>
+ <rect x="25" y="24" width="4" height="1" fill="#103264"/>
+ <rect x="26" y="25" width="1" height="2" fill="#76d6ee"/>
+ <rect x="28" y="18" width="1" height="10" fill="#19477f"/>
+ <rect x="25" y="28" width="7" height="1" fill="#0c3757"/>
+ <rect x="25" y="32" width="7" height="1" fill="#073966"/>
+ <rect x="29" y="33" width="3" height="1" fill="#71cafd"/>
+ <rect x="27" y="36" width="5" height="2" fill="#092038"/>
+ <rect x="28" y="37" width="2" height="1" fill="#92c2de"/>
+ <rect x="24" y="41" width="1" height="4" fill="#64839e"/>
+ <rect x="22" y="48" width="5" height="1" fill="#294665"/>
+ <rect x="22" y="51" width="5" height="1" fill="#294665"/>
+ <rect x="22" y="53" width="5" height="1" fill="#294665"/>
+ <rect x="23" y="56" width="3" height="1" fill="#d7faff"/>
+</g>
+<use xlink:href="#bezel" transform="translate(64 0) scale(-1 1)"/>
+<polygon points="29,19 35,19 29,25" fill="#9aecff"/>
+<polygon points="35,22 35,28 29,28" fill="#428dce"/>
+<rect x="29" y="20" width="6" height="1" fill="#3063a1"/>
+<rect x="31.5" y="14" width="1" height="22" fill="#123969"/>
+<rect x="29" y="25" width="6" height="1" fill="#193f74"/>
+<rect x="29" y="50" width="1" height="4" fill="#1a3959"/>
+<rect x="33" y="50" width="1" height="4" fill="#1a3959"/>
+
+</g>
+</svg>

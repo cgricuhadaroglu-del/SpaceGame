@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" fill="#465875"/>
+  <g id="shell">
+  <rect x="2" y="10" width="60" height="22" fill="#bbcbd7"/>
+  <rect x="10" y="2" width="44" height="17" fill="#e4f0f6"/>
+  <polygon points="10,2 10,10 2,10" fill="#ffffff"/>
+  <polygon points="54,2 54,10 62,10" fill="#bbcbd7"/>
+  <rect x="12" y="8" width="24" height="24" fill="#a8adb2"/>
+  <rect x="14" y="9" width="20" height="23" fill="#f9fcf8"/>
+  <rect x="36" y="10" width="11" height="22" fill="#4a8fd9"/>
+  <polygon points="47,10 47,22 59,22" fill="#4a8fd9"/>
+  <rect x="47" y="22" width="12" height="10" fill="#356fb2"/>
+  <rect x="50" y="24" width="6" height="8" fill="#205283"/>
+  <rect x="5" y="21" width="4" height="11" fill="#768699"/>
+  </g>
+  <use xlink:href="#shell" transform="translate(0 64) scale(1 -1)"/>
+  <rect x="18" y="26" width="13" height="12" fill="#b6c8d6"/>
+  <rect x="20" y="28" width="9" height="8" fill="#e7eff1"/>
+  <rect x="22" y="30" width="5" height="4" fill="#475b77"/>
+  <rect x="18" y="13" width="11" height="3" fill="#8baac4"/>
+  <rect x="18" y="18" width="11" height="2" fill="#bcd3e7"/>
+  <rect x="18" y="43" width="11" height="2" fill="#bcd3e7"/>
+  <rect x="18" y="48" width="11" height="3" fill="#8baac4"/>
+  <rect x="41" y="22" width="3" height="20" fill="#93c3ea"/>
+  <rect x="52" y="27" width="2" height="10" fill="#a3d7f9"/>
+  <rect x="6" y="28" width="2" height="8" fill="#39526f"/>
+  <rect x="9" y="27" width="2" height="10" fill="#dbecf5"/>
+</svg>

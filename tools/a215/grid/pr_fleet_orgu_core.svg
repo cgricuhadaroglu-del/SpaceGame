@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" fill="#12151c"/>
+  <rect x="2" y="2" width="60" height="60" fill="#e0e0d9"/>
+  <rect x="5" y="5" width="54" height="54" fill="#acb5bb"/>
+  <rect x="7" y="7" width="50" height="50" fill="#1a1a1f"/>
+  <g id="cell">
+  <rect x="1" y="1" width="15" height="15" fill="#333538"/>
+  <rect x="1" y="1" width="13" height="13" fill="#f8f9f2"/>
+  <rect x="4" y="4" width="7" height="7" fill="#20252a"/>
+  <rect x="6" y="6" width="3" height="3" fill="#b4362c"/>
+  <rect x="18" y="3" width="28" height="12" fill="#424549"/>
+  <rect x="18" y="3" width="28" height="9" fill="#e3e5dc"/>
+  <rect x="20" y="5" width="24" height="5" fill="#1a1a1f"/>
+  <rect x="21" y="6" width="6" height="3" fill="#8c2828"/>
+  <rect x="29" y="6" width="6" height="3" fill="#702623"/>
+  <rect x="37" y="6" width="6" height="3" fill="#622126"/>
+  </g>
+  <use xlink:href="#cell" transform="rotate(90 32 32)"/>
+  <use xlink:href="#cell" transform="rotate(180 32 32)"/>
+  <use xlink:href="#cell" transform="rotate(270 32 32)"/>
+  <g id="eye">
+  <rect x="16" y="16" width="32" height="16" fill="#0f1116"/>
+  <rect x="18" y="18" width="28" height="14" fill="#bdc1c2"/>
+  <rect x="20" y="20" width="24" height="12" fill="#181921"/>
+  <rect x="26" y="21" width="12" height="11" fill="#a12c2b"/>
+  <rect x="21" y="26" width="22" height="6" fill="#cf3b2e"/>
+  <polygon points="26,21 26,26 21,26" fill="#fd7758"/>
+  <polygon points="38,21 38,26 43,26" fill="#f44736"/>
+  <rect x="24" y="27" width="16" height="5" fill="#491c26"/>
+  <rect x="28" y="24" width="8" height="5" fill="#541320"/>
+  <rect x="25" y="31" width="14" height="1" fill="#e03b2e"/>
+  </g>
+  <use xlink:href="#eye" transform="rotate(180 32 32)"/>
+  <g id="tab">
+  <rect x="1" y="16" width="4" height="2" fill="#1f2025"/>
+  <rect x="7" y="16" width="6" height="2" fill="#272b30"/>
+  <rect x="17" y="1" width="3" height="3" fill="#797f83"/>
+  <rect x="18" y="2" width="1" height="1" fill="#fffffa"/>
+  <rect x="16" y="12" width="5" height="4" fill="#383a41"/>
+  <rect x="16" y="12" width="4" height="3" fill="#8e999f"/>
+  <rect x="16" y="12" width="2" height="2" fill="#f5f5ed"/>
+  <rect x="22" y="13" width="6" height="1" fill="#11131a"/>
+  <rect x="30" y="12" width="4" height="4" fill="#11131a"/>
+  <rect x="31" y="12" width="2" height="2" fill="#b4bcbf"/>
+  <rect x="36" y="13" width="6" height="1" fill="#11131a"/>
+  <rect x="18" y="18" width="6" height="1" fill="#fffdfb"/>
+  <rect x="18" y="18" width="1" height="6" fill="#fffdfb"/>
+  <rect x="21" y="21" width="2" height="2" fill="#939fa5"/>
+  <rect x="26" y="16" width="12" height="1" fill="#606970"/>
+  </g>
+  <use xlink:href="#tab" transform="rotate(90 32 32)"/>
+  <use xlink:href="#tab" transform="rotate(180 32 32)"/>
+  <use xlink:href="#tab" transform="rotate(270 32 32)"/>
+</svg>

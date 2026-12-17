@@ -2,19 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.213",
+      "version": "0.215",
       "date": "2026-12-17",
       "tr": [
-        "Sistem haritasında Madenler katmanını aç. Bir asteroit alanını seç, kaynak miktarını incele ve uçuş için işaretle.",
-        "Kayalara yaklaş ve F ile kazı yap. Lazerin ısıttığı hücre çatlar, kopar ve geride yeni bir yüzey bırakır. Cevher akışını ambara kadar izle.",
-        "Zengin parçaların yanından ambarda boş yer varken geç. Topladığın parçanın rengi ve miktarı taşıdığı cevhere bağlıdır.",
-        "Yakın yıldızlar ve gaz katmanları farklı hızlarda kayar. Maden kuşaklarını yıldız, sis ve iyon alanlarının yanında görebilirsin."
+        "Uçuşta ve sistem haritasında altı gezegen türünü, yıldıza dönük atmosferi ve bağımsız hareket eden bulut katmanlarını keşfet.",
+        "Uydular yörüngede ilerledikçe gölgeleri gezegen yüzeyinden geçer. Gezegenin gölgesine giren uydu kararır.",
+        "Altı medeniyetin gemilerini gövde plakalarından ve istasyonlarını özgün yanaşma kollarından tanı.",
+        "Filo hangarındaki Medeniyetler sekmesinde bir kruvazör seç. İstasyonu göster düğmesiyle aynı medeniyetin limanına geç."
       ],
       "en": [
-        "Enable Resources on the system chart. Select an asteroid field to inspect its reserves and mark it for flight.",
-        "Approach a rock and mine with F. The laser heats and fractures a cell, exposing the next face. Follow the ore stream to the hold.",
-        "Fly past rich fragments with space in your hold. Their colour and quantity reflect their contents.",
-        "Nearby stars and gas layers move at different speeds. Compare mineral belts with stars, fog and ion fields."
+        "Explore six planet types with starlit atmospheres and moving cloud layers in flight and on the system chart.",
+        "Follow moon shadows on a planet and watch moons darken in the planet's shadow.",
+        "Identify six cultures by their hull plating and station arms.",
+        "Select a cruiser on the Cultures tab in the fleet hangar and choose View station to inspect its port."
       ]
     }
   ]

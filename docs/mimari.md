@@ -1,12 +1,18 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A213 madenciliği
+## A215 gezegen ve medeniyet katmanları
+
+`PlanetScene` uçuşta ve sistem haritasında görünür cisimleri günceller. Uzak görünümde uyduları gizler. `OrbitLight` yıldızın haritadaki yönünü gezegenin ekvator düzlemine yansıtır. Derinlik verisi olmayan iki boyutlu sistem için bu bir görsel varsayımdır. Bakış doğrultusundaki örtülme ile ışık doğrultusundaki tutulma bağımsız hesaplanır. `planet_light.gdshader` yüzey, atmosfer ve gölge katmanlarını hücre maskeleriyle örnekler. Kaynak her iki derlemeye gömülüdür.
+
+`FleetIdentity` gemi planı ve kaplama tercihinden altı parça ailesinden birini seçer. `CivicPort` sekiz istasyonun mevcut yuvalarına aynı aileden merkez ve kol kaplamalarını yerleştirir. `Hangar` ve uçuş ortak çizim yollarını kullanır. `SurveyFlight` yalnız istenen otomatik pilot oturumuna kamera ve önizleme ayarı verir.
+
+## Madencilik
 
 `Chart.Belts` 40 birim komşulukla birbirine bağlı, rezervi kalan asteroitleri toplar. İşaretçi, en bol kaynağın kuşak merkezine en yakın etkin kayasına bağlanır. `AsteroidGrid` kazılabilecek son hücreyi belirler. `RockSurface` kalan hücreleri, damar birleşimlerini ve dış kenarları aynı diziden oluşturur. `BoreEmitter` ışınları etkin lazerlerin ağızlarından bu noktaya taşır.
 
 `ExtractionTrail` simülasyondaki akışı, kırılmayı, zengin parçanın ayrılmasını ve ambar aktarımını en fazla iki saniye ve 192 olay boyunca saklar. Bu görüntü geçmişi sistem değişince temizlenir. Kayıt biçimine veya ekonomiye eklenmez. `MiningArt` başarılı işlemleri simülasyon saatine göre gösterir. Madencilik deneme uçuşları yalnızca açıkça seçilen otomatik pilot kipinde başlar.
 
-## A213 gökyüzü
+## Gökyüzü
 
 `SkyMotion.Project` kamera merkezini her katmanın kendi tekrar aralığına indirger. Girdi dünya pikselidir. Doku kaydırması işaretli kamera koordinatlarında da kesintisiz kalır. Yakınlaştırma ve ekran yüksekliği yalnızca kare ölçeğini belirler. Sistem anahtarı galaksi tohumunun 31 katı ile sistem kimliğinin toplamıdır. Görüntü için simülasyonun rastgele sayı dizisi tüketilmez.
 
@@ -42,21 +48,21 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A213 yüzeyleri
+## A215 yüzeyleri
 
-`tools/a213/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A213 derleme kılavuzunda](../tools/a213/README.md) yer alır.
+`tools/a215/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A215 derleme kılavuzunda](../tools/a215/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A213
+## Windows dağıtımı A215
 
-Windows dağıtımı `tools/a213/grid_build.py` ile hazırlanır. `tools/a213/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a213/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a213/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a213/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a215/grid_build.py` ile hazırlanır. `tools/a215/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a215/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a215/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a215/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A213 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A213 dünya üretim sürümünü değiştirmez.
+- A215 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A215 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a213-gorev-plani.md) · [Beceri kararları](astra/a213-beceriler.md) · [Gemi sanatı ve derleme](../tools/a213/README.md)
+[Görev planı](astra/a215-gorev-plani.md) · [Beceri kararları](astra/a215-beceriler.md) · [Gemi sanatı ve derleme](../tools/a215/README.md)
 
 ## Temel Godot projesi
 
@@ -82,7 +88,7 @@ hikâye, metin) **veri dosyasıdır** (`game/data/*.json`, `game/locale/strings.
                    │                                     ▼
                    └──── ShipView / WorldDecor / HUD ◄── durum (gemiler, mermiler, Events) + Clock.Alpha (ara değer)
                               │
-                              └─► ShipArt / PlanetTex / ... ─► game/assets/*.png (Astra'nın dosyaları)
+                              └─► PlanetScene / CivicPort / FleetIdentity ─► Grid
 ```
 
 ---
@@ -199,7 +205,7 @@ hikâye → doktrin ağı → sürüm notu → oyuncunun kayıtlı şablonları 
 |---|---|
 | Oturum, veri, ayar | `Session.cs`, `GameData.cs`, `Settings.cs` (`user://settings.cfg`; `NewArt`, `PanelLook`, kalite), `Keybinds.cs`, `SaveService.cs` (`user://saves/{auto,manual}.json`, yedekler `user://saves/backups`), `LegacyStore.cs`, `CrashReporter.cs` |
 | Gemi çizimi | `ShipView.cs` + `ShipView.*.cs` (Damage, Doors, Fire, GunCuts, Interior, InteriorLife, Materials, RaceForm, RaceMarks, Shapes, Turret), `ShipArt.cs` (dosya bulucu), `HullPieceLayer.cs`, `ShipFx.cs`, `ShipCard.cs` |
-| Dünya çizimi | `WorldDecor.cs` + `WorldDecor.*.cs` (Asteroids, Fx, Moons, StationKind, StationKindOrganic, StationRace, Stations, Wrecks), `WorldDecorLore.cs`, `Background.cs`, `PlanetArt.cs`, `PlanetTex.cs`, `MoonArt.cs`, `AsteroidArt.cs` |
+| Dünya çizimi | `WorldDecor.cs` + `WorldDecor.*.cs` (StationKind, StationKindOrganic, StationRace, Stations, Wrecks), `WorldDecorLore.cs`, `Background.cs`, `PlanetScene.cs`, `OrbitLight.cs`, `CivicPort.cs` |
 | Efekt | `CombatFx.cs`, `EngineFx.cs`, `SmokeFx.cs`, `GpuFx.cs`, `Glow.cs`, `Gfx.cs`, `DamageFlash.cs`, `JumpSequence.cs`, `UiFx.cs` |
 | Kamera | `CameraRig.cs` |
 | Arayüz | `UiTheme.cs` (renk, yazı tipi, panel stili), `Paper.cs`, `HudBar.cs`, `TradePanel.cs`, `FleetUi.cs`, `CrewPanel.cs`, `CaptainPanel.cs`, `EmpirePanel.cs`, `ResearchPanel.cs`, `CodexScreen.cs`, `GalaxyMap.cs`, `PauseMenu.cs`, `TitleScreen.cs`, `NotificationLog.cs`, `QuestTracker.cs`, `ObjectivePanel.cs`, `EventCard.cs`, `BattleCard.cs`, `BattleOverlay.cs`, `TipCard.cs`, `StoryUi.cs`, `Sparkline.cs`, `PartNames.cs` |
@@ -230,8 +236,7 @@ Bu bölüm kısa özet; ayrıntı ve tam liste `docs/astra/gorsel-sozlesmesi.md`
   Bu yüzden en-boy oranı doğru olmalı; çözünürlük kalite belirler.
 - **İstasyon, kapı, enkaz:** `ShipArt.World("stations"|"gates"|"wrecks", ad)`. **İkon:** `ShipArt.Icon(ad)` yalnız `@1x` okur.
   **Kaplama dokusu:** `ShipArt.Tile("plate"|"ceramic"|"organic"|"deck")`.
-- **Gezegen:** `PlanetTex.Get` → `sprites_bl/planets/planet_<tür>_<0-2>.jpg` (+ `_n.png`, isteğe bağlı `_emit.jpg`).
-  **Ay:** `MoonArt` → `sprites_bl/moons/moon_<tür>_<0-2>.png` + `_n.png`. **Asteroit:** `AsteroidArt` → `sprites_bl/asteroids/asteroid_<0-7>.png` + `_n.png`.
+- Gezegenler ve uydular için `pr_terra_*`, `pr_clime_*`, `pr_limb_*` katmanları kullanılır. Asteroitler `RockSurface` üzerinden hücrelerden kurulur.
 - **Logo:** `TitleScreen.cs` → `sprites/ui/logo_uzay.png`. **Yazı tipi:** `UiTheme.cs` → `assets/fonts/*.ttf`.
 - **Mod sprite:** `user://mods/*/sprites/<id>.png` (`ShipArt.ModSprites`).
 - Önbellek: `ShipArt.Clear()` önbelleği boşaltır (oyunda dosya yenileme için).

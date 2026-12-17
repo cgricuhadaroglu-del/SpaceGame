@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <g id="lava">
+  <rect x="30" y="7" width="3" height="15" fill="#fe6124"/>
+  <polygon points="24,22 32,22 32,30" fill="#ffac25"/>
+  <rect x="31" y="21" width="4" height="11" fill="#ffcc53"/>
+  <polygon points="35,32 35,26 41,32" fill="#ff7420"/>
+  <polygon points="22,32 29,32 29,25" fill="#ff4824"/>
+  <rect x="30" y="27" width="4" height="5" fill="#fffac7"/>
+  <rect x="46" y="30" width="12" height="2" fill="#ff9026"/>
+  </g>
+  <use xlink:href="#lava" transform="rotate(180 32 32)"/>
+</svg>

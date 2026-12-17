@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" fill="#191721"/>
+  <g id="tooth">
+  <polygon points="2,3 2,31 30,31" fill="#49434e"/>
+  <polygon points="2,3 30,3 30,31" fill="#383338"/>
+  <polygon points="5,7 5,26 24,26" fill="#837182"/>
+  <polygon points="8,11 8,26 23,26" fill="#2a222c"/>
+  <polygon points="7,3 26,3 26,22" fill="#5c4756"/>
+  <polygon points="20,3 29,3 29,12" fill="#d96699"/>
+  <polygon points="2,20 2,27 9,27" fill="#c14732"/>
+  <rect x="30" y="2" width="4" height="17" fill="#97321e"/>
+  <rect x="31" y="7" width="2" height="12" fill="#ff8938"/>
+  </g>
+  <use xlink:href="#tooth" transform="rotate(90 32 32)"/>
+  <use xlink:href="#tooth" transform="rotate(180 32 32)"/>
+  <use xlink:href="#tooth" transform="rotate(270 32 32)"/>
+  <g id="slag">
+  <rect x="23" y="13" width="18" height="19" fill="#100f18"/>
+  <rect x="13" y="23" width="38" height="9" fill="#100f18"/>
+  <polygon points="23,13 23,23 13,23" fill="#100f18"/>
+  <polygon points="41,13 41,23 51,23" fill="#100f18"/>
+  <rect x="25" y="17" width="14" height="15" fill="#872b1b"/>
+  <rect x="17" y="25" width="30" height="7" fill="#c8491e"/>
+  <polygon points="25,17 25,25 17,25" fill="#df5d24"/>
+  <polygon points="39,17 39,25 47,25" fill="#ff9a38"/>
+  <rect x="26" y="20" width="12" height="12" fill="#4a2227"/>
+  <rect x="20" y="26" width="24" height="6" fill="#572028"/>
+  <polygon points="26,20 26,26 20,26" fill="#29171f"/>
+  <polygon points="38,20 38,26 44,26" fill="#29171f"/>
+  <polygon points="22,22 32,22 32,32" fill="#f4822e"/>
+  <rect x="32" y="22" width="4" height="10" fill="#ff5020"/>
+  </g>
+  <use xlink:href="#slag" transform="rotate(180 32 32)"/>
+  <g id="fault">
+  <polygon points="3,8 3,16 11,16" fill="#e090ad"/>
+  <polygon points="4,12 4,18 10,18" fill="#693846"/>
+  <polygon points="14,4 23,4 23,13" fill="#221e28"/>
+  <polygon points="18,4 23,4 23,9" fill="#883c4f"/>
+  <polygon points="10,29 17,29 17,22" fill="#793a33"/>
+  <polygon points="11,28 15,28 15,24" fill="#d76d42"/>
+  <rect x="26" y="11" width="2" height="6" fill="#594751"/>
+  <rect x="27" y="10" width="1" height="5" fill="#c5889a"/>
+  <rect x="23" y="16" width="4" height="2" fill="#772622"/>
+  <rect x="21" y="19" width="3" height="3" fill="#f8ac4e"/>
+  <rect x="17" y="17" width="2" height="2" fill="#bc686a"/>
+  </g>
+  <use xlink:href="#fault" transform="rotate(90 32 32)"/>
+  <use xlink:href="#fault" transform="rotate(180 32 32)"/>
+  <use xlink:href="#fault" transform="rotate(270 32 32)"/>
+</svg>

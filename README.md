@@ -1,12 +1,27 @@
-# Uzay · A213
+# Uzay · A215
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A213-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A215-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A213 · Maden kuşakları
+## A215 · Gezegenler ve medeniyetler
 
-[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a213-plan.md)
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a215-plan.md)
+
+**Filo hangarı → Medeniyetler** yolunu aç ve soldan bir kruvazör seç. **Güverte** ile iç planı, **Dış kaplama** ile zırhı karşılaştır. **İstasyonu göster** düğmesi aynı medeniyetin limanına geçer.
+
+| Medeniyet | Kruvazör | Hangardaki istasyon | Ayırt edici ayrıntı |
+| --- | --- | --- | --- |
+| Mavi Birlik | Damla | Ticaret merkezi | Mavi camlı beyaz seramik kuşak |
+| Kehribar Cumhuriyeti | Örs | Maden karakolu | Çelik destekler ve çapraz ikaz şeritleri |
+| Korsanlar | Hurda | Sınır durağı | Eşleşmeyen yamalar ve açıktaki bağlantılar |
+| Orun | Hilal | Orun durağı | Yeşil damar ağı ve mor kristal yuvaları |
+| Kül | Kıymık | Dökümhane | Bazalt plakalar arasında kor yarıkları |
+| Sayıcılar | Kafes | Fabrika | Siyah beyaz hücreler ve kırmızı sinyal grupları |
+
+**Uçuşta** gaz devlerinin bantlarına, buz ve okyanus dünyalarının farklı bulut katmanlarına, çöl kuşaklarına, kayalık arazilere ve lavın gece tarafındaki ışığına bak. Yıldızın yönüne ve uydu hizasına göre yüzeyde gölge oluşur. Gezegenin arkasına geçen ay örtülür. **Sistem haritası** gezegenleri daha küçük ölçekte gösterir.
+
+## Maden kuşakları
 
 1. **Tab** ile haritayı aç. **Sistem haritası** içinde **Madenler** düğmesine bas. Bir kuşak seçip kalan miktarları incele. **Uçuşta işaretle** ile en bol bulunan kaynağın bir yatağını hedefle.
 2. Madencilik lazeri ve boş ambarı olan bir gemiyle yaklaş. Menzile girince **F** tuşunu basılı tut. Her kesimde kayanın dış hattı değişir. Işınlar çalışır durumdaki lazerlerden kopacak hücreye uzanır.
@@ -100,15 +115,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a213-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a213-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a213-gorsel-referanslar.md)
+[Görev planı](docs/astra/a215-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a215-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a215-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a213/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a213/Source/Hooks/) · [Özgün görseller](tools/a213/grid/)
+[Oyuncu kılavuzu](tools/a215/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a215/Source/Hooks/) · [Özgün görseller](tools/a215/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a213](tools/a213/) altında. [Derleme ve doğrulama](tools/a213/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a215](tools/a215/) altında. [Derleme ve doğrulama](tools/a215/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

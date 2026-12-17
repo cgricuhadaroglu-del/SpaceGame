@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <defs>
+    <g id="terrace">
+      <polygon points="-10,0 0,-10 0,0" fill="#ab998b"/>
+      <polygon points="0,-10 0,0 10,0" fill="#998883"/>
+      <polygon points="-10,0 1,0 1,11" fill="#6d6670"/>
+      <polygon points="1,0 10,0 1,9" fill="#594f59"/>
+      <polygon points="-4,0 0,-4 0,0" fill="#72696e"/>
+      <polygon points="0,-5 0,0 5,0" fill="#817379"/>
+      <polygon points="4,-4 10,2 4,2" fill="#c9ae92"/>
+      <polygon points="1,3 6,3 1,8" fill="#7c7171"/>
+      <polygon points="-2,-2 -2,3 -7,3" fill="#e0c7ac"/>
+      <rect x="-3" y="2" width="2" height="2" fill="#877775"/>
+      <rect x="1" y="6" width="1" height="1" fill="#5c4f54"/>
+    </g>
+    <g id="slope">
+      <use xlink:href="#terrace" transform="translate(7 -9)"/>
+      <use xlink:href="#terrace" transform="translate(-4 -7) scale(.78)"/>
+      <use xlink:href="#terrace" transform="translate(-8 6) scale(1.21)"/>
+      <use xlink:href="#terrace" transform="translate(4 4)"/>
+      <use xlink:href="#terrace" transform="translate(7 13) scale(.64)"/>
+      <use xlink:href="#terrace" transform="translate(2 -2) scale(.63)"/>
+      <use xlink:href="#terrace" transform="translate(-6 2) scale(.56)"/>
+      <use xlink:href="#terrace" transform="translate(0 10) scale(.41)"/>
+    </g>
+    <g id="land">
+      <use xlink:href="#slope" transform="translate(12 -11) rotate(90)"/>
+      <use xlink:href="#slope" transform="translate(-8 -12)"/>
+      <use xlink:href="#slope" transform="translate(7 13) scale(-1 1)"/>
+      <use xlink:href="#slope" transform="translate(-12 11)"/>
+      <use xlink:href="#slope" transform="translate(-3 2) scale(.84) rotate(180)"/>
+      <use xlink:href="#slope" transform="translate(15 -2) scale(.63)"/>
+      <use xlink:href="#slope" transform="translate(-13 -7) scale(.66)"/>
+    </g>
+    <g id="bowl">
+      <rect x="-8" y="-8" width="16" height="16"/>
+      <rect x="-12" y="-5" width="9" height="9"/>
+      <rect x="3" y="-5" width="9" height="9"/>
+      <rect x="-5" y="-12" width="9" height="9"/>
+      <rect x="-4" y="3" width="9" height="9"/>
+      <polygon points="-12,-5 -4,-13 -4,-5"/>
+      <polygon points="-12,4 -4,12 -4,4"/>
+      <polygon points="4,-12 12,-4 4,-4"/>
+      <polygon points="4,12 12,4 4,4"/>
+    </g>
+    <g id="basin">
+      <use xlink:href="#bowl" transform="scale(1.3)" fill="#554758" opacity=".65"/>
+      <use xlink:href="#bowl" transform="translate(-1 -1) scale(1.19)" fill="#c5b49d"/>
+      <use xlink:href="#bowl" transform="scale(1.12)" fill="#937d72"/>
+      <use xlink:href="#bowl" transform="translate(-1 -1)" fill="#504955"/>
+      <use xlink:href="#bowl" transform="translate(.5 .5) scale(.93)" fill="#6b5d60"/>
+      <use xlink:href="#bowl" transform="translate(1 1) scale(.84)" fill="#a48779"/>
+      <use xlink:href="#bowl" transform="translate(2 2) scale(.76)" fill="#dbb996"/>
+      <use xlink:href="#bowl" transform="translate(1 1) scale(.71)" fill="#826e67"/>
+      <use xlink:href="#bowl" transform="scale(.61)" fill="#6e6061"/>
+      <use xlink:href="#bowl" transform="translate(1 0) scale(.44)" fill="#756667"/>
+      <use xlink:href="#terrace" transform="translate(1 -1) scale(.29)"/>
+      <use xlink:href="#terrace" transform="translate(-2 2) scale(.16)"/>
+      <use xlink:href="#terrace" transform="translate(7 -9) scale(.41)"/>
+      <use xlink:href="#terrace" transform="translate(9 -7) scale(.27)"/>
+      <use xlink:href="#terrace" transform="translate(-10 8) scale(.23)"/>
+      <use xlink:href="#terrace" transform="translate(-12 3) scale(.24)"/>
+      <use xlink:href="#terrace" transform="translate(1 -13) scale(.2)"/>
+      <rect x="8" y="7" width="2" height="2" fill="#e0c5a2"/>
+      <rect x="-8" y="-8" width="1" height="1" fill="#372e3d"/>
+      <rect x="-7" y="10" width="2" height="2" fill="#584a54"/>
+    </g>
+    <g id="fall">
+      <use xlink:href="#basin" transform="scale(.43)"/>
+      <use xlink:href="#basin" transform="translate(5 6) scale(.24)"/>
+      <use xlink:href="#basin" transform="translate(11 5) scale(.14)"/>
+      <use xlink:href="#basin" transform="translate(-4 -8) scale(.13)"/>
+      <use xlink:href="#basin" transform="translate(3 -5) scale(.11)"/>
+      <use xlink:href="#basin" transform="translate(-8 3) scale(.08)"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#76676c"/>
+  <use xlink:href="#land" transform="translate(33 31) scale(.96)"/>
+  <use xlink:href="#land" transform="translate(93 29) rotate(90)"/>
+  <use xlink:href="#land" transform="translate(34 95) rotate(180)"/>
+  <use xlink:href="#land" transform="translate(94 97) rotate(-90)"/>
+  <use xlink:href="#land" transform="translate(62 66) scale(1.4)"/>
+  <use xlink:href="#slope" transform="translate(20 63) scale(.94)"/>
+  <use xlink:href="#slope" transform="translate(107 68) rotate(90)"/>
+  <use xlink:href="#slope" transform="translate(63 12)"/>
+  <use xlink:href="#slope" transform="translate(60 117) rotate(180)"/>
+  <use xlink:href="#bowl" transform="translate(51 80) scale(2.52)" fill="#463a4f" opacity=".4"/>
+  <use xlink:href="#bowl" transform="translate(80 47) scale(2.07)" fill="#574656" opacity=".42"/>
+  <use xlink:href="#basin" transform="translate(77 53) scale(1.38)"/>
+  <use xlink:href="#basin" transform="translate(59 65) scale(.77)"/>
+  <use xlink:href="#basin" transform="translate(27 34) scale(1.23)"/>
+  <use xlink:href="#basin" transform="translate(33 95) scale(.95)"/>
+  <use xlink:href="#basin" transform="translate(99 91) scale(1.18)"/>
+  <use xlink:href="#basin" transform="translate(98 27) scale(.7)"/>
+  <use xlink:href="#fall" transform="translate(51 22)"/>
+  <use xlink:href="#fall" transform="translate(85 17) scale(.71)"/>
+  <use xlink:href="#fall" transform="translate(43 44) scale(.76)"/>
+  <use xlink:href="#fall" transform="translate(20 69) scale(1.34)"/>
+  <use xlink:href="#fall" transform="translate(34 58) scale(.66)"/>
+  <use xlink:href="#fall" transform="translate(20 26) scale(.48)"/>
+  <use xlink:href="#fall" transform="translate(14 104) scale(.81)"/>
+  <use xlink:href="#fall" transform="translate(68 98) scale(1.5)"/>
+  <use xlink:href="#fall" transform="translate(56 91) scale(.5)"/>
+  <use xlink:href="#fall" transform="translate(77 73) scale(.88)"/>
+  <use xlink:href="#fall" transform="translate(107 61) scale(.91)"/>
+  <use xlink:href="#fall" transform="translate(110 42) scale(.48)"/>
+  <use xlink:href="#fall" transform="translate(91 94) scale(.46)"/>
+  <use xlink:href="#fall" transform="translate(104 114) scale(.76)"/>
+  <use xlink:href="#slope" transform="translate(0 19) scale(.73)"/>
+  <use xlink:href="#slope" transform="translate(128 19) scale(-.73 .73)"/>
+  <use xlink:href="#slope" transform="translate(-1 50) scale(.71) rotate(90)"/>
+  <use xlink:href="#slope" transform="translate(129 50) scale(-.71 .71) rotate(90)"/>
+  <use xlink:href="#basin" transform="translate(2 79) scale(.87)"/>
+  <use xlink:href="#basin" transform="translate(126 79) scale(-.87 .87)"/>
+  <use xlink:href="#slope" transform="translate(0 110) scale(.74)"/>
+  <use xlink:href="#slope" transform="translate(128 110) scale(-.74 .74)"/>
+</svg>

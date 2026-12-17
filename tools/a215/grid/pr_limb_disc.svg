@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="-128 -128 256 256">
+  <defs>
+    <!-- A north-east limb. The terraces are overlapped towards the centre
+         so a subpixel camera displacement never reveals a seam. -->
+    <g id="cap">
+      <rect x="-1" y="-128" width="9" height="9"/>
+      <rect x="-1" y="-127.75" width="13" height="13"/>
+      <rect x="-1" y="-127.25" width="16.5" height="16.5"/>
+      <rect x="-1" y="-127" width="19" height="19"/>
+      <rect x="-1" y="-126.5" width="21.5" height="21.5"/>
+      <rect x="-1" y="-126" width="24.5" height="24.5"/>
+      <rect x="-1" y="-125.5" width="27.5" height="27.5"/>
+      <rect x="-1" y="-125" width="29.5" height="29.5"/>
+      <rect x="-1" y="-124.5" width="31.5" height="31.5"/>
+      <rect x="-1" y="-124" width="33.5" height="33.5"/>
+      <rect x="-1" y="-123.5" width="35.5" height="35.5"/>
+      <rect x="1.25" y="-123" width="35" height="35"/>
+      <rect x="3" y="-122.5" width="35" height="35"/>
+      <rect x="5" y="-122" width="34.5" height="34.5"/>
+      <rect x="7" y="-121.5" width="34" height="34"/>
+      <rect x="9" y="-121" width="33.5" height="33.5"/>
+      <rect x="11" y="-120.5" width="33" height="33"/>
+      <rect x="13.25" y="-120" width="32" height="32"/>
+      <rect x="16" y="-119.5" width="30.5" height="30.5"/>
+      <rect x="18.75" y="-119" width="29" height="29"/>
+      <rect x="20.75" y="-118.5" width="28" height="28"/>
+      <rect x="23.5" y="-118" width="27" height="27"/>
+      <rect x="25.5" y="-117.5" width="26" height="26"/>
+      <rect x="27.5" y="-117" width="25" height="25"/>
+      <rect x="29.5" y="-116.5" width="24" height="24"/>
+      <rect x="32" y="-116" width="23" height="23"/>
+      <rect x="32" y="-115.5" width="24" height="24"/>
+      <rect x="32" y="-115" width="25" height="25"/>
+      <rect x="32" y="-114.5" width="26" height="26"/>
+      <rect x="32" y="-114" width="27" height="27"/>
+      <polygon points="58,-114 60,-112 58,-112"/>
+      <rect x="32" y="-113" width="29" height="29"/>
+      <polygon points="60,-113 62,-111 60,-111"/>
+      <rect x="32" y="-112" width="31" height="31"/>
+      <polygon points="62,-112 64,-110 62,-110"/>
+      <rect x="32" y="-111" width="32.5" height="32.5"/>
+      <polygon points="64,-111 66,-109 64,-109"/>
+      <rect x="32" y="-110" width="34.5" height="34.5"/>
+      <polygon points="65.75,-110 67.75,-108 65.75,-108"/>
+      <rect x="32" y="-109" width="36" height="36"/>
+      <polygon points="67.25,-109 69.25,-107 67.25,-107"/>
+      <rect x="32" y="-108" width="37.5" height="37.5"/>
+      <polygon points="69,-108 71,-106 69,-106"/>
+      <rect x="32" y="-107" width="39" height="39"/>
+      <polygon points="70.5,-107 72.5,-105 70.5,-105"/>
+      <rect x="32" y="-106" width="40.5" height="40.5"/>
+      <polygon points="72,-106 74,-104 72,-104"/>
+      <rect x="32" y="-105" width="42" height="42"/>
+      <polygon points="73.75,-105 76.75,-102 73.75,-102"/>
+      <rect x="36" y="-103" width="40.75" height="40.75"/>
+      <polygon points="76.5,-103 79.5,-100 76.5,-100"/>
+      <rect x="40" y="-101" width="39" height="39"/>
+      <polygon points="79.25,-101 83.25,-97 79.25,-97"/>
+      <rect x="43" y="-98" width="39.5" height="39.5"/>
+      <rect x="77" y="-100" width="3" height="3"/>
+      <rect x="81" y="-97" width="2" height="2"/>
+      <polygon points="82.75,-98 92.75,-88 82.75,-88"/>
+      <rect x="36" y="-97" width="47" height="47"/>
+      <rect x="26" y="-94" width="54" height="54"/>
+      <rect x="-1" y="-101" width="43" height="43"/>
+    </g>
+    <g id="quadrant">
+      <use xlink:href="#cap"/>
+      <use xlink:href="#cap" transform="rotate(-90) scale(-1 1)"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <rect x="-90.25" y="-90.25" width="180.5" height="180.5"/>
+    <use xlink:href="#quadrant"/>
+    <use xlink:href="#quadrant" transform="rotate(90)"/>
+    <use xlink:href="#quadrant" transform="rotate(180)"/>
+    <use xlink:href="#quadrant" transform="rotate(270)"/>
+  </g>
+</svg>
