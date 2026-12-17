@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="272" viewBox="0 0 160 136">
+  <defs>
+    <g id="edge">
+      <rect x="4" width="17" height="20" fill="#102131"/>
+      <rect y="4" width="24" height="12" fill="#102131"/>
+      <polygon points="0,4 4,0 4,4" fill="#b8c5c9"/>
+      <polygon points="0,16 4,16 4,20" fill="#546b7b"/>
+      <rect x="4" width="16" height="3" fill="#bac7c8"/>
+      <rect x="4" y="16" width="16" height="3" fill="#556b7b"/>
+      <rect x="1" y="4" width="3" height="12" fill="#d9dad1"/>
+      <rect x="6" y="4" width="14" height="11" fill="#07111c"/>
+      <rect x="24" y="1" width="113" height="18" fill="#071822" opacity=".47"/>
+      <rect x="23" y="7" width="116" height="6" fill="#263f52" opacity=".42"/>
+      <rect x="138" y="4" width="15" height="12" fill="#112434" opacity=".78"/>
+      <polygon points="153,4 159,10 153,10" fill="#112434" opacity=".72"/>
+      <polygon points="153,10 159,10 153,16" fill="#112434" opacity=".72"/>
+    </g>
+  </defs>
+  <use href="#edge"/>
+  <use href="#edge" y="116"/>
+</svg>

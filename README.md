@@ -1,8 +1,16 @@
-# Uzay · A204
+# Uzay · A205
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A204-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A205-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+
+## Korsanlar, limanlar ve harita
+
+**Filo hangarı → Korsan arşivi** bölümünde on bir düşman planını incele. **Dış kaplama** ve **Güverte** aynı geminin iki görünümünü açar. **İstasyonlar** sekmesinde sekiz tesisin merkezini ve iskelelerini karşılaştır. Bu iki bölüm salt okunur. **Filon** düğmesiyle kendi gemilerine dön.
+
+M ile galaksi haritasını aç ve **Sistem haritası** düğmesine bas. Bir istasyon veya geçit seç. Sağ panel uzaklığı, tesis seviyesini veya geçiş durumunu gösterir. Konum işareti sıkıştığında simgeden uzanan çizginin ucundaki küçük kare gerçek gemi konumudur. İşaretlediğin kapı kapalıysa rota kırmızıdır.
+
+Uçuşta yanaşan gemiler mavi okları izler. İskele ışıkları parkta yeşil yanar. Kalkışta oklar ters yöne döner ve kehribar rengini alır.
 
 ## Filo hangarı
 
@@ -13,6 +21,8 @@ Poyraz’a **Poyraz / Atölye** kısayolundan da ulaşabilirsin. Diğer 11 plana
 ## Bu sürüm
 
 Gövde, ekipman, tayfa, gezegen ve efektlerde iki şekil kullanılıyor. Kareler ana kütleyi, karenin köşegenden kesilmiş yarıları ise eğimli kenarları ve küçük mekanik ayrıntıları oluşturuyor. Uzun bölmelerde yük ve kaplama desenleri kare düzenini koruyor.
+
+**Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
 
 Serbest atölyede **Kapılar** sekmesini aç. İki odanın ortak duvarına sol tıklayarak kapı ekle, sağ tıklayarak kaldır. **Yolu dene** ile başlangıç ve bitiş hücrelerini seç. Tayfa geçerken iki kanat yana çekilir. Uçuşta mavi ışık bekleme, yeşil geçiş, kırmızı tehlike anlamına gelir.
 
@@ -26,15 +36,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a204-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a204-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a204-gorsel-referanslar.md)
+[Görev planı](docs/astra/a205-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a205-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a205-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a204/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a204/Source/Hooks/) · [Özgün görseller](tools/a204/grid/)
+[Oyuncu kılavuzu](tools/a205/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a205/Source/Hooks/) · [Özgün görseller](tools/a205/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a204](tools/a204/) altında. [Derleme ve doğrulama](tools/a204/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A202 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a205](tools/a205/) altında. [Derleme ve doğrulama](tools/a205/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A202 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

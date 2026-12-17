@@ -1,6 +1,8 @@
 # Astra kuralları (Uzay projesi)
 
-A204 dağıtımı için [güncel sanat ve paketleme adımları](../tools/a204/README.md) geçerlidir. Eski görsel klasörlerine ve üreticilere değinen bölümler tarihsel bilgidir.
+A205 dağıtımı için [güncel sanat ve paketleme adımları](../tools/a205/README.md) geçerlidir. Eski görsel klasörlerine ve üreticilere değinen bölümler tarihsel bilgidir.
+
+**Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
 
 16.12.2026, Çağrı'nın isteğiyle yazıldı: "Tüm projeyi Astra'nın yazabileceği şekilde kurallar koy. Görseller ve görsel olan her şeyi Astra tasarlayacak."
 
@@ -49,7 +51,7 @@ Okuma sırası: `AGENTS.md` → bu belge → `docs/astra/teslim-bicimi.md` → `
 |---|---|---|---|
 | 1 | **Oyun mekanikleri aynı kalır.** Görsel işi kuralı değiştirmez | Yalnız görsel dosya ve yükleyici değiştir | Görsel iş yaparken hasar, hız, fiyat, kare sayısı değiştirme |
 | 2 | **Görseli Astra çizer, kod yalnız yükler** | Dosya çiz, sözleşmedeki yola koy | Yeni kodla gemi/parça/istasyon/gezegen/oda/portre/arka plan çizme (çizgi, çokgen, daire, gürültü, betik) |
-| 3 | **A204 nesnelerini Grid dosyalarından yükle** | Eksik kareyi doğrulamada bildir | Eski sanata veya geometrik nesne çizimine dönme |
+| 3 | **A205 nesnelerini Grid dosyalarından yükle** | Eksik kareyi doğrulamada bildir | Eski sanata veya geometrik nesne çizimine dönme |
 | 4 | **Dondurulmuş araçları çalıştırma** | `tools/astra/astra.py`, `tools/paket-sikistir.py` kullan | `tools/artgen/*.py`, `tools/blender/*`, `tools/Uzay.ShipGen`, `tools/audiogen`, `Uzay.ArtTool export/hd` çalıştırma: depodaki dosyaların üstüne yazar |
 | 5 | **Tahmin etme, doğrula** | `grep -rn` ile sınıf/dosya var mı bak; bilmediğini "doğrulanmadı" diye yaz | Var olmayan yol, sınıf, bayrak, sayı uydurma |
 | 6 | **Dar kapsam** | İstenen dosyaya dokun | "Bu arada şunu da düzelttim" deme; ilgisiz düzenleme yapma |

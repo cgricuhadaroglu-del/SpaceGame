@@ -2,17 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.204",
+      "version": "0.205",
       "date": "2026-12-17",
       "tr": [
-        "Ana menüde Filo hangarını aç. On iki gemiyi güverte veya dış kaplama görünümünde karşılaştır. Seçtiğin gemi serbest atölyede açılır.",
-        "Poyraz’ın oda ve kapı düzenini filoya taşıdık. Madencilik lazerleri, savunma topları, rafineriler, üretim ve onarım birimleri kendi görünümlerine kavuştu.",
-        "F5 ile deneme uçuşuna çık. Yakın planda F11 tuşunu basılı tutarak zırhı incele. B ile atölyeye dön."
+        "Filo hangarında Korsan arşivi ile İstasyonlar sekmelerini aç. On bir korsan planını ve sekiz istasyon türünü incele.",
+        "İskelelerde kurye, yük gemisi ve römorkör için yaklaşma ve kalkış ışıklarını izle.",
+        "M ile haritayı aç. Sistem haritasında yeni yörüngeleri, gezegenleri ve geçit durumlarını incele."
       ],
       "en": [
-        "Open Fleet hangar from the main menu. Compare twelve ships in deck or exterior view. Select a ship to open the free workshop.",
-        "The fleet now shares the Poyraz room and door treatment. Mining lasers, point defense turrets, refineries, fabricators and repair bays have dedicated artwork.",
-        "Test the ship with F5. Hold F11 for a close exterior view in flight. Press B to return to the workshop."
+        "Open the Raider archive and Stations tabs in the fleet hangar to inspect eleven pirate designs and eight port types.",
+        "Follow the approach and departure lights at the courier, freighter and tug berths.",
+        "Press M and switch to the system chart to see the new orbits, planets and gate status."
       ]
     }
   ]

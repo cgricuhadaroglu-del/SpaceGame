@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="272" viewBox="0 0 20 136">
+  <defs>
+    <g id="arrow" fill="#ffffff">
+      <polygon points="1,2 9,2 9,10"/>
+      <rect x="9" y="2" width="2" height="16"/>
+      <polygon points="11,2 19,10 11,10"/>
+      <polygon points="11,10 19,10 11,18"/>
+      <polygon points="1,18 9,10 9,18"/>
+      <rect x="1" y="8" width="4" height="4" opacity=".5"/>
+    </g>
+  </defs>
+  <use href="#arrow"/>
+  <use href="#arrow" y="116"/>
+</svg>

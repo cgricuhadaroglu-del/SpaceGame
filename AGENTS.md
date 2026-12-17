@@ -2,9 +2,11 @@
 
 Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı atlama.
 
-## A204 için kesin sanat kuralı
+## A205 için kesin sanat kuralı
 
 Oyundaki her nesneyi yalnız iki şekille kur. Birincisi istenen boyutta bir kare, ikincisi o karenin köşegeninden kesilmiş yarısı olan dik ikizkenar üçgendir. Üçgenin köşeleri aynı karenin üç ayrı köşesine oturmalı. Dik kenarlar eşit uzunlukta olmalı. Dört yön ve farklı kare boyları kullanılabilir. Hazır çizim, dışarıdan alınan resim, eski atlas veya referanstan kesilmiş parça kullanma. Kaynak planlar elle hazırlanır. Kod hücreleri okur, birleştirir ve oyun durumuna göre gösterir. Aynı yapının görüntüsü ile etkileşimleri aynı hücre planını kullanmalı. Bu kural eski görsel yönergelerden önceliklidir.
+
+**Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
 
 ## Proje bir bakışta
 
@@ -12,10 +14,10 @@ Oyundaki her nesneyi yalnız iki şekille kur. Birincisi istenen boyutta bir kar
   Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
-- Etkin dağıtım A204. [A204 derleme bilgileri](tools/a204/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
-- Görsel çalışmalarda [A204 video referansları ve zaman kodlarını](docs/astra/a204-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
+- Etkin dağıtım A205. [A205 derleme bilgileri](tools/a205/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Görsel çalışmalarda [A205 video referansları ve zaman kodlarını](docs/astra/a205-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
 
-A204 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
+A205 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 
 ## Okuma sırası
 
@@ -33,7 +35,7 @@ A204 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim
 
 1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
 2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
-3. A204 nesnelerini yalnızca `tools/a204/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
+3. A205 nesnelerini yalnızca `tools/a205/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
 4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
 5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
 6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.

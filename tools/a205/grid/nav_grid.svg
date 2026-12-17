@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <g id="ruler">
+    <rect width="1024" height="1" opacity=".4"/>
+    <rect x="63" width="2" height="4"/><rect x="127" width="2" height="7"/>
+    <rect x="191" width="2" height="4"/><rect x="255" width="2" height="12"/>
+    <rect x="319" width="2" height="4"/><rect x="383" width="2" height="7"/>
+    <rect x="447" width="2" height="4"/><rect x="511" width="2" height="16"/>
+    <polygon points="504,0 512,0 512,8"/><polygon points="512,0 520,0 512,8"/>
+    <rect x="575" width="2" height="4"/><rect x="639" width="2" height="7"/>
+    <rect x="703" width="2" height="4"/><rect x="767" width="2" height="12"/>
+    <rect x="831" width="2" height="4"/><rect x="895" width="2" height="7"/>
+    <rect x="959" width="2" height="4"/>
+  </g>
+  <g id="fine">
+    <rect width="1024" height="1" opacity=".21"/>
+    <rect y="64" width="1024" height="1" opacity=".12"/>
+  </g>
+  <g id="axis">
+    <use xlink:href="#ruler"/>
+    <use xlink:href="#ruler" transform="translate(1024 1024) rotate(180)"/>
+    <use xlink:href="#fine"/><use xlink:href="#fine" y="128"/>
+    <use xlink:href="#fine" y="256"/><use xlink:href="#fine" y="384"/>
+    <use xlink:href="#fine" y="512"/><use xlink:href="#fine" y="640"/>
+    <use xlink:href="#fine" y="768"/><use xlink:href="#fine" y="896"/>
+  </g>
+</defs>
+<g fill="#6b9ac0">
+  <use xlink:href="#axis"/><use xlink:href="#axis" transform="translate(1024 0) rotate(90)"/>
+</g>
+</svg>

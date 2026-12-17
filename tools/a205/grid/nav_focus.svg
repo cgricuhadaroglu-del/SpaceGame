@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+  <g id="corner">
+    <!-- Low rim keeps the brackets legible when they cross an orbit. -->
+    <g fill="#08111d" opacity=".88">
+      <rect x="5" y="5" width="34" height="10"/>
+      <rect x="5" y="5" width="10" height="34"/>
+      <polygon points="15,15 23,15 15,23"/>
+      <rect x="57" y="4" width="14" height="8"/>
+    </g>
+    <g fill="#efae43">
+      <rect x="7" y="7" width="30" height="6"/>
+      <rect x="7" y="7" width="6" height="30"/>
+      <polygon points="13,13 19,13 13,19"/>
+    </g>
+    <g fill="#fff4ce">
+      <rect x="7" y="7" width="29" height="3"/>
+      <rect x="7" y="7" width="3" height="29"/>
+      <rect x="10" y="10" width="3" height="3"/>
+      <rect x="61" y="6" width="6" height="4"/>
+    </g>
+    <g fill="#ffe1a2">
+      <rect x="15" y="2" width="12" height="2" opacity=".52"/>
+      <rect x="2" y="15" width="2" height="12" opacity=".52"/>
+      <rect x="42" y="8" width="4" height="4"/>
+      <rect x="8" y="42" width="4" height="4"/>
+    </g>
+    <g fill="#ffbf4c">
+      <polygon points="59,10 64,10 64,15"/>
+      <polygon points="69,10 64,10 64,15"/>
+      <rect x="51" y="7" width="4" height="2"/>
+      <rect x="73" y="7" width="4" height="2"/>
+    </g>
+  </g>
+</defs>
+<use xlink:href="#corner"/><use xlink:href="#corner" transform="rotate(90 64 64)"/>
+<use xlink:href="#corner" transform="rotate(180 64 64)"/><use xlink:href="#corner" transform="rotate(270 64 64)"/>
+</svg>

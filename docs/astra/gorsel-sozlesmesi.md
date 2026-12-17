@@ -1,5 +1,7 @@
 # Görsel sözleşmesi: Astra'nın çizdiği her dosya nereye, hangi adla, hangi boyutta gider
 
+**Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
+
 16.12.2026. Bu belge **kesin kuraldır**. Bir görseli oyuna sokmak için bu belgedeki adı, yeri, boyutu ve katmanı birebir kullan.
 Tahmin etme. Bir şey burada yoksa dur ve Çağrı'ya sor.
 

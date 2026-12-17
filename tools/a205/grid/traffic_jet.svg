@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 48 22">
+  <defs>
+    <g id="shock">
+      <polygon points="0,11 8,3 8,11" fill="#317ac4" opacity=".52"/>
+      <polygon points="0,11 8,11 8,19" fill="#2363ad" opacity=".52"/>
+      <polygon points="8,3 16,11 8,11" fill="#68d9fa" opacity=".6"/>
+      <polygon points="8,11 16,11 8,19" fill="#3ca3e4" opacity=".6"/>
+      <polygon points="3,11 8,6 8,11" fill="#579ee2"/>
+      <polygon points="3,11 8,11 8,16" fill="#5297df"/>
+      <polygon points="8,6 13,11 8,11" fill="#8af3ff"/>
+      <polygon points="8,11 13,11 8,16" fill="#76d5f4"/>
+    </g>
+  </defs>
+  <use href="#shock" transform="translate(0 5.5) scale(.5)" opacity=".6"/>
+  <use href="#shock" transform="translate(7 2.75) scale(.75)" opacity=".75"/>
+  <use href="#shock" x="17"/>
+  <rect x="5" y="10" width="26" height="2" fill="#92eaff" opacity=".56"/>
+  <polygon points="24,11 35,0 35,11" fill="#2872cb" opacity=".45"/>
+  <polygon points="24,11 35,11 35,22" fill="#1958ae" opacity=".45"/>
+  <rect x="35" y="1" width="13" height="20" fill="#286fc0" opacity=".45"/>
+  <polygon points="27,11 35,3 35,11" fill="#40bfe8" opacity=".82"/>
+  <polygon points="27,11 35,11 35,19" fill="#379ee2" opacity=".82"/>
+  <rect x="35" y="3" width="13" height="16" fill="#50cbf5" opacity=".83"/>
+  <polygon points="29,11 35,5 35,11" fill="#9eeefc"/>
+  <polygon points="29,11 35,11 35,17" fill="#86e7fb"/>
+  <rect x="35" y="5" width="13" height="12" fill="#a6f6ff"/>
+  <rect x="32" y="9" width="16" height="4" fill="#f0fdfb"/>
+  <polygon points="37,11 42,6 42,11" fill="#fffef2"/>
+  <polygon points="37,11 42,11 42,16" fill="#fffef2"/>
+  <rect x="42" y="6" width="6" height="10" fill="#fffef2"/>
+</svg>

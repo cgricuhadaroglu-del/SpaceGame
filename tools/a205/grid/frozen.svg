@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32">
+  <defs>
+    <g id="limb">
+      <rect x="10" y="2" width="3" height="5"/>
+      <rect x="11" y="1.5" width="2" height="1"/>
+      <polygon points="10.5,2 11,2 11,1.5"/>
+      <polygon points="10,2 10,4 8,4"/>
+      <polygon points="8,3 8,8 3,8"/>
+      <polygon points="4,8 4,10 2,10"/>
+      <rect x="2" y="10" width="5" height="3"/>
+      <rect x="1.5" y="11" width="1" height="2"/>
+      <polygon points="2,10.5 2,11 1.5,11"/>
+    </g>
+  </defs>
+  <use href="#limb" fill="#ecfcff"/>
+  <use href="#limb" transform="translate(32 0) rotate(90)" fill="#4d8ab1"/>
+  <use href="#limb" transform="translate(32 32) rotate(180)" fill="#152b52"/>
+  <use href="#limb" transform="translate(0 32) rotate(270)" fill="#5289bf"/>
+  <g fill="#152b52">
+    <rect x="12" y="1" width="8" height="30"/>
+    <rect x="10" y="2" width="12" height="28"/>
+    <rect x="8" y="3" width="16" height="26"/>
+    <rect x="7" y="4" width="18" height="24"/>
+    <rect x="6" y="5" width="20" height="22"/>
+    <rect x="5" y="6" width="22" height="20"/>
+    <rect x="4" y="7" width="24" height="18"/>
+    <rect x="3" y="8" width="26" height="16"/>
+    <rect x="2" y="10" width="28" height="12"/>
+    <rect x="1" y="12" width="30" height="8"/>
+  </g>
+  <g fill="#30548d">
+    <rect x="10" y="2" width="12" height="27"/>
+    <rect x="8" y="3" width="16" height="24"/>
+    <rect x="6" y="5" width="20" height="20"/>
+    <rect x="4" y="7" width="23" height="16"/>
+    <rect x="3" y="8" width="25" height="13"/>
+    <rect x="2" y="10" width="27" height="9"/>
+    <rect x="25" y="21" width="3" height="2"/>
+    <rect x="23" y="24" width="2" height="2"/>
+    <rect x="21" y="26" width="2" height="1"/>
+    <rect x="12" y="29" width="4" height="1"/>
+    <rect x="29" y="13" width="1" height="2"/>
+  </g>
+  <g fill="#5289bf">
+    <rect x="10" y="2" width="11" height="24"/>
+    <rect x="8" y="3" width="15" height="21"/>
+    <rect x="6" y="5" width="19" height="16"/>
+    <rect x="5" y="6" width="21" height="12"/>
+    <rect x="3" y="9" width="24" height="7"/>
+    <rect x="2" y="11" width="6" height="10"/>
+    <rect x="4" y="19" width="9" height="5"/>
+    <rect x="7" y="24" width="5" height="2"/>
+    <rect x="13" y="26" width="4" height="1"/>
+    <rect x="23" y="22" width="2" height="1"/>
+    <rect x="22" y="19" width="2" height="2"/>
+  </g>
+  <g fill="#80d5eb">
+    <rect x="10" y="2" width="11" height="18"/>
+    <rect x="8" y="3" width="14" height="15"/>
+    <rect x="6" y="5" width="18" height="10"/>
+    <rect x="4" y="7" width="13" height="12"/>
+    <rect x="3" y="8" width="10" height="8"/>
+    <rect x="2" y="10" width="3" height="8"/>
+    <rect x="1" y="12" width="1" height="8"/>
+    <rect x="5" y="19" width="5" height="4"/>
+    <rect x="8" y="18" width="6" height="3"/>
+    <rect x="12" y="21" width="4" height="3"/>
+    <rect x="13" y="24" width="2" height="1"/>
+    <rect x="17" y="20" width="4" height="2"/>
+    <rect x="20" y="18" width="2" height="2"/>
+    <rect x="23" y="15" width="2" height="2"/>
+    <rect x="25" y="8" width="1" height="3"/>
+  </g>
+  <g fill="#c1f3f5">
+    <rect x="12" y="1" width="8" height="6"/>
+    <rect x="9" y="3" width="8" height="8"/>
+    <rect x="7" y="4" width="6" height="5"/>
+    <rect x="5" y="6" width="5" height="9"/>
+    <rect x="4" y="7" width="4" height="10"/>
+    <rect x="3" y="9" width="2" height="6"/>
+    <rect x="2" y="10" width="2" height="4"/>
+    <rect x="8" y="13" width="6" height="6"/>
+    <rect x="6" y="16" width="5" height="5"/>
+    <rect x="10" y="20" width="2" height="2"/>
+    <rect x="13" y="16" width="3" height="2"/>
+    <rect x="14" y="10" width="4" height="5"/>
+    <rect x="17" y="9" width="3" height="4"/>
+    <rect x="18" y="7" width="4" height="3"/>
+    <rect x="21" y="6" width="2" height="2"/>
+    <rect x="17" y="17" width="2" height="2"/>
+    <rect x="20" y="15" width="2" height="2"/>
+    <rect x="12" y="23" width="1" height="1"/>
+  </g>
+  <g fill="#23699a">
+    <rect x="20" y="3" width="1" height="2"/>
+    <rect x="18" y="5" width="2" height="1"/>
+    <rect x="17" y="6" width="1" height="2"/>
+    <rect x="15" y="8" width="2" height="1"/>
+    <rect x="14" y="9" width="1" height="2"/>
+    <rect x="12" y="11" width="2" height="1"/>
+    <rect x="11" y="12" width="2" height="2"/>
+    <rect x="12" y="14" width="1" height="2"/>
+    <rect x="13" y="16" width="1" height="3"/>
+    <rect x="14" y="19" width="2" height="1"/>
+    <rect x="16" y="20" width="1" height="3"/>
+    <rect x="15" y="23" width="1" height="2"/>
+    <rect x="8" y="11" width="3" height="1"/>
+    <rect x="6" y="10" width="2" height="1"/>
+    <rect x="4" y="11" width="2" height="1"/>
+    <rect x="7" y="14" width="4" height="1"/>
+    <rect x="6" y="15" width="1" height="2"/>
+    <rect x="4" y="17" width="2" height="1"/>
+    <rect x="19" y="14" width="2" height="1"/>
+    <rect x="21" y="13" width="3" height="1"/>
+    <rect x="24" y="11" width="1" height="2"/>
+  </g>
+  <g fill="#ecfcff">
+    <rect x="12" y="1" width="5" height="3"/>
+    <rect x="10" y="2" width="4" height="3"/>
+    <rect x="8" y="3" width="5" height="3"/>
+    <rect x="7" y="4" width="3" height="4"/>
+    <rect x="6" y="5" width="2" height="3"/>
+    <rect x="5" y="6" width="2" height="3"/>
+    <rect x="4" y="7" width="2" height="2"/>
+    <rect x="3" y="8" width="1" height="2"/>
+    <rect x="2" y="10" width="1" height="2"/>
+    <rect x="1" y="12" width="1" height="3"/>
+    <rect x="13" y="5" width="3" height="1"/>
+    <rect x="14" y="6" width="1" height="1"/>
+    <rect x="10" y="8" width="3" height="1"/>
+    <rect x="8" y="10" width="3" height="1"/>
+    <rect x="5" y="13" width="5" height="1"/>
+    <rect x="4" y="14" width="2" height="2"/>
+    <rect x="11" y="14" width="1" height="2"/>
+    <rect x="9" y="16" width="3" height="1"/>
+    <rect x="8" y="17" width="2" height="1"/>
+    <rect x="6" y="18" width="2" height="2"/>
+    <rect x="15" y="10" width="1" height="3"/>
+    <rect x="16" y="9" width="2" height="2"/>
+    <rect x="18" y="8" width="2" height="1"/>
+    <rect x="19" y="12" width="1" height="1"/>
+  </g>
+  <g fill="#163a6a">
+    <rect x="27" y="14" width="2" height="4"/>
+    <rect x="26" y="17" width="1" height="2"/>
+    <rect x="22" y="17" width="4" height="1"/>
+    <rect x="21" y="18" width="1" height="3"/>
+    <rect x="18" y="21" width="3" height="1"/>
+    <rect x="17" y="22" width="1" height="2"/>
+    <rect x="16" y="24" width="1" height="2"/>
+    <rect x="17" y="26" width="4" height="1"/>
+    <rect x="9" y="24" width="2" height="1"/>
+    <rect x="11" y="25" width="2" height="1"/>
+    <rect x="13" y="26" width="1" height="3"/>
+  </g>
+  <!-- Breaking ice shelf above the fault. -->
+  <g fill="#78bed4">
+    <polygon points="8,3 8,7 4,7"/>
+    <polygon points="8,3 8,5 10,5"/>
+    <polygon points="12,3 12,6 9,6"/>
+    <polygon points="14,2 14,5 17,5"/>
+    <polygon points="4,8 4,12 8,8"/>
+    <polygon points="7,12 7,15 10,12"/>
+    <polygon points="5,15 5,18 8,15"/>
+    <polygon points="10,17 10,21 6,21"/>
+    <polygon points="15,12 18,12 15,15"/>
+  </g>
+  <g fill="#f5ffff">
+    <polygon points="9,3 9,6 6,6"/>
+    <polygon points="12,3 12,6 15,6"/>
+    <polygon points="14,2 14,4 12,4"/>
+    <polygon points="4,8 7,8 7,5"/>
+    <polygon points="10,7 10,9 8,9"/>
+    <polygon points="5,9 5,11 3,11"/>
+    <polygon points="6,11 6,13 4,13"/>
+    <polygon points="12,8 12,11 9,11"/>
+    <polygon points="10,17 10,19 8,19"/>
+    <polygon points="9,14 7,14 7,12"/>
+    <polygon points="15,10 15,13 18,10"/>
+    <polygon points="18,8 18,10 20,8"/>
+    <rect x="3" y="14" width="1.5" height=".5"/>
+    <rect x="10" y="6.5" width="1.5" height=".5"/>
+  </g>
+  <g fill="#276087">
+    <polygon points="11,11 11,13 9,11"/>
+    <polygon points="12,10 14,10 12,12"/>
+    <polygon points="15,9 17,9 15,11"/>
+    <polygon points="17,7 19,7 17,9"/>
+    <polygon points="18,6 18,4 20,4"/>
+    <polygon points="7,14 9,14 7,16"/>
+    <polygon points="5,16 7,16 5,18"/>
+    <polygon points="12,14 12,16 14,16"/>
+    <polygon points="14,18 14,20 16,20"/>
+    <polygon points="20,14 22,14 22,12"/>
+    <polygon points="17,15 20,15 17,18"/>
+    <polygon points="19,23 22,23 19,26"/>
+    <polygon points="11,25 14,25 14,28"/>
+  </g>
+  <g fill="#60fcff">
+    <polygon points="11,12 12,12 11,13"/>
+    <polygon points="12,11 13,11 12,12"/>
+    <polygon points="14,10 15,10 14,11"/>
+    <polygon points="15,8 16,8 15,9"/>
+    <polygon points="17,7 18,7 17,8"/>
+    <polygon points="7,14 8,14 7,15"/>
+    <polygon points="13,16 13,17 14,17"/>
+    <rect x="11.5" y="13.5" width=".5" height="1"/>
+    <rect x="8.5" y="14" width="1.5" height=".5"/>
+    <rect x="21" y="13.5" width="1" height=".5"/>
+  </g>
+  <g fill="#b5e7f0">
+    <polygon points="22,6 22,9 25,9"/>
+    <polygon points="20,11 23,11 23,8"/>
+    <polygon points="18,16 18,19 21,16"/>
+    <polygon points="15,18 15,21 18,18"/>
+    <polygon points="9,23 12,23 12,20"/>
+    <polygon points="6,20 6,23 9,20"/>
+    <polygon points="21,17 24,17 24,14"/>
+    <rect x="22" y="9" width="4" height=".5"/>
+    <rect x="24" y="8" width="2" height=".5"/>
+    <rect x="6" y="21" width="3" height=".5"/>
+    <rect x="12" y="20" width="3" height=".5"/>
+  </g>
+  <g fill="#6ca9c5">
+    <polygon points="19,18 21,18 19,20"/>
+    <polygon points="20,20 20,22 18,22"/>
+    <polygon points="24,11 27,11 24,14"/>
+    <polygon points="24,19 24,22 27,19"/>
+    <polygon points="16,23 16,26 13,26"/>
+    <polygon points="14,28 14,26 16,28"/>
+    <polygon points="5,23 7,23 7,25"/>
+    <rect x="23" y="18" width="2" height=".75"/>
+    <rect x="18" y="24" width="2" height=".5"/>
+  </g>
+  <g fill="#091124" opacity=".23">
+    <polygon points="28,7 25,7 28,10"/>
+    <rect x="27" y="8" width="2" height="6"/>
+    <rect x="29" y="11" width="1" height="5"/>
+    <polygon points="27,12 27,15 24,15"/>
+    <rect x="24" y="15" width="6" height="6"/>
+    <polygon points="24,15 24,19 20,19"/>
+    <rect x="20" y="19" width="8" height="4"/>
+    <polygon points="20,19 20,23 16,23"/>
+    <rect x="16" y="23" width="10" height="3"/>
+    <polygon points="16,23 16,26 13,26"/>
+    <rect x="10" y="26" width="13" height="3"/>
+    <polygon points="10,26 10,29 7,26"/>
+  </g>
+  <g fill="#437391">
+    <polygon points="17,26 19,26 19,28"/>
+    <polygon points="21,23 23,23 21,25"/>
+    <polygon points="26,19 26,21 28,19"/>
+    <rect x="14" y="28" width="3" height=".5"/>
+  </g>
+  <!-- Pressure ridges and exposed blue ice along the polar rift. -->
+  <g fill="#2b629b">
+    <polygon points="4,13 9,13 4,18"/>
+    <rect x="6" y="14" width="4" height="2"/>
+    <rect x="7" y="16" width="4" height="1"/>
+    <polygon points="11,16 16,16 16,21"/>
+    <rect x="15" y="19" width="4" height="2"/>
+    <polygon points="19,19 19,22 22,19"/>
+    <polygon points="17,13 23,13 23,7"/>
+    <rect x="22" y="8" width="1" height="4"/>
+  </g>
+  <g fill="#30cde0">
+    <polygon points="4,13 8,13 4,17"/>
+    <rect x="6" y="14" width="4" height="1"/>
+    <rect x="7" y="15" width="4" height="1"/>
+    <polygon points="12,16 16,16 16,20"/>
+    <rect x="15" y="18" width="3" height="2"/>
+    <rect x="18" y="19" width="2" height="1"/>
+    <polygon points="17,12 22,12 22,7"/>
+  </g>
+  <g fill="#95fff4">
+    <rect x="4" y="12" width="4" height="1"/>
+    <rect x="7" y="13" width="3" height="1"/>
+    <rect x="10" y="14" width="3" height="1"/>
+    <polygon points="13,15 16,15 16,18"/>
+    <rect x="13" y="16" width="1" height="1.5"/>
+    <polygon points="20,7 20,10 17,10"/>
+    <rect x="16" y="11" width="3" height=".75"/>
+  </g>
+  <g fill="#fbfff9">
+    <rect x="5" y="9" width="6" height="3"/>
+    <polygon points="5,9 9,5 9,9"/>
+    <polygon points="11,10 14,10 11,13"/>
+    <rect x="9" y="12" width="2" height="1"/>
+    <rect x="12" y="13" width="4" height="1"/>
+    <polygon points="16,13 19,13 16,16"/>
+    <polygon points="8,17 12,17 8,21"/>
+    <rect x="7" y="19" width="2" height="3"/>
+    <rect x="10" y="20" width="3" height="1.5"/>
+    <polygon points="15,3 19,3 15,7"/>
+    <rect x="17" y="5" width="2" height="2"/>
+  </g>
+  <g fill="#73b6d5">
+    <polygon points="5,9 8,9 8,12"/>
+    <polygon points="9,6 9,10 13,10"/>
+    <polygon points="12,17 12,21 8,21"/>
+    <polygon points="17,2 17,5 20,5"/>
+    <rect x="13" y="14" width="3" height=".75"/>
+    <rect x="23" y="10" width="2.5" height="1"/>
+    <polygon points="24,11 28,11 24,15"/>
+  </g>
+  <g fill="#4371a5">
+    <polygon points="19,22 25,22 19,28"/>
+    <polygon points="12,24 16,24 12,28"/>
+    <rect x="8" y="24" width="3" height="2"/>
+    <rect x="25" y="17" width="3" height="2"/>
+  </g>
+  <g fill="#77dded">
+    <polygon points="19,22 22,22 19,25"/>
+    <rect x="23" y="20" width="3" height="1"/>
+    <rect x="26" y="15" width="2" height=".75"/>
+    <rect x="20" y="14" width="1" height="1"/>
+    <rect x="12" y="23" width="3" height=".5"/>
+    <rect x="9" y="25" width="1" height="1"/>
+    <rect x="16" y="27" width="2" height=".5"/>
+  </g>
+</svg>

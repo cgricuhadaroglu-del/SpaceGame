@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="-64 -64 128 128">
+<defs>
+  <g id="limb">
+    <rect x="-7" y="-32" width="14" height="32"/>
+    <rect x="7" y="-30" width="6" height="30"/>
+    <rect x="13" y="-28" width="5" height="28"/>
+    <rect x="18" y="-18" width="10" height="18"/>
+    <polygon points="18,-18 18,-28 28,-18"/>
+    <rect x="28" y="-13" width="2" height="13"/>
+    <rect x="30" y="-7" width="2" height="7"/>
+  </g>
+  <g id="disc">
+    <use xlink:href="#limb"/><use xlink:href="#limb" transform="rotate(90)"/>
+    <use xlink:href="#limb" transform="rotate(180)"/><use xlink:href="#limb" transform="rotate(270)"/>
+  </g>
+  <g id="sector">
+    <!-- Charcoal interruptions split the warm metal into pairs of short arcs. -->
+    <rect x="-7" y="-47" width="14" height="16" fill="#132438"/>
+    <rect x="-5" y="-46" width="10" height="14" fill="#793f1d"/>
+    <rect x="-3" y="-46" width="6" height="15" fill="#fda736"/>
+    <polygon points="24,-34 24,-24 34,-24" fill="#0e2035"/>
+    <polygon points="23,-33 23,-23 33,-23" fill="#172637"/>
+    <rect x="25" y="-31" width="6" height="6" fill="#172637"/>
+    <rect x="26" y="-30" width="4" height="4" fill="#eff3da"/>
+    <rect x="11" y="-43" width="8" height="3" fill="#fff1c7"/>
+    <rect x="40" y="-19" width="3" height="8" fill="#6d7c84"/>
+    <polygon points="33,-33 41,-33 33,-41" fill="#ff9420" opacity=".4"/>
+    <polygon points="33,-33 38,-33 33,-38" fill="#ffe588" opacity=".65"/>
+  </g>
+  <g id="flare">
+    <polygon points="0,-35 0,-54 19,-35" fill="#ff9519" opacity=".22"/>
+    <polygon points="0,-35 0,-54 -19,-35" fill="#ff9519" opacity=".22"/>
+    <polygon points="0,-34 0,-45 11,-34" fill="#ffdd36" opacity=".8"/>
+    <polygon points="0,-34 0,-45 -11,-34" fill="#ffdd36" opacity=".8"/>
+    <rect x="-5" y="-54" width="10" height="23" fill="#ffaf1f" opacity=".67"/>
+    <rect x="-3" y="-59" width="6" height="30" fill="#ffda53"/>
+    <rect x="-1" y="-62" width="2" height="34" fill="#fff4bd"/>
+    <rect x="-2" y="-51" width="4" height="20" fill="#fff6c2"/>
+    <polygon points="-11,-31 -4,-31 -11,-24" fill="#ffb81c"/>
+    <polygon points="11,-31 4,-31 11,-24" fill="#ffb81c"/>
+  </g>
+</defs>
+<!-- Diffuse sunlight falls beyond the segmented bezel. -->
+<use xlink:href="#disc" transform="scale(1.96)" fill="#ff8621" opacity=".04"/>
+<use xlink:href="#disc" transform="scale(1.81)" fill="#ff971d" opacity=".075"/>
+<use xlink:href="#disc" transform="scale(1.66)" fill="#ffa61c" opacity=".13"/>
+<use xlink:href="#disc" transform="scale(1.55)" fill="#ffbd19" opacity=".21"/>
+<use xlink:href="#disc" transform="translate(0 2) scale(1.47)" fill="#182635"/>
+<use xlink:href="#disc" transform="scale(1.45)" fill="#1b2f40"/>
+<use xlink:href="#disc" transform="translate(-1 -1) scale(1.39)" fill="#b7c6c3"/>
+<use xlink:href="#disc" transform="scale(1.34)" fill="#77858d"/>
+<use xlink:href="#disc" transform="scale(1.25)" fill="#2a3643"/>
+<use xlink:href="#disc" transform="scale(1.17)" fill="#192331"/>
+<use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(90)"/>
+<use xlink:href="#sector" transform="rotate(180)"/><use xlink:href="#sector" transform="rotate(270)"/>
+<use xlink:href="#disc" transform="scale(1.13)" fill="#934722"/>
+<use xlink:href="#disc" transform="scale(1.08)" fill="#ee7320"/>
+<use xlink:href="#flare"/><use xlink:href="#flare" transform="rotate(90)"/>
+<use xlink:href="#flare" transform="rotate(180)"/><use xlink:href="#flare" transform="rotate(270)"/>
+<use xlink:href="#disc" fill="#ffac10"/>
+<use xlink:href="#disc" transform="scale(.92)" fill="#ffc120"/>
+<use xlink:href="#disc" transform="translate(-1 -1) scale(.84)" fill="#ffda36"/>
+<use xlink:href="#disc" transform="translate(-1 -2) scale(.73)" fill="#ffe55d"/>
+<use xlink:href="#disc" transform="translate(-2 -3) scale(.63)" fill="#fff178"/>
+<use xlink:href="#disc" transform="translate(-2 -3) scale(.54)" fill="#fff5a6"/>
+<use xlink:href="#disc" transform="translate(-2 -3) scale(.42)" fill="#fffbd1"/>
+<use xlink:href="#disc" transform="translate(-2 -3) scale(.31)" fill="#ffffed"/>
+</svg>

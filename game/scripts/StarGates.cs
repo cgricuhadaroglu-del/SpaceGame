@@ -82,6 +82,12 @@ internal static class StarGates
         GateClosure.Blocks(sim, gate) ? Locked : GateClosure.IsClosed(sim, gate) ? Permit :
         AncientGates.IsAncient(gate) ? Cyan : Colors.White;
 
+    internal static void Preview(CanvasItem canvas,Vector2 center,Simulation sim,Gate gate,float phase,float size)
+    {
+        var color=GateClosure.IsClosed(sim,gate)?ChartColor(sim,gate):Cyan;
+        Assembly(canvas,center,size,phase,Colors.White,color,.84f,GateClosure.Blocks(sim,gate));
+    }
+
     internal static void Chart(CanvasItem canvas, Vector2 center, Simulation sim, Gate gate, bool selected, float phase)
     {
         var color = ChartColor(sim, gate);
