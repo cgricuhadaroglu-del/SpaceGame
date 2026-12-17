@@ -38,13 +38,18 @@ public static class CombatModel
 
         var parts = ship.Design.Parts;
         if (ship.Disabled) return;
-        for (int i = 0; i < parts.Count; i++)
+        foreach (int i in ship.Design.PrimaryGuns)
         {
+            if (!ship.IsPartAlive(i)) continue;
             var def = parts[i].Def;
-            if (!def.IsGun || !ship.IsPartAlive(i) || def.HasTag("pd")) continue; // nokta savunma ayrı (görev 140)
 
             ship.Cooldown[i] = MathF.Max(0, ship.Cooldown[i] - dt);
             Arsenal.StepSpin(ship, i, def, ship.Control.Fire && fireOk && ship.PowerRatio > 0.05f && (target is not null || ship.Control.AimPoint is not null), dt);
+            // Fixed mounts have no tracking state. Keep spin and cooldown
+            // live, but solve lead only on ticks that can produce a shot.
+            bool blocked = !ship.Control.Fire || ship.Cooldown[i] > 0 || ship.PowerRatio <= 0.05f ||
+                def.FireRate <= 0 || !fireOk || (!seen && def.Range > World.Sensors.Base);
+            if (blocked && def.Category != PartCategory.Turret) continue;
             float mountAngle = ship.Angle + Deg(parts[i].Rot);
             var muzzle = ship.Position + FlightModel.Rotate(ship.Design.PartCenterLocal(i), ship.Angle);
 
@@ -82,8 +87,7 @@ public static class CombatModel
                 }
             }
 
-            if (!ship.Control.Fire || !aligned || ship.Cooldown[i] > 0 || ship.PowerRatio <= 0.05f || def.FireRate <= 0) continue;
-            if (!fireOk || (!seen && def.Range > World.Sensors.Base)) continue; // ateş modu, algılayıcı menzili (GAP 1, 5)
+            if (!aligned || blocked) continue;
             bool launcher = World.Missiles.IsLauncher(def);
             if (launcher && !World.Missiles.CanLaunch(sim, ship, target)) continue; // stok ve kilit
             if (!World.Logistics.CanFire(sim, ship, i)) continue; // mürettebat henüz mermi/enerji getirmedi (C11)
@@ -142,7 +146,7 @@ public static class CombatModel
         float bestD = range * range;
         var cand = sim.QueryBuffer;
         cand.Clear();
-        sim.Grid.Query(ship.Position, range, cand);
+        sim.Grid.Query(ship.Position, range, cand, ship.Faction);
         foreach (var other in cand)
         {
             if (other == ship || other.Destroyed || other.Disabled || other.Faction == ship.Faction) continue;
@@ -215,7 +219,7 @@ public static class CombatModel
         int samples = Math.Max(1, (int)MathF.Ceiling(segLen / 0.4f));
         var cand = sim.QueryBuffer;
         cand.Clear();
-        sim.Grid.Query(from, sim.Grid.MaxRadius + segLen, cand);
+        sim.Grid.Query(from, sim.Grid.MaxRadius + segLen, cand, p.Faction);
         foreach (var ship in cand)
         {
             if (ship.Destroyed || ship.Faction == p.Faction || ship.Id == p.Ignore) continue;

@@ -30,7 +30,7 @@ public static class PirateAi
     {
         Ship? best = null; float bestFrac = 2f;
         var cand = sim.QueryBuffer; cand.Clear();
-        sim.Grid.Query(ship.Position, FocusRange, cand);
+        sim.Grid.Query(ship.Position, FocusRange, cand, ship.Faction);
         foreach (var o in cand)
         {
             if (o == ship || o.Destroyed || o.Disabled || o.Faction == ship.Faction) continue;

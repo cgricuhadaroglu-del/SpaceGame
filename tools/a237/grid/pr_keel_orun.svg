@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="spore">
+      <rect width="6" height="6" fill="#0c3138"/>
+      <rect x="1" y="1" width="4" height="4" fill="#527c8c"/>
+      <rect x="1" y="1" width="3" height="3" fill="#a9f4ce"/>
+      <rect x="1" y="1" width="1" height="1" fill="#f5ffcb"/>
+    </g>
+    <g id="frond">
+      <rect x="5" y="5" width="26" height="26" fill="#155451"/>
+      <polygon points="5,5 30,5 5,30" fill="#479e86"/>
+      <polygon points="4,4 22,4 4,22" fill="#75cab0"/>
+      <polygon points="4,4 12,4 4,12" fill="#c8efd7"/>
+      <polygon points="6,7 20,7 6,21" fill="#32796e"/>
+      <polygon points="7,8 16,8 7,17" fill="#266259"/>
+      <polygon points="7,29 29,7 29,29" fill="#093842"/>
+      <polygon points="11,29 29,11 29,29" fill="#24605d"/>
+      <polygon points="14,28 28,14 28,28" fill="#408c75"/>
+      <polygon points="16,26 26,16 26,26" fill="#78d8a9"/>
+      <polygon points="9,10 20,10 20,21" fill="#71af86"/>
+      <polygon points="12,12 20,12 20,20" fill="#99ebbe"/>
+      <polygon points="20,20 20,9 31,20" fill="#1b5556"/>
+      <polygon points="21,17 21,11 27,17" fill="#358c79"/>
+      <polygon points="10,10 10,21 21,21" fill="#163c4a"/>
+      <polygon points="12,14 12,20 18,20" fill="#4ba391"/>
+      <use xlink:href="#spore" x="23" y="4"/>
+      <use xlink:href="#spore" x="5" y="22"/>
+      <rect x="23" y="12" width="3" height="3" fill="#82d0a9"/>
+      <rect x="12" y="24" width="3" height="3" fill="#94d5bc"/>
+    </g>
+    <g id="vein">
+      <polygon points="26,17 32,17 32,11" fill="#7ef2c0"/>
+      <polygon points="26,17 32,17 32,23" fill="#318487"/>
+      <rect x="28" y="4" width="8" height="8" fill="#1d5351"/>
+      <rect x="30" y="6" width="4" height="4" fill="#409f89"/>
+      <rect x="30" y="10" width="4" height="4" fill="#79d099"/>
+      <rect x="30" y="14" width="4" height="4" fill="#b8fbc5"/>
+    </g>
+    <g id="bud">
+      <polygon points="16,32 32,16 32,32" fill="#a98fd5"/>
+      <polygon points="19,32 32,19 32,32" fill="#483966"/>
+      <polygon points="21,32 32,21 32,32" fill="#8656bb"/>
+      <polygon points="23,32 32,23 32,32" fill="#c780f0"/>
+      <polygon points="26,32 32,26 32,32" fill="#d0b5ff"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" fill="#102e32"/>
+  <rect x="3" y="3" width="58" height="58" fill="#206154"/>
+  <use xlink:href="#frond"/>
+  <use xlink:href="#frond" transform="rotate(90 32 32)"/>
+  <use xlink:href="#frond" transform="rotate(180 32 32)"/>
+  <use xlink:href="#frond" transform="rotate(270 32 32)"/>
+  <use xlink:href="#vein"/>
+  <use xlink:href="#vein" transform="rotate(90 32 32)"/>
+  <use xlink:href="#vein" transform="rotate(180 32 32)"/>
+  <use xlink:href="#vein" transform="rotate(270 32 32)"/>
+  <rect x="20" y="20" width="24" height="24" fill="#183e4e"/>
+  <rect x="22" y="22" width="20" height="20" fill="#241f4a"/>
+  <use xlink:href="#bud"/>
+  <use xlink:href="#bud" transform="rotate(90 32 32)"/>
+  <use xlink:href="#bud" transform="rotate(180 32 32)"/>
+  <use xlink:href="#bud" transform="rotate(270 32 32)"/>
+  <rect x="28" y="28" width="8" height="8" fill="#9463c3"/>
+  <rect x="28" y="28" width="6" height="6" fill="#edd7ff"/>
+  <rect x="27" y="27" width="3" height="3" fill="#fffffa"/>
+  <rect x="34" y="35" width="2" height="2" fill="#e9c3fe"/>
+</svg>

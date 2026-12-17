@@ -1,16 +1,22 @@
-# Uzay · A236
+# Uzay · A237
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A236-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A237-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A236 · Atölye kapıları ve tayfa erişimi
+## A237 · Gövde derinliği ve filo performansı
+
+Altı medeniyetin gövde plakaları farklı bağlantılar taşır. Yakın görünümde gömme hava girişlerine, taşıyıcılara, bakım kapaklarına ve yükseltilmiş zırh kenarlarına bak. Metalin parlaklığı ve yansımanın genişliği yüzey malzemesine göre değişir.
+
+Filo çatışmalarında hedef arama, patlamalar ve yıldız katmanlarının çizimi iyileştirildi. Windows paketinde isteğe bağlı `WinCheck.ps1` ölçümü var. [Derleme ve denetimler](tools/a237/README.md) dört farklı filo boyutunu nasıl karşılaştıracağını açıklar.
+
+## Atölye kapıları ve tayfa erişimi
 
 Serbest atölyede çift kanat simgeli **Kapılar** düğmesini seç. Ortak duvarın iki yanındaki turkuaz işaretler geçiş yönünü gösterir. **Yolu dene** açıkken iki hücreye tıkla. Yön işaretleri kalkar ve tayfanın kapıdan geçişini izleyebilirsin.
 
 Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi görünür. Uçuşta tehlikeli geçitlerin iki ucundaki ışıklar mercan rengine döner. Örgü’nün Çekirdek tasarımındaki küçük reaktör bir hücre sola taşındı. Gemi değerleri korunurken beş reaktörün tamamı onarılabilir hâle geldi.
 
-## A235 · Filo, güverte ve keşif
+## Filo, güverte ve keşif
 
 **Atölye** – Poyraz’ı aç. F7 ile seçimin simetrisini denetle ve boş eşleri tamamla. F8 ile alternatifi olmayan kapıları, F9 ile ikmal hatlarını gör. N sonraki bulguya geçer. Ctrl+Z son düzenlemeyi geri alır.
 
@@ -22,7 +28,7 @@ Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi 
 
 **Kaptan** – I ile kaptan panelini aç. Dört kaydı tamamladıktan sonra Beşinci dinleyici dosyasını başlat. Eski kayıtların sahiplerine göre alıcıyı ayarla. Hatalı kilit ilk yanlış kanalı gösterir. Limana dönünce dosyayı arşive açabilir veya tayfaya bırakabilirsin.
 
-[Oyun içi kabul planı](docs/astra/a235-plan.md) · [Tekrarlanabilir testler](tools/a235/Tests/acceptance.py)
+[Oyun içi kabul planı](docs/astra/a237-plan.md) · [Tekrarlanabilir testler](tools/a237/Tests/acceptance.py)
 
 ## Filo komutları, ticaret ve ilişkiler
 
@@ -46,11 +52,11 @@ Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi 
 
 ## Uçuşa başlama
 
-[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a235-plan.md)
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a237-plan.md)
 
 **Gemiye yaklaştığında** zırhın birleşme noktalarına, gömülü kanallara ve motor kapaklarına bak. Aynı parçayı altı medeniyetin kruvazörlerinde karşılaştır. Motor yükü değişirken pompa, soğutma ışıkları ve egzoz çevresindeki yansımayı izle.
 
-**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a235/README.md#a235-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
+**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a237/README.md#a237-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
 
 **Ana menü** üzerinde altı armadan birine tıkla. Aynı kruvazörün dış kaplamasını ve güvertesini karşılaştır. Önizlemedeki seçim kayıtlı filonu değiştirmez.
 
@@ -167,15 +173,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a235-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a235-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a235-gorsel-referanslar.md)
+[Görev planı](docs/astra/a237-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a237-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a237-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a235/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a235/Source/Hooks/) · [Özgün görseller](tools/a235/grid/)
+[Oyuncu kılavuzu](tools/a237/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a237/Source/Hooks/) · [Özgün görseller](tools/a237/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a235](tools/a235/) altında. [Derleme ve doğrulama](tools/a235/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a237](tools/a237/) altında. [Derleme ve doğrulama](tools/a237/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

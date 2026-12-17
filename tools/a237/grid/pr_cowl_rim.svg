@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- The lip runs along the lower and starboard return of a full plate.
+       The top face occludes the centre. -->
+  <defs>
+    <g id="stringer">
+      <rect width="16" height="16" fill="#203545"/>
+      <rect x="1" y="2" width="12" height="12" fill="#081324"/>
+      <rect x="2" y="3" width="9" height="9" fill="#345065"/>
+      <polygon points="2,12 11,3 11,12" fill="#1d3246"/>
+      <rect x="11" width="4" height="4" fill="#2d465c"/>
+      <rect x="11" y="4" width="4" height="4" fill="#537489"/>
+      <rect x="11" y="8" width="4" height="4" fill="#324354"/>
+      <rect x="11" y="12" width="4" height="4" fill="#889eae"/>
+      <polygon points="0,14 0,16 2,16" fill="#7996a3"/>
+    </g>
+    <g id="sink">
+      <rect width="8" height="8" fill="#172637"/>
+      <rect x="1" y="2" width="6" height="6" fill="#3a4f5f"/>
+      <rect x="2" y="3" width="4" height="4" fill="#162535"/>
+      <polygon points="8,8 3,8 8,3" fill="#678192"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" fill="#071421"/>
+  <use href="#stringer" x="1" y="47"/><use href="#stringer" x="17" y="47"/>
+  <use href="#stringer" x="33" y="47"/><use href="#stringer" x="47" y="47"/>
+  <use href="#sink" x="55" y="1"/><use href="#sink" x="55" y="9"/>
+  <use href="#sink" x="55" y="17"/><use href="#sink" x="55" y="25"/>
+  <use href="#sink" x="55" y="33"/><use href="#sink" x="55" y="41"/>
+  <rect x="20" y="53" width="7" height="7" fill="#281921"/>
+  <rect x="21" y="54" width="5" height="5" fill="#c26736"/>
+  <rect x="22" y="55" width="3" height="3" fill="#ffcc79"/>
+  <rect x="58" y="19" width="3" height="3" fill="#8c6023"/>
+  <rect x="58" y="19" width="2" height="2" fill="#f5b158"/>
+  <polygon points="63,63 63,56 56,63" fill="#445e71"/>
+  <polygon points="63,63 63,60 60,63" fill="#061524"/>
+</svg>

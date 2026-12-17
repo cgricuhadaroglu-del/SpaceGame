@@ -94,6 +94,9 @@ internal static class DeepSky
         float angle = SkyMotion.Phase(seed, 21) * Mathf.Pi;
         Color light = Colors.White.Lerp(tint, .4f);
 
+        var screen = target.GetScreenTransform();
+        float densityScale = Mathf.Min(screen.X.Length(), screen.Y.Length());
+
         void Sheet(string sprite, SkyMotion.Plane plane, uint lane, float alpha, float scale = 1, float turn = 0)
         {
             var (point, pitch) = SkyMotion.Project(plane, eye, zoom, seed, lane, density);
@@ -103,13 +106,21 @@ internal static class DeepSky
             var extent = new Vector2(span, span);
             var image = GridArt.Get(sprite);
             var color = new Color(light, alpha * contrast);
+            var sheet = SkySheets.For(sprite,span*densityScale,image.GetWidth());
+            var scaleToCell = new Transform2D(new Vector2(span,0), new Vector2(0,span),Vector2.Zero);
             var cell = new Rect2(-extent * .5f, extent);
             float x0 = origin.X - pitch * Mathf.Floor((origin.X + margin) / pitch);
             float y0 = origin.Y - pitch * Mathf.Floor((origin.Y + margin) / pitch);
             for (float y = y0; y < size.Y + margin; y += pitch)
             for (float x = x0; x < size.X + margin; x += pitch)
             {
+                if (x + margin <= 0 || y + margin <= 0) continue;
                 target.DrawSetTransform(new Vector2(x, y), turn, Vector2.One);
+                if (sheet != null)
+                {
+                    target.DrawMesh(sheet,image,scaleToCell,color);
+                    continue;
+                }
                 target.DrawTextureRect(image, cell, false, color);
             }
         }

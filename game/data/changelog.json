@@ -2,27 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.236",
+      "version": "0.237",
       "date": "2026-12-17",
       "tr": [
+        "Altı medeniyetin zırh bağlantıları artık farklı. Havalandırma yuvaları, taşıyıcılar ve servis kapakları ışığa ayrı tepki veriyor.",
+        "Büyük savaşlarda hedef araması hızlandı. Ekran dışındaki efektler ve boş yıldız alanları daha az çizim gerektiriyor.",
         "Atölyede Kapılar düğmesi çift kanat simgesiyle gösteriliyor. Dar geçitlerde eşikler ve durum ışıkları belirginleştirildi.",
         "Tayfanın ulaşamadığı odalar köşelerinden işaretleniyor. Örgü’nün Çekirdek gemisindeki beş reaktöre de ulaşılabiliyor."
       ],
       "en": [
+        "Six cultures now use distinct armour fittings. Recessed vents, supports and access covers reflect light differently.",
+        "Faster targeting in large battles. Offscreen effects and empty star field regions need less drawing.",
         "The workshop Doors button now shows a sliding door. Sills and status lights are easier to spot in narrow passages.",
         "Corner marks indicate rooms the crew cannot reach. All five reactors on the Core ship are now accessible."
-      ]
-    },
-    {
-      "version": "0.235",
-      "date": "2026-12-17",
-      "tr": [
-        "Gövde, güverte, savaş, atölye, keşif, istasyon ve filo güncellemeleri bir arada.",
-        "Çizim ve görev hesapları iyileştirildi."
-      ],
-      "en": [
-        "Includes the hull, deck, combat, workshop, exploration, station and fleet updates.",
-        "Improved rendering and task processing."
       ]
     }
   ]

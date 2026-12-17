@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="corner">
+      <rect x="2" y="2" width="22" height="22" fill="#9ea6ad"/>
+      <rect x="2" y="2" width="20" height="20" fill="#faf9ee"/>
+      <rect x="5" y="5" width="16" height="16" fill="#e0e0d9"/>
+      <polygon points="5,5 16,5 5,16" fill="#fffef3"/>
+      <polygon points="21,5 21,12 14,5" fill="#c3c7c6"/>
+      <rect x="8" y="8" width="16" height="16" fill="#b9c1c5"/>
+      <rect x="10" y="10" width="14" height="14" fill="#faf8ed"/>
+      <rect x="12" y="12" width="12" height="12" fill="#10141b"/>
+      <rect x="4" y="4" width="5" height="5" fill="#242529"/>
+      <rect x="5" y="5" width="3" height="3" fill="#8a949d"/>
+      <rect x="16" y="5" width="4" height="4" fill="#8b959e"/>
+      <rect x="16" y="5" width="2" height="2" fill="#132333"/>
+      <rect x="5" y="16" width="4" height="4" fill="#9ca6ac"/>
+      <rect x="5" y="16" width="2" height="2" fill="#151e28"/>
+    </g>
+    <g id="path">
+      <rect width="6" height="6" fill="#440e1c"/>
+      <rect width="5" height="5" fill="#e23b2b"/>
+      <rect width="2" height="2" fill="#ffa768"/>
+    </g>
+    <g id="count">
+      <use xlink:href="#path" x="26" y="4"/>
+      <use xlink:href="#path" x="33" y="4"/>
+      <rect x="26" y="11" width="6" height="6" fill="#4d555d"/>
+      <rect x="33" y="11" width="6" height="6" fill="#232832"/>
+      <rect x="27" y="12" width="4" height="4" fill="#a8adb5"/>
+      <rect x="27" y="12" width="2" height="2" fill="#d5e5eb"/>
+    </g>
+    <g id="key">
+      <rect width="12" height="12" fill="#848e97"/>
+      <rect width="10" height="10" fill="#e9e8e1"/>
+      <rect x="2" y="2" width="7" height="7" fill="#13151f"/>
+      <rect x="3" y="3" width="4" height="4" fill="#576272"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" fill="#10131c"/>
+  <rect x="2" y="2" width="60" height="60" fill="#313a44"/>
+  <rect x="3" y="3" width="58" height="58" fill="#17181f"/>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="rotate(90 32 32)"/>
+  <use xlink:href="#corner" transform="rotate(180 32 32)"/>
+  <use xlink:href="#corner" transform="rotate(270 32 32)"/>
+  <use xlink:href="#count"/>
+  <use xlink:href="#count" transform="rotate(180 32 32)"/>
+  <use xlink:href="#count" transform="rotate(90 32 32)"/>
+  <use xlink:href="#count" transform="rotate(270 32 32)"/>
+  <rect x="15" y="15" width="34" height="34" fill="#6b2829"/>
+  <rect x="15" y="15" width="32" height="32" fill="#e03b2e"/>
+  <rect x="17" y="17" width="28" height="28" fill="#171a21"/>
+  <use xlink:href="#key" x="19" y="19"/>
+  <use xlink:href="#key" x="32" y="19"/>
+  <use xlink:href="#key" x="19" y="32"/>
+  <rect x="32" y="32" width="12" height="12" fill="#6a2d34"/>
+  <rect x="32" y="32" width="10" height="10" fill="#f1482e"/>
+  <rect x="34" y="34" width="6" height="6" fill="#ff8058"/>
+  <polygon points="40,40 34,40 40,34" fill="#e3442b"/>
+  <rect x="34" y="34" width="4" height="4" fill="#ffead4"/>
+</svg>

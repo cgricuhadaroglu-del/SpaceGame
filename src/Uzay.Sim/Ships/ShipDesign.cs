@@ -79,13 +79,17 @@ public sealed class ShipDesign
         var dimensions = new Vector2(hull.Width, hull.Height);
         _halfExtent = dimensions / 2f;
         float r = dimensions.Length() / 2f;
-        foreach (var p in parts)
+        var guns = new List<int>();
+        for (int i = 0; i < parts.Count; i++)
         {
+            var p = parts[i];
+            if (p.Def.IsGun && !p.Def.HasTag("pd")) guns.Add(i);
             CrewRequired += World.Crew.Needed(p.Def);
             var rc = p.Rect;
             foreach (var corner in new[] { new Vector2(rc.X, rc.Y), new Vector2(rc.Right, rc.Y), new Vector2(rc.X, rc.Bottom), new Vector2(rc.Right, rc.Bottom) })
                 r = MathF.Max(r, (corner - _halfExtent).Length());
         }
+        PrimaryGuns = guns.ToArray();
         Radius = r + Stats.CenterOfMass.Length();
     }
 
@@ -93,6 +97,7 @@ public sealed class ShipDesign
     public HullDef Hull { get; }
     internal int SizeClass { get; }
     internal int CrewRequired { get; }
+    internal int[] PrimaryGuns { get; }
     public IReadOnlyList<PlacedPart> Parts { get; }
     public ShipStats Stats { get; }
 

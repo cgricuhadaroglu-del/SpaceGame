@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="stud">
+      <rect width="8" height="8" fill="#342a27"/>
+      <rect x="1" y="1" width="6" height="6" fill="#bda17b"/>
+      <polygon points="1,1 7,1 1,7" fill="#ead9b6"/>
+      <rect x="3" y="3" width="3" height="3" fill="#443738"/>
+    </g>
+    <g id="rib">
+      <rect width="12" height="12" fill="#28222a"/>
+      <polygon points="0,0 10,0 0,10" fill="#f4a03c"/>
+      <polygon points="0,0 5,0 0,5" fill="#fff0ac"/>
+      <polygon points="12,12 2,12 12,2" fill="#ad4914"/>
+      <polygon points="12,10 5,10 12,3" fill="#ec7d19"/>
+      <polygon points="12,6 9,6 12,3" fill="#fec453"/>
+    </g>
+    <g id="lock">
+      <rect width="16" height="16" fill="#292730"/>
+      <polygon points="1,1 15,1 1,15" fill="#f9d895"/>
+      <rect x="2" y="2" width="12" height="12" fill="#ac7f50"/>
+      <polygon points="14,14 2,14 14,2" fill="#735440"/>
+      <rect x="4" y="4" width="8" height="8" fill="#392a2b"/>
+      <rect x="5" y="5" width="6" height="6" fill="#d05d13"/>
+      <rect x="5" y="5" width="4" height="4" fill="#ffe471"/>
+      <rect x="5" y="5" width="2" height="2" fill="#fff9ce"/>
+    </g>
+    <g id="lip">
+      <polygon points="2,2 28,2 2,28" fill="#d9c195"/>
+      <polygon points="3,4 25,4 3,26" fill="#84766b"/>
+      <polygon points="4,6 20,6 4,22" fill="#6b635c"/>
+      <polygon points="8,18 18,18 18,8" fill="#332b2a"/>
+      <polygon points="11,16 16,16 16,11" fill="#ad8559"/>
+      <use xlink:href="#stud" x="5" y="6"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" fill="#241f22"/>
+  <rect x="2" y="2" width="60" height="60" fill="#4e3b33"/>
+  <rect x="3" y="3" width="56" height="56" fill="#756053"/>
+  <rect x="5" y="5" width="52" height="52" fill="#6b635c"/>
+  <rect x="10" y="10" width="44" height="44" fill="#34292b"/>
+  <rect x="12" y="12" width="40" height="40" fill="#9e602e"/>
+  <rect x="14" y="14" width="36" height="36" fill="#433739"/>
+  <use xlink:href="#lip"/>
+  <use xlink:href="#lip" transform="rotate(90 32 32)"/>
+  <use xlink:href="#lip" transform="rotate(180 32 32)"/>
+  <use xlink:href="#lip" transform="rotate(270 32 32)"/>
+  <g id="band">
+    <use xlink:href="#rib" x="20" y="3"/>
+    <use xlink:href="#rib" x="32" y="3"/>
+  </g>
+  <use xlink:href="#band" transform="rotate(180 32 32)"/>
+  <g id="jaw">
+    <polygon points="4,31 20,15 20,31" fill="#2c2527"/>
+    <polygon points="4,33 20,49 20,33" fill="#201f26"/>
+    <polygon points="5,31 20,16 20,31" fill="#ffda74"/>
+    <polygon points="5,32 20,47 20,32" fill="#ab4c26"/>
+    <polygon points="8,32 20,20 20,32" fill="#eb8529"/>
+    <polygon points="8,32 20,44 20,32" fill="#d66b1a"/>
+    <polygon points="14,32 21,25 21,32" fill="#704028"/>
+    <polygon points="14,32 21,39 21,32" fill="#ffb949"/>
+  </g>
+  <use xlink:href="#jaw" transform="rotate(180 32 32)"/>
+  <rect x="19" y="19" width="26" height="26" fill="#1d2024"/>
+  <rect x="21" y="21" width="22" height="22" fill="#847360"/>
+  <polygon points="21,21 43,21 21,43" fill="#bda182"/>
+  <use xlink:href="#lock" x="24" y="24"/>
+</svg>
