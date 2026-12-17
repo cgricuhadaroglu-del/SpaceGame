@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <defs>
+    <g id="leaf">
+      <polygon points="3,9 8,9 8,4" fill="#92f3c1"/>
+      <rect x="6" y="8" width="2" height="6" fill="#479882"/>
+      <rect x="3" y="9" width="4" height="10" fill="#66cda3"/>
+      <rect x="2" y="11" width="2" height="6" fill="#2b937b"/>
+      <rect x="4" y="11" width="1" height="6" fill="#affbd5"/>
+      <polygon points="3,18 12,18 12,27" fill="#4caf89"/>
+      <rect x="7" y="16" width="2" height="6" fill="#39917a"/>
+      <polygon points="6,15 6,21 12,21" fill="#8ae6bb"/>
+      <polygon points="8,21 16,21 16,29" fill="#5bd3a6"/>
+      <polygon points="12,21 16,21 16,25" fill="#284e65"/>
+      <rect x="13" y="24" width="3" height="2" fill="#baf0c5"/>
+      <polygon points="5,18 11,18 11,24" fill="#377e72"/>
+      <polygon points="7,17 7,21 11,21" fill="#a9efb4"/>
+      <polygon points="3,9 7,9 7,5" fill="#b6ffcc"/>
+      <polygon points="7,5 10,5 7,8" fill="#874cb6"/>
+      <polygon points="7,5 10,5 10,2" fill="#e0c0ff"/>
+      <rect x="8" y="12" width="1" height="2" fill="#d8c1ff"/>
+      <polygon points="6,25 11,25 11,30" fill="#327877"/>
+      <polygon points="6,25 6,28 9,28" fill="#a4e8a2"/>
+      <rect x="9" y="28" width="3" height="2" fill="#56b08e"/>
+      <rect x="4" y="23" width="1" height="1" fill="#8ef1b8"/>
+    </g>
+    <g id="facet">
+      <polygon points="16,6 16,12 10,12" fill="#e8cdff"/>
+      <rect x="10" y="12" width="6" height="4" fill="#b98be7"/>
+      <polygon points="10,16 16,16 16,22" fill="#793ea4"/>
+      <polygon points="16,11 16,16 11,16" fill="#a353cf"/>
+      <polygon points="16,13 16,16 13,16" fill="#fce5ff"/>
+      <polygon points="13,16 16,16 16,19" fill="#d9aeff"/>
+    </g>
+  </defs>
+  <use xlink:href="#leaf"/>
+  <use xlink:href="#leaf" transform="translate(32 0) scale(-1 1)"/>
+  <use xlink:href="#facet"/>
+  <use xlink:href="#facet" transform="translate(32 0) scale(-1 1)"/>
+  <polygon points="16,6 16,12 22,12" fill="#bd8ded"/>
+  <polygon points="16,11 16,8 13,11" fill="white"/>
+  <polygon points="16,19 16,15 20,15" fill="#dfaff9"/>
+  <rect x="15" y="3" width="2" height="2" fill="#e6baff"/>
+  <rect x="15" y="25" width="2" height="4" fill="#edfff9"/>
+</svg>

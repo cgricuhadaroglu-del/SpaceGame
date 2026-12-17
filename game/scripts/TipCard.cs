@@ -5,7 +5,7 @@ using Uzay.Sim.World;
 
 namespace Uzay.Game;
 
-/// <summary>Bağlamsal ipucu kartı (karar 392): sol altta, her ipucu bir kez, 14 sn; ayarlardan kapatılır.</summary>
+/// <summary>Bağlamsal ipucu kartı (karar 392): sistem adının altında, her ipucu bir kez, 14 sn; ayarlardan kapatılır.</summary>
 public partial class TipCard : CanvasLayer
 {
     private PanelContainer _panel = null!;
@@ -33,6 +33,7 @@ public partial class TipCard : CanvasLayer
         _text = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(380, 0) };
         _text.AddThemeColorOverride("font_color", Paper.Ink);
         v.AddChild(_text);
+        FlightConsole.DockTip(_panel,_text);
     }
 
     public void Sync(Simulation sim, double delta)

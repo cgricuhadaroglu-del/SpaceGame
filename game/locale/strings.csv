@@ -5054,7 +5054,7 @@ GRID_BUILT,Layout updated,Yerleşim güncellendi
 GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
 GRID_BUILD_TITLE,Design a ship,Gemi tasarla
 GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
-GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A215,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A215
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A216,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A216
 GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
 GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
 GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
@@ -5351,3 +5351,27 @@ GRID_CHART_LOCKED,Blocked,Geçiş kapalı
 GRID_CHART_READY,Open,Geçiş açık
 GRID_CHART_PASS,Permit,İzinli geçiş
 GRID_CHART_LEVEL,Level,Seviye
+GRID_MENU_ATLAS,FLEET REGISTER,FİLO KATALOĞU
+GRID_MENU_DESIGN,SHIPYARD,TERSANE
+GRID_MENU_SYSTEM,SYSTEM,SİSTEM
+GRID_YARD_ASSEMBLY,Edit,Düzenle
+GRID_YARD_SHAPE,Hull,Gövde
+GRID_YARD_PLAN,Blueprint,Plan
+GRID_YARD_LAYERS,Layers,Katmanlar
+GRID_YARD_ON,Ready,Uygun
+GRID_YARD_NOSPACE,Blocked,Engel var
+GRID_YARD_FIT,Center ship,Gemiyi ortala
+GRID_YARD_PARTS,parts,parça
+GRID_YARD_GROW,new cells,yeni kare
+GRID_YARD_HOLD,In hand,Elde
+GRID_YARD_BUILD,Build area,İnşa alanı
+GRID_YARD_CLEAR,Clear search,Aramayı temizle
+GRID_SIGNATURE_MAVI,A white ceramic band frames the blue canopy.,Beyaz seramik kuşak mavi camı çevreler.
+GRID_SIGNATURE_KEHRIBAR,Amber chevrons mark the load-bearing steel plates.,Taşıyıcı çelik levhaları kehribar şeritlerden tanıyabilirsin.
+GRID_SIGNATURE_KORSAN,Welded patches expose the seams between salvaged plates.,Kaynak izleri farklı gemilerden sökülen levhaları birleştirir.
+GRID_SIGNATURE_ORUN,Violet crystals grow along the living green shell.,Mor kristaller canlı kabuğun yeşil damarları boyunca büyür.
+GRID_SIGNATURE_KUL,Glowing seams split the dark basalt casing.,Koyu bazaltın çatlaklarından kor ışığı sızar.
+GRID_SIGNATURE_ORGU,Red signals trace a grid of black and ivory modules.,Kırmızı sinyaller siyah ve beyaz hücreler boyunca ilerler.
+GRID_BERTH_PAIRS,Paired locks,Çift kilit
+GRID_HANGAR_LOCKS,Dock cells,Yanaşma hücresi
+GRID_HANGAR_GRID,Grid,Izgara

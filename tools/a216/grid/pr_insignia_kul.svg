@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="talon">
+      <polygon points="5,5 23,5 5,23" fill="#1b1429"/>
+      <polygon points="6,6 21,6 6,21" fill="#825b74"/>
+      <polygon points="7,7 20,7 7,20" fill="#382438"/>
+      <polygon points="8,8 17,8 8,17" fill="#a84542"/>
+      <polygon points="8,8 15,8 8,15" fill="#231a2b"/>
+      <polygon points="11,11 19,11 11,19" fill="#ee5d25"/>
+      <polygon points="12,12 17,12 12,17" fill="#ffc464"/>
+      <polygon points="11,16 11,21 16,16" fill="#6a3b4f"/>
+      <polygon points="10,17 14,17 14,21" fill="#271c2c"/>
+      <polygon points="16,10 16,6 20,10" fill="#cf7971"/>
+      <polygon points="10,10 10,6 14,10" fill="#e97642"/>
+      <rect x="11" y="11" width="2" height="2" fill="#fff0c9"/>
+    </g>
+  </defs>
+  <use xlink:href="#talon"/>
+  <use xlink:href="#talon" transform="rotate(90 32 32)"/>
+  <use xlink:href="#talon" transform="rotate(180 32 32)"/>
+  <use xlink:href="#talon" transform="rotate(270 32 32)"/>
+</svg>

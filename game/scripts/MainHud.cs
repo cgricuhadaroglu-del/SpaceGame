@@ -26,6 +26,7 @@ public partial class Main
     {
         _gauge = new HudGauge { Main = this, MouseFilter = Control.MouseFilterEnum.Ignore };
         GetNode("Hud").AddChild(_gauge);
+        FlightConsole.Attach(_info, _stats, _bar, _actionBar, _speedBar, _toast, _nearbyPanel);
     }
 
     private void UpdateGauge()
@@ -146,132 +147,7 @@ public partial class Main
         public Main Main = null!;
         public float Bottom;
 
-        private readonly struct Cell
-        {
-            public readonly string Label, Value, State;
-            public readonly float Fill, Fill2;
-            public readonly Color Color;
-            public readonly int Alarm; // 0 yok, 1 uyarı, 2 kritik (nabız)
-            public readonly bool NoBar;
-            public Cell(string label, string value, float fill, Color color, string state = "", int alarm = 0, float fill2 = -1, bool noBar = false)
-            { Label = label; Value = value; Fill = fill; Color = color; State = state; Alarm = alarm; Fill2 = fill2; NoBar = noBar; }
-        }
-
-        private const float CellW = 160, SmallW = 104, Gap = 18, Pad = 16, H = 64;
-
-        private static readonly System.Globalization.CultureInfo TrCulture = new("tr-TR");
-        private static System.Globalization.CultureInfo Up => TranslationServer.GetLocale().StartsWith("tr") ? TrCulture : System.Globalization.CultureInfo.InvariantCulture;
-
-        public override void _Draw()
-        {
-            if (Main.Player is not { } p) return;
-            var sim = Main._sim;
-            var cells = BuildCells(p, sim);
-            float w = Pad * 2 + cells.Sum(c => c.NoBar ? SmallW : CellW) + Gap * (cells.Count - 1);
-            var vp = GetViewportRect().Size;
-            float x0 = Mathf.Round((vp.X - w) / 2f), y0 = Mathf.Round(Bottom - H);
-            double t = Time.GetTicksMsec() / 1000.0;
-            int alarm = cells.Max(c => c.Alarm);
-            var box = UiTheme.HudBox(0);
-            if (alarm == 2) box.BorderColor = UiTheme.Bad.Lerp(box.BorderColor, 0.5f + 0.5f * (float)Math.Sin(t * 6));
-            DrawStyleBox(box, new Rect2(x0, y0, w, H));
-
-            // çatışma / duraklatma şeridi (yalnız o an)
-            string head = "";
-            Color headCol = UiTheme.Bad;
-            if (sim.Battle is { } b)
-            {
-                float share = BattlePower.Share(sim);
-                int foes = sim.Ships.Count(x => x.Faction != 0 && !x.Destroyed && !x.Disabled && x.Ai is AiKind.Pirate); // sağ kutudaki "Savaş" satırıyla aynı sayım
-                head = string.Format(Main.Tr("GAUGE_COMBAT"), foes, Main.Tr(share >= 0.6f ? "HUD_ODDS_GOOD" : share >= 0.4f ? "HUD_ODDS_EVEN" : "HUD_ODDS_BAD"));
-                headCol = share >= 0.6f ? UiTheme.Good : share >= 0.4f ? UiTheme.Warn : UiTheme.Bad;
-            }
-            else if (sim.Clock.Paused) { head = string.Format(Main.Tr("GAUGE_PAUSED"), Keybinds.Label("pause")); headCol = UiTheme.Accent; }
-            else if (Main._ctxPrompt is { } pr) { head = $"[{pr.Key}]  {pr.Label}"; headCol = UiTheme.Accent; }
-            if (head.Length > 0)
-            {
-                var hf = UiTheme.HeadFont;
-                var hs = hf.GetStringSize(head, HorizontalAlignment.Left, -1, 16);
-                var hr = new Rect2(Mathf.Round(vp.X / 2f - hs.X / 2f - 14), y0 - 32, hs.X + 28, 26);
-                DrawStyleBox(UiTheme.Box(new Color(UiTheme.Panel, 0.9f), 13, new Color(headCol, 0.7f), 1), hr);
-                DrawString(hf, new Vector2(hr.Position.X + 14, hr.Position.Y + 19), head, HorizontalAlignment.Left, -1, 16, headCol);
-            }
-
-            float x = x0 + Pad;
-            var font = UiTheme.Strong; var small = UiTheme.Body;
-            foreach (var c in cells)
-            {
-                float cw = c.NoBar ? SmallW : CellW;
-                bool pulse = c.Alarm == 2 && Math.Sin(t * 7) > 0;
-                var labCol = c.Alarm > 0 ? (c.Alarm == 2 ? UiTheme.Bad : UiTheme.Warn) : UiTheme.TextDim;
-                string lab = c.Label.ToUpper(Up) + (c.State.Length > 0 ? "  " + c.State : "");
-                DrawString(small, new Vector2(x, y0 + 21), lab, HorizontalAlignment.Left, cw, 13, labCol);
-                if (!c.NoBar)
-                    DrawString(font, new Vector2(x, y0 + 21), c.Value, HorizontalAlignment.Right, cw, 16, c.Alarm == 2 ? UiTheme.Bad : UiTheme.TextStrong);
-                else
-                    DrawString(UiTheme.HeadFont, new Vector2(x, y0 + 50), c.Value, HorizontalAlignment.Left, cw, 22, c.Alarm > 0 ? labCol : UiTheme.TextStrong);
-                if (!c.NoBar)
-                {
-                    var bar = new Rect2(x, y0 + 30, cw, 14);
-                    DrawRect(bar, new Color(0, 0, 0, 0.45f));
-                    float f = Mathf.Clamp(c.Fill, 0, 1);
-                    var col = pulse ? c.Color.Lightened(0.35f) : c.Color;
-                    if (f > 0) DrawRect(new Rect2(bar.Position, new Vector2(Mathf.Max(2, bar.Size.X * f), bar.Size.Y)), col);
-                    // çeyrek çentikleri: değeri tek bakışta okumak için
-                    for (int i = 1; i < 4; i++) DrawLine(new Vector2(bar.Position.X + bar.Size.X * i / 4f, bar.Position.Y), new Vector2(bar.Position.X + bar.Size.X * i / 4f, bar.End.Y), new Color(0, 0, 0, 0.35f), 1);
-                    DrawRect(bar, new Color(1, 1, 1, 0.1f), false, 1);
-                    if (c.Fill2 >= 0) // kondansatör şarjı: enerjinin altında ince çizgi
-                    {
-                        var b2 = new Rect2(x, y0 + 47, cw, 4);
-                        DrawRect(b2, new Color(0, 0, 0, 0.45f));
-                        DrawRect(new Rect2(b2.Position, new Vector2(b2.Size.X * Mathf.Clamp(c.Fill2, 0, 1), 4)), UiTheme.Info);
-                    }
-                }
-                x += cw + Gap;
-            }
-        }
-
-        private List<Cell> BuildCells(Ship p, Uzay.Sim.Simulation sim)
-        {
-            var list = new List<Cell>();
-            string T(string k) => Main.Tr(k);
-            float hullF = p.HullMax > 0 ? p.HullHp / p.HullMax : 0;
-            var hullCol = hullF < 0.25f ? UiTheme.Bad : hullF < 0.5f ? UiTheme.Warn : UiTheme.Good;
-            list.Add(new Cell(T("GAUGE_HULL"), $"{p.HullHp:0}/{p.HullMax:0}", hullF, hullCol,
-                hullF < 0.25f ? T("GAUGE_CRITICAL") : "", hullF < 0.25f ? 2 : hullF < 0.5f ? 1 : 0));
-            if (p.ShieldMax > 0)
-            {
-                bool down = p.Shield <= 0.5f;
-                list.Add(new Cell(T("GAUGE_SHIELD"), $"{p.Shield:0}/{p.ShieldMax:0}", p.Shield / p.ShieldMax, UiTheme.Info, down ? T("GAUGE_DOWN") : "", down ? 1 : 0));
-            }
-            var s = p.CurrentStats;
-            bool shortP = s.PowerDraw > s.PowerOutput + 0.01f && p.CapFeed <= 0;
-            float use = s.PowerOutput > 0 ? s.PowerDraw / s.PowerOutput : 1;
-            list.Add(new Cell(T("GAUGE_ENERGY"), $"{s.PowerDraw:0.#}/{s.PowerOutput:0.#}", Math.Min(use, 1f), shortP ? UiTheme.Bad : UiTheme.Energy,
-                shortP ? T("GAUGE_SHORT") : "", shortP ? 2 : 0, p.HasCapacitor ? Capacitors.Fraction(p) : -1));
-            if (p.AmmoMax > 0)
-            {
-                float af = (float)p.Ammo / p.AmmoMax;
-                list.Add(new Cell(T("GAUGE_AMMO"), $"{p.Ammo}/{p.AmmoMax}", af, UiTheme.TextStrong.Darkened(0.1f),
-                    p.Ammo == 0 ? T("GAUGE_EMPTY") : af < 0.2f ? T("GAUGE_LOW") : "", p.Ammo == 0 ? 2 : af < 0.2f ? 1 : 0));
-            }
-            if (p.MissileMax > 0)
-            {
-                float mf = (float)p.Missiles / p.MissileMax;
-                list.Add(new Cell(T("GAUGE_MISSILES"), $"{p.Missiles}/{p.MissileMax}", mf, UiTheme.Warn,
-                    p.Missiles == 0 ? T("GAUGE_EMPTY") : "", p.Missiles == 0 ? 1 : 0));
-            }
-            float cap = Heat.Cap(p.Design);
-            float hf = cap > 0 ? p.Heat / cap : 0;
-            if (p.Overheated || hf > 0.3f) // ısı yalnız önemliyken
-                list.Add(new Cell(T("GAUGE_HEAT"), $"%{hf * 100:0}", hf, p.Overheated ? UiTheme.Bad : UiTheme.Warn.Lerp(UiTheme.Bad, Mathf.Clamp((hf - 0.5f) * 2, 0, 1)),
-                    p.Overheated ? T("GAUGE_OVERHEAT") : "", p.Overheated ? 2 : hf > 0.75f ? 1 : 0));
-            float kits = p.CargoOf(FieldRepair.Good);
-            if (sim.Mech.RepairKitTimer > 0)
-                list.Add(new Cell(T("GAUGE_KITS"), T("GAUGE_REPAIRING"), 0, UiTheme.Good, "", 0, -1, true));
-            else if (kits > 0 || hullF < 0.5f)
-                list.Add(new Cell(T("GAUGE_KITS") + " [" + Keybinds.Label("repair_kit") + "]", $"{kits:0}", 0, UiTheme.Good, "", kits <= 0 && hullF < 0.5f ? 1 : 0, -1, true));
-            return list;
-        }
+        public override void _Draw() =>
+            FlightConsole.Draw(this, Main._sim, Bottom, Main._ctxPrompt);
     }
 }

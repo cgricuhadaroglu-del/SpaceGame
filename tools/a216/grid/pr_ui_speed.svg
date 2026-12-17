@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+  <polygon points="1,2 1,8 7,8" fill="#f1ffff"/>
+  <polygon points="1,8 7,8 1,14" fill="#8cb9d8"/>
+  <polygon points="8,2 8,8 14,8" fill="#a4f9ee"/>
+  <polygon points="8,8 14,8 8,14" fill="#58e2ce"/>
+  <g fill="#13364c">
+    <polygon points="1,5 1,8 4,8"/><polygon points="1,8 4,8 1,11"/>
+    <polygon points="8,5 8,8 11,8"/><polygon points="8,8 11,8 8,11"/>
+  </g>
+  <rect x="1" y="7" width="2" height="2" fill="#5595ac"/>
+  <rect x="8" y="7" width="2" height="2" fill="#b7ffea"/>
+</svg>

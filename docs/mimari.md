@@ -1,6 +1,12 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A215 gezegen ve medeniyet katmanları
+## A216 arayüzü
+
+`BridgeMenu` ve `Hangar` aynı medeniyet profillerini ve oyun içindeki gemi planlarını kullanır. `CultureDeck` güverte donanımlarını mevcut odalara yerleştirir. `Workshop` editörün var olan denetimlerini gruplar. `WorkshopInspector` seçim ve yerleştirme sonuçlarını alt satıra yansıtır.
+
+`ConsoleLayout` gösterge aralığını ekran genişliği ile sol ve sağ panellere göre hesaplar. `FlightConsole` gemi verisini görsel hücrelere dönüştürür. `Instruments` ve `Radar216` paket içinde bu katmanları kullanır. Radar merkezini ve ölçeğini konum seçimiyle paylaşır. Bağlantılar `Source/Upgrade/Program.cs` içinde çalışma zamanı doğrulandıktan sonra kurulur.
+
+## Gezegen ve medeniyet katmanları
 
 `PlanetScene` uçuşta ve sistem haritasında görünür cisimleri günceller. Uzak görünümde uyduları gizler. `OrbitLight` yıldızın haritadaki yönünü gezegenin ekvator düzlemine yansıtır. Derinlik verisi olmayan iki boyutlu sistem için bu bir görsel varsayımdır. Bakış doğrultusundaki örtülme ile ışık doğrultusundaki tutulma bağımsız hesaplanır. `planet_light.gdshader` yüzey, atmosfer ve gölge katmanlarını hücre maskeleriyle örnekler. Kaynak her iki derlemeye gömülüdür.
 
@@ -48,21 +54,21 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A215 yüzeyleri
+## A216 yüzeyleri
 
-`tools/a215/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A215 derleme kılavuzunda](../tools/a215/README.md) yer alır.
+`tools/a216/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A216 derleme kılavuzunda](../tools/a216/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A215
+## Windows dağıtımı A216
 
-Windows dağıtımı `tools/a215/grid_build.py` ile hazırlanır. `tools/a215/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a215/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a215/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a215/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a216/grid_build.py` ile hazırlanır. `tools/a216/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a216/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a216/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a216/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A215 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A215 dünya üretim sürümünü değiştirmez.
+- A216 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A216 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a215-gorev-plani.md) · [Beceri kararları](astra/a215-beceriler.md) · [Gemi sanatı ve derleme](../tools/a215/README.md)
+[Görev planı](astra/a216-gorev-plani.md) · [Beceri kararları](astra/a216-beceriler.md) · [Gemi sanatı ve derleme](../tools/a216/README.md)
 
 ## Temel Godot projesi
 

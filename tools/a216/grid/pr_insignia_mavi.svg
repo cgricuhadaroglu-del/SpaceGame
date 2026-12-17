@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <!-- Folded ceramic shell around an inset blue glass capsule. -->
+    <g id="hub">
+      <rect x="7" y="7" width="12" height="12" fill="#0a233e"/>
+      <rect x="9" y="5" width="9" height="9" fill="#0a233e"/>
+      <rect x="5" y="9" width="9" height="9" fill="#0a233e"/>
+      <rect x="6" y="10" width="9" height="7" fill="#a5cae4"/>
+      <rect x="10" y="6" width="7" height="9" fill="#edf7fe"/>
+      <rect x="8" y="8" width="9" height="9" fill="#edf7fe"/>
+      <polygon points="7,12 7,8 11,8" fill="#edf7fe"/>
+      <polygon points="13,18 18,13 18,18" fill="#6597c2"/>
+      <rect x="10" y="10" width="6" height="6" fill="#1c385e"/>
+      <rect x="11" y="11" width="4" height="4" fill="#3181cc"/>
+      <rect x="11" y="11" width="2" height="2" fill="#90f6ff"/>
+      <rect x="17" y="7" width="4" height="5" fill="#4a8dc2"/>
+      <rect x="17" y="7" width="4" height="2" fill="#f2feff"/>
+      <rect x="7" y="17" width="5" height="4" fill="#4a8dc2"/>
+      <rect x="7" y="17" width="2" height="4" fill="#cdedff"/>
+    </g>
+  </defs>
+  <use xlink:href="#hub"/>
+  <use xlink:href="#hub" transform="rotate(90 32 32)"/>
+  <use xlink:href="#hub" transform="rotate(180 32 32)"/>
+  <use xlink:href="#hub" transform="rotate(270 32 32)"/>
+</svg>

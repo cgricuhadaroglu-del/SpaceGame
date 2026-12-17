@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="petal">
+      <rect x="7" y="8" width="9" height="9" fill="#133547"/>
+      <rect x="10" y="6" width="11" height="6" fill="#1a685c"/>
+      <rect x="6" y="10" width="6" height="11" fill="#214752"/>
+      <polygon points="8,8 20,8 8,20" fill="#46b798"/>
+      <polygon points="8,8 16,8 8,16" fill="#acf5cd"/>
+      <polygon points="12,12 19,12 12,19" fill="#143f4c"/>
+      <polygon points="13,13 13,7 19,13" fill="#35ab92"/>
+      <polygon points="10,16 16,16 10,22" fill="#2f937f"/>
+      <rect x="8" y="15" width="2" height="5" fill="#83e1b4"/>
+      <rect x="16" y="7" width="5" height="2" fill="#96efd3"/>
+      <rect x="13" y="13" width="6" height="6" fill="#392848"/>
+      <polygon points="14,14 18,14 14,18" fill="#fcceff"/>
+      <polygon points="18,18 18,14 14,18" fill="#bb76f3"/>
+      <polygon points="9,9 12,9 9,12" fill="#e3fff7"/>
+    </g>
+  </defs>
+  <use xlink:href="#petal"/>
+  <use xlink:href="#petal" transform="rotate(90 32 32)"/>
+  <use xlink:href="#petal" transform="rotate(180 32 32)"/>
+  <use xlink:href="#petal" transform="rotate(270 32 32)"/>
+</svg>

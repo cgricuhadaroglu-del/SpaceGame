@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="arrow">
+      <polygon points="28,16 12,0 12,16"/>
+      <polygon points="28,16 12,32 12,16"/>
+      <rect x="5" y="5" width="7" height="22"/>
+    </g>
+    <g id="diamond">
+      <polygon points="16,1 1,16 16,16"/><polygon points="16,1 31,16 16,16"/>
+      <polygon points="16,31 1,16 16,16"/><polygon points="16,31 31,16 16,16"/>
+    </g>
+    <g id="stop">
+      <rect x="3" y="10" width="26" height="12"/>
+      <rect x="10" y="3" width="12" height="26"/>
+      <polygon points="10,3 10,10 3,10"/><polygon points="22,3 22,10 29,10"/>
+      <polygon points="10,29 10,22 3,22"/><polygon points="22,29 22,22 29,22"/>
+    </g>
+    <g id="lock">
+      <rect x="-14" y="-14" width="10" height="4"/>
+      <rect x="-14" y="-14" width="4" height="10"/>
+      <rect x="-13" y="-13" width="8" height="2" fill="#fffde9"/>
+    </g>
+    <g id="pin">
+      <polygon points="3,3 16,16 16,3"/><polygon points="16,3 29,16 16,16"/>
+      <polygon points="3,29 16,16 16,29"/><polygon points="16,29 29,16 16,16"/>
+    </g>
+    <g id="delta">
+      <polygon points="1,19 16,4 16,19"/><polygon points="31,19 16,4 16,19"/>
+      <rect x="1" y="19" width="30" height="6"/>
+    </g>
+  </defs>
+  <!-- Navigation row. White points are tinted by contact type. -->
+  <g transform="translate(0 0)">
+    <use xlink:href="#arrow" fill="#052539"/>
+    <g fill="#fff">
+      <polygon points="28,16 16,4 16,16"/><polygon points="28,16 16,28 16,16"/>
+      <rect x="9" y="10" width="7" height="12"/>
+    </g>
+    <rect x="5" y="10" width="3" height="12" fill="#5be3ff"/>
+    <rect x="10" y="13" width="8" height="6" fill="#0a8990"/>
+  </g>
+  <g transform="translate(32 0)" fill="#fff">
+    <use xlink:href="#pin"/>
+    <use xlink:href="#pin" transform="translate(0 6) scale(.625)" opacity=".47"/>
+    <polygon points="2,2 16,2 16,16"/>
+    <polygon points="2,30 16,30 16,16"/>
+    <polygon points="4,4 16,4 16,16" fill="#392322"/>
+    <polygon points="4,28 16,28 16,16" fill="#392322"/>
+  </g>
+  <g transform="translate(64 0)">
+    <g fill="#ecfcff">
+      <polygon points="30,16 16,2 16,16"/><polygon points="30,16 16,30 16,16"/>
+      <rect x="10" y="8" width="6" height="16"/>
+    </g>
+    <rect x="4" y="10" width="3" height="12" fill="#fff"/>
+  </g>
+  <g transform="translate(112 16)" fill="#fff">
+    <use xlink:href="#lock"/><use xlink:href="#lock" transform="rotate(90)"/>
+    <use xlink:href="#lock" transform="rotate(180)"/><use xlink:href="#lock" transform="rotate(270)"/>
+  </g>
+  <!-- Star, gate, berth, independent trader. -->
+  <g transform="translate(0 32)">
+    <use xlink:href="#diamond" fill="#ffab36"/>
+    <rect x="5" y="5" width="22" height="22" fill="#f69e27" opacity=".65"/>
+    <use xlink:href="#stop" transform="translate(5 5) scale(.69)" fill="#ffe08d"/>
+    <rect x="11" y="11" width="10" height="10" fill="#fffcea"/>
+  </g>
+  <g transform="translate(32 32)">
+    <use xlink:href="#stop" fill="#fff"/>
+    <use xlink:href="#stop" transform="translate(6 6) scale(.625)" fill="#182a43"/>
+    <rect x="14" y="2" width="4" height="7" fill="#0e1932"/>
+    <rect x="14" y="23" width="4" height="7" fill="#0e1932"/>
+    <rect x="11" y="14" width="10" height="4" fill="#fff"/>
+  </g>
+  <g transform="translate(64 32)">
+    <rect x="2" y="2" width="28" height="28" fill="#392216"/>
+    <rect x="5" y="5" width="22" height="22" fill="#ffbf59"/>
+    <rect x="10" y="10" width="12" height="12" fill="#221a24"/>
+    <rect x="13" y="3" width="6" height="9" fill="#fff6c1"/>
+    <rect x="13" y="20" width="6" height="9" fill="#fff6c1"/>
+  </g>
+  <g transform="translate(96 32)">
+    <rect x="3" y="5" width="26" height="22" fill="#fff"/>
+    <rect x="14" y="5" width="4" height="22" fill="#203344"/>
+  </g>
+  <!-- Friendly, hostile, camp and merchant. -->
+  <g transform="translate(0 64)">
+    <use xlink:href="#stop" fill="#fff"/>
+    <rect x="12" y="12" width="8" height="8" fill="#315264"/>
+  </g>
+  <g transform="translate(32 64)">
+    <use xlink:href="#diamond" fill="#fff"/>
+    <rect x="12" y="12" width="8" height="8" fill="#fff6d6"/>
+  </g>
+  <g transform="translate(64 64)">
+    <use xlink:href="#delta" fill="#ff6264"/>
+    <rect x="13" y="11" width="6" height="14" fill="#280f22"/>
+    <rect x="14" y="12" width="4" height="6" fill="#fff6d6"/>
+    <rect x="3" y="27" width="26" height="2" fill="#ffad7a"/>
+  </g>
+  <g transform="translate(96 64)">
+    <use xlink:href="#diamond" fill="#fcc265"/>
+    <rect x="13" y="9" width="6" height="14" fill="#3e2100"/>
+  </g>
+  <!-- Sight, wreck, anomaly and black hole. -->
+  <g transform="translate(0 96)">
+    <use xlink:href="#diamond" fill="#fff"/>
+    <use xlink:href="#diamond" transform="translate(8 8) scale(.5)" fill="#0b1731"/>
+  </g>
+  <g transform="translate(32 96)" fill="#fff">
+    <rect x="3" y="10" width="26" height="12"/>
+    <rect x="10" y="3" width="12" height="26"/>
+  </g>
+  <g transform="translate(64 96)" fill="#fff">
+    <use xlink:href="#stop"/>
+    <rect x="13" y="5" width="6" height="22" fill="#dce8ff"/>
+  </g>
+  <g transform="translate(96 96)">
+    <use xlink:href="#stop" fill="#c59eff"/>
+    <use xlink:href="#stop" transform="translate(4 4) scale(.75)" fill="#010314"/>
+    <rect x="22" y="22" width="4" height="4" fill="#fff"/>
+  </g>
+</svg>

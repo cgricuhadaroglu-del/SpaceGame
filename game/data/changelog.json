@@ -2,19 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.215",
+      "version": "0.216",
       "date": "2026-12-17",
       "tr": [
-        "Uçuşta ve sistem haritasında altı gezegen türünü, yıldıza dönük atmosferi ve bağımsız hareket eden bulut katmanlarını keşfet.",
-        "Uydular yörüngede ilerledikçe gölgeleri gezegen yüzeyinden geçer. Gezegenin gölgesine giren uydu kararır.",
-        "Altı medeniyetin gemilerini gövde plakalarından ve istasyonlarını özgün yanaşma kollarından tanı.",
-        "Filo hangarındaki Medeniyetler sekmesinde bir kruvazör seç. İstasyonu göster düğmesiyle aynı medeniyetin limanına geç."
+        "Ana menüde altı armadan birini seç. Kruvazörü incelemek için dış kaplama ve güverte görünümleri arasında geçiş yap.",
+        "Filo hangarındaki Medeniyetler sekmesinde portreleri, güverte kaplamalarını, gemi özelliklerini ve limanları karşılaştır.",
+        "Atölyede araçlar Düzenle, Gövde, Katmanlar ve Plan başlıkları altında. Parçayı döndürdüğünde açı, boyut ve yerleşim sonucu anında güncellenir.",
+        "Uçuşta radarın üzerinde mesafe ölç. Hedefleri, yaklaşan tehlikeleri, enerji tüketimini, ikmali ve onarım durumunu takip et."
       ],
       "en": [
-        "Explore six planet types with starlit atmospheres and moving cloud layers in flight and on the system chart.",
-        "Follow moon shadows on a planet and watch moons darken in the planet's shadow.",
-        "Identify six cultures by their hull plating and station arms.",
-        "Select a cruiser on the Cultures tab in the fleet hangar and choose View station to inspect its port."
+        "Choose one of six crests on the title screen and switch between armour and deck views.",
+        "Compare portraits, deck fittings, ship data and stations under Cultures in the fleet hangar.",
+        "Workshop tools are grouped by Edit, Hull, Layers and Plan. Rotate a part to inspect its angle, size and fit.",
+        "Hover over the radar to measure distance. Track contacts, hazards, energy demand, ammunition and ongoing repairs."
       ]
     }
   ]

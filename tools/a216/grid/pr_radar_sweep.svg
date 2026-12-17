@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="-85 -85 170 170">
+  <!-- The radar centre is the rotation pivot. A stepped return decays behind it. -->
+  <g fill="#3afada">
+    <polygon points="0,0 59,-59 59,0" opacity=".038"/>
+    <rect x="59" y="-51" width="6" height="51" opacity=".038"/>
+    <rect x="65" y="-41" width="7" height="41" opacity=".038"/>
+    <rect x="72" y="-32" width="5" height="32" opacity=".038"/>
+    <rect x="77" y="-22" width="4" height="22" opacity=".038"/>
+    <rect x="81" y="-9" width="3" height="9" opacity=".038"/>
+    <g opacity=".05">
+      <rect x="9" y="-5" width="72" height="5"/>
+      <rect x="18" y="-10" width="62" height="5"/>
+      <rect x="27" y="-15" width="52" height="5"/>
+      <rect x="36" y="-20" width="42" height="5"/>
+      <rect x="45" y="-25" width="33" height="5"/>
+      <rect x="54" y="-30" width="21" height="5"/>
+      <rect x="63" y="-35" width="10" height="5"/>
+    </g>
+    <g opacity=".085">
+      <rect x="16" y="-4" width="68" height="4"/>
+      <rect x="32" y="-8" width="52" height="4"/>
+      <rect x="48" y="-12" width="34" height="4"/>
+      <rect x="64" y="-16" width="18" height="4"/>
+    </g>
+    <rect x="5" y="-2.5" width="79" height="2.5" opacity=".1"/>
+    <rect x="6" y="-1" width="77" height="1" opacity=".53"/>
+    <rect x="77" y="-1.5" width="7" height="2" fill="#a3fff2"/>
+    <polygon points="75,-.5 78,-.5 78,-3.5" fill="#a3fff2"/>
+  </g>
+</svg>

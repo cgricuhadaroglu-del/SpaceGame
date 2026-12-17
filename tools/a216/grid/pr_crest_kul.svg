@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <defs>
+    <g id="point">
+      <polygon points="15,1 15,15 1,15" fill="#d05c83"/>
+      <polygon points="15,3 15,15 3,15" fill="#524154"/>
+      <polygon points="7,11 7,15 3,15" fill="#9f6680"/>
+      <polygon points="11,9 11,15 5,15" fill="#7d536e"/>
+      <polygon points="15,4 15,12 7,12" fill="#e83f24"/>
+      <polygon points="15,4 15,9 10,9" fill="#ffbf5a"/>
+      <polygon points="15,9 15,13 11,13" fill="#ff7321"/>
+      <polygon points="15,6 15,12 9,12" fill="#ffb546"/>
+      <polygon points="15,6 15,10 11,10" fill="#ffebac"/>
+      <polygon points="2,17 10,17 10,25" fill="#af5572"/>
+      <polygon points="4,17 10,17 10,23" fill="#563748"/>
+      <polygon points="7,17 10,17 10,20" fill="#ff753e"/>
+      <polygon points="11,15 11,11 15,11" fill="#221e30"/>
+      <rect x="10" y="12" width="5" height="11" fill="#493145"/>
+      <polygon points="10,16 15,16 15,21" fill="#cd4028"/>
+      <polygon points="10,22 15,22 10,27" fill="#8c4b67"/>
+      <polygon points="10,23 10,30 17,23" fill="#6d475f"/>
+      <polygon points="11,22 11,28 17,22" fill="#e47b8a"/>
+      <polygon points="11,22 11,26 15,22" fill="#8e4056"/>
+      <polygon points="12,22 12,26 16,22" fill="#ff8326"/>
+      <rect x="6" y="23" width="1" height="2" fill="#ff9560"/>
+      <rect x="5" y="21" width="1" height="1" fill="#ffb158"/>
+    </g>
+    <g id="core">
+      <polygon points="16,10 16,16 10,16" fill="#fe7133"/>
+      <polygon points="10,16 16,16 16,22" fill="#e44324"/>
+      <polygon points="16,12 16,16 12,16" fill="#ffdf64"/>
+      <polygon points="12,16 16,16 16,20" fill="#fe8a27"/>
+    </g>
+  </defs>
+  <use xlink:href="#point"/>
+  <use xlink:href="#point" transform="translate(32 0) scale(-1 1)"/>
+  <use xlink:href="#core"/>
+  <use xlink:href="#core" transform="translate(32 0) scale(-1 1)"/>
+  <polygon points="16,12 16,16 12,16" fill="#fffebe"/>
+  <rect x="15" y="15" width="2" height="3" fill="white"/>
+  <rect x="15" y="21" width="2" height="3" fill="#ffcb66"/>
+  <rect x="15" y="26" width="1" height="1" fill="#ffa33c"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <defs>
+    <g id="arc">
+      <rect x="6" y="21" width="3" height="3" fill="#418bcb"/>
+      <polygon points="8,23 8,27 12,27" fill="#548dd3"/>
+      <rect x="11" y="26" width="5" height="2" fill="#75b8ef"/>
+      <polygon points="10,26 10,24 12,26" fill="#c5ecff"/>
+      <rect x="7" y="6" width="4" height="2" fill="#367cbd"/>
+      <polygon points="6,7 6,12 1,12" fill="#337bc0"/>
+      <rect x="4" y="10" width="2" height="3" fill="#71bbef"/>
+      <rect x="6" y="8" width="2" height="2" fill="#a7d9ff"/>
+      <rect x="9" y="5" width="3" height="1" fill="#91ccff"/>
+      <rect x="12" y="4" width="2" height="1" fill="#416fac"/>
+    </g>
+    <g id="wing">
+      <polygon points="1,14 9,14 9,22" fill="#82bcf4"/>
+      <polygon points="1,14 3,14 3,16" fill="white"/>
+      <rect x="3" y="14" width="6" height="2" fill="#efffff"/>
+      <polygon points="3,16 7,16 7,20" fill="#deeefe"/>
+      <rect x="6" y="17" width="3" height="1" fill="#1d5088"/>
+      <polygon points="5,18 8,18 8,21" fill="#4386d1"/>
+      <rect x="8" y="15" width="1" height="6" fill="#184479"/>
+      <rect x="4" y="19" width="1" height="1" fill="#64ccff"/>
+    </g>
+    <g id="drop">
+      <polygon points="16,2 16,8 10,8" fill="#c3e7ff"/>
+      <polygon points="16,6 16,13 9,13" fill="#a4ddff"/>
+      <rect x="11" y="8" width="5" height="5" fill="#badfff"/>
+      <rect x="9" y="12" width="7" height="7" fill="#d2edf9"/>
+      <polygon points="9,19 16,19 16,26" fill="#8fb8db"/>
+      <rect x="13" y="19" width="3" height="4" fill="#9cbfe0"/>
+      <polygon points="16,7 16,12 11,12" fill="#2672bd"/>
+      <rect x="11" y="12" width="5" height="6" fill="#2269b6"/>
+      <polygon points="11,18 16,18 16,23" fill="#1c3a79"/>
+      <polygon points="16,10 16,15 11,15" fill="#409fe9"/>
+      <polygon points="16,10 16,14 12,14" fill="#69caff"/>
+      <rect x="12" y="15" width="4" height="3" fill="#449aed"/>
+    </g>
+  </defs>
+  <use xlink:href="#arc"/>
+  <use xlink:href="#arc" transform="translate(32 0) scale(-1 1)"/>
+  <use xlink:href="#wing"/>
+  <use xlink:href="#wing" transform="translate(32 0) scale(-1 1)"/>
+  <use xlink:href="#drop"/>
+  <use xlink:href="#drop" transform="translate(32 0) scale(-1 1)"/>
+  <polygon points="16,2 16,6 12,6" fill="white"/>
+  <polygon points="16,8 16,13 21,13" fill="#224783"/>
+  <rect x="16" y="13" width="5" height="5" fill="#144986"/>
+  <polygon points="16,12 16,16 12,16" fill="white"/>
+  <polygon points="16,12 16,16 20,16" fill="#aceaff"/>
+  <polygon points="12,16 16,16 16,20" fill="#98efef"/>
+  <polygon points="20,16 16,16 16,20" fill="#4883c2"/>
+  <rect x="15" y="27" width="2" height="2" fill="#bef9ff"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="stripe">
+      <polygon points="0,9 6,3 6,9" fill="#ffab19"/>
+      <polygon points="6,3 12,3 6,9" fill="#ffc443"/>
+      <polygon points="6,3 10,3 6,7" fill="#ffe099"/>
+    </g>
+  </defs>
+  <rect width="64" height="11" fill="#27313b"/>
+  <rect width="64" height="2" fill="#a7b2b9"/>
+  <rect y="10" width="64" height="2" fill="#8c7e77"/>
+  <use xlink:href="#stripe" x="2"/>
+  <use xlink:href="#stripe" x="14"/>
+  <use xlink:href="#stripe" x="26"/>
+  <use xlink:href="#stripe" x="38"/>
+  <use xlink:href="#stripe" x="50"/>
+</svg>

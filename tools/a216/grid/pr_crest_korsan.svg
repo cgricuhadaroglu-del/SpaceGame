@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 32 32">
+  <defs>
+    <g id="pike">
+      <polygon points="2,3 11,3 11,12" fill="#ff6340"/>
+      <polygon points="2,3 2,10 9,10" fill="#9a2a22"/>
+      <rect x="3" y="5" width="4" height="4" fill="#d3442c"/>
+      <polygon points="2,3 6,3 6,7" fill="#ffbb82"/>
+      <rect x="6" y="8" width="6" height="5" fill="#af3626"/>
+      <polygon points="6,8 10,8 10,12" fill="#ff672d"/>
+    </g>
+    <g id="jaw">
+      <rect x="8" y="9" width="8" height="10" fill="#29303b"/>
+      <rect x="6" y="12" width="4" height="9" fill="#893120"/>
+      <rect x="8" y="10" width="8" height="5" fill="#c0b9ad"/>
+      <rect x="10" y="7" width="6" height="5" fill="#efe1bd"/>
+      <polygon points="10,7 10,10 7,10" fill="#ffd1a1"/>
+      <rect x="8" y="14" width="2" height="7" fill="#d8c6a4"/>
+      <rect x="14" y="14" width="2" height="6" fill="#d8c6a4"/>
+      <polygon points="9,13 9,18 14,18" fill="#251f24"/>
+      <polygon points="14,18 14,22 10,22" fill="#ffa576"/>
+      <rect x="10" y="19" width="4" height="4" fill="#c9ad8f"/>
+      <rect x="11" y="22" width="2" height="3" fill="#ddd0bd"/>
+      <rect x="14" y="22" width="1.5" height="4" fill="#eee3d0"/>
+    </g>
+  </defs>
+  <use xlink:href="#pike"/>
+  <use xlink:href="#pike" transform="translate(32 32) scale(-1)"/>
+  <use xlink:href="#pike" transform="translate(0 32) scale(1 -1)"/>
+  <use xlink:href="#pike" transform="translate(32 0) scale(-1 1)"/>
+  <use xlink:href="#jaw"/>
+  <use xlink:href="#jaw" transform="translate(32 0) scale(-1 1)"/>
+  <polygon points="10,7 10,12 15,7" fill="#fff3cb"/>
+  <rect x="17" y="4" width="4" height="6" fill="#a42623"/>
+  <rect x="18" y="3" width="3" height="3" fill="#fe6134"/>
+  <polygon points="15,7 18,7 18,10" fill="#fd5c32"/>
+  <rect x="16" y="10" width="9" height="3" fill="#fa5638"/>
+  <rect x="22" y="10" width="4" height="2" fill="#ff9360"/>
+  <rect x="10" y="14" width="4" height="2" fill="#ff4128"/>
+  <rect x="12" y="14" width="1" height="2" fill="#ffe3aa"/>
+  <rect x="17" y="13" width="6" height="6" fill="#4a3235"/>
+  <rect x="18" y="14" width="4" height="4" fill="#924035"/>
+  <polygon points="18,14 21,14 18,17" fill="#d66e50"/>
+  <rect x="21" y="17" width="1" height="1" fill="#ff9758"/>
+  <rect x="24" y="18" width="4" height="2" fill="#a49685"/>
+  <rect x="23" y="21" width="2" height="1" fill="#d45236"/>
+</svg>

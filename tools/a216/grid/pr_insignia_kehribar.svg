@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="clamp">
+      <rect x="5" y="5" width="16" height="8" fill="#182632"/>
+      <rect x="5" y="13" width="8" height="8" fill="#182632"/>
+      <polygon points="13,13 19,13 13,19" fill="#182632"/>
+      <rect x="6" y="6" width="14" height="2" fill="#bbcbd1"/>
+      <rect x="6" y="8" width="5" height="12" fill="#77848b"/>
+      <rect x="6" y="9" width="2" height="8" fill="#ccd6d4"/>
+      <polygon points="8,8 16,8 8,16" fill="#bb5310"/>
+      <polygon points="8,8 14,8 8,14" fill="#ffe289"/>
+      <polygon points="12,12 12,17 17,12" fill="#f6991b"/>
+      <polygon points="12,12 12,9 15,9" fill="#ffc53c"/>
+      <polygon points="15,9 15,12 12,12" fill="#ffc53c"/>
+      <polygon points="15,9 19,9 15,13" fill="#ffe181"/>
+      <rect x="8" y="15" width="3" height="3" fill="#151b25"/>
+      <rect x="9" y="16" width="1" height="1" fill="#ffe4b6"/>
+    </g>
+  </defs>
+  <use xlink:href="#clamp"/>
+  <use xlink:href="#clamp" transform="rotate(90 32 32)"/>
+  <use xlink:href="#clamp" transform="rotate(180 32 32)"/>
+  <use xlink:href="#clamp" transform="rotate(270 32 32)"/>
+</svg>
