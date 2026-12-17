@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="0 0 192 192">
+  <!-- Broad corona and sparse open field lines. Radii are measured from the limb at 64. -->
+  <defs>
+    <g id="quadrant">
+      <rect x="-1" y="-1" width="65" height="10"/>
+      <rect x="-1" y="-1" width="64" height="15"/>
+      <rect x="-1" y="-1" width="62" height="21"/>
+      <rect x="-1" y="-1" width="60" height="26"/>
+      <rect x="-1" y="-1" width="57" height="32"/>
+      <rect x="-1" y="-1" width="54" height="37"/>
+      <rect x="-1" y="-1" width="52" height="40"/>
+      <polygon points="39,39 51,39 39,51"/>
+      <rect x="-1" y="-1" width="40" height="52"/>
+      <rect x="-1" y="-1" width="37" height="54"/>
+      <rect x="-1" y="-1" width="32" height="57"/>
+      <rect x="-1" y="-1" width="26" height="60"/>
+      <rect x="-1" y="-1" width="21" height="62"/>
+      <rect x="-1" y="-1" width="15" height="64"/>
+      <rect x="-1" y="-1" width="10" height="65"/>
+    </g>
+    <g id="halo" fill="#ffffff">
+      <use xlink:href="#quadrant"/>
+      <use xlink:href="#quadrant" transform="rotate(90)"/>
+      <use xlink:href="#quadrant" transform="rotate(180)"/>
+      <use xlink:href="#quadrant" transform="rotate(270)"/>
+    </g>
+    <g id="wind" fill="#ffffff">
+      <g opacity=".16">
+        <polygon points="0,0 0,-21 21,0"/>
+        <polygon points="0,0 0,-15 -15,0"/>
+        <rect x="-1" y="-24" width="2" height="22"/>
+        <polygon points="3,-3 3,-19 19,-3"/>
+      </g>
+      <g opacity=".24">
+        <polygon points="1,-2 1,-17 -14,-2"/>
+        <polygon points="1,-2 1,-13 12,-2"/>
+        <polygon points="8,-4 8,-14 18,-4"/>
+        <polygon points="-8,0 -8,-20 -28,0"/>
+      </g>
+      <rect x="-6" y="-19" width="1" height="11" opacity=".6"/>
+      <rect x="1" y="-28" width=".5" height="15" opacity=".25"/>
+      <rect x="1" y="-32" width=".5" height="2" opacity=".22"/>
+      <rect x="9" y="-16" width="1.5" height="8" opacity=".28"/>
+      <polygon points="-2,0 -2,-14 -16,0" opacity=".5"/>
+      <polygon points="-1,-2 -1,-16 13,-2" opacity=".5"/>
+    </g>
+    <g id="plume" fill="#ffffff">
+      <polygon points="0,0 0,-19 -19,-19" opacity=".16"/>
+      <polygon points="0,0 -18,0 -18,-18" opacity=".15"/>
+      <polygon points="-5,-6 -5,-16 -15,-16" opacity=".25"/>
+      <polygon points="1,-6 -9,-6 -9,-16" opacity=".22"/>
+      <polygon points="-9,-2 -9,-12 -19,-12" opacity=".32"/>
+      <polygon points="-8,-8 -8,-24 -24,-24" opacity=".08"/>
+      <rect x="-21" y="-18" width="1.5" height="1.5" opacity=".18"/>
+    </g>
+  </defs>
+  <g transform="translate(96 96)">
+    <use xlink:href="#halo" transform="scale(1.485)" opacity=".035"/>
+    <use xlink:href="#halo" transform="scale(1.40)" opacity=".05"/>
+    <use xlink:href="#halo" transform="scale(1.32)" opacity=".07"/>
+    <use xlink:href="#halo" transform="scale(1.25)" opacity=".09"/>
+    <use xlink:href="#halo" transform="scale(1.19)" opacity=".13"/>
+    <use xlink:href="#halo" transform="scale(1.145)" opacity=".17"/>
+    <use xlink:href="#halo" transform="scale(1.105)" opacity=".22"/>
+    <use xlink:href="#halo" transform="scale(1.07)" opacity=".32"/>
+    <use xlink:href="#halo" transform="scale(1.04)" opacity=".46"/>
+    <use xlink:href="#halo" transform="scale(1.016)" opacity=".75"/>
+    <use xlink:href="#wind" x="-6" y="-57"/>
+    <use xlink:href="#wind" transform="translate(27 -52) scale(.72)"/>
+    <use xlink:href="#wind" transform="translate(54 -15) rotate(90) scale(1.05)"/>
+    <use xlink:href="#wind" transform="translate(13 53) rotate(180)"/>
+    <use xlink:href="#wind" transform="translate(-19 56) rotate(180) scale(.66)"/>
+    <use xlink:href="#wind" transform="translate(-59 7) rotate(270) scale(.8)"/>
+    <use xlink:href="#plume" x="-41" y="-41"/>
+    <use xlink:href="#plume" transform="translate(38 -42) rotate(90) scale(1.15)"/>
+    <use xlink:href="#plume" transform="translate(37 44) rotate(180)"/>
+    <use xlink:href="#plume" transform="translate(-31 50) rotate(270)"/>
+    <use xlink:href="#plume" transform="translate(-48 28) rotate(270) scale(.94)"/>
+  </g>
+</svg>

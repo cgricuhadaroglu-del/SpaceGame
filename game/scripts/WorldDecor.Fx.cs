@@ -5,7 +5,7 @@ namespace Uzay.Game;
 
 /// <summary>
 /// 14.12 görsel tur (madde 11): shader dörtgenleri havuzu. Gezegen atmosferi (yıldıza bakan saçılma hilali) ve
-/// oyun içi bulutsu bölgesi tek tek ShaderMaterial'lı dörtgenle çizilir. Kare başında sayaç sıfırlanır, kullanılmayanlar gizlenir.
+/// gezegen hava katmanları tek tek ShaderMaterial'lı dörtgenle çizilir. Kare başında sayaç sıfırlanır, kullanılmayanlar gizlenir.
 /// Kalite Düşük'te hiçbiri çizilmez, eski çizim yolları devrede kalır.
 /// </summary>
 public partial class WorldDecor
@@ -79,21 +79,6 @@ public partial class WorldDecor
         m.SetShaderParameter("quad_k", k);
         m.SetShaderParameter("thickness", type == "gas" ? 0.16f : type is "ocean" or "terran" ? 0.075f : 0.1f);
         m.SetShaderParameter("strength", type switch { "gas" => 0.45f, "desert" => 0.35f, "lava" => 0.5f, "ocean" => 0.4f, "ice" => 0.5f, _ => 1.1f });
-    }
-
-    private void NebulaZone(Vector2 c, float r, Color a, Color b, int seed)
-    {
-        var m = Quad("nebula_bg", c, r * 1.15f, 0f, -1);
-        m.SetShaderParameter("local_disc", true);
-        m.SetShaderParameter("world_center", c);
-        m.SetShaderParameter("radius_px", r * 1.15f);
-        m.SetShaderParameter("col_a", a);
-        m.SetShaderParameter("col_b", b);
-        m.SetShaderParameter("seed", (float)(seed % 97));
-        m.SetShaderParameter("scale", 0.004f);
-        m.SetShaderParameter("density", 0.75f);
-        m.SetShaderParameter("brightness", 0.55f);
-        m.SetShaderParameter("octaves", Gfx.Q >= 2 ? 5 : 4);
     }
 
     private static readonly float _wxFast = System.Linq.Enumerable.FirstOrDefault(OS.GetCmdlineUserArgs(), a => a.StartsWith("--planet-fast=")) is { } pf

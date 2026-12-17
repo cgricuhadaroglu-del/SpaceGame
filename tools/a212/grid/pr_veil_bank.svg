@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Diffuse edge, pulled from lower left to upper right. -->
+    <g id="frost">
+      <rect x="-18" y="-14" width="32" height="32" opacity=".43"/>
+      <rect x="6" y="-24" width="21" height="21" opacity=".34"/>
+      <polygon points="-18,-14 -18,12 -44,12" opacity=".32"/>
+      <polygon points="-18,18 -18,-2 -38,18" opacity=".26"/>
+      <polygon points="14,18 14,-7 39,-7" opacity=".29"/>
+      <polygon points="-8,-14 9,-14 9,-31" opacity=".28"/>
+      <rect x="-33" y="6" width="17" height="17" opacity=".27"/>
+      <rect x="24" y="-20" width="11" height="11" opacity=".32"/>
+      <polygon points="27,-20 27,-34 41,-34" opacity=".22"/>
+      <polygon points="-42,15 -25,15 -42,32" opacity=".24"/>
+      <rect x="-49" y="21" width="8" height="8" opacity=".19"/>
+      <rect x="-24" y="-12" width="7" height="7" opacity=".22"/>
+      <rect x="-12" y="17" width="7" height="7" opacity=".28"/>
+      <polygon points="26,5 14,5 14,17" opacity=".26"/>
+      <rect x="5" y="-2" width="10" height="10" opacity=".26"/>
+      <polygon points="-18,14 4,14 4,-8" opacity=".39"/>
+      <polygon points="-4,-8 18,-8 18,-30" opacity=".26"/>
+      <rect x="-16" y="-9" width="9" height="9" opacity=".42"/>
+      <rect x="33" y="-27" width="6" height="6" opacity=".26"/>
+      <rect x="-30" y="25" width="4" height="4" opacity=".31"/>
+      <polygon points="-55,23 -46,23 -55,32" opacity=".25"/>
+    </g>
+    <g id="shoal">
+      <use xlink:href="#frost" transform="scale(1.7)" opacity=".55"/>
+      <use xlink:href="#frost" transform="translate(21 -17) scale(-1.25)" opacity=".61"/>
+      <use xlink:href="#frost" transform="translate(-32 7) scale(.85)"/>
+      <use xlink:href="#frost" transform="translate(5 16) scale(-.75)" opacity=".66"/>
+      <use xlink:href="#frost" transform="translate(36 -35) scale(.66)" opacity=".64"/>
+      <use xlink:href="#frost" transform="translate(-24 -19) scale(.5)" opacity=".44"/>
+      <use xlink:href="#frost" transform="translate(-48 34) scale(.5)" opacity=".41"/>
+      <use xlink:href="#frost" transform="translate(14 -8) scale(.42)"/>
+    </g>
+    <!-- Little bright fronts with broken, ice-like tips. -->
+    <g id="fringe">
+      <polygon points="-24,11 -6,11 -6,-7" opacity=".53"/>
+      <rect x="-8" y="-5" width="11" height="11" opacity=".34"/>
+      <polygon points="1,6 1,-9 16,-9" opacity=".63"/>
+      <rect x="7" y="-13" width="7" height="7" opacity=".33"/>
+      <polygon points="13,-6 13,-17 24,-17" opacity=".45"/>
+      <rect x="14" y="-19" width="4" height="4" opacity=".62"/>
+      <rect x="23" y="-21" width="3" height="3" opacity=".31"/>
+      <polygon points="-15,5 -8,5 -8,-2" opacity=".76"/>
+      <rect x="-16" y="6" width="3" height="3" opacity=".65"/>
+      <polygon points="-28,13 -15,13 -28,26" opacity=".33"/>
+      <polygon points="-35,20 -26,20 -26,11" opacity=".52"/>
+      <rect x="-38" y="22" width="6" height="6" opacity=".28"/>
+      <rect x="-32" y="11" width="3" height="3" opacity=".41"/>
+      <rect x="-18" y="15" width="4" height="4" opacity=".37"/>
+    </g>
+    <g id="fold">
+      <use xlink:href="#fringe" transform="translate(-21 23) scale(1.5)" opacity=".53"/>
+      <use xlink:href="#fringe" transform="translate(-19 8) scale(-1.25)" opacity=".77"/>
+      <use xlink:href="#fringe" transform="translate(31 -17)"/>
+      <use xlink:href="#fringe" transform="translate(37 -34) scale(-.65)" opacity=".62"/>
+      <use xlink:href="#fringe" transform="translate(7 1) scale(.5)" opacity=".82"/>
+      <use xlink:href="#fringe" transform="translate(-44 41) scale(.5)"/>
+    </g>
+  </defs>
+  <!-- High blue corona, low purple shelf. -->
+  <g fill="#2e518e">
+    <use xlink:href="#shoal" transform="translate(301 569) scale(2.92)" opacity=".31"/>
+    <use xlink:href="#shoal" transform="translate(549 394) scale(-3.58)" opacity=".36"/>
+    <use xlink:href="#shoal" transform="translate(745 277) scale(2.8)" opacity=".29"/>
+    <use xlink:href="#shoal" transform="translate(860 152) scale(1.65)" opacity=".16"/>
+    <use xlink:href="#shoal" transform="translate(165 744) scale(-1.63)" opacity=".22"/>
+  </g>
+  <g fill="#513e86">
+    <use xlink:href="#shoal" transform="translate(349 749) scale(3.48)" opacity=".39"/>
+    <use xlink:href="#shoal" transform="translate(607 585) scale(-3.12)" opacity=".42"/>
+    <use xlink:href="#shoal" transform="translate(719 413) scale(2.85)" opacity=".26"/>
+    <use xlink:href="#shoal" transform="translate(142 848) scale(1.38)" opacity=".28"/>
+    <use xlink:href="#shoal" transform="translate(490 771) scale(1.37)" opacity=".27"/>
+  </g>
+  <g fill="#216a85">
+    <use xlink:href="#shoal" transform="translate(245 667) scale(2.08)" opacity=".39"/>
+    <use xlink:href="#shoal" transform="translate(440 519) scale(-2.85)" opacity=".54"/>
+    <use xlink:href="#shoal" transform="translate(650 321) scale(2.27)" opacity=".55"/>
+    <use xlink:href="#shoal" transform="translate(774 228) scale(-1.25)" opacity=".36"/>
+    <use xlink:href="#shoal" transform="translate(509 360) scale(1.18)" opacity=".27"/>
+    <use xlink:href="#shoal" transform="translate(281 466) scale(.76)" opacity=".22"/>
+  </g>
+  <g fill="#626bb9">
+    <use xlink:href="#shoal" transform="translate(171 789) scale(1.66)" opacity=".23"/>
+    <use xlink:href="#shoal" transform="translate(359 659) scale(-1.8)" opacity=".48"/>
+    <use xlink:href="#shoal" transform="translate(541 537) scale(1.72)" opacity=".41"/>
+    <use xlink:href="#shoal" transform="translate(658 445) scale(-1.88)" opacity=".27"/>
+    <use xlink:href="#shoal" transform="translate(752 398) scale(.92)" opacity=".24"/>
+    <use xlink:href="#fold" transform="translate(520 709) scale(1.55)" opacity=".17"/>
+  </g>
+  <!-- Dust streams pass in front of the nebula at different depths. -->
+  <g fill="#0b1029">
+    <use xlink:href="#shoal" transform="translate(483 595) scale(-1.75)" opacity=".81"/>
+    <use xlink:href="#shoal" transform="translate(551 468) scale(1.4)" opacity=".92"/>
+    <use xlink:href="#shoal" transform="translate(693 383) scale(-1.5)" opacity=".77"/>
+    <use xlink:href="#shoal" transform="translate(266 707) scale(.85)" opacity=".79"/>
+    <use xlink:href="#shoal" transform="translate(414 721) scale(1.08)" opacity=".66"/>
+    <use xlink:href="#fold" transform="translate(421 622) scale(1.35)" opacity=".78"/>
+    <use xlink:href="#fold" transform="translate(527 508) scale(1.6)" opacity=".88"/>
+    <use xlink:href="#fold" transform="translate(617 426) scale(-1.8)" opacity=".68"/>
+    <use xlink:href="#fold" transform="translate(784 335) scale(1.4)" opacity=".62"/>
+    <use xlink:href="#fold" transform="translate(268 697) scale(1.5)" opacity=".74"/>
+  </g>
+  <g fill="#3d9bb0">
+    <use xlink:href="#shoal" transform="translate(347 586) scale(1.12)" opacity=".44"/>
+    <use xlink:href="#shoal" transform="translate(453 493) scale(.92)" opacity=".56"/>
+    <use xlink:href="#shoal" transform="translate(605 327) scale(-1.06)" opacity=".42"/>
+    <use xlink:href="#shoal" transform="translate(709 288) scale(.65)" opacity=".36"/>
+    <use xlink:href="#fold" transform="translate(240 647) scale(-1.25)" opacity=".15"/>
+    <use xlink:href="#fold" transform="translate(369 569) scale(1.3)" opacity=".24"/>
+    <use xlink:href="#fold" transform="translate(448 521) scale(-1.13)" opacity=".29"/>
+    <use xlink:href="#fold" transform="translate(535 394) scale(1.26)" opacity=".18"/>
+    <use xlink:href="#fold" transform="translate(636 323) scale(-1.4)" opacity=".28"/>
+    <use xlink:href="#fold" transform="translate(722 281) scale(.81)" opacity=".24"/>
+  </g>
+  <g fill="#8b94d9" opacity=".29">
+    <use xlink:href="#fold" transform="translate(197 762) scale(.88)"/>
+    <use xlink:href="#fold" transform="translate(339 678) scale(1.14)"/>
+    <use xlink:href="#fold" transform="translate(426 651) scale(-.94)"/>
+    <use xlink:href="#fold" transform="translate(579 523) scale(1.29)"/>
+    <use xlink:href="#fold" transform="translate(682 442) scale(-.76)"/>
+    <use xlink:href="#fringe" transform="translate(767 397)"/>
+  </g>
+  <g fill="#0a1830">
+    <use xlink:href="#fold" transform="translate(322 584) scale(1.33)" opacity=".63"/>
+    <use xlink:href="#fold" transform="translate(391 495) scale(-1.1)" opacity=".59"/>
+    <use xlink:href="#fold" transform="translate(497 461) scale(.97)" opacity=".77"/>
+    <use xlink:href="#fold" transform="translate(561 325) scale(1.12)" opacity=".58"/>
+    <use xlink:href="#fold" transform="translate(714 252) scale(-1.21)" opacity=".64"/>
+    <use xlink:href="#fold" transform="translate(306 728) scale(-1.13)" opacity=".66"/>
+    <use xlink:href="#fold" transform="translate(525 601) scale(1.23)" opacity=".63"/>
+    <use xlink:href="#fold" transform="translate(601 468) scale(.87)" opacity=".76"/>
+  </g>
+  <g fill="#91d9e9" opacity=".28">
+    <use xlink:href="#fringe" transform="translate(277 653) scale(.54)"/>
+    <use xlink:href="#fringe" transform="translate(358 593) scale(-.72)"/>
+    <use xlink:href="#fringe" transform="translate(433 519) scale(.62)"/>
+    <use xlink:href="#fringe" transform="translate(462 494) scale(-.55)"/>
+    <use xlink:href="#fringe" transform="translate(481 471) scale(.44)"/>
+    <use xlink:href="#fringe" transform="translate(598 343) scale(.81)"/>
+    <use xlink:href="#fringe" transform="translate(646 318) scale(-.47)"/>
+    <use xlink:href="#fringe" transform="translate(717 282) scale(.52)"/>
+  </g>
+</svg>

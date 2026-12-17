@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <!-- Wind-scoured ridges of dense dust with warm, exposed tips. -->
+  <defs>
+    <g id="crag">
+      <polygon points="-5,5 5,-5 5,5" fill="#fe8b3c" opacity=".48"/>
+      <polygon points="-3,5 5,-3 5,5" fill="#591f23" opacity=".75"/>
+      <polygon points="0,6 6,0 6,6" fill="#2a1121" opacity=".65"/>
+      <rect x="-1" y="-3" width="5" height="5" fill="#a84128" opacity=".68"/>
+      <polygon points="-2,-1 2,-5 2,-1" fill="#ffa844" opacity=".83"/>
+      <polygon points="2,-5 2,-1 6,-1" fill="#c66329" opacity=".79"/>
+      <polygon points="-.5,-2.5 2,-5 2,-2.5" fill="#ffd784" opacity=".81"/>
+      <rect x="1.5" y="-5.25" width=".75" height=".75" fill="#ffe38e"/>
+      <rect x="-.5" y="-2.5" width="1.5" height="1.5" fill="#ffb957" opacity=".71"/>
+      <polygon points="-.5,-1 -2,0.5 -.5,.5" fill="#ffc05b"/>
+      <polygon points="5,1 2,4 5,4" fill="#6a282a" opacity=".69"/>
+      <rect x="2" y="1.5" width="2" height="2" fill="#481928" opacity=".69"/>
+    </g>
+    <g id="fleck">
+      <polygon points="-5,5 5,-5 5,5" fill="#c85d30" opacity=".71"/>
+      <polygon points="-1,5 5,-1 5,5" fill="#431628" opacity=".78"/>
+      <rect x="-1" y="-2" width="4" height="4" fill="#df692f" opacity=".67"/>
+      <polygon points="-2,-1 2,-5 2,-1" fill="#ffb761" opacity=".95"/>
+      <rect x="1" y="-4" width="1" height="1" fill="#ffdc8f"/>
+    </g>
+    <g id="spire">
+      <use href="#crag"/>
+      <use href="#crag" transform="translate(6 -3) scale(.64)"/>
+      <use href="#fleck" transform="translate(6 -6) scale(.4)"/>
+      <use href="#fleck" transform="translate(4 -7) scale(.21)"/>
+      <use href="#fleck" transform="translate(9 0) scale(.49)"/>
+      <use href="#crag" transform="translate(-3 2) scale(.54)"/>
+      <use href="#fleck" transform="translate(-5 2) scale(.32)"/>
+      <use href="#fleck" transform="translate(-6 1) scale(.21)"/>
+      <use href="#fleck" transform="translate(-7 5) scale(.33)"/>
+      <use href="#crag" transform="translate(0 6) scale(.55)"/>
+      <use href="#fleck" transform="translate(6 5) scale(.35)"/>
+      <use href="#fleck" transform="translate(4 4) scale(.2)"/>
+    </g>
+    <g id="ridge">
+      <use href="#spire"/>
+      <use href="#spire" transform="translate(10 -8) scale(.71)"/>
+      <use href="#spire" transform="translate(14 -15) scale(.5)"/>
+      <use href="#spire" transform="translate(19 -17) scale(.36)"/>
+      <use href="#spire" transform="translate(-8 6) scale(.44)"/>
+      <use href="#spire" transform="translate(-15 7) scale(.63)"/>
+      <use href="#spire" transform="translate(-12 4) scale(.31)"/>
+    </g>
+  </defs>
+  <use href="#ridge" transform="translate(77 77) scale(1.26)"/>
+  <use href="#ridge" transform="translate(56 89) scale(.7)"/>
+  <use href="#ridge" transform="translate(92 62) scale(.74)"/>
+  <use href="#ridge" transform="translate(45 48) scale(1.08) rotate(180)"/>
+  <use href="#ridge" transform="translate(61 40) scale(.73) rotate(180)"/>
+  <use href="#ridge" transform="translate(64 29) scale(.45) rotate(180)"/>
+  <use href="#ridge" transform="translate(30 56) scale(.56) rotate(180)"/>
+  <g opacity=".56">
+    <use href="#ridge" transform="translate(45 35) scale(.66) rotate(180)"/>
+    <use href="#ridge" transform="translate(84 90) scale(.81)"/>
+    <use href="#ridge" transform="translate(33 91) scale(.52) rotate(90)"/>
+    <use href="#ridge" transform="translate(96 40) scale(.52) rotate(-90)"/>
+    <use href="#ridge" transform="translate(57 66) scale(.44)"/>
+    <use href="#ridge" transform="translate(68 52) scale(.29) rotate(180)"/>
+  </g>
+</svg>

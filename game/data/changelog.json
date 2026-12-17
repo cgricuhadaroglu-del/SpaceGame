@@ -2,19 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.211",
+      "version": "0.212",
       "date": "2026-12-17",
       "tr": [
-        "İstasyona yaklaş. Kılavuz ışıkları gemiyi karşılıyor, hangar kepenkleri açılıyor ve kilitler gemiyi sabitliyor.",
-        "Yük gemisi getirdiği konteyneri bırakıyor. Kurye ve römorkör yola çıkmadan yük alıyor. Yükü vincin çenelerinden gemi üzerindeki kızağa kadar takip edebilirsin.",
-        "Bakım dronları şarj yuvasından kalkıyor, motorun yanına yanaşıp kaynak yapıyor ve ayrılma öncesinde geri dönüyor.",
-        "Sekiz istasyonun makine düzenlerini keşfet. Boşluk tuşuyla hareketi durdurup yükleri ve servis kollarını inceleyebilirsin."
+        "Uçuşta kamerayı kaydır. Yakın yıldızlar hızla geçerken uzaktaki yıldız tozu ve gaz katmanları yavaşça yer değiştirir.",
+        "Yıldızlara yaklaşarak yüzey akımlarını, lekeleri ve taç boyunca yükselen plazma halkalarını incele.",
+        "İyon ve toz bulutsularını sistem haritasında bul. Uçuş sırasında görünen sınır, geminin etkilendiği bölgeyi gösterir."
       ],
       "en": [
-        "Approach a station to see guide lights lead ships in. Hangar shutters open and the restraints secure each visitor.",
-        "Freighters deliver containers. Couriers and tugs pick them up before departure. Follow a load from the crane jaws to its cradle on the ship.",
-        "Maintenance drones leave their charging pads, weld beside the engine and return before departure.",
-        "Explore the machinery of eight different station types. Press Space to pause and inspect their loads and service arms."
+        "Pan in flight. Nearby stars cross your view faster than distant stardust and layers of gas.",
+        "Approach a star to see surface currents, spots and plasma loops lifting above the limb.",
+        "Locate ion and dust nebulae on the system chart. In flight, the marked boundary shows where their effects apply."
       ]
     }
   ]

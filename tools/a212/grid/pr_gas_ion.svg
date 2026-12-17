@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <!-- Thin forked discharge fronts around the colder gas. -->
+  <defs>
+    <g id="feather">
+      <polygon points="0,0 0,5 5,0" fill="#45aaff" opacity=".21"/>
+      <polygon points="1,1 1,5 5,1" fill="#4dc9ff" opacity=".44"/>
+      <polygon points="1,2 1,5 4,2" fill="#82fff3" opacity=".64"/>
+      <polygon points="1,3 1,5 3,3" fill="#c4ffff" opacity=".65"/>
+      <rect x="-.5" y="4" width="1.5" height="1.5" fill="#57f5ff" opacity=".29"/>
+      <rect x="1" y="4" width=".75" height=".75" fill="#dfffff" opacity=".56"/>
+    </g>
+    <g id="thread">
+      <use href="#feather"/>
+      <use href="#feather" transform="translate(4 -3) scale(.74)"/>
+      <use href="#feather" transform="translate(6 -3.25) scale(.74)"/>
+      <use href="#feather" transform="translate(8 -6) scale(.61)"/>
+      <use href="#feather" transform="translate(9 -9) scale(.78)"/>
+      <use href="#feather" transform="translate(11.75 -11.25) scale(.43)"/>
+      <use href="#feather" transform="translate(12.25 -14.75) scale(.8)"/>
+      <use href="#feather" transform="translate(15.5 -16.5) scale(.42)"/>
+      <use href="#feather" transform="translate(17.5 -16.75) scale(.28)"/>
+      <use href="#feather" transform="translate(6 -6) scale(.61)"/>
+      <use href="#feather" transform="translate(8 -7.5) scale(.42)"/>
+      <use href="#feather" transform="translate(7.75 -10) scale(.26)"/>
+      <use href="#feather" transform="translate(15.25 -10) scale(.48)"/>
+      <use href="#feather" transform="translate(16 -12.75) scale(.32)"/>
+      <rect x="5.75" y="-1" width="2.25" height=".5" opacity=".6" fill="#aaffff"/>
+      <rect x="13" y="-12" width=".5" height="2.25" opacity=".55" fill="#aaffff"/>
+    </g>
+    <g id="sweep">
+      <use href="#thread"/>
+      <use href="#thread" transform="translate(-7 6) scale(.49)"/>
+      <use href="#thread" transform="translate(14 -12) scale(.43)"/>
+      <use href="#thread" transform="translate(-4 -2) scale(.68)" opacity=".41"/>
+      <use href="#thread" transform="translate(4 4) scale(.86)" opacity=".22"/>
+    </g>
+  </defs>
+  <use href="#sweep" transform="translate(67 76) scale(.95)"/>
+  <use href="#sweep" transform="translate(85 57) scale(.61)"/>
+  <use href="#sweep" transform="translate(54 83) scale(.51)"/>
+  <use href="#sweep" transform="translate(44 89) scale(.36)" opacity=".59"/>
+  <use href="#sweep" transform="translate(60 38) scale(1.15) rotate(180)"/>
+  <use href="#sweep" transform="translate(43 55) scale(.69) rotate(180)"/>
+  <use href="#sweep" transform="translate(72 27) scale(.57) rotate(180)"/>
+  <use href="#sweep" transform="translate(88 83) scale(.61)" opacity=".42"/>
+  <use href="#sweep" transform="translate(42 40) scale(.76) rotate(180)" opacity=".38"/>
+  <use href="#thread" transform="translate(50 68) scale(.64)" opacity=".51"/>
+  <use href="#thread" transform="translate(63 55) scale(.55)" opacity=".58"/>
+  <use href="#thread" transform="translate(21 68) scale(.43) rotate(-90)" opacity=".49"/>
+  <use href="#thread" transform="translate(106 66) scale(.55) rotate(90)" opacity=".42"/>
+</svg>

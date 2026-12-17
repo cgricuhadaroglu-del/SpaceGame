@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <g id="ice" fill="#92cdff">
+      <rect x="-1" y="-1" width="3" height="3" opacity=".09"/>
+      <rect width="1" height="1" fill="#d7f0ff"/>
+    </g>
+    <g id="sand" fill="#ffc391">
+      <rect x="-1" y="-1" width="3" height="3" opacity=".08"/>
+      <rect width="1" height="1"/>
+    </g>
+    <g id="foam" fill="#7de8ff">
+      <rect x="-1" y="-1" width="2" height="2" opacity=".44"/>
+      <polygon points="-1,-1 1,-1 -1,1" fill="#ccf9ff" opacity=".62"/>
+    </g>
+    <g id="pearl" fill="#7199f0">
+      <rect x="-2" y="-2" width="4" height="4" opacity=".1"/>
+      <rect x="-1" y="-1" width="2" height="2" fill="#b6caff"/>
+      <rect width="1" height="1" fill="#fafcff"/>
+    </g>
+    <g id="rose" fill="#ff9d73">
+      <rect x="-2" y="-2" width="4" height="4" opacity=".1"/>
+      <rect x="-1" y="-1" width="2" height="2" opacity=".85"/>
+      <polygon points="-1,1 1,1 1,-1" fill="#ffefcd"/>
+    </g>
+    <!-- Stepped light falloff. Points outside the icy centre share its axes. -->
+    <g id="flare" fill="#72c7ff">
+      <rect x="-3" y="-3" width="7" height="7" opacity=".05"/>
+      <rect x="-5" y="0" width="11" height="1" opacity=".14"/>
+      <rect x="0" y="-4" width="1" height="9" opacity=".21"/>
+      <rect x="-2" y="-2" width="5" height="5" opacity=".13"/>
+      <rect x="-1" y="-1" width="3" height="3" opacity=".46"/>
+      <rect x="-1" y="0" width="3" height="1" fill="#c0eeff"/>
+      <rect x="0" y="-1" width="1" height="3" fill="#effdff"/>
+    </g>
+  </defs>
+  <g opacity=".76">
+    <use xlink:href="#ice" x="14" y="171"/>
+    <use xlink:href="#ice" x="42" y="69"/>
+    <use xlink:href="#sand" x="114" y="37"/>
+    <use xlink:href="#foam" x="134" y="148"/>
+    <use xlink:href="#ice" x="176" y="152" opacity=".76"/>
+    <use xlink:href="#pearl" x="219" y="107"/>
+    <use xlink:href="#foam" x="292" y="11" opacity=".7"/>
+    <use xlink:href="#ice" x="325" y="52"/>
+    <use xlink:href="#rose" x="389" y="127" opacity=".7"/>
+    <use xlink:href="#ice" x="398" y="142"/>
+    <use xlink:href="#ice" x="460" y="78" opacity=".65"/>
+    <use xlink:href="#foam" x="560" y="168"/>
+    <use xlink:href="#sand" x="586" y="68"/>
+    <use xlink:href="#ice" x="647" y="4"/>
+    <use xlink:href="#pearl" x="710" y="51" opacity=".73"/>
+    <use xlink:href="#foam" x="837" y="23"/>
+    <use xlink:href="#ice" x="754" y="113"/>
+    <use xlink:href="#ice" x="808" y="92" opacity=".72"/>
+    <use xlink:href="#sand" x="859" y="142"/>
+    <use xlink:href="#ice" x="882" y="158"/>
+    <use xlink:href="#pearl" x="915" y="103"/>
+    <use xlink:href="#foam" x="946" y="123" opacity=".68"/>
+    <use xlink:href="#ice" x="901" y="48"/>
+    <use xlink:href="#sand" x="994" y="61"/>
+  </g>
+  <g opacity=".64">
+    <use xlink:href="#ice" x="28" y="300"/>
+    <use xlink:href="#ice" x="66" y="267"/>
+    <use xlink:href="#pearl" x="121" y="230" opacity=".8"/>
+    <use xlink:href="#sand" x="237" y="183"/>
+    <use xlink:href="#foam" x="291" y="220"/>
+    <use xlink:href="#ice" x="193" y="283"/>
+    <use xlink:href="#ice" x="221" y="295"/>
+    <use xlink:href="#rose" x="259" y="331"/>
+    <use xlink:href="#ice" x="339" y="258"/>
+    <use xlink:href="#pearl" x="403" y="282" opacity=".73"/>
+    <use xlink:href="#ice" x="446" y="198"/>
+    <use xlink:href="#ice" x="506" y="345"/>
+    <use xlink:href="#sand" x="580" y="320"/>
+    <use xlink:href="#ice" x="528" y="240"/>
+    <use xlink:href="#foam" x="660" y="188"/>
+    <use xlink:href="#sand" x="624" y="215"/>
+    <use xlink:href="#ice" x="630" y="256"/>
+    <use xlink:href="#ice" x="701" y="217"/>
+    <use xlink:href="#foam" x="763" y="287" opacity=".7"/>
+    <use xlink:href="#pearl" x="713" y="325"/>
+    <use xlink:href="#ice" x="822" y="238"/>
+    <use xlink:href="#ice" x="858" y="213"/>
+    <use xlink:href="#sand" x="832" y="294"/>
+    <use xlink:href="#foam" x="984" y="174"/>
+    <use xlink:href="#ice" x="939" y="271"/>
+    <use xlink:href="#rose" x="986" y="320"/>
+  </g>
+  <g opacity=".8">
+    <use xlink:href="#foam" x="9" y="415" opacity=".7"/>
+    <use xlink:href="#ice" x="82" y="382"/>
+    <use xlink:href="#ice" x="137" y="315"/>
+    <use xlink:href="#sand" x="142" y="429"/>
+    <use xlink:href="#foam" x="116" y="471"/>
+    <use xlink:href="#ice" x="223" y="389"/>
+    <use xlink:href="#pearl" x="266" y="475" opacity=".7"/>
+    <use xlink:href="#ice" x="274" y="481"/>
+    <use xlink:href="#sand" x="352" y="345"/>
+    <use xlink:href="#foam" x="376" y="418"/>
+    <use xlink:href="#ice" x="422" y="437"/>
+    <use xlink:href="#pearl" x="432" y="400"/>
+    <use xlink:href="#ice" x="410" y="356"/>
+    <use xlink:href="#ice" x="507" y="469"/>
+    <use xlink:href="#sand" x="533" y="401"/>
+    <use xlink:href="#ice" x="633" y="380"/>
+    <use xlink:href="#foam" x="660" y="413" opacity=".67"/>
+    <use xlink:href="#rose" x="641" y="497" opacity=".61"/>
+    <use xlink:href="#pearl" x="812" y="363"/>
+    <use xlink:href="#ice" x="764" y="458"/>
+    <use xlink:href="#sand" x="874" y="466"/>
+    <use xlink:href="#ice" x="904" y="415"/>
+    <use xlink:href="#ice" x="915" y="385"/>
+    <use xlink:href="#foam" x="997" y="448"/>
+  </g>
+  <g opacity=".72">
+    <use xlink:href="#ice" x="46" y="509"/>
+    <use xlink:href="#pearl" x="37" y="634" opacity=".72"/>
+    <use xlink:href="#ice" x="95" y="645"/>
+    <use xlink:href="#sand" x="121" y="591"/>
+    <use xlink:href="#ice" x="194" y="507"/>
+    <use xlink:href="#foam" x="206" y="559"/>
+    <use xlink:href="#ice" x="259" y="633"/>
+    <use xlink:href="#ice" x="311" y="542"/>
+    <use xlink:href="#pearl" x="347" y="650"/>
+    <use xlink:href="#sand" x="326" y="604"/>
+    <use xlink:href="#ice" x="395" y="527"/>
+    <use xlink:href="#foam" x="429" y="481"/>
+    <use xlink:href="#ice" x="518" y="581"/>
+    <use xlink:href="#rose" x="565" y="572" opacity=".8"/>
+    <use xlink:href="#ice" x="544" y="610"/>
+    <use xlink:href="#ice" x="576" y="616"/>
+    <use xlink:href="#foam" x="521" y="669"/>
+    <use xlink:href="#pearl" x="642" y="632" opacity=".72"/>
+    <use xlink:href="#ice" x="727" y="545"/>
+    <use xlink:href="#sand" x="770" y="608"/>
+    <use xlink:href="#foam" x="721" y="679" opacity=".64"/>
+    <use xlink:href="#ice" x="821" y="561"/>
+    <use xlink:href="#pearl" x="866" y="536" opacity=".76"/>
+    <use xlink:href="#ice" x="865" y="636"/>
+    <use xlink:href="#sand" x="960" y="595"/>
+    <use xlink:href="#ice" x="1002" y="613"/>
+  </g>
+  <g opacity=".65">
+    <use xlink:href="#ice" x="85" y="721"/>
+    <use xlink:href="#foam" x="37" y="767"/>
+    <use xlink:href="#sand" x="89" y="823"/>
+    <use xlink:href="#ice" x="133" y="738"/>
+    <use xlink:href="#pearl" x="166" y="681"/>
+    <use xlink:href="#ice" x="221" y="739"/>
+    <use xlink:href="#rose" x="253" y="785"/>
+    <use xlink:href="#ice" x="336" y="730"/>
+    <use xlink:href="#ice" x="361" y="807"/>
+    <use xlink:href="#foam" x="410" y="690"/>
+    <use xlink:href="#sand" x="442" y="763"/>
+    <use xlink:href="#ice" x="483" y="806"/>
+    <use xlink:href="#pearl" x="582" y="738"/>
+    <use xlink:href="#ice" x="603" y="817"/>
+    <use xlink:href="#foam" x="668" y="772"/>
+    <use xlink:href="#ice" x="728" y="818"/>
+    <use xlink:href="#sand" x="764" y="767"/>
+    <use xlink:href="#ice" x="817" y="682"/>
+    <use xlink:href="#pearl" x="883" y="757"/>
+    <use xlink:href="#ice" x="871" y="730"/>
+    <use xlink:href="#foam" x="911" y="712"/>
+    <use xlink:href="#ice" x="979" y="684"/>
+    <use xlink:href="#sand" x="1013" y="794"/>
+  </g>
+  <g opacity=".81">
+    <use xlink:href="#sand" x="56" y="866"/>
+    <use xlink:href="#ice" x="24" y="996"/>
+    <use xlink:href="#foam" x="100" y="930"/>
+    <use xlink:href="#ice" x="164" y="887"/>
+    <use xlink:href="#pearl" x="191" y="847" opacity=".64"/>
+    <use xlink:href="#ice" x="204" y="1007"/>
+    <use xlink:href="#sand" x="251" y="961"/>
+    <use xlink:href="#ice" x="311" y="921"/>
+    <use xlink:href="#foam" x="402" y="844"/>
+    <use xlink:href="#ice" x="420" y="879"/>
+    <use xlink:href="#pearl" x="434" y="971" opacity=".69"/>
+    <use xlink:href="#ice" x="463" y="952"/>
+    <use xlink:href="#ice" x="566" y="1021"/>
+    <use xlink:href="#sand" x="586" y="916"/>
+    <use xlink:href="#foam" x="646" y="886"/>
+    <use xlink:href="#ice" x="680" y="862"/>
+    <use xlink:href="#ice" x="717" y="957"/>
+    <use xlink:href="#rose" x="783" y="892" opacity=".7"/>
+    <use xlink:href="#ice" x="875" y="980"/>
+    <use xlink:href="#pearl" x="919" y="932" opacity=".72"/>
+    <use xlink:href="#ice" x="940" y="839"/>
+    <use xlink:href="#foam" x="986" y="876"/>
+    <use xlink:href="#ice" x="998" y="941"/>
+  </g>
+  <use xlink:href="#flare" x="95" y="284" opacity=".82"/>
+  <use xlink:href="#flare" x="681" y="157"/>
+  <use xlink:href="#flare" x="369" y="491" opacity=".74"/>
+  <use xlink:href="#flare" x="884" y="790" opacity=".91"/>
+  <use xlink:href="#flare" x="277" y="954" opacity=".71"/>
+</svg>

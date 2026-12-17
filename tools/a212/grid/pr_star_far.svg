@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Faint field. Each small association is centred on its own local origin. -->
+  <defs>
+    <g id="drift" fill="#89c1ff">
+      <rect x="-76" y="-41" width="1" height="1"/>
+      <rect x="-35" y="-62" width="1" height="1" opacity=".5"/>
+      <rect x="5" y="-26" width="1" height="1" fill="#ffe4ab"/>
+      <rect x="54" y="-69" width="1" height="1" opacity=".71"/>
+      <rect x="38" y="-40" width="1" height="1"/>
+      <polygon points="80,-9 80,-11 78,-9" opacity=".5"/>
+      <rect x="-17" y="37" width="1" height="1" opacity=".6"/>
+      <rect x="-61" y="72" width="1" height="1" fill="#bbddff"/>
+      <rect x="-58" y="14" width="2" height="2" opacity=".34"/>
+      <rect x="-37" y="1" width="1" height="1" fill="#65e2f4"/>
+      <rect x="24" y="51" width="1" height="1" opacity=".8"/>
+      <rect x="37" y="45" width="1" height="1" fill="#d6edff"/>
+      <rect x="72" y="68" width="1" height="1"/>
+    </g>
+    <g id="echo" fill="#d7e7ff">
+      <rect x="-83" y="-65" width="1" height="1" opacity=".41"/>
+      <rect x="-68" y="-24" width="1" height="1" fill="#65b9ef"/>
+      <rect x="-55" y="-31" width="1" height="1" opacity=".62"/>
+      <polygon points="-39,39 -37,39 -39,37" fill="#62a3eb"/>
+      <rect x="-28" y="-3" width="1" height="1"/>
+      <rect x="-15" y="15" width="1" height="1" opacity=".55"/>
+      <rect x="7" y="-56" width="1" height="1" fill="#ffce99"/>
+      <rect x="3" y="66" width="1" height="1"/>
+      <rect x="22" y="8" width="2" height="2" opacity=".31" fill="#9ddcff"/>
+      <rect x="19" y="4" width="1" height="1" fill="#ffdfc2"/>
+      <rect x="54" y="-14" width="1" height="1"/>
+      <rect x="72" y="-49" width="1" height="1" fill="#95a9ed"/>
+      <rect x="39" y="78" width="1" height="1" opacity=".58"/>
+    </g>
+    <g id="rake" fill="#a8d4fb">
+      <rect x="-72" y="58" width="1" height="1" fill="#ffcf99"/>
+      <rect x="-50" y="47" width="1" height="1" opacity=".45"/>
+      <rect x="-11" y="28" width="1" height="1"/>
+      <rect x="-29" y="54" width="1" height="1" opacity=".63"/>
+      <rect x="-19" y="-69" width="1" height="1" fill="#97b0fb"/>
+      <rect x="-68" y="-17" width="2" height="2" opacity=".22"/>
+      <rect x="21" y="30" width="1" height="1" fill="#5cbaed"/>
+      <rect x="57" y="-39" width="1" height="1" opacity=".48"/>
+      <rect x="60" y="22" width="1" height="1" fill="#f0efff"/>
+      <rect x="48" y="16" width="1" height="1" fill="#8ad8ef"/>
+      <rect x="66" y="7" width="1" height="1" opacity=".42"/>
+      <polygon points="80,-1 82,-1 82,1" opacity=".68"/>
+      <rect x="31" y="-76" width="1" height="1" fill="#ecd3c4"/>
+    </g>
+    <g id="lace" fill="#98afee">
+      <rect x="45" y="56" width="1" height="1"/>
+      <rect x="76" y="44" width="1" height="1" fill="#81c7ff"/>
+      <rect x="68" y="36" width="1" height="1" fill="#fcead4"/>
+      <rect x="10" y="17" width="1" height="1" opacity=".6"/>
+      <rect x="33" y="5" width="1" height="1" fill="#d9f9ff"/>
+      <rect x="-47" y="24" width="1" height="1" opacity=".5"/>
+      <rect x="-8" y="-75" width="1" height="1"/>
+      <rect x="-19" y="-29" width="1" height="1" fill="#6cb4f0"/>
+      <rect x="-5" y="-23" width="1" height="1"/>
+      <rect x="-71" y="74" width="1" height="1" opacity=".69"/>
+      <rect x="19" y="-52" width="1" height="1" fill="#9eedff"/>
+      <rect x="-62" y="-33" width="1" height="1" opacity=".7"/>
+      <polygon points="-66,-40 -64,-40 -66,-38" fill="#f5c292" opacity=".52"/>
+    </g>
+    <g id="bridge" fill="#97d7ff">
+      <rect x="5" y="4" width="2" height="2" opacity=".36"/>
+      <rect x="-16" y="8" width="1" height="1" fill="#d2b1eb"/>
+      <rect x="-64" y="-39" width="1" height="1" opacity=".52"/>
+      <rect x="-38" y="-4" width="1" height="1" fill="#fdc591"/>
+      <rect x="-41" y="64" width="1" height="1"/>
+      <rect x="-75" y="13" width="1" height="1" opacity=".74"/>
+      <rect x="-22" y="-66" width="1" height="1" fill="#748cc7"/>
+      <rect x="-52" y="-52" width="1" height="1"/>
+      <rect x="42" y="81" width="1" height="1" opacity=".47"/>
+      <rect x="65" y="37" width="1" height="1" fill="#8ea5d4"/>
+      <rect x="29" y="-20" width="1" height="1" fill="#d8e3ff"/>
+      <rect x="52" y="-62" width="1" height="1"/>
+      <rect x="30" y="51" width="1" height="1" fill="#4d9ece"/>
+    </g>
+    <g id="ash" fill="#a9b8d4">
+      <rect x="-66" y="-13" width="1" height="1" fill="#ddb4a2"/>
+      <rect x="-14" y="33" width="1" height="1" opacity=".48"/>
+      <rect x="14" y="-52" width="1" height="1"/>
+      <rect x="-10" y="-21" width="1" height="1" fill="#94ceff"/>
+      <rect x="-35" y="-57" width="1" height="1"/>
+      <rect x="-73" y="-80" width="1" height="1" opacity=".64"/>
+      <rect x="60" y="-7" width="1" height="1" fill="#8be6ff"/>
+      <rect x="49" y="-24" width="1" height="1" fill="#bed5ff"/>
+      <rect x="11" y="67" width="1" height="1"/>
+      <rect x="58" y="75" width="2" height="2" opacity=".24"/>
+      <rect x="-84" y="43" width="1" height="1" opacity=".55"/>
+      <rect x="-31" y="49" width="1" height="1" fill="#81b6fa"/>
+      <rect x="34" y="54" width="1" height="1" fill="#ffce99"/>
+    </g>
+    <g id="spar" fill="#aad1f6">
+      <rect x="-79" y="-23" width="1" height="1" opacity=".5"/>
+      <rect x="-28" y="-53" width="1" height="1" fill="#737bc2"/>
+      <rect x="61" y="19" width="1" height="1" opacity=".63"/>
+      <rect x="-5" y="64" width="1" height="1" fill="#d2f2ff"/>
+      <rect x="-7" y="51" width="1" height="1" fill="#80b6e8"/>
+      <rect x="-47" y="73" width="1" height="1"/>
+      <rect x="-54" y="69" width="1" height="1" opacity=".55"/>
+      <rect x="-38" y="29" width="1" height="1" fill="#66ade1"/>
+      <polygon points="-33,12 -31,12 -31,10" opacity=".42"/>
+      <rect x="5" y="-19" width="1" height="1"/>
+      <rect x="42" y="-65" width="1" height="1" fill="#f1ceba"/>
+      <rect x="80" y="-38" width="1" height="1" opacity=".72"/>
+      <rect x="72" y="-50" width="1" height="1"/>
+    </g>
+    <g id="fall" fill="#91ade3">
+      <rect x="11" y="18" width="1" height="1"/>
+      <rect x="-10" y="21" width="1" height="1" opacity=".49"/>
+      <rect x="17" y="4" width="1" height="1" fill="#73daff"/>
+      <rect x="37" y="11" width="1" height="1" fill="#ecd2af"/>
+      <rect x="41" y="30" width="1" height="1"/>
+      <rect x="30" y="38" width="1" height="1" opacity=".63"/>
+      <rect x="-2" y="62" width="1" height="1" fill="#c5dcff"/>
+      <rect x="30" y="73" width="1" height="1" opacity=".76"/>
+      <rect x="70" y="-28" width="1" height="1"/>
+      <rect x="76" y="58" width="1" height="1" fill="#ffdfbe"/>
+      <rect x="-67" y="42" width="1" height="1" fill="#8bdbed"/>
+      <rect x="-58" y="-59" width="1" height="1"/>
+      <rect x="-38" y="-16" width="1" height="1" opacity=".42"/>
+    </g>
+  </defs>
+  <use xlink:href="#ash" transform="translate(91 82)" opacity=".58"/>
+  <use xlink:href="#bridge" transform="translate(234 92) rotate(90)" opacity=".51"/>
+  <use xlink:href="#spar" transform="translate(448 83) rotate(180)" opacity=".68"/>
+  <use xlink:href="#lace" transform="translate(585 76) scale(-1 1)" opacity=".43"/>
+  <use xlink:href="#echo" transform="translate(727 107)" opacity=".62"/>
+  <use xlink:href="#drift" transform="translate(943 87) rotate(-90)" opacity=".72"/>
+
+  <use xlink:href="#fall" transform="translate(87 211) rotate(-90)" opacity=".45"/>
+  <use xlink:href="#drift" transform="translate(292 304) scale(1 -1)" opacity=".51"/>
+  <use xlink:href="#echo" transform="translate(452 251) rotate(180)" opacity=".51"/>
+  <use xlink:href="#ash" transform="translate(600 272) rotate(90)" opacity=".65"/>
+  <use xlink:href="#rake" transform="translate(789 209)" opacity=".75"/>
+  <use xlink:href="#fall" transform="translate(938 243) rotate(180)" opacity=".69"/>
+  <use xlink:href="#lace" transform="translate(904 345) rotate(90)" opacity=".58"/>
+
+  <use xlink:href="#echo" transform="translate(87 391) rotate(-90)" opacity=".57"/>
+  <use xlink:href="#spar" transform="translate(196 393) rotate(90)" opacity=".71"/>
+  <use xlink:href="#rake" transform="translate(342 449) scale(-1 1)" opacity=".6"/>
+  <use xlink:href="#bridge" transform="translate(525 417)" opacity=".64"/>
+  <use xlink:href="#fall" transform="translate(721 396)" opacity=".8"/>
+  <use xlink:href="#ash" transform="translate(895 479) scale(-1 1)" opacity=".52"/>
+
+  <use xlink:href="#lace" transform="translate(91 544) rotate(180)" opacity=".58"/>
+  <use xlink:href="#bridge" transform="translate(232 585) scale(-1 1)" opacity=".73"/>
+  <use xlink:href="#fall" transform="translate(372 630) rotate(90)" opacity=".58"/>
+  <use xlink:href="#drift" transform="translate(469 567) rotate(90)" opacity=".61"/>
+  <use xlink:href="#ash" transform="translate(625 579) rotate(180)" opacity=".44"/>
+  <use xlink:href="#echo" transform="translate(778 641) scale(1 -1)" opacity=".55"/>
+  <use xlink:href="#rake" transform="translate(942 605) rotate(90)" opacity=".67"/>
+
+  <use xlink:href="#rake" transform="translate(79 740) rotate(-90)" opacity=".57"/>
+  <use xlink:href="#drift" transform="translate(286 755) rotate(180)" opacity=".43"/>
+  <use xlink:href="#echo" transform="translate(431 788) rotate(90)" opacity=".7"/>
+  <use xlink:href="#lace" transform="translate(574 705)" opacity=".71"/>
+  <use xlink:href="#spar" transform="translate(699 762)" opacity=".51"/>
+  <use xlink:href="#bridge" transform="translate(883 804) rotate(180)" opacity=".67"/>
+
+  <use xlink:href="#spar" transform="translate(111 941) rotate(-90)" opacity=".58"/>
+  <use xlink:href="#ash" transform="translate(261 936) scale(1 -1)" opacity=".52"/>
+  <use xlink:href="#lace" transform="translate(366 918) rotate(-90)" opacity=".49"/>
+  <use xlink:href="#rake" transform="translate(566 947) rotate(180)" opacity=".56"/>
+  <use xlink:href="#fall" transform="translate(714 936) scale(-1 1)" opacity=".6"/>
+  <use xlink:href="#drift" transform="translate(929 935)" opacity=".54"/>
+  <!-- Distant open cluster. Denser knots remain legible at chart scale. -->
+  <g fill="#a6d3ff">
+    <rect x="316" y="212" width="2" height="2" opacity=".58"/>
+    <rect x="328" y="206" width="2" height="2" opacity=".65"/>
+    <rect x="321" y="219" width="1" height="1"/>
+    <rect x="332" y="204" width="8" height="8" opacity=".17"/>
+    <rect x="334" y="206" width="4" height="4" opacity=".6"/>
+    <rect x="335" y="207" width="2" height="2" fill="#edffff"/>
+    <polygon points="331,212 333,212 333,214"/>
+    <rect x="340" y="215" width="1" height="1"/>
+    <rect x="343" y="203" width="2" height="2" fill="#ffd9b0"/>
+    <rect x="351" y="209" width="1" height="1"/>
+    <rect x="347" y="199" width="2" height="2" opacity=".63"/>
+    <rect x="344" y="195" width="1" height="1"/>
+    <rect x="332" y="192" width="1" height="1"/>
+    <rect x="360" y="191" width="1" height="1"/>
+  </g>
+</svg>

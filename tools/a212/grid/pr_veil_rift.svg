@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shredded gas, tapering to the right. -->
+    <g id="thread">
+      <polygon points="-41,14 -19,14 -19,-8" opacity=".28"/>
+      <rect x="-19" y="-8" width="15" height="15" opacity=".52"/>
+      <polygon points="-5,7 -5,-8 10,-8" opacity=".42"/>
+      <rect x="-9" y="-12" width="11" height="11" opacity=".33"/>
+      <rect x="-24" y="2" width="9" height="9" opacity=".42"/>
+      <rect x="-34" y="12" width="6" height="6" opacity=".3"/>
+      <polygon points="-27,9 -14,9 -27,22" opacity=".32"/>
+      <polygon points="-24,-2 -15,-2 -15,-11" opacity=".41"/>
+      <polygon points="2,-3 2,-17 16,-17" opacity=".42"/>
+      <rect x="6" y="-14" width="8" height="8" opacity=".41"/>
+      <polygon points="13,-8 24,-8 24,-19" opacity=".37"/>
+      <rect x="21" y="-14" width="5" height="5" opacity=".61"/>
+      <polygon points="25,-12 25,-20 33,-20" opacity=".32"/>
+      <rect x="34" y="-21" width="3" height="3" opacity=".37"/>
+      <polygon points="-11,-2 -4,-2 -11,5" opacity=".67"/>
+      <rect x="-29" y="3" width="4" height="4" opacity=".34"/>
+      <rect x="-5" y="9" width="3" height="3" opacity=".32"/>
+      <rect x="13" y="-18" width="5" height="5" opacity=".26"/>
+      <polygon points="-17,3 -10,3 -10,-4" opacity=".66"/>
+    </g>
+    <g id="shroud">
+      <use xlink:href="#thread" transform="translate(-31 11) scale(1.46)" opacity=".65"/>
+      <use xlink:href="#thread" transform="translate(25 -10) scale(-1.69)" opacity=".52"/>
+      <use xlink:href="#thread" transform="translate(-12 -3) scale(-1.14)" opacity=".81"/>
+      <use xlink:href="#thread" transform="translate(41 -20) scale(.73)" opacity=".77"/>
+      <use xlink:href="#thread" transform="translate(-34 17) scale(-.51)"/>
+      <use xlink:href="#thread" transform="translate(2 10) scale(.62)" opacity=".75"/>
+      <use xlink:href="#thread" transform="translate(63 -27) scale(-.43)"/>
+      <use xlink:href="#thread" transform="translate(-57 31) scale(.46)" opacity=".69"/>
+    </g>
+    <g id="trace">
+      <use xlink:href="#thread" transform="translate(-37 14) scale(.85)"/>
+      <use xlink:href="#thread" transform="translate(-23 4) scale(-.4)" opacity=".69"/>
+      <use xlink:href="#thread" transform="translate(11 -2) scale(-.79)"/>
+      <use xlink:href="#thread" transform="translate(35 -22) scale(.66)" opacity=".72"/>
+      <use xlink:href="#thread" transform="translate(54 -37) scale(.4)" opacity=".75"/>
+    </g>
+  </defs>
+  <g fill="#334986" opacity=".47">
+    <use xlink:href="#shroud" transform="translate(223 738) scale(2.12)"/>
+    <use xlink:href="#shroud" transform="translate(348 640) scale(-2.28)"/>
+    <use xlink:href="#shroud" transform="translate(479 555) scale(3.25)"/>
+    <use xlink:href="#shroud" transform="translate(729 451) scale(-2.47)"/>
+    <use xlink:href="#shroud" transform="translate(883 374) scale(1.23)" opacity=".64"/>
+    <use xlink:href="#shroud" transform="translate(535 462) rotate(90) scale(2.61 -2.61)"/>
+    <use xlink:href="#shroud" transform="translate(554 301) rotate(90) scale(-2 2)" opacity=".64"/>
+    <use xlink:href="#shroud" transform="translate(615 174) scale(1.29)" opacity=".44"/>
+    <use xlink:href="#shroud" transform="translate(323 532) scale(1.92 -1.92)" opacity=".68"/>
+  </g>
+  <g fill="#7358ab">
+    <use xlink:href="#shroud" transform="translate(314 535) scale(-1.53 1.53)" opacity=".39"/>
+    <use xlink:href="#shroud" transform="translate(440 568) scale(1.43 -1.43)" opacity=".55"/>
+    <use xlink:href="#shroud" transform="translate(484 557) rotate(90) scale(1.53 -1.53)" opacity=".53"/>
+    <use xlink:href="#shroud" transform="translate(519 442) rotate(90) scale(-1.47 1.47)" opacity=".62"/>
+    <use xlink:href="#shroud" transform="translate(511 336) rotate(90) scale(1.19 -1.19)" opacity=".47"/>
+    <use xlink:href="#shroud" transform="translate(569 211) scale(-1.22)" opacity=".43"/>
+    <use xlink:href="#shroud" transform="translate(478 299) rotate(90) scale(1.29)" opacity=".19"/>
+    <use xlink:href="#shroud" transform="translate(462 232) scale(-.8)" opacity=".15"/>
+    <use xlink:href="#shroud" transform="translate(523 235) scale(1.15)" opacity=".18"/>
+    <use xlink:href="#shroud" transform="translate(578 320) scale(.82)" opacity=".23"/>
+    <use xlink:href="#shroud" transform="translate(356 698) scale(1.25)" opacity=".36"/>
+  </g>
+  <g fill="#276d95">
+    <use xlink:href="#shroud" transform="translate(181 751) scale(1.27)" opacity=".37"/>
+    <use xlink:href="#shroud" transform="translate(299 667) scale(-1.38)" opacity=".51"/>
+    <use xlink:href="#shroud" transform="translate(422 625) scale(1.81)" opacity=".75"/>
+    <use xlink:href="#shroud" transform="translate(551 557) scale(-1.85)" opacity=".82"/>
+    <use xlink:href="#shroud" transform="translate(699 468) scale(2.08)" opacity=".63"/>
+    <use xlink:href="#shroud" transform="translate(838 413) scale(-1.22)" opacity=".43"/>
+    <use xlink:href="#shroud" transform="translate(609 501) rotate(90) scale(-1.11 1.11)" opacity=".51"/>
+    <use xlink:href="#shroud" transform="translate(730 353) scale(1.27)" opacity=".41"/>
+  </g>
+  <g fill="#080e23">
+    <use xlink:href="#shroud" transform="translate(301 689) scale(1.11)" opacity=".74"/>
+    <use xlink:href="#shroud" transform="translate(452 606) scale(-1.45)" opacity=".87"/>
+    <use xlink:href="#shroud" transform="translate(545 509) rotate(90) scale(1.33 -1.33)" opacity=".88"/>
+    <use xlink:href="#shroud" transform="translate(573 357) rotate(90) scale(-1.29 1.29)" opacity=".73"/>
+    <use xlink:href="#trace" transform="translate(469 260) scale(.89)" opacity=".69"/>
+    <use xlink:href="#trace" transform="translate(564 216) scale(-.82)" opacity=".41"/>
+    <use xlink:href="#shroud" transform="translate(695 429) scale(-1.36)" opacity=".72"/>
+    <use xlink:href="#trace" transform="translate(381 602) scale(1.23 -1.23)"/>
+    <use xlink:href="#trace" transform="translate(575 517) scale(1.4)"/>
+  </g>
+  <g fill="#4ab7c1">
+    <use xlink:href="#trace" transform="translate(206 715) scale(1.06)" opacity=".23"/>
+    <use xlink:href="#trace" transform="translate(323 653) scale(-1.32)" opacity=".32"/>
+    <use xlink:href="#trace" transform="translate(432 638) scale(.97)" opacity=".43"/>
+    <use xlink:href="#shroud" transform="translate(540 579) scale(1.21)" opacity=".39"/>
+    <use xlink:href="#trace" transform="translate(543 582) scale(-1.54)" opacity=".56"/>
+    <use xlink:href="#trace" transform="translate(621 521) rotate(90) scale(.82 -.82)" opacity=".37"/>
+    <use xlink:href="#trace" transform="translate(660 495) scale(1.1)" opacity=".48"/>
+    <use xlink:href="#trace" transform="translate(761 467) scale(-1.04)" opacity=".33"/>
+    <use xlink:href="#trace" transform="translate(844 412) scale(.76)" opacity=".19"/>
+    <use xlink:href="#trace" transform="translate(691 375) scale(-1.15)" opacity=".21"/>
+  </g>
+  <g fill="#ba9ce4" opacity=".31">
+    <use xlink:href="#trace" transform="translate(323 538) scale(.99 -.99)" opacity=".64"/>
+    <use xlink:href="#trace" transform="translate(430 575) scale(-.9 .9)"/>
+    <use xlink:href="#trace" transform="translate(489 505) rotate(90) scale(1.42 -1.42)"/>
+    <use xlink:href="#trace" transform="translate(509 379) rotate(90) scale(-1.1 1.1)"/>
+    <use xlink:href="#trace" transform="translate(540 252) rotate(90) scale(.87 -.87)" opacity=".67"/>
+    <use xlink:href="#trace" transform="translate(576 204) scale(-.66)" opacity=".56"/>
+  </g>
+  <g fill="#09172b" opacity=".78">
+    <use xlink:href="#trace" transform="translate(417 624) scale(-1.13)"/>
+    <use xlink:href="#trace" transform="translate(536 570) scale(.92)"/>
+    <use xlink:href="#trace" transform="translate(647 515) scale(-1.17)"/>
+    <use xlink:href="#trace" transform="translate(500 475) rotate(90) scale(.85 -.85)"/>
+    <use xlink:href="#trace" transform="translate(500 338) rotate(90) scale(-.63 .63)"/>
+  </g>
+  <g fill="#a6cbeb" opacity=".28">
+    <use xlink:href="#thread" transform="translate(379 641) scale(.51)"/>
+    <use xlink:href="#trace" transform="translate(529 589) scale(-.61)"/>
+    <use xlink:href="#thread" transform="translate(585 556) scale(.47)"/>
+    <use xlink:href="#thread" transform="translate(648 493) scale(-.69)"/>
+    <use xlink:href="#thread" transform="translate(697 481) scale(.48)"/>
+    <use xlink:href="#thread" transform="translate(476 537) rotate(90) scale(.65 -.65)"/>
+    <use xlink:href="#thread" transform="translate(524 424) rotate(90) scale(-.52 .52)"/>
+  </g>
+</svg>

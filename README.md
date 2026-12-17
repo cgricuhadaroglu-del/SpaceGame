@@ -1,10 +1,18 @@
-# Uzay · A211
+# Uzay · A212
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A211-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A212-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A211 · Yaşayan istasyonlar
+## A212 · Uzay haritası
+
+Sınır Karakolu’ndan madenlere doğru ilerle. Yakındaki parlak yıldızlar hızla geride kalırken uzak yıldız kümeleri ve gaz kuşakları daha yavaş kayar. Bir sisteme döndüğünde gökyüzündeki desenler aynı konumdadır.
+
+- **Sistem haritası** için Tab ile haritayı açıp Sistem haritası düğmesine bas. Tekerlekle işaretçinin çevresine yakınlaş, sol tuşla sürükle ve çift tıklayarak görünümü sıfırla. Yörüngeleri kapatıp iyon bulutsusuyla görüşü azaltan sisi ayırt et.
+- **Bölge bilgisi** için işaretçiyi yıldız, radyasyon kuşağı, sis veya bulutsu üzerinde tut. Bulutsuların ve sisin etki sınırları simülasyonla aynı yerde kalır. Rota vermek için istasyon veya kapı seç.
+- **Yüzey hareketi** için yıldızın kenarındaki plazma halkalarını ve içindeki koyu lekeleri izle. Kırmızı, turuncu, sarı, beyaz ve mavi yıldızlar farklı renklere sahiptir. Boşluk tuşuyla duraklatınca yıldızın yüzeyi de durur.
+
+## Yaşayan istasyonlar
 
 Sınır Karakolu’na yakınlaş. Mavi kılavuzlar kuryeyi hangara yönlendirir. İki kepenk açılır, gemi durur ve tutucular kapanır. Yeşil ışık yanarken vincin taşıdığı konteyneri ve motorun yanına giden dronu izle. Kehribar ışık yanınca kurye önce geri çıkar, sonra yönünü değiştirir.
 
@@ -84,15 +92,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a211-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a211-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a211-gorsel-referanslar.md)
+[Görev planı](docs/astra/a212-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a212-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a212-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a211/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a211/Source/Hooks/) · [Özgün görseller](tools/a211/grid/)
+[Oyuncu kılavuzu](tools/a212/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a212/Source/Hooks/) · [Özgün görseller](tools/a212/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a211](tools/a211/) altında. [Derleme ve doğrulama](tools/a211/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A210 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a212](tools/a212/) altında. [Derleme ve doğrulama](tools/a212/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A211 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <!-- The smallest luminous condensations trace the direction of the flow. -->
+  <defs>
+    <g id="shine">
+      <rect x="-3" y="-1" width="6" height="2"/>
+      <rect x="-1" y="-3" width="2" height="6"/>
+      <polygon points="-3,-1 -1,-1 -1,-3"/>
+      <polygon points="3,-1 1,-1 1,-3"/>
+      <polygon points="-3,1 -1,1 -1,3"/>
+      <polygon points="3,1 1,1 1,3"/>
+    </g>
+    <g id="knot" fill="#ffffff">
+      <use href="#shine" opacity=".06" transform="scale(1.8)"/>
+      <use href="#shine" opacity=".09" transform="scale(1.28)"/>
+      <use href="#shine" opacity=".14"/>
+      <use href="#shine" opacity=".17" transform="scale(.67)"/>
+      <use href="#shine" opacity=".35" transform="scale(.41)"/>
+      <use href="#shine" opacity=".65" transform="scale(.22)"/>
+      <rect x="-.25" y="-.25" width=".5" height=".5"/>
+      <rect x="-1.75" y="-.25" width="3.5" height=".25" opacity=".61"/>
+    </g>
+    <g id="drift" fill="#ffffff">
+      <rect x="-.25" y="1.25" width=".5" height=".5"/>
+      <rect x="3.25" y="-1.75" width=".5" height=".5" opacity=".65"/>
+      <rect x="-.25" y="3.5" width=".25" height=".25"/>
+      <rect x="2" y="-.75" width=".25" height=".25"/>
+      <rect x="4.5" y="3" width=".25" height=".25"/>
+      <rect x="-3.5" y="4.5" width=".5" height=".5" opacity=".52"/>
+      <rect x="-5.5" y="3" width=".25" height=".25"/>
+      <rect x="-3.5" y="-2.5" width=".25" height=".25"/>
+      <rect x="5" y="-2.75" width=".25" height=".25"/>
+      <rect x="6.75" y="-5.25" width=".5" height=".5" opacity=".48"/>
+      <polygon points="1,2 1,3 2,2" opacity=".75"/>
+      <polygon points="-6,6 -5,6 -5,5" opacity=".36"/>
+      <polygon points="3,-5 3,-4 4,-5" opacity=".52"/>
+    </g>
+    <g id="cloud">
+      <use href="#knot"/>
+      <use href="#knot" transform="translate(4 -4) scale(.46)"/>
+      <use href="#knot" transform="translate(-5 3) scale(.29)"/>
+      <use href="#drift" transform="translate(0 -1)"/>
+      <use href="#drift" transform="translate(4 -5) scale(.66)"/>
+      <use href="#drift" transform="translate(-6 6) scale(.75)"/>
+    </g>
+  </defs>
+  <use href="#cloud" transform="translate(72 73) scale(1.33)"/>
+  <use href="#cloud" transform="translate(90 56) scale(.77) rotate(180)"/>
+  <use href="#cloud" transform="translate(51 85) scale(.51)"/>
+  <use href="#cloud" transform="translate(47 53) scale(.94) rotate(180)"/>
+  <use href="#cloud" transform="translate(33 64) scale(.54)"/>
+  <use href="#cloud" transform="translate(62 34) scale(.71)"/>
+  <use href="#cloud" transform="translate(90 85) scale(.55)"/>
+  <use href="#cloud" transform="translate(32 42) scale(.61)"/>
+  <use href="#cloud" transform="translate(39 97) scale(.46)"/>
+  <use href="#cloud" transform="translate(85 30) scale(.42) rotate(90)"/>
+  <use href="#knot" transform="translate(104 71) scale(.51)"/>
+  <use href="#knot" transform="translate(68 46) scale(.41)"/>
+  <use href="#knot" transform="translate(58 71) scale(.38)"/>
+  <use href="#knot" transform="translate(59 101) scale(.36)"/>
+  <g opacity=".73">
+    <use href="#drift" transform="translate(61 63) scale(1.28)"/>
+    <use href="#drift" transform="translate(78 49) scale(1.22)"/>
+    <use href="#drift" transform="translate(40 75) scale(1.12)"/>
+    <use href="#drift" transform="translate(86 97) scale(1.15)"/>
+    <use href="#drift" transform="translate(67 98) scale(.92)"/>
+    <use href="#drift" transform="translate(52 105) scale(.84)"/>
+    <use href="#drift" transform="translate(97 78) scale(1.35)"/>
+    <use href="#drift" transform="translate(101 48) scale(1.06)"/>
+    <use href="#drift" transform="translate(69 20) scale(1.19)"/>
+    <use href="#drift" transform="translate(42 30) scale(.8)"/>
+    <use href="#drift" transform="translate(48 43) scale(1.33)"/>
+    <use href="#drift" transform="translate(27 87) scale(1.16) rotate(90)"/>
+    <use href="#drift" transform="translate(21 55) scale(.74)"/>
+    <use href="#drift" transform="translate(24 70) scale(.9)"/>
+  </g>
+</svg>

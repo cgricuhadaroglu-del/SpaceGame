@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <!-- Broken convection fronts; cool lanes separate the brighter ascending cells. -->
+  <defs>
+    <g id="cap">
+      <g fill="#ffffff">
+        <rect x="2" y="1" width="7" height="6"/>
+        <rect x="4" width="4" height="1"/>
+        <polygon points="2,1 2,4 -1,4"/>
+        <rect y="4" width="2" height="3"/>
+        <polygon points="0,7 4,7 4,11"/>
+        <rect x="4" y="7" width="3" height="2"/>
+        <polygon points="7,7 9,7 7,9"/>
+        <polygon points="9,1 9,5 13,5"/>
+        <polygon points="9,5 12,5 9,8"/>
+      </g>
+      <polygon points="1,4 4,4 4,1" fill="#e5dfe2"/>
+      <polygon points="0,5 0,7 2,7" fill="#d5cfdd"/>
+      <polygon points="2,7 4,7 4,9" fill="#fffbf6"/>
+      <polygon points="6,2 10,6 6,6" fill="#fffae7"/>
+      <polygon points="9,6 9,8 11,6" fill="#c8c2d4"/>
+      <rect x="3" y="10" width="2" height="1" fill="#eeeeee"/>
+      <rect x="11" y="2" width="1" height="1" fill="#fff8e9"/>
+    </g>
+    <g id="rush" fill="#ffffff">
+      <polygon points="0,0 9,0 9,9" opacity=".72"/>
+      <polygon points="3,0 8,0 8,5"/>
+      <rect x="9" y="1" width="3" height="6"/>
+      <polygon points="12,1 16,1 12,5" opacity=".66"/>
+      <polygon points="10,7 12,7 10,9"/>
+      <polygon points="10,9 7,9 7,6"/>
+      <polygon points="5,6 5,9 2,6" opacity=".48"/>
+      <rect x="1" y="3" width="1.5" height="1.5"/>
+      <rect x="12" y="6" width="1" height="1" opacity=".72"/>
+    </g>
+    <g id="island">
+      <use xlink:href="#cap" transform="translate(3 5) rotate(-90) scale(.46)" opacity=".73"/>
+      <use xlink:href="#cap" transform="translate(9 2) scale(.8)" opacity=".9"/>
+      <use xlink:href="#rush" transform="translate(19 0) scale(.72)" opacity=".56"/>
+      <use xlink:href="#rush" transform="translate(21 12) rotate(-90) scale(.74)" opacity=".79"/>
+      <use xlink:href="#rush" transform="translate(1 6) scale(.93)"/>
+      <use xlink:href="#cap" transform="translate(16 10) scale(.6)" opacity=".68"/>
+      <use xlink:href="#cap" transform="translate(23 12) scale(.69)" opacity=".84"/>
+      <use xlink:href="#cap" transform="translate(1 11) scale(.55)"/>
+      <use xlink:href="#cap" transform="translate(5 16)" opacity=".88"/>
+      <use xlink:href="#rush" transform="translate(28 25) rotate(180) scale(.78)"/>
+      <use xlink:href="#cap" transform="translate(0 19) scale(.4)" opacity=".64"/>
+      <polygon points="20,7 20,11 16,11" fill="#ffffff" opacity=".64"/>
+      <polygon points="5,18 5,21 2,18" fill="#ffffff" opacity=".95"/>
+      <rect x="9" y="1" width="1" height="1" fill="#ffffff"/>
+      <rect x="16" y="18" width="2" height="2" fill="#ffffff" opacity=".55"/>
+      <rect x="19" y="14" width="1.5" height="1.5" fill="#ffffff"/>
+      <rect x="28" y="19" width="1" height="1" fill="#ffffff"/>
+    </g>
+    <g id="reef">
+      <use xlink:href="#island" transform="translate(1 0) scale(.53)" opacity=".87"/>
+      <use xlink:href="#island" transform="translate(32 14) rotate(180) scale(.5)"/>
+      <use xlink:href="#island" transform="translate(42 1) rotate(90) scale(.4)" opacity=".83"/>
+      <use xlink:href="#cap" transform="translate(13 0) scale(.5)"/>
+    </g>
+    <g id="limb">
+      <use xlink:href="#reef" transform="translate(50 3) scale(.53)"/>
+      <use xlink:href="#reef" transform="translate(72 5) scale(.38)"/>
+      <use xlink:href="#rush" transform="translate(84 8) scale(.7)"/>
+      <use xlink:href="#cap" transform="translate(92 11) scale(.52)"/>
+      <use xlink:href="#rush" transform="translate(98 14) rotate(90) scale(.65)"/>
+      <use xlink:href="#cap" transform="translate(99 17) scale(.56)"/>
+      <use xlink:href="#rush" transform="translate(105 21) rotate(90) scale(.81)"/>
+      <use xlink:href="#rush" transform="translate(112 27) rotate(90) scale(.68)"/>
+      <use xlink:href="#cap" transform="translate(112 34) scale(.55)"/>
+      <use xlink:href="#rush" transform="translate(119 41) rotate(90) scale(.61)"/>
+    </g>
+  </defs>
+  <g opacity=".47">
+    <use xlink:href="#limb"/>
+    <use xlink:href="#limb" transform="rotate(90 64 64)"/>
+    <use xlink:href="#limb" transform="rotate(180 64 64)"/>
+    <use xlink:href="#limb" transform="rotate(270 64 64)"/>
+  </g>
+  <g opacity=".84">
+    <use xlink:href="#island" transform="translate(28 23) scale(.88)"/>
+    <use xlink:href="#island" transform="translate(79 21) rotate(90) scale(.92)"/>
+    <use xlink:href="#island" transform="translate(81 44) scale(1 -1) scale(.79)"/>
+    <use xlink:href="#island" transform="translate(41 75) rotate(180) scale(1.02)"/>
+    <use xlink:href="#island" transform="translate(72 45) rotate(90) scale(1.07)"/>
+    <use xlink:href="#island" transform="translate(74 47) scale(1.23)"/>
+    <use xlink:href="#island" transform="translate(51 76) rotate(90) scale(.84)"/>
+    <use xlink:href="#island" transform="translate(54 82) scale(.93)"/>
+    <use xlink:href="#island" transform="translate(105 98) rotate(180) scale(.8)"/>
+    <use xlink:href="#rush" transform="translate(57 40) rotate(180) scale(.7)"/>
+    <use xlink:href="#cap" transform="translate(20 70) scale(.68)"/>
+    <use xlink:href="#rush" transform="translate(62 72) scale(.9)"/>
+    <use xlink:href="#rush" transform="translate(31 104) scale(1.13)" opacity=".72"/>
+    <use xlink:href="#cap" transform="translate(49 101) scale(.77)"/>
+    <use xlink:href="#cap" transform="translate(87 110) rotate(180) scale(.93)"/>
+    <use xlink:href="#cap" transform="translate(100 99) rotate(90) scale(.52)"/>
+    <use xlink:href="#cap" transform="translate(106 35) rotate(90) scale(.8)"/>
+  </g>
+  <g opacity=".65">
+    <use xlink:href="#reef" transform="translate(43 8) scale(.95)"/>
+    <use xlink:href="#reef" transform="translate(94 27) rotate(180) scale(.76)"/>
+    <use xlink:href="#reef" transform="translate(28 27) rotate(90) scale(.66)"/>
+    <use xlink:href="#reef" transform="translate(7 80) rotate(-90) scale(.84)"/>
+    <use xlink:href="#reef" transform="translate(25 99) rotate(-90) scale(.65)"/>
+    <use xlink:href="#reef" transform="translate(13 77) rotate(90) scale(.42)"/>
+    <use xlink:href="#reef" transform="translate(41 108) scale(1)"/>
+    <use xlink:href="#reef" transform="translate(111 80) rotate(90) scale(.62)"/>
+    <use xlink:href="#reef" transform="translate(122 48) rotate(90) scale(.87)"/>
+    <use xlink:href="#reef" transform="translate(97 28) rotate(90) scale(.61)"/>
+    <use xlink:href="#reef" transform="translate(26 33) scale(.78)" opacity=".54"/>
+    <use xlink:href="#reef" transform="translate(60 85) rotate(180) scale(.8)" opacity=".54"/>
+    <use xlink:href="#reef" transform="translate(103 60) rotate(180) scale(.77)" opacity=".6"/>
+    <use xlink:href="#reef" transform="translate(50 29) rotate(90) scale(.98)" opacity=".64"/>
+  </g>
+</svg>

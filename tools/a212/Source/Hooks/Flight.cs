@@ -1,0 +1,37 @@
+using Godot;
+using Uzay.Game;
+using System.Runtime.CompilerServices;
+namespace SpaceNext;
+public static partial class Hooks {
+ public static void Warm(Node owner) {
+  pilotCover=false;
+  GD.Print("[SpaceNext] A212");InitPerformance();InitHullPool(owner);var args=Args();soak=args.Contains("--autopilot")&&args.Contains("--soak192");probe=soak||args.Contains("--metrics192");
+  if (owner is Main pilot && args.Contains("--autopilot") && args.Contains("--pilot-demo"))
+      Callable.From(() => PilotDemo(pilot)).CallDeferred();
+  if(owner is Main skyCamera && args.Contains("--autopilot") && args.Contains("--sky-tour"))
+      Callable.From(()=>SkyTour(skyCamera)).CallDeferred();
+  if(owner is Main camera && args.Contains("--autopilot") && args.Contains("--port-tour"))
+      Callable.From(()=>PortTour(camera)).CallDeferred();
+  if (owner is Main flight && args.Contains("--autopilot") && args.Contains("--supply-demo"))
+      Callable.From(() => SupplyDemo(flight)).CallDeferred();
+  if(args.Contains("--editor-demo") && args.Contains("--autopilot"))
+      Callable.From(()=>owner.GetTree().ChangeSceneToFile("res://scenes/Editor.tscn")).CallDeferred();
+  if(args.Contains("--watch-demo") && args.Contains("--autopilot") && owner is Main main)
+      Callable.From(()=> {
+          if(args.Contains("--studio199")&&!Fight199(main))return;
+          if(Fight199(main)&&args.Contains("--title-demo"))main.GetChildren().OfType<TitleScreen>().FirstOrDefault()?.Close();
+          if(typeof(Main).GetField("_sim",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)?.GetValue(main) is Uzay.Sim.Simulation sim) main.GetChildren().OfType<CrewPanel>().FirstOrDefault()?.Toggle(sim);
+      }).CallDeferred();
+  if(DisplayServer.GetName()=="headless")return;
+  foreach(var family in new[]{"selection_ring","armor_spark","notification_glint","damage_vignette"})
+    for(int i=0;i<4;i++) FxAtlas.Frame(family,i);
+  for(int i=0;i<16;i++){
+   string p="sprites_bl/asteroids/asteroid_"+i;
+   ShipArt.File(p+".webp");ShipArt.File(p+"_n.webp");
+  }
+ }
+ public static int Tab(TabContainer t)=>t.CurrentTab;
+ public static void Subscribe(TradePanel panel,TabContainer tabs){
+  tabs.TabChanged += _=>{if(panel.IsOpen)panel.Refresh();};
+ }
+}

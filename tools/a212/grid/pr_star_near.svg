@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Bevelled tiers and axial diffraction share an integer centre. -->
+    <g id="aura">
+      <g opacity=".035">
+        <rect x="-10" y="-4" width="21" height="9"/>
+        <rect x="-4" y="-10" width="9" height="6"/>
+        <rect x="-4" y="5" width="9" height="6"/>
+        <polygon points="-10,-4 -4,-4 -4,-10"/>
+        <polygon points="11,-4 5,-4 5,-10"/>
+        <polygon points="-10,5 -4,5 -4,11"/>
+        <polygon points="11,5 5,5 5,11"/>
+      </g>
+      <g opacity=".063">
+        <rect x="-7" y="-3" width="15" height="7"/>
+        <rect x="-3" y="-7" width="7" height="4"/>
+        <rect x="-3" y="4" width="7" height="4"/>
+        <polygon points="-7,-3 -3,-3 -3,-7"/>
+        <polygon points="8,-3 4,-3 4,-7"/>
+        <polygon points="-7,4 -3,4 -3,8"/>
+        <polygon points="8,4 4,4 4,8"/>
+      </g>
+      <g opacity=".12">
+        <rect x="-4" y="-2" width="9" height="5"/>
+        <rect x="-2" y="-4" width="5" height="2"/>
+        <rect x="-2" y="3" width="5" height="2"/>
+        <polygon points="-4,-2 -2,-2 -2,-4"/>
+        <polygon points="5,-2 3,-2 3,-4"/>
+        <polygon points="-4,3 -2,3 -2,5"/>
+        <polygon points="5,3 3,3 3,5"/>
+      </g>
+      <rect x="-2" y="-2" width="5" height="5" opacity=".24"/>
+    </g>
+    <g id="spokes">
+      <rect x="-12" y="0" width="25" height="1" opacity=".08"/>
+      <rect x="-8" y="0" width="17" height="1" opacity=".12"/>
+      <rect x="0" y="-8" width="1" height="17" opacity=".13"/>
+      <rect x="-5" y="0" width="11" height="1" opacity=".24"/>
+      <rect x="0" y="-4" width="1" height="9" opacity=".38"/>
+      <rect x="-3" y="-3" width="1" height="1" opacity=".19"/>
+      <rect x="3" y="3" width="1" height="1" opacity=".19"/>
+      <rect x="-3" y="3" width="1" height="1" opacity=".19"/>
+      <rect x="3" y="-3" width="1" height="1" opacity=".19"/>
+      <rect x="-1" y="-1" width="3" height="3" opacity=".94"/>
+      <rect x="-2" y="0" width="5" height="1" fill="#fdfeff" opacity=".82"/>
+      <rect x="0" y="-2" width="1" height="5" fill="#ffffff"/>
+    </g>
+    <g id="sapphire">
+      <use xlink:href="#aura" fill="#498fff"/>
+      <use xlink:href="#spokes" fill="#88d5ff"/>
+      <rect x="0" y="-12" width="1" height="25" fill="#b2f7ff" opacity=".07"/>
+      <rect x="-16" y="0" width="1" height="1" fill="#64b1ff" opacity=".22"/>
+      <rect x="15" y="0" width="1" height="1" fill="#64b1ff" opacity=".27"/>
+    </g>
+    <g id="honey">
+      <use xlink:href="#aura" fill="#fb7541"/>
+      <use xlink:href="#spokes" transform="translate(1 0) rotate(90)" fill="#ffd28c"/>
+      <rect x="-4" y="0" width="9" height="1" fill="#ffdfae" opacity=".15"/>
+    </g>
+    <g id="lagoon">
+      <use xlink:href="#aura" fill="#14b8d1"/>
+      <use xlink:href="#spokes" fill="#70faea" opacity=".78"/>
+      <rect x="0" y="0" width="1" height="1" fill="#ffffff"/>
+    </g>
+    <g id="glint">
+      <rect x="-4" y="-4" width="9" height="9" opacity=".035"/>
+      <rect x="-2" y="-2" width="5" height="5" opacity=".11"/>
+      <rect x="-1" y="-1" width="3" height="3" opacity=".35"/>
+      <rect x="-5" y="0" width="11" height="1" opacity=".21"/>
+      <rect x="0" y="-6" width="1" height="13" opacity=".14"/>
+      <rect x="-2" y="0" width="5" height="1" opacity=".41"/>
+      <rect x="0" y="-2" width="1" height="5" opacity=".63"/>
+      <rect x="0" y="-1" width="1" height="3" fill="#fafcff" opacity=".71"/>
+      <rect x="-1" y="0" width="3" height="1" fill="#ffffff" opacity=".81"/>
+    </g>
+    <g id="spark">
+      <rect x="-3" y="-3" width="6" height="6" opacity=".06"/>
+      <rect x="-2" y="-2" width="4" height="4" opacity=".17"/>
+      <rect x="-1" y="-1" width="2" height="2"/>
+      <polygon points="-1,-1 1,-1 1,1" fill="#fff" opacity=".59"/>
+    </g>
+    <g id="grain">
+      <rect x="-2" y="-2" width="5" height="5" opacity=".04"/>
+      <rect x="-1" y="-1" width="3" height="3" opacity=".23"/>
+      <rect x="0" y="0" width="1" height="1" fill="#fff"/>
+    </g>
+  </defs>
+  <use xlink:href="#sapphire" x="318" y="184"/>
+  <use xlink:href="#honey" x="841" y="438" opacity=".84"/>
+  <use xlink:href="#lagoon" x="512" y="825"/>
+
+  <use xlink:href="#glint" x="136" y="73" fill="#81b6ff" opacity=".75"/>
+  <use xlink:href="#glint" x="563" y="291" fill="#67abff"/>
+  <use xlink:href="#glint" x="861" y="127" fill="#8aeaff" opacity=".82"/>
+  <use xlink:href="#glint" x="116" y="518" fill="#8ffff8" opacity=".89"/>
+  <use xlink:href="#glint" x="376" y="566" fill="#ffab6e" opacity=".71"/>
+  <use xlink:href="#glint" x="721" y="672" fill="#c9baff"/>
+  <use xlink:href="#glint" x="875" y="732" fill="#79caff" opacity=".7"/>
+  <use xlink:href="#glint" x="157" y="953" fill="#98acff" opacity=".92"/>
+
+  <g fill="#80baff" opacity=".84">
+    <use xlink:href="#grain" x="55" y="202"/>
+    <use xlink:href="#spark" x="352" y="171"/>
+    <use xlink:href="#grain" x="215" y="346"/>
+    <use xlink:href="#grain" x="421" y="269"/>
+    <use xlink:href="#spark" x="468" y="48"/>
+    <use xlink:href="#grain" x="796" y="42"/>
+    <use xlink:href="#grain" x="892" y="303"/>
+    <use xlink:href="#spark" x="1001" y="27"/>
+    <use xlink:href="#spark" x="609" y="408"/>
+    <use xlink:href="#grain" x="818" y="455"/>
+    <use xlink:href="#spark" x="237" y="601"/>
+    <use xlink:href="#grain" x="83" y="691"/>
+    <use xlink:href="#grain" x="395" y="750"/>
+    <use xlink:href="#spark" x="278" y="807"/>
+    <use xlink:href="#grain" x="549" y="781"/>
+    <use xlink:href="#spark" x="657" y="973"/>
+    <use xlink:href="#grain" x="872" y="882"/>
+    <use xlink:href="#spark" x="992" y="538"/>
+    <use xlink:href="#grain" x="954" y="828"/>
+    <use xlink:href="#spark" x="492" y="498" opacity=".74"/>
+  </g>
+  <g fill="#ffb884" opacity=".78">
+    <use xlink:href="#grain" x="364" y="14"/>
+    <use xlink:href="#grain" x="853" y="113"/>
+    <use xlink:href="#spark" x="623" y="106"/>
+    <use xlink:href="#grain" x="322" y="401"/>
+    <use xlink:href="#spark" x="98" y="461"/>
+    <use xlink:href="#grain" x="572" y="653"/>
+    <use xlink:href="#grain" x="744" y="771"/>
+    <use xlink:href="#spark" x="40" y="812"/>
+    <use xlink:href="#grain" x="412" y="948"/>
+  </g>
+  <g fill="#54efd8" opacity=".69">
+    <use xlink:href="#grain" x="136" y="239"/>
+    <use xlink:href="#spark" x="767" y="373"/>
+    <use xlink:href="#grain" x="735" y="252"/>
+    <use xlink:href="#grain" x="3" y="356"/>
+    <use xlink:href="#spark" x="320" y="654"/>
+    <use xlink:href="#grain" x="733" y="533"/>
+    <use xlink:href="#grain" x="928" y="634"/>
+    <use xlink:href="#spark" x="527" y="837"/>
+    <use xlink:href="#grain" x="777" y="982"/>
+    <use xlink:href="#grain" x="185" y="877"/>
+  </g>
+</svg>

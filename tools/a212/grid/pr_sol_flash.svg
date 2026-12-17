@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <!-- Networks of hot faculae and flare ribbons curl around the spot groups. -->
+  <defs>
+    <g id="spark">
+      <rect x="-1" y="-1" width="3" height="3"/>
+      <rect x="-5" y="0" width="11" height="1" opacity=".68"/>
+      <rect x="0" y="-4" width="1" height="10" opacity=".56"/>
+      <polygon points="-3,0 1,0 1,-4" opacity=".46"/>
+      <polygon points="-1,2 -1,-2 3,2" opacity=".68"/>
+      <rect x="3" y="-3" width="1" height="1"/>
+    </g>
+    <g id="ribbon">
+      <rect x="0" y="4" width="2" height="4" opacity=".76"/>
+      <polygon points="0,4 4,4 4,0"/>
+      <rect x="4" y="0" width="6" height="2" opacity=".84"/>
+      <polygon points="2,5 2,2 5,2" opacity=".62"/>
+      <polygon points="6,2 9,2 9,5" opacity=".6"/>
+      <polygon points="9,0 9,6 15,6"/>
+      <polygon points="12,2 16,6 12,6" opacity=".82"/>
+      <rect x="14" y="5" width="6" height="1"/>
+      <polygon points="17,5 20,5 20,2" opacity=".68"/>
+      <polygon points="20,2 20,6 24,2"/>
+      <rect x="23" y="0" width="3" height="2" opacity=".82"/>
+      <rect x="2" y="0" width="1" height="1"/>
+      <rect x="7" y="-3" width="2" height="2" opacity=".76"/>
+      <rect x="14" y="8" width="2" height="2" opacity=".6"/>
+      <rect x="10" y="7" width="1" height="1" opacity=".76"/>
+      <rect x="13" y=".5" width="1" height="1"/>
+      <rect x="19" y="8" width="1" height="1" opacity=".88"/>
+      <use xlink:href="#spark" transform="translate(22 2) scale(.67)"/>
+    </g>
+    <g id="active">
+      <use xlink:href="#ribbon"/>
+      <use xlink:href="#ribbon" transform="translate(8 -3) scale(.62)" opacity=".57"/>
+      <use xlink:href="#ribbon" transform="translate(16 14) rotate(180) scale(.5)" opacity=".48"/>
+      <use xlink:href="#spark" transform="translate(7 2) scale(1.24)"/>
+      <use xlink:href="#spark" transform="translate(17 1) scale(.5)"/>
+      <use xlink:href="#spark" transform="translate(16 7) scale(.43)"/>
+    </g>
+  </defs>
+  <g fill="#ffffff">
+    <use xlink:href="#active" transform="translate(35 29) scale(1.16)"/>
+    <use xlink:href="#active" transform="translate(91 95) rotate(180)"/>
+    <use xlink:href="#active" transform="translate(32 87) rotate(-90) scale(.84)" opacity=".65"/>
+    <use xlink:href="#active" transform="translate(109 39) rotate(90) scale(.73)"/>
+    <use xlink:href="#ribbon" transform="translate(52 54) scale(1.2)" opacity=".83"/>
+    <use xlink:href="#ribbon" transform="translate(57 17) rotate(180) scale(.78)" opacity=".69"/>
+    <use xlink:href="#ribbon" transform="translate(65 24) scale(.8)"/>
+    <use xlink:href="#ribbon" transform="translate(37 58) scale(.62)"/>
+    <use xlink:href="#ribbon" transform="translate(105 75) rotate(180) scale(.88)"/>
+    <use xlink:href="#ribbon" transform="translate(57 111) scale(.84)" opacity=".64"/>
+    <use xlink:href="#ribbon" transform="translate(60 86) rotate(180) scale(.62)"/>
+    <use xlink:href="#ribbon" transform="translate(12 42) rotate(90) scale(.73)"/>
+    <use xlink:href="#spark" transform="translate(72 63)"/>
+    <use xlink:href="#spark" transform="translate(36 104) scale(.8)"/>
+    <use xlink:href="#spark" transform="translate(99 89) scale(.68)"/>
+    <use xlink:href="#spark" transform="translate(81 39) scale(.92)"/>
+    <use xlink:href="#spark" transform="translate(66 31) scale(.65)"/>
+    <use xlink:href="#spark" transform="translate(24 43)"/>
+  </g>
+</svg>

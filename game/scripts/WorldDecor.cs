@@ -39,17 +39,9 @@ public partial class WorldDecor : Node2D
     public override void _Ready()
     {
         _font = ThemeDB.FallbackFont;
-        // sanat turu 7: yıldız yüzeyi gölgelendiricide (konveksiyon, kenar kararması, lekeler). Kalite düşükse gizlenir.
-        var img = Image.CreateEmpty(8, 8, false, Image.Format.Rgba8); img.Fill(Colors.White);
-        _starSurface = new Sprite2D
-        {
-            Texture = ImageTexture.CreateFromImage(img), Visible = false,
-            Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/star_surface.gdshader") },
-        };
-        AddChild(_starSurface);
     }
 
-    private Sprite2D _starSurface = null!;
+    private float SkySeconds => (float)(_sim!.Clock.SimSeconds + _sim.Clock.Alpha * SimClock.StepSeconds);
 
     public void Sync(Simulation sim)
     {
@@ -316,7 +308,8 @@ public partial class WorldDecor : Node2D
         if (fa2 > 0.02f)
         {
             var sys = _sim.CurrentSystem;
-            WorldLabel(Units.ToPixels(sys.StarPosition) + new Vector2(0, -16 * U), sys.Name, new Color(1f, 0.88f, 0.6f, fa2), 26);
+            float radius = (_sim.Galaxy.Def.StarTypes.FirstOrDefault(t => t.Id == sys.StarType)?.Size ?? 26) * U;
+            WorldLabel(Units.ToPixels(sys.StarPosition) + Vector2.Up * (radius * 1.36f + 15), sys.Name, new Color(1f, 0.88f, 0.6f, fa2), 26);
         }
     }
 
@@ -362,24 +355,8 @@ public partial class WorldDecor : Node2D
         float r = n.Radius * U;
         bool ion = n.Kind == "ion";
         var col = ion ? new Color(0.35f, 0.6f, 1f) : new Color(1f, 0.52f, 0.22f);
-        var rng = new RandomNumberGenerator { Seed = (ulong)(_sim!.CurrentSystem.Id * 7919 + 3) };
-        float t = (float)Time.GetTicksMsec() / 1000f;
-        if (ShaderFx) NebulaZone(c, r, col, ion ? new Color(0.5f, 0.35f, 1f) : new Color(1f, 0.3f, 0.2f), _sim.CurrentSystem.Id);
-        else for (int i = 0; i < 26; i++)
-        {
-            float a = rng.Randf() * Mathf.Tau + t * 0.01f * (i % 3 - 1);
-            float d = Mathf.Sqrt(rng.Randf()) * r * 0.8f;
-            float br = r * rng.RandfRange(0.25f, 0.5f);
-            var p = c + Vector2.FromAngle(a) * d;
-            Glow.Disc(this, p, br * 1.5f, new Color(i % 4 == 0 ? col.Lightened(0.25f) : col, 0.09f));
-        }
-        for (int i = 0; i < 40; i++)
-        {
-            var p = c + Vector2.FromAngle(rng.Randf() * Mathf.Tau) * Mathf.Sqrt(rng.Randf()) * r;
-            DrawCircle(p, rng.RandfRange(1f, 2.5f), new Color(col.Lightened(0.4f), 0.35f));
-        }
-        float seg = Mathf.Tau / 48;
-        for (int i = 0; i < 48; i += 2) DrawArc(c, r, i * seg + t * 0.02f, (i + 1) * seg + t * 0.02f, 4, new Color(col, 0.35f), 2f, true);
+        NebulaArt.Draw(this, c, r, ion, SkySeconds, _sim!.CurrentSystem.Id, Settings.VfxScale < .45f, Settings.VfxScale < .3f);
+        DrawTextureRect(GridArt.Get("range"), new Rect2(c - Vector2.One * r, Vector2.One * (2 * r)), false, new Color(col, .4f));
         WorldLabel(c + new Vector2(0, -r - 14), Tr(ion ? "NEBULA_ION" : "NEBULA_DUST"), new Color(col.Lightened(0.3f), 0.9f), 20);
     }
 
@@ -535,82 +512,11 @@ public partial class WorldDecor : Node2D
 
         foreach (var p in sys.Planets)
         {
-            DrawArc(c, p.Orbit * U, 0, Mathf.Tau, 128, new Color(1, 1, 1, 0.05f), 2f, true);
+            var extent = Vector2.One * (p.Orbit * U);
+            DrawTextureRect(GridArt.Get("nav_orbit"), new Rect2(c - extent, extent * 2), false, new Color(1, 1, 1, .13f));
         }
-        // sanat turu v0.44: taç (geniş yumuşak ışık), dönen ışınlar, yüzey lekeleri, kenar parlaması
-        Glow.Disc(this, c, sr * 6f, new Color(sc, 0.16f));
-        Glow.Disc(this, c, sr * 3.2f, new Color(sc, 0.3f));
-        for (int k = 0; k < 10; k++)
-        {
-            float ra = k * Mathf.Tau / 10 + t * 0.03f + Mathf.Sin(k * 2.1f) * 0.2f;
-            float rl = sr * (2.2f + 0.7f * Mathf.Sin(t * 0.5f + k * 1.7f));
-            var rd = Vector2.FromAngle(ra);
-            Glow.Streak(this, c + rd * (sr * 0.8f + rl), rd, rl, sr * 0.5f, new Color(sc.Lightened(0.2f), 0.2f));
-        }
-        Glow.Disc(this, c, sr * 1.5f + Mathf.Sin(t * 1.3f) * 3f, new Color(sc.Lightened(0.25f), 0.75f), Glow.Hot);
-        DrawCircle(c, sr, sc);
-        for (int k = 0; k < 7; k++)
-        {
-            float ga = k * 0.9f + t * 0.02f; float gd = sr * (0.25f + 0.08f * (k % 4));
-            Glow.Disc(this, c + Vector2.FromAngle(ga) * gd, sr * (0.3f + 0.05f * (k % 3)), new Color(k % 3 == 0 ? sc.Darkened(0.18f) : sc.Lightened(0.35f), 0.5f));
-        }
-        Glow.Disc(this, c, sr * 0.75f, new Color(sc.Lightened(0.6f), 0.85f), Glow.Hot);
-        _starSurface.Visible = Settings.VfxScale > 0.3f;
-        if (_starSurface.Visible)
-        {
-            _starSurface.Position = c;
-            _starSurface.Scale = Vector2.One * (sr * 2.02f / 8f);
-            var sm = (ShaderMaterial)_starSurface.Material;
-            sm.SetShaderParameter("base_col", sc);
-            sm.SetShaderParameter("seed", (float)(sys.Name.GetHashCode() % 97));
-        }
-        if (Settings.VfxScale > 0.3f)
-        {
-            // taç püskürmeleri: yüzeyden yükselip sönen yaylar (her biri kendi döngüsünde)
-            for (int k = 0; k < 4; k++)
-            {
-                float period = 7f + k * 2.3f;
-                float ph = Mathf.PosMod(t + k * 3.1f, period) / period;           // 0..1
-                int turn = (int)((t + k * 3.1f) / period);
-                float ang = (turn * 2.399f + k * 1.7f) % Mathf.Tau;
-                float grow = Mathf.Sin(ph * Mathf.Pi);                              // yüksel, sön
-                var bp = c + Vector2.FromAngle(ang) * sr * 0.98f;
-                DrawSetTransform(bp, ang + Mathf.Pi / 2, new Vector2(1f, 0.6f + grow));
-                DrawArc(Vector2.Zero, sr * 0.22f, Mathf.Pi, Mathf.Tau, 14, new Color(sc.Lightened(0.45f), 0.75f * grow), 2.5f + 2f * grow, true);
-                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-                Glow.Disc(this, bp + Vector2.FromAngle(ang) * sr * 0.2f * grow, sr * 0.5f, new Color(sc.Lightened(0.3f), 0.35f * grow), Glow.Hot);
-            }
-            // kullanıcı 14.12 "yıldızlar yansın": kenar boyunca dalgalanan alev dilleri (iki frekanslı titreşim) + yavaş dönen taç ışınları
-            int tongues = 26;
-            for (int k = 0; k < tongues; k++)
-            {
-                float ang = k * Mathf.Tau / tongues + t * 0.035f + 0.2f * Mathf.Sin(t * 0.7f + k * 1.9f);
-                float lick = 0.5f + 0.3f * Mathf.Sin(t * 2.3f + k * 2.7f) + 0.2f * Mathf.Sin(t * 5.1f + k * 4.3f);
-                var d = Vector2.FromAngle(ang);
-                float len = sr * (0.16f + 0.26f * lick);
-                Glow.Streak(this, c + d * (sr * 0.9f + len), d, len * 1.25f, sr * 0.2f, new Color(sc.Lerp(new Color(1f, 0.45f, 0.15f), 0.3f), 0.42f + 0.25f * lick), Glow.Hot);
-                if (k % 2 == 0) Glow.Streak(this, c + d * (sr * 0.88f + len * 0.6f), d, len * 0.7f, sr * 0.1f, new Color(1f, 0.98f, 0.85f, 0.5f * lick), Glow.Hot);
-            }
-            for (int k = 0; k < 8; k++)
-            {
-                var d = Vector2.FromAngle(k * Mathf.Tau / 8 - t * 0.012f);
-                float pul = 0.6f + 0.4f * Mathf.Sin(t * 0.5f + k * 1.3f);
-                Glow.Streak(this, c + d * sr * (1.6f + 1.2f * pul), d, sr * (1.2f + 1.2f * pul), sr * 0.34f, new Color(sc.Lightened(0.2f), 0.1f + 0.08f * pul));
-            }
-            // yüzey kaynaması: hızlı yanıp sönen parlak granüller
-            for (int k = 0; k < 14; k++)
-            {
-                float ga2 = k * 2.399f + t * 0.02f, gd2 = sr * 0.62f * Mathf.Sqrt((k + 0.5f) / 14f);
-                float fl = 0.5f + 0.5f * Mathf.Sin(t * (1.6f + 0.23f * k) + k * 3.1f);
-                Glow.Disc(this, c + Vector2.FromAngle(ga2) * gd2, sr * 0.13f, new Color(1f, 0.97f, 0.85f, 0.4f * fl), Glow.Hot);
-            }
-            // yüzeyde gezen sıcak hücreler
-            for (int k = 0; k < 5; k++)
-            {
-                float a = t * (0.05f + 0.01f * k) + k * 1.26f;
-                Glow.Disc(this, c + Vector2.FromAngle(a) * sr * (0.35f + 0.1f * Mathf.Sin(t * 0.3f + k)), sr * 0.22f, new Color(sc.Lightened(0.7f), 0.35f));
-            }
-        }
+        StellarArt.Draw(this, c, sr, sys.StarType, sc.Lightened(.45f), SkySeconds,
+            Settings.VfxScale < .45f, Settings.VfxScale < .3f);
 
         MoonsBegin(sys, c, sc);
         foreach (var p in sys.Planets)
