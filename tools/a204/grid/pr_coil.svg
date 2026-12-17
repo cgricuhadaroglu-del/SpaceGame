@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="collar">
+      <rect x="-32" y="-14" width="64" height="28"/>
+      <rect x="-14" y="-32" width="28" height="64"/>
+      <polygon points="-32,-14 -14,-14 -14,-32"/>
+      <polygon points="32,-14 14,-14 14,-32"/>
+      <polygon points="-32,14 -14,14 -14,32"/>
+      <polygon points="32,14 14,14 14,32"/>
+    </g>
+    <g id="brace">
+      <polygon points="0,0 49,0 0,49" fill="#536978"/>
+      <polygon points="0,0 44,0 0,44" fill="#9dacb0"/>
+      <polygon points="1,1 41,1 1,41" fill="#eef1e7"/>
+      <polygon points="3,3 39,3 3,39" fill="#d9dad1"/>
+      <polygon points="6,6 34,6 6,34" fill="#bec8c8"/>
+      <polygon points="6,6 31,6 6,31" fill="#92a2ac"/>
+      <polygon points="7,7 30,7 7,30" fill="#3f5465"/>
+      <polygon points="8,8 25,8 8,25" fill="#1a2c3f"/>
+      <rect x="10" y="10" width="8" height="8" fill="#748997"/>
+      <rect x="10" y="10" width="7" height="6" fill="#b9c7ce"/>
+      <rect x="10" y="10" width="7" height="2" fill="#e8f0ef"/>
+      <rect x="12" y="12" width="4" height="3" fill="#49637a"/>
+      <rect x="20" y="8" width="5" height="2" fill="#9edfff"/>
+      <rect x="8" y="20" width="2" height="5" fill="#4ca6ee"/>
+    </g>
+    <g id="sink">
+      <rect width="4" height="12" fill="#112438"/>
+      <rect width="3" height="9" fill="#748895"/>
+      <rect width="2" height="6" fill="#c5d0d2"/>
+      <rect width="3" height="2" fill="#e7eeee"/>
+    </g>
+    <g id="feeder">
+      <rect x="40" y="3" width="48" height="20" fill="#233442"/>
+      <rect x="42" y="3" width="44" height="13" fill="#70818a"/>
+      <rect x="42" y="3" width="44" height="2" fill="#c1caca"/>
+      <rect x="44" y="7" width="40" height="13" fill="#0b1b2a"/>
+      <use xlink:href="#sink" x="46" y="8"/>
+      <use xlink:href="#sink" x="51" y="8"/>
+      <use xlink:href="#sink" x="56" y="8"/>
+      <use xlink:href="#sink" x="61" y="8"/>
+      <use xlink:href="#sink" x="66" y="8"/>
+      <use xlink:href="#sink" x="71" y="8"/>
+      <use xlink:href="#sink" x="76" y="8"/>
+      <rect x="77" y="8" width="5" height="4" fill="#9daeb5"/>
+      <rect x="46" y="19" width="36" height="5" fill="#16417f"/>
+      <rect x="48" y="19" width="32" height="3" fill="#3089da"/>
+      <rect x="51" y="19" width="26" height="1" fill="#adefff"/>
+    </g>
+    <g id="arm">
+      <polygon points="9,39 39,9 39,39" fill="#1b2934"/>
+      <polygon points="11,39 39,11 39,39" fill="#f8f9ef"/>
+      <polygon points="14,39 39,14 39,39" fill="#cbd3d2"/>
+      <polygon points="24,39 39,24 39,39" fill="#607584"/>
+      <polygon points="27,39 39,27 39,39" fill="#172c43"/>
+      <polygon points="17,35 35,17 35,35" fill="#99aab4"/>
+      <polygon points="20,36 36,20 36,36" fill="#546f81"/>
+      <polygon points="25,36 36,25 36,36" fill="#364852"/>
+      <rect x="20" y="24" width="16" height="12" fill="#344756"/>
+      <rect x="24" y="20" width="12" height="17" fill="#344756"/>
+      <rect x="20" y="24" width="14" height="10" fill="#e8eee9"/>
+      <rect x="24" y="20" width="10" height="14" fill="#e8eee9"/>
+      <polygon points="20,24 24,20 24,24" fill="#f7faf4"/>
+      <rect x="24" y="24" width="10" height="10" fill="#a3b1b7"/>
+      <rect x="26" y="26" width="6" height="6" fill="#234566"/>
+      <rect x="27" y="27" width="4" height="4" fill="#43b4f6"/>
+      <rect x="27" y="27" width="4" height="2" fill="#b5fbff"/>
+    </g>
+    <g id="phase">
+      <rect x="51" y="21" width="26" height="14" fill="#142638"/>
+      <rect x="52" y="20" width="24" height="11" fill="#5e7181"/>
+      <rect x="52" y="20" width="24" height="3" fill="#d4deda"/>
+      <rect x="55" y="22" width="18" height="6" fill="#30475e"/>
+      <rect x="56" y="24" width="16" height="3" fill="#57a7e0"/>
+      <rect x="57" y="24" width="8" height="2" fill="#b5effb"/>
+      <rect x="60" y="29" width="8" height="14" fill="#0d2439"/>
+      <rect x="61" y="29" width="6" height="10" fill="#7e95a8"/>
+      <rect x="61" y="29" width="4" height="8" fill="#c7d4d6"/>
+      <rect x="62" y="30" width="2" height="6" fill="#f7f7ec"/>
+      <polygon points="60,39 68,39 60,47" fill="#344b64"/>
+      <polygon points="60,39 68,39 68,47" fill="#344b64"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#8e9ca3"/>
+  <rect x="2" y="2" width="124" height="124" fill="#344651"/>
+  <use xlink:href="#brace"/>
+  <use xlink:href="#brace" transform="rotate(90 64 64)"/>
+  <use xlink:href="#brace" transform="rotate(180 64 64)"/>
+  <use xlink:href="#brace" transform="rotate(270 64 64)"/>
+  <use xlink:href="#collar" transform="translate(65 66) scale(1.875)" fill="#1b2935"/>
+  <use xlink:href="#collar" transform="translate(63 62) scale(1.75)" fill="#879ba6"/>
+  <use xlink:href="#collar" transform="translate(64 64) scale(1.625)" fill="#2b455e"/>
+  <use xlink:href="#feeder"/>
+  <use xlink:href="#feeder" transform="rotate(90 64 64)"/>
+  <use xlink:href="#feeder" transform="rotate(180 64 64)"/>
+  <use xlink:href="#feeder" transform="rotate(270 64 64)"/>
+  <use xlink:href="#arm"/>
+  <use xlink:href="#arm" transform="rotate(90 64 64)"/>
+  <use xlink:href="#arm" transform="rotate(180 64 64)"/>
+  <use xlink:href="#arm" transform="rotate(270 64 64)"/>
+  <!-- Broad ceramic yoke around a pair of blue field windings. -->
+  <g transform="translate(64 64)">
+    <use xlink:href="#collar" transform="translate(1 3) scale(1.375)" fill="#0a1b2a"/>
+    <use xlink:href="#collar" transform="scale(1.375)" fill="#5e7384"/>
+    <use xlink:href="#collar" transform="translate(-1 -2) scale(1.3125)" fill="#f6f8ef"/>
+    <use xlink:href="#collar" transform="scale(1.25)" fill="#d9dad1"/>
+    <use xlink:href="#collar" transform="translate(1 1) scale(1.125)" fill="#a8b8be"/>
+    <use xlink:href="#collar" transform="scale(1.0625)" fill="#0b1c34"/>
+    <use xlink:href="#collar" transform="scale(.96875)" fill="#164a92"/>
+    <use xlink:href="#collar" transform="scale(.90625)" fill="#307fdd"/>
+    <use xlink:href="#collar" transform="scale(.8125)" fill="#69ccff"/>
+    <use xlink:href="#collar" transform="scale(.75)" fill="#beffff"/>
+    <use xlink:href="#collar" transform="scale(.6875)" fill="#1b639c"/>
+    <use xlink:href="#collar" transform="scale(.625)" fill="#091a32"/>
+    <use xlink:href="#collar" transform="translate(-1 -1) scale(.53125)" fill="#6899b7"/>
+    <use xlink:href="#collar" transform="scale(.5)" fill="#204873"/>
+    <use xlink:href="#collar" transform="scale(.40625)" fill="#3299ee"/>
+    <use xlink:href="#collar" transform="scale(.3125)" fill="#66dbff"/>
+    <use xlink:href="#collar" transform="scale(.21875)" fill="#cbfcff"/>
+    <polygon points="-7,-3 -3,-7 -3,-3" fill="#ffffff"/>
+    <polygon points="-3,-7 3,-7 -3,-1" fill="#ffffff"/>
+    <polygon points="3,7 7,3 3,3" fill="#86e7ff"/>
+  </g>
+  <use xlink:href="#phase"/>
+  <use xlink:href="#phase" transform="rotate(90 64 64)"/>
+  <use xlink:href="#phase" transform="rotate(180 64 64)"/>
+  <use xlink:href="#phase" transform="rotate(270 64 64)"/>
+</svg>

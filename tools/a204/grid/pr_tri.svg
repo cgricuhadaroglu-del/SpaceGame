@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Four unit mitres approximate each 4:8 run of the nose profile. -->
+    <g id="taper">
+      <polygon points="4,0.5 4,1.5 3,1.5"/>
+      <rect x="3" y="1.5" width="1" height="6.5"/>
+      <polygon points="3,2.5 3,3.5 2,3.5"/>
+      <rect x="2" y="3.5" width="1" height="4.5"/>
+      <polygon points="2,4.5 2,5.5 1,5.5"/>
+      <rect x="1" y="5.5" width="1" height="2.5"/>
+      <polygon points="1,6.5 1,7.5 0,7.5"/>
+      <rect y="7.5" width="1" height=".5"/>
+    </g>
+    <g id="section">
+      <use xlink:href="#taper" x="12"/>
+      <use xlink:href="#taper" x="8" y="8"/>
+      <use xlink:href="#taper" x="4" y="16"/>
+      <use xlink:href="#taper" y="24"/>
+      <rect x="12" y="8" width="4" height="8"/>
+      <rect x="8" y="16" width="8" height="8"/>
+      <rect x="4" y="24" width="12" height="8"/>
+    </g>
+    <g id="port">
+      <use xlink:href="#section" x="48"/>
+      <use xlink:href="#section" x="32" y="32"/>
+      <use xlink:href="#section" x="16" y="64"/>
+      <use xlink:href="#section" y="96"/>
+      <rect x="48" y="32" width="16" height="32"/>
+      <rect x="32" y="64" width="32" height="32"/>
+      <rect x="16" y="96" width="48" height="32"/>
+    </g>
+    <g id="nose">
+      <use xlink:href="#port"/>
+      <use xlink:href="#port" transform="translate(128 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <!-- All inset plates share the same centre at the foot of the tile. -->
+  <use xlink:href="#nose" fill="#101923"/>
+  <use xlink:href="#nose" transform="translate(3 6) scale(.953125)" fill="#64717b"/>
+  <use xlink:href="#nose" transform="translate(4.5 9) scale(.9296875)" fill="#34414d"/>
+  <use xlink:href="#nose" transform="translate(8.5 17) scale(.8671875)" fill="#283540"/>
+  <use xlink:href="#nose" transform="translate(10 20) scale(.84375)" fill="#19242e"/>
+  <use xlink:href="#nose" transform="translate(12.5 25) scale(.8046875)" fill="#798790"/>
+  <use xlink:href="#nose" transform="translate(14 28) scale(.78125)" fill="#fffdf0"/>
+  <use xlink:href="#nose" transform="translate(16.5 33) scale(.7421875)" fill="#c6ccc8"/>
+  <use xlink:href="#nose" transform="translate(18 36) scale(.71875)" fill="#98a3a8"/>
+  <use xlink:href="#nose" transform="translate(21 42) scale(.671875)" fill="#bdc4c1"/>
+  <use xlink:href="#nose" transform="translate(22 44) scale(.65625)" fill="#d9dad1"/>
+  <g id="noseJoint">
+    <polygon points="64,7 64,13 58,13" fill="#17212c"/>
+    <polygon points="64,7 64,13 70,13" fill="#17212c"/>
+    <rect x="58" y="13" width="12" height="6" fill="#17212c"/>
+    <rect x="60" y="10" width="8" height="8" fill="#62727e"/>
+    <rect x="60" y="10" width="8" height="2" fill="#a2afb2"/>
+    <rect x="62" y="12" width="4" height="4" fill="#1d2d39"/>
+    <rect x="63" y="13" width="2" height="2" fill="#d5ba83"/>
+  </g>
+  <rect x="23" y="125" width="82" height="3" fill="#a1aaa8"/>
+  <polygon points="85,125 96,114 96,125" fill="#bcc4bf"/>
+  <polygon points="89,125 96,118 96,125" fill="#aeb8b5"/>
+  <g id="latch">
+    <rect x="55" y="95" width="18" height="10" fill="#a6b2b2"/>
+    <rect x="56" y="97" width="16" height="8" fill="#c8cfc8"/>
+    <rect x="55" y="105" width="18" height="2" fill="#f0efe5"/>
+    <rect x="59" y="99" width="10" height="4" fill="#99a6a6"/>
+    <rect x="61" y="100" width="6" height="2" fill="#d9ded5"/>
+  </g>
+</svg>

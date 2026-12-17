@@ -2,15 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.203",
+      "version": "0.204",
       "date": "2026-12-17",
       "tr": [
-        "Poyraz fırkateynini atölyede aç. Dış kaplama düğmesiyle zırhı incele. Yakın uçuşta F11 tuşunu basılı tut.",
-        "Deneme uçuşunda top namlularının geri tepmesini, lazerleri ve tayfanın ikmal seferlerini izle. Poyraz'ın görsel tasarımı diğer gemilere uygulanmaz."
+        "Ana menüde Filo hangarını aç. On iki gemiyi güverte veya dış kaplama görünümünde karşılaştır. Seçtiğin gemi serbest atölyede açılır.",
+        "Poyraz’ın oda ve kapı düzenini filoya taşıdık. Madencilik lazerleri, savunma topları, rafineriler, üretim ve onarım birimleri kendi görünümlerine kavuştu.",
+        "F5 ile deneme uçuşuna çık. Yakın planda F11 tuşunu basılı tutarak zırhı incele. B ile atölyeye dön."
       ],
       "en": [
-        "Open the Poyraz frigate in the workshop. Toggle the exterior to inspect the armor. Hold F11 for a close exterior view in flight.",
-        "Watch the cannons recoil, the lasers fire and the crew deliver supplies in a test flight. The new finish is exclusive to Poyraz."
+        "Open Fleet hangar from the main menu. Compare twelve ships in deck or exterior view. Select a ship to open the free workshop.",
+        "The fleet now shares the Poyraz room and door treatment. Mining lasers, point defense turrets, refineries, fabricators and repair bays have dedicated artwork.",
+        "Test the ship with F5. Hold F11 for a close exterior view in flight. Press B to return to the workshop."
       ]
     }
   ]

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="shoe">
+      <polygon points="0,0 30,0 0,30" fill="#f6f6eb"/>
+      <polygon points="2,2 28,2 2,28" fill="#d9dad1"/>
+      <polygon points="4,4 25,4 4,25" fill="#9ba9ae"/>
+      <polygon points="5,5 23,5 5,23" fill="#364853"/>
+      <rect x="6" y="6" width="8" height="8" fill="#14232e"/>
+      <rect x="6" y="6" width="7" height="7" fill="#93a0a5"/>
+      <rect x="6" y="6" width="7" height="2" fill="#e9ece2"/>
+      <rect x="8" y="8" width="3" height="4" fill="#2d3c46"/>
+      <rect x="16" y="6" width="4" height="2" fill="#e7a347"/>
+    </g>
+    <g id="band">
+      <rect x="-2" y="-2" width="15" height="57" fill="#192531"/>
+      <rect x="-1" y="-1" width="12" height="55" fill="#7c4728"/>
+      <rect width="10" height="51" fill="#c17b36"/>
+      <rect width="8" height="47" fill="#f3ad47"/>
+      <rect width="3" height="44" fill="#ffcf61"/>
+      <rect width="10" height="4" fill="#bc7133"/>
+      <rect y="5" width="10" height="4" fill="#fff0a7"/>
+      <rect y="9" width="9" height="2" fill="#ffce62"/>
+      <rect y="41" width="10" height="3" fill="#dd8933"/>
+      <rect y="45" width="9" height="4" fill="#9d5929"/>
+      <rect x="-2" y="27" width="15" height="11" fill="#23343f"/>
+      <rect x="-2" y="27" width="14" height="8" fill="#8596a0"/>
+      <rect x="-2" y="27" width="14" height="2" fill="#d9e0da"/>
+      <rect x="1" y="30" width="8" height="4" fill="#384955"/>
+      <rect x="2" y="31" width="6" height="2" fill="#efb04a"/>
+      <rect x="1" y="-1" width="8" height="3" fill="#9ca6aa"/>
+      <rect x="1" y="50" width="8" height="3" fill="#71808c"/>
+    </g>
+    <g id="rib">
+      <rect width="5" height="24" fill="#f2f3e8"/>
+      <rect width="5" height="22" fill="#829099"/>
+      <rect x="1" y="2" width="4" height="20" fill="#a7b2b4"/>
+      <polygon points="1,2 5,2 1,6" fill="#8999a2"/>
+    </g>
+    <g id="pod">
+      <!-- Chamfered steel skid and projecting doors. -->
+      <g fill="#0f1b26">
+        <rect x="21" width="82" height="55"/>
+        <rect x="6" y="15" width="114" height="23"/>
+        <polygon points="6,15 21,0 21,15"/>
+        <polygon points="6,38 23,38 23,55"/>
+        <polygon points="103,0 120,17 103,17"/>
+        <polygon points="103,38 120,38 103,55"/>
+      </g>
+      <rect x="22" y="1" width="81" height="50" fill="#546976"/>
+      <rect x="8" y="15" width="110" height="22" fill="#647783"/>
+      <polygon points="8,15 22,1 22,15" fill="#d8e1de"/>
+      <polygon points="8,37 22,37 22,51" fill="#647783"/>
+      <polygon points="103,1 118,16 103,16" fill="#7c8b96"/>
+      <polygon points="103,37 117,37 103,51" fill="#394b59"/>
+      <rect x="22" y="1" width="79" height="45" fill="#9daaae"/>
+      <rect x="22" y="1" width="79" height="6" fill="#eef0e7"/>
+      <rect x="22" y="6" width="79" height="34" fill="#d9dad1"/>
+      <polygon points="22,6 22,40 56,6" fill="#e4e6dc"/>
+      <polygon points="69,40 101,40 101,8" fill="#c4cbc7"/>
+      <rect x="22" y="42" width="79" height="2" fill="#c3cdcc"/>
+      <rect x="22" y="47" width="80" height="2" fill="#394c59"/>
+      <!-- Endplates recess behind dark angled stiffeners. -->
+      <rect x="8" y="15" width="14" height="22" fill="#929fa7"/>
+      <polygon points="8,15 22,15 22,29" fill="#d9dad1"/>
+      <polygon points="8,37 22,23 22,37" fill="#b9c3c4"/>
+      <rect x="8" y="15" width="4" height="22" fill="#dbe0dc"/>
+      <rect x="14" y="18" width="6" height="16" fill="#243341"/>
+      <rect x="15" y="21" width="3" height="10" fill="#677b89"/>
+      <rect x="102" y="13" width="12" height="22" fill="#95a4ac"/>
+      <polygon points="102,1 114,13 102,13" fill="#c1caca"/>
+      <polygon points="102,35 114,35 102,47" fill="#71838e"/>
+      <polygon points="102,13 114,13 102,25" fill="#b9c4c6"/>
+      <polygon points="102,23 114,35 102,35" fill="#71838e"/>
+      <rect x="105" y="16" width="6" height="16" fill="#283e4e"/>
+      <rect x="106" y="18" width="3" height="10" fill="#758a98"/>
+      <rect x="23" y="11" width="4" height="27" fill="#b3c0c1"/>
+      <rect x="96" y="11" width="4" height="27" fill="#92a3ab"/>
+      <use xlink:href="#rib" x="45" y="11"/>
+      <use xlink:href="#rib" x="53" y="11"/>
+      <use xlink:href="#rib" x="61" y="11"/>
+      <use xlink:href="#rib" x="69" y="11"/>
+      <use xlink:href="#rib" x="77" y="11"/>
+      <rect x="53" y="13" width="22" height="13" fill="#9fadae"/>
+      <rect x="52" y="12" width="22" height="12" fill="#425964"/>
+      <rect x="52" y="12" width="22" height="2" fill="#ffffee"/>
+      <rect x="54" y="16" width="4" height="6" fill="#efefda"/>
+      <rect x="60" y="16" width="11" height="2" fill="#a4bec5"/>
+      <rect x="60" y="20" width="6" height="2" fill="#89a7b1"/>
+      <use xlink:href="#band" x="30" y="1"/>
+      <use xlink:href="#band" x="84" y="1"/>
+    </g>
+    <g id="rack">
+      <rect width="5" height="76" fill="#566a78"/>
+      <rect width="2" height="76" fill="#95a6ad"/>
+      <rect y="22" width="5" height="5" fill="#152532"/>
+      <rect y="50" width="5" height="5" fill="#152532"/>
+      <rect x="1" y="31" width="11" height="13" fill="#697c86"/>
+      <rect x="1" y="31" width="11" height="3" fill="#b8c7c9"/>
+      <rect x="3" y="37" width="7" height="4" fill="#223340"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#a4b1b3"/>
+  <rect x="2" y="2" width="124" height="124" fill="#25333e"/>
+  <rect x="6" y="5" width="116" height="117" fill="#3b4c58"/>
+  <rect x="3" y="55" width="122" height="17" fill="#12202d"/>
+  <rect x="8" y="62" width="112" height="4" fill="#70818c"/>
+  <use xlink:href="#rack" x="3" y="26"/>
+  <use xlink:href="#rack" transform="rotate(180 64 64)" x="3" y="26"/>
+  <use xlink:href="#pod" x="1" y="7"/>
+  <use xlink:href="#pod" x="1" y="67"/>
+  <use xlink:href="#shoe"/>
+  <use xlink:href="#shoe" transform="rotate(90 64 64)"/>
+  <use xlink:href="#shoe" transform="rotate(180 64 64)"/>
+  <use xlink:href="#shoe" transform="rotate(270 64 64)"/>
+</svg>

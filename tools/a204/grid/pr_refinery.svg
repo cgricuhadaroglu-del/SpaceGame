@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+<defs>
+  <g id="hearth">
+    <rect x="-46" y="-18" width="92" height="36"/>
+    <rect x="-32" y="-32" width="64" height="64"/>
+    <polygon points="-32,-18 -46,-18 -32,-32"/>
+    <polygon points="32,-18 46,-18 32,-32"/>
+    <polygon points="-32,18 -46,18 -32,32"/>
+    <polygon points="32,18 46,18 32,32"/>
+  </g>
+  <g id="duct">
+    <rect x="-9" width="23" height="38" fill="#473c35" opacity=".33"/>
+    <rect x="-11" width="22" height="38" fill="#253440"/>
+    <rect x="-9" width="18" height="35" fill="#576775"/>
+    <rect x="-8" width="14" height="35" fill="#899499"/>
+    <rect x="-6" width="8" height="35" fill="#bbc3c1"/>
+    <rect x="-5" width="3" height="35" fill="#e1e5db"/>
+    <rect x="-13" y="9" width="26" height="11" fill="#293743"/>
+    <rect x="-12" y="10" width="24" height="7" fill="#727d84"/>
+    <rect x="-9" y="10" width="15" height="7" fill="#a5afb0"/>
+    <rect x="-7" y="10" width="8" height="7" fill="#d6d8c9"/>
+    <rect x="-11" y="10" width="21" height="2" fill="#f4f1e2"/>
+    <rect x="-13" y="23" width="26" height="13" fill="#273342"/>
+    <rect x="-12" y="24" width="24" height="8" fill="#6c3b2b"/>
+    <rect x="-11" y="24" width="20" height="5" fill="#c36c3f"/>
+    <rect x="-9" y="24" width="9" height="5" fill="#f4ae6d"/>
+  </g>
+  <g id="baffle">
+    <rect width="21" height="42" fill="#263039"/>
+    <rect x="2" y="2" width="17" height="35" fill="#69747a"/>
+    <rect x="2" y="2" width="15" height="31" fill="#a5aeaa"/>
+    <rect x="2" y="2" width="15" height="4" fill="#e1e2cf"/>
+    <rect x="5" y="8" width="11" height="22" fill="#37424a"/>
+    <rect x="7" y="10" width="7" height="18" fill="#492721"/>
+    <rect x="8" y="11" width="5" height="16" fill="#ca4825"/>
+    <rect x="9" y="12" width="3" height="14" fill="#ff9d39"/>
+    <rect x="5" y="15" width="11" height="3" fill="#586269"/>
+    <rect x="5" y="21" width="11" height="3" fill="#586269"/>
+    <polygon points="2,32 2,23 11,32" fill="#d6dace"/>
+  </g>
+  <g id="roller">
+    <rect width="23" height="9" fill="#222e38"/>
+    <rect x="1" y="1" width="21" height="6" fill="#5e6871"/>
+    <rect x="1" y="1" width="16" height="4" fill="#a89280"/>
+    <rect x="2" y="1" width="17" height="2" fill="#dcc6a9"/>
+  </g>
+  <g id="apron">
+    <rect width="30" height="31" fill="#28333e"/>
+    <rect x="2" y="1" width="26" height="27" fill="#6c7780"/>
+    <rect x="3" y="2" width="23" height="23" fill="#a7afa8"/>
+    <use xlink:href="#roller" x="3" y="4"/>
+    <use xlink:href="#roller" x="3" y="15"/>
+    <rect x="25" y="2" width="4" height="24" fill="#ba6242"/>
+    <rect x="25" y="2" width="2" height="22" fill="#fbaf6d"/>
+  </g>
+</defs>
+<rect width="128" height="128" fill="#313e4b"/>
+<rect x="2" y="2" width="124" height="124" fill="#cbc5b7"/>
+<rect x="8" y="8" width="112" height="112" fill="#c1bcae"/>
+<rect x="10" y="10" width="108" height="108" fill="#ded8ca"/>
+<rect y="125" width="128" height="3" fill="#313e4b"/>
+<use xlink:href="#duct" x="39"/><use xlink:href="#duct" x="89"/>
+<rect x="56" y="9" width="16" height="24" fill="#323d46"/>
+<rect x="58" y="10" width="12" height="22" fill="#76848e"/>
+<rect x="60" y="11" width="8" height="18" fill="#263540"/>
+<rect x="62" y="14" width="4" height="9" fill="#fbaf52"/>
+<rect x="21" y="84" width="91" height="37" fill="#644937" opacity=".32"/>
+<rect x="46" y="77" width="36" height="48" fill="#2c3440"/>
+<rect x="48" y="79" width="32" height="46" fill="#88827b"/>
+<rect x="50" y="79" width="28" height="45" fill="#493534"/>
+<use xlink:href="#apron" x="18" y="85"/>
+<use xlink:href="#apron" transform="translate(110 85) scale(-1 1)"/>
+<g transform="translate(64 57)">
+  <use xlink:href="#hearth" transform="translate(2 6) scale(1.11)" fill="#5b3822" opacity=".43"/>
+  <use xlink:href="#hearth" transform="translate(0 4) scale(1.09)" fill="#202c35"/>
+  <use xlink:href="#hearth" transform="scale(1.09)" fill="#3d4a54"/>
+  <use xlink:href="#hearth" transform="translate(-1 -1) scale(1.03)" fill="#d0d3c2"/>
+  <use xlink:href="#hearth" transform="scale(1.01)" fill="#8a908e"/>
+  <use xlink:href="#hearth" transform="scale(.94)" fill="#5e392d"/>
+  <use xlink:href="#hearth" transform="translate(0 -2) scale(.88)" fill="#db7641"/>
+  <use xlink:href="#hearth" transform="scale(.84)" fill="#9e4329"/>
+  <use xlink:href="#hearth" transform="scale(.75)" fill="#ffd497"/>
+  <use xlink:href="#hearth" transform="translate(0 -1) scale(.70)" fill="#482423"/>
+  <use xlink:href="#hearth" transform="scale(.63)" fill="#98251c"/>
+  <use xlink:href="#hearth" transform="translate(0 2) scale(.56)" fill="#ef4319"/>
+  <use xlink:href="#hearth" transform="translate(0 4) scale(.48)" fill="#ff811b"/>
+  <use xlink:href="#hearth" transform="translate(0 5) scale(.4)" fill="#ffbc33"/>
+  <use xlink:href="#hearth" transform="translate(-1 6) scale(.3)" fill="#ffe066"/>
+  <use xlink:href="#hearth" transform="scale(1.28)" fill="#ff6b15" opacity=".075"/>
+  <use xlink:href="#hearth" transform="scale(.88)" fill="#ff7b14" opacity=".16"/>
+</g>
+<use xlink:href="#baffle" x="9" y="39"/><use xlink:href="#baffle" x="98" y="39"/>
+<!-- A refractory slot pours the melt through the lower cooling gate. -->
+<rect x="49" y="75" width="30" height="20" fill="#6d3427"/>
+<rect x="52" y="76" width="24" height="45" fill="#bd331d"/>
+<rect x="54" y="72" width="20" height="46" fill="#f95b19"/>
+<rect x="56" y="66" width="16" height="46" fill="#ff9d1d"/>
+<rect x="58" y="60" width="12" height="39" fill="#ffda4b"/>
+<rect x="60" y="59" width="6" height="28" fill="#fff5aa"/>
+<polygon points="60,68 60,57 49,57" fill="#ffed8a"/>
+<polygon points="66,66 66,57 75,57" fill="#fff397"/>
+<rect x="55" y="57" width="11" height="7" fill="#fffbc2"/>
+<rect x="43" y="70" width="42" height="44" fill="#ff8c1b" opacity=".09"/>
+<use xlink:href="#roller" x="52.5" y="109"/>
+<rect x="54" y="113" width="20" height="3" fill="#ee8639"/>
+<rect x="54" y="109" width="20" height="2" fill="#ffd86e"/>
+<polygon points="38,53 47,44 47,53" fill="#ff8528"/>
+<rect x="49" y="46" width="5" height="4" fill="#ffc23e"/>
+<rect x="74" y="51" width="4" height="4" fill="#fff295"/>
+<rect x="78" y="46" width="3" height="3" fill="#ffb036"/>
+</svg>

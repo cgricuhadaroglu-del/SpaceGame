@@ -1,0 +1,160 @@
+using Godot;
+using Uzay.Game;
+using Uzay.Sim.Data;
+using Uzay.Sim.Ships;
+using Uzay.Sim.World;
+
+namespace SpaceNext;
+
+public static partial class Hooks
+{
+    static Blueprint[] FleetPlans() =>
+        GameCatalog.Parse<Blueprint[]>(File.ReadAllText(Path.Combine(gridRoot,"fleet.json")))
+            .Select(b=>b with{NameKey=L(b.NameKey[5..])}).ToArray();
+
+    // Keep one cell pitch on both axes. Each slot is drawn from the same
+    // catalog parts, room boundaries and paint as the design it opens.
+    static void HangarModel(CanvasItem layer, ShipDesign d, Rect2 bounds, bool outside)
+    {
+        var hull=d.Hull;
+        float u=Mathf.Min(bounds.Size.X/hull.Width,bounds.Size.Y/hull.Height);
+        var origin=bounds.GetCenter()-new Vector2(hull.Width,hull.Height)*(.5f*u);
+        var map=Doors.For(d);
+        for(int y=0;y<hull.Height;y++)
+        for(int x=0;x<hull.Width;x++)
+        {
+            if(map.Owner[x,y]!=-1)continue;
+            var cell=hull.CellAt(x,y);
+            if(cell=='.')continue;
+            bool shaped=CellShapes.IsShaped(cell);
+            Mount197(layer,shaped?FleetCorner(cell):"pr_truss",
+                new Rect2(origin+new Vector2(x,y)*u,new(u,u)),
+                shaped?CellShapes.Orient(cell)*Mathf.Pi*.5f:0,Colors.White);
+        }
+        foreach(var p in d.Parts)
+        {
+            var center=origin+new Vector2(p.CX,p.CY)*u;
+            var size=new Vector2(p.Def.Width,p.Def.Height)*u;
+            Mount197(layer,FleetPart(p.Def),new Rect2(center-size*.5f,size),Mathf.DegToRad(p.Rot),Colors.White);
+            FleetWeapon(layer,p,center,u,Colors.White);
+        }
+        if(outside)
+        {
+            FleetHull(layer,d,origin,u,1,null,preview:true);
+            Paint200(layer,hull,d.Blueprint.Deck,origin,u,exterior:1);
+        }
+        else
+        {
+            FleetWalls(layer,d,origin,u);
+            Walls200(layer,d,origin,u,false);
+        }
+    }
+
+    static void FleetHangar(Control title,VBoxContainer stack,Button settings)
+    {
+        var open=new Button{Text=L("HANGAR")};
+        stack.AddChild(open);
+        stack.MoveChild(open,settings.GetIndex());
+        var panel=new PanelContainer{Visible=false};
+        panel.AddThemeStyleboxOverride("panel",new StyleBoxFlat{
+            BgColor=new Color("06101dfc"),ContentMarginTop=14,ContentMarginBottom=18,
+            ContentMarginLeft=22,ContentMarginRight=22});
+        title.AddChild(panel);
+        panel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        var content=new VBoxContainer();
+        content.AddThemeConstantOverride("separation",12);
+        panel.AddChild(content);
+        var header=new HBoxContainer();
+        header.AddThemeConstantOverride("separation",12);
+        content.AddChild(header);
+        var heading=Caption(header,L("HANGAR"),27,mint);
+        heading.CustomMinimumSize=new Vector2(182,46);
+        heading.VerticalAlignment=VerticalAlignment.Center;
+        var note=Caption(header,L("HANGAR_HELP"),16,new Color("abc1d5"));
+        note.VerticalAlignment=VerticalAlignment.Center;
+        note.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
+        var rack=new GridContainer{Columns=4,SizeFlagsVertical=Control.SizeFlags.ExpandFill};
+        rack.AddThemeConstantOverride("h_separation",10);
+        rack.AddThemeConstantOverride("v_separation",10);
+        content.AddChild(rack);
+        bool outside=true;
+        Button exterior=null!,deck=null!;
+        void Switch(bool show)
+        {
+            outside=show;
+            Accent(exterior,outside,mint);
+            Accent(deck,!outside,mint);
+            foreach(var card in rack.GetChildren().OfType<Button>())card.QueueRedraw();
+        }
+        exterior=Chip(header,L("HANGAR_SHELL"),()=>Switch(true),138);
+        deck=Chip(header,L("HANGAR_DECK"),()=>Switch(false),108);
+        void Back()
+        {
+            panel.Hide();stack.Show();
+            open.GrabFocus();
+        }
+        var back=Chip(header,L("HANGAR_BACK"),Back,118);
+        foreach(var b in new[]{exterior,deck,back})
+        {
+            b.SizeFlagsHorizontal=Control.SizeFlags.ShrinkEnd;
+            b.FocusMode=Control.FocusModeEnum.All;
+        }
+        void Populate()
+        {
+            if(rack.GetChildCount()!=0)return;
+            var data=Session.Data??throw new InvalidDataException("Missing catalog");
+            foreach(var bp in FleetPlans())
+            {
+                var result=ShipBuilder.Build(bp,data.Catalog);
+                if(!result.IsValid || result.Design==null)
+                    throw new InvalidDataException(bp.Id+" "+string.Join(" ",result.Issues));
+                var d=result.Design;
+                var names=bp.NameKey.Split('·',2,StringSplitOptions.TrimEntries);
+                var card=new Button{SizeFlagsVertical=Control.SizeFlags.ExpandFill,
+                    SizeFlagsHorizontal=Control.SizeFlags.ExpandFill,ClipContents=true,
+                    TextureFilter=CanvasItem.TextureFilterEnum.Linear};
+                rack.AddChild(card);
+                card.AddThemeStyleboxOverride("normal",Surface("0e2031","233f54",1));
+                card.AddThemeStyleboxOverride("hover",Surface("173147","62efcf",3));
+                card.AddThemeStyleboxOverride("pressed",Surface("194255","f9bd60",3));
+                card.AddThemeStyleboxOverride("focus",new StyleBoxFlat{DrawCenter=false,
+                    BorderWidthBottom=2,BorderColor=mint});
+                card.Draw+=()=>
+                {
+                    var size=card.Size;
+                    if(size.X<55||size.Y<60)return;
+                    int type=Math.Clamp((int)(size.X/16),14,22);
+                    var font=card.GetThemeDefaultFont();
+                    var ink=card.IsHovered()?mint:new Color("e8f1f6");
+                    card.DrawString(font,new Vector2(15,type+8),names[0],HorizontalAlignment.Left,
+                        size.X*.55f,type,ink);
+                    if(names.Length==2)
+                        card.DrawString(font,new Vector2(size.X*.51f,type+7),names[1],HorizontalAlignment.Right,
+                            size.X*.49f-16,type-2,new Color("97b4c9"));
+                    HangarModel(card,d,new Rect2(14,type+16,size.X-28,size.Y-type-28),outside);
+                };
+                card.Resized+=card.QueueRedraw;
+                card.Pressed+=()=>
+                {
+                    pendingDesign=(bp.Id,outside);
+                    OpenStudio199(title);
+                };
+            }
+        }
+        void Show()
+        {
+            Populate();
+            stack.Hide();panel.Show();
+            Switch(outside);
+            rack.GetChild<Button>(0).GrabFocus();
+        }
+        open.Pressed+=Show;
+        if(Args().Contains("--autopilot") && Args().Contains("--hangar"))
+            Callable.From(()=>
+            {
+                Show();
+                Switch(!Args().Contains("--show-deck"));
+                GD.Print($"HANGAR ships={rack.GetChildCount()} exterior={outside}");
+            }).CallDeferred();
+    }
+}

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="corner">
+      <polygon points="0,0 34,0 0,34" fill="#607483"/>
+      <polygon points="0,0 30,0 0,30" fill="#fafaf2"/>
+      <polygon points="2,2 29,2 2,29" fill="#d9dad1"/>
+      <polygon points="4,4 24,4 4,24" fill="#a3b2b9"/>
+      <rect x="6" y="6" width="8" height="8" fill="#3c4e5c"/>
+      <rect x="7" y="7" width="5" height="5" fill="#bec9cc"/>
+      <rect x="7" y="7" width="5" height="2" fill="#f7f9eb"/>
+    </g>
+    <g id="stripe">
+      <polygon points="0,8 8,0 8,8" fill="#f08b32"/>
+      <polygon points="8,0 16,0 8,8" fill="#ffad4a"/>
+    </g>
+    <g id="guard">
+      <rect x="28" y="3" width="72" height="17" fill="#141f2b"/>
+      <rect x="28" y="3" width="72" height="13" fill="#8396a0"/>
+      <rect x="28" y="3" width="72" height="2" fill="#b6c4c9"/>
+      <rect x="30" y="6" width="68" height="9" fill="#2c3840"/>
+      <use xlink:href="#stripe" x="32" y="6"/>
+      <use xlink:href="#stripe" x="48" y="6"/>
+      <use xlink:href="#stripe" x="64" y="6"/>
+      <use xlink:href="#stripe" x="80" y="6"/>
+      <rect x="32" y="17" width="64" height="2" fill="#374a56"/>
+    </g>
+    <g id="clamp">
+      <rect width="23" height="12" fill="#18232f"/>
+      <rect width="21" height="9" fill="#728698"/>
+      <rect width="4" height="9" fill="#a4b4bd"/>
+      <rect x="5" width="7" height="9" fill="#d9dad1"/>
+      <rect y="1" width="20" height="2" fill="#e4e9df"/>
+      <rect x="14" y="4" width="5" height="4" fill="#293a4a"/>
+      <rect x="15" y="4" width="3" height="2" fill="#7993a2"/>
+    </g>
+    <g id="port">
+      <rect width="20" height="17" fill="#11222d"/>
+      <rect width="17" height="14" fill="#5b717e"/>
+      <rect x="2" y="2" width="13" height="10" fill="#274450"/>
+      <rect x="4" y="4" width="9" height="6" fill="#65a6b1"/>
+      <rect x="4" y="4" width="9" height="2" fill="#b5e2e2"/>
+      <rect x="8" y="2" width="2" height="10" fill="#374752"/>
+    </g>
+    <g id="vent">
+      <rect width="53" height="12" fill="#180f14"/>
+      <rect x="2" y="2" width="47" height="9" fill="#872f1c"/>
+      <rect x="6" y="3" width="40" height="8" fill="#dd481e"/>
+      <rect x="11" y="4" width="29" height="7" fill="#ff812b"/>
+      <rect x="16" y="5" width="20" height="5" fill="#ffb336"/>
+      <rect x="20" y="6" width="10" height="3" fill="#ffe585"/>
+      <rect x="2" y="9" width="47" height="2" fill="#712e20"/>
+      <rect x="2" y="10" width="47" height="2" fill="#866455"/>
+      <polygon points="0,1 6,1 0,7" fill="#392c2c"/>
+      <polygon points="44,9 50,3 50,9" fill="#361d1d"/>
+      <rect y="12" width="49" height="2" fill="#889499"/>
+      <rect x="5" y="12" width="10" height="1" fill="#c1c6c1"/>
+    </g>
+    <g id="baffle">
+      <rect width="9" height="55" fill="#233443"/>
+      <rect width="6" height="51" fill="#71838f"/>
+      <rect width="2" height="51" fill="#c3cacc"/>
+      <rect y="2" width="7" height="6" fill="#4a5e6b"/>
+      <rect y="2" width="7" height="2" fill="#cad3d1"/>
+      <rect y="43" width="7" height="6" fill="#4a5e6b"/>
+      <rect y="43" width="7" height="2" fill="#cad3d1"/>
+    </g>
+    <g id="loop">
+      <rect x="8" y="29" width="15" height="70"/>
+      <rect x="23" y="14" width="28" height="15"/>
+      <rect x="23" y="99" width="28" height="15"/>
+      <polygon points="8,29 23,14 23,29"/>
+      <polygon points="8,99 23,99 23,114"/>
+      <polygon points="23,29 36,29 23,42"/>
+      <polygon points="23,86 36,99 23,99"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#87979f"/>
+  <rect x="2" y="2" width="124" height="124" fill="#374653"/>
+  <rect x="4" y="12" width="120" height="104" fill="#162330"/>
+  <rect x="6" y="16" width="116" height="96" fill="#354553"/>
+  <rect x="26" y="25" width="76" height="82" fill="#111b27"/>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="rotate(90 64 64)"/>
+  <use xlink:href="#corner" transform="rotate(180 64 64)"/>
+  <use xlink:href="#corner" transform="rotate(270 64 64)"/>
+  <!-- Two exposed steel coolant returns with clipped bends. -->
+  <use xlink:href="#loop" transform="translate(2 4)" fill="#091623"/>
+  <use xlink:href="#loop" fill="#577381"/>
+  <use xlink:href="#loop" transform="translate(-1 -2)" fill="#96b6bd"/>
+  <use xlink:href="#loop" transform="translate(-3 -4)" fill="#6c919e"/>
+  <rect x="7" y="27" width="6" height="68" fill="#97c3c7"/>
+  <rect x="8" y="26" width="3" height="68" fill="#d4ebdf"/>
+  <polygon points="8,26 20,14 20,26" fill="#d4ebdf"/>
+  <polygon points="11,26 20,17 20,26" fill="#97c3c7"/>
+  <rect x="20" y="14" width="27" height="4" fill="#d4ebdf"/>
+  <rect x="20" y="100" width="27" height="3" fill="#accace"/>
+  <use xlink:href="#loop" transform="translate(130 4) scale(-1 1)" fill="#091623"/>
+  <use xlink:href="#loop" transform="translate(128 0) scale(-1 1)" fill="#496778"/>
+  <use xlink:href="#loop" transform="translate(126 -2) scale(-1 1)" fill="#628691"/>
+  <rect x="105" y="28" width="7" height="69" fill="#9cc1c6"/>
+  <rect x="106" y="29" width="3" height="67" fill="#d4ebdf"/>
+  <polygon points="104,16 115,27 104,27" fill="#93b6c0"/>
+  <rect x="80" y="15" width="24" height="5" fill="#bad5d4"/>
+  <rect x="80" y="99" width="24" height="4" fill="#9dc6c8"/>
+  <use xlink:href="#clamp" x="3" y="33"/>
+  <use xlink:href="#clamp" x="3" y="81"/>
+  <use xlink:href="#clamp" x="100" y="33"/>
+  <use xlink:href="#clamp" x="100" y="81"/>
+  <use xlink:href="#port" x="5" y="55"/>
+  <use xlink:href="#port" x="102" y="55"/>
+  <use xlink:href="#guard"/>
+  <use xlink:href="#guard" transform="rotate(180 64 64)"/>
+  <!-- Raised firebox frame, with dark refractory gaps between the orange slots. -->
+  <rect x="35" y="20" width="58" height="89" fill="#15222d"/>
+  <rect x="27" y="33" width="74" height="63" fill="#192733"/>
+  <rect x="41" y="20" width="45" height="83" fill="#5d7181"/>
+  <rect x="35" y="31" width="58" height="62" fill="#3d4f5b"/>
+  <polygon points="27,33 41,19 41,33" fill="#eef0e6"/>
+  <polygon points="86,19 100,33 86,33" fill="#9eaeb3"/>
+  <polygon points="27,94 41,94 41,108" fill="#506471"/>
+  <polygon points="86,94 100,94 86,108" fill="#324555"/>
+  <rect x="41" y="19" width="45" height="13" fill="#a8b4b8"/>
+  <rect x="41" y="19" width="45" height="4" fill="#d9dad1"/>
+  <rect x="41" y="91" width="45" height="12" fill="#7d8d95"/>
+  <rect x="41" y="91" width="45" height="4" fill="#bfc8c5"/>
+  <rect x="47" y="23" width="33" height="6" fill="#374753"/>
+  <rect x="50" y="24" width="18" height="3" fill="#142231"/>
+  <rect x="71" y="24" width="6" height="3" fill="#da7e37"/>
+  <rect x="47" y="96" width="33" height="4" fill="#293e4d"/>
+  <rect x="29" y="32" width="68" height="62" fill="#14232f"/>
+  <use xlink:href="#vent" x="38" y="34"/>
+  <use xlink:href="#vent" x="38" y="49"/>
+  <use xlink:href="#vent" x="38" y="64"/>
+  <use xlink:href="#vent" x="38" y="79"/>
+  <use xlink:href="#baffle" x="29" y="36"/>
+  <use xlink:href="#baffle" x="89" y="36"/>
+</svg>

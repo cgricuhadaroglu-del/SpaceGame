@@ -1,14 +1,14 @@
 # Uzay: mimari (tüm proje haritası)
 
-## Windows dağıtımı A203
+## Windows dağıtımı A204
 
-Windows dağıtımı `tools/a203/grid_build.py` ile hazırlanır. `tools/a203/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a203/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a203/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a203/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a204/grid_build.py` ile hazırlanır. `tools/a204/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a204/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a204/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a204/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A203 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A203 dünya üretim sürümünü değiştirmez.
+- A204 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A204 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a203-gorev-plani.md) · [Beceri kararları](astra/a203-beceriler.md) · [Gemi sanatı ve derleme](../tools/a203/README.md)
+[Görev planı](astra/a204-gorev-plani.md) · [Beceri kararları](astra/a204-beceriler.md) · [Gemi sanatı ve derleme](../tools/a204/README.md)
 
 ## Temel Godot projesi
 

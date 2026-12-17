@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="shoe">
+      <rect width="8" height="16" fill="#101d28"/>
+      <rect x="1" y="1" width="6" height="13" fill="#53616f"/>
+      <rect x="1" y="2" width="6" height="3" fill="#c5cdcc"/>
+      <rect x="1" y="11" width="6" height="2" fill="#8b989f"/>
+      <rect x="3" y="6" width="2" height="4" fill="#152330"/>
+    </g>
+    <g id="track">
+      <rect x="4" width="120" height="23" fill="#172632"/>
+      <rect x="5" y="1" width="118" height="3" fill="#939ea4"/>
+      <rect x="5" y="19" width="118" height="3" fill="#455562"/>
+      <use xlink:href="#shoe" x="8" y="4"/><use xlink:href="#shoe" x="16" y="4"/>
+      <use xlink:href="#shoe" x="24" y="4"/><use xlink:href="#shoe" x="32" y="4"/>
+      <use xlink:href="#shoe" x="40" y="4"/><use xlink:href="#shoe" x="48" y="4"/>
+      <use xlink:href="#shoe" x="56" y="4"/><use xlink:href="#shoe" x="64" y="4"/>
+      <use xlink:href="#shoe" x="72" y="4"/><use xlink:href="#shoe" x="80" y="4"/>
+      <use xlink:href="#shoe" x="88" y="4"/><use xlink:href="#shoe" x="96" y="4"/>
+      <use xlink:href="#shoe" x="104" y="4"/><use xlink:href="#shoe" x="112" y="4"/>
+    </g>
+    <g id="tooth">
+      <rect width="13" height="12" fill="#182633"/>
+      <rect y="1" width="11" height="9" fill="#71828e"/>
+      <rect y="1" width="11" height="5" fill="#bcc5c5"/>
+      <polygon points="8,1 11,1 11,4" fill="#e7ede6"/>
+      <polygon points="8,10 11,7 11,10" fill="#465561"/>
+      <rect x="6" y="3" width="2" height="5" fill="#495d69"/>
+    </g>
+    <g id="hazard">
+      <rect width="9" height="36" fill="#182532"/>
+      <polygon points="0,0 9,0 0,9" fill="#ffd367"/>
+      <polygon points="0,9 9,9 9,0" fill="#c68b3f"/>
+      <polygon points="0,18 0,27 9,18" fill="#ffcd5e"/>
+      <polygon points="9,9 0,18 9,18" fill="#ffcd5e"/>
+      <polygon points="9,27 0,36 9,36" fill="#c89039"/>
+    </g>
+    <g id="jaw">
+      <rect x="4" y="34" width="26" height="60" fill="#0e1924"/>
+      <rect x="8" y="39" width="24" height="18" fill="#5b6c79"/>
+      <rect x="8" y="71" width="24" height="18" fill="#5b6c79"/>
+      <rect x="8" y="41" width="24" height="6" fill="#b4bdbc"/>
+      <rect x="8" y="73" width="24" height="6" fill="#b4bdbc"/>
+      <rect x="10" y="37" width="7" height="22" fill="#273b49"/>
+      <rect x="10" y="69" width="7" height="22" fill="#273b49"/>
+      <rect x="12" y="39" width="3" height="18" fill="#768993"/>
+      <rect x="12" y="71" width="3" height="18" fill="#768993"/>
+      <rect x="4" y="58" width="26" height="12" fill="#314453"/>
+      <rect x="4" y="61" width="26" height="5" fill="#9aabb0"/>
+      <rect x="7" y="61" width="6" height="5" fill="#fab64d"/>
+      <rect x="24" y="16" width="21" height="96" fill="#142330"/>
+      <rect x="27" y="17" width="15" height="92" fill="#687782"/>
+      <rect x="28" y="20" width="4" height="88" fill="#c8cecc"/>
+      <rect x="29" y="21" width="10" height="5" fill="#293946"/>
+      <rect x="29" y="101" width="10" height="5" fill="#293946"/>
+      <use xlink:href="#tooth" x="41" y="34"/>
+      <use xlink:href="#tooth" x="41" y="50"/>
+      <use xlink:href="#tooth" x="41" y="66"/>
+      <use xlink:href="#tooth" x="41" y="82"/>
+      <rect x="21" y="29" width="23" height="70" fill="#1f303f"/>
+      <rect x="18" y="37" width="28" height="54" fill="#1f303f"/>
+      <rect x="22" y="30" width="20" height="64" fill="#7e8f99"/>
+      <rect x="20" y="38" width="22" height="48" fill="#acb7bb"/>
+      <polygon points="20,38 42,38 20,60" fill="#c4cbce"/>
+      <polygon points="42,86 42,64 20,86" fill="#788896"/>
+      <rect x="22" y="30" width="20" height="5" fill="#d9dedb"/>
+      <rect x="22" y="90" width="20" height="5" fill="#586a76"/>
+      <rect x="21" y="39" width="3" height="45" fill="#ecf0e5"/>
+      <rect x="39" y="38" width="3" height="48" fill="#526673"/>
+      <use xlink:href="#hazard" x="26" y="45"/>
+      <rect x="28" y="37" width="5" height="5" fill="#324657"/>
+      <rect x="28" y="84" width="5" height="5" fill="#324657"/>
+      <rect x="29" y="38" width="3" height="2" fill="#a5b5bb"/>
+      <rect x="29" y="85" width="3" height="2" fill="#a5b5bb"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#1b2935"/>
+  <rect x="1" y="1" width="126" height="126" fill="#9ba8ac"/>
+  <rect x="2" y="3" width="124" height="122" fill="#50616e"/>
+  <rect x="5" y="20" width="118" height="88" fill="#0e1925"/>
+  <rect x="11" y="28" width="106" height="72" fill="#344554"/>
+  <rect x="37" y="29" width="54" height="70" fill="#162531"/>
+  <rect x="49" y="30" width="30" height="68" fill="#263746"/>
+  <polygon points="49,30 79,30 49,60" fill="#41515c"/>
+  <rect x="52" y="38" width="24" height="52" fill="#0b1622"/>
+  <rect x="54" y="43" width="20" height="39" fill="#839ba6"/>
+  <polygon points="54,43 74,43 54,63" fill="#becdd0"/>
+  <polygon points="54,82 74,62 74,82" fill="#546d7e"/>
+  <rect x="58" y="47" width="12" height="32" fill="#34495d"/>
+  <rect x="60" y="49" width="8" height="27" fill="#142532"/>
+  <rect x="61" y="52" width="6" height="9" fill="#ed953a"/>
+  <rect x="62" y="53" width="4" height="6" fill="#ffe498"/>
+  <rect x="61" y="65" width="6" height="2" fill="#7c949e"/>
+  <rect x="61" y="70" width="6" height="2" fill="#7c949e"/>
+  <use xlink:href="#track" y="4"/>
+  <use xlink:href="#track" y="101"/>
+  <use xlink:href="#jaw"/>
+  <use xlink:href="#jaw" transform="translate(128 0) scale(-1 1)"/>
+</svg>
