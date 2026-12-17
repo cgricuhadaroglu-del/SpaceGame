@@ -97,6 +97,8 @@ public partial class AudioDirector : Node
 
     public override void _ExitTree()
     {
+        foreach (var child in GetChildren())
+            if (child is AudioStreamPlayer voice) { voice.Stop(); voice.Stream = null; }
         if (_instance == this) _instance = null;
     }
 

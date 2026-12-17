@@ -450,6 +450,11 @@ public sealed class Simulation
     public Ship? FindShip(int id)
     {
         int lo = 0, hi = _ships.Count - 1;
+        if (hi < 0) return null;
+        // Contiguous spawn IDs are common in new battles. Verify the actual ID because
+        // removals and system jumps leave gaps, in which case binary search still applies.
+        int slot = id - _ships[0].Id;
+        if ((uint)slot < (uint)_ships.Count && _ships[slot].Id == id) return _ships[slot];
         while (lo <= hi)
         {
             int mid = (lo + hi) >> 1;

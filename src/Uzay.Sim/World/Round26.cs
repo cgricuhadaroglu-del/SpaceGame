@@ -74,8 +74,20 @@ public static class Heat
     public const float PerDamage = 0.03f, BaseCap = 100f, CapPerCell = 3f, CoolPerCell = 0.15f, BaseCool = 4f;
     public const float RadiatorCool = 12f, RadiatorCap = 40f, OverloadFire = 1.25f, OverloadHeat = 1.8f, ResumeAt = 0.5f, SlowFire = 0.5f;
 
-    public static float Cap(ShipDesign d) => BaseCap + CapPerCell * d.Hull.Cells + RadiatorCap * d.Parts.Count(p => Layout.IsRadiator(p.Def));
-    public static float Cool(ShipDesign d) => BaseCool + CoolPerCell * d.Hull.Cells + RadiatorCool * d.Parts.Count(p => Layout.IsRadiator(p.Def));
+    // Thermal values belong to the built design, not to individual damage or heat states.
+    // A rebuilt workshop design obtains its own values, and discarded designs can be collected.
+    private sealed record Limits(float Capacity, float Cooling);
+    private static readonly ConditionalWeakTable<ShipDesign, Limits> Thermal = new();
+    private static Limits Calculate(ShipDesign d)
+    {
+        int cells = d.Hull.Cells;
+        int radiators = d.Parts.Count(p => Layout.IsRadiator(p.Def));
+        return new(BaseCap + CapPerCell * cells + RadiatorCap * radiators,
+                   BaseCool + CoolPerCell * cells + RadiatorCool * radiators);
+    }
+
+    public static float Cap(ShipDesign d) => Thermal.GetValue(d, Calculate).Capacity;
+    public static float Cool(ShipDesign d) => Thermal.GetValue(d, Calculate).Cooling;
 
     /// <summary>Bir atışın ısısı (komşuluk çarpanıyla).</summary>
     public static float ShotHeat(ShipDesign d, int part)

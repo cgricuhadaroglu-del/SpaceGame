@@ -19,6 +19,6 @@ public partial class Background : Node2D
         var clock = Session.Sim?.Clock;
         float time = clock == null ? 0 : (float)(clock.SimSeconds + clock.Alpha * SimClock.StepSeconds);
         DeepSky.Draw(this, GetViewportRect().Size, CameraPosition, CameraZoom, SystemSeed, StarTint,
-                     time, Settings.VfxScale < .45f, Settings.VfxScale < .3f);
+                     time, Settings.VfxScale < .45f, Settings.VfxScale < .3f, retain: DisplayServer.GetName() != "headless");
     }
 }

@@ -13,7 +13,7 @@ namespace Uzay.Sim.World;
 public static class Gunnery
 {
     /// <summary>Hedef boyutu 0 küçük (S), 1 orta (M), 2 büyük (L ve üstü).</summary>
-    public static int TargetSize(Ship s) => Math.Min(2, s.Design.Hull.SizeClass);
+    public static int TargetSize(Ship s) => Math.Min(2, s.Design.SizeClass);
 
     /// <summary>Büyük silah küçük hedefe zor işler (fark başına -%15), küçük silah büyük zırha az (fark başına -%5).</summary>
     public static float SizeFactor(int weapon, Ship target)
@@ -200,9 +200,16 @@ public static class TargetPicker
 {
     public static int MainWeaponSize(Ship s)
     {
-        var guns = s.Design.Parts.Where(p => p.Def.IsGun && !p.Def.HasTag("pd")).ToList();
-        if (guns.Count == 0) return 0;
-        return (int)MathF.Round((float)guns.Average(p => p.Def.WeaponSize));
+        var parts = s.Design.Parts;
+        int count = 0, total = 0;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            var def = parts[i].Def;
+            if (!def.IsGun || def.HasTag("pd")) continue;
+            total += def.WeaponSize;
+            count++;
+        }
+        return count == 0 ? 0 : (int)MathF.Round((float)((double)total / count));
     }
 
     public static Ship? Pick(Ship ship, Simulation sim, float range)

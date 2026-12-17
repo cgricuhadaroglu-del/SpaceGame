@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+  <!-- Recessed rotor, its tips clear the bore even at an intermediate angle. -->
+  <defs>
+    <g id="vane">
+      <rect x="12" y="2" width="8" height="7" fill="#3a4d5b"/>
+      <polygon points="20,2 27,9 20,9" fill="#cdddda"/>
+      <polygon points="20,5 24,9 20,9" fill="#627c84"/>
+      <rect x="13" y="2" width="7" height="4" fill="#aac1c5"/>
+      <rect x="13" y="2" width="7" height="1" fill="#e8ffed"/>
+      <rect x="13" y="3" width="4" height="2" fill="#d0ebe5"/>
+      <rect x="12" y="6" width="7" height="2" fill="#73909a"/>
+      <polygon points="12,9 18,9 12,15" fill="#284457"/>
+      <rect x="11" y="5" width="2" height="8" fill="#c3dbdc"/>
+      <rect x="11" y="5" width="1" height="6" fill="#e6ffe9"/>
+      <rect x="19" y="7" width="4" height="1" fill="#36465c"/>
+      <rect x="17" y="3" width="3" height="1" fill="#4a7185"/>
+      <rect x="6" y="6" width="3" height="3" fill="#eb8c31"/>
+      <polygon points="6,6 9,6 6,9" fill="#ffdf9b"/>
+    </g>
+  </defs>
+  <use href="#vane"/>
+  <use href="#vane" transform="rotate(90,16,16)"/>
+  <use href="#vane" transform="rotate(180,16,16)"/>
+  <use href="#vane" transform="rotate(270,16,16)"/>
+  <rect x="11" y="11" width="10" height="10" fill="#071b26"/>
+  <rect x="13" y="10" width="6" height="12" fill="#071b26"/>
+  <rect x="10" y="13" width="12" height="6" fill="#071b26"/>
+  <rect x="13" y="12" width="6" height="8" fill="#ae6526"/>
+  <rect x="12" y="13" width="8" height="6" fill="#ffe39c"/>
+  <polygon points="12,19 18,13 18,19" fill="#df7529"/>
+  <rect x="14" y="14" width="4" height="4" fill="#41292a"/>
+  <rect x="14" y="14" width="3" height="2" fill="#815542"/>
+</svg>

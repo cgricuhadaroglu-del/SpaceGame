@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="well">
+      <rect x="-10" y="-22" width="20" height="44"/>
+      <rect x="-22" y="-10" width="44" height="20"/>
+      <polygon points="-10,-10 -22,-10 -10,-22"/>
+      <polygon points="10,-10 22,-10 10,-22"/>
+      <polygon points="-10,10 -22,10 -10,22"/>
+      <polygon points="10,10 22,10 10,22"/>
+    </g>
+    <g id="prong">
+      <rect x="-7" y="-27" width="14" height="14" fill="#0f2130"/>
+      <rect x="-7" y="-27" width="12" height="11" fill="#91a5ae"/>
+      <rect x="-7" y="-27" width="12" height="3" fill="#f4faeb"/>
+      <rect x="-3" y="-25" width="5" height="6" fill="#466273"/>
+      <rect x="-3" y="-25" width="5" height="2" fill="#283643"/>
+    </g>
+  </defs>
+  <g transform="translate(32 32)">
+    <use xlink:href="#well" transform="translate(2 4) scale(1.1)" fill="#21354a" opacity=".63"/>
+    <use xlink:href="#well" transform="scale(1.15)" fill="#f4ffe7"/>
+    <use xlink:href="#well" fill="#304a5b"/>
+    <use xlink:href="#well" transform="translate(0 2) scale(.85)" fill="#61768a"/>
+    <use xlink:href="#well" transform="scale(.75)" fill="#0a1a27"/>
+    <use xlink:href="#well" transform="scale(.54)" fill="#ad6026"/>
+    <use xlink:href="#well" transform="scale(.47)" fill="#ffce78"/>
+    <use xlink:href="#well" transform="scale(.36)" fill="#121d2a"/>
+    <rect x="-4" y="-4" width="8" height="8" fill="#b6c1be"/>
+    <rect x="-4" y="-4" width="8" height="3" fill="#fffee8"/>
+    <use xlink:href="#prong"/>
+    <use xlink:href="#prong" transform="rotate(90)"/>
+    <use xlink:href="#prong" transform="rotate(180)"/>
+    <use xlink:href="#prong" transform="rotate(270)"/>
+  </g>
+</svg>

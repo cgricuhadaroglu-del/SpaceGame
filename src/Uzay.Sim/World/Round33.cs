@@ -356,6 +356,13 @@ public static class Roster
         a.Task = 0; a.Part = -1;
     }
 
+    private static bool StationOccupied(Ship ship, CrewAgent agent, int part)
+    {
+        foreach (var other in ship.Agents!)
+            if (other != agent && other.Task == 4 && other.Part == part) return true;
+        return false;
+    }
+
     private static void PickTask(Simulation sim, Ship s, CrewState c, CrewAgent a)
     {
         var parts = s.Design.Parts;
@@ -389,7 +396,7 @@ public static class Roster
             {
                 var d = parts[i].Def;
                 if (!d.IsGun || d.FireRate <= 0 || !s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter) ||
-                    s.Agents!.Any(o => o != a && o.Task == 4 && o.Part == i)) continue;
+                    StationOccupied(s, a, i)) continue;
                 float v = d.Damage * d.SustainedRate * Math.Max(1, d.Pellets);
                 if (i == assigned || v > bestValue)
                 {

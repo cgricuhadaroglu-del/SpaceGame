@@ -41,10 +41,38 @@ public static class PirateAi
         return best;
     }
 
+    private static Ship? LeaderOf(Ship ship, IReadOnlyList<Ship> ships)
+    {
+        if (ship.Band == 0 || ship.Leader) return null;
+        for (int i = 0; i < ships.Count; i++)
+        {
+            var candidate = ships[i];
+            if (candidate.Band == ship.Band && candidate.Leader && !candidate.Destroyed && !candidate.Disabled)
+                return candidate;
+        }
+        return null;
+    }
+
+    private static Ship? NearestMate(Ship ship, IReadOnlyList<Ship> ships)
+    {
+        Ship? mate = null;
+        float distance = 0;
+        for (int i = 0; i < ships.Count; i++)
+        {
+            var o = ships[i];
+            if (o == ship || o.Faction != ship.Faction || o.Ai != AiKind.Pirate || o.Destroyed || o.Disabled ||
+                !(o.HullHp >= o.HullMax * 0.4f)) continue;
+            float d = Vector2.DistanceSquared(o.Position, ship.Position);
+            // Match stable OrderBy: keep the first ship at the same distance.
+            if (mate == null || d.CompareTo(distance) < 0) { mate = o; distance = d; }
+        }
+        return mate;
+    }
+
     public static void Think(Ship ship, Simulation sim)
     {
         // akın lideri hedef gösterir (görev 145): akın aynı hedefe yüklenir
-        Ship? lead = ship.Band != 0 && !ship.Leader ? sim.Ships.FirstOrDefault(s => s.Band == ship.Band && s.Leader && !s.Destroyed && !s.Disabled) : null;
+        Ship? lead = LeaderOf(ship, sim.Ships);
         var leadTarget = lead?.Control.TargetId is int lt && sim.FindShip(lt) is { Destroyed: false, Disabled: false } ltg && Vector2.Distance(ltg.Position, ship.Position) < 160f ? ltg : null;
         var target = leadTarget ?? FocusTarget(ship, sim) ?? CombatModel.FindNearestHostile(ship, sim, 120f);
         // toz bulutsusu: içindeki gemi yarı menzilden fark edilir (görev 46)
@@ -72,8 +100,7 @@ public static class PirateAi
         if (ship.HullHp < ship.HullMax * fleeAt && !ship.Regrouped && ship.Style != "orgu" && ship.Style != "kul")
         {
             // yeniden toplanma (görev 145): kaçmayan en yakın dosta git; yanına varınca savaşa döner
-            var mate = sim.Ships.Where(o => o != ship && o.Faction == ship.Faction && o.Ai == AiKind.Pirate && !o.Destroyed && !o.Disabled && o.HullHp >= o.HullMax * 0.4f)
-                .OrderBy(o => Vector2.DistanceSquared(o.Position, ship.Position)).FirstOrDefault();
+            var mate = NearestMate(ship, sim.Ships);
             if (mate is not null && Vector2.Distance(mate.Position, ship.Position) < 300f)
             {
                 var toMate = mate.Position - ship.Position;

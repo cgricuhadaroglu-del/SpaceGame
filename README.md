@@ -1,12 +1,16 @@
-# Uzay · A216
+# Uzay · A218
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A216-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A218-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A216 · Arayüz ve gemi atölyesi
+## A218 · Filo savaşları ve gövde ayrıntıları
 
-[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a216-plan.md)
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a218-plan.md)
+
+**Gemiye yaklaştığında** zırhın birleşme noktalarına, gömülü kanallara ve motor kapaklarına bak. Aynı parçayı altı medeniyetin kruvazörlerinde karşılaştır. Motor yükü değişirken pompa, soğutma ışıkları ve egzoz çevresindeki yansımayı izle.
+
+**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a218/README.md#a218-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
 
 **Ana menü** üzerinde altı armadan birine tıkla. Aynı kruvazörün dış kaplamasını ve güvertesini karşılaştır. Önizlemedeki seçim kayıtlı filonu değiştirmez.
 
@@ -123,15 +127,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a216-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a216-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a216-gorsel-referanslar.md)
+[Görev planı](docs/astra/a218-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a218-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a218-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a216/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a216/Source/Hooks/) · [Özgün görseller](tools/a216/grid/)
+[Oyuncu kılavuzu](tools/a218/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a218/Source/Hooks/) · [Özgün görseller](tools/a218/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a216](tools/a216/) altında. [Derleme ve doğrulama](tools/a216/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a218](tools/a218/) altında. [Derleme ve doğrulama](tools/a218/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

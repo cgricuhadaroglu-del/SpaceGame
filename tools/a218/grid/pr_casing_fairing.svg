@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <!-- Exit at left. The open centre exposes the original livery and the sliding nozzle. -->
+  <defs>
+    <g id="cap">
+      <rect width="4" height="4" fill="#162537"/>
+      <polygon points="0,0 4,0 0,4" fill="#edf4df"/>
+      <rect x="1" y="1" width="2" height="2" fill="#475464"/>
+      <rect x="1" y="1" width="1" height="1" fill="#9eafb0"/>
+    </g>
+    <g id="clip">
+      <rect width="3" height="6" fill="#1f3242"/>
+      <rect width="3" height="4" fill="#4e6a78"/>
+      <rect width="2" height="3" fill="#e1ece3"/>
+      <rect width="1" height="1" fill="#ffffff"/>
+      <rect y="3" width="2" height="2" fill="#78523a"/>
+      <rect y="3" width="1" height="2" fill="#ffac57"/>
+    </g>
+    <g id="shoulder">
+      <!-- Cast tile follows the angled entry. Ridge at the left, side wall at the right. -->
+      <rect x="16" y="2" width="10" height="13" fill="#101c29"/>
+      <polygon points="3,15 16,15 16,2" fill="#101c29"/>
+      <rect x="6" y="14" width="32" height="3" fill="#071524"/>
+      <polygon points="26,3 36,13 26,13" fill="#112334"/>
+      <rect x="17" y="3" width="8" height="10" fill="#8699a0"/>
+      <polygon points="7,13 17,13 17,3" fill="#acbdbe"/>
+      <polygon points="25,4 34,13 25,13" fill="#455d67"/>
+      <polygon points="7,13 17,3 17,13" fill="#fffce9"/>
+      <polygon points="10,13 17,6 17,13" fill="#6c8791"/>
+      <rect x="17" y="3" width="7" height="2" fill="#fffbe5"/>
+      <polygon points="25,5 25,12 32,12" fill="#718487"/>
+      <rect x="13" y="11" width="12" height="3" fill="#304656"/>
+      <rect x="12" y="12" width="10" height="2" fill="#d87c37"/>
+      <rect x="13" y="12" width="8" height="1" fill="#ffd479"/>
+      <rect x="12" y="14" width="8" height="1" fill="#672d20"/>
+      <rect x="5" y="14" width="6" height="1" fill="#79aebd"/>
+      <use href="#cap" x="18" y="6"/>
+      <!-- Slotted louvre with three copper feed lines under the original stripe. -->
+      <rect x="23" y="12" width="26" height="5" fill="#0a1623"/>
+      <rect x="23" y="12" width="24" height="1" fill="#a1b6bb"/>
+      <rect x="24" y="13" width="22" height="1" fill="#435963"/>
+      <rect x="25" y="15" width="18" height="1" fill="#96401f"/>
+      <rect x="25" y="15" width="8" height="1" fill="#f79741"/>
+      <rect x="25" y="15" width="3" height="1" fill="#ffdf9c"/>
+      <rect x="28" y="13" width="2" height="4" fill="#1c3444"/>
+      <rect x="29" y="13" width="1" height="2" fill="#abbab8"/>
+      <rect x="35" y="13" width="2" height="4" fill="#1c3444"/>
+      <rect x="36" y="13" width="1" height="2" fill="#abbab8"/>
+      <!-- Deep socket with raised ceramic fins, stepped end and locking shoe. -->
+      <rect x="41" y="2" width="11" height="16" fill="#0b1824"/>
+      <polygon points="32,11 41,2 41,11" fill="#0b1824"/>
+      <polygon points="52,2 61,11 52,11" fill="#132131"/>
+      <rect x="49" y="11" width="12" height="12" fill="#152536"/>
+      <polygon points="41,18 49,18 49,26" fill="#142335"/>
+      <rect x="42" y="3" width="9" height="2" fill="#d3e4df"/>
+      <polygon points="34,11 42,3 42,11" fill="#fbffec"/>
+      <polygon points="37,11 42,6 42,11" fill="#627d87"/>
+      <polygon points="51,3 59,11 51,11" fill="#9eb4b4"/>
+      <rect x="41" y="5" width="10" height="8" fill="#081724"/>
+      <rect x="39" y="9" width="6" height="4" fill="#081724"/>
+      <use href="#clip" x="40" y="8"/>
+      <use href="#clip" x="44" y="6"/>
+      <use href="#clip" x="48" y="6"/>
+      <rect x="43" y="14" width="8" height="1" fill="#78939b"/>
+      <rect x="43" y="15" width="8" height="1" fill="#2f4a59"/>
+      <rect x="52" y="11" width="7" height="11" fill="#385361"/>
+      <rect x="52" y="11" width="7" height="5" fill="#aabbba"/>
+      <rect x="52" y="11" width="6" height="1" fill="#e1f7ed"/>
+      <rect x="52" y="16" width="7" height="2" fill="#663f27"/>
+      <rect x="53" y="16" width="5" height="1" fill="#f6b151"/>
+      <rect x="53" y="19" width="6" height="1" fill="#122936"/>
+      <rect x="43" y="17" width="7" height="2" fill="#53291e"/>
+      <rect x="45" y="17" width="5" height="1" fill="#c06332"/>
+      <rect x="48" y="18" width="2" height="4" fill="#bc5324"/>
+      <rect x="48" y="18" width="1" height="3" fill="#f1a656"/>
+      <rect x="45" y="11" width="1" height="2" fill="#b26830"/>
+      <rect x="58" y="10" width="1" height="6" fill="#526976"/>
+      <rect x="54" y="13" width="3" height="1" fill="#162d3e"/>
+      <rect x="54" y="14" width="3" height="1" fill="#ecf1df"/>
+    </g>
+    <!-- One quadrant of the armoured recirculation pump. -->
+    <g id="rim">
+      <rect x="48" y="21" width="5" height="4" fill="#0b1722"/>
+      <rect x="42" y="27" width="5" height="5" fill="#0b1722"/>
+      <polygon points="42,27 48,21 48,27" fill="#0b1722"/>
+      <rect x="47" y="24" width="6" height="8" fill="#0b1722"/>
+      <rect x="48" y="22" width="5" height="2" fill="#b8cac4"/>
+      <polygon points="43,27 48,22 48,27" fill="#e4eee3"/>
+      <polygon points="46,27 48,25 48,27" fill="#354c5c"/>
+      <rect x="43" y="27" width="3" height="5" fill="#899d9e"/>
+      <rect x="43" y="27" width="1" height="3" fill="#e3f2e6"/>
+      <rect x="48" y="24" width="5" height="1" fill="#587684"/>
+      <rect x="46" y="28" width="1" height="4" fill="#295263"/>
+      <rect x="49" y="25" width="4" height="1" fill="#245667"/>
+      <rect x="49" y="22" width="2" height="2" fill="#624729"/>
+      <rect x="49" y="22" width="1" height="1" fill="#f5b662"/>
+    </g>
+  </defs>
+  <use href="#shoulder"/>
+  <use href="#shoulder" transform="translate(0,64) scale(1,-1)"/>
+  <rect x="17" y="48" width="34" height="14" opacity=".32" fill="#031b31"/>
+  <rect x="51" y="47" width="9" height="6" opacity=".42" fill="#031b31"/>
+  <polygon points="4,49 17,49 17,62" fill="#02111d" opacity=".36"/>
+  <polygon points="32,53 41,53 41,62" fill="#02111d" opacity=".19"/>
+  <use href="#rim"/>
+  <use href="#rim" transform="rotate(90,53,32)"/>
+  <use href="#rim" transform="rotate(180,53,32)"/>
+  <use href="#rim" transform="rotate(270,53,32)"/>
+  <rect x="50" y="26" width="6" height="12" fill="#173449"/>
+  <rect x="47" y="29" width="12" height="6" fill="#2c5161"/>
+  <rect x="51" y="30" width="4" height="4" fill="#cb8844"/>
+  <rect x="48" y="40" width="10" height="2" fill="#405969"/>
+  <rect x="48" y="41" width="7" height="1" fill="#233847"/>
+  <rect x="51" y="40" width="2" height="1" fill="#d87831"/>
+  <rect x="61" y="27" width="2" height="10" fill="#475c66"/>
+  <rect x="61" y="27" width="1" height="5" fill="#7897a1"/>
+  <rect x="61" y="30" width="2" height="4" fill="#232f37"/>
+  <rect x="61" y="31" width="1" height="2" fill="#bf7332"/>
+</svg>

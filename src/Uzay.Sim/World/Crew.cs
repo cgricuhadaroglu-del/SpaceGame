@@ -26,7 +26,7 @@ public static class Crew
         _ => 0,
     };
 
-    public static int Needed(Ship s) => s.Design.Parts.Sum(p => Needed(p.Def));
+    public static int Needed(Ship s) => s.Design.CrewRequired;
 
     /// <summary>Kadro oranına göre verim: tam kadro 1, boş gemi 0.5.</summary>
     public static float Factor(int crew, int needed) => needed <= 0 || crew < 0 ? 1f : Math.Clamp(0.5f + 0.5f * crew / (float)needed, 0.5f, 1f);

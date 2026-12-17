@@ -27,12 +27,28 @@ public sealed record HullDef
     /// <summary>Oyuncunun çizdiği gövde (Cosmoteer C13): şablon gövdeden türetilir, sprite yerine karo ile çizilir.</summary>
     public bool Custom { get; init; }
 
-    public int Width => Layout.Length == 0 ? 0 : Layout.Max(r => r.Length);
+    public int Width
+    {
+        get
+        {
+            int width = 0;
+            foreach (string row in Layout) width = Math.Max(width, row.Length);
+            return width;
+        }
+    }
     public int Height => Layout.Length;
     /// <summary>Dolu hücre sayısı (docs/gemi-olcegi.md).</summary>
-    public int Cells => Layout.Sum(r => r.Count(c => c != '.'));
+    public int Cells
+    {
+        get
+        {
+            int cells = 0;
+            foreach (string row in Layout) cells += row.Length - row.AsSpan().Count('.');
+            return cells;
+        }
+    }
     /// <summary>Boyut sınıfı 0 S, 1 M, 2 L, 3 XL, 4 XXL (hücre: 30 / 60 / 100 / 200).</summary>
-    public int SizeClass => Cells < 30 ? 0 : Cells < 60 ? 1 : Cells < 100 ? 2 : Cells < 200 ? 3 : 4;
+    public int SizeClass => Cells switch { < 30 => 0, < 60 => 1, < 100 => 2, < 200 => 3, _ => 4 };
 
     /// <summary>Karenin harfi: '#' tam, '.' boş (ya da ızgara dışı), 'a'..'p' biçimli (<see cref="Ships.CellShapes"/>).</summary>
     public char CellAt(int x, int y) => y >= 0 && y < Layout.Length && x >= 0 && x < Layout[y].Length ? Layout[y][x] : '.';

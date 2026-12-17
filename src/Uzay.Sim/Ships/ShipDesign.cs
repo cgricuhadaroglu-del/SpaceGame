@@ -63,26 +63,36 @@ public sealed record ShipStats
 
 public sealed class ShipDesign
 {
+    // The build snapshot shares these dimensions across all muzzle and hit queries.
+    // Keep the two coordinate additions separate to preserve boundary rounding.
+    private readonly Vector2 _halfExtent;
+
     public ShipDesign(Blueprint blueprint, HullDef hull, IReadOnlyList<PlacedPart> parts, ShipStats stats)
     {
         Blueprint = blueprint;
         Hull = hull;
+        SizeClass = hull.SizeClass;
         Parts = parts;
         Stats = stats;
 
         // Kaba yarıçap: gövde köşeleri ve taşan parçalar dahil
-        float r = new Vector2(hull.Width, hull.Height).Length() / 2f;
+        var dimensions = new Vector2(hull.Width, hull.Height);
+        _halfExtent = dimensions / 2f;
+        float r = dimensions.Length() / 2f;
         foreach (var p in parts)
         {
+            CrewRequired += World.Crew.Needed(p.Def);
             var rc = p.Rect;
             foreach (var corner in new[] { new Vector2(rc.X, rc.Y), new Vector2(rc.Right, rc.Y), new Vector2(rc.X, rc.Bottom), new Vector2(rc.Right, rc.Bottom) })
-                r = MathF.Max(r, (corner - new Vector2(hull.Width / 2f, hull.Height / 2f)).Length());
+                r = MathF.Max(r, (corner - _halfExtent).Length());
         }
         Radius = r + Stats.CenterOfMass.Length();
     }
 
     public Blueprint Blueprint { get; }
     public HullDef Hull { get; }
+    internal int SizeClass { get; }
+    internal int CrewRequired { get; }
     public IReadOnlyList<PlacedPart> Parts { get; }
     public ShipStats Stats { get; }
 
@@ -91,10 +101,10 @@ public sealed class ShipDesign
 
     /// <summary>Hücre koordinatını gemi yerel koordinatına çevirir (kütle merkezi = 0,0).</summary>
     public Vector2 CellToLocal(Vector2 cell) =>
-        cell - new Vector2(Hull.Width / 2f, Hull.Height / 2f) - Stats.CenterOfMass;
+        cell - _halfExtent - Stats.CenterOfMass;
 
     public Vector2 LocalToCell(Vector2 local) =>
-        local + Stats.CenterOfMass + new Vector2(Hull.Width / 2f, Hull.Height / 2f);
+        local + Stats.CenterOfMass + _halfExtent;
 
     /// <summary>
     /// Yerel noktada gemi var mı? Önce parçalar (üstteki önce), sonra gövde hücreleri.

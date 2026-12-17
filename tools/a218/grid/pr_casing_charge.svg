@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <!-- Inset heat channels, sight glasses and the cavity behind the impeller. -->
+  <defs>
+    <g id="rail" fill="#ffffff">
+      <rect x="23" y="14" width="19" height="3" opacity=".22"/>
+      <rect x="24" y="15" width="4" height="1"/>
+      <rect x="30" y="15" width="5" height="1" opacity=".86"/>
+      <rect x="37" y="15" width="4" height="1" opacity=".64"/>
+      <rect x="12" y="11" width="10" height="4" opacity=".29"/>
+      <rect x="12" y="12" width="9" height="1"/>
+      <rect x="52" y="16" width="7" height="2" opacity=".36"/>
+      <rect x="53" y="16" width="5" height="1"/>
+      <rect x="44" y="10" width="1" height="2"/>
+      <rect x="40" y="11" width="1" height="2"/>
+      <rect x="48" y="10" width="1" height="2"/>
+    </g>
+  </defs>
+  <use href="#rail"/>
+  <use href="#rail" transform="translate(0,64) scale(1,-1)"/>
+  <g fill="#ffffff">
+    <polygon points="46,28 49,25 49,28" opacity=".46"/>
+    <polygon points="57,25 60,28 57,28" opacity=".46"/>
+    <polygon points="46,36 49,36 49,39" opacity=".46"/>
+    <polygon points="57,36 60,36 57,39" opacity=".46"/>
+    <rect x="46" y="28" width="14" height="8" opacity=".58"/>
+    <rect x="49" y="25" width="8" height="14" opacity=".54"/>
+    <rect x="48" y="27" width="10" height="10" opacity=".58"/>
+    <rect x="61" y="31" width="1" height="2"/>
+    <rect x="51" y="40" width="2" height="1"/>
+  </g>
+</svg>

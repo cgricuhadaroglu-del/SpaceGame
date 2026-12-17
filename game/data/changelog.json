@@ -2,19 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.216",
+      "version": "0.218",
       "date": "2026-12-17",
       "tr": [
-        "Ana menüde altı armadan birini seç. Kruvazörü incelemek için dış kaplama ve güverte görünümleri arasında geçiş yap.",
-        "Filo hangarındaki Medeniyetler sekmesinde portreleri, güverte kaplamalarını, gemi özelliklerini ve limanları karşılaştır.",
-        "Atölyede araçlar Düzenle, Gövde, Katmanlar ve Plan başlıkları altında. Parçayı döndürdüğünde açı, boyut ve yerleşim sonucu anında güncellenir.",
-        "Uçuşta radarın üzerinde mesafe ölç. Hedefleri, yaklaşan tehlikeleri, enerji tüketimini, ikmali ve onarım durumunu takip et."
+        "Kalabalık savaşlarda aynı modeli kullanan sağlam gemiler ortak gövde çiziminden yararlanır. Hasar alan gemilerin kaplaması ayrı güncellenir.",
+        "Sabit kamerada uzak yıldız katmanlarını yeniden kullanıyoruz. Mürettebat, hedef seçimi ve yakınlık hesapları daha az geçici bellek kullanıyor.",
+        "Altı medeniyetin zırhları ışığı farklı yansıtır. Plaka birleşimlerini, girintileri ve bağlantıları görmek için gemiye yaklaş.",
+        "Motor yükü değiştikçe pompa, soğutma kanalları ve egzoz çevresindeki ışığı izle."
       ],
       "en": [
-        "Choose one of six crests on the title screen and switch between armour and deck views.",
-        "Compare portraits, deck fittings, ship data and stations under Cultures in the fleet hangar.",
-        "Workshop tools are grouped by Edit, Hull, Layers and Plan. Rotate a part to inspect its angle, size and fit.",
-        "Hover over the radar to measure distance. Track contacts, hazards, energy demand, ammunition and ongoing repairs."
+        "Intact ships of the same model can share a hull drawing in large battles. Damaged ships update independently.",
+        "Distant sky layers are reused with a stationary camera. Crew, targeting and proximity checks allocate less temporary memory.",
+        "Armour reflects light differently across six cultures. Zoom in to inspect plate joints, recesses and clamps.",
+        "Watch the pumps, cooling channels and light around the exhaust as engine load changes."
       ]
     }
   ]

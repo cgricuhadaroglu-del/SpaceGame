@@ -1,5 +1,5 @@
-# GitHub ve A216 dağıtımı
+# GitHub ve A218 dağıtımı
 
-`main` dalında A216 kaynakları ve [derleme adımları](../tools/a216/README.md) bulunur. `oynanabilir` dalında aynı sürümün kurulum ve doğrulama bilgileri yer alır. Windows arşivi ayrı dağıtılır.
+`main` dalında A218 kaynakları ve [derleme adımları](../tools/a218/README.md) bulunur. `oynanabilir` dalında aynı sürümün kurulum ve doğrulama bilgileri yer alır. Windows arşivi ayrı dağıtılır.
 
 Yalnızca ileri yönlü güncellemeler yapın. Git geçmişini yeniden yazmayın. Kişisel yolları, kimlik bilgilerini, derleme çıktılarını, arşivleri ve test ekran görüntülerini kaynak dalına eklemeyin. Git LFS kullanılmaz.

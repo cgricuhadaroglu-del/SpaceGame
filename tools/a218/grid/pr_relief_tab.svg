@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="tooth">
+      <rect width="18" height="7" fill="#132c3b"/>
+      <polygon points="18,7 18,0 25,0" fill="#132c3b"/>
+      <rect y="1" width="15" height="3" fill="#648393"/>
+      <rect width="16" height="1" fill="#cedfd9"/>
+      <polygon points="14,1 18,1 14,5" fill="#8aa7b0"/>
+    </g>
+    <g id="cap">
+      <rect x="11" y="9" width="42" height="17"/>
+      <rect x="11" y="26" width="18" height="24"/>
+      <polygon points="29,26 29,50 53,26"/>
+    </g>
+  </defs>
+  <use xlink:href="#cap" x="4" y="6" fill="#1e3442" opacity=".6"/>
+  <use xlink:href="#cap" x="2" y="4" fill="#0f1a24"/>
+  <use xlink:href="#cap" x="1" y="2" fill="#6d8491"/>
+  <use xlink:href="#cap" fill="#f9fff1"/>
+  <use xlink:href="#cap" transform="translate(4 3) scale(.89)" fill="#a9bcc2"/>
+  <use xlink:href="#tooth" x="22" y="16"/>
+  <use xlink:href="#tooth" x="18" y="25"/>
+  <use xlink:href="#tooth" x="14" y="34"/>
+  <rect x="15" y="13" width="4" height="4" fill="#2c495a"/>
+  <rect x="16" y="14" width="2" height="2" fill="#e2b686"/>
+</svg>

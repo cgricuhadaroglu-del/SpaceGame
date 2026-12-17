@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="384" height="128" viewBox="0 0 192 64">
+  <!-- Longitudinal service channel. Two staggered covers expose the return pipe. -->
+  <defs>
+    <g id="seat">
+      <rect x="12" y="11" width="152" height="40"/>
+      <rect x="4" y="19" width="8" height="24"/>
+      <polygon points="12,11 12,19 4,19"/>
+      <polygon points="4,43 12,43 12,51"/>
+      <rect x="164" y="23" width="21" height="16"/>
+      <rect x="164" y="11" width="9" height="12"/>
+      <polygon points="173,11 173,23 185,23"/>
+      <polygon points="164,39 176,39 164,51"/>
+    </g>
+    <g id="cover">
+      <rect x="11" width="47" height="21"/>
+      <rect x="58" width="16" height="5"/>
+      <polygon points="58,5 74,5 58,21"/>
+      <rect y="11" width="11" height="10"/>
+      <polygon points="0,11 11,11 11,0"/>
+    </g>
+    <g id="strap">
+      <rect width="10" height="18" fill="#0d1824"/>
+      <rect x="1" width="7" height="16" fill="#526b7d"/>
+      <rect x="2" width="5" height="15" fill="#a3b9be"/>
+      <rect x="1" width="7" height="3" fill="#e3ebe2"/>
+      <rect x="3" y="5" width="3" height="6" fill="#465461"/>
+      <rect x="3" y="6" width="3" height="2" fill="#182833"/>
+      <rect x="2" y="14" width="5" height="1" fill="#546670"/>
+    </g>
+    <g id="saddle">
+      <rect width="19" height="20" fill="#060f1b"/>
+      <rect width="17" height="19" fill="#6d8696"/>
+      <rect x="2" y="2" width="13" height="15" fill="#142230"/>
+      <rect x="5" y="2" width="8" height="15" fill="#864133"/>
+      <rect x="6" y="3" width="5" height="12" fill="#b96334"/>
+      <rect x="6" y="4" width="5" height="5" fill="#ffca75"/>
+      <rect x="7" y="4" width="2" height="4" fill="#fffac2"/>
+      <rect y="9" width="16" height="4" fill="#243744"/>
+      <rect y="9" width="16" height="2" fill="#9e9990"/>
+    </g>
+  </defs>
+  <use xlink:href="#seat" x="3" y="7" fill="#172533" opacity=".45"/>
+  <use xlink:href="#seat" x="2" y="5" fill="#223645"/>
+  <use xlink:href="#seat" x="1" y="2" fill="#5f7682"/>
+  <use xlink:href="#seat" fill="#f7fff3"/>
+  <use xlink:href="#seat" transform="translate(4 3) scale(.955)" fill="#546a7b"/>
+  <rect x="10" y="21" width="155" height="26" fill="#101f2c"/>
+  <rect x="18" y="15" width="144" height="13" fill="#1a2c38"/>
+  <polygon points="165,26 180,26 165,41" fill="#071827"/>
+  <rect x="12" y="33" width="153" height="12" fill="#101822"/>
+  <rect x="12" y="33" width="148" height="10" fill="#753c2a"/>
+  <rect x="12" y="34" width="146" height="6" fill="#d27a3e"/>
+  <rect x="14" y="35" width="146" height="2" fill="#ffda8a"/>
+  <rect x="87" y="35" width="37" height="2" fill="#fff8bd"/>
+  <rect x="18" y="41" width="129" height="2" fill="#a5502c"/>
+  <use xlink:href="#strap" x="19" y="29"/>
+  <use xlink:href="#strap" x="48" y="29"/>
+  <use xlink:href="#strap" x="74" y="29"/>
+  <use xlink:href="#saddle" x="85" y="19"/>
+  <use xlink:href="#saddle" x="106" y="19"/>
+  <use xlink:href="#cover" x="12" y="16" fill="#071827"/>
+  <use xlink:href="#cover" x="11" y="13" fill="#8ca1aa"/>
+  <use xlink:href="#cover" x="10" y="10" fill="#fcfff0"/>
+  <use xlink:href="#cover" transform="translate(13 12) scale(.9)" fill="#c7d1d1"/>
+  <polygon points="22,13 22,27 36,13" fill="#f2f4e9"/>
+  <polygon points="68,12 53,27 53,12" fill="#aebfc4"/>
+  <rect x="27" y="20" width="22" height="4" fill="#819aaa"/>
+  <rect x="28" y="20" width="14" height="2" fill="#122c3f"/>
+  <rect x="28" y="24" width="22" height="1" fill="#fcfff3"/>
+  <g transform="translate(184 50) rotate(180)">
+    <use xlink:href="#cover" x="-2" y="-5" fill="#091827"/>
+    <use xlink:href="#cover" fill="#718992"/>
+    <use xlink:href="#cover" x="1" y="3" fill="#f4f6e6"/>
+    <use xlink:href="#cover" transform="translate(4 4) scale(.89)" fill="#acbdc3"/>
+    <rect x="21" y="8" width="28" height="7" fill="#536773"/>
+    <rect x="22" y="9" width="26" height="4" fill="#081928"/>
+    <rect x="23" y="10" width="14" height="2" fill="#53daee"/>
+    <rect x="39" y="10" width="4" height="2" fill="#e6fcff"/>
+  </g>
+  <rect x="133" y="13" width="27" height="4" fill="#889ca9"/>
+  <rect x="139" y="13" width="12" height="2" fill="#ffffff"/>
+</svg>
