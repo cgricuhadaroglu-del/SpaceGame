@@ -19,7 +19,12 @@ public class TrafficTests
         sim.SetupGalaxy(GalaxyGenerator.Generate(Def, Eco, seed), Eco);
         sim.BasicDesign = ShipBuilder.Build(TestData.LoadBlueprint(Eco.BasicShip), Cat).Design;
         sim.PirateDesign = ShipBuilder.Build(TestData.LoadBlueprint(Eco.PirateShip), Cat).Design;
-        foreach (var id in Eco.TraderShips) sim.TraderDesigns.Add(ShipBuilder.Build(TestData.LoadBlueprint(id), Cat).Design);
+        foreach (var id in Eco.TraderShips)
+        {
+            var trader = ShipBuilder.Build(TestData.LoadBlueprint(id), Cat).Design;
+            Assert.NotNull(trader);
+            sim.TraderDesigns.Add(trader);
+        }
         sim.PiratesEnabled = false;
         return sim;
     }

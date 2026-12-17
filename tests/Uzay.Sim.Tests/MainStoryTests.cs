@@ -20,8 +20,8 @@ public class MainStoryTests
         return sim;
     }
 
-    private static ArcState Main(Simulation sim) => MainStory.State(sim, MainStory.MainId)!;
-    private static StoryStep Cur(Simulation sim) => MainStory.CurrentStep(sim, Main(sim))!;
+    private static ArcState MainArc(Simulation sim) => MainStory.State(sim, MainStory.MainId)!;
+    private static StoryStep Cur(Simulation sim) => MainStory.CurrentStep(sim, MainArc(sim))!;
 
     private static void Tick(Simulation sim, int frames = 1)
     {
@@ -31,7 +31,7 @@ public class MainStoryTests
     private static void DoSite(Simulation sim)
     {
         var p = sim.PlayerShip!;
-        var pos = MainStory.SitePosition(sim, Main(sim), Cur(sim))!.Value;
+        var pos = MainStory.SitePosition(sim, MainArc(sim), Cur(sim))!.Value;
         for (int i = 0; i < 60 * 15 && Cur(sim).Alts?.Any(a => a.Type == "site") == true; i++)
         {
             p.Teleport(pos, 0); p.Velocity = Vector2.Zero;
@@ -87,7 +87,7 @@ public class MainStoryTests
     public void ActOne_End_OpensEraTwo_ByTrade()
     {
         var sim = Sim();
-        var main = Main(sim);
+        var main = MainArc(sim);
         int net = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_net");
         main.Step = net;
         MainStory.State(sim, "main")!.Progress.Clear();
@@ -163,7 +163,7 @@ public class MainStoryTests
     {
         var sim = Sim();
         int table = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_table");
-        Main(sim).Step = table;
+        MainArc(sim).Step = table;
         Dock(sim);
         Assert.True(MainStory.Choose(sim, "main", "secret"));
         // gizli yol kendi dalına gider ya da ortak gövdeye; her durumda Kehribar/Mavi'ye özel dal atlanır
@@ -239,12 +239,12 @@ public class MainStoryTests
         foreach (var (opt, job) in new[] { ("amber", "m1_job_amber"), ("azure", "m1_job_azure"), ("secret", "m1_job_secret") })
         {
             var sim = Sim();
-            Main(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_table");
+            MainArc(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m1_table");
             Dock(sim);
             Assert.True(MainStory.Choose(sim, "main", opt));
             Assert.Equal(job, Cur(sim).Id);
             // işi bitirince diğer iki iş atlanır, ortak gövdeye (m1_dust) dönülür
-            var s = Main(sim);
+            var s = MainArc(sim);
             int i = StoryBook.Main!.Steps.FindIndex(x => x.Id == job);
             Assert.Equal("m1_dust", string.IsNullOrEmpty(StoryBook.Main.Steps[i].Next) ? StoryBook.Main.Steps[i + 1].Id : StoryBook.Main.Steps[i].Next);
         }
@@ -267,9 +267,9 @@ public class MainStoryTests
     {
         var sim = Sim();
         Assert.False(MainStory.FinalReady(sim));
-        Main(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m4_lastkeeper");
+        MainArc(sim).Step = StoryBook.Main!.Steps.FindIndex(s => s.Id == "m4_lastkeeper");
         Assert.False(MainStory.FinalReady(sim));
-        Main(sim).Step = StoryBook.Main.Steps.FindIndex(s => s.Id == "m4_choice");
+        MainArc(sim).Step = StoryBook.Main.Steps.FindIndex(s => s.Id == "m4_choice");
         Assert.True(MainStory.FinalReady(sim));
     }
 
@@ -318,7 +318,7 @@ public class MainStoryTests
     public void StoryReward_UnlocksRaceHistoryCard()
     {
         var sim = Sim();
-        var s = Main(sim);
+        var s = MainArc(sim);
         Assert.False(Codex.IsUnlocked(sim, "lore:race_pirates"));
         s.Step = StoryBook.Main!.Steps.FindIndex(x => x.Id == "m1_crows");
         s.Progress.Clear();
@@ -362,7 +362,7 @@ public class MainStoryTests
     public void StillAlt_NeedsStillnessAndSilence()
     {
         var sim = Sim();
-        var s = Main(sim);
+        var s = MainArc(sim);
         s.Step = StoryBook.Main!.Steps.FindIndex(x => x.Id == "m1_watcher");
         s.Progress.Clear();
         var p = sim.PlayerShip!;
@@ -420,7 +420,7 @@ public class MainStoryTests
         var sim = Sim();
         var late = sim.MainStory.Arcs.First(a => a.Id == "t_famine");
         Assert.False(MainStory.Ready(sim, late));
-        Main(sim).Done = true;
+        MainArc(sim).Done = true;
         Assert.True(MainStory.Ready(sim, late));
         var ghost = sim.MainStory.Arcs.First(a => a.Id == "t_ghost");
         var bait = sim.MainStory.Arcs.First(a => a.Id == "t_bait");
@@ -441,7 +441,7 @@ public class MainStoryTests
         Assert.True(steps.Count(x => x.Id.StartsWith("c")) >= 12);
         var sim = Sim();
         int Idx(string id) => steps.FindIndex(x => x.Id == id);
-        void Pick(string step, string opt) { Main(sim).Step = Idx(step); Assert.True(MainStory.Choose(sim, MainStory.MainId, opt), step + "/" + opt); }
+        void Pick(string step, string opt) { MainArc(sim).Step = Idx(step); Assert.True(MainStory.Choose(sim, MainStory.MainId, opt), step + "/" + opt); }
         MainStory.ApplyFlags(sim, "nehir_met,nehir_aboard");
         var reach = steps[^2].Choice!.First(o => o.Id == "reach");
         Assert.False(MainStory.CanChoose(sim, reach));
@@ -461,7 +461,7 @@ public class MainStoryTests
         var sim = Sim();
         var steps = StoryBook.Main!.Steps;
         MainStory.ApplyFlags(sim, "nehir_met,nehir_aboard");
-        Main(sim).Step = steps.Count - 2;
+        MainArc(sim).Step = steps.Count - 2;
         Assert.True(MainStory.Choose(sim, MainStory.MainId, "go"));
         Assert.False(MainStory.HasFlag(sim, "nehir_aboard"));
         sim.Ending = "orun";

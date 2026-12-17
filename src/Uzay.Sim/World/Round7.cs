@@ -305,19 +305,26 @@ public static class Groups
     /// <summary>Etkin gruba "şuna saldır".</summary>
     public static int Attack(Simulation sim, Ship target)
     {
-        var ships = Targets(sim).Where(s => s.MaxWeaponRange > 0).ToList();
+        if (target.Destroyed || target.Disabled || target.Surrendered || sim.FindShip(target.Id) != target ||
+            target.Faction == (sim.PlayerShip?.Faction ?? 0)) return 0;
+        var ships = Targets(sim).Where(s => s.MaxWeaponRange > 0 && s.Faction != target.Faction).ToList();
         foreach (var s in ships) { s.Order = FleetOrder.Attack; s.OrderTarget = target.Id; s.HoldAtStation = false; s.FleetState = FleetState.Working; }
         return ships.Count;
     }
 
     private static List<Ship> Targets(Simulation sim) =>
-        Fleet.Members(sim).Where(s => sim.Mech.ActiveGroup == 0 || s.Group == sim.Mech.ActiveGroup).Where(s => s.Order != FleetOrder.Scout).ToList();
+        Fleet.Members(sim).Where(s => sim.Mech.ActiveGroup == 0 || s.Group == sim.Mech.ActiveGroup).Where(s => !s.Disabled && s.Order != FleetOrder.Scout).ToList();
 
     /// <summary>Kapıdan kaçış (görev 126, karar 316-317): grup en yakın kapıya gider ve komşu sisteme çıkar. Moral düşer.</summary>
     public static int GateRetreat(Simulation sim)
     {
         var ships = Targets(sim);
-        foreach (var s in ships) { s.Order = FleetOrder.GateRetreat; s.HoldAtStation = false; s.FleetState = FleetState.Working; s.OrderTarget = 0; }
+        foreach (var s in ships)
+        {
+            s.Order = FleetOrder.GateRetreat; s.HoldAtStation = false; s.FleetState = FleetState.Working; s.OrderTarget = 0;
+            s.Control.TargetId = null; s.Control.Fire = false;
+            Waypoints.Clear(sim, s);
+        }
         if (ships.Count > 0) sim.Morale = MathF.Max(0, sim.Morale - 3 * ships.Count);
         return ships.Count;
     }
@@ -325,7 +332,7 @@ public static class Groups
     /// <summary>Kapıya varan kaçak gemiler komşu sistemde bekleyen gruba geçer.</summary>
     internal static void StepRetreat(Simulation sim)
     {
-        foreach (var s in Fleet.Members(sim).Where(s => s.Order == FleetOrder.GateRetreat).ToList())
+        foreach (var s in Fleet.Members(sim).Where(s => !s.Disabled && s.Order == FleetOrder.GateRetreat).ToList())
         {
             var gate = sim.CurrentSystem.Gates.OrderBy(g => Vector2.DistanceSquared(g.Position, s.Position)).FirstOrDefault();
             if (gate is null) { s.Order = FleetOrder.Escort; continue; }

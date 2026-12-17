@@ -47,7 +47,7 @@ public class PrizeTests
         Assert.True(pirate.HullHp <= pirate.HullMax * Prize.DisableAt || pirate.Cells!.CoreLost || Uzay.Sim.Combat.HullDamage.Helpless(pirate)); // eşik ya da çekirdek kaybı (v0.52)
         Assert.Null(CombatModel.FindNearestHostile(p, sim, 500));
         for (int i = 0; i < 120; i++) sim.Update(1.0 / 60);
-        Assert.Empty(sim.Projectiles.Where(x => x.Faction == 1));
+        Assert.DoesNotContain(sim.Projectiles, x => x.Faction == 1);
     }
 
     [Fact]

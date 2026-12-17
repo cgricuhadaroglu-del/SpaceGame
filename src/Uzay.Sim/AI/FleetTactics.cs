@@ -56,6 +56,7 @@ public static class FleetTactics
         public readonly Wing[] Wings = [new(),new()];
         public readonly Dictionary<int,FleetManeuver> Orders = new(MaxShips);
         public bool Started, InContact;
+        public int Searches;
         public Vector2 Origin;
         public int SystemId;
 
@@ -72,11 +73,13 @@ public static class FleetTactics
                 Wings[1].Reset();
             }
             Started = false;
+            Searches = 0;
         }
 
         public void Prepare(Simulation sim, Vector2 origin)
         {
             Started = true;
+            Searches++;
             SystemId = sim.CurrentSystem.Id;
             Origin = origin;
             InContact = false;
@@ -131,7 +134,12 @@ public static class FleetTactics
         if (sim.Ships.Count < Minimum*2 || !CanJoin(sim,ship) || (uint)target.Faction>1 ||
             ship.Faction == target.Faction || Vector2.DistanceSquared(ship.Position,target.Position)>120*120) return;
         var board = Boards.GetValue(sim,static s=>new Board(s));
-        if (!board.Started) board.Prepare(sim,(ship.Position+target.Position)*.5f);
+        // An isolated duel may be processed first. Bound the search for another
+        // engagement and never replace an established formation mid-step.
+        var origin = (ship.Position+target.Position)*.5f;
+        if (!board.Started || (!board.InContact && board.Searches < 3 &&
+            Vector2.DistanceSquared(origin,board.Origin) > Radius*Radius))
+            board.Prepare(sim,origin);
         if (!board.InContact || board.Orders.Count>=MaxShips ||
             Vector2.DistanceSquared(ship.Position,board.Origin)>Radius*Radius ||
             board.Orders.ContainsKey(ship.Id)) return;

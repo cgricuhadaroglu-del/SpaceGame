@@ -31,6 +31,7 @@ public static class FleetAi
         ref var c = ref ship.Control;
         c.Mine = false;
         c.Fire = false;
+        c.TargetId = null;
         var player = sim.PlayerShip;
 
         // kapıdan kaçış (görev 126): her şeyden önce
@@ -61,6 +62,14 @@ public static class FleetAi
 
         if (ship.Order == FleetOrder.Scout) { ScoutStep(ship, sim); return; }
 
+        // Çağrı süresince yakın tehdit ve odak ateşi eskortu dizilişten koparmasın.
+        if (sim.Mech.RallyTimer > 0 && ship.Order == FleetOrder.Escort &&
+            player is { Destroyed: false, Disabled: false })
+        {
+            FollowPoint(ship, FormationSpot(sim, player, ship.FleetSlot), player.Velocity);
+            return;
+        }
+
         // odak ateşi (görev 95): oyuncunun hedefine hepsi birden
         bool armedF = ship.MaxWeaponRange > 0;
         if (armedF && sim.Mech.FocusFire && ship.Order != FleetOrder.Mine && ship.Order != FleetOrder.Trade && player is not null
@@ -71,7 +80,7 @@ public static class FleetAi
         // grup emirleri (görev 124): belirli hedefe saldır, noktaya git (orada yakına gelenle savaşır)
         if (ship.Order == FleetOrder.Attack && ship.OrderTarget != 0)
         {
-            if (armedF && sim.FindShip(ship.OrderTarget) is { Destroyed: false, Disabled: false } ot) { Fight(ship, ot); return; }
+            if (armedF && sim.FindShip(ship.OrderTarget) is { Destroyed: false, Disabled: false, Surrendered: false } ot && ot.Faction != ship.Faction) { Fight(ship, ot); return; }
             ship.OrderTarget = 0; ship.Order = FleetOrder.Move; ship.MoveTarget = ship.Position;
         }
         if (ship.Order == FleetOrder.Move)

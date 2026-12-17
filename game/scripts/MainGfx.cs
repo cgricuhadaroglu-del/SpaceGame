@@ -70,7 +70,7 @@ public partial class Main
             };
             _ambient.Color = _ambient.Color.Lerp(amb.Lerp(sc, 0.08f), 0.05f);
         }
-        bool betrayal = _sim is not null && Uzay.Sim.World.MainStory.State(_sim, "main") is { } bms && Uzay.Sim.World.MainStory.CurrentStep(_sim, bms)?.Id == "c4_betrayal";
+        bool betrayal = Uzay.Sim.World.MainStory.State(_sim, "main") is { } bms && Uzay.Sim.World.MainStory.CurrentStep(_sim, bms)?.Id == "c4_betrayal";
         _gfx.Grey = betrayal; AudioDirector.Hush = betrayal;
         _gfx.SetMood(_background.Mood ?? "");
         _gfx.Post.SetTint(_background.Mood switch

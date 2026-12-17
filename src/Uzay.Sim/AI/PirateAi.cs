@@ -47,7 +47,7 @@ public static class PirateAi
         for (int i = 0; i < ships.Count; i++)
         {
             var candidate = ships[i];
-            if (candidate.Band == ship.Band && candidate.Leader && !candidate.Destroyed && !candidate.Disabled)
+            if (candidate.Faction == ship.Faction && candidate.Band == ship.Band && candidate.Leader && !candidate.Routed && !candidate.Destroyed && !candidate.Disabled)
                 return candidate;
         }
         return null;
@@ -61,7 +61,7 @@ public static class PirateAi
         {
             var o = ships[i];
             if (o == ship || o.Faction != ship.Faction || o.Ai != AiKind.Pirate || o.Destroyed || o.Disabled ||
-                !(o.HullHp >= o.HullMax * 0.4f)) continue;
+                o.Routed || o.Intent is World.Intent.Withdraw or World.Intent.Flee || !(o.HullHp >= o.HullMax * 0.4f)) continue;
             float d = Vector2.DistanceSquared(o.Position, ship.Position);
             // Match stable OrderBy: keep the first ship at the same distance.
             if (mate == null || d.CompareTo(distance) < 0) { mate = o; distance = d; }
@@ -73,7 +73,7 @@ public static class PirateAi
     {
         // akın lideri hedef gösterir (görev 145): akın aynı hedefe yüklenir
         Ship? lead = LeaderOf(ship, sim.Ships);
-        var leadTarget = lead?.Control.TargetId is int lt && sim.FindShip(lt) is { Destroyed: false, Disabled: false } ltg && Vector2.Distance(ltg.Position, ship.Position) < 160f ? ltg : null;
+        var leadTarget = lead?.Control.TargetId is int lt && sim.FindShip(lt) is { Destroyed: false, Disabled: false } ltg && ltg.Faction != ship.Faction && Vector2.Distance(ltg.Position, ship.Position) < 160f ? ltg : null;
         var target = leadTarget ?? FocusTarget(ship, sim) ?? CombatModel.FindNearestHostile(ship, sim, 120f);
         // toz bulutsusu: içindeki gemi yarı menzilden fark edilir (görev 46)
         if (target is not null && Vector2.Distance(target.Position, ship.Position) > 120f * World.Nebulae.DetectFactor(sim, target) * World.Celestials.DetectFactor(sim, target)) target = null;

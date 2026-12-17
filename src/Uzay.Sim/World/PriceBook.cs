@@ -1,7 +1,13 @@
 namespace Uzay.Sim.World;
 
 /// <summary>Bir istasyonda görülen fiyat: alış (oyuncunun ödediği) ve satış (oyuncunun aldığı), görüldüğü oyun saniyesi.</summary>
-public sealed record PriceQuote(string StationId, int System, string Good, float Buy, float Sell, float Seen);
+public sealed record PriceQuote(string StationId, int System, string Good, float Buy, float Sell, float Seen)
+{
+    // Optional for legacy saves and reports that only quote a unit price.
+    public MarketDepth? Depth { get; init; }
+}
+
+public sealed record MarketDepth(float Stock, float Target, float BasePrice, float SellFactor);
 
 /// <summary>
 /// Bilinen fiyatlar defteri (görev 52; karar 327 "keşfedilmeyen bilinmez" ile uyumlu: yalnız kenetlenilen istasyonlar).
@@ -20,13 +26,21 @@ public static class PriceBook
     public static void Record(Simulation sim, Station st, int sys)
     {
         float now = Career.Get(sim, "play_time");
+        if ((uint)sys >= sim.Galaxy.Systems.Count) return;
         var system = sim.Galaxy[sys];
         foreach (var m in st.Market)
         {
             float buy = Economy.UnitPrice(sim, system, m, true);
             float sell = Economy.UnitPrice(sim, system, m, false);
-            if (float.IsFinite(buy) && float.IsFinite(sell) && buy > 0 && sell > 0)
-                sim.Prices[Key(st.Id, m.Good)] = new PriceQuote(st.Id, sys, m.Good, buy, sell, now);
+            string key = Key(st.Id, m.Good);
+            var depth = Economy.Snapshot(sim, system, m);
+            if (!float.IsFinite(buy) || buy <= 0 || !float.IsFinite(sell) || sell <= 0 ||
+                !float.IsFinite(now) || !float.IsFinite(Economy.Estimate(depth, 1)))
+            {
+                sim.Prices.Remove(key);
+                continue;
+            }
+            sim.Prices[key] = new PriceQuote(st.Id, sys, m.Good, buy, sell, now) { Depth = depth };
         }
     }
 
@@ -39,11 +53,38 @@ public static class PriceBook
         Record(sim, st);
     }
 
+    // Retain the charted price and age for navigation even after the estimate expires.
+    public const float StaleMinutes = 10;
+    public static float EstimatedSale(Simulation sim, PriceQuote quote, int amount)
+    {
+        float age = AgeMinutes(sim, quote);
+        if (!float.IsFinite(age) || age < 0 || age >= StaleMinutes ||
+            !float.IsFinite(quote.Sell) || quote.Sell <= 0) return float.NaN;
+        if (amount == 1) return quote.Sell;
+        return quote.Depth is { } depth ? Economy.Estimate(depth, amount) : float.NaN;
+    }
+
+    public static IEnumerable<PriceQuote> Destinations(Simulation sim, Station source, string good)
+    {
+        foreach (var q in sim.Prices.Values)
+        {
+            if (q.Good != good || q.StationId == source.Id || !float.IsFinite(q.Sell) || q.Sell <= 0 ||
+                (uint)q.System >= sim.Galaxy.Systems.Count || !float.IsFinite(q.Seen) || q.Seen < 0 ||
+                q.Seen > Career.Get(sim, "play_time")) continue;
+            var system = sim.Galaxy[q.System];
+            // Consult chart identity only, never the remote inventory.
+            if (system.Known && system.Stations.Any(s => s.Id == q.StationId)) yield return q;
+        }
+    }
+
     public static PriceQuote? BestBuy(Simulation sim, string good, string? exceptStation = null) =>
-        sim.Prices.Values.Where(q => q.Good == good && q.StationId != exceptStation).MinBy(q => q.Buy);
+        sim.Prices.Values.Where(q => q.Good == good && q.StationId != exceptStation &&
+            (uint)q.System < sim.Galaxy.Systems.Count && float.IsFinite(q.Buy) && q.Buy > 0 &&
+            (q.Depth is null || q.Depth.Stock >= 1)).MinBy(q => q.Buy);
 
     public static PriceQuote? BestSell(Simulation sim, string good, string? exceptStation = null) =>
-        sim.Prices.Values.Where(q => q.Good == good && q.StationId != exceptStation).MaxBy(q => q.Sell);
+        sim.Prices.Values.Where(q => q.Good == good && q.StationId != exceptStation &&
+            (uint)q.System < sim.Galaxy.Systems.Count && float.IsFinite(q.Sell) && q.Sell > 0).MaxBy(q => q.Sell);
 
     public static IEnumerable<string> Goods(Simulation sim) => sim.Prices.Values.Select(q => q.Good).Distinct();
 

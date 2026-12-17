@@ -5054,7 +5054,7 @@ GRID_BUILT,Layout updated,Yerleşim güncellendi
 GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
 GRID_BUILD_TITLE,Design a ship,Gemi tasarla
 GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
-GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A224,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A224
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A225,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A225
 GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
 GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
 GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
@@ -5414,7 +5414,9 @@ GRID_TD_UNKNOWN,Uncharted,Keşfedilmedi
 GRID_TD_EMPTY,Dock at another station to compare its last recorded prices.,Son fiyatları karşılaştırmak için başka bir istasyona yanaş.
 GRID_TD_NONE,No local market,Yerel pazar yok
 GRID_TD_N,Quantity,Adet
-GRID_TD_DESC,Estimated from the last bid and local purchase total. Excludes travel costs and destination price changes.,Son teklif ile buradaki alış toplamı karşılaştırılır. Yol masrafları ve varıştaki fiyat değişimleri hariçtir.
+GRID_TD_STALE,Old quote,Eski kayıt
+GRID_TD_DEPTH,No recorded stock,Stok bilinmiyor
+GRID_TD_DESC,Batch estimates use stock records under 10 min old. Excludes travel costs.,Toplu satış tahmini için 10 dakikadan yeni stok kaydı gerekir. Yol giderleri hariçtir.
 GRID_TD_FLAG,Restricted cargo,Kaçak mal
 GRID_TD_REFUSE,Trade suspended,Ticaret kapalı
 GRID_TD_OK,Trading open,Ticaret açık
@@ -5431,3 +5433,4 @@ GRID_LEFT_FLANK,Left,Sol
 GRID_RIGHT_FLANK,Right,Sağ
 GRID_CENTER_FORCE,Line,Merkez
 GRID_REGROUP_FORCE,Rally,Toplanma
+GRID_JUMP_FAILED,Jump failed. You are still in the same system.,Atlama başarısız. Aynı sistemdesin.

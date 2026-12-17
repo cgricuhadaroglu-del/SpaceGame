@@ -311,7 +311,7 @@ public class Round6Tests
         foreach (var pr in sim.Ships.Where(s => s.Ai == AiKind.Pirate).ToList()) sim.Remove(pr); // pusuyu temizle
         float before = sim.Credits;
         Run(sim, 200);
-        Assert.Empty(sim.Contracts.Where(x => x.IsEscort));
+        Assert.DoesNotContain(sim.Contracts, x => x.IsEscort);
         Assert.True(sim.Credits > before, "konvoy vardı, ödül ödendi");
         Assert.True(convoy.Trade is null);
     }

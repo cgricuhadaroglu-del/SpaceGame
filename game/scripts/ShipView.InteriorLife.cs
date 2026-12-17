@@ -64,7 +64,7 @@ public partial class ShipView
                 if (room == Room.None && !quarters) continue;
                 float hp = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
                 float flick = hp < 0.5f ? 0.55f + 0.45f * Mathf.Sin(t * 23f + i * 1.7f) * Mathf.Sin(t * 7.3f + i) : 1f;
-                if (room != Room.None) DrawRoomLife(design, p, room, t, t + i * 0.73f, flick);
+                if (room != Room.None) DrawRoomLife(Ship, p, room, t, t + i * 0.73f, flick);
                 if (CrewDetail && _seats.TryGetValue(p, out var seats) && seats.Length > 0) DrawSitters(design, p, room, seats, i);
             }
         DrawDoorLeaves(design, t);

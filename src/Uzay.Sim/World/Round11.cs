@@ -43,6 +43,10 @@ public static class TargetPriority
         {
             int pr = Of(sim, s.Group);
             if (pr == 0 || s.Control.TargetId is null || s.MaxWeaponRange <= 0 || Stances.Of(sim, s.Group) == 3) continue;
+            // Grup önceliği yalnız otomatik hedef seçimi içindir.
+            if (s.Disabled || s.FleetState == FleetState.Retreating || s.Order == FleetOrder.GateRetreat ||
+                (s.Order == FleetOrder.Attack && s.OrderTarget != 0) ||
+                (sim.Mech.FocusFire && sim.PlayerShip is { } p && s.Control.TargetId == (p.Control.TargetId ?? p.CurrentTargetId))) continue;
             Ship? best = null; float bestScore = float.MinValue;
             foreach (var o in sim.Ships)
             {

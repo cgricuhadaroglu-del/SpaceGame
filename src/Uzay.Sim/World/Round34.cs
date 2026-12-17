@@ -227,19 +227,24 @@ public static class Rally
 {
     public const float Duration = 10f, Cooldown = 20f;
 
+    public static bool CanRecall(Ship s) => s.Ai == AiKind.Wingman && !s.Destroyed && !s.Disabled &&
+        s.Order is not (FleetOrder.Scout or FleetOrder.Trade);
+
     public static int Call(Simulation sim)
     {
-        if (sim.PlayerShip is null || sim.Mech.RallyCd > 0) return 0;
+        if (sim.PlayerShip is not { Destroyed: false, Disabled: false } || sim.Mech.RallyCd > 0) return 0;
         int n = 0;
         foreach (var s in Fleet.Members(sim))
         {
-            if (s.Order == FleetOrder.Scout || s.Order == FleetOrder.Trade) continue;
+            if (!CanRecall(s)) continue;
+            s.Control.TargetId = null; s.Control.Fire = false;
             s.Order = FleetOrder.Escort; s.OrderTarget = 0; s.HoldAtStation = false; s.FleetState = FleetState.Working;
             Waypoints.Clear(sim, s);
             n++;
         }
+        if (n == 0) return 0;
         sim.Mech.RallyTimer = Duration; sim.Mech.RallyCd = Cooldown;
-        if (n > 0) Career.Add(sim, "rallies");
+        Career.Add(sim, "rallies");
         return n;
     }
 

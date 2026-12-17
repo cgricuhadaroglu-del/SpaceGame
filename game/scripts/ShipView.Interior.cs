@@ -1,5 +1,6 @@
 using Godot;
 using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
 using Uzay.Sim.Ships;
 
 namespace Uzay.Game;
@@ -1099,8 +1100,9 @@ public partial class ShipView
     /// üretici köprüsü (alaşım varsa çalışır, yoksa park), onarım atölyesi kaynak kıvılcımı (gövde hasarlıysa), laboratuvar ekran izi
     /// ve numune ışığı (sakin), amiral harita masası. Ambar, cephanelik, ikmal, konsollar ve kamara sabittir.
     /// </summary>
-    private void DrawRoomLife(ShipDesign design, PlacedPart p, Room kind, float t, float ph, float flick)
+    private void DrawRoomLife(Ship ship, PlacedPart p, Room kind, float t, float ph, float flick)
     {
+        var design = ship.Design;
         var n = PenFor(_t, design, p, 1f);
         RoomXf(_t, n, kind, design, p);
         float W = n.W, H = n.H;
@@ -1109,9 +1111,9 @@ public partial class ShipView
         {
             case Room.Capacitor:
             {
-                float max = Uzay.Sim.World.Capacitors.Max(Ship);
-                float q = max > 0 ? Mathf.Clamp(Ship.Charge / max, 0f, 1f) : 0f;
-                bool feeding = Uzay.Sim.World.Capacitors.Feeding(Ship);
+                float max = Uzay.Sim.World.Capacitors.Max(ship);
+                float q = max > 0 ? Mathf.Clamp(ship.Charge / max, 0f, 1f) : 0f;
+                bool feeding = Uzay.Sim.World.Capacitors.Feeding(ship);
                 var (rows, cols) = CapGrid(n);
                 int total = rows * cols;
                 var col = feeding ? new Color(1f, 0.92f, 0.6f) : new Color(0.45f, 0.9f, 1f);
@@ -1132,7 +1134,7 @@ public partial class ShipView
             }
             case Room.Refinery:
             {
-                bool on = Ship.CargoOf("iron_ore") + Ship.CargoOf("copper_ore") > 0.5f;
+                bool on = ship.CargoOf("iron_ore") + ship.CargoOf("copper_ore") > 0.5f;
                 if (!on) break;
                 float k = 0.5f + 0.5f * Mathf.Sin(ph * 1.3f);
                 n.Disc(1.42f, 0.6f, 0.21f, new Color(1f, 0.5f, 0.14f, (0.75f + 0.15f * k) * flick));
@@ -1142,7 +1144,7 @@ public partial class ShipView
             }
             case Room.Fabricator:
             {
-                bool on = Ship.CargoOf("alloy") >= 1f;
+                bool on = ship.CargoOf("alloy") >= 1f;
                 // çalışırken köprü tablayı tarar; boştayken kıç tarafa park eder
                 float tx = on ? 0.5f + 0.42f * Mathf.Sin(ph * 0.55f) : 0.04f, ty = on ? 0.5f + 0.4f * Mathf.Sin(ph * 1.9f) : 0.5f;
                 float dt = Mathf.Clamp(t - _ilifeT, 0f, 0.1f);
@@ -1168,7 +1170,7 @@ public partial class ShipView
             case Room.RepairBay:
             {
                 // kaynak yalnız gemi hasarlıyken: 2,6 sn'lik döngünün ilk üçte birinde kıvılcım
-                if (Ship.HullHp >= Ship.HullMax * 0.995f) break;
+                if (ship.HullHp >= ship.HullMax * 0.995f) break;
                 float cyc = (ph * 0.38f) % 1f;
                 if (cyc > 0.34f) break;
                 float sp = 0.5f + 0.5f * Mathf.Sin(t * 41f) * Mathf.Sin(t * 17f + 1f);

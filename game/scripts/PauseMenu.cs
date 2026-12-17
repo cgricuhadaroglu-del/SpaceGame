@@ -17,10 +17,6 @@ public partial class PauseMenu : CanvasLayer
     private TabContainer _settingsTabs = null!;
     private PanelFit _fit = null!;
     private ScrollContainer _scroll = null!;
-    /// <summary>Panel görünümü değişti (Main sahneyi yeniden kurar).</summary>
-    public event Action? PanelLookChanged;
-    /// <summary>Sahne yeniden kurulunca menü ayarlar sekmesinde açılsın.</summary>
-    public static bool ReopenSettings;
     private GridContainer _keyGrid = null!;
     private string? _waitingKey;
     private Button _loadButton = null!;

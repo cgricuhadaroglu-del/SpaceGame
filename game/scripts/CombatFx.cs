@@ -411,7 +411,7 @@ public partial class CombatFx : Node2D
 
     public override void _Draw()
     {
-        if (_sim is null) return;
+        if (_sim is not { } sim) return;
 
 
         // Füze izleri: kıvrımlı, uca doğru sıcaklaşan şerit (görev 114)
@@ -430,7 +430,7 @@ public partial class CombatFx : Node2D
         // Mermiler (görev 113): parlak çekirdek + yumuşak hale + iz
         float time = (float)Time.GetTicksMsec() / 1000f;
         bool far = (GetViewport()?.GetCamera2D()?.Zoom.X ?? 1f) < 0.42f;
-        foreach (var p in _sim.Projectiles)
+        foreach (var p in sim.Projectiles)
         {
             var pos = Units.ToPixels(p.InterpolatedPosition(_alpha));
             if (!Cull.HasPoint(pos)) continue;
@@ -605,7 +605,7 @@ public partial class CombatFx : Node2D
                 case CombatEventKind.Fired:
                 {
                     // v0.65: parlama kayan namlu ucunu izler (gemi ilerler, namlu geri teper; ışık yerinde kalmaz)
-                    if (f.Ship > 0 && _sim?.FindShip(f.Ship) is { } fs)
+                    if (f.Ship > 0 && sim.FindShip(f.Ship) is { } fs)
                     {
                         float fa0 = fs.InterpolatedAngle(_alpha);
                         f.Pos = Units.ToPixels(fs.InterpolatedPosition(_alpha)) + (f.Local + (Recoil?.Invoke(f.Ship, f.Part) ?? Vector2.Zero)).Rotated(fa0);
@@ -731,7 +731,7 @@ public partial class CombatFx : Node2D
         DrawMining();
 
         // Hedef işareti (köşe parantezleri)
-        if (MarkedTargetId is int id && _sim.FindShip(id) is { } target)
+        if (MarkedTargetId is int id && sim.FindShip(id) is { } target)
         {
             var center = Units.ToPixels(target.InterpolatedPosition(_alpha));
             float r = target.Design.Radius * U + 8f;

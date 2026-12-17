@@ -51,4 +51,62 @@ public class WorkshopBatchTests
         Assert.Null(Move(old,[old[1]],1,0,true));
         Assert.Null(Move(old,[old[0],old[1]],1,0,true));
     }
+
+    [Fact]
+    public void CategoryMoveKeepsFirstPickedModuleWhenNarrowing()
+    {
+        PartPlacement[] parts=[new("laser",1,.5f),new("cannon",3,.5f),new("laser",5,.5f)];
+        var group=WorkshopBatch.Match(parts,parts[1],true,Get);
+        var edit=Move(parts,group.ToArray(),0,1)!;
+        Assert.Equal("cannon",edit.Selection[0].Part);
+        var only=Assert.Single(WorkshopBatch.Match(edit.Parts,edit.Selection[0],false,Get));
+        Assert.Equal(parts[1] with {Y=1.5f},only);
+    }
+
+    [Fact]
+    public void FourTurnsDoNotWalkEvenWidthGroupAcrossDeck()
+    {
+        PartPlacement[] original=[new("corridor",1.5f,1.5f),new("corridor",2.5f,1.5f)];
+        var turn=new WorkshopBatch.Turn();
+        var parts=original.ToList();
+        var history=new EditHistory<List<PartPlacement>>();
+        for(int n=0;n<4;n++)
+        {
+            var preview=turn.Preview(parts,1);
+            var edit=WorkshopBatch.TryTurn(Deck,parts,parts,preview,Get,BuildSettings.Default)!;
+            Assert.Equal(preview,edit.Parts);
+            history.Push(parts);
+            parts=edit.Parts;
+        }
+        Assert.Equal(original,parts);
+        var previous=history.Undo(parts)!;
+        Assert.Equal(270,previous[0].Rot);
+        Assert.Equal(original,history.Redo(previous)!);
+    }
+
+    [Fact]
+    public void TurnCannotLandOnIdenticalUnselectedPart()
+    {
+        PartPlacement[] parts=[new("corridor",1.5f,1.5f),new("corridor",2.5f,1.5f),
+                               new("corridor",2.5f,.5f,90)];
+        var pick=parts[..2];
+        var preview=new WorkshopBatch.Turn().Preview(pick,1);
+        Assert.Equal(parts[2],preview[0]);
+        Assert.Null(WorkshopBatch.TryTurn(Deck,parts,pick,preview,Get,BuildSettings.Default));
+        Assert.Equal(pick,parts[..2]);
+    }
+
+    [Fact]
+    public void FlipIsReversibleAndDoesNotReorderUnselectedEquipment()
+    {
+        PartPlacement[] parts=[new("corridor",1.5f,.5f),new("laser",5,1.5f),new("corridor",1.5f,1.5f,90)];
+        PartPlacement[] pick=[parts[2],parts[0]];
+        var turn=new WorkshopBatch.Turn();
+        var preview=turn.Preview(pick,0);
+        var flip=WorkshopBatch.TryTurn(Deck,parts,pick,preview,Get,BuildSettings.Default)!;
+        Assert.Same(parts[1],flip.Parts[1]);
+        Assert.Equal(270,flip.Selection[0].Rot);
+        Assert.Equal(preview,flip.Selection);
+        Assert.Equal(pick,turn.Preview(flip.Selection,0));
+    }
 }

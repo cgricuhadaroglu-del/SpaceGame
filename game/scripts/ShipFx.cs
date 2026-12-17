@@ -34,7 +34,6 @@ public partial class ShipFx : Node2D
 
     private sealed partial class Layer : Node2D
     {
-        public ShipFx Owner = null!;
         public System.Action<Layer> Paint = null!;
         public override void _Draw() => Paint(this);
     }
@@ -42,9 +41,9 @@ public partial class ShipFx : Node2D
     public override void _Ready()
     {
         var add = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add, LightMode = CanvasItemMaterial.LightModeEnum.Unshaded };
-        _under = new Layer { Owner = this, Paint = l => DrawKind(l, Kind.Trail), ZIndex = -1, Material = add };
-        _smoke = new Layer { Owner = this, Paint = l => DrawKind(l, Kind.Smoke), ZIndex = 5, Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
-        _glow = new Layer { Owner = this, Paint = l => DrawKind(l, Kind.Spark), ZIndex = 6, Material = add };
+        _under = new Layer { Paint = l => DrawKind(l, Kind.Trail), ZIndex = -1, Material = add };
+        _smoke = new Layer { Paint = l => DrawKind(l, Kind.Smoke), ZIndex = 5, Material = new CanvasItemMaterial { LightMode = CanvasItemMaterial.LightModeEnum.Unshaded } };
+        _glow = new Layer { Paint = l => DrawKind(l, Kind.Spark), ZIndex = 6, Material = add };
         AddChild(_under); AddChild(_smoke); AddChild(_glow);
     }
 

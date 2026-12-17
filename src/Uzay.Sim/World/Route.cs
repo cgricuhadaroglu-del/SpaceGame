@@ -22,9 +22,10 @@ public static class Route
             int cur = q.Dequeue();
             if (cur == to) break;
             if (!g[cur].Visited) continue; // kapıları bilinmiyor: içinden geçilemez
-            foreach (var n in g.Neighbors(cur))
+            foreach (var gate in g[cur].Gates)
             {
-                if (prev.ContainsKey(n)) continue;
+                int n = gate.ToSystem;
+                if (prev.ContainsKey(n) || GateClosure.Blocks(sim, gate)) continue;
                 prev[n] = cur;
                 q.Enqueue(n);
             }

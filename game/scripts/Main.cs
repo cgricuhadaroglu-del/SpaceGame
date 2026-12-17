@@ -159,13 +159,6 @@ public partial class Main : Node2D
         _menu.LoadSlotRequested += slot => { if (LoadSlot(slot)) CloseMenu(); };
         _menu.NewGameRequested += opt => { NewWorld(opt); CloseMenu(); AutoSave(); Toast(Tr("TOAST_NEW_GAME") + $"  (seed {opt.Seed})"); };
         _menu.QuitRequested += Quit;
-        _menu.PanelLookChanged += () => // 14.12: panel görünümü değişince arayüzü yeniden kur, ayarlara geri dön
-        {
-            UiTheme.Reinstall();
-            PauseMenu.ReopenSettings = true;
-            _leaving = true;
-            GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
-        };
         _menu.SimSource = () => _sim;
         if (CrashReporter.Unseen(Settings.LastReportSeen) is { Length: > 0 } unseen) // önceki oturumdan kalan hata raporu
         {
@@ -248,7 +241,6 @@ public partial class Main : Node2D
         _galaxyCheck = OS.GetCmdlineUserArgs().Contains("--galaxy-check");
         StartOrResume();
         SetupUiDemo();
-        if (PauseMenu.ReopenSettings) { PauseMenu.ReopenSettings = false; _pausedBeforeMenu = false; OpenMenu(); _menu.OpenSettingsPage(0); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--event-demo=")) is { } evd)
             Uzay.Sim.World.Events.Fire(_sim, evd["--event-demo=".Length..]); // bulutta görsel kontrol
         if (OS.GetCmdlineUserArgs().Contains("--fragment-demo") && Player is { } frp) // bulutta görsel kontrol
@@ -586,8 +578,8 @@ public partial class Main : Node2D
             GetTree().CreateTimer(0.5).Timeout += () => throw new System.InvalidOperationException("crash-test");
         }
         if (OS.GetCmdlineUserArgs().Contains("--feedback-demo")) { OpenMenu(); _menu.OpenFeedback(); }
-        if (OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
-            { if (Player is { } jp) { jp.Teleport(jg.Position + new NVec(34, 10), 0); jp.Velocity = NVec.Zero; } GetTree().CreateTimer(1.0).Timeout += () => StartJump(jg); }
+        if (OS.GetCmdlineUserArgs().Contains("--autopilot") && OS.GetCmdlineUserArgs().Contains("--jump-demo") && _sim.CurrentSystem.Gates.FirstOrDefault() is { } jg) // bulutta görsel kontrol: atlama + ipucu
+            { if (Player is { } jp) { jp.Teleport(jg.Position + (OS.GetCmdlineUserArgs().Contains("--outside-gate") ? new NVec(34, 10) : NVec.Zero), 0); jp.Velocity = NVec.Zero; } GetTree().CreateTimer(1.0).Timeout += () => StartJump(jg); }
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--interior-demo")) is { } intd && Player is { } intp) InteriorDemo(intp, intd.Contains('=') ? intd.Substring(intd.IndexOf('=') + 1) : ""); // bulutta görsel kontrol: iç parçalar (v0.63)
         if (OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("--arsenal-demo=")) is { } arsd && Player is { } arsp) ArsenalDemo(arsp, arsd.Substring("--arsenal-demo=".Length)); // bulutta görsel kontrol: motor/silah/zırh aileleri (v0.61)
         if (OS.GetCmdlineUserArgs().Contains("--cell-demo") && Player is { } cellp) CellDemo(cellp); // bulutta görsel kontrol: kare kare hasar, kopan parça
@@ -805,7 +797,8 @@ public partial class Main : Node2D
         sim.BasicDesign = Design(_data.Economy.BasicShip);
         sim.PirateDesign = Design(_data.Economy.PirateShip);
         sim.DroneDesign = Design("drone_fighter"); // hangar dronu (görev 142)
-        foreach (var pv in _data.Economy.PirateVariants) sim.PirateVariants.Add(Design(pv));
+        foreach (var id in _data.Economy.PirateVariants)
+            if (Design(id) is { } variant) sim.PirateVariants.Add(variant);
         sim.AshDesign = Design(_data.Economy.AshShip);
         foreach (var id in _data.Economy.TraderShips)
             if (Design(id) is { } td) sim.TraderDesigns.Add(td);
@@ -826,7 +819,7 @@ public partial class Main : Node2D
 
     /// <summary>Rastgele seed (otomatik denemede sabit 42).</summary>
     /// <summary>Oyun sürümü (HUD, raporlar, OKU-BENI).</summary>
-    public const string Version = "0.224";
+    public const string Version = "0.225";
 
     public static int RandomSeed() => (int)(Time.GetUnixTimeFromSystem() % 1_000_000_007);
 
@@ -1397,13 +1390,15 @@ public partial class Main : Node2D
         bool wasPaused = _sim.Clock.Paused;
         _sim.Clock.Paused = true;
         if (Player is { } p) p.Control = default;
+        bool moved = false;
         _jump.Play(title, () =>
         {
-            switchWorld();
-            ResetViews();
+            moved = switchWorld();
+            if (moved) ResetViews();
         }, () =>
         {
             _sim.Clock.Paused = wasPaused;
+            if (!moved) { Toast(Tr("GRID_JUMP_FAILED"), true); return; }
             AutoSave();
             var sys = _sim.CurrentSystem;
             Toast(string.Format(Tr("TOAST_ARRIVED"), sys.Name, Tr(_sim.Galaxy.Faction(sys.Owner).NameKey)) +

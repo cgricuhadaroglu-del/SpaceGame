@@ -132,7 +132,8 @@ public class ServicesTests
             c = Contracts.Offers(sim, st).FirstOrDefault(o => o.IsBounty);
         }
         Assert.NotNull(c);
-        Assert.True(c!.Kills >= 2 && c.Reward > 0 && c.Deposit == 0);
+        Assert.NotNull(sim);
+        Assert.True(c.Kills >= 2 && c.Reward > 0 && c.Deposit == 0);
         float credits = sim.Credits;
         Assert.Equal(ContractResult.Ok, Contracts.Accept(sim, p!, st!, c));
         Assert.Equal(credits, sim.Credits);

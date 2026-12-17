@@ -18,7 +18,7 @@ public class SpeciesTests
     public void RareZone_HasAlienOutpost_AndVoidShards_FarFromStart(int seed)
     {
         var g = GalaxyGenerator.Generate(TestData.LoadGalaxy(), Eco, seed);
-        var rare = Assert.Single(g.Systems.Where(s => s.RareZone));
+        var rare = Assert.Single(g.Systems, s => s.RareZone);
         Assert.NotEqual(g.StartSystem, rare.Id);
         Assert.NotEqual(FactionKind.Pirate, g.Faction(rare.Owner).Kind);
         Assert.Contains(rare.Stations, s => s.Def.Kind == "alien" && s.Entry(Species.RareGood) is not null);

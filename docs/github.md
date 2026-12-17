@@ -1,5 +1,5 @@
-# GitHub ve A224 dağıtımı
+# GitHub ve A225 dağıtımı
 
-`main` dalında A224 kaynakları ve [derleme adımları](../tools/a224/README.md) bulunur. `oynanabilir` dalında aynı sürümün kurulum ve doğrulama bilgileri yer alır. Windows arşivi ayrı dağıtılır.
+`main` dalında A225 kaynakları ve [derleme adımları](../tools/a225/README.md) bulunur. `oynanabilir` dalında aynı sürümün kurulum ve doğrulama bilgileri yer alır. Windows arşivi ayrı dağıtılır.
 
 Yalnızca ileri yönlü güncellemeler yapın. Git geçmişini yeniden yazmayın. Kişisel yolları, kimlik bilgilerini, derleme çıktılarını, arşivleri ve test ekran görüntülerini kaynak dalına eklemeyin. Git LFS kullanılmaz.

@@ -2,31 +2,21 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.224",
+      "version": "0.225",
       "date": "2026-12-17",
       "tr": [
-        "Filo savaşlarında iki kanadı, merkez hattını ve geri çekilen gemileri takip et. Refakatçilerine diziliş, odak ateşi ve toplanma emirleri ver.",
-        "İstasyonda Ticaret rotaları ile geçmiş fiyatları ve uzaklığı karşılaştır. Miktar seçerek işlem tutarını gör ve rota çiz.",
-        "İlişkiler sekmesinde ticaretin ev sahibine, dostlarına ve rakiplerine olası etkisini incele.",
-        "Hasar alan zırhın kenarı açılır. Kopan parçalar savrulur ve enkaz soğur.",
-        "Atölyede Ctrl+J ile aynı parçaları seç. Alt ve I, J, K, L ile bir hücre taşı. Shift ekleyerek komşu parçalarla takas et.",
-        "İkmal görünümünde ortak hücreleri ve en uzun rotayı incele.",
-        "Güvertede mürettebatın adımlarını, yükü kaldırmasını ve istiflere taşımasını izle.",
-        "Kapı kılavuzları ve raf göstergeleri geçişi ve gerçek mühimmat stoklarını gösterir.",
-        "Lazer, top, füze, raylı silah ve döner namlulu topların hareketli parçalarını yakından incele.",
-        "Ateşleme ve isabet efektleri silah türüne göre değişir."
+        "Başarısız atlamada varış bildirimi ve otomatik kayıt engellendi.",
+        "Atölyede grup döndürme, çakışma denetimi ve yapıştırma önizlemesi düzeltildi.",
+        "Tayfa ekranı kopmuş bölmeleri gizliyor. Zırh izleri isabet noktasını izliyor.",
+        "Geri çağrılan gemiler emirlerini koruyor. Dost gemiler düşman hedefi olarak seçilmiyor.",
+        "Ticaret rotaları son kaydedilen stokla hesaplanıyor. Eski kayıtların yanında uyarı gösteriliyor."
       ],
       "en": [
-        "Watch two flanks, a central line and regrouping ships. Issue formation, focus fire and recall orders.",
-        "At a station compare prices, quote ages and distances under Trade routes. Check the total for a batch and plot a course.",
-        "Check Relations to preview how a trade affects standing with the host, its friends and rivals.",
-        "Watch damaged plates split, fragments spin away and wreckage cool.",
-        "In the workshop select matches with Ctrl+J. Hold Alt and press I, J, K or L to move. Add Shift to swap neighbors.",
-        "Inspect shared cells and the longest route in the supply overlay.",
-        "Follow crew footsteps, lifting and carrying on the deck.",
-        "Watch hatch guides and see actual ammunition on the racks.",
-        "Zoom in on laser, cannon, missile, railgun and rotary gun mechanisms.",
-        "Firing and impact effects respond to weapon type."
+        "Failed jumps no longer announce arrival or trigger an autosave.",
+        "Corrected workshop group rotation, overlap checks and paste previews.",
+        "Crew view hides detached rooms. Armor marks follow the damaged cell.",
+        "Recalled ships retain their orders. Allies are excluded from hostile targets.",
+        "Trade routes estimate sales using recorded stock and flag stale quotes."
       ]
     }
   ]

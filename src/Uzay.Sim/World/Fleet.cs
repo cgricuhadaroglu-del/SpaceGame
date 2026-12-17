@@ -160,7 +160,7 @@ public static class Fleet
     /// <summary>Toplu geri çekil (karar 316): herkes en yakın istasyona kaçar ve orada bekler.</summary>
     public static void RetreatAll(Simulation sim)
     {
-        foreach (var s in Members(sim)) { s.HoldAtStation = true; s.FleetState = FleetState.Retreating; s.Control.TargetId = null; }
+        foreach (var s in Members(sim)) { s.HoldAtStation = true; s.FleetState = FleetState.Retreating; s.Control.TargetId = null; s.Control.Fire = false; }
     }
 
     /// <summary>Toplan: bekleyenler göreve döner, hepsi oyuncuya eskort olur.</summary>
@@ -169,7 +169,9 @@ public static class Fleet
         foreach (var s in Members(sim))
         {
             s.HoldAtStation = false;
-            s.Order = FleetOrder.Escort;
+            s.Order = FleetOrder.Escort; s.OrderTarget = 0;
+            s.Control.TargetId = null; s.Control.Fire = false;
+            Waypoints.Clear(sim, s);
             if (s.HullHp >= s.HullMax * s.RetreatAt) s.FleetState = FleetState.Working;
         }
     }

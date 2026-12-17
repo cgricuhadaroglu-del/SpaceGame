@@ -16,12 +16,12 @@ public static class Economy
     public const float MinFactor = 0.6f;
     public const float MaxFactor = 1.9f;
 
-    public static float MidPrice(GoodDef good, MarketEntry m) => MidPrice(good, m.Target, m.Stock);
+    public static float MidPrice(GoodDef good, MarketEntry m) => MidPrice(good.BasePrice, m.Target, m.Stock);
 
-    private static float MidPrice(GoodDef good, float target, float stock)
+    private static float MidPrice(float basePrice, float target, float stock)
     {
         float ratio = target / MathF.Max(stock, 1f);
-        return good.BasePrice * Math.Clamp(MathF.Pow(ratio, Elasticity), MinFactor, MaxFactor);
+        return basePrice * Math.Clamp(MathF.Pow(ratio, Elasticity), MinFactor, MaxFactor);
     }
 
     private static StarSystem MarketSystem(Simulation sim, Station st)
@@ -54,7 +54,7 @@ public static class Economy
         st.Entry(good) is { } m ? UnitPrice(sim, MarketSystem(sim, st), m, false) : float.NaN;
 
     internal static float UnitPrice(Simulation sim, StarSystem system, MarketEntry m, bool buy) =>
-        MidPrice(sim.Good(m.Good), m.Target, buy ? m.Stock : m.Stock + 1) * Factor(sim, system, buy);
+        MidPrice(sim.Good(m.Good).BasePrice, m.Target, buy ? m.Stock : m.Stock + 1) * Factor(sim, system, buy);
 
     /// <summary>Yerel işlem toplamları. Stok değişmez. Geçersiz miktar veya yetersiz stok için NaN döner.</summary>
     public static float QuoteBuy(Simulation sim, Station st, string good, int amount) =>
@@ -65,20 +65,31 @@ public static class Economy
 
     private static float Quote(Simulation sim, Station st, MarketEntry m, int amount, bool buy)
     {
+        return Curve(m.Stock, m.Target, sim.Good(m.Good).BasePrice, Factor(sim, MarketSystem(sim, st), buy), amount, buy);
+    }
+
+    // A recorded bid includes the old sale multiplier. Later changes to the
+    // remote market, captain or faction standing must not reprice that snapshot.
+    internal static MarketDepth Snapshot(Simulation sim, StarSystem system, MarketEntry m) =>
+        new(m.Stock, m.Target, sim.Good(m.Good).BasePrice, Factor(sim, system, false));
+
+    internal static float Estimate(MarketDepth depth, int amount) =>
+        Curve(depth.Stock, depth.Target, depth.BasePrice, depth.SellFactor, amount, false);
+
+    private static float Curve(float stock, float target, float basePrice, float factor, int amount, bool buy)
+    {
         // Above 2^24 a float can no longer account for individual units.
         const int unitLimit = 1 << 24;
-        if (amount <= 0 || amount > unitLimit || !float.IsFinite(m.Stock) || m.Stock < 0 ||
-            m.Stock > unitLimit || (buy ? m.Stock < amount : (double)m.Stock + amount > unitLimit) ||
-            !float.IsFinite(m.Target) || m.Target < 0) return float.NaN;
-        float factor = Factor(sim, MarketSystem(sim, st), buy);
-        if (!float.IsFinite(factor) || factor <= 0) return float.NaN;
-        var good = sim.Good(m.Good);
+        if (amount <= 0 || amount > unitLimit || !float.IsFinite(stock) || stock < 0 ||
+            stock > unitLimit || (buy ? stock < amount : (double)stock + amount > unitLimit) ||
+            !float.IsFinite(target) || target < 0 || !float.IsFinite(basePrice) || basePrice <= 0 ||
+            !float.IsFinite(factor) || factor <= 0) return float.NaN;
         // Both directions visit the same stock levels in the same order. Selling
         // prices each item after its deposit and buying before its withdrawal.
-        double first = buy ? (double)m.Stock - amount + 1 : (double)m.Stock + 1;
+        double first = buy ? (double)stock - amount + 1 : (double)stock + 1;
         double total = 0;
         for (int i = 0; i < amount; i++)
-            total += MidPrice(good, m.Target, (float)(first + i)) * factor;
+            total += MidPrice(basePrice, target, (float)(first + i)) * factor;
         return total > 0 && total <= float.MaxValue ? (float)total : float.NaN;
     }
 
@@ -100,6 +111,7 @@ public static class Economy
         ship.AddCargo(good, amount);
         Reputation.OnTrade(sim, cost);
         StationGrowth.OnTrade(sim, st, amount);
+        if (ship == sim.PlayerShip) PriceBook.Record(sim, st);
         return TradeResult.Ok;
     }
 
@@ -121,6 +133,7 @@ public static class Economy
         Career.Add(sim, "trade_income", income);
         Reputation.OnTrade(sim, income);
         StationGrowth.OnTrade(sim, st, amount);
+        if (ship == sim.PlayerShip) PriceBook.Record(sim, st);
         ship.AddCargo(good, -amount);
         return TradeResult.Ok;
     }

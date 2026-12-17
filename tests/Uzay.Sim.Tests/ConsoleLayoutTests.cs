@@ -25,7 +25,7 @@ public class ConsoleLayoutTests
             {
                 Assert.InRange(slot.X, 266, width - 222 - meter.Width);
                 Assert.True(slot.Y + meter.Height <= 384);
-                Assert.Single(tiles.Where(b => Math.Abs(slot.X-b.X)<meter.Width && Math.Abs(slot.Y-b.Y)<meter.Height));
+                Assert.Single(tiles, b => Math.Abs(slot.X-b.X)<meter.Width && Math.Abs(slot.Y-b.Y)<meter.Height);
             }
         }
     }
