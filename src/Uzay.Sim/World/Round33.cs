@@ -16,7 +16,7 @@ public sealed class CrewMember
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public CrewRole Role { get; set; }
-    // Null keeps pre-A198 saves and automatic roles on the default schedule.
+    // Null keeps older saves and automatic roles on the default schedule.
     public CrewOrders? Orders { get; set; }
     public SkillTree Skills { get; set; } = new();
     public float Xp { get; set; }

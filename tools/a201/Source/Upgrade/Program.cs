@@ -1,0 +1,340 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+// A linked A201 runtime must not receive the same hooks twice.
+using var mod=ModuleDefinition.ReadModule("ref/Uzay.dll");
+using var next=ModuleDefinition.ReadModule("Hooks/bin/Release/net8.0/SpaceNext.dll");
+MethodReference Hook(string name)=>mod.ImportReference(next.GetType("SpaceNext.Hooks").Methods.Single(m=>m.Name==name));
+TypeDefinition Type(string name)=>mod.GetType("Uzay.Game."+name);
+FieldDefinition Field(string type,string name)=>Type(type).Fields.Single(f=>f.Name==name);
+MethodDefinition Method(string type,string name)=>Type(type).Methods.Single(m=>m.Name==name);
+if (args.Contains("--linked"))
+{
+    var linked = mod.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)
+        .SelectMany(m => m.Body.Instructions).Select(op => op.Operand).OfType<MethodReference>()
+        .Where(m => m.DeclaringType.FullName == "SpaceNext.Hooks").Select(m => m.Name).ToHashSet();
+    if (!linked.Contains("CaptainMenu201") || !linked.Contains("DrawDeck200") || !linked.Contains("Hatch196"))
+        throw new InvalidDataException("Missing A201 game hooks");
+    if ((string)Field("Main", "Version").Constant != "0.201") WriteRelease();
+    return;
+}
+// Optional arguments are inlined. Retain the save's explicit WorldRev on load.
+int bumped=0;
+foreach(var m in Type("Main").Methods.Where(m=>m.HasBody))
+foreach(var op in m.Body.Instructions)
+    if(op.Operand is MethodReference {Name:"CreateWorld"} && op.Previous.OpCode==OpCodes.Ldc_I4_2)
+    {
+        op.Previous.OpCode=OpCodes.Ldc_I4_3;
+        bumped++;
+    }
+if(bumped!=2)throw new InvalidDataException($"New game and tutorial WorldRev sites: {bumped}");
+void Redirect(string name,string hook,params int[] args)
+{
+    var m=Method("ShipView",name);
+    m.Body=new MethodBody(m);
+    var il=m.Body.GetILProcessor();
+    foreach(int i in args)il.Emit(OpCodes.Ldarg,m.Parameters[i]);
+    il.Emit(OpCodes.Call,Hook(hook));
+    il.Emit(OpCodes.Ret);
+}
+Redirect("DrawShapedArmor","Armor197",0,1,2,5);
+Redirect("ShapeIcon","Panel197",0);
+
+Redirect("MaterialIcon","Material197",0);
+Redirect("DrawMaterialArmor","MaterialBox197",0,1,2,3);
+var place=Method("EditorScreen","TryPlace");
+var pi=place.Body.GetILProcessor();
+var success=place.Body.Instructions.Last(i=>i.OpCode==OpCodes.Ldc_I4_1);
+if(success.Next.OpCode!=OpCodes.Ret) throw new InvalidDataException();
+pi.InsertBefore(success,Instruction.Create(OpCodes.Ldarg_0));
+pi.InsertBefore(success,Instruction.Create(OpCodes.Ldfld,Field("EditorScreen","_status")));
+pi.InsertBefore(success,Instruction.Create(OpCodes.Call,Hook("ClearStatus197")));
+
+var tile=Method("EditorSkin","StyleTile");
+tile.Body=new MethodBody(tile);
+var tileIL=tile.Body.GetILProcessor();
+tileIL.Emit(OpCodes.Ldarg_0);
+tileIL.Emit(OpCodes.Ldarg_1);
+tileIL.Emit(OpCodes.Call,Hook("Tile197"));
+tileIL.Emit(OpCodes.Ret);
+
+var title=Method("TitleScreen","_Ready");
+var ti=title.Body.GetILProcessor();
+var ret=title.Body.Instructions.Last();
+ti.InsertBefore(ret,Instruction.Create(OpCodes.Ldarg_0));
+ti.InsertBefore(ret,Instruction.Create(OpCodes.Ldfld,Field("TitleScreen","_root")));
+ti.InsertBefore(ret,Instruction.Create(OpCodes.Call,Hook("Menu197")));
+var process=Method("TitleScreen","_Process");
+process.Body=new MethodBody(process);
+process.Body.GetILProcessor().Emit(OpCodes.Ret);
+
+var update=Method("EditorScreen","UpdateCarry");
+var ui=update.Body.GetILProcessor();
+var call=update.Body.Instructions.First(i=>i.Operand==Method("EditorScreen","Validate"));
+var item=(VariableDefinition)call.Previous.Previous.Operand;
+if(item.VariableType.Name!="CarryItem") throw new InvalidDataException();
+void Add(Instruction i)=>ui.InsertBefore(call,i);
+Add(Instruction.Create(OpCodes.Ldarg_0));
+Add(Instruction.Create(OpCodes.Ldfld,Field("EditorScreen","_hull")));
+Add(Instruction.Create(OpCodes.Ldloc,item));
+Add(Instruction.Create(OpCodes.Ldfld,Field("CarryItem","Def")));
+Add(Instruction.Create(OpCodes.Ldloc_0));
+foreach(string name in new[]{"Pos","Rot"}){
+    Add(Instruction.Create(OpCodes.Ldloc,item));
+    Add(Instruction.Create(OpCodes.Ldflda,Field("CarryItem",name)));
+}
+Add(Instruction.Create(OpCodes.Call,Hook("Align197")));
+var validate=Method("EditorScreen","Validate");
+var vi=validate.Body.GetILProcessor();
+var after=validate.Body.Instructions.Single(i=>i.Operand==Field("EditorScreen","_grid")).Next;
+vi.InsertBefore(after,Instruction.Create(OpCodes.Ldarg_1));
+vi.InsertBefore(after,Instruction.Create(OpCodes.Ldfld,Field("CarryItem","Def")));
+vi.InsertBefore(after,Instruction.Create(OpCodes.Call,Hook("Grid197")));
+// Keep palette and carried item on the same IDs and bounds as the ship.
+var overlay=Method("EditorOverlay","_Draw");
+foreach(var m in new[]{overlay, Method("EditorScreen","FillPartList")})
+{
+    var art=m.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.Name=="get_Art" && r.DeclaringType.Name=="PartDef");
+    foreach(var check in m.Body.Instructions.Where(i=>i.Operand is MethodReference r &&
+        r.DeclaringType.Name=="Logistics" && r.Name is "IsQuarters" or "IsCorridor"))
+    {
+        // The grid includes actual icons for these previously untextured modules.
+        if(check.Next.OpCode!=OpCodes.Brtrue || check.Next.Operand is not Instruction skip ||
+           skip.OpCode!=OpCodes.Ldnull) throw new InvalidDataException("Unexpected icon path");
+        check.Next.OpCode=OpCodes.Pop;
+        check.Next.Operand=null;
+    }
+    art.OpCode=OpCodes.Call;
+    art.Operand=Hook("EditorModule198");
+}
+var rect=overlay.Body.Instructions.Single(i=>i.Offset==0x1343);
+if(rect.Operand is not MethodReference {Name:"Grow"} || rect.Previous.Operand is not 4f)
+    throw new InvalidDataException("Unexpected editor preview bounds");
+rect.Previous.Operand=0f;
+
+// Extend the existing opt-in editor self-test with a successful edit round trip.
+var test=Method("EditorScreen","SelfTest");
+var log=test.Body.Instructions.Single(i=>i.Operand as string=="undo erase").Next;
+var anchor=log.Next;
+var ilTest=test.Body.GetILProcessor();
+foreach(string action in new[]{"Redo","Undo"})
+{
+    ilTest.InsertBefore(anchor,Instruction.Create(OpCodes.Ldarg_0));
+    ilTest.InsertBefore(anchor,Instruction.Create(OpCodes.Call,Method("EditorScreen",action)));
+    ilTest.InsertBefore(anchor,Instruction.Create(OpCodes.Ldloc_0));
+    ilTest.InsertBefore(anchor,Instruction.Create(OpCodes.Ldstr,action+" erase A201"));
+    ilTest.InsertBefore(anchor,Instruction.Create(OpCodes.Callvirt,(MethodReference)log.Operand));
+}
+var refresh=Method("CrewPanel","Refresh");
+refresh.Body=new MethodBody(refresh);
+var ri=refresh.Body.GetILProcessor();
+foreach(string name in new[]{"_rows","_summary"}){
+    ri.Emit(OpCodes.Ldarg_0);
+    ri.Emit(OpCodes.Ldfld,Field("CrewPanel",name));
+}
+ri.Emit(OpCodes.Ldarg_1);
+ri.Emit(OpCodes.Call,Hook("Watch199"));
+ri.Emit(OpCodes.Ret);
+var box=Method("UiTheme","Box");
+var round=box.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.Name=="SetCornerRadiusAll");
+round.Previous.OpCode=OpCodes.Ldc_I4_1;
+round.Previous.Operand=null;
+var open=Method("GalaxyMap","Open");
+var mapIL=open.Body.GetILProcessor();
+var mapEnd=open.Body.Instructions.Last();
+mapEnd.OpCode=OpCodes.Ldarg_0;
+mapIL.Emit(OpCodes.Ldarg_0);
+mapIL.Emit(OpCodes.Ldfld,Field("GalaxyMap","_canvas"));
+mapIL.Emit(OpCodes.Ldarg_1);
+mapIL.Emit(OpCodes.Call,Hook("Chart199"));
+mapIL.Emit(OpCodes.Ret);
+var oi=overlay.Body.GetILProcessor();
+var worldBox=overlay.Body.Instructions.Single(i=>i.Offset==0x11f8);
+if(worldBox.Operand is not MethodReference{Name:"WorldRect"})throw new InvalidDataException();
+var atItem=worldBox.Next.Next;
+var carryVar=(VariableDefinition)atItem.Operand;
+oi.InsertBefore(atItem,Instruction.Create(OpCodes.Ldarg_0));
+oi.InsertBefore(atItem,Instruction.Create(OpCodes.Ldloc,(VariableDefinition)worldBox.Next.Operand));
+foreach(string f in new[]{"Def","Rot"}){
+    oi.InsertBefore(atItem,Instruction.Create(OpCodes.Ldloc,carryVar));
+    oi.InsertBefore(atItem,Instruction.Create(OpCodes.Ldfld,Field("CarryItem",f)));
+}
+oi.InsertBefore(atItem,Instruction.Create(OpCodes.Call,Hook("Plume199")));
+var report=overlay.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.DeclaringType.Name=="Interior" && r.Name=="For");
+report.Operand=Hook("Feed199");
+var finish=(Instruction)report.Previous.Previous.Operand;
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Ldarg_0));
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Ldloc,(VariableDefinition)report.Previous.Operand));
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Ldarg_0));
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Ldfld,Field("EditorOverlay","Editor")));
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Call,Method("EditorScreen","get_Hover")));
+oi.InsertBefore(finish,Instruction.Create(OpCodes.Call,Hook("FeedBadges199")));
+void EditorEnd(string method,string hook,params string[] fields)
+{
+    var m=Method("EditorScreen",method);
+    var p=m.Body.GetILProcessor();
+    var end=m.Body.Instructions.Last();
+    foreach(var f in fields){
+        p.InsertBefore(end,Instruction.Create(OpCodes.Ldarg_0));
+        p.InsertBefore(end,Instruction.Create(OpCodes.Ldfld,Field("EditorScreen",f)));
+    }
+    p.InsertBefore(end,Instruction.Create(OpCodes.Call,Hook(hook)));
+}
+EditorEnd("BuildToolbar","Yard199","_undoBtn","_crewBtn");
+EditorEnd("UpdateUndoButtons","History199","_undoBtn","_redoBtn","_history");
+var toolbar=Method("EditorScreen","BuildToolbar");
+var tail=toolbar.Body.Instructions.Last();
+var toolIL=toolbar.Body.GetILProcessor();
+toolIL.InsertBefore(tail,Instruction.Create(OpCodes.Ldarg_0));
+toolIL.InsertBefore(tail,Instruction.Create(OpCodes.Ldarg_0));
+toolIL.InsertBefore(tail,Instruction.Create(OpCodes.Ldfld,Field("EditorScreen","_undoBtn")));
+toolIL.InsertBefore(tail,Instruction.Create(OpCodes.Call,Hook("PlanTools199")));
+var picked=Method("EditorScreen","PickPart");
+var pickedIL=picked.Body.GetILProcessor();
+var pickedEnd=picked.Body.Instructions.Last();
+pickedIL.InsertBefore(pickedEnd,Instruction.Create(OpCodes.Ldarg_0));
+pickedIL.InsertBefore(pickedEnd,Instruction.Create(OpCodes.Call,Hook("PlanPick199")));
+// Allow islands only during drafting. ShipBuilder still checks the final layout.
+var paint=Method("EditorScreen","PaintShaped");
+var connected=paint.Body.Instructions.Last(i=>i.Operand is MethodReference r && r.Name=="Connected");
+paint.Body.GetILProcessor().InsertBefore(connected,Instruction.Create(OpCodes.Ldarg_0));
+connected.Operand=Hook("Editable199");
+foreach(string name in new[]{"FlyTest","TestFight","Save","Export"}){
+    var m=Method("EditorScreen",name);
+    var il=m.Body.GetILProcessor();
+    var entry=m.Body.Instructions.First();
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ldarg_0));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Call,Hook("Launch199")));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Brtrue,entry));
+    if(name=="Export") {
+        var done=new MethodReference("get_CompletedTask",m.ReturnType,m.ReturnType){HasThis=false};
+        il.InsertBefore(entry,Instruction.Create(OpCodes.Call,done));
+    }
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ret));
+}
+var mirrors=overlay.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.Name=="Mirrors");
+oi.InsertBefore(mirrors,Instruction.Create(OpCodes.Ldarg_0));
+mirrors.Operand=Hook("Mirror199");
+var startDraw=overlay.Body.Instructions.First();
+oi.InsertBefore(startDraw,Instruction.Create(OpCodes.Ldarg_0));
+oi.InsertBefore(startDraw,Instruction.Create(OpCodes.Call,Hook("Blueprint199")));
+var keys=Method("EditorScreen","_UnhandledInput");
+var keyIL=keys.Body.GetILProcessor();
+var firstKey=keys.Body.Instructions.First();
+keyIL.InsertBefore(firstKey,Instruction.Create(OpCodes.Ldarg_0));
+keyIL.InsertBefore(firstKey,Instruction.Create(OpCodes.Ldarg_1));
+keyIL.InsertBefore(firstKey,Instruction.Create(OpCodes.Call,Hook("PlanCancel199")));
+var ready=Method("EditorScreen","_Ready");
+var readyIL=ready.Body.GetILProcessor();
+var readyEnd=ready.Body.Instructions.Last();
+readyEnd.OpCode=OpCodes.Ldarg_0;
+readyIL.Emit(OpCodes.Ldarg_0);
+readyIL.Emit(OpCodes.Ldfld,Field("EditorScreen","_undoBtn"));
+readyIL.Emit(OpCodes.Call,Hook("Workspace199"));
+readyIL.Emit(OpCodes.Ret);
+var career=Method("EditorScreen","SetupCareer");
+var sandbox=career.Body.Instructions.Single(i=>i.Operand is FieldReference f&&f.Name=="Sandbox");
+career.Body.GetILProcessor().InsertAfter(sandbox,Instruction.Create(OpCodes.Call,Hook("Free199")));
+EditorEnd("UpdatePanel","StudioButton199","_flyBtn");
+foreach(var (method,hook) in new[]{("FlyTest","TryStudio199"),("Back","BackStudio199")})
+{
+    var m=Method("EditorScreen",method);
+    var il=m.Body.GetILProcessor();
+    var entry=m.Body.Instructions.First();
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ldarg_0));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Call,Hook(hook)));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Brfalse,entry));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ret));
+}
+foreach(string name in new[]{"NewWorld","LoadSlot"})
+{
+    var m=Method("Main",name);
+    m.Body.GetILProcessor().InsertBefore(m.Body.Instructions.First(),Instruction.Create(OpCodes.Call,Hook("ResetStudio199")));
+}
+var mainReady=Method("Main","_Ready");
+var mi=mainReady.Body.GetILProcessor();
+var lastReady=mainReady.Body.Instructions.Last();
+lastReady.OpCode=OpCodes.Ldarg_0;
+mi.Emit(OpCodes.Call,Hook("CheckStudio199"));
+mi.Emit(OpCodes.Ret);
+// Preserve deck data on load, snapshot, rebase, and JSON export.
+var current=Method("EditorScreen","CurrentBlueprint");
+var currentIL=current.Body.GetILProcessor();
+var currentRet=current.Body.Instructions.Last();
+currentRet.OpCode=OpCodes.Ldarg_0;
+currentIL.Emit(OpCodes.Call,Hook("SaveDeck200"));
+currentIL.Emit(OpCodes.Ret);
+var loadDeck=Method("EditorScreen","LoadBlueprint");
+var loadIL=loadDeck.Body.GetILProcessor();
+var afterHull=loadDeck.Body.Instructions.Single(i=>i.OpCode==OpCodes.Stfld && i.Operand is FieldReference f && f.Name=="_hull").Next;
+loadIL.InsertBefore(afterHull,Instruction.Create(OpCodes.Ldarg_0));
+loadIL.InsertBefore(afterHull,Instruction.Create(OpCodes.Ldarg_1));
+loadIL.InsertBefore(afterHull,Instruction.Create(OpCodes.Call,Hook("LoadDeck200")));
+var shapeIL=paint.Body.GetILProcessor();
+var saveHull=paint.Body.Instructions.Single(i=>i.OpCode==OpCodes.Stfld && i.Operand is FieldReference f && f.Name=="_hull");
+// The IL already has [this, newHull] at this point. Keep this instruction as the branch target.
+var storeField=(FieldReference)saveHull.Operand;
+saveHull.OpCode=OpCodes.Ldarg_0;
+saveHull.Operand=null;
+var nextShift=saveHull.Next;
+foreach(string coord in new[]{"set_X","set_Y"}){
+    var shift=paint.Body.Instructions.Single(i=>i.Operand is MethodReference r&&r.Name==coord).Previous.Previous.Previous;
+    shapeIL.InsertBefore(nextShift,Instruction.Create(OpCodes.Ldloc,(VariableDefinition)shift.Operand));
+}
+shapeIL.InsertBefore(nextShift,Instruction.Create(OpCodes.Call,Hook("Slide200")));
+shapeIL.InsertBefore(nextShift,Instruction.Create(OpCodes.Stfld,storeField));
+var lastOverlay=overlay.Body.Instructions.Last();
+lastOverlay.OpCode=OpCodes.Ldarg_0;
+oi.Emit(OpCodes.Call,Hook("DrawDeck200"));
+oi.Emit(OpCodes.Ret);
+foreach(var (name,hook) in new[]{("_UnhandledInput","DeckInput200"),("PollMouse","DeckActive200")})
+{
+    var m=Method("EditorScreen",name);
+    var il=m.Body.GetILProcessor();
+    var entry=m.Body.Instructions.First();
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ldarg_0));
+    if(name=="_UnhandledInput")il.InsertBefore(entry,Instruction.Create(OpCodes.Ldarg_1));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Call,Hook(hook)));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Brfalse,entry));
+    il.InsertBefore(entry,Instruction.Create(OpCodes.Ret));
+}
+// Preserve the built-in captain page and the normal quest formatting.
+var captain=Method("CaptainPanel","Refresh");
+var capIl=captain.Body.GetILProcessor();
+var capFirst=captain.Body.Instructions.First();
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldarg_0));
+foreach(string fieldName in new[]{"_root","_sim"})
+{
+    capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldarg_0));
+    capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ldfld,Field("CaptainPanel",fieldName)));
+}
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Call,Hook("CaptainMenu201")));
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Brfalse,capFirst));
+capIl.InsertBefore(capFirst,Instruction.Create(OpCodes.Ret));
+var quest=Method("QuestTracker","Base");
+var qIl=quest.Body.GetILProcessor();
+var qFirst=quest.Body.Instructions.First();
+var qPop=Instruction.Create(OpCodes.Pop);
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ldarg_1));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ldarg_2));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Call,Hook("EchoLine201")));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Dup));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Brfalse,qPop));
+qIl.InsertBefore(qFirst,Instruction.Create(OpCodes.Ret));
+qIl.InsertBefore(qFirst,qPop);
+WriteRelease();
+
+void WriteRelease()
+{
+    // The menu and feedback text contain the inlined C# version constant.
+    var original = (string)Field("Main", "Version").Constant;
+    const string current = "0.201";
+    if (string.IsNullOrWhiteSpace(original)) throw new InvalidDataException("Missing game version");
+    Field("Main", "Version").Constant = current;
+    foreach (var type in mod.GetTypes())
+    foreach (var method in type.Methods.Where(m => m.HasBody))
+    foreach (var op in method.Body.Instructions)
+        if (op.OpCode == OpCodes.Ldstr && op.Operand is string text && text.Contains(original))
+            op.Operand = text.Replace(original, current);
+    mod.Write(args[0]);
+}

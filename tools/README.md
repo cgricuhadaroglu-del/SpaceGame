@@ -1,3 +1,3 @@
-# A196 araçları
+# A201 araçları
 
-Windows dağıtımını [A196/build.py](../A196/build.py) yönetir. [Kullanım ve doğrulama](../A196/README.md) belgesine bakın. Son aşamada `win64-paket.py` oyun klasöründeki dosyaları arşivle karşılaştırır. Uyumluluk için korunan eski üreticileri ve editör dışa aktarma betiklerini A196 üretiminde kullanmayın. Oyun verisi ve denge araçları ayrı çalışır.
+[Windows derlemesi ve görseller](a201/README.md) için `a201/grid_build.py` kullanılır. `win64-paket.py` oyun klasörüyle ZIP içeriğini karşılaştırır ve Windows x64 başlığını doğrular. Simülasyon ve denge araçları ayrı çalışır.

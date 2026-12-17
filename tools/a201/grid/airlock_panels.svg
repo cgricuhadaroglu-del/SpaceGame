@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="38" viewBox="0 0 72 38">
+  <defs>
+    <linearGradient id="alloy" x2="0" y2="1">
+      <stop stop-color="#f4fff8"/><stop offset=".22" stop-color="#c3d4d9"/><stop offset=".62" stop-color="#7690a3"/><stop offset=".8" stop-color="#586c82"/><stop offset="1" stop-color="#35465a"/>
+    </linearGradient>
+  </defs>
+  <path fill="#061421" d="M0 0H34L36 3 38 0H72V38H38L36 35 34 38H0Z"/>
+  <path fill="url(#alloy)" d="M0 3H29L33 7V31L29 35H0ZM72 3H43L39 7V31L43 35H72Z"/>
+  <path fill="#1a2a3d" d="M0 10H28V28H0ZM72 10H44V28H72Z"/>
+  <path fill="#ffba48" d="M22 11H14L5 19 14 27H22L14 19ZM50 11H58L67 19 58 27H50L58 19Z"/>
+  <path stroke="#f4fffa" stroke-width="3" d="M30 9V29M42 9V29"/>
+  <path stroke="#8ea3ad" stroke-width="2" d="M4 31H24M48 31H68"/>
+</svg>

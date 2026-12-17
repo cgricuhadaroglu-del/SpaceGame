@@ -6,19 +6,28 @@ Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. 
 
 ## Bu sürüm
 
-A201'de **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
+Serbest atölyede **Kapılar** sekmesini aç. İki odanın ortak duvarına sol tıklayarak kapı ekle, sağ tıklayarak kaldır. **Yolu dene** ile başlangıç ve bitiş hücrelerini seç. Tayfa geçerken iki kanat yana çekilir. Uçuşta mavi ışık bekleme, yeşil geçiş, kırmızı tehlike anlamına gelir.
+
+A201 ile büyük gemilerde otomatik kapı yerleşimindeki 64 bağlantı sınırı kaldırıldı. 27 parça ve 26 varyantın görselleri hücre ölçülerine göre ortalandı.
+
+**I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
 [Görev planı](docs/astra/a201-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a201-beceriler.md)
 
-A200'ün serbest atölyesi, on bir gemi planı, kapı ve kargo düzeni, üretim kuyruğu ve sistemlere özgü uzay koşulları bu sürümde korunuyor.
+Serbest atölyedeki on bir gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Gemi sanatının gelişimi](docs/astra/a200-sanat.md) · [Atölye ve lojistik kararları](docs/astra/a200-inceleme.md)
+[Oyuncu kılavuzu](tools/a201/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a201/Source/Hooks/) · [Özgün görseller](tools/a201/grid/)
 
-[Oyuncu kılavuzu](tools/rc7/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/rc7/Source/Hooks/) · [Özgün görseller](tools/rc7/grid/)
+## Kaynak ve testler
 
-## Windows dağıtımını hazırlama
+Etkin dağıtım [tools/a201](tools/a201/) altında. [Derleme ve doğrulama](tools/a201/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A201 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
-[A196 RC7](A196/README.md) temel Windows dağıtımı olarak korunur. Proje kökünde `python3 tools/rc7/grid_build.py <açılmış-RC7-klasörü> <Mono.Cecil.dll> <yeni-çıktı-klasörü>` çalıştırılır. .NET 8 ve Mono.Cecil 0.11.6 gerekir. Güncel oyunu oynamak için yalnız A201 Windows ZIP yeterlidir. GitHub kaynak arşivi ikili dosya içermez. Godot projesini doğrudan açınca Windows dağıtımındaki ek katmanlar yüklenmez.
+```sh
+dotnet test Uzay.sln
+dotnet build game/Uzay.csproj
+```
+
+[Kapı ve rota testleri](tests/Uzay.Sim.Tests/DoorTransitTests.cs) büyük güverteyi, iki yönde yürümeyi, kayıt sonrasında rotayı ve batarya taşımayı kapsar.
 
 ## Lisans
 

@@ -1,6 +1,6 @@
 # Astra kuralları (Uzay projesi)
 
-A196 dağıtımı için [güncel sanat ve paketleme adımları](../A196/README.md) geçerlidir. Eski görsel klasörlerine ve üreticilere değinen bölümler tarihsel bilgidir.
+A201 dağıtımı için [güncel sanat ve paketleme adımları](../tools/a201/README.md) geçerlidir. Eski görsel klasörlerine ve üreticilere değinen bölümler tarihsel bilgidir.
 
 16.12.2026, Çağrı'nın isteğiyle yazıldı: "Tüm projeyi Astra'nın yazabileceği şekilde kurallar koy. Görseller ve görsel olan her şeyi Astra tasarlayacak."
 
@@ -49,7 +49,7 @@ Okuma sırası: `AGENTS.md` → bu belge → `docs/astra/teslim-bicimi.md` → `
 |---|---|---|---|
 | 1 | **Oyun mekanikleri aynı kalır.** Görsel işi kuralı değiştirmez | Yalnız görsel dosya ve yükleyici değiştir | Görsel iş yaparken hasar, hız, fiyat, kare sayısı değiştirme |
 | 2 | **Görseli Astra çizer, kod yalnız yükler** | Dosya çiz, sözleşmedeki yola koy | Yeni kodla gemi/parça/istasyon/gezegen/oda/portre/arka plan çizme (çizgi, çokgen, daire, gürültü, betik) |
-| 3 | **A196 nesnelerini atlaslardan yükle** | Eksik kareyi doğrulamada bildir | Eski sanata veya geometrik nesne çizimine dönme |
+| 3 | **A201 nesnelerini Grid ve atlas dosyalarından yükle** | Eksik kareyi doğrulamada bildir | Eski sanata veya geometrik nesne çizimine dönme |
 | 4 | **Dondurulmuş araçları çalıştırma** | `tools/astra/astra.py`, `tools/paket-sikistir.py` kullan | `tools/artgen/*.py`, `tools/blender/*`, `tools/Uzay.ShipGen`, `tools/audiogen`, `Uzay.ArtTool export/hd` çalıştırma: depodaki dosyaların üstüne yazar |
 | 5 | **Tahmin etme, doğrula** | `grep -rn` ile sınıf/dosya var mı bak; bilmediğini "doğrulanmadı" diye yaz | Var olmayan yol, sınıf, bayrak, sayı uydurma |
 | 6 | **Dar kapsam** | İstenen dosyaya dokun | "Bu arada şunu da düzelttim" deme; ilgisiz düzenleme yapma |

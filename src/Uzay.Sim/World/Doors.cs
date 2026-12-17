@@ -201,7 +201,9 @@ public static class Doors
         var map = new Map { Floor=cost, Sites = Array.Empty<Site>(), Owner = owner, Room = room, Edges = edges };
         var comp = new int[w, h];
         var dirs = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
-        for (int guard = 0; guard < 64; guard++)
+        // Her yeni kapı iki ayrı bölgeyi birleştirir. En fazla w*h bölge
+        // olabilir. Sabit bir sınır büyük planlarda odaları erişimsiz bırakır.
+        for (int guard = 0; guard < w * h; guard++)
         {
             for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) comp[x, y] = -1;
             var sizes = new List<int>();

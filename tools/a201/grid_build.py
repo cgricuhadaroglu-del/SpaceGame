@@ -1,0 +1,201 @@
+"""Build the A201 Windows distribution with .NET 8 and Mono.Cecil 0.11.6."""
+from pathlib import Path
+from hashlib import sha256
+from math import ceil
+import json
+import xml.etree.ElementTree as ET
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent
+src = root / 'Source'
+repo = root.parents[1]
+runtime = 'data_Uzay_windows_x86_64'
+
+def plans(source, grid):
+    data = json.loads((source/'plans.json').read_text(encoding='utf8'))
+    # Plate orientation matches CellShapes. Upper P is a module.
+    corners = dict(zip('wxyz!fghijklmnop','abcdefghijklmnop'))
+    colors = json.loads((source/'livery.json').read_text(encoding='utf8'))
+    fleet = []
+    for key, rows in data['plans'].items():
+        parts, occupied = [], set()
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                if c in '.*#':
+                    continue
+                if c in corners:
+                    index = ord(corners[c])-ord('a')
+                    base = ('wedge','tri','bevel','round')[index//4]
+                    parts.append(dict(part='armor_'+base,x=x+.5,y=y+.5,rot=(index%4)*90))
+                    occupied.add((x,y))
+                    continue
+                name = data['parts'][c]
+                part = json.loads((repo/'game/data/parts'/(name+'.json')).read_text(encoding='utf-8-sig'))
+                w, h = part['width'], part['height']
+                for j in range(y, y+h):
+                    for i in range(x, x+w):
+                        if rows[j][i] != (c if (i,j)==(x,y) else '*') or (i,j) in occupied:
+                            raise ValueError((key, name, i, j))
+                        occupied.add((i,j))
+                parts.append(dict(part=name,x=x+w/2,y=y+h/2))
+        if len(occupied) != sum(c not in '.#' for row in rows for c in row):
+            raise ValueError(key)
+        shape = [''.join('.' if c=='.' else corners.get(c,'#') for c in row) for row in rows]
+        palette, *pattern = colors[key]
+        paint = []
+        for y, line in enumerate(pattern):
+            for x, c in enumerate(line):
+                if c=='.' or y>=len(shape) or x>=len(shape[y]) or shape[y][x]=='.':
+                    continue
+                tint = palette[int(c,16)]
+                paint.append(dict(x=x,y=y,layer=0,rgb=int(tint,16)))
+        fleet.append(dict(id='deck_'+key.lower(),nameKey='GRID_'+key,hull='hull_cruiser',shape=shape,parts=parts,deck=dict(paint=paint)))
+    (grid/'fleet.json').write_text(json.dumps(fleet),encoding='utf8')
+
+def fit_module(svg, part):
+    """Expand the canvas around the original art, including its fittings."""
+    width, height = int(svg.attrib['width']), int(svg.attrib['height'])
+    cols, rows = part['width'], part['height']
+    if width * rows == height * cols:
+        return False
+    # Even pitch keeps centered edges on whole pixels. The runtime rotates
+    # this unrotated footprint once, without having to stretch the artwork.
+    pitch = 2 * ceil(max(width / cols, height / rows) / 2)
+    px, py = cols * pitch, rows * pitch
+    box = svg.get('viewBox', f'0 0 {width} {height}')
+    x, y, w, h = map(float, box.replace(',', ' ').split())
+    scale = max(w / width, h / height)
+    left, top = x + (w - px * scale) / 2, y + (h - py * scale) / 2
+    svg.set('viewBox', f'{left:g} {top:g} {px * scale:g} {py * scale:g}')
+    svg.set('width', str(px))
+    svg.set('height', str(py))
+    return True
+
+def art(out):
+    grid = out / 'Grid'
+    grid.mkdir(exist_ok=True)
+    source = root / 'grid'
+    plans(source, grid)
+    sprites = set()
+    for file in [*source.glob('*.svg'), *(source/'interior').glob('*.svg')]:
+        ET.parse(file)
+        if file.stem in sprites:
+            raise ValueError("Duplicate sprite: " + file.stem)
+        sprites.add(file.stem)
+        shutil.copyfile(file, grid / file.name)
+    for name, size in {'airlock_frame': (128, 60), 'airlock_lamps': (128, 60),
+                       'airlock_panels': (72, 38)}.items():
+        svg = ET.parse(grid / (name + '.svg')).getroot()
+        if tuple(int(svg.get(k)) for k in ('width', 'height')) != size:
+            raise ValueError('Door artwork has unexpected bounds: ' + name)
+    aliases = {}
+    for line in (source/'modules.txt').read_text(encoding='utf8').splitlines():
+        if not line or line.startswith('#'):
+            continue
+        target, *ids = line.split()
+        if target not in sprites:
+            raise ValueError(target)
+        for part in ids:
+            if part in aliases:
+                raise ValueError(part)
+            aliases[part] = target
+    if aliases.keys() & sprites:
+        raise ValueError(f'Alias masks a sprite: {aliases.keys() & sprites}')
+    # Composite the two authored layers in the distribution. Keep the family for fallback.
+    fittings = ET.parse(source/'fittings.xml').getroot()
+    ids = [path.attrib['id'] for group in fittings for path in group]
+    if len(set(ids)) != len(ids) or set(ids) != aliases.keys():
+        raise ValueError(('fittings', set(ids) ^ aliases.keys()))
+    for group in fittings:
+        for path in group:
+            name = path.attrib['id']
+            base = (grid/(aliases[name]+'.svg')).read_text(encoding='utf8')
+            svg = ET.fromstring(base)
+            w, h = (int(svg.attrib[key])/32 for key in ('width','height'))
+            layer = ET.Element('g',group.attrib,transform=f'scale({w} {h}) translate(3 16) scale(.43)' if not name.startswith('armor_') else f'scale({w} {h}) translate(6 11) scale(.49)')
+            layer.append(path)
+            composite = base.replace('</svg>',ET.tostring(layer, encoding='unicode')+'</svg>')
+            (grid/(name+'.svg')).write_text(composite,encoding='utf8')
+    parts = {json.loads(f.read_text(encoding='utf-8-sig'))['id']
+             for f in (repo/'game/data/parts').glob('*.json')}
+    missing = parts - sprites - aliases.keys()
+    if not parts or missing:
+        raise ValueError(f'Check part catalog: {missing}')
+    variants = json.loads('\n'.join(line for line in (repo/'game/data/variants.json').read_text(encoding='utf-8-sig').splitlines() if not line.strip().startswith('//')))
+    excluded = {'corridor','quarters','quarters_large','bunk','door','radiator'}
+    badges = {p.attrib['id']:p for p in ET.parse(source/'badges.xml').getroot()}
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    for file in (repo/'game/data/parts').glob('*.json'):
+        part = json.loads(file.read_text(encoding='utf-8-sig'))
+        output = grid/(part['id']+'.svg')
+        base = output.read_text(encoding='utf8')
+        svg = ET.fromstring(base)
+        # Badges use the original coordinate space, not the padded viewport.
+        w, h = (int(svg.attrib[key])/32 for key in ('width','height'))
+        if fit_module(svg, part):
+            base = ET.tostring(svg, encoding='unicode') + '\n'
+            output.write_text(base, encoding='utf8')
+        if part.get('unique') or excluded.intersection(part.get('tags',[])):
+            continue
+        for v in variants:
+            if part['category'] not in v['categories'] or part.get('tier',1)>v.get('maxTier',4):
+                continue
+            layer = ET.Element('g',transform=f'scale({w} {h})')
+            layer.append(badges[v['id']])
+            textured = base.replace('</svg>',ET.tostring(layer,encoding='unicode')+'</svg>')
+            (grid/(part['id']+'@'+v['id']+'.svg')).write_text(textured,encoding='utf8')
+    print(len(parts), 'parts,', len(sprites), 'SVGs')
+    shutil.copyfile(source/'modules.txt', grid/'modules.txt')
+    strings = (repo/'game/locale/strings.csv').read_text(encoding='utf8')
+    labels = [line for line in strings.splitlines() if line.startswith('GRID_')]
+    if len({line.split(',')[0] for line in labels}) != len(labels):
+        raise ValueError('Duplicate GRID label')
+    if not labels or any(len(line.split(',')) != 3 for line in labels):
+        raise ValueError('Check GRID strings')
+    (grid/'labels.csv').write_text('\n'.join(labels)+'\n',encoding='utf8')
+    shutil.copyfile(root / 'GRID.txt', out / 'BASLAT.txt')
+
+def build(base, cecil, out):
+    ref = src / 'ref'
+    ref.mkdir(exist_ok=True)
+    # A201 packages already have the editor, crew and quest hook calls.
+    # Only a verified unlinked template can enter the full linking path.
+    digest = sha256((base/runtime/'Uzay.dll').read_bytes()).hexdigest()
+    linked = digest in {
+        '3ea14e06866578a5971207c34b0b2c2d2d6ab4d873ee368500fcae71b05ff6d9',
+        'd9f224443962e241e09769117c87aaf5100579b02789e0e2f08a804212818e0d',
+        '492579c40a9c5dbe628f183d3492ac2e6a1e7a6bcd815fedb9a3cf126f7ba2f1',
+    }
+    if not linked and digest != '38b7146dcc8d57465db83718e80fd5306c3349cd5eb24f16b438eea52cca5fec':
+        raise ValueError('Unrecognized Windows runtime')
+    if out.exists() or out.is_relative_to(base) or Path(str(out)+'.zip').exists():
+        raise ValueError('Select a separate, new output directory and ZIP name')
+    if __package__:
+        from .release_notes import update_notes
+    else:
+        from release_notes import update_notes
+    out.mkdir(parents=True)
+    for name in ('Uzay.exe', 'Uzay.pck'):
+        shutil.copyfile(base/name, out/name)
+    for name in (runtime, 'Lisanslar'):
+        shutil.copytree(base/name, out/name)
+    update_notes(out / 'Uzay.pck', repo / 'game/data/changelog.json')
+    for assembly in ('Uzay','GodotSharp'):
+        shutil.copyfile(base/runtime/(assembly+'.dll'),ref/(assembly+'.dll'))
+    shutil.copyfile(cecil,ref/'Mono.Cecil.dll')
+    sim = repo/'src/Uzay.Sim'
+    subprocess.run(['dotnet','build',str(sim),'-c','Release','--disable-build-servers'],check=True)
+    for folder in (ref, out/runtime):
+        shutil.copyfile(sim/'bin/Release/net8.0/Uzay.Sim.dll', folder/'Uzay.Sim.dll')
+    subprocess.run(['dotnet','build','Hooks','-c','Release','--disable-build-servers'],cwd=src,check=True)
+    subprocess.run(['dotnet','run','--project','Upgrade','--',str(out/runtime/'Uzay.dll'), *(['--linked'] if linked else [])],cwd=src,check=True)
+    shutil.copyfile(src/'Hooks/bin/Release/net8.0/SpaceNext.dll',out/runtime/'SpaceNext.dll')
+    art(out)
+    if '--jit' in sys.argv:
+        subprocess.run(['dotnet','run','--project',str(root/'Tests/Jit'),'--',str(out/runtime)],check=True)
+    subprocess.run([sys.executable,str(root.parent/'win64-paket.py'),str(out),str(out)+'.zip'],check=True)
+
+if __name__=='__main__':
+    build(*(Path(p).resolve() for p in sys.argv[1:] if p!='--jit'))

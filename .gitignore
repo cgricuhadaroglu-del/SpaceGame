@@ -36,3 +36,7 @@ desktop.ini
 *.avi
 *.log
 __pycache__/
+
+# A201 yerel derleme girdileri ve ara kareler
+/tools/a201/Source/ref/
+/tools/a201/frames/

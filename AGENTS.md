@@ -8,9 +8,9 @@ Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı a
   Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
-- Etkin dağıtım A196 RC7. [A196/README.md](A196/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Etkin dağıtım A201. [A201 derleme bilgileri](tools/a201/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
 
-A196 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
+A201 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 
 ## Okuma sırası
 
@@ -28,7 +28,7 @@ A196 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim
 
 1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
 2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
-3. A196 nesne görsellerini `A196/art` atlaslarından yükle. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
+3. A201 nesne görsellerini `tools/a201/grid` dosyalarından ve `tools/a201/art` atlaslarından yükle. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
 4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
 5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
 6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.
