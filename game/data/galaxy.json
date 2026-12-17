@@ -163,13 +163,13 @@
           "good": "ice",
           "stock": 30,
           "target": 60,
-          "rate": -3
+          "rate": 0
         },
         {
           "good": "food",
           "stock": 120,
           "target": 80,
-          "rate": 6
+          "rate": 0
         },
         {
           "good": "water",
@@ -196,7 +196,18 @@
         "engine_small",
         "armor_plate", "supply_bay"
       ],
-      "recipes": [],
+      "recipes": [
+        {
+          "in": { "ice": 1 },
+          "out": { "water": 1 },
+          "seconds": 20
+        },
+        {
+          "in": { "water": 1 },
+          "out": { "food": 2 },
+          "seconds": 20
+        }
+      ],
       "extraMarket": [
         {
           "good": "repair_kit",

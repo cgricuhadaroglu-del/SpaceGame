@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Local incandescent material in the torn face, confined to the plate. -->
+  <defs>
+    <g id="fuse">
+      <rect width="6" height="6" fill="#ff6123"/>
+      <rect x="1" y="1" width="4" height="4" fill="#ffb338"/>
+      <rect x="1" y="1" width="3" height="3" fill="#fffbbf"/>
+    </g>
+  </defs>
+  <rect x="4" width="21" height="21" fill="#dd3818" opacity=".12"/>
+  <rect x="9" width="17" height="17" fill="#ff4617" opacity=".27"/>
+  <rect x="16" width="23" height="23" fill="#e23812" opacity=".19"/>
+  <rect x="21" width="19" height="19" fill="#ff6723" opacity=".43"/>
+  <polygon points="23,15 38,15 38,30" fill="#ef4414" opacity=".16"/>
+  <rect x="37" width="19" height="19" fill="#e23c11" opacity=".28"/>
+  <polygon points="40,10 57,10 40,27" fill="#ff5c14" opacity=".31"/>
+  <use xlink:href="#fuse" x="13" y="1"/>
+  <use xlink:href="#fuse" x="13" y="6"/>
+  <use xlink:href="#fuse" x="19"/>
+  <polygon points="20,3 26,3 26,9" fill="#fff09c"/>
+  <rect x="26" y="1" width="8" height="8" fill="#ffab34"/>
+  <rect x="27" y="2" width="6" height="6" fill="#ffffda"/>
+  <rect x="28" y="8" width="4" height="4" fill="#fffab5"/>
+  <rect x="29" y="12" width="3" height="3" fill="#ffdf66"/>
+  <polygon points="29,15 32,15 32,18" fill="#ff7222"/>
+  <use xlink:href="#fuse" x="35" y="3"/>
+  <use xlink:href="#fuse" x="40" y="1"/>
+  <use xlink:href="#fuse" x="45" y="1"/>
+  <use xlink:href="#fuse" x="42" y="7"/>
+  <polygon points="42,13 47,13 42,18" fill="#ff9a1b"/>
+  <rect x="34" y="16" width="2" height="2" fill="#ffe8a0"/>
+  <rect x="40" y="19" width="2" height="2" fill="#ff721e"/>
+</svg>

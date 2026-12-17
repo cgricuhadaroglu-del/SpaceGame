@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <defs>
+    <g id="shaving">
+      <polygon points="38,26 38,16 48,16" fill="#e55210" opacity=".55"/>
+      <polygon points="35,27 42,27 42,20" fill="#ff9f24"/>
+      <polygon points="41,23 41,15 49,15" fill="#fff6a4"/>
+      <rect x="47" y="11" width="7" height="7" fill="#38414d"/>
+      <polygon points="47,18 54,18 47,11" fill="#ff650f"/>
+      <polygon points="47,15 50,15 47,12" fill="#ffe875"/>
+      <rect x="54" y="8" width="3" height="3" fill="#ffbc32"/>
+      <rect x="59" y="5" width="2" height="2" fill="#fffbd5"/>
+      <polygon points="33,19 33,13 39,13" fill="#ffda58"/>
+      <rect x="37" y="7" width="3" height="3" fill="#ff7931"/>
+    </g>
+  </defs>
+  <use href="#shaving"/>
+  <use href="#shaving" transform="translate(0 64) scale(1 -1) translate(-4 -2)"/>
+  <g fill="#d94806" opacity=".74">
+    <rect x="25" y="24" width="16" height="16"/>
+    <polygon points="37,32 49,32 37,20"/>
+    <polygon points="42,31 42,42 53,31"/>
+  </g>
+  <g fill="#ffad18">
+    <rect x="27" y="25" width="13" height="13"/>
+    <rect x="39" y="28" width="8" height="8"/>
+    <rect x="47" y="29" width="6" height="6"/>
+    <rect x="54" y="30" width="4" height="4"/>
+    <rect x="61" y="31" width="2" height="2"/>
+    <polygon points="28,26 28,19 21,19"/>
+    <polygon points="25,37 25,42 20,42"/>
+    <rect x="52" y="46" width="4" height="4"/>
+  </g>
+  <g fill="#fffee2">
+    <rect x="29" y="28" width="8" height="8"/>
+    <rect x="37" y="29" width="6" height="6"/>
+    <rect x="43" y="30" width="4" height="4"/>
+    <rect x="49" y="30" width="3" height="3"/>
+    <polygon points="31,31 37,31 37,25"/>
+    <rect x="58" y="23" width="3" height="3"/>
+    <rect x="28" y="47" width="3" height="3"/>
+  </g>
+</svg>

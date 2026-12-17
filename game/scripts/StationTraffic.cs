@@ -60,6 +60,11 @@ internal static class StationTraffic
         {
             var berth = center + Lock(grid,radius,rank,i);
             float heading = Heading(grid,i);
+            if (i == YardCycle.Slot && pixels >= 5)
+            {
+                Drydock.Draw(layer, berth, heading, unit, clock, accent, reduced, pixels);
+                continue;
+            }
             var dir = Vector2.FromAngle(heading);
             // An unused bay remains closed. Lower detail suppresses peripheral
             // activity but the courier still completes the same physical cycle.

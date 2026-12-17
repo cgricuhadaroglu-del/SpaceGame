@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="96" viewBox="0 0 192 24">
+ <defs>
+  <g id="track">
+   <rect width="24" height="24" fill="#050f1c"/>
+   <rect x="1" y="1" width="22" height="22" fill="#708497"/>
+   <polygon points="1,1 19,1 1,19" fill="#ccd4c7"/>
+   <rect x="2" y="2" width="19" height="19" fill="#344b5f"/>
+   <rect x="3" y="5" width="14" height="14" fill="#091825"/>
+   <polygon points="3,5 17,5 17,19" fill="#658692"/>
+   <polygon points="8,5 17,5 17,14" fill="#151c25"/>
+   <rect x="17" y="5" width="6" height="6" fill="#8d532a"/>
+   <rect x="18" y="6" width="4" height="4" fill="#ffb234"/>
+   <rect x="17" y="13" width="6" height="6" fill="#8d532a"/>
+   <rect x="18" y="14" width="4" height="4" fill="#ffb234"/>
+   <rect x="3" y="15" width="4" height="4" fill="#16acc7"/>
+   <rect x="3" y="15" width="3" height="3" fill="#b5eeff"/>
+  </g>
+  <g id="run">
+   <use xlink:href="#track"/><use xlink:href="#track" x="24"/>
+   <use xlink:href="#track" x="48"/><use xlink:href="#track" x="72"/>
+  </g>
+ </defs>
+ <use xlink:href="#run"/><use xlink:href="#run" x="96"/>
+</svg>

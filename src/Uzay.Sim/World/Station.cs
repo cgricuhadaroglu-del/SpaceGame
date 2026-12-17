@@ -39,7 +39,14 @@ public sealed class Station
         return true;
     }
 
-    public MarketEntry? Entry(string good) => Market.FirstOrDefault(m => m.Good == good);
+    public MarketEntry? Entry(string good)
+    {
+        // A production step looks up each ingredient more than once. Avoid
+        // allocating a predicate per ingredient and keep the original order.
+        foreach (var entry in Market)
+            if (entry.Good == good) return entry;
+        return null;
+    }
 }
 
 public sealed class Asteroid

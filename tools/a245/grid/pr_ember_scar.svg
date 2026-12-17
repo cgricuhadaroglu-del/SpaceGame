@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Cold break face. Three independently heated conductors lie under the split lugs. -->
+  <defs>
+    <g id="lug">
+      <rect width="12" height="12" fill="#090f18"/>
+      <rect x="1" width="10" height="10" fill="#536377"/>
+      <polygon points="1,0 11,0 1,10" fill="#a9bcc1"/>
+      <rect x="3" y="2" width="7" height="7" fill="#20313b"/>
+      <rect x="4" y="3" width="5" height="5" fill="#536470"/>
+      <rect x="4" y="3" width="3" height="3" fill="#bcc9bd"/>
+      <rect x="6" y="5" width="2" height="2" fill="#192337"/>
+      <polygon points="0,12 10,12 0,22" fill="#131b26"/>
+      <polygon points="1,12 8,12 1,19" fill="#80909d"/>
+      <polygon points="1,12 4,12 1,15" fill="#cfdae2"/>
+    </g>
+    <g id="bar">
+      <rect width="6" height="6" fill="#111b21"/>
+      <rect x="1" y="1" width="4" height="4" fill="#6c3929"/>
+      <rect x="1" y="1" width="2" height="2" fill="#c57c48"/>
+    </g>
+  </defs>
+  <rect x="1" width="14" height="14" fill="#080f1b"/>
+  <rect x="14" width="14" height="14" fill="#080f1b"/>
+  <rect x="27" width="13" height="13" fill="#080f1b"/>
+  <rect x="39" width="12" height="12" fill="#080f1b"/>
+  <rect x="50" width="13" height="13" fill="#080f1b"/>
+  <polygon points="9,1 31,1 31,23" fill="#090e15"/>
+  <polygon points="31,0 49,0 31,18" fill="#0c111c"/>
+  <polygon points="11,2 29,2 29,20" fill="#445768"/>
+  <polygon points="14,2 29,2 29,17" fill="#161f2b"/>
+  <polygon points="31,1 46,1 31,16" fill="#785040"/>
+  <polygon points="32,2 45,2 32,15" fill="#241f26"/>
+  <polygon points="42,11 60,11 42,29" fill="#0e1520"/>
+  <polygon points="43,12 57,12 43,26" fill="#516577"/>
+  <polygon points="43,12 53,12 43,22" fill="#212f40"/>
+  <polygon points="52,14 56,14 52,18" fill="#c4d1d7"/>
+  <use xlink:href="#lug" x="1"/>
+  <use xlink:href="#bar" x="13" y="1"/>
+  <use xlink:href="#bar" x="13" y="6"/>
+  <use xlink:href="#bar" x="19"/>
+  <use xlink:href="#bar" x="21" y="5"/>
+  <rect x="26" y="1" width="8" height="8" fill="#532c21"/>
+  <rect x="27" y="3" width="6" height="6" fill="#ab5b2c"/>
+  <rect x="28" y="9" width="4" height="4" fill="#914329"/>
+  <rect x="29" y="13" width="3" height="3" fill="#e19c5a"/>
+  <polygon points="29,16 32,16 32,19" fill="#794229"/>
+  <use xlink:href="#bar" x="35" y="3"/>
+  <use xlink:href="#bar" x="40" y="1"/>
+  <use xlink:href="#bar" x="45" y="1"/>
+  <use xlink:href="#bar" x="42" y="7"/>
+  <use xlink:href="#bar" x="42" y="12"/>
+  <use xlink:href="#lug" x="51" y="1"/>
+  <polygon points="18,19 24,19 24,25" fill="#1c2b33"/>
+  <polygon points="22,21 24,21 24,23" fill="#bbc2bf"/>
+  <rect x="34" y="16" width="4" height="4" fill="#17202d"/>
+  <rect x="34" y="16" width="1" height="1" fill="#fd9e58"/>
+</svg>

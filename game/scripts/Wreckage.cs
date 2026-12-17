@@ -145,8 +145,68 @@ internal static class Wreckage
     }
 
     internal readonly record struct Tile(Vector2 Position, Texture2D Texture, Rect2 Source, float Rotation,
-                                        int CutEdges, int EjectSide);
-    private static readonly ConditionalWeakTable<HullPiece, Tile[]> Fragments = new();
+                                        int CutEdges, int EjectSide, bool Shaped = false);
+    internal sealed class Fragment
+    {
+        internal readonly Tile[] Tiles;
+        internal readonly WreckSplit? Split;
+        internal Fragment(HullPiece piece)
+        {
+            Tiles = GetTiles(piece);
+            var design = DesignCells.For(piece.Design);
+            Split = WreckSplit.Create(piece.Cells, design.W, design.Edges, piece.Id);
+        }
+    }
+
+    private static readonly ConditionalWeakTable<HullPiece, Fragment> Fragments = new();
+    internal static Fragment Surface(HullPiece piece) =>
+        Fragments.GetValue(piece, static p => new Fragment(p));
+
+    // Resolve both bearings just once per frame. The transform used by the
+    // surviving tile also drives its hot joint and its broken socket.
+    internal readonly struct Bearings
+    {
+        private readonly Transform2D first, second;
+        private readonly float firstAngle, secondAngle;
+        private readonly WreckSplit? split;
+        private readonly float elapsed;
+        internal Bearings(Fragment surface, Vector2 center, float angle, float spin, float age)
+        {
+            split = surface.Split;
+            elapsed = split == null ? -1 : age - split.Delay;
+            var pair = split?.At(age, angle, spin) ?? default;
+            firstAngle = angle + pair.First.Angle;
+            secondAngle = angle + pair.Second.Angle;
+            first = new Transform2D(firstAngle, center + Units.ToPixels(pair.First.Offset));
+            second = new Transform2D(secondAngle, center + Units.ToPixels(pair.Second.Offset));
+        }
+
+        internal Vector2 Place(int i, Vector2 local, out float angle)
+        {
+            bool right = elapsed > 0 && split!.Joints[i].Second;
+            angle = right ? secondAngle : firstAngle;
+            return (right ? second : first) * local;
+        }
+
+        internal void Seam(CanvasItem layer, int index, Vector2 at, float turn, Color metal, float heatScale)
+        {
+            if (split == null || elapsed < -.23f) return;
+            int edges = split.Joints[index].Edges;
+            if (edges == 0) return;
+            float open = Mathf.SmoothStep(-.23f, .13f, elapsed);
+            float fire = open * Cooling(elapsed, 4.8f) * heatScale * metal.A;
+            var box = new Rect2(-Unit / 2, -Unit / 2, Unit, Unit);
+            for (int side = 0; side < 4; side++)
+            {
+                if ((edges & (1 << side)) == 0) continue;
+                layer.DrawSetTransform(at, turn + side * Mathf.Pi * .5f, Vector2.One);
+                layer.DrawTextureRect(GridArt.Get("pr_ember_scar"), box, false, new Color(metal, metal.A * open));
+                if (fire > .01f)
+                    layer.DrawTextureRect(GridArt.Get("pr_ember_core"), box, false,
+                        new Color(Glow(Mathf.Max(0, elapsed) * 2), fire));
+            }
+        }
+    }
 
     private static string? Module(string id, bool raider, string? finish) => id switch
     {
@@ -173,7 +233,7 @@ internal static class Wreckage
 
     // Inverse-rotate each surviving cell into its original module. A fragment
     // of a 2×2 engine retains that quadrant, never a miniature complete engine.
-    internal static Tile[] GetTiles(HullPiece piece)
+    private static Tile[] GetTiles(HullPiece piece)
     {
         var design = DesignCells.For(piece.Design);
         var blueprint = piece.Design.Blueprint;
@@ -198,7 +258,7 @@ internal static class Wreckage
                     0 => "pr_chine", 1 => "pr_tri", 2 => "pr_bevel", _ => "pr_round"
                 });
                 result[i] = new Tile(offset, corner, new Rect2(Vector2.Zero, corner.GetSize()),
-                                     CellShapes.Orient(shape) * Mathf.Pi * .5f, 0, -1);
+                                     CellShapes.Orient(shape) * Mathf.Pi * .5f, 0, -1, true);
                 continue;
             }
 
@@ -265,23 +325,26 @@ internal static class Wreckage
         var box = new Rect2(-Unit / 2, -Unit / 2, Unit, Unit);
         foreach (var piece in sim.Chunks)
         {
-            var tiles = Fragments.GetValue(piece, GetTiles);
+            var surface = Surface(piece);
             var pos = Units.ToPixels(System.Numerics.Vector2.Lerp(piece.PrevPosition, piece.Position, alpha));
             float angle = Mathf.LerpAngle(piece.PrevAngle, piece.Angle, alpha);
             float age = Mathf.Max(0, piece.MaxLife - piece.Life - (1 - alpha) * (float)SimClock.StepSeconds);
             float heat = Cooling(age, 10f) * heatScale;
             var tint = Metal(piece.Style, Mathf.Clamp(piece.Life / 6f, 0, 1));
             tint *= new Color(.50f, .58f, .65f).Lerp(new Color(1, .85f, .69f), heat);
-            var transform = new Transform2D(angle, pos);
-            foreach (var tile in tiles)
+            var bearings = new Bearings(surface, pos, angle, piece.Spin, age);
+            for (int i = 0; i < surface.Tiles.Length; i++)
             {
-                Vector2 center = transform * tile.Position;
-                layer.DrawSetTransform(center, angle + tile.Rotation, Vector2.One);
+                var tile = surface.Tiles[i];
+                Vector2 center = bearings.Place(i, tile.Position, out float turn);
+                layer.DrawSetTransform(center, turn + tile.Rotation, Vector2.One);
                 layer.DrawTextureRectRegion(tile.Texture, box, tile.Source, tint);
+                // A shaped tile has no rectangular sill for the exposed conductor.
+                if (!tile.Shaped) bearings.Seam(layer, i, center, turn, tint, heatScale);
                 for (int side = 0; side < 4 && tile.CutEdges != 0; side++)
                 {
                     if ((tile.CutEdges & (1 << side)) == 0) continue;
-                    float edge = angle + side * Mathf.Pi * .5f;
+                    float edge = turn + side * Mathf.Pi * .5f;
                     layer.DrawSetTransform(center, edge, Vector2.One);
                     // The two severance patterns share one heat mask. Never add
                     // both patterns to a cut or cover a shaped corner.
@@ -294,7 +357,7 @@ internal static class Wreckage
                     // A detached rail inherits tangential velocity at release,
                     // then flies freely instead of orbiting its former parent.
                     float spin = piece.Spin;
-                    var axis = Vector2.Up.Rotated(edge - spin * age);
+                    var axis = Vector2.Up.Rotated(angle + side * Mathf.Pi * .5f - spin * age);
                     var release = tile.Position.Rotated(angle - spin * age) + axis * (.5f * Unit);
                     var tangent = new Vector2(-release.Y, release.X) * spin;
                     var origin = pos + release + tangent * ((1 - Mathf.Exp(-.08f * age)) / .08f);

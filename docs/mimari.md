@@ -1,6 +1,12 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A237 kontrol ve veri akışı
+## A245 kontrol ve veri akışı
+
+- Güvertede DeckLife, RackLedger, ProductionCycle ve HazardLight gemiden okur. Görevli konumlarını ve stokları yalnız simülasyon değiştirir. BattleTimeline gerçek isabetlerin sırasını korur. WreckSplit görsel enkazı böler.
+- RouteAtlas seçili haritayı aynı tasarımın kapı ve lojistik verisinden kurar. En kısa tayfa yolunu yaşam alanları arasından seçer. Gösterilen yol süresine iş ve bekleme süresi eklenmez. Atölyedeki güç dengesi ve saniyelik hasar tasarımın ShipStats değerleridir.
+- YardCycle simülasyon saatini kullanır. Drydock yalnız uygun yuvada görünür. LocalProduction yalnız yanaşılmış istasyon için bağımsız bir kopyada üretimi ilerletir. Gerçek alış ve satış aynı fiyat kurallarını kullanır.
+- FleetTactics aynı hedefe yönelik karar, koruma ve geri çekilme durumlarını üretir. LastWatch ana hikâyenin mevcut sayaçlarını kullanarak aşamayı, çıkış sistemini ve olay türünü saklar. Olay dinleyicisi yeni bir rastgele sayı tüketmez.
+
 
 - `CourierArt`, `DeckHatch` ve `Stowage` fiziksel personel, kapı ve stok verilerini sunar. `WeaponMotion` ve `Ordnance` silah ailelerini atış durumundan hareket ettirir.
 - `BattleTimeline` isabet türünü korur. `Breach` gemi başına en çok 12 sıcak nokta tutar. `DeathShards` ve `Wreckage` kopma anında kalan hücreleri ve soğumayı işler.
@@ -8,7 +14,7 @@
 - `FleetTactics` savaşan iki tarafı yerel ölçekte değerlendirir. Hedef bulma ve silah denetimi gemide kalır. `WingOrders` mevcut oyuncu komutlarını çağırır.
 - `TradeDesk` kayıtlı uzak fiyatlarla rota önerir. `Economy` hem fiyat önizlemesi hem gerçekleşen toplamı hesaplar. Aynı limanda anında alıp satarak kazanç sağlanmaması için primli satış katsayısının tavanı o limanın en düşük alış katsayısıdır. `RelationsDesk` tahmini itibarı `Reputation.TradeDelta` ile okur. Bu ekler kayıt şemasını değiştirmez.
 
-## A237 filo performansı
+## A245 filo performansı
 
 `SpatialGrid` dolu hücrelerin sınırını ve hücrede tek bir taraf bulunup bulunmadığını saklar. Seyrek bölgelerde aday sırasını aynı tutmak için dolu hücre listesini gerektiğinde sıralar. Hedef seçimi ve isabet kararı simülasyonda kalır. `BattleTimeline` yalnız çizim olaylarını süreleri dolunca temizler. Patlamanın dönen köşesini de kapsayan ekran denetimi hasar hesabını etkilemez.
 
@@ -18,7 +24,7 @@
 
 `Fleet` kalabalık görünümünü 22 görünür gemiden itibaren açar ve sayı 16 altına düşünce kapatır. `ShipCache.GateEntry` görüntü ölçeği güncellendikten sonra aynı anahtarlı en az iki uygun gemi için ortak dış gövdeyi hazırlayabilir. Sınırlar 36 kayıt ve 4.194.304 doku pikselidir. 120 kare kullanılmayan gövdeler atılır. Kaplamalar geminin hasarını, kullanıcı boyasını veya iç görünümünü örtemez. `DeepSky` her görünümün sabit uzak katmanlarını ayrı tutar. Kamera hareketi, çözünürlük veya renk değişikliği geçerli görüntüyü hemen iptal eder.
 
-## A237 arayüzü
+## A245 arayüzü
 
 `BridgeMenu` ve `Hangar` aynı medeniyet profillerini ve oyun içindeki gemi planlarını kullanır. `CultureDeck` güverte donanımlarını mevcut odalara yerleştirir. `Workshop` editörün var olan denetimlerini gruplar. `WorkshopInspector` seçim ve yerleştirme sonuçlarını alt satıra yansıtır.
 
@@ -72,25 +78,25 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A237 yüzeyleri
+## A245 yüzeyleri
 
 `FleetIdentity` standart plakayı medeniyete özgü bağlantı yuvasıyla değiştirir. `HullRelief` aynı tasarıma ait parça yerleşimlerini paylaşır, hasarı anlık gövdeden denetler. Üç hücrelik taşıyıcı, iki hücrelik hava girişi ve tek hücrelik kapak tüm destekler sağlamsa görünür. Hücrede özel bir zırh malzemesi seçildiyse medeniyetin varsayılanından önceliklidir.
 
 `HullRelief` plaka bağlantılarını taşıyıcı hücrelerle eşler. `EngineCasing` büyük ve küçük motorun kapaklarını, pompa ve ısı kanallarını ayrı katmanlardan okur. Dört motor ve altı zırh katmanı da hücre planıdır. Yüzey verisi ile kenar farkları iki örneklemeyle okunur. Boya, hareketli makine ve hasar katmanları mevcut gemi durumuyla çizilir.
 
-`tools/a237/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A237 derleme kılavuzunda](../tools/a237/README.md) yer alır.
+`tools/a245/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A245 derleme kılavuzunda](../tools/a245/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A237
+## Windows dağıtımı A245
 
-Windows dağıtımı `tools/a237/grid_build.py` ile hazırlanır. `tools/a237/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a237/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a237/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a237/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a245/grid_build.py` ile hazırlanır. `tools/a245/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a245/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a245/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a245/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A237 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A237 dünya üretim sürümünü değiştirmez.
+- A245 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A245 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a237-gorev-plani.md) · [Beceri kararları](astra/a237-beceriler.md) · [Gemi sanatı ve derleme](../tools/a237/README.md)
+[Görev planı](astra/a245-gorev-plani.md) · [Beceri kararları](astra/a245-beceriler.md) · [Gemi sanatı ve derleme](../tools/a245/README.md)
 
 ## Temel Godot projesi
 

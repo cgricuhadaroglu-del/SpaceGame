@@ -21,12 +21,18 @@
     <Compile Include="../../game/scripts/PortLayout.cs" Link="Visuals/PortLayout.cs" />
     <Compile Include="../../game/scripts/DroneCycle.cs" Link="Visuals/DroneCycle.cs" />
     <Compile Include="../../game/scripts/HoistCycle.cs" Link="Visuals/HoistCycle.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/MachineDrive.cs" Link="Visuals/MachineDrive.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/FlightGeometry.cs" Link="Visuals/FlightGeometry.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/DeckLife.cs" Link="Visuals/DeckLife.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/BattleTimeline.cs" Link="Visuals/BattleTimeline.cs" />
-    <Compile Include="../../tools/a237/Source/Hooks/WorkshopBatch.cs" Link="Visuals/WorkshopBatch.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/ArmorState.cs" Link="Visuals/ArmorState.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/MachineDrive.cs" Link="Visuals/MachineDrive.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/FlightGeometry.cs" Link="Visuals/FlightGeometry.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/DeckLife.cs" Link="Visuals/DeckLife.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/RouteAtlas.cs" Link="Visuals/RouteAtlas.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/HazardLight.cs" Link="Visuals/HazardLight.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/BattleTimeline.cs" Link="Visuals/BattleTimeline.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/WorkshopBatch.cs" Link="Visuals/WorkshopBatch.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/RackLedger.cs" Link="Visuals/RackLedger.cs" />
+    <Compile Include="../../tools/a245/Source/Hooks/ProductionCycle.cs" Link="Visuals/ProductionCycle.cs" />
+    <Compile Include="../../game/scripts/WreckSplit.cs" Link="Visuals/WreckSplit.cs" />
+    <Compile Include="../../game/scripts/YardCycle.cs" Link="Visuals/YardCycle.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Uzay.Sim\Uzay.Sim.csproj" />

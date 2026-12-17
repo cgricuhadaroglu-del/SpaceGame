@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+  <defs>
+    <g id="pad">
+      <rect width="3" height="3" fill="#eca442"/>
+      <rect width="2" height="2" fill="#fff6b1"/>
+    </g>
+    <g id="bank">
+      <use href="#pad" x="5" y="2"/><use href="#pad" x="9" y="2"/>
+      <use href="#pad" x="13" y="2"/><use href="#pad" x="17" y="2"/>
+      <rect x="6" y="5" width="2" height="2" fill="#57d2a0"/>
+      <rect x="9" y="5" width="2" height="2" fill="#57d2a0"/>
+      <rect x="14" y="5" width="2" height="2" fill="#57d2a0"/>
+    </g>
+  </defs>
+  <rect width="24" height="24" fill="#0a1e2a"/>
+  <rect x="1" y="1" width="22" height="22" fill="#4a9781"/>
+  <rect x="2" y="2" width="20" height="20" fill="#16473c"/>
+  <polygon points="2,2 22,2 2,22" fill="#207056"/>
+  <use href="#bank"/><use href="#bank" transform="rotate(90 12 12)"/>
+  <use href="#bank" transform="rotate(180 12 12)"/><use href="#bank" transform="rotate(270 12 12)"/>
+  <rect x="6" y="6" width="12" height="12" fill="#e0bb70"/>
+  <rect x="7" y="7" width="10" height="10" fill="#092133"/>
+  <rect x="8" y="8" width="7" height="7" fill="#284361"/>
+  <polygon points="8,8 15,8 8,15" fill="#5f839e"/>
+  <rect x="9" y="9" width="3" height="3" fill="#acffdd"/>
+</svg>

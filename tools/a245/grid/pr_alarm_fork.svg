@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+ <defs>
+  <g id="spark">
+   <rect x="2" y="17" width="2" height="2"/><polygon points="4,19 4,15 8,15"/>
+   <rect x="7" y="14" width="2" height="2"/><rect x="9" y="14" width="2" height="2"/>
+   <polygon points="10,14 14,14 14,18"/><rect x="13" y="17" width="2" height="2"/>
+   <polygon points="15,19 15,15 19,15"/><rect x="18" y="13" width="2" height="2"/>
+   <polygon points="19,14 19,11 22,11"/><rect x="21" y="10" width="2" height="2"/>
+   <polygon points="22,10 25,10 25,13"/><rect x="24" y="12" width="2" height="2"/>
+   <rect x="26" y="12" width="2" height="2"/><polygon points="27,12 31,12 31,16"/>
+   <rect x="13" y="19" width="1" height="1"/><polygon points="13,20 15,20 15,22"/>
+   <rect x="15" y="22" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/>
+   <polygon points="15,24 18,24 18,27"/><polygon points="9,11 9,14 6,11"/>
+   <rect x="6" y="9" width="2" height="2"/><polygon points="6,9 6,6 9,6"/>
+  </g>
+ </defs>
+ <g fill="#1761fa" opacity=".58"><use href="#spark" y="2"/><use href="#spark" y="-2"/></g>
+ <g fill="#53d4ff"><use href="#spark" y="1"/><use href="#spark" y="-1"/></g>
+ <use href="#spark" fill="#f2ffff"/>
+ <g fill="#fffbc0"><rect x="1" y="16" width="3" height="3"/><rect x="29" y="13" width="2" height="2"/>
+ <rect x="18" y="5" width="1" height="1"/><rect x="25" y="19" width="2" height="2"/>
+ <polygon points="10,22 10,25 7,25"/></g>
+</svg>

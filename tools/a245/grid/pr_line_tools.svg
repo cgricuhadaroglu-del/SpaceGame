@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <defs>
+    <g id="rack">
+      <rect width="12" height="12" fill="#122738"/>
+      <rect x="1" y="1" width="10" height="10" fill="#869ba1"/>
+      <rect x="2" y="2" width="8" height="8" fill="#273c4c"/>
+      <polygon points="2,2 10,2 2,10" fill="#5d6c74"/>
+    </g>
+    <g id="torch">
+      <rect width="3" height="3" fill="#e1e8df"/>
+      <rect y="3" width="3" height="3" fill="#ffad38"/>
+      <rect y="6" width="3" height="3" fill="#cf7028"/>
+      <polygon points="0,3 3,3 0,6" fill="#ffeca2"/>
+    </g>
+  </defs>
+  <use href="#rack" x="14" y="3"/><use href="#rack" x="26" y="3"/><use href="#rack" x="38" y="3"/>
+  <use href="#torch" x="16" y="5"/><use href="#torch" x="21" y="5"/>
+  <use href="#torch" x="40" y="5"/><use href="#torch" x="45" y="5"/>
+  <rect x="27" y="4" width="10" height="10" fill="#b03926"/>
+  <polygon points="27,4 37,4 27,14" fill="#f76338"/>
+  <g fill="#fff6e4">
+    <rect x="31" y="5" width="2" height="2"/><rect x="31" y="7" width="2" height="2"/>
+    <rect x="31" y="9" width="2" height="2"/><rect x="31" y="11" width="2" height="2"/>
+    <rect x="28" y="8" width="2" height="2"/><rect x="30" y="8" width="2" height="2"/>
+    <rect x="32" y="8" width="2" height="2"/><rect x="34" y="8" width="2" height="2"/>
+  </g>
+</svg>

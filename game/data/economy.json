@@ -89,19 +89,26 @@
           "good": "iron_ore",
           "stock": 60,
           "target": 80,
-          "rate": -4
+          "rate": 0
         },
         {
           "good": "food",
           "stock": 140,
           "target": 80,
-          "rate": 8
+          "rate": 10
         },
         {
           "good": "alloy",
           "stock": 12,
           "target": 40,
-          "rate": -3
+          "rate": -5
+        }
+      ],
+      "recipes": [
+        {
+          "in": { "iron_ore": 2, "food": 1 },
+          "out": { "alloy": 1 },
+          "seconds": 30
         }
       ],
       "sellsParts": [
@@ -127,13 +134,13 @@
           "good": "iron_ore",
           "stock": 25,
           "target": 100,
-          "rate": -10
+          "rate": 0
         },
         {
           "good": "crystal",
           "stock": 30,
           "target": 40,
-          "rate": -3
+          "rate": -2
         },
         {
           "good": "food",
@@ -145,13 +152,25 @@
           "good": "alloy",
           "stock": 90,
           "target": 40,
-          "rate": 6
+          "rate": 0
         },
         {
           "good": "repair_kit",
           "stock": 10,
           "target": 30,
-          "rate": 1
+          "rate": 0
+        }
+      ],
+      "recipes": [
+        {
+          "in": { "iron_ore": 2 },
+          "out": { "alloy": 1 },
+          "seconds": 7.5
+        },
+        {
+          "in": { "alloy": 2, "crystal": 1 },
+          "out": { "repair_kit": 1 },
+          "seconds": 60
         }
       ],
       "sellsParts": [

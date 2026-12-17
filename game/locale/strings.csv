@@ -5054,7 +5054,7 @@ GRID_BUILT,Layout updated,Yerleşim güncellendi
 GRID_ZOOM,Wheel to zoom • drag to pan • double click to reset,Tekerlekle yakınlaştır • sürükleyerek kaydır • çift tıkla sıfırla
 GRID_BUILD_TITLE,Design a ship,Gemi tasarla
 GRID_REFERENCE,Shipbuilding guide,Gemi tasarım rehberi
-GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A237,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A237
+GRID_MOTTO,ORBIT    /    STARSHIP WORKSHOP    •    A245,YÖRÜNGE    /    GEMİ ATÖLYESİ    •    A245
 GRID_HOW1,Open Free workshop or press B while docked in career. Choose Start with part and select a reactor.,Serbest atölyeyi aç veya kariyerde istasyona yanaşarak B tuşuna bas. Parçayla başla düğmesine tıkla ve reaktör seç.
 GRID_HOW2,Add a bridge and engines. Drag to repeat parts. M changes symmetry. Turn with R or the wheel. F flips the selection.,Köprü ve motor ekle. Peş peşe yerleştirmek için sürükle. M ile simetriyi değiştir. R veya tekerlekle döndür. F ile seçimi yansıt.
 GRID_HOW3,Join sections with K corridors. Use H for hull tiles and T for corners. Hold Shift while drawing to fill a rectangle.,K ile koridor seçip bölümleri bağla. H gövde çizimini açar. T köşe tipini değiştirir. Çizerken Shift basılıysa dikdörtgen dolar.
@@ -5486,3 +5486,66 @@ GRID_E_archive4,The station rolls now include a fifth survivor. Tarık’s daugh
 GRID_E_crew4,His daughter plays the tape at the mess table. A fifth cup of coffee waits beside her.,Tarık’ın kızı kaydı yemek masasında çalıyor. Yanında beşinci bir fincan kahve duruyor.
 GRID_TACTIC_PINCER,Pincer,Kuşatma
 GRID_TACTIC_PRESSURE,Pressure,Baskı
+GRID_FLOW_0,All routes,Tüm yollar
+GRID_FLOW_1,Energy,Enerji
+GRID_FLOW_2,Ammunition,Mühimmat
+GRID_FLOW_3,Crew,Tayfa
+GRID_FLOW_TIP,Cycle delivery maps with F9. Gold marks shared corridors. Red means no route. N selects the next destination.,F9 ile ikmal haritalarını değiştir. Altın ortak koridoru ve kırmızı kesik yolu gösterir. N ile sıradaki hedefi seç.
+GRID_FLOW_EMPTY,No destinations for this map,Bu haritada hedef yok
+GRID_FLOW_AVG,Mean trip,Ort. yol
+GRID_FLOW_DPS,DPS,Hasar/sn
+GRID_FLOW_PWR,Power,Güç
+GRID_FLOW_WARN,Waiting for crew access,Tayfa yolu bekliyor
+GRID_PAIR_GROUP,Select pairs,Eşleri seç
+GRID_PAIR_HINT,Ctrl+M selects mirror partners. Ctrl+Enter adds the previewed copies.,Ctrl+M ayna eşlerini seçer. Ctrl+Enter önizlenen eşleri ekler.
+GRID_PAIR_INVERT,Invert,Ters seç
+GRID_PAIR_INVERT_TIP,Select every other part with Ctrl+I,Ctrl+I ile seçimi tersine çevir
+GRID_PAIR_WIDER,Spread one cell,Bir kare aç
+GRID_PAIR_CLOSER,Close one cell,Bir kare daralt
+GRID_PAIR_STOP,Complete the pairs and clear space on both sides.,Eşleri tamamla ve iki yanda yer aç.
+GRID_PAIR_TOOLS,Group,Grup
+GRID_PAIR_STARVE,No supply,İkmalsiz
+GRID_PAIR_CHECK,Preflight,Uçuş kontrolü
+GRID_PAIR_FLIGHT_HINT,Check the design and show any blocked rooms or delivery paths. F6 tests without spending credits.,Tasarımı denetler ve kapalı oda ya da ikmal yollarını gösterir. F6 kredi harcamadan dener.
+GRID_TD_FLOW,Local output,Yerel üretim
+GRID_TD_MINUTE,In 1 min,1 dk sonra
+GRID_TD_SIM,One minute of local production and consumption without trade or events.,Bir dakikalık yerel üretim ve tüketim tahmini. Ticaret ve olaylar hariçtir.
+GRID_TD_CYCLE,s,sn
+GRID_TD_READY,Running,Çalışıyor
+GRID_TD_INPUT,Needs,Gerekli
+GRID_TD_FULL,Storage full,Depo dolu
+GRID_TD_OFF,Line offline,Hat kapalı
+GRID_TD_LIMIT,Limited,Sınırlı
+GRID_TD_PICK,Select to trade,İşlem için seç
+GRID_TACTIC_COVER,Cover,Koruma
+GRID_TACTIC_RANGE,Snipers,Nişancı
+GRID_TACTIC_BREACH,Shield breach,Kalkan kırıldı
+GRID_TACTIC_EXPOSED,Exposed vanguard,Önde savunmasız
+GRID_TACTIC_WOUNDED,Damaged hull,Hasarlı gövde
+GRID_TACTIC_LINE,Front line,Ön hat
+GRID_TACTIC_SEARCH,Seeking contact,Temas aranıyor
+GRID_LW_TAB,Watch,Vardiya
+GRID_LW_TITLE,The last watch,Son vardiya
+GRID_LW_FROM0,A port receiver caught an old work song.,Liman alıcısı eski bir işçi türküsü yakaladı.
+GRID_LW_FROM1,A work song leaked through a distress call.,Bir imdat çağrısının arasına bir işçi türküsü karıştı.
+GRID_LW_FROM2,Two convoy pilots heard a work song on the freight band.,Konvoydaki iki pilot yük kanalında bir işçi türküsü duydu.
+GRID_LW_FROM3,A survey probe picked up a work song under the ore readings.,Maden sondası cevher ölçümleri arasında bir işçi türküsü yakaladı.
+GRID_LW_STORY,Eleven voices sing the same verse. A forewoman named Suna taps a new number on the hull each time the song ends. She is counting how many hours the shipyard owes them.,On bir ses aynı kıtayı söylüyor. Türkü her bittiğinde ustabaşı Suna gövdeye vurarak yeni bir sayı bildiriyor. Tersanenin onlara kaç saatlik ücret borcu olduğunu sayıyor.
+GRID_LW_ACCEPT,Trace the signal,Sinyali izle
+GRID_LW_WAIT,Listen again in a system with an open port.,Açık limanı olan bir sistemde tekrar dinle.
+GRID_LW_RELAY,Find the shift relay,Vardiya rölesini bul
+GRID_LW_MARK,Mark on chart,Haritada işaretle
+GRID_LW_RANGE,Approach within 12 m and open the Watch tab.,12 m yakına gel ve Vardiya sekmesini aç.
+GRID_LW_CHOICE,Suna has one charge left. She can call a tug for the stranded shift or transmit the original payroll. If she sends the files her crew will wait for the next scheduled ferry.,Suna’nın tek atımlık enerjisi kaldı. Mahsur kalan vardiya için römorkör çağırabilir ya da bordronun aslını gönderebilir. Dosyayı gönderirse ekibi bir sonraki tarifeli vapuru bekleyecek.
+GRID_LW_CALL,Call the tug,Römorkörü çağır
+GRID_LW_SEND,Send the payroll,Bordroyu gönder
+GRID_LW_TOW,Recover the tug beacon,Römorkör işaretçisini al
+GRID_LW_RECORDS,Collect the payroll copy,Bordro kopyasını al
+GRID_LW_AID,The tug needs the workers’ call signs. Retrieve the beacon and bring it to the port dispatcher.,Römorkörün işçilerin çağrı kodlarına ihtiyacı var. İşaretçiyi bul ve limandaki sevk görevlisine getir.
+GRID_LW_PROOF,The relay sent a duplicate to a cold storage buoy. Bring back the signed copy before the yard replaces it.,Röle bir kopyayı arşiv şamandırasına gönderdi. Tersane değiştirmeden önce imzalı kopyayı getir.
+GRID_LW_PORT,Return to the dispatcher,Sevk görevlisine dön
+GRID_LW_FINAL,Slow down in the docking zone to hand over the recording.,Kaydı teslim etmek için yanaşma alanında yavaşla.
+GRID_LW_HAND,Deliver the recording,Kaydı teslim et
+GRID_LW_SAFE,Eleven names light up on the arrivals board. Suna gives your crew a new final verse.,Varış panosunda on bir isim yanıyor. Suna tayfana türkünün yeni son kıtasını öğretiyor.
+GRID_LW_PUBLIC,The ferry brings the shift home with their back pay. Suna shares the relay circuit plans with your engineers.,Vapur vardiyayı birikmiş ücretleriyle eve getiriyor. Suna rölenin devre planlarını mühendislerinle paylaşıyor.
+GRID_LW_CLOSED,Case closed,Dosya kapandı

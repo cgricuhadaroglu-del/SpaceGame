@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+  <!-- Red nose, lock pins, split stabilizers and nested exhaust nozzle. -->
+  <defs>
+    <g id="fin">
+      <polygon points="0,23 5,18 5,23" fill="#ff5d48"/>
+      <rect y="23" width="5" height="5" fill="#a52030"/>
+      <polygon points="0,23 5,23 0,28" fill="#ee3433"/>
+      <polygon points="0,23 3,20 3,23" fill="#ffbe82"/>
+      <rect y="23" width="1" height="1" fill="#ffebc9"/>
+    </g>
+    <g id="case">
+      <rect width="10" height="10" fill="#37435a"/>
+      <rect x="1" width="8" height="8" fill="#91abbc"/>
+      <rect x="1" width="6" height="6" fill="#f0f4e1"/>
+      <rect x="2" width="2" height="2" fill="#ffffff"/>
+      <polygon points="1,0 8,0 1,7" fill="#fffce8"/>
+      <rect x="7" y="3" width="2" height="2" fill="#5e758d"/>
+    </g>
+  </defs>
+  <polygon points="11,7 16,2 16,7" fill="#ff5339"/>
+  <polygon points="16,2 21,7 16,7" fill="#b82035"/>
+  <rect x="11" y="7" width="10" height="10" fill="#8d2031"/>
+  <rect x="12" y="7" width="6" height="6" fill="#f52d39"/>
+  <polygon points="12,7 15,4 15,7" fill="#ffe2ae"/>
+  <rect x="13" y="7" width="2" height="2" fill="#ffac81"/>
+  <use href="#case" x="11" y="10"/><use href="#case" x="11" y="19"/>
+  <rect x="14" y="24" width="5" height="5" fill="#243348"/>
+  <rect x="15" y="25" width="3" height="3" fill="#6a7e90"/>
+  <use href="#fin" x="9"/><use href="#fin" transform="translate(23 0) scale(-1 1)"/>
+  <rect x="15" y="16" width="3" height="3" fill="#ca2b35"/>
+  <rect x="15" y="19" width="3" height="3" fill="#f43832"/>
+  <rect x="15" y="22" width="3" height="3" fill="#e92a38"/>
+  <polygon points="15,16 18,16 15,19" fill="#ffb985"/>
+</svg>

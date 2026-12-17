@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+  <!-- The two rails meet their neighbours on a sixteen-unit pitch. -->
+  <defs>
+    <g id="rivet">
+      <rect width="3" height="3" fill="#122032"/>
+      <rect width="2" height="2" fill="#758c99"/>
+      <polygon points="0,0 2,0 0,2" fill="#ecf3ed"/>
+    </g>
+    <g id="brace">
+      <rect width="8" height="8" fill="#20394c"/>
+      <polygon points="0,0 8,0 0,8" fill="#697d89"/>
+      <rect x="1" y="1" width="6" height="6" fill="#12202e"/>
+      <polygon points="1,7 7,1 7,7" fill="#0a1625"/>
+      <use href="#rivet"/>
+    </g>
+    <g id="contact">
+      <rect width="3" height="3" fill="#8a4a32"/>
+      <rect x="1" width="2" height="2" fill="#e4a359"/>
+      <rect x="1" width="1" height="1" fill="#fffbc2"/>
+    </g>
+    <g id="pocket">
+      <rect width="16" height="16" fill="#0d1725"/>
+      <use href="#brace"/><use href="#brace" transform="translate(16 0) scale(-1 1)"/>
+      <rect x="1" y="6" width="10" height="10" fill="#293b50"/>
+      <rect x="5" y="6" width="10" height="10" fill="#384958"/>
+      <rect x="2" y="4" width="12" height="12" fill="#09121f"/>
+      <rect x="4" y="7" width="8" height="8" fill="#13202b"/>
+      <polygon points="4,7 12,7 4,15" fill="#1e2e3b"/>
+      <polygon points="1,10 5,14 1,14" fill="#738c95"/>
+      <polygon points="15,10 15,14 11,14" fill="#536573"/>
+      <use href="#contact" x="4" y="1"/><use href="#contact" x="9" y="1"/>
+    </g>
+  </defs>
+  <use href="#pocket" x="8"/>
+  <use href="#pocket" transform="translate(24 32) rotate(180)"/>
+</svg>

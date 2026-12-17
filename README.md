@@ -1,14 +1,22 @@
-# Uzay · A237
+# Uzay · A245
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A237-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A245-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A237 · Gövde derinliği ve filo performansı
+## A238–A245 · Güverteden tersaneye
 
-Altı medeniyetin gövde plakaları farklı bağlantılar taşır. Yakın görünümde gömme hava girişlerine, taşıyıcılara, bakım kapaklarına ve yükseltilmiş zırh kenarlarına bak. Metalin parlaklığı ve yansımanın genişliği yüzey malzemesine göre değişir.
-
-Filo çatışmalarında hedef arama, patlamalar ve yıldız katmanlarının çizimi iyileştirildi. Windows paketinde isteğe bağlı `WinCheck.ps1` ölçümü var. [Derleme ve denetimler](tools/a237/README.md) dört farklı filo boyutunu nasıl karşılaştıracağını açıklar.
+| Sürüm | Oyunda dene |
+| --- | --- |
+| A238 | Güvertede topçunun kolunu, teknisyenin aletini ve elde taşınan yükü izle. Köz’de üretim bandı ile presin aynı sırayı izlediğine bak. Hasarlı odalarda acil durum lambaları yanar. |
+| A239 | Lazer, kinetik top, füze ve plazma darbelerini karşılaştır. Reaktör isabetlerinde patlamaları, gövde ayrılmasını ve soğuyan enkazı izle. |
+| A240 | Atölyede Ctrl+M ile ayna eşlerini seç. Ctrl+I seçimi tersine çevirir. F7 önizlemesinde Ctrl+Enter ile eksik eşleri ekle. Ctrl+Alt+↑ veya ↓ ile eşleri aç veya yaklaştır. Ctrl+Z işlemi geri alır. |
+| A240 | F9 ile enerji, mühimmat ve tayfa ulaşımını ayrı incele. N ile sıradaki hedefe geç. F4 uçuş kontrolünü, F5 deneme uçuşunu ve F6 deneme savaşını açar. |
+| A241 | Dördüncü bağlantı çifti olan istasyonlarda montaj kızağını bul. Kaplama, kaynak, kalkış ve bakım sırasını diğer yanaşma trafiğiyle birlikte izle. |
+| A242 | Limanda girdi ve ürün satırlarına bak. Stok tahmini bir dakika boyunca yalnız yerel üretimi ve tüketimi dikkate alır. Sonraki alım satımlar ve harici olaylar tahmini değiştirebilir. |
+| A243 | Filonun seçtiği hedefi ve kanat dağılımını izle. Baskı altındaki bir geminin geri çekilişine refakatçiler karşılık verir. |
+| A244 | I ile kaptan panelini aç. Vardiya sekmesinde çağrıyı izle, röleye 12 metre yaklaş ve Suna’nın son iletim hakkını nasıl kullanacağını seç. İşaretçiyi veya bordroyu alıp limana dön. |
+| A245 | [Kabul planı](docs/astra/a245-plan.md) ve [derleme adımları](tools/a245/README.md) bu paketin denetimlerini içerir. |
 
 ## Atölye kapıları ve tayfa erişimi
 
@@ -28,7 +36,7 @@ Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi 
 
 **Kaptan** – I ile kaptan panelini aç. Dört kaydı tamamladıktan sonra Beşinci dinleyici dosyasını başlat. Eski kayıtların sahiplerine göre alıcıyı ayarla. Hatalı kilit ilk yanlış kanalı gösterir. Limana dönünce dosyayı arşive açabilir veya tayfaya bırakabilirsin.
 
-[Oyun içi kabul planı](docs/astra/a237-plan.md) · [Tekrarlanabilir testler](tools/a237/Tests/acceptance.py)
+[Oyun içi kabul planı](docs/astra/a245-plan.md) · [Tekrarlanabilir testler](tools/a245/Tests/acceptance.py)
 
 ## Filo komutları, ticaret ve ilişkiler
 
@@ -52,11 +60,11 @@ Tayfanın ulaşamadığı odalarda turuncu köşe işaretleriyle uyarı simgesi 
 
 ## Uçuşa başlama
 
-[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a237-plan.md)
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a245-plan.md)
 
 **Gemiye yaklaştığında** zırhın birleşme noktalarına, gömülü kanallara ve motor kapaklarına bak. Aynı parçayı altı medeniyetin kruvazörlerinde karşılaştır. Motor yükü değişirken pompa, soğutma ışıkları ve egzoz çevresindeki yansımayı izle.
 
-**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a237/README.md#a237-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
+**Kalabalık savaşlarda** uzaktaki sağlam gemiler aynı zırh çizimini paylaşabilir. Hedef seçtiğinde veya bir gemi hasar aldığında o geminin parçaları ayrı işlenir. [10, 25, 50 ve 100 gemilik denemeler](tools/a245/README.md#a245-çatışma-ve-görüntü-sınaması) için kayıtlı kariyer gerekmez.
 
 **Ana menü** üzerinde altı armadan birine tıkla. Aynı kruvazörün dış kaplamasını ve güvertesini karşılaştır. Önizlemedeki seçim kayıtlı filonu değiştirmez.
 
@@ -173,15 +181,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a237-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a237-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a237-gorsel-referanslar.md)
+[Görev planı](docs/astra/a245-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a245-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a245-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a237/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a237/Source/Hooks/) · [Özgün görseller](tools/a237/grid/)
+[Oyuncu kılavuzu](tools/a245/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a245/Source/Hooks/) · [Özgün görseller](tools/a245/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a237](tools/a237/) altında. [Derleme ve doğrulama](tools/a237/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a245](tools/a245/) altında. [Derleme ve doğrulama](tools/a245/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

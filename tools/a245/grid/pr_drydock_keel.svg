@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="384" viewBox="0 0 160 96">
+ <defs>
+  <g id="rib">
+   <rect width="21" height="21" fill="#050f1a"/>
+   <rect x="1" y="1" width="19" height="19" fill="#46596b"/>
+   <rect x="2" y="2" width="17" height="17" fill="#182539"/>
+   <polygon points="2,2 14,2 2,14" fill="#9da9a5"/>
+   <polygon points="3,3 10,3 3,10" fill="#243744"/>
+   <polygon points="19,19 19,6 6,19" fill="#637581"/>
+   <polygon points="18,18 18,10 10,18" fill="#08131d"/>
+   <rect x="8" y="8" width="5" height="5" fill="#90703c"/>
+   <rect x="9" y="9" width="3" height="3" fill="#ffbf5e"/>
+  </g>
+  <g id="fin">
+   <rect width="6" height="6" fill="#132632"/>
+   <rect x="1" y="1" width="4" height="4" fill="#87999f"/>
+   <polygon points="1,1 5,1 1,5" fill="#dfebe2"/>
+   <rect x="2" y="2" width="2" height="2" fill="#334757"/>
+  </g>
+  <g id="engine">
+   <rect width="22" height="22" fill="#081422"/>
+   <rect x="1" y="1" width="20" height="20" fill="#70868c"/>
+   <rect x="2" y="2" width="18" height="18" fill="#243544"/>
+   <rect x="6" y="3" width="16" height="16" fill="#142331"/>
+   <rect x="4" y="5" width="12" height="12" fill="#365d7d"/>
+   <rect x="3" y="6" width="10" height="10" fill="#172c49"/>
+   <rect x="1" y="6" width="5" height="5" fill="#3eabdf"/>
+   <rect x="1" y="11" width="5" height="5" fill="#3eabdf"/>
+   <rect x="1" y="7" width="3" height="3" fill="#b8faff"/>
+   <rect x="1" y="12" width="3" height="3" fill="#b8faff"/>
+   <use xlink:href="#fin" x="8"/><use xlink:href="#fin" x="8" y="16"/>
+   <rect x="15" y="3" width="16" height="16" fill="#4c392e"/>
+   <rect x="16" y="4" width="14" height="14" fill="#d5742c"/>
+   <polygon points="16,4 30,4 16,18" fill="#ffc266"/>
+   <rect x="18" y="6" width="10" height="10" fill="#202d39"/>
+   <rect x="19" y="7" width="8" height="8" fill="#849397"/>
+   <rect x="20" y="8" width="6" height="6" fill="#142337"/>
+   <rect x="21" y="9" width="2" height="2" fill="#89f8ff"/>
+   <use xlink:href="#fin" x="26"/><use xlink:href="#fin" x="26" y="16"/>
+  </g>
+  <g id="truss">
+   <use xlink:href="#rib" x="30" y="15"/><use xlink:href="#rib" x="50" y="15"/>
+   <use xlink:href="#rib" x="70" y="15"/><use xlink:href="#rib" x="90" y="15"/>
+   <polygon points="110,16 130,36 110,36" fill="#0c1d2a"/>
+   <polygon points="111,20 125,34 111,34" fill="#607683"/>
+   <use xlink:href="#fin" x="35" y="16"/><use xlink:href="#fin" x="106" y="24"/>
+   <use xlink:href="#engine" y="26"/>
+  </g>
+ </defs>
+ <use xlink:href="#truss"/><use xlink:href="#truss" transform="translate(0 96) scale(1 -1)"/>
+ <rect x="27" y="33" width="30" height="30" fill="#09131c"/>
+ <rect x="56" y="33" width="30" height="30" fill="#112437"/>
+ <rect x="84" y="33" width="30" height="30" fill="#09131c"/>
+ <use xlink:href="#rib" x="33" y="38"/>
+ <use xlink:href="#rib" x="88" y="38"/>
+ <rect x="52" y="31" width="34" height="34" fill="#050d18"/>
+ <rect x="54" y="33" width="30" height="30" fill="#889799"/>
+ <polygon points="54,33 84,33 54,63" fill="#f4edcb"/>
+ <rect x="56" y="35" width="26" height="26" fill="#334855"/>
+ <rect x="58" y="37" width="22" height="22" fill="#121c26"/>
+ <rect x="60" y="39" width="18" height="18" fill="#9b5224"/>
+ <rect x="62" y="41" width="14" height="14" fill="#ffa833"/>
+ <rect x="64" y="43" width="10" height="10" fill="#fffcb6"/>
+ <use xlink:href="#fin" x="54" y="33"/><use xlink:href="#fin" x="78" y="33"/>
+ <use xlink:href="#fin" x="54" y="57"/><use xlink:href="#fin" x="78" y="57"/>
+ <polygon points="129,17 160,48 129,48" fill="#051323"/>
+ <polygon points="129,79 160,48 129,48" fill="#051323"/>
+ <polygon points="131,23 156,48 131,48" fill="#f6eac4"/>
+ <polygon points="131,73 156,48 131,48" fill="#647887"/>
+ <polygon points="134,33 149,48 134,48" fill="#cb5b2b"/>
+ <polygon points="134,63 149,48 134,48" fill="#a04629"/>
+ <rect x="102" y="30" width="36" height="36" fill="#091827"/>
+ <rect x="104" y="32" width="32" height="32" fill="#dfdabc"/>
+ <rect x="106" y="34" width="28" height="28" fill="#73838c"/>
+ <rect x="108" y="36" width="24" height="24" fill="#253141"/>
+ <rect x="110" y="38" width="20" height="20" fill="#0b1c2e"/>
+ <polygon points="111,38 128,38 111,55" fill="#315973"/>
+ <use xlink:href="#fin" x="104" y="32"/><use xlink:href="#fin" x="130" y="32"/>
+ <use xlink:href="#fin" x="104" y="58"/><use xlink:href="#fin" x="130" y="58"/>
+</svg>

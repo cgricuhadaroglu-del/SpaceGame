@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <defs>
+    <g id="blade">
+      <g fill="#098fff" opacity=".52">
+        <rect x="25" y="19" width="14" height="14"/>
+        <rect x="28" y="12" width="8" height="8"/>
+        <polygon points="28,12 35,12 35,5"/>
+        <polygon points="23,24 30,24 30,17"/>
+        <polygon points="35,19 41,19 35,13"/>
+      </g>
+      <g fill="#42efff">
+        <rect x="28" y="24" width="8" height="8"/>
+        <rect x="29" y="18" width="6" height="6"/>
+        <rect x="30" y="14" width="4" height="4"/>
+        <rect x="30" y="10" width="4" height="4"/>
+        <rect x="31" y="7" width="2" height="2"/>
+        <rect x="31" y="3" width="2" height="2"/>
+        <polygon points="40,24 40,18 46,18"/>
+        <rect x="46" y="14" width="3" height="3"/>
+        <polygon points="24,21 24,16 19,16"/>
+      </g>
+      <g fill="#efffff">
+        <rect x="30" y="28" width="4" height="4"/>
+        <rect x="30" y="24" width="4" height="4"/>
+        <rect x="30" y="20" width="4" height="4"/>
+        <rect x="31" y="18" width="2" height="2"/>
+        <rect x="31" y="16" width="2" height="2"/>
+        <rect x="31" y="12" width="2" height="2"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#blade"/>
+  <use href="#blade" transform="rotate(180 32 32)"/>
+  <rect x="22" y="22" width="20" height="20" fill="#13dfff" opacity=".32"/>
+  <g fill="#76fbff">
+    <rect x="24" y="28" width="8" height="8"/>
+    <rect x="32" y="28" width="8" height="8"/>
+    <rect x="40" y="29" width="6" height="6"/>
+    <rect x="47" y="30" width="4" height="4"/>
+    <rect x="55" y="31" width="2" height="2"/>
+    <polygon points="22,28 22,36 14,36"/>
+  </g>
+  <rect x="27" y="27" width="10" height="10" fill="#ffffff"/>
+</svg>

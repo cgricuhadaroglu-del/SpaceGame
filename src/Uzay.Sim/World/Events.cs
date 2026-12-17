@@ -40,6 +40,7 @@ public static class Events
         sim.EventLog.Add(rec);
         if (sim.EventLog.Count > 10) sim.EventLog.RemoveAt(0);
         sim.NewEvent = rec;
+        LastWatch.Intercept(sim,rec);
         return rec;
     }
 

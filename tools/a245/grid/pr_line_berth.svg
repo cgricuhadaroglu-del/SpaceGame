@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <defs>
+    <g id="rail">
+      <rect width="12" height="12" fill="#1a2d40"/>
+      <rect x="1" y="1" width="10" height="10" fill="#758a99"/>
+      <rect x="2" y="2" width="8" height="8" fill="#152b40"/>
+      <rect x="3" y="3" width="6" height="6" fill="#334e60"/>
+      <polygon points="3,3 9,3 3,9" fill="#627c88"/>
+      <rect x="4" y="4" width="4" height="4" fill="#c2d3c9"/>
+      <rect x="5" y="4" width="2" height="2" fill="#f8fbe7"/>
+    </g>
+    <g id="suit">
+      <rect x="2" y="2" width="8" height="8" fill="#091e2a"/>
+      <rect x="3" y="2" width="6" height="6" fill="#c07039"/>
+      <polygon points="3,2 9,2 3,8" fill="#f6b347"/>
+      <rect x="4" y="4" width="4" height="4" fill="#1b4654"/>
+      <polygon points="4,4 8,4 4,8" fill="#8be9e0"/>
+      <rect x="4" y="9" width="2" height="2" fill="#637686"/>
+      <rect x="7" y="9" width="2" height="2" fill="#637686"/>
+    </g>
+  </defs>
+  <use href="#rail" x="14" y="3"/><use href="#rail" x="26" y="3"/><use href="#rail" x="38" y="3"/>
+  <use href="#suit" x="14" y="3"/><use href="#suit" x="38" y="3"/>
+  <rect x="30" y="6" width="4" height="4" fill="#3b7586"/>
+  <rect x="31" y="7" width="2" height="2" fill="#95d7ce"/>
+</svg>

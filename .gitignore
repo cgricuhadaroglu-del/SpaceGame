@@ -37,8 +37,8 @@ desktop.ini
 *.log
 __pycache__/
 
-# A237 yerel derleme girdileri ve ara kareler
-/tools/a237/Source/ref/
+# A245 yerel derleme girdileri ve ara kareler
+/tools/a245/Source/ref/
 /tools/a225/Source/ref/
 /tools/rc7/Source/ref/
-/tools/a237/frames/
+/tools/a245/frames/

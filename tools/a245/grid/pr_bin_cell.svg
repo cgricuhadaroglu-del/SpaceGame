@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+  <!-- Ceramic insulators, copper pins and four glass charge windows. -->
+  <defs>
+    <g id="pin">
+      <rect width="4" height="4" fill="#724323"/>
+      <rect width="3" height="3" fill="#ec8a3a"/>
+      <polygon points="0,0 3,0 0,3" fill="#fff098"/>
+    </g>
+    <g id="window">
+      <rect width="3" height="3" fill="#56ffb5"/>
+      <rect x="3" width="3" height="3" fill="#2bffa2"/>
+      <rect x="6" width="3" height="3" fill="#00b78a"/>
+      <rect x="1" width="2" height="2" fill="#efffec"/>
+      <polygon points="6,0 9,0 6,3" fill="#8eff8e"/>
+      <rect x="9" width="1" height="1" fill="#b6ffc4"/>
+    </g>
+    <g id="sill">
+      <rect width="4" height="4" fill="#7e9aa5"/>
+      <rect x="4" width="4" height="4" fill="#a9c5d1"/>
+      <rect x="8" width="4" height="4" fill="#567581"/>
+      <polygon points="0,0 4,0 0,4" fill="#f6ffff"/>
+      <polygon points="12,0 12,4 8,4" fill="#284254"/>
+      <rect x="3" y="1" width="2" height="2" fill="#456671"/>
+      <rect x="5" y="1" width="2" height="2" fill="#456671"/>
+      <rect x="7" y="1" width="2" height="2" fill="#203946"/>
+    </g>
+  </defs>
+  <use href="#pin" x="11" y="2"/><use href="#pin" x="17" y="2"/>
+  <rect x="9" y="5" width="14" height="14" fill="#081523"/>
+  <rect x="9" y="15" width="14" height="14" fill="#061621"/>
+  <use href="#sill" x="10" y="5"/><use href="#sill" x="10" y="24"/>
+  <rect x="10" y="9" width="12" height="12" fill="#037377"/>
+  <rect x="10" y="12" width="12" height="12" fill="#034d52"/>
+  <use href="#window" x="11" y="9"/><use href="#window" x="11" y="13"/>
+  <use href="#window" x="11" y="17"/><use href="#window" x="11" y="21"/>
+  <polygon points="10,9 15,9 10,14" fill="#eaffda" opacity=".35"/>
+  <polygon points="22,18 22,24 16,24" fill="#052f40" opacity=".36"/>
+</svg>

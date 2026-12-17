@@ -166,39 +166,67 @@ public static class Economy
 
     public static void StepStations(IEnumerable<Station> stations, float dt)
     {
-        foreach (var st in stations)
-        {
-            foreach (var m in st.Market)
-            {
-                m.Stock += m.RatePerMinute * StationGrowth.RateFactor(st) * dt / 60f;
-                // stok sonsuza gitmesin: hedefin 0..4 katı
-                m.Stock = Math.Clamp(m.Stock, 0, m.Target * 4);
-            }
-            foreach (var r in st.Def.Recipes) RunRecipe(st, r, dt * StationGrowth.RateFactor(st));
-        }
+        foreach (var station in stations) StepStation(station, dt);
     }
 
-    /// <summary>Tarifi dt kadar çalıştır: girdiye ve çıktı deposuna göre kesirli tur.</summary>
+    internal static void StepStation(Station st, float dt)
+    {
+        if (!float.IsFinite(dt) || dt <= 0) return;
+        float elapsed = dt * StationGrowth.RateFactor(st);
+        foreach (var m in st.Market)
+            m.Stock = Math.Clamp(m.Stock + m.RatePerMinute * elapsed / 60f, 0, m.Target * 4);
+        // Recipe order is significant. Newly refined material is available
+        // to downstream processes at this station during the same step.
+        foreach (var recipe in st.Def.Recipes) RunRecipe(st, recipe, elapsed);
+    }
+
+    public enum Limit { None, Input, Storage, Invalid }
+    public readonly record struct Run(float Cycles, Limit Reason, string? Good = null);
+
+    // Plan a fractional run before touching any input. Missing by-product
+    // storage must never destroy materials or create a partial transaction.
+    public static Run Production(Station st, RecipeDef r, float dt)
+    {
+        if (!float.IsFinite(dt) || dt <= 0 || !float.IsFinite(r.Seconds) || r.Seconds <= 0 ||
+            r.In.Count == 0 || r.Out.Count == 0) return new(0, Limit.Invalid);
+        var result = new Run(dt / MathF.Max(.1f, r.Seconds), Limit.None);
+        foreach (var (g,n) in r.In)
+        {
+            var m = st.Entry(g);
+            if (m == null || !float.IsFinite(n) || n <= 0 || !float.IsFinite(m.Stock) || m.Stock < 0)
+                return new(0, Limit.Invalid, g);
+            float available = m.Stock / n;
+            if (available < result.Cycles) result = new(available, Limit.Input, g);
+        }
+        foreach (var (g,n) in r.Out)
+        {
+            var m = st.Entry(g);
+            if (m == null || !float.IsFinite(n) || n <= 0 || !float.IsFinite(m.Stock) || m.Stock < 0 ||
+                !float.IsFinite(m.Target * 4) || m.Target < 0)
+                return new(0, Limit.Invalid, g);
+            float space = MathF.Max(0, m.Target * 4 - m.Stock) / n;
+            if (space < result.Cycles) result = new(space, Limit.Storage, g);
+        }
+        return result;
+    }
+
     public static float RunRecipe(Station st, RecipeDef r, float dt)
     {
-        float cycles = dt / MathF.Max(0.1f, r.Seconds);
-        foreach (var (g, n) in r.In)
-        {
-            var m = st.Entry(g);
-            if (m is null || n <= 0) return 0;
-            cycles = MathF.Min(cycles, m.Stock / n);
-        }
-        foreach (var (g, n) in r.Out)
-        {
-            var m = st.Entry(g);
-            if (m is null || n <= 0) continue;
-            cycles = MathF.Min(cycles, MathF.Max(0, m.Target * 4 - m.Stock) / n);
-        }
+        float cycles = Production(st, r, dt).Cycles;
         if (cycles <= 0) return 0;
-        foreach (var (g, n) in r.In) st.Entry(g)!.Stock -= n * cycles;
-        foreach (var (g, n) in r.Out) if (st.Entry(g) is { } m) m.Stock += n * cycles;
+        foreach (var (g,n) in r.In)
+        {
+            var m = st.Entry(g)!;
+            m.Stock = MathF.Max(0, m.Stock - n * cycles);
+        }
+        foreach (var (g,n) in r.Out)
+        {
+            var m = st.Entry(g)!;
+            m.Stock = MathF.Min(m.Target * 4, m.Stock + n * cycles);
+        }
         return cycles;
     }
+
 }
 
 /// <summary>Madencilik lazeri (karar 365'in dilim hali): yakındaki asteroide kilitlenir, kargoya aktarır.</summary>

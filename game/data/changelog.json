@@ -2,19 +2,21 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.237",
+      "version": "0.245",
       "date": "2026-12-17",
       "tr": [
-        "Altı medeniyetin zırh bağlantıları artık farklı. Havalandırma yuvaları, taşıyıcılar ve servis kapakları ışığa ayrı tepki veriyor.",
-        "Büyük savaşlarda hedef araması hızlandı. Ekran dışındaki efektler ve boş yıldız alanları daha az çizim gerektiriyor.",
-        "Atölyede Kapılar düğmesi çift kanat simgesiyle gösteriliyor. Dar geçitlerde eşikler ve durum ışıkları belirginleştirildi.",
-        "Tayfanın ulaşamadığı odalar köşelerinden işaretleniyor. Örgü’nün Çekirdek gemisindeki beş reaktöre de ulaşılabiliyor."
+        "Güvertede tayfanın işini, dolu rafları, üretim bantlarını ve acil durum ışıklarını izle.",
+        "Silahların darbeleri ayrışıyor. Reaktörler kademeli patlıyor, parçalanan enkaz dönerek soğuyor.",
+        "Atölyede F4 ile uçuş kontrolünü, F9 ile enerji, mühimmat ve tayfa yollarını aç. Ctrl+M ile simetrik grupları seç.",
+        "Tersanede geminin montajdan kalkışa geçişini gör. Limanda üretim zincirlerini ve bir dakikalık stok tahminini incele.",
+        "Filolar açık hedefleri izliyor ve hasarlı gemilere koruma sağlıyor. Kaptan panelinde Son Vardiya görevine katıl."
       ],
       "en": [
-        "Six cultures now use distinct armour fittings. Recessed vents, supports and access covers reflect light differently.",
-        "Faster targeting in large battles. Offscreen effects and empty star field regions need less drawing.",
-        "The workshop Doors button now shows a sliding door. Sills and status lights are easier to spot in narrow passages.",
-        "Corner marks indicate rooms the crew cannot reach. All five reactors on the Core ship are now accessible."
+        "Watch crew work, stocked racks, moving production lines and local emergency lighting.",
+        "Weapons leave distinct impacts. Reactors detonate in stages and spinning wrecks cool as they split.",
+        "Press F4 for preflight, F9 for energy, ammunition and crew paths, or Ctrl+M to select mirror partners.",
+        "Watch shipyard assembly and launch. Inspect production chains and one-minute stock estimates at port.",
+        "Fleets focus exposed targets and cover damaged ships. Begin Last Watch in the captain panel."
       ]
     }
   ]

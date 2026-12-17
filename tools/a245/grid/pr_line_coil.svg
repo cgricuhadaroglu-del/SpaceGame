@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64">
+  <defs>
+    <g id="fin">
+      <rect width="10" height="10" fill="#091930"/>
+      <rect x="1" y="1" width="8" height="8" fill="#487994"/>
+      <rect x="2" y="1" width="6" height="6" fill="#172c54"/>
+      <polygon points="2,1 8,1 2,7" fill="#777eb3"/>
+      <polygon points="7,8 7,2 1,8" fill="#3eb1c7"/>
+      <polygon points="7,8 7,5 4,8" fill="#c7f6ef"/>
+      <rect x="3" y="9" width="4" height="4" fill="#2a3651"/>
+      <rect x="4" y="9" width="2" height="2" fill="#92bbca"/>
+    </g>
+    <g id="cap">
+      <rect width="8" height="8" fill="#223247"/>
+      <rect x="1" y="1" width="6" height="6" fill="#6891ac"/>
+      <polygon points="1,1 7,1 1,7" fill="#dce9dc"/>
+      <rect x="2" y="2" width="4" height="4" fill="#435368"/>
+      <rect x="3" y="2" width="2" height="2" fill="#efac52"/>
+    </g>
+  </defs>
+  <use href="#cap" x="9" y="5"/><use href="#cap" x="47" y="5"/>
+  <use href="#fin" x="17" y="3"/><use href="#fin" x="27" y="3"/><use href="#fin" x="37" y="3"/>
+</svg>
