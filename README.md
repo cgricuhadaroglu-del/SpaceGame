@@ -1,12 +1,12 @@
-# Uzay · A209 · Windows x64
+# Uzay · A210 · Windows x64
 
-Bu dal A209 Windows paketinin sürüm bilgilerini ve doğrulama dosyalarını içerir. Oyun arşivi ayrı dağıtılır. GitHub'dan bu dalı ZIP olarak indirdiğinde yalnızca doğrulama dosyalarını alırsın.
+Bu dal A210 Windows paketinin sürüm bilgilerini ve doğrulama dosyalarını içerir. Oyun arşivi ayrı dağıtılır. GitHub'dan bu dalı ZIP olarak indirdiğinde yalnızca doğrulama dosyalarını alırsın.
 
-A209 sürümünde Poyraz ile bir çatışmaya gir. Dış kaplamada lazerin sıcak izini ve isabet yönüne göre yayılan kalkan dalgasını izle. Güverte görünümünde tayfanın yangına müdahalesini takip et. Bir kruvazörün mühimmat ve reaktör patlamalarını karşılaştır.
+A210 sürümünde Poyraz’ın güvertesine yaklaş. Kırmızı donanımlı topçuların kamaradan nişan konsoluna yürüyüşünü ve taşıyıcıların yeşil enerji hücrelerini lazere teslim edişini izle. Hasarlı reaktörde iki mühendisin aynı anda nasıl çalıştığına bak.
 
 ## Oyunu başlatma
 
-1. `SpaceGame-A209-Win64.zip` arşivinin tamamını boş bir klasöre çıkar.
+1. `SpaceGame-A210-Win64.zip` arşivinin tamamını boş bir klasöre çıkar.
 2. `Uzay.exe`, `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı.
 3. `Uzay.exe` dosyasını çalıştır. **Filo hangarı** seçeneğini aç ve bir gemi seç. **Dış kaplama** ile güverte ve dış zırh arasında geçiş yap.
 4. **F5** ile deneme uçuşuna çık. Yakın çekimde **F11** tuşunu basılı tutarak kaplamayı incele. **B** ile atölyeye dön.
@@ -16,9 +16,9 @@ A209 sürümünde Poyraz ile bir çatışmaya gir. Dış kaplamada lazerin sıca
 PowerShell'de arşivin bulunduğu klasörden şu komutu çalıştır. Sonucu [SHA256SUMS](SHA256SUMS) dosyasının ilk satırıyla karşılaştır.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\SpaceGame-A209-Win64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\SpaceGame-A210-Win64.zip'
 ```
 
 Paket içeriği ve bütünlüğü kontrol edildi. Oynanış testleri Linux üzerinde Godot .NET ile yapıldı. Windows'ta doğrudan çalıştırma testi yapılmadı.
 
-[A209 kaynakları ve derleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/495f009657d614f0620c68681eb0da23518f8d43/tools/a209) · [Sürüm bilgisi](SURUM.txt)
+[A210 kaynakları ve derleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/2f05a3f190a667b08f1fc2d15f5bd0f158ba3e22/tools/a210) · [Sürüm bilgisi](SURUM.txt)
