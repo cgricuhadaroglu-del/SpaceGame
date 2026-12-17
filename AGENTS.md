@@ -2,11 +2,13 @@
 
 Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı atlama.
 
-## A212 için kesin sanat kuralı
+## A213 için kesin sanat kuralı
 
 Oyundaki her nesneyi yalnız iki şekille kur. Birincisi istenen boyutta bir kare, ikincisi o karenin köşegeninden kesilmiş yarısı olan dik ikizkenar üçgendir. Üçgenin köşeleri aynı karenin üç ayrı köşesine oturmalı. Dik kenarlar eşit uzunlukta olmalı. Dört yön ve farklı kare boyları kullanılabilir. Hazır çizim, dışarıdan alınan resim, eski atlas veya referanstan kesilmiş parça kullanma. Kaynak planlar elle hazırlanır. Kod hücreleri okur, birleştirir ve oyun durumuna göre gösterir. Aynı yapının görüntüsü ile etkileşimleri aynı hücre planını kullanmalı. Bu kural eski görsel yönergelerden önceliklidir.
 
 **Çember, halka ve yuvarlatılmış yüzeyler serbesttir.** Bunları farklı boylarda kareler ve kareyi köşegeninden ikiye bölen dik ikizkenar üçgenlerle kur. Geçit, kalkan, yörünge, gezegen ve reaktörlerde bu görünümü koru. Hazır resim, doğrudan çember veya elips çizimi ve serbest eğri kullanma.
+
+Etkin geliştirme ve kabul ölçütleri [A213 planında](docs/astra/a213-plan.md) yer alır. Madende kullanılan hücreler, lazer ucu ve çatlaklar aynı kazı sırasını izlemeli. Yalnızca başarılı ambar aktarımını göster. Görsel parçaları toplanabilir nesne olarak kaydetme. Tükenmiş bir kayayı haritada hedef olarak sunma.
 
 Gökyüzünde uzak, orta ve yakın yıldızları ayrı hücre planlarında tut. Kamera kayarken uzak yıldızlar en az, yakın yıldızlar en çok yer değiştirmeli. Aynı sistem ve kamera aynı fonu vermeli. Bulutsu ve radyasyon sınırlarını, yıldızın konumunu ve yarıçapını simülasyondan oku. Sis, ışık ve yüzey hareketleri duraklatmada durmalı. Yıldız adları yüzeyin dışında kalmalı.
 
@@ -20,7 +22,7 @@ Mürettebatın görüntüsünde konumu, görevi, taşıdığı yükü ve bekleme
 
 Savaş efektlerinde aynı isabeti yalnız bir kez göster. Darbe yönünü, kalkan yükünü, yanmayı ve söndürmeyi gerçek olaylardan oku. Lazer izini sağlam kalan hasarlı yüzeye bağla. Gövde ayrıldığında veya tam onarıldığında izi kaldır. Enkazda kopmuş bir hücreyi ikinci kez kullanma. Parçalara, dalgalara, dumana ve kıvılcımlara da kare ve yarım kare kuralını uygula.
 
-A212 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a212/README.md) çalıştır.
+A213 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlülük ve metal yansımasını tanımla. Geometriyi SVG katmanlarında tut. Işık yalnızca mevcut renkleri etkiler. Gölge ve yansımayı hareketli kamerada, kopan hücrelerde ve hangardaki sabit bakışta sınamak için [aydınlatma testlerini](tools/a213/README.md) çalıştır.
 
 ## Proje bir bakışta
 
@@ -28,10 +30,10 @@ A212 gövde ışığı için `surfaces.json` tablosunda yükseklik, pürüzlül�
   Kapılardan atlayarak keşif, madencilik, ticaret, kare kare gemi tasarımı, filo ve büyük savaşlar.
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
-- Etkin dağıtım A212. [A212 derleme bilgileri](tools/a212/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
-- Görsel çalışmalarda [A212 video referansları ve zaman kodlarını](docs/astra/a212-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
+- Etkin dağıtım A213. [A213 derleme bilgileri](tools/a213/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Görsel çalışmalarda [A213 video referansları ve zaman kodlarını](docs/astra/a213-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
 
-A212 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
+A213 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 
 ## Okuma sırası
 
@@ -49,7 +51,7 @@ A212 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim
 
 1. Oyun mekanikleri aynı kalır; görsel işi kuralı değiştirmez.
 2. Görseli sen dosya olarak çizersin; **kod yalnız yükler**. Yeni kodla nesne görüntüsü çizme.
-3. A212 nesnelerini yalnızca `tools/a212/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
+3. A213 nesnelerini yalnızca `tools/a213/grid` altında tanımla. `.tiles` hücre haritaları, XML modül tabloları ve karelerle yarım karelerden oluşan SVG katmanlarını kullan. Eksik dosyayı doğrulamada bildir. Sanat için eski görüntüye veya kodla çizilmiş şekillere dönme.
 4. `tools/artgen`, `tools/blender`, `tools/Uzay.ShipGen`, `tools/audiogen` **DONDURULDU**: çalıştırma.
 5. Oyun kuralı `src/Uzay.Sim` içine, `using Godot;` olmadan; her kural değişikliği testli.
 6. Oyuncu metni `game/locale/strings.csv` (en + tr); kodda düz metin yok.

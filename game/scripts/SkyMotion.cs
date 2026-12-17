@@ -14,6 +14,8 @@ internal static class SkyMotion
     internal static readonly Plane Plume = new(1520, .121f, .084f);
     internal static readonly Plane Near = new(1379, .226f, .142f);
 
+    internal static readonly Plane Dust = new(1123, .355f, .158f);
+
     // One stable orientation per system. Never consume the simulation's random stream.
     internal static float Phase(int seed, uint channel)
     {

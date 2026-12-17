@@ -15,7 +15,6 @@ public partial class WorldDecor : Node2D
 {
     private const float U = Units.PixelsPerUnit;
     private Simulation? _sim;
-    private readonly Dictionary<int, Vector2[]> _shapes = new();
     private readonly Dictionary<string, Color> _goodColors = new();
     private Font _font = null!;
 
@@ -59,22 +58,6 @@ public partial class WorldDecor : Node2D
         return c;
     }
 
-    private Vector2[] Shape(Asteroid a)
-    {
-        if (_shapes.TryGetValue(a.Id, out var pts)) return pts;
-        // Taş biçimi: kimlikten tohumlanmış düzensiz çokgen (her açılışta aynı)
-        var rng = new RandomNumberGenerator { Seed = (ulong)(a.Id * 7919 + 13) };
-        int n = 9 + a.Variant % 4;
-        pts = new Vector2[n];
-        for (int i = 0; i < n; i++)
-        {
-            float ang = Mathf.Tau * i / n + rng.RandfRange(-0.18f, 0.18f);
-            pts[i] = Vector2.FromAngle(ang) * rng.RandfRange(0.72f, 1.08f);
-        }
-        _shapes[a.Id] = pts;
-        return pts;
-    }
-
     public override void _Draw()
     {
         QuadsBegin();
@@ -99,22 +82,7 @@ public partial class WorldDecor : Node2D
             if (a.Good == "gas") { DrawGasCloud(a); continue; }
             var center = Units.ToPixels(a.Position);
             if (!View.Grow(a.Radius * U).HasPoint(center)) continue;
-            float pitch = 2f * a.Radius * U / AsteroidGrid.Size;
-            var matrix = GridArt.Get("rock");
-            var vein = GridArt.Get(a.Good switch
-            {
-                "ice" => "ice",
-                "crystal" or "void_shard" => "crystal",
-                _ => "ore"
-            });
-            var mineral = a.Good == "iron_ore" ? new Color(.84f, .69f, .61f) : Colors.White.Lerp(GoodColor(a.Good), .14f);
-            foreach (var cell in AsteroidGrid.Remaining(a))
-            {
-                var at = center + new Vector2(cell.X - .5f, cell.Y - .5f) * pitch;
-                var tint = cell.Deposit ? mineral : Colors.White;
-                DrawTextureRect(cell.Deposit ? vein : matrix, new Rect2(at, Vector2.One * pitch), false,
-                                new Color(tint * cell.Light, 1f));
-            }
+            MiningArt.Rock(this, _sim, a, center, Settings.VfxScale < .45f);
         }
 
         foreach (var st in _sim.Stations) DrawStation(st);
@@ -327,22 +295,8 @@ public partial class WorldDecor : Node2D
     }
 
     /// <summary>Gaz bulutu (GDD MVP: 1 gaz bulutu): üst üste binen yarı saydam yuvarlaklar, yavaş nefes alır.</summary>
-    private void DrawGasCloud(Uzay.Sim.World.Asteroid a)
-    {
-        float k = 0.5f + 0.5f * Mathf.Sqrt(a.Amount / Mathf.Max(a.StartAmount, 0.01f));
-        float r = a.Radius * U * k * 1.3f;
-        var c = Units.ToPixels(a.Position);
-        float t = (float)Time.GetTicksMsec() / 1000f;
-        var col = GoodColor(a.Good);
-        var unit = Shape(a);
-        for (int i = 0; i < unit.Length; i++)
-        {
-            float br = 1f + 0.06f * Mathf.Sin(t * 0.7f + i + a.Id);
-            Glow.Disc(this, c + unit[i] * r * 0.75f, r * 0.9f * br, new Color(col, 0.22f));
-        }
-        Glow.Disc(this, c, r * 1.1f, new Color(col.Lightened(0.3f), 0.35f));
-        DrawArc(c, r * 1.2f, 0, Mathf.Tau, 40, new Color(col, 0.12f), 2f, true);
-    }
+    private void DrawGasCloud(Asteroid a) =>
+        MiningArt.Gas(this, _sim!, a, GoodColor(a.Good));
 
     /// <summary>Enkaz/ganimet (karar 326, 330): hurda parçaları + kargo ikonu + nabız halkası; oyuncu enkazı amber.</summary>
     /// <summary>
@@ -379,35 +333,24 @@ public partial class WorldDecor : Node2D
     private void DrawWreck(Uzay.Sim.World.Wreck w)
     {
         var c = Units.ToPixels(w.Position);
-        float t = (float)Time.GetTicksMsec() / 1000f;
-        if (w.Fragment) { DrawFragment(w, c, t); return; }
+        if (w.Fragment)
+        {
+            string good = w.Cargo.Keys.FirstOrDefault() ?? "";
+            if (MiningArt.Mineral(good))
+                MiningArt.Fragment(this, _sim!, w, good, Settings.VfxScale < .45f);
+            else
+                DrawTextureRect(GridArt.Get(good == "alloy" ? "armor_block" : "crate"),
+                                new Rect2(c - Vector2.One * U, Vector2.One * U * 2), false);
+            return;
+        }
         if (!View.Grow((w.Radius + 6) * U * 1.8f + 48f).HasPoint(c)) return;
         float radius = Wreckage.SalvageHull(this, w);
         if (w.Cargo.Count == 0) return;
-        var p = c + Vector2.Up * (radius * 1.5f + 18f - Mathf.Sin(t * 2f + w.Id) * 3f);
+        var p = c + Vector2.Up * (radius * 1.5f + 18f - Mathf.Sin(SkySeconds * 2f + w.Id) * 3f);
         DrawArc(p, 16, 0, Mathf.Tau, 24, w.FromPlayer ? new Color(1f, .7f, .25f, .8f) :
                 new Color(.6f, .9f, 1f, .8f), 1.5f, true);
         var icon = ShipArt.Icon("goods_" + w.Cargo.Keys.First()) ?? GridArt.Get("crate");
         DrawTextureRect(icon, new Rect2(p.X - 13, p.Y - 13, 26, 26), false);
-    }
-
-    /// <summary>Kazıda kopan parça: dönen küçük kaya, mal renginde parıltı; ömrü bitmeye yakın söner.</summary>
-    private void DrawFragment(Uzay.Sim.World.Wreck w, Vector2 c, float t)
-    {
-        var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 104729 + 7) };
-        var ink = new Color(0.08f, 0.07f, 0.08f);
-        string good = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
-        var glint = good == "crystal" ? new Color(0.55f, 0.9f, 1f) : new Color(1f, 0.72f, 0.4f);
-        float fade = Mathf.Clamp(w.Life / 8f, 0.25f, 1f);
-        float a = rng.Randf() * Mathf.Tau + t * 0.8f;
-        float sz = 0.9f * U;
-        var pts = new Vector2[6];
-        for (int k = 0; k < 6; k++) pts[k] = c + Vector2.FromAngle(a + k * Mathf.Tau / 6) * sz * rng.RandfRange(0.7f, 1.15f);
-        DrawCircle(c, sz * 2.2f, new Color(glint, 0.12f * fade));
-        DrawColoredPolygon(pts, new Color(0.5f, 0.45f, 0.4f, fade));
-        DrawPolyline(new[] { pts[0], pts[1], pts[2], pts[3], pts[4], pts[5], pts[0] }, new Color(ink, fade), 1.5f, true);
-        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 5f + w.Id);
-        DrawCircle(c + Vector2.FromAngle(a) * sz * 0.3f, 2.5f + pulse * 1.5f, new Color(glint, fade));
     }
 
     private void DrawStation(Station st)

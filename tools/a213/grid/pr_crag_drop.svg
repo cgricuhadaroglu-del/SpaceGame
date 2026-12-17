@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Cast edge on the cold side. -->
+  <polygon points="0,0 17,0 0,17" fill="#3a3c48"/>
+  <polygon points="0,0 10,0 0,10" fill="#242936"/>
+  <polygon points="3,0 14,0 3,11" fill="#303644"/>
+  <polygon points="4,0 10,0 4,6" fill="#1c2331"/>
+  <polygon points="0,17 7,17 7,10" fill="#505462"/>
+  <polygon points="5,14 14,5 14,14" fill="#595962"/>
+  <polygon points="9,0 22,0 22,13" fill="#434556"/>
+  <polygon points="10,0 19,0 19,9" fill="#292d40"/>
+  <polygon points="14,0 27,0 14,13" fill="#383b4b"/>
+  <polygon points="13,0 20,0 13,7" fill="#212435"/>
+  <polygon points="18,0 29,0 18,11" fill="#262b39"/>
+  <polygon points="21,0 27,0 21,6" fill="#191f2c"/>
+  <polygon points="22,0 44,0 44,22" fill="#545461"/>
+  <polygon points="23,0 41,0 41,18" fill="#444653"/>
+  <polygon points="24,0 36,0 36,12" fill="#2e3041"/>
+  <polygon points="24,0 31,0 31,7" fill="#242435"/>
+  <polygon points="25,5 25,12 32,12" fill="#514f5b"/>
+  <polygon points="31,0 42,0 31,11" fill="#393c4a"/>
+  <polygon points="32,0 38,0 32,6" fill="#1f2432"/>
+  <polygon points="39,0 39,12 51,0" fill="#363a49"/>
+  <polygon points="40,0 40,9 49,0" fill="#272d3e"/>
+  <polygon points="44,0 57,0 44,13" fill="#404452"/>
+  <polygon points="46,0 55,0 46,9" fill="#252939"/>
+  <polygon points="47,0 53,0 47,6" fill="#171c29"/>
+  <polygon points="50,7 61,7 50,18" fill="#51535e"/>
+  <polygon points="49,0 64,0 64,15" fill="#292e3b"/>
+  <polygon points="52,0 62,0 62,10" fill="#363b4c"/>
+  <polygon points="56,0 64,0 64,8" fill="#1a1f2f"/>
+  <polygon points="59,12 64,7 64,12" fill="#464957"/>
+  <rect x="20" y="6" width="3" height="3" fill="#444959"/>
+  <rect x="29" y="2" width="2" height="2" fill="#1c202d"/>
+  <rect x="37" y="5" width="2" height="2" fill="#535466"/>
+  <rect x="36" y="14" width="4" height="4" fill="#3d404f"/>
+  <polygon points="36,18 40,18 40,14" fill="#696875"/>
+  <rect x="46" y="9" width="3" height="3" fill="#535665"/>
+  <rect x="55" y="6" width="3" height="3" fill="#494956"/>
+  <rect x="58" y="7" width="1" height="1" fill="#727584"/>
+</svg>

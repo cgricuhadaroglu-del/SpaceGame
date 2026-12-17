@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 256 64">
+  <!-- Each narrow bar is a run of equal-colour grid cells, expanded before packaging. -->
+  <g fill="#0372ff">
+    <rect x="0" y="2" width="256" height="60" opacity=".025"/>
+    <rect x="0" y="8" width="256" height="48" opacity=".037"/>
+    <rect x="0" y="12" width="256" height="40" opacity=".055"/>
+  </g>
+  <g fill="#00cfff">
+    <rect x="0" y="16" width="256" height="32" opacity=".072"/>
+    <rect x="0" y="19" width="256" height="26" opacity=".095"/>
+    <rect x="0" y="21" width="256" height="22" opacity=".13"/>
+    <rect x="0" y="23" width="256" height="18" opacity=".20"/>
+  </g>
+  <rect x="0" y="25" width="256" height="14" fill="#23fcea" opacity=".31"/>
+  <rect x="0" y="26" width="256" height="12" fill="#46ffdf" opacity=".36"/>
+  <rect x="0" y="28" width="256" height="8" fill="#9bffe3" opacity=".86"/>
+  <rect x="0" y="30" width="256" height="4" fill="#f9ffed"/>
+  <g fill="#acfff1" opacity=".43">
+    <rect x="5" y="19" width="34" height="1"/>
+    <polygon points="39,19 42,22 39,22"/>
+    <rect x="42" y="21" width="21" height="1"/>
+    <rect x="68" y="20" width="3" height="1"/>
+    <rect x="139" y="20" width="48" height="2"/>
+    <polygon points="139,18 139,22 135,18"/>
+    <rect x="132" y="18" width="4" height="1"/>
+    <rect x="224" y="20" width="17" height="1"/>
+  </g>
+  <g fill="#58e9ff" opacity=".54">
+    <rect x="39" y="43" width="9" height="1"/>
+    <rect x="55" y="44" width="33" height="1"/>
+    <polygon points="88,44 91,41 88,41"/>
+    <rect x="91" y="41" width="28" height="2"/>
+    <rect x="122" y="41" width="6" height="1"/>
+    <rect x="172" y="45" width="22" height="1"/>
+    <rect x="198" y="45" width="4" height="1"/>
+    <rect x="212" y="42" width="31" height="1"/>
+  </g>
+</svg>

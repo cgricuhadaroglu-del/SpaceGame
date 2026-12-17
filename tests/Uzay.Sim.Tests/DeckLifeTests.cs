@@ -13,7 +13,7 @@ public class DeckLifeTests
     private static readonly ShipDesign Poyraz = Load();
     private static ShipDesign Load()
     {
-        var file = Path.Combine(TestData.DataDir,"..","..","tests","Uzay.Sim.Tests","Fixtures","fleet-a203.json");
+        var file = Path.Combine(TestData.DataDir,"..","..","tests","Uzay.Sim.Tests","Fixtures","fleet-contract.json");
         var bp = GameCatalog.Parse<Blueprint[]>(File.ReadAllText(file),file).Single(x=>x.Id=="deck_poyraz");
         return ShipBuilder.Build(bp,Round5Tests.Cat).Design!;
     }

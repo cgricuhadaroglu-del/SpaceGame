@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Nested chamfered squares. Neutral light for the active mineral. -->
+  <defs>
+    <g id="corner">
+      <rect x="-10" y="-10" width="10" height="10"/>
+      <rect x="-15" y="-5" width="5" height="5"/>
+      <rect x="-15" y="-10" width="5" height="5"/>
+      <rect x="-5" y="-15" width="5" height="5"/>
+      <rect x="-10" y="-15" width="5" height="5"/>
+      <polygon points="-10,-10 -10,-15 -15,-10"/>
+      <rect x="-16" y="-2" width="1" height="1"/>
+      <rect x="-16" y="-1" width="1" height="1"/>
+      <rect x="-2" y="-16" width="1" height="1"/>
+      <rect x="-1" y="-16" width="1" height="1"/>
+      <polygon points="-15,-2 -16,-2 -15,-3"/>
+      <polygon points="-2,-15 -2,-16 -3,-15"/>
+    </g>
+    <g id="lens">
+      <use xlink:href="#corner"/>
+      <use xlink:href="#corner" transform="rotate(90)"/>
+      <use xlink:href="#corner" transform="rotate(180)"/>
+      <use xlink:href="#corner" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <g transform="translate(32 32)" fill="#ffffff">
+    <use xlink:href="#lens" transform="scale(1.75)" opacity=".025"/>
+    <use xlink:href="#lens" transform="scale(1.5)" opacity=".045"/>
+    <use xlink:href="#lens" transform="scale(1.25)" opacity=".062"/>
+    <use xlink:href="#lens" opacity=".088"/>
+    <use xlink:href="#lens" transform="scale(.75)" opacity=".14"/>
+    <use xlink:href="#lens" transform="scale(.5)" opacity=".26"/>
+    <use xlink:href="#lens" transform="scale(.25)" opacity=".54"/>
+    <rect x="-2" y="-2" width="4" height="4" opacity=".82"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Uzay"><HintPath>../ref/Uzay.dll</HintPath></Reference>
+    <Reference Include="Uzay.Sim"><HintPath>../ref/Uzay.Sim.dll</HintPath></Reference>
+    <Reference Include="GodotSharp"><HintPath>../ref/GodotSharp.dll</HintPath></Reference>
+    <Compile Include="../../../../game/scripts/MiningArt.cs" />
+    <Compile Include="../../../../game/scripts/RockSurface.cs" />
+    <Compile Include="../../../../game/scripts/BoreEmitter.cs" />
+    <Compile Include="../../../../game/scripts/SkyMotion.cs" />
+    <Compile Include="../../../../game/scripts/DeepSky.cs" />
+    <Compile Include="../../../../game/scripts/StellarArt.cs" />
+    <Compile Include="../../../../game/scripts/NebulaArt.cs" />
+    <Compile Include="../../../../game/scripts/PortCycle.cs" />
+    <Compile Include="../../../../game/scripts/PortLayout.cs" />
+    <Compile Include="../../../../game/scripts/DroneCycle.cs" />
+    <Compile Include="../../../../game/scripts/HoistCycle.cs" />
+    <Compile Include="../../../../game/scripts/BerthHangar.cs" />
+    <Compile Include="../../../../game/scripts/BerthDrone.cs" />
+    <Compile Include="../../../../game/scripts/BerthCargo.cs" />
+    <Compile Include="../../../../game/scripts/StationIndustry.cs" />
+    <Compile Include="../../../../game/scripts/GridArt.cs" />
+    <Compile Include="../../../../game/scripts/DeckHatch.cs" />
+    <Compile Include="../../../../game/scripts/StationTraffic.cs" />
+    <Compile Include="../../../../game/scripts/Wreckage.cs" />
+    <Compile Include="../../../../game/scripts/CourierArt.cs" />
+    <Compile Include="../../../../game/scripts/StarGates.cs" />
+  </ItemGroup>
+</Project>

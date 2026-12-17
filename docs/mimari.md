@@ -1,10 +1,16 @@
 # Uzay: mimari (tüm proje haritası)
 
-## A212 gökyüzü
+## A213 madenciliği
+
+`Chart.Belts` 40 birim komşulukla birbirine bağlı, rezervi kalan asteroitleri toplar. İşaretçi, en bol kaynağın kuşak merkezine en yakın etkin kayasına bağlanır. `AsteroidGrid` kazılabilecek son hücreyi belirler. `RockSurface` kalan hücreleri, damar birleşimlerini ve dış kenarları aynı diziden oluşturur. `BoreEmitter` ışınları etkin lazerlerin ağızlarından bu noktaya taşır.
+
+`ExtractionTrail` simülasyondaki akışı, kırılmayı, zengin parçanın ayrılmasını ve ambar aktarımını en fazla iki saniye ve 192 olay boyunca saklar. Bu görüntü geçmişi sistem değişince temizlenir. Kayıt biçimine veya ekonomiye eklenmez. `MiningArt` başarılı işlemleri simülasyon saatine göre gösterir. Madencilik deneme uçuşları yalnızca açıkça seçilen otomatik pilot kipinde başlar.
+
+## A213 gökyüzü
 
 `SkyMotion.Project` kamera merkezini her katmanın kendi tekrar aralığına indirger. Girdi dünya pikselidir. Doku kaydırması işaretli kamera koordinatlarında da kesintisiz kalır. Yakınlaştırma ve ekran yüksekliği yalnızca kare ölçeğini belirler. Sistem anahtarı galaksi tohumunun 31 katı ile sistem kimliğinin toplamıdır. Görüntü için simülasyonun rastgele sayı dizisi tüketilmez.
 
-`DeepSky` uçuşta üç yıldız ve üç gaz katmanını sıralar. Haritalar ve en düşük ayrıntı düzeyi öndeki parlak gazı atlar. `StellarArt` yıldız türünü, `NebulaArt` iyon, toz ve sis ayrımını okur. Görsel hareketin saati simülasyon saniyesi ve son adımın ara değeridir. Işınım, görüş ve bulutsu etkileri Sim katmanında hesaplanmaya devam eder.
+`DeepSky` uçuşta üç yıldız, üç gaz ve bir yakın toz katmanını sıralar. Dar görünümde öndeki parlak gaz ve toz çizilmez. `StellarArt` yıldız türünü, `NebulaArt` iyon, toz ve sis ayrımını okur. Görsel hareketin saati simülasyon saniyesi ve son adımın ara değeridir. Işınım, görüş ve bulutsu etkileri Sim katmanında hesaplanmaya devam eder.
 
 `Chart.cs` simülasyondaki konumları aynı ölçek ve ötelemeyle haritaya taşır. Bölge ipuçları istasyon ve kapı seçimini engellemez. `SkyTour.cs` sadece iki test bayrağı birlikte verildiğinde gözlem kamerasını başlatır.
 
@@ -36,21 +42,21 @@
 
 `Nozzle.cs` motor yönünü ve gazı, `WeaponMotion.cs` son atışla soğuma süresini, `ProductionMotion.cs` üretim emrinin teslimatlarını ve iş süresini okur. `CourierArt.cs` tayfanın görev ve yüküne göre kol, el ve adım konumlarını seçer. `Wreckage.cs` ayrılan bölümlerde hücrelerin modül içindeki özgün yerlerini kullanır. Kalıcı enkaz kayıtları eski hücre planını taşımadığından bu kayıtlar için üç parçalı enkaz görünümü kullanılır.
 
-## A212 yüzeyleri
+## A213 yüzeyleri
 
-`tools/a212/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A212 derleme kılavuzunda](../tools/a212/README.md) yer alır.
+`tools/a213/Source/Hooks/HullLighting.cs` gemi planını, hücre hasarını ve anlık gemi dönüşümünü okur. `grid/surfaces.json` malzeme katsayılarını, `grid/hull_light.gdshader` ise kaynak renklerin ışığa tepkisini tanımlar. Bu katman simülasyona yazmaz. Ayrıntılı testler [A213 derleme kılavuzunda](../tools/a213/README.md) yer alır.
 
 Aynı klasördeki `ArmorState.cs` görsel hasar kademelerini, sağlam komşuluğu ve hasarın gösterileceği hücreyi hesaplar. `ArmorFinish.cs` gemi üzerindeki son boya katmanının üstüne bağlantıları ve hasar izlerini yerleştirir. `Access.cs` görünür geminin kademesi değiştiğinde çizimi yeniler. `CombatLight.cs` etkin simülasyondaki savaş olaylarını gemi kimliğine göre gruplar ve gövdeye göre yerel konuma dönüştürür. Geçici ışıklar simülasyon saatiyle söner. Bu veriler kayıt dosyasına eklenmez.
 
-## Windows dağıtımı A212
+## Windows dağıtımı A213
 
-Windows dağıtımı `tools/a212/grid_build.py` ile hazırlanır. `tools/a212/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a212/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a212/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a212/GRID.txt` dosyasıdır.
+Windows dağıtımı `tools/a213/grid_build.py` ile hazırlanır. `tools/a213/Source/Upgrade/Program.cs` temel derlemeye `SpaceNext` bağlantılarını ekler. `tools/a213/Source/Hooks` içindeki sınıflar Windows arayüzünü sağlar. `tools/a213/grid` altındaki çizimler, `game/locale/strings.csv` dosyasındaki GRID_ satırları ve planlar dağıtımın Grid klasörüne gider. Oyuncu kılavuzu `tools/a213/GRID.txt` dosyasıdır.
 
 - Gemi düzeni, kapılar, hücre stokları ve üretim sırası birlikte çalışır. Simülasyonda `World/RoomStores.cs`, `World/Manufacturing.cs` ve `World/Round33.cs` içinde taşıma işlerini izleyebilirsin. İlgili arayüz `Hooks/Watch.cs` içindedir.
-- A212 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
-- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A212 dünya üretim sürümünü değiştirmez.
+- A213 için `src/Uzay.Sim/World/EchoLog.cs` görev evrelerini yönetir. `MainStoryState.Echo` ilerlemeyi taşır. `QuestLog` etkin hedefi listeler. `Hooks/Logbook.cs`, `Chart.cs` ve `World.cs` günlük ve seyir bilgisini gösterir.
+- `World/SkillTree.cs` puanları ve emirleri yönetir. `MechState.CommandSkills` ve her `CrewMember.Skills` ayrı kaydedilir. `Hooks/Talents.cs` seçilen kişinin ağacını gösterir. İki yeni durum da var olan kayıt nesnelerinde başlangıç değerleriyle oluşturulur. A213 dünya üretim sürümünü değiştirmez.
 
-[Görev planı](astra/a212-gorev-plani.md) · [Beceri kararları](astra/a212-beceriler.md) · [Gemi sanatı ve derleme](../tools/a212/README.md)
+[Görev planı](astra/a213-gorev-plani.md) · [Beceri kararları](astra/a213-beceriler.md) · [Gemi sanatı ve derleme](../tools/a213/README.md)
 
 ## Temel Godot projesi
 

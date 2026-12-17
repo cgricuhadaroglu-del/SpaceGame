@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Fine beds of gneiss clipped by a hard ledge. -->
+  <defs>
+    <g id="bed">
+      <polygon points="0,0 16,0 0,16" fill="#90877f"/>
+      <polygon points="0,2 14,2 0,16" fill="#69656a"/>
+      <polygon points="5,9 17,-3 17,9" fill="#534e56"/>
+      <polygon points="7,10 17,0 17,10" fill="#a99988"/>
+      <polygon points="9,10 17,2 17,10" fill="#7d7775"/>
+      <polygon points="0,16 10,6 10,16" fill="#b5a798"/>
+      <polygon points="2,16 10,8 10,16" fill="#666670"/>
+      <polygon points="5,16 10,11 10,16" fill="#4a5059"/>
+      <rect x="11" y="12" width="2" height="2" fill="#464855"/>
+      <rect x="15" y="14" width="2" height="2" fill="#988e85"/>
+      <rect x="13" y="9" width="1" height="1" fill="#ccb599"/>
+    </g>
+  </defs>
+  <rect width="64" height="64" fill="#706d70"/>
+  <polygon points="2,4 34,4 2,36" fill="#808082"/>
+  <polygon points="4,8 14,8 4,18" fill="#a5998c"/>
+  <polygon points="4,23 4,10 17,23" fill="#5c6170"/>
+  <polygon points="6,25 6,15 16,25" fill="#898184"/>
+  <polygon points="36,1 53,1 36,18" fill="#7e8288"/>
+  <polygon points="42,3 56,3 56,17" fill="#585c66"/>
+  <polygon points="35,4 44,4 44,13" fill="#9b9491"/>
+  <polygon points="30,21 49,21 49,2" fill="#4c505b"/>
+  <polygon points="34,22 53,22 53,3" fill="#817d80"/>
+  <polygon points="40,20 54,20 54,6" fill="#55545d"/>
+  <polygon points="47,6 47,4 49,4" fill="#ccc1ac"/>
+  <polygon points="40,29 58,11 58,29" fill="#938b87"/>
+  <polygon points="49,33 49,19 63,33" fill="#484b59"/>
+  <polygon points="50,37 50,26 61,37" fill="#67676e"/>
+  <polygon points="31,55 31,28 58,28" fill="#524f59"/>
+  <polygon points="30,48 30,31 47,31" fill="#3c404f"/>
+  <polygon points="34,51 34,36 49,36" fill="#77777a"/>
+  <polygon points="32,55 32,45 42,45" fill="#90897f"/>
+  <polygon points="36,53 55,34 55,53" fill="#4a4f5c"/>
+  <polygon points="47,51 60,38 60,51" fill="#5c5c65"/>
+  <polygon points="45,56 56,56 56,45" fill="#858281"/>
+  <polygon points="49,57 61,57 61,45" fill="#5c5b62"/>
+  <polygon points="7,37 27,37 27,57" fill="#474c58"/>
+  <polygon points="1,35 21,55 1,55" fill="#797779"/>
+  <polygon points="10,46 10,56 20,56" fill="#514f58"/>
+  <polygon points="13,53 22,53 22,62" fill="#8d8480"/>
+  <polygon points="23,43 23,54 34,54" fill="#62636a"/>
+  <use xlink:href="#bed" transform="translate(15 7)"/>
+  <use xlink:href="#bed" transform="translate(4 23) scale(.75)"/>
+  <use xlink:href="#bed" transform="translate(22 20) scale(1.25)"/>
+  <use xlink:href="#bed" transform="translate(13 32) scale(.875)"/>
+  <use xlink:href="#bed" transform="translate(35 24) scale(.625)"/>
+  <use xlink:href="#bed" transform="translate(37 44) scale(.5)" opacity=".68"/>
+  <rect x="32" y="17" width="2" height="2" fill="#b69e83"/>
+  <rect x="27" y="41" width="3" height="3" fill="#393d4a"/>
+  <rect x="26" y="40" width="2" height="2" fill="#ddbf9b"/>
+  <rect x="31" y="59" width="2" height="2" fill="#928886"/>
+</svg>

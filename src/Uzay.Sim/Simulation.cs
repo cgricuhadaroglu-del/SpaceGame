@@ -40,6 +40,7 @@ public sealed class Simulation
     /// <summary>Son kopan parçadan beri kazılan miktar (kayıtta tutulmaz).</summary>
     public float MinedSinceFragment { get; set; }
     public int FragmentsSpawned { get; set; }
+    public ExtractionTrail Extraction { get; } = new();
     private int _lostSystem = -1;
     private ShipDesign? _lostDesign;
     private int _lostCrew;
@@ -274,6 +275,7 @@ public sealed class Simulation
 
     private void SetCurrentSystem(int id)
     {
+        Extraction.Reset(Clock.Tick);
         CurrentSystem = Galaxy[id];
         CurrentSystem.Visited = true;
         CurrentSystem.Known = true;
@@ -589,6 +591,7 @@ public sealed class Simulation
 
     private void Step(long tick)
     {
+        Extraction.Advance(tick);
         const float dt = (float)SimClock.StepSeconds;
         foreach (var s in _ships) s.SnapshotPrevious();
         World.Officers.Apply(this); // subay ve bulutsu etkileri uçuş/savaştan önce

@@ -103,6 +103,7 @@ public static class Salvage
                 float n = MathF.Min(w.Cargo[g], player.CargoFree);
                 if (n <= 0.001f) break;
                 player.AddCargo(g, n);
+                if (w.Fragment) sim.Extraction.Record(ExtractionKind.Collection, player.Id, w.Id, g, w.Position, player.Position, n);
                 w.Cargo[g] -= n;
                 if (w.Cargo[g] <= 0.001f) w.Cargo.Remove(g);
                 sim.Pickups.Add((g, n));

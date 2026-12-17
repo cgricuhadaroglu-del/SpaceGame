@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="frost">
+      <rect x="0" y="0" width="24" height="24" opacity=".036"/>
+      <rect x="0" y="0" width="30" height="12" opacity=".022"/>
+      <rect x="0" y="0" width="12" height="30" opacity=".044"/>
+      <polygon points="12,12 12,30 30,12" opacity=".045"/>
+      <polygon points="0,0 0,31 31,0" opacity=".063"/>
+      <rect x="0" y="0" width="17" height="17" opacity=".068"/>
+      <rect x="0" y="0" width="9" height="22" opacity=".066"/>
+      <rect x="0" y="0" width="22" height="9" opacity=".066"/>
+      <polygon points="0,0 0,22 22,0" fill="#18e5fc" opacity=".135"/>
+      <rect x="0" y="0" width="12" height="12" fill="#24fbff" opacity=".192"/>
+      <polygon points="0,0 0,16 16,0" fill="#7afcea" opacity=".225"/>
+      <rect x="0" y="0" width="9" height="9" fill="#bdfff2" opacity=".41"/>
+      <rect x="0" y="0" width="4" height="21" fill="#acfff9" opacity=".17"/>
+      <rect x="0" y="0" width="1" height="30" fill="#cafffd" opacity=".34"/>
+    </g>
+  </defs>
+  <g transform="translate(32 32)" fill="#00cde3">
+    <use xlink:href="#frost"/>
+    <use xlink:href="#frost" transform="scale(-1 1)"/>
+    <use xlink:href="#frost" transform="scale(1 -1)"/>
+    <use xlink:href="#frost" transform="scale(-1 -1)"/>
+  </g>
+</svg>

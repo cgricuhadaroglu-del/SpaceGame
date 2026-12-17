@@ -7,14 +7,14 @@ namespace Uzay.Sim.Tests;
 
 public class FleetFinishTests
 {
-    // test_fleet.py checks the workshop's current plans against these A203
+    // test_fleet.py checks the workshop's current plans against these
     // hulls and ordered part placements. Deliberately keep paint out of the fixture.
     private static readonly Blueprint[] Hulls = LoadHulls();
 
     private static Blueprint[] LoadHulls()
     {
         var file = Path.GetFullPath(Path.Combine(TestData.DataDir, "..", "..", "tests",
-            "Uzay.Sim.Tests", "Fixtures", "fleet-a203.json"));
+            "Uzay.Sim.Tests", "Fixtures", "fleet-contract.json"));
         return GameCatalog.Parse<Blueprint[]>(File.ReadAllText(file), file);
     }
 

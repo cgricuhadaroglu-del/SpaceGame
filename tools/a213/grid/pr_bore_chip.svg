@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- A silver prism with twin terminations. Its white facets take the ore colour. -->
+  <g fill="#1e2739">
+    <rect x="13" y="15" width="32" height="32"/>
+    <polygon points="5,23 13,15 13,23"/>
+    <rect x="5" y="23" width="16" height="16"/>
+    <polygon points="5,39 18,39 18,52"/>
+    <rect x="18" y="33" width="20" height="20"/>
+    <polygon points="20,53 26,53 26,59"/>
+    <polygon points="26,53 26,59 32,53"/>
+    <polygon points="38,45 46,45 38,53"/>
+    <rect x="37" y="21" width="19" height="19"/>
+    <polygon points="39,40 56,40 39,57"/>
+    <polygon points="17,15 26,6 26,15"/>
+    <rect x="26" y="6" width="13" height="13"/>
+    <polygon points="39,6 49,16 39,16"/>
+    <rect x="41" y="15" width="9" height="9"/>
+    <polygon points="46,21 54,13 54,21"/>
+    <polygon points="54,13 54,21 62,21"/>
+    <polygon points="55,21 62,21 55,28"/>
+  </g>
+  <rect x="17" y="17" width="26" height="26" fill="#8192ae"/>
+  <rect x="26" y="9" width="12" height="12" fill="#dde8f3"/>
+  <polygon points="12,23 26,9 26,23" fill="#f8ffff"/>
+  <polygon points="38,9 38,21 50,21" fill="#9aafc3"/>
+  <polygon points="25,22 25,9 38,9" fill="#f6faff"/>
+  <polygon points="26,21 37,10 37,21" fill="#8f9db1"/>
+  <polygon points="25,22 39,22 25,36" fill="#d9e5ec"/>
+  <polygon points="25,36 40,36 40,21" fill="#a7b2ca"/>
+  <polygon points="36,25 49,25 36,38" fill="#536280"/>
+  <polygon points="8,25 24,25 24,9" fill="#a4bbd1"/>
+  <rect x="8" y="25" width="13" height="13" fill="#869db8"/>
+  <polygon points="8,25 21,25 8,38" fill="#d9eaef"/>
+  <polygon points="8,38 19,38 19,49" fill="#354463"/>
+  <polygon points="10,40 20,40 20,30" fill="#657793"/>
+  <polygon points="10,33 19,24 19,33" fill="#f8ffff"/>
+  <polygon points="16,23 25,14 25,23" fill="#ffffff"/>
+  <polygon points="20,22 31,22 20,33" fill="#fff"/>
+  <polygon points="20,34 30,24 30,34" fill="#c4cbe1"/>
+  <rect x="19" y="34" width="17" height="17" fill="#637795"/>
+  <polygon points="19,34 36,34 19,51" fill="#8698b5"/>
+  <polygon points="20,34 30,34 20,44" fill="#d4e0f0"/>
+  <polygon points="22,51 27,51 27,56" fill="#99acbb"/>
+  <polygon points="27,51 27,56 32,51" fill="#53627c"/>
+  <polygon points="19,49 32,49 32,36" fill="#536681"/>
+  <polygon points="26,42 40,28 40,42" fill="#6e7f9b"/>
+  <polygon points="29,43 41,43 41,31" fill="#c4ced9"/>
+  <polygon points="27,45 41,45 41,31" fill="#7186a1"/>
+  <polygon points="30,51 41,51 41,40" fill="#3f4d68"/>
+  <polygon points="41,38 53,38 41,50" fill="#6e809b"/>
+  <polygon points="41,38 47,38 41,44" fill="#bdcad8"/>
+  <rect x="40" y="24" width="13" height="13" fill="#e2ebef"/>
+  <polygon points="40,24 53,24 40,37" fill="#8195b2"/>
+  <polygon points="39,37 52,24 52,37" fill="#455271"/>
+  <polygon points="44,45 44,35 54,35" fill="#546783"/>
+  <polygon points="43,26 53,16 53,26" fill="#f7ffff"/>
+  <polygon points="53,16 53,22 59,22" fill="#becbdd"/>
+  <polygon points="45,32 45,22 55,22" fill="#aabed4"/>
+  <polygon points="43,30 50,23 43,23" fill="#fbffff"/>
+  <polygon points="33,15 38,10 33,10" fill="#ffffff"/>
+  <rect x="29" y="19" width="3" height="3" fill="#ffffff"/>
+  <rect x="13" y="29" width="4" height="4" fill="#ffffff"/>
+  <rect x="24" y="46" width="2" height="2" fill="#e1ffff"/>
+  <rect x="31" y="35" width="2" height="2" fill="#f0fafd"/>
+  <rect x="47" y="34" width="1.5" height="1.5" fill="#d0ddeb"/>
+</svg>

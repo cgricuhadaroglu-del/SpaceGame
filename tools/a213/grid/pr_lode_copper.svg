@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <!-- Native copper growth over oxidised green seams. -->
+    <g id="cu">
+      <rect x="3" y="3" width="15" height="15" fill="#472234"/>
+      <polygon points="3,18 3,2 19,2" fill="#bd491d"/>
+      <rect x="1" y="6" width="11" height="11" fill="#9e351d"/>
+      <rect x="5" y="0" width="11" height="11" fill="#ef7433"/>
+      <polygon points="0,7 7,7 7,0" fill="#ffae5c"/>
+      <polygon points="20,8 13,8 13,1" fill="#b8491d"/>
+      <polygon points="20,8 8,8 8,20" fill="#8b2f20"/>
+      <polygon points="0,12 9,12 9,21" fill="#742435"/>
+      <polygon points="2,5 2,13 10,5" fill="#fff6b6"/>
+      <polygon points="4,4 4,12 12,4" fill="#ffb960"/>
+      <polygon points="4,11 13,11 13,2" fill="#fb7621"/>
+      <polygon points="4,11 12,11 12,19" fill="#ca4418"/>
+      <polygon points="4,12 4,17 9,17" fill="#ff8536"/>
+      <polygon points="17,7 17,14 10,14" fill="#e55013"/>
+      <polygon points="17,7 13,7 13,3" fill="#ff984c"/>
+      <polygon points="15,9 11,9 11,13" fill="#ffcb79"/>
+      <rect x="6" y="1" width="4" height="4" fill="#ffdf8e"/>
+      <rect x="5" y="3" width="3" height="3" fill="#fff8bc"/>
+      <rect x="9" y="3" width="1" height="1" fill="#fffcdf"/>
+      <rect x="12" y="13" width="2" height="2" fill="#ff9246"/>
+      <rect x="15" y="16" width="1" height="1" fill="#ef6c27"/>
+    </g>
+    <g id="patina">
+      <rect width="10" height="10" fill="#173034"/>
+      <polygon points="0,0 9,0 0,9" fill="#33988b"/>
+      <polygon points="9,0 9,7 2,7" fill="#215756"/>
+      <polygon points="0,2 0,6 4,2" fill="#87e1b3"/>
+      <rect x="3" y="1" width="2" height="2" fill="#66ca91"/>
+      <rect x="6" y="5" width="2" height="2" fill="#33a486"/>
+    </g>
+  </defs>
+  <rect x="16" y="10" width="40" height="40" fill="#472231"/>
+  <rect x="4" y="21" width="30" height="30" fill="#56242a"/>
+  <polygon points="4,21 16,21 16,9" fill="#8d3422"/>
+  <polygon points="9,42 26,42 26,59" fill="#47202e"/>
+  <polygon points="44,62 44,42 24,42" fill="#8e3824"/>
+  <polygon points="57,24 38,24 38,5" fill="#a54025"/>
+  <polygon points="23,47 57,47 57,13" fill="#7f3621"/>
+  <use xlink:href="#patina" x="26" y="5"/>
+  <use xlink:href="#patina" x="43" y="8"/>
+  <use xlink:href="#patina" transform="translate(11 40) scale(1.6)"/>
+  <use xlink:href="#patina" transform="translate(48 34) scale(1.34)"/>
+  <use xlink:href="#cu" transform="translate(40 12) scale(1.14)"/>
+  <use xlink:href="#cu" transform="translate(27 37) scale(1.18)"/>
+  <use xlink:href="#cu" transform="translate(48 45) scale(.6)"/>
+  <use xlink:href="#cu" transform="translate(3 27) scale(1.07)"/>
+  <use xlink:href="#cu" transform="translate(14 6) scale(1.04)"/>
+  <use xlink:href="#cu" transform="translate(23 14) scale(1.52)"/>
+  <use xlink:href="#cu" transform="translate(15 29) scale(.97)"/>
+  <use xlink:href="#patina" x="8" y="17"/>
+  <use xlink:href="#patina" transform="translate(37 37) scale(.77)"/>
+  <use xlink:href="#cu" transform="translate(23 44) scale(.7)"/>
+  <use xlink:href="#cu" transform="translate(33 4) scale(.63)"/>
+  <use xlink:href="#cu" transform="translate(7 45) scale(.48)"/>
+  <use xlink:href="#cu" transform="translate(26 27) scale(.45)"/>
+  <rect x="2" y="21" width="3" height="3" fill="#fb7a39"/>
+  <rect x="21" y="58" width="2" height="2" fill="#c94b25"/>
+  <rect x="50" y="56" width="2" height="2" fill="#e46a26"/>
+  <polygon points="54,8 58,8 54,12" fill="#f19136"/>
+  <polygon points="6,52 12,52 12,58" fill="#8d3722"/>
+</svg>

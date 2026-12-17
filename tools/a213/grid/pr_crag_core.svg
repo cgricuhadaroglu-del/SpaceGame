@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <!-- Recess under the ore. Sunlight glances over the lower interior wall. -->
+  <rect x="12" y="13" width="39" height="39" fill="#2c2b35" opacity=".7"/>
+  <polygon points="13,9 31,9 13,27" fill="#44404a"/>
+  <polygon points="17,18 32,3 32,18" fill="#59535a"/>
+  <polygon points="24,9 47,9 47,32" fill="#40404d"/>
+  <polygon points="28,5 28,19 42,19" fill="#262533"/>
+  <polygon points="50,8 50,20 62,20" fill="#44434d"/>
+  <polygon points="48,14 48,27 61,27" fill="#363746"/>
+  <polygon points="54,15 54,31 38,31" fill="#20212e"/>
+  <polygon points="60,26 60,38 48,26" fill="#514d55"/>
+  <polygon points="53,22 53,40 35,22" fill="#312d38"/>
+  <polygon points="51,31 51,43 63,31" fill="#353843"/>
+  <polygon points="48,30 48,46 64,30" fill="#414353"/>
+  <polygon points="41,31 41,50 60,31" fill="#65606a"/>
+  <polygon points="44,51 44,40 55,51" fill="#8e7c6e"/>
+  <polygon points="44,43 44,54 55,43" fill="#615657"/>
+  <polygon points="35,45 35,61 51,45" fill="#4c4751"/>
+  <polygon points="23,56 23,37 42,56" fill="#48434f"/>
+  <polygon points="28,59 28,45 42,45" fill="#756357"/>
+  <polygon points="21,58 21,46 33,46" fill="#9f8771"/>
+  <polygon points="11,48 19,48 19,56" fill="#baa181"/>
+  <polygon points="2,39 17,39 17,54" fill="#423d45"/>
+  <polygon points="8,30 8,41 19,41" fill="#312d38"/>
+  <polygon points="2,31 16,17 16,31" fill="#393744"/>
+  <polygon points="5,32 5,20 17,20" fill="#56535d"/>
+  <polygon points="7,31 7,17 21,17" fill="#292a34"/>
+  <polygon points="3,38 17,24 17,38" fill="#191c29"/>
+  <rect x="15" y="16" width="32" height="32" fill="#252431"/>
+  <polygon points="19,12 19,33 40,12" fill="#292531"/>
+  <polygon points="12,16 12,36 32,16" fill="#1d1b26"/>
+  <polygon points="14,31 14,18 27,18" fill="#121623"/>
+  <polygon points="8,33 8,25 16,25" fill="#1c1c26"/>
+  <polygon points="30,10 48,10 48,28" fill="#282837"/>
+  <polygon points="32,11 49,11 49,28" fill="#1b1f30"/>
+  <polygon points="37,44 37,32 49,32" fill="#463d3e"/>
+  <polygon points="40,41 40,38 43,38" fill="#896955"/>
+  <polygon points="31,50 43,50 43,38" fill="#443946"/>
+  <polygon points="34,50 43,50 43,41" fill="#705b50"/>
+  <polygon points="16,51 27,51 27,40" fill="#51454b"/>
+  <polygon points="17,48 23,48 23,42" fill="#a08b75"/>
+  <rect x="16" y="12" width="3" height="3" fill="#2c2b39"/>
+  <rect x="10" y="35" width="3" height="3" fill="#535665"/>
+  <rect x="14" y="46" width="3" height="3" fill="#927d6d"/>
+  <rect x="11" y="45" width="1" height="1" fill="#c7ae91"/>
+  <rect x="42" y="48" width="3" height="3" fill="#ac9476"/>
+  <rect x="52" y="35" width="2" height="2" fill="#ab8d72"/>
+  <rect x="41" y="9" width="2" height="2" fill="#5e5a65"/>
+  <rect x="13" y="20" width="2" height="2" fill="#484758"/>
+</svg>

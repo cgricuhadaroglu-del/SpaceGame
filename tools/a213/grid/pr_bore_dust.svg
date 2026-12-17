@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="smoke">
+      <rect x="-7" y="-6" width="13" height="13" fill="#a2978c" opacity=".28"/>
+      <polygon points="-11,4 -1,-6 -1,4" fill="#cbc4bc" opacity=".33"/>
+      <polygon points="0,-11 -9,-2 0,-2" fill="#e2d4bf" opacity=".19"/>
+      <polygon points="0,-10 0,2 12,2" fill="#b3afa9" opacity=".26"/>
+      <polygon points="0,10 0,-2 12,-2" fill="#88818a" opacity=".29"/>
+      <polygon points="-6,3 3,3 3,12" fill="#827d85" opacity=".36"/>
+      <rect x="-6" y="-8" width="8" height="8" fill="#c3b9b3" opacity=".22"/>
+      <rect x="-10" y="-5" width="4" height="4" fill="#d4c7b7" opacity=".21"/>
+      <rect x="-5" y="-3" width="5" height="5" fill="#ece1cc" opacity=".27"/>
+      <rect x="5" y="3" width="5" height="5" fill="#837877" opacity=".2"/>
+      <rect x="7" y="-4" width="2" height="2" fill="#c3b4a4" opacity=".41"/>
+      <rect x="-5" y="5" width="2" height="2" fill="#c8b49e" opacity=".56"/>
+    </g>
+    <g id="grit" fill="#fce5bf">
+      <rect x="-3" y="-4" width="1" height="1"/>
+      <rect x="-1" y="1" width="2" height="2"/>
+      <polygon points="3,4 3,1 6,4" opacity=".75"/>
+      <rect x="7" y="1" width="1" height="1"/>
+      <rect x="10" y="6" width="1" height="1" opacity=".6"/>
+      <rect x="-6" y="6" width="1.5" height="1.5" opacity=".8"/>
+    </g>
+  </defs>
+  <use xlink:href="#smoke" transform="translate(17 19) scale(.75)" opacity=".64"/>
+  <use xlink:href="#smoke" transform="translate(24 26) scale(1.5)" opacity=".65"/>
+  <use xlink:href="#smoke" transform="translate(38 16) rotate(-90) scale(.75)" opacity=".56"/>
+  <use xlink:href="#smoke" transform="translate(42 26) rotate(90) scale(1.25)" opacity=".81"/>
+  <use xlink:href="#smoke" transform="translate(15 37)" opacity=".49"/>
+  <use xlink:href="#smoke" transform="translate(27 45) rotate(-90)" opacity=".92"/>
+  <use xlink:href="#smoke" transform="translate(38 40) scale(1.5)" opacity=".83"/>
+  <use xlink:href="#smoke" transform="translate(53 38) scale(.75)" opacity=".54"/>
+  <use xlink:href="#smoke" transform="translate(30 30) scale(1.5)"/>
+  <use xlink:href="#smoke" transform="translate(21 24) scale(.75)" opacity=".92"/>
+  <use xlink:href="#grit" transform="translate(10 19)" opacity=".88"/>
+  <use xlink:href="#grit" transform="translate(22 9) rotate(90)" opacity=".71"/>
+  <use xlink:href="#grit" transform="translate(47 12)" opacity=".71"/>
+  <use xlink:href="#grit" transform="translate(11 45) rotate(90)" opacity=".65"/>
+  <use xlink:href="#grit" transform="translate(32 55) rotate(180)" opacity=".55"/>
+  <use xlink:href="#grit" transform="translate(52 47) rotate(-90)" opacity=".7"/>
+  <use xlink:href="#grit" transform="translate(34 33) scale(1.25)" opacity=".64"/>
+  <polygon points="22,29 27,24 27,29" fill="#ffeed8" opacity=".55"/>
+  <polygon points="39,29 39,34 44,29" fill="#ffe3bf" opacity=".55"/>
+  <polygon points="41,46 46,41 46,46" fill="#9c7962" opacity=".7"/>
+  <rect x="28" y="19" width="3" height="3" fill="#ffdec1" opacity=".59"/>
+</svg>

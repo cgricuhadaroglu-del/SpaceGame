@@ -535,6 +535,7 @@ public static class SalvageOrder
             float n = MathF.Min(w.Cargo[g], s.CargoFree);
             if (n <= 0.001f) break;
             s.AddCargo(g, n);
+            if (w.Fragment) sim.Extraction.Record(ExtractionKind.Collection, s.Id, w.Id, g, w.Position, s.Position, n);
             w.Cargo[g] -= n;
             if (w.Cargo[g] <= 0.001f) w.Cargo.Remove(g);
             Career.Add(sim, "fleet_salvage", n);

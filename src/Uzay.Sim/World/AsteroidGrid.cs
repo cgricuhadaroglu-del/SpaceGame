@@ -51,13 +51,33 @@ public static class AsteroidGrid
         return order.ToArray();
     }
 
+    private static ReadOnlySpan<Cell> Full(Asteroid rock)
+    {
+        uint key = unchecked((uint)rock.Id * 2654435761u + (uint)rock.Variant);
+        return Layouts[key % (uint)Layouts.Length];
+    }
+
+    // The beam, the final cell and the ejected material use the same anchor.
+    public static System.Numerics.Vector2 Contact(Asteroid rock, ReadOnlySpan<Cell> cells)
+    {
+        if (cells.IsEmpty) return rock.Position;
+        var face = cells[^1];
+        return rock.Position + new System.Numerics.Vector2(face.X, face.Y) * (2 * rock.Radius / Size);
+    }
+
+    public static float Progress(Asteroid rock)
+    {
+        if (rock.Good == "gas" || rock.StartAmount <= 0 || rock.Amount <= 0 || rock.Amount >= rock.StartAmount) return 0;
+        double remaining = (double)rock.Amount * Full(rock).Length / rock.StartAmount;
+        return (float)(Math.Ceiling(remaining) - remaining);
+    }
+
     public static ReadOnlySpan<Cell> Remaining(Asteroid rock)
     {
         if (rock.Good == "gas" || !(rock.Amount > 0)) return [];
-        uint key = unchecked((uint)rock.Id * 2654435761u + (uint)rock.Variant);
-        var layout = Layouts[key % (uint)Layouts.Length];
+        var layout = Full(rock);
         if (!(rock.StartAmount > rock.Amount)) return layout;
         int count = (int)Math.Ceiling((double)rock.Amount * layout.Length / rock.StartAmount);
-        return layout.AsSpan(0, Math.Clamp(count, 1, layout.Length));
+        return layout.Slice(0, Math.Clamp(count, 1, layout.Length));
     }
 }

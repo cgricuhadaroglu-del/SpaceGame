@@ -6,7 +6,7 @@ namespace Uzay.Sim.Tests;
 public sealed class SkyMotionTests
 {
     private static readonly SkyMotion.Plane[] Planes =
-        [SkyMotion.Far, SkyMotion.Bank, SkyMotion.Rift, SkyMotion.Middle, SkyMotion.Plume, SkyMotion.Near];
+        [SkyMotion.Far, SkyMotion.Bank, SkyMotion.Rift, SkyMotion.Middle, SkyMotion.Plume, SkyMotion.Near, SkyMotion.Dust];
 
     private static float Wrapped(float offset, float pitch) => offset - pitch * MathF.Round(offset / pitch);
 

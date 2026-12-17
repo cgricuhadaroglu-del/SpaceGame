@@ -46,6 +46,7 @@ internal static class DeepSky
             Sheet("pr_veil_plume", SkyMotion.Plume, 5, .64f, .95f, angle + .54f);
         float pulse = reduced || compact ? 0 : .063f * Mathf.Sin(time * .87f + angle);
         Sheet("pr_star_near", SkyMotion.Near, 6, .93f + pulse);
+        if (!compact) Sheet("pr_drift", SkyMotion.Dust, 7, reduced ? .29f : .64f);
         target.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
     }
 }

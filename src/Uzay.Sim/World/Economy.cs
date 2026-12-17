@@ -218,10 +218,13 @@ public static class Mining
         rate += RoleGear.DrillBonus(ship, best) * Yield;
         float take = MathF.Min(MathF.Min(rate * ship.CrewFactor * dt, best.Amount), ship.CargoFree);
         if (take <= 0) return; // ambar dolu
+        var previous = best.Amount;
+        var before = AsteroidGrid.Remaining(best);
         best.Amount -= take;
         ship.AddCargo(best.Good, take);
+        sim.Extraction.Mined(best, ship.Id, before, previous);
         if (ship.Id == sim.PlayerShipId) Career.Add(sim, "mined", take);
-        if (ship.Id == sim.PlayerShipId) Fragments(sim, ship, best, take);
+        if (ship.Id == sim.PlayerShipId) Fragments(sim, ship, best, take, AsteroidGrid.Contact(best, before));
     }
 
     /// <summary>Her FragmentEvery birim kazıda bir zengin parça kopar (karar 365: kazı + parçacık + ambar kararı).
@@ -231,7 +234,7 @@ public static class Mining
     public const float FragmentLife = 45f;
     public const float FragmentBonusChance = 0.3f;
 
-    private static void Fragments(Simulation sim, Ship ship, Asteroid rock, float take)
+    private static void Fragments(Simulation sim, Ship ship, Asteroid rock, float take, Vector2 contact)
     {
         sim.MinedSinceFragment += take;
         if (sim.MinedSinceFragment < FragmentEvery) return;
@@ -249,6 +252,8 @@ public static class Mining
             Id = sim.NextWreckId++, Position = pos, Cargo = new Dictionary<string, float> { [good] = FragmentAmount },
             Life = FragmentLife, Fragment = true,
         });
+        sim.Extraction.Record(ExtractionKind.Release, ship.Id, sim.CurrentSystem.Wrecks[^1].Id,
+            good, contact, pos, FragmentAmount);
         sim.FragmentsSpawned++;
     }
 }

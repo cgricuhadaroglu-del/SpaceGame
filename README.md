@@ -1,10 +1,18 @@
-# Uzay · A212
+# Uzay · A213
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A212-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A213-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A212 · Uzay haritası
+## A213 · Maden kuşakları
+
+[Etkin sürüm planı ve kabul ölçütleri](docs/astra/a213-plan.md)
+
+1. **Tab** ile haritayı aç. **Sistem haritası** içinde **Madenler** düğmesine bas. Bir kuşak seçip kalan miktarları incele. **Uçuşta işaretle** ile en bol bulunan kaynağın bir yatağını hedefle.
+2. Madencilik lazeri ve boş ambarı olan bir gemiyle yaklaş. Menzile girince **F** tuşunu basılı tut. Her kesimde kayanın dış hattı değişir. Işınlar çalışır durumdaki lazerlerden kopacak hücreye uzanır.
+3. Her beş birimlik kazıda açığa çıkan parlak parçaya 45 saniye içinde yaklaş. Ambarda yer varsa parça toplanır. Demir, bakır, buz, kristal ve boşluk parçası için ayrı damar desenleri bulunur.
+
+### Uzay haritası
 
 Sınır Karakolu’ndan madenlere doğru ilerle. Yakındaki parlak yıldızlar hızla geride kalırken uzak yıldız kümeleri ve gaz kuşakları daha yavaş kayar. Bir sisteme döndüğünde gökyüzündeki desenler aynı konumdadır.
 
@@ -92,15 +100,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a212-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a212-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a212-gorsel-referanslar.md)
+[Görev planı](docs/astra/a213-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a213-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a213-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a212/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a212/Source/Hooks/) · [Özgün görseller](tools/a212/grid/)
+[Oyuncu kılavuzu](tools/a213/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a213/Source/Hooks/) · [Özgün görseller](tools/a213/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a212](tools/a212/) altında. [Derleme ve doğrulama](tools/a212/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A211 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a213](tools/a213/) altında. [Derleme ve doğrulama](tools/a213/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve sağlama değeri doğrulanmış Windows çalışma zamanı gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

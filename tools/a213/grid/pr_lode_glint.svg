@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <g fill="#fffbe9">
+    <rect x="17" y="14" width="20" height="20" opacity=".08"/>
+    <rect x="20" y="17" width="14" height="14" opacity=".19"/>
+    <rect x="23" y="20" width="8" height="8" opacity=".45"/>
+    <polygon points="26,24 20,24 26,18" opacity=".61"/>
+    <polygon points="28,24 34,24 28,18" opacity=".76"/>
+    <polygon points="28,24 34,24 28,30" opacity=".61"/>
+    <polygon points="26,24 20,24 26,30" opacity=".71"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="24" y="21" width="6" height="6"/>
+    <rect x="25" y="18" width="4" height="4"/>
+    <rect x="26" y="16" width="2" height="2"/>
+    <rect x="26" y="14" width="2" height="2" opacity=".68"/>
+    <rect x="26" y="12" width="2" height="2" opacity=".35"/>
+    <rect x="26" y="27" width="2" height="2"/>
+    <rect x="26" y="29" width="2" height="2" opacity=".66"/>
+    <rect x="26" y="31" width="2" height="2" opacity=".37"/>
+    <rect x="21" y="22" width="3" height="3"/>
+    <rect x="19" y="23" width="2" height="2" opacity=".65"/>
+    <rect x="17" y="23" width="2" height="2" opacity=".42"/>
+    <rect x="30" y="22" width="3" height="3"/>
+    <rect x="33" y="23" width="2" height="2" opacity=".72"/>
+    <rect x="35" y="23" width="2" height="2" opacity=".38"/>
+    <rect x="39" y="37" width="4" height="4" opacity=".24"/>
+    <rect x="40" y="38" width="2" height="2" opacity=".8"/>
+    <polygon points="43,34 43,37 46,34" opacity=".86"/>
+    <rect x="15" y="12" width="2" height="2" opacity=".64"/>
+  </g>
+</svg>
