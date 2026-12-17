@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="72" height="60" viewBox="0 0 36 30">
+  <defs>
+    <g id="post">
+      <rect width="7" height="7" fill="#14212d"/>
+      <rect x="1" y="1" width="5" height="5" fill="#738b93"/>
+      <polygon points="1,1 1,6 6,1" fill="#feffe6"/>
+      <rect x="2" y="2" width="3" height="3" fill="#25384a"/>
+      <rect x="3" y="3" width="2" height="2" fill="#bacec9"/>
+    </g>
+  </defs>
+  <rect width="36" height="30" fill="#0a111c"/>
+  <rect x="1" y="1" width="34" height="26" fill="#3d5666"/>
+  <rect x="2" y="1" width="32" height="25" fill="#c9dbdc"/>
+  <rect x="3" y="3" width="30" height="24" fill="#192e3e"/>
+  <rect x="10" y="1" width="16" height="2" fill="#708585"/>
+  <rect x="10" y="27" width="16" height="2" fill="#46525a"/>
+  <use xlink:href="#post"/><use xlink:href="#post" x="29"/>
+  <use xlink:href="#post" y="23"/><use xlink:href="#post" x="29" y="23"/>
+  <rect x="1" y="9" width="2" height="10" fill="#547287"/>
+  <rect x="33" y="9" width="2" height="10" fill="#c3e8e8"/>
+  <rect x="33" y="9" width="2" height="4" fill="#b4fff4"/>
+</svg>

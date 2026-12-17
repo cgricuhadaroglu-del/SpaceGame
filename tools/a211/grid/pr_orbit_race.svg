@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <!-- Four trolley shoes rolling above the fixed race. -->
+    <g id="contact">
+      <rect x="11" y="22" width="5" height="18" fill="#070f1a"/>
+      <rect x="12" y="23" width="3" height="15" fill="#607b8e"/>
+      <rect x="13" y="25" width="1" height="12" fill="#b9d1d4"/>
+      <polygon points="11,23 19,23 19,15" fill="#101b26"/>
+      <polygon points="12,23 21,23 21,14" fill="#aab8bf"/>
+      <polygon points="15,23 21,23 21,17" fill="#293844"/>
+      <polygon points="16,24 24,24 24,16" fill="#142636"/>
+      <rect x="4" y="24" width="9" height="16" fill="#06111e"/>
+      <rect x="5" y="25" width="6" height="13" fill="#788791"/>
+      <rect x="5" y="25" width="5" height="11" fill="#d7deda"/>
+      <rect x="5" y="25" width="1" height="10" fill="#fffdec"/>
+      <rect x="7" y="28" width="3" height="7" fill="#4a5c67"/>
+      <rect x="8" y="29" width="2" height="4"/>
+      <rect x="6" y="26" width="2" height="1" fill="#465765"/>
+      <rect x="6" y="36" width="3" height="1" fill="#374c5a"/>
+      <polygon points="14,26 14,17 23,17" fill="#081423"/>
+      <polygon points="11,21 21,21 21,11" fill="#071622"/>
+      <polygon points="7,20 20,20 20,7" fill="#051220"/>
+      <polygon points="9,20 20,20 20,9" fill="#d8dedb"/>
+      <polygon points="11,20 20,20 20,11"/>
+      <polygon points="15,20 20,20 20,15" fill="#132535"/>
+      <polygon points="17,20 20,20 20,17" fill="#304554"/>
+      <rect x="13" y="16" width="2" height="2" fill="#fff6cc"/>
+      <rect x="16" y="13" width="2" height="2" fill="#fff6cc"/>
+      <rect x="15" y="28" width="4" height="7" fill="#3b5160"/>
+      <rect x="15" y="29" width="3" height="3" fill="#f7efd8"/>
+      <rect x="15" y="33" width="3" height="1" fill="#839ba6"/>
+      <rect x="5" y="41" width="5" height="2" fill="#93d9e1"/>
+      <rect x="6" y="41" width="3" height="1" fill="#f9ffff"/>
+    </g>
+  </defs>
+  <use href="#contact" fill="#ec8e38"/>
+  <use href="#contact" fill="#f3bc48" transform="rotate(90 32 32)"/>
+  <use href="#contact" fill="#ec8e38" transform="rotate(180 32 32)"/>
+  <use href="#contact" fill="#4ce7ff" transform="rotate(270 32 32)"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 128 128">
+  <!-- Deep service trench. Drain grating and inlaid guides lie below the moving load. -->
+  <defs>
+    <g id="slab">
+      <rect width="15" height="18" fill="#233d50"/>
+      <rect x="1" width="14" height="16" fill="#375265"/>
+      <rect x="2" y="1" width="13" height="2" fill="#49647a"/>
+      <rect x="3" y="4" width="10" height="10" fill="#2e4859"/>
+      <rect x="4" y="5" width="8" height="8" fill="#263e50"/>
+      <polygon points="4,5 11,5 4,12" fill="#203747"/>
+      <rect x="1" y="1" width="2" height="2" fill="#0b1c2c"/>
+      <rect x="12" y="14" width="2" height="2" fill="#0b1c2c"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#slab"/><use xlink:href="#slab" x="16"/>
+      <use xlink:href="#slab" x="32"/><use xlink:href="#slab" x="48"/>
+      <use xlink:href="#slab" x="64"/><use xlink:href="#slab" x="80"/>
+      <use xlink:href="#slab" x="96"/>
+    </g>
+    <g id="tread">
+      <rect width="5" height="11" fill="#263945"/>
+      <rect width="2" height="9" fill="#536d77"/>
+      <rect x="2" y="1" width="2" height="7" fill="#354954"/>
+      <rect x="1" y="4" width="2" height="2" fill="#91a9af"/>
+    </g>
+    <g id="rack">
+      <use xlink:href="#tread"/><use xlink:href="#tread" x="8"/>
+      <use xlink:href="#tread" x="16"/><use xlink:href="#tread" x="24"/>
+    </g>
+    <g id="guide">
+      <rect y="35" width="128" height="6" fill="#09121b"/>
+      <rect y="37" width="128" height="2" fill="#416679"/>
+      <rect y="40" width="128" height="1" fill="#9bbcc5"/>
+      <rect x="11" y="36" width="102" height="2" fill="#106784"/>
+      <rect x="12" y="36" width="100" height="1" fill="#60dbf5"/>
+      <use xlink:href="#row" x="16" y="42"/>
+      <rect y="55" width="128" height="4" fill="#081523"/>
+      <rect y="55" width="128" height="2" fill="#7d929b"/>
+      <rect y="57" width="128" height="1" fill="#324b58"/>
+      <rect x="106" y="43" width="21" height="10" fill="#0f2433"/>
+      <polygon points="118,44 118,48 122,48" fill="#f8be43"/>
+      <polygon points="118,48 118,52 122,48" fill="#b97420"/>
+      <polygon points="111,44 111,48 115,48" fill="#f8be43"/>
+      <polygon points="111,48 111,52 115,48" fill="#b97420"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" fill="#09131e"/>
+  <rect x="13" y="41" width="115" height="46" fill="#172b37"/>
+  <use xlink:href="#guide"/>
+  <use xlink:href="#guide" transform="translate(0 128) scale(1 -1)"/>
+  <rect x="7" y="58" width="121" height="12" fill="#091119"/>
+  <use xlink:href="#rack" y="59"/><use xlink:href="#rack" x="32" y="59"/>
+  <use xlink:href="#rack" x="64" y="59"/><use xlink:href="#rack" x="96" y="59"/>
+  <rect y="34" width="10" height="60" fill="#050e18"/>
+  <rect x="10" y="34" width="4" height="60" fill="#081321" opacity=".6"/>
+  <rect x="14" y="34" width="5" height="60" fill="#081321" opacity=".38"/>
+</svg>

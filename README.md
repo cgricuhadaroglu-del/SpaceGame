@@ -1,10 +1,19 @@
-# Uzay · A210
+# Uzay · A211
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A210-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A211-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
 
-## A210 · Gemi içi yaşam
+## A211 · Yaşayan istasyonlar
+
+Sınır Karakolu’na yakınlaş. Mavi kılavuzlar kuryeyi hangara yönlendirir. İki kepenk açılır, gemi durur ve tutucular kapanır. Yeşil ışık yanarken vincin taşıdığı konteyneri ve motorun yanına giden dronu izle. Kehribar ışık yanınca kurye önce geri çıkar, sonra yönünü değiştirir.
+
+- Kurye ve römorkör yük alır. Yük gemisi getirdiği konteyneri hangara bırakır. Yük, işleme göre iskelede, vinçte veya gemide görünür.
+- Yakındaki bakım dronu şarj yuvasından çıkar, eklemli kolunu motora uzatır ve gemi ayrılmadan önce geri döner. Boşluk tuşu servis hareketlerini duraklatır.
+- Sekiz istasyon türünü karşılaştır. Maden karakolunda ters dönen kesiciler, dökümhanede sıcak presler, tarım istasyonunda sulama kolları çalışır.
+- Bu ziyaretçiler görsel liman trafiğidir. Oyuncunun ticaretini, pazar stoklarını ve kayıtları değiştirmezler. Yüksek efekt kalitesinde kurye, yük gemisi ve römorkörü birlikte görebilirsin.
+
+## Gemi içi yaşam
 
 Filo hangarında **Poyraz** ile F5 deneme uçuşuna çık. Yaklaş ve F11 tuşunu bırak. Boşluk tuşuyla vardiyayı duraklatabilirsin.
 
@@ -75,15 +84,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a210-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a210-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a210-gorsel-referanslar.md)
+[Görev planı](docs/astra/a211-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a211-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a211-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a210/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a210/Source/Hooks/) · [Özgün görseller](tools/a210/grid/)
+[Oyuncu kılavuzu](tools/a211/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a211/Source/Hooks/) · [Özgün görseller](tools/a211/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a210](tools/a210/) altında. [Derleme ve doğrulama](tools/a210/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A209 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a211](tools/a211/) altında. [Derleme ve doğrulama](tools/a211/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A210 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

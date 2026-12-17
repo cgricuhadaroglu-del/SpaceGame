@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="44" viewBox="0 0 26 22">
+  <defs>
+    <g id="bar">
+      <rect width="24" height="5" fill="#803b2b"/>
+      <polygon points="1,0 1,4 5,0" fill="#ffbf69"/>
+      <rect x="4" width="19" height="3" fill="#db693d"/>
+      <rect x="6" width="15" height="1" fill="#ffdbab"/>
+      <polygon points="23,3 23,0 20,3" fill="#a8412b"/>
+    </g>
+    <g id="tie">
+      <rect width="4" height="22" fill="#1f2e41"/>
+      <rect x="1" width="2" height="20" fill="#7894a0"/>
+      <rect x="1" width="1" height="13" fill="#dfefdb"/>
+      <rect y="8" width="4" height="6" fill="#c6d9df"/>
+      <rect x="1" y="9" width="2" height="4" fill="#475c66"/>
+    </g>
+  </defs>
+  <rect width="26" height="22" fill="#281e28"/>
+  <use xlink:href="#bar" x="1" y="1"/><use xlink:href="#bar" x="1" y="6"/>
+  <use xlink:href="#bar" x="1" y="11"/><use xlink:href="#bar" x="1" y="16"/>
+  <use xlink:href="#tie" x="5"/><use xlink:href="#tie" x="17"/>
+</svg>

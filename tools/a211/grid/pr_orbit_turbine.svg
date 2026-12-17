@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <g id="blade">
+      <rect x="19" y="5" width="12" height="26" fill="#0f1f29"/>
+      <polygon points="6,22 22,22 22,6" fill="#0a1725"/>
+      <rect x="21" y="6" width="9" height="20" fill="#265564"/>
+      <polygon points="21,6 21,15 30,6" fill="#9dcdd5"/>
+      <rect x="20" y="9" width="7" height="17" fill="#617f87"/>
+      <polygon points="19,9 19,23 5,23" fill="#334e5c"/>
+      <polygon points="20,10 20,22 8,22" fill="#b0f5ec"/>
+      <polygon points="20,12 20,23 9,23" fill="#337785"/>
+      <polygon points="25,9 25,26 8,26" fill="#73bfc2"/>
+      <polygon points="26,14 26,27 13,27" fill="#245968"/>
+      <polygon points="26,17 26,27 16,27" fill="#153547"/>
+      <polygon points="30,18 30,29 19,29" fill="#89dae0"/>
+      <polygon points="30,20 30,29 21,29" fill="#325a72"/>
+      <rect x="21" y="6" width="9" height="2" fill="#dbfcef"/>
+      <rect x="18" y="9" width="4" height="2" fill="#def9f2"/>
+      <rect x="11" y="16" width="3" height="2" fill="#def9f2"/>
+    </g>
+  </defs>
+  <use href="#blade"/>
+  <use href="#blade" transform="rotate(90 32 32)"/>
+  <use href="#blade" transform="rotate(180 32 32)"/>
+  <use href="#blade" transform="rotate(270 32 32)"/>
+  <rect x="23" y="23" width="18" height="18" fill="#081921"/>
+  <rect x="25" y="25" width="14" height="14" fill="#a0aaab"/>
+  <polygon points="25,25 39,25 25,39" fill="#f6f7eb"/>
+  <rect x="28" y="28" width="8" height="8" fill="#334b58"/>
+  <rect x="29" y="29" width="6" height="6" fill="#2b8e9e"/>
+  <rect x="29" y="29" width="5" height="4" fill="#befdef"/>
+  <rect x="26" y="26" width="2" height="2" fill="#648397"/>
+  <rect x="36" y="36" width="2" height="2" fill="#425864"/>
+</svg>

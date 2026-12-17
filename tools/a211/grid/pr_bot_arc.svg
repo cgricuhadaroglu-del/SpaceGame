@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 40 40">
+  <defs>
+    <g id="halo">
+      <rect x="6" width="28" height="40"/>
+      <rect y="6" width="6" height="28"/>
+      <rect x="34" y="6" width="6" height="28"/>
+      <polygon points="0,6 6,6 6,0"/>
+      <polygon points="34,0 34,6 40,6"/>
+      <polygon points="0,34 6,34 6,40"/>
+      <polygon points="34,34 34,40 40,34"/>
+    </g>
+  </defs>
+  <use xlink:href="#halo" opacity=".13" fill="#387eff"/>
+  <use xlink:href="#halo" transform="translate(5 5) scale(.75)" opacity=".22" fill="#00adff"/>
+  <use xlink:href="#halo" transform="translate(10 10) scale(.5)" opacity=".31" fill="#56dcff"/>
+  <use xlink:href="#halo" transform="translate(14 14) scale(.3)" opacity=".68" fill="#72edff"/>
+  <rect x="4" y="19" width="32" height="2" fill="#7afbff" opacity=".69"/>
+  <rect x="19" y="10" width="2" height="20" fill="#a2faff"/>
+  <polygon points="12,12 12,16 16,16" fill="#b8ffff"/>
+  <polygon points="24,24 28,24 28,28" fill="#b8ffff"/>
+  <rect x="16" y="16" width="8" height="8" fill="#d4faff"/>
+  <rect x="17" y="17" width="6" height="6" fill="#ffffff"/>
+  <rect x="9" y="19" width="22" height="2" fill="#ffffff"/>
+</svg>

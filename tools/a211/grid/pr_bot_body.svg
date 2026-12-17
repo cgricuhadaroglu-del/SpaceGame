@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="144" height="128" viewBox="0 0 36 32">
+  <defs>
+    <g id="pod">
+      <rect x="2" width="17" height="9" fill="#101b27"/>
+      <rect y="2" width="21" height="6" fill="#101b27"/>
+      <polygon points="0,2 2,0 2,2" fill="#101b27"/>
+      <polygon points="19,0 19,2 21,2" fill="#101b27"/>
+      <rect x="1" y="3" width="4" height="4" fill="#49637b"/>
+      <rect x="1" y="3" width="1" height="4" fill="#9ed6e1"/>
+      <rect x="3" y="1" width="3" height="7" fill="#728490"/>
+      <rect x="3" y="1" width="3" height="2" fill="#e3edf0"/>
+      <rect x="6" y="1" width="2" height="7" fill="#293644"/>
+      <rect x="6" y="3" width="2" height="2" fill="#ca711f"/>
+      <rect x="9" y="1" width="9" height="7" fill="#9daebb"/>
+      <rect x="9" y="1" width="8" height="2" fill="#fff6de"/>
+      <polygon points="18,1 20,3 18,3" fill="#cee7f3"/>
+      <rect x="18" y="3" width="2" height="4" fill="#425463"/>
+      <rect x="9" y="5" width="9" height="3" fill="#546778"/>
+      <rect x="8" y="2" width="3" height="5" fill="#eb9530"/>
+      <rect x="8" y="2" width="3" height="2" fill="#ffdb6e"/>
+      <rect x="13" y="3" width="4" height="3" fill="#172837"/>
+      <rect x="14" y="4" width="3" height="1" fill="#7dffff"/>
+    </g>
+  </defs>
+  <!-- Two ceramic thruster pods held on a layered carbon frame. -->
+  <rect x="7" y="3" width="15" height="26" fill="#101b27"/>
+  <rect x="3" y="9" width="24" height="14" fill="#0b1420"/>
+  <use xlink:href="#pod" x="2"/>
+  <use xlink:href="#pod" transform="translate(2 32) scale(1 -1)"/>
+  <rect x="1" y="11" width="6" height="10" fill="#192f3d"/>
+  <rect x="2" y="12" width="3" height="2" fill="#4b6074"/>
+  <rect x="2" y="15" width="3" height="2" fill="#4b6074"/>
+  <rect x="2" y="18" width="3" height="2" fill="#4b6074"/>
+  <rect x="6" y="8" width="21" height="16" fill="#101b27"/>
+  <rect x="9" y="5" width="15" height="22" fill="#101b27"/>
+  <polygon points="24,5 31,12 24,12" fill="#101b27"/>
+  <polygon points="24,20 31,20 24,27" fill="#101b27"/>
+  <rect x="24" y="12" width="8" height="8" fill="#101b27"/>
+  <rect x="10" y="6" width="13" height="20" fill="#9b431a"/>
+  <rect x="7" y="10" width="20" height="12" fill="#bd5d26"/>
+  <rect x="9" y="8" width="16" height="13" fill="#e68c27"/>
+  <rect x="10" y="6" width="13" height="3" fill="#ffd56a"/>
+  <rect x="10" y="6" width="10" height="1" fill="#fff8d6"/>
+  <rect x="7" y="10" width="3" height="5" fill="#ffe292"/>
+  <polygon points="9,8 18,8 9,17" fill="#ffb530"/>
+  <polygon points="23,6 29,12 23,12" fill="#edab2b"/>
+  <polygon points="23,20 29,20 23,26" fill="#743920"/>
+  <rect x="10" y="22" width="13" height="2" fill="#db7426"/>
+  <rect x="10" y="24" width="13" height="1" fill="#ed9534"/>
+  <rect x="11" y="10" width="2" height="11" fill="#6e3423"/>
+  <rect x="11" y="10" width="2" height="4" fill="#fff2bc"/>
+  <rect x="13" y="10" width="1" height="11" fill="#faad32"/>
+  <rect x="16" y="9" width="8" height="14" fill="#492e23"/>
+  <rect x="17" y="9" width="6" height="14" fill="#dce8df"/>
+  <rect x="17" y="19" width="6" height="4" fill="#77919d"/>
+  <rect x="16" y="11" width="11" height="10" fill="#112330"/>
+  <rect x="18" y="12" width="7" height="8" fill="#2585a0"/>
+  <polygon points="18,12 24,12 18,18" fill="#aefcf6"/>
+  <polygon points="19,20 25,14 25,20" fill="#105371"/>
+  <rect x="22" y="13" width="2" height="6" fill="#87ffff"/>
+  <rect x="22" y="13" width="2" height="2" fill="#ffffff"/>
+  <rect x="27" y="13" width="4" height="6" fill="#7c8d9b"/>
+  <rect x="27" y="13" width="4" height="2" fill="#f5f1dc"/>
+  <rect x="28" y="16" width="3" height="2" fill="#394960"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <g id="jet">
+      <rect x="9" y="30" width="14" height="10" fill="#55efff" opacity=".17"/>
+      <polygon points="15,31 15,38 8,38" fill="#8feae4" opacity=".45"/>
+      <polygon points="17,31 17,38 24,38" fill="#8feae4" opacity=".45"/>
+      <rect x="14" y="32" width="4" height="6" fill="#befff1" opacity=".6"/>
+      <rect x="12" y="31" width="8" height="4" fill="#173442"/>
+      <rect x="13" y="34" width="6" height="2" fill="#aafafd"/>
+      <rect x="9" y="38" width="2" height="2" fill="#cafff3"/>
+      <rect x="15" y="39" width="2" height="2" fill="#e4fff5"/>
+      <rect x="19" y="37" width="2" height="2" fill="#d8fff9"/>
+    </g>
+    <g id="caster">
+      <rect x="1" y="23" width="9" height="15" fill="#081c2b"/>
+      <rect x="2" y="24" width="7" height="12" fill="#829da4"/>
+      <rect x="2" y="24" width="6" height="9" fill="#edf8df"/>
+      <rect x="3" y="26" width="4" height="5" fill="#167d62"/>
+      <rect x="3" y="26" width="4" height="2" fill="#51eaaa"/>
+      <rect x="3" y="33" width="4" height="1" fill="#335c60"/>
+    </g>
+  </defs>
+  <rect x="4" y="29" width="56" height="9" fill="#091f1d" opacity=".65"/>
+  <use href="#jet"/><use href="#jet" x="16"/><use href="#jet" x="32"/>
+  <rect x="4" y="26" width="56" height="7" fill="#112630"/>
+  <rect x="5" y="27" width="54" height="4" fill="#62959c"/>
+  <rect x="5" y="27" width="54" height="2" fill="#ecfbee"/>
+  <rect x="11" y="30" width="41" height="1" fill="#66faff"/>
+  <use href="#caster"/>
+  <use href="#caster" transform="translate(64 0) scale(-1 1)"/>
+</svg>

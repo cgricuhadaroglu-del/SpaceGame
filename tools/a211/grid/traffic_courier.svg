@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="384" viewBox="0 0 160 96">
+  <defs>
+    <g id="bolt">
+      <rect width="2" height="2" fill="#f3f3db"/>
+      <rect width="2" height="1.5" fill="#496275"/>
+      <rect x=".5" y=".5" width="1" height=".75" fill="#101f2f"/>
+    </g>
+    <g id="lamp">
+      <rect width="7" height="3" fill="#182b38"/>
+      <rect x="1" y=".5" width="5" height="1.5" fill="#ef7c21"/>
+      <rect x="1.5" y=".5" width="3" height="1" fill="#fff4bb"/>
+    </g>
+    <g id="drive">
+      <rect x="4" width="28" height="20" fill="#16222d"/>
+      <rect y="2" width="9" height="16" fill="#182635"/>
+      <rect x="1" y="3" width="6" height="13" fill="#627383"/>
+      <rect x="1" y="4" width="3" height="11" fill="#182c3e"/>
+      <rect y="6" width="2" height="8" fill="#7b9fae"/>
+      <rect x="5" y="1" width="5" height="16" fill="#526271"/>
+      <rect x="5" y="1" width="5" height="5" fill="#d9dad1"/>
+      <rect x="5" y="6" width="5" height="6" fill="#8f9da5"/>
+      <rect x="11" y="2" width="13" height="16" fill="#814724"/>
+      <rect x="11" y="3" width="12" height="11" fill="#d7853c"/>
+      <rect x="11" y="4" width="11" height="4" fill="#ffcf6b"/>
+      <rect x="14" y="1" width="4" height="17" fill="#253746"/>
+      <rect x="15" y="3" width="2" height="11" fill="#6b808d"/>
+      <rect x="9" y="9" width="15" height="3" fill="#394c5c"/>
+      <rect x="9" y="9" width="15" height="1" fill="#92a6ad"/>
+      <rect x="22" y="1" width="8" height="16" fill="#71828c"/>
+      <rect x="22" y="1" width="8" height="4" fill="#d9dad1"/>
+      <rect x="23" y="7" width="6" height="5" fill="#344754"/>
+      <!-- Mirrored drive cells share the same inner ferrule. -->
+      <rect x="2" y="5" width=".75" height="9" fill="#b8e1e2"/>
+      <rect x="5" y="4" width="2" height="9" fill="#1c394d"/>
+      <rect x="5" y="6" width="1" height="5" fill="#54768b"/>
+      <rect x="7" y="7" width="3" height=".75" fill="#e6eddf"/>
+      <rect x="10" y="3" width=".5" height="13" fill="#b4bdc0"/>
+      <rect x="11" y="6" width="11" height="1" fill="#984620"/>
+      <rect x="11" y="5" width="10" height="1" fill="#fff6bd"/>
+      <rect x="11" y="13" width="11" height="1" fill="#ffac46"/>
+      <rect x="13" y="14" width="6" height="2" fill="#243642"/>
+      <rect x="15" y="2" width="1" height="6" fill="#f1ddb8"/>
+      <rect x="18" y="8" width="3" height="5" fill="#253d4d"/>
+      <rect x="18.5" y="9" width="1" height="3" fill="#9daeb3"/>
+      <rect x="22" y="2" width="1" height="14" fill="#b7c4c4"/>
+      <rect x="23" y="6" width="6" height="1" fill="#243844"/>
+      <rect x="24" y="8" width="4" height="1" fill="#c5d4cc"/>
+      <rect x="24" y="10" width="4" height="1" fill="#8195a0"/>
+      <rect x="22" y="14" width="8" height="2" fill="#415a70"/>
+      <use xlink:href="#bolt" x="7.5" y="2"/>
+      <use xlink:href="#bolt" x="7.5" y="13"/>
+      <use xlink:href="#bolt" x="24" y="2"/>
+    </g>
+    <g id="glass">
+      <rect x="0" width="26" height="24" fill="#3f525e"/>
+      <rect y="6" width="32" height="12" fill="#263946"/>
+      <polygon points="26,0 34,8 26,8" fill="#405562"/>
+      <polygon points="26,24 34,16 26,16" fill="#263946"/>
+      <rect x="2" y="2" width="23" height="19" fill="#102638"/>
+      <rect x="2" y="7" width="30" height="9" fill="#102638"/>
+      <rect x="6" y="8" width="17" height="11" fill="#22627a"/>
+      <rect x="8" y="4" width="15" height="5" fill="#30899d"/>
+      <polygon points="8,4 21,4 8,17" fill="#4eb6be"/>
+      <polygon points="8,4 15,4 8,11" fill="#b9fff1"/>
+      <polygon points="4,8 8,4 8,8" fill="#86e1d9"/>
+      <polygon points="9,19 23,5 23,19" fill="#16475f"/>
+      <polygon points="14,19 23,10 23,19" fill="#0e2d44"/>
+      <rect x="17" y="3" width="3" height="18" fill="#132c3f"/>
+      <rect x="17" y="4" width="1" height="15" fill="#508092"/>
+      <polygon points="24,3 30,9 24,9" fill="#50d1cd"/>
+      <rect x="24" y="9" width="6" height="4" fill="#268193"/>
+      <polygon points="24,13 30,13 24,19" fill="#186078"/>
+      <rect x="25" y="9" width="5" height="2" fill="#9cf6e9"/>
+      <rect x="3" y="1" width="17" height=".75" fill="#aababc"/>
+      <rect x="7" y="2" width="11" height=".75" fill="#4e8190"/>
+      <rect x="3" y="7" width="1" height="10" fill="#527589"/>
+      <rect x="6" y="15" width="11" height="1" fill="#0c324b" opacity=".75"/>
+      <rect x="7" y="16" width="7" height=".5" fill="#3c9ea7"/>
+      <rect x="7" y="18" width="3" height="1" fill="#6fbac0"/>
+      <rect x="11" y="18" width="2" height="1" fill="#cea266"/>
+      <polygon points="11,12 15,8 15,12" fill="#b9fffa" opacity=".48"/>
+      <polygon points="8,11 12,7 8,7" fill="#ecfff8"/>
+      <rect x="17" y="6" width="1" height="6" fill="#87c5c4"/>
+      <rect x="24" y="10" width="1" height="5" fill="#173a4d"/>
+      <rect x="28" y="11" width="2" height="1" fill="#e9fff6"/>
+      <rect x="5" y="21" width="18" height="2" fill="#1d3141"/>
+      <rect x="8" y="21" width="8" height=".75" fill="#657b8a"/>
+      <use xlink:href="#bolt" x="1" y="1"/>
+      <use xlink:href="#bolt" x="1" y="21"/>
+      <use xlink:href="#bolt" x="23" y="21"/>
+    </g>
+    <g id="cooler">
+      <rect width="18" height="16" fill="#2a3a48"/>
+      <rect x="1" y="1" width="15" height="13" fill="#0d1b27"/>
+      <rect x="2" y="2" width="13" height="2" fill="#8da0a8"/>
+      <rect x="2" y="6" width="13" height="2" fill="#687e8b"/>
+      <rect x="2" y="10" width="13" height="2" fill="#516b7a"/>
+      <rect x="2" y="2" width="11" height=".5" fill="#edf0da"/>
+      <rect x="2" y="6" width="11" height=".5" fill="#9cb0b7"/>
+      <rect x="2" y="10" width="11" height=".5" fill="#8296a3"/>
+      <rect x="12" y="2" width="1" height="10" fill="#1b303e"/>
+      <rect x="3" y="8" width="6" height="1" fill="#9d4f2d"/>
+      <rect x="2" y="13" width="11" height=".5" fill="#415465"/>
+      <rect x="4" y="4" width="7" height="1" fill="#ca6c30"/>
+    </g>
+    <g id="foil">
+      <rect x="25" y="10" width="42" height="26" fill="#182731"/>
+      <polygon points="67,10 93,36 67,36" fill="#182731"/>
+      <rect x="20" y="14" width="45" height="18" fill="#536877"/>
+      <polygon points="19,14 31,2 31,14" fill="#acbabb"/>
+      <rect x="31" y="2" width="27" height="13" fill="#d9dad1"/>
+      <polygon points="58,2 88,32 58,32" fill="#b8c3c4"/>
+      <polygon points="58,2 84,28 58,28" fill="#d9dad1"/>
+      <rect x="30" y="3" width="20" height="5" fill="#d74332"/>
+      <polygon points="50,3 55,8 50,8" fill="#d74332"/>
+      <rect x="29" y="11" width="29" height="15" fill="#d9dad1"/>
+      <rect x="28" y="10" width="32" height="3" fill="#ffffee"/>
+      <rect x="28" y="18" width="28" height="7" fill="#d74332"/>
+      <polygon points="56,18 63,25 56,25" fill="#d74332"/>
+      <rect x="31" y="27" width="37" height="3" fill="#8c9da4"/>
+      <rect x="37" y="13" width="4" height="14" fill="#51616a"/>
+      <rect x="38" y="13" width="2" height="14" fill="#bcc5bc"/>
+      <rect x="68" y="23" width="4" height="4" fill="#4f6974"/>
+      <rect x="31" y="7" width="19" height="1" fill="#953225"/>
+      <rect x="34" y="3" width="7" height="1" fill="#ff9769"/>
+      <rect x="46" y="3" width="1" height="7" fill="#763934"/>
+      <rect x="47" y="3" width=".5" height="7" fill="#fbe8cb"/>
+      <polygon points="58,6 58,18 70,18" fill="#b1c0c3"/>
+      <polygon points="59,8 59,15 66,15" fill="#e5e8dd"/>
+      <rect x="53" y="13" width="4" height="3" fill="#647887"/>
+      <rect x="53" y="13" width="3" height="1" fill="#153040"/>
+      <rect x="28" y="17" width="7" height="7" fill="#324656"/>
+      <rect x="29" y="17" width="5" height="4" fill="#7b919c"/>
+      <rect x="29" y="17" width="4" height="1" fill="#eef4e9"/>
+      <rect x="36" y="23" width="6" height="3" fill="#293e50"/>
+      <rect x="38" y="23" width="2" height="2" fill="#a3b3bb"/>
+      <rect x="43" y="24" width="14" height="1" fill="#8d2e24"/>
+      <rect x="44" y="18" width="7" height=".75" fill="#ff9f75"/>
+      <rect x="51" y="21" width="6" height="1" fill="#bf523b"/>
+      <rect x="55" y="21" width="2" height=".5" fill="#ebdcc3"/>
+      <rect x="36" y="28" width="22" height="1" fill="#4a6271"/>
+      <use xlink:href="#bolt" x="55" y="5"/>
+      <use xlink:href="#bolt" x="45" y="14"/>
+      <use xlink:href="#lamp" x="21" y="13"/>
+    </g>
+  </defs>
+  <use xlink:href="#foil"/>
+  <use xlink:href="#foil" transform="translate(0 96) scale(1 -1)"/>
+  <use xlink:href="#drive" y="14"/>
+  <use xlink:href="#drive" y="62"/>
+  <rect x="37" y="29" width="82" height="38" fill="#152331"/>
+  <rect x="29" y="32" width="96" height="32" fill="#425464"/>
+  <rect x="30" y="35" width="73" height="25" fill="#172635"/>
+  <rect x="49" y="34" width="73" height="28" fill="#aab7bd"/>
+  <use xlink:href="#cooler" x="31" y="40"/>
+  <rect x="52" y="32" width="9" height="32" fill="#687b87"/>
+  <rect x="53" y="34" width="5" height="26" fill="#bdc6c8"/>
+  <rect x="55" y="36" width="2" height="22" fill="#f9f9ee"/>
+  <polygon points="57,34 68,23 68,34" fill="#ecf0eb"/>
+  <polygon points="57,62 68,62 68,73" fill="#8298a6"/>
+  <rect x="68" y="23" width="42" height="50" fill="#6d808d"/>
+  <polygon points="110,23 130,43 110,43" fill="#667e8d"/>
+  <polygon points="110,53 130,53 110,73" fill="#455a6a"/>
+  <rect x="67" y="23" width="39" height="45" fill="#d9dad1"/>
+  <rect x="67" y="23" width="39" height="4" fill="#fbfcf2"/>
+  <rect x="59" y="34" width="60" height="26" fill="#d9dad1"/>
+  <polygon points="106,23 126,43 106,43" fill="#bec9c9"/>
+  <polygon points="106,53 121,53 106,68" fill="#9cabae"/>
+  <rect x="68" y="62" width="40" height="5" fill="#abb8bb"/>
+  <rect x="67" y="24" width="11" height="44" fill="#ce3e2c"/>
+  <rect x="67" y="24" width="11" height="4" fill="#ff7962"/>
+  <rect x="67" y="62" width="11" height="6" fill="#9b332a"/>
+  <rect x="81" y="24" width="3" height="44" fill="#d74332"/>
+  <rect x="62" y="38" width="17" height="18" fill="#6b8089"/>
+  <rect x="62" y="38" width="16" height="16" fill="#c8cdca"/>
+  <rect x="64" y="41" width="12" height="10" fill="#50616c"/>
+  <rect x="66" y="43" width="8" height="5" fill="#263642"/>
+  <rect x="68" y="44" width="5" height="2" fill="#c4e8ed"/>
+  <rect x="87" y="32" width="38" height="32" fill="#556976"/>
+  <rect x="87" y="32" width="41" height="29" fill="#eff0e8"/>
+  <polygon points="128,32 141,45 128,45" fill="#d9dad1"/>
+  <polygon points="128,61 141,48 128,48" fill="#a3afb3"/>
+  <rect x="127" y="44" width="17" height="8" fill="#b6c3c5"/>
+  <rect x="130" y="43" width="14" height="8" fill="#d74332"/>
+  <rect x="134" y="43" width="10" height="2" fill="#ff8566"/>
+  <rect x="142" y="44" width="2" height="6" fill="#364753"/>
+  <use xlink:href="#glass" x="91" y="35"/>
+  <rect x="87" y="28" width="7" height="2" fill="#667780"/>
+  <rect x="87" y="63" width="7" height="2" fill="#617482"/>
+  <rect x="68" y="28" width="1" height="30" fill="#fa8460"/>
+  <rect x="72" y="29" width="4" height="1" fill="#ad4430"/>
+  <rect x="76" y="59" width="2" height="8" fill="#872d24"/>
+  <rect x="86" y="32" width="1" height="31" fill="#556f7e"/>
+  <rect x="95" y="27" width="13" height="1" fill="#a6b2b4"/>
+  <rect x="98" y="28" width="9" height=".75" fill="#fffef2"/>
+  <rect x="96" y="64" width="13" height="1" fill="#607785"/>
+  <rect x="96" y="68" width="10" height="2" fill="#263c4b"/>
+  <rect x="134" y="46" width="7" height="2" fill="#932f29"/>
+  <rect x="135" y="46" width="4" height="1" fill="#feffca"/>
+  <use xlink:href="#bolt" x="126" y="34"/>
+  <use xlink:href="#bolt" x="126" y="57"/>
+  <use xlink:href="#lamp" x="88" y="27"/>
+</svg>

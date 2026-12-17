@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="44" viewBox="0 0 26 22">
+  <defs>
+    <g id="chunk">
+      <rect x="1" width="6" height="8" fill="#743c32"/>
+      <rect y="1" width="8" height="5" fill="#9a4a23"/>
+      <rect x="1" y="1" width="5" height="4" fill="#de792b"/>
+      <polygon points="1,1 6,1 1,6" fill="#ffd554"/>
+      <polygon points="7,1 7,5 3,5" fill="#ff9c38"/>
+      <rect x="2" width="2" height="2" fill="#fff4ac"/>
+    </g>
+  </defs>
+  <rect width="26" height="22" fill="#725134"/>
+  <rect x="1" y="1" width="24" height="20" fill="#241e25"/>
+  <use xlink:href="#chunk" x="2" y="2"/><use xlink:href="#chunk" x="10" y="1"/>
+  <use xlink:href="#chunk" x="16" y="4"/><use xlink:href="#chunk" x="1" y="10"/>
+  <use xlink:href="#chunk" x="10" y="8"/><use xlink:href="#chunk" x="16" y="12"/>
+  <use xlink:href="#chunk" x="7" y="13"/>
+  <rect y="7" width="26" height="2" fill="#283b4a"/>
+  <rect y="7" width="26" height="1" fill="#c5e0da"/>
+  <rect y="14" width="26" height="2" fill="#283b4a"/>
+  <rect y="14" width="26" height="1" fill="#c5e0da"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28" height="108" viewBox="0 0 14 54">
+  <defs>
+    <g id="cable">
+      <rect x="1" width="12" height="25" fill="#101f2c"/>
+      <rect x="2" width="5" height="24" fill="#425868"/>
+      <rect x="2" width="2" height="24" fill="#d0e3e6"/>
+      <rect x="8" width="4" height="24" fill="#bf6432"/>
+      <rect x="8" width="2" height="24" fill="#ffb14c"/>
+      <rect y="10" width="14" height="5" fill="#142734"/>
+      <rect x="1" y="11" width="12" height="3" fill="#657e89"/>
+      <rect x="1" y="11" width="8" height="1" fill="#f5f9ea"/>
+      <rect x="9" y="11" width="3" height="3" fill="#313e49"/>
+      <rect x="10" y="11" width="2" height="2" fill="#e5f9ec"/>
+    </g>
+  </defs>
+  <use xlink:href="#cable"/>
+  <use xlink:href="#cable" transform="translate(0 54) scale(1 -1)"/>
+  <rect y="18" width="14" height="18" fill="#0e1b29"/>
+  <rect x="1" y="19" width="12" height="15" fill="#ad511d"/>
+  <rect x="1" y="19" width="12" height="12" fill="#ed9635"/>
+  <polygon points="1,19 11,19 1,29" fill="#ffcb4b"/>
+  <rect x="2" y="19" width="10" height="2" fill="#fff4ab"/>
+  <rect x="3" y="23" width="8" height="8" fill="#402d2a"/>
+  <rect x="4" y="24" width="6" height="6" fill="#0e2638"/>
+  <rect x="4" y="31" width="6" height="1" fill="#ffe4a6"/>
+</svg>

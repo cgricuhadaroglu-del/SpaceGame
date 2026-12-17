@@ -2,19 +2,19 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.210",
+      "version": "0.211",
       "date": "2026-12-17",
       "tr": [
-        "Taşıyıcıları kehribar, mühendisleri mavi ve topçuları kırmızı donanımlarından tanıyabilirsin. Dinlenen tayfa oda arkadaşına döner ve bilek ekranına bakar.",
-        "Kamaralarda kişisel eşyalar, köprüde çalışan radar ve görev ışıkları var. Kapı kilitleri, sensörler ve kılavuz ışıklar tayfa geçerken hareket eder.",
-        "Yeşil enerji hücrelerini ve turuncu mühimmatı yükleme kızağından silahın teslimat yuvasına kadar izle. Depo ışıkları hazır yükleri gösterir.",
-        "Bakım sırasında servis kapağı açılır. Birlikte çalışan mühendisler aynı bağlantıya iki yönden erişir. Onarım bitince kapak kapanır."
+        "İstasyona yaklaş. Kılavuz ışıkları gemiyi karşılıyor, hangar kepenkleri açılıyor ve kilitler gemiyi sabitliyor.",
+        "Yük gemisi getirdiği konteyneri bırakıyor. Kurye ve römorkör yola çıkmadan yük alıyor. Yükü vincin çenelerinden gemi üzerindeki kızağa kadar takip edebilirsin.",
+        "Bakım dronları şarj yuvasından kalkıyor, motorun yanına yanaşıp kaynak yapıyor ve ayrılma öncesinde geri dönüyor.",
+        "Sekiz istasyonun makine düzenlerini keşfet. Boşluk tuşuyla hareketi durdurup yükleri ve servis kollarını inceleyebilirsin."
       ],
       "en": [
-        "Identify haulers by amber packs, engineers by blue and gunners by red. Resting crew look toward bunkmates and consult wrist displays.",
-        "Quarters have personal belongings, and the bridge has a live scope and task lights. Locks, sensors and sill lights respond as crew pass.",
-        "Follow green energy cells and orange ammunition from the loading carriage to the weapon. Lights indicate ready loads.",
-        "Service covers open during maintenance. Two engineers can reach the same socket from opposite sides. Covers close once work ends."
+        "Approach a station to see guide lights lead ships in. Hangar shutters open and the restraints secure each visitor.",
+        "Freighters deliver containers. Couriers and tugs pick them up before departure. Follow a load from the crane jaws to its cradle on the ship.",
+        "Maintenance drones leave their charging pads, weld beside the engine and return before departure.",
+        "Explore the machinery of eight different station types. Press Space to pause and inspect their loads and service arms."
       ]
     }
   ]

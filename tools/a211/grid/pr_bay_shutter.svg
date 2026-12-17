@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="416" height="128" viewBox="0 0 104 32">
+  <!-- Half of the pressure seal. The dark lip mates with its reflection. -->
+  <defs>
+    <g id="rib">
+      <rect width="24" height="22" fill="#13212c"/>
+      <rect x="1" y="1" width="22" height="20" fill="#60798c"/>
+      <rect x="1" y="1" width="21" height="17" fill="#a0b4c0"/>
+      <rect x="2" y="2" width="19" height="3" fill="#d5e0df"/>
+      <polygon points="1,1 9,1 1,9" fill="#e0e6e2"/>
+      <rect x="4" y="6" width="16" height="9" fill="#d6e1e0"/>
+      <rect x="4" y="5" width="16" height="9" fill="#506678"/>
+      <rect x="5" y="6" width="14" height="7" fill="#708c9f"/>
+      <rect x="7" y="7" width="9" height="1" fill="#bbc6ca"/>
+      <rect x="16" y="11" width="2" height="1" fill="#42596f"/>
+      <rect x="2" y="16" width="20" height="1" fill="#d9e1df"/>
+      <rect x="3" y="18" width="2" height="2" fill="#243743"/>
+      <rect x="19" y="18" width="2" height="2" fill="#243743"/>
+    </g>
+    <g id="stripe">
+      <polygon points="0,0 6,0 0,6" fill="#f5b334"/>
+      <polygon points="0,6 6,6 6,0" fill="#161f28"/>
+      <polygon points="6,6 12,6 12,0" fill="#f5b334"/>
+      <polygon points="6,0 12,0 6,6" fill="#161f28"/>
+      <rect width="6" height="1" fill="#ffe495"/>
+    </g>
+  </defs>
+  <rect width="104" height="32" fill="#071420"/>
+  <rect x="1" width="102" height="30" fill="#43596d"/>
+  <use xlink:href="#rib" x="4"/><use xlink:href="#rib" x="28"/>
+  <use xlink:href="#rib" x="52"/><use xlink:href="#rib" x="76"/>
+  <rect x="4" y="21" width="96" height="9" fill="#10212e"/>
+  <use xlink:href="#stripe" x="4" y="22"/><use xlink:href="#stripe" x="16" y="22"/>
+  <use xlink:href="#stripe" x="28" y="22"/><use xlink:href="#stripe" x="40" y="22"/>
+  <use xlink:href="#stripe" x="52" y="22"/><use xlink:href="#stripe" x="64" y="22"/>
+  <use xlink:href="#stripe" x="76" y="22"/><use xlink:href="#stripe" x="88" y="22"/>
+  <rect x="4" y="29" width="96" height="1" fill="#9fb5b9"/>
+  <rect x="39" y="1" width="26" height="21" fill="#273a47"/>
+  <polygon points="39,1 39,8 46,1" fill="#76919f"/>
+  <rect x="41" y="2" width="22" height="17" fill="#162835"/>
+  <polygon points="43,6 43,13 50,13" fill="#fff5d5"/>
+  <polygon points="50,6 50,13 43,6" fill="#fff5d5"/>
+  <polygon points="54,6 54,13 61,6" fill="#fff5d5"/>
+  <polygon points="61,6 61,13 54,13" fill="#fff5d5"/>
+  <polygon points="47,11 52,11 52,16" fill="#fff5d5"/>
+  <polygon points="52,11 57,11 52,16" fill="#fff5d5"/>
+  <polygon points="47,5 52,5 52,10" fill="#162835"/>
+  <polygon points="52,5 57,5 52,10" fill="#162835"/>
+</svg>

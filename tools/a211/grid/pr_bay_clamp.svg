@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="112" viewBox="0 0 56 28">
+  <!-- Spring cushion, two chrome shafts and serrated rubber pressure pad. -->
+  <rect x="2" y="4" width="50" height="17" fill="#060e15"/>
+  <rect x="11" y="6" width="30" height="6" fill="#506575"/>
+  <rect x="11" y="6" width="30" height="4" fill="#aab8c1"/>
+  <rect x="11" y="7" width="30" height="2" fill="#fffcec"/>
+  <rect x="11" y="14" width="30" height="5" fill="#516674"/>
+  <rect x="11" y="14" width="30" height="3" fill="#c8d6d7"/>
+  <rect x="12" y="14" width="30" height="1" fill="#ffffed"/>
+  <rect y="1" width="20" height="23" fill="#091722"/>
+  <rect x="2" y="3" width="16" height="19" fill="#63391d"/>
+  <rect x="2" y="3" width="15" height="16" fill="#ed9128"/>
+  <rect x="2" y="3" width="15" height="4" fill="#ffda68"/>
+  <rect x="5" y="7" width="10" height="10" fill="#192833"/>
+  <rect x="7" y="9" width="6" height="6" fill="#83929d"/>
+  <rect x="7" y="9" width="5" height="4" fill="#d1e0de"/>
+  <rect x="8" y="11" width="4" height="1" fill="#36485a"/>
+  <rect x="21" y="4" width="6" height="17" fill="#081721"/>
+  <rect x="22" y="5" width="4" height="14" fill="#566e7a"/>
+  <rect x="22" y="5" width="4" height="6" fill="#e6f3ec"/>
+  <rect x="35" y="2" width="12" height="23" fill="#061420"/>
+  <rect x="37" width="16" height="26" fill="#091722"/>
+  <rect x="42" y="12" width="14" height="16" fill="#0d1621"/>
+  <rect x="37" y="2" width="14" height="20" fill="#99561b"/>
+  <rect x="37" y="2" width="14" height="16" fill="#f1a634"/>
+  <rect x="37" y="2" width="13" height="4" fill="#ffe787"/>
+  <polygon points="37,8 43,8 37,14" fill="#212935"/>
+  <polygon points="37,14 43,14 43,8" fill="#efa53c"/>
+  <polygon points="43,14 49,14 49,8" fill="#212935"/>
+  <rect x="40" y="17" width="13" height="5" fill="#bdc8c8"/>
+  <rect x="40" y="17" width="13" height="2" fill="#fffce5"/>
+  <rect x="44" y="24" width="2" height="3" fill="#4c6473"/>
+  <rect x="48" y="24" width="2" height="3" fill="#4c6473"/>
+  <rect x="52" y="24" width="2" height="3" fill="#4c6473"/>
+</svg>

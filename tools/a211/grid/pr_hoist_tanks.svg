@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="44" viewBox="0 0 26 22">
+  <defs>
+    <g id="pressure">
+      <rect x="2" width="4" height="22" fill="#848e96"/>
+      <rect y="4" width="8" height="14" fill="#154966"/>
+      <rect x="1" y="2" width="6" height="18" fill="#077db0"/>
+      <rect x="2" y="3" width="3" height="15" fill="#15cce1"/>
+      <rect x="2" y="4" width="1" height="11" fill="#ccffff"/>
+      <rect y="7" width="8" height="2" fill="#f8ebc6"/>
+      <rect y="14" width="8" height="2" fill="#aecbd2"/>
+      <rect x="3" y="1" width="2" height="2" fill="#ffae31"/>
+      <polygon points="1,9 3,9 1,11" fill="#fefff9"/><polygon points="5,12 7,12 7,14" fill="#084868"/>
+    </g>
+  </defs>
+  <use xlink:href="#pressure"/><use xlink:href="#pressure" x="9"/><use xlink:href="#pressure" x="18"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <g id="segment">
+      <polygon points="32,0 32,32 0,32" fill="#190f2a"/>
+      <polygon points="32,3 32,32 3,32" fill="#bc91f3"/>
+      <polygon points="32,6 32,32 6,32" fill="#6c49b3"/>
+      <polygon points="32,9 32,32 9,32" fill="#150e29"/>
+      <polygon points="32,13 32,32 13,32" fill="#7125c2"/>
+      <polygon points="32,16 32,32 16,32" fill="#cc71ff"/>
+      <polygon points="32,20 32,32 20,32" fill="#ffe3ff"/>
+      <rect x="18" y="17" width="6" height="5" fill="#201432"/>
+      <rect x="19" y="17" width="3" height="4" fill="#a3f9ff"/>
+      <rect x="19" y="17" width="2" height="2" fill="#ffffff"/>
+      <rect x="22" y="12" width="2" height="3" fill="#fff7ff"/>
+      <rect x="24" y="9" width="3" height="4" fill="#f7d5ff"/>
+      <rect x="29" y="4" width="2" height="12" fill="#d1b3ff"/>
+      <rect x="31" width="1" height="18" fill="#3b2349"/>
+      <polygon points="11,11 11,19 19,11" fill="#170b2c"/>
+      <polygon points="12,12 12,17 17,12" fill="#ceacff"/>
+      <polygon points="12,12 12,15 15,12" fill="#fffcfa"/>
+    </g>
+  </defs>
+  <use href="#segment"/>
+  <use href="#segment" transform="rotate(90 32 32)"/>
+  <use href="#segment" transform="rotate(180 32 32)"/>
+  <use href="#segment" transform="rotate(270 32 32)"/>
+  <polygon points="32,14 32,32 14,32" fill="#fcf0ff"/>
+  <polygon points="32,14 32,32 50,32" fill="#efbaff"/>
+  <polygon points="32,50 32,32 14,32" fill="#d69cff"/>
+  <polygon points="32,50 32,32 50,32" fill="#8a45bd"/>
+  <rect x="26" y="26" width="12" height="12" fill="#fff3ff"/>
+  <rect x="27" y="27" width="10" height="10" fill="#ffffff"/>
+</svg>

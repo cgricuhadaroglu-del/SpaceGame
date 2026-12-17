@@ -77,7 +77,7 @@ public partial class WorldDecor
 
     private void DrawStationRich(Station st, Vector2 c, float r, float t)
     {
-        if (DemoStationGrid == 0 && !View.Grow(r * 2.7f).HasPoint(c)) return;
+        if (DemoStationGrid == 0 && !View.Grow(r * 3.6f).HasPoint(c)) return;
         int level = Mathf.Clamp(st.Level, 1, 4);
         uint seed = 23;
         foreach (char ch in st.Id) seed = unchecked(seed * 37 + ch);
@@ -103,10 +103,10 @@ public partial class WorldDecor
         DrawTextureRect(GridArt.Get("station_" + kind), area, false, ink);
         if (level >= 4) DrawTextureRect(GridArt.Get("hub"), area, false, ink);
 
-        if (DemoStationGrid == 0 && ZoomTier <= 1 && kind == st.Grid.Kind)
+        if (DemoStationGrid == 0 && ZoomTier <= 1)
         {
-            float clock = Settings.ScreenShake ? (float)(_sim.Clock.SimSeconds + _sim.Clock.Alpha * Uzay.Sim.SimClock.StepSeconds) : 0f;
-            StationTraffic.DrawApproaches(this, c, r, clock, (seed % 3141) * .002f, st, Gfx.Q >= 2 ? 3 : 1);
+            double clock = _sim.Clock.SimSeconds + _sim.Clock.Alpha * Uzay.Sim.SimClock.StepSeconds;
+            StationTraffic.DrawApproaches(this, c, r, PortCycle.LocalTime(st.Id,clock), kind == st.Grid.Kind ? st.Grid : PortLayout.Grid(kind), level, Gfx.Q >= 2 ? 3 : Gfx.Q + 1);
         }
     }
 

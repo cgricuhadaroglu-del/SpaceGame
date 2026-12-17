@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="44" viewBox="0 0 26 22">
+  <defs>
+    <g id="pod">
+      <rect width="8" height="9" fill="#166559"/>
+      <rect x="1" y="1" width="6" height="6" fill="#194748"/>
+      <polygon points="1,1 5,1 5,5" fill="#b6ed62"/>
+      <polygon points="3,7 7,7 7,3" fill="#59c95f"/>
+      <rect x="3" y="3" width="2" height="3" fill="#8ae851"/>
+      <rect x="1" width="3" height="1" fill="#daffca"/>
+    </g>
+  </defs>
+  <rect width="26" height="22" fill="#0c353f"/>
+  <use xlink:href="#pod" y="1"/><use xlink:href="#pod" x="9" y="1"/><use xlink:href="#pod" x="18" y="1"/>
+  <use xlink:href="#pod" y="12"/><use xlink:href="#pod" x="9" y="12"/><use xlink:href="#pod" x="18" y="12"/>
+  <rect y="10" width="26" height="1" fill="#89c6ad"/>
+  <rect x="10" y="9" width="6" height="4" fill="#0d3444"/>
+  <rect x="11" y="10" width="4" height="2" fill="#6cffee"/>
+</svg>
