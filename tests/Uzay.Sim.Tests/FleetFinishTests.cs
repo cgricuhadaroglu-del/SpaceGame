@@ -67,6 +67,37 @@ public class FleetFinishTests
     }
 
     [Theory, MemberData(nameof(Ships))]
+    public void StowedCasesAndLocalPowerSurviveARefitSave(string id)
+    {
+        var sim=Round5Tests.NewSim();
+        var ship=sim.ReplacePlayerShip(Build(Finished(id) with {Id="user_refit"}));
+        var station=sim.Stations[0];
+        ship.Teleport(station.Position,0);
+        ship.Velocity=Vector2.Zero;
+        ship.ClearCargo();
+        sim.Credits=300;
+        var status=Ordnance.Buy(sim,station);
+        bool fits=ship.CargoCapacity>=1 && RoomCargo.For(ship).Slots.Any(c=>c.Capacity>=1 && (c.Reserved==null || c.Reserved==Ordnance.Case));
+        Assert.Equal(fits?TradeResult.Ok:TradeResult.NotEnoughSpace,status);
+        var log=Logistics.State(ship);
+        for(int i=0;i<ship.Design.Parts.Count;i++)
+        {
+            var part=ship.Design.Parts[i].Def;
+            if(CrewDispatch.Engine(part))log.Buffer[i]=1.5f;
+            if(part.Category==PartCategory.Reactor)Assert.True(RoomStores.Take(ship,i,2));
+        }
+        var save=SaveSystem.ToJson(SaveSystem.Capture(sim));
+        var copy=Round5Tests.NewSim();
+        SaveSystem.Restore(copy,SaveSystem.FromJson(save),Round5Tests.Cat);
+        var back=copy.PlayerShip!;
+        Assert.Equal(fits?270:300,copy.Credits);
+        Assert.Equal(fits?1:0,back.CargoOf(Ordnance.Case));
+        Assert.Equal(0,RoomCargo.For(back).Unassigned(Ordnance.Case));
+        Assert.Equal(log.Buffer,Logistics.State(back).Buffer);
+        Assert.Equal(log.Prepared,Logistics.State(back).Prepared);
+    }
+
+    [Theory, MemberData(nameof(Ships))]
     public void AutomaticDoorsConnectEveryRoomToTheBridge(string id)
     {
         var design = Build(Finished(id));
@@ -111,7 +142,9 @@ public class FleetFinishTests
         var log = Logistics.State(ship);
         var parts = design.Parts;
         var targets = Enumerable.Range(0, parts.Count).Where(i => CrewDispatch.Consumer(parts[i].Def)).ToArray();
-        Assert.Equal(expected, targets.Length);
+        Assert.Equal(expected, targets.Count(i=>!CrewDispatch.Engine(parts[i].Def)));
+        Assert.Equal(parts.Count(p=>p.Def.Category==PartCategory.Engine && p.Def.PowerDraw>0),
+            targets.Count(i=>CrewDispatch.Engine(parts[i].Def)));
         foreach (int i in targets)
         {
             int source = CrewDispatch.FindSource(design, i, ship);

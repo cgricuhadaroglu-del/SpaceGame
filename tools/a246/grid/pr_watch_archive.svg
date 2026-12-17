@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+ <defs>
+  <g id="disk">
+   <rect width="10" height="10" fill="#11182f"/>
+   <rect x="1" y="1" width="8" height="8" fill="#5d417d"/>
+   <polygon points="1,1 9,1 1,9" fill="#bab5fe"/>
+   <rect x="2" y="2" width="6" height="6" fill="#443074"/>
+   <polygon points="2,2 8,2 2,8" fill="#976dda"/>
+   <rect x="5" y="5" width="2" height="2" fill="#fadeff"/>
+  </g>
+  <g id="arm">
+   <use href="#disk"/><use href="#disk" x="10"/>
+   <use href="#disk" y="10"/><use href="#disk" x="10" y="10"/>
+  </g>
+  <g id="seal">
+   <rect width="16" height="16" fill="#132139"/>
+   <rect x="1" y="1" width="14" height="14" fill="#6d7b94"/>
+   <polygon points="1,1 15,1 1,15" fill="#e7dcca"/>
+   <rect x="3" y="3" width="10" height="10" fill="#1b2546"/>
+   <rect x="4" y="4" width="8" height="8" fill="#bd6a25"/>
+   <polygon points="4,4 12,4 4,12" fill="#ffe581"/>
+   <rect x="6" y="6" width="4" height="4" fill="#773f2a"/>
+  </g>
+ </defs>
+ <use href="#arm" x="1" y="22"/><use href="#arm" x="43" y="22"/>
+ <use href="#seal" x="24" y="1"/><use href="#seal" x="24" y="47"/>
+ <rect x="16" y="16" width="32" height="32" fill="#091024"/>
+ <rect x="17" y="17" width="30" height="30" fill="#52647e"/>
+ <polygon points="17,17 47,17 17,47" fill="#cce2ee"/>
+ <rect x="19" y="19" width="26" height="26" fill="#2a3356"/>
+ <use href="#arm" x="22" y="22"/>
+ <use href="#seal" x="24" y="24"/>
+</svg>

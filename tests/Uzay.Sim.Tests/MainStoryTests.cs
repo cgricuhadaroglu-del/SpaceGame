@@ -23,6 +23,60 @@ public class MainStoryTests
     private static ArcState MainArc(Simulation sim) => MainStory.State(sim, MainStory.MainId)!;
     private static StoryStep Cur(Simulation sim) => MainStory.CurrentStep(sim, MainArc(sim))!;
 
+    [Fact]
+    public void MapTracksEveryMainStoryStepWithoutChangingTheRoute()
+    {
+        var sim=Sim();
+        var arc=MainArc(sim);
+        var steps=StoryBook.Main!.Steps;
+        var route=sim.RouteTarget;
+        Assert.Equal(MainStory.SitePosition(sim,arc,Cur(sim)),CampaignGuide.Read(sim)!.Point);
+        for(int i=0;i<steps.Count;i++)
+        {
+            arc.Step=i;
+            var guide=Assert.IsType<CampaignGuide>(CampaignGuide.Read(sim));
+            Assert.Equal((steps[i].Id,i+1,steps.Count),(guide.Step,guide.Index,guide.Count));
+            Assert.InRange(guide.System,0,sim.Galaxy.Systems.Count-1);
+            if(guide.Jump)
+                Assert.Contains(sim.CurrentSystem.Gates,g=>g.Position==guide.Point && !GateClosure.Blocks(sim,g));
+            else if(guide.System==sim.CurrentSystem.Id)
+                Assert.Equal(MainStory.Target(sim),guide.Point);
+            else Assert.Null(guide.Point);
+            Assert.Equal(route,sim.RouteTarget);
+        }
+        arc.Done=true;
+        Assert.Null(CampaignGuide.Read(sim));
+    }
+
+    [Fact]
+    public void MissionMarkersSurviveSaveReloadOnEachStoryStep()
+    {
+        var sim=Sim();
+        var arc=MainArc(sim);
+        for(int i=0;i<StoryBook.Main!.Steps.Count;i++)
+        {
+            arc.Step=i;
+            var before=CampaignGuide.Read(sim);
+            var json=SaveSystem.ToJson(SaveSystem.Capture(sim));
+            var copy=Round5Tests.NewSim();
+            SaveSystem.Restore(copy,SaveSystem.FromJson(json),Round5Tests.Cat);
+            Assert.Equal(before,CampaignGuide.Read(copy));
+        }
+    }
+
+    [Fact]
+    public void MissionCompassDoesNotRevealAnUnknownSystem()
+    {
+        var sim=Sim();
+        var hidden=sim.Galaxy.Systems.First(s=>!s.Known);
+        var mission=CampaignGuide.Read(sim)! with { System=hidden.Id };
+        Assert.True(mission.Unknown(sim));
+        Assert.Equal(sim.CurrentSystem.Id,mission.MarkerSystem(sim));
+        Assert.False(hidden.Known);
+        hidden.Known=true;
+        Assert.Equal(hidden.Id,mission.MarkerSystem(sim));
+    }
+
     private static void Tick(Simulation sim, int frames = 1)
     {
         for (int i = 0; i < frames; i++) sim.Update(1.0 / 60);

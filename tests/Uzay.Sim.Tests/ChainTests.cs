@@ -8,11 +8,12 @@ namespace Uzay.Sim.Tests;
 public class ChainTests
 {
     [Fact]
-    public void Data_Has12Goods_ThreeChains_AndGasCloud()
+    public void Data_HasStationGoodsAndOnboardAmmunition_ThreeChains_AndGasCloud()
     {
         var eco = TestData.LoadEconomy();
         var gal = TestData.LoadGalaxy();
-        Assert.InRange(eco.Goods.Count, 12, 15);
+        Assert.InRange(eco.Goods.Count(g=>g.Id!=Ordnance.Case), 12, 15);
+        Assert.Single(eco.Goods,g=>g.Id==Ordnance.Case);
         var ids = eco.Goods.Select(g => g.Id).ToHashSet();
         foreach (var a in gal.Archetypes)
         {
@@ -26,6 +27,8 @@ public class ChainTests
         // her ham madde bir alanda çıkar, her işlenmiş mal bir tarifte üretilir
         var mined = gal.FieldTypes.SelectMany(f => f.Goods.Select(g => g.Good)).ToHashSet();
         var made = gal.Archetypes.SelectMany(a => a.Recipes.SelectMany(r => r.Out.Keys)).ToHashSet();
+        Assert.Contains(Manufacturing.Recipes, r=>r.Output==Ordnance.Case && r.Room=="fabricator");
+        made.Add(Ordnance.Case);
         var native = gal.Archetypes.SelectMany(a => a.Market.Where(m => m.Rate > 0).Select(m => m.Good)).ToHashSet(); // istasyonun kendi ürettiği (yiyecek, kaçak mal)
         foreach (var g in ids.Where(g => !native.Contains(g)))
             Assert.True(mined.Contains(g) || made.Contains(g), g + " ne kazılıyor ne üretiliyor");

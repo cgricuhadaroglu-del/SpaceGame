@@ -9,6 +9,9 @@ namespace Uzay.Sim.World;
 /// ammo. A pickup consumes one prepared load. Only the combat model spends ammo.</summary>
 public static class RoomStores
 {
+    public static float CellsPerSecond(PartDef def) => def.Category == PartCategory.Reactor
+        ? MathF.Max(0,def.PowerOutput)/10f : 0;
+
     public static int Limit(PartDef def,int kind)
     {
         if(kind is <1 or >3 || !CrewDispatch.Source(def,kind))return 0;
@@ -58,8 +61,8 @@ public static class RoomStores
                 int ix=3*i+k-1,cap=Limit(def,k);
                 if(a[ix]>=cap||!Allows(s.Design,i,k))continue;
                 // Secondary synthesis at a reactor is slower than a dedicated bay.
-                float period=k==2?.7f:def.Category==PartCategory.Reactor?3.5f:1.4f;
-                a[ix]=Math.Min(cap,a[ix]+seconds/period);
+                float rate=k==2 ? CellsPerSecond(def) : 1f/(def.Category==PartCategory.Reactor?3.5f:1.4f);
+                a[ix]=Math.Min(cap,a[ix]+seconds*rate);
             }
         }
     }
@@ -99,6 +102,7 @@ public sealed class RoomCargo
         {
             if(!Accepts(id)||amount<=0)return 0;
             float n=Math.Min(amount,Capacity-Count);
+            if(id==Ordnance.Case)n=MathF.Floor(n);
             if(n>0){Count+=n;Good=id;}
             return n;
         }
@@ -130,6 +134,21 @@ public sealed class RoomCargo
                 var slot=new Slot(i,x,y,p.Def.Cargo/cells.Length,good);
                 slots.Add(slot);
                 cellsByPosition.TryAdd((x,y),slot);
+            }
+        }
+        // On small hulls without a cargo module, the crew collects sealed
+        // cases at the bridge locker. It shares the existing hull allowance.
+        if(slots.Count==0 && d.Hull.Cargo>=1)
+        {
+            for(int i=0;i<d.Parts.Count;i++)
+            {
+                var bridge=d.Parts[i];
+                if(bridge.Def.Category!=PartCategory.Bridge)continue;
+                int x=(int)bridge.CX,y=(int)bridge.CY;
+                var locker=new Slot(i,x,y,MathF.Floor(d.Hull.Cargo),Ordnance.Case);
+                slots.Add(locker);
+                cellsByPosition.Add((x,y),locker);
+                break;
             }
         }
         foreach(var (id,n) in s.Cargo)Add(id,n);
@@ -178,7 +197,7 @@ public sealed class RoomCargo
             {
                 if(amount<=0)return;
                 if((slot.Reserved!=null)!=(pass==0)||!ship.IsPartAlive(slot.Part))continue;
-                if(producingRoom>=0&&!Accessible(slot,producingRoom))continue;
+                if((producingRoom>=0||id==Ordnance.Case)&&!Accessible(slot,producingRoom))continue;
                 amount-=slot.Put(id,amount);
             }
     }
@@ -211,7 +230,7 @@ public sealed class RoomCargo
         foreach(var (good,n) in lost)ship.AddCargo(good,-n);
         // A reserved cell can leave some goods outside the assigned bins.
         float remaining=ship.Design.Hull.Cargo;
-        foreach(var slot in slots)if(ship.IsPartAlive(slot.Part))remaining+=slot.Capacity;
+        foreach(var slot in slots)if(ship.IsPartAlive(slot.Part) && ship.Design.Parts[slot.Part].Def.Cargo>0)remaining+=slot.Capacity;
         if(ship.CargoUsed>remaining)
         foreach(var id in ship.Cargo.Keys.ToArray())
         {

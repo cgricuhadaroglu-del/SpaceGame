@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 48 48">
+ <defs>
+  <g id="fork">
+   <rect width="10" height="10" fill="#071224"/>
+   <rect x="1" y="1" width="8" height="8" fill="#a64625"/>
+   <polygon points="1,1 9,1 1,9" fill="#ffd469"/>
+   <rect x="2" y="2" width="6" height="6" fill="#44282b"/>
+   <polygon points="2,2 8,2 2,8" fill="#f88830"/>
+   <rect x="4" y="4" width="2" height="2" fill="#ffd68a"/>
+  </g>
+  <g id="grip">
+   <use href="#fork"/><use href="#fork" y="10"/><use href="#fork" y="20"/>
+   <rect x="2" y="1" width="6" height="6" fill="#123545"/>
+   <rect x="3" y="2" width="4" height="4" fill="#50ebec"/>
+   <polygon points="3,2 7,2 3,6" fill="#ecffff"/>
+  </g>
+  <g id="joint">
+   <rect width="16" height="16" fill="#0a1320"/>
+   <rect x="1" y="1" width="14" height="14" fill="#5e7488"/>
+   <polygon points="1,1 15,1 1,15" fill="#cedeeb"/>
+   <rect x="3" y="3" width="10" height="10" fill="#17263d"/>
+   <rect x="5" y="5" width="6" height="6" fill="#577086"/>
+   <polygon points="5,5 11,5 5,11" fill="#a3bfd5"/>
+   <rect x="7" y="7" width="2" height="2" fill="#314155"/>
+  </g>
+ </defs>
+ <use href="#grip" x="1"/><use href="#grip" x="37"/>
+ <use href="#joint" y="24"/><use href="#joint" x="32" y="24"/>
+ <use href="#joint" x="16" y="24"/>
+ <use href="#fork" x="11" y="31"/><use href="#fork" x="27" y="31"/>
+ <use href="#joint" x="16" y="32"/>
+</svg>

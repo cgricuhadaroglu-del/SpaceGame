@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32">
+ <defs>
+  <g id="link">
+   <rect width="8" height="8" fill="#081528"/>
+   <rect x="1" y="1" width="6" height="6" fill="#556c8c"/>
+   <polygon points="1,1 7,1 1,7" fill="#bcd4da"/>
+   <rect x="2" y="2" width="4" height="4" fill="#25344c"/>
+   <polygon points="2,2 6,2 2,6" fill="#7593ad"/>
+  </g>
+  <g id="rib">
+   <use href="#link"/><use href="#link" x="8"/>
+   <use href="#link" x="16"/><use href="#link" x="24"/>
+  </g>
+  <g id="cap">
+   <rect width="12" height="12" fill="#071326"/>
+   <rect x="1" y="1" width="10" height="10" fill="#ce5625"/>
+   <polygon points="1,1 11,1 1,11" fill="#ffd465"/>
+   <rect x="2" y="2" width="8" height="8" fill="#673527"/>
+   <rect x="4" y="4" width="4" height="4" fill="#ffc65d"/>
+  </g>
+ </defs>
+ <use href="#rib" y="12"/>
+ <use href="#link" x="22" y="6"/><use href="#link" x="22" y="18"/>
+ <use href="#cap" x="20"/><use href="#cap" x="20" y="20"/>
+ <rect x="20" y="10" width="12" height="12" fill="#162439"/>
+ <rect x="21" y="11" width="10" height="10" fill="#c2d4da"/>
+ <polygon points="21,11 31,21 21,21" fill="#7990a1"/>
+ <rect x="22" y="12" width="8" height="8" fill="#0f3445"/>
+ <rect x="23" y="13" width="6" height="6" fill="#329ca5"/>
+ <rect x="24" y="14" width="4" height="4" fill="#dbffff"/>
+</svg>

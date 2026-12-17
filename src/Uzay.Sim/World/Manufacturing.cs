@@ -12,7 +12,8 @@ public static class Manufacturing
         new("refinery","fuel",("gas",2)),
         new("fabricator","electronics",("copper_ore",2),("crystal",1)),
         new("fabricator","machinery",("alloy",1),("electronics",1)),
-        new("fabricator",FieldRepair.Good,("alloy",1),("electronics",1))
+        new("fabricator",FieldRepair.Good,("alloy",1),("electronics",1)),
+        new("fabricator",Ordnance.Case,("alloy",1))
     ];
 
     public static Status Check(Ship s,Recipe recipe)=>Check(s,recipe,out _);
@@ -33,6 +34,7 @@ public static class Manufacturing
         if(room<0)return Status.NoPath;
         if(!enough)return Status.MissingStock;
         foreach(var input in recipe.Inputs)if(hold.Available(input.Good,room)<input.Count)return Status.NoPath;
+        if(recipe.Output==Ordnance.Case && !Ordnance.Fits(s,room,true))return Status.Full;
         if(s.CargoUsed+1-recipe.Inputs.Sum(x=>x.Count)>s.CargoCapacity+.0001f)return Status.Full;
         return Status.Ready;
     }
@@ -43,6 +45,7 @@ public static class Manufacturing
         if(result!=Status.Ready)return result;
         foreach(var (id,n) in recipe.Inputs)RoomCargo.For(ship).Consume(id,n,room);
         RoomCargo.For(ship).StoreOutput(recipe.Output,room);
+        if(recipe.Output==Ordnance.Case)sim.Mech.LastFab="ammo";
         Career.Add(sim,"fabricated");
         return result;
     }

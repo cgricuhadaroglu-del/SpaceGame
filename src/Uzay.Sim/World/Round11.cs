@@ -214,8 +214,11 @@ public static class Combat11
         if (!sim.Mech.AutoResupply || sim.PlayerShip is not { } p || sim.DockedStation(p) is not { } st || Law.Refused(sim)) return;
         foreach (var s in Fleet.Members(sim).Append(p))
         {
+            if (Vector2.Distance(s.Position, st.Position) > st.Def.Radius + 40f) continue;
+            // Unpack paid-for reserves before billing automatic station service.
+            while (Ordnance.Reload(s)) { }
             int need = s.AmmoMax - s.Ammo;
-            if (need <= 0 || Vector2.Distance(s.Position, st.Position) > st.Def.Radius + 40f) continue;
+            if (need <= 0) continue;
             int afford = (int)MathF.Min(need, MathF.Floor(sim.Credits / Resupply.PricePerRound));
             if (afford <= 0) return;
             sim.Credits -= afford * Resupply.PricePerRound;

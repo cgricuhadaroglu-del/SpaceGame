@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+ <defs>
+  <g id="shell">
+   <polygon points="0,10 10,10 10,0" fill="#ffe08b"/>
+   <polygon points="10,0 10,10 20,10" fill="#d27b2e"/>
+   <rect y="10" width="20" height="20" fill="#a85a20"/>
+   <rect x="1" y="10" width="17" height="17" fill="#f4a432"/>
+   <rect x="4" y="11" width="6" height="6" fill="#fff6bc"/>
+   <rect y="30" width="20" height="20" fill="#b35e22"/>
+   <rect x="1" y="30" width="17" height="17" fill="#eeb448"/>
+   <rect x="4" y="30" width="6" height="6" fill="#ffe88a"/>
+  </g>
+  <g id="lug"><rect width="10" height="10" fill="#344250"/><rect x="2" y="2" width="6" height="6" fill="#93a7b6"/></g>
+ </defs>
+ <rect width="100" height="100" fill="#081427"/>
+ <rect x="3" y="3" width="94" height="94" fill="#4b6171"/>
+ <polygon points="3,3 97,3 3,97" fill="#acbac2"/>
+ <rect x="9" y="9" width="82" height="82" fill="#1a293b"/>
+ <rect x="13" y="13" width="74" height="74" fill="#0e1926"/>
+ <use href="#shell" x="16" y="24"/><use href="#shell" x="40" y="24"/><use href="#shell" x="64" y="24"/>
+ <use href="#lug" x="4" y="4"/><use href="#lug" x="86" y="4"/><use href="#lug" x="4" y="86"/><use href="#lug" x="86" y="86"/>
+</svg>

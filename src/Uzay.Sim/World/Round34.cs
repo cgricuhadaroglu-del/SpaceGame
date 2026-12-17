@@ -179,8 +179,17 @@ public static class Fabricator
             if (cargo.Available("alloy",room)<1)continue;
             if (fleet.FirstOrDefault(s => s.MissileMax > 0 && s.Missiles < Missiles.Max(sim, s)) is { } ms)
             { cargo.Consume("alloy",1,room); ms.Missiles = Math.Min(Missiles.Max(sim, ms), ms.Missiles + MissilesPerAlloy); m.LastFab = "missile"; }
-            else if (fleet.FirstOrDefault(s => s.AmmoMax > 0 && s.Ammo < s.AmmoMax) is { } am)
-            { cargo.Consume("alloy",1,room); am.Ammo = Math.Min(am.AmmoMax, am.Ammo + RoundsPerAlloy); m.LastFab = "ammo"; }
+            else if (factory==p && p.AmmoMax-p.Ammo>=RoundsPerAlloy && p.CargoOf(Ordnance.Case)<1)
+            {
+                // Automatic orders use the same press, cargo and crew as manual
+                // orders. Never spend an entire alloy on one missing round.
+                var batch=Manufacturing.Recipes.First(r=>r.Output==Ordnance.Case);
+                if(Manufacturing.Check(p,batch)==Manufacturing.Status.Ready)
+                    Manufacturing.Enqueue(m,batch);
+                return;
+            }
+            else if (fleet.FirstOrDefault(s => s!=p && s.AmmoMax-s.Ammo>=RoundsPerAlloy && s.CargoOf(Ordnance.Case)<1) is { } am)
+            { cargo.Consume("alloy",1,room); am.Ammo += RoundsPerAlloy; m.LastFab = "ammo"; }
             else if (p.CargoOf(FieldRepair.Good) < KitStock && cargo.Available("electronics",room) >= 1)
             { cargo.Consume("alloy",1,room); cargo.Consume("electronics",1,room); cargo.StoreOutput(FieldRepair.Good,room); m.LastFab = "kit"; }
             else return;

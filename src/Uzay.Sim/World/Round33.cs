@@ -275,6 +275,7 @@ public static class Roster
     public static void Step(Simulation sim, Ship s, CrewState c, float dt)
     {
         var agents = s.Agents!;
+        if (dt>0) Ordnance.Reload(s);
         RoomStores.Tick(s,dt);
         var parts = s.Design.Parts;
         if (c.Incoming is null || c.Incoming.Length != parts.Count) c.Incoming = new float[parts.Count];
@@ -320,7 +321,11 @@ public static class Roster
                     if (a.Part >= 0 && s.IsPartAlive(a.Part))
                     {
                         float lvl = Member(sim, a.Member)?.Level ?? 1;
-                        c.Buffer[a.Part] = MathF.Min(Logistics.BufferShots, c.Buffer[a.Part] + Logistics.Load * scale * (1f + HaulBonus * (lvl - 1)+.1f*(skills?[1]??0)));
+                        // Carriers move one charged cell. A skill bonus to a shell
+                        // bundle must never multiply electrical energy in transit.
+                        float amount = a.Carry==2 ? 1 : Logistics.Load * scale *
+                            (1f + HaulBonus * (lvl - 1)+.1f*(skills?[1]??0));
+                        c.Buffer[a.Part] = MathF.Min(Logistics.BufferShots, c.Buffer[a.Part] + amount);
                         s.Deliveries++;
                         if (flag) Credit(sim, a, XpHaul, 0);
                     }
@@ -407,7 +412,10 @@ public static class Roster
             foreach (int i in places.Consumers)
             {
                 if (!s.IsPartAlive(i) || !CanVisit(parts[i].CellCenter)) continue;
-                float fill = c.Buffer[i] + inc[i] * Logistics.Load;
+                bool electric = CrewDispatch.LoadKind(parts[i].Def)==2;
+                float fill = c.Buffer[i] + inc[i] * (electric ? 1 : Logistics.Load);
+                // Each charging port accepts one courier at a time.
+                if (electric && (inc[i]>0 || fill > Logistics.BufferShots-1)) continue;
                 if (fill >= Logistics.BufferShots - 0.5f || (i != assigned && fill >= low)) continue;
                 int source = CrewDispatch.FindSource(s.Design, i, s, orders.ResolveDepot(s));
                 if (source < 0) continue;

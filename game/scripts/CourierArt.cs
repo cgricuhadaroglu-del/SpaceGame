@@ -117,9 +117,9 @@ internal static class CourierArt
         mount.Set(layer, -2.5f - step, 3.38f + .7f * brace, .12f + .21f * plant);
         layer.DrawTextureRect(boot, new Rect2(-4,-4,8,8),false);
 
-        // The load-bearing hinges pivot around a rigid spine. The signal is
+        // Heavy crates and rockets use a lifting frame. Its signal is
         // tied to cargo kind and the simulation clock, not a UI timer.
-        if (hauling)
+        if (hauling && agent.Carry is 3 or 4)
         {
             mount.Set(layer, -8.4f - .64f * brace, -.58f * stride, -.12f * swing);
             var frame = new Rect2(-5, -7.5f, 10, 15);
@@ -147,7 +147,7 @@ internal static class CourierArt
 
         mount.Set(layer);
         var cap = GridArt.Get("pr_suit_pivot");
-        var capSize = Vector2.One * 5.9f;
+        var capSize = Vector2.One * 5.1f;
         var enamel = trim.Lerp(Colors.White, .15f);
         layer.DrawTextureRect(cap, new Rect2(shoulderL - capSize * .5f,capSize),false,enamel);
         layer.DrawTextureRect(cap, new Rect2(shoulderR - capSize * .5f,capSize),false,enamel);

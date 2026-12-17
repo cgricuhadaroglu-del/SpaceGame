@@ -48,8 +48,22 @@ internal static class Drydock
             var lift = state.Panel(side);
             bool loaded = lift.Towing > 0;
             float py = side < 0 ? -47 : 15;
-            if (lift.Scorch > 0)
-                Image("pr_drydock_burn", x + 30, py, 96, side * 32, new Color(Colors.White, lift.Scorch * alpha));
+            if (side > 0 && state.Strip() is { Skin: > 0 } scrap)
+            {
+                float scrapY = py + scrap.Offset;
+                var faded = new Color(steel, scrap.Skin);
+                Image("pr_drydock_panel", x + 30, scrapY, 96, 32, faded);
+                Image("pr_drydock_burn", x + 30, scrapY, 96, 32, new Color(Colors.White, scrap.Skin));
+                if (scrap.Grip > 0)
+                {
+                    // The tug travels on the same axis as the claw and takes the
+                    // weight of the plate only when the forks reach the hull.
+                    float fork = scrapY + 7 + scrap.Approach;
+                    var carrier = new Color(Colors.White, scrap.Grip);
+                    Image("pr_drydock_mule", x + 50, fork + 35, 56, 42, carrier);
+                    Image("pr_salvage_claw", x + 54, fork, 48, 48, carrier);
+                }
+            }
             if (!loaded || lift.Visible > 0)
                 Image("pr_drydock_panel", loaded ? 62 + lift.X : x + 30,
                     py + (loaded ? side * lift.Y : 0), 96, side * 32,
@@ -67,6 +81,13 @@ internal static class Drydock
                 Image("pr_drydock_mule", u, v - 21, 56, side * 42, new Color(Colors.White,lift.Visible));
             }
             if (!detail) continue;
+            // The signal changes only after the inspection heads park and both clamps open.
+            var light = state.Cleared ? new Color("5ffdc1") : state.Lock > 0 ?
+                new Color("ffae40") : new Color("ff5348");
+            Image("pr_yard_lamp", 178, side * 60 - 8, 16, 16, light);
+            if (state.Inspection > 0)
+                Image("pr_yard_lamp", 148 - 90 * state.Sweep, side * 32 - 6, 12, 12,
+                    new Color(.28f, .9f, 1f, state.Inspection * (reduced ? .48f : 1)));
             // Five fixed heat marks. The welder follows the same smooth travel
             // function as the contact points, then parks behind the stern.
             float seamY = side * 36;

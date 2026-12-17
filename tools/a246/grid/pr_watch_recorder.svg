@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+ <defs>
+  <g id="stud">
+   <rect width="10" height="10" fill="#0b1424"/>
+   <rect x="1" y="1" width="8" height="8" fill="#893616"/>
+   <polygon points="1,1 9,1 1,9" fill="#ffd55e"/>
+   <rect x="3" y="3" width="4" height="4" fill="#273442"/>
+   <rect x="4" y="4" width="2" height="2" fill="#abc4d3"/>
+  </g>
+  <g id="cap">
+   <rect width="14" height="14" fill="#091427"/>
+   <rect x="1" y="1" width="12" height="12" fill="#657993"/>
+   <polygon points="1,1 13,1 1,13" fill="#ccdee9"/>
+   <use href="#stud" x="2" y="2"/>
+  </g>
+  <g id="diode">
+   <rect width="6" height="6" fill="#443261"/>
+   <rect x="1" y="1" width="4" height="4" fill="#be94ff"/>
+   <polygon points="1,1 5,1 1,5" fill="#fff1ff"/>
+  </g>
+  <g id="row">
+   <use href="#diode"/><use href="#diode" x="7"/><use href="#diode" x="14"/>
+  </g>
+ </defs>
+ <rect x="10" y="10" width="44" height="44" fill="#0b1529"/>
+ <rect x="12" y="12" width="40" height="40" fill="#764121"/>
+ <polygon points="12,12 52,12 12,52" fill="#ffb52d"/>
+ <rect x="14" y="14" width="36" height="36" fill="#e17122"/>
+ <rect x="16" y="16" width="32" height="32" fill="#212a40"/>
+ <rect x="18" y="18" width="28" height="28" fill="#697a9c"/>
+ <polygon points="18,18 46,18 18,46" fill="#b8c6dc"/>
+ <rect x="20" y="20" width="24" height="24" fill="#0d1023"/>
+ <use href="#cap" x="6" y="6"/><use href="#cap" x="44" y="6"/>
+ <use href="#cap" x="6" y="44"/><use href="#cap" x="44" y="44"/>
+ <use href="#row" x="22" y="22"/><use href="#row" x="22" y="29"/>
+ <use href="#row" x="22" y="36"/>
+ <use href="#stud" x="27" y="3"/><use href="#stud" x="27" y="51"/>
+ <use href="#stud" x="3" y="27"/><use href="#stud" x="51" y="27"/>
+</svg>

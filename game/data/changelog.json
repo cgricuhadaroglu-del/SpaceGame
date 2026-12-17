@@ -2,21 +2,21 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.245",
+      "version": "0.246",
       "date": "2026-12-17",
       "tr": [
-        "Güvertede tayfanın işini, dolu rafları, üretim bantlarını ve acil durum ışıklarını izle.",
-        "Silahların darbeleri ayrışıyor. Reaktörler kademeli patlıyor, parçalanan enkaz dönerek soğuyor.",
-        "Atölyede F4 ile uçuş kontrolünü, F9 ile enerji, mühimmat ve tayfa yollarını aç. Ctrl+M ile simetrik grupları seç.",
-        "Tersanede geminin montajdan kalkışa geçişini gör. Limanda üretim zincirlerini ve bir dakikalık stok tahminini incele.",
-        "Filolar açık hedefleri izliyor ve hasarlı gemilere koruma sağlıyor. Kaptan panelinde Son Vardiya görevine katıl."
+        "20 mermilik kutuyu limanda 30 krediye al veya gemide bir alaşımdan üret. Her kutu ambarda bir yer kaplar.",
+        "Reaktörün ürettiği hücreleri tayfa motora ve lazere taşır. Hücre stokunu İkmal odalarında takip et.",
+        "Gövde ve koridorlar sadeleşti. Taşıyıcılar karşılaşınca sağa açılır.",
+        "M ile haritada ana görevi bul. Sistem haritasında hedefi seçip uçuşta işaretle.",
+        "Son Vardiya’da ikinci sinyali araştır. Tersanede hasarlı panelin değişimini ve kalkış denetimini izle."
       ],
       "en": [
-        "Watch crew work, stocked racks, moving production lines and local emergency lighting.",
-        "Weapons leave distinct impacts. Reactors detonate in stages and spinning wrecks cool as they split.",
-        "Press F4 for preflight, F9 for energy, ammunition and crew paths, or Ctrl+M to select mirror partners.",
-        "Watch shipyard assembly and launch. Inspect production chains and one-minute stock estimates at port.",
-        "Fleets focus exposed targets and cover damaged ships. Begin Last Watch in the captain panel."
+        "Buy 20 rounds for 30 credits or make a case from one alloy on board. Each case takes one unit of cargo space.",
+        "Crew deliver reactor cells to engines and lasers. Check production and storage in the supply rooms.",
+        "Quieter hulls and clearer corridors make it easier to follow couriers as they pass on the right.",
+        "Open the map with M. Select the gold main objective in the system view to mark it in flight.",
+        "Investigate a second signal in Last Watch. Watch a damaged panel being exchanged and inspected before launch."
       ]
     }
   ]

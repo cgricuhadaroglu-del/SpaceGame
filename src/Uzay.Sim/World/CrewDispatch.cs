@@ -10,10 +10,30 @@ namespace Uzay.Sim.World;
 public static class CrewDispatch
 {
     public static bool Shield(PartDef def) => def.Category == PartCategory.Shield && def.ShieldRegen > 0;
-    public static bool Consumer(PartDef def) => Logistics.IsSupplied(def) || Shield(def);
+    public static bool Consumer(PartDef def) => Logistics.IsSupplied(def) || Shield(def) || Engine(def);
+    public static bool Engine(PartDef def) => def.Category == PartCategory.Engine && def.PowerDraw > 0;
+
+    // Only active thrust draws energy. A zero local buffer leaves that engine offline.
+    public static float Drive(Ship ship,float demand,float dt)
+    {
+        if (demand<=0 || dt<=0 || ship.Agents is not {Count:>0} || ship.CrewLog is not {} log) return 1;
+        float active=0,total=0;
+        for (int i=0;i<ship.Design.Parts.Count;i++)
+        {
+            var def=ship.Design.Parts[i].Def;
+            if (!Engine(def) || !ship.IsPartAlive(i)) continue;
+            float weight=MathF.Max(1,def.Thrust+def.ManeuverThrust);
+            float need=dt*MathF.Min(1,demand)*def.PowerDraw/30f;
+            float spend=MathF.Min(need,log.Buffer[i]);
+            log.Buffer[i]-=spend;
+            active+=weight*(spend/need);
+            total+=weight;
+        }
+        return total>0 ? active/total : 1;
+    }
     public static int LoadKind(PartDef def) => Shield(def) ? 2 : Missiles.IsLauncher(def) ? 3 : def.Magazine > 0 ? 1 : 2;
     public static bool Source(PartDef def, int kind) => kind == 2
-        ? def.Category == PartCategory.Reactor || def.Capacity > 0
+        ? def.Category == PartCategory.Reactor
         : Logistics.IsAmmoSource(def);
 
     // Actual travel time follows corridors and door detours. Compute the static

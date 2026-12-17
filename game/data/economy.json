@@ -75,6 +75,11 @@
       "id": "repair_kit",
       "basePrice": 55,
       "color": "#d9c27a"
+    },
+    {
+      "id": "round_case",
+      "basePrice": 30,
+      "color": "#E6B356"
     }
   ],
   "stations": [

@@ -97,4 +97,48 @@ public class LastWatchTests
         Assert.True(LastWatch.Choose(b,false));
         Assert.NotEqual(LastWatch.Target(a),LastWatch.Target(b));
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void OptionalRecoveryIsReversibleUntilSecuredAndOnlyPaysAtHome(bool tow)
+    {
+        var sim = Round5Tests.NewSim();
+        Assert.False(LastWatch.ToggleDetour(sim));
+        Assert.True(LastWatch.Accept(sim));
+        sim.PlayerShip!.Teleport(LastWatch.Target(sim)!.Value,0);
+        Assert.True(LastWatch.Choose(sim,tow));
+        var original = LastWatch.Target(sim)!.Value;
+        sim.PlayerShip.Teleport(original,0);
+        Assert.True(LastWatch.Recover(sim));
+        int fee = LastWatch.Payment(sim);
+        var bank = sim.Credits;
+        Assert.True(LastWatch.ToggleDetour(sim));
+        var extra = LastWatch.Target(sim)!.Value;
+        Assert.NotEqual(original, extra);
+        Assert.False(LastWatch.RetrieveExtra(sim));
+        Assert.True(LastWatch.ToggleDetour(sim));
+        Assert.True(LastWatch.Returning(LastWatch.Phase(sim)));
+        Assert.Equal(fee,LastWatch.Payment(sim));
+        Assert.True(LastWatch.ToggleDetour(sim));
+        sim = Reload(sim);
+        Assert.Equal(extra, LastWatch.Target(sim));
+        Assert.Equal(tow ? "LW_POD" : "LW_BOX",LastWatch.Instruction(LastWatch.Phase(sim)));
+        Assert.Single(QuestLog.Entries(sim),e=>e.Kind=="watch");
+        sim.PlayerShip!.Teleport(extra,0);
+        sim.PlayerShip.Velocity = Vector2.UnitX * (sim.Economy.DockSpeed + 1);
+        Assert.False(LastWatch.RetrieveExtra(sim));
+        sim.PlayerShip.Velocity = Vector2.Zero;
+        Assert.True(LastWatch.RetrieveExtra(sim));
+        sim = Reload(sim);
+        Assert.Equal(bank,sim.Credits);
+        Assert.False(LastWatch.RetrieveExtra(sim));
+        Assert.False(LastWatch.ToggleDetour(sim));
+        Assert.Equal(fee + LastWatch.ExtraPay, LastWatch.Payment(sim));
+        sim.PlayerShip!.Teleport(sim.Stations[0].Position,0);
+        Assert.True(LastWatch.Deliver(sim));
+        Assert.False(LastWatch.Deliver(sim));
+        Assert.False(LastWatch.ToggleDetour(sim));
+        Assert.Equal(bank + fee + LastWatch.ExtraPay, sim.Credits);
+    }
 }

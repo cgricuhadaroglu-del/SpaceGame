@@ -50,7 +50,7 @@ public static class QuestLog
         if (LastWatch.Active(watch) && LastWatch.Origin(sim) is {} port)
         {
             var entry = new QuestEntry("watch",LastWatch.Instruction(watch),port.Id,J(port.Id),0,0,
-                LastWatch.Reward(watch));
+                LastWatch.Payment(sim));
             int index = list.FindIndex(e => e.Kind is not ("main" or "echo"));
             list.Insert(index < 0 ? list.Count : index,entry);
         }

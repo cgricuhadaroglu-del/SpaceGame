@@ -25,6 +25,9 @@ public static class FlightModel
             thrust = cur;
         }
         else ship.Throttle = MathF.Max(0f, thrust);
+        float turning = c.TargetAngle is float goal
+            ? Math.Clamp(MathF.Abs(Angles.Delta(ship.Angle,goal)),0,1) : 0;
+        tb *= World.CrewDispatch.Drive(ship,MathF.Max(turning,MathF.Abs(thrust)+MathF.Abs(strafe)),dt);
         float fwdAccel = (thrust >= 0 ? thrust * perf.ForwardAccel * th.Forward : thrust * (perf.ManeuverAccel + perf.ForwardAccel * th.Back)) * tb;
         var local = new Vector2(fwdAccel, strafe * (perf.ManeuverAccel + perf.ForwardAccel * th.Side * 0.5f) * tb);
         var accel = Rotate(local, ship.Angle);
