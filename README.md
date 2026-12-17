@@ -1,19 +1,21 @@
-# Uzay · A196 RC7 · Windows x64
+# Uzay · A201 · Windows x64
 
-Bu dal A196 sürüm bilgilerini ve Windows paketini doğrulamak için gereken dosyaları içerir. **Oyun arşivi ayrı dağıtılır.** GitHub'ın bu daldaki ZIP indirmesi oyun dosyalarını içermez.
+Bu dal A201 Windows paketinin sürüm bilgilerini ve doğrulama dosyalarını içerir. Oyun arşivi ayrı dağıtılır. GitHub'dan bu dalı ZIP olarak indirdiğinde yalnızca doğrulama dosyalarını alırsın.
 
-## Oynama
+## Oyunu başlatma
 
-1. `SpaceGame-A196-RC7-Win64.zip` dosyasını yeni bir klasöre çıkar.
-2. `Uzay.exe`, `Uzay.pck` ve `data_Uzay_windows_x86_64` klasörünün bir arada olduğunu kontrol et.
-3. `Uzay.exe` ile başlat. Önceki bir kuruluma veya parça birleştirmeye gerek yoktur.
+1. `SpaceGame-A201-Win64.zip` arşivinin tamamını boş bir klasöre çıkar.
+2. `Uzay.exe`, `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı.
+3. `Uzay.exe` dosyasını çalıştır. Serbest atölyede **Kapılar** sekmesinden iki odanın ortak duvarına kapı ekleyebilirsin. **Yolu dene** ile tayfanın geçişini izle.
 
-## Doğrulama
+## Paket doğrulama
 
-PowerShell'de indirilen ZIP'in bulunduğu klasörden aşağıdaki komutu çalıştır. Dönen SHA-256 değeri [SHA256SUMS](SHA256SUMS) dosyasındaki ilk değerle eşleşmelidir.
+PowerShell'de arşivin bulunduğu klasörden şu komutu çalıştır. Sonucu [SHA256SUMS](SHA256SUMS) dosyasının ilk satırıyla karşılaştır.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\SpaceGame-A196-RC7-Win64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\SpaceGame-A201-Win64.zip'
 ```
 
-[Kaynak ve paketleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/63cf55b4157b18fdcae25c359f8c89d4ec32d34f/A196) · [Sürüm kaydı](SURUM.txt)
+Paket içeriği ve bütünlüğü kontrol edildi. Oynanış testleri Linux üzerinde Godot .NET ile yapıldı. Windows'ta doğrudan çalıştırma testi yapılmadı.
+
+[A201 kaynakları ve derleme araçları](https://github.com/cgricuhadaroglu-del/SpaceGame/tree/da6cc65f874ebaf449f5f520a54a7d1131ef1872/tools/a201) · [Sürüm bilgisi](SURUM.txt)
