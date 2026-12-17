@@ -27,7 +27,7 @@ public partial class ShipView
         if (live) _ilive.Modulate = new Color(1, 1, 1, Mathf.Clamp((0.75f - _roof) * 4f, 0f, 1f));
     }
 
-    /// <summary>Oda katmanı (önbellekli): koridor, kamara, odalar, sonra kapı çerçeveleri.</summary>
+    /// <summary>Oda katmanı (önbellekli): koridor, kamara ve odalar. Kapı çerçevesi kanatlarla birlikte canlı katmandadır.</summary>
     internal void DrawRooms(CanvasItem target)
     {
         if (Ship is null || _lod) return;
@@ -44,7 +44,6 @@ public partial class ShipView
                 float hp = p.Def.Hp > 0 ? Ship.PartHp[i] / p.Def.Hp : 1f;
                 if (!DrawCrewPart(design, p, hp, target)) DrawRoomPart(target, design, p, hp);
             }
-        DrawDoorFrames(target, design);
     }
 
     /// <summary>Canlı iç katman (her kare, ışıksız): oda durumu, oturan tayfa, kapı kanatları.</summary>

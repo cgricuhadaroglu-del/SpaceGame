@@ -1,6 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<path fill="#1c2b48" stroke="#84c5d6" stroke-width="3" fill-rule="evenodd" d="M3 64L64 3L125 64L64 125ZM24 64L64 24L104 64L64 104Z"/>
-<path fill="#59eee7" d="M53 15L64 4L75 15L64 26ZM53 113L64 102L75 113L64 124ZM4 64L15 53L26 64L15 75ZM102 64L113 53L124 64L113 75Z"/>
-<path stroke="#70afff" stroke-width="3" fill="none" d="M35 64L64 35L93 64L64 93Z"/>
-<path fill="#486ce7" opacity=".35" d="M32 64L64 32L96 64L64 96Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+  <linearGradient id="steel" x2=".4" y2="1">
+    <stop stop-color="#e8f7f8"/><stop offset=".55" stop-color="#89a7be"/><stop offset="1" stop-color="#4e6685"/>
+  </linearGradient>
+  <radialGradient id="field">
+    <stop stop-color="#12355a" stop-opacity="0"/><stop offset=".63" stop-color="#378dff" stop-opacity=".3"/>
+    <stop offset=".9" stop-color="#42dcff" stop-opacity=".78"/><stop offset="1" stop-color="#e6ffff"/>
+  </radialGradient>
+  <g id="arm">
+    <path fill="url(#steel)" stroke="#061122" stroke-width="3" d="M52 12L57 4H71L76 12V23L70 29H58L52 23Z"/>
+    <path fill="#081d36" d="M56 10H72V22H56Z"/>
+    <path fill="#89fff4" d="M58 12H70V19H58Z"/>
+    <path fill="#cffdff" d="M59 12H69V15H59ZM59 24H69V27H59Z"/>
+    <path fill="none" stroke="#ffbd64" stroke-width="4" d="M38 21L46 17M82 17L90 21"/>
+  </g>
+</defs>
+<circle cx="64" cy="64" r="44" fill="none" stroke="#041123" stroke-width="22"/>
+<circle cx="64" cy="64" r="46" fill="none" stroke="url(#steel)" stroke-width="12"/>
+<circle cx="64" cy="64" r="45" fill="none" stroke="#183047" stroke-width="5"/>
+<circle cx="64" cy="64" r="36" fill="url(#field)" stroke="#80fff8" stroke-width="3"/>
+<use xlink:href="#arm"/>
+<use xlink:href="#arm" transform="rotate(60 64 64)"/>
+<use xlink:href="#arm" transform="rotate(120 64 64)"/>
+<use xlink:href="#arm" transform="rotate(180 64 64)"/>
+<use xlink:href="#arm" transform="rotate(240 64 64)"/>
+<use xlink:href="#arm" transform="rotate(300 64 64)"/>
 </svg>

@@ -5,6 +5,8 @@ namespace SpaceNext;
 public static partial class Hooks {
  public static void Warm(Node owner) {
   GD.Print("[SpaceNext] A201");InitPerformance();InitHullPool(owner);var args=Args();soak=args.Contains("--autopilot")&&args.Contains("--soak192");probe=soak||args.Contains("--metrics192");
+  if (owner is Main flight && args.Contains("--autopilot") && args.Contains("--supply-demo"))
+      Callable.From(() => SupplyDemo(flight)).CallDeferred();
   if(args.Contains("--editor-demo") && args.Contains("--autopilot"))
       Callable.From(()=>owner.GetTree().ChangeSceneToFile("res://scenes/Editor.tscn")).CallDeferred();
   if(args.Contains("--watch-demo") && args.Contains("--autopilot") && owner is Main main)

@@ -19,3 +19,21 @@ Araç, tanıdığı A201 çalışma zamanını doğrular ve mevcut bağlantılar
 ## Oyun içi kontrol
 
 Serbest atölyede Kapılar sekmesini aç. Ortak duvarda kapı ekle, kaldır ve geri al. Yolu dene ile iki nokta seç. F5 ile uçuşa geçip B ile döndüğünde kapının kaldığını doğrula. Kariyer kaydını yükledikten sonra gemi konumu ile krediyi karşılaştır.
+
+Paketleme sonrası Godot 4.7.2 ile depo kökünden şu denetimi çalıştır. Betik, Grid çizimlerini yükler, dört yönde döndürür ve 24 katmanın birbirinden farklı olduğunu doğrular.
+
+```sh
+godot --headless --script "$PWD/tools/a201/Tests/art_check.gd" -- "$PWD/../cikti/SpaceGame-A201-Win64/Grid"
+```
+
+Windows paketinde aşağıdaki senaryoları ayrı ayrı başlatabilirsin. Bunlar yalnızca görsel kontrol ve test içindir.
+
+| Komut | Kontrol |
+|---|---|
+| `Uzay.exe -- --autopilot --supply-demo --clean --zoom=0` | Üç koridorda mermi, enerji hücresi ve füze taşıyan tayfayı izle. Test silah stoklarını azaltarak talep oluşturur. Normal ikmal sistemi her teslimatı kaydeder. |
+| `Uzay.exe -- --autopilot --map-demo --gate-demo --chart-demo` | Sistem haritasındaki kırmızı geçit ile sağdaki listede bulunan simgeyi karşılaştır. |
+| `Uzay.exe -- --autopilot --jump-demo --zoom=2` | Şarj, atlama ve yeni sisteme varışı kontrol et. |
+| `Uzay.exe -- --autopilot --station-level=1 --zoom2=1 --clean` | Yaklaşma ve yanaşma sırasında araçların motor izlerini izle. |
+| `Uzay.exe -- --autopilot --hulk-demo --wreck-demo --station-level=1 --zoom2=1 --clean` | Büyük ve küçük enkaz parçalarını, kırık yüzeylerdeki ısıyı ve soğumayı incele. |
+
+[Görsel kararların kaynakları ve oyun içinde kontrol listesi](../../docs/astra/a201-gorsel-referanslar.md)

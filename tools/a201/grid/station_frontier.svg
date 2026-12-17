@@ -1,19 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 256 256">
-<path fill="#122438" stroke="#07101f" stroke-width="4" d="M4 114H60V59H114V5H142V59H196V114H252V142H196V197H142V251H114V197H60V142H4Z"/>
-<path fill="none" stroke="#728aa1" stroke-width="10" d="M15 128H241M128 14V241M69 69H187V187H69Z"/>
-<path fill="none" stroke="#e0bc72" stroke-width="3" d="M14 128H242M128 14V242M69 69H187V187H69Z"/>
-<path stroke="#12233b" stroke-width="3" fill="#8fa5b6" d="M28 85V51L51 28H85V85ZM171 28H205L228 51V85H171ZM171 171H228V205L205 228H171ZM28 171H85V228H51L28 205Z"/>
-<path fill="#dfebea" d="M31 55L55 31H82L69 44H54L31 67ZM174 31H202L225 54V67L201 43H186ZM174 174H225V183H184V214H174ZM31 174H82V183H41V208L31 198Z"/>
-<path fill="#203c56" d="M43 54H78V78H43ZM178 54H213V78H178ZM178 188H213V212H178ZM43 188H78V212H43Z"/>
-<path fill="#55ddd4" d="M47 59H74V63H47ZM182 59H209V63H182ZM47 193H74V197H47ZM182 193H209V197H182Z"/>
-<path fill="#f3ae45" stroke="#132339" stroke-width="3" d="M6 102H27V154H6ZM229 102H250V154H229ZM102 6H154V27H102ZM102 229H154V250H102Z"/>
-<path fill="#2b445b" stroke="#b2c5ca" stroke-width="4" d="M90 90H166V166H90Z"/>
-<path fill="#0a1828" stroke="#50e3d7" stroke-width="2" d="M97 97H159V159H97Z"/>
-<path fill="#f7c973" d="M102 102H116L102 116ZM154 102V116L140 102ZM102 154V140L116 154ZM154 154H140L154 140Z"/>
-<path stroke="#162942" stroke-width="3" d="M7 115H26M7 141H26M230 115H249M230 141H249M115 7V26M141 7V26M115 230V249M141 230V249"/>
-<path fill="#314e67" d="M11 118H22V138H11ZM234 118H245V138H234ZM118 11H138V22H118ZM118 234H138V245H118Z"/>
-<path fill="#728ea3" d="M47 68H53V74H47ZM57 68H63V74H57ZM67 68H73V74H67ZM182 68H188V74H182ZM192 68H198V74H192ZM202 68H208V74H202ZM47 201H74V207H47ZM182 201H209V207H182Z"/>
-<path stroke="#192b42" stroke-width="3" d="M87 119V137M79 119V137M169 119V137M177 119V137M119 87H137M119 79H137M119 169H137M119 177H137"/>
-<path fill="#1f374b" stroke="#afc3c8" stroke-width="2" d="M102 62H154V76H102ZM102 180H154V194H102ZM62 102H76V154H62ZM180 102H194V154H180Z"/>
-<path fill="#ffb24a" d="M107 66H122V72H107ZM134 66H149V72H134ZM107 184H122V190H107ZM134 184H149V190H134ZM66 107H72V122H66ZM66 134H72V149H66ZM184 107H190V122H184ZM184 134H190V149H184Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="metal" x2=".24" y2="1">
+      <stop stop-color="#eff4f1"/><stop offset=".27" stop-color="#abc2cb"/>
+      <stop offset=".69" stop-color="#728aa1"/><stop offset="1" stop-color="#3e5269"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe794"/><stop offset=".42" stop-color="#ffb24a"/><stop offset="1" stop-color="#ad642d"/>
+    </linearGradient>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#0b1628"/><stop offset=".56" stop-color="#24405a"/><stop offset="1" stop-color="#0b1628"/>
+    </linearGradient>
+    <g id="arm">
+      <!-- Rail truss, twin conduits and suspended access tunnel. -->
+      <path fill="#152839" stroke="#081425" stroke-width="3" d="M113 14H143V98H113Z"/>
+      <path fill="none" stroke="#748da5" stroke-width="2"
+            d="M115 26L124 33L115 40L124 47L115 54L124 61M141 26L132 33L141 40L132 47L141 54L132 61"/>
+      <path stroke="#d6ac6c" stroke-width="2" d="M113 22V92M143 22V92"/>
+      <path fill="url(#metal)" stroke="#182b42" stroke-width="1.8" d="M121 25H135V92H121Z"/>
+      <path fill="#273e59" d="M125 27H131V91H125Z"/>
+      <path stroke="#83f6fc" stroke-width="2" d="M128 30V44M128 48V57M128 80V85"/>
+      <path fill="#728aa1" stroke="#182a40" stroke-width="1.4" d="M111 43H145V48H111ZM111 79H145V84H111Z"/>
+      <path fill="url(#bay)" stroke="#122437" stroke-width="2" d="M78 62H178V76H78Z"/>
+      <path stroke="#aec7cd" stroke-width="2" d="M79 63H177M79 75H177"/>
+      <path stroke="#6c889c" stroke-width="1.5" fill="none" d="M84 73L90 65L96 73L102 65M154 65L160 73L166 65L172 73"/>
+      <!-- Dock 1, two clamps, pressure coupler, yellow approach lights. -->
+      <path fill="url(#metal)" stroke="#0b1929" stroke-width="2.5" d="M101 8H155V25L149 30H107L101 25Z"/>
+      <path fill="url(#gold)" stroke="#15273a" stroke-width="2" d="M99 5H115V24H99ZM141 5H157V24H141Z"/>
+      <path fill="#293846" d="M100 12L105 6H109L100 17ZM104 23L114 10V16L109 23ZM142 12L147 6H151L142 17ZM146 23L156 10V16L151 23Z"/>
+      <path fill="#102634" d="M116 5H140V25H116Z"/>
+      <path fill="#7190a4" d="M118 9H138V19H118Z"/>
+      <path fill="#1a2e45" d="M120 10H136V16H120Z"/>
+      <path fill="#7af9ed" d="M116 4H123V7H116ZM133 4H140V7H133ZM118 21H138V23H118Z"/>
+      <path fill="url(#metal)" stroke="#0a1d2e" stroke-width="2" d="M100 63L105 59H151L156 63V74L151 78H105L100 74Z"/>
+      <path fill="#152b3c" d="M104 64H152V73H104Z"/>
+      <path fill="url(#gold)" d="M106 65H122V72H106ZM134 65H150V72H134Z"/>
+      <path stroke="#5f473a" stroke-width="1.4" d="M111 65V72M116 65V72M140 65V72M145 65V72"/>
+      <circle cx="128" cy="68.5" r="6" fill="#1c334a" stroke="#a8bcc8" stroke-width="1.5"/>
+      <circle cx="128" cy="68.5" r="2.2" fill="#7af9ed"/>
+    </g>
+    <g id="hab">
+      <!-- Armored habitation block, segmented observation gallery, radiator and mast. -->
+      <path fill="#344b63" stroke="#0a1526" stroke-width="3" d="M27 53L52 27H79L86 34V86H34L27 79Z"/>
+      <path fill="url(#metal)" stroke="#172b41" stroke-width="2" d="M28 50L50 28H79L84 33V57H57L52 63V82H32L28 78Z"/>
+      <path fill="#e1edf0" d="M30 51L52 29H77L70 34H54L30 58Z"/>
+      <path fill="#293f55" d="M31 58L57 35H76L71 40H58L31 64Z"/>
+      <path fill="#68e9e4" d="M33 57L38 52L40 54L35 59ZM41 50L46 45L48 47L43 52ZM49 43L54 38L56 40L51 45ZM58 36H69V39H58Z"/>
+      <path fill="none" stroke="#243f54" stroke-width="1.2" d="M32 68H40L49 59M62 43H79M33 73V78H44M61 31V36M38 40L43 45"/>
+      <path fill="#192d45" stroke="#b1cbd0" stroke-width="1.8" d="M45 62L56 51H78V78H45Z"/>
+      <path fill="#4bd4d7" d="M54 58H75V62H50Z"/>
+      <path fill="#7f9aa8" d="M48 66H55V74H48ZM58 66H65V74H58ZM68 66H75V74H68Z"/>
+      <path stroke="#253749" stroke-width="1.4" d="M48 68H75M48 71H75"/>
+      <path fill="#ffbf70" d="M80 36H83V46H80ZM31 70H34V76H31ZM52 80H58V83H52Z"/>
+      <path stroke="#0b1b29" stroke-width="4" d="M40 41L31 32"/>
+      <path stroke="#a8c2cc" stroke-width="1.6" d="M40 41L31 32"/>
+      <circle cx="31" cy="32" r="2.1" fill="#ff7951"/>
+    </g>
+    <g id="pad">
+      <path fill="url(#metal)" stroke="#101f31" stroke-width="2" d="M87 97L97 87H159L169 97H160V101H96V97Z"/>
+      <path fill="#21394c" d="M102 90H154V96H102Z"/>
+      <path stroke="#8df5ee" stroke-width="2.5" stroke-dasharray="4 3" d="M105 93H151"/>
+      <path fill="#f7c973" d="M101 102H115L101 116Z"/>
+      <path fill="#39617b" d="M106 103H109L102 110V107Z"/>
+      <path stroke="#a1c0d4" stroke-width="1" stroke-dasharray="3 4" d="M117 104H139"/>
+    </g>
+  </defs>
+  <use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(90 128 128)"/>
+  <use xlink:href="#arm" transform="rotate(180 128 128)"/><use xlink:href="#arm" transform="rotate(270 128 128)"/>
+  <use xlink:href="#hab"/><use xlink:href="#hab" transform="rotate(90 128 128)"/>
+  <use xlink:href="#hab" transform="rotate(180 128 128)"/><use xlink:href="#hab" transform="rotate(270 128 128)"/>
+  <path fill="url(#bay)" stroke="#142941" stroke-width="4" d="M89 89H167V167H89Z"/>
+  <path stroke="#324b61" stroke-width="1.4" d="M110 102V154M146 102V154M102 110H154M102 146H154"/>
+  <path stroke="#66b5bd" fill="none" stroke-width="1.5" d="M99 99H157V157H99Z"/>
+  <circle cx="128" cy="128" r="16" fill="#152b40" stroke="#5a7689" stroke-width="1.5" stroke-dasharray="18 7.13"/>
+  <path fill="#7892a4" d="M119 120H123V126H133V120H137V136H133V130H123V136H119Z"/>
+  <use xlink:href="#pad"/><use xlink:href="#pad" transform="rotate(90 128 128)"/>
+  <use xlink:href="#pad" transform="rotate(180 128 128)"/><use xlink:href="#pad" transform="rotate(270 128 128)"/>
 </svg>

@@ -163,7 +163,7 @@ public static partial class Hooks
             GpuFx.Kind.Flash => ("glow", 13, 54f),
             _ => ("glow", 12, 224f)
         };
-        var texture = Art(sheet, cell);
+        var texture = kind == GpuFx.Kind.Debris ? GridArt.Get("wreck_shard") : Art(sheet, cell);
         if (texture == null) return;
         emitter.Texture = texture;
         float factor = size / Math.Max(1, texture.GetWidth());

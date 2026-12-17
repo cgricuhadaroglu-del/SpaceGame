@@ -24,7 +24,7 @@ public partial class GpuFx : Node2D
     public static GpuFx? Instance;
     public Rect2 Cull = new(-1e6f, -1e6f, 2e6f, 2e6f);
 
-    private static Texture2D? _chunk, _streak, _puff, _flare, _thin;
+    private static Texture2D? _streak, _puff, _flare, _thin;
 
     /// <summary>İnce şok halkası: dış kenarı keskin, içe doğru kısa kuyruk (basınç cephesi gibi).</summary>
     private static Texture2D Thin
@@ -99,26 +99,6 @@ public partial class GpuFx : Node2D
                     img.SetPixel(x, y, new Color(1, 1, 1, a));
                 }
             return _flare = ImageTexture.CreateFromImage(img);
-        }
-    }
-
-    /// <summary>Kırık levha parçası: koyu metal, bir kenarı ışık almış düzensiz dörtgen.</summary>
-    private static Texture2D Chunk
-    {
-        get
-        {
-            if (_chunk is not null) return _chunk;
-            var img = Image.CreateEmpty(16, 16, false, Image.Format.Rgba8);
-            var pts = new[] { new Vector2(2, 4), new Vector2(11, 1), new Vector2(14, 9), new Vector2(6, 14) };
-            for (int y = 0; y < 16; y++)
-                for (int x = 0; x < 16; x++)
-                {
-                    var p = new Vector2(x + 0.5f, y + 0.5f);
-                    if (!Geometry2D.IsPointInPolygon(p, pts)) continue;
-                    float lit = x + y < 12 ? 1f : 0.55f;
-                    img.SetPixel(x, y, new Color(0.62f * lit, 0.6f * lit, 0.58f * lit, 1f));
-                }
-            return _chunk = ImageTexture.CreateFromImage(img);
         }
     }
 
@@ -203,9 +183,10 @@ public partial class GpuFx : Node2D
                 m.TurbulenceEnabled = Gfx.Q >= 2; m.TurbulenceNoiseStrength = 1.5f; m.TurbulenceNoiseScale = 3f; m.TurbulenceInfluenceMin = 0.02f; m.TurbulenceInfluenceMax = 0.08f;
                 break;
             case Kind.Debris: // enkaz: dönerek savrulan levha parçaları; ilk anda kızgın, sonra soğuk metal, ışıktan etkilenir
-                p.Amount = 10; p.Lifetime = 3.6f; p.Texture = Chunk; p.Randomness = 0.6f;
+                p.Amount = 10; p.Lifetime = 3.6f; p.Texture = GridArt.Get("wreck_shard"); p.Randomness = 0.6f;
                 m.InitialVelocityMin = 40; m.InitialVelocityMax = 210; m.DampingMin = 10; m.DampingMax = 30;
-                m.ScaleMin = 0.4f; m.ScaleMax = 1.2f;
+                float shardScale = 18f / p.Texture.GetWidth();
+                m.ScaleMin = .4f * shardScale; m.ScaleMax = 1.2f * shardScale;
                 m.AngleMin = 0; m.AngleMax = 360; m.AngularVelocityMin = -300; m.AngularVelocityMax = 300;
                 m.ColorRamp = new GradientTexture1D { Gradient = Ramp((0f, new Color(2.2f, 1.3f, 0.6f, 1f)), (0.18f, new Color(1.1f, 0.75f, 0.6f, 1f)), (0.4f, new Color(0.7f, 0.68f, 0.66f, 1f)), (0.85f, new Color(0.6f, 0.58f, 0.56f, 1f)), (1f, new Color(0.6f, 0.58f, 0.56f, 0f))) };
                 break;

@@ -601,7 +601,7 @@ public static partial class Hooks
                         var here=P(worker.Pos);
                         float r=Mathf.Clamp(u*.68f,12,32);
                         Mount197(plan,"suit",Square196(here,r),Mathf.Atan2(worker.Facing.Y,worker.Facing.X),gold);
-                        if(worker.Carry==4)plan.DrawTextureRect(GridTexture("crate"),Square196(here+Vector2.Right*r*.54f,r*.65f),false);
+                        CourierArt.DrawLoad(plan, worker, here, r);
                     }
                     return;
                 }
@@ -623,12 +623,17 @@ public static partial class Hooks
                 var prev=P(active.Pos);
                 for(int j=active.PathAt;j<path.Count;j++){Route199(plan,prev,P(path[j]),gold);prev=P(path[j]);}
             }
-            if(Ship.Agents is {} crew)foreach(var a in crew){
-                var point=P(a.Pos);
-                float r=Mathf.Clamp(u*.47f,9,30);
-                if(a.Member==selected)plan.DrawArc(point,r*.72f,0,Mathf.Tau,24,Colors.White,2,true);
-                Mount197(plan,"suit",Square196(point,r),Mathf.Atan2(a.Facing.Y,a.Facing.X),uniforms[(int)a.Role]);
-                if(a.Carry>0)plan.DrawTextureRect(GridTexture(a.Carry switch{2=>"battery",3=>"rocket",4=>"crate",_=>"shell"}),Square196(point+Vector2.Right*r*.55f,r*.68f),false);
+            if (Ship.Agents is {} crew)
+            {
+                float r = Mathf.Clamp(u * .47f, 11, 30);
+                foreach (var a in crew)
+                {
+                    var point = P(a.Pos);
+                    if (a.Member == selected) plan.DrawArc(point, r * .72f, 0, Mathf.Tau, 24, Colors.White, 2, true);
+                    Mount197(plan, "suit", Square196(point, r), Mathf.Atan2(a.Facing.Y, a.Facing.X), uniforms[(int)a.Role]);
+                }
+                foreach (var a in crew)
+                    if (a.Carry != 0) CourierArt.DrawLoad(plan, a, P(a.Pos), r);
             }
         }
     }

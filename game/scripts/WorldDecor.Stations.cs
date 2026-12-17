@@ -247,7 +247,7 @@ public partial class WorldDecor
             var ahead = (mid.Lerp(far, s) - pad.Lerp(mid, s)).Normalized() * (outbound ? 1 : -1);
             float fade = Mathf.Clamp(Mathf.Min(s * 5f, (1 - s) * 4f), 0, 1);
             if (fade <= 0.01f) continue;
-            DrawShuttle(p, ahead, r * 0.05f, lk, fade, t + k);
+            StationTraffic.Draw(this, p, ahead.Angle(), r, k, t, 0f, fade);
         }
 
         // 7) yakın plan: çekirdek ve pist ışıkları gerçek ışık kaynağı (madde 7), en yakın istasyon
@@ -531,16 +531,5 @@ public partial class WorldDecor
         DrawPolyline(loop, lk.Ink, 2f, true);
         for (int k = 1; k < 6; k++)
             DrawLine(pts[k].Lerp(pts[13 - k], 0.5f), pts[k], Gfx.Hot(new Color(lk.Accent, 0.4f + 0.3f * Mathf.Sin(t * 1.5f + k)), 1.4f), 1.4f);
-    }
-
-    private void DrawShuttle(Vector2 p, Vector2 fwd, float s, StationLook lk, float a, float t)
-    {
-        var sd = fwd.Orthogonal();
-        Glow.Streak(this, p - fwd * s * 0.8f, -fwd, s * 6f, s * 1.2f, new Color(lk.Window.Lerp(new Color(0.6f, 0.85f, 1f), 0.5f), 0.55f * a));
-        var body = new[] { p + fwd * s * 1.4f, p + sd * s * 0.75f - fwd * s * 0.4f, p - fwd * s, p - sd * s * 0.75f - fwd * s * 0.4f };
-        DrawColoredPolygon(body, new Color(lk.Hull.Lightened(0.2f), a));
-        DrawPolyline(new[] { body[0], body[1], body[2], body[3], body[0] }, new Color(lk.Ink, a), 1.2f, true);
-        DrawCircle(p - fwd * s, s * 0.35f, Gfx.Hot(new Color(1f, 0.8f, 0.5f, a), 2.5f));
-        if (Mathf.PosMod(t * 1.5f, 1f) < 0.15f) DrawCircle(p + sd * s * 0.7f, s * 0.2f, Gfx.Hot(new Color(1f, 0.3f, 0.25f, a), 3f));
     }
 }

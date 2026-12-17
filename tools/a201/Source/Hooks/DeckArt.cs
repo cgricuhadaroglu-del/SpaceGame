@@ -72,7 +72,7 @@ public static partial class Hooks
     static string Icon200(int kind)=>kind switch{1=>"shell",2=>"battery",3=>"rocket",4=>"warning",_=>"crate"};
     static void Door200(CanvasItem layer,Vector2 center,bool down,float u,Color tint,float open=0)
     {
-        DrawHatch(layer, center, down ? 0 : Mathf.Pi * .5f, u * .86f, open, false, tint);
+        DeckHatch.Draw(layer, center, down ? 0 : Mathf.Pi * .5f, u * DeckHatch.Width, open, false, tint);
     }
     static void Walls200(CanvasItem layer,ShipDesign d,Vector2 origin,float u,bool seams,Vector2? walker=null,Ship? ship=null)
     {
@@ -84,8 +84,8 @@ public static partial class Hooks
                 if(!Doors.CanPlace(map,b))return;
                 var start=origin+new Vector2(x+(down?0:1),y+(down?1:0))*u;
                 var end=start+(down?Vector2.Right:Vector2.Down)*u;
-                layer.DrawLine(start,end,new Color("081321"),u*.13f);
-                layer.DrawLine(start,end,new Color("9aafc6"),u*.048f);
+                layer.DrawLine(start,end,new Color("081321"),u*.096f);
+                layer.DrawLine(start,end,new Color("9aafc6"),u*.031f);
             }
             Edge(false);Edge(true);
         }

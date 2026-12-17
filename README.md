@@ -10,9 +10,14 @@ Serbest atölyede **Kapılar** sekmesini aç. İki odanın ortak duvarına sol t
 
 A201 ile büyük gemilerde otomatik kapı yerleşimindeki 64 bağlantı sınırı kaldırıldı. 27 parça ve 26 varyantın görselleri hücre ölçülerine göre ortalandı.
 
+- Gemiye yaklaştığında tayfanın taşıdığı top mermilerini, enerji hücrelerini ve füzeleri görebilirsin. Teslimatın ardından tayfa eli boş döner.
+- Sistem haritasında kırmızı halka kapalı geçidi gösterir. Uçuşta yıldız kapısının altı bağlantı noktasını ve şarj olan iç halkayı izleyebilirsin.
+- Karakola yaklaşırken kurye, yük gemisi ve römorkörlere dikkat et. Yanaşırken motor izleri kısalır.
+- Çatışmadan sonra kırılmış pruvalar, omurgalar ve motorlar enkaz alanında ayrı görünür. Sıcak metalin parıltısı zamanla söner.
+
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a201-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a201-beceriler.md)
+[Görev planı](docs/astra/a201-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a201-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a201-gorsel-referanslar.md)
 
 Serbest atölyedeki on bir gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
@@ -28,6 +33,7 @@ dotnet build game/Uzay.csproj
 ```
 
 [Kapı ve rota testleri](tests/Uzay.Sim.Tests/DoorTransitTests.cs) büyük güverteyi, iki yönde yürümeyi, kayıt sonrasında rotayı ve batarya taşımayı kapsar.
+[İkmal testleri](tests/Uzay.Sim.Tests/CourierLoadTests.cs) her yükün depodan alınmasını ve ilgili silaha ulaşmasını denetler.
 
 ## Lisans
 

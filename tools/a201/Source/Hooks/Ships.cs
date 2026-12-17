@@ -210,38 +210,6 @@ public static partial class Hooks
 
     public static ImageTexture ArmorIcon196() => Panel197('#');
 
-    public static void ShipDebris196(CanvasItem layer, Simulation? simulation)
-    {
-        if (simulation == null || simulation.Chunks.Count == 0) return;
-        float alpha = (float)simulation.Clock.Alpha;
-        var pieces = simulation.Chunks;
-        for (int j = 0; j < pieces.Count; j++)
-        {
-            var piece = pieces[j];
-            var design = piece.Design;
-            int width = DisplayWidth(design.Hull);
-            if (width <= 0 || design.Hull.Height <= 0) continue;
-            var pos = Units.ToPixels(System.Numerics.Vector2.Lerp(piece.PrevPosition, piece.Position, alpha));
-            var angle = Mathf.LerpAngle(piece.PrevAngle, piece.Angle, alpha);
-            layer.DrawSetTransform(pos, angle, Vector2.One);
-            var tint = new Color(.64f, .59f, .58f, Mathf.Clamp(piece.Life / 6f, 0, 1));
-            var pivot = Units.ToPixels(piece.Pivot);
-            float heat = Mathf.Clamp(1f - (piece.MaxLife - piece.Life) / 8f, 0, 1);
-            var cells = piece.Cells;
-            for (int i = 0; i < cells.Length; i++)
-            {
-                int first = cells[i];
-                int row = first / width;
-                int col = first % width;
-                var at = new Vector2(col, row);
-                var span = new Vector2(cells[i] - first + 1, 1);
-                var box = new Rect2(at * Units.PixelsPerUnit - pivot, span * Units.PixelsPerUnit);
-                layer.DrawTextureRect(Panel197(design.Hull.Layout[row][col]),box,false,tint);
-                if (heat > 0 && (i == 0 || i == cells.Length - 1))
-                    Place(layer, "glow", 14, Square196(box.GetCenter(), Units.PixelsPerUnit * 1.4f),
-                          new Color(1f, .48f, .26f, heat * tint.A));
-            }
-            layer.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-        }
-    }
+    public static void ShipDebris196(CanvasItem layer, Simulation? simulation) =>
+        Wreckage.Debris(layer, simulation);
 }

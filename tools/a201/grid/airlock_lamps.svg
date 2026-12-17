@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="60" viewBox="0 0 128 60">
-  <path fill="white" opacity=".25" d="M5 13H25V47H5ZM103 13H123V47H103Z"/>
-  <path fill="white" d="M10 17H21V43H10ZM107 17H118V43H107Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
+  <path fill="white" opacity=".25" d="M2 7 5 3H16V21H5L2 17ZM126 7 123 3H112V21H123L126 17Z"/>
+  <path fill="white" d="M5 9 7 6H13V18H7L5 15ZM123 9 121 6H115V18H121L123 15Z"/>
 </svg>

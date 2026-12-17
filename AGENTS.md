@@ -9,6 +9,7 @@ Bu dosyayı ilk sen oku. Sonra aşağıdaki sırayla devam et. Hiçbir adımı a
 - Motor: **Godot 4.7.2 .NET + C#** (net8.0). Oyun kuralları `src/Uzay.Sim` (Godot'suz, testli), Godot katmanı `game/` (çizim, arayüz, girdi).
 - Sahibi **Çağrı**: Türkçe yazar, karar verir, oynayıp dener. **Sen** kodu yazar ve **bütün görselleri** çizersin.
 - Etkin dağıtım A201. [A201 derleme bilgileri](tools/a201/README.md) sürüm, sanat ve doğrulama adımlarını içerir. `game/` altındaki geliştirme kaynakları tek başına Windows dağıtımını üretmez.
+- Görsel çalışmalarda [A201 video referansları ve zaman kodlarını](docs/astra/a201-gorsel-referanslar.md) oku. Hangi karelerin kontrol edildiği ve kapı, ikmal, trafik ve enkaz kararları bu dosyada kayıtlı.
 
 A201 için güncel derleme ve sanat adımları önceki görsel üretim ve teslim yönergelerinin yerini alır. Oyun mekanikleri, kayıtlar, dil desteği ve test kuralları korunur.
 

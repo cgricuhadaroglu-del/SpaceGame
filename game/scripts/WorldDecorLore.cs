@@ -5,8 +5,7 @@ using Uzay.Sim.World;
 namespace Uzay.Game;
 
 /// <summary>
-/// Kadim yerlerin çizimi (görev 58-60): kapı yazıtları, kalıntılar, megayapılar. Hepsi koddan çizilir
-/// (dış sanatçı / vektör çizimi gelince aynı yerlere doku konabilir).
+/// Kadim yerlerin çizimi. Sessiz Kapı diğer geçitlerle aynı katmanları kullanır.
 /// </summary>
 public partial class WorldDecor
 {
@@ -282,17 +281,8 @@ public partial class WorldDecor
 
     private void DrawSilentGate(Vector2 c, bool awake, float t)
     {
-        var ink = new Color(0.08f, 0.07f, 0.08f);
         float r = 24f * U;
-        DrawCircle(c, r * 0.9f, awake ? new Color(LoreCyan, 0.12f + 0.06f * Mathf.Sin(t * 2)) : new Color(0, 0, 0, 0.45f));
-        DrawArc(c, r, 0, Mathf.Tau, 128, ink, 7f * U, true);
-        DrawArc(c, r, 0, Mathf.Tau, 128, new Color(0.24f, 0.22f, 0.24f), 5.2f * U, true);
-        for (int i = 0; i < 12; i++)
-        {
-            float a = Mathf.Tau * i / 12f;
-            DrawLine(c + Vector2.FromAngle(a) * (r - 2.6f * U), c + Vector2.FromAngle(a) * (r + 2.6f * U), ink, 4f);
-        }
-        Glyphs(c, r, 48, 7177, awake ? LoreCyan : new Color(LoreAmber, 0.45f), awake ? t * 0.1f : 0f);
+        StarGates.Silent(this, c, 56f * U, awake, t);
         WorldLabel(c + new Vector2(0, -r - 6 * U), Tr("MEGA_SILENT_GATE"), awake ? LoreCyan : new Color(0.75f, 0.7f, 0.65f), 24);
     }
 

@@ -6,16 +6,7 @@ using NVec = System.Numerics.Vector2;
 
 namespace Uzay.Game;
 
-/// <summary>
-/// v0.65 kapılar (kullanıcı 15.12: "koridor kapılarını gözle görünür hâle getirelim").
-/// Kapı yerleri: tayfa yollarının parça sınırını geçtiği kenarlar (<see cref="Uzay.Sim.World.Interior.Report.Doors"/>, kural değişmedi)
-/// + hiçbir yol geçmeyen iç odaya tek kapı (yalnız görüntü; tercihen koridora açılır). Önceki çizimde koridorun odaya değen HER kenarı
-/// kapıydı ve duvar renginde ince bir çizgiydi; artık koridor kenarı duvardır, kapı yalnız geçiş olan yerdedir.
-/// Çizim: çerçeve (eşik, iki söve, iki yanda eşik levhası) önbellekli Rooms katmanında; iki sürgülü kanat ve durum ışığı canlı katmanda.
-/// DURUM: kapalı = sakin buz mavisi (sabit), açık = yeşil (tayfa yaklaşınca kanatlar sövelere kayar, geçince kapanır),
-/// kilitli = kırmızı (arkasındaki bölmede yangın, gövde yırtığı ya da yok olmuş parça var; gemi etkisizse hepsi). Işık yanıp sönmez.
-/// Zırh kapısı parçası (Logistics.IsDoor) aynı dili kullanır, tam kare boyunda.
-/// </summary>
+/// <summary>Kapılar tayfanın kullandığı geçişleri ve oda tehlikelerini gösterir.</summary>
 public partial class ShipView
 {
     private sealed class DoorSite
@@ -33,7 +24,7 @@ public partial class ShipView
     private DoorSite[] _doors = System.Array.Empty<DoorSite>();
     private ShipDesign? _doorsFor;
 
-    private static readonly Color DoorClosed = new(0.45f, 0.74f, 0.92f), DoorOpen = new(0.4f, 1f, 0.6f), DoorLocked = new(1f, 0.3f, 0.25f);
+    private static readonly Color DoorClosed = new("70d7ff");
 
     private DoorSite[] DoorSites(ShipDesign d)
     {
@@ -79,40 +70,6 @@ public partial class ShipView
         return cells.IsLost(Mathf.FloorToInt(m.X + n.X), Mathf.FloorToInt(m.Y + n.Y)) || cells.IsLost(Mathf.FloorToInt(m.X - n.X), Mathf.FloorToInt(m.Y - n.Y));
     }
 
-    /// <summary>Kapı çerçevesi (önbellekli Rooms katmanı): duvarı kesen eşik, eşik levhaları, söveler.</summary>
-    private void DrawDoorFrames(CanvasItem t, ShipDesign design)
-    {
-        var trim = TilePalette(design.Blueprint.Look ?? Ship?.Style ?? "").Trim;
-        foreach (var s in DoorSites(design))
-        {
-            if (DoorGone(design, s)) continue;
-            var dir = (s.B - s.A).Normalized(); var nrm = dir.Orthogonal();
-            var a = s.A - dir * U * 0.06f; var b = s.B + dir * U * 0.06f;
-            float th = s.Gate ? U * 0.8f : U * 0.26f;
-            // eşik levhası: iki yanda açık renk basamak + sarı uyarı çentikleri (kapının yerini zeminden de okutur)
-            if (!s.Gate)
-            {
-                t.DrawLine(s.A + dir * U * 0.04f, s.B - dir * U * 0.04f, new Color(0.24f, 0.26f, 0.31f), U * 0.52f);
-                foreach (float sg in new[] { -1f, 1f })
-                    for (int k = 0; k < 2; k++)
-                    {
-                        var q = s.A.Lerp(s.B, 0.3f + 0.4f * k) + nrm * sg * U * 0.215f;
-                        t.DrawLine(q - dir * U * 0.06f, q + dir * U * 0.06f, new Color(0.95f, 0.78f, 0.2f, 0.7f), U * 0.03f);
-                    }
-            }
-            // eşik: duvarı kesen koyu yuva
-            t.DrawLine(a, b, new Color(0.03f, 0.03f, 0.04f), th);
-            t.DrawLine(s.A, s.B, new Color(0.1f, 0.11f, 0.13f), th * 0.7f);
-            // söveler: açık çelik blok, ırk renginde başlık
-            foreach (var e in new[] { a, b })
-            {
-                t.DrawLine(e - dir * U * 0.06f, e + dir * U * 0.06f, new Color(0.03f, 0.03f, 0.04f), th + U * 0.12f);
-                t.DrawLine(e - dir * U * 0.045f, e + dir * U * 0.045f, new Color(0.5f, 0.54f, 0.6f), th + U * 0.08f);
-                t.DrawLine(e - dir * U * 0.045f, e + dir * U * 0.045f, new Color(trim, 0.95f), th * 0.35f);
-            }
-        }
-    }
-
     private bool PartTrouble(int part)
     {
         if (part < 0 || Ship is null) return false;
@@ -141,31 +98,8 @@ public partial class ShipView
             bool locked = Ship.Disabled || (!s.Gate && (PartTrouble(s.Pa) || PartTrouble(s.Pb)));
             if (DoorDemo && idx % 5 == 2) locked = true;
             if (!locked && holes is not null) foreach (var hh in holes) if ((hh - s.Mid).LengthSquared() < 1.6f) { locked = true; break; }
-            var col = s.Open > 0.05f ? DoorOpen : locked ? DoorLocked : DoorClosed;
-
-            var dir = (s.B - s.A).Normalized(); var nrm = dir.Orthogonal();
-            float half = (s.B - s.A).Length() * 0.5f, th = s.Gate ? U * 0.62f : U * 0.17f;
-            float len = half * (1f - 0.86f * s.Open);
-            var ink = new Color(0.03f, 0.03f, 0.04f);
-            var steel = locked && s.Open < 0.05f ? new Color(0.36f, 0.3f, 0.32f) : new Color(0.4f, 0.44f, 0.5f);
-            // açılırken eşikte yumuşak ışık (içerisi görünür)
-            if (s.Open > 0.05f) _t.DrawLine(s.A + dir * len, s.B - dir * len, new Color(col, 0.2f * s.Open), th * 0.8f);
-            foreach (var (from, sg) in new[] { (s.A, 1f), (s.B, -1f) })
-            {
-                var tip = from + dir * sg * len;
-                _t.DrawLine(from, tip, ink, th + U * 0.05f);
-                _t.DrawLine(from, tip - dir * sg * U * 0.015f, steel, th);
-                _t.DrawLine(from + nrm * th * 0.3f, tip + nrm * th * 0.3f - dir * sg * U * 0.015f, new Color(1, 1, 1, 0.16f), Mathf.Max(1f, th * 0.12f));   // üst pah parlaması
-                // kanat boyunca durum şeridi
-                if (len > U * 0.06f) _t.DrawLine(from + dir * sg * U * 0.03f, tip - dir * sg * U * 0.04f, col, Mathf.Max(1.2f, th * 0.2f));
-            }
-            // söve lambaları + zemine vuran renk (kapının yeri uzaktan da okunur)
-            foreach (var e in new[] { s.A - dir * U * 0.06f, s.B + dir * U * 0.06f })
-            {
-                _t.DrawCircle(e, U * 0.055f, ink);
-                _t.DrawCircle(e, U * 0.038f, col);
-            }
-            Glow.Disc(_t, (s.A + s.B) / 2f, U * (s.Gate ? 0.75f : 0.5f), new Color(col, 0.1f + 0.14f * s.Open));
+            DeckHatch.Draw(_t, (s.A + s.B) * .5f, (s.B - s.A).Angle(),
+                U * (s.Gate ? .96f : DeckHatch.Width), s.Open, locked, DoorClosed);
         }
     }
 }

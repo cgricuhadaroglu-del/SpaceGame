@@ -85,8 +85,19 @@ def art(out):
             raise ValueError("Duplicate sprite: " + file.stem)
         sprites.add(file.stem)
         shutil.copyfile(file, grid / file.name)
-    for name, size in {'airlock_frame': (128, 60), 'airlock_lamps': (128, 60),
-                       'airlock_panels': (72, 38)}.items():
+    # The renderer consumes these layers directly. Fail before packaging if any
+    # is absent, rather than letting a generic hull tile stand in for it.
+    required = {
+        'gate', 'gate_frame', 'gate_flux', 'gate_lamps', 'gate_rotor', 'gate_seal',
+        'traffic_courier', 'traffic_tug', 'traffic_freighter', 'traffic_jet',
+        'station_frontier', 'station_trade', 'carry_ammo', 'carry_missile', 'carry_cell',
+        'wreck', 'wreck_drive', 'wreck_keel', 'wreck_shard', 'wreck_heat', 'crate',
+        'airlock_frame', 'airlock_lamps', 'airlock_panels',
+    }
+    if required - sprites:
+        raise ValueError(f'Missing A201 art: {sorted(required - sprites)}')
+    for name, size in {'airlock_frame': (128, 24), 'airlock_lamps': (128, 24),
+                       'airlock_panels': (96, 14)}.items():
         svg = ET.parse(grid / (name + '.svg')).getroot()
         if tuple(int(svg.get(k)) for k in ('width', 'height')) != size:
             raise ValueError('Door artwork has unexpected bounds: ' + name)

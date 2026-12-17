@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="192" viewBox="0 0 160 96">
+  <defs>
+    <linearGradient id="iron" x2="0" y2="1">
+      <stop stop-color="#dae9f2"/><stop offset=".2" stop-color="#91a5ad"/>
+      <stop offset=".75" stop-color="#516781"/><stop offset="1" stop-color="#2e4152"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffe8a2"/><stop offset=".2" stop-color="#ffb541"/>
+      <stop offset=".72" stop-color="#d87529"/><stop offset="1" stop-color="#8b3a20"/>
+    </linearGradient>
+    <linearGradient id="oxide" x2="0" y2="1">
+      <stop stop-color="#ffa272"/><stop offset=".4" stop-color="#f46742"/>
+      <stop offset="1" stop-color="#8d332e"/>
+    </linearGradient>
+  </defs>
+  <!-- Reinforced cargo backbone. -->
+  <path fill="#293d50" stroke="#0a1523" stroke-width="5" stroke-linejoin="round"
+        d="M10 13H25L33 6H46V16H108L121 24H131V72H121L108 80H46V90H33L25 83H10V65L22 60V36L10 31Z"/>
+  <path fill="url(#iron)" stroke="#121f2b" stroke-width="2" d="M32 33H119V63H32Z"/>
+  <path fill="#142739" d="M45 40H112V56H45Z"/>
+  <path stroke="#8da3ae" stroke-width="3" fill="none" d="M46 44L58 52L70 44L82 52L94 44L106 52"/>
+  <!-- Aft drive blocks, coolant manifold and central coupling. -->
+  <path fill="url(#iron)" stroke="#122030" stroke-width="2"
+        d="M11 12H27V32H11ZM11 64H27V84H11ZM18 38H34V58H18Z"/>
+  <path fill="url(#amber)" stroke="#111e2d" stroke-width="2"
+        d="M24 13L32 6H44V39L36 44H29L24 39ZM24 83L32 90H44V57L36 52H29L24 57Z"/>
+  <path fill="#14283e" d="M29 15H39V32H29ZM29 64H39V81H29Z"/>
+  <path stroke="#8eabbd" stroke-width="2" d="M30 19H38M30 23H38M30 27H38M30 68H38M30 72H38M30 76H38"/>
+  <path fill="#2cb6ee" d="M7 13H14V31H7ZM7 65H14V83H7Z"/>
+  <path fill="#e6ffff" d="M8 16H12V28H8ZM8 68H12V80H8Z"/>
+  <path fill="#21394b" d="M17 13H20V31H17ZM17 65H20V83H17Z"/>
+  <!-- Six lockable containers with ribbed lids and pale retention rails. -->
+  <g stroke="#1d2636" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#amber)" d="M47 9H68V37H47ZM91 9H112V37H91Z"/>
+    <path fill="url(#oxide)" d="M69 9H90V37H69Z"/>
+    <path fill="url(#amber)" d="M69 59H90V87H69ZM91 59H112V87H91Z"/>
+    <path fill="url(#oxide)" d="M47 59H68V87H47Z"/>
+  </g>
+  <path stroke="#833523" stroke-width="2.2" opacity=".62"
+        d="M53 15V31M58 15V31M63 15V31M75 15V31M80 15V31M85 15V31M97 15V31M102 15V31M107 15V31
+           M53 65V81M58 65V81M63 65V81M75 65V81M80 65V81M85 65V81M97 65V81M102 65V81M107 65V81"/>
+  <path fill="#ecf1e4" d="M47 10H67V13H47ZM69 10H89V13H69ZM91 10H111V13H91ZM47 60H67V63H47ZM69 60H89V63H69ZM91 60H111V63H91Z"/>
+  <path fill="#ffe0a1" d="M48 31H55V35H48ZM92 31H99V35H92ZM70 81H77V85H70Z"/>
+  <!-- Forward cabin on a narrow neck with impact buffers. -->
+  <path fill="url(#iron)" stroke="#091827" stroke-width="3.5" stroke-linejoin="round"
+        d="M114 19H130L146 30L153 36V60L146 66L130 77H114L118 60V36Z"/>
+  <path fill="url(#amber)" stroke="#1a2939" stroke-width="2"
+        d="M116 18H131L140 26L133 33H118ZM116 78H131L140 70L133 63H118Z"/>
+  <path fill="#172738" d="M124 35H143L149 41V55L143 61H124Z"/>
+  <path fill="#4ce2ef" d="M131 38H141L145 42V46H131ZM131 50H145V54L141 58H131Z"/>
+  <path fill="#ccffff" d="M132 38H141L145 42H132ZM132 50H145V53H132Z"/>
+  <path fill="#fbe5a0" d="M150 38H155V44H150ZM150 52H155V58H150Z"/>
+  <path fill="#ff493f" d="M32 4H42V9H32Z"/>
+  <path fill="#51ffad" d="M32 87H42V92H32Z"/>
+</svg>

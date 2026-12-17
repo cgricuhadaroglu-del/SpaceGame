@@ -114,13 +114,7 @@ public static partial class Hooks
 
         if (world.ZoomTier <= 1 && !OutsideDecor(world, c, 2.7f * r, 2.7f * r))
         {
-            int count = Gfx.Q >= 2 ? 3 : 1;
-            for (int i = 0; i < count; i++)
-            {
-                var lane = Lane(Settings.ScreenShake ? t : 0, phase, i);
-                WorldSprite(world, "world", i == 1 ? 8 : 15, c + lane.Pos * r,
-                            r * (i == 1 ? .13f : .09f), lane.Heading);
-            }
+            PortTraffic(world, c, r, Settings.ScreenShake ? t : 0f, phase);
         }
 
         // The docking threshold is fixed even as the visible port changes with level.
@@ -136,36 +130,10 @@ public static partial class Hooks
     public static void WorldGate(WorldDecor world, Gate gate, Simulation sim, Dictionary<string, float> spins)
     {
         if (OutsideGate(world, gate, sim)) return;
-        var galaxy = sim.Galaxy;
-        var dest = galaxy[gate.ToSystem];
         var c = WorldPoint(gate.Position);
-        float r = galaxy.Def.GateRadius * DecorUnit;
-        float charge = world.ChargeGate == gate.Id ? world.Charge : 0;
-        float pulse = world.PulseGate == gate.Id ? world.Pulse : 0;
-        bool active = world.HighlightGate == gate.Id || charge > 0 || pulse > 0;
-        bool near = active || (world.PlayerPos is {} p && System.Numerics.Vector2.Distance(p, gate.Position) < 60);
-        bool ancient = AncientGates.IsAncient(gate);
-        // SyncGateClock advances in real time during a jump while simulation is paused.
-        float spin = spins.GetValueOrDefault(gate.Id);
-        Color faction = ancient ? new Color(.35f, .95f, 1) :
-            Color.FromString(galaxy.Faction(sim.CurrentSystem.Owner).Color, Colors.Gray);
-        var light = active ? new Color(.6f, 1, 1) : new Color(1, .92f, .8f);
-        var tint = active ? new Color(.94f, 1.14f, 1.18f) :
-            faction.Lightened(.65f).Darkened(near ? 0f : .17f);
-        string label = (ancient ? "◈ " : "→ ") + (dest.Visited ? dest.Name : "?");
-        if (GateClosure.IsClosed(sim, gate))
-        {
-            bool pass = !GateClosure.Blocks(sim, gate);
-            light = pass ? new Color(1, .8f, .3f) : new Color(1, .3f, .25f);
-            tint = light;
-            label += "  " + string.Format(TranslationServer.Translate(pass ? "GATE_CLOSED_PASS" : "GATE_CLOSED"),
-                                           sim.ClosedGates[gate.Id] / 60f);
-        }
-        WorldSprite(world, "world", 6, c, r * 1.48f, spin * .12f, tint);
-        if (charge > 0)
-            WorldSprite(world, "world", 11, c, r * .84f, -spin * .7f, new Color(Colors.White, charge));
-        if (pulse > 0)
-            WorldSprite(world, "glow", 12, c, r * (2.4f - pulse), 0f, new Color(Colors.White, pulse));
+        float r = sim.Galaxy.Def.GateRadius * DecorUnit;
+        // SyncGateClock continues during the jump while the simulation is paused.
+        var (label, light) = StarGates.Flight(world, gate, sim, c, r, spins.GetValueOrDefault(gate.Id));
         WorldCaption(world, c + Vector2.Up * (r * 1.6f + 10), label, light);
     }
 
@@ -305,9 +273,8 @@ public static partial class Hooks
                                  float angle, uint seed, float age, float alpha, bool glowRing, int pieces,
                                  float spreadMul, float heatMul)
     {
-        float hot = Mathf.Clamp(1f - age * .16f, 0f, 1f) * heatMul;
-        WorldSprite(world, "world", 7, c, r * 1.15f, angle + age * .013f * spreadMul,
-                    new Color(1f + .2f * hot, 1f - .16f * hot, 1f - .3f * hot, alpha));
+        if (OutsideDecor(world, c, r * 1.8f, r * 1.8f)) return;
+        Wreckage.Hull(world, c, r, angle, seed, age, alpha, style, pieces > 2, spreadMul, heatMul);
     }
 
     public static void WorldSalvage(WorldDecor world, Wreck w, Simulation sim)
@@ -327,10 +294,7 @@ public static partial class Hooks
                 WorldCaption(world,c+Vector2.Up*DecorUnit*1.35f,Good200(good)+$" ×{w.Total:0.##}",ink,15);
             return;
         }
-        uint seed = unchecked((uint)(w.Id * 7919 + 13));
-        float r = (w.Radius > 0 ? w.Radius : 3.2f + seed % 3) * DecorUnit;
-        WorldSprite(world, "world", 7, c, r * 1.15f, w.Angle + seed % 7,
-                    w.FromPlayer ? new Color(1.16f, 1f, .7f) : Colors.White);
+        float r = Wreckage.SalvageHull(world, w);
         if (good.Length == 0) return;
         var p = c + Vector2.Up * (r * 1.5f + 18f - Mathf.Sin(t * 2f + w.Id) * 3f);
         if (ShipArt.Icon("goods_" + good) is {} icon)
@@ -379,7 +343,9 @@ public static partial class Hooks
             if (d.Done || Fleet.FindDesign(sim, d.Design) is not {} design) continue;
             var c = new Vector2(d.X, d.Y) * DecorUnit;
             float r = design.Radius * DecorUnit;
-            WorldSprite(world, "world", 7, c, r * 1.12f, d.Angle + t * .01f);
+            if (OutsideDecor(world, c, r * 1.8f + 128, r * 1.8f + 128)) continue;
+            Wreckage.Hull(world, c, r, d.Angle + t * .01f, (uint)(d.X * 13 + d.Y * 7),
+                          999f, 1f, null, true, .12f, 0f);
             WorldCaption(world, c + Vector2.Up * (r * 1.2f + 8),
                 TranslationServer.Translate("DERELICT_LABEL") + ": " + TranslationServer.Translate(design.Blueprint.NameKey),
                 new Color(.75f, .8f, .9f), 14);
@@ -449,7 +415,7 @@ public static partial class Hooks
     public static void WorldSilentGate(WorldDecor world, Vector2 c, bool awake, float t)
     {
         var color = awake ? new Color(.45f, .95f, 1) : new Color(.75f, .7f, .65f);
-        WorldSprite(world, "world", 6, c, 28f * DecorUnit, awake ? t * .1f : 0, awake ? color : color.Darkened(.32f));
+        StarGates.Silent(world, c, 56f * DecorUnit, awake, t);
         WorldCaption(world, c + Vector2.Up * (30f * DecorUnit), TranslationServer.Translate("MEGA_SILENT_GATE"), color, 24);
     }
 

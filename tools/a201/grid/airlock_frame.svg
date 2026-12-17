@@ -1,20 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="60" viewBox="0 0 128 60">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
   <defs>
-    <linearGradient id="rim" x2="0" y2="1">
-      <stop stop-color="#eff6f2"/><stop offset=".17" stop-color="#94aabb"/><stop offset=".43" stop-color="#4e6270"/><stop offset=".72" stop-color="#30404e"/><stop offset="1" stop-color="#6a8494"/>
+    <linearGradient id="rail" x2="0" y2="1">
+      <stop stop-color="#172536"/><stop offset=".18" stop-color="#a3afae"/>
+      <stop offset=".27" stop-color="#687986"/><stop offset=".72" stop-color="#566774"/>
+      <stop offset=".8" stop-color="#abb5b3"/><stop offset="1" stop-color="#131f2d"/>
     </linearGradient>
-    <linearGradient id="sill" x2="1" y2="0">
-      <stop stop-color="#37495b"/><stop offset=".25" stop-color="#8395a2"/><stop offset=".7" stop-color="#8395a2"/><stop offset="1" stop-color="#37495b"/>
+    <linearGradient id="clamp" x2="0" y2="1">
+      <stop stop-color="#f1f6e4"/><stop offset=".17" stop-color="#82959e"/><stop offset=".67" stop-color="#405161"/>
+      <stop offset=".76" stop-color="#263541"/><stop offset="1" stop-color="#738698"/>
     </linearGradient>
   </defs>
-  <path fill="#07131e" d="M0 12 8 4H23L29 9H99L105 4H120L128 12V48L120 56H105L99 51H29L23 56H8L0 48Z"/>
-  <path fill="url(#sill)" d="M20 6H108V54H20Z"/>
-  <path fill="#d3dedb" d="M26 5H102V9H26ZM26 51H102V55H26Z"/>
-  <path fill="#435668" d="M29 12H99V15H29ZM29 45H99V48H29ZM45 17H47V43H45ZM81 17H83V43H81Z"/>
-  <path fill="#dce8e2" d="M52 12H76L64 19ZM52 48H76L64 41Z"/>
-  <path fill="url(#rim)" stroke="#101c29" stroke-width="3" d="M2 13 11 3H23L28 8V52L23 57H11L2 47ZM126 13 117 3H105L100 8V52L105 57H117L126 47Z"/>
-  <path fill="#142634" d="M6 17 11 12H23V48H11L6 43ZM122 17 117 12H105V48H117L122 43Z"/>
-  <path fill="#25394c" d="M11 18H20V42H11ZM108 18H117V42H108Z"/>
-  <path stroke="#e7eee5" stroke-width="3" d="M11 7H22M106 7H117M11 52H22M106 52H117"/>
-  <path fill="#ffb74a" d="M24 6V18H29V6ZM24 42V54H29V42ZM99 6V18H104V6ZM99 42V54H104V42Z"/>
+  <path fill="#07111d" d="M0 6 5 0H15L19 4H109L113 0H123L128 6V19L123 24H113L109 20H19L15 24H5L0 19Z"/>
+  <path fill="url(#rail)" d="M13 5H115V19H13Z"/>
+  <path fill="#233646" d="M22 7H25V17H22ZM103 7H106V17H103ZM38 7H40V17H38ZM88 7H90V17H88Z"/>
+  <path fill="#ccd1c7" d="M60 6H68L64 9ZM60 18H68L64 15Z"/>
+  <path fill="url(#clamp)" d="M2 7 6 2H14L16 5V19L14 22H6L2 18ZM126 7 122 2H114L112 5V19L114 22H122L126 18Z"/>
+  <path fill="#10212e" d="M4 9 7 5H14V19H7L4 16ZM124 9 121 5H114V19H121L124 16Z"/>
+  <path stroke="#d2e1e1" stroke-width="1.5" d="M5 4H13M115 4H123"/>
+  <path fill="#eaaa56" d="M14 4H17V8H14ZM14 16H17V20H14ZM111 4H114V8H111ZM111 16H114V20H111Z"/>
 </svg>

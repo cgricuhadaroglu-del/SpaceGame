@@ -153,12 +153,12 @@ public static partial class Hooks
         steps.AddThemeConstantOverride("separation",18);
         scroll.AddChild(steps);
         int index=1;
-        foreach(var icon in new[]{"reactor_small","engine_small","tri","hullmark","battery","hatch"}){
+        foreach(var icon in new[]{"reactor_small","engine_small","tri","hullmark","battery","door"}){
             var lineBox=new HBoxContainer();
             lineBox.AddThemeConstantOverride("separation",18);
             steps.AddChild(lineBox);
             lineBox.AddChild(new TextureRect{CustomMinimumSize=new(66,76),Texture=GridTexture(icon),ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered});
-            var desc=Caption(lineBox,L(icon=="hatch"?"DGUIDE":"HOW"+index++),18);
+            var desc=Caption(lineBox,L(icon=="door"?"DGUIDE":"HOW"+index++),18);
             desc.ClipText=false;
             desc.CustomMinimumSize=new Vector2(0,76);
             desc.VerticalAlignment=VerticalAlignment.Center;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 48 22">
+  <defs>
+    <linearGradient id="ion">
+      <stop stop-color="#2278ff" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#28befc" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#69ecff"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 11L37 1H48V21H37Z" fill="url(#ion)" opacity=".58"/>
+  <path d="M6 11L40 5H48V17H40Z" fill="url(#ion)"/>
+  <path d="M23 11L44 7H48V15H44Z" fill="#c4ffff"/>
+  <path d="M34 11L46 9H48V13H46Z" fill="white"/>
+</svg>

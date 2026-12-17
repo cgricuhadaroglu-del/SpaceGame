@@ -25,10 +25,11 @@ public static partial class Hooks
         readonly Control overlay,sky;
         readonly VBoxContainer list;
         readonly Label title,detail,distance;
-        readonly List<(Cell pos,string art,string label,Button b)> marks=new();
+        readonly List<(Cell pos,string art,string label,Button b,Gate? gate)> marks=new();
         readonly List<Vector2> plotted=new();
         Simulation sim=null!;
         int picked;
+        float gatePhase;
         bool orbits=true;
         float zoom=1;
         Vector2 pan;
@@ -68,6 +69,20 @@ public static partial class Hooks
             left.AddChild(sky);
             sky.Draw+=Draw;
             sky.GuiInput+=Input;
+            var motion = new Godot.Timer { WaitTime = 1.0 / 16.0, ProcessMode = Node.ProcessModeEnum.Always };
+            sky.AddChild(motion);
+            sky.VisibilityChanged += () =>
+            {
+                if (sky.IsVisibleInTree()) motion.Start();
+                else motion.Stop();
+            };
+            motion.Timeout += () =>
+            {
+                if (picked < 0 || picked >= marks.Count || marks[picked].gate is not { } gate ||
+                    GateClosure.Blocks(sim, gate)) return;
+                gatePhase = (gatePhase + .055f) % Mathf.Tau;
+                sky.QueueRedraw();
+            };
             Caption(left,L("ZOOM"),15,blue);
             var side=new PanelContainer{CustomMinimumSize=new(322,0)};
             side.AddThemeStyleboxOverride("panel",Surface("0a1728f5","27516a",2));
@@ -103,16 +118,22 @@ public static partial class Hooks
             distance.Text=i>=0 && sim.PlayerShip is {} p?L("DISTANCE")+"   "+System.Numerics.Vector2.Distance(p.Position,marks[i].pos).ToString("0"):"";
             sky.QueueRedraw();
         }
-        void Add(Cell p,string art,string text)
+        void Add(Cell p,string art,string text,Gate? gate=null)
         {
             int i=marks.Count;
             var b=Chip(list,text,()=>Pick(i));
             b.CustomMinimumSize=new(0,54);
             b.Alignment=HorizontalAlignment.Left;
-            b.Icon=GridTexture(art);
+            b.Icon=gate==null?GridTexture(art):GridArt.Get(art);
+            if (gate != null)
+            {
+                var color = StarGates.ChartColor(sim, gate).Lightened(.18f);
+                foreach (var state in new[]{"icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"})
+                    b.AddThemeColorOverride(state, color);
+            }
             b.AddThemeConstantOverride("icon_max_width",34);
             b.TooltipText=text;
-            marks.Add((p,art,text,b));
+            marks.Add((p,art,text,b,gate));
         }
         internal void Open(Simulation current)
         {
@@ -128,7 +149,7 @@ public static partial class Hooks
             foreach(var g in sys.Gates)
             {
                 var s=sim.Galaxy[g.ToSystem];
-                Add(g.Position,"gate",s.Known||s.Visited?s.Name:"?");
+                Add(g.Position,"gate",s.Known||s.Visited?s.Name:"?",g);
             }
             if(sim.MainStory.Echo is {Active:true,Pinned:true} echo && EchoLog.Destination(sim)==sys.Id)
             {
@@ -238,15 +259,23 @@ public static partial class Hooks
             }
             sky.DrawTextureRect(GridTexture("star"),Square196(center,97),false);
             var here=P(player);
-            if(picked>=0)sky.DrawDashedLine(here,P(marks[picked].pos),gold,2,8);
+            if(picked>=0)
+            {
+                var endpoint = P(marks[picked].pos);
+                if (marks[picked].gate != null) endpoint = endpoint.MoveToward(here, 22);
+                if (endpoint != here) sky.DrawDashedLine(here,endpoint,gold,2,8);
+            }
             plotted.Clear();
             for(int i=0;i<marks.Count;i++)
             {
                 var a=marks[i];var pos=P(a.pos);
                 plotted.Add(pos);
                 if(i==picked)sky.DrawTextureRect(GridTexture("range"),Square196(pos,74),false,gold);
-                sky.DrawTextureRect(GridTexture(a.art),Square196(pos,a.art=="gate"?35:46),false);
-                occupied.Add(Square196(pos,a.art=="gate"?36:46));
+                if(a.gate is { } gate)
+                    StarGates.Chart(sky,pos,sim,gate,i==picked,gatePhase);
+                else
+                    sky.DrawTextureRect(GridTexture(a.art),Square196(pos,46),false);
+                occupied.Add(Square196(pos,46));
             }
             float angle=sim.PlayerShip?.Angle??0;
             Mount197(sky,"pointer",Square196(here,24),angle,mint);

@@ -108,18 +108,13 @@ public static partial class Hooks
     }
 
     static void Suit196(CanvasItem target, Vector2 position, float heading, int row, int frame,
-                        int carry = 0, int work = 0, float time = 0f)
+                        int work = 0, float time = 0f)
     {
         var uniform=row switch {1=>new Color("ffcd64"),2=>new Color("65ceff"),3=>new Color("ff8271"),_=>Colors.White};
         target.DrawSetTransform(position,heading,Vector2.One);
         var size=new Vector2(.39f,.47f)*DeckUnit;
         float stride=frame==1?.024f:frame==3?-.024f:0;
         target.DrawTextureRect(GridTexture("suit"),new Rect2(-size*.5f+Vector2.Down*stride*DeckUnit,size),false,uniform);
-        if(carry!=0)
-        {
-            var load=GridTexture(carry switch{2=>"battery",3=>"rocket",4=>"crate",_=>"shell"});
-            target.DrawTextureRect(load,DeckSprite(Vector2.Right*.27f*DeckUnit,.3f*DeckUnit),false);
-        }
         if (work != 0)
         {
             int index = ((int)(time * 11f) & 3) + (work == 1 ? 12 : 4);
@@ -173,29 +168,12 @@ public static partial class Hooks
                 int frame = !detail || agent.Path == null ? 0 : (int)(agent.Walk * (36f / Mathf.Tau)) & 3;
                 int row = (int)agent.Role switch { 0 => 1, 1 => 2, 2 => 3, _ => 0 };
                 int work = detail && agent.Task == 3 && agent.Wait > 0f ? (agent.Part == -2 ? 2 : 1) : 0;
-                Suit196(target, pos, angle, row, frame, agent.Carry, work, time);
+                Suit196(target, pos, angle, row, frame, work, time);
             }
-            return;
-        }
-        if (ship.CrewLog == null || ship.Disabled) return;
-        foreach (var (part, phase) in Logistics.Runners(ship, time))
-        {
-            if ((uint)part >= (uint)design.Parts.Count) continue;
-            var dest = DeckBounds(design, design.Parts[part]).GetCenter();
-            bool energy = design.Parts[part].Def.DamageType == DamageType.Energy;
-            float best = float.MaxValue;
-            var source = Vector2.Zero;
-            for (int i = 0; i < design.Parts.Count; i++)
-            {
-                var item = design.Parts[i];
-                if (energy ? item.Def.Category != PartCategory.Reactor : !Logistics.IsAmmoSource(item.Def)) continue;
-                var candidate = DeckBounds(design, item).GetCenter();
-                float distance = candidate.DistanceSquaredTo(dest);
-                if (distance < best) { best = distance; source = candidate; }
-            }
-            if (best == float.MaxValue) continue;
-            Suit196(target, source.Lerp(dest, phase), (dest - source).Angle(),
-                    energy ? 2 : 1, detail ? (int)(phase * 16f) & 3 : 0, energy ? 2 : 1);
+            // Draw loads last so a passing crewmate cannot cover a delivery.
+            foreach (var agent in agents)
+                if (agent.Carry != 0)
+                    CourierArt.DrawLoad(target, agent, Units.ToPixels(design.CellToLocal(agent.Pos)), .47f * DeckUnit);
         }
     }
 }

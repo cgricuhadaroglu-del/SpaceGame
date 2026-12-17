@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <g id="arm">
+    <path stroke="#071320" stroke-width="4" fill="#42536a" d="M236 92H276L274 125L265 135V245H247V135L238 125Z"/>
+    <path fill="#ecefff" d="M242 95H270V105H242ZM251 133H261V234H251Z"/>
+    <path fill="#222943" d="M250 144H262V149H250ZM250 160H262V165H250ZM250 176H262V181H250ZM250 192H262V197H250Z"/>
+    <path stroke="#acbcc2" stroke-width="3" d="M242 113L256 124L270 113" fill="none"/>
+  </g>
+</defs>
+<use xlink:href="#arm" transform="rotate(45 256 256)"/>
+<use xlink:href="#arm" transform="rotate(135 256 256)"/>
+<use xlink:href="#arm" transform="rotate(225 256 256)"/>
+<use xlink:href="#arm" transform="rotate(315 256 256)"/>
+<path fill="#07192c" stroke="#dbe6f7" stroke-width="6" d="M237 214H275L298 237V275L275 298H237L214 275V237Z"/>
+<path stroke="#f4fcff" stroke-width="9" fill="none" d="M241 253V244A15 15 0 0 1 271 244V253"/>
+<path fill-rule="evenodd" fill="#f4fcff" d="M232 250H280V279H232ZM251 259H261V270H251Z"/>
+</svg>

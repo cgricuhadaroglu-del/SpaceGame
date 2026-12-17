@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="192" viewBox="0 0 160 96">
+  <defs>
+    <linearGradient id="hull" x2="0" y2="1">
+      <stop stop-color="#e9fbff"/><stop offset=".28" stop-color="#c0d7e1"/>
+      <stop offset=".7" stop-color="#7c94aa"/><stop offset="1" stop-color="#465d72"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".12" y2="1">
+      <stop stop-color="#87dfff"/><stop offset=".32" stop-color="#388ed3"/>
+      <stop offset=".76" stop-color="#215483"/><stop offset="1" stop-color="#193449"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#d7ffff"/><stop offset=".3" stop-color="#56eaff"/>
+      <stop offset=".7" stop-color="#2e9cbf"/><stop offset="1" stop-color="#193b66"/>
+    </linearGradient>
+  </defs>
+  <!-- Low, swept wing and steel underframe. -->
+  <path fill="#263c53" stroke="#0b1625" stroke-width="5" stroke-linejoin="round"
+        d="M22 13H56L94 31H123L140 41V55L123 65H94L56 83H22L39 52V44Z"/>
+  <path fill="url(#blue)" d="M34 13H58L97 30L87 39H45ZM34 83H58L97 66L87 57H45Z"/>
+  <path stroke="#a7e3fa" stroke-width="2" fill="none" d="M56 15L91 30M42 64H82L92 67"/>
+  <path fill="#0f2337" d="M52 29L71 33L65 38L49 35ZM52 67L71 63L65 58L49 61Z"/>
+  <!-- Twin high-bypass engines. -->
+  <path fill="url(#hull)" stroke="#0a1827" stroke-width="3"
+        d="M14 17H25L32 10H61L77 22L67 30H31L26 32H14ZM14 64H26L31 66H67L77 74L61 86H32L25 79H14Z"/>
+  <path fill="#20394e" d="M14 17H31L28 31H14ZM14 65H28L31 79H14Z"/>
+  <path fill="#44bfff" d="M11 17H18V31H11ZM11 65H18V79H11Z"/>
+  <path fill="#dbffff" d="M12 19H16V29H12ZM12 67H16V77H12Z"/>
+  <path stroke="#95acb9" stroke-width="2" d="M22 17V31M25 17V31M22 65V79M25 65V79"/>
+  <path fill="url(#blue)" d="M35 12H58L69 21H34ZM35 84H58L69 75H34Z"/>
+  <path fill="#15293b" d="M38 23H62L59 27H38ZM38 69H59L62 73H38Z"/>
+  <path fill="#ebf8fb" d="M32 10L24 2H44L56 10ZM32 86L24 94H44L56 86Z" stroke="#18283d" stroke-width="2"/>
+  <path fill="#ff6554" d="M27 3H39L43 7H31Z"/>
+  <path fill="#68ffb7" d="M27 93H39L43 89H31Z"/>
+  <!-- Keel with raised spine, rescue stripe, passenger windows. -->
+  <path fill="url(#hull)" stroke="#0d1b2c" stroke-width="4" stroke-linejoin="round"
+        d="M26 42L38 35H66L78 27H107L127 31L151 41V55L127 65L107 69H78L66 61H38L26 54Z"/>
+  <path fill="#3e556e" d="M31 43L44 39H66L74 44V52L66 57H44L31 53Z"/>
+  <path fill="#091929" d="M34 45H60V51H34Z"/>
+  <path fill="#76bace" d="M37 46H42V50H37ZM46 46H51V50H46ZM55 46H60V50H55Z"/>
+  <path fill="url(#blue)" stroke="#21364b" stroke-width="1.5" d="M80 28H104L115 36L117 60L104 68H80L70 56V40Z"/>
+  <path fill="#b8e9fe" d="M80 29H102L111 35H76ZM79 64H104L109 61H76Z"/>
+  <path fill="#142a42" d="M79 36H108V41H76ZM79 60H108V55H76Z"/>
+  <path stroke="#f5d68d" stroke-width="3" d="M81 37V40M88 37V40M95 37V40M102 37V40M81 56V59M88 56V59M95 56V59M102 56V59"/>
+  <path fill="#f6c85b" d="M65 36L72 32V64L65 60Z"/>
+  <path fill="url(#hull)" stroke="#304862" stroke-width="1.5" d="M76 44H103L109 48L103 52H76Z"/>
+  <path fill="url(#glass)" stroke="#10263a" stroke-width="3" d="M116 35L136 39L143 48L136 57L116 61L111 48Z"/>
+  <path stroke="#152d43" stroke-width="2" fill="none" d="M124 36L128 48L124 60M111 48H143"/>
+  <path fill="#d6faff" d="M116 37L124 39L124 42L116 41ZM145 44H151V52H145Z"/>
+</svg>

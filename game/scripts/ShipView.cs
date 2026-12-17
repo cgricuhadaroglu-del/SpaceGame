@@ -1224,37 +1224,12 @@ public partial class ShipView : Node2D
         return true;
     }
 
-    private static Vector2? _nearestSource(ShipDesign d, int gun)
-    {
-        bool energy = d.Parts[gun].Def.DamageType == Uzay.Sim.Data.DamageType.Energy;
-        var g = PartRect(d, d.Parts[gun]).GetCenter();
-        Vector2? best = null; float bd = float.MaxValue;
-        foreach (var p in d.Parts)
-        {
-            bool ok = energy ? p.Def.Category == PartCategory.Reactor : Uzay.Sim.World.Logistics.IsAmmoSource(p.Def);
-            if (!ok) continue;
-            var c = PartRect(d, p).GetCenter();
-            float dist = c.DistanceSquaredTo(g);
-            if (dist < bd) { bd = dist; best = c; }
-        }
-        return best;
-    }
-
-    /// <summary>Mürettebat koşucuları (mermi/enerji taşıyan noktalar), yangınlar ve gövde yırtıkları (C11/C12).</summary>
+    /// <summary>Fiziksel tayfa, teslimatlar, yangınlar ve gövde yırtıkları.</summary>
     private void DrawCrew(ShipDesign design)
     {
         if (Ship?.CrewLog is not { } c) return;
         double t = Time.GetTicksMsec() / 1000.0;
         if (Ship.Agents is { } agents) DrawAgents(design, agents, (float)t);
-        else foreach (var (part, phase) in Uzay.Sim.World.Logistics.Runners(Ship, t))
-        {
-            if (_nearestSource(design, part) is not { } src) continue;
-            var dst = PartRect(design, design.Parts[part]).GetCenter();
-            var pos = src.Lerp(dst, phase);
-            bool energy = design.Parts[part].Def.DamageType == Uzay.Sim.Data.DamageType.Energy;
-            _t.DrawCircle(pos, U * 0.2f, new Color(0.02f, 0.02f, 0.03f));
-            _t.DrawCircle(pos, U * 0.14f, energy ? new Color(0.45f, 0.85f, 1f) : new Color(1f, 0.82f, 0.35f));
-        }
         float flick = 0.75f + 0.25f * Mathf.Sin((float)t * 17f);
         for (int i = 0; i < c.Fire.Length && i < design.Parts.Count; i++)
         {
@@ -1316,7 +1291,7 @@ public partial class ShipView : Node2D
 
     /// <summary>
     /// Tek tek tayfa (tur 33): koridordan yürüyen küçük figürler. Rol rengi gövdede, taşıdığı yük önünde
-    /// (mermi sandığı sarı, enerji hücresi camgöbeği, füze kırmızı), çalışırken kıvılcım/sprey.
+    /// (mermi sandığı turuncu, enerji hücresi yeşil, füze kırmızı), çalışırken kıvılcım/sprey.
     /// </summary>
     private void DrawAgents(ShipDesign design, System.Collections.Generic.List<Uzay.Sim.World.CrewAgent> agents, float t)
     {
@@ -1346,24 +1321,6 @@ public partial class ShipView : Node2D
             _t.DrawCircle(pos + f * U * 0.04f, U * 0.09f, outline);
             _t.DrawCircle(pos + f * U * 0.04f, U * 0.072f, new Color(0.95f, 0.8f, 0.66f));                          // yüz
             _t.DrawCircle(pos + f * U * 0.015f, U * 0.062f, new Color(0.26f, 0.19f, 0.14f));                        // saç (arkada)
-            // yük: önde taşınır
-            if (a.Carry != 0)
-            {
-                var c = pos + f * U * 0.24f;
-                if (a.Carry == 2)
-                {
-                    _t.DrawCircle(c, U * 0.13f, new Color(0.3f, 0.9f, 1f, 0.35f));
-                    _t.DrawCircle(c, U * 0.08f, new Color(0.6f, 0.97f, 1f));
-                }
-                else
-                {
-                    var boxCol = a.Carry == 3 ? new Color(0.85f, 0.25f, 0.2f) : new Color(0.85f, 0.68f, 0.28f);
-                    var h1 = f * U * (a.Carry == 3 ? 0.15f : 0.09f); var h2 = side * U * 0.09f;
-                    _t.DrawColoredPolygon(new[] { c - h1 - h2, c + h1 - h2, c + h1 + h2, c - h1 + h2 }, outline);
-                    h1 *= 0.75f; h2 *= 0.7f;
-                    _t.DrawColoredPolygon(new[] { c - h1 - h2, c + h1 - h2, c + h1 + h2, c - h1 + h2 }, boxCol);
-                }
-            }
             // iş başında: kaynak kıvılcımı / söndürme spreyi
             if (a.Task == 3 && a.Wait > 0)
             {
@@ -1377,6 +1334,9 @@ public partial class ShipView : Node2D
             // silah başında: küçük hedef halkası
             if (a.Task == 4 && !moving) _t.DrawArc(pos, U * 0.26f, 0, Mathf.Tau, 12, new Color(col.R, col.G, col.B, 0.5f), 1f, true);
         }
+        foreach (var agent in agents)
+            if (agent.Carry != 0)
+                CourierArt.DrawLoad(_t, agent, Units.ToPixels(design.CellToLocal(agent.Pos)), U * .47f);
     }
 
     /// <summary>Parça dokusunu döndürmesiyle birlikte çizer (doku döndürülmemiş haliyle çizilmiştir).</summary>

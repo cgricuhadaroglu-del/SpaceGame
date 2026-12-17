@@ -237,17 +237,9 @@ public partial class WorldDecor : Node2D
             if (design is null) continue;
             var c = Units.ToPixels(new System.Numerics.Vector2(d.X, d.Y));
             float r = design.Radius * U;
-            if (!design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is not null)
-                DrawHulkArt(design.Hull.Id, "", c, r, d.Angle + t * 0.01f, (uint)(d.X * 13 + d.Y * 7), 999f, 1f, false, 2, 0.12f, 0f); // terk edilmiş: soğuk, hafif çatlak
-            else if (false && !design.Hull.Custom && ShipArt.Hull(design.Hull.Id) is { } art)
-            {
-                var sz = art.Lit.GetSize();
-                float k = r * 2.1f / Mathf.Max(sz.X, sz.Y);
-                DrawSetTransform(c, d.Angle + t * 0.01f, Vector2.One * k);
-                DrawTextureRect(art.Lit, new Rect2(-sz / 2, sz), false, new Color(0.42f, 0.42f, 0.48f, 0.9f));
-                DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-            }
-            else DrawCircle(c, r * 0.6f, new Color(0.3f, 0.3f, 0.35f, 0.7f));
+            if (!View.Grow(r * 1.8f + 128).HasPoint(c)) continue;
+            Wreckage.Hull(this, c, r, d.Angle + t * .01f, (uint)(d.X * 13 + d.Y * 7),
+                          999f, 1f, null, true, .12f, 0f);
             float blink = (Mathf.Sin(t * 2.5f) > 0.6f) ? 1f : 0.25f;
             DrawCircle(c + new Vector2(r * 0.3f, -r * 0.2f), 4f, new Color(1f, 0.35f, 0.25f, blink));
             DrawArc(c, r * 1.15f, t * 0.2f, t * 0.2f + Mathf.Tau, 48, new Color(0.7f, 0.75f, 0.85f, 0.25f), 2f, true);
@@ -434,46 +426,14 @@ public partial class WorldDecor : Node2D
         var c = Units.ToPixels(w.Position);
         float t = (float)Time.GetTicksMsec() / 1000f;
         if (w.Fragment) { DrawFragment(w, c, t); return; }
-        {
-            // 14.12 eleştiri 4: gerçek gemi parçalarından enkaz (WorldDecor.Wrecks.cs)
-            uint seed = (uint)(w.Id * 7919 + 13);
-            string hull = w.Hull ?? WreckHulls[seed % WreckHulls.Length];
-            string style = w.Style ?? (w.Cargo.ContainsKey("iron_ore") ? "korsan" : "");
-            float rad = (w.Radius > 0 ? w.Radius : 3.2f + seed % 3) * U;
-            float age = (w.FromPlayer ? Uzay.Sim.World.Salvage.PlayerWreckLife : Uzay.Sim.World.Salvage.LootLife) - w.Life;
-            if (ShipArt.Hull(hull, style) is not null || ShipArt.Hull(hull) is not null)
-            {
-                DrawHulkArt(hull, style, c, rad, w.Angle + seed % 7, seed, Mathf.Max(0, age), 1f, true, rad > 6 * U ? 3 : 2);
-                var good0 = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
-                if (ShipArt.Icon("goods_" + good0) is { } icon0)
-                {
-                    float bob = Mathf.Sin(t * 2f + w.Id) * 3f;
-                    var ip = c + new Vector2(-12, -rad * 1.5f - 30 + bob);
-                    DrawCircle(ip + new Vector2(12, 12), 16, new Color(0.03f, 0.05f, 0.08f, 0.65f));
-                    DrawArc(ip + new Vector2(12, 12), 16, 0, Mathf.Tau, 24, w.FromPlayer ? new Color(1f, 0.7f, 0.25f, 0.8f) : new Color(0.6f, 0.9f, 1f, 0.8f), 1.5f, true);
-                    DrawTextureRect(icon0, new Rect2(ip, new Vector2(24, 24)), false);
-                }
-                return;
-            }
-        }
-        var rng = new RandomNumberGenerator { Seed = (ulong)(w.Id * 7919 + 13) };
-        var ink = new Color(0.08f, 0.07f, 0.08f);
-        for (int i = 0; i < 4; i++)
-        {
-            var o = new Vector2(rng.RandfRange(-1.5f, 1.5f), rng.RandfRange(-1.5f, 1.5f)) * U;
-            float a = rng.Randf() * Mathf.Tau + t * (0.2f + i * 0.05f);
-            float sz = rng.RandfRange(0.6f, 1.1f) * U;
-            var pts = new Vector2[4];
-            for (int k = 0; k < 4; k++) pts[k] = c + o + Vector2.FromAngle(a + k * Mathf.Tau / 4 + (k % 2) * 0.4f) * sz;
-            DrawColoredPolygon(pts, new Color(0.42f, 0.4f, 0.38f));
-            DrawPolyline(new[] { pts[0], pts[1], pts[2], pts[3], pts[0] }, ink, 1.5f, true);
-        }
-        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 3f + w.Id);
-        var ring = w.FromPlayer ? new Color(1f, 0.7f, 0.25f) : new Color(0.6f, 0.9f, 1f);
-        DrawArc(c, 2.6f * U + pulse * 4, 0, Mathf.Tau, 32, new Color(ring, 0.45f + 0.45f * pulse), 3f, true);
-        var good = w.Cargo.Count > 0 ? w.Cargo.Keys.First() : "";
-        if (ShipArt.Icon("goods_" + good) is { } icon)
-            DrawTextureRect(icon, new Rect2(c + new Vector2(-14, -2.6f * U - 34), new Vector2(28, 28)), false);
+        if (!View.Grow((w.Radius + 6) * U * 1.8f + 48f).HasPoint(c)) return;
+        float radius = Wreckage.SalvageHull(this, w);
+        if (w.Cargo.Count == 0) return;
+        var p = c + Vector2.Up * (radius * 1.5f + 18f - Mathf.Sin(t * 2f + w.Id) * 3f);
+        DrawArc(p, 16, 0, Mathf.Tau, 24, w.FromPlayer ? new Color(1f, .7f, .25f, .8f) :
+                new Color(.6f, .9f, 1f, .8f), 1.5f, true);
+        var icon = ShipArt.Icon("goods_" + w.Cargo.Keys.First()) ?? GridArt.Get("crate");
+        DrawTextureRect(icon, new Rect2(p.X - 13, p.Y - 13, 26, 26), false);
     }
 
     /// <summary>Kazıda kopan parça: dönen küçük kaya, mal renginde parıltı; ömrü bitmeye yakın söner.</summary>
@@ -904,91 +864,11 @@ public partial class WorldDecor : Node2D
     /// <summary>Kapı (karar 264, 435): sahip renginde dönen parçalı halka; oyuncu yakınsa aktif (parlak, hızlı).</summary>
     private void DrawGate(Gate gate)
     {
-        var g = _sim!.Galaxy;
         var c = Units.ToPixels(gate.Position);
-        float r = g.Def.GateRadius * U;
-        var dest = g[gate.ToSystem];
-        var owner = g.Faction(_sim.CurrentSystem.Owner);
-        var col = Uzay.Sim.World.AncientGates.IsAncient(gate) ? new Color(0.35f, 0.95f, 1f) : Col(owner.Color, Colors.Gray); // kadim kapı turkuaz (görev 180)
-        bool near = PlayerPos is { } pp && System.Numerics.Vector2.Distance(pp, gate.Position) < 60f;
-        bool usable = HighlightGate == gate.Id;
-        float t = (float)Time.GetTicksMsec() / 1000f;
-        float ch = ChargeGate == gate.Id ? Charge : 0f;
-        float pu = PulseGate == gate.Id ? Pulse : 0f;
-        if (ch > 0 || pu > 0) { usable = true; near = true; }
-        float spin = t * (usable ? 2.4f : near ? 1.0f : 0.25f) + ch * ch * t * 6f;
-        var ink = new Color(0.08f, 0.07f, 0.08f);
-
-        // iç alan
-        DrawCircle(c, r * 0.92f, new Color(usable ? new Color(0.5f, 0.95f, 1f) : col, usable ? 0.28f : near ? 0.14f : 0.06f));
-        if (Settings.VfxScale > 0.3f)
-        {
-            // girdap: içeri doğru kıvrılan ışık kolları + nabız; yaklaşınca hızlanır ve parlar
-            var vcol = usable ? new Color(0.6f, 1f, 1f) : col.Lightened(0.35f);
-            float power = (usable ? 1f : near ? 0.6f : 0.28f) + ch * 1.6f + pu * 1.2f;
-            Glow.Disc(this, c, r * (0.75f + 0.05f * Mathf.Sin(t * 2f)), new Color(vcol, 0.22f * power));
-            if (ShaderFx) GateVortex(c, r, vcol, power, spin * 1.6f);
-            else for (int arm = 0; arm < 3; arm++)
-                for (int k = 0; k < 9; k++)
-                {
-                    float f = k / 9f;                                              // 0 kenar, 1 merkez
-                    float a = spin * 0.8f + arm * Mathf.Tau / 3 + f * 2.6f;
-                    var vp = c + Vector2.FromAngle(a) * r * 0.86f * (1f - f);
-                    Glow.Disc(this, vp, r * (0.16f - 0.1f * f), new Color(vcol, (0.5f - 0.3f * f) * power), Glow.Hot);
-                }
-            Glow.Disc(this, c, r * 0.2f, new Color(1f, 1f, 1f, 0.5f * power), Glow.Hot);
-            // içeri çekilen zerreler
-            for (int k = 0; k < 10; k++)
-            {
-                float u = Mathf.PosMod(t * (0.25f + 0.5f * power) + k * 0.1f, 1f);
-                var vp = c + Vector2.FromAngle(k * 2.4f + u * 1.5f) * r * 1.05f * (1f - u);
-                DrawCircle(vp, 1.6f, new Color(vcol, (1f - u) * power));
-            }
-        }
-        // dış gövde halkası: çizim varsa kadim taş-metal çerçeve (halka yarıçapı 122/320 px)
-        var gArt = ShipArt.World("gates", "gate_ring");
-        if (gArt is not null)
-        {
-            float sz = r * 1.15f * 320f / 122f;
-            DrawSetTransform(c, -spin * 0.1f, Vector2.One);
-            var rect = new Rect2(-sz / 2, -sz / 2, sz, sz);
-            DrawTextureRect(gArt.Lit, rect, false);
-            if (gArt.Emit is not null) DrawTextureRect(gArt.Emit, rect, false, new Color(1, 1, 1, usable ? 1f : near ? 0.7f : 0.35f));
-            DrawSetTransform(Vector2.Zero, 0, Vector2.One);
-        }
-        else
-        {
-            DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, ink, r * 0.34f, true);
-            DrawArc(c, r * 1.15f, 0, Mathf.Tau, 64, new Color(0.45f, 0.43f, 0.42f), r * 0.24f, true);
-        }
-        // dönen parçalar (sahip rengi)
-        int seg = 8;
-        for (int i = 0; i < seg; i++)
-        {
-            float a0 = spin + Mathf.Tau * i / seg;
-            DrawArc(c, r * 1.15f, a0, a0 + Mathf.Tau / seg * 0.55f, 8, near || usable ? col.Lightened(0.25f) : col.Darkened(0.2f), r * 0.14f, true);
-        }
-        // ışık noktaları
-        for (int i = 0; i < 4; i++)
-        {
-            var lp = c + Vector2.FromAngle(-spin * 0.5f + i * Mathf.Pi / 2) * r * 1.42f;
-            DrawCircle(lp, r * 0.07f, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.85f, 0.5f, near ? 1f : 0.5f));
-        }
-
-        if (ch > 0 || pu > 0) DrawGateSurge(c, r, ch, pu, t);
-        string label = (Uzay.Sim.World.AncientGates.IsAncient(gate) ? "◈ " : "→ ") + (dest.Visited ? dest.Name : "?");
-        if (Uzay.Sim.World.GateClosure.IsClosed(_sim, gate))
-        {
-            // kapalı kapı (görev 40): kırmızı mühür çaprazı + kalan süre
-            bool pass = !Uzay.Sim.World.GateClosure.Blocks(_sim, gate);
-            var red = pass ? new Color(1f, 0.8f, 0.3f, 0.8f) : new Color(1f, 0.3f, 0.25f, 0.85f);
-            DrawArc(c, r * 0.95f, 0, Mathf.Tau, 48, red, r * 0.08f, true);
-            DrawLine(c + new Vector2(-r, -r) * 0.6f, c + new Vector2(r, r) * 0.6f, red, r * 0.1f, true);
-            DrawLine(c + new Vector2(-r, r) * 0.6f, c + new Vector2(r, -r) * 0.6f, red, r * 0.1f, true);
-            label += "  " + string.Format(Tr(pass ? "GATE_CLOSED_PASS" : "GATE_CLOSED"), _sim.ClosedGates[gate.Id] / 60f);
-            WorldLabel(c + new Vector2(0, -r * 1.6f - 10), label, red);
-            return;
-        }
-        WorldLabel(c + new Vector2(0, -r * 1.6f - 10), label, usable ? new Color(0.6f, 1f, 1f) : new Color(1f, 0.92f, 0.8f));
+        float r = _sim!.Galaxy.Def.GateRadius * U;
+        float phase = (float)(_sim.Clock.SimSeconds + _sim.Clock.Alpha * SimClock.StepSeconds);
+        if (ChargeGate == gate.Id) phase += Charge * Charge * 4f;
+        var (label, light) = StarGates.Flight(this, gate, _sim, c, r, phase);
+        WorldLabel(c + Vector2.Up * (r * 1.6f + 10), label, light);
     }
 }

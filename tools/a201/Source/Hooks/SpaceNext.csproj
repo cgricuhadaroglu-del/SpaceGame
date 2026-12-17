@@ -1,5 +1,18 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup>
-<Reference Include="Uzay"><HintPath>../ref/Uzay.dll</HintPath></Reference>
-<Reference Include="Uzay.Sim"><HintPath>../ref/Uzay.Sim.dll</HintPath></Reference>
-<Reference Include="GodotSharp"><HintPath>../ref/GodotSharp.dll</HintPath></Reference>
-</ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Uzay"><HintPath>../ref/Uzay.dll</HintPath></Reference>
+    <Reference Include="Uzay.Sim"><HintPath>../ref/Uzay.Sim.dll</HintPath></Reference>
+    <Reference Include="GodotSharp"><HintPath>../ref/GodotSharp.dll</HintPath></Reference>
+    <Compile Include="../../../../game/scripts/GridArt.cs" />
+    <Compile Include="../../../../game/scripts/DeckHatch.cs" />
+    <Compile Include="../../../../game/scripts/StationTraffic.cs" />
+    <Compile Include="../../../../game/scripts/Wreckage.cs" />
+    <Compile Include="../../../../game/scripts/CourierArt.cs" />
+    <Compile Include="../../../../game/scripts/StarGates.cs" />
+  </ItemGroup>
+</Project>
