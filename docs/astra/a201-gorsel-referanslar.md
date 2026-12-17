@@ -11,9 +11,9 @@
 | Building the Ultimate Armada in COSMOTEER MELTDOWN · [36:37](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2197s) · [38:21](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2301s) · [38:29](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2309s) · [38:38](https://www.youtube.com/watch?v=GNdJuP3lKpY&t=2318s) | Dairesel yapı, filonun yanında farklı yoğunluktaki parça kümeleri ve aralarında karanlık boşluklar | Büyük enkazda pruva, omurga ve motoru ayır. Boşlukları koru. Isıyı kırık yüzeylere yerleştir. |
 | EVERSPACE 2 Gameplay Walkthrough · [01:32:55](https://www.youtube.com/watch?v=fozUOqPlXuU&t=5575s) · [06:11:42](https://www.youtube.com/watch?v=fozUOqPlXuU&t=22302s) · [13:55:20](https://www.youtube.com/watch?v=fozUOqPlXuU&t=50120s) | Hangarda konuşma, karanlık bir geçit ve açık alanda bölge adı | Yıldız kapısının ortasını açık bırak. Atlanacak sistemin adını çemberin dışında tut. |
 
-## Kare modül kuralı
+## Kare ve yarım kare kuralı
 
-Referans kareleri yalnızca mekânın okunması ve hareket sırası için kullan. Dışarıdan hazır çizim alma. Gövde, oda, zemin, ışık, efekt, simge ve tayfa parçalarını farklı büyüklükte karelerden kur. Paketleme sırasında düz renk şeritleri karelere açılır. Eğri, gömülü resim, dış bağlantı veya orantısız ölçekleme denetimi geçemez.
+Referans kareleri yalnızca mekânın okunması ve hareket sırası için kullan. Dışarıdan hazır çizim alma. Gövde, oda, zemin, ışık, efekt, simge ve tayfa parçalarını yalnızca farklı büyüklükte karelerden ve bu karelerin köşegen boyunca ikiye bölünmesiyle elde edilen dik ikizkenar üçgenlerden kur. Üçgenler eksenlere hizalı tek bir karenin üç farklı köşesine oturmalı. Gemi döndüğünde bütün hücreler birlikte döner. Paketleme sırasında düz renk şeritleri karelere açılır. Eğri, gömülü resim, dış bağlantı veya orantısız ölçekleme denetimi geçemez.
 
 ## Oyun içinde kontrol
 

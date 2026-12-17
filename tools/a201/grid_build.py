@@ -138,9 +138,9 @@ def art(out):
         svg = ET.fromstring(base)
         x, y, width, height = map(float, svg.attrib['viewBox'].split())
         # A service socket stays square on long rooms and on tapered armor.
-        unit = min(width, height) / 32
-        px = x + (width / 2 - 6 * unit if name.startswith('armor_') else 3 * unit)
-        py = y + height - 10 * unit
+        unit = min(width, height) / 48
+        px = x + (width / 2 - 6 * unit if name.startswith('armor_') else 5 * unit)
+        py = y + height - 13 * unit
         layer = ET.Element('g', fill=color, transform=f'translate({px:g} {py:g}) scale({unit:g})')
         layer.append(port)
         composite = base.replace('</svg>', ET.tostring(layer, encoding='unicode')+'</svg>')
@@ -160,7 +160,8 @@ def art(out):
         base = output.read_text(encoding='utf8')
         svg = ET.fromstring(base)
         # Badges use the original coordinate space, not the padded viewport.
-        w, h = (int(svg.attrib[key])/32 for key in ('width','height'))
+        x0, y0, vw, vh = map(float, svg.attrib['viewBox'].split())
+        w, h = vw/32, vh/32
         if fit_module(svg, part):
             base = ET.tostring(svg, encoding='unicode') + '\n'
             output.write_text(base, encoding='utf8')
@@ -170,12 +171,13 @@ def art(out):
             if part['category'] not in v['categories'] or part.get('tier',1)>v.get('maxTier',4):
                 continue
             side = min(w, h)
-            layer = ET.Element('g', transform=f'translate({(w-side)*16} {(h-side)*16}) scale({side})')
+            layer = ET.Element('g', transform=f'translate({x0+(w-side)*16} {y0+(h-side)*16}) scale({side})')
             layer.append(badges[v['id']])
             textured = base.replace('</svg>',ET.tostring(layer,encoding='unicode')+'</svg>')
             (grid/(part['id']+'@'+v['id']+'.svg')).write_text(textured,encoding='utf8')
-    cells = sum(compile_cells(path) for path in sorted(grid.glob('*.svg')))
-    print(len(parts), 'parts,', len(sprites), 'base SVGs,', cells, 'square cells')
+    geometry = [compile_cells(path) for path in sorted(grid.glob('*.svg'))]
+    squares, triangles = map(sum, zip(*geometry))
+    print(len(parts), 'parts,', len(sprites), 'base SVGs,', squares, 'squares,', triangles, 'half squares')
     shutil.copyfile(source/'modules.txt', grid/'modules.txt')
     strings = (repo/'game/locale/strings.csv').read_text(encoding='utf8')
     labels = [line for line in strings.splitlines() if line.startswith('GRID_')]

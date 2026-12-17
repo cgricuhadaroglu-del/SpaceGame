@@ -1,18 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
-<rect width="32" height="32" fill="#463736"/>
-<rect x="1" y="1" width="30" height="29" fill="#71544a"/>
-<rect x="1" y="1" width="18" height="16" fill="#a57b60"/>
-<rect x="2" y="2" width="12" height="5" fill="#c49770"/>
-<rect x="3" y="12" width="23" height="14" fill="#543a35"/>
-<rect x="11" y="5" width="16" height="17" fill="#903f27"/>
-<rect x="18" y="1" width="9" height="13" fill="#d46b31"/>
-<rect x="12" y="7" width="12" height="11" fill="#e58538"/>
-<rect x="13" y="7" width="6" height="6" fill="#ffc066"/>
-<rect x="17" y="4" width="7" height="5" fill="#ffda83"/>
-<rect x="4" y="17" width="13" height="9" fill="#bf5229"/>
-<rect x="5" y="18" width="9" height="5" fill="#ffae48"/>
-<rect x="9" y="24" width="7" height="7" fill="#bc5a33"/>
-<rect x="21" y="23" width="8" height="6" fill="#422f30"/>
-<rect x="25" y="17" width="5" height="4" fill="#bc8b66"/>
-<rect x="1" y="12" width="6" height="5" fill="#6b4b42"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 32 32">
+  <defs>
+    <g id="nugget">
+      <rect x="1" y="1" width="10" height="10" fill="#632f27"/>
+      <rect x="1" y="1" width="9" height="9" fill="#df6023"/>
+      <polygon points="0,5 5,5 5,0" fill="#ffce6d"/>
+      <polygon points="5,0 5,5 10,5" fill="#ffeea7"/>
+      <polygon points="0,5 5,5 5,10" fill="#ff922c"/>
+      <polygon points="5,5 10,5 5,10" fill="#bb441c"/>
+      <polygon points="1,4 4,4 4,1" fill="#fff3b9"/>
+      <polygon points="10,10 6,10 10,6" fill="#8b321c"/>
+      <rect x="4" y="4" width="2" height="2" fill="#ffbe45"/>
+    </g>
+  </defs>
+  <rect width="32" height="32" fill="#392b2f"/>
+  <rect x="1" y="1" width="30" height="30" fill="#644338"/>
+  <polygon points="1,1 22,1 1,22" fill="#a1785f"/>
+  <polygon points="1,1 12,1 1,12" fill="#c39974"/>
+  <polygon points="1,1 7,1 1,7" fill="#e0bc8c"/>
+  <polygon points="12,2 12,9 5,9" fill="#80604d"/>
+  <rect x="1" y="12" width="7" height="7" fill="#553939"/>
+  <polygon points="1,12 7,12 1,18" fill="#745042"/>
+  <rect x="8" y="9" width="19" height="15" fill="#4e2d2c"/>
+  <rect x="15" y="1" width="14" height="14" fill="#9f4226"/>
+  <polygon points="15,1 24,1 15,10" fill="#de6628"/>
+  <polygon points="29,15 29,6 20,15" fill="#6b2921"/>
+  <rect x="3" y="17" width="16" height="12" fill="#8f3720"/>
+  <polygon points="3,17 13,17 3,27" fill="#c15024"/>
+  <polygon points="18,29 18,21 10,29" fill="#572728"/>
+  <polygon points="3,24 8,24 8,29" fill="#ec7228"/>
+  <polygon points="17,8 17,17 8,17" fill="#f07e25"/>
+  <polygon points="18,17 25,17 18,24" fill="#c14c22"/>
+  <use xlink:href="#nugget" x="17" y="1"/>
+  <use xlink:href="#nugget" x="10" y="8"/>
+  <use xlink:href="#nugget" x="4" y="16"/>
+  <use xlink:href="#nugget" transform="translate(19 13) scale(0.5)"/>
+  <use xlink:href="#nugget" transform="translate(10 24) scale(0.5)"/>
+  <polygon points="29,16 29,21 24,21" fill="#bd8558"/>
+  <polygon points="24,21 29,21 24,26" fill="#8d6349"/>
+  <polygon points="31,30 31,21 22,30" fill="#493337"/>
+  <rect x="21" y="25" width="4" height="3" fill="#482827"/>
+  <polygon points="21,25 24,25 21,28" fill="#a04c2b"/>
+  <rect x="2" y="7" width="3" height="3" fill="#88442a"/>
+  <polygon points="2,7 5,7 2,10" fill="#ffb343"/>
+  <rect x="27" y="14" width="2" height="2" fill="#ff8734"/>
+  <rect x="15" y="20" width="2" height="2" fill="#ffbc52"/>
 </svg>

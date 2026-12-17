@@ -35,4 +35,41 @@
 <rect x="92" y="17" width="26" height="8" fill="#74828c"/>
 <rect x="92" y="39" width="26" height="8" fill="#74828c"/>
 <rect x="110" y="21" width="7" height="22" fill="#a0acb2"/>
+<defs>
+  <g id="cathode">
+    <polygon points="0,0 9,0 0,9" fill="#c7d1d0"/>
+    <polygon points="7,0 14,0 14,7" fill="#74828c"/>
+    <polygon points="0,23 9,32 0,32" fill="#34424d"/>
+    <polygon points="6,32 14,32 14,24" fill="#202c36"/>
+    <rect x="5" y="7" width="4" height="3" fill="#c6fff7"/>
+    <rect x="3" y="13" width="8" height="2" fill="#3c909a"/>
+    <rect x="3" y="19" width="8" height="2" fill="#26616e"/>
+    <rect x="5" y="24" width="4" height="3" fill="#1d3945"/>
+  </g>
+  <g id="probe">
+    <polygon points="0,0 11,0 0,11" fill="#a0acb2"/>
+    <polygon points="2,1 8,1 2,7" fill="#c7d1d0"/>
+    <rect x="11" width="16" height="6" fill="#202c36"/>
+    <rect x="13" y="1" width="5" height="3" fill="#5ee4e2"/>
+    <rect x="20" y="1" width="4" height="3" fill="#3c909a"/>
+  </g>
+</defs>
+<defs>
+  <g id="facet">
+    <polygon points="4,8 13,8 4,17" fill="#64e1d9"/>
+    <polygon points="8,34 17,34 17,25" fill="#3c909a"/>
+    <polygon points="6,13 14,13 6,21" fill="#afffe5"/>
+    <polygon points="8,19 13,19 13,24" fill="#ffffff"/>
+    <polygon points="2,2 8,2 2,8" fill="#e4eddd"/>
+    <rect x="4" y="26" width="13" height="2" fill="#317778"/>
+    <rect x="5" y="36" width="4" height="2" fill="#d8ffff"/>
+    <rect x="11" y="36" width="4" height="2" fill="#265662"/>
+  </g>
+</defs>
+<use href="#facet" x="13" y="11"/><use href="#facet" x="40" y="11"/><use href="#facet" x="67" y="11"/>
+<use href="#probe" x="95" y="11"/><use href="#probe" transform="translate(122 53) rotate(180)"/>
+<rect x="111" y="26" width="5" height="11" fill="#465460"/>
+<rect x="112" y="28" width="3" height="6" fill="#d8ffff"/>
+<polygon points="117,27 124,20 117,20" fill="#c7d1d0"/>
+<polygon points="117,37 124,44 117,44" fill="#465460"/>
 </svg>

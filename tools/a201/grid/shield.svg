@@ -14,6 +14,34 @@
       <rect x="62" y="-71.5" width="2" height="2.5"/><rect x="64" y="-70" width="2" height="2.75"/>
       <rect x="66" y="-68" width="2" height="2.25"/>
     </g>
+    <g id="junction">
+      <polygon points="0,0 0,-3 3,0" fill="#91eaff" opacity=".33"/>
+      <polygon points="0,0 0,-3 -3,0" fill="#b5f6ff" opacity=".30"/>
+      <polygon points="0,0 0,3 3,0" fill="#4c99ed" opacity=".29"/>
+      <polygon points="0,0 0,3 -3,0" fill="#60c9ef" opacity=".28"/>
+      <rect x="-.75" y="-.75" width="1.5" height="1.5" fill="#baf6ff" opacity=".19"/>
+      <rect x="-4" y="-.5" width="1" height="1" fill="#6cdfff" opacity=".28"/>
+      <rect x="3" y="-.5" width="1" height="1" fill="#6cdfff" opacity=".28"/>
+    </g>
+    <g id="circuit">
+      <use xlink:href="#junction" y="-91"/>
+      <use xlink:href="#junction" x="35" y="-84"/>
+      <use xlink:href="#junction" x="64" y="-64"/>
+      <use xlink:href="#junction" x="84" y="-35"/>
+      <g fill="#72e2f6" opacity=".184">
+        <polygon points="16,-91 16,-88 13,-91"/><polygon points="16,-91 16,-88 19,-91"/>
+        <polygon points="52,-76 52,-73 49,-76"/><polygon points="52,-76 52,-73 55,-76"/>
+        <polygon points="76,-52 73,-52 76,-55"/><polygon points="76,-52 73,-52 76,-49"/>
+        <polygon points="91,-16 88,-16 91,-19"/><polygon points="91,-16 88,-16 91,-13"/>
+      </g>
+      <g fill="#6ab0ff" opacity=".066">
+        <polygon points="4,-89 4,-80 13,-89"/><polygon points="17,-87 17,-78 26,-87"/>
+        <polygon points="29,-83 29,-76 36,-83"/><polygon points="41,-79 41,-73 47,-79"/>
+        <polygon points="51,-72 51,-66 57,-72"/><polygon points="60,-64 60,-58 66,-64"/>
+        <polygon points="71,-53 71,-47 77,-53"/><polygon points="79,-39 79,-33 85,-39"/>
+        <polygon points="85,-23 85,-17 91,-23"/><polygon points="88,-11 88,-5 94,-11"/>
+      </g>
+    </g>
     <g id="quarter">
       <use xlink:href="#segment"/><use xlink:href="#segment" transform="rotate(270) scale(1 -1)"/>
     </g>
@@ -36,10 +64,12 @@
     <use xlink:href="#field" transform="scale(.853)" opacity=".138"/>
     <use xlink:href="#field" transform="scale(.872)" opacity=".159"/>
     <use xlink:href="#field" transform="scale(.892)" opacity=".174"/>
-    <use xlink:href="#field" transform="scale(.912)" opacity=".191"/>
-    <use xlink:href="#field" transform="scale(.933)" opacity=".211"/>
-    <use xlink:href="#field" transform="scale(.954)" opacity=".224"/>
+    <use xlink:href="#field" transform="scale(.912)" opacity=".178"/>
+    <use xlink:href="#field" transform="scale(.933)" opacity=".196"/>
+    <use xlink:href="#field" transform="scale(.954)" opacity=".188"/>
   </g>
-  <use xlink:href="#field" transform="scale(.977)" fill="#488df7" opacity=".31"/>
-  <use xlink:href="#field" fill="#64d9ff" opacity=".638"/>
+  <use xlink:href="#field" transform="scale(.977)" fill="#488df7" opacity=".266"/>
+  <use xlink:href="#field" fill="#64d9ff" opacity=".608"/>
+  <use xlink:href="#circuit"/><use xlink:href="#circuit" transform="rotate(90)"/>
+  <use xlink:href="#circuit" transform="rotate(180)"/><use xlink:href="#circuit" transform="rotate(270)"/>
 </svg>

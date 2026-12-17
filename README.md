@@ -6,6 +6,8 @@ Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. 
 
 ## Bu sürüm
 
+Gövde, ekipman, tayfa, gezegen ve efektlerde iki şekil kullanılıyor. Kareler ana kütleyi, karenin köşegenden kesilmiş yarıları ise eğimli kenarları ve küçük mekanik ayrıntıları oluşturuyor. Uzun bölmelerde yük ve kaplama desenleri kare düzenini koruyor.
+
 Serbest atölyede **Kapılar** sekmesini aç. İki odanın ortak duvarına sol tıklayarak kapı ekle, sağ tıklayarak kaldır. **Yolu dene** ile başlangıç ve bitiş hücrelerini seç. Tayfa geçerken iki kanat yana çekilir. Uçuşta mavi ışık bekleme, yeşil geçiş, kırmızı tehlike anlamına gelir.
 
 A201 ile büyük gemilerde otomatik kapı yerleşimindeki 64 bağlantı sınırı kaldırıldı. 27 parça ve 26 varyantın görselleri hücre ölçülerine göre ortalandı.

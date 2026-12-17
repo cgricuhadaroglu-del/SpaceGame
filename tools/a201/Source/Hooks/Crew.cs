@@ -30,6 +30,34 @@ public static partial class Hooks
     static Rect2 DeckSprite(Vector2 center, float side) =>
         new(center - Vector2.One * (side * .5f), Vector2.One * side);
 
+    // A square room can use the entire artwork. Rectangular rooms repeat it
+    // on deck cells. A fill boundary clips both rectangles at the same ratio.
+    static void DeckSquares(CanvasItem target, Texture2D texture, Rect2 area, Color tint,
+                            float filled = 1f, float unit = DeckUnit)
+    {
+        if (unit <= 0 || area.Size.X <= 0 || area.Size.Y <= 0) return;
+        float side = area.Size.X == area.Size.Y ? area.Size.X : unit;
+        float end = area.Size.X * Mathf.Clamp(filled, 0f, 1f);
+        int rows = Mathf.RoundToInt(area.Size.Y / side);
+        int cols = Mathf.RoundToInt(area.Size.X / side);
+        for (int col = 0; col < cols; ++col)
+        {
+            float x = col * side;
+            float width = Mathf.Min(side, end - x);
+            if (width <= 0) break;
+            for (int row = 0; row < rows; ++row)
+            {
+                float y = row * side;
+                var box = new Rect2(area.Position + new Vector2(x, y), new Vector2(width, side));
+                if (width == side)
+                    target.DrawTextureRect(texture, box, false, tint);
+                else
+                    target.DrawTextureRectRegion(texture, box,
+                        new Rect2(Vector2.Zero, texture.GetSize() * new Vector2(width / side, 1f)), tint);
+            }
+        }
+    }
+
     static void DeckImage(CanvasItem target, ShipDesign design, PlacedPart p, float hp,
                           int slot, Color tint, float filled = 1f)
     {
@@ -39,22 +67,27 @@ public static partial class Hooks
         var size = new Vector2(p.Def.Width, p.Def.Height) * DeckUnit;
         var rect = new Rect2(-size * .5f, size);
         target.DrawSetTransform(bounds.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
-        if (filled >= 1f)
-            target.DrawTextureRect(GridTexture(ModuleArt197(p.Def,null)),rect,false,tint*tintHp);
-        else
+        if (filled < 1f)
+            DeckSquares(target, GridTexture("corridor"), rect, tintHp);
+        if (filled > 0f)
         {
-            // An empty hold shows bare deck. Reveal only the occupied portion
-            // of the storage artwork without stretching the crates.
-            Place(target, "rooms", 13, rect, tintHp);
-            if (filled > 0f && Art("rooms", slot) is { } storage)
+            // Keep the same storage artwork up to and including 100% full.
+            // The launcher rack is a 2:1 weapon sprite, the magazine is square.
+            string art = slot switch
             {
-                var visible = new Vector2(filled, 1f);
-                target.DrawTextureRectRegion(storage, new Rect2(rect.Position, size * visible),
-                    new Rect2(Vector2.Zero, storage.GetSize() * visible), tint * tintHp);
-            }
+                4 when size.X != size.Y => "cell",
+                8 when size.X != size.Y => "cargo",
+                12 when size.X != size.Y => "magazine",
+                _ => ModuleArt197(p.Def, null)
+            };
+            var texture = GridTexture(art);
+            if (texture.GetWidth() == texture.GetHeight())
+                DeckSquares(target, texture, rect, tint * tintHp, filled);
+            else
+                target.DrawTextureRect(texture, rect, false, tint * tintHp);
         }
         if (hp < .5f && slot != 13)
-            Place(target, "parts", 15, rect, new Color(1f, 1f, 1f, hp <= 0f ? .82f : .42f));
+            DeckSquares(target, GridTexture("soot"), rect, new Color(1f, 1f, 1f, hp <= 0f ? .82f : .42f));
         target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
     }
 
@@ -116,9 +149,12 @@ public static partial class Hooks
         {
             float maximum = Capacitors.Max(ship);
             if (maximum <= 0f || ship.Charge <= 0f) return;
-            var area = DeckBounds(ship.Design, p);
+            var size = new Vector2(p.Def.Width, p.Def.Height) * DeckUnit;
             float power = Mathf.Clamp(ship.Charge / maximum, 0f, 1f);
-            Place(target, "rooms", 4, area, new Color(.46f, 1.4f, 1.85f, power));
+            target.DrawSetTransform(DeckBounds(ship.Design, p).GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+            DeckSquares(target, GridTexture("cell"), new Rect2(-size * .5f, size),
+                        new Color(.46f, 1.4f, 1.85f, power));
+            target.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
             return;
         }
         // Low-detail simulations have no agent list. Occupy the bridge in this

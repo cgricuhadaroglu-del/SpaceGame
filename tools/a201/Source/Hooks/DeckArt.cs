@@ -54,7 +54,10 @@ public static partial class Hooks
             var raw=new Vector2(def.Width,def.Height)*u;
             var rect=new Rect2(origin+new Vector2(p.CX,p.CY)*u-raw*.5f,raw);
             var color=Logistics.IsQuarters(def)?new Color("c2dded"):Colors.White;
-            Mount197(layer,key,rect,Mathf.DegToRad(p.Rot),new Color(color,fade*strength));
+            layer.DrawSetTransform(rect.GetCenter(), Mathf.DegToRad(p.Rot), Vector2.One);
+            DeckSquares(layer, GridTexture(key), new Rect2(-raw * .5f, raw),
+                        new Color(color, fade * strength), unit: u);
+            layer.DrawSetTransform(Vector2.Zero, 0f, Vector2.One);
         }
     }
     static void Paint200(CanvasItem layer,HullDef hull,DeckPlan? deck,Vector2 origin,float u,HullCells? cells=null,float exterior=0)

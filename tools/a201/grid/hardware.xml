@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tiles>
   <!-- One 8 × 8 equipment tile, top edge faces the main light. -->
-  <g id="A"><rect width="8" height="8" fill="#697982"/><rect width="8" height="1" fill="#b6c5c8"/><rect y="1" width="7" height="6" fill="#929fa5"/><rect x="1" y="2" width="1" height="1" fill="#c9d2d1"/></g>
-  <g id="B"><rect width="8" height="8" fill="#424f5b"/><rect width="7" height="7" fill="#73828a"/><rect width="7" height="1" fill="#a2b2b9"/></g>
-  <g id="C"><rect width="8" height="8" fill="#253440"/><rect width="7" height="7" fill="#475865"/><rect width="7" height="1" fill="#778a94"/><rect x="5" y="5" width="1" height="1" fill="#243541"/></g>
-  <g id="D"><rect width="8" height="8" fill="#1a2833"/><rect x="1" y="2" width="6" height="6" fill="#303e48"/></g>
-  <g id="E"><rect width="8" height="8" fill="#364654"/><rect x="1" y="1" width="6" height="6" fill="#c5d0cd"/><rect x="1" y="5" width="6" height="2" fill="#829399"/></g>
-  <g id="F"><rect width="8" height="8" fill="#74818a"/><rect width="8" height="1" fill="#818f98"/><rect width="1" height="8" fill="#67757e"/></g>
-  <g id="G"><rect width="8" height="8" fill="#243440"/><rect x="1" y="1" width="6" height="1" fill="#74848c"/><rect x="1" y="3" width="6" height="1" fill="#627482"/><rect x="1" y="5" width="6" height="1" fill="#526774"/></g>
-  <g id="H"><rect width="8" height="8" fill="#263640"/><rect y="1" width="8" height="5" fill="#707e88"/><rect y="1" width="8" height="1" fill="#b1bfbf"/><rect y="4" width="8" height="1" fill="#87939a"/></g>
-  <g id="I"><rect width="8" height="8" fill="#263640"/><rect x="1" width="5" height="8" fill="#758792"/><rect x="1" width="1" height="8" fill="#a4b3b9"/></g>
-  <g id="J"><rect width="8" height="8" fill="#242f37"/><rect x="1" y="1" width="6" height="6" fill="#657782"/><rect x="2" y="2" width="4" height="4" fill="#344650"/><rect x="3" y="3" width="2" height="2" fill="#b9c5c4"/></g>
-  <g id="K"><rect width="8" height="8" fill="#13202b"/></g>
-  <g id="L"><rect width="8" height="8" fill="#1e3241"/><rect x="1" y="1" width="6" height="5" fill="#40778a"/><rect x="1" y="1" width="6" height="1" fill="#8ad5db"/><rect x="2" y="3" width="3" height="1" fill="#6fc0d0"/></g>
-  <g id="M"><rect width="8" height="8" fill="#202c36"/><rect x="1" width="6" height="7" fill="#6c8392"/><rect x="2" y="1" width="4" height="5" fill="#9eb1b7"/><rect x="2" y="1" width="4" height="1" fill="#d7ddcd"/></g>
-  <g id="N"><rect width="8" height="8" fill="#27313b"/><rect x="1" y="1" width="6" height="6" fill="#885637"/><rect x="1" y="1" width="6" height="1" fill="#c19b6c"/><rect x="3" y="2" width="2" height="5" fill="#4e4745"/></g>
-  <g id="O"><rect width="8" height="8" fill="#834d31"/><rect width="7" height="6" fill="#d78040"/><rect width="7" height="1" fill="#ffd081"/></g>
-  <g id="P"><rect width="8" height="8" fill="#27303c"/><rect x="1" y="1" width="6" height="6" fill="#b87e49"/><rect x="1" y="1" width="6" height="1" fill="#e6b872"/><rect x="3" y="1" width="2" height="6" fill="#6d5446"/><rect x="1" y="3" width="6" height="1" fill="#3a4142"/></g>
-  <g id="R"><rect width="8" height="8" fill="#733f39"/><rect width="7" height="7" fill="#b35645"/><rect width="7" height="1" fill="#ed9880"/></g>
-  <g id="S"><rect width="8" height="8" fill="#264453"/><rect x="1" width="6" height="7" fill="#4e7793"/><rect x="1" width="6" height="1" fill="#8bbfd1"/><rect y="4" width="8" height="1" fill="#325471"/></g>
-  <g id="T"><rect width="8" height="8" fill="#255a59"/><rect x="1" y="1" width="6" height="6" fill="#66bea9"/><rect x="1" y="1" width="6" height="2" fill="#a2e4c8"/></g>
-  <g id="U"><rect width="8" height="8" fill="#273740"/><rect x="1" y="1" width="6" height="3" fill="#5c737b"/><rect x="2" y="4" width="4" height="2" fill="#e2ae60"/></g>
-  <g id="V"><rect width="8" height="8" fill="#272e37"/><rect width="8" height="2" fill="#8d6755"/><rect y="2" width="8" height="3" fill="#c18852"/><rect y="2" width="8" height="1" fill="#ecc59b"/></g>
-  <g id="W"><rect width="8" height="8" fill="#bbc1bc"/><rect width="8" height="2" fill="#e9e5ce"/></g>
-  <g id="X"><rect width="8" height="8" fill="#27343c"/><rect x="1" y="1" width="6" height="6" fill="#50736a"/><rect x="2" y="2" width="4" height="4" fill="#c3ffcf"/></g>
-  <g id="Y"><rect width="8" height="8" fill="#84612f"/><rect x="1" y="1" width="6" height="6" fill="#efbb58"/><rect x="2" y="2" width="4" height="2" fill="#ffe7a0"/></g>
-  <g id="Z"><rect width="8" height="8" fill="#233244"/><rect x="1" y="1" width="6" height="6" fill="#5e5374"/><rect x="2" y="2" width="4" height="4" fill="#b99fd7"/></g>
+  <g id="A"><rect width="8" height="8" fill="#697982"/><rect width="8" height="1" fill="#b6c5c8"/><rect y="1" width="7" height="6" fill="#929fa5"/><rect x="1" y="2" width="1" height="1" fill="#c9d2d1"/><polygon points="7,7 3,7 7,3" fill="#83949d"/><rect x="6" width="2" height="1" fill="#d9e3df"/></g>
+  <g id="B"><rect width="8" height="8" fill="#424f5b"/><rect width="7" height="7" fill="#73828a"/><rect width="7" height="1" fill="#a2b2b9"/><polygon points="0,0 4,0 0,4" fill="#bcc8c9" opacity=".47"/><polygon points="7,7 3,7 7,3" fill="#566572"/><rect x="5" y="5" width="1" height="1" fill="#273c4b"/></g>
+  <g id="C"><rect width="8" height="8" fill="#253440"/><rect width="7" height="7" fill="#475865"/><rect width="7" height="1" fill="#778a94"/><rect x="5" y="5" width="1" height="1" fill="#243541"/><polygon points="1,1 5,1 1,5" fill="#516471"/><polygon points="7,7 3,7 7,3" fill="#1d2834" opacity=".3"/><rect x="5" y="4" width="1" height="1" fill="#9caeb8"/></g>
+  <g id="D"><rect width="8" height="8" fill="#1a2833"/><rect x="1" y="2" width="6" height="6" fill="#303e48"/><polygon points="1,2 7,2 1,8" fill="#263746"/><rect x="6" y="1" width="1" height="1" fill="#536673"/></g>
+  <g id="E"><rect width="8" height="8" fill="#364654"/><rect x="1" y="1" width="6" height="6" fill="#c5d0cd"/><rect x="1" y="5" width="6" height="2" fill="#829399"/><polygon points="1,1 5,1 1,5" fill="#f6f6de"/><rect x="5" y="2" width="1" height="4" fill="#708a93"/></g>
+  <g id="F"><rect width="8" height="8" fill="#74818a"/><rect width="8" height="1" fill="#818f98"/><rect width="1" height="8" fill="#67757e"/><rect x="7.5" width=".5" height="8" fill="#5d6d78"/><polygon points="0,8 2,8 0,6" fill="#52636e"/><polygon points="8,0 6,0 8,2" fill="#c0cccd" opacity=".64"/></g>
+  <g id="G"><rect width="8" height="8" fill="#243440"/><rect x="1" y="1" width="6" height="1" fill="#74848c"/><rect x="1" y="3" width="6" height="1" fill="#627482"/><rect x="1" y="5" width="6" height="1" fill="#526774"/><polygon points="7,6 2,6 7,1" fill="#0b1521" opacity=".4"/><rect x="1" y="1" width="1" height="5" fill="#9eb0b5" opacity=".45"/></g>
+  <g id="H"><rect width="8" height="8" fill="#263640"/><rect y="1" width="8" height="5" fill="#707e88"/><rect y="1" width="8" height="1" fill="#b1bfbf"/><rect y="4" width="8" height="1" fill="#87939a"/><polygon points="0,1 3,1 0,4" fill="#ccdcdd"/><polygon points="8,6 4,6 8,2" fill="#475869"/><rect x="2" y="3" width="2" height="1" fill="#526577"/></g>
+  <g id="I"><rect width="8" height="8" fill="#263640"/><rect x="1" width="5" height="8" fill="#758792"/><rect x="1" width="1" height="8" fill="#a4b3b9"/><polygon points="1,0 1,3 4,0" fill="#ccdcdd"/><polygon points="6,8 6,4 2,8" fill="#475869"/><rect x="3" y="2" width="1" height="2" fill="#526577"/></g>
+  <g id="J"><rect width="8" height="8" fill="#242f37"/><rect x="1" y="1" width="6" height="6" fill="#657782"/><rect x="2" y="2" width="4" height="4" fill="#344650"/><rect x="3" y="3" width="2" height="2" fill="#b9c5c4"/><polygon points="1,1 4,1 1,4" fill="#c2d0d1"/><polygon points="7,7 4,7 7,4" fill="#4a5867"/><rect x="3" y="3" width="1" height="1" fill="#ecf1e9"/></g>
+  <g id="K"><rect width="8" height="8" fill="#13202b"/><polygon points="0,0 4,0 0,4" fill="#0b1520"/></g>
+  <g id="L"><rect width="8" height="8" fill="#1e3241"/><rect x="1" y="1" width="6" height="5" fill="#40778a"/><rect x="1" y="1" width="6" height="1" fill="#8ad5db"/><rect x="2" y="3" width="3" height="1" fill="#6fc0d0"/><polygon points="1,2 5,2 1,6" fill="#72f4f3" opacity=".44"/><rect x="5" y="5" width="2" height="1" fill="#2e5663"/><rect x="1" y="6" width="1" height="1" fill="#f3df98"/></g>
+  <g id="M"><rect width="8" height="8" fill="#202c36"/><rect x="1" width="6" height="7" fill="#6c8392"/><rect x="2" y="1" width="4" height="5" fill="#9eb1b7"/><rect x="2" y="1" width="4" height="1" fill="#d7ddcd"/><polygon points="2,1 5,1 2,4" fill="#eef3e4"/><rect x="4" y="5" width="1" height="1" fill="#36505c"/></g>
+  <g id="N"><rect width="8" height="8" fill="#27313b"/><rect x="1" y="1" width="6" height="6" fill="#885637"/><rect x="1" y="1" width="6" height="1" fill="#c19b6c"/><rect x="3" y="2" width="2" height="5" fill="#4e4745"/><polygon points="1,2 1,6 5,2" fill="#d9985e" opacity=".5"/><rect x="3" y="2" width="2" height="1" fill="#e9cca3"/><rect x="3" y="5" width="2" height="1" fill="#2e3442"/></g>
+  <g id="O"><rect width="8" height="8" fill="#834d31"/><rect width="7" height="6" fill="#d78040"/><rect width="7" height="1" fill="#ffd081"/><polygon points="1,1 5,1 1,5" fill="#ffa756"/><polygon points="7,6 3,6 7,2" fill="#a74e2d"/><rect x="1" y="5" width="2" height="1" fill="#572823"/></g>
+  <g id="P"><rect width="8" height="8" fill="#27303c"/><rect x="1" y="1" width="6" height="6" fill="#b87e49"/><rect x="1" y="1" width="6" height="1" fill="#e6b872"/><rect x="3" y="1" width="2" height="6" fill="#6d5446"/><rect x="1" y="3" width="6" height="1" fill="#3a4142"/><polygon points="7,7 3,7 7,3" fill="#4b3028" opacity=".45"/><rect x="3" y="3" width="2" height="2" fill="#ddd3b1"/></g>
+  <g id="R"><rect width="8" height="8" fill="#733f39"/><rect width="7" height="7" fill="#b35645"/><rect width="7" height="1" fill="#ed9880"/><polygon points="7,7 2,7 7,2" fill="#833e39"/><rect x="1" y="5" width="2" height="1" fill="#e69273"/></g>
+  <g id="S"><rect width="8" height="8" fill="#264453"/><rect x="1" width="6" height="7" fill="#4e7793"/><rect x="1" width="6" height="1" fill="#8bbfd1"/><rect y="4" width="8" height="1" fill="#325471"/><polygon points="1,1 6,1 1,6" fill="#b8eaf1" opacity=".3"/><rect x="6" y="3" width="1" height="4" fill="#243849"/></g>
+  <g id="T"><rect width="8" height="8" fill="#255a59"/><rect x="1" y="1" width="6" height="6" fill="#66bea9"/><rect x="1" y="1" width="6" height="2" fill="#a2e4c8"/><polygon points="1,1 6,1 1,6" fill="#c0f6e1" opacity=".48"/><polygon points="7,7 4,7 7,4" fill="#2b817c"/></g>
+  <g id="U"><rect width="8" height="8" fill="#273740"/><rect x="1" y="1" width="6" height="3" fill="#5c737b"/><rect x="2" y="4" width="4" height="2" fill="#e2ae60"/><polygon points="1,1 4,1 1,4" fill="#b5ccca"/><rect x="2" y="4" width="2" height="1" fill="#ffe5a3"/></g>
+  <g id="V"><rect width="8" height="8" fill="#272e37"/><rect width="8" height="2" fill="#8d6755"/><rect y="2" width="8" height="3" fill="#c18852"/><rect y="2" width="8" height="1" fill="#ecc59b"/><polygon points="0,2 4,2 0,6" fill="#ffe1a2" opacity=".37"/><rect x="6" y="1" width="1" height="5" fill="#61372f"/></g>
+  <g id="W"><rect width="8" height="8" fill="#bbc1bc"/><rect width="8" height="2" fill="#e9e5ce"/><polygon points="0,0 6,0 0,6" fill="#f5eed9"/><rect y="6" width="8" height="1" fill="#9eaaa9"/></g>
+  <g id="X"><rect width="8" height="8" fill="#27343c"/><rect x="1" y="1" width="6" height="6" fill="#50736a"/><rect x="2" y="2" width="4" height="4" fill="#c3ffcf"/><polygon points="2,2 6,2 2,6" fill="#f6fff8"/><rect x="6" y="6" width="1" height="1" fill="#33ad96"/></g>
+  <g id="Y"><rect width="8" height="8" fill="#84612f"/><rect x="1" y="1" width="6" height="6" fill="#efbb58"/><rect x="2" y="2" width="4" height="2" fill="#ffe7a0"/><polygon points="1,1 5,1 1,5" fill="#fff0a4"/><polygon points="7,7 4,7 7,4" fill="#c88038"/></g>
+  <g id="Z"><rect width="8" height="8" fill="#233244"/><rect x="1" y="1" width="6" height="6" fill="#5e5374"/><rect x="2" y="2" width="4" height="4" fill="#b99fd7"/><polygon points="1,1 6,1 1,6" fill="#d1beff" opacity=".4"/><polygon points="6,6 3,6 6,3" fill="#8d78b5"/></g>
   <g id="a"><rect width="8" height="8" fill="#9eabaf"/></g>
   <g id="b"><rect width="8" height="8" fill="#8898a0"/></g>
   <g id="c"><rect width="8" height="8" fill="#65757f"/></g>
@@ -52,4 +52,17 @@
   <g id="2"><rect width="8" height="8" fill="#ffffff" opacity=".28"/></g>
   <g id="3"><rect width="8" height="8" fill="#ffffff" opacity=".55"/></g>
   <g id="4"><rect width="8" height="8" fill="#ffffff" opacity=".82"/></g>
+  <!-- White mask cuts, occupied right angle at NW, NE, SE, SW. -->
+  <g id="k"><polygon points="0,0 8,0 0,8" fill="#ffffff"/></g>
+  <g id="l"><polygon points="0,0 8,0 8,8" fill="#ffffff"/></g>
+  <g id="n"><polygon points="0,8 8,8 8,0" fill="#ffffff"/></g>
+  <g id="q"><polygon points="0,0 0,8 8,8" fill="#ffffff"/></g>
+  <!-- Armor cuts carry a thin diagonal rim, with a shaded inner skin. -->
+  <g id="5"><polygon points="0,0 8,0 0,8" fill="#27323b"/><polygon points="0,0 6,0 0,6" fill="#81939c"/></g>
+  <g id="6"><polygon points="0,0 8,0 8,8" fill="#526777"/><polygon points="2,0 8,0 8,6" fill="#9eacb5"/></g>
+  <g id="7"><polygon points="0,8 8,8 8,0" fill="#263643"/><polygon points="2,8 8,8 8,2" fill="#bac9c9"/><polygon points="4,8 8,8 8,4" fill="#7f949f"/></g>
+  <g id="8"><polygon points="0,0 0,8 8,8" fill="#253746"/><polygon points="0,2 0,8 6,8" fill="#b7c5ca"/><polygon points="0,4 0,8 4,8" fill="#85959f"/></g>
+  <g id="9"><polygon points="0,0 8,0 0,8" fill="#1a242c" opacity=".9"/><polygon points="0,0 3,0 0,3" fill="#be6842"/></g>
+  <g id="0"><polygon points="8,0 8,8 0,8" fill="#1b2b37" opacity=".87"/><polygon points="5,8 8,8 8,5" fill="#899799"/></g>
+  <g id="f"><rect width="8" height="8" fill="#8395a0"/><polygon points="0,0 8,0 0,8" fill="#96a4ad"/><rect x="1" y="1" width="4" height="1" fill="#c4cfd1"/><rect x="6" y="6" width="1" height="1" fill="#566b76"/></g>
 </tiles>

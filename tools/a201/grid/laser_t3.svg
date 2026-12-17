@@ -61,4 +61,37 @@
 <rect x="104" y="18" width="14" height="26" fill="#763539"/>
 <rect x="107" y="22" width="8" height="18" fill="#ee5c51"/>
 <rect x="109" y="27" width="19" height="8" fill="#ffddbc"/>
+<defs>
+  <g id="lenscap">
+    <polygon points="0,0 9,0 0,9" fill="#c7d1d0"/>
+    <polygon points="23,0 32,0 32,9" fill="#a0acb2"/>
+    <polygon points="0,23 0,32 9,32" fill="#465460"/>
+    <polygon points="23,32 32,23 32,32" fill="#34424d"/>
+    <polygon points="6,6 14,6 6,14" fill="#822e37"/>
+    <polygon points="18,25 26,17 26,25" fill="#822e37"/>
+    <polygon points="11,10 15,10 11,14" fill="#ffb092"/>
+    <rect x="14" y="12" width="4" height="4" fill="#fffbde"/>
+    <rect x="3" y="13" width="3" height="5" fill="#f88b74"/>
+    <rect x="26" y="13" width="3" height="5" fill="#f88b74"/>
+  </g>
+  <g id="shutter">
+    <rect width="19" height="9" fill="#202c36"/>
+    <polygon points="0,0 9,0 0,9" fill="#a0acb2"/>
+    <polygon points="10,0 19,0 19,9" fill="#74828c"/>
+    <rect x="6" y="4" width="7" height="3" fill="#e6574b"/>
+    <rect x="7" y="4" width="4" height="1" fill="#ffd0ab"/>
+  </g>
+</defs>
+<use href="#lenscap" x="4" y="2"/><use href="#lenscap" x="4" y="32"/>
+<use href="#shutter" x="56" y="21"/><use href="#shutter" transform="translate(92 42) rotate(180)"/>
+<polygon points="98,8 107,8 98,17" fill="#c7d1d0"/>
+<polygon points="98,46 107,55 98,55" fill="#34424d"/>
+<polygon points="104,18 114,18 104,28" fill="#bc4f4c"/>
+<polygon points="104,34 114,44 104,44" fill="#842c3b"/>
+<rect x="111" y="29" width="17" height="4" fill="#fffbde"/>
+<rect x="118" y="21" width="7" height="4" fill="#202c36"/>
+<rect x="118" y="39" width="7" height="4" fill="#202c36"/>
+<rect x="120" y="22" width="4" height="2" fill="#eb544c"/>
+<rect x="120" y="40" width="4" height="2" fill="#eb544c"/>
+<rect x="44" y="29" width="2" height="5" fill="#ffdfaa"/>
 </svg>

@@ -5,6 +5,7 @@
       "version": "0.201",
       "date": "2026-12-17",
       "tr": [
+        "Kareler ve köşegenden kesilmiş yarım kareler artık bütün nesnelerin yapı taşları. Zırh yüzeyleri, silahlar, istasyonlar ve odalar daha ayrıntılı. Dikdörtgen bölmelerde kaplama ve yükler oranlarını koruyor.",
         "İnce sürgüler tayfa geçerken duvara çekiliyor. Tayfanın taşıdığı enerji hücresini, top mermisini ve füzeyi teslimata kadar izleyebilirsin.",
         "Yıldız kapısında şarj ışıkları kare basamaklar boyunca ilerler. Kırmızı mühür geçidin kapalı olduğunu gösterir.",
         "Kurye, römorkör ve yük gemisi istasyonun iskelelerine yanaşıyor. Maden topladıkça asteroit dıştan içe küçülüyor. Savaşta kopan gövde parçaları ayrılıp soğuyor.",
@@ -13,6 +14,7 @@
         "Kaptan ve tayfa için 30 beceri eklendi. Her tayfa üyesi kendi puanlarını harcar. Kaptan bir ustalık seçip keşif, üretim veya komutada uzmanlaşabilir."
       ],
       "en": [
+        "All object art now uses squares and diagonal half-squares. Hulls, weapons, stations and rooms have finer mechanical details. Panels and cargo keep their proportions in rectangular rooms.",
         "Slim doors slide into the wall as crew pass. Follow power cells, cannon shells and missiles from pickup to delivery.",
         "Charging lights move along the stepped rails of the star gate. A red seal marks a blocked gate.",
         "Couriers, tugs and freighters approach station berths. Mining removes asteroid cells from the outside in. Broken hull sections drift apart and cool after a battle.",

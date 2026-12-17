@@ -54,4 +54,36 @@
 <use href="#control" x="50" y="21"/>
 <rect x="29" y="14" width="18" height="4" fill="#202c36"/>
 <rect x="29" y="46" width="18" height="4" fill="#202c36"/>
+<defs>
+  <g id="exhaust">
+    <polygon points="0,0 12,0 0,12" fill="#465460"/>
+    <polygon points="0,0 8,0 0,8" fill="#a0acb2"/>
+    <polygon points="0,12 0,24 12,24" fill="#34424d"/>
+    <polygon points="0,16 0,24 8,24" fill="#74828c"/>
+    <polygon points="6,6 15,6 15,15" fill="#c46729"/>
+    <polygon points="6,18 15,18 15,9" fill="#ae4928"/>
+    <rect x="0" y="10" width="20" height="4" fill="#ffe38e"/>
+    <rect x="0" y="11" width="9" height="2" fill="#fffbd5"/>
+    <rect x="19" y="3" width="4" height="18" fill="#202c36"/>
+    <rect x="20" y="5" width="2" height="6" fill="#c7d1d0"/>
+    <rect x="20" y="13" width="2" height="5" fill="#74828c"/>
+    <rect x="27" y="9" width="3" height="4" fill="#ffac51"/>
+    <rect x="34" y="9" width="3" height="4" fill="#e18d42"/>
+    <rect x="41" y="9" width="3" height="4" fill="#ca7339"/>
+  </g>
+  <g id="fin">
+    <polygon points="0,0 12,0 0,12" fill="#202c36"/>
+    <polygon points="0,0 10,0 0,10" fill="#a0acb2"/>
+    <polygon points="0,0 6,0 0,6" fill="#c7d1d0"/>
+    <rect x="2" y="2" width="2" height="2" fill="#465460"/>
+  </g>
+</defs>
+<use href="#exhaust" y="20"/>
+<use href="#fin" x="3" y="12"/><use href="#fin" transform="translate(3 52) rotate(270)"/>
+<polygon points="16,12 28,12 28,24" fill="#465460"/>
+<polygon points="16,52 28,52 28,40" fill="#34424d"/>
+<rect x="30" y="14" width="8" height="2" fill="#f9b95b"/>
+<rect x="30" y="46" width="8" height="2" fill="#f9b95b"/>
+<rect x="51" y="12" width="4" height="8" fill="#a0acb2"/>
+<rect x="51" y="44" width="4" height="8" fill="#465460"/>
 </svg>

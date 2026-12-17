@@ -32,4 +32,26 @@
 <use href="#pod" x="2" y="6"/><use href="#pod" x="2" y="34"/>
 <rect x="31" y="5" width="6" height="54" fill="#465460"/>
 <rect x="31" y="5" width="4" height="50" fill="#a0acb2"/>
+<defs>
+  <g id="finset">
+    <polygon points="5,5 10,5 5,10" fill="#ff9a74"/>
+    <polygon points="5,14 10,19 5,19" fill="#9e3531"/>
+    <polygon points="14,4 21,4 14,11" fill="#74828c"/>
+    <polygon points="14,13 21,20 14,20" fill="#465460"/>
+    <rect x="16" y="10" width="5" height="3" fill="#202c36"/>
+    <rect x="17" y="10" width="2" height="2" fill="#5adccf"/>
+    <rect x="26" y="8" width="3" height="8" fill="#34424d"/>
+    <rect x="28" y="7" width="4" height="2" fill="#c7d1d0"/>
+    <polygon points="49,5 56,12 49,12" fill="#ffab88"/>
+    <polygon points="49,12 56,12 49,19" fill="#ca4737"/>
+    <polygon points="53,9 56,12 53,12" fill="#ffedc7"/>
+    <rect x="40" y="8" width="3" height="8" fill="#913130"/>
+  </g>
+</defs>
+<use href="#finset" x="2" y="6"/><use href="#finset" x="2" y="34"/>
+<rect x="20" y="28" width="16" height="8" fill="#34424d"/>
+<rect x="22" y="30" width="12" height="3" fill="#f7af56"/>
+<polygon points="24,28 31,28 31,35" fill="#202c36"/>
+<rect x="5" y="30" width="10" height="4" fill="#74828c"/>
+<rect x="6" y="31" width="6" height="2" fill="#58ccbe"/>
 </svg>

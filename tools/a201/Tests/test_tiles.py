@@ -1,6 +1,7 @@
 """Package contract for the square module renderer."""
 import json
 from pathlib import Path
+from itertools import combinations, permutations
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -17,7 +18,7 @@ class GridTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
 
-    def test_all_objects_and_variants_are_square_cells(self):
+    def test_all_objects_and_variants_use_grid_geometry(self):
         grid_build.art(self.root)
         assets = self.root / "Grid"
         names = {p.stem for p in assets.glob("*.svg")}
@@ -30,8 +31,12 @@ class GridTests(unittest.TestCase):
             if file.name in {"modules.txt", "fleet.json", "labels.csv"}:
                 continue
             self.assertEqual(file.suffix, ".svg", file)
-            rects = ET.parse(file).findall(".//{*}rect")
-            self.assertTrue(rects, file)
+            document = ET.parse(file)
+            rects = document.findall(".//{*}rect")
+            halves = document.findall(".//{*}polygon")
+            self.assertTrue(rects or halves, file)
+            for triangle in halves:
+                tilebook.check_triangle(triangle.get("points"))
             for r in rects:
                 self.assertEqual(r.attrib["width"], r.attrib["height"], file)
 
@@ -65,3 +70,40 @@ class GridTests(unittest.TestCase):
             (self.root / "test.tiles").write_text("part 64 64\n" + rows)
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 list(tilebook.read_maps(self.root))
+
+    def test_all_corners_and_windings(self):
+        for side in (0.25, 1, 5.5, 32):
+            vertices = [(x-3, y+.5) for x in (0, side) for y in (0, side)]
+            for corners in combinations(vertices, 3):
+                for order in permutations(corners):
+                    tilebook.check_triangle(" ".join(f"{x},{y}" for x, y in order))
+
+    def test_only_half_squares_allowed(self):
+        for bad in ("", "0,0 2,0", "0,0 4,0 0,3", "0,0 1,1 2,0", "0,0 2,0 1,2",
+                    "0,0 0,1 1,1 1,0", "0,0 1,1 0,0", "0,0 1,1 2,2",
+                    "0,0 0.3,0 0,0.3", "0,0 NaN,0 0,NaN", "0,0 1m,0 0,1"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                tilebook.check_triangle(bad)
+
+    def test_transformed_half_only(self):
+        doc = self.root / "sample.svg"
+        for transform in ("rotate(90 1 1)", "translate(2 4) scale(.75 -.75)",
+                          "scale(-1 1) rotate(270)"):
+            doc.write_text(f'<svg width="8" height="8" viewBox="0 0 8 8"><g transform="{transform}">'
+                           '<polygon points="0,0 0,4 4,0"/></g></svg>')
+            self.assertEqual(tilebook.compile_cells(doc), (0, 1))
+        for transform in ("rotate(30)", "rotate(45)", "scale(0)", "scale(1 1.1)",
+                          "scale(-2 1)", "matrix(1 1 0 1 0 0)", "translate(20 14) skewY(30)"):
+            with self.subTest(transform=transform), self.assertRaises(ValueError):
+                tilebook.check_transform(transform)
+
+    def test_layers_cannot_bypass_shape_validation(self):
+        doc = self.root / "layer.svg"
+        for extra in ('<polygon points="1,1 3,1 1,6"/>', '<svg width="2" height="4"/>',
+                      '<polygon points="0,0 4,0 0,4" stroke="red"/>',
+                      '<g id="part"/><g id="part"/>', '<use href="outside#part"/>'):
+            with self.subTest(layer=extra), self.assertRaises(ValueError):
+                doc.write_text('<svg width="8" height="8" viewBox="0 0 8 8">'
+                               '<defs><g id="test">' + extra + '</g></defs>'
+                               '<use href="#test"/><rect width="3" height="3"/></svg>')
+                tilebook.compile_cells(doc)

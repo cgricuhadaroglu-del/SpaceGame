@@ -84,7 +84,13 @@ public static partial class Hooks
         float angle=Mathf.DegToRad(rot);
         float length=u*2.5f;
         var c=box.GetCenter()-Vector2.FromAngle(angle)*(def.Width*u+length)*.5f;
-        var size=new Vector2(length,def.Height*u);
-        Mount197(overlay,"clearance",new Rect2(c-size*.5f,size),angle,Colors.White);
+        // The exhaust warning is 2.5 cells long and one cell wide per nozzle row.
+        var size = new Vector2(length, u);
+        var offset = Vector2.FromAngle(angle).Orthogonal() * u;
+        for (int row = 0; row < def.Height; ++row)
+        {
+            var position = c + offset * (row - (def.Height - 1) * .5f);
+            Mount197(overlay, "clearance", new Rect2(position - size * .5f, size), angle, Colors.White);
+        }
     }
 }

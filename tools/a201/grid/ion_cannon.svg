@@ -41,4 +41,33 @@
 <use href="#coil" x="11" y="16"/><use href="#coil" x="28" y="16"/>
 <use href="#coil" x="45" y="16"/><use href="#coil" x="62" y="16"/>
 <rect x="90" y="12" width="16" height="13" fill="#a0acb2"/><rect x="90" y="39" width="16" height="13" fill="#a0acb2"/>
+<defs>
+  <g id="cathode">
+    <polygon points="0,0 9,0 0,9" fill="#c7d1d0"/>
+    <polygon points="7,0 14,0 14,7" fill="#74828c"/>
+    <polygon points="0,23 9,32 0,32" fill="#34424d"/>
+    <polygon points="6,32 14,32 14,24" fill="#202c36"/>
+    <rect x="5" y="7" width="4" height="3" fill="#c6fff7"/>
+    <rect x="3" y="13" width="8" height="2" fill="#3c909a"/>
+    <rect x="3" y="19" width="8" height="2" fill="#26616e"/>
+    <rect x="5" y="24" width="4" height="3" fill="#1d3945"/>
+  </g>
+  <g id="probe">
+    <polygon points="0,0 11,0 0,11" fill="#a0acb2"/>
+    <polygon points="2,1 8,1 2,7" fill="#c7d1d0"/>
+    <rect x="11" width="16" height="6" fill="#202c36"/>
+    <rect x="13" y="1" width="5" height="3" fill="#5ee4e2"/>
+    <rect x="20" y="1" width="4" height="3" fill="#3c909a"/>
+  </g>
+</defs>
+<use href="#cathode" x="11" y="16"/><use href="#cathode" x="28" y="16"/>
+<use href="#cathode" x="45" y="16"/><use href="#cathode" x="62" y="16"/>
+<use href="#probe" x="8" y="9"/><use href="#probe" transform="translate(36 55) rotate(180)"/>
+<polygon points="88,13 88,25 76,25" fill="#74828c"/>
+<polygon points="88,39 88,51 76,39" fill="#465460"/>
+<polygon points="106,13 106,25 118,13" fill="#c7d1d0"/>
+<polygon points="106,39 106,51 118,51" fill="#465460"/>
+<rect x="94" y="14" width="6" height="8" fill="#202c36"/><rect x="94" y="42" width="6" height="8" fill="#202c36"/>
+<rect x="95" y="18" width="4" height="4" fill="#64e1d9"/><rect x="95" y="42" width="4" height="4" fill="#64e1d9"/>
+<rect x="79" y="31" width="38" height="2" fill="#d8ffff"/>
 </svg>

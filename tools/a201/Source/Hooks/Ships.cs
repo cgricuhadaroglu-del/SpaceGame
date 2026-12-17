@@ -77,8 +77,8 @@ public static partial class Hooks
             if (!ship.IsPartAlive(i))
             {
                 if (Separated196(ship.Cells, i)) continue;
-                Armor197(view,r,part.ShapeChar,new Color(.37f,.31f,.32f));
-                if(def.Shape==null)view.DrawTextureRect(GridTexture("fracture"),r,false);
+                DeckSquares(view, Panel197(part.ShapeChar), r, new Color(.37f, .31f, .32f));
+                if (def.Shape == null) DeckSquares(view, GridTexture("fracture"), r, Colors.White);
                 continue;
             }
             float ratio = def.Hp > 0 ? Mathf.Clamp(ship.PartHp[i] / def.Hp, 0f, 1f) : 1f;
@@ -93,7 +93,7 @@ public static partial class Hooks
                 Mount197(view,ModuleArt197(def,ship.Style),local,Mathf.DegToRad(part.Rot),mod);
             }
             if(ratio<.9f && def.Shape==null)
-                view.DrawTextureRect(GridTexture("fracture"),r,false,new Color(Colors.White,1-ratio*.85f));
+                DeckSquares(view, GridTexture("fracture"), r, new Color(Colors.White, 1-ratio*.85f));
             if (ratio < .65f)
                 Place(view, "parts", 15, Square196(r.GetCenter(), Math.Max(r.Size.X, r.Size.Y)),
                       new Color(1, 1, 1, 1f - ratio));

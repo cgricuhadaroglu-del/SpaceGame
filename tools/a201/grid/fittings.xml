@@ -1,14 +1,102 @@
 <fittings>
-  <g id="single"><rect x="0" y="0" width="12" height="8" fill="#24313b"/><rect x="2" y="2" width="4" height="4"/></g>
-  <g id="dual"><rect x="0" y="0" width="12" height="8" fill="#24313b"/><rect x="2" y="2" width="3" height="3"/><rect x="7" y="2" width="3" height="3"/></g>
-  <g id="relay"><rect x="0" y="0" width="12" height="8" fill="#25323b"/><rect x="1" y="1" width="10" height="2"/><rect x="1" y="5" width="5" height="2"/></g>
-  <g id="link"><rect width="12" height="8" fill="#18222d"/><rect x="1" y="1" width="10" height="2"/><rect x="1" y="5" width="10" height="2"/></g>
-  <g id="three"><rect width="12" height="8" fill="#18222d"/><rect x="1" y="1" width="2" height="6"/><rect x="5" y="1" width="2" height="6"/><rect x="9" y="1" width="2" height="6"/></g>
-  <g id="sensor"><rect width="12" height="8" fill="#24313b"/><rect x="3" y="1" width="6" height="6"/><rect x="5" y="3" width="2" height="2" fill="#18222d"/></g>
-  <g id="rail"><rect width="12" height="8" fill="#24313b"/><rect x="1" y="1" width="2" height="6"/><rect x="5" y="3" width="6" height="2"/></g>
-  <g id="dock"><rect width="12" height="8" fill="#18222d"/><rect x="1" y="2" width="10" height="4"/><rect x="4" y="1" width="4" height="3" fill="#18222d"/></g>
-  <g id="bar"><rect width="12" height="8" fill="#24313b"/><rect x="1" y="2" width="10" height="4"/></g>
-  <g id="matrix"><rect width="12" height="8" fill="#24313b"/><rect x="2" y="1" width="3" height="2"/><rect x="7" y="1" width="3" height="2"/><rect x="2" y="5" width="3" height="2"/><rect x="7" y="5" width="3" height="2"/></g>
-  <g id="socket"><rect width="12" height="8" fill="#24313b"/><rect x="1" y="1" width="6" height="6"/><rect x="9" y="3" width="2" height="2"/></g>
-  <g id="bank"><rect width="12" height="8" fill="#18222d"/><rect x="1" y="1" width="4" height="6"/><rect x="7" y="1" width="4" height="6"/></g>
+  <g id="single">
+    <rect x="0" y="0" width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="2" y="2" width="4" height="4" />
+    <polygon points="2,2 2,6 6,2" fill="#d8f3de" />
+    <rect x="7" y="2" width="3" height="1" />
+    <rect x="7" y="4" width="2" height="1" fill="#748693" />
+  </g>
+  <g id="dual">
+    <rect x="0" y="0" width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="2" y="2" width="3" height="3" />
+    <rect x="7" y="2" width="3" height="3" />
+    <polygon points="2,2 5,2 2,5" fill="#e8ecd7" />
+    <polygon points="10,5 7,5 10,2" fill="#6d858c" />
+    <rect x="1" y="6" width="10" height="1" fill="#637d87" />
+  </g>
+  <g id="relay">
+    <rect x="0" y="0" width="12" height="8" fill="#25323b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="10" height="2" />
+    <rect x="1" y="5" width="5" height="2" />
+    <polygon points="10,4 10,7 7,7" />
+    <rect x="2" y="1" width="5" height=".5" fill="#f7ffe2" />
+  </g>
+  <g id="link">
+    <rect width="12" height="8" fill="#18222d" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="10" height="2" />
+    <rect x="1" y="5" width="10" height="2" />
+    <polygon points="6,1 6,5 10,5" fill="#7694a0" />
+    <polygon points="1,5 3,5 1,7" fill="#fbffe5" />
+  </g>
+  <g id="three">
+    <rect width="12" height="8" fill="#18222d" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="2" height="6" />
+    <rect x="5" y="1" width="2" height="6" />
+    <rect x="9" y="1" width="2" height="6" />
+    <polygon points="1,1 3,1 1,3" fill="#f4f3de" />
+    <polygon points="5,1 7,1 5,3" fill="#f4f3de" />
+    <polygon points="9,1 11,1 9,3" fill="#f4f3de" />
+  </g>
+  <g id="sensor">
+    <rect width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="3" y="1" width="6" height="6" />
+    <rect x="5" y="3" width="2" height="2" fill="#18222d" />
+    <polygon points="3,1 3,5 7,1" fill="#f4fff0" />
+    <rect x="5" y="3" width="2" height="2" fill="#45717a" />
+  </g>
+  <g id="rail">
+    <rect width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="2" height="6" />
+    <rect x="5" y="3" width="6" height="2" />
+    <polygon points="4,1 4,7 10,7" fill="#90acb6" opacity=".68" />
+    <rect x="1" y="2" width="1" height="2" fill="#fcf4dd" />
+  </g>
+  <g id="dock">
+    <rect width="12" height="8" fill="#18222d" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="2" width="10" height="4" />
+    <rect x="4" y="1" width="4" height="3" fill="#18222d" />
+    <polygon points="1,2 4,2 1,5" fill="#e1e8d2" />
+    <polygon points="11,6 8,6 11,3" fill="#507890" />
+  </g>
+  <g id="bar">
+    <rect width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="2" width="10" height="4" />
+    <polygon points="1,2 1,6 5,2" fill="#fff5de" />
+    <rect x="8" y="2" width="1" height="4" fill="#586e7b" />
+  </g>
+  <g id="matrix">
+    <rect width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="2" y="1" width="3" height="2" />
+    <rect x="7" y="1" width="3" height="2" />
+    <rect x="2" y="5" width="3" height="2" />
+    <rect x="7" y="5" width="3" height="2" />
+    <polygon points="5,3 7,3 7,5" fill="#8ca9b0" />
+    <rect x="2" y="1" width="2" height="1" fill="#faf9ee" />
+  </g>
+  <g id="socket">
+    <rect width="12" height="8" fill="#24313b" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="6" height="6" />
+    <rect x="9" y="3" width="2" height="2" />
+    <polygon points="1,1 1,7 7,1" fill="#dedbd2" />
+    <rect x="3" y="3" width="2" height="2" fill="#1c3849" />
+  </g>
+  <g id="bank">
+    <rect width="12" height="8" fill="#18222d" />
+    <rect width="12" height=".5" fill="#98a9ae" />
+    <rect x="1" y="1" width="4" height="6" />
+    <rect x="7" y="1" width="4" height="6" />
+    <polygon points="1,1 5,1 1,5" fill="#f0faea" />
+    <polygon points="7,1 11,1 7,5" fill="#f0faea" />
+  </g>
 </fittings>

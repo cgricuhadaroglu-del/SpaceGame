@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="-384 -384 768 768">
   <defs>
-    <g id="ticks" opacity=".97">
+    <g id="ticks" opacity=".81">
       <rect x="17" y="-381" width="10" height="3"/>
       <rect x="39" y="-379" width="10" height="3"/>
       <rect x="61" y="-376" width="5" height="3"/><rect x="66" y="-375" width="5" height="3"/>
@@ -21,10 +21,23 @@
       <rect x="263" y="-276" width="3" height="3"/>
     </g>
     <g id="sector">
-      <rect x="-10" y="-384" width="20" height="4"/>
-      <rect x="-7" y="-380" width="14" height="4"/>
-      <rect x="-4" y="-376" width="8" height="4"/>
-      <rect x="-2" y="-372" width="4" height="4"/>
+      <polygon points="0,-382 0,-371 -11,-382"/>
+      <polygon points="0,-382 0,-371 11,-382"/>
+      <rect x="-10" y="-384" width="20" height="2" opacity=".81"/>
+      <rect x="-2" y="-369" width="4" height="4" opacity=".81"/>
+      <polygon points="267,-267 267,-276 276,-267" opacity=".93"/>
+      <rect x="263" y="-265" width="3" height="3" opacity=".81"/>
+      <g opacity=".64">
+        <polygon points="144,-351 144,-345 150,-351"/><polygon points="144,-351 144,-345 138,-351"/>
+        <polygon points="351,-144 345,-144 351,-150"/><polygon points="351,-144 345,-144 351,-138"/>
+        <polygon points="-144,-351 -144,-345 -150,-351"/><polygon points="-144,-351 -144,-345 -138,-351"/>
+        <polygon points="351,144 345,144 351,150"/><polygon points="351,144 345,144 351,138"/>
+      </g>
+      <g opacity=".58">
+        <rect x="-47" y="-372" width="6" height="2"/><rect x="41" y="-372" width="6" height="2"/>
+        <rect x="-111" y="-359" width="6" height="2"/><rect x="105" y="-359" width="6" height="2"/>
+        <rect x="-172" y="-334" width="5" height="2"/><rect x="167" y="-334" width="5" height="2"/>
+      </g>
       <use xlink:href="#ticks"/><use xlink:href="#ticks" transform="scale(-1 1)"/>
     </g>
   </defs>

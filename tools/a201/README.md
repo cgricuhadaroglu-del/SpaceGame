@@ -12,8 +12,10 @@ Araç, tanıdığı A201 çalışma zamanını doğrular ve mevcut bağlantılar
 
 ## Görseller
 
-- A201 bütün nesneleri `grid` ve `grid/interior` içindeki elle düzenlenmiş kare planlardan kurar. Hazır çizim kullanma. `.tiles` haritalarında ilk satır kimlik ve piksel boyutudur. Her harf `hardware.xml` içindeki bir kareye, nokta boşluğa karşılık gelir.
-- SVG kaynağında düz renkli satırlar diğer hücrelerle aynı kurala tabidir. `tilebook.py` her şeridi farklı boyutlarda karelere ayırır. Son çıktıda yalnızca kare, grup ve dosya içi hücre bağlantılarına izin verilir. Eğriler, harici resimler ve hücreleri esneten dönüşümler derlemeyi durdurur.
+- Yalnız kare ve aynı karenin köşegenden kesilmiş yarısı olan dik ikizkenar üçgen kullanılabilir. Hazır çizim veya eski atlas kullanma. Geometri denetimi, görseli oluşturan bütün katmanları kapsar.
+- `grid` ve `grid/interior` altındaki kaynakları elle düzenle. `.tiles` dosyalarında başlık kimlik ve piksel boyutunu belirtir. Nokta boş hücre, diğer her karakter `hardware.xml` içindeki bir modüldür. `5 6 7 8` zırhın, `k l n q` boyanın sol üst, sağ üst, sağ alt ve sol alt köşeli yarım karelerini gösterir.
+- `inlays.xml` ortak ekipman parçalarını barındırır. `details.xml` bu parçaları oda, gövde veya simgenin yerel koordinatlarına yerleştirir. `fittings.xml` aile bağlantılarını, `badges.xml` varyant işaretlerini tanımlar.
+- SVG içinde düz renkli bir satır yazılabilir. `tilebook.py` bunu karelere ayırır. Bir yarım kareyi `<polygon points="0,0 8,0 0,8"/>` biçiminde tanımla. Üç farklı köşe 0,25 birimlik yerel ızgaraya oturmalı. Öteleme, eş oranlı ölçek, yansıma ve 90° katlarıyla dönüş desteklenir. Eğriler, harici resimler, diğer çokgenler ve esnetme derlemeyi durdurur.
 - 16×16 istasyon ve 32×32 kapı planları simülasyona da gömülür. Plan değişirse simülasyon ve paketi birlikte derle. `airlock_frame`, `airlock_panels` ve `airlock_lamps` katmanlarını atölye, tayfa ekranı ve uçuş ortak kullanır.
 - Paketleme eski görsel atlaslarını PCK kopyasından çıkarır. Ses ve yazı tipi kayıtları korunur. Uygulama imzaları ve simge sıra numaraları sabittir.
 

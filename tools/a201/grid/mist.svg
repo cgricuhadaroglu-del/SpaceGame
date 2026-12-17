@@ -10,19 +10,39 @@
       <rect x="-7" y="1" width="6" height="4"/><rect x="-5" y="-1" width="8" height="4"/>
       <rect x="-2" y="-4" width="8" height="6"/><rect x="4" y="-6" width="4" height="4"/>
       <rect x="7" y="-8" width="3" height="3"/><rect x="10" y="-9" width="2" height="2"/>
+      <polygon points="-13,6 -8,6 -8,1"/>
+      <polygon points="-8,2 -3,2 -3,-3"/>
+      <polygon points="0,-3 5,-3 5,-8"/>
+      <polygon points="-6,8 -6,3 -1,3"/>
+      <polygon points="1,4 1,-1 6,-1"/>
+      <polygon points="7,-1 7,-6 12,-6"/>
+    </g>
+    <g id="wisp">
+      <polygon points="-13,5 -8,5 -8,0" fill="#ddfbff" opacity=".31"/>
+      <polygon points="-8,0 -8,-3 -5,-3" fill="#b6deff" opacity=".27"/>
+      <polygon points="-3,-5 2,-5 2,-10" fill="#a4cfff" opacity=".24"/>
+      <rect x="-10" y="-.5" width="1" height="1" fill="#e5ffff" opacity=".49"/>
+      <rect x="-5" y="-6" width="1.5" height="1.5" fill="#e5ffff" opacity=".29"/>
+      <rect x="3" y="-10" width="1" height="1" fill="#c5eaff" opacity=".38"/>
     </g>
   </defs>
   <use xlink:href="#haze" fill="#afceff" opacity=".09"/>
-  <use xlink:href="#haze" transform="scale(.88)" fill="#c0e7ff" opacity=".19"/>
-  <use xlink:href="#haze" transform="scale(.77)" fill="#d4fbff" opacity=".22"/>
-  <use xlink:href="#haze" transform="scale(.62)" fill="#dcffff" opacity=".28"/>
+  <use xlink:href="#haze" transform="scale(.88)" fill="#c0e7ff" opacity=".185"/>
+  <use xlink:href="#haze" transform="scale(.77)" fill="#d4fbff" opacity=".19"/>
+  <use xlink:href="#haze" transform="scale(.62)" fill="#dcffff" opacity=".25"/>
   <use xlink:href="#haze" transform="scale(.42)" fill="#e8ffff" opacity=".29"/>
-  <use xlink:href="#drift" x="-1" y="-1" fill="#b8f0ff" opacity=".42"/>
-  <use xlink:href="#drift" x="1" y="1" fill="#d9faff" opacity=".56"/>
+  <use xlink:href="#drift" x="-1" y="-1" fill="#b8f0ff" opacity=".35"/>
+  <use xlink:href="#drift" x="1" y="1" fill="#d9faff" opacity=".45"/>
   <use xlink:href="#drift" transform="scale(.61)" fill="#f9ffff" opacity=".65"/>
   <g fill="#e9ffff" opacity=".45">
     <rect x="-8" y="7" width="2" height="2"/><rect x="8" y="-3" width="2" height="2"/>
     <rect x="-7" y="-2" width="1" height="1"/><rect x="10" y="-5" width="1" height="1"/>
     <rect x="-12" y="3" width="1" height="1"/>
+  </g>
+  <use xlink:href="#wisp"/><use xlink:href="#wisp" transform="rotate(180)"/>
+  <g fill="#fff" opacity=".49">
+    <polygon points="-5,3 -2,3 -2,0"/><polygon points="-2,3 -2,0 1,0"/>
+    <polygon points="1,0 4,0 4,-3"/><polygon points="4,0 4,-3 7,-3"/>
+    <rect x="-7" y="4" width="1.5" height="1.5"/><rect x="7" y="-6" width="1" height="1"/>
   </g>
 </svg>

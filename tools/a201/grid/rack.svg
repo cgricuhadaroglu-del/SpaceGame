@@ -37,4 +37,31 @@
 <rect x="57" y="3" width="13" height="58" fill="#202c36"/>
 <rect x="59" y="5" width="9" height="51" fill="#a0acb2"/>
 <rect x="59" y="23" width="9" height="16" fill="#cf5045"/>
+<defs>
+  <g id="finset">
+    <polygon points="5,5 10,5 5,10" fill="#ff9a74"/>
+    <polygon points="5,14 10,19 5,19" fill="#9e3531"/>
+    <polygon points="14,4 21,4 14,11" fill="#74828c"/>
+    <polygon points="14,13 21,20 14,20" fill="#465460"/>
+    <rect x="16" y="10" width="5" height="3" fill="#202c36"/>
+    <rect x="17" y="10" width="2" height="2" fill="#5adccf"/>
+    <rect x="26" y="8" width="3" height="8" fill="#34424d"/>
+    <rect x="28" y="7" width="4" height="2" fill="#c7d1d0"/>
+    <polygon points="49,5 56,12 49,12" fill="#ffab88"/>
+    <polygon points="49,12 56,12 49,19" fill="#ca4737"/>
+    <polygon points="53,9 56,12 53,12" fill="#ffedc7"/>
+    <rect x="40" y="8" width="3" height="8" fill="#913130"/>
+  </g>
+</defs>
+<use href="#finset" x="3" y="7"/><use href="#finset" x="3" y="33"/>
+<use href="#finset" x="65" y="7"/><use href="#finset" x="65" y="33"/>
+<polygon points="49,3 57,3 57,11" fill="#465460"/>
+<polygon points="49,61 57,61 57,53" fill="#34424d"/>
+<polygon points="70,3 78,3 70,11" fill="#c7d1d0"/>
+<polygon points="70,53 78,61 70,61" fill="#465460"/>
+<rect x="60" y="8" width="7" height="12" fill="#202c36"/>
+<rect x="60" y="43" width="7" height="12" fill="#202c36"/>
+<rect x="62" y="10" width="3" height="7" fill="#64e1d9"/>
+<rect x="62" y="45" width="3" height="7" fill="#64e1d9"/>
+<rect x="60" y="29" width="7" height="5" fill="#ffe0a9"/>
 </svg>

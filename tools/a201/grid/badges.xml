@@ -1,7 +1,42 @@
 <badges>
- <g id="hardened"><rect fill="#252b37" x="9" y="23" width="12" height="6"/><rect fill="#f79348" x="10" y="24" width="4" height="4"/><rect fill="#f79348" x="16" y="24" width="4" height="4"/></g>
- <g id="light"><rect fill="#162638" x="9" y="23" width="12" height="6"/><rect fill="#81e8e7" x="10" y="24" width="2" height="4"/><rect fill="#81e8e7" x="14" y="24" width="2" height="4"/><rect fill="#81e8e7" x="18" y="24" width="2" height="4"/></g>
- <g id="longrange"><rect fill="#131b21" x="18" y="3" width="10" height="6"/><rect fill="#e5f5b8" x="19" y="5" width="8" height="2"/></g>
- <g id="overcharged"><rect fill="#1a1c30" x="17" y="2" width="11" height="6"/><rect fill="#ff7470" x="18" y="3" width="2" height="4"/><rect fill="#ff7470" x="21" y="3" width="2" height="4"/><rect fill="#ff7470" x="24" y="3" width="2" height="4"/></g>
- <g id="relic"><rect fill="#34224a" x="19" y="1" width="8" height="8"/><rect fill="#fcca62" x="21" y="3" width="4" height="4"/></g>
+  <g id="hardened">
+    <rect fill="#252b37" x="9" y="23" width="12" height="6" />
+    <rect fill="#f79348" x="10" y="24" width="4" height="4" />
+    <rect fill="#f79348" x="16" y="24" width="4" height="4" />
+    <polygon points="10,24 14,24 10,28" fill="#ffd39a" />
+    <polygon points="16,28 20,28 20,24" fill="#c3532c" />
+    <rect x="14" y="24" width="2" height="2" fill="#adbdc5" />
+  </g>
+  <g id="light">
+    <rect fill="#162638" x="9" y="23" width="12" height="6" />
+    <rect fill="#81e8e7" x="10" y="24" width="2" height="4" />
+    <rect fill="#81e8e7" x="14" y="24" width="2" height="4" />
+    <rect fill="#81e8e7" x="18" y="24" width="2" height="4" />
+    <polygon points="10,24 14,24 14,28" fill="#d3fffb" />
+    <polygon points="14,24 18,24 18,28" fill="#d3fffb" />
+    <polygon points="18,24 20,24 20,26" fill="#f4fffb" />
+  </g>
+  <g id="longrange">
+    <rect fill="#131b21" x="18" y="3" width="10" height="6" />
+    <rect fill="#e5f5b8" x="19" y="5" width="8" height="2" />
+    <polygon points="23,4 23,8 27,8" fill="#bce393" />
+    <polygon points="23,8 23,4 27,4" fill="#ffffff" />
+    <rect x="19" y="7" width="3" height="1" fill="#75b093" />
+  </g>
+  <g id="overcharged">
+    <rect fill="#1a1c30" x="17" y="2" width="11" height="6" />
+    <rect fill="#ff7470" x="18" y="3" width="2" height="4" />
+    <rect fill="#ff7470" x="21" y="3" width="2" height="4" />
+    <rect fill="#ff7470" x="24" y="3" width="2" height="4" />
+    <polygon points="19,3 23,3 19,7" fill="#ffd784" />
+    <polygon points="24,3 24,7 20,7" fill="#fff1aa" />
+    <rect x="25" y="3" width="1" height="2" fill="#f3cfbf" />
+  </g>
+  <g id="relic">
+    <rect fill="#34224a" x="19" y="1" width="8" height="8" />
+    <rect fill="#fcca62" x="21" y="3" width="4" height="4" />
+    <polygon points="19,5 23,5 23,1" fill="#ffedb9" />
+    <polygon points="23,9 23,5 27,5" fill="#e18c48" />
+    <rect x="22" y="4" width="2" height="2" fill="#f7f1ca" />
+  </g>
 </badges>
