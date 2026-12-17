@@ -1,8 +1,14 @@
-# Uzay · A205
+# Uzay · A206
 
 Uzay, yukarıdan görünümlü ve duraklatılabilir bir uzay strateji oyunudur. Kapılardan geçerek sistemleri keşfet, maden topla, ticaret yap, gemini tasarla ve filonu yönet.
 
-**Windows x64** için geçerli paket `SpaceGame-A205-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+**Windows x64** için geçerli paket `SpaceGame-A206-Win64.zip`. ZIP dosyasının tamamını yeni bir klasöre çıkar ve `Uzay.exe` dosyasını aç. `Uzay.pck`, `Grid` ve `data_Uzay_windows_x86_64` aynı klasörde kalmalı. Kurulu bir önceki sürüm gerekmez. Mevcut kayıtlarının yedeğini al.
+
+## A206 gövde ve aydınlatma
+
+Filo hangarında **Poyraz**’ı seç. Dış kaplamada reaktör yuvalarına, köprü camına ve motorların arkasındaki çelik bağlantılara bak. **F5** ile deneme uçuşuna çık. Yakın görünümde **F11** tuşunu basılı tut, itki ver ve dön. Yıldızın geliş açısı değiştikçe gölgenin levhalar arasındaki konumu değişir. Motorların yansıması itkiye, kalkan ışığı mevcut yüke bağlıdır. Yakın kamerada **F11** tuşunu bırakınca güverteye dönersin.
+
+Hangar ve atölyede sabit bir ışık kullanılır. Böylece gemileri aynı açıdan karşılaştırabilirsin. Renk ve desen kayıtları korunur. Alt zırh sıraları geminin fiziksel sınırını değiştirmez.
 
 ## Korsanlar, limanlar ve harita
 
@@ -36,15 +42,15 @@ Gemi dış kaplamalarında ve istasyon iskelelerinde daha geniş çapraz taşıy
 
 **I** ile kaptan paneline gir. Kayıp dokuz saniye sekmesinden dört perdeye bağlı dosyaları aç. Kaptan ve her tayfa üyesi için ayrı beceriler seç. **Tab** ile haritaya, **F4** ile görevlere, **U** ile tayfaya ve üretime ulaş.
 
-[Görev planı](docs/astra/a205-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a205-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a205-gorsel-referanslar.md)
+[Görev planı](docs/astra/a206-gorev-plani.md) · [Kaptan ve tayfa becerileri](docs/astra/a206-beceriler.md) · [Görsel referanslar ve zaman kodları](docs/astra/a206-gorsel-referanslar.md)
 
 Serbest atölyedeki on iki gemi planında kapı ve kargo düzenini değiştirebilir, üretim kuyruğunu yönetebilirsin.
 
-[Oyuncu kılavuzu](tools/a205/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a205/Source/Hooks/) · [Özgün görseller](tools/a205/grid/)
+[Oyuncu kılavuzu](tools/a206/GRID.txt) · [Simülasyon](src/Uzay.Sim/) · [Atölye ve uçuş](tools/a206/Source/Hooks/) · [Özgün görseller](tools/a206/grid/)
 
 ## Kaynak ve testler
 
-Etkin dağıtım [tools/a205](tools/a205/) altında. [Derleme ve doğrulama](tools/a205/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A202 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
+Etkin dağıtım [tools/a206](tools/a206/) altında. [Derleme ve doğrulama](tools/a206/README.md) için .NET 8 SDK, Mono.Cecil 0.11.6 ve açılmış bir A202 Windows paketi gerekir. GitHub kaynak arşivi yürütülebilir dosyaları içermez.
 
 ```sh
 dotnet test Uzay.sln

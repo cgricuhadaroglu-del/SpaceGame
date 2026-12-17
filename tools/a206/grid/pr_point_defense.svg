@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="autocannon">
+      <rect x="1" width="11" height="14" fill="#0a151f"/>
+      <rect x="10" y="2" width="21" height="10" fill="#0a131c"/>
+      <rect x="10" y="3" width="19" height="7" fill="#495d68"/>
+      <rect x="10" y="3" width="19" height="2" fill="#a9bbb9"/>
+      <rect x="10" y="8" width="19" height="2" fill="#233342"/>
+      <rect x="10" y="6" width="17" height="1" fill="#213441"/>
+      <rect x="2" y="1" width="8" height="11" fill="#697a85"/>
+      <rect x="2" y="1" width="8" height="3" fill="#bbc9c7"/>
+      <rect x="2" y="9" width="8" height="3" fill="#364654"/>
+      <rect x="3" y="4" width="5" height="5" fill="#1d2d39"/>
+      <rect x="4" y="5" width="3" height="3" fill="#8a9ea5"/>
+      <polygon points="4,5 7,5 4,8" fill="#e9ece0"/>
+      <rect x="13" y="1" width="5" height="12" fill="#13222c"/>
+      <rect x="14" y="2" width="3" height="10" fill="#425563"/>
+      <rect x="14" y="2" width="3" height="5" fill="#879ca6"/>
+      <rect x="14" y="2" width="3" height="2" fill="#d5e1da"/>
+      <rect x="23" y="1" width="7" height="12" fill="#13202a"/>
+      <rect x="24" y="2" width="5" height="9" fill="#607685"/>
+      <rect x="24" y="2" width="5" height="2" fill="#c7d3cf"/>
+      <rect x="24" y="4" width="2" height="7" fill="#d73c24"/>
+      <rect x="27" y="5" width="5" height="4" fill="#0b151d"/>
+      <rect x="28" y="5" width="2" height="3" fill="#995235"/>
+      <rect x="28" y="5" width="2" height="1" fill="#fdae46"/>
+      <rect x="2" y="1" width="6" height="1" fill="#fbffff"/>
+      <rect x="2" y="9" width="7" height="1" fill="#19283d"/>
+      <rect x="10" y="4" width="3" height="1" fill="#7892a5"/>
+      <rect x="18" y="3" width="4" height="1" fill="#ebffff"/>
+      <rect x="18" y="4" width="1" height="5" fill="#2f485e"/>
+      <rect x="14" y="9" width="3" height="1" fill="#192634"/>
+      <rect x="24" y="2" width="4" height="1" fill="#f0ffff"/>
+      <rect x="24" y="4" width="2" height="1" fill="#ff9667"/>
+      <rect x="24" y="9" width="2" height="2" fill="#7d1a1b"/>
+    </g>
+    <g id="catch">
+      <rect width="5" height="5" fill="#fff9e6"/>
+      <rect width="5" height="4" fill="#59636b"/>
+      <rect x="1" y="1" width="3" height="3" fill="#253441"/>
+      <polygon points="1,1 4,1 1,4" fill="#9ca8a9"/>
+    </g>
+  </defs>
+  <!-- The turntable is centered at 32,32. All corners stay inside the swept radius. -->
+  <rect x="18" y="6" width="26" height="52" fill="#101a25"/>
+  <rect x="6" y="18" width="48" height="28" fill="#101a25"/>
+  <polygon points="6,18 18,6 18,18" fill="#13212c"/>
+  <polygon points="6,46 18,46 18,58" fill="#091420"/>
+  <polygon points="44,6 54,16 44,16" fill="#162531"/>
+  <polygon points="44,58 54,48 44,48" fill="#091420"/>
+  <rect x="34" y="14" width="20" height="36" fill="#15222c"/>
+  <rect x="36" y="15" width="16" height="34" fill="#384953"/>
+  <rect x="38" y="16" width="12" height="32" fill="#0a131d"/>
+  <rect x="18" y="7" width="24" height="49" fill="#617583"/>
+  <rect x="21" y="9" width="18" height="45" fill="#233344"/>
+  <rect x="11" y="18" width="24" height="28" fill="#243443"/>
+  <rect x="7" y="20" width="8" height="24" fill="#4f636e"/>
+  <rect x="7" y="20" width="2" height="22" fill="#9aaeb2"/>
+  <rect x="8" y="24" width="6" height="4" fill="#162732"/>
+  <rect x="8" y="30" width="6" height="4" fill="#162732"/>
+  <rect x="8" y="36" width="6" height="4" fill="#162732"/>
+  <rect x="9" y="24" width="4" height="1" fill="#adbdba"/>
+  <rect x="9" y="30" width="4" height="1" fill="#adbdba"/>
+  <rect x="9" y="36" width="4" height="1" fill="#adbdba"/>
+  <!-- Upper shell. -->
+  <rect x="19" y="7" width="23" height="13" fill="#818783"/>
+  <rect x="19" y="7" width="23" height="10" fill="#e4e2d2"/>
+  <rect x="19" y="7" width="23" height="3" fill="#fffbee"/>
+  <polygon points="8,18 19,7 19,18" fill="#fff7dd"/>
+  <polygon points="11,18 19,10 19,18" fill="#caccc0"/>
+  <polygon points="42,7 51,16 42,16" fill="#b9bcb2"/>
+  <polygon points="14,17 24,7 24,17" fill="#cf3724"/>
+  <polygon points="24,7 34,7 24,17" fill="#e34529"/>
+  <rect x="24" y="7" width="8" height="2" fill="#ff7c53"/>
+  <rect x="16" y="17" width="8" height="3" fill="#792822"/>
+  <use href="#catch" x="35" y="10"/>
+  <!-- Lower shell. -->
+  <rect x="19" y="44" width="23" height="13" fill="#59666b"/>
+  <rect x="19" y="46" width="23" height="8" fill="#afb6ad"/>
+  <rect x="19" y="46" width="23" height="2" fill="#e6e6d8"/>
+  <polygon points="8,46 19,57 19,46" fill="#75838a"/>
+  <polygon points="10,46 19,55 19,46" fill="#acb5b0"/>
+  <polygon points="42,57 51,48 42,48" fill="#70818a"/>
+  <polygon points="14,46 24,56 24,46" fill="#982f24"/>
+  <polygon points="24,46 34,56 24,56" fill="#b63425"/>
+  <rect x="24" y="54" width="9" height="2" fill="#742117"/>
+  <rect x="17" y="46" width="8" height="2" fill="#dd533b"/>
+  <use href="#catch" x="35" y="49"/>
+  <use href="#autocannon" x="30" y="16"/>
+  <use href="#autocannon" x="30" y="34"/>
+  <!-- Paired ammunition chutes and an independently glazed ruby rangefinder. -->
+  <rect x="16" y="19" width="15" height="26" fill="#12202a"/>
+  <rect x="17" y="20" width="12" height="23" fill="#485967"/>
+  <rect x="17" y="20" width="12" height="3" fill="#82979d"/>
+  <rect x="17" y="40" width="12" height="3" fill="#223541"/>
+  <rect x="19" y="21" width="3" height="21" fill="#b28448"/>
+  <rect x="24" y="21" width="3" height="21" fill="#e0a951"/>
+  <rect x="15" y="25" width="25" height="14" fill="#0b161f"/>
+  <rect x="20" y="23" width="16" height="18" fill="#111d28"/>
+  <rect x="18" y="26" width="19" height="11" fill="#778792"/>
+  <rect x="21" y="24" width="14" height="15" fill="#b5c1c0"/>
+  <rect x="20" y="26" width="16" height="11" fill="#47191a"/>
+  <rect x="22" y="25" width="12" height="13" fill="#711823"/>
+  <rect x="22" y="27" width="12" height="9" fill="#e01913"/>
+  <polygon points="22,27 31,27 22,36" fill="#ff5141"/>
+  <rect x="25" y="28" width="6" height="7" fill="#ff9321"/>
+  <rect x="26" y="29" width="4" height="5" fill="#fff5ac"/>
+  <rect x="22" y="31" width="12" height="1" fill="#fff0a3"/>
+  <rect x="27" y="26" width="2" height="10" fill="#ffdf72"/>
+  <rect x="26" y="30" width="4" height="3" fill="#fffef0"/>
+  <rect x="37" y="30" width="6" height="4" fill="#19232e"/>
+  <rect x="38" y="31" width="4" height="2" fill="#ff4e29"/>
+  <rect x="19" y="7" width="8" height="1" fill="#ffffff"/>
+  <rect x="25" y="7" width="7" height="1" fill="#ffc594"/>
+  <rect x="19" y="15" width="22" height="3" fill="#122945" fill-opacity=".29"/>
+  <polygon points="42,10 48,16 42,16" fill="#819db1"/>
+  <rect x="16" y="18" width="15" height="2" fill="#091729" fill-opacity=".56"/>
+  <rect x="17" y="20" width="12" height="1" fill="#bcd3d8"/>
+  <rect x="19" y="22" width="3" height="1" fill="#ffe284"/>
+  <rect x="24" y="22" width="3" height="1" fill="#fff1ab"/>
+  <rect x="19" y="52" width="23" height="4" fill="#192437" fill-opacity=".34"/>
+  <polygon points="42,55 49,48 42,48" fill="#435569"/>
+  <rect x="19" y="46" width="13" height="1" fill="#fff5e8" fill-opacity=".54"/>
+  <rect x="22" y="24" width="13" height="1" fill="#ebfaff"/>
+  <rect x="18" y="26" width="2" height="7" fill="#a0bcd2"/>
+  <rect x="21" y="38" width="14" height="2" fill="#354d63"/>
+  <rect x="24" y="38" width="8" height="1" fill="#ea6745"/>
+  <rect x="34" y="26" width="2" height="9" fill="#5f2635"/>
+  <rect x="23" y="27" width="2" height="2" fill="#fff8bc"/>
+  <rect x="31" y="34" width="2" height="1" fill="#ffb64c"/>
+  <rect x="38" y="31" width="2" height="1" fill="#ffe494"/>
+  <rect x="8" y="26" width="5" height="1" fill="#c37442"/>
+  <rect x="8" y="32" width="5" height="1" fill="#e09544"/>
+  <rect x="8" y="38" width="5" height="1" fill="#a45536"/>
+</svg>

@@ -2,17 +2,17 @@
   "channel": "test",
   "entries": [
     {
-      "version": "0.205",
+      "version": "0.206",
       "date": "2026-12-17",
       "tr": [
-        "Filo hangarında Korsan arşivi ile İstasyonlar sekmelerini aç. On bir korsan planını ve sekiz istasyon türünü incele.",
-        "İskelelerde kurye, yük gemisi ve römorkör için yaklaşma ve kalkış ışıklarını izle.",
-        "M ile haritayı aç. Sistem haritasında yeni yörüngeleri, gezegenleri ve geçit durumlarını incele."
+        "Filo hangarında yeni zırh katmanlarını, çelik kirişleri ve gömme bağlantıları incele.",
+        "Uçuşta gemiyi döndürerek yıldız ışığının değişimini, itki verirken motorların çevredeki metale yansımasını izle.",
+        "Güverte görünümünde reaktörleri, mühimmat raflarını ve ikmal yapan mürettebatı takip et."
       ],
       "en": [
-        "Open the Raider archive and Stations tabs in the fleet hangar to inspect eleven pirate designs and eight port types.",
-        "Follow the approach and departure lights at the courier, freighter and tug berths.",
-        "Press M and switch to the system chart to see the new orbits, planets and gate status."
+        "Inspect the new armor layers, steel supports and recessed fittings in the fleet hangar.",
+        "Turn in flight to see starlight move across the hull. Watch the engine light spill onto nearby metal as you accelerate.",
+        "Switch to the deck to see the reactor housings, ammunition racks and crew deliveries."
       ]
     }
   ]

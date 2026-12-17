@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 128 64">
+  <defs>
+    <g id="band">
+      <rect x="2" width="9" height="36" fill="#0a111b"/>
+      <rect y="3" width="13" height="30" fill="#0a111b"/>
+      <rect x="2" y="2" width="8" height="31" fill="#495a65"/>
+      <rect x="2" y="2" width="8" height="5" fill="#99abb1"/>
+      <rect x="2" y="2" width="8" height="2" fill="#deebe5"/>
+      <rect x="2" y="8" width="8" height="5" fill="#7a909b"/>
+      <rect x="2" y="20" width="8" height="6" fill="#273844"/>
+      <rect x="2" y="26" width="8" height="5" fill="#182431"/>
+      <rect x="9" y="7" width="2" height="24" fill="#20303c"/>
+      <rect x="3" y="14" width="5" height="5" fill="#172532"/>
+      <polygon points="3,14 8,14 3,19" fill="#a8b6b8"/>
+      <rect x="4" y="15" width="3" height="3" fill="#485864"/>
+      <rect x="1" y="6" width="1" height="24" fill="#345064"/>
+      <rect x="2" y="3" width="1" height="15" fill="#9fbccf"/>
+      <rect x="2" y="2" width="6" height="1" fill="#ffffff"/>
+      <rect x="2" y="5" width="6" height="2" fill="#c1d6df"/>
+      <rect x="2" y="8" width="6" height="1" fill="#9bb8c5"/>
+      <rect x="3" y="21" width="5" height="3" fill="#1a2837"/>
+      <rect x="3" y="23" width="5" height="1" fill="#77533b"/>
+      <rect x="3" y="28" width="6" height="1" fill="#496079"/>
+      <rect x="9" y="3" width="1" height="8" fill="#465b6f"/>
+    </g>
+  </defs>
+  <rect x="48" y="19" width="77" height="28" fill="#070e18" fill-opacity=".8"/>
+  <rect x="48" y="19" width="76" height="25" fill="#101924"/>
+  <rect x="50" y="20" width="69" height="21" fill="#3e505e"/>
+  <rect x="50" y="20" width="69" height="4" fill="#91a4ae"/>
+  <rect x="50" y="20" width="69" height="1" fill="#d6e2dc"/>
+  <rect x="50" y="24" width="69" height="4" fill="#667b87"/>
+  <rect x="50" y="34" width="69" height="7" fill="#243543"/>
+  <rect x="50" y="39" width="69" height="2" fill="#52626c"/>
+  <rect x="51" y="30" width="59" height="3" fill="#1d2a34"/>
+  <rect x="51" y="32" width="59" height="1" fill="#829297"/>
+  <rect x="48" y="19" width="10" height="25" fill="#7b3d26"/>
+  <rect x="49" y="20" width="7" height="17" fill="#bd7040"/>
+  <rect x="49" y="21" width="7" height="4" fill="#ffcf7c"/>
+  <rect x="51" y="19" width="2" height="25" fill="#492d25"/>
+  <!-- Milled flats break the long specular strip on the recoil sleeve. -->
+  <rect x="69" y="20" width="19" height="4" fill="#bfd3df"/>
+  <rect x="70" y="21" width="17" height="1" fill="#eafaff"/>
+  <polygon points="74,20 80,20 74,26" fill="#ffffff"/>
+  <polygon points="83,20 87,20 83,24" fill="#8ba5b6"/>
+  <rect x="69" y="24" width="19" height="2" fill="#88a6b9"/>
+  <rect x="69" y="27" width="19" height="1" fill="#334254"/>
+  <rect x="69" y="34" width="19" height="4" fill="#162433"/>
+  <rect x="69" y="38" width="18" height="1" fill="#334b5f"/>
+  <rect x="69" y="40" width="19" height="1" fill="#687e92"/>
+  <rect x="69" y="20" width="4" height="22" fill="#081826" fill-opacity=".54"/>
+  <rect x="99" y="20" width="3" height="22" fill="#081826" fill-opacity=".64"/>
+  <rect x="102" y="21" width="4" height="1" fill="#f0ffff"/>
+  <rect x="74" y="29" width="11" height="4" fill="#101a26"/>
+  <rect x="75" y="30" width="8" height="1" fill="#b96133"/>
+  <rect x="75" y="32" width="9" height="1" fill="#51687a"/>
+  <rect x="49" y="26" width="7" height="2" fill="#a55839"/>
+  <rect x="49" y="34" width="7" height="6" fill="#6d382b"/>
+  <rect x="49" y="38" width="7" height="1" fill="#a45430"/>
+  <rect x="52" y="20" width="1" height="22" fill="#321d1d"/>
+  <use href="#band" x="58" y="14"/>
+  <use href="#band" x="88" y="14"/>
+  <!-- Muzzle brake with a sunk red pressure band. -->
+  <rect x="109" y="17" width="16" height="30" fill="#0b1520"/>
+  <rect x="106" y="20" width="22" height="24" fill="#101d28"/>
+  <rect x="110" y="18" width="13" height="25" fill="#4b5a68"/>
+  <rect x="110" y="18" width="13" height="5" fill="#99a9ac"/>
+  <rect x="110" y="18" width="13" height="2" fill="#e1e5d8"/>
+  <polygon points="123,18 127,22 123,22" fill="#81919a"/>
+  <rect x="110" y="36" width="13" height="7" fill="#29333e"/>
+  <rect x="110" y="19" width="5" height="24" fill="#a32b1d"/>
+  <rect x="110" y="20" width="5" height="9" fill="#f04d29"/>
+  <rect x="110" y="20" width="5" height="2" fill="#ffa475"/>
+  <rect x="117" y="24" width="4" height="15" fill="#111c27"/>
+  <rect x="117" y="39" width="4" height="1" fill="#758793"/>
+  <rect x="123" y="23" width="4" height="18" fill="#647680"/>
+  <rect x="124" y="26" width="4" height="12" fill="#101822"/>
+  <rect x="124" y="29" width="2" height="6" fill="#98422b"/>
+  <rect x="111" y="18" width="11" height="1" fill="#f9ffff"/>
+  <rect x="110" y="32" width="5" height="8" fill="#741d22"/>
+  <rect x="110" y="40" width="5" height="2" fill="#bd3f30"/>
+  <rect x="116" y="23" width="6" height="1" fill="#59768d"/>
+  <rect x="117" y="27" width="4" height="2" fill="#61768a"/>
+  <rect x="117" y="28" width="4" height="1" fill="#293d50"/>
+  <rect x="117" y="33" width="4" height="2" fill="#536879"/>
+  <rect x="117" y="34" width="4" height="1" fill="#253745"/>
+  <rect x="123" y="23" width="4" height="2" fill="#c3d4df"/>
+  <rect x="123" y="38" width="4" height="3" fill="#344558"/>
+  <rect x="124" y="30" width="1" height="3" fill="#e87c3d"/>
+</svg>

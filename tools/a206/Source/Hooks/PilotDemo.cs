@@ -1,0 +1,225 @@
+using Godot;
+using System.Globalization;
+using Uzay.Game;
+using Uzay.Sim.AI;
+using Uzay.Sim;
+using Uzay.Sim.Data;
+using Uzay.Sim.Flight;
+using Uzay.Sim.Ships;
+using Uzay.Sim.World;
+using Cell = System.Numerics.Vector2;
+
+namespace SpaceNext;
+
+public static partial class Hooks
+{
+    [System.Runtime.CompilerServices.UnsafeAccessor(System.Runtime.CompilerServices.UnsafeAccessorKind.Field,Name="_autoStage")]
+    static extern ref int PilotStage(Main main);
+    static bool pilotCover;
+    // Only invoked in the opt-in autopilot recording world. Read the shipped
+    // blueprint so edits to the deck, hatches, equipment and livery carry over.
+    static void PilotDemo(Main main)
+    {
+        if (Session.Data is not { } data || Session.Sim is not { PlayerShip: { } previous } sim)
+            throw new InvalidOperationException("Poyraz recording needs an active world");
+        var fleet = GameCatalog.Parse<Blueprint[]>(File.ReadAllText(Path.Combine(gridRoot, "fleet.json")));
+        const string choose="--pilot-ship=";
+        var selected=Args().FirstOrDefault(a=>a.StartsWith(choose,StringComparison.Ordinal))?[choose.Length..]??"poyraz";
+        var plan = fleet.Single(p => p.Id == "deck_"+selected);
+        var built = ShipBuilder.Build(plan, data.Catalog, data.Build);
+        if (!built.IsValid || built.Design == null)
+            throw new InvalidDataException(plan.Id + ": " + string.Join(", ", built.Issues));
+
+        pilotCover=Args().Contains("--pilot-exterior");
+        bool battle = Args().Contains("--pilot-battle");
+        const string option = "--pilot-distance=";
+        float zoom = 0;
+        if (Args().FirstOrDefault(a => a.StartsWith(option, StringComparison.Ordinal)) is { } arg &&
+            (!float.TryParse(arg[option.Length..], NumberStyles.Float, CultureInfo.InvariantCulture, out zoom) ||
+             !float.IsFinite(zoom) || zoom <= 0))
+            throw new ArgumentException("Expected a positive camera zoom, e.g. --pilot-distance=.78");
+
+        sim.PiratesEnabled = sim.TrafficEnabled = sim.EventsEnabled = false;
+        sim.Mech.PatrolTimer = -1;
+        var origin = previous.Position + new Cell(0, -400);
+        var ship = sim.ReplacePlayerShip(built.Design);
+        ship.Teleport(origin, 0);
+        bool circuit=!battle && Args().Contains("--pilot-run");
+        HoldSupplyView(main) = !battle && !circuit;
+        var timer = new Godot.Timer { WaitTime = 1d / 60, Autostart = true };
+        if (battle)
+        {
+            // Leave Main.Autopilot, weapons, damage, stores and crew orders live.
+            Ship lead;
+            const string vs="--pilot-opponent=";
+            var opponent=Args().FirstOrDefault(a=>a.StartsWith(vs,StringComparison.Ordinal))?[vs.Length..];
+            if(opponent==null)
+            {
+                lead=sim.SpawnPirateAt(origin+new Cell(31,-4),MathF.PI)
+                    ?? throw new InvalidDataException("Missing pirate design");
+                sim.SpawnPirateAt(origin+new Cell(43,10),MathF.PI);
+            }
+            else
+            {
+                if(!RaiderPlans.Contains(opponent))throw new InvalidDataException(opponent);
+                var bp=data.Blueprints.Single(x=>x.Id==opponent);
+                var enemy=ShipBuilder.Build(bp,data.Catalog,data.Build).Design
+                    ?? throw new InvalidDataException(opponent);
+                float distance=Math.Max(27,enemy.Radius+ship.Design.Radius+6);
+                lead=sim.Spawn(enemy,origin+new Cell(distance,-4),MathF.PI,1,
+                    opponent==sim.Economy.PirateNest?AiKind.Nest:AiKind.Pirate);
+                GD.Print($"OPPONENT {lead.Design.Blueprint.Id} cells={lead.Design.Hull.Width}x{lead.Design.Hull.Height}");
+            }
+            ship.CurrentTargetId = lead.Id;
+            ship.Control.TargetId = lead.Id;
+        }
+        else if(circuit)
+        {
+            // The stock pilot yields the controls at stage 99. Keep physics,
+            // power consumption, spool time, cooling and emissions running.
+            PilotStage(main)=99;
+            Roster.Active(sim,ship);
+        }
+        else
+        {
+            sim.Clock.Speed = .5;
+            if(selected=="poyraz")PilotSupply(sim,ship,timer);
+            else Roster.Active(sim,ship);
+        }
+
+        // Hull coordinates are relative to the center of mass, which need not
+        // be the visual center. Include the rotated footprint of each ship.
+        static Rect2 Bounds(Ship s)
+        {
+            var hull = s.Design.Hull;
+            var local = s.Design.CellToLocal(new Cell(hull.Width * .5f, hull.Height * .5f));
+            var center = Units.ToPixels(s.Position) + Units.ToPixels(local).Rotated(s.Angle);
+            var axis = Vector2.FromAngle(s.Angle).Abs();
+            var span = (axis * hull.Width + new Vector2(axis.Y, axis.X) * hull.Height) * Units.PixelsPerUnit;
+            return new Rect2(center - span * .5f, span);
+        }
+
+        bool tour=Args().Contains("--pilot-tour")&&!battle&&!circuit;
+        double start=sim.Clock.SimSeconds;
+        void Follow(bool initial)
+        {
+            if(circuit)
+            {
+                float t=(float)(sim.Clock.SimSeconds-start);
+                ship.Control.Thrust=Mathf.SmoothStep(.7f,2.6f,t)-Mathf.SmoothStep(6,7.8f,t)
+                    +.86f*(Mathf.SmoothStep(10,11.7f,t)-Mathf.SmoothStep(14.5f,16,t));
+                ship.Control.TargetAngle=Mathf.Tau*Mathf.SmoothStep(2.3f,16.8f,t);
+            }
+            else if(!battle)
+            {
+                // Hold the inspection ship at its mooring even if the autopilot turns to a marker.
+                ship.AngularVelocity=0;
+                ship.Velocity=default;
+                ship.Teleport(origin,0);
+            }
+            var frame = Bounds(ship);
+            if (battle)
+            {
+                var enemy = ship.CurrentTargetId is int id ? sim.FindShip(id) : null;
+                if (enemy == null || enemy.Destroyed || enemy.Disabled)
+                {
+                    enemy = sim.Ships.Where(s => s.Faction != ship.Faction && !s.Destroyed && !s.Disabled)
+                        .MinBy(s => System.Numerics.Vector2.DistanceSquared(ship.Position, s.Position));
+                    ship.Control.TargetId = enemy?.Id;
+                }
+                if (enemy != null) frame = frame.Merge(Bounds(enemy));
+            }
+            var viewport = main.GetViewportRect().Size;
+            float fit = Mathf.Min(viewport.X / frame.Size.X, viewport.Y / frame.Size.Y);
+            float goal = zoom > 0 ? zoom : fit * (battle ? .78f : .90f);
+            var center = frame.GetCenter();
+            if(tour)
+            {
+                // Camera-only tracking, measured in game time at half speed.
+                float t=(float)(sim.Clock.SimSeconds-start)*2;
+                float ease=Mathf.SmoothStep(2,8,t)-Mathf.SmoothStep(24,30,t);
+                goal*=1f+.86f*ease;
+                float reach=ship.Design.Hull.Width*.19f;
+                float x=Mathf.Lerp(-reach,reach,Mathf.SmoothStep(9,21,t));
+                center+=new Vector2(x,-Mathf.Min(1.15f,ship.Design.Hull.Height*.10f))*Units.PixelsPerUnit*ease;
+            }
+            if(circuit && !initial)
+            {
+                goal = Mathf.Lerp(SupplyZoom(main),goal,.18f);
+            }
+            if (battle && !initial && SupplyCamera(main) is { } last)
+            {
+                center = last.Lerp(center, .16f);
+                goal = Mathf.Lerp(SupplyZoom(main), goal, .10f);
+            }
+            SupplyCamera(main) = center;
+            SupplyZoom(main) = goal;
+        }
+
+        Follow(true);
+        GD.Print($"PILOT ship={ship.Id} plan={plan.Id} battle={battle} zoom={SupplyZoom(main):0.00}");
+        timer.Timeout += () =>
+        {
+            if (sim.PlayerShip != ship || ship.Destroyed) { timer.QueueFree(); return; }
+            Follow(false);
+        };
+        main.AddChild(timer);
+    }
+
+    static void PilotSupply(Simulation sim, Ship ship, Godot.Timer timer)
+    {
+        var parts = ship.Design.Parts;
+        var guns = Enumerable.Range(0, parts.Count)
+            .Where(i => parts[i].Def.Id is "cannon" or "laser")
+            .OrderBy(i => parts[i].Def.Id, StringComparer.Ordinal)
+            .ThenBy(i => parts[i].CY).ToArray();
+        if (guns.Length != 4 || guns.Count(i => parts[i].Def.Id == "laser") != 2)
+            throw new InvalidDataException("Poyraz needs two cannons and two lasers");
+        if (!Roster.Active(sim, ship) || ship.Agents is not { Count: >= 4 } crew)
+            throw new InvalidDataException("Poyraz needs four active couriers");
+
+        foreach (var member in sim.Mech.Roster) Roster.SetOrders(sim, member.Id, new CrewOrders(0, 0, 0));
+        var supply = Logistics.State(ship);
+        var seen = new bool[guns.Length];
+        var deliveries = new int[guns.Length];
+        for (int i = 0; i < guns.Length; ++i)
+        {
+            int gun = guns[i];
+            int depot = CrewDispatch.FindSource(ship.Design, gun, ship);
+            if (depot < 0) throw new InvalidDataException($"No connected supply source for gun {gun}");
+            var order = new CrewOrders(3, 0, 0).From(parts[depot]).Assign(parts[gun]);
+            Roster.SetOrders(sim, crew[i].Member, order);
+            supply.Buffer[gun] = 1;
+        }
+
+        // Only create demand. The normal roster must travel, collect the load,
+        // consume actual depot inventory and replenish each weapon buffer.
+        double nextReport = sim.Clock.SimSeconds + 5;
+        bool firstCycle = true;
+        timer.Timeout += () =>
+        {
+            if (sim.PlayerShip != ship || ship.Destroyed) return;
+            foreach (var agent in crew)
+            {
+                if (agent.Task != 2) continue;
+                int i = Array.IndexOf(guns, agent.Part);
+                if (i >= 0 && agent.Carry == CrewDispatch.LoadKind(parts[agent.Part].Def)) seen[i] = true;
+            }
+            for (int i = 0; i < guns.Length; ++i)
+            {
+                int gun = guns[i];
+                if (supply.Buffer[gun] < Logistics.BufferShots - .5f) continue;
+                if (!seen[i]) throw new InvalidDataException($"No matching carried load for gun {gun}");
+                deliveries[i]++;
+                seen[i] = false;
+                supply.Buffer[gun] = 1;
+            }
+            bool complete = firstCycle && deliveries.All(n => n > 0);
+            if (!complete && sim.Clock.SimSeconds < nextReport) return;
+            if (complete) firstCycle = false;
+            nextReport = sim.Clock.SimSeconds + 5;
+            GD.Print($"PILOT supply total={ship.Deliveries} shells={deliveries[0]},{deliveries[1]} " +
+                     $"energy={deliveries[2]},{deliveries[3]} allServed={!firstCycle}");
+        };
+    }
+}

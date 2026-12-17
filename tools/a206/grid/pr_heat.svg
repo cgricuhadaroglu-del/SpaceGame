@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <g id="flange">
+      <rect x="-32" y="-14" width="64" height="28"/>
+      <rect x="-14" y="-32" width="28" height="64"/>
+      <polygon points="-32,-14 -14,-14 -14,-32"/>
+      <polygon points="-32,14 -14,14 -14,32"/>
+      <polygon points="32,-14 14,-14 14,-32"/>
+      <polygon points="32,14 14,14 14,32"/>
+    </g>
+    <g id="foot">
+      <polygon points="1,1 49,1 1,49" fill="#102338"/>
+      <polygon points="1,1 47,1 1,47" fill="#43596e"/>
+      <polygon points="1,1 44,1 1,44" fill="#9eafba"/>
+      <polygon points="1,1 42,1 1,42" fill="#f8f9ef"/>
+      <polygon points="3,3 39,3 3,39" fill="#d9dad1"/>
+      <polygon points="3,3 24,3 3,24" fill="#c9ceca"/>
+      <polygon points="6,6 21,6 6,21" fill="#b3bdbd"/>
+      <polygon points="6,6 18,6 6,18" fill="#919ea4"/>
+      <rect x="11" y="11" width="6" height="6" fill="#f3f5e9"/>
+      <rect x="11" y="10" width="6" height="6" fill="#475760"/>
+      <rect x="12" y="11" width="4" height="4" fill="#99a6ac"/>
+      <rect x="12" y="11" width="3" height="1" fill="#e4e9e1"/>
+      <polygon points="5,25 13,25 5,33" fill="#81939c"/>
+      <polygon points="5,25 9,25 5,29" fill="#c8cec9"/>
+      <rect x="25" y="6" width="6" height="2" fill="#a0acad"/>
+    </g>
+    <g id="cornerShade">
+      <polygon points="0,0 53,0 0,53" fill="#163352" opacity=".22"/>
+      <polygon points="0,0 38,0 0,38" fill="#102b48" opacity=".24"/>
+      <polygon points="0,0 27,0 0,27" fill="#122940" opacity=".31"/>
+    </g>
+    <g id="fin">
+      <rect width="5" height="16" fill="#682b20"/>
+      <rect width="4" height="14" fill="#c44921"/>
+      <rect y="2" width="4" height="10" fill="#f5902d"/>
+      <rect x="1" y="3" width="2" height="8" fill="#ffca56"/>
+      <rect x="1" y="4" width="2" height="4" fill="#fff5bd"/>
+      <rect width="4" height="1" fill="#ff9851"/>
+      <rect x="1" y="12" width="3" height="1" fill="#ad3822"/>
+    </g>
+    <g id="sink">
+      <rect x="43" y="6" width="42" height="32" fill="#18232e"/>
+      <rect x="45" y="7" width="38" height="7" fill="#71818b"/>
+      <rect x="45" y="7" width="38" height="2" fill="#c8cfce"/>
+      <rect x="46" y="11" width="36" height="4" fill="#374a56"/>
+      <rect x="50" y="9" width="28" height="3" fill="#222e39"/>
+      <rect x="55" y="10" width="18" height="1" fill="#748993"/>
+      <rect x="44" y="16" width="40" height="19" fill="#0e1822"/>
+      <use xlink:href="#fin" x="46" y="17"/>
+      <use xlink:href="#fin" x="52" y="17"/>
+      <use xlink:href="#fin" x="58" y="17"/>
+      <use xlink:href="#fin" x="65" y="17"/>
+      <use xlink:href="#fin" x="71" y="17"/>
+      <use xlink:href="#fin" x="77" y="17"/>
+      <rect x="62" y="15" width="4" height="19" fill="#2f404d"/>
+      <rect x="63" y="15" width="2" height="15" fill="#85949a"/>
+      <rect x="63" y="15" width="2" height="3" fill="#d0d8da"/>
+      <rect x="45" y="32" width="38" height="3" fill="#586669"/>
+      <rect x="46" y="32" width="36" height="1" fill="#9fa9a5"/>
+      <!-- Dark inner return under the housing, warm reflection inside the lip. -->
+      <rect x="44" y="13" width="40" height="8" fill="#ff6e22" opacity=".12"/>
+      <rect x="48" y="14" width="32" height="1" fill="#f4a644"/>
+      <rect x="45" y="28" width="38" height="5" fill="#170e23" opacity=".46"/>
+      <rect x="44" y="31" width="40" height="4" fill="#101a2a"/>
+      <rect x="42" y="15" width="2" height="19" fill="#778c9c"/>
+      <rect x="83" y="15" width="2" height="19" fill="#273747"/>
+    </g>
+    <g id="brace">
+      <polygon points="13,39 39,13 39,39" fill="#111d28"/>
+      <rect x="39" y="13" width="5" height="26" fill="#172732"/>
+      <rect x="13" y="39" width="30" height="5" fill="#172732"/>
+      <polygon points="14,38 38,14 38,38" fill="#f8f8ed"/>
+      <polygon points="17,38 38,17 38,38" fill="#d9dad1"/>
+      <rect x="38" y="14" width="4" height="23" fill="#94a3a9"/>
+      <rect x="14" y="38" width="23" height="4" fill="#748895"/>
+      <polygon points="22,39 39,22 39,39" fill="#9aa8ab"/>
+      <polygon points="23,41 41,23 41,41" fill="#536776"/>
+      <polygon points="24,42 42,24 42,42" fill="#253543"/>
+      <rect x="25" y="25" width="9" height="9" fill="#929f9f"/>
+      <rect x="25" y="24" width="8" height="8" fill="#fbf9e9"/>
+      <rect x="26" y="25" width="7" height="7" fill="#596d78"/>
+      <rect x="27" y="26" width="4" height="4" fill="#32404b"/>
+      <rect x="28" y="27" width="3" height="3" fill="#b8c4c5"/>
+      <rect x="28" y="27" width="3" height="1" fill="#f3f1df"/>
+      <rect x="18" y="36" width="5" height="2" fill="#6a7e87"/>
+      <rect x="36" y="18" width="2" height="5" fill="#839299"/>
+    </g>
+    <g id="duct">
+      <rect x="51" y="34" width="26" height="12" fill="#17222c"/>
+      <rect x="53" y="35" width="22" height="9" fill="#062237"/>
+      <rect x="54" y="36" width="20" height="7" fill="#065978"/>
+      <rect x="54" y="37" width="20" height="5" fill="#0fa5bb"/>
+      <rect x="55" y="38" width="18" height="3" fill="#60e7ee"/>
+      <rect x="60" y="38" width="8" height="2" fill="#deffff"/>
+      <rect x="54" y="42" width="20" height="1" fill="#87fbff"/>
+      <rect x="58" y="35" width="2" height="9" fill="#243744"/>
+      <rect x="68" y="35" width="2" height="9" fill="#243744"/>
+      <rect x="51" y="45" width="26" height="2" fill="#899aa2"/>
+      <rect x="54" y="45" width="20" height="1" fill="#a2fdf6"/>
+      <rect x="48" y="32" width="32" height="16" fill="#3bfbff" opacity=".07"/>
+      <polygon points="43,45 49,39 49,45" fill="#223444"/>
+      <polygon points="44,46 50,40 50,46" fill="#e2e4da"/>
+      <polygon points="45,47 51,41 51,47" fill="#596b74"/>
+    </g>
+    <g id="vane">
+      <polygon points="55,46 55,56 45,56" fill="#49596a"/>
+      <polygon points="55,46 55,53 48,53" fill="#8ca1ac"/>
+      <polygon points="55,46 70,46 55,61" fill="#283e4d"/>
+      <polygon points="55,46 67,46 55,58" fill="#8399a6"/>
+      <polygon points="55,46 62,46 55,53" fill="#c0cfd0"/>
+      <polygon points="71,47 71,59 59,59" fill="#637787"/>
+      <polygon points="71,51 71,59 63,59" fill="#324758"/>
+      <polygon points="71,47 75,51 71,51" fill="#879ea8"/>
+    </g>
+  </defs>
+  <!-- Flush corner pads around the recessed base. -->
+  <rect width="128" height="128" fill="#172637"/>
+  <use xlink:href="#foot"/>
+  <use xlink:href="#foot" transform="rotate(90 64 64)"/>
+  <use xlink:href="#foot" transform="rotate(180 64 64)"/>
+  <use xlink:href="#foot" transform="rotate(270 64 64)"/>
+  <use xlink:href="#cornerShade" transform="rotate(180 64 64)"/>
+  <polygon points="0,0 42,0 0,42" fill="#fffdf0" opacity=".24"/>
+  <polygon points="0,0 47,0 0,47" fill="#fffce4" opacity=".11"/>
+  <rect x="1" y="1" width="126" height="2" fill="#fffdee" opacity=".77"/>
+  <rect x="1" y="3" width="2" height="122" fill="#e4eee8" opacity=".63"/>
+  <rect x="2" y="125" width="124" height="2" fill="#405467" opacity=".72"/>
+  <rect x="125" y="2" width="2" height="123" fill="#243c55" opacity=".62"/>
+  <use xlink:href="#flange" transform="translate(66 67) scale(1.875)" fill="#112039"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(1.875)" fill="#1d2b37"/>
+  <use xlink:href="#flange" transform="translate(64 63) scale(1.75)" fill="#81929a"/>
+  <use xlink:href="#flange" transform="translate(65 65) scale(1.625)" fill="#364a59"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(1.5)" fill="#12202c"/>
+  <!-- Four removable heat exchanger cassettes and the ceramic load-bearing webs. -->
+  <use xlink:href="#sink"/>
+  <use xlink:href="#sink" transform="rotate(90 64 64)"/>
+  <use xlink:href="#sink" transform="rotate(180 64 64)"/>
+  <use xlink:href="#sink" transform="rotate(270 64 64)"/>
+  <use xlink:href="#brace"/>
+  <use xlink:href="#brace" transform="rotate(90 64 64)"/>
+  <use xlink:href="#brace" transform="rotate(180 64 64)"/>
+  <use xlink:href="#brace" transform="rotate(270 64 64)"/>
+  <!-- Tall octagonal cowling with a cool shadow on the lower right. -->
+  <use xlink:href="#flange" transform="translate(69 71) scale(1.19)" fill="#020f1c" opacity=".42"/>
+  <use xlink:href="#flange" transform="translate(68 70) scale(1.15)" fill="#071426" opacity=".71"/>
+  <use xlink:href="#flange" transform="translate(66 68) scale(1.125)" fill="#0e1a2e"/>
+  <use xlink:href="#flange" transform="translate(65 66) scale(1.125)" fill="#344859"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(1.125)" fill="#728a9f"/>
+  <use xlink:href="#flange" transform="translate(63 62) scale(1.09)" fill="#ffffee"/>
+  <use xlink:href="#flange" transform="translate(64 63) scale(1.03)" fill="#d9ded9"/>
+  <use xlink:href="#flange" transform="translate(66 66) scale(.94)" fill="#adbcc5"/>
+  <use xlink:href="#flange" transform="translate(63 62) scale(.83)" fill="#455c73"/>
+  <use xlink:href="#flange" transform="translate(65 65) scale(.775)" fill="#152535"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(.6875)" fill="#1c2b36"/>
+  <use xlink:href="#duct"/>
+  <use xlink:href="#duct" transform="rotate(90 64 64)"/>
+  <use xlink:href="#duct" transform="rotate(180 64 64)"/>
+  <use xlink:href="#duct" transform="rotate(270 64 64)"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(.625)" fill="#0f1923"/>
+  <use xlink:href="#vane"/>
+  <use xlink:href="#vane" transform="rotate(90 64 64)"/>
+  <use xlink:href="#vane" transform="rotate(180 64 64)"/>
+  <use xlink:href="#vane" transform="rotate(270 64 64)"/>
+  <use xlink:href="#flange" transform="translate(65 66) scale(.39)" fill="#152133" opacity=".74"/>
+  <use xlink:href="#flange" transform="translate(65 66) scale(.33)" fill="#132634"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(.3125)" fill="#82969d"/>
+  <use xlink:href="#flange" transform="translate(63 62) scale(.25)" fill="#fffff3"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(.1875)" fill="#d9dad1"/>
+  <rect x="60" y="60" width="8" height="8" fill="#89989f"/>
+  <rect x="61" y="61" width="6" height="6" fill="#233645"/>
+  <rect x="62" y="62" width="4" height="4" fill="#ff932b"/>
+  <rect x="62" y="62" width="4" height="2" fill="#fff9b6"/>
+  <use xlink:href="#flange" transform="translate(64 64) scale(.25)" fill="#ff9a20" opacity=".20"/>
+</svg>

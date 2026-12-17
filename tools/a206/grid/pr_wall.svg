@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g id="bulkhead">
+    <rect width="128" height="7" fill="#0b1926"/>
+    <rect y="2" width="128" height="1" fill="#c5d4d6"/>
+    <rect y="3" width="128" height="3" fill="#546e7e"/>
+    <rect y="5" width="128" height="1" fill="#354c60"/>
+    <rect y="6" width="128" height="1" fill="#142333"/>
+    <rect y="7" width="128" height="1" fill="#201b17" opacity=".42"/>
+    <rect x="7" y="2" width="32" height="1" fill="#fffcec"/>
+    <rect x="9" y="3" width="22" height="1" fill="#8199a2"/>
+    <polygon points="31,3 33,3 31,5" fill="#8199a2"/>
+    <rect x="99" y="2" width="21" height="1" fill="#eef2e9"/>
+    <rect x="94" y="3" width="26" height="2" fill="#637f8f"/>
+    <rect x="4" y="2" width="3" height="4" fill="#243648"/>
+    <rect x="120" y="2" width="3" height="4" fill="#243648"/>
+  </g>
+  <g id="splice">
+    <polygon points="53,2 57,2 57,6" fill="#243340"/>
+    <rect x="57" y="2" width="14" height="4" fill="#243340"/>
+    <polygon points="71,2 75,2 71,6" fill="#243340"/>
+    <polygon points="56,2 60,2 60,6" fill="#82949e"/>
+    <rect x="60" y="2" width="8" height="4" fill="#90a7b2"/>
+    <polygon points="68,2 72,2 68,6" fill="#61717c"/>
+    <rect x="58" y="2" width="12" height="1" fill="#fffceb"/>
+    <rect x="63" y="3" width="2" height="3" fill="#becfcb"/>
+    <rect x="60" y="4" width="2" height="2" fill="#364756"/>
+    <rect x="66" y="4" width="2" height="2" fill="#364756"/>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="64" viewBox="0 0 128 64">
+<defs>
+  <g id="spine">
+    <rect x="5" y="4" width="42" height="8" fill="#1d2b36"/>
+    <rect x="6" y="4" width="41" height="5" fill="#64737e"/>
+    <rect x="7" y="4" width="38" height="1" fill="#93a1a6"/>
+    <rect x="10" y="6" width="23" height="3" fill="#2a3c47"/>
+    <rect x="35" y="5" width="8" height="4" fill="#c5c5b6"/>
+    <polygon points="47,4 47,12 55,12" fill="#737e83"/>
+    <rect x="8" y="13" width="46" height="7" fill="#192633"/>
+    <polygon points="54,13 54,20 61,20" fill="#182533"/>
+    <rect x="11" y="14" width="32" height="4" fill="#97351f"/>
+    <rect x="13" y="15" width="26" height="3" fill="#ff7723"/>
+    <rect x="15" y="15" width="20" height="2" fill="#ffda6f"/>
+    <rect x="20" y="13" width="4" height="6" fill="#374554"/>
+    <rect x="30" y="13" width="4" height="6" fill="#374554"/>
+    <polygon points="102,4 124,4 124,26" fill="#1d2936"/>
+    <polygon points="106,5 124,5 124,23" fill="#7a2a22"/>
+    <polygon points="109,5 124,5 124,20" fill="#f44226"/>
+    <polygon points="114,5 124,5 124,15" fill="#fa6641"/>
+    <polygon points="119,5 124,5 124,10" fill="#d83320"/>
+  </g>
+  <g id="arrow">
+    <polygon points="0,0 0,-22 22,0" fill="#172430"/>
+    <polygon points="0,0 0,-19 19,0" fill="#aab1a8"/>
+    <polygon points="0,0 0,-17 17,0" fill="#f3ebcf"/>
+    <polygon points="0,0 0,-9 9,0" fill="#2b3a47"/>
+    <polygon points="0,0 0,-6 6,0" fill="#e44028"/>
+  </g>
+  <g id="canopy">
+    <rect x="-23" y="-22" width="35" height="44"/>
+    <rect x="-33" y="-12" width="10" height="24"/>
+    <polygon points="-23,-12 -33,-12 -23,-22"/>
+    <polygon points="-23,12 -33,12 -23,22"/>
+    <rect x="12" y="-5" width="17" height="10"/>
+    <polygon points="12,-5 12,-22 29,-5"/>
+    <polygon points="12,5 12,22 29,5"/>
+  </g>
+  <g id="bracket">
+    <rect x="2" y="3" width="10" height="10" fill="#0a111a" opacity=".64"/>
+    <rect width="9" height="10" fill="#1a2733"/>
+    <rect x="1" y="1" width="7" height="7" fill="#8b969b"/>
+    <rect x="2" y="1" width="5" height="3" fill="#dedfcf"/>
+    <rect x="3" y="3" width="3" height="3" fill="#445462"/>
+  </g>
+</defs>
+<rect width="128" height="64" fill="#243440"/>
+<rect x="1" y="1" width="126" height="61" fill="#60717c"/>
+<rect x="2" y="3" width="124" height="58" fill="#3c4d5b"/>
+<polygon points="2,3 63,3 2,64" fill="#485966"/>
+<polygon points="126,61 126,7 72,61" fill="#31404d"/>
+<rect x="2" y="1" width="59" height="1" fill="#b8cbd2"/>
+<rect x="3" y="60" width="123" height="3" fill="#192534"/>
+<polygon points="124,61 124,29 92,61" fill="#1d2a39"/>
+<use xlink:href="#spine"/><use xlink:href="#spine" transform="translate(0 64) scale(1 -1)"/>
+<rect x="5" y="20" width="49" height="24" fill="#1f2c38"/>
+<rect x="7" y="22" width="45" height="18" fill="#657680"/>
+<rect x="8" y="23" width="42" height="15" fill="#374955"/>
+<rect x="10" y="26" width="32" height="11" fill="#16222e"/>
+<rect x="12" y="27" width="30" height="8" fill="#8a291d"/>
+<rect x="12" y="28" width="29" height="5" fill="#ed4425"/>
+<rect x="12" y="28" width="26" height="2" fill="#fd7346"/>
+<use xlink:href="#arrow" x="37" y="32"/><use xlink:href="#arrow" transform="translate(37 32) scale(1 -1)"/>
+<!-- Forward canopy with an amber pressure seal and a deep red anti-glare hood. -->
+<g transform="translate(85 31)">
+  <use xlink:href="#canopy" transform="translate(4 5) scale(1.26)" fill="#080e1b" opacity=".74"/>
+  <use xlink:href="#canopy" transform="translate(2 3) scale(1.23)" fill="#14202c"/>
+  <use xlink:href="#canopy" transform="scale(1.22)" fill="#1e2a37"/>
+  <use xlink:href="#canopy" transform="translate(-2 -2) scale(1.15)" fill="#a4b9bf"/>
+  <use xlink:href="#canopy" transform="scale(1.11)" fill="#536470"/>
+  <use xlink:href="#canopy" transform="scale(1.02)" fill="#273541"/>
+  <use xlink:href="#canopy" transform="scale(.93)" fill="#151927"/>
+  <use xlink:href="#canopy" transform="scale(.85)" fill="#92301d"/>
+  <use xlink:href="#canopy" transform="scale(.78)" fill="#f04722"/>
+  <use xlink:href="#canopy" transform="scale(.70)" fill="#85201e"/>
+  <use xlink:href="#canopy" transform="scale(.58)" fill="#471d26"/>
+  <polygon points="-13,-11 -13,9 7,-11" fill="#aa2b22"/>
+  <polygon points="-11,-11 -11,3 3,-11" fill="#ef522c"/>
+  <polygon points="-20,-8 -20,2 -10,-8" fill="#ff8550"/>
+  <polygon points="-17,-7 -17,-2 -12,-7" fill="#ffdf89"/>
+  <polygon points="-9,12 6,12 6,-3" fill="#831e1f"/>
+  <polygon points="-4,12 6,12 6,2" fill="#b2271b"/>
+  <polygon points="5,-14 5,0 19,0" fill="#e73713"/>
+  <polygon points="5,14 5,0 19,0" fill="#b52716"/>
+  <polygon points="8,-8 8,0 16,0" fill="#ffa127"/>
+  <polygon points="8,8 8,0 16,0" fill="#fe791d"/>
+  <rect x="7" y="-8" width="4" height="16" fill="#ffb629"/>
+  <rect x="8" y="-6" width="3" height="12" fill="#fff79e"/>
+  <rect x="-3" y="-15" width="3" height="30" fill="#2a252b"/>
+  <rect x="-3" y="-14" width="1" height="28" fill="#9f6958"/>
+  <rect x="-24" y="-24" width="29" height="1" fill="#d8eef1"/>
+  <rect x="-15" y="-20" width="19" height="2" fill="#9c6448"/>
+  <rect x="-14" y="-19" width="15" height="1" fill="#ffac59"/>
+  <polygon points="-13,-11 -13,-3 -5,-11" fill="#ffc074"/>
+  <polygon points="-13,-11 -13,-7 -9,-11" fill="#fff4cd"/>
+  <polygon points="4,10 4,3 -3,10" fill="#ea562d"/>
+  <rect x="5" y="-3" width="10" height="6" fill="#ffec74" opacity=".37"/>
+  <rect x="8" y="-3" width="3" height="6" fill="#fffee2"/>
+  <rect x="-19" y="18" width="24" height="2" fill="#763727"/>
+  <rect x="-9" y="18" width="12" height="1" fill="#e67838"/>
+  <rect x="-19" y="22" width="27" height="3" fill="#1a2a38"/>
+</g>
+<use xlink:href="#bracket" x="51" y="11"/>
+<use xlink:href="#bracket" x="51" y="42"/>
+<rect x="113" y="28" width="12" height="8" fill="#182532"/>
+<rect x="115" y="30" width="9" height="4" fill="#a52a19"/>
+<rect x="116" y="30" width="7" height="2" fill="#ffc443"/>
+<rect x="7" y="22" width="18" height="2" fill="#aec7ce"/>
+<rect x="9" y="36" width="22" height="2" fill="#753c32"/>
+<rect x="13" y="36" width="13" height="1" fill="#de7754"/>
+<rect x="34" y="26" width="3" height="11" fill="#34303a"/>
+<rect x="34" y="26" width="2" height="5" fill="#f48544"/>
+</svg>

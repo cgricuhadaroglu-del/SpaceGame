@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">
+  <defs>
+    <g id="impeller">
+      <rect width="7" height="30" fill="#0a1721"/>
+      <rect x="1" y="1" width="5" height="26" fill="#4c616e"/>
+      <rect x="1" y="1" width="5" height="5" fill="#a2b6ba"/>
+      <rect x="1" y="2" width="5" height="1" fill="#edf6ea"/>
+      <rect x="1" y="7" width="5" height="4" fill="#6b8290"/>
+      <rect x="1" y="17" width="5" height="7" fill="#2c3d4a"/>
+      <rect x="1" y="23" width="5" height="1" fill="#73818a"/>
+      <rect x="2" y="12" width="3" height="5" fill="#15232c"/>
+      <rect x="2" y="12" width="1" height="3" fill="#ffa048"/>
+      <rect x="1" y="3" width="1" height="12" fill="#b4ddd9"/>
+      <rect x="1" y="3" width="4" height="1" fill="#eaffff"/>
+      <rect x="2" y="12" width="1" height="2" fill="#fffeb2"/>
+      <rect x="5" y="8" width="1" height="15" fill="#283b51"/>
+      <rect x="1" y="20" width="4" height="2" fill="#192634"/>
+      <rect x="6" y="11" width="1" height="7" fill="#c57938"/>
+    </g>
+  </defs>
+  <!-- Compact two-stage reaction motor. -->
+  <rect x="3" y="15" width="60" height="34" fill="#101c28"/>
+  <rect x="17" y="3" width="35" height="58" fill="#13202b"/>
+  <polygon points="5,15 17,3 17,15" fill="#263443"/>
+  <polygon points="52,3 63,14 52,14" fill="#202c36"/>
+  <polygon points="5,49 17,49 17,61" fill="#101921"/>
+  <polygon points="52,61 63,50 52,50" fill="#131e28"/>
+  <rect x="53" y="12" width="8" height="40" fill="#4d636e"/>
+  <rect x="54" y="14" width="5" height="34" fill="#1c2b36"/>
+  <rect x="54" y="18" width="5" height="4" fill="#82949b"/>
+  <rect x="54" y="25" width="5" height="4" fill="#62737c"/>
+  <rect x="54" y="32" width="5" height="4" fill="#526371"/>
+  <rect x="54" y="39" width="5" height="4" fill="#415460"/>
+  <rect x="62" y="24" width="2" height="16" fill="#b7412f"/>
+  <rect x="62" y="25" width="2" height="6" fill="#ed7440"/>
+  <!-- Amber chamber behind the cool expansion nozzle. -->
+  <rect x="1" y="18" width="48" height="28" fill="#48281f"/>
+  <rect x="1" y="21" width="48" height="22" fill="#94421e"/>
+  <rect x="1" y="25" width="48" height="14" fill="#e97026"/>
+  <rect y="28" width="49" height="8" fill="#ffbf47"/>
+  <rect y="30" width="49" height="4" fill="#fff4af"/>
+  <rect x="1" y="18" width="21" height="28" fill="#1a4b85"/>
+  <rect x="1" y="24" width="21" height="16" fill="#238ed6"/>
+  <rect y="28" width="22" height="8" fill="#6aecff"/>
+  <rect y="30" width="22" height="4" fill="#cbffff"/>
+  <polygon points="0,19 12,31 0,31" fill="#58cbff"/>
+  <polygon points="0,45 12,33 0,33" fill="#38a8f2"/>
+  <polygon points="0,24 8,32 0,32" fill="#d9ffff"/>
+  <polygon points="0,40 8,32 0,32" fill="#9bf5ff"/>
+  <rect y="30" width="12" height="4" fill="#ffffff"/>
+  <use href="#impeller" x="23" y="17"/>
+  <use href="#impeller" x="33" y="17"/>
+  <use href="#impeller" x="43" y="17"/>
+  <rect x="13" y="13" width="9" height="38" fill="#13202b"/>
+  <rect x="15" y="14" width="5" height="35" fill="#697c85"/>
+  <rect x="15" y="17" width="2" height="24" fill="#d5e1dc"/>
+  <rect x="15" y="26" width="5" height="12" fill="#274670"/>
+  <rect x="15" y="28" width="2" height="8" fill="#5dcdff"/>
+  <rect x="13" y="23" width="1" height="17" fill="#5dcdff"/>
+  <rect x="13" y="27" width="1" height="10" fill="#bfffff"/>
+  <rect x="19" y="19" width="1" height="24" fill="#30445c"/>
+  <rect x="15" y="41" width="5" height="6" fill="#3b4c59"/>
+  <rect x="1" y="15" width="13" height="5" fill="#2d3e4b"/>
+  <rect x="1" y="15" width="12" height="2" fill="#afbec1"/>
+  <rect x="4" y="21" width="10" height="4" fill="#303f4a"/>
+  <rect x="4" y="21" width="9" height="1" fill="#bfc7bc"/>
+  <rect x="4" y="39" width="10" height="4" fill="#14222c"/>
+  <rect x="4" y="39" width="9" height="2" fill="#8d9793"/>
+  <rect x="1" y="44" width="13" height="5" fill="#293d4b"/>
+  <rect x="1" y="44" width="12" height="2" fill="#819298"/>
+  <!-- Short fairings, with matching silkscreen across both edges. -->
+  <rect x="18" y="4" width="33" height="12" fill="#79827d"/>
+  <rect x="18" y="4" width="33" height="10" fill="#e8e6d5"/>
+  <polygon points="7,15 18,4 18,15" fill="#f4f2df"/>
+  <polygon points="51,4 61,14 51,14" fill="#afb8b1"/>
+  <rect x="18" y="4" width="33" height="3" fill="#fffbec"/>
+  <polygon points="19,14 29,4 29,14" fill="#c92f1f"/>
+  <rect x="29" y="4" width="5" height="10" fill="#d74332"/>
+  <polygon points="34,4 44,4 34,14" fill="#de3c28"/>
+  <rect x="29" y="4" width="14" height="2" fill="#ff724e"/>
+  <rect x="20" y="14" width="14" height="2" fill="#89271b"/>
+  <rect x="45" y="8" width="5" height="5" fill="#737974"/>
+  <polygon points="45,8 49,8 45,12" fill="#2c3c44"/>
+  <rect x="18" y="48" width="33" height="12" fill="#657175"/>
+  <rect x="18" y="49" width="33" height="8" fill="#a9b2aa"/>
+  <polygon points="7,49 18,49 18,60" fill="#8c9996"/>
+  <polygon points="51,60 61,50 51,50" fill="#738285"/>
+  <rect x="18" y="48" width="33" height="3" fill="#d5dece"/>
+  <polygon points="19,49 29,59 29,49" fill="#a42b20"/>
+  <rect x="29" y="49" width="5" height="10" fill="#a52d22"/>
+  <polygon points="34,49 44,59 34,59" fill="#b13526"/>
+  <rect x="22" y="49" width="14" height="2" fill="#ee6143"/>
+  <rect x="29" y="57" width="14" height="3" fill="#75261e"/>
+  <rect x="45" y="51" width="5" height="5" fill="#52636a"/>
+  <polygon points="45,51 49,51 45,55" fill="#263944"/>
+  <rect x="1" y="15" width="4" height="1" fill="#ffffff"/>
+  <rect x="2" y="18" width="6" height="1" fill="#57c0ff"/>
+  <rect x="4" y="24" width="8" height="1" fill="#429fe2"/>
+  <rect x="4" y="39" width="8" height="1" fill="#81e2ff"/>
+  <rect x="1" y="44" width="6" height="1" fill="#64bfee"/>
+  <rect x="18" y="13" width="33" height="2" fill="#152847" fill-opacity=".25"/>
+  <rect x="18" y="16" width="33" height="2" fill="#0d1d31" fill-opacity=".68"/>
+  <rect x="18" y="47" width="33" height="1" fill="#142331"/>
+  <rect x="18" y="48" width="33" height="1" fill="#ecf8f4"/>
+  <rect x="18" y="55" width="33" height="4" fill="#162c43" fill-opacity=".37"/>
+  <rect x="29" y="4" width="9" height="1" fill="#ffb389"/>
+  <polygon points="11,14 18,7 18,14" fill="#a4b8bd"/>
+  <polygon points="11,49 18,49 18,56" fill="#566e80"/>
+  <polygon points="51,8 57,14 51,14" fill="#788f9f"/>
+  <rect x="53" y="14" width="1" height="34" fill="#24364b"/>
+  <rect x="54" y="18" width="5" height="1" fill="#d6f1f4"/>
+  <rect x="55" y="22" width="4" height="1" fill="#f09b47"/>
+  <rect x="54" y="25" width="5" height="1" fill="#bbd6e4"/>
+  <rect x="55" y="29" width="4" height="1" fill="#ffc860"/>
+  <rect x="54" y="32" width="5" height="1" fill="#a6bfc9"/>
+  <rect x="55" y="36" width="4" height="1" fill="#ffc860"/>
+  <rect x="54" y="39" width="5" height="1" fill="#8495a0"/>
+  <rect x="55" y="43" width="4" height="1" fill="#b05b2f"/>
+</svg>
